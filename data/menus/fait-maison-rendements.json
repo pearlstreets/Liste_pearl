@@ -58,5 +58,11 @@
   "tonic-maison-quinquina-agrumes": { "qty": 2500, "unit": "ml" },
   "cola-maison-agrumes-epices": { "qty": 2500, "unit": "ml" },
   "jus-tomate-maison-celeri": { "qty": 1000, "unit": "ml" },
-  "jus-orange-presse-maison": { "qty": 800, "unit": "ml" }
+  "jus-orange-presse-maison": { "qty": 800, "unit": "ml" },
+  "harissa-maison": { "qty": 250, "unit": "g" },
+  "coulis-tomate-maison": { "qty": 700, "unit": "ml" },
+  "fumet-poisson-maison": { "qty": 1200, "unit": "ml" },
+  "mayonnaise-maison": { "qty": 280, "unit": "g" },
+  "ketchup-maison": { "qty": 600, "unit": "ml" },
+  "sauce-barbecue-maison": { "qty": 400, "unit": "ml" }
 }

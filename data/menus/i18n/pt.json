@@ -5836,6 +5836,409 @@
         "Deitar no shaker a vodka, o licor de pêssego, o sumo de laranja e o de arando e agitar 10 segundos.",
         "Distribuir pelos copos e decorar com um pedaço de laranja."
       ]
+    },
+    "sauce-fromagere-tacos-maison": {
+      "title": "Molho de queijo caseiro para tacos franceses",
+      "steps": [
+        "Aquecer as natas e o leite num tacho em lume brando, sem deixar ferver.",
+        "Juntar o cheddar e o emmental ralados e mexer até derreterem e o molho ficar liso.",
+        "Temperar com pimenta, juntar uma pitada de noz-moscada e deixar engrossar 2 minutos, mexendo.",
+        "Usar quente nos tacos, sobre batatas fritas ou frango, ou reaquecer suavemente antes de servir."
+      ]
+    },
+    "sauce-algerienne-maison": {
+      "title": "Molho argelino caseiro",
+      "steps": [
+        "Ralar ou picar muito finamente a cebola.",
+        "Misturar a maionese com o concentrado de tomate, a harissa e o colorau.",
+        "Juntar a cebola e a pimenta e misturar bem.",
+        "Deixar repousar 30 minutos no frigorífico antes de servir com batatas fritas, kebab ou hambúrguer."
+      ]
+    },
+    "sauce-samourai-maison": {
+      "title": "Molho samurai caseiro",
+      "steps": [
+        "Colocar a maionese numa taça com o sumo de meio limão.",
+        "Juntar a harissa e o ketchup e misturar até ficar com uma cor laranja uniforme.",
+        "Provar, ajustar a harissa ao picante desejado e deixar repousar 15 minutos no frigorífico antes de servir."
+      ]
+    },
+    "sauce-burger-maison": {
+      "title": "Molho de hambúrguer caseiro com pepino de conserva",
+      "steps": [
+        "Picar muito finamente os pepinos de conserva e a cebola.",
+        "Misturar a maionese, o ketchup, a mostarda, o vinagre e o colorau.",
+        "Incorporar os pepinos e a cebola picados.",
+        "Deixar repousar 30 minutos no frigorífico para os sabores se envolverem e barrar os pães de hambúrguer."
+      ]
+    },
+    "sauce-andalouse-maison": {
+      "title": "Molho andaluz caseiro",
+      "steps": [
+        "Picar muito finamente o pimento vermelho e a cebola.",
+        "Misturar a maionese com o concentrado de tomate, o colorau e o sumo de meio limão.",
+        "Incorporar o pimento e a cebola picados.",
+        "Deixar repousar 30 minutos no frigorífico e servir com batatas fritas, sanduíche belga de batatas ou grelhados."
+      ]
+    },
+    "harissa-maison": {
+      "title": "Harissa caseira",
+      "steps": [
+        "Retirar os pés e as sementes das malaguetas vermelhas secas e demolhá-las 30 minutos em água muito quente.",
+        "Tostar a seco os coentros, as alcaravias e os cominhos 1 minuto numa frigideira e moê-los finamente.",
+        "Escorrer as malaguetas e triturá-las com o alho descascado, as especiarias, o sal, o sumo de meio limão e metade do azeite até obter uma pasta lisa.",
+        "Colocar num frasco limpo, cobrir com uma camada fina do restante azeite e guardar no frigorífico."
+      ]
+    },
+    "sauce-cocktail-maison": {
+      "title": "Molho cocktail caseiro",
+      "steps": [
+        "Misturar a maionese e o ketchup numa taça.",
+        "Juntar o molho Worcestershire, o sumo de meio limão e uma pitada de piripíri em pó e misturar bem.",
+        "Deixar repousar 15 minutos no frigorífico e servir com camarão, abacate ou ovos cozidos."
+      ]
+    },
+    "sriracha-maison-fermentee": {
+      "title": "Molho sriracha caseiro fermentado",
+      "steps": [
+        "Retirar os pés às malaguetas vermelhas frescas e triturá-las grosseiramente com o alho descascado, o açúcar e o sal.",
+        "Colocar num frasco limpo, tapar sem apertar e deixar fermentar 3 dias à temperatura ambiente, mexendo todos os dias.",
+        "Triturar finamente com o vinagre, levar a ferver num tacho e deixar ferver em lume brando 5 minutos.",
+        "Passar por um passador, deixar arrefecer, engarrafar numa garrafa limpa e guardar no frigorífico."
+      ]
+    },
+    "sauce-ranch-maison": {
+      "title": "Molho ranch caseiro com ervas",
+      "steps": [
+        "Picar finamente o cebolinho, a salsa, o endro e o alho.",
+        "Bater a maionese com as natas espessas, o leite e o sumo de meio limão.",
+        "Juntar as ervas, o alho, o sal e a pimenta e misturar.",
+        "Deixar repousar 1 hora no frigorífico e servir com legumes crus, tiras de frango ou batatas fritas."
+      ]
+    },
+    "sauce-roquefort-maison": {
+      "title": "Molho de roquefort",
+      "steps": [
+        "Esfarelar o roquefort.",
+        "Aquecer as natas com a manteiga num tacho em lume brando.",
+        "Juntar o roquefort e mexer até derreter, depois deixar reduzir 3 minutos.",
+        "Temperar com pimenta e servir quente com carne grelhada, batatas ou massa."
+      ]
+    },
+    "aioli-maison": {
+      "title": "Aïoli caseiro",
+      "steps": [
+        "Descascar o alho, retirar o gérmen e esmagá-lo num almofariz com o sal até obter uma pasta.",
+        "Juntar a gema de ovo e misturar.",
+        "Verter o azeite em fio fino, mexendo sem parar, até o molho ficar firme.",
+        "Juntar o sumo de meio limão, provar e guardar no frigorífico até servir."
+      ]
+    },
+    "sauce-bearnaise-maison": {
+      "title": "Molho bearnês caseiro",
+      "steps": [
+        "Picar finamente a chalota e metade do estragão. Derreter a manteiga suavemente e mantê-la morna.",
+        "Colocar num tacho a chalota, o estragão picado, o vinagre, o vinho branco e a pimenta esmagada e reduzir 8 minutos em lume brando até restar só uma colher de líquido.",
+        "Deixar amornar e juntar as gemas de ovo e uma colher de água fria.",
+        "Bater em banho-maria em lume muito brando cerca de 5 minutos até obter um creme espumoso e espesso.",
+        "Fora do lume, verter a manteiga derretida em fio enquanto se bate, salgar, coar se necessário e juntar o resto do estragão. Servir logo com carne grelhada."
+      ]
+    },
+    "sauce-mornay-maison": {
+      "title": "Molho Mornay caseiro",
+      "steps": [
+        "Derreter a manteiga num tacho, juntar a farinha e cozinhar 2 minutos mexendo sem deixar alourar.",
+        "Verter o leite aos poucos batendo e cozinhar 8 minutos em lume brando até o molho cobrir a colher.",
+        "Fora do lume, juntar o gruyère ralado e a gema de ovo batendo.",
+        "Temperar com sal, pimenta e noz-moscada e usar para gratinar legumes, massa ou um croque madame."
+      ]
+    },
+    "sauce-bordelaise-maison": {
+      "title": "Molho bordalês caseiro",
+      "steps": [
+        "Picar finamente as chalotas e alourá-las 3 minutos em 10 g de manteiga sem ganhar cor.",
+        "Juntar o vinho tinto, o tomilho, o louro e a pimenta e reduzir para metade em lume médio durante 15 minutos.",
+        "Juntar o caldo dissolvido em 250 ml de água quente e reduzir mais 10 minutos.",
+        "Coar e, fora do lume, incorporar batendo o resto da manteiga fria em cubinhos. Salgar e servir com um entrecosto ou um bife."
+      ]
+    },
+    "coulis-tomate-maison": {
+      "title": "Coulis de tomate caseiro",
+      "steps": [
+        "Fazer um golpe nos tomates, mergulhá-los 30 segundos em água a ferver, pelá-los, retirar as sementes e cortá-los em pedaços.",
+        "Alourar a cebola e o alho picados 5 minutos no azeite.",
+        "Juntar os tomates, o açúcar e o sal e deixar cozinhar destapado em lume brando 35 minutos.",
+        "Juntar o manjericão, triturar finamente e usar logo ou guardar no frigorífico ou no congelador."
+      ]
+    },
+    "sauce-gribiche-maison": {
+      "title": "Molho gribiche caseiro",
+      "steps": [
+        "Cozer os ovos 10 minutos em água a ferver, arrefecê-los e descascá-los.",
+        "Esmagar as gemas com um garfo com a mostarda, o vinagre, o sal e a pimenta.",
+        "Emulsionar com o óleo vertido em fio, como uma maionese.",
+        "Juntar as claras picadas, os pepinos de conserva e as alcaparras picados e as ervas. Servir com cabeça de vitela, peixe frio ou espargos."
+      ]
+    },
+    "sauce-ravigote-maison": {
+      "title": "Molho ravigote frio",
+      "steps": [
+        "Picar finamente a chalota, as alcaparras, os pepinos de conserva, a salsa, o cebolinho e o estragão.",
+        "Bater a mostarda com o vinagre, o sal e a pimenta e juntar o óleo batendo.",
+        "Incorporar o picado e servir com carne fria, cozido, alho-francês ou ovos cozidos."
+      ]
+    },
+    "nuoc-cham-maison": {
+      "title": "Molho nuoc cham caseiro",
+      "steps": [
+        "Dissolver o açúcar em 120 ml de água morna.",
+        "Juntar o molho de peixe e o sumo das limas e misturar.",
+        "Juntar o alho e a malagueta picados finamente e a cenoura ralada muito fina.",
+        "Servir com crepes chineses, rolinhos frescos, salada de massa bun ou frango grelhado."
+      ]
+    },
+    "fumet-poisson-maison": {
+      "title": "Fumet de peixe caseiro",
+      "steps": [
+        "Passar as espinhas e cabeças de peixe branco por água fria e retirar as guelras. Fatiar a cebola, a chalota, o alho-francês e os cogumelos.",
+        "Suar os legumes 3 minutos na manteiga, juntar as espinhas e cozinhar mais 2 minutos sem alourar.",
+        "Verter o vinho branco e 1,5 litros de água fria, juntar o louro, o tomilho e a pimenta, levar a fervilhar e cozer 20 minutos escumando, não mais para evitar o amargor.",
+        "Coar por um passador fino sem pressionar e deixar arrefecer. Usar num molho, numa sopa de peixe ou num risotto."
+      ]
+    },
+    "sauce-bercy-maison": {
+      "title": "Molho Bercy para peixe",
+      "steps": [
+        "Picar finamente as chalotas e alourá-las 3 minutos em 10 g de manteiga sem ganhar cor.",
+        "Verter o vinho branco e o fumet de peixe e reduzir para metade durante 10 minutos.",
+        "Juntar as natas e deixar engrossar 3 minutos em lume brando.",
+        "Fora do lume, incorporar batendo o resto da manteiga aos pedacinhos, depois a salsa picada e umas gotas de limão. Temperar e servir logo com peixe escalfado ou grelhado."
+      ]
+    },
+    "tacos-francais-poulet-sauce-fromagere": {
+      "title": "Tacos franceses de frango com molho de queijo",
+      "steps": [
+        "Cortar as batatas em palitos finos, envolvê-las com 2 colheres de óleo e um pouco de sal e assá-las 25 minutos a 220 °C.",
+        "Cortar o frango em tiras, temperar com colorau, cominhos, sal e pimenta e alourá-lo 8 minutos na frigideira com o resto do óleo.",
+        "Aquecer as natas e o leite, juntar o cheddar e o emmental ralados e mexer 4 minutos até obter um molho liso.",
+        "Barrar um pouco de molho no centro de cada tortilha grande, juntar o frango, as batatas e mais molho e dobrar as pontas formando um quadrado fechado.",
+        "Alourar os tacos numa frigideira seca, com a dobra para baixo, 3 minutos de cada lado pressionando com uma espátula. Servir de imediato."
+      ]
+    },
+    "tenders-poulet-maison": {
+      "title": "Tiras de frango crocantes caseiras",
+      "steps": [
+        "Cortar o frango em tiras compridas e marinar 20 minutos no leite com o sumo de meio limão e uma pitada de sal.",
+        "Preparar três pratos: a farinha com o colorau, o sal e a pimenta, os ovos batidos e o pão ralado misturado com flocos de milho esmagados.",
+        "Escorrer as tiras e passá-las pela farinha, depois pelo ovo e depois pelo panado, pressionando bem.",
+        "Aquecer o óleo a 170 °C e fritar as tiras aos poucos 4 a 5 minutos até ficarem douradas e cozinhadas por dentro.",
+        "Escorrer em papel absorvente e servir com batatas fritas e um molho a gosto."
+      ]
+    },
+    "poulet-croustillant-riz-sauce-fromagere": {
+      "title": "Frango crocante estilo snack com arroz e molho de queijo",
+      "steps": [
+        "Cozer o arroz 12 minutos numa panela grande de água salgada e escorrer.",
+        "Cortar o frango em pedaços pequenos, passá-los pela farinha misturada com o amido de milho, o colorau, o sal e a pimenta, depois pelo ovo batido e pelo pão ralado.",
+        "Fritar os pedaços em óleo a 175 °C durante 5 minutos aos poucos até ficarem bem crocantes e escorrer.",
+        "Derreter o cheddar nas natas 4 minutos em lume brando mexendo. Misturar a maionese e a harissa para o molho picante.",
+        "Servir em taças: o arroz, os pedaços de frango, o molho de queijo quente e um fio de molho picante."
+      ]
+    },
+    "burger-double-cheese-bacon": {
+      "title": "Hambúrguer duplo com queijo e bacon",
+      "steps": [
+        "Formar 8 hambúrgueres finos de 75 g um pouco mais largos do que os pães e temperar com sal e pimenta.",
+        "Fritar as fatias de bacon 4 minutos numa frigideira quente até ficarem estaladiças e escorrer.",
+        "Tostar os pães abertos do lado do miolo 1 minuto na frigideira. Cortar a cebola em rodelas finas e os pepinos em lâminas.",
+        "Cozinhar os hambúrgueres 2 minutos de cada lado em lume forte, pôr uma fatia de cheddar em cada um depois de virar e tapar 30 segundos para derreter.",
+        "Montar: pão, ketchup, mostarda, um hambúrguer, cebola, pepinos, o segundo hambúrguer, o bacon e a tampa. Servir de imediato."
+      ]
+    },
+    "fish-burger-maison": {
+      "title": "Hambúrguer de peixe caseiro com molho tártaro",
+      "steps": [
+        "Preparar o molho tártaro: misturar a maionese com os pepinos e as alcaparras picados e o sumo de meio limão.",
+        "Cortar o bacalhau fresco em 4 pedaços quadrados, temperar com sal e pimenta e passar pela farinha, ovo batido e pão ralado.",
+        "Alourá-los em óleo quente 3 minutos de cada lado até ficarem estaladiços e escorrer.",
+        "Tostar os pães e pôr meia fatia de cheddar sobre cada pedaço de peixe ainda quente.",
+        "Montar: pão, molho tártaro, folhas de alface, peixe panado e tampa. Servir de imediato."
+      ]
+    },
+    "potatoes-epicees-maison": {
+      "title": "Gomos de batata picantes caseiros",
+      "steps": [
+        "Lavar as batatas sem descascar e cortar cada uma em 8 gomos no sentido do comprimento.",
+        "Pré cozer 5 minutos em água a ferver com sal, escorrer e secar num pano.",
+        "Misturar a farinha, o colorau, o piripíri, as ervas, o sal e a pimenta e envolver os gomos.",
+        "Fritar em óleo a 170 °C de 6 a 7 minutos até ficarem dourados e estaladiços.",
+        "Escorrer em papel absorvente e servir quente com um molho."
+      ]
+    },
+    "mozzarella-sticks-maison": {
+      "title": "Palitos de mozzarella panados caseiros",
+      "steps": [
+        "Secar bem a mozzarella e cortá-la em palitos com 1,5 cm de espessura.",
+        "Passar cada palito por farinha com sal, ovo batido e pão ralado misturado com orégãos, e mais uma vez por ovo e pão ralado.",
+        "Pôr os palitos 20 minutos no congelador para o queijo não escorrer ao fritar.",
+        "Fritar em óleo a 180 °C de 1 a 2 minutos, só até o panado ficar dourado.",
+        "Escorrer em papel absorvente e servir logo com o coulis de tomate quente."
+      ]
+    },
+    "croque-madame-maison": {
+      "title": "Croque madame caseiro",
+      "steps": [
+        "Fazer um bechamel: derreter 20 g de manteiga, juntar a farinha e depois o leite batendo e cozinhar 5 minutos. Temperar com noz-moscada, sal e pimenta.",
+        "Barrar levemente com manteiga o exterior das fatias de pão. Em 4 fatias barrar um pouco de bechamel, pôr o fiambre e metade do emmental ralado e fechar.",
+        "Cobrir o topo com o resto do bechamel, polvilhar com o restante queijo e levar ao forno 10 minutos a 200 °C.",
+        "Entretanto, estrelar os ovos 3 minutos na frigideira.",
+        "Pôr um ovo sobre cada tosta e servir de imediato."
+      ]
+    },
+    "panini-jambon-cru-mozzarella-tomate": {
+      "title": "Panini de presunto, mozzarella e tomate",
+      "steps": [
+        "Cortar cada baguete em dois pedaços e abri-los ao comprido.",
+        "Barrar o interior com pesto e rechear com rodelas de tomate, fatias de mozzarella e presunto.",
+        "Pincelar o exterior com azeite e cozinhar numa máquina de panini 5 minutos, ou numa grelha 3 minutos de cada lado pressionando com um tacho.",
+        "Cortar ao meio e servir bem quente."
+      ]
+    },
+    "club-sandwich-poulet-bacon": {
+      "title": "Club sandwich de frango e bacon",
+      "steps": [
+        "Temperar o frango com sal e pimenta, cozinhá-lo 10 minutos na frigideira com o óleo e cortá-lo em fatias finas.",
+        "Fritar o bacon 4 minutos na frigideira. Cozer os ovos 10 minutos, descascá-los e cortá-los às rodelas.",
+        "Tostar as fatias de pão de forma e cortar os tomates às rodelas.",
+        "Para cada sanduíche: uma fatia barrada com maionese, alface, frango e tomate, uma segunda fatia barrada dos dois lados, bacon, ovo e alface e uma terceira fatia barrada.",
+        "Prender com palitos, cortar em 4 triângulos e servir."
+      ]
+    },
+    "pizza-quatre-fromages": {
+      "title": "Pizza quatro queijos",
+      "steps": [
+        "Estender as massas de pizza em dois tabuleiros forrados com papel vegetal e barrar as natas deixando uma borda de 2 cm.",
+        "Distribuir a mozzarella em pedaços, o gorgonzola esfarelado e o queijo de cabra às rodelas, e polvilhar com parmesão ralado, orégãos e pimenta.",
+        "Levar ao forno de 10 a 12 minutos a 250 °C até a massa ficar dourada e os queijos derretidos.",
+        "Cortar em fatias e servir de imediato."
+      ]
+    },
+    "pizza-kebab-sauce-blanche": {
+      "title": "Pizza kebab com molho branco",
+      "steps": [
+        "Cortar o frango em tiras finas e misturar com meio iogurte, o colorau, os cominhos, um dente de alho esmagado, sal e pimenta. Marinar 20 minutos.",
+        "Saltear o frango 6 minutos em lume forte no óleo até ficar bem dourado.",
+        "Barrar o coulis de tomate nas massas e juntar a mozzarella, o frango e a cebola roxa às tiras finas.",
+        "Levar ao forno de 10 a 12 minutos a 250 °C.",
+        "Misturar o resto do iogurte com a maionese, o resto do alho esmagado, o sumo de meio limão, a salsa picada, sal e pimenta. Regar a pizza com o molho branco ao sair do forno."
+      ]
+    },
+    "mitraillette-belge": {
+      "title": "Mitraillette belga",
+      "steps": [
+        "Cortar as batatas em palitos de 1 cm, passá-las por água e secá-las bem.",
+        "Fritá-las uma primeira vez 6 minutos em óleo a 160 °C sem ganhar cor e escorrer.",
+        "Fritá-las uma segunda vez 3 minutos a 180 °C até ficarem douradas e estaladiças. Salgar.",
+        "Entretanto, formar 4 hambúrgueres compridos com a carne, temperar e cozinhá-los 3 minutos de cada lado na frigideira.",
+        "Preparar o molho samurai misturando a maionese, a harissa e o ketchup.",
+        "Cortar as baguetes ao meio e abri-las, rechear com alface, tomate, cebola fatiada, um hambúrguer e uma boa mão cheia de batatas e cobrir com molho."
+      ]
+    },
+    "fricadelles-maison": {
+      "title": "Fricadelas caseiras",
+      "steps": [
+        "Misturar o pão ralado e o leite e juntar as carnes picadas, o ovo, a cebola muito bem picada, a noz-moscada, o colorau, o sal e a pimenta. Amassar até obter uma massa homogénea.",
+        "Com as mãos molhadas, formar 8 rolos com 2 cm de diâmetro e cerca de 18 cm de comprimento.",
+        "Escalfá-los 10 minutos numa panela grande de água a fervilhar, sem ferver.",
+        "Escorrer e deixar arrefecer 10 minutos numa grelha para ficarem firmes.",
+        "Fritar em óleo a 180 °C durante 4 minutos até ficarem bem dourados. Servir com batatas fritas e um molho."
+      ]
+    },
+    "loaded-fries-cheddar-bacon": {
+      "title": "Batatas fritas recheadas com cheddar e bacon",
+      "steps": [
+        "Cortar as batatas em palitos, envolvê-las com o óleo, o colorau e o sal e assá-las 30 minutos a 220 °C virando a meio.",
+        "Entretanto, fritar o bacon 4 minutos na frigideira e cortá-lo em pedaços.",
+        "Juntar as batatas num prato de forno, polvilhar com cheddar ralado e bacon e voltar ao forno 3 minutos para derreter o queijo.",
+        "Guarnecer com colheradas de natas ácidas e cebolinho fatiado. Servir de imediato."
+      ]
+    },
+    "ailes-poulet-epicees-maison": {
+      "title": "Asas de frango picantes no forno",
+      "steps": [
+        "Misturar as asas com o colorau, o alho esmagado, o sal, a pimenta e o óleo e deixar repousar 20 minutos.",
+        "Espalhá-las num tabuleiro forrado com papel vegetal e assá-las 30 minutos a 220 °C virando a meio.",
+        "Entretanto, misturar o ketchup, o mel, o molho de soja e a harissa numa taça grande.",
+        "Envolver as asas no molho, voltar a pô-las no tabuleiro e assar mais 10 minutos para caramelizar.",
+        "Servir quentes com palitos de legumes crus."
+      ]
+    },
+    "hot-dog-maison": {
+      "title": "Cachorros quentes caseiros com cebola estufada",
+      "steps": [
+        "Cortar as cebolas às tiras e estufá-las 15 minutos em lume brando na manteiga com uma pitada de sal até ficarem douradas.",
+        "Picar as salsichas e alourá-las 12 minutos em lume médio noutra frigideira com o óleo, virando-as com frequência.",
+        "Cortar os pepinos em rodelas finas.",
+        "Abrir os pães sem os separar e aquecê-los 3 minutos no forno a 180 °C.",
+        "Rechear cada pão com cebola, uma salsicha e pepinos e juntar um fio de ketchup e mostarda."
+      ]
+    },
+    "pains-saucisses-feuilletes": {
+      "title": "Folhados de salsicha",
+      "steps": [
+        "Retirar a pele das salsichas e misturar a carne com as ervas. Formar 2 rolos compridos do comprimento das massas.",
+        "Estender as massas folhadas, cortá-las ao meio no sentido do comprimento e pincelar cada tira com um pouco de mostarda.",
+        "Pôr um rolo de carne sobre cada tira, enrolar a massa e selar com um pouco de ovo batido. Cortar em pedaços de 5 cm.",
+        "Colocá-los num tabuleiro com a junção para baixo, pincelar com ovo, fazer golpes por cima e levar ao forno 25 minutos a 200 °C.",
+        "Servir mornos ou frios, com uma salada."
+      ]
+    },
+    "onion-rings-maison": {
+      "title": "Anéis de cebola fritos",
+      "steps": [
+        "Cortar as cebolas em rodelas de 1 cm e separar os anéis. Passá-los por 2 colheres de farinha.",
+        "Bater o resto da farinha com o amido de milho, o fermento, o colorau, o sal e a água com gás bem fria até obter um polme espesso.",
+        "Mergulhar os anéis no polme, deixar escorrer e passá-los pelo pão ralado.",
+        "Fritar em óleo a 180 °C aos poucos de 2 a 3 minutos até ficarem dourados.",
+        "Escorrer em papel absorvente, salgar ligeiramente e servir logo com um molho."
+      ]
+    },
+    "bagel-saumon-cream-cheese": {
+      "title": "Bagel de salmão fumado e queijo creme",
+      "steps": [
+        "Misturar o queijo creme com metade do endro picado e umas gotas de sumo de limão.",
+        "Cortar os bagels ao meio e tostá-los ligeiramente. Fatiar a cebola roxa muito fina.",
+        "Barrar as duas metades com queijo creme e juntar o salmão fumado, a cebola roxa, o resto do endro e um pouco de pimenta.",
+        "Fechar e servir de imediato."
+      ]
+    },
+    "mayonnaise-maison": {
+      "title": "Maionese caseira",
+      "steps": [
+        "Tirar o ovo e o óleo com antecedência para estarem à mesma temperatura.",
+        "Numa taça, misturar a gema, a mostarda, o sal e a pimenta.",
+        "Juntar o óleo em fio fino batendo sempre até a maionese ficar firme.",
+        "Juntar o vinagre, provar, retificar os temperos e guardar no frio 2 dias no máximo."
+      ]
+    },
+    "ketchup-maison": {
+      "title": "Ketchup caseiro",
+      "steps": [
+        "Cortar os tomates em pedaços e picar a cebola e o alho.",
+        "Pô-los num tacho com o concentrado de tomate, o colorau, a canela, os cravinhos e o sal e cozinhar 40 minutos em lume brando mexendo de vez em quando.",
+        "Retirar os cravinhos, triturar finamente e passar por um passador para tirar peles e sementes.",
+        "Voltar ao tacho com o açúcar mascavado, o vinagre e a pimenta e reduzir 25 minutos em lume brando mexendo com frequência até engrossar.",
+        "Deitar quente em frascos limpos, deixar arrefecer e guardar no frigorífico 2 semanas."
+      ]
+    },
+    "sauce-barbecue-maison": {
+      "title": "Molho barbecue caseiro",
+      "steps": [
+        "Picar finamente a cebola e o alho e alourá-los levemente 5 minutos no óleo sem ganhar cor.",
+        "Juntar o ketchup, o vinagre, o açúcar mascavado, o mel, o molho de soja, a mostarda, o colorau e a pimenta.",
+        "Deixar apurar 20 minutos em lume brando mexendo com frequência até o molho ficar espesso e brilhante.",
+        "Triturar para um molho liso, deixar arrefecer e guardar num frasco no frigorífico 2 semanas."
+      ]
     }
   },
   "ingredients": {
@@ -6334,6 +6737,9 @@
     "hareng-fume": "Arenque fumado (kipper)",
     "mere-kombucha": "Mãe de kombucha com o líquido",
     "grains-kefir-fruits": "Grãos de kefir de água",
-    "ecorce-quinquina": "Casca de quina em pó"
+    "ecorce-quinquina": "Casca de quina em pó",
+    "bagel": "Bagel",
+    "aretes-poisson": "Espinhas e aparas de peixe branco",
+    "fumet-poisson": "Caldo de peixe"
   }
 }

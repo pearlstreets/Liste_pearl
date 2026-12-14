@@ -56,5 +56,11 @@
   "tonic": ["tonic-maison-quinquina-agrumes"],
   "cola": ["cola-maison-agrumes-epices"],
   "jus-tomate": ["jus-tomate-maison-celeri"],
-  "jus-orange": ["jus-orange-presse-maison"]
+  "jus-orange": ["jus-orange-presse-maison"],
+  "harissa": ["harissa-maison"],
+  "coulis-tomate": ["coulis-tomate-maison"],
+  "fumet-poisson": ["fumet-poisson-maison"],
+  "mayonnaise": ["mayonnaise-maison"],
+  "ketchup": ["ketchup-maison"],
+  "sauce-barbecue": ["sauce-barbecue-maison"]
 }

@@ -45170,5 +45170,3118 @@
     "unit": "u"
    }
   ]
+ },
+ {
+  "id": "sauce-fromagere-tacos-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide"
+  ],
+  "kcal": 260,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "lait",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "cheddar",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "emmental",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "muscade",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "2": 120
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "sauce-algerienne-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "sans-cuisson"
+  ],
+  "kcal": 290,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mayonnaise",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "concentre-tomate",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "harissa",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "oignon",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "sauce-samourai-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 300,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mayonnaise",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "harissa",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "ketchup",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "2": 900
+  },
+  "stepKinds": {
+   "2": "repos"
+  }
+ },
+ {
+  "id": "sauce-burger-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "sans-cuisson"
+  ],
+  "kcal": 260,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mayonnaise",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "ketchup",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "moutarde",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cornichon",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "paprika",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "sauce-andalouse-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "sans-cuisson"
+  ],
+  "kcal": 280,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mayonnaise",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "concentre-tomate",
+    "qty": 25,
+    "unit": "g"
+   },
+   {
+    "key": "poivron",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "paprika",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "harissa-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 45,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 180,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "piments-sees",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "graines-coriandre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "carvi",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 80,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 1800,
+   "1": 60
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu"
+  }
+ },
+ {
+  "id": "sauce-cocktail-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 290,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mayonnaise",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "ketchup",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "sauce-worcestershire",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "piment",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "2": 900
+  },
+  "stepKinds": {
+   "2": "repos"
+  }
+ },
+ {
+  "id": "sriracha-maison-fermentee",
+  "image": false,
+  "course": "entree",
+  "timeMin": 4340,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 60,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "piment-frais",
+    "qty": 20,
+    "unit": "u"
+   },
+   {
+    "key": "ail",
+    "qty": 6,
+    "unit": "u"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 80,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "1": 259200,
+   "2": 300
+  },
+  "stepKinds": {
+   "1": "repos",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "sauce-ranch-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 70,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "sans-cuisson"
+  ],
+  "kcal": 220,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 4,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mayonnaise",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "creme-fraiche",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "lait",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "ciboulette",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "persil",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "aneth",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "3": 3600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "sauce-roquefort-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide"
+  ],
+  "kcal": 280,
+  "protein": 7,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "roquefort",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "beurre",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "2": 180
+  },
+  "stepKinds": {
+   "2": "feu"
+  }
+ },
+ {
+  "id": "aioli-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 15,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 330,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "ail",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "sauce-bearnaise-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 30,
+  "difficulty": 3,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-porc",
+   "sans-fruits-a-coque"
+  ],
+  "kcal": 330,
+  "protein": 3,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "echalote",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "estragon-frais",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 50,
+    "unit": "ml"
+   },
+   {
+    "key": "vin-blanc",
+    "qty": 50,
+    "unit": "ml"
+   },
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "beurre",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 480,
+   "3": 300
+  },
+  "stepKinds": {
+   "1": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "sauce-mornay-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 15,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide"
+  ],
+  "kcal": 230,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "beurre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "key": "gruyere",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "muscade",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 120,
+   "1": 480
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu"
+  }
+ },
+ {
+  "id": "sauce-bordelaise-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 35,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "hiver"
+  ],
+  "kcal": 120,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "echalote",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "vin-rouge",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "key": "bouillon",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "laurier",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "beurre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 180,
+   "1": 900,
+   "2": 600
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "coulis-tomate-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "economique",
+   "leger",
+   "ete"
+  ],
+  "kcal": 70,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 5,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "tomate",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "sucre",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "basilic",
+    "qty": 10,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 300,
+   "2": 2100
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "sauce-gribiche-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 20,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque"
+  ],
+  "kcal": 300,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "oeuf",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "moutarde",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "cornichon",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "capres",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "persil",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "ciboulette",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "estragon-frais",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 600
+  },
+  "stepKinds": {
+   "0": "feu"
+  }
+ },
+ {
+  "id": "sauce-ravigote-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "sans-cuisson"
+  ],
+  "kcal": 230,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "echalote",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "capres",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "cornichon",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "persil",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "ciboulette",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "estragon-frais",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "key": "moutarde",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 120,
+    "unit": "ml"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "nuoc-cham-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "sans-cuisson"
+  ],
+  "kcal": 45,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "nuoc-mam",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "sucre",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "piment-frais",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "carotte",
+    "qty": 30,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "fumet-poisson-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 40,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "economique",
+   "leger"
+  ],
+  "kcal": 40,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "aretes-poisson",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "echalote",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "poireau",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "champignon",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "vin-blanc",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "beurre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "laurier",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "thym",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 300,
+   "2": 1200
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "sauce-bercy-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 25,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-gluten",
+   "sans-porc",
+   "sans-fruits-a-coque"
+  ],
+  "kcal": 200,
+  "protein": 2,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "echalote",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "vin-blanc",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "fumet-poisson",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "creme",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "persil",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 180,
+   "1": 600,
+   "2": 180
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "tacos-francais-poulet-sauce-fromagere",
+  "image": false,
+  "course": "plat",
+  "timeMin": 45,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "four"
+  ],
+  "kcal": 980,
+  "protein": 48,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "tortilla",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "poulet-filet",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "pomme-de-terre",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "lait",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "cheddar",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "emmental",
+    "qty": 50,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 1500,
+   "1": 480,
+   "2": 240,
+   "4": 360
+  },
+  "stepKinds": {
+   "0": "four",
+   "1": "feu",
+   "2": "feu",
+   "4": "feu"
+  },
+  "ovenTempC": 220
+ },
+ {
+  "id": "tenders-poulet-maison",
+  "image": false,
+  "course": "plat",
+  "timeMin": 45,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants"
+  ],
+  "kcal": 560,
+  "protein": 40,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "poulet-filet",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "farine",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "chapelure",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "cereales",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 750,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "0": 1200,
+   "3": 300
+  },
+  "stepKinds": {
+   "0": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "poulet-croustillant-riz-sauce-fromagere",
+  "image": false,
+  "course": "plat",
+  "timeMin": 45,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque"
+  ],
+  "kcal": 880,
+  "protein": 46,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "riz",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "poulet-filet",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "oeuf",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "chapelure",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 750,
+    "unit": "ml"
+   },
+   {
+    "key": "creme",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "cheddar",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "mayonnaise",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "harissa",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 720,
+   "2": 300,
+   "3": 240
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "burger-double-cheese-bacon",
+  "image": false,
+  "course": "plat",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide"
+  ],
+  "kcal": 920,
+  "protein": 52,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pain-burger",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "boeuf-hache",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "cheddar",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "bacon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "cornichon",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "ketchup",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "moutarde",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 240,
+   "3": 240
+  },
+  "stepKinds": {
+   "1": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "fish-burger-maison",
+  "image": false,
+  "course": "plat",
+  "timeMin": 35,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque"
+  ],
+  "kcal": 650,
+  "protein": 32,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pain-burger",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "cabillaud",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "chapelure",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 6,
+    "unit": "cs"
+   },
+   {
+    "key": "cheddar",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "salade",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "mayonnaise",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "cornichon",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "capres",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "2": 360
+  },
+  "stepKinds": {
+   "2": "feu"
+  }
+ },
+ {
+  "id": "potatoes-epicees-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "economique"
+  ],
+  "kcal": 390,
+  "protein": 6,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme-de-terre",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "paprika",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "piment",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "herbes",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 750,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "1": 300,
+   "3": 420
+  },
+  "stepKinds": {
+   "1": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "mozzarella-sticks-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 45,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants"
+  ],
+  "kcal": 430,
+  "protein": 22,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "mozzarella",
+    "qty": 375,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "chapelure",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "origan",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 750,
+    "unit": "ml"
+   },
+   {
+    "key": "coulis-tomate",
+    "qty": 200,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "2": 1200,
+   "3": 90
+  },
+  "stepKinds": {
+   "2": "repos",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "croque-madame-maison",
+  "image": false,
+  "course": "plat",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "enfants",
+   "four"
+  ],
+  "kcal": 690,
+  "protein": 38,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pain-mie",
+    "qty": 8,
+    "unit": "u"
+   },
+   {
+    "key": "jambon-blanc",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "emmental",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "muscade",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "2": 600,
+   "3": 180
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "four",
+   "3": "feu"
+  },
+  "ovenTempC": 200
+ },
+ {
+  "id": "panini-jambon-cru-mozzarella-tomate",
+  "image": false,
+  "course": "plat",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "rapide"
+  ],
+  "kcal": 620,
+  "protein": 30,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "baguette",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "jambon-cru",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "mozzarella",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "tomate",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "pesto",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 1,
+    "unit": "cs"
+   }
+  ],
+  "stepTimers": {
+   "2": 360
+  },
+  "stepKinds": {
+   "2": "feu"
+  }
+ },
+ {
+  "id": "club-sandwich-poulet-bacon",
+  "image": false,
+  "course": "plat",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque"
+  ],
+  "kcal": 650,
+  "protein": 40,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pain-mie",
+    "qty": 12,
+    "unit": "u"
+   },
+   {
+    "key": "poulet-filet",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "bacon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "tomate",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "salade",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "oeuf",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "mayonnaise",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "1": 600
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu"
+  }
+ },
+ {
+  "id": "pizza-quatre-fromages",
+  "image": false,
+  "course": "plat",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "four"
+  ],
+  "kcal": 720,
+  "protein": 32,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pate-pizza",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "creme",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "mozzarella",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "gorgonzola",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "chevre",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "parmesan",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "origan",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "2": 720
+  },
+  "stepKinds": {
+   "2": "four"
+  },
+  "ovenTempC": 250
+ },
+ {
+  "id": "pizza-kebab-sauce-blanche",
+  "image": false,
+  "course": "plat",
+  "timeMin": 50,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "four"
+  ],
+  "kcal": 760,
+  "protein": 42,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pate-pizza",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "poulet-filet",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "yaourt",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "ail",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "coulis-tomate",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "mozzarella",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oignon-rouge",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "mayonnaise",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "persil",
+    "qty": 15,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 1200,
+   "1": 360,
+   "3": 720
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "feu",
+   "3": "four"
+  },
+  "ovenTempC": 250
+ },
+ {
+  "id": "mitraillette-belge",
+  "image": false,
+  "course": "plat",
+  "timeMin": 50,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque"
+  ],
+  "kcal": 1050,
+  "protein": 40,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "baguette",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "boeuf-hache",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "pomme-de-terre",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "key": "salade",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "tomate",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "mayonnaise",
+    "qty": 6,
+    "unit": "cs"
+   },
+   {
+    "key": "harissa",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "ketchup",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 360,
+   "2": 180,
+   "3": 360
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "fricadelles-maison",
+  "image": false,
+  "course": "plat",
+  "timeMin": 45,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "batch"
+  ],
+  "kcal": 520,
+  "protein": 32,
+  "leftoverOk": true,
+  "keepDays": 3,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "porc-hache",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "boeuf-hache",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "chapelure",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "lait",
+    "qty": 80,
+    "unit": "ml"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "oignon",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "muscade",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 750,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "2": 600,
+   "3": 600,
+   "4": 240
+  },
+  "stepKinds": {
+   "2": "feu",
+   "3": "repos",
+   "4": "feu"
+  }
+ },
+ {
+  "id": "loaded-fries-cheddar-bacon",
+  "image": false,
+  "course": "plat",
+  "timeMin": 45,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "enfants",
+   "four"
+  ],
+  "kcal": 780,
+  "protein": 24,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme-de-terre",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "bacon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "cheddar",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "creme-fraiche",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "oignon-nouveau",
+    "qty": 50,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 1800,
+   "1": 240,
+   "2": 180
+  },
+  "stepKinds": {
+   "0": "four",
+   "1": "feu",
+   "2": "four"
+  },
+  "ovenTempC": 220
+ },
+ {
+  "id": "ailes-poulet-epicees-maison",
+  "image": false,
+  "course": "plat",
+  "timeMin": 60,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "four"
+  ],
+  "kcal": 610,
+  "protein": 42,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "ailes-poulet",
+    "qty": 1200,
+    "unit": "g"
+   },
+   {
+    "key": "paprika",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "ketchup",
+    "qty": 4,
+    "unit": "cs"
+   },
+   {
+    "key": "miel",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "sauce-soja",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "harissa",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 1200,
+   "1": 1800,
+   "3": 600
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "four",
+   "3": "four"
+  },
+  "ovenTempC": 220
+ },
+ {
+  "id": "hot-dog-maison",
+  "image": false,
+  "course": "plat",
+  "timeMin": 25,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide"
+  ],
+  "kcal": 640,
+  "protein": 24,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pain-hot-dog",
+    "qty": 6,
+    "unit": "u"
+   },
+   {
+    "key": "saucisse",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "beurre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "cornichon",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "ketchup",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "moutarde",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 900,
+   "1": 720,
+   "3": 180
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu",
+   "3": "four"
+  },
+  "ovenTempC": 180
+ },
+ {
+  "id": "pains-saucisses-feuilletes",
+  "image": false,
+  "course": "entree",
+  "timeMin": 45,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "enfants",
+   "batch",
+   "four"
+  ],
+  "kcal": 560,
+  "protein": 18,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "pate-feuilletee",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "saucisse",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "moutarde",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "herbes",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "3": 1500
+  },
+  "stepKinds": {
+   "3": "four"
+  },
+  "ovenTempC": 200
+ },
+ {
+  "id": "onion-rings-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 30,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "economique"
+  ],
+  "kcal": 380,
+  "protein": 6,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "oignon",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "farine",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "maizena",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "levure",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "chapelure",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 1000,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "3": 150
+  },
+  "stepKinds": {
+   "3": "feu"
+  }
+ },
+ {
+  "id": "bagel-saumon-cream-cheese",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide"
+  ],
+  "kcal": 430,
+  "protein": 22,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "bagel",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "cream-cheese",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "saumon-fume",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "oignon-rouge",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "aneth",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "mayonnaise-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 10,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "economique",
+   "sans-cuisson"
+  ],
+  "kcal": 360,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "oeuf",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "moutarde",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "vinaigre",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "ketchup-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 90,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "batch",
+   "ete"
+  ],
+  "kcal": 60,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "tomate",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "vinaigre-cidre",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "concentre-tomate",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "key": "paprika",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cannelle",
+    "qty": 0.25,
+    "unit": "cc"
+   },
+   {
+    "key": "clou-girofle",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.25,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 2400,
+   "3": 1500
+  },
+  "stepKinds": {
+   "1": "feu",
+   "3": "feu"
+  }
+ },
+ {
+  "id": "sauce-barbecue-maison",
+  "image": false,
+  "course": "entree",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "batch"
+  ],
+  "kcal": 90,
+  "protein": 1,
+  "leftoverOk": true,
+  "keepDays": 14,
+  "freezable": true,
+  "ingredients": [
+   {
+    "key": "ketchup",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "vinaigre-cidre",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre-roux",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "sauce-soja",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "moutarde",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "oignon",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "ail",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "huile-tournesol",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "paprika",
+    "qty": 2,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "2": 1200
+  },
+  "stepKinds": {
+   "0": "feu",
+   "2": "feu"
+  }
  }
 ]

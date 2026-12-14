@@ -5836,6 +5836,409 @@
         "Pour the vodka, peach liqueur, orange juice and cranberry juice into the shaker and shake for 10 seconds.",
         "Divide between the glasses and garnish with a piece of orange."
       ]
+    },
+    "sauce-fromagere-tacos-maison": {
+      "title": "Homemade cheese sauce for French tacos",
+      "steps": [
+        "Heat the cream and milk in a saucepan over low heat without boiling.",
+        "Add the grated cheddar and Emmental and stir until melted and the sauce is smooth.",
+        "Season with pepper and a pinch of nutmeg and let it thicken for 2 minutes, stirring.",
+        "Use hot in tacos, on fries or chicken, or reheat gently before serving."
+      ]
+    },
+    "sauce-algerienne-maison": {
+      "title": "Homemade Algerian sauce",
+      "steps": [
+        "Grate or very finely chop the onion.",
+        "Mix the mayonnaise with the tomato paste, harissa and paprika.",
+        "Add the onion and pepper and mix well.",
+        "Leave to rest for 30 minutes in the fridge before serving with fries, a kebab or a burger."
+      ]
+    },
+    "sauce-samourai-maison": {
+      "title": "Homemade samurai sauce",
+      "steps": [
+        "Put the mayonnaise in a bowl with the juice of half a lemon.",
+        "Add the harissa and ketchup and mix until evenly orange.",
+        "Taste, adjust the harissa to the heat you like and leave for 15 minutes in the fridge before serving."
+      ]
+    },
+    "sauce-burger-maison": {
+      "title": "Homemade burger sauce with pickles",
+      "steps": [
+        "Very finely chop the pickles and onion.",
+        "Mix the mayonnaise, ketchup, mustard, vinegar and paprika.",
+        "Stir in the chopped pickles and onion.",
+        "Leave for 30 minutes in the fridge so the flavors blend, then spread on the burger buns."
+      ]
+    },
+    "sauce-andalouse-maison": {
+      "title": "Homemade andalouse sauce",
+      "steps": [
+        "Very finely chop the red bell pepper and onion.",
+        "Mix the mayonnaise with the tomato paste, paprika and the juice of half a lemon.",
+        "Stir in the chopped pepper and onion.",
+        "Leave for 30 minutes in the fridge and serve with fries, a Belgian fries sandwich or grilled meat."
+      ]
+    },
+    "harissa-maison": {
+      "title": "Homemade harissa",
+      "steps": [
+        "Remove the stems and seeds from the dried red chilies and soak them for 30 minutes in very hot water.",
+        "Dry toast the coriander, caraway and cumin seeds for 1 minute in a pan, then grind them finely.",
+        "Drain the chilies and blend with the peeled garlic, spices, salt, the juice of half a lemon and half the olive oil until smooth.",
+        "Put in a clean jar, cover with a thin layer of the remaining oil and keep in the fridge."
+      ]
+    },
+    "sauce-cocktail-maison": {
+      "title": "Homemade cocktail sauce",
+      "steps": [
+        "Mix the mayonnaise and ketchup in a bowl.",
+        "Add the Worcestershire sauce, the juice of half a lemon and a pinch of chili powder and mix well.",
+        "Leave for 15 minutes in the fridge and serve with prawns, avocado or hard boiled eggs."
+      ]
+    },
+    "sriracha-maison-fermentee": {
+      "title": "Homemade fermented sriracha sauce",
+      "steps": [
+        "Stem the fresh red chilies and coarsely blend them with the peeled garlic, sugar and salt.",
+        "Put in a clean jar, cover loosely and leave to ferment for 3 days at room temperature, stirring every day.",
+        "Blend finely with the vinegar, bring to a boil in a saucepan and simmer for 5 minutes.",
+        "Strain through a sieve, leave to cool, pour into a clean bottle and keep in the fridge."
+      ]
+    },
+    "sauce-ranch-maison": {
+      "title": "Homemade ranch dressing with herbs",
+      "steps": [
+        "Finely chop the chives, parsley, dill and garlic.",
+        "Whisk the mayonnaise with the crème fraîche, milk and the juice of half a lemon.",
+        "Add the herbs, garlic, salt and pepper and mix.",
+        "Leave for 1 hour in the fridge and serve with raw vegetables, chicken tenders or fries."
+      ]
+    },
+    "sauce-roquefort-maison": {
+      "title": "Roquefort cheese sauce",
+      "steps": [
+        "Crumble the Roquefort.",
+        "Heat the cream with the butter in a saucepan over low heat.",
+        "Add the Roquefort and stir until melted, then let it reduce for 3 minutes.",
+        "Season with pepper and serve hot with grilled meat, potatoes or pasta."
+      ]
+    },
+    "aioli-maison": {
+      "title": "Homemade aioli",
+      "steps": [
+        "Peel the garlic, remove the green germ and crush it in a mortar with the salt to a paste.",
+        "Add the egg yolk and mix.",
+        "Pour in the olive oil in a thin stream, stirring constantly, until the sauce is firm.",
+        "Add the juice of half a lemon, taste and keep in the fridge until serving."
+      ]
+    },
+    "sauce-bearnaise-maison": {
+      "title": "Homemade béarnaise sauce",
+      "steps": [
+        "Finely chop the shallot and half the tarragon. Melt the butter gently and keep it warm.",
+        "Put the shallot, chopped tarragon, vinegar, white wine and crushed pepper in a saucepan and reduce over low heat for 8 minutes until only a spoonful of liquid remains.",
+        "Let it cool slightly, then add the egg yolks and a spoonful of cold water.",
+        "Whisk over a double boiler on very low heat for about 5 minutes until thick, frothy and ribbony.",
+        "Off the heat, pour in the melted butter in a thin stream while whisking, add salt, strain if needed and stir in the remaining snipped tarragon. Serve at once with grilled meat."
+      ]
+    },
+    "sauce-mornay-maison": {
+      "title": "Homemade Mornay sauce",
+      "steps": [
+        "Melt the butter in a saucepan, add the flour and cook for 2 minutes, stirring, without letting it brown.",
+        "Gradually pour in the milk while whisking and cook for 8 minutes over low heat until the sauce coats the spoon.",
+        "Off the heat, whisk in the grated Gruyère and the egg yolk.",
+        "Season with salt, pepper and nutmeg and use it to gratinate vegetables, pasta or a croque madame."
+      ]
+    },
+    "sauce-bordelaise-maison": {
+      "title": "Homemade bordelaise sauce",
+      "steps": [
+        "Finely chop the shallots and soften them for 3 minutes in 10 g of the butter without browning.",
+        "Add the red wine, thyme, bay leaf and pepper and reduce by half over medium heat for 15 minutes.",
+        "Add the stock cube dissolved in 250 ml of hot water and reduce for another 10 minutes.",
+        "Strain, then off the heat whisk in the rest of the cold butter in small cubes. Add salt and serve with a rib steak or steak."
+      ]
+    },
+    "coulis-tomate-maison": {
+      "title": "Homemade tomato coulis",
+      "steps": [
+        "Score the tomatoes, plunge them into boiling water for 30 seconds, peel, seed and cut into pieces.",
+        "Fry the chopped onion and garlic in the olive oil for 5 minutes.",
+        "Add the tomatoes, sugar and salt and simmer uncovered over low heat for 35 minutes.",
+        "Add the basil, blend until smooth and use straight away or keep in the fridge or freezer."
+      ]
+    },
+    "sauce-gribiche-maison": {
+      "title": "Homemade gribiche sauce",
+      "steps": [
+        "Cook the eggs for 10 minutes in boiling water, cool and peel them.",
+        "Mash the yolks with a fork with the mustard, vinegar, salt and pepper.",
+        "Whisk in the oil in a thin stream, like a mayonnaise.",
+        "Add the chopped whites, chopped pickles and capers and the snipped herbs. Serve with calf head, cold fish or asparagus."
+      ]
+    },
+    "sauce-ravigote-maison": {
+      "title": "Cold ravigote sauce",
+      "steps": [
+        "Finely chop the shallot, capers, pickles, parsley, chives and tarragon.",
+        "Whisk the mustard with the vinegar, salt and pepper, then whisk in the oil.",
+        "Stir in the chopped mixture and serve with cold meat, boiled beef, leeks or hard boiled eggs."
+      ]
+    },
+    "nuoc-cham-maison": {
+      "title": "Homemade nuoc cham dipping sauce",
+      "steps": [
+        "Dissolve the sugar in 120 ml of lukewarm water.",
+        "Add the fish sauce and the lime juice and mix.",
+        "Add the finely chopped garlic and chili and the very finely grated carrot.",
+        "Serve with spring rolls, fresh rolls, bun noodle salad or grilled chicken."
+      ]
+    },
+    "fumet-poisson-maison": {
+      "title": "Homemade fish stock",
+      "steps": [
+        "Rinse the white fish bones and heads in cold water and remove the gills. Slice the onion, shallot, leek and mushrooms.",
+        "Sweat the vegetables in the butter for 3 minutes, add the bones and cook for another 2 minutes without browning.",
+        "Pour in the white wine and 1.5 liters of cold water, add the bay leaf, thyme and pepper, bring to a simmer and cook for 20 minutes, skimming, no longer to avoid bitterness.",
+        "Strain through a fine sieve without pressing and leave to cool. Use for a sauce, fish soup or risotto."
+      ]
+    },
+    "sauce-bercy-maison": {
+      "title": "Bercy sauce for fish",
+      "steps": [
+        "Finely chop the shallots and soften them for 3 minutes in 10 g of the butter without browning.",
+        "Pour in the white wine and fish stock and reduce by half for 10 minutes.",
+        "Add the cream and let it thicken for 3 minutes over low heat.",
+        "Off the heat, whisk in the rest of the butter in small pieces, then the chopped parsley and a squeeze of lemon. Season and serve at once with poached or grilled fish."
+      ]
+    },
+    "tacos-francais-poulet-sauce-fromagere": {
+      "title": "French tacos with chicken and cheese sauce",
+      "steps": [
+        "Cut the potatoes into thin fries, toss with 2 spoons of oil and a little salt and bake for 25 minutes at 220 °C.",
+        "Cut the chicken into strips, season with paprika, cumin, salt and pepper and brown in a pan for 8 minutes with the rest of the oil.",
+        "Heat the cream and milk, add the grated cheddar and Emmental and stir for 4 minutes until smooth.",
+        "Spread a little sauce in the center of each large tortilla, add the chicken, fries and more sauce, then fold the edges to form a closed square.",
+        "Brown the tacos in a dry pan, seam side down, for 3 minutes on each side, pressing with a spatula. Serve immediately."
+      ]
+    },
+    "tenders-poulet-maison": {
+      "title": "Homemade chicken tenders",
+      "steps": [
+        "Cut the chicken into long strips and marinate for 20 minutes in the milk with the juice of half a lemon and a pinch of salt.",
+        "Set up three plates: flour with paprika, salt and pepper, beaten eggs, then breadcrumbs mixed with crushed corn flakes.",
+        "Drain the strips and coat them in flour, then egg, then the crumb mixture, pressing well.",
+        "Heat the oil to 170 °C and fry the tenders in small batches for 4 to 5 minutes until golden and cooked through.",
+        "Drain on paper towels and serve with fries and a sauce of your choice."
+      ]
+    },
+    "poulet-croustillant-riz-sauce-fromagere": {
+      "title": "Snack style crispy chicken with rice and cheese sauce",
+      "steps": [
+        "Cook the rice for 12 minutes in a large pan of salted water, then drain.",
+        "Cut the chicken into bite size pieces, roll them in the flour mixed with the cornstarch, paprika, salt and pepper, then in beaten egg and breadcrumbs.",
+        "Fry the pieces in oil at 175 °C for 5 minutes in small batches until very crispy, then drain.",
+        "Melt the cheddar in the cream for 4 minutes over low heat, stirring. Mix the mayonnaise and harissa for the spicy sauce.",
+        "Serve in bowls: rice, chicken pieces, hot cheese sauce and a drizzle of spicy sauce."
+      ]
+    },
+    "burger-double-cheese-bacon": {
+      "title": "Double cheeseburger with bacon",
+      "steps": [
+        "Shape 8 thin 75 g patties slightly wider than the buns and season with salt and pepper.",
+        "Fry the bacon slices for 4 minutes in a hot pan until crispy, then drain.",
+        "Toast the cut buns face down for 1 minute in the pan. Slice the onion into thin rings and the pickles into strips.",
+        "Cook the patties for 2 minutes on each side over high heat, put a slice of cheddar on each after flipping and cover for 30 seconds to melt.",
+        "Build the burgers: bun, ketchup, mustard, one patty, onion, pickles, the second patty, bacon and the top bun. Serve immediately."
+      ]
+    },
+    "fish-burger-maison": {
+      "title": "Homemade fish burger with tartar sauce",
+      "steps": [
+        "Make the tartar sauce: mix the mayonnaise with the chopped pickles and capers and the juice of half a lemon.",
+        "Cut the cod into 4 square pieces, season with salt and pepper and coat in flour, beaten egg, then breadcrumbs.",
+        "Fry them in hot oil for 3 minutes on each side until crispy, then drain.",
+        "Toast the buns and put half a slice of cheddar on each piece of fish while still hot.",
+        "Build the burgers: bun, tartar sauce, lettuce leaves, breaded fish and top bun. Serve immediately."
+      ]
+    },
+    "potatoes-epicees-maison": {
+      "title": "Homemade spicy potato wedges",
+      "steps": [
+        "Wash the potatoes without peeling and cut each into 8 wedges lengthwise.",
+        "Parboil for 5 minutes in salted boiling water, drain and dry on a tea towel.",
+        "Mix the flour, paprika, chili, herbs, salt and pepper and roll the wedges in it.",
+        "Fry in oil at 170 °C for 6 to 7 minutes until golden and crispy.",
+        "Drain on paper towels and serve hot with a dipping sauce."
+      ]
+    },
+    "mozzarella-sticks-maison": {
+      "title": "Homemade breaded mozzarella sticks",
+      "steps": [
+        "Pat the mozzarella dry and cut it into sticks 1.5 cm thick.",
+        "Coat each stick in salted flour, beaten egg and breadcrumbs mixed with oregano, then once more in egg and breadcrumbs.",
+        "Freeze the sticks for 20 minutes so the cheese does not leak during frying.",
+        "Fry in oil at 180 °C for 1 to 2 minutes, just until the coating is golden.",
+        "Drain on paper towels and serve at once with the warm tomato coulis."
+      ]
+    },
+    "croque-madame-maison": {
+      "title": "Homemade croque madame",
+      "steps": [
+        "Make a béchamel: melt 20 g of butter, add the flour then the milk while whisking and cook for 5 minutes. Season with nutmeg, salt and pepper.",
+        "Lightly butter the outside of the bread slices. On 4 slices spread a little béchamel, add the ham and half the grated Emmental, then close.",
+        "Cover the tops with the rest of the béchamel, sprinkle with the remaining cheese and bake for 10 minutes at 200 °C.",
+        "Meanwhile, fry the eggs sunny side up for 3 minutes.",
+        "Put an egg on each sandwich and serve immediately."
+      ]
+    },
+    "panini-jambon-cru-mozzarella-tomate": {
+      "title": "Panini with cured ham, mozzarella and tomato",
+      "steps": [
+        "Cut each baguette into two pieces and split them lengthwise.",
+        "Spread the inside with pesto, then fill with tomato slices, mozzarella slices and cured ham.",
+        "Brush the outside with olive oil and cook in a panini press for 5 minutes, or in a grill pan for 3 minutes on each side, pressing with a saucepan.",
+        "Cut in half and serve piping hot."
+      ]
+    },
+    "club-sandwich-poulet-bacon": {
+      "title": "Chicken and bacon club sandwich",
+      "steps": [
+        "Season the chicken with salt and pepper, cook it for 10 minutes in a pan with the oil, then slice thinly.",
+        "Fry the bacon for 4 minutes. Boil the eggs for 10 minutes, peel and slice them.",
+        "Toast the bread slices and slice the tomatoes.",
+        "For each sandwich: a slice spread with mayonnaise, lettuce, chicken and tomato, a second slice spread on both sides, bacon, egg and lettuce, then a third spread slice.",
+        "Hold together with cocktail sticks, cut into 4 triangles and serve."
+      ]
+    },
+    "pizza-quatre-fromages": {
+      "title": "Four cheese pizza",
+      "steps": [
+        "Unroll the pizza doughs onto two baking sheets lined with baking paper and spread the cream, leaving a 2 cm border.",
+        "Scatter the torn mozzarella, crumbled gorgonzola and sliced goat cheese, then sprinkle with grated parmesan, oregano and pepper.",
+        "Bake for 10 to 12 minutes at 250 °C until the crust is golden and the cheeses are melted.",
+        "Cut into slices and serve at once."
+      ]
+    },
+    "pizza-kebab-sauce-blanche": {
+      "title": "Kebab pizza with white sauce",
+      "steps": [
+        "Thinly slice the chicken and mix with half a yogurt, the paprika, cumin, one crushed garlic clove, salt and pepper. Marinate for 20 minutes.",
+        "Sear the chicken over high heat in the oil for 6 minutes until well browned.",
+        "Spread the tomato coulis on the doughs, add the mozzarella, the chicken and the thinly sliced red onion.",
+        "Bake for 10 to 12 minutes at 250 °C.",
+        "Mix the rest of the yogurt with the mayonnaise, the remaining crushed garlic, the juice of half a lemon, chopped parsley, salt and pepper. Drizzle the white sauce over the pizza as it comes out of the oven."
+      ]
+    },
+    "mitraillette-belge": {
+      "title": "Belgian mitraillette sandwich",
+      "steps": [
+        "Cut the potatoes into 1 cm fries, rinse and dry them well.",
+        "Fry them a first time for 6 minutes in oil at 160 °C without browning, then drain.",
+        "Fry a second time for 3 minutes at 180 °C until golden and crispy. Salt them.",
+        "Meanwhile, shape the beef into 4 long patties, season and cook for 3 minutes on each side in a pan.",
+        "Make the samurai sauce by mixing the mayonnaise, harissa and ketchup.",
+        "Cut the baguettes in half and open them, fill with lettuce, tomato, sliced onion, a patty and a big handful of fries, then top with sauce."
+      ]
+    },
+    "fricadelles-maison": {
+      "title": "Homemade fricadelles",
+      "steps": [
+        "Mix the breadcrumbs and milk, then add the ground meats, egg, very finely chopped onion, nutmeg, paprika, salt and pepper. Knead until smooth.",
+        "With wet hands, shape 8 logs 2 cm thick and about 18 cm long.",
+        "Poach them for 10 minutes in a large pan of simmering water without boiling.",
+        "Drain and let them cool for 10 minutes on a rack so they firm up.",
+        "Fry in oil at 180 °C for 4 minutes until well browned. Serve with fries and a sauce."
+      ]
+    },
+    "loaded-fries-cheddar-bacon": {
+      "title": "Loaded fries with cheddar and bacon",
+      "steps": [
+        "Cut the potatoes into fries, toss with the oil, paprika and salt and bake for 30 minutes at 220 °C, turning halfway.",
+        "Meanwhile, fry the bacon for 4 minutes, then cut it into pieces.",
+        "Pile the fries in a dish, sprinkle with grated cheddar and bacon and return to the oven for 3 minutes to melt the cheese.",
+        "Top with small spoonfuls of crème fraîche and sliced spring onion. Serve at once."
+      ]
+    },
+    "ailes-poulet-epicees-maison": {
+      "title": "Oven baked spicy chicken wings",
+      "steps": [
+        "Mix the wings with the paprika, crushed garlic, salt, pepper and oil and leave for 20 minutes.",
+        "Spread them on a baking sheet lined with baking paper and bake for 30 minutes at 220 °C, turning halfway.",
+        "Meanwhile, mix the ketchup, honey, soy sauce and harissa in a large bowl.",
+        "Toss the wings in the sauce, put them back on the sheet and bake for another 10 minutes to glaze.",
+        "Serve hot with raw vegetable sticks."
+      ]
+    },
+    "hot-dog-maison": {
+      "title": "Homemade hot dogs with melted onions",
+      "steps": [
+        "Slice the onions and cook them gently in the butter with a pinch of salt for 15 minutes until golden.",
+        "Prick the sausages and brown them over medium heat in the oil in another pan for 12 minutes, turning often.",
+        "Slice the pickles into thin rounds.",
+        "Open the buns without separating them and warm them for 3 minutes in the oven at 180 °C.",
+        "Fill each bun with onions, a sausage and pickles, then add a line of ketchup and mustard."
+      ]
+    },
+    "pains-saucisses-feuilletes": {
+      "title": "Sausage rolls",
+      "steps": [
+        "Remove the sausage skins and mix the meat with the herbs. Shape into 2 long logs the length of the pastry.",
+        "Unroll the puff pastry sheets, cut them in half lengthwise and brush each strip with a little mustard.",
+        "Lay a log of meat on each strip, roll the pastry around it and seal with a little beaten egg. Cut into 5 cm pieces.",
+        "Place them seam side down on a baking sheet, brush with egg, score the tops and bake for 25 minutes at 200 °C.",
+        "Serve warm or cold, with a salad."
+      ]
+    },
+    "onion-rings-maison": {
+      "title": "Onion rings",
+      "steps": [
+        "Cut the onions into 1 cm slices and separate the rings. Roll them in 2 spoons of flour.",
+        "Whisk the rest of the flour with the cornstarch, baking powder, paprika, salt and ice cold sparkling water into a coating batter.",
+        "Dip the rings in the batter, let the excess drip off, then roll them in breadcrumbs.",
+        "Fry in oil at 180 °C in small batches for 2 to 3 minutes until golden.",
+        "Drain on paper towels, salt lightly and serve immediately with a sauce."
+      ]
+    },
+    "bagel-saumon-cream-cheese": {
+      "title": "Smoked salmon and cream cheese bagel",
+      "steps": [
+        "Mix the cream cheese with half the chopped dill and a few drops of lemon juice.",
+        "Cut the bagels in half and toast lightly. Slice the red onion very thinly.",
+        "Spread both halves with cream cheese, add the smoked salmon, red onion, remaining dill and a grind of pepper.",
+        "Close and serve at once."
+      ]
+    },
+    "mayonnaise-maison": {
+      "title": "Homemade mayonnaise",
+      "steps": [
+        "Take the egg and oil out ahead of time so they are at the same temperature.",
+        "In a bowl, mix the egg yolk, mustard, salt and pepper.",
+        "Pour in the oil in a thin stream while whisking constantly until the mayonnaise is thick.",
+        "Add the vinegar, taste, adjust the seasoning and keep chilled for 2 days at most."
+      ]
+    },
+    "ketchup-maison": {
+      "title": "Homemade ketchup",
+      "steps": [
+        "Cut the tomatoes into pieces and slice the onion and garlic.",
+        "Put them in a pan with the tomato paste, paprika, cinnamon, cloves and salt and cook for 40 minutes over low heat, stirring now and then.",
+        "Remove the cloves, blend finely, then press through a sieve to remove skins and seeds.",
+        "Return to the pan with the brown sugar, vinegar and pepper and reduce for 25 minutes over low heat, stirring often, until thick.",
+        "Pour hot into clean jars, let cool and keep in the fridge for 2 weeks."
+      ]
+    },
+    "sauce-barbecue-maison": {
+      "title": "Homemade barbecue sauce",
+      "steps": [
+        "Finely chop the onion and garlic and soften them in the oil for 5 minutes without browning.",
+        "Add the ketchup, vinegar, brown sugar, honey, soy sauce, mustard, paprika and pepper.",
+        "Simmer for 20 minutes over low heat, stirring often, until thick and glossy.",
+        "Blend for a smooth sauce, let cool and keep in a jar in the fridge for 2 weeks."
+      ]
     }
   },
   "ingredients": {
@@ -6334,6 +6737,9 @@
     "hareng-fume": "Kipper (smoked herring)",
     "mere-kombucha": "Kombucha SCOBY with starter liquid",
     "grains-kefir-fruits": "Water kefir grains",
-    "ecorce-quinquina": "Cinchona bark powder"
+    "ecorce-quinquina": "Cinchona bark powder",
+    "bagel": "Bagel",
+    "aretes-poisson": "White fish bones and trimmings",
+    "fumet-poisson": "Fish stock"
   }
 }
