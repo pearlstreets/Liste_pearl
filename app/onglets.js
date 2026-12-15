@@ -6,8 +6,8 @@
 // 'comparer' (constante SEGMENT_COMPARER, route 'products', 'shop' de Menus)
 // reste accepté partout : il ouvre le Panier sur « À acheter ».
 
-// Accueil : premier onglet, celui sur lequel l'app s'ouvre (6 onglets : les libellés
-// tiennent à 360 pt, TabLabel réduit la taille au besoin, jamais sous 8 pt).
+// Accueil : retiré de la barre le 15/12/2026 (route cachée qui ouvre Ma Liste) ; l'app s'ouvre sur
+// Ma Liste, premier onglet (5 onglets ; TabLabel réduit la taille au besoin, jamais sous 8 pt).
 export const ROUTE_ACCUEIL = 'accueil';
 export const ROUTE_ACHETER = 'acheter';
 export const ROUTE_MUSCU = 'muscu';
