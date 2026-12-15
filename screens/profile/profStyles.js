@@ -12,20 +12,17 @@ export const profStyles = creerStyles(() => ({
   title: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40 },
   subtitle: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '600' },
 
-  // Carte héros sombre (identité) : fond fixe '#14211A', texte blanc, avatar rond vert fluo.
-  profileCard: { backgroundColor: '#14211A', borderRadius: 20, marginHorizontal: TAILLES.marge, marginTop: 8, paddingVertical: 22, paddingHorizontal: 20, alignItems: 'center', ...THEME.shadowSm },
-  avatarWrap: { width: 72, height: 72, minWidth: 72, marginBottom: 12, flexShrink: 0 },
-  // Anneau d'état autour de l'avatar (couleur selon les commandes), rond verrouillé.
-  avatarAnneau: { width: 72, height: 72, minWidth: 72, borderRadius: 36, borderWidth: 3, padding: 3, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-  avatar: { width: 60, height: 60, minWidth: 60, borderRadius: 30, backgroundColor: MARCHE.accent, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 },
+  // Profile identity card
+  profileCard: { backgroundColor: THEME.card, borderRadius: RAYON.carte, marginHorizontal: TAILLES.marge, marginTop: 8, padding: 16, alignItems: 'center', borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
+  avatarWrap: { width: 60, height: 60, marginBottom: 8, flexShrink: 0 },
+  avatar: { width: 60, height: 60, borderRadius: 30, backgroundColor: THEME.faint, alignItems: 'center', justifyContent: 'center', borderWidth: 2.5, borderColor: THEME.info, overflow: 'hidden', flexShrink: 0 },
   avatarImg: { width: 60, height: 60 },
-  avatarInitials: { fontSize: 26, fontWeight: '800', color: '#14160A' },
-  avatarBadge: { position: 'absolute', bottom: 0, right: 0, width: 26, height: 26, minWidth: 26, borderRadius: 13, flexShrink: 0, backgroundColor: '#14211A', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: MARCHE.accent, zIndex: 10 },
-  profileName: { fontSize: 20, fontWeight: '800', color: '#FFFFFF', letterSpacing: -0.3, textAlign: 'center' },
-  profileHandle: { fontSize: 13, color: 'rgba(255,255,255,0.75)', marginTop: 3, fontWeight: '600', textAlign: 'center' },
-  profileEmail: { fontSize: 13, color: 'rgba(255,255,255,0.75)', marginTop: 3, fontWeight: '600', textAlign: 'center' },
-  editBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.10)', paddingHorizontal: 18, height: TAILLES.boutonPetit, borderRadius: 999, marginTop: 16 },
-  editBtnTxt: { ...TYPO.boutonPetit, color: '#FFFFFF', marginLeft: 8 },
+  avatarInitials: { fontSize: 24, fontWeight: '600', color: MARCHE.card },
+  avatarBadge: { position: 'absolute', bottom: 0, right: 0, width: 24, height: 24, borderRadius: 12, backgroundColor: MARCHE.card, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: THEME.card, zIndex: 10 },
+  profileName: { fontSize: 19, fontWeight: '700', color: THEME.ink, letterSpacing: -0.3, textAlign: 'center' },
+  profileHandle: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '600' },
+  editBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.borderInput, paddingHorizontal: 16, height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, marginTop: 12 },
+  editBtnTxt: { ...TYPO.boutonPetit, color: THEME.ink, marginLeft: 8 },
 
   // Section
   section: { marginTop: 24, paddingHorizontal: TAILLES.marge },
@@ -70,9 +67,6 @@ export const profStyles = creerStyles(() => ({
   settingDivider: { borderBottomWidth: 1, borderBottomColor: THEME.border },
   settingIcon: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
   settingBody: { flex: 1, marginLeft: 12, marginRight: 8 },
-  // Icône de ligne dans un rond verrouillé : sombre + vert fluo (Mes achats) ou gris clair.
-  rondIconeSombre: { flexShrink: 0, width: 38, height: 38, minWidth: 38, borderRadius: 19, backgroundColor: '#14211A', alignItems: 'center', justifyContent: 'center' },
-  rondIconeClair: { flexShrink: 0, width: 38, height: 38, minWidth: 38, borderRadius: 19, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center' },
   settingLabel: { fontSize: 15, fontWeight: '700', color: THEME.ink },
   settingValue: { fontSize: 13, color: THEME.muted, marginTop: 1, fontWeight: '600' },
 
@@ -84,7 +78,7 @@ export const profStyles = creerStyles(() => ({
   driverSub: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '600' },
 
   // Logout
-  logoutBtn: { height: TAILLES.bouton, borderRadius: 999, backgroundColor: THEME.dangerSoft, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  logoutBtn: { height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.danger, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   logoutTxt: { ...TYPO.bouton, color: THEME.danger, marginLeft: 8 },
   deleteAccountBtn: { height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   deleteAccountTxt: { ...TYPO.boutonPetit, color: THEME.danger, marginLeft: 8, textDecorationLine: 'underline' },
@@ -102,18 +96,18 @@ export const profStyles = creerStyles(() => ({
   guestBtn: { height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', marginTop: 24 },
   guestBtnTxt: { ...TYPO.bouton, color: THEME.ink, marginLeft: 8 },
   // Guest hero (design soigné) + préférences accessibles sans connexion
-  guestHero: { marginHorizontal: TAILLES.marge, marginTop: 8, borderRadius: 20, backgroundColor: '#14211A', paddingVertical: 24, paddingHorizontal: 22, alignItems: 'center', ...THEME.shadow },
-  guestHeroIcon: { width: 72, height: 72, minWidth: 72, flexShrink: 0, borderRadius: 36, backgroundColor: MARCHE.accent, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
-  guestHeroTitle: { fontSize: 20, fontWeight: '800', color: '#FFFFFF', textAlign: 'center', letterSpacing: -0.3 },
-  guestHeroHint: { fontSize: 13, color: 'rgba(255,255,255,0.75)', textAlign: 'center', marginTop: 8, lineHeight: 19, fontWeight: '600' },
+  guestHero: { marginHorizontal: TAILLES.marge, marginTop: 8, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, paddingVertical: 24, paddingHorizontal: 24, alignItems: 'center', ...THEME.shadow },
+  guestHeroIcon: { width: 78, height: 78, flexShrink: 0, borderRadius: 39, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
+  guestHeroTitle: { fontSize: 20, fontWeight: '700', color: THEME.ink, textAlign: 'center', letterSpacing: -0.3 },
+  guestHeroHint: { fontSize: 13, color: THEME.muted, textAlign: 'center', marginTop: 8, lineHeight: 19, fontWeight: '600' },
   guestHeroBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', backgroundColor: MARCHE.noir, borderWidth: 1, borderColor: MARCHE.noir, paddingHorizontal: 24, height: TAILLES.bouton, borderRadius: RAYON.bouton, marginTop: 16 },
   guestHeroBtnTxt: { ...TYPO.bouton, color: MARCHE.blanc, marginLeft: 8 },
-  guestHeroBtnAlt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', backgroundColor: 'rgba(255,255,255,0.10)', paddingHorizontal: 24, height: TAILLES.bouton, borderRadius: RAYON.bouton, marginTop: 12 },
-  guestHeroBtnAltTxt: { ...TYPO.bouton, color: '#FFFFFF', marginLeft: 8 },
+  guestHeroBtnAlt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.borderInput, paddingHorizontal: 24, height: TAILLES.bouton, borderRadius: RAYON.bouton, marginTop: 12 },
+  guestHeroBtnAltTxt: { ...TYPO.bouton, color: THEME.ink, marginLeft: 8 },
   // Lien « Pas de compte ? S'inscrire » sous les boutons de l'invité.
   guestHeroLien: { marginTop: 16, alignSelf: 'center', paddingVertical: 4 },
-  guestHeroLienTxt: { fontSize: 14, fontWeight: '600', color: 'rgba(255,255,255,0.75)', textAlign: 'center' },
-  guestHeroLienFort: { color: '#FFFFFF', fontWeight: '700', textDecorationLine: 'underline' },
+  guestHeroLienTxt: { fontSize: 14, fontWeight: '600', color: THEME.muted, textAlign: 'center' },
+  guestHeroLienFort: { color: THEME.ink, fontWeight: '700', textDecorationLine: 'underline' },
   guestPrefTitle: { fontSize: 12, fontWeight: '600', color: THEME.faint, marginBottom: 12, marginLeft: 4, textTransform: 'uppercase', letterSpacing: 0.6 },
 
   // Full-page modal header
