@@ -63,9 +63,9 @@ export default function InfosCarteBoutique({ boutique, km = null, langue = 'fr' 
 const styles = creerStyles(() => ({
   ligne: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 6, gap: 8 },
   // Même taille que l'adresse (13), en semi-gras.
-  ouverture: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
+  ouverture: { flexDirection: 'row', alignItems: 'center', marginTop: 3 },
   rond: { width: 7, height: 7, borderRadius: 3.5, marginRight: 6, flexShrink: 0 },
-  ouvertureTxt: { fontSize: 13, fontWeight: '600', flexShrink: 1 },
+  ouvertureTxt: { fontSize: 14, fontWeight: '500', flexShrink: 1 },
   pastilleOuvert: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', maxWidth: '100%', marginTop: 4, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999, backgroundColor: '#14211A' },
   pastilleOuvertTxt: { fontSize: 12, fontWeight: '700', color: MARCHE.accent, flexShrink: 1 },
   meta: { fontSize: 12, fontWeight: '600', color: THEME.muted, fontVariant: ['tabular-nums'] },
