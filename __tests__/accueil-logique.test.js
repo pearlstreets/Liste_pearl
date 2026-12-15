@@ -108,6 +108,30 @@ describe('seanceDuJour', () => {
     expect(r.etat).toBe('aFaire');
     expect(r.day.id).toBe('j2');
   });
+  describe('même séance que l onglet Muscu (plan de la semaine)', () => {
+    const mardi = NOW + 86400000;
+    const tous = { trainDays: 3, trainWeekdays: [0, 1, 3] };
+    const jour = (f, log = [], now = mardi) =>
+      seanceDuJour({ program, log, fiche: f, active: null, now });
+
+    test('programme composé un mardi, journal vide : la journée du mardi, pas la première', () => {
+      expect(jour(tous).day.id).toBe('j2');
+      expect(jour(tous, [], NOW).day.id).toBe('j1');
+    });
+    test('séance faite lundi : mardi prend la suivante', () => {
+      const log = [{ id: 'x', dayId: 'j2', date: '2026-12-14', startedAt: 1, endedAt: 2 }];
+      expect(jour(tous, log).day.id).toBe('j1');
+    });
+    test('séance déplacée à aujourd hui, même un jour de repos', () => {
+      const moves = { '2026-12-14': 'rest', '2026-12-15': 'j1' };
+      expect(jour({ ...fiche, moves }).day.id).toBe('j1');
+      expect(jour({ ...tous, moves }).day.id).toBe('j1');
+    });
+    test('séance du jour passée ou déplacée ailleurs : rien', () => {
+      expect(jour({ ...tous, moves: { '2026-12-15': 'skip' } })).toBeNull();
+      expect(jour({ ...tous, moves: { '2026-12-15': 'rest', '2026-12-16': 'j2' } })).toBeNull();
+    });
+  });
   test('jour de repos, séance déjà faite, sans programme ou sans fiche : rien', () => {
     const mardi = NOW + 86400000;
     expect(seanceDuJour({ program, log: [], fiche, now: mardi })).toBeNull();
