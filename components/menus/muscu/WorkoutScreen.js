@@ -722,6 +722,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const repRunning = clockOn && !paused && !player && repCount < repTarget;
   const [fi, setFi] = useState(0);
   const clockRef = useRef({ start: 0, frac: 0, key: null });
+  const repCountRef = useRef(0);
+  repCountRef.current = repCount;
   useEffect(() => {
     if (!repRunning) return undefined;
     const c = clockRef.current;
@@ -729,6 +731,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       c.key = repKey;
       c.frac = 0;
       setFi(0);
+      // Début de série : « un » part avec le premier aller.
+      if (voiceOn.current) playBeat('tac');
     }
     c.start = Date.now() - c.frac * tempo;
     const step = animN ? Math.min(100, tempo / animN) : 100;
@@ -740,7 +744,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       lastTick = t0;
       const r = repClock(c.start, t0, tempo);
       const beat = beatBetween(c.frac, r.done + r.phase);
-      if (beat && voiceOn.current) playBeat(beat);
+      // Pas de « un » après le dernier retour : la série est finie.
+      const finie = beat === 'tac' && repCountRef.current + r.done >= repTarget;
+      if (beat && !finie && voiceOn.current) playBeat(beat);
       c.start = r.start;
       c.frac = r.phase;
       if (r.done > 0)
