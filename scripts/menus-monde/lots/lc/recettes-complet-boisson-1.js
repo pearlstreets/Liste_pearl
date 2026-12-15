@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cocoa-tea-lucien-cacao-cannelle-muscade',
-    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 230, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 160, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'enfants'],
     ing: 'cacao 40 g, lait 600 ml, sucre-roux 3 cs, cannelle 1 cc, muscade 0.5 cc',
     timers: { 1: [300, 'feu'], 2: [300, 'feu'] },

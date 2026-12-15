@@ -384,8 +384,8 @@
    "automne",
    "economique"
   ],
-  "kcal": 540,
-  "protein": 38,
+  "kcal": 720,
+  "protein": 40,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -744,8 +744,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 620,
-  "protein": 38,
+  "kcal": 780,
+  "protein": 44,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -1450,8 +1450,8 @@
    "sans-fruits-a-coque",
    "enfants"
   ],
-  "kcal": 660,
-  "protein": 34,
+  "kcal": 840,
+  "protein": 44,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -1862,8 +1862,8 @@
    "four",
    "economique"
   ],
-  "kcal": 560,
-  "protein": 26,
+  "kcal": 360,
+  "protein": 22,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -1988,8 +1988,8 @@
    "four",
    "leger"
   ],
-  "kcal": 330,
-  "protein": 32,
+  "kcal": 210,
+  "protein": 24,
   "leftoverOk": false,
   "keepDays": 2,
   "freezable": false,
@@ -2972,8 +2972,8 @@
    "four",
    "economique"
   ],
-  "kcal": 460,
-  "protein": 20,
+  "kcal": 340,
+  "protein": 18,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -3191,8 +3191,8 @@
    "four",
    "economique"
   ],
-  "kcal": 540,
-  "protein": 16,
+  "kcal": 390,
+  "protein": 12,
   "leftoverOk": false,
   "keepDays": 2,
   "freezable": false,
@@ -3526,8 +3526,8 @@
    "automne",
    "economique"
   ],
-  "kcal": 600,
-  "protein": 19,
+  "kcal": 410,
+  "protein": 12,
   "leftoverOk": false,
   "keepDays": 2,
   "freezable": false,
@@ -3739,8 +3739,8 @@
    "enfants",
    "economique"
   ],
-  "kcal": 560,
-  "protein": 19,
+  "kcal": 420,
+  "protein": 15,
   "leftoverOk": false,
   "keepDays": 2,
   "freezable": false,
@@ -4233,8 +4233,8 @@
    "economique",
    "leger"
   ],
-  "kcal": 440,
-  "protein": 20,
+  "kcal": 320,
+  "protein": 16,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -5132,8 +5132,8 @@
    "ete",
    "economique"
   ],
-  "kcal": 580,
-  "protein": 38,
+  "kcal": 380,
+  "protein": 37,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -5740,8 +5740,8 @@
    "batch",
    "economique"
   ],
-  "kcal": 570,
-  "protein": 26,
+  "kcal": 370,
+  "protein": 21,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -6101,8 +6101,8 @@
    "four",
    "economique"
   ],
-  "kcal": 470,
-  "protein": 22,
+  "kcal": 270,
+  "protein": 15,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -6294,8 +6294,8 @@
    "economique",
    "leger"
   ],
-  "kcal": 150,
-  "protein": 3,
+  "kcal": 200,
+  "protein": 4,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -6827,8 +6827,8 @@
    "economique",
    "leger"
   ],
-  "kcal": 90,
-  "protein": 5,
+  "kcal": 55,
+  "protein": 4,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -7113,8 +7113,8 @@
    "economique",
    "leger"
   ],
-  "kcal": 120,
-  "protein": 4,
+  "kcal": 65,
+  "protein": 3,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -7169,8 +7169,8 @@
    "sans-fruits-a-coque",
    "economique"
   ],
-  "kcal": 290,
-  "protein": 7,
+  "kcal": 410,
+  "protein": 15,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -7215,8 +7215,8 @@
    "hiver",
    "economique"
   ],
-  "kcal": 360,
-  "protein": 4,
+  "kcal": 460,
+  "protein": 3,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -7327,8 +7327,8 @@
    "four",
    "economique"
   ],
-  "kcal": 320,
-  "protein": 6,
+  "kcal": 530,
+  "protein": 11,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -7439,8 +7439,8 @@
    "four",
    "economique"
   ],
-  "kcal": 430,
-  "protein": 8,
+  "kcal": 630,
+  "protein": 10,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -7600,8 +7600,8 @@
    "enfants",
    "economique"
   ],
-  "kcal": 330,
-  "protein": 8,
+  "kcal": 430,
+  "protein": 16,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -7663,8 +7663,8 @@
    "economique",
    "leger"
   ],
-  "kcal": 100,
-  "protein": 0,
+  "kcal": 160,
+  "protein": 1,
   "leftoverOk": true,
   "keepDays": 4,
   "freezable": true,
@@ -7711,8 +7711,8 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 450,
-  "protein": 8,
+  "kcal": 570,
+  "protein": 11,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -7763,8 +7763,8 @@
    "four",
    "economique"
   ],
-  "kcal": 340,
-  "protein": 5,
+  "kcal": 540,
+  "protein": 9,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -7870,8 +7870,8 @@
    "four",
    "economique"
   ],
-  "kcal": 390,
-  "protein": 5,
+  "kcal": 640,
+  "protein": 9,
   "leftoverOk": true,
   "keepDays": 5,
   "freezable": true,
@@ -8098,8 +8098,8 @@
    "batch",
    "economique"
   ],
-  "kcal": 330,
-  "protein": 8,
+  "kcal": 450,
+  "protein": 10,
   "leftoverOk": true,
   "keepDays": 14,
   "freezable": false,
@@ -8206,8 +8206,8 @@
    "sans-cuisson",
    "economique"
   ],
-  "kcal": 300,
-  "protein": 10,
+  "kcal": 210,
+  "protein": 8,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -8687,8 +8687,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 620,
-  "protein": 44,
+  "kcal": 830,
+  "protein": 57,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -9229,8 +9229,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 590,
-  "protein": 44,
+  "kcal": 770,
+  "protein": 51,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -9403,8 +9403,8 @@
    "printemps",
    "ete"
   ],
-  "kcal": 520,
-  "protein": 42,
+  "kcal": 670,
+  "protein": 49,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -9477,8 +9477,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 510,
-  "protein": 44,
+  "kcal": 700,
+  "protein": 48,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -9566,8 +9566,8 @@
    "printemps",
    "automne"
   ],
-  "kcal": 500,
-  "protein": 41,
+  "kcal": 630,
+  "protein": 43,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -9719,8 +9719,8 @@
    "ete",
    "automne"
   ],
-  "kcal": 490,
-  "protein": 42,
+  "kcal": 630,
+  "protein": 44,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -9941,8 +9941,8 @@
    "printemps",
    "automne"
   ],
-  "kcal": 520,
-  "protein": 48,
+  "kcal": 680,
+  "protein": 49,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -10019,8 +10019,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 540,
-  "protein": 47,
+  "kcal": 710,
+  "protein": 48,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -10099,8 +10099,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 620,
-  "protein": 38,
+  "kcal": 430,
+  "protein": 41,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -10333,8 +10333,8 @@
    "batch",
    "hiver"
   ],
-  "kcal": 640,
-  "protein": 42,
+  "kcal": 950,
+  "protein": 52,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -10420,8 +10420,8 @@
    "batch",
    "hiver"
   ],
-  "kcal": 690,
-  "protein": 38,
+  "kcal": 920,
+  "protein": 42,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -10433,22 +10433,22 @@
    },
    {
     "key": "saucisse-fumee",
-    "qty": 300,
+    "qty": 200,
     "unit": "g"
    },
    {
     "key": "saucisse",
-    "qty": 400,
+    "qty": 300,
     "unit": "g"
    },
    {
     "key": "petit-sale",
-    "qty": 500,
+    "qty": 400,
     "unit": "g"
    },
    {
     "key": "pomme-de-terre",
-    "qty": 800,
+    "qty": 600,
     "unit": "g"
    },
    {
@@ -10494,20 +10494,20 @@
    "hiver",
    "automne"
   ],
-  "kcal": 640,
-  "protein": 48,
+  "kcal": 790,
+  "protein": 51,
   "leftoverOk": true,
   "keepDays": 4,
   "freezable": true,
   "ingredients": [
    {
     "key": "petit-sale",
-    "qty": 1000,
+    "qty": 700,
     "unit": "g"
    },
    {
     "key": "lentilles",
-    "qty": 400,
+    "qty": 320,
     "unit": "g"
    },
    {
@@ -10953,8 +10953,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 640,
-  "protein": 24,
+  "kcal": 830,
+  "protein": 25,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -11355,8 +11355,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 590,
-  "protein": 36,
+  "kcal": 900,
+  "protein": 47,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -11521,8 +11521,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 590,
-  "protein": 42,
+  "kcal": 840,
+  "protein": 41,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -12531,8 +12531,8 @@
    "ete",
    "automne"
   ],
-  "kcal": 370,
-  "protein": 34,
+  "kcal": 520,
+  "protein": 38,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -12923,8 +12923,8 @@
    "printemps",
    "automne"
   ],
-  "kcal": 480,
-  "protein": 36,
+  "kcal": 720,
+  "protein": 43,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -13020,8 +13020,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 420,
-  "protein": 38,
+  "kcal": 560,
+  "protein": 55,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -15624,8 +15624,8 @@
    "automne",
    "four"
   ],
-  "kcal": 430,
-  "protein": 22,
+  "kcal": 550,
+  "protein": 27,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -16253,8 +16253,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 450,
-  "protein": 24,
+  "kcal": 310,
+  "protein": 18,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -17439,8 +17439,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 350,
-  "protein": 16,
+  "kcal": 500,
+  "protein": 18,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -17515,8 +17515,8 @@
    "hiver",
    "printemps"
   ],
-  "kcal": 330,
-  "protein": 16,
+  "kcal": 500,
+  "protein": 18,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -17600,8 +17600,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 380,
-  "protein": 32,
+  "kcal": 480,
+  "protein": 30,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -20882,8 +20882,8 @@
    "printemps",
    "four"
   ],
-  "kcal": 680,
-  "protein": 45,
+  "kcal": 930,
+  "protein": 50,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -22886,8 +22886,8 @@
    "rapide",
    "economique"
   ],
-  "kcal": 350,
-  "protein": 6,
+  "kcal": 560,
+  "protein": 8,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -24230,8 +24230,8 @@
    "economique",
    "leger"
   ],
-  "kcal": 110,
-  "protein": 1,
+  "kcal": 160,
+  "protein": 2,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -24876,8 +24876,8 @@
    "rapide",
    "economique"
   ],
-  "kcal": 340,
-  "protein": 17,
+  "kcal": 430,
+  "protein": 20,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -25541,8 +25541,8 @@
    "sans-fruits-a-coque",
    "leger"
   ],
-  "kcal": 310,
-  "protein": 25,
+  "kcal": 400,
+  "protein": 27,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -25613,8 +25613,8 @@
    "sans-fruits-a-coque",
    "hiver"
   ],
-  "kcal": 720,
-  "protein": 28,
+  "kcal": 890,
+  "protein": 33,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -25626,7 +25626,7 @@
    },
    {
     "key": "comte",
-    "qty": 250,
+    "qty": 200,
     "unit": "g"
    },
    {
@@ -25646,7 +25646,7 @@
    },
    {
     "key": "saucisse",
-    "qty": 600,
+    "qty": 400,
     "unit": "g"
    },
    {
@@ -25686,8 +25686,8 @@
    "sans-fruits-a-coque",
    "hiver"
   ],
-  "kcal": 690,
-  "protein": 42,
+  "kcal": 470,
+  "protein": 37,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -25913,8 +25913,8 @@
    "batch",
    "enfants"
   ],
-  "kcal": 560,
-  "protein": 26,
+  "kcal": 950,
+  "protein": 33,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -25971,8 +25971,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 500,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    },
    {
     "key": "sel",
@@ -26008,8 +26008,8 @@
    "four",
    "enfants"
   ],
-  "kcal": 480,
-  "protein": 42,
+  "kcal": 680,
+  "protein": 54,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -26178,8 +26178,8 @@
    "sans-fruits-a-coque",
    "rapide"
   ],
-  "kcal": 330,
-  "protein": 28,
+  "kcal": 510,
+  "protein": 34,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -26240,8 +26240,8 @@
    "sans-fruits-a-coque",
    "hiver"
   ],
-  "kcal": 620,
-  "protein": 32,
+  "kcal": 790,
+  "protein": 46,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -26320,8 +26320,8 @@
   "tags": [
    "sans-fruits-a-coque"
   ],
-  "kcal": 520,
-  "protein": 24,
+  "kcal": 640,
+  "protein": 29,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -26363,8 +26363,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 500,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    }
   ],
   "stepTimers": {
@@ -26637,8 +26637,8 @@
    "four",
    "batch"
   ],
-  "kcal": 520,
-  "protein": 24,
+  "kcal": 690,
+  "protein": 37,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -26864,8 +26864,8 @@
    "halal-possible",
    "sans-fruits-a-coque"
   ],
-  "kcal": 420,
-  "protein": 36,
+  "kcal": 530,
+  "protein": 35,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -27014,8 +27014,8 @@
    "batch",
    "four"
   ],
-  "kcal": 480,
-  "protein": 28,
+  "kcal": 750,
+  "protein": 37,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -27093,8 +27093,8 @@
    "automne",
    "hiver"
   ],
-  "kcal": 610,
-  "protein": 40,
+  "kcal": 820,
+  "protein": 36,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -27284,8 +27284,8 @@
    "four",
    "enfants"
   ],
-  "kcal": 430,
-  "protein": 24,
+  "kcal": 540,
+  "protein": 28,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -27674,8 +27674,8 @@
    "sans-fruits-a-coque",
    "enfants"
   ],
-  "kcal": 560,
-  "protein": 36,
+  "kcal": 760,
+  "protein": 42,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -27931,8 +27931,8 @@
    "sans-fruits-a-coque",
    "enfants"
   ],
-  "kcal": 610,
-  "protein": 40,
+  "kcal": 630,
+  "protein": 43,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -27969,8 +27969,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 200,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    },
    {
     "key": "chou",
@@ -28104,8 +28104,8 @@
    "hiver",
    "economique"
   ],
-  "kcal": 420,
-  "protein": 32,
+  "kcal": 610,
+  "protein": 37,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -28205,8 +28205,8 @@
    "hiver",
    "economique"
   ],
-  "kcal": 620,
-  "protein": 42,
+  "kcal": 800,
+  "protein": 36,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -28318,15 +28318,15 @@
    "four",
    "batch"
   ],
-  "kcal": 540,
-  "protein": 40,
+  "kcal": 910,
+  "protein": 44,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
   "ingredients": [
    {
     "key": "porc-echine",
-    "qty": 1000,
+    "qty": 700,
     "unit": "g"
    },
    {
@@ -28908,7 +28908,7 @@
    "hiver",
    "enfants"
   ],
-  "kcal": 620,
+  "kcal": 810,
   "protein": 22,
   "leftoverOk": true,
   "keepDays": 2,
@@ -29341,8 +29341,8 @@
    "economique",
    "ete"
   ],
-  "kcal": 520,
-  "protein": 22,
+  "kcal": 740,
+  "protein": 30,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -29748,8 +29748,8 @@
    "enfants",
    "batch"
   ],
-  "kcal": 520,
-  "protein": 22,
+  "kcal": 660,
+  "protein": 29,
   "leftoverOk": true,
   "keepDays": 4,
   "freezable": true,
@@ -30331,8 +30331,8 @@
    "sans-cuisson",
    "enfants"
   ],
-  "kcal": 340,
-  "protein": 20,
+  "kcal": 650,
+  "protein": 28,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -30393,8 +30393,8 @@
    "rapide",
    "sans-cuisson"
   ],
-  "kcal": 380,
-  "protein": 30,
+  "kcal": 480,
+  "protein": 27,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -30543,8 +30543,8 @@
    "sans-fruits-a-coque",
    "rapide"
   ],
-  "kcal": 420,
-  "protein": 36,
+  "kcal": 550,
+  "protein": 42,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -30722,8 +30722,8 @@
    "hiver",
    "enfants"
   ],
-  "kcal": 650,
-  "protein": 38,
+  "kcal": 890,
+  "protein": 37,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -31337,8 +31337,8 @@
    "rapide",
    "ete"
   ],
-  "kcal": 440,
-  "protein": 40,
+  "kcal": 300,
+  "protein": 37,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -32850,8 +32850,8 @@
    "sans-cuisson",
    "leger"
   ],
-  "kcal": 160,
-  "protein": 7,
+  "kcal": 310,
+  "protein": 10,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -32918,8 +32918,8 @@
    "economique",
    "leger"
   ],
-  "kcal": 150,
-  "protein": 8,
+  "kcal": 220,
+  "protein": 9,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -33038,8 +33038,8 @@
    "four",
    "batch"
   ],
-  "kcal": 210,
-  "protein": 9,
+  "kcal": 610,
+  "protein": 23,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -33147,8 +33147,8 @@
    "economique",
    "batch"
   ],
-  "kcal": 220,
-  "protein": 8,
+  "kcal": 390,
+  "protein": 10,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -33216,8 +33216,8 @@
    "ete",
    "economique"
   ],
-  "kcal": 230,
-  "protein": 12,
+  "kcal": 310,
+  "protein": 11,
   "leftoverOk": true,
   "keepDays": 1,
   "freezable": false,
@@ -33292,8 +33292,8 @@
    "rapide",
    "four"
   ],
-  "kcal": 150,
-  "protein": 4,
+  "kcal": 360,
+  "protein": 8,
   "leftoverOk": true,
   "keepDays": 1,
   "freezable": false,
@@ -33439,8 +33439,8 @@
    "leger",
    "economique"
   ],
-  "kcal": 150,
-  "protein": 4,
+  "kcal": 300,
+  "protein": 5,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -33507,8 +33507,8 @@
    "ete",
    "rapide"
   ],
-  "kcal": 260,
-  "protein": 18,
+  "kcal": 400,
+  "protein": 20,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -33589,8 +33589,8 @@
    "rapide",
    "printemps"
   ],
-  "kcal": 190,
-  "protein": 9,
+  "kcal": 320,
+  "protein": 13,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -33663,8 +33663,8 @@
    "enfants",
    "automne"
   ],
-  "kcal": 260,
-  "protein": 6,
+  "kcal": 390,
+  "protein": 12,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -33738,8 +33738,8 @@
    "hiver",
    "economique"
   ],
-  "kcal": 310,
-  "protein": 7,
+  "kcal": 480,
+  "protein": 14,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -33804,8 +33804,8 @@
    "printemps",
    "batch"
   ],
-  "kcal": 360,
-  "protein": 6,
+  "kcal": 500,
+  "protein": 7,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -34046,8 +34046,8 @@
    "enfants",
    "printemps"
   ],
-  "kcal": 260,
-  "protein": 9,
+  "kcal": 330,
+  "protein": 14,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -34100,8 +34100,8 @@
    "enfants",
    "batch"
   ],
-  "kcal": 380,
-  "protein": 5,
+  "kcal": 590,
+  "protein": 7,
   "leftoverOk": true,
   "keepDays": 5,
   "freezable": true,
@@ -34160,8 +34160,8 @@
    "economique",
    "automne"
   ],
-  "kcal": 380,
-  "protein": 6,
+  "kcal": 520,
+  "protein": 9,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -34203,8 +34203,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 500,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    }
   ],
   "stepTimers": {
@@ -34232,8 +34232,8 @@
    "automne",
    "hiver"
   ],
-  "kcal": 380,
-  "protein": 7,
+  "kcal": 660,
+  "protein": 11,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -34295,8 +34295,8 @@
    "sans-cuisson",
    "batch"
   ],
-  "kcal": 300,
-  "protein": 5,
+  "kcal": 400,
+  "protein": 8,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -35599,20 +35599,20 @@
    "hiver",
    "automne"
   ],
-  "kcal": 820,
-  "protein": 45,
+  "kcal": 930,
+  "protein": 41,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
   "ingredients": [
    {
     "key": "cuisse-poulet",
-    "qty": 1000,
+    "qty": 800,
     "unit": "g"
    },
    {
     "key": "beurre-cacahuete",
-    "qty": 150,
+    "qty": 100,
     "unit": "g"
    },
    {
@@ -35667,7 +35667,7 @@
    },
    {
     "key": "riz",
-    "qty": 300,
+    "qty": 240,
     "unit": "g"
    }
   ],
@@ -35789,8 +35789,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 690,
-  "protein": 42,
+  "kcal": 960,
+  "protein": 43,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -36159,8 +36159,8 @@
    "halal-possible",
    "sans-fruits-a-coque"
   ],
-  "kcal": 520,
-  "protein": 25,
+  "kcal": 740,
+  "protein": 28,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -36217,8 +36217,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 500,
-    "unit": "ml"
+    "qty": 8,
+    "unit": "cs"
    }
   ],
   "stepTimers": {
@@ -36251,8 +36251,8 @@
    "sans-fruits-a-coque",
    "economique"
   ],
-  "kcal": 330,
-  "protein": 14,
+  "kcal": 450,
+  "protein": 19,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -36289,8 +36289,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 500,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    }
   ],
   "stepTimers": {
@@ -36319,8 +36319,8 @@
    "economique",
    "hiver"
   ],
-  "kcal": 610,
-  "protein": 24,
+  "kcal": 960,
+  "protein": 37,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -36416,8 +36416,8 @@
    "leger",
    "ete"
   ],
-  "kcal": 300,
-  "protein": 13,
+  "kcal": 380,
+  "protein": 17,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -36587,8 +36587,8 @@
    "sans-fruits-a-coque",
    "ete"
   ],
-  "kcal": 690,
-  "protein": 42,
+  "kcal": 980,
+  "protein": 48,
   "leftoverOk": false,
   "keepDays": 2,
   "freezable": false,
@@ -36844,8 +36844,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 760,
-  "protein": 46,
+  "kcal": 960,
+  "protein": 47,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -37146,8 +37146,8 @@
    "enfants",
    "economique"
   ],
-  "kcal": 420,
-  "protein": 7,
+  "kcal": 500,
+  "protein": 8,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -37184,8 +37184,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 500,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    }
   ],
   "stepTimers": {
@@ -37592,8 +37592,8 @@
    "sans-fruits-a-coque",
    "batch"
   ],
-  "kcal": 650,
-  "protein": 32,
+  "kcal": 450,
+  "protein": 50,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -37669,8 +37669,8 @@
    "enfants",
    "rapide"
   ],
-  "kcal": 300,
-  "protein": 30,
+  "kcal": 220,
+  "protein": 32,
   "leftoverOk": false,
   "keepDays": 2,
   "freezable": true,
@@ -38083,8 +38083,8 @@
    "enfants",
    "economique"
   ],
-  "kcal": 390,
-  "protein": 11,
+  "kcal": 460,
+  "protein": 12,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -38121,8 +38121,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 300,
-    "unit": "ml"
+    "qty": 4,
+    "unit": "cs"
    }
   ],
   "stepTimers": {
@@ -38387,8 +38387,8 @@
    "sans-fruits-a-coque",
    "economique"
   ],
-  "kcal": 180,
-  "protein": 5,
+  "kcal": 230,
+  "protein": 3,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -38439,8 +38439,8 @@
    "sans-fruits-a-coque",
    "economique"
   ],
-  "kcal": 290,
-  "protein": 8,
+  "kcal": 360,
+  "protein": 7,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -38728,8 +38728,8 @@
    "enfants",
    "four"
   ],
-  "kcal": 395,
-  "protein": 11,
+  "kcal": 500,
+  "protein": 13,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -39612,8 +39612,8 @@
    "batch",
    "economique"
   ],
-  "kcal": 230,
-  "protein": 40,
+  "kcal": 300,
+  "protein": 58,
   "leftoverOk": true,
   "keepDays": 5,
   "freezable": true,
@@ -41822,7 +41822,7 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 200,
+  "kcal": 280,
   "protein": 1,
   "leftoverOk": true,
   "keepDays": 2,
@@ -42052,8 +42052,8 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 60,
-  "protein": 0,
+  "kcal": 35,
+  "protein": 1,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -42104,8 +42104,8 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 200,
-  "protein": 1,
+  "kcal": 280,
+  "protein": 3,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -42269,7 +42269,7 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 80,
+  "kcal": 110,
   "protein": 1,
   "leftoverOk": false,
   "keepDays": 1,
@@ -42332,7 +42332,7 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 70,
+  "kcal": 100,
   "protein": 1,
   "leftoverOk": false,
   "keepDays": 1,
@@ -42457,8 +42457,8 @@
    "batch",
    "ete"
   ],
-  "kcal": 80,
-  "protein": 0,
+  "kcal": 120,
+  "protein": 1,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -42902,8 +42902,8 @@
    "rapide",
    "ete"
   ],
-  "kcal": 150,
-  "protein": 7,
+  "kcal": 190,
+  "protein": 10,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -43338,8 +43338,8 @@
    "sans-fruits-a-coque",
    "hiver"
   ],
-  "kcal": 820,
-  "protein": 40,
+  "kcal": 1040,
+  "protein": 45,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -43435,8 +43435,8 @@
    "sans-fruits-a-coque",
    "hiver"
   ],
-  "kcal": 780,
-  "protein": 38,
+  "kcal": 1090,
+  "protein": 48,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -44119,8 +44119,8 @@
    "rapide",
    "hiver"
   ],
-  "kcal": 110,
-  "protein": 6,
+  "kcal": 55,
+  "protein": 4,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -44266,8 +44266,8 @@
    "sans-fruits-a-coque",
    "hiver"
   ],
-  "kcal": 330,
-  "protein": 10,
+  "kcal": 430,
+  "protein": 13,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -44386,8 +44386,8 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 290,
-  "protein": 1,
+  "kcal": 370,
+  "protein": 3,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -44575,7 +44575,7 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 160,
+  "kcal": 230,
   "protein": 0,
   "leftoverOk": false,
   "keepDays": 1,
@@ -44832,7 +44832,7 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 210,
+  "kcal": 310,
   "protein": 1,
   "leftoverOk": true,
   "keepDays": 2,
@@ -46056,8 +46056,8 @@
    "leger",
    "ete"
   ],
-  "kcal": 70,
-  "protein": 2,
+  "kcal": 130,
+  "protein": 3,
   "leftoverOk": true,
   "keepDays": 5,
   "freezable": true,
@@ -46120,8 +46120,8 @@
    "halal-possible",
    "sans-fruits-a-coque"
   ],
-  "kcal": 300,
-  "protein": 5,
+  "kcal": 410,
+  "protein": 6,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -46284,8 +46284,8 @@
    "leger",
    "sans-cuisson"
   ],
-  "kcal": 45,
-  "protein": 1,
+  "kcal": 70,
+  "protein": 2,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -46584,8 +46584,8 @@
    "sans-fruits-a-coque",
    "enfants"
   ],
-  "kcal": 560,
-  "protein": 40,
+  "kcal": 660,
+  "protein": 48,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -46642,8 +46642,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 750,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    }
   ],
   "stepTimers": {
@@ -46667,15 +46667,15 @@
    "halal-possible",
    "sans-fruits-a-coque"
   ],
-  "kcal": 880,
-  "protein": 46,
+  "kcal": 1050,
+  "protein": 55,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
   "ingredients": [
    {
     "key": "riz",
-    "qty": 300,
+    "qty": 240,
     "unit": "g"
    },
    {
@@ -46720,12 +46720,12 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 750,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    },
    {
     "key": "creme",
-    "qty": 200,
+    "qty": 100,
     "unit": "ml"
    },
    {
@@ -46946,8 +46946,8 @@
    "enfants",
    "economique"
   ],
-  "kcal": 390,
-  "protein": 6,
+  "kcal": 420,
+  "protein": 7,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -46989,8 +46989,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 750,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    }
   ],
   "stepTimers": {
@@ -47016,8 +47016,8 @@
    "sans-fruits-a-coque",
    "enfants"
   ],
-  "kcal": 430,
-  "protein": 22,
+  "kcal": 620,
+  "protein": 25,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": true,
@@ -47054,8 +47054,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 750,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    },
    {
     "key": "coulis-tomate",
@@ -47474,8 +47474,8 @@
    "halal-possible",
    "sans-fruits-a-coque"
   ],
-  "kcal": 1050,
-  "protein": 40,
+  "kcal": 1210,
+  "protein": 43,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -47497,8 +47497,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 1000,
-    "unit": "ml"
+    "qty": 6,
+    "unit": "cs"
    },
    {
     "key": "salade",
@@ -47563,8 +47563,8 @@
    "sans-fruits-a-coque",
    "batch"
   ],
-  "kcal": 520,
-  "protein": 32,
+  "kcal": 570,
+  "protein": 34,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -47621,8 +47621,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 750,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    }
   ],
   "stepTimers": {
@@ -47722,8 +47722,8 @@
    "enfants",
    "four"
   ],
-  "kcal": 610,
-  "protein": 42,
+  "kcal": 440,
+  "protein": 36,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -47937,8 +47937,8 @@
    "enfants",
    "economique"
   ],
-  "kcal": 380,
-  "protein": 6,
+  "kcal": 490,
+  "protein": 7,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -47985,8 +47985,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 1000,
-    "unit": "ml"
+    "qty": 6,
+    "unit": "cs"
    }
   ],
   "stepTimers": {
@@ -48351,8 +48351,8 @@
    "sans-fruits-a-coque",
    "four"
   ],
-  "kcal": 430,
-  "protein": 10,
+  "kcal": 570,
+  "protein": 15,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -48429,8 +48429,8 @@
    "sans-fruits-a-coque",
    "four"
   ],
-  "kcal": 480,
-  "protein": 11,
+  "kcal": 650,
+  "protein": 17,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -49744,8 +49744,8 @@
    "sans-fruits-a-coque",
    "automne"
   ],
-  "kcal": 420,
-  "protein": 9,
+  "kcal": 700,
+  "protein": 16,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -50101,7 +50101,7 @@
    "automne",
    "sans-cuisson"
   ],
-  "kcal": 230,
+  "kcal": 320,
   "protein": 3,
   "leftoverOk": true,
   "keepDays": 2,
@@ -50168,8 +50168,8 @@
    "rapide",
    "economique"
   ],
-  "kcal": 290,
-  "protein": 13,
+  "kcal": 380,
+  "protein": 16,
   "leftoverOk": true,
   "keepDays": 1,
   "freezable": false,
@@ -50230,8 +50230,8 @@
    "ete",
    "four"
   ],
-  "kcal": 210,
-  "protein": 11,
+  "kcal": 450,
+  "protein": 21,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -50327,8 +50327,8 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 280,
-  "protein": 22,
+  "kcal": 430,
+  "protein": 27,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -50403,8 +50403,8 @@
    "ete",
    "four"
   ],
-  "kcal": 290,
-  "protein": 9,
+  "kcal": 390,
+  "protein": 11,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -50470,8 +50470,8 @@
    "ete",
    "four"
   ],
-  "kcal": 420,
-  "protein": 18,
+  "kcal": 560,
+  "protein": 23,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -50563,8 +50563,8 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 210,
-  "protein": 12,
+  "kcal": 310,
+  "protein": 14,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -50612,8 +50612,8 @@
    "economique",
    "ete"
   ],
-  "kcal": 260,
-  "protein": 5,
+  "kcal": 340,
+  "protein": 6,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -50688,8 +50688,8 @@
    "sans-fruits-a-coque",
    "hiver"
   ],
-  "kcal": 340,
-  "protein": 17,
+  "kcal": 480,
+  "protein": 18,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -50804,8 +50804,8 @@
    "sans-fruits-a-coque",
    "hiver"
   ],
-  "kcal": 980,
-  "protein": 48,
+  "kcal": 1240,
+  "protein": 65,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -51197,8 +51197,8 @@
    "ete",
    "automne"
   ],
-  "kcal": 380,
-  "protein": 34,
+  "kcal": 230,
+  "protein": 15,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -51271,8 +51271,8 @@
    "sans-fruits-a-coque",
    "ete"
   ],
-  "kcal": 780,
-  "protein": 44,
+  "kcal": 1100,
+  "protein": 55,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -51552,8 +51552,8 @@
    "sans-fruits-a-coque",
    "ete"
   ],
-  "kcal": 480,
-  "protein": 40,
+  "kcal": 720,
+  "protein": 45,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -51647,8 +51647,8 @@
    "hiver",
    "four"
   ],
-  "kcal": 280,
-  "protein": 7,
+  "kcal": 360,
+  "protein": 11,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": true,
@@ -51709,8 +51709,8 @@
    "enfants",
    "hiver"
   ],
-  "kcal": 390,
-  "protein": 7,
+  "kcal": 510,
+  "protein": 9,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": true,
@@ -51742,8 +51742,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 1000,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    },
    {
     "key": "sel",
@@ -51782,8 +51782,8 @@
    "hiver",
    "four"
   ],
-  "kcal": 300,
-  "protein": 4,
+  "kcal": 390,
+  "protein": 6,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -51895,8 +51895,8 @@
    "economique",
    "four"
   ],
-  "kcal": 240,
-  "protein": 4,
+  "kcal": 310,
+  "protein": 6,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -52021,8 +52021,8 @@
    "batch",
    "ete"
   ],
-  "kcal": 420,
-  "protein": 16,
+  "kcal": 570,
+  "protein": 21,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -52100,8 +52100,8 @@
    "sans-fruits-a-coque",
    "printemps"
   ],
-  "kcal": 560,
-  "protein": 34,
+  "kcal": 780,
+  "protein": 39,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -52183,8 +52183,8 @@
    "enfants",
    "four"
   ],
-  "kcal": 560,
-  "protein": 22,
+  "kcal": 790,
+  "protein": 29,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -52542,8 +52542,8 @@
    "sans-fruits-a-coque",
    "ete"
   ],
-  "kcal": 520,
-  "protein": 34,
+  "kcal": 630,
+  "protein": 48,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -52570,8 +52570,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 1000,
-    "unit": "ml"
+    "qty": 6,
+    "unit": "cs"
    },
    {
     "key": "persil",
@@ -52700,8 +52700,8 @@
    "sans-fruits-a-coque",
    "ete"
   ],
-  "kcal": 760,
-  "protein": 38,
+  "kcal": 1100,
+  "protein": 41,
   "leftoverOk": false,
   "keepDays": 2,
   "freezable": false,
@@ -52773,8 +52773,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 1000,
-    "unit": "ml"
+    "qty": 5,
+    "unit": "cs"
    },
    {
     "key": "pain-pita",
@@ -52810,8 +52810,8 @@
    "sans-fruits-a-coque",
    "four"
   ],
-  "kcal": 470,
-  "protein": 19,
+  "kcal": 620,
+  "protein": 24,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -52968,8 +52968,8 @@
    "hiver",
    "four"
   ],
-  "kcal": 690,
-  "protein": 34,
+  "kcal": 970,
+  "protein": 51,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -53059,8 +53059,8 @@
    "batch",
    "four"
   ],
-  "kcal": 640,
-  "protein": 52,
+  "kcal": 950,
+  "protein": 90,
   "leftoverOk": true,
   "keepDays": 4,
   "freezable": true,
@@ -53223,8 +53223,8 @@
    "sans-fruits-a-coque",
    "batch"
   ],
-  "kcal": 610,
-  "protein": 44,
+  "kcal": 930,
+  "protein": 55,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -53276,7 +53276,7 @@
    },
    {
     "key": "boeuf-paleron",
-    "qty": 1200,
+    "qty": 800,
     "unit": "g"
    },
    {
@@ -53324,7 +53324,7 @@
   "tags": [
    "sans-fruits-a-coque"
   ],
-  "kcal": 620,
+  "kcal": 850,
   "protein": 22,
   "leftoverOk": false,
   "keepDays": 2,
@@ -53414,8 +53414,8 @@
    "halal-possible",
    "sans-fruits-a-coque"
   ],
-  "kcal": 520,
-  "protein": 22,
+  "kcal": 720,
+  "protein": 40,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -53437,13 +53437,13 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 1000,
-    "unit": "ml"
+    "qty": 4,
+    "unit": "cs"
    },
    {
     "key": "huile-palme",
-    "qty": 100,
-    "unit": "ml"
+    "qty": 4,
+    "unit": "cs"
    },
    {
     "key": "crevette",
@@ -53506,8 +53506,8 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 230,
-  "protein": 1,
+  "kcal": 370,
+  "protein": 3,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -53672,8 +53672,8 @@
    "economique",
    "sans-cuisson"
   ],
-  "kcal": 330,
-  "protein": 9,
+  "kcal": 420,
+  "protein": 10,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -53769,8 +53769,8 @@
    "halal-possible",
    "hiver"
   ],
-  "kcal": 470,
-  "protein": 34,
+  "kcal": 750,
+  "protein": 44,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -53855,8 +53855,8 @@
    "halal-possible",
    "sans-fruits-a-coque"
   ],
-  "kcal": 260,
-  "protein": 30,
+  "kcal": 330,
+  "protein": 43,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -54020,8 +54020,8 @@
    "sans-porc",
    "sans-fruits-a-coque"
   ],
-  "kcal": 690,
-  "protein": 38,
+  "kcal": 970,
+  "protein": 37,
   "leftoverOk": false,
   "keepDays": 2,
   "freezable": false,
@@ -54053,8 +54053,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 1000,
-    "unit": "ml"
+    "qty": 6,
+    "unit": "cs"
    },
    {
     "key": "sauce-soja",
@@ -54215,8 +54215,8 @@
    "halal-possible",
    "enfants"
   ],
-  "kcal": 380,
-  "protein": 6,
+  "kcal": 510,
+  "protein": 9,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -54329,8 +54329,8 @@
    "sans-fruits-a-coque",
    "hiver"
   ],
-  "kcal": 420,
-  "protein": 30,
+  "kcal": 750,
+  "protein": 45,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -54614,8 +54614,8 @@
    "sans-fruits-a-coque",
    "hiver"
   ],
-  "kcal": 410,
-  "protein": 15,
+  "kcal": 710,
+  "protein": 21,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -54677,8 +54677,8 @@
    "leger",
    "ete"
   ],
-  "kcal": 380,
-  "protein": 22,
+  "kcal": 500,
+  "protein": 31,
   "leftoverOk": true,
   "keepDays": 1,
   "freezable": false,
@@ -57041,8 +57041,8 @@
    "sans-fruits-a-coque",
    "rapide"
   ],
-  "kcal": 50,
-  "protein": 1,
+  "kcal": 25,
+  "protein": 0,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -57291,8 +57291,8 @@
    },
    {
     "key": "huile-tournesol",
-    "qty": 500,
-    "unit": "ml"
+    "qty": 4,
+    "unit": "cs"
    },
    {
     "key": "pomme-de-terre",

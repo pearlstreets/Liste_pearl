@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'birria-boeuf-consome-piments',
-    course: 'plat', timeMin: 210, difficulty: 3, kcal: 590, protein: 48, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 210, difficulty: 3, kcal: 820, protein: 73, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1200 g, piments-sees 40 g, tomate 300 g, oignon 200 g, ail 5 u, vinaigre-cidre 2 cs, cumin 1 cc, origan 1 cc, cannelle 0.5 cc, laurier 3 u, sel 1.5 cc, poivre 0.5 cc, tortilla-mais 12 u, coriandre 30 g, citron-vert 2 u',
     timers: { 0: [900, 'repos'], 2: [10800, 'feu'] },

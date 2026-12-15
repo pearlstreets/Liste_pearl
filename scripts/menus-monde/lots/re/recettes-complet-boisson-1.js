@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'jus-ananas-victoria-gingembre-citron-vert-reunionnais',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 110, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 170, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson'],
     ing: 'ananas 1 u, gingembre 20 g, citron-vert 2 u, sucre 30 g, glacons 8 u',
     t: {

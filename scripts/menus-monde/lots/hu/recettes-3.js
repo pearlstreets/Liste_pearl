@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'krumplifozelek-pommes-de-terre-creme-aigre-saucisse',
-    course: 'plat', timeMin: 45, difficulty: 1, kcal: 530, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 1, kcal: 700, protein: 21, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique', 'hiver'],
     ing: 'pomme-de-terre 1000 g, sel 1 cc, laurier 2 u, oignon 100 g, beurre 30 g, farine 30 g, paprika 2 cc, saucisse-fumee 300 g, creme-fraiche 200 ml, vinaigre 1 cs, poivre 0.5 cc',
     timers: { 0: [900, 'feu'], 2: [600, 'feu'] },

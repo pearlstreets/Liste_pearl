@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'tzatziki-maison-pitas-grillees-crudites',
-    course: 'entree', timeMin: 55, difficulty: 1, kcal: 330, protein: 14, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 55, difficulty: 1, kcal: 460, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete'],
     ing: 'yaourt-grec 4 u, concombre 1 u, ail 2 u, aneth 10 g, huile-olive 2 cs, vinaigre 1 cs, sel 0.5 cc, pain-pita 4 u, carotte 200 g, olives 80 g',
     timers: { 0: [900, 'repos'], 2: [1800, 'repos'] },

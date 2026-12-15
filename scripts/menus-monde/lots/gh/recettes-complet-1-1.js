@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: "sobolo-hibiscus-gingembre-ghaneen",
-    course: "boisson", timeMin: 30, difficulty: 1, kcal: 90, protein: 0, leftoverOk: true, keepDays: 4, freezable: false,
+    course: "boisson", timeMin: 30, difficulty: 1, kcal: 110, protein: 0, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ["ete", "economique"],
     ing: "fleurs-hibiscus 60 g, gingembre 50 g, menthe 10 g, sucre 100 g",
     timers: { 0: [600, "feu"], 1: [1800, "repos"], 3: [7200, "repos"] },

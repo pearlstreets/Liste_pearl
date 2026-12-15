@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'turon-rouleaux-banane-caramelises',
-    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 340, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 30, difficulty: 1, kcal: 450, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants'],
     ing: 'banane 600 g, sucre-roux 6 cs, feuille-brick 8 u, huile-tournesol 5 cs',
     timers: { 2: [240, 'feu'] },

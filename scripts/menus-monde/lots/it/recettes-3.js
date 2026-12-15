@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'vitello-tonnato-sauce-thon-capres',
-    course: 'plat', timeMin: 200, difficulty: 2, kcal: 480, protein: 48, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 200, difficulty: 2, kcal: 630, protein: 55, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'veau 800 g, thon-conserve 160 g, anchois 20 g, capres 2 cs, mayonnaise 150 g, citron 1 u, vin-blanc 200 ml, carotte 100 g, celeri-branche 100 g, oignon 100 g, laurier 2 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [3600, 'feu'], 1: [7200, 'repos'] },

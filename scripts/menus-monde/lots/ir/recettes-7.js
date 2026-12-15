@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'bastani-sonnati-adapte-glace-safran-rose-pistache',
-    course: 'dessert', timeMin: 260, difficulty: 1, kcal: 630, protein: 9, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'dessert', timeMin: 260, difficulty: 1, kcal: 430, protein: 7, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['ete', 'sans-cuisson'],
     ing: 'creme 100 ml, safran 0.25 cc, glace-vanille 1000 ml, eau-rose 2 cs, pistache 50 g',
     timers: { 0: [3600, 'repos'], 1: [600, 'repos'], 3: [10800, 'repos'] },

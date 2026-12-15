@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'gyros-pita-tzatziki',
-    course: 'plat', timeMin: 110, difficulty: 1, kcal: 760, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 110, difficulty: 1, kcal: 1100, protein: 41, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['ete'],
-    ing: 'porc-echine 600 g, oignon 150 g, ail 3 u, origan 2 cc, paprika 1 cc, cumin 0.5 cc, citron 1 u, huile-olive 5 cs, sel 2 cc, poivre 0.5 cc, concombre 1 u, yaourt-grec 2 u, pomme-de-terre 800 g, huile-tournesol 1000 ml, pain-pita 4 u, tomate 250 g',
+    ing: 'porc-echine 600 g, oignon 150 g, ail 3 u, origan 2 cc, paprika 1 cc, cumin 0.5 cc, citron 1 u, huile-olive 5 cs, sel 2 cc, poivre 0.5 cc, concombre 1 u, yaourt-grec 2 u, pomme-de-terre 800 g, huile-tournesol 5 cs, pain-pita 4 u, tomate 250 g',
     timers: { 0: [3600, 'repos'], 2: [420, 'feu'] },
     t: {
       fr: ['Gyros de porc en pita, tzatziki et frites',
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'tiropita-feta',
-    course: 'entree', timeMin: 70, difficulty: 2, kcal: 470, protein: 19, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 70, difficulty: 2, kcal: 620, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four'],
     ing: 'feta 400 g, oeuf 3 u, yaourt-grec 1 u, menthe 10 g, muscade 0.25 cc, poivre 0.5 cc, beurre 80 g, feuille-brick 10 u',
     timers: { 3: [2400, 'four'] },
@@ -313,7 +313,7 @@ module.exports = [
   },
   {
     id: 'haggis-neeps-tatties',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 690, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 970, protein: 51, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'four'],
     ing: 'flocons-avoine 150 g, agneau 600 g, foie-volaille 250 g, oignon 200 g, beurre 130 g, bouillon 1 u, muscade 0.5 cc, poivre 1.5 cc, sel 1.5 cc, navet 800 g, pomme-de-terre 800 g, lait 100 ml',
     timers: { 2: [4500, 'four'], 3: [1350, 'feu'] },

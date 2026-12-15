@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'soto-ayam-soupe-poulet-curcuma-nouilles',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 480, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 640, protein: 39, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'leger'],
     ing: 'cuisse-poulet 800 g, citronnelle 2 u, gingembre 30 g, curcuma 1 cc, echalote 80 g, ail 3 u, laurier 2 u, nouilles-riz 150 g, germes-soja 150 g, oeuf 4 u, chou 150 g, citron-vert 2 u, oignon-nouveau 30 g, huile-tournesol 2 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [180, 'feu'], 1: [2400, 'feu'] },

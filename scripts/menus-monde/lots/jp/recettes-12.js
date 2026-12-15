@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'ishikari-nabe-saumon-miso-hokkaido',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 430, protein: 33, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 570, protein: 43, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'leger'],
     ing: 'saumon 500 g, pomme-de-terre 300 g, carotte 150 g, chou-chinois 400 g, poireau 150 g, tofu 300 g, dashi 2 cc, pate-miso 5 cs, mirin 2 cs, shiitake 150 g, beurre 20 g',
     timers: { 1: [600, 'feu'], 3: [480, 'feu'] },
@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'jingisukan-agneau-grille-legumes-hokkaido',
-    course: 'plat', timeMin: 90, difficulty: 1, kcal: 560, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 1, kcal: 710, protein: 38, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'pomme 100 g, oignon 200 g, ail 2 u, gingembre 10 g, sauce-soja 6 cs, mirin 2 cs, sucre 15 g, sesame 1 cs, agneau 600 g, huile-tournesol 1 cs, chou 300 g, poivron 200 g, germes-soja 200 g, riz 300 g',
     timers: { 1: [3600, 'repos'], 2: [480, 'feu'] },

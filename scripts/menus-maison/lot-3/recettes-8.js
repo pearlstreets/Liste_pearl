@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ailes-poulet-epicees-maison',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 610, protein: 42, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 440, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'ailes-poulet 1200 g, paprika 2 cc, ail 2 u, sel 1 cc, poivre 0.5 cc, huile-tournesol 2 cs, ketchup 4 cs, miel 40 g, sauce-soja 2 cs, harissa 1 cc',
     timers: { 0: [1200, 'repos'], 1: [1800, 'four'], 3: [600, 'four'] },
@@ -266,9 +266,9 @@ module.exports = [
   },
   {
     id: 'onion-rings-maison',
-    course: 'entree', timeMin: 30, difficulty: 2, kcal: 380, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 2, kcal: 490, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'enfants'],
-    ing: 'oignon 500 g, farine 150 g, maizena 2 cs, levure 1 cc, paprika 1 cc, sel 1 cc, eau-gazeuse 250 ml, chapelure 80 g, huile-tournesol 1000 ml',
+    ing: 'oignon 500 g, farine 150 g, maizena 2 cs, levure 1 cc, paprika 1 cc, sel 1 cc, eau-gazeuse 250 ml, chapelure 80 g, huile-tournesol 6 cs',
     timers: { 3: [150, 'feu'] },
     t: {
       fr: ["Beignets d'oignon en rondelles",

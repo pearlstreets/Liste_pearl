@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'enkulal-firfir-oeufs-brouilles-tomate-piment',
-    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 340, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 430, protein: 21, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'oeuf 8 u, oignon-rouge 150 g, tomate 300 g, piment-frais 2 u, beurre 40 g, berbere 1 cc, sel 0.5 cc, pain-pita 4 u',
     timers: { 0: [600, 'feu'], 1: [180, 'feu'] },

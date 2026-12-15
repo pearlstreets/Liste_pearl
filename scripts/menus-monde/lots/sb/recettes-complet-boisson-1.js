@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'eau-coco-ananas-salomonaise',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 90, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 160, protein: 2, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson'],
     ing: 'eau-de-coco 800 ml, ananas 1 u, citron-vert 1 u, glacons 8 u',
     t: {

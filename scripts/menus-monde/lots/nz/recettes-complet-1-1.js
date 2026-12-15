@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'flat-white-neo-zelandais-cafe-lait-mousse',
-    course: 'boisson', timeMin: 15, difficulty: 2, kcal: 110, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 2, kcal: 80, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'cafe-moulu 70 g, lait 600 ml',
     t: {

@@ -62,7 +62,7 @@ module.exports = [
   },
   {
     id: 'pina-colada-ananas-coco',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 290, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 370, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete'],
     ing: 'rhum 200 ml, ananas 1 u, lait-coco 200 ml, sucre 30 g, glacons 16 u',
     t: {
@@ -302,7 +302,7 @@ module.exports = [
   },
   {
     id: 'spritz-bitter-vin-petillant',
-    course: 'boisson', timeMin: 5, difficulty: 1, kcal: 160, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 5, difficulty: 1, kcal: 230, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete'],
     ing: 'bitter-rouge 240 ml, vin-petillant 360 ml, eau-gazeuse 120 ml, orange 200 g, glacons 24 u',
     t: {

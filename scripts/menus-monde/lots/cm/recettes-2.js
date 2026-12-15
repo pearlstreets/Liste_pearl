@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'okok-sucre-chou-vert-noix-palme-arachide',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 620, protein: 15, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 910, protein: 18, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
-    ing: 'chou-vert 600 g, pulpe-palme 400 g, cacahuete 200 g, sucre 40 g, sel 0.5 cc, manioc 1000 g',
+    ing: 'chou-vert 600 g, pulpe-palme 400 g, cacahuete 150 g, sucre 40 g, sel 0.5 cc, manioc 800 g',
     timers: { 1: [900, 'feu'], 2: [300, 'feu'], 3: [2400, 'feu'], 4: [1800, 'feu'] },
     t: {
       fr: ['Okok sucré adapté au chou vert, noix de palme et arachide',

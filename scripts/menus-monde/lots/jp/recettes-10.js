@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kinpira-carottes-sesame',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 90, protein: 2, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 120, protein: 2, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'carotte 400 g, huile-sesame 1 cs, sauce-soja 2 cs, mirin 2 cs, sucre 10 g, piment 1 cc, sesame 2 cc',
     timers: { 1: [180, 'feu'] },

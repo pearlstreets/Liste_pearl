@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'coulis-tomate-maison',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 70, protein: 2, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 130, protein: 3, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['batch', 'economique', 'ete', 'leger'],
     ing: 'tomate 1000 g, oignon 100 g, ail 2 u, huile-olive 2 cs, sucre 5 g, sel 1 cc, basilic 10 g',
     timers: { 1: [300, 'feu'], 2: [2100, 'feu'] },

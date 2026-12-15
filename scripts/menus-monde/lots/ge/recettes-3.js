@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'satsivi-poulet-sauce-froide-noix-epices',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 640, protein: 38, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 900, protein: 48, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'hiver'],
     ing: 'cuisse-poulet 1200 g, noix 250 g, oignon 200 g, ail 5 u, graines-coriandre 1 cc, fenugrec 1 cc, paprika 1 cc, cannelle 0.25 cc, piment 0.5 cc, vinaigre 2 cs, coriandre 20 g, laurier 2 u, sel 2 cc',
     oven: 200,

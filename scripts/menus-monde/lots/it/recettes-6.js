@@ -90,9 +90,9 @@ module.exports = [
   },
   {
     id: 'affogato-glace-vanille-expresso',
-    course: 'dessert', timeMin: 5, difficulty: 1, kcal: 310, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 5, difficulty: 1, kcal: 180, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson'],
-    ing: 'glace-vanille 500 ml, cafe 4 cs, chocolat-noir 20 g',
+    ing: 'glace-vanille 500 ml, cafe-moulu 4 cs, chocolat-noir 20 g',
     t: {
       fr: ['Affogato, glace à la vanille noyée sous un expresso',
         'Préparer 4 expressos bien serrés avec le café moulu.',

@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'thobwa-boisson-mais-mil-malawi',
-    course: 'boisson', timeMin: 60, difficulty: 1, kcal: 150, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 60, difficulty: 1, kcal: 220, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'farine-mais-precuite 100 g, mil 100 g, sucre 40 g',
     timers: { 0: [1200, 'feu'], 1: [600, 'feu'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'adobo-porc-philippin-oeufs-durs',
-    course: 'plat', timeMin: 85, difficulty: 1, kcal: 720, protein: 48, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'plat', timeMin: 85, difficulty: 1, kcal: 920, protein: 60, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['batch', 'hiver'],
     ing: 'porc-echine 1000 g, vinaigre 8 cs, sauce-soja 6 cs, ail 10 u, laurier 3 u, poivre 1 cc, sucre-roux 1 cs, oeuf 4 u, huile-tournesol 1 cs, riz 300 g',
     timers: { 0: [3000, 'feu'], 1: [540, 'feu'], 2: [600, 'feu'] },
@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'lumpia-shanghai-rouleaux-porc-frits',
-    course: 'entree', timeMin: 50, difficulty: 2, kcal: 420, protein: 22, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 50, difficulty: 2, kcal: 590, protein: 29, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'porc-hache 500 g, carotte 150 g, oignon 100 g, ail 3 u, oeuf 1 u, sauce-soja 1 cs, sel 0.5 cc, poivre 0.5 cc, feuille-brick 12 u, huile-tournesol 6 cs, ketchup 4 cs',
     timers: { 2: [360, 'feu'] },

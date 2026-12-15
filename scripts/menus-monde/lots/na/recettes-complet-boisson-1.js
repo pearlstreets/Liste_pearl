@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'oshikundu-boisson-mil-namibie',
-    course: 'boisson', timeMin: 480, difficulty: 1, kcal: 160, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 480, difficulty: 1, kcal: 210, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'mil 150 g, sucre 60 g, yaourt 1 u',
     timers: { 0: [900, 'feu'], 2: [25200, 'repos'] },

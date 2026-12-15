@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'nasi-uduk-riz-coco-citronnelle-omelette-cacahuetes',
-    course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 560, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 770, protein: 17, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'riz 300 g, lait-coco 400 ml, citronnelle 1 u, laurier 2 u, gingembre 15 g, sel 1 cc, oeuf 3 u, huile-tournesol 4 cs, echalote 80 g, cacahuete 60 g, concombre 1 u',
     timers: { 1: [1200, 'feu'], 2: [300, 'feu'] },

@@ -302,7 +302,7 @@ module.exports = [
   },
   {
     id: 'sangria-vin-rouge-fruits',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 210, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 310, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['sans-cuisson', 'ete', 'batch'],
     ing: 'vin-rouge 750 ml, orange 300 g, citron 1 u, pomme 200 g, sucre 50 g, liqueur-orange 50 ml, cannelle 1 cc, eau-gazeuse 250 ml, glacons 16 u',
     timers: { 1: [7200, 'repos'] },

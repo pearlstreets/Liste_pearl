@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'lassi-sale-pakistanais-cumin-menthe',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 90, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 65, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'leger', 'sans-cuisson'],
     ing: 'yaourt 4 u, menthe 10 g, cumin 1 cc, sel 1 cc, glacons 8 u',
     t: {

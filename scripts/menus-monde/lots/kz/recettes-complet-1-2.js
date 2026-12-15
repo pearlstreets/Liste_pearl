@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sut-chai-kazakh-the-lait-sel-beurre',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 140, protein: 5, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 100, protein: 4, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['hiver', 'rapide'],
     ing: 'the-noir 3 cc, lait 500 ml, beurre 20 g, sel 0.25 cc',
     timers: { 0: [180, 'feu'] },

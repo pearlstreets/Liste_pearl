@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sumo-de-maracuja-sao-tomeen',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 110, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 150, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'fruit-passion 8 u, sucre 80 g, glacons 8 u',
     t: {

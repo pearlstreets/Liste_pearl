@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ohagi-riz-gluant-pate-azuki-sesame',
-    course: 'dessert', timeMin: 160, difficulty: 2, kcal: 380, protein: 8, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 160, difficulty: 2, kcal: 640, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['automne', 'printemps'],
     ing: 'riz-gluant 400 g, pate-azuki 400 g, sel 0.5 cc, sesame 2 cs, sucre 20 g',
     timers: { 0: [7200, 'repos'], 1: [1500, 'feu'] },
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'mizu-yokan-gelee-azuki-agar',
-    course: 'dessert', timeMin: 140, difficulty: 1, kcal: 210, protein: 5, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'dessert', timeMin: 140, difficulty: 1, kcal: 270, protein: 6, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete', 'leger'],
     ing: 'agar 1 cc, pate-azuki 400 g, sucre 40 g, sel 0.25 cc',
     timers: { 0: [120, 'feu'], 1: [180, 'feu'], 3: [7200, 'repos'] },

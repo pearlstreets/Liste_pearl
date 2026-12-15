@@ -328,7 +328,7 @@ module.exports = [
   },
   {
     id: 'sangria-blanche-peche-raisin',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 200, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 280, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['sans-cuisson', 'ete', 'batch'],
     ing: 'vin-blanc 750 ml, peche 2 u, pomme 200 g, citron 1 u, raisin 150 g, sucre 50 g, eau-gazeuse 250 ml, glacons 16 u',
     timers: { 1: [7200, 'repos'] },

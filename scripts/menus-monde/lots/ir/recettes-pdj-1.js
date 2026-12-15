@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'omlet-gojeh-farangi-oeufs-tomate-curcuma',
-    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 300, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 430, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique', 'ete'],
     ing: 'oignon 150 g, huile-tournesol 3 cs, curcuma 0.5 cc, tomate 600 g, sel 0.5 cc, poivre 0.25 cc, oeuf 6 u, pain-pita 4 u',
     timers: { 0: [360, 'feu'], 1: [600, 'feu'], 2: [240, 'feu'] },

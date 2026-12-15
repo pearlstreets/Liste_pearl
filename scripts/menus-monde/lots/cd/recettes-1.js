@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'moambe-poulet-congolais-noix-palme-riz',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1010, protein: 47, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'cuisse-poulet 1200 g, pulpe-palme 400 g, oignon 200 g, ail 3 u, tomate 200 g, piment-frais 1 u, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1200, 'feu'], 2: [2700, 'feu'] },

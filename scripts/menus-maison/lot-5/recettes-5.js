@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'thon-a-la-basquaise',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 480, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 720, protein: 45, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'steak-thon 600 g, poivron 600 g, tomate 600 g, oignon 200 g, ail 3 u, huile-olive 4 cs, piment-espelette 1 cc, thym 1 cc, laurier 1 u, riz 300 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1500, 'feu'], 2: [240, 'feu'], 3: [600, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kahwa-omanaise-cafe-cardamome-eau-rose',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 150, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 85, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'hiver'],
     ing: 'cafe-moulu 3 cs, cardamome 2 cc, eau-rose 1 cs, datte 100 g',
     timers: { 0: [180, 'feu'], 1: [300, 'repos'] },

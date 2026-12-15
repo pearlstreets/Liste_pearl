@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'ayam-rica-rica-poulet-piment-basilic-manado',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 610, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 790, protein: 39, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete'],
     ing: 'cuisse-poulet 1000 g, citron-vert 2 u, sel 1.5 cc, piment-frais 8 u, echalote 120 g, ail 4 u, gingembre 25 g, huile-tournesol 3 cs, citronnelle 2 u, laurier 2 u, tomate 200 g, sucre-roux 1 cc, basilic 20 g, riz 300 g',
     timers: { 2: [600, 'feu'], 3: [1800, 'feu'] },

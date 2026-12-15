@@ -330,7 +330,7 @@ module.exports = [
   },
   {
     id: 'cafe-dalgona-fouette-lait-froid',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 150, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 190, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete'],
     ing: 'cafe 4 cs, sucre 50 g, lait 800 ml, glacons 16 u',
     t: {

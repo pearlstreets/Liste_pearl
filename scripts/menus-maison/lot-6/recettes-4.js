@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'cig-kofte-boulgour',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 330, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 420, protein: 10, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['sans-cuisson', 'economique'],
     ing: 'boulgour 250 g, oignon 100 g, ail 2 u, concentre-tomate 70 g, piment 1 cc, paprika 2 cc, cumin 1 cc, sel 1 cc, melasse-grenade 2 cs, huile-olive 3 cs, persil 30 g, oignon-nouveau 50 g, salade 1 u, citron 2 u',
     timers: { 0: [900, 'repos'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'soupe-boulettes-matsa',
-    course: 'plat', timeMin: 150, difficulty: 2, kcal: 470, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 150, difficulty: 2, kcal: 750, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, oignon 200 g, carotte 300 g, celeri-branche 150 g, persil 15 g, sel 2 cc, poivre 0.5 cc, pain-azyme 4 u, oeuf 4 u, huile-tournesol 4 cs, aneth 15 g',
     timers: { 0: [5400, 'feu'], 2: [1800, 'repos'], 3: [2100, 'feu'] },
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'gefilte-fish',
-    course: 'entree', timeMin: 120, difficulty: 2, kcal: 260, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 120, difficulty: 2, kcal: 330, protein: 43, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'oignon 300 g, carotte 300 g, sel 2 cc, poivre 1 cc, sucre 10 g, cabillaud 800 g, pain-azyme 2 u, oeuf 2 u',
     timers: { 0: [1200, 'feu'], 3: [3600, 'feu'], 4: [7200, 'repos'] },
@@ -399,9 +399,9 @@ module.exports = [
   },
   {
     id: 'poulet-general-tso',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 690, protein: 38, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 970, protein: 37, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
-    ing: 'riz 300 g, cuisse-poulet 900 g, oeuf 1 u, sel 0.5 cc, maizena 6 cs, huile-tournesol 1000 ml, sauce-soja 4 cs, vinaigre-noir 2 cs, vin-shaoxing 2 cs, sauce-hoisin 1 cs, sucre 40 g, ail 3 u, gingembre 15 g, piments-sees 10 g, oignon-nouveau 40 g',
+    ing: 'riz 300 g, cuisse-poulet 900 g, oeuf 1 u, sel 0.5 cc, maizena 6 cs, huile-tournesol 6 cs, sauce-soja 4 cs, vinaigre-noir 2 cs, vin-shaoxing 2 cs, sauce-hoisin 1 cs, sucre 40 g, ail 3 u, gingembre 15 g, piments-sees 10 g, oignon-nouveau 40 g',
     timers: { 2: [300, 'feu'] },
     t: {
       fr: ['Poulet du général Tso, sauce sucrée, acide et pimentée',

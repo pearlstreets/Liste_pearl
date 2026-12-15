@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'suja-bhoutanais-the-beurre-sel',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 90, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 60, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'rapide'],
     ing: 'the-noir 3 cs, beurre 30 g, sel 0.5 cc',
     timers: { 0: [480, 'feu'] },

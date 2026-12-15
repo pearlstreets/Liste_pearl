@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'cochito-al-horno-chiapaneco-porc-adobo',
-    course: 'plat', timeMin: 420, difficulty: 2, kcal: 610, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 420, difficulty: 2, kcal: 960, protein: 63, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch', 'hiver'],
     ing: 'porc-echine 1200 g, piments-sees 40 g, vinaigre 4 cs, ail 4 u, oignon 150 g, origan 1 cc, thym 1 cc, cumin 1 cc, cannelle 0.5 cc, laurier 3 u, sel 1.5 cc, poivre 0.5 cc, tortilla-mais 12 u, salade 1 u',
     timers: { 0: [900, 'repos'], 1: [14400, 'repos'], 2: [9000, 'four'], 3: [1200, 'four'] },

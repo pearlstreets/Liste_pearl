@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'virgin-mojito-menthe-citron-vert',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 60, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 35, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete', 'enfants'],
     ing: 'citron-vert 2 u, menthe 20 g, sucre-roux 4 cc, eau-gazeuse 800 ml, glacons 20 u',
     t: {
@@ -284,7 +284,7 @@ module.exports = [
   },
   {
     id: 'virgin-pina-colada-ananas-coco',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 200, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 280, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete', 'enfants'],
     ing: 'ananas 1 u, lait-coco 250 ml, jus-orange 150 ml, sucre 20 g, glacons 16 u',
     t: {

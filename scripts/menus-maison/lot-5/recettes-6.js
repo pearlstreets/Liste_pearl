@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pommes-duchesse',
-    course: 'entree', timeMin: 55, difficulty: 2, kcal: 280, protein: 7, leftoverOk: false, keepDays: 1, freezable: true,
+    course: 'entree', timeMin: 55, difficulty: 2, kcal: 360, protein: 11, leftoverOk: false, keepDays: 1, freezable: true,
     tags: ['four', 'hiver', 'enfants'],
     ing: 'pomme-de-terre 1000 g, beurre 50 g, oeuf 3 u, muscade 0.25 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 3: [900, 'four'] },
@@ -77,9 +77,9 @@ module.exports = [
   },
   {
     id: 'pommes-dauphines',
-    course: 'entree', timeMin: 60, difficulty: 3, kcal: 390, protein: 7, leftoverOk: false, keepDays: 1, freezable: true,
+    course: 'entree', timeMin: 60, difficulty: 3, kcal: 510, protein: 9, leftoverOk: false, keepDays: 1, freezable: true,
     tags: ['enfants', 'hiver'],
-    ing: 'pomme-de-terre 600 g, farine 75 g, beurre 60 g, oeuf 2 u, muscade 0.25 cc, huile-tournesol 1000 ml, sel 1 cc, poivre 0.5 cc',
+    ing: 'pomme-de-terre 600 g, farine 75 g, beurre 60 g, oeuf 2 u, muscade 0.25 cc, huile-tournesol 5 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 3: [180, 'feu'] },
     t: {
       fr: ['Pommes dauphines',
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'pommes-anna',
-    course: 'entree', timeMin: 75, difficulty: 2, kcal: 300, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 75, difficulty: 2, kcal: 390, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'hiver', 'economique'],
     ing: 'pomme-de-terre 1000 g, beurre 100 g, thym 0.5 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 3: [3000, 'four'] },

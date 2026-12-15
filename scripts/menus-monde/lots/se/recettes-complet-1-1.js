@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'glogg-sans-alcool-suedois-epices-raisins-amande',
-    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 150, protein: 1, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 260, protein: 4, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['hiver', 'rapide'],
     ing: 'jus-orange 1000 ml, raisins-secs 60 g, amande-effilee 30 g, cannelle 1 cc, cardamome 1 cc, gingembre-poudre 1 cc, badiane 1 cc, sucre-roux 40 g',
     timers: { 1: [1200, 'feu'] },

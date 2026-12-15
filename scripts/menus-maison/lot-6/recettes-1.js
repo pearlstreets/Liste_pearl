@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gnocchi-alla-sorrentina',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 560, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 790, protein: 29, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'enfants'],
     ing: 'gnocchi 1000 g, tomate-concassee 800 g, mozzarella 250 g, parmesan 50 g, basilic 30 g, ail 2 u, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [900, 'feu'], 3: [660, 'four'] },
@@ -312,9 +312,9 @@ module.exports = [
   },
   {
     id: 'fritto-misto-di-mare',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 520, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 630, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
-    ing: 'calamar 400 g, crevette 300 g, sardine-fraiche 500 g, farine 150 g, huile-tournesol 1000 ml, persil 15 g, citron 2 u, sel 1 cc',
+    ing: 'calamar 400 g, crevette 300 g, sardine-fraiche 500 g, farine 150 g, huile-tournesol 6 cs, persil 15 g, citron 2 u, sel 1 cc',
     timers: { 2: [150, 'feu'] },
     t: {
       fr: ['Fritto misto di mare, friture de calamars, crevettes et sardines',

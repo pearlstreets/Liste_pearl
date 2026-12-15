@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'sorrel-hibiscus-gingembre-dominiquais',
-    course: 'boisson', timeMin: 150, difficulty: 1, kcal: 110, protein: 0, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'boisson', timeMin: 150, difficulty: 1, kcal: 150, protein: 0, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['ete', 'economique'],
     ing: 'fleurs-hibiscus 100 g, gingembre 60 g, sucre 120 g, cannelle 1 cc, piment-jamaique 1 cc',
     timers: { 0: [600, 'feu'], 1: [7200, 'repos'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'assiette-antipasti',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 420, protein: 18, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 560, protein: 23, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'four'],
     ing: 'aubergine 300 g, courgette 300 g, poivron 300 g, jambon-cru 120 g, mozzarella 250 g, olives 100 g, coeur-artichaut 200 g, tomate-sechee 80 g, ail 2 u, basilic 10 g, huile-olive 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1500, 'four'] },
@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'melon-jambon-cru',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 210, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 310, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete'],
     ing: 'melon 2 u, jambon-cru 160 g, basilic 5 g, huile-olive 1 cs, poivre 0.25 cc',
     t: {
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'vichyssoise',
-    course: 'entree', timeMin: 210, difficulty: 1, kcal: 260, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 210, difficulty: 1, kcal: 340, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['ete', 'economique', 'batch'],
     ing: 'poireau 500 g, pomme-de-terre 400 g, oignon 100 g, beurre 30 g, bouillon 1 u, creme 200 ml, ciboulette 10 g, sel 1 cc, poivre 0.25 cc',
     timers: { 1: [600, 'feu'], 2: [1500, 'feu'], 3: [10800, 'repos'] },
@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'bisque-de-homard',
-    course: 'entree', timeMin: 90, difficulty: 3, kcal: 340, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 90, difficulty: 3, kcal: 480, protein: 18, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'homard 2 u, carotte 100 g, oignon 100 g, echalote 40 g, ail 2 u, tomate 200 g, concentre-tomate 30 g, cognac 40 ml, vin-blanc 200 ml, riz 40 g, creme 200 ml, beurre 30 g, huile-olive 2 cs, thym 1 cc, laurier 1 u, piment-espelette 0.25 cc, sel 1 cc',
     timers: { 0: [180, 'feu'], 2: [600, 'feu'], 3: [2100, 'feu'] },
@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'fondue-savoyarde',
-    course: 'plat', timeMin: 30, difficulty: 2, kcal: 980, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 2, kcal: 1240, protein: 65, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'comte 600 g, emmental 200 g, vin-blanc 300 ml, ail 1 u, maizena 1 cs, baguette 2 u, muscade 0.25 cc, poivre 0.25 cc',
     timers: { 3: [600, 'feu'] },

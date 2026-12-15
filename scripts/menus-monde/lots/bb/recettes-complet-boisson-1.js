@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mauby-adapte-barbadien-badiane-cannelle-orange',
-    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 90, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 120, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'badiane 5 g, cannelle 1 cc, orange 300 g, sucre 80 g, glacons 8 u',
     timers: { 0: [1200, 'feu'], 2: [3600, 'repos'] },

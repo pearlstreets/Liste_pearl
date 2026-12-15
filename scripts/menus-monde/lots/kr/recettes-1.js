@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'kimchi-jjigae-porc-tofu',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 480, protein: 26, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 690, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'economique'],
     ing: 'kimchi 400 g, poitrine-porc 300 g, tofu 400 g, oignon 100 g, oignon-nouveau 50 g, ail 2 u, gochugaru 1 cs, gochujang 1 cs, sauce-soja 1 cs, huile-sesame 1 cs, riz 300 g',
     timers: { 1: [600, 'feu'], 2: [1200, 'feu'], 3: [300, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'dakgalbi-poulet-epice-chou-patate-douce',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 560, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 770, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, chou 400 g, patate-douce 300 g, oignon 150 g, oignon-nouveau 50 g, tteok 200 g, gochujang 3 cs, gochugaru 2 cs, sauce-soja 3 cs, sucre 20 g, ail 4 u, gingembre 10 g, huile-tournesol 2 cs, huile-sesame 1 cs',
     timers: { 0: [1800, 'repos'], 2: [600, 'feu'], 3: [600, 'feu'] },

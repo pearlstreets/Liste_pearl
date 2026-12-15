@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'cook-up-rice-guyanien-niebe-lait-coco-poulet',
-    course: 'plat', timeMin: 110, difficulty: 2, kcal: 720, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 2, kcal: 1000, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch', 'economique'],
-    ing: 'riz 400 g, niebe 250 g, lait-coco 400 ml, cuisse-poulet 800 g, oignon 150 g, ail 3 u, oignon-nouveau 100 g, thym-frais 10 g, piment-frais 1 u, bouillon 1 u, huile-tournesol 2 cs, sel 1.5 cc, poivre 0.5 cc',
+    ing: 'riz 300 g, niebe 200 g, lait-coco 400 ml, cuisse-poulet 800 g, oignon 150 g, ail 3 u, oignon-nouveau 100 g, thym-frais 10 g, piment-frais 1 u, bouillon 1 u, huile-tournesol 2 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 0: [43200, 'repos'], 1: [2400, 'feu'], 2: [480, 'feu'], 3: [1500, 'feu'] },
     t: {
       fr: ['Cook-up rice guyanien, riz au niébé, lait de coco et poulet',

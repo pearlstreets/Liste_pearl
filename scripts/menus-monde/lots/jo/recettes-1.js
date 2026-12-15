@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'mansaf-adapte-agneau-sauce-yaourt-riz-amandes',
-    course: 'plat', timeMin: 150, difficulty: 3, kcal: 850, protein: 52, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 150, difficulty: 3, kcal: 1070, protein: 54, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
-    ing: 'agneau 1200 g, yaourt-grec 4 u, maizena 1 cs, riz 400 g, oignon 100 g, cardamome 0.5 cc, laurier 2 u, curcuma 0.5 cc, beurre 40 g, amande-effilee 50 g, pain-pita 3 u, sel 1 cc, poivre 0.5 cc',
+    ing: 'agneau 800 g, yaourt-grec 4 u, maizena 1 cs, riz 300 g, oignon 100 g, cardamome 0.5 cc, laurier 2 u, curcuma 0.5 cc, beurre 40 g, amande-effilee 50 g, pain-pita 3 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [5400, 'feu'], 1: [1200, 'feu'], 2: [900, 'feu'] },
     t: {
       fr: ["Mansaf adapté, agneau en sauce au yaourt, riz et amandes",
@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'musakhan-poulet-oignons-sumac-pain-pignons',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 780, protein: 46, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 1040, protein: 48, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'cuisse-poulet 1200 g, oignon 800 g, sumac 4 cs, huile-olive 8 cs, cannelle 0.5 cc, cardamome 0.5 cc, sel 1 cc, poivre 0.5 cc, pignons-de-pin 40 g, pain-pita 4 u',
     timers: { 0: [2700, 'four'], 1: [1500, 'feu'], 2: [120, 'feu'], 3: [480, 'four'] },
@@ -177,7 +177,7 @@ module.exports = [
   },
   {
     id: 'galayet-bandora-tomates-poelees-ail-piment',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 250, protein: 6, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 350, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['rapide', 'economique', 'ete', 'leger'],
     ing: 'tomate 1000 g, oignon 100 g, ail 4 u, piment-frais 2 u, huile-olive 4 cs, sel 1 cc, pain-pita 4 u',
     timers: { 0: [300, 'feu'], 1: [60, 'feu'], 2: [900, 'feu'] },

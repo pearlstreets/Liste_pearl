@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tempura-crevettes-legumes',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 520, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 660, protein: 27, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
     ing: 'crevette 400 g, patate-douce 300 g, aubergine 250 g, farine 150 g, maizena 2 cs, oeuf 1 u, huile-tournesol 8 cs, dashi 1 cc, sauce-soja 3 cs, mirin 3 cs, gingembre 20 g, sel 0.5 cc',
     timers: { 0: [180, 'feu'], 3: [180, 'feu'] },

@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'warak-enab-feuilles-vigne-farcies-riz',
-    course: 'entree', timeMin: 120, difficulty: 3, kcal: 330, protein: 6, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 120, difficulty: 3, kcal: 580, protein: 9, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['ete', 'batch'],
     ing: 'feuilles-vigne 250 g, riz 200 g, tomate 300 g, persil 60 g, menthe 15 g, oignon 100 g, pomme-de-terre 200 g, citron 3 u, huile-olive 8 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'repos'], 3: [3600, 'feu'] },
@@ -350,7 +350,7 @@ module.exports = [
   },
   {
     id: 'riz-a-djej-poulet-epices-amandes',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 740, protein: 45, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 960, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 800 g, boeuf-hache 250 g, riz 300 g, oignon 150 g, cannelle 2 cc, muscade 0.25 cc, laurier 2 u, amande 60 g, pignons-de-pin 30 g, beurre 30 g, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 2: [1200, 'feu'] },

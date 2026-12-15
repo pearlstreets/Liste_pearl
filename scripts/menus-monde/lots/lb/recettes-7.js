@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'salatet-raheb-aubergines-grillees-grenade',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 200, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 260, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'four'],
     ing: 'aubergine 1000 g, tomate 300 g, poivron 150 g, oignon 80 g, persil 20 g, menthe 10 g, ail 2 u, citron 1 u, melasse-grenade 2 cs, huile-olive 4 cs, sel 1 cc',
     timers: { 0: [2400, 'four'] }, oven: 240,

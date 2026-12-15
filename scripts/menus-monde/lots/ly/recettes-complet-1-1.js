@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'bureek-libyen-brick-thon-oeuf',
-    course: 'entree', timeMin: 35, difficulty: 2, kcal: 360, protein: 18, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 35, difficulty: 2, kcal: 270, protein: 18, leftoverOk: false, keepDays: 2, freezable: false,
     tags: ['rapide'],
     ing: 'feuille-brick 4 u, thon-conserve 140 g, oeuf 4 u, persil 20 g, oignon 100 g, huile-tournesol 3 cs, sel 1 cc, poivre 0.5 cc, harissa 1 cc',
     timers: { 3: [480, 'feu'] },

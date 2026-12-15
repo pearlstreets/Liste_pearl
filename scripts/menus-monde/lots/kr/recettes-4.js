@@ -75,7 +75,7 @@ module.exports = [
   },
   {
     id: 'jeyuk-bokkeum-porc-saute-epice',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 580, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 750, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
     tags: [],
     ing: 'porc-echine 600 g, oignon 200 g, carotte 100 g, oignon-nouveau 50 g, piment-frais 1 u, gochujang 3 cs, gochugaru 1 cs, sauce-soja 2 cs, sucre 20 g, ail 4 u, gingembre 10 g, huile-sesame 1 cs, huile-tournesol 1 cs, sesame 1 cc, riz 300 g, salade 1 u',
     timers: { 0: [1200, 'repos'], 2: [600, 'feu'] },

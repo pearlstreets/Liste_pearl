@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'moros-y-cristianos-riz-haricots-noirs-cubain',
-    course: 'plat', timeMin: 120, difficulty: 1, kcal: 480, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 1, kcal: 600, protein: 21, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'haricots-noirs 250 g, riz 300 g, oignon 150 g, poivron 150 g, ail 3 u, laurier 2 u, cumin 1 cc, origan 1 cc, vinaigre 1 cs, huile-olive 3 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [4500, 'feu'], 1: [480, 'feu'], 2: [1200, 'feu'], 3: [600, 'repos'] },

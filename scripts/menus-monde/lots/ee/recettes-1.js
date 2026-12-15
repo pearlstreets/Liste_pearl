@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'verivorst-boudin-four-choucroute-carvi-pommes',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 610, protein: 22, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 830, protein: 24, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'four'],
     ing: 'boudin-noir 600 g, choucroute 500 g, oignon 100 g, carvi 1 cc, pomme-de-terre 800 g, confiture 100 g, huile-tournesol 3 cs, sel 1 cc',
     timers: { 0: [1800, 'feu'], 1: [1200, 'four'] },

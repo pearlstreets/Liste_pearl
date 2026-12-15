@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'compot-fruits-secs-moldavie',
-    course: 'boisson', timeMin: 150, difficulty: 1, kcal: 140, protein: 1, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'boisson', timeMin: 150, difficulty: 1, kcal: 300, protein: 2, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['economique', 'ete'],
     ing: 'pomme 400 g, poire 200 g, abricot-sec 100 g, pruneau 100 g, raisins-secs 50 g, sucre 60 g',
     timers: { 1: [1200, 'feu'], 2: [600, 'feu'], 3: [7200, 'repos'] },

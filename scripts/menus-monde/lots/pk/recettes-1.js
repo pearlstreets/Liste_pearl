@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'nihari-boeuf-mijote-epices-gingembre',
-    course: 'plat', timeMin: 210, difficulty: 2, kcal: 580, protein: 44, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 210, difficulty: 2, kcal: 820, protein: 61, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'boeuf-paleron 1000 g, oignon 200 g, huile-tournesol 6 cs, ail 4 u, gingembre 40 g, garam-masala 2 cc, paprika 2 cc, piment 1 cc, curcuma 0.5 cc, cumin 1 cc, cardamome 0.5 cc, cannelle 0.5 cc, laurier 2 u, sel 2 cc, farine 40 g, piment-frais 2 u, coriandre 20 g, citron 1 u, pain-pita 4 u',
     timers: { 2: [10800, 'feu'], 3: [600, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'chapli-kebab-boeuf-peshawar',
-    course: 'plat', timeMin: 40, difficulty: 2, kcal: 560, protein: 33, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 40, difficulty: 2, kcal: 800, protein: 43, leftoverOk: true, keepDays: 2, freezable: true,
     tags: [],
     ing: 'boeuf-hache 600 g, oignon 150 g, tomate 150 g, oeuf 1 u, farine-pois-chiches 40 g, piment-frais 2 u, gingembre 15 g, ail 2 u, coriandre 20 g, cumin 1 cc, piment 1 cc, garam-masala 1 cc, sel 1.5 cc, huile-tournesol 6 cs, pain-pita 4 u, yaourt 2 u',
     timers: { 3: [480, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'karahi-poulet-tomate-gingembre-poivre',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 490, protein: 39, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 750, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
     tags: [],
     ing: 'cuisse-poulet 1000 g, huile-tournesol 5 cs, ail 5 u, gingembre 40 g, tomate 600 g, sel 1.5 cc, piment 1 cc, cumin 1 cc, yaourt 1 u, poivre 1 cc, garam-masala 1 cc, piment-frais 4 u, coriandre 20 g, pain-pita 4 u',
     timers: { 0: [480, 'feu'], 2: [900, 'feu'] },

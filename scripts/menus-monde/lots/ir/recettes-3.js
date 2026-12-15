@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'ash-reshteh-soupe-herbes-legumineuses-kashk',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 520, protein: 22, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 670, protein: 29, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'pois-chiches 265 g, haricots-rouges 250 g, lentilles 100 g, persil 100 g, coriandre 60 g, ciboulette 60 g, epinard 200 g, aneth 30 g, pates 150 g, oignon 300 g, ail 4 u, menthe 10 g, curcuma 1 cc, kashk 150 g, huile-tournesol 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 1: [2400, 'feu'], 2: [600, 'feu'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'mirza-ghasemi-aubergines-fumees-tomate-oeuf',
-    course: 'entree', timeMin: 70, difficulty: 1, kcal: 260, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 70, difficulty: 1, kcal: 440, protein: 15, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'four'],
     ing: 'aubergine 1000 g, tomate 500 g, ail 6 u, oeuf 3 u, curcuma 0.5 cc, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc, pain-pita 4 u',
     timers: { 0: [2400, 'four'], 2: [1200, 'feu'] },
@@ -339,7 +339,7 @@ module.exports = [
   },
   {
     id: 'kashk-e-bademjan-aubergines-kashk-menthe',
-    course: 'entree', timeMin: 60, difficulty: 1, kcal: 330, protein: 10, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 1, kcal: 620, protein: 14, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete'],
     ing: 'aubergine 1000 g, oignon 300 g, ail 4 u, kashk 150 g, noix 40 g, menthe 10 g, curcuma 0.5 cc, huile-tournesol 8 cs, sel 1 cc, poivre 0.5 cc, pain-pita 4 u',
     timers: { 0: [600, 'feu'], 2: [300, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'meggyszorp-hongrois-cerises-eau-gazeuse',
-    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 150, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 230, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'enfants'],
     ing: 'cerise 500 g, sucre 150 g, citron 1 u, eau-gazeuse 800 ml, glacons 8 u',
     timers: { 1: [1200, 'feu'] },

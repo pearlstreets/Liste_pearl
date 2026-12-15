@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'bobotie-boeuf-epice-flan-oeufs-laurier',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 1010, protein: 57, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'batch'],
     ing: 'boeuf-hache 800 g, oignon 200 g, ail 2 u, pain-mie 2 u, lait 250 ml, oeuf 3 u, curry 2 cs, curcuma 1 cc, confiture 60 g, raisins-secs 50 g, vinaigre 1 cs, laurier 4 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'repos'], 1: [780, 'feu'], 3: [2100, 'four'] },

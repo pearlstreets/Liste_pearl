@@ -298,7 +298,7 @@ module.exports = [
   },
   {
     id: 'cholar-dal-bengali-pois-casses-coco-raisins',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 420, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 630, protein: 21, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'pois-casses 250 g, curcuma 0.5 cc, beurre 30 g, cumin 1 cc, cannelle 0.5 cc, cardamome 0.25 cc, laurier 2 u, piment 0.5 cc, gingembre 15 g, noix-coco-rapee 40 g, sel 1 cc, sucre 10 g, raisins-secs 30 g, riz-basmati 280 g',
     timers: { 0: [2100, 'feu'], 2: [600, 'feu'] },

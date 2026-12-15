@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'jus-gingembre-beninois-citron',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 80, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 110, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'gingembre 100 g, citron 3 u, sucre 80 g, glacons 12 u',
     timers: { 2: [3600, 'repos'] },

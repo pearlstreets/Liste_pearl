@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'bifanas-porc-marine-vin-ail',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 560, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 810, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'porc-echine 600 g, ail 4 u, vin-blanc 200 ml, paprika 2 cc, laurier 2 u, huile-olive 3 cs, sel 1 cc, baguette 2 u, moutarde 4 cc',
     timers: { 0: [3600, 'repos'], 2: [600, 'feu'] },

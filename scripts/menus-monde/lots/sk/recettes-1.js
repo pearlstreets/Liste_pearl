@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'kapustnica-soupe-choucroute-saucisse-champignons-pruneaux',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 430, protein: 20, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 560, protein: 20, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'choucroute 600 g, saucisse-fumee 300 g, champignon 250 g, oignon 150 g, pruneau 80 g, pomme-de-terre 300 g, paprika 2 cc, laurier 2 u, creme-fraiche 100 ml, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [2400, 'feu'], 2: [1200, 'feu'] },

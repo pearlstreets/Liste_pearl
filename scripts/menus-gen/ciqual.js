@@ -88,6 +88,7 @@ const POIDS_PIECE_AJOUTS = {
   laurier: 0.2, // feuille séchée
   'pain-pita': 60,
   'feuille-brick': 10,
+  'galette-riz': 10, // feuille de 22 cm, sèche
   'pain-hot-dog': 50, // valeurs nutritionnelles de pain-burger (même pain au lait)
   // ingrédients à valeurs estimées (14/12/2026)
   biscotte: 10,

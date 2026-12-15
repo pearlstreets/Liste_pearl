@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'shorwa-afghane-agneau-pommes-de-terre-pois-chiches',
-    course: 'plat', timeMin: 110, difficulty: 1, kcal: 520, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 1, kcal: 720, protein: 41, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 600 g, oignon 200 g, tomate 200 g, ail 3 u, curcuma 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 2 cs, pomme-de-terre 500 g, carotte 200 g, pois-chiches 265 g, coriandre 20 g, pain-pita 4 u',
     timers: { 0: [600, 'feu'], 1: [3600, 'feu'], 2: [1500, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'borani-banjan-aubergines-tomate-yaourt-ail',
-    course: 'entree', timeMin: 60, difficulty: 1, kcal: 340, protein: 9, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 1, kcal: 530, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'automne'],
     ing: 'aubergine 800 g, sel 1 cc, huile-tournesol 6 cs, oignon 150 g, ail 3 u, tomate 400 g, curcuma 0.5 cc, piment 0.5 cc, yaourt-grec 2 u, menthe 10 g, pain-pita 4 u',
     timers: { 0: [1200, 'repos'], 1: [600, 'feu'], 2: [1500, 'feu'] },

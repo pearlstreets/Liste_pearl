@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: "umutobe-burundais-jus-banane-citron",
-    course: "boisson", timeMin: 15, difficulty: 1, kcal: 130, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
+    course: "boisson", timeMin: 15, difficulty: 1, kcal: 170, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
     ing: "banane 600 g, citron 1 u, sucre 30 g, glacons 8 u",
     timers: { 2: [1800, 'repos'] },

@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'cha-trung-hap-omelette-vapeur-porc-vermicelles',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 470, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 590, protein: 33, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'enfants'],
     ing: 'oeuf 6 u, porc-hache 300 g, vermicelles-mungo 30 g, shiitake 50 g, echalote 30 g, nuoc-mam 2 cs, sucre 5 g, poivre 0.5 cc, oignon-nouveau 20 g, riz 300 g, concombre 1 u',
     timers: { 2: [1500, 'feu'], 3: [300, 'feu'] },

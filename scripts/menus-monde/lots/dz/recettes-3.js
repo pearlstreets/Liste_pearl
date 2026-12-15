@@ -151,9 +151,9 @@ module.exports = [
   },
   {
     id: 'bourek-algerien-viande-hachee-persil',
-    course: 'entree', timeMin: 40, difficulty: 2, kcal: 430, protein: 24, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 40, difficulty: 2, kcal: 570, protein: 28, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
-    ing: 'feuille-brick 10 u, boeuf-hache 400 g, oignon 150 g, persil 30 g, oeuf 3 u, citron 1 u, huile-tournesol 10 cs, cannelle 0.5 cc, sel 1 cc, poivre 0.5 cc',
+    ing: 'feuille-brick 10 u, boeuf-hache 400 g, oignon 150 g, persil 30 g, oeuf 3 u, citron 1 u, huile-tournesol 6 cs, cannelle 0.5 cc, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'] },
     t: {
       fr: ['Bourek algérien à la viande hachée et au persil',

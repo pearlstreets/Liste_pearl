@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'sambousek-bahreini-chaussons-frits-fromage',
-    course: 'entree', timeMin: 40, difficulty: 2, kcal: 380, protein: 15, leftoverOk: false, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 40, difficulty: 2, kcal: 590, protein: 18, leftoverOk: false, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'feuille-brick 8 u, feta 200 g, fromage-rape 100 g, persil 20 g, oeuf 1 u, huile-tournesol 8 cs, poivre 0.5 cc',
     timers: { 3: [480, 'feu'] },

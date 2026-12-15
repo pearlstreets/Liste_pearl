@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mnazaleh-aubergines-pois-chiches-tomate',
-    course: 'plat', timeMin: 55, difficulty: 1, kcal: 400, protein: 11, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 55, difficulty: 1, kcal: 540, protein: 13, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['ete', 'economique'],
     ing: 'aubergine 800 g, pois-chiches 250 g, tomate 500 g, oignon 200 g, ail 4 u, concentre-tomate 30 g, huile-olive 6 cs, cannelle 0.5 cc, sel 1 cc, poivre 0.5 cc, pain-pita 4 u',
     timers: { 0: [480, 'feu'], 2: [1500, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'harak-osbao-lentilles-pates-grenade-croutons',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 590, protein: 20, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 760, protein: 24, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['economique', 'hiver'],
     ing: 'lentilles 250 g, pates 150 g, melasse-grenade 4 cs, oignon 200 g, ail 5 u, coriandre 40 g, cumin 1 cc, huile-olive 8 cs, pain-pita 2 u, sel 1 cc',
     timers: { 0: [1500, 'feu'], 2: [600, 'feu'] },

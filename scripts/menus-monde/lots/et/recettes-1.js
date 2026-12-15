@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'injera-teff-awaze-ricotta',
-    course: 'entree', timeMin: 220, difficulty: 2, kcal: 430, protein: 16, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 220, difficulty: 2, kcal: 600, protein: 19, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'farine-teff 300 g, farine 100 g, levure-boulangere 1 cc, sel 1 cc, berbere 2 cs, huile-tournesol 3 cs, citron 1 u, ricotta 250 g',
     timers: { 0: [10800, 'repos'], 2: [120, 'feu'] },
@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'shiro-wat-pois-chiches-berbere',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 300, protein: 12, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 390, protein: 14, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'batch', 'hiver'],
     ing: 'farine-pois-chiches 200 g, oignon 300 g, ail 4 u, tomate 300 g, berbere 2 cs, huile-tournesol 4 cs, sel 1 cc',
     timers: { 0: [480, 'feu'], 1: [300, 'feu'], 3: [900, 'feu'] },

@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: "mazagran-portugais-cafe-glace-citron-menthe",
-    course: "boisson", timeMin: 80, difficulty: 1, kcal: 70, protein: 0, leftoverOk: true, keepDays: 2, freezable: false,
+    course: "boisson", timeMin: 80, difficulty: 1, kcal: 65, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ["ete"],
-    ing: "cafe 4 cs, sucre 40 g, citron 2 u, menthe 10 g, glacons 12 u",
+    ing: "cafe-moulu 4 cs, sucre 40 g, citron 2 u, menthe 10 g, glacons 12 u",
     timers: { 0: [3600, "repos"] },
     t: {
       fr: ["Mazagran portugais, café glacé au citron et à la menthe",

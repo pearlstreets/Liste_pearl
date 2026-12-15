@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'madrouba-emiratie-poulet-riz-bouillie-epicee',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 560, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 740, protein: 33, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'cuisse-poulet 800 g, riz-basmati 300 g, oignon 200 g, ail 4 u, gingembre 15 g, citron-seche 10 g, laurier 2 u, cardamome 1 cc, curcuma 1 cc, cumin 1 cc, cannelle 0.5 cc, poivre 0.5 cc, sel 1.5 cc, beurre 40 g, huile-tournesol 2 cs, coriandre 20 g',
     timers: { 0: [600, 'feu'], 1: [2400, 'feu'], 3: [1800, 'feu'], 4: [300, 'feu'] },

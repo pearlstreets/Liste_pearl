@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'vaca-frita-cubaine-bavette-effilochee-croustillante',
-    course: 'plat', timeMin: 140, difficulty: 2, kcal: 560, protein: 46, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 140, difficulty: 2, kcal: 720, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
     ing: 'boeuf-bavette 800 g, laurier 2 u, oignon 300 g, ail 5 u, citron-vert 3 u, huile-olive 4 cs, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [5400, 'feu'], 1: [1200, 'repos'], 2: [480, 'feu'], 3: [240, 'feu'] },

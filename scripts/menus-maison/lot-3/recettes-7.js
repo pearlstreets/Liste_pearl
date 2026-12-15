@@ -165,9 +165,9 @@ module.exports = [
   },
   {
     id: 'mitraillette-belge',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 1050, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 1210, protein: 43, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'baguette 2 u, boeuf-hache 500 g, pomme-de-terre 1000 g, huile-tournesol 1000 ml, salade 0.5 u, tomate 200 g, oignon 80 g, mayonnaise 6 cs, harissa 2 cc, ketchup 2 cs, sel 1 cc, poivre 0.5 cc',
+    ing: 'baguette 2 u, boeuf-hache 500 g, pomme-de-terre 1000 g, huile-tournesol 6 cs, salade 0.5 u, tomate 200 g, oignon 80 g, mayonnaise 6 cs, harissa 2 cc, ketchup 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [360, 'feu'], 2: [180, 'feu'], 3: [360, 'feu'] },
     t: {
       fr: ['Mitraillette belge',
@@ -265,9 +265,9 @@ module.exports = [
   },
   {
     id: 'fricadelles-maison',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 520, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 570, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
-    ing: 'porc-hache 300 g, boeuf-hache 300 g, chapelure 60 g, lait 80 ml, oeuf 1 u, oignon 80 g, muscade 0.25 cc, paprika 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 750 ml',
+    ing: 'porc-hache 300 g, boeuf-hache 300 g, chapelure 60 g, lait 80 ml, oeuf 1 u, oignon 80 g, muscade 0.25 cc, paprika 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 5 cs',
     timers: { 2: [600, 'feu'], 3: [600, 'repos'], 4: [240, 'feu'] },
     t: {
       fr: ['Fricadelles maison',

@@ -164,7 +164,7 @@ module.exports = [
   },
   {
     id: 'fava-santorin-puree-pois-casses',
-    course: 'entree', timeMin: 55, difficulty: 1, kcal: 420, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 55, difficulty: 1, kcal: 650, protein: 22, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'hiver'],
     ing: 'pois-casses 300 g, oignon 150 g, ail 1 u, huile-olive 6 cs, citron 1 u, sel 1 cc, oignon-rouge 50 g, capres 1 cs, origan 0.5 cc, pain-pita 4 u',
     timers: { 1: [2700, 'feu'] },
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'fakes-soupe-lentilles-grecque-vinaigre',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 520, protein: 28, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 720, protein: 34, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'economique', 'batch'],
     ing: 'lentilles 400 g, oignon 150 g, carotte 150 g, ail 3 u, concentre-tomate 30 g, laurier 2 u, origan 1 cc, huile-olive 5 cs, vinaigre 2 cs, sel 1 cc, poivre 0.5 cc, feta 100 g, pain-campagne 4 u',
     timers: { 0: [300, 'feu'], 1: [300, 'feu'], 2: [2400, 'feu'] },

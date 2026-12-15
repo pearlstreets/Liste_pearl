@@ -90,9 +90,9 @@ module.exports = [
   },
   {
     id: 'tenders-poulet-maison',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 560, protein: 40, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 660, protein: 48, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
-    ing: 'poulet-filet 600 g, lait 200 ml, citron 0.5 u, farine 120 g, oeuf 2 u, chapelure 100 g, cereales 60 g, paprika 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 750 ml',
+    ing: 'poulet-filet 600 g, lait 200 ml, citron 0.5 u, farine 120 g, oeuf 2 u, chapelure 100 g, cereales 60 g, paprika 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 5 cs',
     timers: { 0: [1200, 'repos'], 3: [300, 'feu'] },
     t: {
       fr: ['Tenders de poulet maison',
@@ -177,9 +177,9 @@ module.exports = [
   },
   {
     id: 'poulet-croustillant-riz-sauce-fromagere',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 880, protein: 46, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 1050, protein: 55, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'riz 300 g, poulet-filet 600 g, farine 100 g, maizena 2 cs, oeuf 2 u, chapelure 100 g, paprika 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 750 ml, creme 200 ml, cheddar 100 g, mayonnaise 3 cs, harissa 1 cc',
+    ing: 'riz 240 g, poulet-filet 600 g, farine 100 g, maizena 2 cs, oeuf 2 u, chapelure 100 g, paprika 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 5 cs, creme 100 ml, cheddar 100 g, mayonnaise 3 cs, harissa 1 cc',
     timers: { 0: [720, 'feu'], 2: [300, 'feu'], 3: [240, 'feu'] },
     t: {
       fr: ['Poulet croustillant façon snack, riz et sauce fromagère',

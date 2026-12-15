@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: `beignets-banane-burkinabe-sucres`,
-    course: `dessert`, timeMin: 35, difficulty: 1, kcal: 410, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: `dessert`, timeMin: 35, difficulty: 1, kcal: 640, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [`enfants`, `economique`],
     ing: `banane 600 g, farine 250 g, sucre 80 g, levure 1 cc, sel 0.5 cc, huile-tournesol 6 cs`,
     timers: { 1: [900, `repos`], 2: [480, `feu`] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kapusniak-soupe-choucroute-porc-ukrainienne',
-    course: 'plat', timeMin: 110, difficulty: 1, kcal: 420, protein: 28, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 1, kcal: 570, protein: 28, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'porc-echine 500 g, choucroute 500 g, pomme-de-terre 400 g, carotte 150 g, oignon 150 g, concentre-tomate 30 g, huile-tournesol 3 cs, laurier 2 u, aneth 10 g, creme-fraiche 100 ml, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [3600, 'feu'], 1: [1200, 'feu'], 2: [480, 'feu'], 3: [600, 'feu'] },

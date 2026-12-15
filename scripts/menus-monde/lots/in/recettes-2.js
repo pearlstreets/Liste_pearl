@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'rogan-josh-agneau-cachemire',
-    course: 'plat', timeMin: 120, difficulty: 2, kcal: 640, protein: 38, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 120, difficulty: 2, kcal: 820, protein: 47, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'agneau 800 g, oignon 250 g, yaourt 2 u, ail 4 u, gingembre 30 g, paprika 2 cs, piment 0.5 cc, cardamome 1 cc, cannelle 0.5 cc, laurier 2 u, garam-masala 1 cc, gingembre-poudre 1 cc, huile-tournesol 4 cs, sel 1 cc, riz-basmati 280 g',
     timers: { 1: [720, 'feu'], 3: [4800, 'feu'] },

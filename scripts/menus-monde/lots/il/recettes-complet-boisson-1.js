@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'limonana-israelien-citron-menthe-glacee',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 90, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 120, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'enfants', 'sans-cuisson'],
     ing: 'citron 5 u, menthe 30 g, sucre 80 g, glacons 12 u',
     t: {

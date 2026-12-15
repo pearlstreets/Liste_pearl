@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: `bouillie-mil-burkinabe-citron-gingembre`,
-    course: `petit-dejeuner`, timeMin: 25, difficulty: 1, kcal: 250, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: `petit-dejeuner`, timeMin: 25, difficulty: 1, kcal: 180, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [`economique`, `enfants`],
     ing: `mil 150 g, gingembre 20 g, citron 1 u, sucre 40 g`,
     timers: { 1: [900, `feu`] },

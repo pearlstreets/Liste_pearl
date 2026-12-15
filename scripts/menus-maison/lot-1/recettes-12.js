@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'pate-a-beignets-maison',
-    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 390, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 1, kcal: 460, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['enfants', 'economique'],
-    ing: 'farine 250 g, oeuf 2 u, lait 250 ml, sucre 30 g, levure 8 g, sel 2 g, huile-tournesol 300 ml',
+    ing: 'farine 250 g, oeuf 2 u, lait 250 ml, sucre 30 g, levure 8 g, sel 2 g, huile-tournesol 4 cs',
     timers: { 1: [1800, 'repos'], 3: [180, 'feu'] },
     t: {
       fr: ['Pâte à beignets maison',

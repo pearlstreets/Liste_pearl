@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'red-red-niebe-huile-palme-plantains-frits',
-    course: 'plat', timeMin: 75, difficulty: 1, kcal: 620, protein: 21, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 1, kcal: 920, protein: 28, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'niebe 400 g, huile-palme 4 cs, oignon 200 g, tomate-concassee 400 g, gingembre 20 g, ail 2 u, piment 1 cc, sel 1 cc, plantain 800 g, huile-tournesol 4 cs',
     timers: { 0: [2400, 'feu'], 1: [300, 'feu'], 2: [1200, 'feu'], 3: [360, 'feu'] },

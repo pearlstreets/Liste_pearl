@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'hareng-sous-manteau',
-    course: 'entree', timeMin: 300, difficulty: 2, kcal: 410, protein: 15, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 300, difficulty: 2, kcal: 710, protein: 21, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'pomme-de-terre 400 g, carotte 250 g, betterave 400 g, oeuf 3 u, hareng-marine 300 g, oignon 100 g, mayonnaise 200 g',
     timers: { 0: [2400, 'feu'], 3: [14400, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'okroshka-kefir',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 380, protein: 22, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 500, protein: 31, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['ete', 'leger'],
     ing: 'pomme-de-terre 400 g, oeuf 4 u, concombre 2 u, radis 200 g, jambon-blanc 200 g, oignon-nouveau 50 g, aneth 20 g, kefir 1000 ml, moutarde 1 cc, sel 1 cc, poivre 0.5 cc, creme-fraiche 100 ml',
     timers: { 0: [1200, 'feu'] },

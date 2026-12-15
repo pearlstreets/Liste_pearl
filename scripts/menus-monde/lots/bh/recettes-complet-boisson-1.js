@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gahwa-bahreini-cafe-cardamome-safran',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 10, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 10, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'hiver'],
     ing: 'cafe-moulu 4 cs, cardamome 1 cc, safran 0.5 cc',
     timers: { 0: [300, 'feu'], 1: [180, 'repos'] },

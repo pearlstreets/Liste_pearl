@@ -312,7 +312,7 @@ module.exports = [
   },
   {
     id: 'tikvenik-feuillete-potiron-noix-cannelle',
-    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 410, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'dessert', timeMin: 70, difficulty: 2, kcal: 660, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['automne', 'hiver', 'four'],
     ing: 'potiron 700 g, feuille-brick 10 u, noix 120 g, sucre 120 g, cannelle 2 cc, huile-tournesol 6 cs, sucre-vanille 1 cs',
     timers: { 3: [2100, 'four'] },
