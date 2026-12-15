@@ -1759,7 +1759,8 @@
       },
       "more": "Altre azioni",
       "noSteps": "I passaggi di questa ricetta non sono ancora disponibili.",
-      "alcoholNotice": "Questa ricetta contiene alcol. L'abuso di alcol è pericoloso per la salute. Bevi con moderazione."
+      "alcoholNotice": "Questa ricetta contiene alcol. L'abuso di alcol è pericoloso per la salute. Bevi con moderazione.",
+      "dejaSur": "{{n}} su {{total}} già in casa"
     },
     "course": {
       "plat": "Piatto principale",

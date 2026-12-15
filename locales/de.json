@@ -1756,7 +1756,8 @@
       },
       "more": "Weitere Aktionen",
       "noSteps": "Die Schritte für dieses Rezept sind noch nicht verfügbar.",
-      "alcoholNotice": "Dieses Rezept enthält Alkohol. Übermäßiger Alkoholkonsum ist gesundheitsschädlich. In Maßen genießen."
+      "alcoholNotice": "Dieses Rezept enthält Alkohol. Übermäßiger Alkoholkonsum ist gesundheitsschädlich. In Maßen genießen.",
+      "dejaSur": "{{n}} von {{total}} schon zu Hause"
     },
     "course": {
       "plat": "Hauptgericht",

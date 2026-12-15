@@ -1758,7 +1758,8 @@
       },
       "more": "More actions",
       "noSteps": "The steps for this recipe aren't available yet.",
-      "alcoholNotice": "This recipe contains alcohol. Alcohol abuse is dangerous for your health. Drink in moderation."
+      "alcoholNotice": "This recipe contains alcohol. Alcohol abuse is dangerous for your health. Drink in moderation.",
+      "dejaSur": "{{n}} of {{total}} already at home"
     },
     "course": {
       "plat": "Main course",

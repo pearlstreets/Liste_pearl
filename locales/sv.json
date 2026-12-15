@@ -1758,7 +1758,8 @@
       },
       "more": "Fler åtgärder",
       "noSteps": "Stegen för det här receptet är inte tillgängliga än.",
-      "alcoholNotice": "Det här receptet innehåller alkohol. Överkonsumtion av alkohol är skadligt för hälsan. Drick med måtta."
+      "alcoholNotice": "Det här receptet innehåller alkohol. Överkonsumtion av alkohol är skadligt för hälsan. Drick med måtta.",
+      "dejaSur": "{{n}} av {{total}} redan hemma"
     },
     "course": {
       "plat": "Varmrätt",

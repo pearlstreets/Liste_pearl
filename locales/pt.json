@@ -1759,7 +1759,8 @@
       },
       "more": "Mais ações",
       "noSteps": "Os passos desta receita ainda não estão disponíveis.",
-      "alcoholNotice": "Esta receita contém álcool. O abuso de álcool é perigoso para a saúde. Consuma com moderação."
+      "alcoholNotice": "Esta receita contém álcool. O abuso de álcool é perigoso para a saúde. Consuma com moderação.",
+      "dejaSur": "{{n}} de {{total}} já em casa"
     },
     "course": {
       "plat": "Prato principal",

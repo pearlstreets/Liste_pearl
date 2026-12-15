@@ -1756,7 +1756,8 @@
       },
       "more": "Plus d’actions",
       "noSteps": "Les étapes de cette recette ne sont pas encore disponibles.",
-      "alcoholNotice": "Cette recette contient de l'alcool. L'abus d'alcool est dangereux pour la santé. À consommer avec modération."
+      "alcoholNotice": "Cette recette contient de l'alcool. L'abus d'alcool est dangereux pour la santé. À consommer avec modération.",
+      "dejaSur": "{{n}} sur {{total}} déjà chez vous"
     },
     "course": {
       "plat": "Plat",

@@ -1756,7 +1756,8 @@
       },
       "more": "Meer acties",
       "noSteps": "De stappen van dit recept zijn nog niet beschikbaar.",
-      "alcoholNotice": "Dit recept bevat alcohol. Overmatig alcoholgebruik is schadelijk voor de gezondheid. Geniet met mate."
+      "alcoholNotice": "Dit recept bevat alcohol. Overmatig alcoholgebruik is schadelijk voor de gezondheid. Geniet met mate.",
+      "dejaSur": "{{n}} van {{total}} al in huis"
     },
     "course": {
       "plat": "Hoofdgerecht",
