@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'harissa-maison',
-    course: 'entree', timeMin: 45, difficulty: 2, kcal: 180, protein: 2, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'entree', timeMin: 45, difficulty: 2, kcal: 70, protein: 1, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['batch'],
     ing: 'piments-sees 80 g, ail 4 u, graines-coriandre 1 cc, carvi 1 cc, cumin 1 cc, sel 1 cc, huile-olive 80 ml, citron 0.5 u',
     timers: { 0: [1800, 'repos'], 1: [60, 'feu'] },

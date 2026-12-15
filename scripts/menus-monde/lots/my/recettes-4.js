@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'asam-pedas-ikan-maquereau-tamarin-gombos-aubergine',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 660, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 660, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'piment-frais 5 u, echalote 100 g, ail 3 u, gingembre 15 g, curcuma 1 cc, huile-tournesol 3 cs, citronnelle 2 u, tamarin 2 cc, tomate 200 g, aubergine 250 g, gombo 150 g, maquereau 800 g, sucre-roux 1 cs, sel 1.5 cc, riz 300 g',
     timers: { 1: [480, 'feu'], 2: [600, 'feu'], 3: [600, 'feu'] },

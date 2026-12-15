@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'cream-cheese-maison',
-    course: 'entree', timeMin: 220, difficulty: 1, kcal: 300, protein: 7, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'entree', timeMin: 220, difficulty: 1, kcal: 300, protein: 5, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['economique'],
     ing: 'lait 500 ml, creme 500 ml, citron 2 u, sel 3 g',
     timers: { 0: [600, 'feu'], 1: [600, 'repos'], 2: [10800, 'repos'] },

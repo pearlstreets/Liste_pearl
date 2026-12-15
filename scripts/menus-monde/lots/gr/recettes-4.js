@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'galaktoboureko-flan-semoule-sirop',
-    course: 'dessert', timeMin: 200, difficulty: 2, kcal: 640, protein: 13, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 200, difficulty: 2, kcal: 500, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'lait 1000 ml, semoule 150 g, sucre 400 g, oeuf 4 u, beurre 100 g, vanille 1 cc, feuille-brick 10 u, citron 1 u',
     timers: { 0: [300, 'feu'], 1: [300, 'feu'], 4: [2700, 'four'] },

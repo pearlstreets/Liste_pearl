@@ -324,7 +324,7 @@ module.exports = [
   },
   {
     id: 'miso-maison',
-    course: 'entree', timeMin: 263000, difficulty: 3, kcal: 160, protein: 12, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'entree', timeMin: 263000, difficulty: 3, kcal: 40, protein: 3, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['batch'],
     ing: 'soja-sec 300 g, koji 300 g, sel 120 g',
     timers: { 0: [43200, 'repos'], 1: [10800, 'feu'] },

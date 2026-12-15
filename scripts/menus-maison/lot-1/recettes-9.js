@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'cornichons-maison-au-vinaigre',
-    course: 'entree', timeMin: 840, difficulty: 2, kcal: 45, protein: 2, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'entree', timeMin: 840, difficulty: 2, kcal: 10, protein: 0, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['batch', 'economique', 'ete'],
     ing: 'cornichon-frais 1000 g, sel 50 g, vinaigre 500 ml, aneth 20 g, graines-moutarde 2 cc, ail 3 u, echalote 60 g, poivre 1 cc',
     timers: { 0: [43200, 'repos'], 3: [600, 'feu'] },

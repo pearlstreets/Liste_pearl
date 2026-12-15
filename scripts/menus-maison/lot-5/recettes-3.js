@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'confit-de-canard-maison',
-    course: 'plat', timeMin: 990, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'plat', timeMin: 990, difficulty: 2, kcal: 720, protein: 51, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['hiver', 'four', 'batch'],
     ing: 'cuisse-canard 1200 g, graisse-canard 1000 g, sel 4 cc, poivre 1 cc, thym 1 cc, laurier 2 u, ail 4 u, pomme-de-terre 800 g, persil 10 g',
     timers: { 0: [43200, 'repos'], 2: [10800, 'four'], 3: [1200, 'feu'] },

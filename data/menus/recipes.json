@@ -4246,22 +4246,22 @@
    },
    {
     "key": "lait",
-    "qty": 400,
+    "qty": 500,
     "unit": "ml"
    },
    {
     "key": "beurre",
-    "qty": 40,
+    "qty": 50,
     "unit": "g"
    },
    {
     "key": "farine",
-    "qty": 40,
+    "qty": 50,
     "unit": "g"
    },
    {
     "key": "fromage-rape",
-    "qty": 100,
+    "qty": 150,
     "unit": "g"
    },
    {
@@ -16261,7 +16261,7 @@
   "ingredients": [
    {
     "key": "haricots-blancs",
-    "qty": 530,
+    "qty": 795,
     "unit": "g"
    },
    {
@@ -36501,7 +36501,7 @@
    "sans-fruits-a-coque"
   ],
   "kcal": 580,
-  "protein": 27,
+  "protein": 21,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -38958,7 +38958,7 @@
    "economique"
   ],
   "kcal": 300,
-  "protein": 7,
+  "protein": 5,
   "leftoverOk": true,
   "keepDays": 7,
   "freezable": false,
@@ -39716,8 +39716,8 @@
    "sans-fruits-a-coque",
    "batch"
   ],
-  "kcal": 160,
-  "protein": 12,
+  "kcal": 40,
+  "protein": 3,
   "leftoverOk": true,
   "keepDays": 14,
   "freezable": true,
@@ -40916,8 +40916,8 @@
    "economique",
    "ete"
   ],
-  "kcal": 45,
-  "protein": 2,
+  "kcal": 10,
+  "protein": 0,
   "leftoverOk": true,
   "keepDays": 14,
   "freezable": false,
@@ -41946,7 +41946,7 @@
    "sans-fruits-a-coque",
    "batch"
   ],
-  "kcal": 180,
+  "kcal": 110,
   "protein": 0,
   "leftoverOk": true,
   "keepDays": 14,
@@ -42518,7 +42518,7 @@
    "ete",
    "sans-cuisson"
   ],
-  "kcal": 15,
+  "kcal": 6,
   "protein": 0,
   "leftoverOk": true,
   "keepDays": 2,
@@ -42574,7 +42574,7 @@
    "sans-fruits-a-coque",
    "batch"
   ],
-  "kcal": 70,
+  "kcal": 100,
   "protein": 0,
   "leftoverOk": true,
   "keepDays": 14,
@@ -45483,8 +45483,8 @@
    "sans-fruits-a-coque",
    "batch"
   ],
-  "kcal": 180,
-  "protein": 2,
+  "kcal": 70,
+  "protein": 1,
   "leftoverOk": true,
   "keepDays": 14,
   "freezable": true,
@@ -46336,7 +46336,7 @@
    "economique",
    "leger"
   ],
-  "kcal": 40,
+  "kcal": 50,
   "protein": 4,
   "leftoverOk": true,
   "keepDays": 2,
@@ -47881,7 +47881,7 @@
    "four"
   ],
   "kcal": 560,
-  "protein": 18,
+  "protein": 14,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -48069,8 +48069,8 @@
    "economique",
    "sans-cuisson"
   ],
-  "kcal": 360,
-  "protein": 1,
+  "kcal": 165,
+  "protein": 0,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -48125,7 +48125,7 @@
    "batch",
    "ete"
   ],
-  "kcal": 60,
+  "kcal": 38,
   "protein": 1,
   "leftoverOk": true,
   "keepDays": 14,
@@ -48511,7 +48511,7 @@
    "four"
   ],
   "kcal": 620,
-  "protein": 13,
+  "protein": 10,
   "leftoverOk": false,
   "keepDays": 1,
   "freezable": false,
@@ -48582,8 +48582,8 @@
    "ete",
    "four"
   ],
-  "kcal": 620,
-  "protein": 12,
+  "kcal": 480,
+  "protein": 10,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -48733,8 +48733,8 @@
    "economique",
    "four"
   ],
-  "kcal": 560,
-  "protein": 8,
+  "kcal": 440,
+  "protein": 5,
   "leftoverOk": true,
   "keepDays": 5,
   "freezable": true,
@@ -48921,8 +48921,8 @@
    "halal-possible",
    "sans-cuisson"
   ],
-  "kcal": 590,
-  "protein": 9,
+  "kcal": 210,
+  "protein": 3,
   "leftoverOk": true,
   "keepDays": 14,
   "freezable": false,
@@ -48979,7 +48979,7 @@
    "enfants"
   ],
   "kcal": 620,
-  "protein": 12,
+  "protein": 9,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -49220,8 +49220,8 @@
    "enfants",
    "four"
   ],
-  "kcal": 560,
-  "protein": 11,
+  "kcal": 370,
+  "protein": 7,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -49265,8 +49265,8 @@
    "sans-fruits-a-coque",
    "four"
   ],
-  "kcal": 600,
-  "protein": 13,
+  "kcal": 400,
+  "protein": 9,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -49333,8 +49333,8 @@
    "enfants",
    "four"
   ],
-  "kcal": 610,
-  "protein": 13,
+  "kcal": 430,
+  "protein": 9,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -49681,8 +49681,8 @@
    "sans-porc",
    "halal-possible"
   ],
-  "kcal": 450,
-  "protein": 9,
+  "kcal": 205,
+  "protein": 4,
   "leftoverOk": true,
   "keepDays": 14,
   "freezable": false,
@@ -50956,7 +50956,7 @@
    "four"
   ],
   "kcal": 720,
-  "protein": 42,
+  "protein": 51,
   "leftoverOk": true,
   "keepDays": 7,
   "freezable": true,
@@ -52257,8 +52257,8 @@
    "halal-possible",
    "sans-fruits-a-coque"
   ],
-  "kcal": 480,
-  "protein": 20,
+  "kcal": 330,
+  "protein": 12,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": true,
@@ -57653,8 +57653,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 640,
-  "protein": 34,
+  "kcal": 800,
+  "protein": 41,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,
@@ -57781,7 +57781,7 @@
    "automne"
   ],
   "kcal": 620,
-  "protein": 38,
+  "protein": 29,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": true,
@@ -58684,7 +58684,7 @@
    "batch",
    "automne"
   ],
-  "kcal": 260,
+  "kcal": 110,
   "protein": 0,
   "leftoverOk": true,
   "keepDays": 14,
@@ -58733,7 +58733,7 @@
    "printemps",
    "ete"
   ],
-  "kcal": 240,
+  "kcal": 80,
   "protein": 0,
   "leftoverOk": true,
   "keepDays": 14,
@@ -58788,7 +58788,7 @@
    "economique"
   ],
   "kcal": 300,
-  "protein": 6,
+  "protein": 8,
   "leftoverOk": true,
   "keepDays": 5,
   "freezable": true,

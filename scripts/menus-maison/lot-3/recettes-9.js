@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mayonnaise-maison',
-    course: 'entree', timeMin: 10, difficulty: 2, kcal: 360, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 10, difficulty: 2, kcal: 165, protein: 0, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'economique'],
     ing: 'oeuf 1 u, moutarde 1 cc, huile-tournesol 250 ml, vinaigre 1 cc, sel 0.25 cc, poivre 0.25 cc',
     timers: {},
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'ketchup-maison',
-    course: 'entree', timeMin: 90, difficulty: 1, kcal: 60, protein: 1, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'entree', timeMin: 90, difficulty: 1, kcal: 38, protein: 1, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['batch', 'ete'],
     ing: 'tomate 1500 g, oignon 150 g, ail 2 u, sucre-roux 80 g, vinaigre-cidre 100 ml, concentre-tomate 70 g, paprika 1 cc, cannelle 0.25 cc, clou-girofle 2 g, sel 1 cc, poivre 0.25 cc',
     timers: { 1: [2400, 'feu'], 3: [1500, 'feu'] },

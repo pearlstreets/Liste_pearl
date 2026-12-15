@@ -329,7 +329,7 @@ module.exports = [
   },
   {
     id: 'eau-infusee-concombre-citron-menthe',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 15, protein: 0, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 6, protein: 0, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['sans-cuisson', 'ete', 'leger', 'enfants'],
     ing: 'concombre 1 u, citron 1 u, menthe 10 g, fraise 100 g, glacons 12 u',
     timers: { 1: [3600, 'repos'] },

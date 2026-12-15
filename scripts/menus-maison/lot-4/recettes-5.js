@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'nougat-blanc-amandes-pistaches',
-    course: 'dessert', timeMin: 780, difficulty: 3, kcal: 450, protein: 9, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'dessert', timeMin: 780, difficulty: 3, kcal: 205, protein: 4, leftoverOk: true, keepDays: 14, freezable: false,
     tags: [],
     ing: 'pain-azyme 2 u, amande 200 g, pistache 60 g, miel 150 g, sucre 200 g, sirop-glucose 50 g, oeuf 1 u',
     timers: { 0: [600, 'four'], 4: [43200, 'repos'] },

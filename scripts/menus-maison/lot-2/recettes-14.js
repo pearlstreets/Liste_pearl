@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tonic-maison-quinquina-agrumes',
-    course: 'boisson', timeMin: 40, difficulty: 2, kcal: 70, protein: 0, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'boisson', timeMin: 40, difficulty: 2, kcal: 100, protein: 0, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['batch'],
     ing: 'ecorce-quinquina 15 g, acide-citrique 15 g, citron 1 u, citron-vert 1 u, citronnelle 1 u, sucre 300 g, eau-gazeuse 2000 ml, glacons 20 u',
     timers: { 1: [1200, 'feu'], 2: [86400, 'repos'] },

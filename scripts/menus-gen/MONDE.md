@@ -49,3 +49,14 @@ Le script copie `scripts/menus-gen/s3_monde.py` et `build/monde-cdn/<HASH>/` sur
 ```bash
 node scripts/menus-gen/publier-monde.js --verifier   # HEAD sur chaque fichier du HASH, code 1 s'il en manque
 ```
+
+## Valeurs nutritionnelles : portions réelles et part mangée
+
+Le tableau de la fiche (`nutritionOf`, `lib/menus/ficheInfos.js`) n'apparaît que si les kcal recalculées par ingrédients restent à 25 % ou moins de celles de la recette. Ce seuil ne se relève pas. `data/menus/nutrition-portions.json`, clé = id de la recette (`w-…` pour le monde, avec `recette: "pays/id"`), dit ce que les quantités ne disent pas :
+
+- `portions` et `portion` : nombre réel de portions de la recette entière (12 pains au chocolat, 14 cuillères de mayonnaise), quand ce n'est pas 4. `servings` reste à 4 : quantités, courses, coût et nombre de personnes ne changent pas ;
+- `consomme` : part mangée ou bue d'un ingrédient filtré, pressé, égoutté ou d'un bain de friture, de 0 à 1 ; ou un objet `{ kcal, lipides, glucides, proteines, fibres, sel }` quand les nutriments ne partent pas ensemble (petit-lait, jaune d'œuf seul, jus sans fibres) ;
+- `tolerance` : écart admis en kcal (5 au plus), boissons de 20 kcal au plus, à cause de l'arrondi à la dizaine ;
+- `raison`, obligatoire : d'où viennent le nombre et la part ; `estimation: true`.
+
+Ne jamais choisir un nombre de portions ou une part pour retomber sur les kcal annoncées : fixer d'abord la portion et la part d'après la recette, puis corriger les kcal de la recette à la source si elles sont fausses. Contrôle : `__tests__/menus-nutrition-portions.test.js`.

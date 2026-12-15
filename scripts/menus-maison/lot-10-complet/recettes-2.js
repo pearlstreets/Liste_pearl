@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sirop-de-grenadine-maison',
-    course: 'boisson', timeMin: 40, difficulty: 1, kcal: 260, protein: 0, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'boisson', timeMin: 40, difficulty: 1, kcal: 110, protein: 0, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['batch', 'enfants', 'automne'],
     ing: 'grenade 4 u, sucre 300 g, citron 1 u',
     timers: { 2: [900, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'sirop-de-fleurs-de-sureau-maison',
-    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 240, protein: 0, leftoverOk: true, keepDays: 14, freezable: true,
+    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 80, protein: 0, leftoverOk: true, keepDays: 14, freezable: true,
     tags: ['batch', 'printemps', 'ete', 'economique'],
     ing: 'fleur-sureau 20 u, sucre 1000 g, citron 2 u, acide-citrique 2 cc',
     timers: { 2: [86400, 'repos'], 3: [300, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'pate-d-azuki-maison',
-    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 300, protein: 6, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 120, difficulty: 2, kcal: 300, protein: 8, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['batch', 'economique'],
     ing: 'haricot-azuki 250 g, sucre 200 g, sel 0.25 cc',
     timers: { 1: [300, 'feu'], 2: [4800, 'feu'], 3: [900, 'feu'] },

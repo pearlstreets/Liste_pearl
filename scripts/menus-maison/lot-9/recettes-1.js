@@ -264,7 +264,7 @@ module.exports = [
   },
   {
     id: 'tete-de-veau-sauce-gribiche',
-    course: 'plat', timeMin: 190, difficulty: 2, kcal: 640, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 190, difficulty: 2, kcal: 800, protein: 41, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne'],
     ing: 'tete-veau 1200 g, carotte 300 g, poireau 200 g, oignon 150 g, clou-girofle 0.5 cc, laurier 2 u, thym 1 cc, vinaigre 4 cs, pomme-de-terre 800 g, oeuf 3 u, moutarde 1 cs, huile-tournesol 150 ml, capres 1 cs, cornichon 40 g, persil 10 g, estragon-frais 5 g, ciboulette 5 g, sel 2 cc, poivre 1 cc',
     timers: { 1: [9000, 'feu'], 2: [1500, 'feu'], 3: [600, 'feu'] },
@@ -351,7 +351,7 @@ module.exports = [
   },
   {
     id: 'langue-de-boeuf-sauce-piquante',
-    course: 'plat', timeMin: 200, difficulty: 2, kcal: 620, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 200, difficulty: 2, kcal: 620, protein: 29, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'langue-boeuf 1200 g, carotte 300 g, oignon 200 g, clou-girofle 0.5 cc, laurier 2 u, thym 1 cc, echalote 60 g, vinaigre 4 cs, vin-blanc 150 ml, concentre-tomate 30 g, farine 20 g, beurre 30 g, cornichon 60 g, persil 10 g, pomme-de-terre 800 g, sel 2 cc, poivre 1 cc',
     timers: { 0: [10800, 'feu'], 2: [900, 'feu'] },
