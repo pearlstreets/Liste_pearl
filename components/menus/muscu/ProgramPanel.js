@@ -528,7 +528,7 @@ export default function ProgramPanel() {
                   hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
                   style={s.dayGear}
                 >
-                  <Ionicons name="ellipsis-horizontal" size={18} color={A.white} />
+                  <Ionicons name="ellipsis-horizontal" size={18} color="#FFFFFF" />
                 </TouchableOpacity>
               ) : (
                 <View style={s.tag}>
@@ -934,7 +934,7 @@ const s = creerStyles(() => ({
     marginBottom: ESPACE.xs,
   },
   openDay: { fontSize: 11, fontWeight: '800', letterSpacing: 0.6, color: MARCHE.accent, textTransform: 'uppercase' },
-  openName: { fontSize: 18, lineHeight: 22, fontWeight: '800', color: A.white, marginRight: 8, marginTop: 2 },
+  openName: { fontSize: 18, lineHeight: 22, fontWeight: '800', color: '#FFFFFF', marginRight: 8, marginTop: 2 },
   openMeta: { fontSize: 12, fontWeight: '600', color: 'rgba(255,255,255,0.75)', marginTop: 2 },
   tag: {
     backgroundColor: MARCHE.accent,
