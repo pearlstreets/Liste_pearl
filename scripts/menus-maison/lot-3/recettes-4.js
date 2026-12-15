@@ -211,7 +211,7 @@ module.exports = [
   },
   {
     id: 'fumet-poisson-maison',
-    course: 'entree', timeMin: 40, difficulty: 2, kcal: 40, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 2, kcal: 50, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'leger'],
     ing: 'aretes-poisson 1000 g, oignon 100 g, echalote 40 g, poireau 100 g, champignon 100 g, vin-blanc 200 ml, beurre 20 g, laurier 1 u, thym 0.5 cc, poivre 0.25 cc',
     timers: { 1: [300, 'feu'], 2: [1200, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'barszcz-czerwony-bouillon-betterave-clair',
-    course: 'entree', timeMin: 80, difficulty: 1, kcal: 110, protein: 3, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'entree', timeMin: 80, difficulty: 1, kcal: 70, protein: 2, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'leger'],
     ing: 'betterave 800 g, carotte 150 g, celeri-rave 150 g, oignon 100 g, ail 3 u, laurier 2 u, origan 1 cc, vinaigre-cidre 3 cs, sucre 10 g, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [3000, 'feu'], 2: [600, 'repos'] },

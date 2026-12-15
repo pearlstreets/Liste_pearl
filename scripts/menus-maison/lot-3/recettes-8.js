@@ -178,7 +178,7 @@ module.exports = [
   },
   {
     id: 'pains-saucisses-feuilletes',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 560, protein: 18, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 560, protein: 14, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'enfants', 'batch'],
     ing: 'pate-feuilletee 2 u, saucisse 400 g, moutarde 2 cc, oeuf 1 u, herbes 1 cc',
     timers: { 3: [1500, 'four'] },

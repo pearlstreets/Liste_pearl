@@ -103,7 +103,7 @@ module.exports = [
   },
   {
     id: 'gateau-breton',
-    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 560, protein: 8, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'dessert', timeMin: 60, difficulty: 1, kcal: 440, protein: 5, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['four', 'economique'],
     ing: 'beurre-demi-sel 200 g, sucre 200 g, oeuf 6 u, farine 250 g',
     timers: { 3: [2400, 'four'] },
@@ -367,7 +367,7 @@ module.exports = [
   },
   {
     id: 'calissons-maison',
-    course: 'dessert', timeMin: 1500, difficulty: 2, kcal: 590, protein: 9, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'dessert', timeMin: 1500, difficulty: 2, kcal: 210, protein: 3, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['sans-cuisson'],
     ing: 'amande-poudre 200 g, fruits-confits 150 g, sucre-glace 350 g, eau-fleur-oranger 1 cc, oeuf 1 u, pain-azyme 2 u',
     timers: { 4: [86400, 'repos'] },

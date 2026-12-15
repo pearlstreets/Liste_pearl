@@ -292,7 +292,7 @@ module.exports = [
   },
   {
     id: 'croquembouche-choux-caramel',
-    course: 'dessert', timeMin: 180, difficulty: 3, kcal: 620, protein: 13, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'dessert', timeMin: 180, difficulty: 3, kcal: 620, protein: 10, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['four'],
     ing: 'beurre 80 g, sel 1 g, farine 100 g, oeuf 7 u, lait 500 ml, gousse-vanille 1 u, sucre 330 g, maizena 40 g',
     timers: { 1: [1500, 'four'], 2: [120, 'feu'], 4: [600, 'feu'] },
@@ -393,7 +393,7 @@ module.exports = [
   },
   {
     id: 'framboisier-creme-mousseline',
-    course: 'dessert', timeMin: 300, difficulty: 3, kcal: 620, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 300, difficulty: 3, kcal: 480, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'ete'],
     ing: 'oeuf 7 u, sucre 200 g, farine 120 g, beurre 130 g, lait 300 ml, vanille 1 cc, maizena 25 g, framboise 400 g, pate-amande 150 g',
     timers: { 1: [1500, 'four'], 2: [120, 'feu'], 5: [10800, 'repos'] },

@@ -325,7 +325,7 @@ module.exports = [
   },
   {
     id: 'pickled-fish-cap-merlu-oignons-curry-vinaigre',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 480, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 630, protein: 45, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'printemps'],
     ing: 'merlu 800 g, farine 40 g, huile-tournesol 6 cs, oignon 500 g, vinaigre 15 cs, sucre 80 g, curry 2 cs, curcuma 1 cc, laurier 4 u, piment-frais 1 u, sel 1 cc, poivre 1 cc, pain-campagne 8 u',
     timers: { 0: [360, 'feu'], 1: [300, 'feu'], 2: [480, 'feu'] },

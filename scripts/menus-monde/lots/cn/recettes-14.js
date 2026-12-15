@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'yue-bing-gateaux-lune-adaptes-azuki',
-    course: 'dessert', timeMin: 110, difficulty: 3, kcal: 330, protein: 6, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'dessert', timeMin: 110, difficulty: 3, kcal: 250, protein: 5, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['automne', 'four'],
     ing: 'miel 120 g, huile-tournesol 4 cs, bicarbonate 0.25 cc, farine 250 g, pate-azuki 500 g, oeuf 1 u',
     timers: { 0: [3600, 'repos'], 2: [300, 'four'], 3: [720, 'four'] },

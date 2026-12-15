@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'limoncello-maison-citron',
-    course: 'boisson', timeMin: 30, difficulty: 2, kcal: 180, protein: 0, leftoverOk: true, keepDays: 14, freezable: false,
+    course: 'boisson', timeMin: 30, difficulty: 2, kcal: 110, protein: 0, leftoverOk: true, keepDays: 14, freezable: false,
     tags: ['batch'],
     ing: 'vodka 700 ml, citron 6 u, sucre 400 g',
     timers: { 1: [604800, 'repos'], 2: [300, 'feu'] },

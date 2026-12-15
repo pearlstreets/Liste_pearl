@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'donuts-glaces-au-sucre',
-    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 620, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'dessert', timeMin: 150, difficulty: 2, kcal: 620, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['enfants'],
     ing: 'farine 500 g, lait 260 ml, beurre 60 g, sucre 60 g, oeuf 2 u, levure-boulangere 7 g, sel 5 g, huile-tournesol 1000 ml, sucre-glace 200 g, vanille 1 cc',
     timers: { 1: [3600, 'repos'], 2: [1800, 'repos'], 3: [120, 'feu'] },
@@ -350,7 +350,7 @@ module.exports = [
   },
   {
     id: 'pains-au-chocolat-maison',
-    course: 'petit-dejeuner', timeMin: 170, difficulty: 2, kcal: 560, protein: 11, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 170, difficulty: 2, kcal: 370, protein: 7, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'pate-levee-feuilletee 1000 g, chocolat-noir 120 g, oeuf 1 u',
     timers: { 2: [7200, 'repos'], 3: [1080, 'four'] },

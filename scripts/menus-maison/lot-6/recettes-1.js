@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'suppli-romains',
-    course: 'entree', timeMin: 80, difficulty: 2, kcal: 480, protein: 20, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 80, difficulty: 2, kcal: 330, protein: 12, leftoverOk: true, keepDays: 2, freezable: true,
     tags: [],
     ing: 'riz-arborio 300 g, boeuf-hache 200 g, tomate-concassee 400 g, oignon 80 g, bouillon 1 u, mozzarella 125 g, parmesan 40 g, oeuf 2 u, farine 50 g, chapelure 150 g, huile-olive 2 cs, huile-tournesol 1000 ml, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [1080, 'feu'], 3: [270, 'feu'] },

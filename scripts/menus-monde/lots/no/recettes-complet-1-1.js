@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'bringebaersaft-sirop-framboise-norvege',
-    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 190, protein: 1, leftoverOk: true, keepDays: 7, freezable: true,
+    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 100, protein: 0, leftoverOk: true, keepDays: 7, freezable: true,
     tags: ['ete', 'enfants'],
     ing: 'framboise-surgelee 600 g, sucre 250 g, citron 1 u',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'] },

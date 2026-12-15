@@ -89,7 +89,9 @@ describe('couverture sur toutes les recettes', () => {
     // 15/12/2026, recettes écartées reprises une par une (huile de friture, poids avec os ou coquille, infusions,
     // glace en ml, quantités, kcal annoncées) : 16 316 recettes sur 16 419 avec tableau (99,4 %). Les 103 restantes
     // sont surtout des bases au rendement supérieur à 4 parts et des préparations filtrées, pressées ou égouttées.
-    expect(n.tab / all.length).toBeGreaterThan(0.993);
+    // 15/12/2026, nombre réel de portions et part filtrée, pressée ou jetée (data/menus/nutrition-portions.json),
+    // deux plats aux quantités trop faibles corrigés : les 16 419 recettes ont un tableau.
+    expect(n.tab / all.length).toBeGreaterThan(0.999);
     expect(n.per100).toBeGreaterThan(2000);
     expect(par.glucides).toBe(n.tab);
     expect(par.proteines).toBe(n.tab);

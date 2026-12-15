@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'pains-aux-raisins-maison',
-    course: 'petit-dejeuner', timeMin: 180, difficulty: 2, kcal: 600, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 180, difficulty: 2, kcal: 400, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four'],
     ing: 'raisins-secs 120 g, lait 250 ml, oeuf 3 u, sucre 50 g, maizena 20 g, vanille 1 cc, pate-levee-feuilletee 1000 g',
     timers: { 1: [120, 'feu'], 3: [7200, 'repos'], 4: [1200, 'four'] },
@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'pains-suisses-maison',
-    course: 'petit-dejeuner', timeMin: 180, difficulty: 2, kcal: 610, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'petit-dejeuner', timeMin: 180, difficulty: 2, kcal: 430, protein: 9, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four', 'enfants'],
     ing: 'lait 300 ml, vanille 1 cc, oeuf 3 u, sucre 60 g, maizena 25 g, pate-levee-feuilletee 1000 g, pepites-chocolat 120 g',
     timers: { 0: [120, 'feu'], 3: [7200, 'repos'], 4: [1080, 'four'] },
