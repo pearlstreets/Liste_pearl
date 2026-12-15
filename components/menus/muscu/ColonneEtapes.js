@@ -118,6 +118,9 @@ export function ColonneEtapesVue({
           <Text style={s.legendeTxt} numberOfLines={2} maxFontSizeMultiplier={1.2}>
             {recup}
           </Text>
+          <Text style={s.legendeTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+            {secondes(reposApres)}
+          </Text>
         </View>
       </View>
     );

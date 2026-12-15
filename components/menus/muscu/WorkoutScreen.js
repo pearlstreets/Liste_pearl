@@ -372,6 +372,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const { width: largeurEcran } = useWindowDimensions();
   // Colonne des étapes à gauche de l'animation (demande du 16/12) : environ 38 % de la largeur utile.
   const colW = Math.round(Math.max(136, (largeurEcran - 2 * TAILLES.marge) * 0.38));
+  // Largeur de la grande animation à droite de la colonne (16:9, en haut, face à la carte en cours).
+  const sceneW = Math.max(0, largeurEcran - colW - 2 * TAILLES.marge - ESPACE.m - 4);
   // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
   useEffect(() => {
     marquerSeanceAffichee(true);
@@ -1466,27 +1468,30 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   }
                 />
                 <View style={s.scene}>
-                  {rest ? (
-                    <ChronoRepos
-                      rest={{ end: rest.end, total: rest.total }}
-                      size={Math.round(Math.min(largeurEcran - colW - 2 * TAILLES.marge - ESPACE.m, colW) * 0.8)}
-                      texte
-                      vertical
-                      t={t}
-                    />
-                  ) : cAnim ? (
-                    <AnimLoop
-                      anim={cAnim}
-                      playing={!player}
-                      repMs={sec ? undefined : tempo}
-                      frame={clockOn ? fi : undefined}
-                      radius={0}
-                      resizeMode="contain"
-                      style={s.animScene}
-                    />
-                  ) : null}
-                  {/* Son (voix, musique, bruitages) en bas à droite de l'animation ou du chrono (demande du 16/12) */}
-                  <BoutonSon t={t} style={s.sonScene} />
+                  {/* Animation (ou grand chrono au repos) en haut, face à la carte en cours ; son (voix, musique,
+                      bruitages) en bas à droite de l'animation ou du chrono (demande du 16/12). */}
+                  <View style={[s.animCadre, { marginTop: Math.max(0, Math.round(colW * 0.31 - sceneW * 9 / 32)) }]}>
+                    {rest ? (
+                      <ChronoRepos
+                        rest={{ end: rest.end, total: rest.total }}
+                        size={Math.round(Math.min(largeurEcran - colW - 2 * TAILLES.marge - ESPACE.m, colW) * 0.8)}
+                        texte
+                        vertical
+                        t={t}
+                      />
+                    ) : cAnim ? (
+                      <AnimLoop
+                        anim={cAnim}
+                        playing={!player}
+                        repMs={sec ? undefined : tempo}
+                        frame={clockOn ? fi : undefined}
+                        radius={0}
+                        resizeMode="contain"
+                        style={s.animScene}
+                      />
+                    ) : null}
+                    <BoutonSon t={t} style={s.sonScene} />
+                  </View>
                 </View>
               </View>
               {/* Exercice terminé (toutes ses séries faites) : carte à partager pendant le repos qui suit. */}
@@ -2206,9 +2211,10 @@ const s = creerStyles(() => ({
   trait: { height: StyleSheet.hairlineWidth * 2, backgroundColor: A.ring, marginTop: ESPACE.s },
   sousTitre: { fontSize: 18, lineHeight: 23, fontWeight: '500', color: A.muted, textAlign: 'center', marginTop: ESPACE.s, marginBottom: ESPACE.m },
   etapes: { flexDirection: 'row', alignItems: 'stretch', marginBottom: ESPACE.m },
-  scene: { flex: 1, marginLeft: ESPACE.m + 4, minHeight: 180, alignItems: 'center', justifyContent: 'center', backgroundColor: A.bg },
+  scene: { flex: 1, marginLeft: ESPACE.m + 4, minHeight: 180, alignItems: 'center', justifyContent: 'flex-start', backgroundColor: A.bg },
   sonScene: { position: 'absolute', right: 6, bottom: 6 },
-  animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
+  animScene: { width: '100%', backgroundColor: 'transparent' },
+  animCadre: { width: '100%', alignItems: 'center', minHeight: 56 },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
