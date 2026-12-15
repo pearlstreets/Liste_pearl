@@ -456,6 +456,8 @@
     "apparenceAutoSub": "يتبع إعداد الهاتف",
     "vibrations": "الاهتزاز",
     "vibrationsSub": "استجابة لمسية خفيفة عند التأشير أو الإضافة إلى السلة أو التأكيد",
+    "sons": "الأصوات",
+    "sonsSub": "مؤثرات صوتية خفيفة أثناء الطهي والتمرين والتسوق. يرنّ تنبيه انتهاء المؤقت دائمًا",
     "apparenceClair": "فاتح",
     "apparenceSombre": "داكن",
     "mealSportSettings": "إعدادات الوجبات والرياضة",
@@ -1741,7 +1743,7 @@
       "steps": "طريقة التحضير",
       "note": "ملاحظتي",
       "notePlaceholder": "نصائحكم، تعديلاتكم...",
-      "cook": "الطبخ خطوة بخطوة",
+      "cook": "الطبخ خطوة بخطوة",
       "share": "مشاركة",
       "favorite": "مفضل",
       "missingTitle": "الوصفة غير موجودة",
@@ -1753,7 +1755,7 @@
       "cookedTimes_few": "تم الطهي {{count}} مرات",
       "cookedTimes_many": "تم الطهي {{count}} مرة",
       "cookedTimes_other": "تم الطهي {{count}} مرة",
-      "addToList": "أضيفوا إلى قائمتي",
+      "addToList": "أضيفوا إلى قائمتي",
       "pickTitle": "اختاروا المنتجات",
       "selectAll": "تحديد الكل",
       "selectNone": "إلغاء تحديد الكل",
@@ -1842,7 +1844,7 @@
       "reset": "إعادة الضبط",
       "prev": "السابق",
       "next": "التالي",
-      "done": "تم، بالصحة والعافية",
+      "done": "تم، بالصحة والعافية",
       "k": {
         "forPersons": "لـ {{count}}",
         "doneOf": "{{n}} من {{total}} منجزة",
@@ -1899,7 +1901,82 @@
         "repris": "استئناف من الخطوة {{n}}"
       },
       "alarmOff": "المنبه في الخلفية متوقف. لن ترن المؤقتات إذا كان التطبيق مغلقا.",
-      "alarmSettings": "الإعدادات"
+      "alarmSettings": "الإعدادات",
+      "v2": {
+        "allSteps": "كل الخطوات",
+        "doneSteps_zero": "لا خطوات منجزة",
+        "doneSteps_one": "خطوة واحدة منجزة",
+        "doneSteps_two": "خطوتان منجزتان",
+        "doneSteps_few": "{{count}} خطوات منجزة",
+        "doneSteps_many": "{{count}} خطوة منجزة",
+        "doneSteps_other": "{{count}} خطوة منجزة",
+        "moreSteps_zero": "لا خطوات أخرى",
+        "moreSteps_one": "عرض خطوة أخرى",
+        "moreSteps_two": "عرض خطوتين أخريين",
+        "moreSteps_few": "عرض {{count}} خطوات أخرى",
+        "moreSteps_many": "عرض {{count}} خطوة أخرى",
+        "moreSteps_other": "عرض {{count}} خطوة أخرى",
+        "next": "بعد ذلك",
+        "finish": "إنهاء",
+        "waiting": "في الانتظار",
+        "timerKeepsRunning": "المؤقت مستمر: يمكنكم الانتقال إلى الخطوة التالية.",
+        "meta": {
+          "min": "{{min}} د",
+          "steps_zero": "لا خطوات",
+          "steps_one": "خطوة واحدة",
+          "steps_two": "خطوتان",
+          "steps_few": "{{count}} خطوات",
+          "steps_many": "{{count}} خطوة",
+          "steps_other": "{{count}} خطوة"
+        },
+        "prep": {
+          "ahead": "ما يلزم تجهيزه",
+          "oven": "الفرن",
+          "ovenTemp": "الفرن على {{temp}} °م",
+          "stove": "الموقد",
+          "rest": "وقت الراحة",
+          "restMin": "راحة {{min}} د",
+          "timers": "المؤقتات",
+          "ready": "{{n}} من {{total}} جاهزة",
+          "tickHint": "المسوا المكوّن عند تجهيزه.",
+          "start": "لنبدأ"
+        },
+        "end": {
+          "photo": "التقاط صورة",
+          "retake": "إعادة التصوير",
+          "share": "مشاركة طبقي",
+          "shareMsg": "طبخت «{{recipe}}» مع Pearl List!",
+          "shareMsgN_zero": "طبخت «{{recipe}}» مع Pearl List!",
+          "shareMsgN_one": "طبخت «{{recipe}}» مع Pearl List. أول وجبة منزلية!",
+          "shareMsgN_two": "طبخت «{{recipe}}» مع Pearl List. وجبتان منزليتان حتى الآن!",
+          "shareMsgN_few": "طبخت «{{recipe}}» مع Pearl List. {{count}} وجبات منزلية حتى الآن!",
+          "shareMsgN_many": "طبخت «{{recipe}}» مع Pearl List. {{count}} وجبة منزلية حتى الآن!",
+          "shareMsgN_other": "طبخت «{{recipe}}» مع Pearl List. {{count}} وجبة منزلية حتى الآن!",
+          "meals_zero": "وجبات منزلية",
+          "meals_one": "وجبة منزلية",
+          "meals_two": "وجبتان منزليتان",
+          "meals_few": "وجبات منزلية",
+          "meals_many": "وجبة منزلية",
+          "meals_other": "وجبة منزلية",
+          "weeks_zero": "أسابيع متتالية",
+          "weeks_one": "أسبوع متتالٍ",
+          "weeks_two": "أسبوعان متتاليان",
+          "weeks_few": "أسابيع متتالية",
+          "weeks_many": "أسبوعًا متتاليًا",
+          "weeks_other": "أسبوع متتالٍ",
+          "nextMilestone_zero": "وصلتم إلى {{palier}}.",
+          "nextMilestone_one": "وجبة واحدة أخرى للوصول إلى {{palier}}.",
+          "nextMilestone_two": "وجبتان أخريان للوصول إلى {{palier}}.",
+          "nextMilestone_few": "{{count}} وجبات أخرى للوصول إلى {{palier}}.",
+          "nextMilestone_many": "{{count}} وجبة أخرى للوصول إلى {{palier}}.",
+          "nextMilestone_other": "{{count}} وجبة أخرى للوصول إلى {{palier}}."
+        },
+        "quit": {
+          "title": "مغادرة الوصفة؟",
+          "body": "يُحفظ تقدّمكم ومؤقتاتكم: ستكملون من حيث توقفتم.",
+          "stay": "متابعة الطبخ"
+        }
+      }
     },
     "shop": {
       "title": "مشترياتي",
@@ -4407,7 +4484,7 @@
         "ingredientsFor": "المكونات لـ",
         "step": "الخطوة {{n}}",
         "tip": "نصيحة",
-        "addToMenu": "إضافة إلى القائمة",
+        "addToMenu": "إضافة إلى القائمة",
         "removeFromMenu": "إزالة من القائمة"
       },
       "intro": {
@@ -5458,7 +5535,7 @@
       "reprise_garde_record_few": "رقمكم القياسي لـ {{count}} أسابيع متتالية محفوظ.",
       "reprise_garde_record_many": "رقمكم القياسي لـ {{count}} أسبوعًا متتاليًا محفوظ.",
       "reprise_garde_record_other": "رقمكم القياسي لـ {{count}} أسبوع متتالٍ محفوظ.",
-      "reprise_action": "الاستئناف بدءًا من اليوم"
+      "reprise_action": "الاستئناف بدءًا من اليوم"
     }
   },
   "counts": {

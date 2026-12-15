@@ -453,6 +453,8 @@
     "apparenceAutoSub": "Följer telefonens inställning",
     "vibrations": "Vibrationer",
     "vibrationsSub": "En lätt haptisk återkoppling när du bockar av, lägger i varukorgen eller bekräftar",
+    "sons": "Ljud",
+    "sonsSub": "Små ljudeffekter när ni lagar mat, tränar och handlar. Larmet när timern är slut ljuder alltid",
     "apparenceClair": "Ljust",
     "apparenceSombre": "Mörkt",
     "mealSportSettings": "Inställningar för måltider och träning",
@@ -1717,7 +1719,7 @@
       "steps": "Tillagning",
       "note": "Mitt tips",
       "notePlaceholder": "Dina tips, dina ändringar...",
-      "cook": "Laga steg för steg",
+      "cook": "Laga steg för steg",
       "share": "Dela",
       "favorite": "Favorit",
       "missingTitle": "Receptet kunde inte hittas",
@@ -1725,7 +1727,7 @@
       "cookedTimes": "Tillagad {{count}} gånger",
       "cookedTimes_one": "Tillagad {{count}} gång",
       "cookedTimes_other": "Tillagad {{count}} gånger",
-      "addToList": "Lägg till i min lista",
+      "addToList": "Lägg till i min lista",
       "pickTitle": "Välj produkter",
       "selectAll": "Markera alla",
       "selectNone": "Avmarkera alla",
@@ -1811,7 +1813,7 @@
       "reset": "Återställ",
       "prev": "Föregående",
       "next": "Nästa",
-      "done": "Klart, smaklig måltid",
+      "done": "Klart, smaklig måltid",
       "k": {
         "forPersons": "För {{count}}",
         "doneOf": "{{n}} av {{total}} klara",
@@ -1868,7 +1870,54 @@
         "repris": "Återupptaget vid steg {{n}}"
       },
       "alarmOff": "Larmet i bakgrunden är avstängt. Timrarna ringer inte om appen är stängd.",
-      "alarmSettings": "Inställningar"
+      "alarmSettings": "Inställningar",
+      "v2": {
+        "allSteps": "Alla steg",
+        "doneSteps_one": "{{count}} steg klart",
+        "doneSteps_other": "{{count}} steg klara",
+        "moreSteps_one": "Visa {{count}} steg till",
+        "moreSteps_other": "Visa {{count}} steg till",
+        "next": "Härnäst",
+        "finish": "Avsluta",
+        "waiting": "Väntar",
+        "timerKeepsRunning": "Timern fortsätter: ni kan gå vidare till nästa steg.",
+        "meta": {
+          "min": "{{min}} min",
+          "steps_one": "{{count}} steg",
+          "steps_other": "{{count}} steg"
+        },
+        "prep": {
+          "ahead": "Förbered",
+          "oven": "Ugn",
+          "ovenTemp": "Ugn på {{temp}} °C",
+          "stove": "Spis",
+          "rest": "Vilotid",
+          "restMin": "Vila {{min}} min",
+          "timers": "Timers",
+          "ready": "{{n}} av {{total}} klara",
+          "tickHint": "Tryck på en ingrediens när den är framme.",
+          "start": "Nu kör vi"
+        },
+        "end": {
+          "photo": "Ta ett foto",
+          "retake": "Ta om fotot",
+          "share": "Dela min rätt",
+          "shareMsg": "Jag lagade ”{{recipe}}” med Pearl List!",
+          "shareMsgN_one": "Jag lagade ”{{recipe}}” med Pearl List. Redan {{count}} hemlagad måltid!",
+          "shareMsgN_other": "Jag lagade ”{{recipe}}” med Pearl List. Redan {{count}} hemlagade måltider!",
+          "meals_one": "hemlagad måltid",
+          "meals_other": "hemlagade måltider",
+          "weeks_one": "vecka i rad",
+          "weeks_other": "veckor i rad",
+          "nextMilestone_one": "{{count}} måltid till för att nå {{palier}} måltider.",
+          "nextMilestone_other": "{{count}} måltider till för att nå {{palier}} måltider."
+        },
+        "quit": {
+          "title": "Lämna receptet?",
+          "body": "Era framsteg och timers sparas: ni fortsätter där ni slutade.",
+          "stay": "Fortsätt laga mat"
+        }
+      }
     },
     "shop": {
       "title": "Mina inköp",
@@ -4086,7 +4135,7 @@
         "ingredientsFor": "Ingredienser för",
         "step": "Steg {{n}}",
         "tip": "Tips",
-        "addToMenu": "Lägg till i menyn",
+        "addToMenu": "Lägg till i menyn",
         "removeFromMenu": "Ta bort från menyn"
       },
       "intro": {
@@ -4995,7 +5044,7 @@
       "reprise_garde_record_one": "Ditt rekord på {{count}} vecka i rad finns kvar.",
       "reprise_garde_record_many": "Ditt rekord på {{count}} veckor i rad finns kvar.",
       "reprise_garde_record_other": "Ditt rekord på {{count}} veckor i rad finns kvar.",
-      "reprise_action": "Börja om från i dag"
+      "reprise_action": "Börja om från i dag"
     }
   },
   "counts": {

@@ -453,6 +453,8 @@
     "apparenceAutoSub": "Segue l'impostazione del telefono",
     "vibrations": "Vibrazioni",
     "vibrationsSub": "Un leggero riscontro tattile quando spunti, aggiungi al carrello o confermi",
+    "sons": "Suoni",
+    "sonsSub": "Piccoli effetti sonori mentre cucina, si allena e fa la spesa. L'allarme di fine timer suona sempre",
     "apparenceClair": "Chiaro",
     "apparenceSombre": "Scuro",
     "mealSportSettings": "Impostazioni di pasti e sport",
@@ -1717,7 +1719,7 @@
       "steps": "Preparazione",
       "note": "Il mio appunto",
       "notePlaceholder": "I Suoi consigli, i Suoi aggiustamenti...",
-      "cook": "Cucinare passo dopo passo",
+      "cook": "Cucinare passo dopo passo",
       "share": "Condividere",
       "favorite": "Preferito",
       "missingTitle": "Ricetta non trovata",
@@ -1726,7 +1728,7 @@
       "cookedTimes_one": "Cucinata {{count}} volta",
       "cookedTimes_many": "Cucinata {{count}} volte",
       "cookedTimes_other": "Cucinata {{count}} volte",
-      "addToList": "Aggiungere alla mia lista",
+      "addToList": "Aggiungere alla mia lista",
       "pickTitle": "Scelga i prodotti",
       "selectAll": "Seleziona tutto",
       "selectNone": "Deseleziona tutto",
@@ -1812,7 +1814,7 @@
       "reset": "Azzera",
       "prev": "Precedente",
       "next": "Successivo",
-      "done": "Terminato, buon appetito",
+      "done": "Terminato, buon appetito",
       "k": {
         "forPersons": "Per {{count}}",
         "doneOf": "{{n}} su {{total}} fatte",
@@ -1821,7 +1823,7 @@
         "optimized": "Ordine ottimizzato: {{opt}} min invece di {{seq}}",
         "now": "DA FARE ORA",
         "idle": "NIENTE DA FARE PER ORA",
-        "launchCook": "Avvii la cottura",
+        "launchCook": "Avvii la cottura",
         "heatSelf": "Si scalda da solo per {{min}} min, nel frattempo prosegua con il resto.",
         "cookSelf": "Cuoce da solo per {{min}} min, nel frattempo prosegua con il resto.",
         "about": "Circa {{min}} min",
@@ -1869,7 +1871,54 @@
         "repris": "Ripreso dal passaggio {{n}}"
       },
       "alarmOff": "L'allarme in background è disattivato. I timer non suoneranno se l'app è chiusa.",
-      "alarmSettings": "Impostazioni"
+      "alarmSettings": "Impostazioni",
+      "v2": {
+        "allSteps": "Tutti i passaggi",
+        "doneSteps_one": "{{count}} passaggio fatto",
+        "doneSteps_other": "{{count}} passaggi fatti",
+        "moreSteps_one": "Vedere {{count}} altro passaggio",
+        "moreSteps_other": "Vedere altri {{count}} passaggi",
+        "next": "Dopo",
+        "finish": "Fine",
+        "waiting": "In attesa",
+        "timerKeepsRunning": "Il timer continua: può passare al passaggio successivo.",
+        "meta": {
+          "min": "{{min}} min",
+          "steps_one": "{{count}} passaggio",
+          "steps_other": "{{count}} passaggi"
+        },
+        "prep": {
+          "ahead": "Da preparare",
+          "oven": "Forno",
+          "ovenTemp": "Forno a {{temp}} °C",
+          "stove": "Fornelli",
+          "rest": "Tempo di riposo",
+          "restMin": "Riposo {{min}} min",
+          "timers": "Timer",
+          "ready": "{{n}} su {{total}} pronti",
+          "tickHint": "Tocchi un ingrediente quando è pronto.",
+          "start": "Si comincia"
+        },
+        "end": {
+          "photo": "Scattare una foto",
+          "retake": "Rifare la foto",
+          "share": "Condividere il mio piatto",
+          "shareMsg": "Ho cucinato «{{recipe}}» con Pearl List!",
+          "shareMsgN_one": "Ho cucinato «{{recipe}}» con Pearl List. Già {{count}} pasto fatto in casa!",
+          "shareMsgN_other": "Ho cucinato «{{recipe}}» con Pearl List. Già {{count}} pasti fatti in casa!",
+          "meals_one": "pasto fatto in casa",
+          "meals_other": "pasti fatti in casa",
+          "weeks_one": "settimana di fila",
+          "weeks_other": "settimane di fila",
+          "nextMilestone_one": "Ancora {{count}} pasto per arrivare a {{palier}} pasti.",
+          "nextMilestone_other": "Ancora {{count}} pasti per arrivare a {{palier}} pasti."
+        },
+        "quit": {
+          "title": "Uscire dalla ricetta?",
+          "body": "I Suoi progressi e i timer restano salvati: riprenderà da dove era rimasto.",
+          "stay": "Continuare a cucinare"
+        }
+      }
     },
     "shop": {
       "title": "La mia spesa",
@@ -4088,7 +4137,7 @@
         "ingredientsFor": "Ingredienti per",
         "step": "Passaggio {{n}}",
         "tip": "Consiglio",
-        "addToMenu": "Aggiungere al menù",
+        "addToMenu": "Aggiungere al menù",
         "removeFromMenu": "Togliere dal menù"
       },
       "intro": {
@@ -5001,7 +5050,7 @@
       "reprise_garde_record_one": "Il suo record di {{count}} settimana di fila è conservato.",
       "reprise_garde_record_many": "Il suo record di {{count}} settimane di fila è conservato.",
       "reprise_garde_record_other": "Il suo record di {{count}} settimane di fila è conservato.",
-      "reprise_action": "Ripartire da oggi"
+      "reprise_action": "Ripartire da oggi"
     }
   },
   "counts": {

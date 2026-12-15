@@ -31,6 +31,7 @@ import { recipeHasAlcohol } from '../../lib/menus/allergens';
 import { testeurFrigo } from '../../lib/menus/dejaChezVous';
 import { isMondeId } from '../../lib/menus/catalog';
 import { useMinuteursEtapes, PuceMinuteur } from './gouts/MinuteurEtape';
+import { jouerSon } from '../../lib/natif/sons';
 import NoteRapide from './gouts/NoteRapide';
 import useNotePrivee from './gouts/useNotePrivee';
 import { dureesEtapes, resumePortion } from './gouts/logique';
@@ -249,7 +250,10 @@ export default function RecipeScreen({
 }) {
   const t = useT();
   // Petit écran : photo réduite, sinon la recette ne se voit plus.
-  const compact = useWindowDimensions().height < 700;
+  const fenetre = useWindowDimensions();
+  const compact = fenetre.height < 700;
+  // Écran étroit (320 px, ou texte agrandi) : les deux boutons du bas l'un au-dessus de l'autre, libellé entier.
+  const barreEmpilee = fenetre.width / (fenetre.fontScale || 1) < 360;
   const m = useMenus();
   const { recipeById, texts, ingredients, lang, profile, plan, favorites, notes, cooked } = m;
   const recipe = recipeById.get(id);
@@ -1051,7 +1055,11 @@ export default function RecipeScreen({
                 <View key={`${orig}-${i}`} style={s.bubbleCell}>
                   <TouchableOpacity
                     activeOpacity={0.8}
-                    onPress={() => setHave((h) => ({ ...h, [l.key]: !h[l.key] }))}
+                    onPress={() => {
+                      // ingrédient coché : petit « plop » (rien en décochant)
+                      if (!on) jouerSon('plop');
+                      setHave((h) => ({ ...h, [l.key]: !h[l.key] }));
+                    }}
                     style={{ alignItems: 'center', alignSelf: 'stretch' }}
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: on }}
@@ -1343,31 +1351,34 @@ export default function RecipeScreen({
       </View>
       {/* Une seule rangée (52 pt + marges) : la photo et les ingrédients restent visibles ; les autres actions
           sont dans le menu ⋯ (au-dessus de la barre d'onglets, qui garde déjà la zone du bas). */}
-      <View style={s.bar}>
+      <View style={[s.bar, barreEmpilee && s.barEmpilee]}>
         {weekMeal ? (
           <PrimaryButton
             icon="play"
             label={t('recipe.cook')}
+            lignes={2}
             loading={stepsSt.status === 'loading'}
             onPress={() => cuisiner()}
-            style={[s.barBtn, s.barBtnMenu]}
+            style={[s.barBtn, s.barBtnMenu, barreEmpilee && s.barBtnEmpile]}
           />
         ) : (
           <PrimaryButton
             icon="calendar-outline"
             label={t('parcours.recipe.addToMenu')}
+            lignes={2}
             onPress={addToMenu}
-            style={[s.barBtn, s.barBtnMenu]}
+            style={[s.barBtn, s.barBtnMenu, barreEmpilee && s.barBtnEmpile]}
           />
         )}
-        <View style={s.barGap} />
+        <View style={barreEmpilee ? s.barGapEmpile : s.barGap} />
         <PrimaryButton
           soft
           icon="cart"
           label={t('recipe.addToList')}
+          lignes={2}
           loading={adding}
           onPress={openPick}
-          style={s.barBtn}
+          style={[s.barBtn, barreEmpilee && s.barBtnEmpile]}
         />
       </View>
       {acheterToutFait ? (
@@ -1698,15 +1709,20 @@ const s = creerStyles(() => ({
     backgroundColor: T.bg,
   },
   // Boutons du bas : même hauteur, texte centré ; un blanc à contour fin et un noir.
+  // Libellé sur 2 lignes au besoin : la hauteur reste 52 et ne grandit qu'avec un texte agrandi.
   barBtn: {
     flex: 1,
     minWidth: 0,
-    height: TAILLES.bouton,
+    height: 'auto',
     minHeight: TAILLES.bouton,
     borderRadius: RAYON.bouton,
     paddingHorizontal: 12,
+    paddingVertical: 4,
   },
   barGap: { width: 8 },
+  barEmpilee: { flexDirection: 'column' },
+  barBtnEmpile: { flex: 0, alignSelf: 'stretch' },
+  barGapEmpile: { height: 8 },
   barBtnMenu: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
   center: { textAlign: 'center' },
   trait: {

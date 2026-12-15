@@ -453,6 +453,8 @@
     "apparenceAutoSub": "Segue a configuração do telefone",
     "vibrations": "Vibrações",
     "vibrationsSub": "Um leve retorno tátil ao marcar, adicionar ao carrinho ou confirmar",
+    "sons": "Sons",
+    "sonsSub": "Pequenos efeitos sonoros enquanto cozinha, treina e faz compras. O alarme de fim do temporizador toca sempre",
     "apparenceClair": "Clara",
     "apparenceSombre": "Escura",
     "mealSportSettings": "Definições de refeições e desporto",
@@ -1717,7 +1719,7 @@
       "steps": "Preparação",
       "note": "A minha nota",
       "notePlaceholder": "Sugestões, alterações...",
-      "cook": "Cozinhar passo a passo",
+      "cook": "Cozinhar passo a passo",
       "share": "Partilhar",
       "favorite": "Favorito",
       "missingTitle": "Receita não encontrada",
@@ -1726,7 +1728,7 @@
       "cookedTimes_one": "Cozinhada {{count}} vez",
       "cookedTimes_many": "Cozinhada {{count}} vezes",
       "cookedTimes_other": "Cozinhada {{count}} vezes",
-      "addToList": "Adicionar à minha lista",
+      "addToList": "Adicionar à minha lista",
       "pickTitle": "Escolha os produtos",
       "selectAll": "Selecionar tudo",
       "selectNone": "Desmarcar tudo",
@@ -1812,7 +1814,7 @@
       "reset": "Repor",
       "prev": "Anterior",
       "next": "Seguinte",
-      "done": "Concluído, bom apetite",
+      "done": "Concluído, bom apetite",
       "k": {
         "forPersons": "Para {{count}}",
         "doneOf": "{{n}} de {{total}} feitas",
@@ -1821,7 +1823,7 @@
         "optimized": "Ordem otimizada: {{opt}} min em vez de {{seq}}",
         "now": "FAZER AGORA",
         "idle": "NADA A FAZER POR AGORA",
-        "launchCook": "Iniciar a cozedura",
+        "launchCook": "Iniciar a cozedura",
         "heatSelf": "Aquece sozinho durante {{min}} min, continue com o resto entretanto.",
         "cookSelf": "Coze sozinho durante {{min}} min, continue com o resto entretanto.",
         "about": "Cerca de {{min}} min",
@@ -1869,7 +1871,54 @@
         "repris": "Retomado no passo {{n}}"
       },
       "alarmOff": "O alarme em segundo plano está desativado. Os temporizadores não tocam se a app estiver fechada.",
-      "alarmSettings": "Definições"
+      "alarmSettings": "Definições",
+      "v2": {
+        "allSteps": "Todos os passos",
+        "doneSteps_one": "{{count}} passo feito",
+        "doneSteps_other": "{{count}} passos feitos",
+        "moreSteps_one": "Ver mais {{count}} passo",
+        "moreSteps_other": "Ver mais {{count}} passos",
+        "next": "A seguir",
+        "finish": "Terminar",
+        "waiting": "Em espera",
+        "timerKeepsRunning": "O temporizador continua: pode passar ao passo seguinte.",
+        "meta": {
+          "min": "{{min}} min",
+          "steps_one": "{{count}} passo",
+          "steps_other": "{{count}} passos"
+        },
+        "prep": {
+          "ahead": "Tenha à mão",
+          "oven": "Forno",
+          "ovenTemp": "Forno a {{temp}} °C",
+          "stove": "Fogão",
+          "rest": "Tempo de descanso",
+          "restMin": "Descanso {{min}} min",
+          "timers": "Temporizadores",
+          "ready": "{{n}} de {{total}} prontos",
+          "tickHint": "Toque num ingrediente quando o tiver pronto.",
+          "start": "Vamos lá"
+        },
+        "end": {
+          "photo": "Tirar uma foto",
+          "retake": "Repetir a foto",
+          "share": "Partilhar o meu prato",
+          "shareMsg": "Cozinhei «{{recipe}}» com o Pearl List!",
+          "shareMsgN_one": "Cozinhei «{{recipe}}» com o Pearl List. Já {{count}} refeição caseira!",
+          "shareMsgN_other": "Cozinhei «{{recipe}}» com o Pearl List. Já {{count}} refeições caseiras!",
+          "meals_one": "refeição caseira",
+          "meals_other": "refeições caseiras",
+          "weeks_one": "semana seguida",
+          "weeks_other": "semanas seguidas",
+          "nextMilestone_one": "Mais {{count}} refeição para chegar a {{palier}} refeições.",
+          "nextMilestone_other": "Mais {{count}} refeições para chegar a {{palier}} refeições."
+        },
+        "quit": {
+          "title": "Sair da receita?",
+          "body": "O seu progresso e os temporizadores ficam guardados: continuará onde parou.",
+          "stay": "Continuar a cozinhar"
+        }
+      }
     },
     "shop": {
       "title": "As minhas compras",
@@ -4088,7 +4137,7 @@
         "ingredientsFor": "Ingredientes para",
         "step": "Passo {{n}}",
         "tip": "Dica",
-        "addToMenu": "Adicionar ao menu",
+        "addToMenu": "Adicionar ao menu",
         "removeFromMenu": "Retirar do menu"
       },
       "intro": {
@@ -5001,7 +5050,7 @@
       "reprise_garde_record_one": "O seu recorde de {{count}} semana seguida foi mantido.",
       "reprise_garde_record_many": "O seu recorde de {{count}} semanas seguidas foi mantido.",
       "reprise_garde_record_other": "O seu recorde de {{count}} semanas seguidas foi mantido.",
-      "reprise_action": "Retomar a partir de hoje"
+      "reprise_action": "Retomar a partir de hoje"
     }
   },
   "counts": {

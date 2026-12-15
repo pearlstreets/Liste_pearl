@@ -453,6 +453,8 @@
     "apparenceAutoSub": "Volgt de instelling van je telefoon",
     "vibrations": "Trillingen",
     "vibrationsSub": "Een lichte tastbare feedback bij afvinken, toevoegen aan het mandje of bevestigen",
+    "sons": "Geluiden",
+    "sonsSub": "Kleine geluidseffecten tijdens het koken, trainen en boodschappen doen. Het alarm aan het einde van de timer gaat altijd af",
     "apparenceClair": "Licht",
     "apparenceSombre": "Donker",
     "mealSportSettings": "Instellingen voor maaltijden en sport",
@@ -1717,13 +1719,13 @@
       "steps": "Bereiding",
       "note": "Mijn notitie",
       "notePlaceholder": "Uw tips, aanpassingen...",
-      "cook": "Stap voor stap koken",
+      "cook": "Stap voor stap koken",
       "share": "Delen",
       "favorite": "Favoriet",
       "missingTitle": "Recept niet gevonden",
       "missingText": "Dit recept is niet meer beschikbaar.",
       "cookedTimes": "{{count}} keer bereid",
-      "addToList": "Toevoegen aan mijn lijst",
+      "addToList": "Toevoegen aan mijn lijst",
       "pickTitle": "Kies de producten",
       "selectAll": "Alles selecteren",
       "selectNone": "Alles deselecteren",
@@ -1809,7 +1811,7 @@
       "reset": "Resetten",
       "prev": "Vorige",
       "next": "Volgende",
-      "done": "Klaar, smakelijk eten",
+      "done": "Klaar, smakelijk eten",
       "k": {
         "forPersons": "Voor {{count}}",
         "doneOf": "{{n}} van {{total}} klaar",
@@ -1818,7 +1820,7 @@
         "optimized": "Geoptimaliseerde volgorde: {{opt}} min in plaats van {{seq}}",
         "now": "NU DOEN",
         "idle": "NU NIETS TE DOEN",
-        "launchCook": "Start het koken",
+        "launchCook": "Start het koken",
         "heatSelf": "Warmt {{min}} min vanzelf op, gaat u ondertussen verder.",
         "cookSelf": "Kookt {{min}} min vanzelf, gaat u ondertussen verder.",
         "about": "Ongeveer {{min}} min",
@@ -1866,7 +1868,54 @@
         "repris": "Hervat bij stap {{n}}"
       },
       "alarmOff": "Alarm op de achtergrond staat uit. De timers gaan niet af als de app gesloten is.",
-      "alarmSettings": "Instellingen"
+      "alarmSettings": "Instellingen",
+      "v2": {
+        "allSteps": "Alle stappen",
+        "doneSteps_one": "{{count}} stap klaar",
+        "doneSteps_other": "{{count}} stappen klaar",
+        "moreSteps_one": "Nog {{count}} stap bekijken",
+        "moreSteps_other": "Nog {{count}} stappen bekijken",
+        "next": "Hierna",
+        "finish": "Afronden",
+        "waiting": "Wachten",
+        "timerKeepsRunning": "De timer loopt door: u kunt naar de volgende stap.",
+        "meta": {
+          "min": "{{min}} min",
+          "steps_one": "{{count}} stap",
+          "steps_other": "{{count}} stappen"
+        },
+        "prep": {
+          "ahead": "Klaarzetten",
+          "oven": "Oven",
+          "ovenTemp": "Oven op {{temp}} °C",
+          "stove": "Kookplaat",
+          "rest": "Rusttijd",
+          "restMin": "{{min}} min rusten",
+          "timers": "Timers",
+          "ready": "{{n}} van {{total}} klaar",
+          "tickHint": "Tik op een ingrediënt zodra het klaarstaat.",
+          "start": "Aan de slag"
+        },
+        "end": {
+          "photo": "Foto maken",
+          "retake": "Opnieuw fotograferen",
+          "share": "Mijn gerecht delen",
+          "shareMsg": "Ik heb ‘{{recipe}}’ gekookt met Pearl List!",
+          "shareMsgN_one": "Ik heb ‘{{recipe}}’ gekookt met Pearl List. Al {{count}} zelfgekookte maaltijd!",
+          "shareMsgN_other": "Ik heb ‘{{recipe}}’ gekookt met Pearl List. Al {{count}} zelfgekookte maaltijden!",
+          "meals_one": "zelfgekookte maaltijd",
+          "meals_other": "zelfgekookte maaltijden",
+          "weeks_one": "week op rij",
+          "weeks_other": "weken op rij",
+          "nextMilestone_one": "Nog {{count}} maaltijd tot {{palier}} maaltijden.",
+          "nextMilestone_other": "Nog {{count}} maaltijden tot {{palier}} maaltijden."
+        },
+        "quit": {
+          "title": "Recept verlaten?",
+          "body": "Uw voortgang en timers blijven bewaard: u gaat later verder waar u was.",
+          "stay": "Verder koken"
+        }
+      }
     },
     "shop": {
       "title": "Mijn boodschappen",
@@ -4084,7 +4133,7 @@
         "ingredientsFor": "Ingrediënten voor",
         "step": "Stap {{n}}",
         "tip": "Tip",
-        "addToMenu": "Aan menu toevoegen",
+        "addToMenu": "Aan menu toevoegen",
         "removeFromMenu": "Uit menu verwijderen"
       },
       "intro": {
@@ -4993,7 +5042,7 @@
       "reprise_garde_record_one": "Uw record van {{count}} week op rij blijft behouden.",
       "reprise_garde_record_many": "Uw record van {{count}} weken op rij blijft behouden.",
       "reprise_garde_record_other": "Uw record van {{count}} weken op rij blijft behouden.",
-      "reprise_action": "Vanaf vandaag hervatten"
+      "reprise_action": "Vanaf vandaag hervatten"
     }
   },
   "counts": {

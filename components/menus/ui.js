@@ -60,8 +60,11 @@ export const PrimaryButton = memo(function PrimaryButton({
   soft,
   variant,
   accessibilityLabel,
+  lignes = 1,
 }) {
   const off = disabled || loading;
+  // lignes > 1 : libellé centré, passe à la ligne puis se réduit un peu (0,85) plutôt que d'être coupé.
+  const multi = lignes > 1;
   const v = variant || (soft ? 'secondaire' : 'primaire');
   const plein = v === 'primaire';
   const fond = v === 'primaire' ? s.btnOn : v === 'secondaire' ? s.btnSoft : s.btnDiscret;
@@ -87,10 +90,10 @@ export const PrimaryButton = memo(function PrimaryButton({
             />
           ) : null}
           <Text
-            style={[s.btnTxt, !plein && { color: T.ink }]}
-            numberOfLines={1}
+            style={[s.btnTxt, !plein && { color: T.ink }, multi && s.btnTxtMulti]}
+            numberOfLines={lignes}
             adjustsFontSizeToFit
-            minimumFontScale={0.75}
+            minimumFontScale={multi ? 0.85 : 0.75}
           >
             {label}
           </Text>
@@ -430,6 +433,7 @@ const s = creerStyles(() => ({
   btnSoft: { backgroundColor: MARCHE.second, borderWidth: 1, borderColor: MARCHE.border },
   // flexShrink : le libellé reste dans la marge intérieure (réduit par adjustsFontSizeToFit) au lieu de déborder.
   btnTxt: { color: MARCHE.surAccent, ...TYPO.bouton, flexShrink: 1 },
+  btnTxtMulti: { textAlign: 'center', lineHeight: 20 },
   ghost: {
     height: TAILLES.boutonPetit,
     flexDirection: 'row',

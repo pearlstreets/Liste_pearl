@@ -3,12 +3,19 @@
 // Tout est protégé, comme les rappels des menus : un binaire sans le module natif (mise à jour OTA
 // sur un ancien build, web) ne plante jamais, la fonction devient simplement sans effet.
 // - Sons : sur le web, fabriqués par le navigateur. Sur téléphone, les mêmes sons en fichiers
-//   (assets/sounds/cuisine) quand le build contient expo-audio, avec une vibration ; sans lui, seule
+//   (assets/sounds/cuisine, lib/natif/sons.js) quand le build contient expo-audio, avec une vibration ; sans lui, seule
 //   la notification de fin de cuisson sonne (son du système), même écran verrouillé.
 // - Notifications : programmées à l'heure de fin de chaque cuisson et de chaque minuteur, refaites
 //   à chaque changement (pause, annulation, défaire), annulées à la fin du repas.
 import { Platform, Vibration } from 'react-native';
 import { getMenuReminderPermission, requestMenuReminderPermission } from './menuReminders';
+import {
+  jouerSon,
+  jouerAlarme,
+  sonsActifs,
+  sonsDisponibles,
+  _resetSonsPourTests,
+} from '../lib/natif/sons';
 
 export const COOK_ID_PREFIX = 'cuisine-';
 export const COOK_CHANNEL_ID = 'menus-cuisine';
@@ -105,8 +112,12 @@ const TONES = {
     tone(523, 0, 0.12);
     tone(392, 0.1, 0.2);
   },
-  pause: () => tone(440, 0, 0.15, 'triangle', 0.2),
   cancel: () => tone(330, 0, 0.2, 'triangle', 0.2),
+  // mise en pause : deux notes brèves qui descendent, plus douces que « annuler »
+  pause: () => {
+    tone(659, 0, 0.07, 'sine', 0.16);
+    tone(494, 0.07, 0.1, 'sine', 0.16);
+  },
   timer: () => {
     for (let i = 0; i < 3; i++) tone(1760, i * 0.32, 0.18, 'square', 0.12);
   },
@@ -122,9 +133,11 @@ const TONES = {
 // Android suit le motif ; iOS vibre d'un coup, seulement pour ce qui demande d'agir
 const PATTERNS = {
   go: [0, 25],
+  swoosh: [0, 25],
   ok: [0, 25, 60, 25],
   undo: [0, 40],
   pause: [0, 20],
+  reprise: [0, 20], // reprise d'une pause : même vibration, sans son
   cancel: [0, 60],
   timer: [0, 300, 150, 300, 150, 300],
   ready: [0, 500, 200, 500],
@@ -132,61 +145,24 @@ const PATTERNS = {
 };
 const IOS_BUZZ = new Set(['timer', 'ready', 'bravo']);
 
-// Téléphone : les mêmes sons en fichiers, joués par expo-audio quand le build le contient.
-const FICHIERS = {
-  go: require('../assets/sounds/cuisine/go.wav'),
-  ok: require('../assets/sounds/cuisine/ok.wav'),
-  undo: require('../assets/sounds/cuisine/undo.wav'),
-  pause: require('../assets/sounds/cuisine/pause.wav'),
-  cancel: require('../assets/sounds/cuisine/cancel.wav'),
-  timer: require('../assets/sounds/cuisine/timer.wav'),
-  ready: require('../assets/sounds/cuisine/ready.wav'),
-  bravo: require('../assets/sounds/cuisine/bravo.wav'),
-};
-
-let lecteur; // undefined = pas encore essayé, null = indisponible
-const lecteurs = {};
-function audioModule() {
-  if (lecteur !== undefined) return lecteur;
-  lecteur = null;
-  if (Platform.OS === 'web') return lecteur;
-  try {
-    const m = require('expo-audio');
-    if (m && typeof m.createAudioPlayer === 'function') {
-      lecteur = m;
-      // respecte le mode silencieux, ne coupe pas la musique
-      if (typeof m.setAudioModeAsync === 'function')
-        Promise.resolve(
-          m.setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' })
-        ).catch(() => {});
-    }
-  } catch {
-    lecteur = null;
-  }
-  return lecteur;
-}
-
+// Téléphone : les sons en fichiers (lib/natif/sons.js), joués par expo-audio quand le build le contient.
+// Le minuteur arrivé à zéro est une alarme : il sonne même réglage « Sons » coupé et en mode silencieux.
 function jouer(kind) {
-  const m = audioModule();
-  if (!m || !FICHIERS[kind]) return;
-  try {
-    if (!lecteurs[kind]) lecteurs[kind] = m.createAudioPlayer(FICHIERS[kind]);
-    const p = lecteurs[kind];
-    Promise.resolve(p.seekTo(0)).catch(() => {});
-    p.play();
-  } catch {}
+  if (kind === 'timer') jouerAlarme('timer');
+  else jouerSon(kind);
 }
 
 let ecranOuvert = false;
 /** Vrai quand l'écran de cuisine joue lui-même ses sons : la notification reste alors muette. */
-export const cookScreenPlaysSounds = () => ecranOuvert && !!audioModule();
+export const cookScreenPlaysSounds = () => ecranOuvert && sonsDisponibles();
 /** Vrai tant que l'écran de cuisine est ouvert (voir keepScreenOn). */
 export const cookScreenOpen = () => ecranOuvert;
 
 /** Son et vibration d'une action. Ne lève jamais. */
 export function feedback(kind) {
   if (Platform.OS === 'web') {
-    if (TONES[kind]) TONES[kind]();
+    // réglage « Sons » coupé : seule l'alarme de fin de minuteur sonne
+    if (TONES[kind] && (kind === 'timer' || sonsActifs())) TONES[kind]();
     return;
   }
   jouer(kind);
@@ -312,9 +288,8 @@ export function cancelCookAlarms(group) {
 export function _resetCookAlertsForTests() {
   notifications = undefined;
   keepAwake = undefined;
-  lecteur = undefined;
   ecranOuvert = false;
-  for (const k of Object.keys(lecteurs)) delete lecteurs[k];
+  _resetSonsPourTests();
   canalNom = null;
   derniere = {};
   file = Promise.resolve();

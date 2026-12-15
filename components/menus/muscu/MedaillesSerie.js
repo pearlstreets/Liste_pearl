@@ -12,6 +12,7 @@ import { A, MARCHE, MAX_FONT, RingTimer, useRangeeSens } from './kit';
 import { ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import { leger } from '../../../lib/natif/haptique';
+import { jouerSon } from '../../../lib/natif/sons';
 import { PALIERS, palierAtteint, prochainPalier } from '../../../lib/menus/muscuSerie';
 import { rebondir } from './useMouvementReduit';
 import SectionAccueil from './SectionAccueil';
@@ -121,6 +122,8 @@ export default memo(function MedaillesSerie({ resume, total, onPress, reduit = t
           try {
             leger();
           } catch {}
+          // nouvelle médaille de série
+          jouerSon('medaille');
         }
       } catch {}
     })();

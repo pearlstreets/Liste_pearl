@@ -30,7 +30,13 @@ function CarteReprise({ titre, texte, garde, principal, onPrincipal, secondaire,
         </Text>
       ) : null}
       {principal ? (
-        <PrimaryButton label={principal} onPress={onPrincipal} loading={!!occupe} style={s.bouton} />
+        <PrimaryButton
+          label={principal}
+          lignes={2}
+          onPress={onPrincipal}
+          loading={!!occupe}
+          style={s.bouton}
+        />
       ) : null}
       {secondaire ? (
         <View style={s.second}>
@@ -51,7 +57,14 @@ const s = creerStyles(() => ({
   titre: { flex: 1, minWidth: 0, fontSize: 17, lineHeight: 22, fontWeight: '800', color: T.ink, textAlign: 'auto' },
   texte: { marginTop: ESPACE.xs, fontSize: 15, lineHeight: 21, color: T.ink, textAlign: 'auto' },
   garde: { marginTop: ESPACE.xs, fontSize: 13, lineHeight: 18, color: T.muted, textAlign: 'auto' },
-  // Bouton dans une carte : 48 de haut (zone tactile >= 44), la barre basse garde 52.
-  bouton: { marginTop: ESPACE.s, height: 48, minHeight: 48, alignSelf: 'stretch' },
+  // Bouton dans une carte : 48 de haut (zone tactile >= 44), la barre basse garde 52 ; libellé sur 2 lignes
+  // au besoin (« Reprendre à partir d'aujourd'hui » à 320 px), la hauteur ne grandit qu'avec un texte agrandi.
+  bouton: {
+    marginTop: ESPACE.s,
+    height: 'auto',
+    minHeight: 48,
+    paddingVertical: 4,
+    alignSelf: 'stretch',
+  },
   second: { alignItems: 'center' },
 }));

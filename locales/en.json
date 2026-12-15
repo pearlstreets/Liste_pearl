@@ -453,6 +453,8 @@
     "apparenceAutoSub": "Follows your phone setting",
     "vibrations": "Vibrations",
     "vibrationsSub": "A light touch feedback when you tick, add to cart or confirm",
+    "sons": "Sounds",
+    "sonsSub": "Small sound effects while you cook, train and shop. The end-of-timer alarm always rings",
     "apparenceClair": "Light",
     "apparenceSombre": "Dark",
     "mealSportSettings": "Meal and workout settings",
@@ -1717,7 +1719,7 @@
       "steps": "Preparation",
       "note": "My note",
       "notePlaceholder": "Your tips, your adjustments...",
-      "cook": "Cook step by step",
+      "cook": "Cook step by step",
       "share": "Share",
       "favorite": "Favorite",
       "missingTitle": "Recipe not found",
@@ -1725,7 +1727,7 @@
       "cookedTimes": "Cooked {{count}} times",
       "cookedTimes_one": "Cooked {{count}} time",
       "cookedTimes_other": "Cooked {{count}} times",
-      "addToList": "Add to my list",
+      "addToList": "Add to my list",
       "pickTitle": "Choose products",
       "selectAll": "Select all",
       "selectNone": "Deselect all",
@@ -1811,7 +1813,7 @@
       "reset": "Reset",
       "prev": "Previous",
       "next": "Next",
-      "done": "Done, enjoy your meal",
+      "done": "Done, enjoy your meal",
       "k": {
         "forPersons": "For {{count}}",
         "doneOf": "{{n}} of {{total}} done",
@@ -1868,7 +1870,54 @@
         "repris": "Resumed at step {{n}}"
       },
       "alarmOff": "Background alarm is off. Timers will not ring if the app is closed.",
-      "alarmSettings": "Settings"
+      "alarmSettings": "Settings",
+      "v2": {
+        "allSteps": "All steps",
+        "doneSteps_one": "{{count}} step done",
+        "doneSteps_other": "{{count}} steps done",
+        "moreSteps_one": "See {{count}} more step",
+        "moreSteps_other": "See {{count}} more steps",
+        "next": "Up next",
+        "finish": "Finish",
+        "waiting": "Waiting",
+        "timerKeepsRunning": "The timer keeps running: you can move on to the next step.",
+        "meta": {
+          "min": "{{min}} min",
+          "steps_one": "{{count}} step",
+          "steps_other": "{{count}} steps"
+        },
+        "prep": {
+          "ahead": "Get ready",
+          "oven": "Oven",
+          "ovenTemp": "Oven at {{temp}} °C",
+          "stove": "Stovetop",
+          "rest": "Resting time",
+          "restMin": "Rest {{min}} min",
+          "timers": "Timers",
+          "ready": "{{n}} of {{total}} ready",
+          "tickHint": "Tap an ingredient once it is out.",
+          "start": "Let's go"
+        },
+        "end": {
+          "photo": "Take a photo",
+          "retake": "Retake photo",
+          "share": "Share my dish",
+          "shareMsg": "I cooked \"{{recipe}}\" with Pearl List!",
+          "shareMsgN_one": "I cooked \"{{recipe}}\" with Pearl List. {{count}} home-cooked meal already!",
+          "shareMsgN_other": "I cooked \"{{recipe}}\" with Pearl List. {{count}} home-cooked meals already!",
+          "meals_one": "home-cooked meal",
+          "meals_other": "home-cooked meals",
+          "weeks_one": "week in a row",
+          "weeks_other": "weeks in a row",
+          "nextMilestone_one": "{{count}} more meal to reach {{palier}} meals.",
+          "nextMilestone_other": "{{count}} more meals to reach {{palier}} meals."
+        },
+        "quit": {
+          "title": "Leave the recipe?",
+          "body": "Your progress and timers are saved: you will pick up where you left off.",
+          "stay": "Keep cooking"
+        }
+      }
     },
     "shop": {
       "title": "My shopping",
@@ -4086,7 +4135,7 @@
         "ingredientsFor": "Ingredients for",
         "step": "Step {{n}}",
         "tip": "Tip",
-        "addToMenu": "Add to menu",
+        "addToMenu": "Add to menu",
         "removeFromMenu": "Remove from menu"
       },
       "intro": {
@@ -4995,7 +5044,7 @@
       "reprise_garde_record_one": "Your record of {{count}} week in a row is kept.",
       "reprise_garde_record_many": "Your record of {{count}} weeks in a row is kept.",
       "reprise_garde_record_other": "Your record of {{count}} weeks in a row is kept.",
-      "reprise_action": "Start again from today"
+      "reprise_action": "Start again from today"
     }
   },
   "counts": {

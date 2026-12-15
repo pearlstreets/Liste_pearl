@@ -453,6 +453,8 @@
     "apparenceAutoSub": "跟随手机设置",
     "vibrations": "振动",
     "vibrationsSub": "勾选、加入购物车或确认时的轻微触感反馈",
+    "sons": "声音",
+    "sonsSub": "烹饪、训练和购物时的轻微音效。计时结束的提醒铃声始终会响",
     "apparenceClair": "浅色",
     "apparenceSombre": "深色",
     "mealSportSettings": "餐食与运动设置",
@@ -1866,7 +1868,54 @@
         "repris": "从第{{n}}步继续"
       },
       "alarmOff": "后台闹铃已关闭。应用关闭时计时器不会响铃。",
-      "alarmSettings": "设置"
+      "alarmSettings": "设置",
+      "v2": {
+        "allSteps": "全部步骤",
+        "doneSteps_one": "已完成 {{count}} 个步骤",
+        "doneSteps_other": "已完成 {{count}} 个步骤",
+        "moreSteps_one": "查看其余 {{count}} 个步骤",
+        "moreSteps_other": "查看其余 {{count}} 个步骤",
+        "next": "接下来",
+        "finish": "完成",
+        "waiting": "等待中",
+        "timerKeepsRunning": "计时器会继续运行，您可以进入下一步。",
+        "meta": {
+          "min": "{{min}} 分钟",
+          "steps_one": "{{count}} 个步骤",
+          "steps_other": "{{count}} 个步骤"
+        },
+        "prep": {
+          "ahead": "提前准备",
+          "oven": "烤箱",
+          "ovenTemp": "烤箱 {{temp}}°C",
+          "stove": "灶台",
+          "rest": "静置时间",
+          "restMin": "静置 {{min}} 分钟",
+          "timers": "计时器",
+          "ready": "{{n}}/{{total}} 已备好",
+          "tickHint": "食材备好后请轻点它。",
+          "start": "开始吧"
+        },
+        "end": {
+          "photo": "拍照",
+          "retake": "重新拍照",
+          "share": "分享我的菜",
+          "shareMsg": "我用 Pearl List 做了「{{recipe}}」！",
+          "shareMsgN_one": "我用 Pearl List 做了「{{recipe}}」，已经做了 {{count}} 顿家常饭！",
+          "shareMsgN_other": "我用 Pearl List 做了「{{recipe}}」，已经做了 {{count}} 顿家常饭！",
+          "meals_one": "顿家常饭",
+          "meals_other": "顿家常饭",
+          "weeks_one": "周连续",
+          "weeks_other": "周连续",
+          "nextMilestone_one": "再做 {{count}} 顿即可达到 {{palier}} 顿。",
+          "nextMilestone_other": "再做 {{count}} 顿即可达到 {{palier}} 顿。"
+        },
+        "quit": {
+          "title": "退出食谱？",
+          "body": "您的进度和计时器都会保存，下次可从中断处继续。",
+          "stay": "继续烹饪"
+        }
+      }
     },
     "shop": {
       "title": "我的购物清单",

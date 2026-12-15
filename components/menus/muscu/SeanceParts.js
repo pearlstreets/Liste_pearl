@@ -8,6 +8,7 @@ import RepeatButton from '../../ui/RepeatButton';
 import { A, TYPE, RingTimer, keyboardDone } from './kit';
 import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
+import { jouerSon } from '../../../lib/natif/sons';
 
 /** Saisie de charge : « 62,5 » -> 62.5 ; vide -> null ; impossible -> undefined. */
 export const parseKg = (txt) => {
@@ -47,6 +48,8 @@ export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDo
         try {
           Vibration.vibrate([0, 300, 150, 300]);
         } catch {}
+        // fin du repos : ding-ding (aucune voix sur l'écran portrait)
+        jouerSon('fin_repos');
         onDone();
       }
     };

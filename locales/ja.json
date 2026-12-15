@@ -453,6 +453,8 @@
     "apparenceAutoSub": "スマートフォンの設定に合わせる",
     "vibrations": "バイブレーション",
     "vibrationsSub": "チェック、カートへの追加、確定のときに軽い触覚フィードバック",
+    "sons": "サウンド",
+    "sonsSub": "料理、トレーニング、買い物中の小さな効果音。タイマー終了のアラームは常に鳴ります",
     "apparenceClair": "ライト",
     "apparenceSombre": "ダーク",
     "mealSportSettings": "食事とスポーツの設定",
@@ -1723,7 +1725,7 @@
       "missingTitle": "レシピが見つかりません",
       "missingText": "このレシピはもう利用できません。",
       "cookedTimes": "{{count}}回作りました",
-      "addToList": "マイリストに追加",
+      "addToList": "マイリストに追⁠加",
       "pickTitle": "商品を選択",
       "selectAll": "すべて選択",
       "selectNone": "すべて選択解除",
@@ -1866,7 +1868,54 @@
         "repris": "ステップ{{n}}から再開"
       },
       "alarmOff": "バックグラウンドのアラームはオフです。アプリを閉じるとタイマーは鳴りません。",
-      "alarmSettings": "設定"
+      "alarmSettings": "設定",
+      "v2": {
+        "allSteps": "すべての手順",
+        "doneSteps_one": "{{count}}つの手順が完了",
+        "doneSteps_other": "{{count}}つの手順が完了",
+        "moreSteps_one": "残り{{count}}つの手順を見る",
+        "moreSteps_other": "残り{{count}}つの手順を見る",
+        "next": "次に",
+        "finish": "終了",
+        "waiting": "待機中",
+        "timerKeepsRunning": "タイマーは動き続けます。次の手順に進めます。",
+        "meta": {
+          "min": "{{min}}分",
+          "steps_one": "{{count}}手順",
+          "steps_other": "{{count}}手順"
+        },
+        "prep": {
+          "ahead": "準備するもの",
+          "oven": "オーブン",
+          "ovenTemp": "オーブン{{temp}}°C",
+          "stove": "コンロ",
+          "rest": "休ませる時間",
+          "restMin": "{{min}}分休ませる",
+          "timers": "タイマー",
+          "ready": "{{total}}個中{{n}}個準備OK",
+          "tickHint": "用意できた材料をタップしてください。",
+          "start": "始めましょう"
+        },
+        "end": {
+          "photo": "写真を撮る",
+          "retake": "撮り直す",
+          "share": "料理をシェア",
+          "shareMsg": "Pearl Listで「{{recipe}}」を作りました！",
+          "shareMsgN_one": "Pearl Listで「{{recipe}}」を作りました。手作りごはん{{count}}食目！",
+          "shareMsgN_other": "Pearl Listで「{{recipe}}」を作りました。手作りごはん{{count}}食目！",
+          "meals_one": "食の手作りごはん",
+          "meals_other": "食の手作りごはん",
+          "weeks_one": "週連続",
+          "weeks_other": "週連続",
+          "nextMilestone_one": "{{palier}}食まであと{{count}}食。",
+          "nextMilestone_other": "{{palier}}食まであと{{count}}食。"
+        },
+        "quit": {
+          "title": "レシピを終了しますか？",
+          "body": "進み具合とタイマーは保存されます。続きから再開できます。",
+          "stay": "料理を続ける"
+        }
+      }
     },
     "shop": {
       "title": "買い物リスト",
@@ -4082,7 +4131,7 @@
         "ingredientsFor": "材料",
         "step": "ステップ {{n}}",
         "tip": "コツ",
-        "addToMenu": "献立に追加",
+        "addToMenu": "献立に追⁠加",
         "removeFromMenu": "献立から外す"
       },
       "intro": {

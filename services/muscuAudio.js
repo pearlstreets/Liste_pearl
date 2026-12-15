@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { AUDIO } from '../lib/menus/muscuAnim';
 import { loadMeta, setMeta } from '../lib/menus/storage';
+import { noterModeSeance } from '../lib/natif/sons';
 
 // Mode audio hors séance, le même que le mode cuisine (services/cookAlerts.js) : respecte le bouton silencieux.
 const MODE_NORMAL = { playsInSilentMode: false, interruptionMode: 'mixWithOthers' };
@@ -13,6 +14,8 @@ const MODE_NORMAL = { playsInSilentMode: false, interruptionMode: 'mixWithOthers
 // continue.
 const MODE_SEANCE = { playsInSilentMode: true, interruptionMode: 'mixWithOthers' };
 function setMode(mode) {
+  // les bruitages (lib/natif/sons.js) rendent ce mode après une alarme de minuteur
+  noterModeSeance(mode === MODE_SEANCE);
   const m = lecteur;
   if (!m || typeof m.setAudioModeAsync !== 'function') return;
   try {

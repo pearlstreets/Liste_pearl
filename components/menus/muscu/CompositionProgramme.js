@@ -20,6 +20,7 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import { A, RingTimer } from './kit';
 import { muscuNeeds } from '../../../lib/menus/muscu';
 import { leger, succes } from '../../../lib/natif/haptique';
+import { jouerSon } from '../../../lib/natif/sons';
 import { MARCHE, TAILLES, ESPACE } from '../../ui/marche';
 import { creerStyles, selonMode } from '../../ui/apparence';
 
@@ -143,6 +144,8 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
     const annoncerPret = () => {
       setPret(true);
       succes();
+      // programme composé et prêt
+      jouerSon('programme_pret');
       AccessibilityInfo.announceForAccessibility?.(t('muscu.compo_pret'));
       if (!reduit.current) {
         rebond.setValue(0.86);

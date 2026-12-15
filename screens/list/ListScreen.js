@@ -4,6 +4,7 @@ import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, AppState } from 'react-native';
 import { leger, selection } from "../../lib/natif/haptique";
+import { jouerCoche } from "../../lib/natif/sonsListe";
 // Coche d'un article : tapotement léger ; décoche : retour de sélection.
 const vibrerCoche = (dejaBarre) => (dejaBarre ? selection() : leger());
 import { View, Text, TouchableOpacity, Keyboard, Pressable, Alert, ActivityIndicator, Platform, KeyboardAvoidingView, StyleSheet, Animated } from "react-native";
@@ -277,6 +278,9 @@ export default function ListScreen() {
   // Liste reçue modifiable (serveur récent, partage accepté) : cocher, ajouter, supprimer, quantité.
   const partageEditable = readOnly && partageModifiable(activeShared);
   const sourceItems = readOnly ? (Array.isArray(activeShared.items) ? activeShared.items : []) : items;
+  // Articles affichés, lus au moment de cocher (son de l'article coché ou de la liste terminée).
+  const sourceRef = React.useRef(sourceItems);
+  sourceRef.current = sourceItems;
 
   // Charge les listes partagées avec moi (si connecté), au focus de l'écran.
   useFocusEffect(React.useCallback(() => {
@@ -858,7 +862,7 @@ export default function ListScreen() {
   // `crossedAt` : l'état barré le plus récent gagne lors d'une fusion de conflit (409).
   const toggleCrossed  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), ...(it.crossed ? { selected: true } : {}) } : it)), []);
   // Bouton de coche d'une ligne : vibration (natif 1.0.18) puis bascule.
-  const cocherLigne = React.useCallback((id, it) => { vibrerCoche(!!(it && it.crossed)); toggleCrossed(id); }, [toggleCrossed]);
+  const cocherLigne = React.useCallback((id, it) => { vibrerCoche(!!(it && it.crossed)); jouerCoche(sourceRef.current, (x) => x.id === id); toggleCrossed(id); }, [toggleCrossed]);
 
   const toggleSelectAll = () => {
     setSelection(toutCoche ? new Set() : new Set(activeItems.map(it => it.id)));
@@ -990,7 +994,7 @@ export default function ListScreen() {
       envoyerOpsPartage([op], liste);
     }, 400));
   };
-  const basculerPartage = (item) => envoyerOpsPartage([{ op: 'toggle', name: item.name, crossed: !item.crossed }]);
+  const basculerPartage = (item) => { jouerCoche(sourceRef.current, (x) => x.name === item.name); return envoyerOpsPartage([{ op: 'toggle', name: item.name, crossed: !item.crossed }]); };
   const supprimerPartage = (item) => {
     const liste = activeShared;
     const shareId = String(liste.share_id);
@@ -1442,7 +1446,7 @@ export default function ListScreen() {
     }
     return (
       <LigneGlissable enabled={!readOnly && !modeSelection} barre={!!item.crossed}
-        onCocher={() => toggleCrossed(item.id)} onSupprimer={() => supprimerLigne(item.id)} {...libellesGlisser}>
+        onCocher={() => { jouerCoche(sourceRef.current, (x) => x.id === item.id); toggleCrossed(item.id); }} onSupprimer={() => supprimerLigne(item.id)} {...libellesGlisser}>
         <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
           t={t} tMenus={tMenus} optsPaquet={optsPaquet}
           onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={cocherLigne} onQte={changerQteLigne} />

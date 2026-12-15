@@ -44,6 +44,7 @@ import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { jourVoisin } from './navigationJour';
 import { leger, selection } from '../../../lib/natif/haptique';
+import { jouerSon } from '../../../lib/natif/sons';
 import { demanderAvisApresMoment } from '../../../services/avisStore';
 
 const fmt1 = (n, lang) =>
@@ -193,9 +194,12 @@ export function SuiviDuJour({
   const basculer = (meal) => {
     const r = recetteDe(meal.recipeId);
     const titre = menus.texts ? menus.texts.recipeTitle(meal.recipeId) : '';
-    // Repas coché mangé : tapotement léger ; décoché : retour de sélection.
+    // Repas coché mangé : tapotement léger et son « repas mangé » ; décoché : retour de sélection, sans son.
     if (repasMange(suiviSur, jourVu, `menu:${meal.key}`, meal.recipeId)) selection();
-    else leger();
+    else {
+      leger();
+      jouerSon('repas_mange');
+    }
     ecrire((x) => basculerRepas(x, jourVu, repasDuPlan(meal, r, titre, accompagnement(meal))));
   };
   const libres = jour.repas.filter((r) => r.source === 'libre');
@@ -533,7 +537,9 @@ export function SuiviDuJour({
                 petit
                 icone="checkmark-done-outline"
                 label={t('suivi.toutLePlanMange')}
-                onPress={() =>
+                onPress={() => {
+                  // repas restants marqués mangés d'un coup : un seul son « repas mangé »
+                  jouerSon('repas_mange');
                   ecrire((x) =>
                     toutLePlanMange(
                       x,
@@ -547,8 +553,8 @@ export function SuiviDuJour({
                         )
                       )
                     )
-                  )
-                }
+                  );
+                }}
                 style={{ marginTop: ESPACE.m, alignSelf: 'flex-start' }}
               />
             ) : null}
