@@ -9,7 +9,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import ImageCache from '../../components/ui/ImageCache';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../components/ui/IoniconsSens';
-import { MARCHE, RAYON, TAILLES } from '../../components/ui/marche';
+import { RAYON, TAILLES } from '../../components/ui/marche';
 import { THEME } from '../../components/commun/theme';
 import { creerStyles } from '../../components/ui/apparence';
 import { getShopDetails } from '../../services/shops';
@@ -81,12 +81,11 @@ export function useInfosCartesBoutiques(ids, actif = true) {
  * sousNom : ligne posée sous le nom, au-dessus de l'adresse (horaire de Boutiques).
  * compacte : carte resserrée de Boutiques (vignette en haut, pastilles sous l'image sur une seule ligne, cœur 32 et flèche
  * dessous dans une colonne de droite).
- * rond : style « Muscu » de Boutiques (vignette ronde, nom en gras, modes en pastilles sombres vert fluo).
  */
 export default function CarteBoutique({
   nom, image, adresse, nbProduits = null, favori = false, onFavori, onPress, gauche = null,
   infos = null, montrerModes = true, montrerMinimum = true, ligneFrais = '', enCarte = true,
-  taille = 64, chevron = false, fmtPrice, style, sousNom = null, compacte = false, rond = false,
+  taille = 64, chevron = false, fmtPrice, style, sousNom = null, compacte = false,
 }) {
   const { t, i18n } = useTranslation();
   const ligneAdresse = adresse ? villePays(adresse, i18n?.language) : '';
@@ -97,8 +96,7 @@ export default function CarteBoutique({
   }
   const minimum = montrerMinimum && infos && Number(infos.minimum) > 0 && typeof fmtPrice === 'function'
     ? t('commande.minimumCourt', { montant: fmtPrice(infos.minimum) }) : '';
-  const vignette = { width: taille, height: taille, borderRadius: rond ? taille / 2 : (taille >= 56 ? 12 : 10) };
-  const couleursModes = rond ? COULEURS_MODES_SOMBRES : COULEURS_MODES;
+  const vignette = { width: taille, height: taille, borderRadius: taille >= 56 ? 12 : 10 };
 
   const corps = (
     <>
@@ -111,7 +109,7 @@ export default function CarteBoutique({
         )}
       </View>
       <View style={[st.texte, compacte && { height: taille }, compacte && st.texteCompacte]}>
-        <Text style={[st.nom, compacte && st.nomCompacte, rond && st.nomGras]} numberOfLines={1}>{nom || t('productsScreen.defaultShop')}</Text>
+        <Text style={[st.nom, compacte && st.nomCompacte]} numberOfLines={1}>{nom || t('productsScreen.defaultShop')}</Text>
         {sousNom}
         {ligneAdresse ? <Text style={[st.adresse, compacte && st.adresseCompacte]} numberOfLines={1}>{ligneAdresse}</Text> : null}
         {compacte ? null : (
@@ -120,9 +118,9 @@ export default function CarteBoutique({
             <View style={st.badge}><Text style={st.badgeTxt} numberOfLines={1}>{t('counts.products', { count: Number(nbProduits) || 0 })}</Text></View>
           ) : null}
           {modes.map((m) => (
-            <View key={m.cle} style={[st.puce, couleursModes[m.cle].fond]}>
-              <Ionicons name={m.icone} size={12} color={couleursModes[m.cle].encre} />
-              <Text style={[st.puceTxt, couleursModes[m.cle].texte]} numberOfLines={1}>{m.libelle}</Text>
+            <View key={m.cle} style={[st.puce, COULEURS_MODES[m.cle].fond]}>
+              <Ionicons name={m.icone} size={12} color={COULEURS_MODES[m.cle].encre} />
+              <Text style={[st.puceTxt, COULEURS_MODES[m.cle].texte]} numberOfLines={1}>{m.libelle}</Text>
             </View>
           ))}
           {minimum ? <View style={st.puce}><Text style={[st.puceTxt, st.sansIcone]} numberOfLines={1}>{minimum}</Text></View> : null}
@@ -176,7 +174,7 @@ export default function CarteBoutique({
 
   if (!compacte) return <View style={[enCarte ? st.carte : st.entete, style]}>{haut}</View>;
   // Carte compacte : pastilles SOUS l'image, sur toute la largeur, alignées sur le bord gauche de l'image.
-  const pastilles = <PastillesUneLigne nbProduits={nbProduits} modes={modes} minimum={minimum} t={t} couleursModes={couleursModes} />;
+  const pastilles = <PastillesUneLigne nbProduits={nbProduits} modes={modes} minimum={minimum} t={t} />;
   return (
     <View style={[enCarte ? st.carte : st.entete, st.carteColonne, style]}>
       <View style={st.haut}>{haut}</View>
@@ -193,7 +191,7 @@ export default function CarteBoutique({
 // pour décider sans aller-retour.
 const ECART_PASTILLES = 6;
 const LARGEUR_ICONE_SEULE = 8 + 12 + 8;
-function PastillesUneLigne({ nbProduits, modes, minimum, t, couleursModes = COULEURS_MODES }) {
+function PastillesUneLigne({ nbProduits, modes, minimum, t }) {
   const [iconesSeules, setIconesSeules] = React.useState(0); // nb de pastilles de service en icône seule (depuis la droite)
   const largeurs = React.useRef({});
   const largeurLigne = React.useRef(0);
@@ -232,10 +230,10 @@ function PastillesUneLigne({ nbProduits, modes, minimum, t, couleursModes = COUL
       {modes.map((m, i) => {
         const iconeSeule = i >= modes.length - iconesSeules;
         return (
-          <View key={m.cle} style={[st.puce, st.pastilleCompacte, couleursModes[m.cle].fond]} onLayout={mesurer(m.cle, !iconeSeule)}
+          <View key={m.cle} style={[st.puce, st.pastilleCompacte, COULEURS_MODES[m.cle].fond]} onLayout={mesurer(m.cle, !iconeSeule)}
             accessible accessibilityLabel={m.libelle}>
-            <Ionicons name={m.icone} size={12} color={couleursModes[m.cle].encre} />
-            {iconeSeule ? null : <Text style={[st.puceTxt, couleursModes[m.cle].texte]} numberOfLines={1}>{m.libelle}</Text>}
+            <Ionicons name={m.icone} size={12} color={COULEURS_MODES[m.cle].encre} />
+            {iconeSeule ? null : <Text style={[st.puceTxt, COULEURS_MODES[m.cle].texte]} numberOfLines={1}>{m.libelle}</Text>}
           </View>
         );
       })}
@@ -256,9 +254,6 @@ const COULEURS_MODES = {
   delivery: { fond: { backgroundColor: '#FFF0E6' }, encre: LIVRAISON, texte: { color: LIVRAISON } },
   collect: { fond: { backgroundColor: '#E6F6F2' }, encre: COLLECT, texte: { color: COLLECT } },
 };
-// Style « Muscu » (Boutiques, carte ronde) : pastilles sombres, icône et texte vert fluo.
-const SOMBRE = { fond: { backgroundColor: '#14211A' }, encre: MARCHE.accent, texte: { color: MARCHE.accent } };
-const COULEURS_MODES_SOMBRES = { delivery: SOMBRE, collect: SOMBRE };
 
 const st = creerStyles(() => ({
   carte: { flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
@@ -269,7 +264,6 @@ const st = creerStyles(() => ({
   image: { width: '100%', height: '100%' },
   texte: { flex: 1, minWidth: 0 },
   nom: { fontSize: 16, fontWeight: '600', color: THEME.ink },
-  nomGras: { fontWeight: '800' },
   adresse: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '400' },
   meta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 6 },
   badge: { flexShrink: 1, backgroundColor: THEME.terraSoft, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999, marginRight: 6, marginTop: 2 },
