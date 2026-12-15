@@ -24,27 +24,32 @@ jest.mock('../components/menus/ui', () => ({ PrimaryButton: () => null }));
 jest.mock('../lib/natif/sons', () => ({ jouerSon: jest.fn() }));
 jest.mock('../lib/natif/haptique', () => ({ leger: jest.fn(), succes: jest.fn() }));
 
-const { etapeDe, ETAPES, JOURS, DEBUT_MS, PAS_MS } = require('../components/menus/PreparationMenus');
+jest.mock('../components/menus/muscu/CompositionProgramme', () => 'CompositionProgramme');
+const { personnesDe } = require('../components/menus/PreparationMenus');
+const ETAPES = ['gouts', 'saison', 'equilibre', 'courses'];
 
 const LOCALES = ['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pt', 'ru', 'sv', 'th', 'zh'];
 
 describe('préparation des menus', () => {
-  test('les étapes avancent avec les jours remplis, de la première à la dernière', () => {
-    expect(etapeDe(0)).toBe(0);
-    expect(etapeDe(JOURS)).toBe(ETAPES.length - 1);
-    for (let n = 1; n <= JOURS; n += 1) expect(etapeDe(n)).toBeGreaterThanOrEqual(etapeDe(n - 1));
-    expect(etapeDe(-3)).toBe(0);
-    expect(etapeDe(99)).toBe(ETAPES.length - 1);
+  test('personnes du foyer : mode personnalisé, sinon adultes et enfants', () => {
+    expect(personnesDe({ adults: 2, children: 1 })).toBe(3);
+    expect(personnesDe(null)).toBe(0);
+    expect(personnesDe({ mode: 'simple', adults: 1 })).toBe(1);
   });
 
-  test('la préparation dure environ 4 secondes', () => {
-    const total = DEBUT_MS + PAS_MS * JOURS;
-    expect(total).toBeGreaterThanOrEqual(3500);
-    expect(total).toBeLessThanOrEqual(5000);
+  test('même écran que Muscu, avec les icônes de plats sur les côtés', () => {
+    const src = fs.readFileSync(path.join(__dirname, '..', 'components', 'menus', 'PreparationMenus.js'), 'utf8');
+    expect(src).toMatch(/<CompositionProgramme/);
+    expect(src).toMatch(/icones=\{ICONES_MENUS\}/);
+    const compo = fs.readFileSync(
+      path.join(__dirname, '..', 'components', 'menus', 'muscu', 'CompositionProgramme.js'),
+      'utf8'
+    );
+    expect(compo).toMatch(/<IconesCotes icones=\{icones \|\| ICONES_MUSCU\}/);
   });
 
   test('les 13 langues ont tous les textes', () => {
-    const cles = ['surtitre', 'titre', 'recettes', 'pret', 'pretSous', 'voir', ...ETAPES.map((e) => `l_${e}`)];
+    const cles = ['surtitre', 'titre', 'nPers', 'nRepas', 'pret', 'pretSous', 'voir', ...ETAPES.map((e) => `l_${e}`)];
     for (const l of LOCALES) {
       const d = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'locales', `${l}.json`), 'utf8'));
       for (const k of cles) expect(typeof d.menus.prep[k]).toBe('string');

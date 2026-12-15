@@ -5053,7 +5053,9 @@
       "l_courses": "Votre liste de courses",
       "pret": "Votre semaine est prête",
       "pretSous": "7 jours de repas et la liste de courses qui va avec.",
-      "voir": "Voir mes menus"
+      "voir": "Voir mes menus",
+      "nPers": "{{n}} pers.",
+      "nRepas": "{{n}} repas"
     }
   },
   "counts": {

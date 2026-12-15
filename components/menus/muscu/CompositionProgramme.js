@@ -20,6 +20,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { A, RingTimer, BlackButton } from './kit';
+import IconesCotes, { ICONES_MUSCU } from '../IconesCotes';
 import { muscuNeeds } from '../../../lib/menus/muscu';
 import { leger, succes } from '../../../lib/natif/haptique';
 import { jouerSon } from '../../../lib/natif/sons';
@@ -152,9 +153,30 @@ function Ligne({ label, valeur, allumee, enCours, echelle }) {
 
 /**
  * Props : patch (fiche à créer), profile (fiche actuelle), lieuLabel (lieu affiché), t, onFinish (appelé une
- * seule fois, à la fin).
+ * seule fois, à la fin). Même écran pour les menus (PreparationMenus) : lignes ([[libellé, valeur]…]),
+ * textes ({ surtitre, enCours, pret, pretSous, bouton }), son de fin et icônes des côtés à la place de Muscu.
  */
-export default function CompositionProgramme({ patch, profile, lieuLabel, t, onFinish }) {
+export default function CompositionProgramme({
+  patch,
+  profile,
+  lieuLabel,
+  t,
+  onFinish,
+  lignes,
+  textes,
+  son,
+  icones,
+}) {
+  const perso = Array.isArray(lignes) && lignes.length ? lignes : null;
+  const cles = perso ? perso.map((_, i) => `l${i}`) : LIGNES;
+  const tx = {
+    surtitre: t('muscu.compo_surtitre'),
+    enCours: t('muscu.compo_enCours'),
+    pret: t('muscu.compo_pret'),
+    pretSous: t('muscu.compo_pretSous'),
+    bouton: t('muscu.compo_continuer'),
+    ...(textes || {}),
+  };
   const { i18n } = useTranslation();
   const lang = (i18n && i18n.language) || 'fr';
   // Anneau à la taille de l'écran : environ 185 pt sur un iPhone SE, 232 pt au plus sur un Pro Max.
@@ -162,8 +184,8 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
   const taille = Math.round(Math.max(150, Math.min(232, width * 0.58, height * 0.28)));
   const [pct, setPct] = useState(0);
   const [pret, setPret] = useState(false);
-  const allumees = lignesAllumees(pct / 100);
-  const echelles = useRef(LIGNES.map(() => new Animated.Value(0))).current;
+  const allumees = lignesAllumees(pct / 100, cles.length);
+  const echelles = useRef(cles.map(() => new Animated.Value(0))).current;
   const rebond = useRef(new Animated.Value(1)).current;
   const reduit = useRef(false);
   const fini = useRef(false);
@@ -178,7 +200,10 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
 
   const kcal = useMemo(() => besoinKcal(profile, patch), [profile, patch]);
   const libelles = useMemo(
-    () => ({
+    () =>
+      perso
+        ? Object.fromEntries(perso.map((l, i) => [`l${i}`, [l[0], l[1] || null]]))
+        : {
       profil: [t('muscu.compo_ligne_profil'), null],
       besoins: [
         t('muscu.compo_ligne_besoins'),
@@ -190,8 +215,10 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
         patch && patch.trainDays ? t('muscu.compo_parSemaine', { n: patch.trainDays }) : null,
       ],
       pret: [t('muscu.compo_ligne_pret'), null],
-    }),
-    [t, kcal, lang, lieuLabel, patch]
+    },
+    // perso : lignes recalculées par l'appelant à chaque rendu, la valeur suffit.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [t, kcal, lang, lieuLabel, patch, JSON.stringify(perso)]
   );
 
   // Déroulé : anneau animé (ou par paliers si les animations sont réduites), puis « prêt », puis onFinish.
@@ -208,8 +235,9 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
       setPret(true);
       succes();
       // programme composé et prêt
-      jouerSon('programme_pret');
-      AccessibilityInfo.announceForAccessibility?.(t('muscu.compo_pret'));
+      if (son) jouerSon(son);
+      else jouerSon('programme_pret');
+      AccessibilityInfo.announceForAccessibility?.(tx.pret);
       if (!reduit.current) {
         rebond.setValue(0.86);
         Animated.spring(rebond, { toValue: 1, friction: 4, tension: 120, useNativeDriver: true }).start();
@@ -222,10 +250,10 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
     const lancer = (sansMouvement) => {
       if (!vivant) return;
       reduit.current = sansMouvement;
-      AccessibilityInfo.announceForAccessibility?.(t('muscu.compo_enCours'));
+      AccessibilityInfo.announceForAccessibility?.(tx.enCours);
       if (sansMouvement) {
-        const pas = DUREE_MS / LIGNES.length;
-        LIGNES.forEach((_, i) => plus(() => setPct(Math.round(((i + 1) / LIGNES.length) * 100)), pas * (i + 1)));
+        const pas = DUREE_MS / cles.length;
+        cles.forEach((_, i) => plus(() => setPct(Math.round(((i + 1) / cles.length) * 100)), pas * (i + 1)));
         plus(annoncerPret, DUREE_MS + 150);
         return;
       }
@@ -274,8 +302,8 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
         e.setValue(0.3);
         Animated.spring(e, { toValue: 1, friction: 5, tension: 160, useNativeDriver: true }).start();
       }
-      if (i < LIGNES.length - 1) leger();
-      const [label, valeur] = libelles[LIGNES[i]];
+      if (i < cles.length - 1) leger();
+      const [label, valeur] = libelles[cles[i]];
       AccessibilityInfo.announceForAccessibility?.(valeur ? `${label}, ${valeur}` : label);
     }
     vues.current = Math.max(vues.current, allumees);
@@ -291,7 +319,7 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
       >
         <View style={s.centre}>
           <Text style={s.surtitre} numberOfLines={1}>
-            {t('muscu.compo_surtitre')}
+            {tx.surtitre}
           </Text>
           <RingTimer
             progress={pct / 100}
@@ -303,7 +331,7 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
             <View
               accessible
               accessibilityRole="progressbar"
-              accessibilityLabel={t(pret ? 'muscu.compo_pret' : 'muscu.compo_enCours')}
+              accessibilityLabel={pret ? tx.pret : tx.enCours}
               accessibilityValue={{ min: 0, max: 100, now: pct }}
               style={s.ringIn}
             >
@@ -335,18 +363,18 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
             accessibilityLiveRegion="polite"
           >
             <Text style={s.titre} accessibilityRole="header" numberOfLines={2}>
-              {t(pret ? 'muscu.compo_pret' : 'muscu.compo_enCours')}
+              {pret ? tx.pret : tx.enCours}
             </Text>
             {pret ? (
               <Text style={s.sousTitre} numberOfLines={2}>
-                {t('muscu.compo_pretSous')}
+                {tx.pretSous}
               </Text>
             ) : null}
           </Animated.View>
         </View>
 
         <View style={s.carte}>
-          {LIGNES.map((cle, i) => (
+          {cles.map((cle, i) => (
             <Ligne
               key={cle}
               label={libelles[cle][0]}
@@ -359,13 +387,14 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
         </View>
         {pret ? (
           <BlackButton
-            label={t('muscu.compo_continuer')}
+            label={tx.bouton}
             icon="arrow-forward"
             onPress={continuer}
             style={s.bouton}
           />
         ) : null}
       </ScrollView>
+    <IconesCotes icones={icones || ICONES_MUSCU} hauteur={height} />
     {pret && !reduit.current ? <Confettis largeur={width} hauteur={height} /> : null}
     </View>
   );

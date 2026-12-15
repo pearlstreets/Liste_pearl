@@ -5055,7 +5055,9 @@
       "l_courses": "Je boodschappenlijst",
       "pret": "Je week is klaar",
       "pretSous": "7 dagen maaltijden en de bijpassende boodschappenlijst.",
-      "voir": "Bekijk mijn menu's"
+      "voir": "Bekijk mijn menu's",
+      "nPers": "{{n}} pers.",
+      "nRepas": "{{n}} maaltijden"
     }
   },
   "counts": {

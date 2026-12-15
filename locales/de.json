@@ -5055,7 +5055,9 @@
       "l_courses": "Deine Einkaufsliste",
       "pret": "Deine Woche ist fertig",
       "pretSous": "7 Tage Mahlzeiten und die passende Einkaufsliste.",
-      "voir": "Meine Menüs ansehen"
+      "voir": "Meine Menüs ansehen",
+      "nPers": "{{n}} Pers.",
+      "nRepas": "{{n}} Mahlzeiten"
     }
   },
   "counts": {

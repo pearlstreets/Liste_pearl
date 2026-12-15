@@ -5063,7 +5063,9 @@
       "l_courses": "Sua lista de compras",
       "pret": "Sua semana está pronta",
       "pretSous": "7 dias de refeições e a lista de compras certa.",
-      "voir": "Ver meus menus"
+      "voir": "Ver meus menus",
+      "nPers": "{{n}} pess.",
+      "nRepas": "{{n}} refeições"
     }
   },
   "counts": {
