@@ -107,7 +107,7 @@ test('horaire sous le nom : rond et texte vert ou rouge, sans pastille encadrée
   const infos = lire('screens/shop/InfosCarteBoutique.js');
   expect(infos).toMatch(/const VERT_OUVERT = '#1E9E5A'/);
   expect(infos).toMatch(/const ROUGE_FERME = '#D64545'/);
-  expect(infos).toMatch(/ouvertureTxt: \{ fontSize: 13, fontWeight: '600'/);
+  expect(infos).toMatch(/ouvertureTxt: \{ fontSize: 14, fontWeight: '500'/);
   expect(infos).not.toMatch(/puceOuverte/);
   const carte = lire('screens/shop/CarteBoutique.js');
   expect(carte).toMatch(/\{sousNom\}\s*\{ligneAdresse \?/);
