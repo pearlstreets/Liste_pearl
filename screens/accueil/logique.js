@@ -1,6 +1,7 @@
 // Accueil : ce que chaque carte a à dire, en fonctions pures (testées dans __tests__/accueil-logique.test.js).
 // Une carte n'est affichée que si sa fonction rend autre chose que null.
-import { nextDay, dateKey, cleanSession } from '../../lib/menus/muscuTraining';
+import { dateKey, cleanSession } from '../../lib/menus/muscuTraining';
+import { movedWeekPlan, weekDates } from '../../lib/menus/muscuMoves';
 import { trainingWeekdays } from '../../lib/menus/muscu';
 
 // Une commande plus vieille que ça n'est plus « en cours » sur l'Accueil.
@@ -62,8 +63,9 @@ export function repasAVenir(prevus, heure) {
 }
 
 /**
- * Séance du jour : { etat: 'enCours' } (séance commencée), { etat: 'aFaire', day } (jour
- * d'entraînement, programme créé, rien de fait aujourd'hui), sinon null.
+ * Séance du jour : { etat: 'enCours' } (séance commencée), { etat: 'aFaire', day } (séance prévue
+ * aujourd'hui, rien de fait), sinon null. Même plan de la semaine que l'onglet Muscu (WeekPanel),
+ * séances déplacées ou passées comprises : les deux onglets annoncent la même séance.
  */
 export function seanceDuJour({ program, log, fiche, active, now = Date.now() } = {}) {
   const enCours = cleanSession(active);
@@ -71,16 +73,28 @@ export function seanceDuJour({ program, log, fiche, active, now = Date.now() } =
   if (enCours && !enCours.endedAt && !journal.some((x) => x && x.id === enCours.id))
     return { etat: 'enCours' };
   if (!fiche || typeof fiche !== 'object') return null;
-  const day = nextDay(program, journal);
-  if (!day) return null;
-  const d = new Date(now);
-  const rang = (d.getDay() + 6) % 7;
-  if (!trainingWeekdays(fiche).includes(rang)) return null;
   const aujourdhui = dateKey(now);
   const faite = journal.some(
     (x) => x && x.date === aujourdhui && Number(x.endedAt) > Number(x.startedAt)
   );
-  return faite ? null : { etat: 'aFaire', day };
+  if (faite) return null;
+  const d = new Date(now);
+  const rang = (d.getDay() + 6) % 7;
+  const lundi = new Date(d.getFullYear(), d.getMonth(), d.getDate() - rang, 12).getTime();
+  const faites = {};
+  weekDates(lundi).forEach((date, i) => {
+    for (const x of journal) if (x && x.date === date) faites[i] = x;
+  });
+  const plan = movedWeekPlan(
+    program,
+    journal,
+    trainingWeekdays(fiche),
+    rang,
+    faites,
+    fiche.moves,
+    lundi
+  );
+  return plan[rang] ? { etat: 'aFaire', day: plan[rang] } : null;
 }
 
 /** Articles pas encore barrés de la liste active (0 si illisible). */
