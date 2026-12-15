@@ -257,6 +257,8 @@ export default function PlayerLandscape({
   const clockRef = useRef({ start: null, frac: 0, key: null });
   const targetRef = useRef(target);
   targetRef.current = target;
+  const countRef = useRef(0);
+  countRef.current = count;
   const running = phase === 'work' && !paused && !!cur;
   useEffect(() => {
     if (!running) return undefined;
@@ -265,6 +267,8 @@ export default function PlayerLandscape({
       c.key = key;
       c.frac = 0;
       setFi(0);
+      // Début de série : « un » part avec le premier aller.
+      if (!sec && voiceRef.current) playBeat('tac');
     }
     c.start = Date.now() - c.frac * repMs;
     const step = !sec && nFrames ? Math.min(250, repMs / nFrames) : 250;
@@ -278,7 +282,9 @@ export default function PlayerLandscape({
       const r = repClock(c.start, t0, repMs);
       // Repères rythmiques : « tic » à mi-boucle (descente), « tac » en fin de boucle (montée).
       const beat = sec ? null : beatBetween(c.frac, r.done + r.phase);
-      if (beat && voiceRef.current) playBeat(beat);
+      // Pas de « un » après le dernier retour : la série est finie.
+      const finie = beat === 'tac' && countRef.current + r.done >= targetRef.current;
+      if (beat && !finie && voiceRef.current) playBeat(beat);
       c.start = r.start;
       c.frac = r.phase;
       if (r.done > 0) setCount((n) => Math.min(targetRef.current, n + r.done));
