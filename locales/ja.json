@@ -4038,7 +4038,10 @@
       "reprise_garde_record_other": "{{count}}週連続の最高記録は保たれています。",
       "reprise_go": "始める",
       "reprise_garder": "重量をそのままにする",
-      "compo_surtitre": "プログラムを準備中"
+      "compo_surtitre": "プログラムを準備中",
+      "surMesure_surtitre": "オーダーメイドのセッション",
+      "surMesure_question": "どこを鍛えたいですか?",
+      "surMesure_idees": "またはアイデアを選ぶ"
     },
     "courses": {
       "byAisle": "売り場別",

@@ -4038,7 +4038,10 @@
       "reprise_garde_record_other": "สถิติสูงสุด {{count}} สัปดาห์ติดกันของคุณยังคงอยู่",
       "reprise_go": "เริ่มเลย",
       "reprise_garder": "คงน้ำหนักเดิม",
-      "compo_surtitre": "กำลังเตรียมโปรแกรมของคุณ"
+      "compo_surtitre": "กำลังเตรียมโปรแกรมของคุณ",
+      "surMesure_surtitre": "เซสชันตามสั่ง",
+      "surMesure_question": "คุณอยากฝึกส่วนไหน?",
+      "surMesure_idees": "หรือเลือกไอเดีย"
     },
     "courses": {
       "byAisle": "ตามแผนก",

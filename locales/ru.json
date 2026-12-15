@@ -4192,7 +4192,10 @@
       "reprise_garde_record_other": "Ваш рекорд в {{count}} недели подряд сохранён.",
       "reprise_go": "Поехали",
       "reprise_garder": "Оставить мои веса",
-      "compo_surtitre": "Готовим вашу программу"
+      "compo_surtitre": "Готовим вашу программу",
+      "surMesure_surtitre": "Тренировка под вас",
+      "surMesure_question": "Что хотите проработать?",
+      "surMesure_idees": "Или выберите идею"
     },
     "courses": {
       "byAisle": "По отделам",

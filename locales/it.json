@@ -4044,7 +4044,10 @@
       "reprise_garde_record_other": "Il suo record di {{count}} settimane di fila è conservato.",
       "reprise_go": "Si parte",
       "reprise_garder": "Mantenere i miei carichi",
-      "compo_surtitre": "Prepariamo il tuo programma"
+      "compo_surtitre": "Prepariamo il tuo programma",
+      "surMesure_surtitre": "Allenamento su misura",
+      "surMesure_question": "Cosa vuoi allenare?",
+      "surMesure_idees": "Oppure scegli un'idea"
     },
     "courses": {
       "byAisle": "Per reparto",

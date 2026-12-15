@@ -4038,7 +4038,10 @@
       "reprise_garde_record_other": "您连续{{count}}周的最佳记录已保留。",
       "reprise_go": "开始",
       "reprise_garder": "保留我的重量",
-      "compo_surtitre": "正在准备你的计划"
+      "compo_surtitre": "正在准备你的计划",
+      "surMesure_surtitre": "定制训练",
+      "surMesure_question": "你想练哪里?",
+      "surMesure_idees": "或选择一个想法"
     },
     "courses": {
       "byAisle": "按货架",

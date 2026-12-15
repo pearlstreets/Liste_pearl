@@ -4044,7 +4044,10 @@
       "reprise_garde_record_other": "Su récord de {{count}} semanas seguidas se conserva.",
       "reprise_go": "¡Vamos!",
       "reprise_garder": "Mantener mis cargas",
-      "compo_surtitre": "Preparamos tu programa"
+      "compo_surtitre": "Preparamos tu programa",
+      "surMesure_surtitre": "Sesión a medida",
+      "surMesure_question": "¿Qué quieres trabajar?",
+      "surMesure_idees": "O elige una idea"
     },
     "courses": {
       "byAisle": "Por pasillo",

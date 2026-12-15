@@ -4042,7 +4042,10 @@
       "reprise_garde_record_other": "Ditt rekord på {{count}} veckor i rad finns kvar.",
       "reprise_go": "Kör",
       "reprise_garder": "Behåll mina vikter",
-      "compo_surtitre": "Vi förbereder ditt program"
+      "compo_surtitre": "Vi förbereder ditt program",
+      "surMesure_surtitre": "Skräddarsytt pass",
+      "surMesure_question": "Vad vill du träna?",
+      "surMesure_idees": "Eller välj en idé"
     },
     "courses": {
       "byAisle": "Per avdelning",

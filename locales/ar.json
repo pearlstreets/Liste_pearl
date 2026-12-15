@@ -4385,7 +4385,10 @@
       "reprise_garde_record_other": "رقمكم القياسي لـ {{count}} أسبوع متتالٍ محفوظ.",
       "reprise_go": "هيا بنا",
       "reprise_garder": "الإبقاء على أوزاني",
-      "compo_surtitre": "نحضّر برنامجك"
+      "compo_surtitre": "نحضّر برنامجك",
+      "surMesure_surtitre": "حصة مخصصة",
+      "surMesure_question": "ما الذي تريد تمرينه؟",
+      "surMesure_idees": "أو اختاروا فكرة"
     },
     "courses": {
       "byAisle": "حسب القسم",

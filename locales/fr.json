@@ -4038,7 +4038,10 @@
       "reprise_garde_record_other": "Votre record de {{count}} semaines d'affilée est gardé.",
       "reprise_go": "C'est parti",
       "reprise_garder": "Garder mes charges",
-      "compo_surtitre": "On prépare votre programme"
+      "compo_surtitre": "On prépare votre programme",
+      "surMesure_surtitre": "Séance sur mesure",
+      "surMesure_question": "Que voulez-vous travailler ?",
+      "surMesure_idees": "Ou choisissez une idée"
     },
     "courses": {
       "byAisle": "Par rayon",

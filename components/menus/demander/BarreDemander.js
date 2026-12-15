@@ -217,7 +217,7 @@ function BarreRecettes({
 
 /* --------------------------------------------------- muscu --------------------------------------------------- */
 
-function BarreMuscu({ style, onOuvert }) {
+function BarreMuscu({ style, onOuvert, sombre }) {
   const t = useT();
   const mu = useMuscu();
   const langue = useLangue();
@@ -310,6 +310,8 @@ function BarreMuscu({ style, onOuvert }) {
         rendreLignes={rendre}
         style={style}
         onOuvert={onOuvert}
+        sombre={sombre}
+        titreIdees={sombre ? t('muscu.surMesure_idees', 'Ou choisissez une idée') : undefined}
       />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </>
@@ -331,8 +333,9 @@ export default function BarreDemander({
   icone,
   sansSuggestions,
   onOuvert,
+  sombre,
 }) {
-  if (domaine === 'muscu') return <BarreMuscu style={style} onOuvert={onOuvert} />;
+  if (domaine === 'muscu') return <BarreMuscu style={style} onOuvert={onOuvert} sombre={sombre} />;
   return (
     <BarreRecettes
       onOpenRecipe={onOpenRecipe}

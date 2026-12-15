@@ -463,11 +463,13 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
         visible={surMesure && !workout}
         onClose={() => setSurMesure(false)}
         cache={resultatsSurMesure}
-        title={t('muscu.hero_customTitle', 'Créer une séance sur mesure')}
+        sombre
+        surtitre={t('muscu.surMesure_surtitre', 'Séance sur mesure')}
+        title={t('muscu.surMesure_question', 'Que voulez-vous travailler ?')}
       >
         {/* Résultats ouverts : cette feuille s'efface (un seul voile) ; elle revient quand on les ferme sans
             rien appliquer, sinon elle se ferme avec eux. */}
-        <BarreDemander domaine="muscu" style={s.demander} onOuvert={surResultats} />
+        <BarreDemander domaine="muscu" sombre style={s.demander} onOuvert={surResultats} />
       </Sheet>
       {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose.
       // Le lecteur paysage est monté par WorkoutScreen lui-même. */}

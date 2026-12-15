@@ -4040,7 +4040,10 @@
       "reprise_garde_record_other": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
       "reprise_go": "Los geht's",
       "reprise_garder": "Meine Gewichte behalten",
-      "compo_surtitre": "Wir bereiten dein Programm vor"
+      "compo_surtitre": "Wir bereiten dein Programm vor",
+      "surMesure_surtitre": "Training nach Maß",
+      "surMesure_question": "Was möchtest du trainieren?",
+      "surMesure_idees": "Oder wähle eine Idee"
     },
     "courses": {
       "byAisle": "Nach Regal",

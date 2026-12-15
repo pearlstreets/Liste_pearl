@@ -4042,7 +4042,10 @@
       "reprise_garde_record_other": "Your record of {{count}} weeks in a row is kept.",
       "reprise_go": "Let's go",
       "reprise_garder": "Keep my loads",
-      "compo_surtitre": "Preparing your programme"
+      "compo_surtitre": "Preparing your programme",
+      "surMesure_surtitre": "Custom workout",
+      "surMesure_question": "What do you want to work on?",
+      "surMesure_idees": "Or pick an idea"
     },
     "courses": {
       "byAisle": "By aisle",
