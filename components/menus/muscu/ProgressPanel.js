@@ -19,8 +19,6 @@ import {
   A,
   TYPE,
   Card,
-  StatBox,
-  ProgressSegments,
   Sheet,
   BlackButton,
   TextLink,
@@ -36,8 +34,8 @@ import { weightTrend, currentWeight } from '../../../lib/menus/muscu';
 import { pointsPoids } from '../../../lib/menus/suivi';
 import { GraphiquesSuivi } from '../suivi/TableauSuivi';
 import AvantApres from '../suivi/AvantApres';
-import { ETATS, RAYON, ESPACE } from '../../ui/marche';
-import { creerStyles } from '../../ui/apparence';
+import { ETATS, RAYON, ESPACE, MARCHE } from '../../ui/marche';
+import { SOMBRE, creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { effortSeance, volumeExercice, texteSeance } from '../../../lib/menus/muscuStats';
 import VolumeSemaine from './progres/VolumeSemaine';
@@ -245,30 +243,33 @@ export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
     <View>
       {hasLog ? (
         <View style={s.statsRow}>
-          <StatBox
-            label={t('muscu.pr_thisWeek')}
-            value={String(stats.thisWeek)}
-            unit={t('muscu.av_st_outOf', { n: stats.weekGoal })}
-            style={s.statBox}
-          >
-            <ProgressSegments
-              total={Math.max(1, stats.weekGoal)}
-              current={Math.min(stats.thisWeek, stats.weekGoal)}
-              style={{ marginTop: ESPACE.m }}
-            />
-          </StatBox>
-          <StatBox
-            label={t('muscu.av_st_regularity')}
-            value={String(stats.streakWeeks)}
-            unit={t('muscu.av_st_weeksUnit', { count: stats.streakWeeks })}
-            style={s.statBox}
-          >
-            <ProgressSegments
-              total={4}
-              current={Math.min(4, stats.streakWeeks)}
-              style={{ marginTop: ESPACE.m }}
-            />
-          </StatBox>
+          <View style={[s.tuile, s.tuileFoncee]}>
+            <Text style={[s.tuileVal, s.tuileValFoncee]} numberOfLines={1} adjustsFontSizeToFit>
+              {String(stats.monthSessions)}
+            </Text>
+            <Text style={[s.tuileLib, s.tuileLibFoncee]} numberOfLines={2}>
+              {t('muscu.td_month')}
+            </Text>
+          </View>
+          <View style={s.tuile}>
+            <View style={s.tuileLigne}>
+              <Ionicons name="flame" size={18} color={stats.streakWeeks > 0 ? '#FF7A1A' : A.muted} />
+              <Text style={s.tuileVal} numberOfLines={1} adjustsFontSizeToFit>
+                {String(stats.streakWeeks)}
+              </Text>
+            </View>
+            <Text style={s.tuileLib} numberOfLines={2}>
+              {t('muscu.td_streak', { count: stats.streakWeeks })}
+            </Text>
+          </View>
+          <View style={s.tuile}>
+            <Text style={s.tuileVal} numberOfLines={1} adjustsFontSizeToFit>
+              {fmt(stats.weekVolume)}
+            </Text>
+            <Text style={s.tuileLib} numberOfLines={2}>
+              {t('muscu.td_volume')}
+            </Text>
+          </View>
         </View>
       ) : (
         <Card style={s.empty}>
@@ -287,13 +288,47 @@ export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
         </Card>
       )}
 
+
+      <WeightCard profile={profile} all={pesees} onAdd={() => setWeightOpen(true)} />
+
+      {recs.length ? (
+        <>
+          <Text style={s.sectionLabel}>{t('muscu.pr_records')}</Text>
+          <Card style={s.recCard}>
+            {recs.map(([id, r], i) => (
+              <TouchableOpacity
+                key={id}
+                onPress={() => setDetail(id)}
+                activeOpacity={0.7}
+                accessibilityRole="button"
+                style={[s.recRow, i < recs.length - 1 && s.divider]}
+              >
+                <View style={[s.trophee, i === 0 && s.tropheeOr]}>
+                  <Ionicons name="trophy" size={15} color={i === 0 ? '#412402' : A.ink} />
+                </View>
+                <Text style={s.recName} numberOfLines={1}>
+                  {exName(id)}
+                </Text>
+                <Text style={s.recVal}>
+                  {r.kg > 0 ? t('muscu.kg', { n: fmt(r.kg) }) : ''}
+                  <Text style={s.recReps}>{`${r.kg > 0 ? ' ' : ''}${t('muscu.av_st_times', {
+                    n: r.reps,
+                  })}`}</Text>
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </Card>
+        </>
+      ) : null}
+
+      {hasLog ? <CarteRecup journal={logVu} /> : null}
+
       {hasLog ? <SemaineTenue stats={stats} /> : null}
 
       {hasLog ? <Plateaux journal={logVu} onOuvrir={setDetail} /> : null}
 
       {hasLog ? <VolumeSemaine journal={logVu} onMuscle={setMuscleVu} /> : null}
 
-      <WeightCard profile={profile} all={pesees} onAdd={() => setWeightOpen(true)} />
 
       {sp && sp.suivi ? (
         <>
@@ -309,34 +344,7 @@ export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
 
       {hasLog ? <ScoreForce journal={logVu} onOuvrir={setDetail} /> : null}
 
-      {recs.length ? (
-        <>
-          <Text style={s.sectionLabel}>{t('muscu.pr_records')}</Text>
-          <View>
-            {recs.map(([id, r], i) => (
-              <TouchableOpacity
-                key={id}
-                onPress={() => setDetail(id)}
-                activeOpacity={0.7}
-                accessibilityRole="button"
-                style={[s.recRow, i < recs.length - 1 && s.divider]}
-              >
-                <Text style={s.recName} numberOfLines={1}>
-                  {exName(id)}
-                </Text>
-                <Text style={s.recVal}>
-                  {r.kg > 0 ? t('muscu.kg', { n: fmt(r.kg) }) : ''}
-                  <Text style={s.recReps}>{`${r.kg > 0 ? ' ' : ''}${t('muscu.av_st_times', {
-                    n: r.reps,
-                  })}`}</Text>
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </>
-      ) : null}
 
-      {hasLog ? <CarteRecup journal={logVu} /> : null}
 
       {hasLog ? <CalendrierSeances journal={logVu} onOuvrir={setOpenId} /> : null}
 
@@ -763,8 +771,38 @@ function WeightSheet({ visible, onClose, profile, all }) {
 }
 
 const s = creerStyles(() => ({
-  statsRow: { flexDirection: 'row', gap: 12 },
-  statBox: { flex: 1 },
+  statsRow: { flexDirection: 'row', gap: 8 },
+  // Tuiles des 3 chiffres du haut : la première sombre (chiffre vert fluo), les autres blanches.
+  tuile: {
+    flex: 1,
+    backgroundColor: A.card,
+    borderRadius: 16,
+    paddingVertical: ESPACE.m,
+    paddingHorizontal: 10,
+    minHeight: 78,
+  },
+  tuileFoncee: { backgroundColor: SOMBRE ? 'rgba(255,255,255,0.08)' : '#14211A' },
+  tuileLigne: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+  tuileVal: { fontSize: 22, lineHeight: 26, fontWeight: '800', color: A.ink, letterSpacing: -0.5 },
+  tuileValFoncee: { color: MARCHE.accent },
+  tuileLib: { fontSize: 11, lineHeight: 14, fontWeight: '600', color: A.muted, marginTop: 2 },
+  tuileLibFoncee: { color: 'rgba(255,255,255,0.75)' },
+  recCard: { paddingVertical: ESPACE.xs, paddingHorizontal: ESPACE.l },
+  trophee: {
+    width: 28,
+    height: 28,
+    minWidth: 28,
+    minHeight: 28,
+    maxWidth: 28,
+    maxHeight: 28,
+    borderRadius: 14,
+    flexShrink: 0,
+    backgroundColor: SOMBRE ? 'rgba(255,255,255,0.10)' : '#DADDD6',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
+  },
+  tropheeOr: { backgroundColor: '#FFC83D' },
   empty: { alignItems: 'center', paddingVertical: ESPACE.xl, paddingHorizontal: ESPACE.xl },
   emptyTitle: { ...TYPE.title, marginTop: ESPACE.m, textAlign: 'center' },
   emptyText: { ...TYPE.small, textAlign: 'center', marginTop: ESPACE.s },

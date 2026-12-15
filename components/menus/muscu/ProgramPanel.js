@@ -53,7 +53,7 @@ import { movedWeekPlan } from '../../../lib/menus/muscuMoves';
 import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
 import { animFor } from '../../../lib/menus/muscuAnim';
 import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
-import { creerStyles } from '../../ui/apparence';
+import { SOMBRE, creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const JOURS = [0, 1, 2, 3, 4, 5, 6];
@@ -65,6 +65,8 @@ const repsRange = (x, ex, t) => {
 };
 
 /** Image de l'exercice, ou une icône sobre (exercice personnel, sans animation). */
+const EX_VUS = 3;
+
 const Vignette = memo(function Vignette({ exId }) {
   const anim = animFor(exId);
   if (anim && anim.poster) return <AnimPoster anim={anim} style={s.poster} />;
@@ -79,7 +81,7 @@ const Vignette = memo(function Vignette({ exId }) {
 });
 
 /** Ligne d'un exercice dans la carte du jour : nom à gauche, « 3 x 8-12 » en gras à droite. */
-const ExerciseLine = memo(function ExerciseLine({ x, onPress, first }) {
+const ExerciseLine = memo(function ExerciseLine({ x, n, onPress, first }) {
   const { exName, t } = useMuscu();
   const ex = exerciseById(x.exId);
   return (
@@ -89,7 +91,9 @@ const ExerciseLine = memo(function ExerciseLine({ x, onPress, first }) {
       accessibilityRole="button"
       style={[s.exLine, !first && s.exLineSep]}
     >
-      <Vignette exId={x.exId} />
+      <View style={s.num}>
+        <Text style={s.numTxt}>{n}</Text>
+      </View>
       <Text style={s.exName} numberOfLines={2}>
         {exName(x.exId)}
       </Text>
@@ -169,6 +173,8 @@ export default function ProgramPanel() {
   // Mode modification de la semaine et ligne dépliée (index de jour de semaine, null = automatique).
   const [editing, setEditing] = useState(false);
   const [openW, setOpenW] = useState(null);
+  // Séance ouverte : 3 exercices, puis « Et N autres exercices » pour tout voir.
+  const [tousEx, setTousEx] = useState(false);
   // Matériel manquant (aussi dans les réglages) : nombre affiché sur le lien, détail dans une feuille.
   const [sport] = useSportPrefs();
   const [materielOpen, setMaterielOpen] = useState(false);
@@ -451,143 +457,165 @@ export default function ProgramPanel() {
         </View>
       ) : null}
 
-      <View style={s.week}>
+      {/* Les 7 jours en ronds (toujours des ronds) : un appui ouvre la séance de ce jour dessous. */}
+      <View style={s.ronds}>
         {week.map((r) => {
-          const open = r.day && r.w === openIdx;
-          if (open) {
-            const day = shownDay(r.day);
-            const raw = program.days.find((d) => d.id === r.day.id) || r.day;
-            const isToday = r.w === todayIdx;
-            return (
-              <View key={r.w} style={s.openCard}>
-                <View style={s.openHead}>
-                  <TouchableOpacity
-                    activeOpacity={0.8}
-                    onPress={() => setOpenW(-1)}
-                    accessibilityRole="button"
-                    accessibilityState={{ expanded: true }}
-                    style={s.openHeadMain}
-                  >
-                    <Text style={s.openDay}>{r.label}</Text>
-                    <Text style={s.openName} numberOfLines={2}>
-                      {dayName(day)}
-                    </Text>
-                  </TouchableOpacity>
-                  {editing ? (
-                    <TouchableOpacity
-                      onPress={() => openDayEdit(raw, r.w)}
-                      activeOpacity={0.7}
-                      accessibilityRole="button"
-                      accessibilityLabel={t('muscu.mp_seanceReglages', 'Régler la séance')}
-                      hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-                      style={s.dayGear}
-                    >
-                      <Ionicons name="ellipsis-horizontal" size={18} color={A.ink} />
-                    </TouchableOpacity>
-                  ) : (
-                    <View style={s.tag}>
-                      <Text style={s.tagTxt} numberOfLines={1}>
-                        {isToday
-                          ? t('muscu.v2_today')
-                          : r === nextRow
-                            ? t('muscu.av_pg_next')
-                            : r.missed
-                              ? t('muscu.wk_missed')
-                              : t('muscu.pg_minutes', { n: estimateMinutes(day) })}
-                      </Text>
-                    </View>
-                  )}
-                </View>
-                {editing ? (
-                  raw.exercises.length ? (
-                    raw.exercises.map((x, i) => {
-                      const pl = planned(raw, i);
-                      return (
-                        <EditLine
-                          key={`${x.exId}-${i}`}
-                          // Exercice de la semaine (variante comprise, « Tractions négatives ») : même
-                          // libellé qu'en lecture ; les réglages s'appliquent à sa place enregistrée.
-                          x={pl ? { ...x, exId: pl.exId, rest: pl.rest } : x}
-                          sets={pl ? pl.sets : x.sets}
-                          first={i === 0}
-                          onOpen={() => setEdit({ dayId: raw.id, index: i })}
-                          onSets={(v) => setSets(raw.id, i, v)}
-                        />
-                      );
-                    })
-                  ) : (
-                    <TexteEquilibre style={s.emptyDay}>{t('muscu.pg_emptyDay')}</TexteEquilibre>
-                  )
-                ) : day.exercises.length ? (
-                  day.exercises.map((x, i) => (
-                    <ExerciseLine
-                      key={`${x.exId}-${i}`}
-                      x={x}
-                      first={i === 0}
-                      onPress={() => setDetail(x.exId)}
-                    />
-                  ))
-                ) : (
-                  <TexteEquilibre style={s.emptyDay}>{t('muscu.pg_emptyDay')}</TexteEquilibre>
-                )}
-                {editing ? (
-                  <View style={s.editFoot}>
-                    <Text style={s.editMin}>
-                      {t('muscu.pg_minutes', { n: estimateMinutes(day) })}
-                    </Text>
-                    <TouchableOpacity
-                      onPress={() => setPicker(raw.id)}
-                      activeOpacity={0.75}
-                      accessibilityRole="button"
-                      style={s.addBtn}
-                    >
-                      <Ionicons name="add" size={16} color={A.greenText} />
-                      <Text style={s.addTxt} numberOfLines={1}>{t('muscu.pg_addExercise')}</Text>
-                    </TouchableOpacity>
-                  </View>
-                ) : null}
-                <TouchableOpacity
-                  onPress={() => setEditing((v) => !v)}
-                  hitSlop={{ top: 4, bottom: 12, left: 12, right: 12 }}
-                  activeOpacity={0.7}
-                  accessibilityRole="button"
-                  style={s.modify}
-                >
-                  <Text style={s.modifyTxt}>
-                    {editing ? t('muscu.av_pg_finish') : t('muscu.av_pg_modify')}
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            );
-          }
-          const Row = r.day ? TouchableOpacity : View;
+          const sel = !!r.day && r.w === openIdx;
+          const jour = r.w === todayIdx;
+          const Rond = r.day ? TouchableOpacity : View;
           return (
-            <Row
+            <Rond
               key={r.w}
-              activeOpacity={0.7}
+              activeOpacity={0.75}
               onPress={r.day ? () => setOpenW(r.w) : undefined}
               accessibilityRole={r.day ? 'button' : undefined}
-              accessibilityState={r.day ? { expanded: false, checked: !!r.done } : undefined}
-              style={[s.dy, r.w > 0 && s.dySep]}
+              accessibilityState={r.day ? { selected: sel, checked: !!r.done } : undefined}
+              accessibilityLabel={`${r.label}, ${r.day ? dayName(r.day) : t('muscu.v2_rest')}`}
+              style={s.rondCol}
             >
-              <Text style={s.dyDay}>{r.label}</Text>
-              <Text style={[s.dyName, !r.day && s.dyRest]} numberOfLines={1}>
-                {r.day ? dayName(r.day) : t('muscu.v2_rest')}
+              <Text style={[s.rondJour, (jour || sel) && s.rondJourFort]} numberOfLines={1}>
+                {r.label}
               </Text>
-              {r.done ? (
-                <View style={s.check}>
-                  <Ionicons name="checkmark" size={13} color={A.white} />
-                </View>
-              ) : null}
-              {r.day ? (
-                <Text style={s.dyMin}>
-                  {t('muscu.pg_minutes', { n: estimateMinutes(shownDay(r.day)) })}
-                </Text>
-              ) : null}
-            </Row>
+              <View
+                style={[
+                  s.rond,
+                  r.done ? s.rondFait : r.day ? s.rondPrevu : s.rondRepos,
+                  sel && s.rondSel,
+                  jour && (sel ? s.rondJourSel : s.rondJourJ),
+                ]}
+              >
+                {r.done ? (
+                  <Ionicons name="checkmark" size={16} color={A.white} />
+                ) : r.day ? (
+                  <Ionicons name="barbell" size={15} color={sel ? MARCHE.accent : MARCHE.surAccent} />
+                ) : null}
+              </View>
+            </Rond>
           );
         })}
       </View>
+
+      {(() => {
+        const r = openIdx !== null && openIdx >= 0 ? week[openIdx] : null;
+        if (!r || !r.day) return null;
+        const day = shownDay(r.day);
+        const raw = program.days.find((d) => d.id === r.day.id) || r.day;
+        const isToday = r.w === todayIdx;
+        return (
+          <View key={r.w} style={s.openCard}>
+            <View style={s.openHead}>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => setOpenW(-1)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: true }}
+                style={s.openHeadMain}
+              >
+                <Text style={s.openDay} numberOfLines={1}>{r.label}</Text>
+                <Text style={s.openName} numberOfLines={2}>
+                  {dayName(day)}
+                </Text>
+                <Text style={s.openMeta} numberOfLines={1}>
+                  {`${t('muscu.td_exercises', { count: day.exercises.length })} · ${t('muscu.pg_minutes', { n: estimateMinutes(day) })}`}
+                </Text>
+              </TouchableOpacity>
+              {editing ? (
+                <TouchableOpacity
+                  onPress={() => openDayEdit(raw, r.w)}
+                  activeOpacity={0.7}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('muscu.mp_seanceReglages', 'Régler la séance')}
+                  hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+                  style={s.dayGear}
+                >
+                  <Ionicons name="ellipsis-horizontal" size={18} color={A.white} />
+                </TouchableOpacity>
+              ) : (
+                <View style={s.tag}>
+                  <Text style={s.tagTxt} numberOfLines={1}>
+                    {isToday
+                      ? t('muscu.v2_today')
+                      : r === nextRow
+                        ? t('muscu.av_pg_next')
+                        : r.missed
+                          ? t('muscu.wk_missed')
+                          : t('muscu.pg_minutes', { n: estimateMinutes(day) })}
+                  </Text>
+                </View>
+              )}
+            </View>
+            {editing ? (
+              raw.exercises.length ? (
+                raw.exercises.map((x, i) => {
+                  const pl = planned(raw, i);
+                  return (
+                    <EditLine
+                      key={`${x.exId}-${i}`}
+                      // Exercice de la semaine (variante comprise, « Tractions négatives ») : même
+                      // libellé qu'en lecture ; les réglages s'appliquent à sa place enregistrée.
+                      x={pl ? { ...x, exId: pl.exId, rest: pl.rest } : x}
+                      sets={pl ? pl.sets : x.sets}
+                      first={i === 0}
+                      onOpen={() => setEdit({ dayId: raw.id, index: i })}
+                      onSets={(v) => setSets(raw.id, i, v)}
+                    />
+                  );
+                })
+              ) : (
+                <TexteEquilibre style={s.emptyDay}>{t('muscu.pg_emptyDay')}</TexteEquilibre>
+              )
+            ) : day.exercises.length ? (
+              <>
+                {(tousEx ? day.exercises : day.exercises.slice(0, EX_VUS)).map((x, i) => (
+                  <ExerciseLine
+                    key={`${x.exId}-${i}`}
+                    x={x}
+                    n={i + 1}
+                    first={i === 0}
+                    onPress={() => setDetail(x.exId)}
+                  />
+                ))}
+                {!tousEx && day.exercises.length > EX_VUS ? (
+                  <TextLink
+                    label={t('muscu.td_more', { count: day.exercises.length - EX_VUS })}
+                    onPress={() => setTousEx(true)}
+                    style={s.plusEx}
+                  />
+                ) : null}
+              </>
+            ) : (
+              <TexteEquilibre style={s.emptyDay}>{t('muscu.pg_emptyDay')}</TexteEquilibre>
+            )}
+            {editing ? (
+              <View style={s.editFoot}>
+                <Text style={s.editMin}>
+                  {t('muscu.pg_minutes', { n: estimateMinutes(day) })}
+                </Text>
+                <TouchableOpacity
+                  onPress={() => setPicker(raw.id)}
+                  activeOpacity={0.75}
+                  accessibilityRole="button"
+                  style={s.addBtn}
+                >
+                  <Ionicons name="add" size={16} color={A.greenText} />
+                  <Text style={s.addTxt} numberOfLines={1}>{t('muscu.pg_addExercise')}</Text>
+                </TouchableOpacity>
+              </View>
+            ) : null}
+            <TouchableOpacity
+              onPress={() => setEditing((v) => !v)}
+              hitSlop={{ top: 4, bottom: 12, left: 12, right: 12 }}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              style={s.modify}
+            >
+              <Text style={s.modifyTxt}>
+                {editing ? t('muscu.av_pg_finish') : t('muscu.av_pg_modify')}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        );
+      })()}
 
       <View style={s.links}>
         {openIdx === null || openIdx < 0 || !week[openIdx] || !week[openIdx].day ? (
@@ -848,6 +876,9 @@ export default function ProgramPanel() {
   );
 }
 
+// Fond sombre de la séance ouverte (vert presque noir ; en sombre, un cran plus clair que la carte).
+const FONCE = () => (SOMBRE ? 'rgba(255,255,255,0.08)' : '#14211A');
+
 const s = creerStyles(() => ({
   title: { ...TYPE.h1, fontSize: 26, lineHeight: 28, letterSpacing: -0.8, marginTop: 2 },
   modify: { alignSelf: 'flex-end', paddingTop: 8 },
@@ -888,16 +919,70 @@ const s = creerStyles(() => ({
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
-  openHead: { minHeight: 44, flexDirection: 'row', alignItems: 'center' },
-  openDay: { width: 48, fontSize: 14, fontWeight: '700', color: A.greenText },
-  openName: { flex: 1, fontSize: 16, fontWeight: '700', color: A.ink, marginRight: 8 },
+  // En-tête sombre de la séance ouverte (bord à bord dans la carte), texte blanc et vert fluo.
+  openHead: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: FONCE(),
+    marginHorizontal: -ESPACE.l,
+    marginTop: -ESPACE.s,
+    paddingHorizontal: ESPACE.l,
+    paddingVertical: 12,
+    borderTopLeftRadius: RAYON.carte,
+    borderTopRightRadius: RAYON.carte,
+    marginBottom: ESPACE.xs,
+  },
+  openDay: { fontSize: 11, fontWeight: '800', letterSpacing: 0.6, color: MARCHE.accent, textTransform: 'uppercase' },
+  openName: { fontSize: 18, lineHeight: 22, fontWeight: '800', color: A.white, marginRight: 8, marginTop: 2 },
+  openMeta: { fontSize: 12, fontWeight: '600', color: 'rgba(255,255,255,0.75)', marginTop: 2 },
   tag: {
-    backgroundColor: A.greenSoft,
+    backgroundColor: MARCHE.accent,
     borderRadius: 12,
     paddingHorizontal: ESPACE.s,
     paddingVertical: 4,
   },
-  tagTxt: { fontSize: 12, fontWeight: '700', color: A.greenText },
+  tagTxt: { fontSize: 12, fontWeight: '800', color: MARCHE.surAccent },
+  // Ronds des jours : taille verrouillée, jamais d'ovale.
+  ronds: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.m, marginBottom: ESPACE.s },
+  rondCol: { flex: 1, alignItems: 'center', minHeight: 56 },
+  rondJour: { fontSize: 11, fontWeight: '600', color: A.muted, marginBottom: 4 },
+  rondJourFort: { color: A.ink, fontWeight: '800' },
+  rond: {
+    width: 34,
+    height: 34,
+    minWidth: 34,
+    minHeight: 34,
+    maxWidth: 34,
+    maxHeight: 34,
+    borderRadius: 17,
+    flexShrink: 0,
+    flexGrow: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rondFait: { backgroundColor: A.green },
+  rondPrevu: { backgroundColor: MARCHE.accent },
+  rondRepos: { backgroundColor: SOMBRE ? 'rgba(255,255,255,0.10)' : '#DADDD6' },
+  rondSel: { backgroundColor: FONCE() },
+  rondJourJ: { borderWidth: 3, borderColor: SOMBRE ? MARCHE.accent : A.ink },
+  rondJourSel: { borderWidth: 3, borderColor: MARCHE.accent },
+  num: {
+    width: 30,
+    height: 30,
+    minWidth: 30,
+    minHeight: 30,
+    maxWidth: 30,
+    maxHeight: 30,
+    borderRadius: 15,
+    flexShrink: 0,
+    backgroundColor: MARCHE.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  numTxt: { fontSize: 13, fontWeight: '800', color: MARCHE.surAccent },
+  plusEx: { alignSelf: 'center', marginTop: ESPACE.xs },
   exLine: { minHeight: 44, flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.s },
   exLineSep: { borderTopWidth: 1, borderTopColor: A.line },
   poster: { marginRight: 12 },
@@ -970,14 +1055,14 @@ const s = creerStyles(() => ({
   editName: { flex: 1, flexDirection: 'row', alignItems: 'center', marginRight: ESPACE.s },
   exMeta: { fontSize: 12, color: A.muted, marginTop: 2 },
   vignette: { width: 64, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  openHeadMain: { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center' },
+  openHeadMain: { flex: 1, minHeight: 44, justifyContent: 'center' },
   dayGear: {
     width: 36,
     height: 36,
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: A.rest,
+    backgroundColor: 'rgba(255,255,255,0.15)',
   },
   editFoot: { flexDirection: 'row', alignItems: 'center', marginTop: ESPACE.s, gap: ESPACE.m },
   editMin: { fontSize: 13, fontWeight: '600', color: A.muted },
