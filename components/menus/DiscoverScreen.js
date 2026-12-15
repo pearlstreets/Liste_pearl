@@ -139,7 +139,7 @@ const idOfRef = (res, v) => (v < 0 ? res.legacy[-v - 1].id : idFromRow(v));
 // Objets constants : aucune nouvelle valeur par ligne a chaque rendu.
 const HIT = { top: 10, bottom: 10, left: 10, right: 10 };
 
-// Pastille sombre « N min » posée sur la photo d'une recette (temps réel de la recette, rien si inconnu).
+// Pastille sombre de durée (« 45 min », « 60 jours ») posée sur la photo d'une recette (temps réel de la recette, rien si inconnu).
 const BadgeMinutes = memo(function BadgeMinutes({ recipe }) {
   const t = useT();
   const n = recipe && recipe.timeMin;
@@ -147,7 +147,7 @@ const BadgeMinutes = memo(function BadgeMinutes({ recipe }) {
   return (
     <View style={s.badgeMin} pointerEvents="none">
       <Text style={s.badgeMinTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-        {t('recipe.minutes', { n })}
+        {dureeTexte(t, n)}
       </Text>
     </View>
   );
