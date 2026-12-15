@@ -34,7 +34,6 @@ import {
   beginSoundSession,
   endSoundSession,
   playBeat,
-  sayCount,
   sayPhrase,
   setMusic,
   stopAll,
@@ -325,7 +324,6 @@ export default function PlayerLandscape({
   }, [phase]);
 
   useEffect(() => {
-    if (phase === 'work' && cur && count > 0 && !sec && voiceRef.current) sayCount(count);
     if (phase === 'work' && cur && count > 0 && sec && target > 5 && target - count === 3)
       say('encore_trois');
     if (phase === 'work' && cur && count >= target) complete();

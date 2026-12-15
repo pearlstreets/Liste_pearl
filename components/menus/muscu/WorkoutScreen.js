@@ -60,7 +60,6 @@ import {
   beginSoundSession,
   endSoundSession,
   playBeat,
-  sayCount,
   setMusic as setBgMusic,
   stopAll,
 } from '../../../services/muscuAudio';
@@ -756,10 +755,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       c.frac = Math.min(0.999, Math.max(0, (Date.now() - c.start) / tempo));
     };
   }, [repRunning, repKey, tempo, animN, repTarget]);
-  // La voix dit le numéro de chaque répétition.
-  useEffect(() => {
-    if (repCount > 0 && voiceOn.current) sayCount(repCount);
-  }, [repCount, repKey]);
   // App quittée ou écran verrouillé pendant une série : pause.
   useEffect(() => {
     if (!repRunning) return undefined;

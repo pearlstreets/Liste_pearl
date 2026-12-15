@@ -130,13 +130,13 @@ export function sayCount(n) {
   if (AUDIO.count[k]) say(`n${k}`, AUDIO.count[k]);
 }
 
-/** Repère rythmique : « tic » (mi-répétition, descente) ou « tac » (fin de répétition, montée). */
+/** Repère rythmique dit par la voix : « un » (tic, mi-répétition, descente) ou « deux » (tac, fin, montée). */
 export function playBeat(kind) {
   const src = AUDIO.beat && AUDIO.beat[kind];
   const p = playerFor(`b_${kind}`, src);
   if (!p) return;
   try {
-    p.volume = 0.8;
+    p.volume = 1;
     Promise.resolve(p.seekTo(0)).catch(() => {});
     p.play();
   } catch {}
