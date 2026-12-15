@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'karak-chai-the-lait-cardamome-emirati',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 130, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 95, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'rapide'],
     ing: 'the-noir 4 cc, lait 400 ml, sucre 40 g, cardamome 1 cc',
     timers: { 0: [300, 'feu'], 1: [300, 'feu'] },

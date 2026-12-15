@@ -198,7 +198,7 @@ module.exports = [
   },
   {
     id: 'kotlet-galettes-boeuf-pommes-de-terre-persanes',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 540, protein: 28, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 910, protein: 39, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants'],
     ing: 'boeuf-hache 500 g, pomme-de-terre 400 g, oignon 150 g, oeuf 2 u, curcuma 1 cc, chapelure 60 g, huile-tournesol 8 cs, sel 1 cc, poivre 0.5 cc, tomate 300 g, concombre 1 u, pain-pita 4 u',
     timers: { 0: [1200, 'feu'], 2: [480, 'feu'] },
@@ -272,7 +272,7 @@ module.exports = [
   },
   {
     id: 'adasi-lentilles-curcuma-petit-dejeuner-persan',
-    course: 'petit-dejeuner', timeMin: 50, difficulty: 1, kcal: 340, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'petit-dejeuner', timeMin: 50, difficulty: 1, kcal: 490, protein: 21, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'economique', 'batch'],
     ing: 'lentilles 250 g, oignon 150 g, curcuma 1 cc, cumin 1 cc, beurre 20 g, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc, pain-pita 4 u',
     timers: { 1: [2100, 'feu'] },

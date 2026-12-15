@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'skabo-kapostu-zupa-soupe-choucroute-lettonie',
-    course: 'plat', timeMin: 90, difficulty: 1, kcal: 610, protein: 28, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 1, kcal: 440, protein: 21, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'choucroute 500 g, poitrine-porc 400 g, pomme-de-terre 300 g, carotte 150 g, oignon 150 g, laurier 2 u, creme-fraiche 100 ml, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'feu'], 1: [1800, 'feu'], 2: [900, 'feu'] },

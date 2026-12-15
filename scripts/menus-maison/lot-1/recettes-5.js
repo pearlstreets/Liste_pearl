@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'seitan-maison',
-    course: 'entree', timeMin: 80, difficulty: 2, kcal: 230, protein: 40, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'entree', timeMin: 80, difficulty: 2, kcal: 300, protein: 58, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['batch', 'economique'],
     ing: 'gluten-ble 300 g, sauce-soja 4 cs, ail 3 u, bouillon 1 u',
     timers: { 0: [900, 'repos'], 3: [2700, 'feu'] },

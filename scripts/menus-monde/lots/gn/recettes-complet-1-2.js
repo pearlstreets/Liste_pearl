@@ -137,7 +137,7 @@ module.exports = [
   },
   {
     id: "gnamakoudji-guineen-jus-gingembre-citron",
-    course: "boisson", timeMin: 15, difficulty: 1, kcal: 80, protein: 0, leftoverOk: true, keepDays: 2, freezable: false,
+    course: "boisson", timeMin: 15, difficulty: 1, kcal: 110, protein: 0, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ["sans-cuisson", "ete", "rapide"],
     ing: "gingembre 150 g, citron 3 u, sucre 80 g",
     timers: { 3: [3600, "repos"] },

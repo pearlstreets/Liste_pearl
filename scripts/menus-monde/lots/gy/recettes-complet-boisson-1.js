@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'peanut-punch-guyanien-cacahuete-lait-muscade',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 380, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 250, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'ete', 'sans-cuisson'],
     ing: 'lait 600 ml, beurre-cacahuete 80 g, lait-concentre-sucre 60 g, muscade 0.5 cc, vanille 1 cc, glacons 8 u',
     t: {

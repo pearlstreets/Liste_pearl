@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'yudofu-kyoto-tofu-bouillon-sauce-soja',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 220, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 370, protein: 31, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['leger', 'rapide', 'hiver'],
     ing: 'tofu 800 g, chou-chinois 300 g, shiitake 100 g, dashi 2 cc, sauce-soja 5 cs, mirin 2 cs, oignon-nouveau 30 g, gingembre 10 g, sesame 1 cs',
     timers: { 1: [300, 'feu'], 2: [300, 'feu'] },

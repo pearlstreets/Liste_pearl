@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sobolo-togolais-hibiscus-ananas-gingembre',
-    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 130, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 180, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'economique', 'batch'],
     ing: 'fleurs-hibiscus 80 g, ananas 0.5 u, gingembre 40 g, sucre 100 g, glacons 8 u',
     timers: { 0: [1800, 'repos'], 2: [7200, 'repos'] },

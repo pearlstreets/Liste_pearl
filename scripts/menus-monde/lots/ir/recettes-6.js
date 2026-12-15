@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'ash-e-anar-soupe-grenade-pois-casses-boulettes',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 430, protein: 22, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 600, protein: 25, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne', 'batch'],
     ing: 'pois-casses 100 g, riz 100 g, boeuf-hache 300 g, oignon 300 g, persil 50 g, coriandre 50 g, menthe 10 g, melasse-grenade 6 cs, sucre 20 g, curcuma 1 cc, huile-tournesol 4 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 2: [1500, 'feu'] },

@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'freekeh-bi-djej-ble-vert-poulet-amandes',
-    course: 'plat', timeMin: 80, difficulty: 2, kcal: 620, protein: 40, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 2, kcal: 820, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, frik 300 g, oignon 200 g, cannelle 1 cc, cumin 1 cc, laurier 2 u, beurre 30 g, amande 50 g, huile-olive 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2100, 'feu'], 2: [1500, 'feu'] },

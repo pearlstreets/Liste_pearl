@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'gulai-kambing-agneau-lait-coco-epices',
-    course: 'plat', timeMin: 130, difficulty: 2, kcal: 720, protein: 42, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 130, difficulty: 2, kcal: 910, protein: 45, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'agneau 800 g, lait-coco 400 ml, echalote 100 g, ail 4 u, gingembre 30 g, piment-frais 3 u, curcuma 1 cc, cumin 1 cc, cannelle 0.5 cc, citronnelle 2 u, laurier 2 u, citron-vert 1 u, huile-tournesol 2 cs, sel 1.5 cc, riz 300 g',
     timers: { 1: [600, 'feu'], 2: [5400, 'feu'], 3: [600, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'opor-ayam-poulet-lait-coco-oeufs',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 690, protein: 50, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1070, protein: 49, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 1000 g, lait-coco 400 ml, echalote 100 g, ail 4 u, gingembre 20 g, noix-de-cajou 40 g, curcuma 0.5 cc, cumin 0.5 cc, citronnelle 2 u, laurier 3 u, sucre-roux 1 cs, huile-tournesol 2 cs, sel 1.5 cc, oeuf 4 u, riz 300 g',
     timers: { 1: [540, 'feu'], 2: [2400, 'feu'], 3: [540, 'feu'] },

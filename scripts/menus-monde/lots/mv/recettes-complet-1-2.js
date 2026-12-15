@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'sai-the-lait-maldivien',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 180, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 130, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'hiver'],
     ing: 'the-noir 4 cc, lait 500 ml, sucre 60 g, cardamome 1 cc',
     timers: { 0: [180, 'feu'], 1: [240, 'repos'] },

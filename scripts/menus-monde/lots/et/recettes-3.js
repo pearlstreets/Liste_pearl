@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sambusa-lentilles-piment-four',
-    course: 'entree', timeMin: 55, difficulty: 2, kcal: 340, protein: 13, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 55, difficulty: 2, kcal: 460, protein: 18, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['four'],
     ing: 'feuille-brick 8 u, lentilles 250 g, oignon 200 g, ail 2 u, piment-frais 2 u, cumin 1 cc, huile-tournesol 5 cs, sel 1 cc',
     timers: { 0: [1200, 'feu'], 1: [480, 'feu'], 3: [900, 'four'] },

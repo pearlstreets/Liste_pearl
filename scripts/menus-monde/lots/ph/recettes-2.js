@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'tinola-poulet-gingembre-papaye-verte',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 450, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 750, protein: 40, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['leger', 'hiver'],
     ing: 'cuisse-poulet 1000 g, gingembre 40 g, oignon 150 g, ail 4 u, huile-tournesol 1 cs, papaye-verte 1 u, epinard 150 g, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [180, 'feu'], 1: [1800, 'feu'], 2: [600, 'feu'] },

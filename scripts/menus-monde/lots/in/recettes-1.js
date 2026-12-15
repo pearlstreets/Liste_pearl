@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'paneer-tikka-masala-poivrons',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 620, protein: 26, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 860, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four'],
     ing: 'paneer 400 g, yaourt 1 u, poivron 200 g, oignon 250 g, tomate-concassee 400 g, creme 100 ml, ail 3 u, gingembre 20 g, garam-masala 3 cc, paprika 2 cc, cumin 1 cc, curcuma 0.5 cc, piment 0.5 cc, huile-tournesol 3 cs, sel 1 cc, riz-basmati 280 g',
     timers: { 0: [1200, 'repos'], 1: [900, 'four'], 2: [600, 'feu'], 3: [600, 'feu'] },
@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'palak-paneer-epinards-riz',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 520, protein: 24, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 740, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver', 'printemps'],
     ing: 'paneer 400 g, epinard 600 g, oignon 150 g, tomate 200 g, ail 3 u, gingembre 20 g, piment-frais 1 u, cumin 1 cc, garam-masala 1 cc, creme 50 ml, beurre 30 g, sel 1 cc, riz-basmati 280 g',
     timers: { 0: [180, 'feu'], 2: [600, 'feu'], 3: [300, 'feu'] },

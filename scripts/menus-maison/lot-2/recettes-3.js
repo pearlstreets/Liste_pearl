@@ -136,7 +136,7 @@ module.exports = [
   },
   {
     id: 'petit-dejeuner-ecossais-complet',
-    course: 'petit-dejeuner', timeMin: 50, difficulty: 2, kcal: 820, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 50, difficulty: 2, kcal: 1040, protein: 45, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'pomme-de-terre 300 g, farine 60 g, beurre 30 g, saucisse 400 g, bacon 150 g, boudin-noir 200 g, oeuf 4 u, champignon 200 g, tomate 250 g, haricots-blancs 400 g, coulis-tomate 150 ml, huile-tournesol 2 cs, sel 4 g, poivre 1 g',
     timers: { 0: [1200, 'feu'], 2: [720, 'feu'] },
@@ -223,7 +223,7 @@ module.exports = [
   },
   {
     id: 'petit-dejeuner-irlandais-complet',
-    course: 'petit-dejeuner', timeMin: 35, difficulty: 2, kcal: 780, protein: 38, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 35, difficulty: 2, kcal: 1090, protein: 48, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'saucisse 400 g, bacon 200 g, boudin-noir 200 g, oeuf 4 u, champignon 250 g, tomate 250 g, haricots-blancs 400 g, coulis-tomate 150 ml, pain-campagne 4 u, beurre 40 g, huile-tournesol 2 cs, sel 3 g, poivre 1 g',
     timers: { 0: [720, 'feu'] },

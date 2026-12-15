@@ -311,7 +311,7 @@ module.exports = [
   },
   {
     id: 'yakhni-kashmiri-agneau-yaourt-cardamome-menthe',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 560, protein: 36, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 730, protein: 48, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver'],
     ing: 'agneau 800 g, cardamome 1 cc, cannelle 0.5 cc, laurier 2 u, gingembre-poudre 1 cc, sel 1.5 cc, yaourt 4 u, maizena 1 cs, beurre 30 g, cumin 1 cc, menthe 10 g, riz-basmati 280 g',
     timers: { 0: [3600, 'feu'], 2: [900, 'feu'] },

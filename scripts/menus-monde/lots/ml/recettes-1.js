@@ -237,7 +237,7 @@ module.exports = [
   },
   {
     id: 'fonio-aux-legumes-sauce-tomate-malien',
-    course: 'plat', timeMin: 40, difficulty: 1, kcal: 420, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 40, difficulty: 1, kcal: 540, protein: 10, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'leger'],
     ing: 'fonio 300 g, carotte 250 g, courgette 300 g, chou 300 g, oignon 150 g, tomate 300 g, concentre-tomate 70 g, ail 2 u, piment-frais 1 u, cumin 0.5 cc, huile-tournesol 4 cs, sel 1.5 cc, poivre 0.5 cc',
     timers: { 1: [1200, 'feu'], 2: [300, 'feu'] },

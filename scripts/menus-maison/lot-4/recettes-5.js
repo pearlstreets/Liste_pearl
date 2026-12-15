@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'charlotte-aux-poires',
-    course: 'dessert', timeMin: 420, difficulty: 2, kcal: 420, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 420, difficulty: 2, kcal: 700, protein: 16, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne'],
     ing: 'poire 800 g, sucre 120 g, gelatine 4 u, lait 250 ml, vanille 1 cc, oeuf 3 u, creme 250 ml, biscuits-cuiller 200 g',
     timers: { 0: [900, 'feu'], 4: [21600, 'repos'] },

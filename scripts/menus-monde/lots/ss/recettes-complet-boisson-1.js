@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'aradaib-jus-tamarin-soudanais',
-    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 110, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 160, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'sans-cuisson'],
     ing: 'tamarin 100 g, sucre 100 g, glacons 12 u',
     timers: { 0: [1200, 'repos'] },

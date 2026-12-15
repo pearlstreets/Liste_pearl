@@ -62,7 +62,7 @@ module.exports = [
   },
   {
     id: 'spritz-virgin-agrumes-tonic',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 80, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 110, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete'],
     ing: 'jus-orange 200 ml, pamplemousse 1 u, tonic 400 ml, eau-gazeuse 200 ml, sirop-grenadine 20 ml, orange 150 g, glacons 24 u',
     t: {
@@ -122,7 +122,7 @@ module.exports = [
   },
   {
     id: 'mocktail-fruits-rouges-citron-vert',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 70, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 100, protein: 1, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete', 'enfants'],
     ing: 'fraise 200 g, framboise 100 g, myrtille 100 g, citron-vert 2 u, sucre 40 g, menthe 10 g, eau-gazeuse 600 ml, glacons 20 u',
     t: {
@@ -255,7 +255,7 @@ module.exports = [
   },
   {
     id: 'the-glace-peche-maison',
-    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 80, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 120, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'enfants', 'batch'],
     ing: 'the-noir 10 g, peche 3 u, sucre 60 g, citron 1 u, glacons 20 u',
     timers: { 0: [300, 'repos'], 2: [7200, 'repos'] },

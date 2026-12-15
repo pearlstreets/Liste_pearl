@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'celeri-remoulade',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 230, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 320, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['economique', 'sans-cuisson', 'hiver', 'automne'],
     ing: 'celeri-rave 600 g, citron 0.5 u, mayonnaise 150 g, moutarde 1 cs, persil 5 g, sel 1 cc, poivre 0.25 cc',
     timers: { 3: [1800, 'repos'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'oeuf-mayonnaise',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 290, protein: 13, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 380, protein: 16, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique', 'enfants'],
     ing: 'oeuf 8 u, mayonnaise 120 g, salade 0.25 u, ciboulette 5 g, paprika 0.5 cc, sel 0.5 cc',
     timers: { 0: [600, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'terrine-de-legumes',
-    course: 'entree', timeMin: 330, difficulty: 2, kcal: 210, protein: 11, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 330, difficulty: 2, kcal: 450, protein: 21, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'printemps', 'ete', 'leger'],
     ing: 'carotte 300 g, courgette 300 g, haricot-vert 200 g, petits-pois 150 g, oeuf 5 u, creme 200 ml, chevre-frais 150 g, ciboulette 10 g, beurre 10 g, sel 1 cc, poivre 0.5 cc, muscade 0.25 cc',
     timers: { 1: [480, 'feu'], 4: [3600, 'four'], 5: [14400, 'repos'] },
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'tartare-de-saumon',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 280, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 430, protein: 27, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'sans-cuisson', 'ete', 'leger'],
     ing: 'saumon 500 g, avocat 1 u, citron-vert 2 u, echalote 40 g, aneth 10 g, ciboulette 5 g, huile-olive 2 cs, sel 0.5 cc, poivre 0.25 cc',
     timers: { 3: [600, 'repos'] },
@@ -325,7 +325,7 @@ module.exports = [
   },
   {
     id: 'crostini-tomate-chevre-basilic',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 290, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 390, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'four', 'ete', 'economique'],
     ing: 'baguette 1 u, tomate 300 g, chevre-frais 150 g, ail 1 u, basilic 10 g, huile-olive 3 cs, sel 0.5 cc, poivre 0.25 cc',
     timers: { 0: [360, 'four'] },

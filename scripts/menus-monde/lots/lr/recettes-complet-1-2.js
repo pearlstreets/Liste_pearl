@@ -165,7 +165,7 @@ module.exports = [
   },
   {
     id: 'ginger-beer-sans-alcool-gingembre-citron-liberia',
-    course: 'boisson', timeMin: 150, difficulty: 1, kcal: 100, protein: 0, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'boisson', timeMin: 150, difficulty: 1, kcal: 130, protein: 0, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete'],
     ing: 'gingembre 100 g, citron 3 u, sucre 100 g',
     timers: { 1: [600, 'feu'], 3: [7200, 'repos'] },

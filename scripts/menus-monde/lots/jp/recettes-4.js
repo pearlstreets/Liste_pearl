@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'tsukimi-udon-oeuf',
-    course: 'plat', timeMin: 20, difficulty: 1, kcal: 420, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 20, difficulty: 1, kcal: 310, protein: 14, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'hiver', 'economique'],
     ing: 'udon 600 g, oeuf 4 u, dashi 10 g, sauce-soja 4 cs, mirin 3 cs, sel 0.5 cc, oignon-nouveau 40 g',
     timers: { 1: [120, 'feu'], 2: [180, 'feu'] },

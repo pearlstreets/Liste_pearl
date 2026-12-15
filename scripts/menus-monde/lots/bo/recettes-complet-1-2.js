@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'mocochinchi-adapte-bolivien-abricots-secs-cannelle',
-    course: 'boisson', timeMin: 50, difficulty: 1, kcal: 150, protein: 2, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'boisson', timeMin: 50, difficulty: 1, kcal: 200, protein: 2, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['ete', 'economique'],
     ing: 'abricot-sec 200 g, sucre-roux 80 g, cannelle 2 cc, glacons 8 u',
     timers: { 1: [1800, 'feu'] },

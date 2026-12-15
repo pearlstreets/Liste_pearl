@@ -239,7 +239,7 @@ module.exports = [
   },
   {
     id: 'soupe-pois-quebecoise-petit-sale',
-    course: 'plat', timeMin: 110, difficulty: 1, kcal: 520, protein: 36, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 110, difficulty: 1, kcal: 740, protein: 46, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['hiver', 'batch', 'economique'],
     ing: 'pois-casses 500 g, petit-sale 400 g, oignon 150 g, carotte 150 g, celeri-branche 100 g, laurier 2 u, thym 0.5 cc, sel 0.5 cc, poivre 0.5 cc',
     timers: { 1: [5400, 'feu'] },

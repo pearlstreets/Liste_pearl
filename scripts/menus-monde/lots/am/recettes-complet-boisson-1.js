@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tan-armenien-boisson-yaourt-sale-menthe',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 75, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 60, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson', 'leger'],
     ing: 'yaourt 4 u, eau-gazeuse 400 ml, sel 0.5 cc, menthe 8 g, glacons 8 u',
     t: {

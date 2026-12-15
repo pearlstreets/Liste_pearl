@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'epinards-goma-ae-sesame',
-    course: 'entree', timeMin: 15, difficulty: 1, kcal: 110, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 15, difficulty: 1, kcal: 150, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'leger', 'printemps'],
     ing: 'epinard 500 g, sesame 4 cs, sauce-soja 2 cs, sucre 10 g, mirin 1 cs, sel 1 cc',
     timers: { 0: [150, 'feu'], 2: [60, 'feu'] },

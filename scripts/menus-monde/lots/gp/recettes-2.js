@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'dombres-haricots-rouges-petit-sale-antillais',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 690, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 860, protein: 39, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'petit-sale 500 g, haricots-rouges 500 g, farine 300 g, oignon 150 g, oignon-nouveau 40 g, ail 3 u, thym-frais 10 g, laurier 2 u, piment-frais 1 u, huile-tournesol 3 cs, sel 0.5 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'feu'], 1: [900, 'feu'], 3: [900, 'feu'] },

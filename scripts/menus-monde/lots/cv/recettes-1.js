@@ -299,7 +299,7 @@ module.exports = [
   },
   {
     id: 'canja-de-galinha-capverdienne-poulet-riz',
-    course: 'plat', timeMin: 70, difficulty: 1, kcal: 430, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 1, kcal: 640, protein: 37, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique', 'enfants'],
     ing: 'cuisse-poulet 1000 g, riz 200 g, oignon 150 g, ail 2 u, tomate 200 g, carotte 150 g, laurier 2 u, huile-olive 2 cs, persil 20 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [600, 'feu'], 1: [2400, 'feu'], 2: [1200, 'feu'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'feuilles-brick-maison',
-    course: 'entree', timeMin: 60, difficulty: 3, kcal: 180, protein: 5, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 60, difficulty: 3, kcal: 230, protein: 3, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
     ing: 'farine 150 g, maizena 30 g, sel 1 cc, huile-olive 2 cs',
     timers: { 1: [1800, 'repos'], 2: [900, 'feu'] },
@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'pate-filo-maison',
-    course: 'entree', timeMin: 110, difficulty: 3, kcal: 290, protein: 8, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 110, difficulty: 3, kcal: 360, protein: 7, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
     ing: 'farine 300 g, huile-olive 3 cs, vinaigre 1 cs, sel 1 cc',
     timers: { 1: [3600, 'repos'] },

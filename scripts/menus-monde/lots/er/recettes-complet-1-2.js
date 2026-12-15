@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'spris-erythreen-avocat-mangue-jus',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 210, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 340, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'avocat 2 u, mangue 2 u, citron-vert 1 u, sucre 40 g',
     t: {

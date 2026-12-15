@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'irish-breakfast-tea-lait-sucre',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 70, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 45, protein: 2, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'the-noir 4 cc, lait 200 ml, sucre 20 g',
     timers: { 1: [240, 'repos'] },

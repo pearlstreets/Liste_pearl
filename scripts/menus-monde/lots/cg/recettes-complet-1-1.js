@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'poulet-moambe-brazzavillois-pulpe-palme',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 780, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 1010, protein: 41, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'automne'],
     ing: 'cuisse-poulet 1000 g, pulpe-palme 400 g, oignon 200 g, ail 3 u, tomate-concassee 200 g, piment-frais 1 u, huile-tournesol 2 cs, sel 1 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [2400, 'feu'] },

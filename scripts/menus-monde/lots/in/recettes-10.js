@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'dhokla-gateau-vapeur-farine-pois-chiches-gujarat',
-    course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 290, protein: 12, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 45, difficulty: 2, kcal: 370, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['leger'],
     ing: 'farine-pois-chiches 200 g, yaourt 1 u, citron 1 u, gingembre 15 g, piment-frais 2 u, sucre 20 g, bicarbonate 1 cc, curcuma 0.25 cc, graines-moutarde 1 cc, huile-tournesol 3 cs, coriandre 15 g, noix-coco-rapee 20 g, sel 1 cc',
     timers: { 0: [900, 'repos'], 2: [900, 'feu'] },

@@ -150,9 +150,9 @@ module.exports = [
   },
   {
     id: 'brik-tunisienne-oeuf-thon-capres',
-    course: 'entree', timeMin: 25, difficulty: 2, kcal: 360, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 2, kcal: 340, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
-    ing: 'feuille-brick 4 u, oeuf 4 u, thon-conserve 140 g, oignon 50 g, persil 20 g, capres 1 cs, citron 1 u, huile-tournesol 10 cs, sel 0.5 cc, poivre 0.5 cc',
+    ing: 'feuille-brick 4 u, oeuf 4 u, thon-conserve 140 g, oignon 50 g, persil 20 g, capres 1 cs, citron 1 u, huile-tournesol 5 cs, sel 0.5 cc, poivre 0.5 cc',
     t: {
       fr: ["Brik tunisienne à l'œuf, au thon et aux câpres",
         "Mélanger le thon émietté avec l'oignon finement haché, le persil ciselé, les câpres, le sel et le poivre.",

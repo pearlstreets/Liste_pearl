@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'nasi-kuning-riz-jaune-coco-poulet-omelette',
-    course: 'plat', timeMin: 45, difficulty: 2, kcal: 640, protein: 36, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 45, difficulty: 2, kcal: 850, protein: 41, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'riz 300 g, lait-coco 400 ml, curcuma 1.5 cc, citronnelle 2 u, laurier 2 u, sel 1.5 cc, poulet-filet 400 g, ail 3 u, huile-tournesol 3 cs, oeuf 3 u, concombre 1 u, cacahuete 60 g',
     timers: { 0: [900, 'feu'], 1: [480, 'feu'] },

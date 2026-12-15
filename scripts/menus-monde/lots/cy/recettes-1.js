@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'louvi-me-lahana-niebe-epinards-courgettes-citron',
-    course: 'plat', timeMin: 50, difficulty: 1, kcal: 360, protein: 17, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 1, kcal: 510, protein: 22, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['printemps', 'ete', 'economique', 'leger'],
     ing: 'niebe 300 g, epinard 400 g, courgette 300 g, citron 2 u, ail 2 u, huile-olive 5 cs, sel 1 cc, poivre 0.5 cc, olives 80 g',
     timers: { 0: [1500, 'feu'], 1: [600, 'feu'] },

@@ -325,7 +325,7 @@ module.exports = [
   },
   {
     id: 'kuku-sibzamini-galettes-pommes-de-terre-curcuma',
-    course: 'entree', timeMin: 50, difficulty: 1, kcal: 480, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 50, difficulty: 1, kcal: 680, protein: 16, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants', 'economique'],
     ing: 'pomme-de-terre 700 g, oeuf 3 u, oignon 100 g, farine 20 g, curcuma 1 cc, huile-tournesol 8 cs, sel 1 cc, poivre 0.5 cc, pain-pita 4 u, tomate 300 g',
     timers: { 0: [1500, 'feu'], 2: [480, 'feu'] },

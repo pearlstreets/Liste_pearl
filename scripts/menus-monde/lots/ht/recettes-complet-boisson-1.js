@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'akasan-haitien-boisson-mais-lait-cannelle',
-    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 220, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 20, difficulty: 1, kcal: 160, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver', 'enfants', 'rapide'],
     ing: 'maizena 40 g, lait 600 ml, sucre 50 g, cannelle 1 cc, vanille 1 cc',
     timers: { 1: [600, 'feu'] },

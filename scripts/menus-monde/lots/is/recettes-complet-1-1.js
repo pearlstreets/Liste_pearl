@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'pylsa-islandaise-hot-dog-oignons-remoulade',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 650, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 830, protein: 20, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'saucisse 400 g, pain-hot-dog 4 u, oignon 200 g, farine 20 g, huile-tournesol 4 cs, ketchup 4 cs, moutarde 2 cs, mayonnaise 6 cs, cornichon 60 g, sel 0.5 cc',
     timers: { 0: [480, 'feu'], 1: [300, 'feu'] },

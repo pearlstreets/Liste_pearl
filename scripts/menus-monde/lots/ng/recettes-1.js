@@ -337,9 +337,9 @@ module.exports = [
   },
   {
     id: 'banga-pulpe-palme-boeuf-maquereau',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 720, protein: 40, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 980, protein: 50, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'automne'],
-    ing: 'pulpe-palme 800 g, boeuf-paleron 500 g, maquereau 300 g, oignon 150 g, piment-frais 3 u, citronnelle 2 u, muscade 0.5 cc, bouillon 1 u, sel 1 cc, riz 300 g',
+    ing: 'pulpe-palme 500 g, boeuf-paleron 500 g, maquereau 300 g, oignon 150 g, piment-frais 3 u, citronnelle 2 u, muscade 0.5 cc, bouillon 1 u, sel 1 cc, riz 300 g',
     timers: { 0: [2400, 'feu'], 1: [900, 'feu'], 2: [600, 'feu'] },
     t: {
       fr: ['Banga adaptée, soupe de noix de palme au bœuf et maquereau',

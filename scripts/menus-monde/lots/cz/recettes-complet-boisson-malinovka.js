@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'malinovka-limonade-framboise-tcheque',
-    course: 'boisson', timeMin: 25, difficulty: 1, kcal: 150, protein: 1, leftoverOk: true, keepDays: 5, freezable: false,
+    course: 'boisson', timeMin: 25, difficulty: 1, kcal: 190, protein: 1, leftoverOk: true, keepDays: 5, freezable: false,
     tags: ['ete'],
     ing: 'framboise-surgelee 300 g, sucre 150 g, citron 1 u, eau-gazeuse 800 ml',
     timers: { 0: [600, 'feu'] },

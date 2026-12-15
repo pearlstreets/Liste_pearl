@@ -285,7 +285,7 @@ module.exports = [
   },
   {
     id: 'shirchoy-the-au-lait-sale-beurre-pain',
-    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 360, protein: 12, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 15, difficulty: 1, kcal: 250, protein: 9, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'hiver'],
     ing: 'the-vert 10 g, lait 800 ml, sel 0.5 cc, pain-pita 2 u, beurre 40 g',
     timers: { 0: [300, 'repos'], 1: [300, 'feu'] },

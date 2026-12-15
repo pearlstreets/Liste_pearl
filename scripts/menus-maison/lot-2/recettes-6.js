@@ -75,7 +75,7 @@ module.exports = [
   },
   {
     id: 'cappuccino-maison-cacao',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 110, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 55, protein: 4, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'hiver'],
     ing: 'cafe-moulu 40 g, lait 400 ml, cacao 5 g',
     t: {
@@ -283,7 +283,7 @@ module.exports = [
   },
   {
     id: 'eggnog-lait-de-poule-rhum',
-    course: 'boisson', timeMin: 20, difficulty: 2, kcal: 330, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 20, difficulty: 2, kcal: 430, protein: 13, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'oeuf 4 u, lait 500 ml, creme 200 ml, sucre 80 g, muscade 1 cc, cannelle 1 cc, rhum 80 ml',
     timers: { 2: [480, 'feu'] },

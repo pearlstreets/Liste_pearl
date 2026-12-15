@@ -138,7 +138,7 @@ module.exports = [
     "course": "boisson",
     "timeMin": 15,
     "difficulty": 1,
-    "kcal": 90,
+    "kcal": 120,
     "protein": 0,
     "leftoverOk": false,
     "keepDays": 1,

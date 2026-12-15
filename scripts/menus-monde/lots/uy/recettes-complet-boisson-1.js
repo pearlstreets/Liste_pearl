@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'mate-uruguayen-infusion-yerba-mate-chaude',
-    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 5, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 10, difficulty: 1, kcal: 10, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'yerba-mate 40 g, sucre 10 g',
     timers: { 0: [300, 'feu'] },

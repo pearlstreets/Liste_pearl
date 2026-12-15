@@ -4,7 +4,7 @@ module.exports = [
     id: 'pani-puri',
     course: 'entree', timeMin: 80, difficulty: 3, kcal: 500, protein: 11, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'economique'],
-    ing: 'semoule 150 g, farine 30 g, huile-tournesol 500 ml, pomme-de-terre 300 g, pois-chiches 200 g, pate-tamarin 40 g, menthe 20 g, coriandre 20 g, cumin 2 cc, piment-frais 1 u, citron-vert 2 u, sucre 30 g, sel 2 cc',
+    ing: 'semoule 150 g, farine 30 g, huile-tournesol 4 cs, pomme-de-terre 300 g, pois-chiches 200 g, pate-tamarin 40 g, menthe 20 g, coriandre 20 g, cumin 2 cc, piment-frais 1 u, citron-vert 2 u, sucre 30 g, sel 2 cc',
     timers: { 0: [1800, 'repos'], 2: [900, 'feu'] },
     t: {
       fr: ['Pani puri, petites boules croustillantes à l\'eau épicée',

@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'sambar-lentilles-legumes-tamarin',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 470, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 590, protein: 20, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'batch', 'automne'],
     ing: 'pois-casses 200 g, aubergine 250 g, carotte 200 g, tomate 200 g, oignon 150 g, tamarin 30 g, curry 2 cc, curcuma 0.5 cc, piment 0.5 cc, cumin 1 cc, graines-moutarde 1 cc, ail 2 u, coriandre 15 g, huile-tournesol 2 cs, sel 1 cc, riz 280 g',
     timers: { 0: [2100, 'feu'], 2: [900, 'feu'] },

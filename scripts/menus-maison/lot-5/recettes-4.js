@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'moules-marinieres',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 380, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 230, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete', 'automne'],
     ing: 'moule 2000 g, echalote 80 g, ail 2 u, vin-blanc 250 ml, beurre 40 g, persil 15 g, thym 0.5 cc, laurier 1 u, poivre 0.5 cc',
     timers: { 2: [360, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'grand-aioli',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 780, protein: 44, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 1100, protein: 55, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete'],
     ing: 'cabillaud 800 g, pomme-de-terre 800 g, carotte 500 g, haricot-vert 400 g, chou-fleur 400 g, oeuf 5 u, ail 4 u, citron 0.5 u, huile-olive 250 ml, laurier 1 u, thym 0.5 cc, sel 2 cc, poivre 0.5 cc',
     timers: { 2: [1500, 'feu'], 3: [600, 'feu'], 4: [480, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'chiya-the-epice-lait-nepalais',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 130, protein: 5, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 95, protein: 4, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['hiver', 'rapide', 'economique'],
     ing: 'lait 400 ml, the-noir 4 cc, cardamome 1 cc, gingembre 20 g, cannelle 0.5 cc, sucre 40 g',
     timers: { 0: [180, 'feu'], 1: [120, 'feu'], 2: [180, 'feu'] },

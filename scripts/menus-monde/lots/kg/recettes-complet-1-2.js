@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'chalap-kirghiz-yaourt-eau-sel-menthe',
-    course: 'boisson', timeMin: 40, difficulty: 1, kcal: 80, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 40, difficulty: 1, kcal: 60, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson'],
     ing: 'yaourt 4 u, eau-gazeuse 500 ml, sel 0.5 cc, menthe 10 g',
     timers: { 2: [1800, 'repos'] },

@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'bibim-guksu-nouilles-froides-epicees',
-    course: 'plat', timeMin: 25, difficulty: 1, kcal: 470, protein: 15, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 25, difficulty: 1, kcal: 590, protein: 18, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'nouilles 400 g, kimchi 150 g, concombre 1 u, oeuf 2 u, gochujang 4 cs, sauce-soja 1 cs, vinaigre 3 cs, sucre 30 g, huile-sesame 2 cs, ail 2 u, sesame 1 cs',
     timers: { 0: [540, 'feu'] },

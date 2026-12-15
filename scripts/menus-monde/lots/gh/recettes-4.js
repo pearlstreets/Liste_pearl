@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'aprapransa-palme-mais-grille-niebe-crevettes',
-    course: 'plat', timeMin: 80, difficulty: 3, kcal: 680, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 80, difficulty: 3, kcal: 900, protein: 43, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
     ing: 'pulpe-palme 400 g, polenta 250 g, niebe 200 g, crevette 200 g, maquereau 300 g, oignon 150 g, tomate 300 g, piment-frais 1 u, sel 1 cc',
     timers: { 0: [2400, 'feu'], 1: [480, 'feu'], 2: [1200, 'feu'], 3: [300, 'feu'] },

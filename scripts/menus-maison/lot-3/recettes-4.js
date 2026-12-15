@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'sauce-gribiche-maison',
-    course: 'entree', timeMin: 20, difficulty: 2, kcal: 300, protein: 5, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 2, kcal: 410, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
     tags: [],
     ing: 'oeuf 3 u, moutarde 1 cc, vinaigre 2 cs, huile-tournesol 150 ml, cornichon 30 g, capres 1 cs, persil 10 g, ciboulette 10 g, estragon-frais 5 g, sel 0.25 cc, poivre 0.25 cc',
     timers: { 0: [600, 'feu'] },
@@ -137,7 +137,7 @@ module.exports = [
   },
   {
     id: 'nuoc-cham-maison',
-    course: 'entree', timeMin: 10, difficulty: 1, kcal: 45, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 10, difficulty: 1, kcal: 70, protein: 2, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['sans-cuisson', 'rapide', 'leger'],
     ing: 'nuoc-mam 4 cs, sucre 40 g, citron-vert 2 u, ail 2 u, piment-frais 1 u, carotte 30 g',
     timers: {},

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'palm-butter-soupe-poulet-pulpe-palme-riz-liberia',
-    course: 'plat', timeMin: 75, difficulty: 2, kcal: 640, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 75, difficulty: 2, kcal: 860, protein: 34, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'cuisse-poulet 800 g, pulpe-palme 400 g, oignon 200 g, ail 3 u, piment-frais 1 u, sel 1 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [1500, 'feu'], 1: [1800, 'feu'], 2: [1080, 'feu'] },

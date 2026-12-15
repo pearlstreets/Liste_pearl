@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'gonre-adapte-gateaux-niebe-vapeur-huile-pimentee',
-    course: 'plat', timeMin: 100, difficulty: 2, kcal: 420, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 100, difficulty: 2, kcal: 570, protein: 25, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
     ing: 'niebe 400 g, oignon 200 g, piment-frais 2 u, huile-tournesol 6 cs, sel 1.5 cc, tomate 200 g',
     timers: { 2: [3600, 'feu'] },
@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'benga-niebe-riz-oignons-frits-piment',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 520, protein: 19, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 720, protein: 23, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'batch'],
     ing: 'niebe 300 g, riz 250 g, oignon 300 g, huile-tournesol 6 cs, piment 0.5 cc, sel 1.5 cc, tomate 200 g',
     timers: { 0: [2700, 'feu'], 1: [1200, 'feu'], 2: [900, 'feu'] },

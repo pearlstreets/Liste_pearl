@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'perles-de-coco',
-    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 380, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 50, difficulty: 2, kcal: 510, protein: 9, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['enfants'],
     ing: 'farine-riz-gluant 250 g, sucre 40 g, pate-azuki 200 g, noix-coco-rapee 80 g',
     timers: { 3: [900, 'feu'] },
@@ -250,7 +250,7 @@ module.exports = [
   },
   {
     id: 'sundubu-jjigae',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 420, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 750, protein: 45, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['hiver'],
     ing: 'riz 300 g, palourde 400 g, huile-sesame 1 cs, porc-hache 150 g, ail 3 u, oignon 100 g, gochugaru 2 cs, sauce-soja 2 cs, dashi 10 g, courgette 150 g, tofu 600 g, oeuf 4 u, oignon-nouveau 40 g, sel 0.5 cc',
     timers: { 3: [480, 'feu'] },

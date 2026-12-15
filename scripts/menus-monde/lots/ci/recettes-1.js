@@ -338,9 +338,9 @@ module.exports = [
   },
   {
     id: 'sauce-graine-poulet-maquereau',
-    course: 'plat', timeMin: 90, difficulty: 2, kcal: 780, protein: 45, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 90, difficulty: 2, kcal: 1050, protein: 45, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver'],
-    ing: 'pulpe-palme 800 g, cuisse-poulet 1000 g, maquereau 300 g, oignon 200 g, tomate 200 g, aubergine 200 g, ail 2 u, piment-frais 2 u, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
+    ing: 'pulpe-palme 500 g, cuisse-poulet 800 g, maquereau 200 g, oignon 200 g, tomate 200 g, aubergine 200 g, ail 2 u, piment-frais 2 u, sel 1.5 cc, poivre 0.5 cc, riz 300 g',
     timers: { 0: [600, 'feu'], 2: [3000, 'feu'], 3: [600, 'feu'] },
     t: {
       fr: ['Sauce graine au poulet et au maquereau',

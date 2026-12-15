@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'boernegloegg-gloegg-sans-alcool-danois',
-    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 190, protein: 2, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 240, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['hiver', 'enfants'],
     ing: 'jus-orange 750 ml, cannelle 1 cc, cardamome 1 cc, badiane 2 g, gingembre 20 g, sucre-roux 40 g, raisins-secs 60 g, amande-effilee 40 g',
     timers: { 1: [900, 'feu'] },
@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'rod-polse-hot-dog-danois',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 640, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 810, protein: 21, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'enfants'],
     ing: 'saucisse 400 g, pain-hot-dog 4 u, oignon 300 g, farine 40 g, huile-tournesol 4 cs, cornichon 120 g, ketchup 4 cs, moutarde 2 cs, mayonnaise 4 cs, sel 1 cc',
     timers: { 0: [600, 'feu'], 1: [600, 'feu'] },

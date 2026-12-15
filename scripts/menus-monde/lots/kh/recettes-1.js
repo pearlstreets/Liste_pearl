@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'amok-trey-poisson-vapeur-coco-kroeung',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 520, protein: 34, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 660, protein: 39, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete'],
     ing: 'cabillaud 600 g, lait-coco 400 ml, citronnelle 2 u, gingembre 30 g, curcuma 1 cc, ail 3 u, echalote 100 g, citron-vert 1 u, piment-frais 1 u, oeuf 1 u, nuoc-mam 2 cs, sucre 10 g, chou-chinois 200 g, riz 300 g',
     timers: { 2: [1500, 'feu'] },
@@ -163,7 +163,7 @@ module.exports = [
   },
   {
     id: 'samlor-korko-soupe-khmere-legumes-porc-riz-grille',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 480, protein: 28, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 710, protein: 30, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['automne', 'hiver'],
     ing: 'riz 340 g, citronnelle 2 u, gingembre 30 g, ail 3 u, echalote 80 g, curcuma 1 cc, huile-tournesol 1 cs, porc-echine 400 g, nuoc-mam 3 cs, sucre 10 g, potiron 300 g, papaye-verte 1 u, aubergine 250 g, haricot-vert 200 g, epinard 150 g',
     timers: { 0: [300, 'feu'], 2: [1200, 'feu'], 3: [480, 'feu'] },

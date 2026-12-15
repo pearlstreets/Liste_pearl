@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'flat-white-australien-cafe-lait-micro-mousse',
-    course: 'boisson', timeMin: 15, difficulty: 2, kcal: 100, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 2, kcal: 65, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
-    ing: 'cafe 40 g, lait 500 ml',
+    ing: 'cafe-moulu 40 g, lait 500 ml',
     timers: { 1: [180, 'feu'] },
     t: {
       fr: [`Flat white australien, café et lait à la mousse veloutée`,

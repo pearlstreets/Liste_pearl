@@ -2,9 +2,9 @@
 module.exports = [
   {
     id: 'potatoes-epicees-maison',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 390, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 420, protein: 7, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['economique', 'enfants'],
-    ing: 'pomme-de-terre 1000 g, farine 40 g, paprika 2 cc, piment 0.5 cc, herbes 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 750 ml',
+    ing: 'pomme-de-terre 1000 g, farine 40 g, paprika 2 cc, piment 0.5 cc, herbes 1 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 5 cs',
     timers: { 1: [300, 'feu'], 3: [420, 'feu'] },
     t: {
       fr: ['Potatoes épicées maison',
@@ -89,9 +89,9 @@ module.exports = [
   },
   {
     id: 'mozzarella-sticks-maison',
-    course: 'entree', timeMin: 45, difficulty: 2, kcal: 430, protein: 22, leftoverOk: false, keepDays: 1, freezable: true,
+    course: 'entree', timeMin: 45, difficulty: 2, kcal: 620, protein: 25, leftoverOk: false, keepDays: 1, freezable: true,
     tags: ['enfants'],
-    ing: 'mozzarella 375 g, farine 60 g, oeuf 2 u, chapelure 120 g, origan 1 cc, sel 0.25 cc, huile-tournesol 750 ml, coulis-tomate 200 ml',
+    ing: 'mozzarella 375 g, farine 60 g, oeuf 2 u, chapelure 120 g, origan 1 cc, sel 0.25 cc, huile-tournesol 5 cs, coulis-tomate 200 ml',
     timers: { 2: [1200, 'repos'], 3: [90, 'feu'] },
     t: {
       fr: ['Bâtonnets de mozzarella panés maison',

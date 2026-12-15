@@ -165,7 +165,7 @@ module.exports = [
   },
   {
     id: 'english-muffins-maison',
-    course: 'entree', timeMin: 170, difficulty: 2, kcal: 395, protein: 11, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 170, difficulty: 2, kcal: 500, protein: 13, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['enfants', 'four'],
     ing: 'farine 400 g, lait 280 ml, beurre 30 g, sucre 15 g, levure-boulangere 7 g, sel 1 cc, polenta 40 g',
     timers: { 0: [600, 'repos'], 1: [3600, 'repos'], 2: [1800, 'repos'], 3: [1200, 'feu'], 4: [480, 'four'] },

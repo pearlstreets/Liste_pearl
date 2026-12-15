@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tam-mak-hoong-lao-papaye-verte-padaek-piment',
-    course: 'entree', timeMin: 25, difficulty: 1, kcal: 150, protein: 5, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 25, difficulty: 1, kcal: 190, protein: 6, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'ete', 'leger'],
     ing: 'papaye-verte 1 u, tomate-cerise 150 g, haricot-vert 100 g, ail 3 u, piment-frais 3 u, nuoc-mam 2 cs, citron-vert 2 u, sucre 15 g, cacahuete 40 g',
     t: {

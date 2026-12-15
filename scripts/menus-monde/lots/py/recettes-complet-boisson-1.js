@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'terere-paraguayen-infusion-froide-mate-menthe-citron',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 25, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 10, protein: 0, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide', 'sans-cuisson'],
     ing: 'yerba-mate 40 g, menthe 15 g, citron 1 u, glacons 12 u',
     timers: { 2: [300, 'repos'] },

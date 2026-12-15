@@ -646,7 +646,7 @@ const MESTIM = {
   grenade: E(83, 1.17, 0.12, 14.7, 13.67, 4, 1.67, 0.01),
   'haricot-azuki': E(329, 0.53, 0.19, 50.2, null, 12.7, 19.87, 0.01),
   'gousse-vanille': E(267, 5, 1, 40, 10, 25, 3, 0.02),
-  attieke: E(357, 0.5, 0.1, 85, 1, 4, 1, 0.05),
+  attieke: E(172, 0.4, 0.1, 40, 0.5, 1.9, 0.6, 0.03),
   'pulpe-palme': E(288, 26, 13, 8, 1, 6, 2.5, 0.3),
   'encre-seiche': E(61, 1, 0.3, 3, 0, 0, 10, 2.5),
   kashk: E(91, 3, 2, 6, 4, 0, 10, 2.5),
@@ -657,9 +657,9 @@ const MESTIM = {
   khlii: E(500, 40, 18, 0, 0, 0, 35, 4),
   'papaye-verte': E(39, 0.1, 0, 8, 5, 1.7, 0.6, 0.02),
   'extrait-pandan': E(19, 0.1, 0, 4, 1, 0.5, 0.3, 0.02),
-  'fleurs-hibiscus': E(247, 0.6, 0.1, 35, 5, 35, 8, 0.02),
+  'fleurs-hibiscus': E(60, 0, 0, 14, 4, 0, 0.5, 0.02),
   'graines-basilic': E(420, 25, 2.5, 10, 0.5, 40, 15, 0.05),
-  'yerba-mate': E(216, 2, 0.3, 15, 2, 45, 12, 0.01),
+  'yerba-mate': E(40, 0, 0, 9, 1, 0, 0.5, 0.01),
   rooibos: E(200, 2, 0.3, 15, 2, 45, 8, 0.01),
   presure: E(0, 0, 0, 0, 0, 0, 0, 10),
   'acide-citrique': E(300, 0, 0, 0, 0, 0, 0, 0),
@@ -743,6 +743,27 @@ const MESTIM = {
   clementine: E(48, 0.2, 0, 10, 9, 1.7, 0.85, 0.01),
   chataigne: E(168, 1.4, 0.3, 34, 8, 5, 2.5, 0.02),
   'fleur-sureau': E(45, 0.5, 0.1, 5, 2, 6, 2, 0.02),
+  // Corrigés le 15/12/2026 : la valeur de table valait pour l'aliment paré, cuit ou sec, alors que les recettes
+  // pèsent l'aliment acheté. Viandes et poissons : rapporté au poids avec os, arêtes ou gras de parure.
+  'cuisse-poulet': E(140, 9.9, 2.8, 0, 0, 0, 12.6, 0.16),
+  'ailes-poulet': E(104, 6.3, 1.75, 0, 0, 0, 11.7, 0.13),
+  lapin: E(142, 8.7, 3.6, 0.5, 0, 0, 15.3, 0.11),
+  'cuisse-canard': E(130, 7.5, 2.2, 0, 0, 0, 15.5, 0.2),
+  'magret-canard': E(265, 21, 6.4, 0.9, 0.7, 0, 17.9, 0.21), // une partie du gras fond et se jette
+  'queue-boeuf': E(102, 6.5, 2.2, 0.1, 0.1, 0, 10.8, 0.14),
+  'plat-cotes-boeuf': E(201, 16.6, 7.4, 0, 0, 0, 12.9, 0.08),
+  'travers-porc': E(166, 12.6, 5, 0.4, 0, 0, 12.6, 0.08),
+  'sardine-fraiche': E(106, 6.2, 1.56, 0, 0, 0, 12.7, 0.14),
+  // Coquillages : rapporté au poids avec coquille.
+  moule: E(18, 0.46, 0.11, 0.67, 0, 0, 2.8, 0.21),
+  palourde: E(16, 0.53, 0.04, 0.53, 0.03, 0, 2.3, 0.16),
+  // Glace : pesée en ml dans les recettes (0,6 g par ml).
+  'glace-vanille': E(114, 5, 3.3, 15.7, 13.1, 0, 1.5, 0.07),
+  // Infusions (avec fleurs-hibiscus et yerba-mate ci-dessus) : seulement ce qui passe dans la tasse. Attiéké
+  // ci-dessus : semoule de manioc déjà cuite, vendue humide.
+  'cafe-moulu': E(50, 0.3, 0.1, 8, 0, 0, 3, 0.02),
+  'the-noir': E(50, 0, 0, 12, 0, 0, 0.5, 0.02),
+  'the-vert': E(50, 0, 0, 12, 0, 0, 0.5, 0.02),
 };
 const fs = require('fs');
 const path = require('path');

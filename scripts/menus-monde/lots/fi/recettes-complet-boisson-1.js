@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'alkoholiton-glogi-finlandais-myrtille',
-    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 150, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 200, protein: 3, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'myrtille 250 g, jus-orange 200 ml, sucre 60 g, cannelle 1 cc, cardamome 0.5 cc, gingembre 10 g, raisins-secs 40 g, amande-effilee 30 g',
     timers: { 1: [900, 'feu'] },

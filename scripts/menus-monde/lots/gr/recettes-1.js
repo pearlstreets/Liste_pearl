@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'spanakopita-tourte-epinards-feta',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 430, protein: 20, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 610, protein: 24, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['four', 'printemps'],
     ing: 'feuille-brick 10 u, epinard 1000 g, feta 300 g, oignon-nouveau 100 g, aneth 20 g, persil 20 g, oeuf 2 u, huile-olive 6 cs, poivre 0.5 cc',
     timers: { 0: [300, 'feu'], 3: [2400, 'four'] },

@@ -77,7 +77,7 @@ module.exports = [
   },
   {
     id: 'moi-moi-niebe-poivron-vapeur',
-    course: 'plat', timeMin: 130, difficulty: 2, kcal: 350, protein: 18, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 130, difficulty: 2, kcal: 530, protein: 23, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['economique'],
     ing: 'niebe 300 g, poivron 200 g, oignon 150 g, piment-frais 2 u, huile-tournesol 6 cs, bouillon 1 u, oeuf 2 u, sel 1 cc',
     timers: { 0: [3600, 'repos'], 3: [2700, 'feu'] },
@@ -238,7 +238,7 @@ module.exports = [
   },
   {
     id: 'ewa-riro-porridge-niebe-huile-palme',
-    course: 'plat', timeMin: 80, difficulty: 1, kcal: 440, protein: 20, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 80, difficulty: 1, kcal: 570, protein: 25, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'batch', 'hiver'],
     ing: 'niebe 400 g, huile-palme 6 cs, oignon 200 g, tomate 200 g, piment-frais 2 u, bouillon 1 u, sel 1 cc',
     timers: { 0: [3000, 'feu'], 2: [900, 'feu'], 3: [600, 'feu'] },

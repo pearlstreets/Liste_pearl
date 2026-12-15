@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'apfelstrudel-feuilles-brick',
-    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 420, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 60, difficulty: 2, kcal: 540, protein: 4, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['four', 'automne'],
     ing: 'pomme 1000 g, sucre 80 g, cannelle 1 cc, raisins-secs 60 g, citron 1 u, chapelure 60 g, beurre 80 g, feuille-brick 8 u',
     timers: { 1: [180, 'feu'], 4: [2100, 'four'] },

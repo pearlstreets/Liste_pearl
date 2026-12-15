@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'tom-yum-goong-crevettes-citronnelle',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 160, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 210, protein: 29, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['leger', 'rapide'],
     ing: 'gambas 500 g, citronnelle 3 u, gingembre 40 g, champignon 200 g, tomate-cerise 150 g, citron-vert 3 u, piment-frais 2 u, nuoc-mam 3 cs, sucre-roux 1 cc, coriandre 20 g, bouillon 1 u',
     timers: { 0: [600, 'feu'], 1: [300, 'feu'], 2: [180, 'feu'] },

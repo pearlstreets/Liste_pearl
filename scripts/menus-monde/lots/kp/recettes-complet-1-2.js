@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'sujeonggwa-boisson-cannelle-gingembre-pignons',
-    course: 'boisson', timeMin: 300, difficulty: 1, kcal: 130, protein: 1, leftoverOk: true, keepDays: 5, freezable: false,
+    course: 'boisson', timeMin: 300, difficulty: 1, kcal: 170, protein: 1, leftoverOk: true, keepDays: 5, freezable: false,
     tags: ['ete'],
     ing: 'gingembre 100 g, cannelle 3 cc, sucre-roux 120 g, pignons-de-pin 20 g, glacons 12 u',
     timers: { 0: [1800, 'feu'], 1: [1200, 'feu'], 2: [14400, 'repos'] },

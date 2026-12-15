@@ -337,7 +337,7 @@ module.exports = [
   },
   {
     id: 'aloo-tama-pommes-de-terre-pousses-bambou-niebe',
-    course: 'plat', timeMin: 85, difficulty: 2, kcal: 450, protein: 16, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 85, difficulty: 2, kcal: 690, protein: 23, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'niebe 200 g, pomme-de-terre 500 g, pousses-bambou 225 g, tomate 300 g, oignon 150 g, ail 3 u, gingembre 15 g, fenugrec 0.5 cc, cumin 1 cc, curcuma 1 cc, piment-frais 1 u, huile-tournesol 3 cs, sel 1.5 cc, coriandre 15 g, riz-basmati 300 g',
     timers: { 0: [2400, 'feu'], 3: [1500, 'feu'] },

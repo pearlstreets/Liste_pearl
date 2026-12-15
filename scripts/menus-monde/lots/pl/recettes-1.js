@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'bigos-choucroute-chou-porc-saucisse-fumee',
-    course: 'plat', timeMin: 180, difficulty: 2, kcal: 650, protein: 38, leftoverOk: true, keepDays: 5, freezable: true,
+    course: 'plat', timeMin: 180, difficulty: 2, kcal: 840, protein: 48, leftoverOk: true, keepDays: 5, freezable: true,
     tags: ['hiver', 'batch'],
     ing: 'choucroute 800 g, chou 500 g, porc-echine 500 g, saucisse-fumee 300 g, lardons 150 g, champignon 200 g, oignon 200 g, pruneau 100 g, concentre-tomate 40 g, laurier 2 u, huile-tournesol 2 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1800, 'feu'], 1: [600, 'feu'], 3: [7200, 'feu'] },
@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'zurek-adapte-soupe-aigre-saucisse-oeufs',
-    course: 'plat', timeMin: 60, difficulty: 2, kcal: 520, protein: 24, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 60, difficulty: 2, kcal: 730, protein: 31, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'saucisse-fumee 400 g, pomme-de-terre 400 g, carotte 150 g, poireau 150 g, oignon 100 g, ail 3 u, farine 60 g, creme-fraiche 200 ml, vinaigre-cidre 3 cs, origan 1 cc, laurier 2 u, oeuf 4 u, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1200, 'feu'], 1: [900, 'feu'], 2: [300, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'niku-udon-boeuf-dashi',
-    course: 'plat', timeMin: 30, difficulty: 1, kcal: 560, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 30, difficulty: 1, kcal: 350, protein: 24, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide', 'hiver'],
     ing: 'dashi 2 cc, sauce-soja 6 cs, mirin 4 cs, boeuf-rumsteck 300 g, oignon 100 g, sucre 20 g, udon 600 g, oignon-nouveau 30 g',
     timers: { 1: [300, 'feu'] },

@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'shaiyah-soudanais-agneau-poele-arachide-piment',
-    course: 'plat', timeMin: 50, difficulty: 2, kcal: 560, protein: 38, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 50, difficulty: 2, kcal: 780, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['rapide'],
     ing: 'agneau 600 g, oignon 300 g, tomate 300 g, cacahuete 80 g, beurre-cacahuete 60 g, piment-frais 1 u, ail 2 u, huile-tournesol 3 cs, cumin 1 cc, sel 1 cc, poivre 0.5 cc, pain-pita 4 u',
     timers: { 1: [1200, 'feu'], 3: [600, 'feu'] },
@@ -336,7 +336,7 @@ module.exports = [
   },
   {
     id: 'ful-soudanais-feves-tahini-citron-fromage',
-    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 430, protein: 20, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'petit-dejeuner', timeMin: 20, difficulty: 1, kcal: 580, protein: 23, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['rapide', 'economique'],
     ing: 'feves 530 g, tahini 60 g, citron 1 u, ail 2 u, cumin 1 cc, huile-olive 3 cs, feta 120 g, tomate 200 g, oignon-rouge 60 g, persil 10 g, piment-frais 1 u, pain-pita 4 u, sel 0.5 cc',
     timers: { 0: [480, 'feu'] },

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'punch-coco-ananas-sans-alcool-polynesien',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 210, protein: 2, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 330, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'rapide', 'enfants', 'sans-cuisson'],
     ing: 'ananas 1 u, lait-coco 200 ml, citron-vert 2 u, jus-orange 500 ml, sucre 40 g, glacons 12 u',
     t: {

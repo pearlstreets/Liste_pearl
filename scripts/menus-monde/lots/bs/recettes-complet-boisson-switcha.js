@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'switcha-bahamienne-limonade-citron-vert',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 90, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 150, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'citron-vert 8 u, sucre 100 g, glacons 12 u',
     t: {

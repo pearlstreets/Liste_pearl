@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'potatoes-au-four',
-    course: 'entree', timeMin: 45, difficulty: 1, kcal: 240, protein: 4, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 45, difficulty: 1, kcal: 310, protein: 6, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four', 'enfants', 'economique'],
     ing: 'pomme-de-terre 1000 g, huile-olive 3 cs, paprika 1 cc, herbes 1 cc, ail 2 u, sel 1 cc, poivre 0.5 cc',
     timers: { 2: [2100, 'four'] },
@@ -152,7 +152,7 @@ module.exports = [
   },
   {
     id: 'salade-piemontaise',
-    course: 'entree', timeMin: 40, difficulty: 1, kcal: 420, protein: 16, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 40, difficulty: 1, kcal: 570, protein: 21, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'enfants', 'batch'],
     ing: 'pomme-de-terre 800 g, oeuf 4 u, tomate 300 g, jambon-blanc 150 g, cornichon 60 g, mayonnaise 150 g, moutarde 1 cc, ciboulette 10 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1500, 'feu'], 1: [600, 'feu'] },
@@ -226,7 +226,7 @@ module.exports = [
   },
   {
     id: 'saumon-a-l-oseille',
-    course: 'plat', timeMin: 35, difficulty: 2, kcal: 560, protein: 34, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 2, kcal: 780, protein: 39, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['printemps'],
     ing: 'saumon 600 g, oseille 100 g, echalote 40 g, vin-blanc 100 ml, fumet-poisson 150 ml, creme 200 ml, beurre 20 g, riz 300 g, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [1080, 'feu'], 2: [480, 'feu'], 3: [360, 'feu'] },

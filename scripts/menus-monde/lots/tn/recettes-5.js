@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'makarouna-bel-salsa-pates-poulet-harissa',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 720, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 940, protein: 42, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique', 'enfants'],
     ing: 'pates 500 g, cuisse-poulet 800 g, oignon 150 g, ail 4 u, concentre-tomate 140 g, huile-olive 5 cs, harissa 1 cs, paprika 1 cc, carvi 1 cc, laurier 2 u, sel 1 cc, poivre 0.5 cc',
     timers: { 1: [2100, 'feu'], 3: [180, 'feu'] },

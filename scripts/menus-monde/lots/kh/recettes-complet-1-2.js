@@ -75,7 +75,7 @@ module.exports = [
   },
   {
     id: 'cafe-glace-khmer-lait-concentre',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 150, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 100, protein: 3, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['ete', 'rapide'],
     ing: 'cafe-moulu 40 g, lait-concentre-sucre 120 g, glacons 12 u',
     timers: { 0: [300, 'repos'] },

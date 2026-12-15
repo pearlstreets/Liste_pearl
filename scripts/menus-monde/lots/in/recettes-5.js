@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'matar-paneer-petits-pois-tomate',
-    course: 'plat', timeMin: 35, difficulty: 1, kcal: 560, protein: 24, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 35, difficulty: 1, kcal: 730, protein: 32, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['printemps', 'enfants'],
     ing: 'paneer 300 g, petits-pois 400 g, oignon 200 g, tomate 400 g, ail 3 u, gingembre 20 g, cumin 1 cc, curcuma 0.5 cc, garam-masala 2 cc, piment 0.5 cc, huile-tournesol 3 cs, coriandre 15 g, sel 1 cc, riz-basmati 280 g',
     timers: { 1: [600, 'feu'], 2: [600, 'feu'] },

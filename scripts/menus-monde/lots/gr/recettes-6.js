@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'melitzanosalata-aubergines-grillees-ail',
-    course: 'entree', timeMin: 60, difficulty: 1, kcal: 250, protein: 5, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'entree', timeMin: 60, difficulty: 1, kcal: 420, protein: 8, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'four'],
     ing: 'aubergine 1000 g, ail 2 u, oignon-rouge 50 g, persil 15 g, vinaigre 2 cs, huile-olive 6 cs, sel 1 cc, pain-pita 4 u',
     timers: { 0: [2400, 'four'], 1: [600, 'repos'] },

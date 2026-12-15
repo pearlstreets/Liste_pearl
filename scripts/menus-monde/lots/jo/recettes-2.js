@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'rummaniyeh-lentilles-aubergines-melasse-grenade-tahini',
-    course: 'plat', timeMin: 60, difficulty: 1, kcal: 430, protein: 17, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 60, difficulty: 1, kcal: 690, protein: 25, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['economique', 'automne'],
     ing: 'lentilles 250 g, aubergine 500 g, melasse-grenade 4 cs, tahini 60 g, ail 4 u, aneth 20 g, piment-frais 1 u, citron 1 u, cumin 1 cc, sel 1 cc, huile-olive 4 cs, pain-pita 4 u',
     timers: { 0: [1200, 'feu'], 1: [1200, 'feu'], 2: [120, 'feu'], 3: [300, 'feu'] },

@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'makhlama-oeufs-boeuf-hache-tomate-curcuma',
-    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 430, protein: 30, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'petit-dejeuner', timeMin: 25, difficulty: 1, kcal: 540, protein: 32, leftoverOk: false, keepDays: 1, freezable: false,
     tags: ['rapide'],
     ing: 'oeuf 6 u, boeuf-hache 300 g, oignon 150 g, tomate 300 g, curcuma 0.5 cc, sel 1 cc, poivre 0.5 cc, huile-tournesol 2 cs, persil 15 g, pain-pita 4 u',
     timers: { 0: [300, 'feu'], 1: [420, 'feu'], 2: [300, 'feu'], 3: [300, 'feu'] },

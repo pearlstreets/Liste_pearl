@@ -250,9 +250,9 @@ module.exports = [
   },
   {
     id: 'koki-niebe-huile-palme-vapeur',
-    course: 'plat', timeMin: 290, difficulty: 3, kcal: 520, protein: 22, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 290, difficulty: 3, kcal: 820, protein: 27, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['economique'],
-    ing: 'niebe 500 g, huile-palme 8 cs, oignon 100 g, piment-frais 1 u, epinard 100 g, sel 1 cc, plantain 1000 g',
+    ing: 'niebe 400 g, huile-palme 6 cs, oignon 100 g, piment-frais 1 u, epinard 100 g, sel 1 cc, plantain 800 g',
     timers: { 0: [10800, 'repos'], 3: [5400, 'feu'] },
     t: {
       fr: ['Koki de niébé à l\'huile de palme cuit à la vapeur',

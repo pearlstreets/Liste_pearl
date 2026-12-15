@@ -176,7 +176,7 @@ module.exports = [
   },
   {
     id: 'merguez-maison',
-    course: 'entree', timeMin: 90, difficulty: 3, kcal: 650, protein: 32, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'entree', timeMin: 90, difficulty: 3, kcal: 450, protein: 50, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
     ing: 'agneau 700 g, boeuf-paleron 300 g, harissa 3 cs, cumin 2 cc, paprika 2 cc, graines-coriandre 2 cc, ail 3 u, sel 18 g, boyau-mouton 1 u',
     timers: { 1: [3600, 'repos'], 4: [660, 'feu'] },
@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'steak-hache-maison',
-    course: 'entree', timeMin: 30, difficulty: 1, kcal: 300, protein: 30, leftoverOk: false, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 30, difficulty: 1, kcal: 220, protein: 32, leftoverOk: false, keepDays: 2, freezable: true,
     tags: ['rapide', 'enfants'],
     ing: 'boeuf-paleron 600 g, sel 6 g, poivre 1 cc',
     timers: { 2: [900, 'repos'], 3: [480, 'feu'] },

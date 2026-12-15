@@ -90,7 +90,7 @@ module.exports = [
   },
   {
     id: 'eclairs-au-cafe',
-    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 430, protein: 10, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 100, difficulty: 3, kcal: 570, protein: 15, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'beurre 50 g, sel 1 g, farine 75 g, oeuf 5 u, lait 400 ml, sucre 70 g, maizena 30 g, cafe 10 g, sucre-glace 150 g',
     timers: { 2: [1800, 'four'], 3: [120, 'feu'], 5: [900, 'repos'] },
@@ -191,7 +191,7 @@ module.exports = [
   },
   {
     id: 'religieuses-au-chocolat',
-    course: 'dessert', timeMin: 110, difficulty: 3, kcal: 480, protein: 11, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'dessert', timeMin: 110, difficulty: 3, kcal: 650, protein: 17, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['four'],
     ing: 'beurre 50 g, sel 1 g, farine 75 g, oeuf 5 u, lait 400 ml, sucre 70 g, maizena 30 g, chocolat-noir 80 g, sucre-glace 120 g, cacao 15 g',
     timers: { 2: [2100, 'four'], 3: [120, 'feu'] },

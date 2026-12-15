@@ -150,7 +150,7 @@ module.exports = [
   },
   {
     id: 'jus-tamarin-gambien-gingembre',
-    course: 'boisson', timeMin: 40, difficulty: 1, kcal: 130, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 40, difficulty: 1, kcal: 190, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete'],
     ing: 'tamarin 100 g, sucre 120 g, gingembre 20 g, glacons 8 u',
     timers: { 0: [1800, 'repos'] },

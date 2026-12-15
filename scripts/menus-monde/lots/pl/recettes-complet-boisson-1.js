@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'kompot-polonais-pommes-cannelle',
-    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 110, protein: 0, leftoverOk: true, keepDays: 4, freezable: false,
+    course: 'boisson', timeMin: 30, difficulty: 1, kcal: 150, protein: 0, leftoverOk: true, keepDays: 4, freezable: false,
     tags: ['automne', 'hiver', 'economique', 'enfants'],
     ing: 'pomme 600 g, sucre 60 g, cannelle 1 cc, citron 1 u',
     timers: { 1: [1200, 'feu'] },

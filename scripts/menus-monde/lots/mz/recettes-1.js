@@ -224,7 +224,7 @@ module.exports = [
   },
   {
     id: 'chamucas-mozambicaines-boeuf-epice-coriandre',
-    course: 'entree', timeMin: 60, difficulty: 2, kcal: 420, protein: 22, leftoverOk: true, keepDays: 2, freezable: true,
+    course: 'entree', timeMin: 60, difficulty: 2, kcal: 610, protein: 24, leftoverOk: true, keepDays: 2, freezable: true,
     tags: ['batch'],
     ing: 'feuille-brick 12 u, boeuf-hache 400 g, oignon 150 g, ail 2 u, gingembre 15 g, piment-frais 1 u, coriandre 20 g, curry 1 cs, citron 1 u, farine 10 g, sel 1 cc, huile-tournesol 8 cs',
     timers: { 0: [600, 'feu'], 3: [900, 'feu'] },

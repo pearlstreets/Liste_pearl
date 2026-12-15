@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'brisket-texan-four',
-    course: 'plat', timeMin: 330, difficulty: 2, kcal: 640, protein: 52, leftoverOk: true, keepDays: 4, freezable: true,
+    course: 'plat', timeMin: 330, difficulty: 2, kcal: 950, protein: 90, leftoverOk: true, keepDays: 4, freezable: true,
     tags: ['four', 'batch'],
     ing: 'boeuf-paleron 1500 g, sel 2 cc, poivre 2 cc, paprika 2 cc, sucre-roux 2 cs, cumin 1 cc, oignon 200 g, sauce-barbecue 200 ml, vinaigre 2 cs, pain-burger 6 u, cornichon 100 g',
     timers: { 2: [18000, 'four'], 3: [1800, 'repos'] },
@@ -164,9 +164,9 @@ module.exports = [
   },
   {
     id: 'tacos-de-barbacoa',
-    course: 'plat', timeMin: 240, difficulty: 2, kcal: 610, protein: 44, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 240, difficulty: 2, kcal: 930, protein: 55, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['batch'],
-    ing: 'piments-sees 40 g, oignon 250 g, ail 4 u, vinaigre 3 cs, cumin 1 cc, origan 1 cc, clou-girofle 0.25 cc, sel 2 cc, poivre 0.5 cc, boeuf-paleron 1200 g, laurier 3 u, huile-tournesol 2 cs, tortilla-mais 20 u, coriandre 30 g, citron-vert 3 u',
+    ing: 'piments-sees 40 g, oignon 250 g, ail 4 u, vinaigre 3 cs, cumin 1 cc, origan 1 cc, clou-girofle 0.25 cc, sel 2 cc, poivre 0.5 cc, boeuf-paleron 800 g, laurier 3 u, huile-tournesol 2 cs, tortilla-mais 20 u, coriandre 30 g, citron-vert 3 u',
     timers: { 0: [900, 'repos'], 2: [12600, 'feu'] },
     t: {
       fr: ['Tacos de barbacoa, bœuf braisé aux piments séchés',
@@ -251,7 +251,7 @@ module.exports = [
   },
   {
     id: 'gorditas-chorizo-pomme-de-terre',
-    course: 'plat', timeMin: 55, difficulty: 2, kcal: 620, protein: 22, leftoverOk: false, keepDays: 2, freezable: false,
+    course: 'plat', timeMin: 55, difficulty: 2, kcal: 850, protein: 22, leftoverOk: false, keepDays: 2, freezable: false,
     tags: [],
     ing: 'pomme-de-terre 400 g, chorizo 150 g, oignon 100 g, masa-harina 400 g, sel 1.5 cc, huile-tournesol 4 cs, tomate 300 g, piment 0.5 cc, coriandre 15 g, citron-vert 1 u, salade 1 u, feta 100 g',
     timers: { 0: [900, 'feu'], 3: [480, 'feu'] },
@@ -338,9 +338,9 @@ module.exports = [
   },
   {
     id: 'acaraje',
-    course: 'entree', timeMin: 70, difficulty: 3, kcal: 520, protein: 22, leftoverOk: false, keepDays: 1, freezable: false,
+    course: 'entree', timeMin: 70, difficulty: 3, kcal: 720, protein: 40, leftoverOk: false, keepDays: 1, freezable: false,
     tags: [],
-    ing: 'niebe 400 g, oignon 200 g, sel 1.5 cc, huile-tournesol 1000 ml, huile-palme 100 ml, crevette 300 g, ail 2 u, gingembre 15 g, piment 0.5 cc, tomate 300 g, coriandre 20 g, citron-vert 1 u',
+    ing: 'niebe 400 g, oignon 200 g, sel 1.5 cc, huile-tournesol 4 cs, huile-palme 4 cs, crevette 300 g, ail 2 u, gingembre 15 g, piment 0.5 cc, tomate 300 g, coriandre 20 g, citron-vert 1 u',
     timers: { 0: [43200, 'repos'], 3: [300, 'feu'] },
     t: {
       fr: ['Acarajé, beignets de haricots cornille de Bahia aux crevettes',
@@ -425,7 +425,7 @@ module.exports = [
   },
   {
     id: 'planteur-antillais',
-    course: 'boisson', timeMin: 70, difficulty: 1, kcal: 230, protein: 1, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'boisson', timeMin: 70, difficulty: 1, kcal: 370, protein: 3, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'sans-cuisson'],
     ing: 'rhum 200 ml, jus-orange 400 ml, ananas 1 u, citron-vert 2 u, sucre-roux 4 cs, cannelle 0.25 cc, muscade 0.25 cc, glacons 12 u',
     timers: { 2: [3600, 'repos'] },

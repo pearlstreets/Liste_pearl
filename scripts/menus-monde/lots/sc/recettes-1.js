@@ -225,7 +225,7 @@ module.exports = [
   },
   {
     id: 'satini-papay-seychellois-papaye-verte-citron-vert',
-    course: 'entree', timeMin: 20, difficulty: 1, kcal: 110, protein: 2, leftoverOk: true, keepDays: 2, freezable: false,
+    course: 'entree', timeMin: 20, difficulty: 1, kcal: 170, protein: 2, leftoverOk: true, keepDays: 2, freezable: false,
     tags: ['ete', 'leger', 'rapide', 'sans-cuisson'],
     ing: 'papaye-verte 1 u, carotte 150 g, oignon-rouge 80 g, citron-vert 2 u, piment-frais 1 u, ail 1 u, gingembre 10 g, huile-tournesol 2 cs, sel 0.5 cc',
     t: {

@@ -76,7 +76,7 @@ module.exports = [
   },
   {
     id: 'tutu-de-feijao-mineiro-lardons-oeufs',
-    course: 'plat', timeMin: 90, difficulty: 1, kcal: 520, protein: 30, leftoverOk: true, keepDays: 3, freezable: true,
+    course: 'plat', timeMin: 90, difficulty: 1, kcal: 650, protein: 37, leftoverOk: true, keepDays: 3, freezable: true,
     tags: ['hiver', 'economique'],
     ing: 'haricots-noirs 400 g, farine-manioc 120 g, lardons 150 g, oignon 100 g, ail 3 u, laurier 2 u, oeuf 4 u, huile-tournesol 1 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [3600, 'feu'] },

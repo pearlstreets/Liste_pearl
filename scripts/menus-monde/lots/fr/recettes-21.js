@@ -353,7 +353,7 @@ module.exports = [
   },
   {
     id: 'riz-imperatrice-fruits-confits-vanille',
-    course: 'dessert', timeMin: 75, difficulty: 3, kcal: 480, protein: 10, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'dessert', timeMin: 75, difficulty: 3, kcal: 660, protein: 20, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'riz 120 g, lait 900 ml, sucre 130 g, oeuf 4 u, gelatine 4 u, creme 200 ml, fruits-confits 100 g, gousse-vanille 1 u',
     timers: { 1: [1800, 'feu'], 4: [14400, 'repos'] },

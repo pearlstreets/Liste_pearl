@@ -89,7 +89,7 @@ module.exports = [
   },
   {
     id: 'fresco-de-tamarindo-costaricien',
-    course: 'boisson', timeMin: 25, difficulty: 1, kcal: 110, protein: 0, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'boisson', timeMin: 25, difficulty: 1, kcal: 140, protein: 1, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['ete', 'sans-cuisson'],
     ing: 'tamarin 100 g, sucre 80 g, glacons 8 u',
     timers: { 0: [900, 'repos'] },

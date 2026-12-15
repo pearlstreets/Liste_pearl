@@ -151,7 +151,7 @@ module.exports = [
   },
   {
     id: 'saoto-soep-surinamaise-poulet-gingembre-vermicelles',
-    course: 'plat', timeMin: 70, difficulty: 2, kcal: 520, protein: 36, leftoverOk: true, keepDays: 3, freezable: false,
+    course: 'plat', timeMin: 70, difficulty: 2, kcal: 720, protein: 31, leftoverOk: true, keepDays: 3, freezable: false,
     tags: ['hiver'],
     ing: 'cuisse-poulet 600 g, gingembre 30 g, ail 4 u, oignon 200 g, citronnelle 1 u, laurier 2 u, vermicelles-mungo 100 g, germes-soja 200 g, pomme-de-terre 300 g, oeuf 4 u, celeri-branche 100 g, kecap-manis 4 cs, piment-frais 1 u, huile-tournesol 6 cs, sel 1 cc, poivre 0.5 cc',
     timers: { 0: [2400, 'feu'], 2: [600, 'feu'] },

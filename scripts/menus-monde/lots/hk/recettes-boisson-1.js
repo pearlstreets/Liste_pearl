@@ -2,7 +2,7 @@
 module.exports = [
   {
     id: 'yuenyeung-cafe-the-au-lait-hong-kong',
-    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 170, protein: 5, leftoverOk: true, keepDays: 1, freezable: false,
+    course: 'boisson', timeMin: 15, difficulty: 1, kcal: 120, protein: 4, leftoverOk: true, keepDays: 1, freezable: false,
     tags: ['rapide', 'hiver'],
     ing: 'the-noir 3 cs, cafe-moulu 4 cs, lait-concentre-sucre 100 g, lait 200 ml, glacons 8 u',
     timers: { 0: [300, 'feu'] },
