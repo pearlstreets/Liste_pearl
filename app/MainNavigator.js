@@ -16,7 +16,6 @@ import { SOMBRE } from "../components/ui/apparence";
 import { KEY_CART } from "../lib/constants";
 import AcheterScreen from "../screens/shop/AcheterScreen";
 import { ROUTE_ACHETER, ROUTE_ACCUEIL, ANCIENNES_ROUTES, routeurOnglets, compterPanier } from "./onglets";
-import AccueilScreen from "../screens/accueil/AccueilScreen";
 import ListScreen from "../screens/list/ListScreen";
 import FakeProfileScreen from "../screens/profile/ProfileScreen";
 import FiletErreur from "../components/ui/FiletErreur";
@@ -27,7 +26,6 @@ const Tab = createBottomTabNavigator();
 const avecFilet = (Ecran) => function EcranProtege(props) {
   return <FiletErreur><Ecran {...props} /></FiletErreur>;
 };
-const AccueilProtege = avecFilet(AccueilScreen);
 const ListeProtegee = avecFilet(ListScreen);
 const MenusProtege = avecFilet(MenusScreen);
 const MuscuProtege = avecFilet(MuscuOnglet);
@@ -54,6 +52,14 @@ const redirection = (segment) => function AncienOnglet({ navigation, route }) {
 const AncienProduits = redirection(ANCIENNES_ROUTES.products);
 const AncienneBoutiques = redirection(ANCIENNES_ROUTES.shops);
 const AncienPanier = redirection(ANCIENNES_ROUTES.cart);
+// Onglet Accueil retiré de la barre (demande du user, 15/12/2026) : la route reste pour les liens
+// pearl-list://accueil, notifications et états restaurés, et ouvre aussitôt Ma Liste.
+const AncienAccueil = function AncienAccueil({ navigation }) {
+  useFocusEffect(React.useCallback(() => {
+    try { navigation.navigate('myList'); } catch {}
+  }, [navigation]));
+  return <View style={{ flex: 1, backgroundColor: THEME.bg }} />;
+};
 const CACHE = { headerShown: false, tabBarButton: () => null, tabBarItemStyle: { display: 'none' } };
 
 export default function MainNavigator({ onLogout, isAuth }) {
@@ -142,7 +148,6 @@ export default function MainNavigator({ onLogout, isAuth }) {
         },
       })}
     >
-      <Tab.Screen name={ROUTE_ACCUEIL} component={AccueilProtege} options={{ headerShown: false }} />
       <Tab.Screen name="myList" component={ListeProtegee} options={{ headerShown: false }} />
       <Tab.Screen name="acheter" options={{ headerShown: false, tabBarBadge: cartCount > 0 ? cartCount : undefined, tabBarBadgeStyle: { top: -5, end: -8, backgroundColor: MARCHE.jaune, color: MARCHE.surAccent } }}>{() => <AcheterProtege isAuth={isAuth} cartCount={cartCount} />}</Tab.Screen>
       <Tab.Screen name="menus" component={MenusProtege} options={{ headerShown: false }} />
@@ -151,6 +156,7 @@ export default function MainNavigator({ onLogout, isAuth }) {
       <Tab.Screen name="products" component={AncienProduits} options={CACHE} />
       <Tab.Screen name="shops" component={AncienneBoutiques} options={CACHE} />
       <Tab.Screen name="cart" component={AncienPanier} options={CACHE} />
+      <Tab.Screen name={ROUTE_ACCUEIL} component={AncienAccueil} options={CACHE} />
     </Tab.Navigator>
     </MenusPartage>
   );

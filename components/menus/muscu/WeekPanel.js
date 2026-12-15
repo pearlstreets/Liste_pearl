@@ -59,8 +59,7 @@ import ShareLink from '../ShareLink';
 import { progressShareText } from '../../../lib/menus/partage';
 import { leger } from '../../../lib/natif/haptique';
 import { serieEnDanger, totalSeries } from '../../../lib/menus/muscuSerie';
-import RubanElan from './RubanElan';
-import MedaillesSerie from './MedaillesSerie';
+import CarteSemaine from './CarteSemaine';
 import SectionAccueil from './SectionAccueil';
 import useMouvementReduit, {
   useCompteur,
@@ -164,9 +163,9 @@ function Entree({ index, jouer, children }) {
 }
 
 /**
- * Jour de la semaine de l'accueil : rond de 40 px. Fait = plein vert fluo et coche ; aujourd'hui = anneau vert
- * fluo de 3 px et point ; prévu = contour vert et haltère ; manqué = contour en pointillés ; repos = point gris ;
- * choisi = rond plein encre, icône claire.
+ * Jour de la semaine de l'accueil : rond verrouillé de 34 px. Fait = plein vert et coche blanche ; aujourd'hui =
+ * anneau encre de 3 px (haltère si séance, sinon point) ; prévu = rond vert fluo plein et haltère encre ; manqué =
+ * contour en pointillés ; repos = rond gris ; choisi = rond plein encre, icône vert fluo.
  */
 const DayDisque = memo(function DayDisque({ label, selected, today, state, onPress, a11y, anime }) {
   const point = usePulsation(anime && today && !selected && state !== 'done', {
@@ -177,7 +176,7 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
   const fait = state === 'done';
   const clair = A.card;
   const rond = selected
-    ? s.dSel
+    ? [s.dSel, today && s.dJour]
     : fait
       ? [s.dFait, today && s.dJourFait]
       : today
@@ -186,7 +185,7 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
           ? s.dPrevu
           : state === 'missed'
             ? s.dManque
-            : null;
+            : s.dRepos;
   return (
     <TouchableOpacity
       activeOpacity={0.85}
@@ -208,16 +207,18 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
       </Text>
       <View style={[s.disque, rond]}>
         {fait ? (
-          <Ionicons name="checkmark" size={20} color={selected ? clair : MARCHE.surAccent} />
+          <Ionicons name="checkmark" size={20} color={selected ? MARCHE.accent : '#FFFFFF'} />
+        ) : state === 'train' ? (
+          <Ionicons
+            name="barbell-outline"
+            size={16}
+            color={selected ? MARCHE.accent : MARCHE.surAccent}
+          />
         ) : today ? (
           <Animated.View
             style={[s.pointJour, selected && { backgroundColor: clair }, { opacity: point }]}
           />
-        ) : state === 'train' ? (
-          <Ionicons name="barbell-outline" size={16} color={selected ? clair : A.greenText} />
-        ) : state === 'missed' ? null : (
-          <View style={[s.restDot, selected && { backgroundColor: clair }]} />
-        )}
+        ) : null}
       </View>
     </TouchableOpacity>
   );
@@ -930,7 +931,6 @@ export default function WeekPanel({
       faite: !!doneByDay[todayIdx],
       active: !!active,
     });
-  const totalSeances = Array.isArray(log) ? log.length : 0;
   const messagePartage =
     resume && resume.semaines >= 1
       ? progressShareText({
@@ -1320,44 +1320,27 @@ export default function WeekPanel({
         <Entree index={0} jouer={entree}>
           {heros}
         </Entree>
-        {vitrineSerie ? (
+        {vitrineSerie || hasProgram ? (
           <Entree index={1} jouer={entree}>
             <View style={s.apresHeros}>
-              <RubanElan
+              <CarteSemaine
                 resume={resume}
                 lundi={dates[0]}
-                today={today}
                 danger={danger}
                 onPress={onOpenProgres}
-                anime={anime}
                 reduit={reduitEnfants}
                 lecture={!!lecture}
+                avecSerie={vitrineSerie}
+                pills={hasProgram ? pills : null}
                 partageLabel={t('muscu.serie_partager')}
                 partageMessage={messagePartage}
               />
             </View>
           </Entree>
         ) : null}
-        {hasProgram ? (
-          <Entree index={2} jouer={entree}>
-            <SectionAccueil titre={t('muscu.section_semaine')}>
-              <View style={[s.semaine, rangee]}>{pills}</View>
-            </SectionAccueil>
-          </Entree>
-        ) : null}
-        {vitrineSerie ? (
-          <Entree index={3} jouer={entree}>
-            <MedaillesSerie
-              resume={resume}
-              total={totalSeances}
-              onPress={onOpenProgres}
-              reduit={reduitEnfants}
-            />
-          </Entree>
-        ) : null}
         {entrees ? (
-          <Entree index={4} jouer={entree}>
-            <SectionAccueil titre={t('muscu.section_raccourcis')}>{entrees}</SectionAccueil>
+          <Entree index={2} jouer={entree}>
+            <View style={s.apresHeros}>{entrees}</View>
           </Entree>
         ) : null}
         {eauCarte || suiviDuJour ? (
@@ -1581,19 +1564,27 @@ const s = creerStyles(() => ({
   jour: { flex: 1, minWidth: 0, alignItems: 'center', paddingHorizontal: 2 },
   jourTxt: { fontSize: 12, fontWeight: '600', color: A.muted, marginBottom: 6 },
   jourTxtOn: { color: A.ink, fontWeight: '800' },
+  // Rond verrouillé : largeur = hauteur, jamais rétréci ni étiré par la rangée.
   disque: {
-    width: '100%',
-    maxWidth: 40,
-    aspectRatio: 1,
-    borderRadius: 20,
+    width: 34,
+    height: 34,
+    minWidth: 34,
+    minHeight: 34,
+    maxWidth: 34,
+    maxHeight: 34,
+    flexShrink: 0,
+    flexGrow: 0,
+    alignSelf: 'center',
+    borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
   },
   dSel: { backgroundColor: A.ink },
-  dFait: { backgroundColor: MARCHE.accent },
-  dJour: { borderWidth: 3, borderColor: MARCHE.accent },
+  dFait: { backgroundColor: A.green },
+  dJour: { borderWidth: 3, borderColor: SOMBRE ? MARCHE.accent : A.ink },
   dJourFait: { borderWidth: 3, borderColor: A.ink },
-  dPrevu: { borderWidth: 1.5, borderColor: A.green },
+  dPrevu: { backgroundColor: MARCHE.accent },
+  dRepos: { backgroundColor: SOMBRE ? 'rgba(255,255,255,0.10)' : '#DADDD6' },
   dManque: { borderWidth: 1.5, borderColor: A.muted, borderStyle: 'dashed' },
   pointJour: { width: 5, height: 5, borderRadius: 2.5, backgroundColor: A.ink },
   // Accueil : eau du jour en verres.
