@@ -67,6 +67,7 @@ import BarreDemander from './demander/BarreDemander';
 import { MARCHE, RAYON, TYPO, rondNav, ICONE_NAV } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { dureeTexte } from '../../lib/menus/duree';
 
 // Vues visibles : 4 au plus. « De saison » et « Dans mon frigo » restent des vues, ouvertes par leur carte
 // en tête d'Idées (retour par la flèche ou « Idées ») ; « Cuisine en lot » ouvre son écran.
@@ -741,11 +742,11 @@ export default function DiscoverScreen({
       const hit = cache.get(r.id);
       if (hit !== undefined && hit.r === r) return hit.v;
       let v;
-      if (r.custom) v = t('recipe.minutes', { n: r.timeMin });
+      if (r.custom) v = dureeTexte(t, r.timeMin);
       else {
         // portions du foyer (personnes renseignées comprises), comme la semaine
         const c = costOf(r, personsFor(profile, null, null));
-        v = `${t('recipe.minutes', { n: r.timeMin })} · ${r.kcal} ${t('kcal')} · ${t('week.perPerson', { price: formatEur(c.perPerson, lang) })}`;
+        v = `${dureeTexte(t, r.timeMin)} · ${r.kcal} ${t('kcal')} · ${t('week.perPerson', { price: formatEur(c.perPerson, lang) })}`;
         v = isolerPrix(isolerUnitesLatines(v, lang), lang);
       }
       cache.set(r.id, { r, v });
@@ -840,9 +841,9 @@ export default function DiscoverScreen({
   // Ligne courte d'une carte de suggestion : temps · prix par personne.
   const sugMetaOf = useCallback(
     (r) => {
-      if (r.custom) return t('recipe.minutes', { n: r.timeMin });
+      if (r.custom) return dureeTexte(t, r.timeMin);
       const c = costOf(r, personsFor(profile, null, null));
-      const v = `${t('recipe.minutes', { n: r.timeMin })} · ${t('week.perPerson', { price: formatEur(c.perPerson, lang) })}`;
+      const v = `${dureeTexte(t, r.timeMin)} · ${t('week.perPerson', { price: formatEur(c.perPerson, lang) })}`;
       return isolerPrix(isolerUnitesLatines(v, lang), lang);
     },
     [costOf, profile, t, lang]
@@ -903,7 +904,7 @@ export default function DiscoverScreen({
             item && item.recipe
               ? t('fridge.have', { have: item.have.length, total: item.have.length + item.missing.length }) +
                 ' · ' +
-                t('recipe.minutes', { n: r.timeMin })
+                dureeTexte(t, r.timeMin)
               : metaOf(r)
           }
           extra={extra}
@@ -1055,7 +1056,7 @@ export default function DiscoverScreen({
     if (p.kind === 'balanced') return t('discover.balanced');
     if (p.kind === 'maxTime') {
       const x = TEMPS.find((y) => y.max === p.value);
-      return x ? t(x.label) : t('recipe.minutes', { n: p.value });
+      return x ? t(x.label) : dureeTexte(t, p.value);
     }
     if (p.kind === 'plentyVeg') return t('discover.plentyVeg');
     if (p.kind === 'tag') return t(`tags.${p.value}`);

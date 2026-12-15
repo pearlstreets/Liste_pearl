@@ -39,6 +39,7 @@ import { weekLabel } from './WeekScreen';
 import { MARCHE, RAYON, rondNav, ICONE_NAV } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { dureeTexte } from '../../lib/menus/duree';
 
 // Majuscule en tete seulement : le reste suit la langue (« mardi 3 novembre » en francais au milieu,
 // « Dienstag, 3. November » en allemand, « Tuesday, November 3 » en anglais).
@@ -261,7 +262,7 @@ function RecipePicker({ onPick, onClose }) {
               <Text style={s.ideaTitle} numberOfLines={2}>
                 {texts.recipeTitle(r.id)}
               </Text>
-              <Text style={s.ideaMeta}>{t('recipe.minutes', { n: r.timeMin })}</Text>
+              <Text style={s.ideaMeta}>{dureeTexte(t, r.timeMin)}</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={T.muted} />
           </TouchableOpacity>

@@ -1286,6 +1286,25 @@
     "pilates": "ピラティス"
   },
   "menus": {
+    "duree": {
+      "valeur": "{{min}}",
+      "jours_one": "{{count}}日",
+      "jours_many": "{{count}}日",
+      "jours_other": "{{count}}日",
+      "prep": "下準備：{{n}}",
+      "cuissonFiche": "加熱：{{n}}",
+      "repos": "寝かせ：{{n}}",
+      "pretDans": "あと{{min}}で完成",
+      "optimise": "最適な順番：{{seq}}のところ{{opt}}",
+      "seul": "{{min}}ほど自動で火が通ります。その間に次の作業を進めてください。",
+      "environ": "約{{min}}",
+      "environEnsemble": "約{{min}}。今始めると、すべて同時に仕上がります。",
+      "cuisson": "加熱 {{min}}",
+      "reposPrep": "{{min}}休ませる",
+      "minuteur": "タイマー {{min}}",
+      "lancerMinuteur": "{{min}}のタイマーを開始",
+      "cuisineEnPrevu": "{{reel}}で完成（予定時間：{{prevu}}）"
+    },
     "prefs": {
       "title": "献立の好み",
       "intro": "任意です。選択は次に作成する週に適用され、現在の週は変わりません。",
@@ -5359,7 +5378,6 @@
     "ajoute": "マイリストに追加しました",
     "prixDes": "{{prix}}から",
     "plusieursBoutiques": "ショップ：{{n}}",
-    "minutes": "{{n}}分",
     "erreurTitre": "追加できません",
     "erreurPartagee": "このリストは共有されたものです。自分のリストを開いて商品を追加してください。",
     "erreurAutre": "商品を追加できませんでした。もう一度お試しください。"

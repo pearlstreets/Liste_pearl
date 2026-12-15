@@ -80,6 +80,7 @@ import DuelCarte from './gouts/DuelCarte';
 import { useAntiGaspi, AntiGaspiFeuille } from './gouts/AntiGaspi';
 import { raisonsRepas, refuserRecette, effacerRefus } from './gouts/api';
 import { ligneRaisons } from './gouts/logique';
+import { dureeTexte } from '../../lib/menus/duree';
 
 // Écran d'attente de la composition : affiché au moins ce temps (plancher court), pour ne pas clignoter.
 const WAIT_MIN_MS = 300;
@@ -1324,7 +1325,7 @@ export default function WeekScreen({
         kicker={t('accueilSemaine.section_ceSoir')}
         titre={texts.recipeTitle(soirRecipe.id)}
         sous={[
-          soirRecipe.timeMin > 0 ? t('recipe.minutes', { n: soirRecipe.timeMin }) : '',
+          soirRecipe.timeMin > 0 ? dureeTexte(t, soirRecipe.timeMin) : '',
           t('week.persons', {
             count: personnesAuRepas(m.profile, soir) > 0
               ? personnesAuRepas(m.profile, soir)

@@ -23,6 +23,7 @@ import {
   repasMange,
   suiviEnMemoire,
 } from '../../lib/menus/suivi';
+import { dureeTexte } from '../../lib/menus/duree';
 
 // Plat de ce soir déjà coché « Mangé » : on ne propose plus de l'échanger (la coche resterait sur l'ancien plat).
 function useDejaMange(plan, meal) {
@@ -71,7 +72,7 @@ export const CeSoirCard = memo(function CeSoirCard({
           <Text style={s.kicker} numberOfLines={1}>{t('ceSoir.title')}</Text>
           <Text style={s.name} numberOfLines={2}>{title}</Text>
           <Text style={s.meta} numberOfLines={1}>
-            {t('recipe.minutes', { n: recipe.timeMin })}
+            {dureeTexte(t, recipe.timeMin)}
             {priceText && !recipe.custom && !meal.leftoverOf ? ` · ${priceText}` : ''}
           </Text>
         </View>
@@ -158,7 +159,7 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
                     {texts ? texts.recipeTitle(recipe.id) : ''}
                   </Text>
                   <Text style={s.ideaMeta} numberOfLines={1}>
-                    {timeMin ? t('recipe.minutes', { n: timeMin }) : ''}
+                    {timeMin ? dureeTexte(t, timeMin) : ''}
                     {price > 0 && !recipe.custom
                       ? `${timeMin ? ' · ' : ''}${isolerPrix(
                           t('week.perPerson', { price: formatEur(price, lang) }),

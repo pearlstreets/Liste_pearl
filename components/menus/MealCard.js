@@ -13,6 +13,7 @@ import { langueEstRTL } from '../../lib/sensEcriture';
 import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { dureeTexte } from '../../lib/menus/duree';
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -190,7 +191,7 @@ function MealCard({
           <View style={s.metaRow}>
             <View style={s.meta}>
               <Ionicons name="time-outline" size={14} color={T.muted} />
-              <Text style={s.metaTxt} numberOfLines={1}>{t('recipe.minutes', { n: recipe.timeMin })}</Text>
+              <Text style={s.metaTxt} numberOfLines={1}>{dureeTexte(t, recipe.timeMin)}</Text>
             </View>
             {/* Niveau €€€ : seulement sans feuille « ⋯ » (la carte simplifiée garde le prix par personne seul). */}
             {!onMore && priceLevel && !left && !recipe.custom ? (

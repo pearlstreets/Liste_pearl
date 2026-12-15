@@ -1286,6 +1286,25 @@
     "pilates": "Pilates"
   },
   "menus": {
+    "duree": {
+      "valeur": "{{min}}",
+      "jours_one": "{{count}} dag",
+      "jours_many": "{{count}} dagar",
+      "jours_other": "{{count}} dagar",
+      "prep": "Förberedelse: {{n}}",
+      "cuissonFiche": "Tillagning: {{n}}",
+      "repos": "Vila: {{n}}",
+      "pretDans": "Klart om {{min}}",
+      "optimise": "Optimerad ordning: {{opt}} i stället för {{seq}}",
+      "seul": "Tillagas av sig själv i {{min}}, fortsätt med resten under tiden.",
+      "environ": "Cirka {{min}}",
+      "environEnsemble": "Cirka {{min}}. Startar du nu blir allt klart samtidigt.",
+      "cuisson": "Tillagning {{min}}",
+      "reposPrep": "Vila {{min}}",
+      "minuteur": "Timer {{min}}",
+      "lancerMinuteur": "Starta en timer på {{min}}",
+      "cuisineEnPrevu": "Lagat på {{reel}} (planerad tid: {{prevu}})"
+    },
     "prefs": {
       "title": "Menyinställningar",
       "intro": "Valfritt. Dina val gäller nästa vecka du planerar, den pågående veckan ändras inte.",
@@ -5363,7 +5382,6 @@
     "ajoute": "Tillagd i Min lista",
     "prixDes": "Från {{prix}}",
     "plusieursBoutiques": "Butiker: {{n}}",
-    "minutes": "{{n}} min",
     "erreurTitre": "Kunde inte lägga till",
     "erreurPartagee": "Listan är delad med dig: öppna en av dina egna listor för att lägga till varor.",
     "erreurAutre": "Varan kunde inte läggas till. Försök igen."

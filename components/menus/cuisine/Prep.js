@@ -10,6 +10,7 @@ import RecipeVisual, { IngredientThumb } from '../RecipeVisual';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { Entete, Bouton, useBas, toucher, CREME, SECOND, CARTE, CARTE_HAUTE, CONTOUR } from './ui';
 import { jouerSon } from '../../../lib/natif/sons';
+import { phraseDuree } from '../../../lib/menus/duree';
 
 const ICONES = {
   four: 'flame-outline',
@@ -49,7 +50,7 @@ export default function Prep({
     if (p.cle === 'four')
       return p.temp ? t('cook.v2.prep.ovenTemp', { temp: p.temp }) : t('cook.v2.prep.oven');
     if (p.cle === 'repos')
-      return p.min ? t('cook.v2.prep.restMin', { min: p.min }) : t('cook.v2.prep.rest');
+      return p.min ? phraseDuree(t, 'cook.v2.prep.restMin', 'duree.reposPrep', { min: p.min }) : t('cook.v2.prep.rest');
     if (p.cle === 'feu') return t('cook.v2.prep.stove');
     return t('cook.v2.prep.timers');
   };
@@ -66,7 +67,7 @@ export default function Prep({
             <View style={s.metaCase}>
               <Ionicons name="time-outline" size={20} color={MARCHE.accent} />
               <Text style={s.metaTxt} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>
-                {t('cook.v2.meta.min', { min: dureeMin })}
+                {phraseDuree(t, 'cook.v2.meta.min', 'duree.valeur', { min: dureeMin })}
               </Text>
             </View>
           ) : null}

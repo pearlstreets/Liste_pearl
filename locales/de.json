@@ -1286,6 +1286,25 @@
     "pilates": "Pilates"
   },
   "menus": {
+    "duree": {
+      "valeur": "{{min}}",
+      "jours_one": "{{count}} Tag",
+      "jours_many": "{{count}} Tage",
+      "jours_other": "{{count}} Tage",
+      "prep": "Zubereitung: {{n}}",
+      "cuissonFiche": "Garzeit: {{n}}",
+      "repos": "Ruhezeit: {{n}}",
+      "pretDans": "Noch {{min}}",
+      "optimise": "Optimierte Reihenfolge: {{opt}}, sonst {{seq}}",
+      "seul": "Gart {{min}} von allein, machen Sie in der Zeit weiter.",
+      "environ": "Etwa {{min}}",
+      "environEnsemble": "Dauer: etwa {{min}}; jetzt gestartet, ist alles gleichzeitig fertig.",
+      "cuisson": "Garen {{min}}",
+      "reposPrep": "{{min}} ruhen",
+      "minuteur": "Timer {{min}}",
+      "lancerMinuteur": "Timer starten: {{min}}",
+      "cuisineEnPrevu": "Kochzeit: {{reel}} (geplante Zeit: {{prevu}})"
+    },
     "prefs": {
       "title": "Menü-Vorlieben",
       "intro": "Optional. Ihre Auswahl gilt für die nächste geplante Woche, die aktuelle Woche bleibt unverändert.",
@@ -5361,7 +5380,6 @@
     "ajoute": "Zu Meiner Liste hinzugefügt",
     "prixDes": "Ab {{prix}}",
     "plusieursBoutiques": "Geschäfte: {{n}}",
-    "minutes": "{{n}} Min.",
     "erreurTitre": "Hinzufügen nicht möglich",
     "erreurPartagee": "Diese Liste wurde mit Ihnen geteilt: Öffnen Sie eine Ihrer eigenen Listen, um Artikel hinzuzufügen.",
     "erreurAutre": "Der Artikel konnte nicht hinzugefügt werden. Bitte erneut versuchen."

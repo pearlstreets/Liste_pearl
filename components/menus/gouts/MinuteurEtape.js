@@ -22,6 +22,7 @@ import useT from '../useT';
 import { idMinuteurEtape } from './logique';
 import { jouerSon } from '../../../lib/natif/sons';
 import { useSonsMinuteurs, sonLancement } from '../../../lib/natif/sonsMinuteur';
+import { phraseDuree } from '../../../lib/menus/duree';
 
 // Mêmes clé et groupe d'alarmes que KitchenMode / MinuteursLibres.
 const cleDe = (id) => `menus.minuteursLibres.${id}`;
@@ -83,7 +84,7 @@ export function useMinuteursEtapes(recipeId) {
           id: m.id,
           inSec: (m.endAt - at) / 1000,
           title: t('recettesPlus.timer.done'),
-          body: t('recettesPlus.timer.label', { min: Math.round(m.total / 60) }),
+          body: phraseDuree(t, 'recettesPlus.timer.label', 'duree.minuteur', { min: Math.round(m.total / 60) }),
         }));
       scheduleCookAlarms(alarmes, t('cook.k.channel'), groupeDe(recipeId));
     } catch {}
@@ -157,7 +158,7 @@ export const PuceMinuteur = memo(function PuceMinuteur({ index, sec, minuteurs }
   const fini = !!m && reste === 0 && !m.endAt;
   const min = Math.max(1, Math.round(sec / 60));
   const libelle = !m
-    ? t('gouts.minuteur.lancer', { min, defaultValue: '{{min}} min' })
+    ? phraseDuree(t, 'gouts.minuteur.lancer', 'duree.valeur', { min })
     : fini
       ? t('recettesPlus.timer.done')
       : fmt(reste);
@@ -174,7 +175,7 @@ export const PuceMinuteur = memo(function PuceMinuteur({ index, sec, minuteurs }
         accessibilityRole="button"
         accessibilityLabel={
           !m || fini
-            ? t('gouts.minuteur.lancerA11y', { min, defaultValue: 'Lancer un minuteur de {{min}} min' })
+            ? phraseDuree(t, 'gouts.minuteur.lancerA11y', 'duree.lancerMinuteur', { min })
             : m.endAt
               ? t('cook.pause')
               : t('cook.resume')

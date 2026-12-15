@@ -147,7 +147,16 @@ installerPluralRulesDeSecours();
 
 // Get the device locale safely and map to a supported language
 const SUPPORTED_LANGUAGES = Object.keys(CHARGEURS); // ['fr','en','es','zh','ar','de','nl','it','pt','ja','th','sv','ru']
-const deviceLocale = Localization.locale || 'en';
+// (Localization.locale n'existe plus dans expo-localization : toujours l'anglais).
+function langueAppareil() {
+  try {
+    const [premiere] = Localization.getLocales();
+    return (premiere && (premiere.languageTag || premiere.languageCode)) || 'en';
+  } catch (_) {
+    return 'en';
+  }
+}
+const deviceLocale = langueAppareil();
 const deviceLang = deviceLocale.toLowerCase().split(/[-_]/)[0]; // e.g. 'zh-Hans-CN' → 'zh'
 const initialLanguage = SUPPORTED_LANGUAGES.includes(deviceLang) ? deviceLang : 'en';
 

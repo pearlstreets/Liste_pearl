@@ -117,7 +117,7 @@ function OnbChoice({ title, subtitle, tag, selected, onPress, wide }) {
           <View style={s.choiceTop}>
             <Text
               style={[s.choiceT, selected && { color: MARCHE.surAccent }]}
-              numberOfLines={1}
+              numberOfLines={2}
               adjustsFontSizeToFit
               minimumFontScale={0.8}
             >

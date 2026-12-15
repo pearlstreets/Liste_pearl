@@ -1286,6 +1286,25 @@
     "pilates": "普拉提"
   },
   "menus": {
+    "duree": {
+      "valeur": "{{min}}",
+      "jours_one": "{{count}} 天",
+      "jours_many": "{{count}} 天",
+      "jours_other": "{{count}} 天",
+      "prep": "准备：{{n}}",
+      "cuissonFiche": "烹饪：{{n}}",
+      "repos": "静置：{{n}}",
+      "pretDans": "{{min}}后完成",
+      "optimise": "优化顺序：{{opt}}，而不是 {{seq}}",
+      "seul": "自动烹煮 {{min}}，请您同时进行后面的步骤。",
+      "environ": "约 {{min}}",
+      "environEnsemble": "约 {{min}}。现在开始，所有菜会同时做好。",
+      "cuisson": "烹煮 {{min}}",
+      "reposPrep": "静置 {{min}}",
+      "minuteur": "计时器 {{min}}",
+      "lancerMinuteur": "开始{{min}}计时",
+      "cuisineEnPrevu": "用时 {{reel}}完成（预计：{{prevu}}）"
+    },
     "prefs": {
       "title": "菜单偏好",
       "intro": "可选。您的选择将用于下一次安排的一周，本周不会改变。",
@@ -5359,7 +5378,6 @@
     "ajoute": "已加入我的清单",
     "prixDes": "{{prix}}起",
     "plusieursBoutiques": "商店：{{n}}",
-    "minutes": "{{n}} 分钟",
     "erreurTitre": "无法添加",
     "erreurPartagee": "此清单是他人共享给你的：请打开你自己的清单来添加商品。",
     "erreurAutre": "无法添加该商品，请重试。"
