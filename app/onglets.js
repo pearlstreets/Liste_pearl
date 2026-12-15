@@ -68,19 +68,11 @@ export function vueDemandee(params) {
 }
 
 /**
- * Segment d'ouverture d'Acheter sans demande : Boutiques si le panier est vide et
- * qu'aucune sélection n'attend dans « À acheter », sinon le Panier. Valeurs
- * brutes de KEY_CART et KEY_SELECTED ; illisible = vide.
+ * Segment d'ouverture d'Acheter sans demande : toujours le Panier, même vide
+ * (demande du 16/12).
  */
-export function segmentDOuverture(panierBrut, selectionBrute) {
-  let selection = 0;
-  try {
-    const arr = typeof selectionBrute === 'string' ? JSON.parse(selectionBrute) : selectionBrute;
-    selection = Array.isArray(arr) ? arr.filter(Boolean).length : 0;
-  } catch {
-    selection = 0;
-  }
-  return compterPanier(panierBrut) > 0 || selection > 0 ? SEGMENT_PANIER : SEGMENT_BOUTIQUES;
+export function segmentDOuverture() {
+  return SEGMENT_PANIER;
 }
 
 /**

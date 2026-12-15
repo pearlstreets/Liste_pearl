@@ -43,9 +43,9 @@ describe('vueDemandee', () => {
 });
 
 describe("segmentDOuverture", () => {
-  test('panier vide et aucune sélection : Boutiques', () => {
-    expect(segmentDOuverture(null, null)).toBe(SEGMENT_BOUTIQUES);
-    expect(segmentDOuverture('[]', '[]')).toBe(SEGMENT_BOUTIQUES);
+  test('panier vide et aucune sélection : Panier aussi', () => {
+    expect(segmentDOuverture(null, null)).toBe(SEGMENT_PANIER);
+    expect(segmentDOuverture('[]', '[]')).toBe(SEGMENT_PANIER);
   });
   test('panier non vide : Panier', () => {
     expect(segmentDOuverture(JSON.stringify([{ id: 1, qty: 2 }]), null)).toBe(SEGMENT_PANIER);
@@ -54,7 +54,7 @@ describe("segmentDOuverture", () => {
     expect(segmentDOuverture(null, JSON.stringify([{ name: 'lait' }]))).toBe(SEGMENT_PANIER);
   });
   test('valeurs illisibles : vides', () => {
-    expect(segmentDOuverture('{oups', '{oups')).toBe(SEGMENT_BOUTIQUES);
-    expect(segmentDOuverture('{"a":1}', '"texte"')).toBe(SEGMENT_BOUTIQUES);
+    expect(segmentDOuverture('{oups', '{oups')).toBe(SEGMENT_PANIER);
+    expect(segmentDOuverture('{"a":1}', '"texte"')).toBe(SEGMENT_PANIER);
   });
 });
