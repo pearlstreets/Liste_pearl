@@ -110,10 +110,10 @@ export default function CarteBoutique({
           <Ionicons name="storefront" size={Math.round(taille * 0.46)} color={THEME.brand} />
         )}
       </View>
-      <View style={st.texte}>
-        <Text style={[st.nom, rond && st.nomGras]} numberOfLines={1}>{nom || t('productsScreen.defaultShop')}</Text>
+      <View style={[st.texte, compacte && { height: taille }, compacte && st.texteCompacte]}>
+        <Text style={[st.nom, compacte && st.nomCompacte, rond && st.nomGras]} numberOfLines={1}>{nom || t('productsScreen.defaultShop')}</Text>
         {sousNom}
-        {ligneAdresse ? <Text style={st.adresse} numberOfLines={1}>{ligneAdresse}</Text> : null}
+        {ligneAdresse ? <Text style={[st.adresse, compacte && st.adresseCompacte]} numberOfLines={1}>{ligneAdresse}</Text> : null}
         {compacte ? null : (
         <View style={st.meta}>
           {nbProduits != null ? (
@@ -285,6 +285,11 @@ const st = creerStyles(() => ({
   zoneHaut: { alignItems: 'center' },
   // Carte compacte : même espace à droite de l'image qu'à sa gauche (bord de la carte), user 15/12.
   vignetteCompacte: { marginRight: 16 },
+  // Carte compacte, comme les grosses applis (user 15/12) : texte centré sur la hauteur de l'image,
+  // même écart serré (3) entre nom, horaire et ville, horaire et ville même taille.
+  texteCompacte: { justifyContent: 'center' },
+  nomCompacte: { fontSize: 17 },
+  adresseCompacte: { fontSize: 14, fontWeight: '500', marginTop: 3 },
   // Carte compacte (14/12) : haut (image, textes, cœur et flèche) puis pastilles sous l'image, sur une
   // seule ligne, taille d'origine, jamais rétrécies ni coupées.
   carteColonne: { flexDirection: 'column', alignItems: 'stretch' },
