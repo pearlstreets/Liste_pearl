@@ -5417,7 +5417,7 @@
   "sante": {
     "titre": "Verbundene Gesundheit",
     "hintApple": "Verbinden Sie Apple Health, um Schritte, Schlaf, Gewicht und Körperfett (Waage) sowie Kalorien, Ruhepuls, Trainings und Strecke Ihrer Uhr und das getrunkene Wasser automatisch zu übernehmen. Sie dienen Ihrem Tracking. Wenn Sie angemeldet sind, wird Ihr Tracking in Ihrem Pearl Streets Konto gesichert. Diese Daten werden nie verkauft.",
-    "hintAndroid": "Verbinden Sie Health Connect, um Schritte, Schlaf, Gewicht und Körperfett (Waage) sowie Kalorien, Ruhepuls, Trainings und Strecke Ihrer Uhr und das getrunkene Wasser automatisch zu übernehmen. Sie dienen Ihrem Tracking. Wenn Sie angemeldet sind, wird Ihr Tracking in Ihrem Pearl Streets Konto gesichert. Diese Daten werden nie verkauft.",
+    "hintAndroid": "Verbinden Sie Health Connect, um Schlaf, Gewicht und Körperfett (Waage) sowie Kalorien, Trainings und Strecke Ihrer Uhr und das getrunkene Wasser automatisch zu übernehmen. Sie dienen Ihrem Tracking. Wenn Sie angemeldet sind, wird Ihr Tracking in Ihrem Pearl Streets Konto gesichert. Diese Daten werden nie verkauft.",
     "connecterApple": "Apple Health verbinden",
     "connecterAndroid": "Health Connect verbinden",
     "connecte": "Verbunden. Schritte, Schlaf, Gewicht, Körperfett, Kalorien, Ruhepuls, Trainings, Strecke und Wasser werden in Heute übernommen.",

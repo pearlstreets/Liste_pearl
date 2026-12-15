@@ -5419,7 +5419,7 @@
   "sante": {
     "titre": "Connected health",
     "hintApple": "Link Apple Health to automatically import your steps, sleep, weight and body fat (scale), plus calories, resting heart rate, workouts and distance from your watch, and the water you drink. They are used for your tracking. If you are signed in, your tracking is backed up to your Pearl Streets account. This data is never sold.",
-    "hintAndroid": "Link Health Connect to automatically import your steps, sleep, weight and body fat (scale), plus calories, resting heart rate, workouts and distance from your watch, and the water you drink. They are used for your tracking. If you are signed in, your tracking is backed up to your Pearl Streets account. This data is never sold.",
+    "hintAndroid": "Link Health Connect to automatically import your sleep, weight and body fat (scale), plus calories, workouts and distance from your watch, and the water you drink. They are used for your tracking. If you are signed in, your tracking is backed up to your Pearl Streets account. This data is never sold.",
     "connecterApple": "Connect Apple Health",
     "connecterAndroid": "Connect Health Connect",
     "connecte": "Connected. Your steps, sleep, weight, body fat, calories, resting heart rate, workouts, distance and water are imported into Today.",
