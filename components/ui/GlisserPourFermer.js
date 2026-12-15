@@ -61,7 +61,41 @@ export function useGlisserPourFermer(onClose) {
     [y]
   );
 
-  return { style: { transform: [{ translateY: y }] }, handlers: pan.panHandlers };
+  // Glisser seulement (titre d'une feuille, 15/12/2026) : un toucher ne ferme pas, un glissé net vers le bas
+  // ferme ; le geste ne démarre qu'au mouvement vertical, les boutons et le texte restent touchables.
+  const panGlisse = React.useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: () => false,
+        onMoveShouldSetPanResponder: (_e, g) => g.dy > 6 && Math.abs(g.dy) > Math.abs(g.dx),
+        onPanResponderTerminationRequest: () => false,
+        onPanResponderMove: (_e, g) => y.setValue(Math.max(0, g.dy || 0)),
+        onPanResponderRelease: (_e, g) => {
+          if (decisionRelacher(g.dx, g.dy, g.vy) === 'fermer') {
+            Animated.timing(y, { toValue: 700, duration: 180, useNativeDriver: true }).start(() => {
+              if (enCours.current) return;
+              enCours.current = true;
+              try {
+                if (typeof fermer.current === 'function') fermer.current();
+              } finally {
+                setTimeout(() => {
+                  y.setValue(0);
+                  enCours.current = false;
+                }, 350);
+              }
+            });
+          } else {
+            Animated.spring(y, { toValue: 0, useNativeDriver: true, bounciness: 4 }).start();
+          }
+        },
+        onPanResponderTerminate: () => {
+          Animated.spring(y, { toValue: 0, useNativeDriver: true }).start();
+        },
+      }),
+    [y]
+  );
+
+  return { style: { transform: [{ translateY: y }] }, handlers: pan.panHandlers, handlersGlisse: panGlisse.panHandlers };
 }
 
 /**

@@ -43,7 +43,7 @@ import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
 import { listeCarnets, CARNETS_MAX, NOM_CARNET_MAX } from '../../lib/menus/carnets';
 import { dureeTexte } from '../../lib/menus/duree';
 
-export function Sheet({ onClose, children, label }) {
+export function Sheet({ onClose, children, label, entete }) {
   // Champ touché dans la feuille (budget, foyer, quantités) : la feuille remonte au-dessus du clavier.
   const box = useRef(null);
   const lift = useKeyboardLift(box);
@@ -58,6 +58,8 @@ export function Sheet({ onClose, children, label }) {
       <Pressable style={s.backdrop} onPress={onClose} accessibilityLabel={label} />
       <Animated.View style={[s.sheet, glisser.style]}>
         <ZoneFermer glisser={glisser} label={label} poigneeStyle={s.grab} style={s.zoneFermer} />
+        {/* `entete` : glisser le titre vers le bas ferme aussi la feuille (un toucher ne fait rien). */}
+        {entete ? <View {...glisser.handlersGlisse}>{entete}</View> : null}
         {children}
       </Animated.View>
     </View>
