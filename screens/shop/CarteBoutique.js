@@ -101,7 +101,7 @@ export default function CarteBoutique({
   const corps = (
     <>
       {gauche ? <View style={st.gauche}>{gauche}</View> : null}
-      <View style={[st.vignette, vignette]}>
+      <View style={[st.vignette, vignette, compacte && st.vignetteCompacte]}>
         {image ? (
           <ImageCache source={{ uri: image }} style={st.image} resizeMode="cover" />
         ) : (
@@ -276,7 +276,9 @@ const st = creerStyles(() => ({
   chevron: { marginLeft: 8 },
   coeur: { width: TAILLES.icone, height: TAILLES.icone, flexShrink: 0, borderRadius: TAILLES.icone / 2, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, marginLeft: 12, alignSelf: 'flex-start' },
   // Carte compacte (Boutiques) : vignette alignée en haut, pastilles plus basses, cœur de 36.
-  zoneHaut: { alignItems: 'flex-start' },
+  zoneHaut: { alignItems: 'center' },
+  // Carte compacte : même espace à droite de l'image qu'à sa gauche (bord de la carte), user 15/12.
+  vignetteCompacte: { marginRight: 16 },
   // Carte compacte (14/12) : haut (image, textes, cœur et flèche) puis pastilles sous l'image, sur une
   // seule ligne, taille d'origine, jamais rétrécies ni coupées.
   carteColonne: { flexDirection: 'column', alignItems: 'stretch' },
@@ -285,7 +287,7 @@ const st = creerStyles(() => ({
   metaSousImage: { marginTop: 8 },
   pastilleCompacte: { paddingVertical: 2, marginRight: ECART_PASTILLES, flexShrink: 0 },
   coeurPetit: { width: 32, height: 32, borderRadius: 16, marginLeft: 0, alignSelf: 'center' },
-  colonneDroite: { alignSelf: 'flex-start', alignItems: 'center', marginLeft: 8, flexShrink: 0 },
+  colonneDroite: { alignSelf: 'center', alignItems: 'center', marginLeft: 8, flexShrink: 0 },
   chevronBas: { marginTop: 6 },
   coeurOn: { borderColor: THEME.terra, backgroundColor: THEME.terraSoft },
 }));
