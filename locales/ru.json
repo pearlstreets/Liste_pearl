@@ -1727,7 +1727,7 @@
       "steps": "Приготовление",
       "note": "Моя заметка",
       "notePlaceholder": "Ваши советы, корректировки...",
-      "cook": "Готовить по шагам",
+      "cook": "Готовить по шагам",
       "share": "Поделиться",
       "favorite": "Избранное",
       "missingTitle": "Рецепт не найден",
@@ -1737,7 +1737,7 @@
       "cookedTimes_few": "Приготовлено {{count}} раза",
       "cookedTimes_many": "Приготовлено {{count}} раз",
       "cookedTimes_other": "Приготовлено {{count}} раза",
-      "addToList": "Добавить в мой список",
+      "addToList": "Добавить в мой список",
       "pickTitle": "Выберите продукты",
       "selectAll": "Выбрать все",
       "selectNone": "Снять выбор",
@@ -4287,7 +4287,7 @@
         "ingredientsFor": "Ингредиенты на",
         "step": "Шаг {{n}}",
         "tip": "Совет",
-        "addToMenu": "Добавить в меню",
+        "addToMenu": "Добавить в меню",
         "removeFromMenu": "Убрать из меню"
       },
       "intro": {
@@ -5256,7 +5256,7 @@
       "reprise_garde_record_few": "Ваш рекорд в {{count}} недели подряд сохранён.",
       "reprise_garde_record_many": "Ваш рекорд в {{count}} недель подряд сохранён.",
       "reprise_garde_record_other": "Ваш рекорд в {{count}} недели подряд сохранён.",
-      "reprise_action": "Продолжить с сегодняшнего дня"
+      "reprise_action": "Продолжить с сегодняшнего дня"
     }
   },
   "counts": {

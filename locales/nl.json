@@ -1719,13 +1719,13 @@
       "steps": "Bereiding",
       "note": "Mijn notitie",
       "notePlaceholder": "Uw tips, aanpassingen...",
-      "cook": "Stap voor stap koken",
+      "cook": "Stap voor stap koken",
       "share": "Delen",
       "favorite": "Favoriet",
       "missingTitle": "Recept niet gevonden",
       "missingText": "Dit recept is niet meer beschikbaar.",
       "cookedTimes": "{{count}} keer bereid",
-      "addToList": "Toevoegen aan mijn lijst",
+      "addToList": "Toevoegen aan mijn lijst",
       "pickTitle": "Kies de producten",
       "selectAll": "Alles selecteren",
       "selectNone": "Alles deselecteren",
@@ -4133,7 +4133,7 @@
         "ingredientsFor": "Ingrediënten voor",
         "step": "Stap {{n}}",
         "tip": "Tip",
-        "addToMenu": "Aan menu toevoegen",
+        "addToMenu": "Aan menu toevoegen",
         "removeFromMenu": "Uit menu verwijderen"
       },
       "intro": {
@@ -5042,7 +5042,7 @@
       "reprise_garde_record_one": "Uw record van {{count}} week op rij blijft behouden.",
       "reprise_garde_record_many": "Uw record van {{count}} weken op rij blijft behouden.",
       "reprise_garde_record_other": "Uw record van {{count}} weken op rij blijft behouden.",
-      "reprise_action": "Vanaf vandaag hervatten"
+      "reprise_action": "Vanaf vandaag hervatten"
     }
   },
   "counts": {

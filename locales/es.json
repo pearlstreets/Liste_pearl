@@ -1719,7 +1719,7 @@
       "steps": "Preparación",
       "note": "Mi nota",
       "notePlaceholder": "Sus consejos, sus ajustes...",
-      "cook": "Cocinar paso a paso",
+      "cook": "Cocinar paso a paso",
       "share": "Compartir",
       "favorite": "Favorito",
       "missingTitle": "Receta no encontrada",
@@ -1728,7 +1728,7 @@
       "cookedTimes_one": "Cocinada {{count}} vez",
       "cookedTimes_many": "Cocinada {{count}} veces",
       "cookedTimes_other": "Cocinada {{count}} veces",
-      "addToList": "Añadir a mi lista",
+      "addToList": "Añadir a mi lista",
       "pickTitle": "Elija los productos",
       "selectAll": "Seleccionar todo",
       "selectNone": "Deseleccionar todo",
@@ -4137,7 +4137,7 @@
         "ingredientsFor": "Ingredientes para",
         "step": "Paso {{n}}",
         "tip": "Consejo",
-        "addToMenu": "Añadir al menú",
+        "addToMenu": "Añadir al menú",
         "removeFromMenu": "Quitar del menú"
       },
       "intro": {
@@ -5050,7 +5050,7 @@
       "reprise_garde_record_one": "Su récord de {{count}} semana seguida se conserva.",
       "reprise_garde_record_many": "Su récord de {{count}} semanas seguidas se conserva.",
       "reprise_garde_record_other": "Su récord de {{count}} semanas seguidas se conserva.",
-      "reprise_action": "Retomar a partir de hoy"
+      "reprise_action": "Retomar a partir de hoy"
     }
   },
   "counts": {

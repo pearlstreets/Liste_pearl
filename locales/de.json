@@ -1719,13 +1719,13 @@
       "steps": "Zubereitung",
       "note": "Meine Notiz",
       "notePlaceholder": "Ihre Tipps, Anpassungen ...",
-      "cook": "Schritt für Schritt kochen",
+      "cook": "Schritt für Schritt kochen",
       "share": "Teilen",
       "favorite": "Favorit",
       "missingTitle": "Rezept nicht gefunden",
       "missingText": "Dieses Rezept ist nicht mehr verfügbar.",
       "cookedTimes": "{{count}} Mal gekocht",
-      "addToList": "Zu meiner Liste hinzufügen",
+      "addToList": "Zu meiner Liste hinzufügen",
       "pickTitle": "Produkte auswählen",
       "selectAll": "Alle auswählen",
       "selectNone": "Alle abwählen",
@@ -4133,7 +4133,7 @@
         "ingredientsFor": "Zutaten für",
         "step": "Schritt {{n}}",
         "tip": "Tipp",
-        "addToMenu": "Zum Menü hinzufügen",
+        "addToMenu": "Zum Menü hinzufügen",
         "removeFromMenu": "Aus dem Menü entfernen"
       },
       "intro": {
@@ -5042,7 +5042,7 @@
       "reprise_garde_record_one": "Ihr Rekord von {{count}} Woche am Stück bleibt erhalten.",
       "reprise_garde_record_many": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
       "reprise_garde_record_other": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
-      "reprise_action": "Ab heute wieder einsteigen"
+      "reprise_action": "Ab heute wieder einsteigen"
     }
   },
   "counts": {

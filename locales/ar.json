@@ -1743,7 +1743,7 @@
       "steps": "طريقة التحضير",
       "note": "ملاحظتي",
       "notePlaceholder": "نصائحكم، تعديلاتكم...",
-      "cook": "الطبخ خطوة بخطوة",
+      "cook": "الطبخ خطوة بخطوة",
       "share": "مشاركة",
       "favorite": "مفضل",
       "missingTitle": "الوصفة غير موجودة",
@@ -1755,7 +1755,7 @@
       "cookedTimes_few": "تم الطهي {{count}} مرات",
       "cookedTimes_many": "تم الطهي {{count}} مرة",
       "cookedTimes_other": "تم الطهي {{count}} مرة",
-      "addToList": "أضيفوا إلى قائمتي",
+      "addToList": "أضيفوا إلى قائمتي",
       "pickTitle": "اختاروا المنتجات",
       "selectAll": "تحديد الكل",
       "selectNone": "إلغاء تحديد الكل",
@@ -4484,7 +4484,7 @@
         "ingredientsFor": "المكونات لـ",
         "step": "الخطوة {{n}}",
         "tip": "نصيحة",
-        "addToMenu": "إضافة إلى القائمة",
+        "addToMenu": "إضافة إلى القائمة",
         "removeFromMenu": "إزالة من القائمة"
       },
       "intro": {
@@ -5535,7 +5535,7 @@
       "reprise_garde_record_few": "رقمكم القياسي لـ {{count}} أسابيع متتالية محفوظ.",
       "reprise_garde_record_many": "رقمكم القياسي لـ {{count}} أسبوعًا متتاليًا محفوظ.",
       "reprise_garde_record_other": "رقمكم القياسي لـ {{count}} أسبوع متتالٍ محفوظ.",
-      "reprise_action": "الاستئناف بدءًا من اليوم"
+      "reprise_action": "الاستئناف بدءًا من اليوم"
     }
   },
   "counts": {

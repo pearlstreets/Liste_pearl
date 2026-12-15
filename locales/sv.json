@@ -1719,7 +1719,7 @@
       "steps": "Tillagning",
       "note": "Mitt tips",
       "notePlaceholder": "Dina tips, dina ändringar...",
-      "cook": "Laga steg för steg",
+      "cook": "Laga steg för steg",
       "share": "Dela",
       "favorite": "Favorit",
       "missingTitle": "Receptet kunde inte hittas",
@@ -1727,7 +1727,7 @@
       "cookedTimes": "Tillagad {{count}} gånger",
       "cookedTimes_one": "Tillagad {{count}} gång",
       "cookedTimes_other": "Tillagad {{count}} gånger",
-      "addToList": "Lägg till i min lista",
+      "addToList": "Lägg till i min lista",
       "pickTitle": "Välj produkter",
       "selectAll": "Markera alla",
       "selectNone": "Avmarkera alla",
@@ -4135,7 +4135,7 @@
         "ingredientsFor": "Ingredienser för",
         "step": "Steg {{n}}",
         "tip": "Tips",
-        "addToMenu": "Lägg till i menyn",
+        "addToMenu": "Lägg till i menyn",
         "removeFromMenu": "Ta bort från menyn"
       },
       "intro": {
@@ -5044,7 +5044,7 @@
       "reprise_garde_record_one": "Ditt rekord på {{count}} vecka i rad finns kvar.",
       "reprise_garde_record_many": "Ditt rekord på {{count}} veckor i rad finns kvar.",
       "reprise_garde_record_other": "Ditt rekord på {{count}} veckor i rad finns kvar.",
-      "reprise_action": "Börja om från i dag"
+      "reprise_action": "Börja om från i dag"
     }
   },
   "counts": {
