@@ -4233,8 +4233,8 @@
    "economique",
    "leger"
   ],
-  "kcal": 320,
-  "protein": 16,
+  "kcal": 440,
+  "protein": 20,
   "leftoverOk": true,
   "keepDays": 3,
   "freezable": false,
@@ -16253,8 +16253,8 @@
    "hiver",
    "automne"
   ],
-  "kcal": 310,
-  "protein": 18,
+  "kcal": 450,
+  "protein": 24,
   "leftoverOk": true,
   "keepDays": 2,
   "freezable": false,

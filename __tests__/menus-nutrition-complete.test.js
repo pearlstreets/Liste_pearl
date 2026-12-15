@@ -87,7 +87,7 @@ describe('couverture sur toutes les recettes', () => {
     // abats, fleurs de sureau, châtaignes...) : 15 852 recettes sur 16 416 avec tableau (96,6 %). Les 564 restantes
     // tiennent toutes au garde-fou des 25 % (kcal de la recette trop loin du calcul), pas à un ingrédient sans valeur.
     // 15/12/2026, recettes écartées reprises une par une (huile de friture, poids avec os ou coquille, infusions,
-    // glace en ml, quantités, kcal annoncées) : 16 318 recettes sur 16 419 avec tableau (99,4 %). Les 101 restantes
+    // glace en ml, quantités, kcal annoncées) : 16 316 recettes sur 16 419 avec tableau (99,4 %). Les 103 restantes
     // sont surtout des bases au rendement supérieur à 4 parts et des préparations filtrées, pressées ou égouttées.
     expect(n.tab / all.length).toBeGreaterThan(0.993);
     expect(n.per100).toBeGreaterThan(2000);
