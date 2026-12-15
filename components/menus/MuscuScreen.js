@@ -358,6 +358,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
   // Accès secondaires de l'accueil, sous la semaine : séance sur mesure (feuille) et nutrition du jour.
   const entrees = (
     <Raccourcis
+      compact
       items={[
         {
           cle: 'surmesure',

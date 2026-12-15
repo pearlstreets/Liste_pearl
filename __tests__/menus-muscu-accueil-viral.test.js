@@ -364,10 +364,11 @@ const rendre = (over, props) => {
   );
 };
 
+// Carte unique « Cette semaine » (série, jours, médaille), puis raccourcis sans titre, suivi et progression.
 const SECTIONS = [
-  'muscu.section_semaine',
+  'days.short.0',
   'muscu.section_medailles',
-  'muscu.section_raccourcis',
+  '<nav>raccourcis</nav>',
   'muscu.section_suivi',
   'muscu.section_progression',
 ];
@@ -386,7 +387,7 @@ describe('accueil Aujourd’hui v2', () => {
     oublierMouvement();
   });
 
-  test('ordre des sections : héros, ruban, semaine, médailles, raccourcis, suivi, progression', () => {
+  test('ordre des sections : héros, carte de la semaine (série, jours, médaille), raccourcis, suivi, progression', () => {
     const html = rendre({ log: LOG_2_SEMAINES, plan: { days: [] }, profile: PROFIL_POIDS }, avecEntrees);
     const pos = ['muscu.wk_start', 'muscu.serie_a11y', ...SECTIONS].map((k) => html.indexOf(k));
     pos.forEach((p) => expect(p).toBeGreaterThanOrEqual(0));
@@ -408,24 +409,24 @@ describe('accueil Aujourd’hui v2', () => {
     expect(html).toContain('muscu.wk_start');
     expect(html).toContain('Bas du corps');
     expect(html).toContain('muscu.hero_showExercises(n=1)');
-    // Médailles (série, record, total) et palier ; objectif pas atteint : pas de partage.
+    // Série en titre de la carte, bandeau de la prochaine médaille (4 semaines, encore 2) ; objectif pas atteint :
+    // pas de partage. Plus de carrousel sur l'accueil (record et total restent dans Progrès).
     expect(html).toContain('muscu.serie_medaille_semaines(count=2,n=2)');
-    expect(html).toContain('muscu.serie_medaille_total(count=3,n=3)');
-    expect(html).toContain('muscu.serie_record_fois(n=14)');
-    expect(html).not.toContain('muscu.av_st_times');
+    expect(html).toContain('muscu.serie_medaille_semaines(count=4,n=4)');
     expect(html).toContain('muscu.serie_palier(count=2)');
+    expect(html).not.toContain('muscu.serie_medaille_total');
+    expect(html).not.toContain('muscu.av_st_times');
     expect(html).not.toContain('muscu.serie_partager');
   });
 
-  test('série à 0 : lancez votre série, médaille verrouillée, ni partage ni record', () => {
+  test('série à 0 : lancez votre série, première médaille en but, ni partage ni record', () => {
     const html = rendre({ log: [] });
     expect(html).toContain('muscu.serie_a11y(count=0,n=0,goal=4)');
     expect(html).toContain('muscu.serie_lancez');
     expect(html).toContain('muscu.serie_accroche_zero');
-    // Premier palier montré comme un but, puis le suivant verrouillé.
+    // Premier palier montré comme un but dans le bandeau de médaille.
     expect(html).toContain('muscu.section_medailles');
     expect(html).toContain('muscu.serie_palier(count=2)');
-    expect(html).toContain('muscu.serie_medaille_verrou');
     expect(html).not.toContain('muscu.serie_medaille_total');
     expect(html).not.toContain('muscu.serie_record_');
     expect(html).not.toContain('muscu.serie_partager');
@@ -441,7 +442,7 @@ describe('accueil Aujourd’hui v2', () => {
     expect(html).not.toContain('muscu.section_semaine');
     expect(html).not.toContain('muscu.section_medailles');
     expect(html).not.toContain('muscu.section_progression');
-    expect(html).toContain('muscu.section_raccourcis');
+    expect(html).toContain('<nav>raccourcis</nav>');
     expect(html).toContain('muscu.section_suivi');
   });
 
