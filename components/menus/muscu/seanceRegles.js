@@ -50,3 +50,13 @@ export function _resetEchauffementsForTests() {
 export function sonPendantSerie({ dispo, pret, reglage, enSerie, enPause }) {
   return !!(dispo && pret && reglage && enSerie && !enPause);
 }
+
+/**
+ * Bouton son de l'en-tête (une touche) : allumé tant que la musique, la voix (module audio présent) ou les
+ * bruitages jouent. Un appui coupe tout s'il est allumé, sinon rallume tout. -> { allume, cible } : cible =
+ * état à poser sur musique, voix et bruitages.
+ */
+export function sonGlobal({ dispo, music, voice, bruitages }) {
+  const allume = !!(bruitages || (dispo && (music || voice)));
+  return { allume, cible: !allume };
+}

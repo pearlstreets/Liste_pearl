@@ -9,7 +9,7 @@ import { RAYON, TYPO, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 
 // Fiche Pearl List dans les stores : identifiant App Store (eas.json, ascAppId) et paquet Android (app.json).
-const STORE = {
+export const STORE = {
   ios: 'https://apps.apple.com/app/id6762128624',
   android: 'https://play.google.com/store/apps/details?id=com.pearlstreets.list',
 };

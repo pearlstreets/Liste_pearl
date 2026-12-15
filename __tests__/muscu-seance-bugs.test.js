@@ -63,7 +63,7 @@ describe('1. animation de l’exercice en haut de la séance', () => {
   test('posée juste sous le nom de l’exercice, avant les consignes et les répétitions', () => {
     const nom = src.indexOf('{exName(cx.exId)}');
     const anim = src.indexOf('<AnimLoop');
-    const notes = src.indexOf('<IntensityNotes ex={cx}');
+    const notes = src.indexOf('<PastillesConseils ex={cx}');
     const reps = src.indexOf('{clockOn ? (', notes);
     expect(nom).toBeGreaterThan(0);
     expect(anim).toBeGreaterThan(nom);
@@ -71,12 +71,12 @@ describe('1. animation de l’exercice en haut de la séance', () => {
     expect(notes).toBeLessThan(reps);
     expect(src.match(/<AnimLoop/g)).toHaveLength(1);
   });
-  test('hauteur bornée à 22 % de l’écran, largeur tirée du 16/9', () => {
-    expect(src).toMatch(/hauteurEcran \* 0\.22/);
-    expect(src).toMatch(/maxHeight: animH, maxWidth: \(animH \* 16\) \/ 9/);
-    // iPhone SE (667 pt) : 147 pt ; Pro Max (932 pt) : 205 pt, 364 de large dans 390 utiles.
-    expect(Math.round(667 * 0.22)).toBe(147);
-    expect((Math.round(932 * 0.22) * 16) / 9).toBeLessThan(390);
+  test('pleine largeur (16/9), hauteur bornée à 30 % de l’écran (refonte du 16/12)', () => {
+    expect(src).toMatch(/hauteurEcran \* 0\.3\)/);
+    expect(src).toMatch(/style=\{\[s\.anim, \{ maxHeight: animH \}\]\}/);
+    expect(src).not.toMatch(/maxWidth: \(animH \* 16\) \/ 9/);
+    // iPhone SE (667 pt) : 200 pt, assez pour 335 de large en 16/9 (188 pt).
+    expect(Math.round(667 * 0.3)).toBeGreaterThan((335 * 9) / 16);
   });
   test('pied de page dans le flux : la fin de la liste n’est jamais dessous', () => {
     expect(src).not.toMatch(/footer: \{[^}]*position: 'absolute'/);
