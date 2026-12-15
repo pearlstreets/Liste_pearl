@@ -13,17 +13,13 @@ import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 function Choix({ actif, inactif, icone, titre, sous, onPress, etroit }) {
   return (
-    <TouchableOpacity activeOpacity={0.85} onPress={inactif ? undefined : onPress} disabled={!!inactif} style={[ps.mode, etroit && { width: '31%' }, inactif && { opacity: 0.45 }]}
+    <TouchableOpacity activeOpacity={0.85} onPress={inactif ? undefined : onPress} disabled={!!inactif} style={[ps.mode, inactif && { opacity: 0.45 }]}
       accessibilityRole="radio" accessibilityState={{ selected: actif, disabled: !!inactif }} accessibilityLabel={titre}>
-      <View>
-        <View style={[ps.modeRond, actif && ps.modeRondOn]}>
-          <Ionicons name={icone} size={34} color={actif ? MARCHE.blanc : THEME.ink} />
-        </View>
-        {actif ? (
-          <View style={ps.modeCoche}><Ionicons name="checkmark" size={14} color={MARCHE.blanc} /></View>
-        ) : null}
+      {/* Pastille : icône et titre ; active en vert fluo (etroit : trois pastilles sur la ligne, libellé seul). */}
+      <View style={[ps.modePastille, actif && ps.modePastilleOn]}>
+        {etroit ? null : <Ionicons name={icone} size={18} color={actif ? MARCHE.surAccent : THEME.ink} />}
+        <Text style={[ps.modeTxt, actif && ps.modeTxtOn, etroit && { marginLeft: 0 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{titre}</Text>
       </View>
-      <Text style={ps.modeTxt}>{titre}</Text>
       {sous ? <TexteEquilibre style={ps.modeSub}>{sous}</TexteEquilibre> : null}
     </TouchableOpacity>
   );

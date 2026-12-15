@@ -129,7 +129,8 @@
     "listeSupprimee": "Lijst verwijderd: {{nom}}",
     "achetesVoirTout": "Alles bekijken ({{count}})",
     "achetesVoirMoins": "Minder bekijken",
-    "viderAchetes": "Gekochte verwijderen"
+    "viderAchetes": "Gekochte verwijderen",
+    "avancementCoches": "{{n}} van {{total}} afgevinkt"
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",

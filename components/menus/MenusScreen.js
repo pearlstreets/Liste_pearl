@@ -356,7 +356,7 @@ function Inner({ navigation, route }) {
             accessibilityState={{ selected: tab === x }}
           >
             <Text
-              style={[s.segTxt, tab === x && { color: MARCHE.surAccent }]}
+              style={[s.segTxt, tab === x && s.segTxtOn]}
               numberOfLines={1}
               adjustsFontSizeToFit
               minimumFontScale={0.86}
@@ -510,7 +510,7 @@ const s = creerStyles(() => ({
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: RAYON.segment,
+    borderRadius: RAYON.pilule,
     padding: 3,
     overflow: 'hidden',
   },
@@ -522,12 +522,14 @@ const s = creerStyles(() => ({
     minWidth: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: RAYON.segmentInterieur,
+    borderRadius: RAYON.pilule,
     paddingHorizontal: 8,
     // Web : adjustsFontSizeToFit n'existe pas, le libellé serait coupé ; 4 pt de chaque côté à la place de 8.
     ...Platform.select({ web: { paddingHorizontal: 4 }, default: {} }),
   },
+  // Segments en pastilles (style Muscu) : actif plein vert fluo, texte encre.
   segOn: { backgroundColor: MARCHE.accent },
+  segTxtOn: { color: '#14160A', fontWeight: '800' },
   segTxt: {
     ...TYPO.boutonPetit,
     color: T.muted,

@@ -129,7 +129,8 @@
     "listeSupprimee": "清单已删除：{{nom}}",
     "achetesVoirTout": "查看全部（{{count}}）",
     "achetesVoirMoins": "收起",
-    "viderAchetes": "移除已购商品"
+    "viderAchetes": "移除已购商品",
+    "avancementCoches": "已勾选 {{n}}/{{total}}"
   },
   "productsScreen": {
     "clickAndCollect": "点击并收取",

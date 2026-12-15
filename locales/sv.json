@@ -129,7 +129,8 @@
     "listeSupprimee": "Lista raderad: {{nom}}",
     "achetesVoirTout": "Visa alla ({{count}})",
     "achetesVoirMoins": "Visa färre",
-    "viderAchetes": "Ta bort köpta"
+    "viderAchetes": "Ta bort köpta",
+    "avancementCoches": "{{n}} av {{total}} avbockade"
   },
   "productsScreen": {
     "clickAndCollect": "Klicka & Hämta",

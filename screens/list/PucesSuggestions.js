@@ -59,10 +59,8 @@ const styles = creerStyles(() => ({
     paddingLeft: 12,
     paddingRight: 16,
     marginRight: 8,
-    borderRadius: RAYON.bouton,
-    backgroundColor: THEME.card,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    borderRadius: RAYON.pilule,
+    backgroundColor: THEME.subtle,
   },
   puceTxt: { ...TYPO.boutonPetit, color: THEME.ink, marginLeft: 4, flexShrink: 1 },
 }));

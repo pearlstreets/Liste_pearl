@@ -132,7 +132,8 @@
     "listeSupprimee": "تم حذف القائمة: {{nom}}",
     "achetesVoirTout": "عرض الكل ({{count}})",
     "achetesVoirMoins": "عرض أقل",
-    "viderAchetes": "إزالة العناصر المشتراة"
+    "viderAchetes": "إزالة العناصر المشتراة",
+    "avancementCoches": "تم تحديد {{n}} من {{total}}"
   },
   "productsScreen": {
     "clickAndCollect": "اطلبوا واستلموا",

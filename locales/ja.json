@@ -129,7 +129,8 @@
     "listeSupprimee": "リストを削除しました: {{nom}}",
     "achetesVoirTout": "すべて表示 ({{count}})",
     "achetesVoirMoins": "表示を減らす",
-    "viderAchetes": "購入済みを削除"
+    "viderAchetes": "購入済みを削除",
+    "avancementCoches": "{{total}}件中{{n}}件チェック済み"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",

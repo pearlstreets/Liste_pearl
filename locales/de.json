@@ -129,7 +129,8 @@
     "listeSupprimee": "Liste gelöscht: {{nom}}",
     "achetesVoirTout": "Alle anzeigen ({{count}})",
     "achetesVoirMoins": "Weniger anzeigen",
-    "viderAchetes": "Gekaufte entfernen"
+    "viderAchetes": "Gekaufte entfernen",
+    "avancementCoches": "{{n}} von {{total}} abgehakt"
   },
   "productsScreen": {
     "clickAndCollect": "Abholen",

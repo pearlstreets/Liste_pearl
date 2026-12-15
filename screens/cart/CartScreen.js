@@ -85,6 +85,7 @@ import ListeMagique from "./parcours/ListeMagique";
 import RayonsScreen from "../shop/rayons/RayonsScreen";
 import TexteEquilibre from "../../components/ui/TexteEquilibre";
 import { allerA } from "../../app/onglets";
+import { creerStyles } from "../../components/ui/apparence";
 
 // Panier vide : boutons « Parcourir les boutiques » et « Comparer ma liste » (mise en page seule).
 const VIDE_ACTIONS = { alignSelf: 'stretch', marginTop: 16, gap: 10 };
@@ -1503,6 +1504,18 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   // Titre du panier garni (Acheter) : « Dans le panier (n) · total ».
   const nbArticlesPanier = cartItems.reduce((s, it) => s + (Number(it && it.qty) > 0 ? Number(it.qty) : 1), 0);
   const totalTousArticles = cartItems.reduce((s, it) => s + (Number(it && it.price) || 0) * (Number(it && it.qty) > 0 ? Number(it.qty) : 1), 0);
+  // Carte héros (Acheter) : anneau seulement si une boutique cochée a un minimum de commande
+  // (la plus loin de son minimum), sinon un rond avec le nombre d'articles.
+  const minimumHeros = groupesCoches.reduce((pire, g) => {
+    const info = g.companyId != null ? infosBoutiques[String(g.companyId)] : null;
+    const etat = info && g.sousTotal > 0 ? etatMinimum(info.minimum, g.sousTotal) : null;
+    if (!etat) return pire;
+    const part = Math.max(0, Math.min(1, (etat.minimum - etat.manque) / etat.minimum));
+    return !pire || part < pire.part ? { ...etat, part } : pire;
+  }, null);
+  // Créneau déjà choisi (mémoire de la dernière commande) : affiché sous le total.
+  const jourHeros = selectedSlot && joursLongs[selectedDateIndex] ? joursLongs[selectedDateIndex].long : '';
+  const sousTexteHeros = [t('counts.items', { count: nbArticlesPanier }), selectedSlot ? [jourHeros, selectedSlot].filter(Boolean).join(' ') : ''].filter(Boolean).join(' · ');
   const listeCommandes = <ListeCommandes commandes={mesCommandes} t={t} fmtPrice={fmtPrice} />;
   // Suivi après commande et détail d'une commande : montés dans les deux
   // rendus (panier vide ou non), au même endroit, pour ne pas les démonter
@@ -1772,18 +1785,38 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     <SafeAreaView style={cartStyles.screen} edges={integre ? [] : ['top']}>
       {/* Header avec titre + poubelle */}
       <View style={cartStyles.header}>
+        {/* Dans Acheter : carte héros sombre « VOTRE PANIER », total, articles (et créneau), cagnotte, poubelle (Mes commandes : en bas). */}
+        {integre && vue === 'panier' ? (
+          <View style={hs.heros}>
+            <View style={hs.herosCorps}>
+              <View style={hs.herosHaut}>
+                <Text style={hs.herosSurtitre} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{String(t('profile.unsavedCart', 'Votre panier')).toUpperCase()}</Text>
+                <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={hs.herosPoubelle} accessibilityRole="button" accessibilityLabel={t('cart.clearCart')}
+                  hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+                  <Ionicons name="trash-outline" size={16} color="#FFFFFF" />
+                </TouchableOpacity>
+              </View>
+              <Text style={hs.herosTotal} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}
+                accessibilityLabel={`${t('achats.dansLePanier', 'Dans le panier')} (${nbArticlesPanier}) · ${fmtPrice(totalTousArticles)}`}>{fmtPrice(totalTousArticles)}</Text>
+              <Text style={hs.herosSous} numberOfLines={2}>{sousTexteHeros}</Text>
+              {puceCagnotte ? <View style={hs.herosCagnotte}>{puceCagnotte}</View> : null}
+            </View>
+            {minimumHeros ? (
+              <View style={[hs.herosRond, hs.herosAnneau]} accessible
+                accessibilityLabel={minimumHeros.atteint ? t('commande.minimumCourt', { montant: fmtPrice(minimumHeros.minimum) }) : t('commande.minimumManque', { manque: fmtPrice(minimumHeros.manque), minimum: fmtPrice(minimumHeros.minimum) })}>
+                <Text style={hs.herosRondVal} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{`${Math.round(minimumHeros.part * 100)}%`}</Text>
+                <Text style={hs.herosRondLab} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{fmtPrice(minimumHeros.minimum)}</Text>
+              </View>
+            ) : (
+              <View style={[hs.herosRond, hs.herosRondAccent]} accessible accessibilityLabel={t('counts.items', { count: nbArticlesPanier })}>
+                <Text style={hs.herosRondNb} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{nbArticlesPanier}</Text>
+              </View>
+            )}
+          </View>
+        ) : (
         <View style={cartStyles.headerRow}>
           <View style={{ flex: 1, alignItems: 'flex-start' }}>
-            {/* Dans Acheter : « Dans le panier (n) · total » et la cagnotte ; la poubelle à droite (Mes commandes : en bas). */}
-            {integre && vue === 'panier' ? (
-              <View style={cartStyles.titrePanierBloc}>
-                <Text style={cartStyles.titrePanier} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-                  {`${t('achats.dansLePanier', 'Dans le panier')} (${nbArticlesPanier})`}
-                  <Text style={cartStyles.titrePanierTotal}>{` · ${fmtPrice(totalTousArticles)}`}</Text>
-                </Text>
-                {puceCagnotte}
-              </View>
-            ) : integre ? lienCommandes : <Text style={cartStyles.title}>{t('tabs.cart')}</Text>}
+            {integre ? lienCommandes : <Text style={cartStyles.title}>{t('tabs.cart')}</Text>}
           </View>
           {vue === 'panier' ? (
           <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={cartStyles.clearBtn} accessibilityRole="button" accessibilityLabel={t('cart.clearCart')}>
@@ -1791,6 +1824,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
           </TouchableOpacity>
           ) : null}
         </View>
+        )}
       </View>
       {integre ? null : <View style={cartStyles.ligneLien}>{lienCommandes}</View>}
       {vue === 'commandes' ? listeCommandes : null}
@@ -1880,11 +1914,15 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
             {t('cart.subtotal')}
             <Text style={cartStyles.bottomCount}>{` · ${t('counts.items', { count: cartItems.filter((_, i) => selectedCart[i]).reduce((s, it) => s + Number(it.qty || 1), 0) })}`}</Text>
           </Text>
-          <Text style={cartStyles.bottomTotalVal} numberOfLines={1}>{fmtPrice(totalPrice)}</Text>
         </View>
-        <TouchableOpacity activeOpacity={0.9} onPress={finaliserCommande} style={cartStyles.cta} accessibilityRole="button">
-          <Ionicons name="bicycle" size={18} color={MARCHE.blanc} />
-          <Text style={cartStyles.ctaTxt} numberOfLines={1}>{t('commande.finaliser')}</Text>
+        {/* Gros bouton vert fluo : libellé et total des articles cochés dans une pastille sombre. */}
+        <TouchableOpacity activeOpacity={0.9} onPress={finaliserCommande} style={[cartStyles.cta, hs.cta]} accessibilityRole="button"
+          accessibilityLabel={`${t('commande.finaliser')} · ${fmtPrice(totalPrice)}`}>
+          <View style={hs.ctaIcone}><Ionicons name="bicycle" size={16} color={MARCHE.accent} /></View>
+          <Text style={[cartStyles.ctaTxt, hs.ctaTxt]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('commande.finaliser')}</Text>
+          <View style={hs.ctaTotal}>
+            <Text style={hs.ctaTotalTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{fmtPrice(totalPrice)}</Text>
+          </View>
         </TouchableOpacity>
       </View>
       ) : null}
@@ -2691,5 +2729,28 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     </View>
   );
 };
+
+// Style Muscu du panier dans Acheter : carte héros sombre fixe, ronds verrouillés, bouton vert fluo.
+const hs = creerStyles(() => ({
+  heros: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#14211A', borderRadius: 20, paddingVertical: 16, paddingHorizontal: 16 },
+  herosCorps: { flex: 1, minWidth: 0, marginRight: 12 },
+  herosHaut: { flexDirection: 'row', alignItems: 'center' },
+  herosSurtitre: { flex: 1, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, color: MARCHE.accent },
+  herosPoubelle: { width: 30, height: 30, minWidth: 30, borderRadius: 15, flexShrink: 0, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
+  herosTotal: { fontSize: 34, lineHeight: 40, fontWeight: '800', color: '#FFFFFF', marginTop: 4 },
+  herosSous: { fontSize: 13, color: 'rgba(255,255,255,0.75)', marginTop: 2 },
+  herosCagnotte: { marginTop: 8 },
+  herosRond: { width: 68, height: 68, minWidth: 68, minHeight: 68, borderRadius: 34, flexShrink: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6, backgroundColor: 'rgba(255,255,255,0.10)' },
+  herosAnneau: { backgroundColor: 'transparent', borderWidth: 3, borderColor: MARCHE.accent },
+  herosRondAccent: { backgroundColor: MARCHE.accent },
+  herosRondVal: { fontSize: 16, fontWeight: '800', color: '#FFFFFF', textAlign: 'center' },
+  herosRondLab: { fontSize: 10, color: 'rgba(255,255,255,0.75)', textAlign: 'center', marginTop: 1 },
+  herosRondNb: { fontSize: 22, fontWeight: '800', color: '#14160A', textAlign: 'center' },
+  cta: { borderRadius: RAYON.pilule, borderWidth: 0, backgroundColor: MARCHE.accent, paddingLeft: 8, paddingRight: 8, justifyContent: 'space-between' },
+  ctaIcone: { width: 36, height: 36, minWidth: 36, borderRadius: 18, flexShrink: 0, backgroundColor: '#14211A', alignItems: 'center', justifyContent: 'center' },
+  ctaTxt: { flex: 1, color: MARCHE.surAccent, textAlign: 'center', marginLeft: 8, marginRight: 8 },
+  ctaTotal: { flexShrink: 0, height: 36, borderRadius: 18, paddingHorizontal: 12, backgroundColor: '#14211A', alignItems: 'center', justifyContent: 'center' },
+  ctaTotalTxt: { fontSize: 15, fontWeight: '800', color: MARCHE.accent },
+}));
 
 export default CartScreen;

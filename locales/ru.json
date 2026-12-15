@@ -130,7 +130,8 @@
     "listeSupprimee": "Список удалён: {{nom}}",
     "achetesVoirTout": "Показать все ({{count}})",
     "achetesVoirMoins": "Свернуть",
-    "viderAchetes": "Убрать купленные"
+    "viderAchetes": "Убрать купленные",
+    "avancementCoches": "Отмечено {{n}} из {{total}}"
   },
   "productsScreen": {
     "clickAndCollect": "Заказать и забрать",

@@ -129,7 +129,8 @@
     "listeSupprimee": "Liste supprimée : {{nom}}",
     "achetesVoirTout": "Voir tout ({{count}})",
     "achetesVoirMoins": "Voir moins",
-    "viderAchetes": "Retirer les achetés"
+    "viderAchetes": "Retirer les achetés",
+    "avancementCoches": "{{n}} cochés sur {{total}}"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",

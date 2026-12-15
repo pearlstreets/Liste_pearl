@@ -3,7 +3,7 @@
 // serveur. Seule cette carte attend : le titre et les sections du dessous sont
 // déjà les vrais. Le conteneur reçoit le style réel de la carte
 // (profStyles.profileCard : fond, contour, rayon, marges, padding 16), et les
-// blocs reprennent les boîtes réelles : avatar 60 (marge 8), ligne du nom 19 pt
+// blocs reprennent les boîtes réelles : avatar 72 (marge 12), ligne du nom 19 pt
 // (hauteur de ligne 23), pseudo 13 pt (ligne 16, marge 2), bouton 44 de haut
 // (rayon bouton, marge 12, largeur de « Modifier profil » avec l'icône).
 // Rien ne bouge à l'arrivée.
@@ -32,8 +32,8 @@ export default function SqueletteProfil({ style }) {
 
 const s = creerStyles(() => ({
   colonne: { alignItems: 'center', alignSelf: 'stretch' },
-  // profStyles.avatarWrap / avatar : 60 × 60, rond, marge du bas 8.
-  avatar: { width: 60, height: 60, borderRadius: 30, marginBottom: 8 },
+  // profStyles.avatarWrap / avatar : 72 × 72, rond, marge du bas 12.
+  avatar: { width: 72, height: 72, borderRadius: 36, marginBottom: 12 },
   // profStyles.profileName : 19 pt gras, ligne de 23.
   ligneNom: { height: 23, justifyContent: 'center' },
   nom: { height: 19, width: 140 },

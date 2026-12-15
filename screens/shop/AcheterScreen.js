@@ -268,11 +268,12 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
   // clairs (et les courses des menus en lien discret, pour ne rien rendre inaccessible).
   // Lien discret vers les courses des menus : dans l'état vide, et sous le panier
   // garni quand Ma liste n'a rien à acheter (titre et puces alors cachés).
-  const lienCoursesMenus = (
+  // sombre : posé sur la carte héros sombre de l'état vide (texte vert fluo).
+  const lienCoursesMenus = (sombre) => (
     <TouchableOpacity activeOpacity={0.8} onPress={voirCoursesMenus} style={styles.lienMenus} accessibilityRole="button"
       hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-      <Ionicons name="restaurant-outline" size={15} color={MARCHE.terra} />
-      <Text style={styles.lienMenusTxt} numberOfLines={1}>{t('achats.coursesMenus', 'Comparer les courses de mes menus')}</Text>
+      <Ionicons name="restaurant-outline" size={15} color={sombre ? MARCHE.accent : MARCHE.terra} />
+      <Text style={[styles.lienMenusTxt, sombre && styles.lienMenusTxtSombre]} numberOfLines={1}>{t('achats.coursesMenus', 'Comparer les courses de mes menus')}</Text>
     </TouchableOpacity>
   );
   const accueilVide = disposition.accueil ? (
@@ -283,17 +284,17 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
           <Ionicons name="pricetag" size={13} color={MARCHE.surAccent} />
         </View>
       </View>
-      <Text style={styles.accueilTitre}>{t('achats.videTitre', 'Vos courses au meilleur prix')}</Text>
+      <Text style={styles.accueilTitre} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{t('achats.videTitre', 'Vos courses au meilleur prix')}</Text>
       <Text style={styles.accueilTexte}>{t('achats.videTexte', 'Notez ce qu’il vous faut dans Ma liste : on compare les boutiques près de chez vous.')}</Text>
       <TouchableOpacity activeOpacity={0.9} onPress={remplirListe} style={styles.btnPlein} accessibilityRole="button">
         <Ionicons name="list" size={18} color={MARCHE.blanc} style={styles.btnIcone} />
         <Text style={styles.btnPleinTxt} numberOfLines={1}>{t('achats.remplirListe', 'Remplir ma liste')}</Text>
       </TouchableOpacity>
       <TouchableOpacity activeOpacity={0.9} onPress={voirBoutiques} style={styles.btnContour} accessibilityRole="button">
-        <Ionicons name="storefront-outline" size={18} color={THEME.ink} style={styles.btnIcone} />
+        <Ionicons name="storefront-outline" size={18} color="#FFFFFF" style={styles.btnIcone} />
         <Text style={styles.btnContourTxt} numberOfLines={1}>{t('cart.parcourirBoutiques', 'Parcourir les boutiques')}</Text>
       </TouchableOpacity>
-      {lienCoursesMenus}
+      {lienCoursesMenus(true)}
     </View>
   ) : null;
 
@@ -313,7 +314,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
           </View>
         </View>
       ) : null}
-      {disposition.lienMenus ? <View style={styles.lienMenusSeul}>{lienCoursesMenus}</View> : null}
+      {disposition.lienMenus ? <View style={styles.lienMenusSeul}>{lienCoursesMenus(false)}</View> : null}
       {/* Ma liste reste montée même cachée : elle remonte son état (onEtat). */}
       {montes[`aacheter:${SOURCE_LISTE}`] ? (
         <View style={source !== SOURCE_LISTE && styles.cache}>
@@ -385,8 +386,9 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
 const styles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
-  segment: { flex: 1, flexDirection: 'row', backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, borderRadius: RAYON.segment, padding: 4 },
-  segBtn: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit - 4, borderRadius: RAYON.segmentInterieur, paddingHorizontal: 8 },
+  // Segments en pastilles (style Muscu) : fond gris clair, pastille active vert fluo.
+  segment: { flex: 1, flexDirection: 'row', backgroundColor: MARCHE.subtle, borderRadius: RAYON.pilule, padding: 4 },
+  segBtn: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit - 4, borderRadius: RAYON.pilule, paddingHorizontal: 8 },
   segBtnOn: { backgroundColor: MARCHE.accent },
   segTxt: { ...TYPO.boutonPetit, color: THEME.muted, flexShrink: 1 },
   segIcone: { marginRight: 6 },
@@ -398,20 +400,22 @@ const styles = creerStyles(() => ({
   // Panier vide : les puces seules, centrées juste sous le segment.
   ligneSourcesEnTete: { marginTop: 8, justifyContent: 'center' },
   titreSection: { ...TYPO.titreSection, color: THEME.ink, flexShrink: 1, marginRight: 'auto' },
-  // État vide unique du Panier : centré, cercle vert fluo, deux boutons (plein puis contour).
-  accueil: { minHeight: 380, alignItems: 'center', justifyContent: 'center', paddingHorizontal: TAILLES.marge + 8, paddingVertical: 24 },
-  accueilCercle: { width: 96, height: 96, borderRadius: 48, backgroundColor: MARCHE.accent, alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
-  accueilPastille: { position: 'absolute', top: 2, right: -2, width: 30, height: 30, borderRadius: 15, backgroundColor: THEME.card, borderWidth: 2, borderColor: MARCHE.accent, alignItems: 'center', justifyContent: 'center' },
-  accueilTitre: { ...TYPO.titreSection, fontSize: 24, lineHeight: 30, color: THEME.ink, textAlign: 'center' },
-  accueilTexte: { ...TYPO.corps, color: THEME.muted, textAlign: 'center', marginTop: 8, maxWidth: 320 },
-  btnPlein: { alignSelf: 'stretch', height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: MARCHE.noir, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, marginTop: 24 },
-  btnPleinTxt: { ...TYPO.bouton, color: MARCHE.blanc, flexShrink: 1 },
-  btnContour: { alignSelf: 'stretch', height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: MARCHE.second, borderWidth: 1, borderColor: THEME.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, marginTop: 10 },
-  btnContourTxt: { ...TYPO.bouton, color: THEME.ink, flexShrink: 1 },
+  // État vide unique du Panier (style Muscu) : carte héros sombre, rond vert fluo verrouillé,
+  // deux boutons en pastilles (vert fluo plein puis translucide).
+  accueil: { alignItems: 'center', justifyContent: 'center', marginHorizontal: TAILLES.marge, marginTop: 12, paddingHorizontal: 20, paddingVertical: 28, backgroundColor: '#14211A', borderRadius: 20 },
+  accueilCercle: { width: 96, height: 96, minWidth: 96, borderRadius: 48, flexShrink: 0, backgroundColor: MARCHE.accent, alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
+  accueilPastille: { position: 'absolute', top: 2, right: -2, width: 30, height: 30, minWidth: 30, borderRadius: 15, backgroundColor: '#14211A', borderWidth: 2, borderColor: MARCHE.accent, alignItems: 'center', justifyContent: 'center' },
+  accueilTitre: { ...TYPO.titreSection, fontSize: 24, lineHeight: 30, color: '#FFFFFF', textAlign: 'center' },
+  accueilTexte: { ...TYPO.corps, color: 'rgba(255,255,255,0.75)', textAlign: 'center', marginTop: 8, maxWidth: 320 },
+  btnPlein: { alignSelf: 'stretch', height: TAILLES.bouton, borderRadius: RAYON.pilule, backgroundColor: MARCHE.accent, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, marginTop: 24 },
+  btnPleinTxt: { ...TYPO.bouton, color: MARCHE.surAccent, flexShrink: 1 },
+  btnContour: { alignSelf: 'stretch', height: TAILLES.bouton, borderRadius: RAYON.pilule, backgroundColor: 'rgba(255,255,255,0.10)', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, marginTop: 10 },
+  btnContourTxt: { ...TYPO.bouton, color: '#FFFFFF', flexShrink: 1 },
   btnIcone: { marginRight: 8 },
   lienMenus: { flexDirection: 'row', alignItems: 'center', marginTop: 16, paddingVertical: 4, gap: 6 },
   lienMenusSeul: { alignItems: 'flex-start', paddingHorizontal: TAILLES.marge, paddingTop: 4 },
   lienMenusTxt: { ...TYPO.boutonPetit, color: MARCHE.terra, flexShrink: 1 },
+  lienMenusTxtSombre: { color: MARCHE.accent },
   attente: { paddingVertical: 32 },
   // Les puces portent leur marge droite et basse : annulées ici pour tomber pile sur la marge de la page.
   sources: { flexDirection: 'row', alignItems: 'center', marginRight: -8, marginBottom: -8 },

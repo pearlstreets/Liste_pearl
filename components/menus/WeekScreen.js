@@ -35,6 +35,7 @@ import RubanElan from './muscu/RubanElan';
 import useMouvementReduit, { useJouerUneFois } from './muscu/useMouvementReduit';
 import HerosCeSoir, { useCuisineEnCours } from './semaine/HerosCeSoir';
 import RondsSemaine from './semaine/RondsSemaine';
+import BandeSemaine from './semaine/BandeSemaine';
 import MedaillesMenus from './semaine/MedaillesMenus';
 import PastillesSemaine from './semaine/PastillesSemaine';
 import Entree from './semaine/Entree';
@@ -215,23 +216,31 @@ const DayPill = React.memo(function DayPill({
       accessibilityRole="button"
       accessibilityLabel={a11y}
       accessibilityState={{ selected }}
-      style={[s.pill, selected && s.pillOn]}
+      style={s.pill}
     >
-      <Text style={[s.pillTxt, selected && { color: MARCHE.surAccent }]}>{label}</Text>
+      <View style={[s.pillRond, selected && s.pillOn]}>
+        <Text
+          style={[s.pillTxt, selected && { color: MARCHE.surAccent }]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
+        >
+          {label}
+        </Text>
+        {today && !selected ? <View style={s.today} /> : null}
+        {alert ? <View style={s.pillAlert} /> : null}
+      </View>
       <View style={s.pillDots}>
         {(count > 2 ? [0, 1, 2] : [0, 1]).map((i) => (
           <View
             key={i}
             style={[
               s.pillDot,
-              i < count && { backgroundColor: selected ? MARCHE.surAccent : T.brand },
-              selected && i >= count && { backgroundColor: 'rgba(20,22,10,0.3)' },
+              i < count && { backgroundColor: T.brand },
             ]}
           />
         ))}
       </View>
-      {today && !selected ? <View style={s.today} /> : null}
-      {alert ? <View style={s.pillAlert} /> : null}
     </TouchableOpacity>
   );
 });
@@ -925,8 +934,9 @@ export default function WeekScreen({
             <View style={s.videCentre}>
               {/* Semaine vide : le héros sombre porte la seule action pleine, « Composer ma semaine », avec le
                   nombre de recettes juste au-dessus. */}
-              <SectionAccueil titre={t('accueilSemaine.section_ceSoir')} premier={!carteReprise}>
+              <View style={carteReprise ? s.herosApresReprise : null}>
                 <HerosCeSoir
+                  kicker={t('accueilSemaine.section_ceSoir')}
                   titre={t('accueilSemaine.heros_vide')}
                   sous={t('accueil.howMany')}
                   anime={anime}
@@ -948,7 +958,7 @@ export default function WeekScreen({
                     />
                   </View>
                 </HerosCeSoir>
-              </SectionAccueil>
+              </View>
               <SectionAccueil titre={t('accueilSemaine.section_budget')}>
               <View style={[s.videCarte, s.videBudget]}>
                 <Ionicons name="wallet-outline" size={22} color={T.brandDark} />
@@ -1311,9 +1321,15 @@ export default function WeekScreen({
       <HerosCeSoir
         recipe={soirRecipe}
         ingredients={ingredients}
+        kicker={t('accueilSemaine.section_ceSoir')}
         titre={texts.recipeTitle(soirRecipe.id)}
         sous={[
           soirRecipe.timeMin > 0 ? t('recipe.minutes', { n: soirRecipe.timeMin }) : '',
+          t('week.persons', {
+            count: personnesAuRepas(m.profile, soir) > 0
+              ? personnesAuRepas(m.profile, soir)
+              : Math.max(1, Math.round(Number(soir.persons) || 1)),
+          }),
           costs[soir.key] > 0 ? t('week.perPerson', { price: formatEur(costs[soir.key], lang) }) : '',
         ]
           .filter(Boolean)
@@ -1325,6 +1341,7 @@ export default function WeekScreen({
       />
     ) : (
       <HerosCeSoir
+        kicker={t('accueilSemaine.section_ceSoir')}
         titre={t('accueilSemaine.heros_rien')}
         action={onOpenExpress ? { icon: 'flash-outline', label: t('express.open'), onPress: onOpenExpress } : null}
         anime={anime}
@@ -1417,6 +1434,40 @@ export default function WeekScreen({
     },
   ].filter(Boolean);
 
+  // ── Accueil : bande des chiffres de la semaine (budget estimé mis en avant, recettes, repas faits, courses) ──
+  const chiffres = [
+    {
+      cle: 'budget',
+      valeur: isolerPrix(formatEur(b.estimated || 0, lang), lang),
+      label: t('week.estimated'),
+      a11y: `${t('week.estimated')} ${formatEur(b.estimated || 0, lang)}. ${t('week.budgetChange')}`,
+      avant: true,
+      onPress: openBudget,
+    },
+    {
+      cle: 'recettes',
+      valeur: String(recipeMeals.length),
+      label: t('navCourt.discover'),
+      a11y: t('parcours.recipes', { count: recipeMeals.length }),
+    },
+    {
+      cle: 'faits',
+      valeur: `${elan.faits}/${elan.prevus}`,
+      label: t('accueilSemaine.ruban_anneau'),
+    },
+    onOpenShop
+      ? {
+          cle: 'courses',
+          valeur: String(nCourses),
+          label: t('accueilSemaine.tuile_courses'),
+          a11y: nCourses
+            ? t('accueilSemaine.tuile_courses_sous', { count: nCourses })
+            : t('accueilSemaine.tuile_courses_vide'),
+          onPress: onOpenShop,
+        }
+      : null,
+  ];
+
   return (
     <View style={{ flex: 1 }}>
       <ScrollView
@@ -1438,11 +1489,13 @@ export default function WeekScreen({
         ) : null}
         {carteReprise}
 
-        {/* CE SOIR : héros sombre, une seule action pleine (Cuisiner ou Reprendre). */}
+        {/* CE SOIR : héros sombre (surtitre CE SOIR dans la carte), une seule action pleine (Cuisiner ou Reprendre),
+            puis la bande sombre des chiffres de la semaine en ronds. */}
         <Entree index={0} jouer={entree}>
-          <SectionAccueil titre={t('accueilSemaine.section_ceSoir')} premier={!carteReprise}>
+          <View style={carteReprise ? s.herosApresReprise : null}>
             {heros}
-          </SectionAccueil>
+            <BandeSemaine items={chiffres} />
+          </View>
         </Entree>
 
         {/* MON ÉLAN : semaines d'affilée avec un repas fait maison, anneau repas faits / prévus, message. */}
@@ -1921,6 +1974,8 @@ const s = creerStyles(() => ({
   enTete: { marginBottom: 12 },
   // Carte de reprise de Ma semaine : la section CE SOIR qui suit porte l'écart de 24 (comme entre sections).
   repriseCarte: { marginBottom: 0 },
+  // Héros CE SOIR (son surtitre est dans la carte) : 24 sous la carte de reprise, comme entre sections.
+  herosApresReprise: { marginTop: 24 },
   // État vide (ouverture directe) : en-tête en haut, contenu centré verticalement dans la hauteur libre.
   vide: { flexGrow: 1 },
   videCentre: { flexGrow: 1, justifyContent: 'center', paddingVertical: 16 },
@@ -2015,21 +2070,25 @@ const s = creerStyles(() => ({
   },
   bannerTxt: { flex: 1, fontSize: 13, color: ETATS.alerte.texte, fontWeight: '600', marginHorizontal: 8 },
   bannerAct: { fontSize: 13, fontWeight: '600', color: ETATS.alerte.texte, textDecorationLine: 'underline' },
-  pills: { flexDirection: 'row', marginTop: 12, gap: 8 },
-  pill: {
-    flex: 1,
-    minWidth: 0,
+  pills: { flexDirection: 'row', marginTop: 12, gap: 4 },
+  // Jour en rond verrouillé (largeur = hauteur), points des repas en dessous ; jour actif plein vert fluo.
+  pill: { flex: 1, minWidth: 0, alignItems: 'center' },
+  pillRond: {
+    width: TAILLES.boutonPetit,
     height: TAILLES.boutonPetit,
-    borderRadius: RAYON.bouton,
+    minWidth: TAILLES.boutonPetit,
+    borderRadius: TAILLES.boutonPetit / 2,
+    flexShrink: 0,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 4,
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
   },
   pillOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   pillTxt: { ...TYPO.boutonPetit, color: T.muted, fontVariant: ['tabular-nums'] },
-  pillDots: { flexDirection: 'row', marginTop: 4 },
+  pillDots: { flexDirection: 'row', marginTop: 5 },
   pillDot: {
     width: 5,
     height: 5,
@@ -2040,8 +2099,8 @@ const s = creerStyles(() => ({
   },
   today: {
     position: 'absolute',
-    top: 7,
-    right: 9,
+    top: 2,
+    right: 2,
     width: 6,
     height: 6,
     borderRadius: 3,
@@ -2083,8 +2142,8 @@ const s = creerStyles(() => ({
   badHeadTxt: { flex: 1, marginLeft: 8, fontSize: 13, fontWeight: '600', color: T.danger },
   pillAlert: {
     position: 'absolute',
-    top: 7,
-    left: 9,
+    top: 1,
+    left: 1,
     width: 8,
     height: 8,
     borderRadius: 4,

@@ -45,6 +45,7 @@ import {
   retirerPuce,
   filtrerHistorique,
   affinerResultats,
+  basculer,
 } from '../../lib/menus/filtresRecettes';
 import { T, TAILLES } from './theme';
 import { Chip, Empty, PrimaryButton, GhostButton } from './ui';
@@ -137,6 +138,20 @@ const idOfRef = (res, v) => (v < 0 ? res.legacy[-v - 1].id : idFromRow(v));
 // Objets constants : aucune nouvelle valeur par ligne a chaque rendu.
 const HIT = { top: 10, bottom: 10, left: 10, right: 10 };
 
+// Pastille sombre « N min » posée sur la photo d'une recette (temps réel de la recette, rien si inconnu).
+const BadgeMinutes = memo(function BadgeMinutes({ recipe }) {
+  const t = useT();
+  const n = recipe && recipe.timeMin;
+  if (typeof n !== 'number' || !(n > 0)) return null;
+  return (
+    <View style={s.badgeMin} pointerEvents="none">
+      <Text style={s.badgeMinTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+        {t('recipe.minutes', { n })}
+      </Text>
+    </View>
+  );
+});
+
 const SuggestCard = memo(function SuggestCard({ recipe, title, meta, onPress }) {
   return (
     <TouchableOpacity
@@ -146,7 +161,10 @@ const SuggestCard = memo(function SuggestCard({ recipe, title, meta, onPress }) 
       accessibilityRole="button"
       accessibilityLabel={title}
     >
-      <RecipeVisual recipe={recipe} height={96} radius={RAYON.carte - 8} />
+      <View style={s.sugPhoto}>
+        <RecipeVisual recipe={recipe} height={96} radius={14} />
+        <BadgeMinutes recipe={recipe} />
+      </View>
       <Text style={s.sugTitle} numberOfLines={2}>
         {title}
       </Text>
@@ -180,7 +198,10 @@ const RecipeRow = memo(function RecipeRow({
         accessibilityRole="button"
         accessibilityLabel={title}
       >
-        <RecipeVisual recipe={recipe} ingredients={ingredients} height={76} round />
+        <View style={s.rowPhoto}>
+          <RecipeVisual recipe={recipe} ingredients={ingredients} height={76} radius={14} />
+          <BadgeMinutes recipe={recipe} />
+        </View>
         <View style={s.rowBody}>
           <Text style={s.rowTitle} numberOfLines={2}>
             {title}
@@ -214,6 +235,27 @@ const RecipeRow = memo(function RecipeRow({
         />
       </TouchableOpacity>
     </View>
+  );
+});
+
+// Rond de mode rapide (Adapté à mon profil, Rapide, Équilibré, Facile) : icône dans un rond, libellé dessous.
+const RondMode = memo(function RondMode({ icon, label, on, onPress }) {
+  return (
+    <TouchableOpacity
+      activeOpacity={0.85}
+      onPress={onPress}
+      style={s.rondMode}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: !!on }}
+    >
+      <View style={[s.rondModeCercle, on && s.rondModeCercleOn]}>
+        <Ionicons name={icon} size={22} color={on ? '#14160A' : MARCHE.accent} />
+      </View>
+      <Text style={s.rondModeTxt} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+        {label}
+      </Text>
+    </TouchableOpacity>
   );
 });
 
@@ -1057,13 +1099,32 @@ export default function DiscoverScreen({
           onPress={() => setFiltres((f) => retirerPuce(f, p))}
         />
       ))}
-      <Chip
-        small
+    </ScrollView>
+  );
+
+  // Modes rapides en ronds : « Adapté à mon profil », « Rapide » (20 min max), « Équilibré », « Facile ».
+  const rondsModes = (
+    <View style={s.rondsModes}>
+      <RondMode icon="person" label={t('discover.mine')} on={mine} onPress={() => setMine(!mine)} />
+      <RondMode
+        icon="flash"
+        label={t('tags.rapide')}
+        on={maxTime === 20}
+        onPress={() => setFiltres((f) => basculer(f, 'maxTime', 20))}
+      />
+      <RondMode
+        icon="nutrition"
+        label={t('discover.balanced')}
+        on={!!balanced}
+        onPress={() => setFiltres((f) => basculer(f, 'balanced'))}
+      />
+      <RondMode
+        icon="thumbs-up"
         label={t('recettesPlus.discover.easy', 'Facile')}
         on={easy}
         onPress={() => setEasy(!easy)}
       />
-    </ScrollView>
+    </View>
   );
 
   // En-tête d'une vue d'Idées : flèche de retour et nom de la vue.
@@ -1177,6 +1238,7 @@ export default function DiscoverScreen({
             ))}
           </ScrollView>
         ) : null}
+        {rondsModes}
         {filters}
         {noFilter ? cartesIdees : null}
         {noFilter ? bannieres : null}
@@ -1234,21 +1296,38 @@ export default function DiscoverScreen({
     ) : null;
   }
 
+  const sansSugBarre = mode !== 'ideas' || !!q || nFiltres > 0;
   // Barre unique : la saisie filtre la liste (130 ms après la dernière frappe), la flèche pose la question.
   const barre = (
     <View style={s.head}>
-      <BarreDemander
-        domaine="recettes"
-        onOpenRecipe={onOpenRecipe}
-        valeur={q}
-        onChangeValeur={setQ}
-        icone="search"
-        // court : jamais coupé par l'icône photo, sans chiffre qui contredirait le total des filtres
-        placeholder={t('fix3.rechercherRecette', 'Rechercher une recette')}
-        // filtres actifs : les résultats filtrés juste sous la barre, sans rangée de questions au-dessus
-        sansSuggestions={mode !== 'ideas' || !!q || nFiltres > 0}
-        style={{ marginTop: 4 }}
-      />
+      {/* Carte héros sombre : surtitre, titre, puis la barre dans une pilule semi-transparente. */}
+      <View style={s.hero}>
+        <Text style={s.heroSur} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+          {t('discover.countBadge')}
+        </Text>
+        <Text
+          style={s.heroTitre}
+          accessibilityRole="header"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
+        >
+          {t('discover.title')}
+        </Text>
+        <View style={[s.heroChamp, sansSugBarre ? null : { paddingBottom: 10 }]}>
+          <BarreDemander
+            domaine="recettes"
+            onOpenRecipe={onOpenRecipe}
+            valeur={q}
+            onChangeValeur={setQ}
+            icone="search"
+            // court : jamais coupé par l'icône photo, sans chiffre qui contredirait le total des filtres
+            placeholder={t('fix3.rechercherRecette', 'Rechercher une recette')}
+            // filtres actifs : les résultats filtrés juste sous la barre, sans rangée de questions au-dessus
+            sansSuggestions={sansSugBarre}
+          />
+        </View>
+      </View>
     </View>
   );
 
@@ -1336,6 +1415,53 @@ export default function DiscoverScreen({
 
 const s = creerStyles(() => ({
   head: { paddingHorizontal: TAILLES.marge, paddingTop: 8 },
+  // Carte héros sombre (style Muscu) : couleurs fixes, lisibles en thème clair comme sombre.
+  hero: { backgroundColor: '#14211A', borderRadius: 20, padding: 16 },
+  heroSur: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: MARCHE.accent,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+  },
+  heroTitre: { fontSize: 24, fontWeight: '800', color: '#FFFFFF', marginTop: 4, marginBottom: 12 },
+  heroChamp: { backgroundColor: 'rgba(255,255,255,0.10)', borderRadius: 999, padding: 5 },
+  // Modes rapides : quatre ronds verrouillés (jamais d'ovale), libellé dessous.
+  rondsModes: { flexDirection: 'row', marginTop: 8, marginBottom: 4, marginHorizontal: -4 },
+  rondMode: { flex: 1, alignItems: 'center', marginHorizontal: 4 },
+  rondModeCercle: {
+    width: 52,
+    height: 52,
+    minWidth: 52,
+    borderRadius: 26,
+    flexShrink: 0,
+    backgroundColor: '#14211A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rondModeCercleOn: { backgroundColor: MARCHE.accent },
+  rondModeTxt: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: T.ink,
+    lineHeight: 15,
+    marginTop: 6,
+    textAlign: 'center',
+  },
+  // Photo de recette arrondie 14 et sa pastille « N min ».
+  rowPhoto: { width: 76, height: 76, borderRadius: 14, overflow: 'hidden', flexShrink: 0 },
+  sugPhoto: { borderRadius: 14, overflow: 'hidden' },
+  badgeMin: {
+    position: 'absolute',
+    left: 5,
+    bottom: 5,
+    maxWidth: 66,
+    backgroundColor: 'rgba(20,33,26,0.88)',
+    borderRadius: 999,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+  },
+  badgeMinTxt: { fontSize: 11, fontWeight: '800', color: MARCHE.accent },
   modesBar: { flexGrow: 0, flexShrink: 0 },
   modes: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
   listContent: { paddingHorizontal: TAILLES.marge, paddingBottom: 24, flexGrow: 1 },

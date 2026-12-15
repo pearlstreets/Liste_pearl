@@ -79,6 +79,7 @@ export default function CartePearlOne({ integre = false, connecte = false, separ
   const ligne = (
     <RowReglage
       icone="diamond-outline"
+      ton={integre ? 'sombre' : 'clair'}
       libelle="Pearl One"
       valeur={valeur}
       onPress={() => setOuvert(true)}
@@ -89,6 +90,7 @@ export default function CartePearlOne({ integre = false, connecte = false, separ
   const ligneCagnotte = connecte && solde > 0 ? (
     <RowReglage
       icone="wallet-outline"
+      ton={integre ? 'sombre' : 'clair'}
       libelle={t('profile.cagnotte', 'Ma cagnotte')}
       valeur={fmtPrice(solde)}
       chevron={null}

@@ -1497,7 +1497,7 @@ export default function ListScreen() {
   // et du message « Annuler » : la dernière ligne n'est jamais cachée dessous.
   // Clavier ouvert (saisie d'un article) : le bouton flottant est masqué, il cacherait les lignes.
   const barreBasVisible = !readOnly && itemsToSend.length > 0 && !clavierOuvert;
-  const hauteurBarreBas = barreBasVisible ? 12 + 32 + 2 + TAILLES.bouton + (prixEstime ? 26 : 0) : 0;
+  const hauteurBarreBas = barreBasVisible ? 12 + 32 + 2 + TAILLES.bouton + 6 + (prixEstime ? 26 : 0) : 0;
   const hauteurToast = annulation ? TAILLES.boutonPetit + 8 + 12 : 0;
   const margeBasListe = hauteurBarreBas + hauteurToast + 24;
   const etatSynchroTexte = (!readOnly && isLoggedIn && activeListId === DEFAULT_LIST_ID && etatSynchro)
@@ -1507,7 +1507,7 @@ export default function ListScreen() {
   const Header = (
     <EnteteListe t={t} readOnly={readOnly}
       nomListe={readOnly ? (activeShared.owner?.name || t('tabs.myList')) : activeListName}
-      nbArticles={sourceItems.filter(Boolean).length} etatSynchro={etatSynchroTexte} nbAcces={granted.accepted.length}
+      nbArticles={sourceItems.filter(Boolean).length} nbAchetes={nbAchetes} etatSynchro={etatSynchroTexte} nbAcces={granted.accepted.length}
       nbDemandes={isLoggedIn ? shareRequests.length : 0}
       onOuvrirListes={() => setFeuilleActive('listes')} onScanner={lancerScan} scanBusy={scanBusy}
       onPartage={(activeListId === DEFAULT_LIST_ID || isLoggedIn) ? () => ouvrirPartage(activeListId === DEFAULT_LIST_ID && isLoggedIn && shareRequests.length === 0) : null}
@@ -1667,8 +1667,8 @@ export default function ListScreen() {
       {/* Bouton du bas permanent : cochés s'il y en a, sinon tous les non barrés. */}
       {barreBasVisible && (
       <View style={lstyles.bottomWrap}>
-        <TouchableOpacity activeOpacity={0.9} style={lstyles.cta}
-        accessibilityRole="button" accessibilityLabel={`${modeSelection ? t('listScreen.comparerSelection', 'Comparer la sélection') : t('listScreen.compareMyList')} (${itemsToSend.length})`} onPress={async ()=>{
+        <TouchableOpacity activeOpacity={0.9} style={[lstyles.cta, rayonStyles.ctaGros]}
+        accessibilityRole="button" accessibilityLabel={`${modeSelection ? t('listScreen.comparerSelection', 'Comparer la sélection') : t('listScreen.findExactProducts')} (${itemsToSend.length})`} onPress={async ()=>{
         try{
           // Un seul critère : les articles à envoyer (non barrés), jamais les barrés.
           const chosen = itemsToSend.map(it=>({
@@ -1688,8 +1688,8 @@ export default function ListScreen() {
         allerA(navigation, ROUTE_ACHETER, { segment: SEGMENT_COMPARER, source: 'liste', n: Date.now() });
         setSelection(null);
       }}>
-          <Ionicons name="bag-check-outline" size={18} color={MARCHE.surAccent} />
-          <Text style={lstyles.ctaTxt} numberOfLines={1}>{modeSelection ? t('listScreen.comparerSelection', 'Comparer la sélection') : t('listScreen.compareMyList')} ({itemsToSend.length})</Text>
+          <Ionicons name="bag-check-outline" size={20} color={MARCHE.surAccent} />
+          <Text style={[lstyles.ctaTxt, rayonStyles.ctaGrosTxt]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{modeSelection ? t('listScreen.comparerSelection', 'Comparer la sélection') : t('listScreen.findExactProducts')} ({itemsToSend.length})</Text>
         </TouchableOpacity>
         {prixEstime && (
           <Text style={rayonStyles.prix} numberOfLines={1}
@@ -1738,5 +1738,8 @@ export default function ListScreen() {
 // En-têtes de rayon (« Par rayon ») et prix estimé sous le bouton du bas.
 const rayonStyles = creerStyles(() => ({
   titre: { ...TYPO.boutonPetit, fontSize: 13, color: THEME.muted, letterSpacing: 0.4, textTransform: 'uppercase', marginTop: 20, marginBottom: 0, marginHorizontal: TAILLES.marge },
+  // Gros bouton vert fluo du bas (style Muscu).
+  ctaGros: { height: TAILLES.bouton + 6, borderRadius: (TAILLES.bouton + 6) / 2 },
+  ctaGrosTxt: { fontSize: 17, fontWeight: '800' },
   prix: { marginTop: 8, textAlign: 'center', fontSize: 13, fontWeight: '600', color: THEME.muted, fontVariant: ['tabular-nums'] },
 }));

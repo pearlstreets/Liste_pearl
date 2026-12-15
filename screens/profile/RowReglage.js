@@ -1,5 +1,6 @@
-// Ligne d'un groupe du Profil : icône ronde, libellé, valeur ou aide, pastille
-// facultative, chevron. Mémoïsée : un rendu du Profil ne redessine que les
+// Ligne d'un groupe du Profil : icône dans un rond (`ton` sombre : rond
+// '#14211A' + icône vert fluo, groupe Mes achats ; clair : rond gris clair),
+// libellé, valeur ou aide, pastille facultative, chevron. Mémoïsée : un rendu du Profil ne redessine que les
 // lignes dont les props changent.
 import React, { memo } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
@@ -20,7 +21,9 @@ function RowReglage({
   chevron = 'chevron-forward',
   accessibilityRole = 'button',
   accessibilityLabel,
+  ton = 'clair',
 }) {
+  const sombre = ton === 'sombre';
   const nb = Number(pastille) > 0 ? Number(pastille) : 0;
   const a11y = accessibilityLabel || [libelle, valeur].filter((v) => typeof v === 'string' && v).join(', ');
   return (
@@ -31,11 +34,11 @@ function RowReglage({
       accessibilityRole={accessibilityRole}
       accessibilityLabel={a11y}
     >
-      <View style={profStyles.settingIcon}>
-        <Ionicons name={icone} size={19} color={MARCHE.ink} />
+      <View style={sombre ? profStyles.rondIconeSombre : profStyles.rondIconeClair}>
+        <Ionicons name={icone} size={18} color={sombre ? MARCHE.accent : THEME.ink} />
       </View>
       <View style={profStyles.settingBody}>
-        <Text numberOfLines={1} style={profStyles.settingLabel}>{libelle}</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={profStyles.settingLabel}>{libelle}</Text>
         {valeur ? (
           valeurEquilibree
             ? <TexteEquilibre style={profStyles.settingValue}>{valeur}</TexteEquilibre>
@@ -44,7 +47,7 @@ function RowReglage({
       </View>
       {nb > 0 ? (
         <View style={profStyles.pastille}>
-          <Text numberOfLines={1} style={profStyles.pastilleTxt}>{nb}</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={profStyles.pastilleTxt}>{nb}</Text>
         </View>
       ) : null}
       {chevron ? <Ionicons name={chevron} size={16} color={THEME.faint} /> : null}

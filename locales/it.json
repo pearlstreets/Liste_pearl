@@ -129,7 +129,8 @@
     "listeSupprimee": "Lista eliminata: {{nom}}",
     "achetesVoirTout": "Vedi tutto ({{count}})",
     "achetesVoirMoins": "Vedi meno",
-    "viderAchetes": "Rimuovi gli acquistati"
+    "viderAchetes": "Rimuovi gli acquistati",
+    "avancementCoches": "{{n}} di {{total}} spuntati"
   },
   "productsScreen": {
     "clickAndCollect": "Ordinare e ritirare",

@@ -129,7 +129,8 @@
     "listeSupprimee": "List deleted: {{nom}}",
     "achetesVoirTout": "See all ({{count}})",
     "achetesVoirMoins": "See less",
-    "viderAchetes": "Remove bought items"
+    "viderAchetes": "Remove bought items",
+    "avancementCoches": "{{n}} of {{total}} checked"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
