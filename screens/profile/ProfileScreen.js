@@ -15,7 +15,7 @@ import { Ionicons } from "../../components/ui/IoniconsSens";
 import * as ImagePicker from 'expo-image-picker';
 import { MARCHE, ETATS } from "../../components/ui/marche";
 import { PREFERENCE_APPARENCE } from "../../components/ui/apparence";
-import { THEME } from "../../components/commun/theme";
+import { BRAND, THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
 import { nomLangue, drapeauLangue } from "../../components/commun/SelecteurLangue";
 import { KEY_PROFILE, KEY_AUTH, KEY_ORDER_HISTORY } from "../../lib/constants";
@@ -473,11 +473,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   // Sans prénom ni nom : le pseudo, sinon l'e-mail (jamais une ligne vide).
   const nomAffiche = nomComplet.trim() || (p.pseudo ? '@' + p.pseudo : '') || p.email || '';
   const initials = (p.prenom || p.nom || '').trim().charAt(0).toUpperCase();
-  // Anneau de l'avatar : bleu tant qu'aucune commande, vert fluo ensuite
-  // (l'encre BRAND disparaîtrait sur la carte sombre).
-  const statusRingColor = (nbCommandes === 0) ? THEME.info : MARCHE.accent;
-  // E-mail sous le nom, sauf s'il sert déjà de nom affiché.
-  const emailAffiche = p.email && p.email !== nomAffiche ? p.email : '';
+  // Anneau de l'avatar : bleu tant qu'aucune commande.
+  const statusRingColor = (nbCommandes === 0) ? THEME.info : BRAND;
   const langue = i18nInstance.language;
   const valeurLangue = `${drapeauLangue(langue)} ${nomLangue(langue)}`;
   const libelleApparence = t(LIBELLE_APPARENCE[PREFERENCE_APPARENCE] || LIBELLE_APPARENCE.clair);
@@ -499,13 +496,13 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             {/* Invité : une action principale (Pearl Streets, sinon Se connecter), puis le lien d'inscription */}
             <View style={profStyles.guestHero}>
               <View style={profStyles.guestHeroIcon}>
-                <Ionicons name="person-outline" size={34} color="#14160A" />
+                <Ionicons name="person-circle-outline" size={54} color={MARCHE.ink} />
               </View>
               <TexteEquilibre style={profStyles.guestHeroTitle}>{t('profile.guestTitle', 'Vous n\'êtes pas connecté')}</TexteEquilibre>
               <TexteEquilibre style={profStyles.guestHeroHint}>{t('profile.guestHint', 'Connectez-vous pour gérer votre profil, vos commandes et la livraison.')}</TexteEquilibre>
               <BoutonPearlStreets style={{ alignSelf: 'stretch', marginTop: 16 }} />
               <TouchableOpacity activeOpacity={0.85} onPress={demanderConnexion} style={psDisponible ? profStyles.guestHeroBtnAlt : profStyles.guestHeroBtn} accessibilityRole="button">
-                <Ionicons name="log-in-outline" size={18} color={psDisponible ? '#FFFFFF' : MARCHE.blanc} />
+                <Ionicons name="log-in-outline" size={18} color={psDisponible ? MARCHE.ink : MARCHE.blanc} />
                 <Text numberOfLines={1} style={psDisponible ? profStyles.guestHeroBtnAltTxt : profStyles.guestHeroBtnTxt}>{t('auth.loginBtn', 'Se connecter')}</Text>
               </TouchableOpacity>
               <TouchableOpacity activeOpacity={0.7} onPress={() => DeviceEventEmitter.emit('OPEN_AUTH', { signup: true })} style={profStyles.guestHeroLien} accessibilityRole="button"
@@ -527,27 +524,22 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
               <View style={profStyles.profileCard}>
                 <TouchableOpacity onPress={pickPhoto} activeOpacity={0.8} style={profStyles.avatarWrap}
                   accessibilityRole="button" accessibilityLabel={t('profile.photoPermissionTitle', 'Photo')}>
-                  <View style={[profStyles.avatarAnneau, { borderColor: statusRingColor }]}>
-                    <View style={profStyles.avatar}>
-                      {typeof p.photo === 'string' && p.photo && (/^(https?:|data:|file:|content:)/i.test(p.photo) || p.photo.startsWith('/')) ? (
-                        <ImageCache source={{ uri: p.photo }} style={profStyles.avatarImg} />
-                      ) : initials ? (
-                        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={profStyles.avatarInitials}>{initials}</Text>
-                      ) : (
-                        <Ionicons name="person" size={28} color="#14160A" />
-                      )}
-                    </View>
+                  <View style={[profStyles.avatar, { borderColor: statusRingColor }]}>
+                    {typeof p.photo === 'string' && p.photo && (/^(https?:|data:|file:|content:)/i.test(p.photo) || p.photo.startsWith('/')) ? (
+                      <ImageCache source={{ uri: p.photo }} style={profStyles.avatarImg} />
+                    ) : (
+                      <Text style={profStyles.avatarInitials}>{initials || '👤'}</Text>
+                    )}
                   </View>
                   <View style={profStyles.avatarBadge}>
-                    <Ionicons name="camera" size={13} color={MARCHE.accent} />
+                    <Ionicons name="camera" size={14} color={MARCHE.ink} />
                   </View>
                 </TouchableOpacity>
-                {nomAffiche ? <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={profStyles.profileName}>{nomAffiche}</Text> : null}
+                {nomAffiche ? <Text numberOfLines={1} style={profStyles.profileName}>{nomAffiche}</Text> : null}
                 {p.pseudo && nomComplet.trim() ? <Text numberOfLines={1} style={profStyles.profileHandle}>@{p.pseudo}</Text> : null}
-                {emailAffiche ? <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={profStyles.profileEmail}>{emailAffiche}</Text> : null}
                 <TouchableOpacity activeOpacity={0.85} onPress={ouvrirEdition} style={profStyles.editBtn} accessibilityRole="button">
-                  <Ionicons name="create-outline" size={16} color={MARCHE.accent} />
-                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={profStyles.editBtnTxt}>{t('profile.editProfile')}</Text>
+                  <Ionicons name="create-outline" size={16} color={THEME.brandDark} />
+                  <Text numberOfLines={1} style={profStyles.editBtnTxt}>{t('profile.editProfile')}</Text>
                 </TouchableOpacity>
               </View>
             )}
@@ -607,8 +599,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
         <View style={profStyles.section}>
           <Text style={profStyles.guestPrefTitle}>{t('profile.groupeAchats', 'Mes achats')}</Text>
           <View style={profStyles.settingsCard}>
-            <RowReglage icone="receipt-outline" libelle={t('profile.myOrders', 'Mes commandes')} valeur={t('profile.myOrdersHint', 'Suivez et retrouvez vos commandes')} valeurEquilibree onPress={isAuth ? ouvrirCommandes : demanderConnexion} separateur ton="sombre" />
-            <RowReglage icone="heart-outline" libelle={t('tabs.favorites')} valeur={t('favorites.manageHint', 'Vos boutiques et produits favoris')} valeurEquilibree onPress={ouvrirFavoris} separateur ton="sombre" />
+            <RowReglage icone="receipt-outline" libelle={t('profile.myOrders', 'Mes commandes')} valeur={t('profile.myOrdersHint', 'Suivez et retrouvez vos commandes')} valeurEquilibree onPress={isAuth ? ouvrirCommandes : demanderConnexion} separateur />
+            <RowReglage icone="heart-outline" libelle={t('tabs.favorites')} valeur={t('favorites.manageHint', 'Vos boutiques et produits favoris')} valeurEquilibree onPress={ouvrirFavoris} separateur />
             <CartePearlOne integre connecte={!!isAuth} />
           </View>
         </View>
@@ -649,7 +641,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
             <View style={[profStyles.section, { marginBottom: 8 }]}>
               <TouchableOpacity activeOpacity={0.85} onPress={seDeconnecter} style={profStyles.logoutBtn} accessibilityRole="button">
                 <Ionicons name="log-out-outline" size={18} color={THEME.danger} />
-                <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={profStyles.logoutTxt}>{t('profile.logout')}</Text>
+                <Text numberOfLines={1} style={profStyles.logoutTxt}>{t('profile.logout')}</Text>
               </TouchableOpacity>
             </View>
             <View style={[profStyles.section, { marginBottom: 24 }]}>
