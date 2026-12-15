@@ -5057,7 +5057,9 @@
       "l_courses": "Din inköpslista",
       "pret": "Din vecka är klar",
       "pretSous": "7 dagars måltider och inköpslistan som hör till.",
-      "voir": "Se mina menyer"
+      "voir": "Se mina menyer",
+      "nPers": "{{n}} pers.",
+      "nRepas": "{{n}} måltider"
     }
   },
   "counts": {

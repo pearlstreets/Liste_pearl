@@ -5057,7 +5057,9 @@
       "l_courses": "Your shopping list",
       "pret": "Your week is ready",
       "pretSous": "7 days of meals and the shopping list to match.",
-      "voir": "See my menus"
+      "voir": "See my menus",
+      "nPers": "{{n}} people",
+      "nRepas": "{{n}} meals"
     }
   },
   "counts": {
