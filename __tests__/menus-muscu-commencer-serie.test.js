@@ -134,7 +134,7 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('onDoneRef.current = onDonePress');
     expect(src).toContain('if (valideSeule) onDoneRef.current()');
   });
-  test('compteur dans le bandeau jaune de la colonne des étapes, pastilles, son dans l’en-tête, flamme, carte à partager', () => {
+  test('compteur dans le bandeau jaune de la colonne des étapes, pastilles, son sur l’animation, flamme, carte à partager', () => {
     // colonne à gauche de l'animation, aucun compteur séparé (demande du 16/12)
     const col = src.indexOf('<ColonneEtapes');
     expect(col).toBeGreaterThan(-1);

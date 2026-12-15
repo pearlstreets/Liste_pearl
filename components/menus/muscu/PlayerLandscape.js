@@ -26,10 +26,10 @@ import AnimLoop from './AnimLoop';
 import ColonneEtapes from './ColonneEtapes';
 import ChronoRepos from './ChronoRepos';
 import { animFor } from '../../../lib/menus/muscuAnim';
-import { etapeApres, nSur } from '../../../lib/menus/muscuColonne';
+import { etapesApres, nSur } from '../../../lib/menus/muscuColonne';
 import TempoControl, { useTempo } from './TempoControl';
 import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
-import SoundPills from './SoundPills';
+import BoutonSon from './BoutonSon';
 import { inheritedKg, records } from '../../../lib/menus/muscuTraining';
 import { findCursor, restAfter, targetOf } from '../../../lib/menus/muscuSeance';
 import { beatsRecord, buzzRecord, keepScreenAwake, tapSet } from '../../../lib/menus/muscuFeedback';
@@ -473,12 +473,29 @@ export default function PlayerLandscape({
   const hautVignette = Math.round(Math.min(colW * 0.56, libre * 0.56));
   const hautSuivant = Math.round(Math.min(colW * 0.44, libre * 0.44));
   const chronoGrand = Math.round(Math.max(90, Math.min(200, W - 200)));
-  // Étape après la série en cours : repos qui suit, ou exercice suivant sans repos (dernière série : rien).
-  const etape = phase === 'work' ? etapeApres(active, cur, pick, restAfter) : { next: null, repos: 0 };
+  // Plein écran : toutes les étapes suivantes jusqu'à la fin de la séance (demande du 16/12). En série : repos
+  // qui suit, série suivante, exercice suivant… ; pendant le repos : la série qui vient puis la suite.
   const sameNext = cur.j > 0; // la série qui vient est de l'exercice qu'on vient de faire
+  const etapes =
+    phase === 'rest'
+      ? [{ type: 'serie', i: cur.i, j: cur.j }, ...etapesApres(active, cur, pick, restAfter)]
+      : etapesApres(active, cur, pick, restAfter);
+  let avant = phase === 'rest' ? (sameNext ? cur.i : -1) : cur.i;
+  const suivants = etapes.map((e) => {
+    if (e.type === 'repos') return { repos: e.secondes, nom: t('muscu.wk_rest_pill', { time: `${e.secondes} s` }) };
+    const xe = exs[e.i];
+    const memeEx = e.i === avant;
+    avant = e.i;
+    if (memeEx) return { anim: animFor(xe.exId), nom: t('muscu.av_wk_p_set', { n: e.j + 1, total: xe.sets.length }) };
+    const ee = exerciseById(xe.exId);
+    const but = targetOf(xe, xe.sets[e.j]);
+    return {
+      anim: animFor(xe.exId),
+      nom: `${exName(xe.exId)} · ${xe.sets.length} × ${ee && ee.unit === 'sec' ? `${but} s` : but}`,
+    };
+  });
   const curKg = inheritedKg(x, cur.j);
   const info = setInfo ? setInfo(x.exId, curKg, target) : null;
-  const soundBtns = <SoundPills sound={sound} prefs={prefs} ask={ask} t={t} />;
 
   return (
     <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onBack}>
@@ -517,22 +534,7 @@ export default function PlayerLandscape({
                   }
                   repsA11y={sec ? undefined : t('muscu.wk_reps_count', { n: Math.min(count, target), total: target })}
                   enPause={paused}
-                  reposApres={phase === 'work' ? etape.repos : 0}
-                  suivant={
-                    phase === 'rest'
-                      ? {
-                          anim: animFor(x.exId),
-                          nom: sameNext
-                            ? `${exName(x.exId)}, ${t('muscu.av_wk_p_set', { n: cur.j + 1, total: x.sets.length })}`
-                            : exName(x.exId),
-                        }
-                      : etape.next
-                        ? {
-                            anim: animFor(exs[etape.next.i].exId),
-                            nom: exName(exs[etape.next.i].exId),
-                          }
-                        : null
-                  }
+                  suivants={suivants}
                 />
               </View>
 
@@ -546,7 +548,6 @@ export default function PlayerLandscape({
                   <Text style={s.titleSide}>
                     {t('muscu.av_wk_p_ex', { n: cur.i + 1, total: exs.length })}
                   </Text>
-                  {soundBtns}
                   <IconBtn nav name="close" onPress={onClose} label={t('muscu.wk_close')} />
                 </View>
                 <View style={s.trait} />
@@ -601,6 +602,8 @@ export default function PlayerLandscape({
                   ) : (
                     <ChronoRepos rest={rest} size={chronoGrand} texte t={t} />
                   )}
+                  {/* Son (voix, musique, bruitages) en bas à droite de l'animation ou du chrono (demande du 16/12) */}
+                  <BoutonSon t={t} style={s.sonStage} />
                 </View>
                 <ProgressSegments total={Math.max(1, total)} current={done} height={4} gap={3} />
                 <View style={s.foot}>
@@ -795,4 +798,5 @@ const s = creerStyles(() => ({
   },
   btnBlackTxt: { ...TYPO.boutonPetit, color: MARCHE.surAccent },
   tempoStage: { position: 'absolute', top: 10, left: 10 },
+  sonStage: { position: 'absolute', right: 10, bottom: 10 },
 }));

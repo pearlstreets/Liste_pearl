@@ -5,6 +5,7 @@
 jest.mock('react-native', () => ({
   View: 'View',
   Text: 'Text',
+  ScrollView: 'ScrollView',
   StyleSheet: { create: (x) => x, hairlineWidth: 0.5, absoluteFillObject: {} },
   Platform: { OS: 'ios' },
 }));
@@ -21,7 +22,7 @@ const path = require('path');
 const React = require('react');
 const { ColonneEtapesVue } = require('../components/menus/muscu/ColonneEtapes');
 const ChronoMod = require('../components/menus/muscu/ChronoRepos');
-const { etapeApres, nSur } = require('../lib/menus/muscuColonne');
+const { etapeApres, etapesApres, nSur } = require('../lib/menus/muscuColonne');
 const { findCursor, restAfter } = require('../lib/menus/muscuSeance');
 
 const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
@@ -140,9 +141,76 @@ describe('étape suivante (logique pure)', () => {
     etapeApres(s, { i: 0, j: 0 }, pick, restAfter);
     expect(s.exercises[0].sets[0].done).toBe(false);
   });
+  test('etapesApres : toutes les étapes jusqu’à la fin (repos, série, exercice suivant), séance intacte', () => {
+    const s = seance();
+    expect(etapesApres(s, { i: 0, j: 0 }, pick, restAfter)).toEqual([
+      { type: 'repos', secondes: 75 },
+      { type: 'serie', i: 0, j: 1 },
+      { type: 'repos', secondes: restAfter(s, 0, 1, { i: 1, j: 0 }) },
+      { type: 'serie', i: 1, j: 0 },
+    ].filter((e) => e.type !== 'repos' || e.secondes > 0));
+    expect(s.exercises[0].sets[0].done).toBe(false);
+    expect(s.exercises[0].sets[1].done).toBe(false);
+  });
+  test('etapesApres : dernière série = liste vide, borne max, entrées invalides', () => {
+    const s = seance();
+    s.exercises[0].sets.forEach((x) => (x.done = true));
+    expect(etapesApres(s, { i: 1, j: 0 }, pick, restAfter)).toEqual([]);
+    expect(etapesApres(seance(), { i: 0, j: 0 }, pick, restAfter, 2)).toHaveLength(2);
+    expect(etapesApres(null, { i: 0, j: 0 }, pick, restAfter)).toEqual([]);
+    expect(etapesApres(seance(), null, pick, restAfter)).toEqual([]);
+  });
+  test('etapesApres : un pick qui ne progresse pas ne boucle jamais', () => {
+    expect(etapesApres(seance(), { i: 0, j: 0 }, () => ({ i: 0, j: 0 }), restAfter).length).toBeLessThan(5);
+  });
   test('nSur borne le compteur', () => {
     expect(nSur(0, 6)).toBe('0/6');
     expect(nSur(9, 6)).toBe('6/6');
+  });
+});
+
+describe('liste des étapes suivantes (paysage)', () => {
+  const suivants = [
+    { repos: 90, nom: 'Repos 90 s' },
+    { anim: ANIM, nom: 'Série 2/3' },
+    { anim: ANIM, nom: 'Dips · 3 × 10' },
+  ];
+  test('toutes les étapes dans une liste qui défile, la première en grande carte', () => {
+    const arbre = ColonneEtapesVue({ ...base, suivants });
+    const sv = de(arbre, 'ScrollView');
+    expect(sv).toHaveLength(1);
+    const tx = textes(sv[0]);
+    expect(tx).toEqual(expect.arrayContaining(['Repos 90 s', 'Série 2/3', 'Dips · 3 × 10']));
+    expect(arbre.props.pointerEvents).toBe('box-none');
+    // première : grande carte (chrono gris), les suivantes compactes
+    expect(de(sv[0], ChronoMod.ChronoDessin)).toHaveLength(1);
+  });
+  test('liste vide : ni flèche ni liste ; portrait sans suivants : inchangé', () => {
+    expect(de(ColonneEtapesVue({ ...base, suivants: [] }), 'ScrollView')).toHaveLength(0);
+    const por = ColonneEtapesVue({ ...base, reposApres: 90 });
+    expect(de(por, 'ScrollView')).toHaveLength(0);
+    expect(por.props.pointerEvents).toBe('none');
+  });
+});
+
+describe('bouton son en bas à droite de l’animation', () => {
+  test('portrait : plus dans l’en-tête, dans la zone de l’animation', () => {
+    const src = lire('components/menus/muscu/WorkoutScreen.js');
+    const entete = src.slice(src.indexOf('style={s.header}'), src.indexOf('{prenom ? ('));
+    expect(entete).not.toContain('<BoutonSon');
+    expect(src.match(/<BoutonSon /g)).toHaveLength(1);
+    const scene = src.indexOf('<View style={s.scene}>');
+    expect(src.indexOf('<BoutonSon t={t} style={s.sonScene} />', scene)).toBeGreaterThan(scene);
+  });
+  test('paysage : plus de pastilles dans la ligne titre, bouton dans la zone de l’animation, liste des étapes', () => {
+    const src = lire('components/menus/muscu/PlayerLandscape.js');
+    expect(src).not.toContain('SoundPills');
+    expect(src.match(/<BoutonSon /g)).toHaveLength(1);
+    const stage = src.indexOf('<View style={s.stage}>');
+    expect(src.indexOf('<BoutonSon t={t} style={s.sonStage} />', stage)).toBeGreaterThan(stage);
+    expect(src).toContain("sonStage: { position: 'absolute', right: 10, bottom: 10 }");
+    expect(src).toContain("tempoStage: { position: 'absolute', top: 10, left: 10 }");
+    expect(src).toContain('suivants={suivants}');
   });
 });
 

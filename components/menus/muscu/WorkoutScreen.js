@@ -1374,7 +1374,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           <Text style={s.headCount} maxFontSizeMultiplier={1.2}>
             {t('muscu.av_wk_of', { n: cursor ? cursor.i + 1 : exCount, total: exCount })}
           </Text>
-          <BoutonSon t={t} size={34} />
           <IconBtn
             name="list-outline"
             onPress={() => setSheet({ mode: 'list' })}
@@ -1486,6 +1485,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       style={s.animScene}
                     />
                   ) : null}
+                  {/* Son (voix, musique, bruitages) en bas à droite de l'animation ou du chrono (demande du 16/12) */}
+                  <BoutonSon t={t} style={s.sonScene} />
                 </View>
               </View>
               {/* Exercice terminé (toutes ses séries faites) : carte à partager pendant le repos qui suit. */}
@@ -2206,6 +2207,7 @@ const s = creerStyles(() => ({
   sousTitre: { fontSize: 18, lineHeight: 23, fontWeight: '500', color: A.muted, textAlign: 'center', marginTop: ESPACE.s, marginBottom: ESPACE.m },
   etapes: { flexDirection: 'row', alignItems: 'stretch', marginBottom: ESPACE.m },
   scene: { flex: 1, marginLeft: ESPACE.m + 4, minHeight: 180, alignItems: 'center', justifyContent: 'center', backgroundColor: A.bg },
+  sonScene: { position: 'absolute', right: 6, bottom: 6 },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   chip: {
     flexDirection: 'row',
