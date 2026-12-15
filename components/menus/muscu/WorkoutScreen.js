@@ -1454,7 +1454,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 {exName(cx.exId)}
               </Text>
               {/* Animation pleine largeur juste sous le nom de l'exercice ; série lancée : gros compteur « 3 / 6 »
-                  avec son anneau PAR-DESSUS l'animation. */}
+                  en chiffres simples SOUS l'animation (aucun rond par-dessus, demande du 16/12). */}
               {cAnim ? (
                 <View style={s.animWrap}>
                   <AnimLoop
@@ -1465,18 +1465,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     radius={22}
                     style={[s.anim, { maxHeight: animH }]}
                   />
-                  {clockOn ? (
-                    <CompteurSerie
-                      n={repCount}
-                      total={repTarget}
-                      paused={paused}
-                      label={t('muscu.wk_reps_count', { n: repCount, total: repTarget })}
-                    />
-                  ) : null}
                 </View>
-              ) : clockOn ? (
+              ) : null}
+              {clockOn ? (
                 <CompteurSerie
-                  overlay={false}
                   n={repCount}
                   total={repTarget}
                   paused={paused}
