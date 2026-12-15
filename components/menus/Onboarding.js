@@ -9,6 +9,7 @@ import {
   DeviceEventEmitter,
 } from 'react-native';
 import Questionnaire from './Questionnaire';
+import PreparationMenus from './PreparationMenus';
 import RecipeVisual from './RecipeVisual';
 import { PrimaryButton } from './ui';
 import { T, SERIF, TAILLES } from './theme';
@@ -124,10 +125,18 @@ export default function Onboarding() {
   const { finishOnboarding } = useMenus();
   const [intro, setIntro] = useState(true);
   // Les réponses sont déjà enregistrées : la fin pose seulement le marqueur, et compose la semaine si on le veut.
+  // « Composer ma semaine » : l'animation de préparation d'abord, puis la semaine (sans composer : direct).
+  const [prepa, setPrepa] = useState(false);
   const onFinish = useCallback(
-    (generate) => finishOnboarding(null, { generate: generate !== false }),
+    (generate) => {
+      if (generate === false) return finishOnboarding(null, { generate: false });
+      setPrepa(true);
+      return undefined;
+    },
     [finishOnboarding]
   );
+  const apresPrepa = useCallback(() => finishOnboarding(null, { generate: true }), [finishOnboarding]);
+  if (prepa) return <PreparationMenus onFinish={apresPrepa} />;
   if (intro) return <Intro onStart={() => setIntro(false)} />;
   return <Questionnaire onboarding onFinish={onFinish} onClose={() => setIntro(true)} />;
 }

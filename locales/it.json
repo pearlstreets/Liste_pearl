@@ -4041,7 +4041,8 @@
       "reprise_garde_record_many": "Il suo record di {{count}} settimane di fila è conservato.",
       "reprise_garde_record_other": "Il suo record di {{count}} settimane di fila è conservato.",
       "reprise_go": "Si parte",
-      "reprise_garder": "Mantenere i miei carichi"
+      "reprise_garder": "Mantenere i miei carichi",
+      "compo_surtitre": "Prepariamo il tuo programma"
     },
     "courses": {
       "byAisle": "Per reparto",
@@ -5051,6 +5052,18 @@
       "reprise_garde_record_many": "Il suo record di {{count}} settimane di fila è conservato.",
       "reprise_garde_record_other": "Il suo record di {{count}} settimane di fila è conservato.",
       "reprise_action": "Ripartire da oggi"
+    },
+    "prep": {
+      "surtitre": "Prepariamo i tuoi menù",
+      "titre": "La tua settimana prende forma…",
+      "recettes": "ricette passate al setaccio",
+      "l_gouts": "I tuoi gusti e allergie",
+      "l_saison": "Ricette di stagione",
+      "l_equilibre": "Pasti equilibrati",
+      "l_courses": "La tua lista della spesa",
+      "pret": "La tua settimana è pronta",
+      "pretSous": "7 giorni di pasti e la lista della spesa abbinata.",
+      "voir": "Vedi i miei menù"
     }
   },
   "counts": {

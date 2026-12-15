@@ -4,6 +4,8 @@
 // onFinish() une seule fois. Environ 5 s en tout. Aucun son ; vibration légère si le réglage l'autorise.
 // Réduire les animations : pas de balayage ni de rebond, les étapes s'affichent d'un coup. Lecteur d'écran :
 // chaque ligne et la fin sont annoncées. Minuteurs et animations arrêtés au démontage.
+// Design (15/12/2026) : écran sombre plein écran, surtitre vert fluo, anneau vert fluo, chiffres vert fluo,
+// confettis et bouton « Continuer » quand c'est prêt (sinon la suite vient seule après PAUSE_PRET_MS).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
@@ -17,7 +19,7 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { A, RingTimer } from './kit';
+import { A, RingTimer, BlackButton } from './kit';
 import { muscuNeeds } from '../../../lib/menus/muscu';
 import { leger, succes } from '../../../lib/natif/haptique';
 import { jouerSon } from '../../../lib/natif/sons';
@@ -28,7 +30,62 @@ import { creerStyles, selonMode } from '../../ui/apparence';
 export const LIGNES = ['profil', 'besoins', 'exos', 'seances', 'pret'];
 /** Durée du remplissage de l'anneau (ms), puis temps passé sur « prêt » avant de passer la main. */
 export const DUREE_MS = 4200;
-export const PAUSE_PRET_MS = 1100;
+export const PAUSE_PRET_MS = 2600;
+
+/** Fond de l'écran de composition (vert presque noir, dans les deux modes). */
+const FOND = '#14211A';
+const CONFETTIS = [
+  { x: 0.12, c: MARCHE.accent, d: 0 },
+  { x: 0.28, c: '#FF7A1A', d: 90 },
+  { x: 0.44, c: '#FFC83D', d: 30 },
+  { x: 0.6, c: '#3F9A4A', d: 140 },
+  { x: 0.74, c: MARCHE.accent, d: 60 },
+  { x: 0.88, c: '#FF7A1A', d: 180 },
+  { x: 0.2, c: '#FFC83D', d: 220 },
+  { x: 0.52, c: MARCHE.accent, d: 260 },
+  { x: 0.82, c: '#3F9A4A', d: 300 },
+];
+
+/** Confettis qui tombent une fois (rien si les animations sont réduites). */
+function Confettis({ largeur, hauteur }) {
+  const chutes = useRef(CONFETTIS.map(() => new Animated.Value(0))).current;
+  useEffect(() => {
+    const a = Animated.parallel(
+      chutes.map((v, i) =>
+        Animated.timing(v, {
+          toValue: 1,
+          duration: 1500,
+          delay: CONFETTIS[i].d,
+          easing: Easing.in(Easing.quad),
+          useNativeDriver: true,
+        })
+      )
+    );
+    a.start();
+    return () => a.stop();
+  }, [chutes]);
+  return (
+    <View pointerEvents="none" style={s.confettis} importantForAccessibility="no-hide-descendants">
+      {CONFETTIS.map((c, i) => (
+        <Animated.View
+          key={i}
+          style={[
+            s.confetti,
+            {
+              left: c.x * largeur,
+              backgroundColor: c.c,
+              opacity: chutes[i].interpolate({ inputRange: [0, 0.1, 0.85, 1], outputRange: [0, 1, 1, 0] }),
+              transform: [
+                { translateY: chutes[i].interpolate({ inputRange: [0, 1], outputRange: [-20, hauteur * 0.7] }) },
+                { rotate: chutes[i].interpolate({ inputRange: [0, 1], outputRange: ['0deg', `${200 + i * 40}deg`] }) },
+              ],
+            },
+          ]}
+        />
+      ))}
+    </View>
+  );
+}
 
 /** Pourcentage affiché au centre de l'anneau (entier de 0 à 100). */
 export function pourcentAffiche(p) {
@@ -76,7 +133,7 @@ function Ligne({ label, valeur, allumee, enCours, echelle }) {
             <Ionicons name="checkmark" size={15} color={MARCHE.surAccent} />
           </Animated.View>
         ) : enCours ? (
-          <ActivityIndicator size="small" color={A.ink} />
+          <ActivityIndicator size="small" color="#FFFFFF" />
         ) : (
           <View style={s.rond} />
         )}
@@ -112,6 +169,12 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
   const fini = useRef(false);
   const finRef = useRef(onFinish);
   finRef.current = onFinish;
+  // « Continuer » : la suite tout de suite, sans attendre la fin de la pause (une seule fois).
+  const continuer = () => {
+    if (fini.current) return;
+    fini.current = true;
+    if (finRef.current) finRef.current();
+  };
 
   const kcal = useMemo(() => besoinKcal(profile, patch), [profile, patch]);
   const libelles = useMemo(
@@ -219,73 +282,109 @@ export default function CompositionProgramme({ patch, profile, lieuLabel, t, onF
   }, [allumees, echelles, libelles]);
 
   return (
-    <ScrollView
-      style={s.fill}
-      contentContainerStyle={s.contenu}
-      showsVerticalScrollIndicator={false}
-      bounces={false}
-    >
-      <View style={s.centre}>
-        <RingTimer
-          progress={pct / 100}
-          size={taille}
-          thickness={Math.round(taille * 0.075)}
-          color={MARCHE.accent}
-          trackColor={selonMode('#ECECE8', MARCHE.border)}
-        >
-          <View
-            accessible
-            accessibilityRole="progressbar"
-            accessibilityLabel={t(pret ? 'muscu.compo_pret' : 'muscu.compo_enCours')}
-            accessibilityValue={{ min: 0, max: 100, now: pct }}
-            style={s.ringIn}
-          >
-            {pret ? (
-              <Animated.View style={[s.coche, { transform: [{ scale: rebond }] }]}>
-                <Ionicons name="checkmark" size={Math.round(taille * 0.2)} color={MARCHE.surAccent} />
-              </Animated.View>
-            ) : (
-              <Text style={[s.pct, { fontSize: Math.round(taille * 0.22) }]} allowFontScaling={false}>
-                {pct}
-                <Text style={[s.pctSigne, { fontSize: Math.round(taille * 0.1) }]}>%</Text>
-              </Text>
-            )}
-          </View>
-        </RingTimer>
-
-        <Animated.View
-          style={[s.titreZone, pret ? { transform: [{ scale: rebond }] } : null]}
-          accessibilityLiveRegion="polite"
-        >
-          <Text style={s.titre} accessibilityRole="header" numberOfLines={2}>
-            {t(pret ? 'muscu.compo_pret' : 'muscu.compo_enCours')}
+    <View style={s.fill}>
+      <ScrollView
+        style={s.fill}
+        contentContainerStyle={s.contenu}
+        showsVerticalScrollIndicator={false}
+        bounces={false}
+      >
+        <View style={s.centre}>
+          <Text style={s.surtitre} numberOfLines={1}>
+            {t('muscu.compo_surtitre')}
           </Text>
-          {pret ? (
-            <Text style={s.sousTitre} numberOfLines={2}>
-              {t('muscu.compo_pretSous')}
-            </Text>
-          ) : null}
-        </Animated.View>
-      </View>
+          <RingTimer
+            progress={pct / 100}
+            size={taille}
+            thickness={Math.round(taille * 0.075)}
+            color={MARCHE.accent}
+            trackColor="rgba(255,255,255,0.12)"
+          >
+            <View
+              accessible
+              accessibilityRole="progressbar"
+              accessibilityLabel={t(pret ? 'muscu.compo_pret' : 'muscu.compo_enCours')}
+              accessibilityValue={{ min: 0, max: 100, now: pct }}
+              style={s.ringIn}
+            >
+              {pret ? (
+                <Animated.View
+                  style={[
+                    s.coche,
+                    {
+                      width: Math.round(taille * 0.46),
+                      height: Math.round(taille * 0.46),
+                      borderRadius: Math.round(taille * 0.23),
+                      transform: [{ scale: rebond }],
+                    },
+                  ]}
+                >
+                  <Ionicons name="checkmark" size={Math.round(taille * 0.2)} color={MARCHE.surAccent} />
+                </Animated.View>
+              ) : (
+                <Text style={[s.pct, { fontSize: Math.round(taille * 0.22) }]} allowFontScaling={false}>
+                  {pct}
+                  <Text style={[s.pctSigne, { fontSize: Math.round(taille * 0.1) }]}>%</Text>
+                </Text>
+              )}
+            </View>
+          </RingTimer>
 
-      <View style={s.carte}>
-        {LIGNES.map((cle, i) => (
-          <Ligne
-            key={cle}
-            label={libelles[cle][0]}
-            valeur={libelles[cle][1]}
-            allumee={i < allumees}
-            enCours={!pret && i === allumees}
-            echelle={echelles[i]}
+          <Animated.View
+            style={[s.titreZone, pret ? { transform: [{ scale: rebond }] } : null]}
+            accessibilityLiveRegion="polite"
+          >
+            <Text style={s.titre} accessibilityRole="header" numberOfLines={2}>
+              {t(pret ? 'muscu.compo_pret' : 'muscu.compo_enCours')}
+            </Text>
+            {pret ? (
+              <Text style={s.sousTitre} numberOfLines={2}>
+                {t('muscu.compo_pretSous')}
+              </Text>
+            ) : null}
+          </Animated.View>
+        </View>
+
+        <View style={s.carte}>
+          {LIGNES.map((cle, i) => (
+            <Ligne
+              key={cle}
+              label={libelles[cle][0]}
+              valeur={libelles[cle][1]}
+              allumee={i < allumees}
+              enCours={!pret && i === allumees}
+              echelle={echelles[i]}
+            />
+          ))}
+        </View>
+        {pret ? (
+          <BlackButton
+            label={t('muscu.compo_continuer')}
+            icon="arrow-forward"
+            onPress={continuer}
+            style={s.bouton}
           />
-        ))}
-      </View>
-    </ScrollView>
+        ) : null}
+      </ScrollView>
+    {pret && !reduit.current ? <Confettis largeur={width} hauteur={height} /> : null}
+    </View>
   );
 }
 
 const s = creerStyles(() => ({
-  fill: { flex: 1 },
+  fill: { flex: 1, backgroundColor: FOND },
+  surtitre: {
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 1,
+    color: MARCHE.accent,
+    textTransform: 'uppercase',
+    marginBottom: ESPACE.l,
+    textAlign: 'center',
+  },
+  confettis: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  confetti: { position: 'absolute', top: 0, width: 8, height: 12, borderRadius: 2 },
+  bouton: { marginTop: ESPACE.l, backgroundColor: MARCHE.accent },
   // Centré verticalement ; défile si l'écran est trop court (grand texte, petit iPhone).
   contenu: {
     flexGrow: 1,
@@ -296,31 +395,28 @@ const s = creerStyles(() => ({
   },
   centre: { alignItems: 'center' },
   ringIn: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
-  pct: { fontWeight: '800', letterSpacing: -1.5, color: A.ink, fontVariant: ['tabular-nums'] },
-  pctSigne: { fontWeight: '700', color: selonMode('#5C6058', MARCHE.muted) },
+  pct: { fontWeight: '800', letterSpacing: -1.5, color: MARCHE.accent, fontVariant: ['tabular-nums'] },
+  pctSigne: { fontWeight: '700', color: 'rgba(255,255,255,0.7)' },
+  // Coche finale : taille fixe donnée au rendu (toujours un rond, jamais d'ovale).
   coche: {
-    width: '46%',
-    aspectRatio: 1,
-    borderRadius: 999,
+    flexShrink: 0,
     backgroundColor: MARCHE.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   titreZone: { alignItems: 'center', marginTop: ESPACE.l, minHeight: 56 },
-  titre: { fontSize: 22, fontWeight: '800', letterSpacing: -0.5, color: A.ink, textAlign: 'center' },
+  titre: { fontSize: 22, fontWeight: '800', letterSpacing: -0.5, color: '#FFFFFF', textAlign: 'center' },
   sousTitre: {
     fontSize: 14,
     lineHeight: 19,
-    color: selonMode('#5C6058', MARCHE.muted),
+    color: 'rgba(255,255,255,0.75)',
     textAlign: 'center',
     marginTop: ESPACE.xs,
   },
   carte: {
     marginTop: ESPACE.l,
     borderRadius: 20,
-    backgroundColor: MARCHE.card,
-    borderWidth: 1,
-    borderColor: selonMode('#ECECE8', MARCHE.border),
+    backgroundColor: 'rgba(255,255,255,0.07)',
     paddingHorizontal: ESPACE.l,
     paddingVertical: ESPACE.s,
   },
@@ -329,21 +425,24 @@ const s = creerStyles(() => ({
   rond: {
     width: 24,
     height: 24,
+    minWidth: 24,
+    minHeight: 24,
     borderRadius: 12,
+    flexShrink: 0,
     borderWidth: 2,
-    borderColor: selonMode('#B8BBB0', MARCHE.caseVide),
+    borderColor: 'rgba(255,255,255,0.3)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   rondOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
-  ligneTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: A.ink },
+  ligneTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: '#FFFFFF' },
   ligneTxtOff: { opacity: 0.45 },
   valeur: {
     marginLeft: ESPACE.s,
     maxWidth: '45%',
     fontSize: 14,
     fontWeight: '700',
-    color: selonMode('#3F5200', MARCHE.vert),
+    color: MARCHE.accent,
     fontVariant: ['tabular-nums'],
   },
 }));

@@ -4382,7 +4382,8 @@
       "reprise_garde_record_many": "رقمكم القياسي لـ {{count}} أسبوعًا متتاليًا محفوظ.",
       "reprise_garde_record_other": "رقمكم القياسي لـ {{count}} أسبوع متتالٍ محفوظ.",
       "reprise_go": "هيا بنا",
-      "reprise_garder": "الإبقاء على أوزاني"
+      "reprise_garder": "الإبقاء على أوزاني",
+      "compo_surtitre": "نحضّر برنامجك"
     },
     "courses": {
       "byAisle": "حسب القسم",
@@ -5536,6 +5537,18 @@
       "reprise_garde_record_many": "رقمكم القياسي لـ {{count}} أسبوعًا متتاليًا محفوظ.",
       "reprise_garde_record_other": "رقمكم القياسي لـ {{count}} أسبوع متتالٍ محفوظ.",
       "reprise_action": "الاستئناف بدءًا من اليوم"
+    },
+    "prep": {
+      "surtitre": "نحضّر قوائم طعامك",
+      "titre": "نُعدّ أسبوعك…",
+      "recettes": "وصفة تمت مراجعتها",
+      "l_gouts": "أذواقك وحساسيتك",
+      "l_saison": "وصفات الموسم",
+      "l_equilibre": "وجبات متوازنة",
+      "l_courses": "قائمة مشترياتك",
+      "pret": "أسبوعك جاهز",
+      "pretSous": "7 أيام من الوجبات وقائمة المشتريات المناسبة.",
+      "voir": "عرض قوائمي"
     }
   },
   "counts": {
