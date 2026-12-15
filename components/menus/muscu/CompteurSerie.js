@@ -18,7 +18,6 @@ export default memo(function CompteurSerie({ n, total, paused, label }) {
         style={[s.chiffres, paused && { opacity: 0.6 }]}
         numberOfLines={1}
         maxFontSizeMultiplier={1.1}
-        adjustsFontSizeToFit
       >
         {`${n} / ${total}`}
       </Text>
@@ -27,7 +26,7 @@ export default memo(function CompteurSerie({ n, total, paused, label }) {
 });
 
 const s = creerStyles(() => ({
-  seul: { alignItems: 'center', marginTop: 4, marginBottom: 10 },
+  seul: { alignSelf: 'stretch', alignItems: 'center', marginTop: 4, marginBottom: 10 },
   chiffres: {
     fontSize: 44,
     lineHeight: 50,
@@ -35,5 +34,6 @@ const s = creerStyles(() => ({
     letterSpacing: -1,
     color: A.ink,
     fontVariant: ['tabular-nums'],
+    textAlign: 'center',
   },
 }));
