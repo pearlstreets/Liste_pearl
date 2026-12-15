@@ -2,13 +2,13 @@
 // fluo et coche ; aujourd'hui = anneau vert fluo de 3 px et point ; prévu = contour vert et couverts ; libre = point
 // gris ; choisi = rond plein encre. Touché, un rond affiche ce jour et fait défiler jusqu'à ses repas.
 import React, { memo } from 'react';
-import { Animated, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { creerStyles } from '../../ui/apparence';
 import { A, MARCHE, MAX_FONT, useRangeeSens } from '../muscu/kit';
 import { usePulsation } from '../muscu/useMouvementReduit';
 
-const Rond = memo(function Rond({ label, a11y, etat, selected, anime, onPress }) {
+const Rond = memo(function Rond({ label, a11y, etat, selected, anime, onPress, taille }) {
   const today = etat === 'aujourdhui';
   const fait = etat === 'fait';
   const point = usePulsation(!!anime && today && !selected, { bas: 1, haut: 0.4, periode: 1400 });
@@ -41,7 +41,7 @@ const Rond = memo(function Rond({ label, a11y, etat, selected, anime, onPress })
       >
         {label}
       </Text>
-      <View style={[s.disque, rond]}>
+      <View style={[s.disque, { width: taille, height: taille, borderRadius: taille / 2 }, rond]}>
         {fait ? (
           <Ionicons name="checkmark" size={20} color={selected ? clair : MARCHE.surAccent} />
         ) : today ? (
@@ -61,6 +61,10 @@ const Rond = memo(function Rond({ label, a11y, etat, selected, anime, onPress })
 /** etats = etatsSemaine(...) ; libelles(day) = { court, long }, etatTexte(etat) = texte lu par VoiceOver. */
 export default memo(function RondsSemaine({ etats, jour, anime, libelles, etatTexte, onChoisir }) {
   const rangee = useRangeeSens();
+  // Taille fixe en points (largeur = hauteur) : un pourcentage avec aspectRatio sortait en ovale sur
+  // téléphone (demande du user du 15/12/2026, « pas d'ovales »). 7 colonnes dans l'écran moins ses marges.
+  const { width } = useWindowDimensions();
+  const taille = Math.max(28, Math.min(40, Math.floor((width - 48) / 7) - 6));
   return (
     <View style={[s.semaine, rangee]}>
       {(etats || []).map((e) => {
@@ -73,6 +77,7 @@ export default memo(function RondsSemaine({ etats, jour, anime, libelles, etatTe
             etat={e.etat}
             selected={e.day === jour}
             anime={anime}
+            taille={taille}
             onPress={() => onChoisir(e.day)}
           />
         );
@@ -87,10 +92,6 @@ const s = creerStyles(() => ({
   jourTxt: { fontSize: 12, fontWeight: '600', color: A.muted, marginBottom: 6 },
   jourTxtOn: { color: A.ink, fontWeight: '800' },
   disque: {
-    width: '100%',
-    maxWidth: 40,
-    aspectRatio: 1,
-    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },

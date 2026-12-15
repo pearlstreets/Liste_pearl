@@ -3,7 +3,7 @@
 // « Appliquer », effet annoncé d'avance) et écran d'attente
 // pendant la composition de la semaine.
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Animated } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Animated, useWindowDimensions } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
 import { PrimaryButton, GhostButton } from './ui';
@@ -80,6 +80,10 @@ const CLES_FOYER = ['adults', 'children', 'members', 'mode', 'dormant', 'budget'
  */
 export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRegenerate, ouvert = true }) {
   const t = useT();
+  // Feuille moins haute (demande du user du 15/12/2026) : réglages sur un tiers de l'écran au plus,
+  // le haut de l'écran reste visible ; le reste défile.
+  const { height: hauteurEcran } = useWindowDimensions();
+  const hauteurReglages = Math.max(220, Math.min(440, Math.round(hauteurEcran * 0.34)));
   const m = useMenus();
   const { profile, updateProfile, texts, ingredients, plan } = m;
   // Chargé à l'ouverture seulement : les blocs de réglages ne pèsent pas sur l'écran de la semaine.
@@ -322,11 +326,16 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
 
   return (
     <>
-      <Sheet onClose={fermer} label={t('common.close')}>
-        <TexteEquilibre style={s.sheetTitle}>{t(`parcours.sheet.${kind}`)}</TexteEquilibre>
+      <Sheet
+        onClose={fermer}
+        label={t('common.close')}
+        entete={
+          <TexteEquilibre style={[s.sheetTitle, { textAlign: 'center' }]}>{t(`parcours.sheet.${kind}`)}</TexteEquilibre>
+        }
+      >
         <ScrollView
           ref={defile}
-          style={{ maxHeight: 440 }}
+          style={{ maxHeight: hauteurReglages }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
