@@ -453,6 +453,8 @@
     "apparenceAutoSub": "ตามการตั้งค่าของโทรศัพท์",
     "vibrations": "การสั่น",
     "vibrationsSub": "การตอบสนองแบบสัมผัสเบาๆ เมื่อคุณทำเครื่องหมาย เพิ่มลงตะกร้า หรือยืนยัน",
+    "sons": "เสียง",
+    "sonsSub": "เสียงประกอบเบาๆ ระหว่างทำอาหาร ออกกำลังกาย และซื้อของ เสียงเตือนเมื่อจับเวลาเสร็จจะดังเสมอ",
     "apparenceClair": "สว่าง",
     "apparenceSombre": "มืด",
     "mealSportSettings": "การตั้งค่ามื้ออาหารและการออกกำลังกาย",
@@ -1866,7 +1868,54 @@
         "repris": "ทำต่อจากขั้นตอนที่ {{n}}"
       },
       "alarmOff": "ปิดการแจ้งเตือนเบื้องหลังอยู่ ตัวจับเวลาจะไม่ดังหากปิดแอป",
-      "alarmSettings": "การตั้งค่า"
+      "alarmSettings": "การตั้งค่า",
+      "v2": {
+        "allSteps": "ขั้นตอนทั้งหมด",
+        "doneSteps_one": "ทำแล้ว {{count}} ขั้นตอน",
+        "doneSteps_other": "ทำแล้ว {{count}} ขั้นตอน",
+        "moreSteps_one": "ดูอีก {{count}} ขั้นตอน",
+        "moreSteps_other": "ดูอีก {{count}} ขั้นตอน",
+        "next": "ถัดไป",
+        "finish": "เสร็จสิ้น",
+        "waiting": "กำลังรอ",
+        "timerKeepsRunning": "ตัวจับเวลายังทำงานต่อ คุณไปขั้นตอนถัดไปได้เลย",
+        "meta": {
+          "min": "{{min}} นาที",
+          "steps_one": "{{count}} ขั้นตอน",
+          "steps_other": "{{count}} ขั้นตอน"
+        },
+        "prep": {
+          "ahead": "สิ่งที่ต้องเตรียม",
+          "oven": "เตาอบ",
+          "ovenTemp": "เตาอบ {{temp}} °C",
+          "stove": "เตา",
+          "rest": "เวลาพัก",
+          "restMin": "พัก {{min}} นาที",
+          "timers": "ตัวจับเวลา",
+          "ready": "พร้อม {{n}} จาก {{total}}",
+          "tickHint": "แตะวัตถุดิบเมื่อเตรียมพร้อมแล้ว",
+          "start": "เริ่มกันเลย"
+        },
+        "end": {
+          "photo": "ถ่ายรูป",
+          "retake": "ถ่ายใหม่",
+          "share": "แชร์เมนูของฉัน",
+          "shareMsg": "ฉันทำ \"{{recipe}}\" ด้วย Pearl List!",
+          "shareMsgN_one": "ฉันทำ \"{{recipe}}\" ด้วย Pearl List ทำอาหารเองแล้ว {{count}} มื้อ!",
+          "shareMsgN_other": "ฉันทำ \"{{recipe}}\" ด้วย Pearl List ทำอาหารเองแล้ว {{count}} มื้อ!",
+          "meals_one": "มื้อที่ทำเอง",
+          "meals_other": "มื้อที่ทำเอง",
+          "weeks_one": "สัปดาห์ติดกัน",
+          "weeks_other": "สัปดาห์ติดกัน",
+          "nextMilestone_one": "อีก {{count}} มื้อถึง {{palier}} มื้อ",
+          "nextMilestone_other": "อีก {{count}} มื้อถึง {{palier}} มื้อ"
+        },
+        "quit": {
+          "title": "ออกจากสูตรอาหาร?",
+          "body": "ความคืบหน้าและตัวจับเวลาจะถูกบันทึกไว้ คุณทำต่อจากจุดเดิมได้",
+          "stay": "ทำอาหารต่อ"
+        }
+      }
     },
     "shop": {
       "title": "รายการของฉัน",

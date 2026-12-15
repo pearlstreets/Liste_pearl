@@ -453,6 +453,8 @@
     "apparenceAutoSub": "Suit le réglage du téléphone",
     "vibrations": "Vibrations",
     "vibrationsSub": "Petit retour tactile quand vous cochez, ajoutez au panier ou validez",
+    "sons": "Sons",
+    "sonsSub": "Petits bruitages pendant la cuisine, la séance et les courses. L'alarme de fin de minuteur sonne toujours",
     "apparenceClair": "Clair",
     "apparenceSombre": "Sombre",
     "mealSportSettings": "Réglages des repas et du sport",
@@ -1809,7 +1811,7 @@
       "reset": "Remettre à zéro",
       "prev": "Précédent",
       "next": "Suivant",
-      "done": "Terminé, bon appétit",
+      "done": "Terminé, bon appétit",
       "k": {
         "forPersons": "Pour {{count}}",
         "doneOf": "{{n}} sur {{total}} faites",
@@ -1818,7 +1820,7 @@
         "optimized": "Ordre optimisé : {{opt}} min au lieu de {{seq}}",
         "now": "À FAIRE MAINTENANT",
         "idle": "RIEN À FAIRE POUR L'INSTANT",
-        "launchCook": "Lancer la cuisson",
+        "launchCook": "Lancer la cuisson",
         "heatSelf": "Chauffe tout seul {{min}} min, vous faites la suite pendant ce temps.",
         "cookSelf": "Cuit tout seul {{min}} min, vous faites la suite pendant ce temps.",
         "about": "Environ {{min}} min",
@@ -1866,7 +1868,54 @@
         "repris": "Reprise à l'étape {{n}}"
       },
       "alarmOff": "Alarme en arrière-plan désactivée. Les minuteurs ne sonnent pas si l'app est fermée.",
-      "alarmSettings": "Réglages"
+      "alarmSettings": "Réglages",
+      "v2": {
+        "allSteps": "Toutes les étapes",
+        "doneSteps_one": "{{count}} étape faite",
+        "doneSteps_other": "{{count}} étapes faites",
+        "moreSteps_one": "Voir {{count}} autre étape",
+        "moreSteps_other": "Voir les {{count}} autres étapes",
+        "next": "Ensuite",
+        "finish": "Terminer",
+        "waiting": "En attente",
+        "timerKeepsRunning": "Le minuteur continue : vous pouvez passer à l'étape suivante.",
+        "meta": {
+          "min": "{{min}} min",
+          "steps_one": "{{count}} étape",
+          "steps_other": "{{count}} étapes"
+        },
+        "prep": {
+          "ahead": "À prévoir",
+          "oven": "Four",
+          "ovenTemp": "Four à {{temp}} °C",
+          "stove": "Plaques de cuisson",
+          "rest": "Temps de repos",
+          "restMin": "Repos {{min}} min",
+          "timers": "Minuteurs",
+          "ready": "{{n}} sur {{total}} prêts",
+          "tickHint": "Touchez un ingrédient une fois sorti.",
+          "start": "C'est parti"
+        },
+        "end": {
+          "photo": "Prendre une photo",
+          "retake": "Reprendre la photo",
+          "share": "Partager mon plat",
+          "shareMsg": "J'ai cuisiné « {{recipe}} » avec Pearl List !",
+          "shareMsgN_one": "J'ai cuisiné « {{recipe}} » avec Pearl List. Déjà {{count}} repas fait maison !",
+          "shareMsgN_other": "J'ai cuisiné « {{recipe}} » avec Pearl List. Déjà {{count}} repas faits maison !",
+          "meals_one": "repas fait maison",
+          "meals_other": "repas faits maison",
+          "weeks_one": "semaine d'affilée",
+          "weeks_other": "semaines d'affilée",
+          "nextMilestone_one": "Encore {{count}} repas avant le cap des {{palier}} repas.",
+          "nextMilestone_other": "Encore {{count}} repas avant le cap des {{palier}} repas."
+        },
+        "quit": {
+          "title": "Quitter la recette ?",
+          "body": "Votre progression et vos minuteurs sont gardés : vous reprendrez où vous en étiez.",
+          "stay": "Continuer à cuisiner"
+        }
+      }
     },
     "shop": {
       "title": "Mes courses",

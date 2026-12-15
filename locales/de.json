@@ -453,6 +453,8 @@
     "apparenceAutoSub": "Folgt der Einstellung des Telefons",
     "vibrations": "Vibrationen",
     "vibrationsSub": "Leichtes haptisches Feedback beim Abhaken, Hinzufügen zum Warenkorb oder Bestätigen",
+    "sons": "Töne",
+    "sonsSub": "Kleine Soundeffekte beim Kochen, Training und Einkaufen. Der Alarm am Ende des Timers ertönt immer",
     "apparenceClair": "Hell",
     "apparenceSombre": "Dunkel",
     "mealSportSettings": "Einstellungen für Mahlzeiten und Sport",
@@ -1809,7 +1811,7 @@
       "reset": "Zurücksetzen",
       "prev": "Zurück",
       "next": "Weiter",
-      "done": "Fertig, guten Appetit",
+      "done": "Fertig, guten Appetit",
       "k": {
         "forPersons": "Für {{count}}",
         "doneOf": "{{n}} von {{total}} erledigt",
@@ -1866,7 +1868,54 @@
         "repris": "Fortgesetzt bei Schritt {{n}}"
       },
       "alarmOff": "Alarm im Hintergrund ist aus. Die Timer klingeln nicht, wenn die App geschlossen ist.",
-      "alarmSettings": "Einstellungen"
+      "alarmSettings": "Einstellungen",
+      "v2": {
+        "allSteps": "Alle Schritte",
+        "doneSteps_one": "{{count}} Schritt erledigt",
+        "doneSteps_other": "{{count}} Schritte erledigt",
+        "moreSteps_one": "{{count}} weiteren Schritt ansehen",
+        "moreSteps_other": "{{count}} weitere Schritte ansehen",
+        "next": "Als Nächstes",
+        "finish": "Fertig",
+        "waiting": "Warten",
+        "timerKeepsRunning": "Der Timer läuft weiter: Sie können zum nächsten Schritt gehen.",
+        "meta": {
+          "min": "{{min}} Min.",
+          "steps_one": "{{count}} Schritt",
+          "steps_other": "{{count}} Schritte"
+        },
+        "prep": {
+          "ahead": "Vorbereiten",
+          "oven": "Backofen",
+          "ovenTemp": "Backofen auf {{temp}} °C",
+          "stove": "Herdplatten",
+          "rest": "Ruhezeit",
+          "restMin": "{{min}} Min. ruhen",
+          "timers": "Timer",
+          "ready": "{{n}} von {{total}} bereit",
+          "tickHint": "Tippen Sie auf eine Zutat, sobald sie bereitliegt.",
+          "start": "Los geht's"
+        },
+        "end": {
+          "photo": "Foto aufnehmen",
+          "retake": "Neues Foto",
+          "share": "Mein Gericht teilen",
+          "shareMsg": "Ich habe „{{recipe}}“ mit Pearl List gekocht!",
+          "shareMsgN_one": "Ich habe „{{recipe}}“ mit Pearl List gekocht. Schon {{count}} selbst gekochte Mahlzeit!",
+          "shareMsgN_other": "Ich habe „{{recipe}}“ mit Pearl List gekocht. Schon {{count}} selbst gekochte Mahlzeiten!",
+          "meals_one": "selbst gekochte Mahlzeit",
+          "meals_other": "selbst gekochte Mahlzeiten",
+          "weeks_one": "Woche in Folge",
+          "weeks_other": "Wochen in Folge",
+          "nextMilestone_one": "Noch {{count}} Mahlzeit bis {{palier}} Mahlzeiten.",
+          "nextMilestone_other": "Noch {{count}} Mahlzeiten bis {{palier}} Mahlzeiten."
+        },
+        "quit": {
+          "title": "Rezept verlassen?",
+          "body": "Ihr Fortschritt und Ihre Timer bleiben gespeichert: Sie machen später dort weiter.",
+          "stay": "Weiterkochen"
+        }
+      }
     },
     "shop": {
       "title": "Mein Einkauf",

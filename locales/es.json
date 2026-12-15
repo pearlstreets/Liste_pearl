@@ -453,6 +453,8 @@
     "apparenceAutoSub": "Sigue el ajuste del teléfono",
     "vibrations": "Vibraciones",
     "vibrationsSub": "Una ligera respuesta táctil al marcar, añadir a la cesta o confirmar",
+    "sons": "Sonidos",
+    "sonsSub": "Pequeños efectos de sonido al cocinar, entrenar y hacer la compra. La alarma de fin de temporizador siempre suena",
     "apparenceClair": "Clara",
     "apparenceSombre": "Oscura",
     "mealSportSettings": "Ajustes de comidas y deporte",
@@ -1812,7 +1814,7 @@
       "reset": "Restablecer",
       "prev": "Anterior",
       "next": "Siguiente",
-      "done": "Listo, buen provecho",
+      "done": "Listo, buen provecho",
       "k": {
         "forPersons": "Para {{count}}",
         "doneOf": "{{n}} de {{total}} hechas",
@@ -1821,7 +1823,7 @@
         "optimized": "Orden optimizado: {{opt}} min en lugar de {{seq}}",
         "now": "HACER AHORA",
         "idle": "NADA QUE HACER POR AHORA",
-        "launchCook": "Iniciar la cocción",
+        "launchCook": "Iniciar la cocción",
         "heatSelf": "Se calienta solo durante {{min}} min, siga con lo siguiente mientras tanto.",
         "cookSelf": "Se cocina solo durante {{min}} min, siga con lo siguiente mientras tanto.",
         "about": "Unos {{min}} min",
@@ -1869,7 +1871,54 @@
         "repris": "Retomado en el paso {{n}}"
       },
       "alarmOff": "La alarma en segundo plano está desactivada. Los temporizadores no sonarán si la app está cerrada.",
-      "alarmSettings": "Ajustes"
+      "alarmSettings": "Ajustes",
+      "v2": {
+        "allSteps": "Todos los pasos",
+        "doneSteps_one": "{{count}} paso hecho",
+        "doneSteps_other": "{{count}} pasos hechos",
+        "moreSteps_one": "Ver {{count}} paso más",
+        "moreSteps_other": "Ver {{count}} pasos más",
+        "next": "Después",
+        "finish": "Terminar",
+        "waiting": "En espera",
+        "timerKeepsRunning": "El temporizador sigue: puede pasar al siguiente paso.",
+        "meta": {
+          "min": "{{min}} min",
+          "steps_one": "{{count}} paso",
+          "steps_other": "{{count}} pasos"
+        },
+        "prep": {
+          "ahead": "Tenga a mano",
+          "oven": "Horno",
+          "ovenTemp": "Horno a {{temp}} °C",
+          "stove": "Fogones",
+          "rest": "Tiempo de reposo",
+          "restMin": "Reposo {{min}} min",
+          "timers": "Temporizadores",
+          "ready": "{{n}} de {{total}} listos",
+          "tickHint": "Toque un ingrediente cuando lo tenga listo.",
+          "start": "Empezar"
+        },
+        "end": {
+          "photo": "Hacer una foto",
+          "retake": "Repetir la foto",
+          "share": "Compartir mi plato",
+          "shareMsg": "¡He cocinado «{{recipe}}» con Pearl List!",
+          "shareMsgN_one": "He cocinado «{{recipe}}» con Pearl List. ¡Ya {{count}} comida casera!",
+          "shareMsgN_other": "He cocinado «{{recipe}}» con Pearl List. ¡Ya {{count}} comidas caseras!",
+          "meals_one": "comida casera",
+          "meals_other": "comidas caseras",
+          "weeks_one": "semana seguida",
+          "weeks_other": "semanas seguidas",
+          "nextMilestone_one": "{{count}} comida más para llegar a {{palier}} comidas.",
+          "nextMilestone_other": "{{count}} comidas más para llegar a {{palier}} comidas."
+        },
+        "quit": {
+          "title": "¿Salir de la receta?",
+          "body": "Su progreso y sus temporizadores se guardan: continuará donde lo dejó.",
+          "stay": "Seguir cocinando"
+        }
+      }
     },
     "shop": {
       "title": "Mis compras",

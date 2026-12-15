@@ -46,6 +46,8 @@ import { sonPendantSerie } from './seanceRegles';
 import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
+import { jouerSon, sonsActifs, dureeSon } from '../../../lib/natif/sons';
+import { succes } from '../../../lib/natif/haptique';
 
 const TEMPO_SEC = 1000; // exercice chronométré : une seconde par seconde
 // Cibles tactiles d'au moins 44 px pour les boutons de 34 à 38 px de haut.
@@ -107,6 +109,11 @@ export default function PlayerLandscape({
   const [paused, setPaused] = useState(false);
   const [count, setCount] = useState(0);
   const [rest, setRest] = useState({ end: 0, total: 1 });
+  // Son de début du repos en attente (après le son de série) : annulé si le repos est passé ou l'écran fermé.
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const sonReposRef = useRef(null);
+  useEffect(() => () => clearTimeout(sonReposRef.current), []);
   const [now, setNow] = useState(Date.now());
 
   // Série à faire : celle choisie sur l'écran portrait (exercice sauté, choisi dans la liste) quand il la donne.
@@ -163,7 +170,8 @@ export default function PlayerLandscape({
   const finishAll = useCallback(() => {
     // Hors des minuteries du lecteur : le lecteur se ferme, le « bravo » doit quand même partir.
     const voix = voiceRef.current;
-    setTimeout(() => voix && sayPhrase('bravo'), 700);
+    // le bilan joue « fin de séance » : le « bravo » attend la fin de la fanfare
+    setTimeout(() => voix && sayPhrase('bravo'), sonsActifs() ? dureeSon('fin_seance') + 300 : 700);
     return onFinish ? onFinish() : onClose();
   }, [onFinish, onClose]);
 
@@ -196,9 +204,11 @@ export default function PlayerLandscape({
       });
     });
     const eex = exerciseById(xx.exId);
-    if (beatsRecord(recsRef.current.get(xx.exId), earlier, kg, reps, !!eex && eex.unit === 'sec')) {
+    const record = beatsRecord(recsRef.current.get(xx.exId), earlier, kg, reps, !!eex && eex.unit === 'sec');
+    if (record) {
       buzzRecord();
       setRecordAt(Date.now());
+      succes();
     } else tapSet();
     const next = setActive({
       ...a,
@@ -211,6 +221,13 @@ export default function PlayerLandscape({
     activeRef.current = next;
     setCount(0);
     const nc = pick(next);
+    // record battu : la fanfare remplace le son de série (pas de doublon)
+    const sonSerie = record ? 'record' : c.j === xx.sets.length - 1 ? 'serie_derniere' : 'serie_validee';
+    // dernière série de la séance : le bilan joue « fin de séance », pas de second son par-dessus
+    if (nc) {
+      if (record) jouerSon('record');
+      else jouerSon(c.j === xx.sets.length - 1 ? 'serie_derniere' : 'serie_validee');
+    }
     if (!nc) {
       finishAll();
       return;
@@ -220,7 +237,18 @@ export default function PlayerLandscape({
     setRest({ end: Date.now() + total * 1000, total });
     setNow(Date.now());
     setPhase('rest');
-    say('repos', 700);
+    phaseRef.current = 'rest';
+    // Sons actifs : « debut_repos » une fois le son de série (ou la fanfare du record) fini, puis la voix
+    // « repos » après lui ; rien ne se chevauche. Sons coupés : la voix comme avant.
+    clearTimeout(sonReposRef.current);
+    if (sonsActifs()) {
+      const apresSerie = dureeSon(sonSerie) + 80;
+      sonReposRef.current = setTimeout(() => {
+        sonReposRef.current = null;
+        if (phaseRef.current === 'rest') jouerSon('debut_repos');
+      }, apresSerie);
+      say('repos', apresSerie + dureeSon('debut_repos') + 150);
+    } else say('repos', 700);
   }, [setActive, finishAll, say, pick]);
 
   // Horloge des répétitions : départ de la répétition en cours, position gardée pendant la pause et au
@@ -307,6 +335,7 @@ export default function PlayerLandscape({
   // Annonces : « C'est parti » à l'ouverture, puis à chaque reprise après le repos la série suivante (ou la
   // dernière de l'exercice) ou l'exercice suivant.
   const prevPhase = useRef(null);
+  const finRepos = useRef(false);
   useEffect(() => {
     if (!prefs.ready) return;
     const before = prevPhase.current;
@@ -314,8 +343,11 @@ export default function PlayerLandscape({
     if (phase !== 'work' || !cur || !x) return;
     if (before === null) say('c_est_parti');
     else if (before === 'rest') {
-      if (cur.j === 0) say('exercice_suivant');
-      else say(cur.j === x.sets.length - 1 ? 'derniere' : 'serie_suivante');
+      // repos fini tout seul : la voix attend la fin du ding-ding
+      const apres = finRepos.current && sonsActifs() ? dureeSon('fin_repos') + 100 : 0;
+      finRepos.current = false;
+      if (cur.j === 0) say('exercice_suivant', apres);
+      else say(cur.j === x.sets.length - 1 ? 'derniere' : 'serie_suivante', apres);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, prefs.ready]);
@@ -328,6 +360,9 @@ export default function PlayerLandscape({
       setNow(n);
       if (n >= rest.end) {
         Vibration.vibrate([0, 300, 150, 300]);
+        // fin du repos : ding-ding
+        finRepos.current = true;
+        jouerSon('fin_repos');
         setCount(0);
         setPhase('work');
       }
@@ -377,6 +412,8 @@ export default function PlayerLandscape({
   }, [phase, paused, repMs, bob]);
 
   const skipRest = () => {
+    clearTimeout(sonReposRef.current);
+    sonReposRef.current = null;
     setCount(0);
     setPhase('work');
   };

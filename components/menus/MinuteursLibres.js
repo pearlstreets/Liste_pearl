@@ -27,6 +27,8 @@ import { MARCHE } from '../ui/marche';
 import { TAILLES, RAYON } from './theme';
 import useT from './useT';
 import { creerStyles } from '../ui/apparence';
+import { jouerSon } from '../../lib/natif/sons';
+import { useSonsMinuteurs, sonLancement } from '../../lib/natif/sonsMinuteur';
 
 // Mode cuisine : fond sombre dans les deux modes (mêmes teintes que KitchenMode et CookMode).
 const CREME = '#F5F6F0';
@@ -97,6 +99,11 @@ export default function MinuteursLibres({ storageKey, group, style }) {
   }, [list, loaded, storageKey, group, t]);
 
   const running = list.some((m) => m.endAt);
+  // tic-tac des minuteurs libres qui tournent, écran ouvert (lib/natif/sonsMinuteur.js)
+  useSonsMinuteurs(
+    `libres-${group}`,
+    list.filter((m) => m.endAt).map((m) => ({ cle: m.id, finA: m.endAt }))
+  );
   useEffect(() => {
     if (!running) return undefined;
     const h = setInterval(() => setNow(Date.now()), 500);
@@ -132,6 +139,8 @@ export default function MinuteursLibres({ storageKey, group, style }) {
     setNow(at);
     setList((cur) => [...cur, creerLibre(minutes, id, at)].slice(-LIBRES_MAX));
     setPicking(false);
+    // lancement : remontage
+    sonLancement(null);
   };
 
   return (
@@ -162,7 +171,11 @@ export default function MinuteursLibres({ storageKey, group, style }) {
             {fini ? null : (
               <TouchableOpacity
                 style={s.icon}
-                onPress={() => changer(m.id, basculerLibre)}
+                onPress={() => {
+                  // mise en pause : son « pause » ; reprise : aucun son
+                  if (m.endAt) jouerSon('pause');
+                  changer(m.id, basculerLibre);
+                }}
                 accessibilityRole="button"
                 accessibilityLabel={m.endAt ? t('cook.pause') : t('cook.resume')}
               >
@@ -171,7 +184,11 @@ export default function MinuteursLibres({ storageKey, group, style }) {
             )}
             <TouchableOpacity
               style={s.icon}
-              onPress={() => setList((cur) => cur.filter((x) => x.id !== m.id))}
+              onPress={() => {
+                // minuteur arrêté en marche : son d'annulation
+                if (m.endAt) jouerSon('cancel');
+                setList((cur) => cur.filter((x) => x.id !== m.id));
+              }}
               accessibilityRole="button"
               accessibilityLabel={t('recettesPlus.timer.remove')}
             >

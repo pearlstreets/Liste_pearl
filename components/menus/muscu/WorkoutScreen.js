@@ -30,6 +30,7 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import ShareLink from '../ShareLink';
 import useProposal from '../useProposal';
 import { succes } from '../../../lib/natif/haptique';
+import { jouerSon, dureeSon } from '../../../lib/natif/sons';
 import { progressShareText } from '../../../lib/menus/partage';
 import {
   A,
@@ -179,8 +180,17 @@ const setLine = (t, fmt, st, ex) => {
 /** Bilan de séance (écran 10) : trophée, chiffres, repas conseillé, prochaine séance. */
 const IMG_HERO = require('../../../assets/muscu/hero-green.png');
 
+// Séances dont le son de début a déjà joué (une remontée de l'écran ne le rejoue pas).
+const debutsJoues = new Set();
+const DEBUT_RECENT_MS = 20000;
+
 function Summary({ result, onClose, insets }) {
   const { t, exName, fmt, profile, weekdays, lang, log } = useMuscu();
+  // Apparition du bilan : seul son du bilan, avec une vibration de réussite.
+  useEffect(() => {
+    jouerSon('fin_seance');
+    succes();
+  }, []);
   const { session, prs } = result;
   // Petit écran (moins de 700 de haut) : image du bilan moins haute, les chiffres restent visibles.
   const { height: hauteurBilan } = useWindowDimensions();
@@ -520,7 +530,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     const id = setTimeout(() => setRecordAt(0), 1500);
     return () => clearTimeout(id);
   }, [recordAt]);
-  /** Série validée : petite vibration, ou pastille « Nouveau record » et vibration plus longue. */
+  /** Série validée : petite vibration, ou pastille « Nouveau record » et vibration plus longue. -> son joué. */
   const feedback = useCallback(
     (cur, i, j, kg, reps) => {
       const x = cur && cur.exercises[i];
@@ -537,7 +547,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       if (beatsRecord(prevRecs.get(x.exId), earlier, kg, reps, !!ex && ex.unit === 'sec')) {
         buzzRecord();
         setRecordAt(Date.now());
-      } else tapSet();
+        // record battu : la fanfare remplace le son de série (pas de doublon)
+        jouerSon('record');
+        return 'record';
+      }
+      tapSet();
+      const son = j === x.sets.length - 1 ? 'serie_derniere' : 'serie_validee';
+      jouerSon(son);
+      return son;
     },
     [prevRecs]
   );
@@ -659,6 +676,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     beginSoundSession();
     return () => endSoundSession();
   }, []);
+  // Début de séance (écran portrait) : un seul son, pour une séance tout juste lancée (pas à la reprise).
+  const activeId = active ? active.id : null;
+  useEffect(() => {
+    if (!activeId || !startedAt || debutsJoues.has(activeId)) return;
+    debutsJoues.add(activeId);
+    if (Date.now() - startedAt < DEBUT_RECENT_MS) jouerSon('debut_seance');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeId]);
   const hasCursor = !!cursor;
   const ended = !!summary;
   const regleSon = {
@@ -756,8 +781,27 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   };
   const repsReached = clockOn && repCount >= repTarget;
 
-  const startRest = (sec, fromI, warm) =>
-    setRest({ end: Date.now() + sec * 1000, total: sec, fromI, at: Date.now(), warm: !!warm });
+  const startRest = (sec, fromI, warm) => {
+    const at = Date.now();
+    setRest({ end: at + sec * 1000, total: sec, fromI, at, warm: !!warm });
+    return at;
+  };
+  // Début du repos après une série validée : « debut_repos » part une fois le son de série (ou la fanfare
+  // du record) fini, jamais par-dessus ; annulé si le repos est passé, remplacé ou l'écran démonté avant.
+  const restRef = useRef(rest);
+  restRef.current = rest;
+  const sonReposRef = useRef(null);
+  useEffect(() => () => clearTimeout(sonReposRef.current), []);
+  const sonDebutRepos = (at, apres) => {
+    clearTimeout(sonReposRef.current);
+    sonReposRef.current = setTimeout(
+      () => {
+        sonReposRef.current = null;
+        if (restRef.current && restRef.current.at === at) jouerSon('debut_repos');
+      },
+      (apres ? dureeSon(apres) : 0) + 80
+    );
+  };
 
   /** Valide la série (i, j) avec ses valeurs (réglées avec − / +), puis repos ou fin de séance. */
   const validate = (i, j) => {
@@ -765,7 +809,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     const x = cur && cur.exercises[i];
     const st = x && x.sets[j];
     if (!st || st.done) return;
-    feedback(cur, i, j, inheritedKg(x, j), targetOf(x, st));
+    const sonSerie = feedback(cur, i, j, inheritedKg(x, j), targetOf(x, st));
     update((c) => validateSet(c, i, j));
     setLastDone({ i, j, exId: x.exId });
     setOpenRow(null);
@@ -778,7 +822,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       return;
     }
     // Superset : repos court d'un membre au suivant dans le même tour, repos complet en fin de tour.
-    startRest(restAfter(ref.current, i, j, nxt), i, false);
+    sonDebutRepos(startRest(restAfter(ref.current, i, j, nxt), i, false), sonSerie);
     setTimeout(() => scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: true }), 80);
   };
 
@@ -788,6 +832,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     if (action === 'rien') return;
     if (action === 'echauffement') {
       tapSet();
+      // dernière série d'échauffement : petit ding (rien pour les précédentes)
+      if (wCount + 1 >= wSets.length) jouerSon('echauffement_fini');
       setWDone(noterEchauffements(wKey, wCount + 1));
       startRest(wCount + 1 < wSets.length ? 45 : 60, cursor.i, true);
       return;

@@ -13,6 +13,7 @@ import { ESPACE, RAYON } from '../../ui/marche';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import { claimProposal } from '../../../services/partageMenus';
 import { succes } from '../../../lib/natif/haptique';
+import { jouerSon } from '../../../lib/natif/sons';
 import { messageElan } from '../../../lib/menus/muscuSerie';
 import ShareLink from '../ShareLink';
 import { useCompteur, usePulsation, useProgresAnime, rebondir } from './useMouvementReduit';
@@ -97,6 +98,8 @@ export default memo(function RubanElan({
       try {
         succes();
       } catch {}
+      // objectif de la semaine atteint (une fois par semaine)
+      jouerSon('objectif_semaine');
       if (onObjectifFete) onObjectifFete();
     });
     return () => {

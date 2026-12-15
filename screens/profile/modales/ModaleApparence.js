@@ -15,6 +15,7 @@ import EnTeteModale from './EnTeteModale';
 import { useGlisserPourFermer } from '../../../components/ui/GlisserPourFermer';
 import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 import { vibrationsActives, definirVibrations, surVibrations, selection as vibrerSelection } from '../../../lib/natif/haptique';
+import { sonsActifs, definirSons, surSons } from '../../../lib/natif/sons';
 
 // Libellé et icône de chaque choix.
 export const LIBELLE_APPARENCE = { auto: 'profile.apparenceAuto', clair: 'profile.apparenceClair', sombre: 'profile.apparenceSombre' };
@@ -33,6 +34,11 @@ export default function ModaleApparence({ visible, onClose, onDismiss }) {
     definirVibrations(v);
     if (v) vibrerSelection();
   };
+  // Sons : bruitages de l'app, activé par défaut, mémorisé (lib/natif/sons.js). L'alarme de fin de minuteur
+  // sonne même coupé ; la voix et la musique de la séance gardent leurs propres boutons (Muscu).
+  const [sons, setSons] = React.useState(sonsActifs());
+  React.useEffect(() => { setSons(sonsActifs()); return surSons(setSons); }, []);
+  const changerSons = (v) => definirSons(v);
 
   return (
     <Modal onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
@@ -74,6 +80,26 @@ export default function ModaleApparence({ visible, onClose, onDismiss }) {
               <Switch
                 value={vibrations}
                 onValueChange={changerVibrations}
+                trackColor={{ true: THEME.terra, false: THEME.borderInput }}
+                thumbColor="#fff"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              />
+            </TouchableOpacity>
+            {/* Sons : bruitages (cuisine, séance, courses) ; l'alarme de fin de minuteur sonne toujours. */}
+            <TouchableOpacity activeOpacity={0.8} onPress={() => changerSons(!sons)}
+              accessibilityRole="switch" accessibilityState={{ checked: sons }} accessibilityLabel={t('profile.sons')}
+              style={profStyles.pickerRow}>
+              <View style={[profStyles.settingIcon, profStyles.pickerIcone]}>
+                <Ionicons name="volume-high-outline" size={19} color={MARCHE.ink} />
+              </View>
+              <View style={profStyles.pickerCorps}>
+                <Text style={profStyles.pickerName} numberOfLines={1}>{t('profile.sons')}</Text>
+                <TexteEquilibre style={profStyles.pickerSub}>{t('profile.sonsSub')}</TexteEquilibre>
+              </View>
+              <Switch
+                value={sons}
+                onValueChange={changerSons}
                 trackColor={{ true: THEME.terra, false: THEME.borderInput }}
                 thumbColor="#fff"
                 accessibilityElementsHidden

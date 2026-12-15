@@ -454,6 +454,8 @@
     "apparenceAutoSub": "Как в настройках телефона",
     "vibrations": "Вибрация",
     "vibrationsSub": "Лёгкий тактильный отклик, когда вы отмечаете, добавляете в корзину или подтверждаете",
+    "sons": "Звуки",
+    "sonsSub": "Небольшие звуковые эффекты, когда вы готовите, тренируетесь и делаете покупки. Сигнал окончания таймера звучит всегда",
     "apparenceClair": "Светлое",
     "apparenceSombre": "Тёмное",
     "mealSportSettings": "Настройки питания и спорта",
@@ -1822,7 +1824,7 @@
       "reset": "Сбросить",
       "prev": "Назад",
       "next": "Далее",
-      "done": "Готово, приятного аппетита",
+      "done": "Готово, приятного аппетита",
       "k": {
         "forPersons": "На {{count}}",
         "doneOf": "Готово {{n}} из {{total}}",
@@ -1879,7 +1881,68 @@
         "repris": "Продолжение с шага {{n}}"
       },
       "alarmOff": "Сигнал в фоновом режиме выключен. Таймеры не зазвонят, если приложение закрыто.",
-      "alarmSettings": "Настройки"
+      "alarmSettings": "Настройки",
+      "v2": {
+        "allSteps": "Все шаги",
+        "doneSteps_one": "{{count}} шаг выполнен",
+        "doneSteps_few": "{{count}} шага выполнено",
+        "doneSteps_many": "{{count}} шагов выполнено",
+        "doneSteps_other": "{{count}} шага выполнено",
+        "moreSteps_one": "Ещё {{count}} шаг",
+        "moreSteps_few": "Ещё {{count}} шага",
+        "moreSteps_many": "Ещё {{count}} шагов",
+        "moreSteps_other": "Ещё {{count}} шага",
+        "next": "Дальше",
+        "finish": "Завершить",
+        "waiting": "Ожидание",
+        "timerKeepsRunning": "Таймер продолжает идти: можете переходить к следующему шагу.",
+        "meta": {
+          "min": "{{min}} мин",
+          "steps_one": "{{count}} шаг",
+          "steps_few": "{{count}} шага",
+          "steps_many": "{{count}} шагов",
+          "steps_other": "{{count}} шага"
+        },
+        "prep": {
+          "ahead": "Подготовьте",
+          "oven": "Духовка",
+          "ovenTemp": "Духовка {{temp}} °C",
+          "stove": "Плита",
+          "rest": "Время отдыха",
+          "restMin": "Отдых {{min}} мин",
+          "timers": "Таймеры",
+          "ready": "Готово {{n}} из {{total}}",
+          "tickHint": "Нажмите на ингредиент, когда он будет под рукой.",
+          "start": "Начинаем"
+        },
+        "end": {
+          "photo": "Сделать фото",
+          "retake": "Переснять",
+          "share": "Поделиться блюдом",
+          "shareMsg": "Я приготовил(а) «{{recipe}}» с Pearl List!",
+          "shareMsgN_one": "Я приготовил(а) «{{recipe}}» с Pearl List. Уже {{count}} домашнее блюдо!",
+          "shareMsgN_few": "Я приготовил(а) «{{recipe}}» с Pearl List. Уже {{count}} домашних блюда!",
+          "shareMsgN_many": "Я приготовил(а) «{{recipe}}» с Pearl List. Уже {{count}} домашних блюд!",
+          "shareMsgN_other": "Я приготовил(а) «{{recipe}}» с Pearl List. Уже {{count}} домашнего блюда!",
+          "meals_one": "домашнее блюдо",
+          "meals_few": "домашних блюда",
+          "meals_many": "домашних блюд",
+          "meals_other": "домашнего блюда",
+          "weeks_one": "неделя подряд",
+          "weeks_few": "недели подряд",
+          "weeks_many": "недель подряд",
+          "weeks_other": "недели подряд",
+          "nextMilestone_one": "Ещё {{count}} блюдо до отметки {{palier}}.",
+          "nextMilestone_few": "Ещё {{count}} блюда до отметки {{palier}}.",
+          "nextMilestone_many": "Ещё {{count}} блюд до отметки {{palier}}.",
+          "nextMilestone_other": "Ещё {{count}} блюда до отметки {{palier}}."
+        },
+        "quit": {
+          "title": "Выйти из рецепта?",
+          "body": "Ваш прогресс и таймеры сохранятся: Вы продолжите с того же места.",
+          "stay": "Продолжить готовить"
+        }
+      }
     },
     "shop": {
       "title": "Мои покупки",

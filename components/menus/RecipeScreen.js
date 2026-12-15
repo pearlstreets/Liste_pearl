@@ -31,6 +31,7 @@ import { recipeHasAlcohol } from '../../lib/menus/allergens';
 import { testeurFrigo } from '../../lib/menus/dejaChezVous';
 import { isMondeId } from '../../lib/menus/catalog';
 import { useMinuteursEtapes, PuceMinuteur } from './gouts/MinuteurEtape';
+import { jouerSon } from '../../lib/natif/sons';
 import NoteRapide from './gouts/NoteRapide';
 import useNotePrivee from './gouts/useNotePrivee';
 import { dureesEtapes, resumePortion } from './gouts/logique';
@@ -1051,7 +1052,11 @@ export default function RecipeScreen({
                 <View key={`${orig}-${i}`} style={s.bubbleCell}>
                   <TouchableOpacity
                     activeOpacity={0.8}
-                    onPress={() => setHave((h) => ({ ...h, [l.key]: !h[l.key] }))}
+                    onPress={() => {
+                      // ingrédient coché : petit « plop » (rien en décochant)
+                      if (!on) jouerSon('plop');
+                      setHave((h) => ({ ...h, [l.key]: !h[l.key] }));
+                    }}
                     style={{ alignItems: 'center', alignSelf: 'stretch' }}
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: on }}

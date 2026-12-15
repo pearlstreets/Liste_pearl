@@ -20,6 +20,8 @@ import { MARCHE, RAYON, TYPO } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import useT from '../useT';
 import { idMinuteurEtape } from './logique';
+import { jouerSon } from '../../../lib/natif/sons';
+import { useSonsMinuteurs, sonLancement } from '../../../lib/natif/sonsMinuteur';
 
 // Mêmes clé et groupe d'alarmes que KitchenMode / MinuteursLibres.
 const cleDe = (id) => `menus.minuteursLibres.${id}`;
@@ -38,6 +40,8 @@ const fmt = (sec) => {
 export function useMinuteursEtapes(recipeId) {
   const t = useT();
   const [liste, setListe] = useState([]);
+  const listeRef = useRef(liste);
+  listeRef.current = liste;
   const [now, setNow] = useState(Date.now());
   const [charge, setCharge] = useState(false);
   const demande = useRef(false);
@@ -88,6 +92,11 @@ export function useMinuteursEtapes(recipeId) {
   }, [liste, charge, recipeId, t]);
 
   const enMarche = liste.some((m) => m.endAt);
+  // tic-tac des minuteurs d'étape qui tournent, écran de la recette ouvert (lib/natif/sonsMinuteur.js)
+  useSonsMinuteurs(
+    `recette-${recipeId || ''}`,
+    liste.filter((m) => m.endAt).map((m) => ({ cle: m.id, finA: m.endAt }))
+  );
   useEffect(() => {
     if (!enMarche) return undefined;
     const h = setInterval(() => setNow(Date.now()), 500);
@@ -119,15 +128,21 @@ export function useMinuteursEtapes(recipeId) {
         -LIBRES_MAX
       )
     );
+    // lancement : remontage
+    sonLancement(null);
   }, []);
   const basculer = useCallback((index) => {
     const id = idMinuteurEtape(index);
     const at = Date.now();
+    // mise en pause : son « pause » ; reprise : aucun son
+    if (listeRef.current.some((m) => m.id === id && m.endAt)) jouerSon('pause');
     setNow(at);
     setListe((cur) => cur.map((m) => (m.id === id ? basculerLibre(m, at) : m)));
   }, []);
   const retirer = useCallback((index) => {
     const id = idMinuteurEtape(index);
+    // minuteur arrêté en marche : son d'annulation
+    if (listeRef.current.some((m) => m.id === id && m.endAt)) jouerSon('cancel');
     setListe((cur) => cur.filter((m) => m.id !== id));
   }, []);
   return { liste, now, lancer, basculer, retirer };

@@ -8,6 +8,7 @@ import { getProfile } from "../../services/profile";
 import { lireCagnotte, CAGNOTTE_CHANGE } from "../../services/cagnotte";
 import { fetchPhotonSuggestions } from "../../lib/photon";
 import { succes } from "../../lib/natif/haptique";
+import { jouerSon } from "../../lib/natif/sons";
 import { signalerPaiement } from "../../services/avisStore";
 import { COUNTRIES } from "../../lib/countries";
 
@@ -926,6 +927,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     DeviceEventEmitter.emit('CART_COUNT_CHANGED');
     setPlacedOrder({ items: commandes, total: Math.max(0, subtotal - remiseLivraison) + deliveryFee, mode: orderMode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
     succes();
+    // commande passée
+    jouerSon('commande_passee');
     loadOrders();
     return order;
   }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t, fraisLivraison, driveActif, vehicule, coupon, remiseCoupon]);

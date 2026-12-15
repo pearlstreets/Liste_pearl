@@ -45,10 +45,14 @@ function CaseMangeVisible({ date, meal, recipe, title, side }) {
   return (
     <TouchableOpacity
       onPress={() => {
-        // repas coché : petite vibration (module chargé à l'appel, la carte reste importable seule)
+        // repas coché : petite vibration et son « repas mangé » (modules chargés à l'appel, la carte reste
+        // importable seule) ; décoché : rien
         if (!on) {
           try {
             require('../../../lib/natif/haptique').leger();
+          } catch {}
+          try {
+            require('../../../lib/natif/sons').jouerSon('repas_mange');
           } catch {}
         }
         basculerRepasPlan(date, meal, recipe, title, side);
