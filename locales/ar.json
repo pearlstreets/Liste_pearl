@@ -1292,6 +1292,28 @@
     "pilates": "البيلاتس"
   },
   "menus": {
+    "duree": {
+      "valeur": "{{min}}",
+      "jours_zero": "{{count}} يوم",
+      "jours_one": "يوم واحد",
+      "jours_two": "يومين",
+      "jours_few": "{{count}} أيام",
+      "jours_many": "{{count}} يومًا",
+      "jours_other": "{{count}} يوم",
+      "prep": "التحضير: {{n}}",
+      "cuissonFiche": "الطهي: {{n}}",
+      "repos": "الراحة: {{n}}",
+      "pretDans": "جاهز خلال {{min}}",
+      "optimise": "ترتيب محسَّن: {{opt}} بدلاً من {{seq}}",
+      "seul": "يُطهى وحده لمدة {{min}}، تابعوا الخطوات التالية في هذه الأثناء.",
+      "environ": "حوالي {{min}}",
+      "environEnsemble": "حوالي {{min}}. إذا بدأتم الآن، سيجهز كل شيء في الوقت نفسه.",
+      "cuisson": "طهي {{min}}",
+      "reposPrep": "راحة {{min}}",
+      "minuteur": "مؤقت {{min}}",
+      "lancerMinuteur": "شغّلوا مؤقتًا لمدة {{min}}",
+      "cuisineEnPrevu": "طُهي في {{reel}} (الوقت المتوقع: {{prevu}})"
+    },
     "prefs": {
       "title": "تفضيلات القوائم",
       "intro": "اختياري. تُطبَّق اختياراتكم على الأسبوع القادم الذي تخططون له، ولا يتغير الأسبوع الحالي.",
@@ -5887,7 +5909,6 @@
     "ajoute": "تمت الإضافة إلى قائمتي",
     "prixDes": "ابتداءً من {{prix}}",
     "plusieursBoutiques": "المتاجر: {{n}}",
-    "minutes": "{{n}} دقيقة",
     "erreurTitre": "تعذّرت الإضافة",
     "erreurPartagee": "هذه القائمة مشتركة معك: افتح إحدى قوائمك لإضافة المنتجات.",
     "erreurAutre": "تعذّرت إضافة المنتج. حاولوا مرة أخرى."

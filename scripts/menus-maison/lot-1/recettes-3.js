@@ -263,7 +263,7 @@ module.exports = [
   },
   {
     id: 'skyr-maison',
-    course: 'dessert', timeMin: 1140, difficulty: 2, kcal: 100, protein: 16, leftoverOk: true, keepDays: 7, freezable: false,
+    course: 'dessert', timeMin: 1140, difficulty: 2, kcal: 75, protein: 14, leftoverOk: true, keepDays: 7, freezable: false,
     tags: ['batch', 'leger'],
     ing: 'lait 2000 ml, skyr 100 g, presure 0.25 cc',
     timers: { 0: [600, 'feu'], 2: [36000, 'repos'], 3: [28800, 'repos'] },

@@ -25,6 +25,7 @@ import { isolerUnitesLatines } from '../../lib/texteBidi';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
+import { DUREE_JOURS_MIN, dureeTexte } from '../../lib/menus/duree';
 
 const KIND_ICON = { four: 'flame', feu: 'bonfire-outline', repos: 'hourglass-outline' };
 
@@ -245,7 +246,7 @@ function Session({ onClose, onOpenRecipe }) {
     return d ? d.toLocaleDateString(lang || undefined, { day: 'numeric', month: 'long' }) : '';
   };
   const timeText = (min) => {
-    if (min < 60) return t('recipe.minutes', { n: min });
+    if (min < 60 || min >= DUREE_JOURS_MIN) return dureeTexte(t, min);
     return t('batch.hours', { h: Math.floor(min / 60), m: String(min % 60).padStart(2, '0') });
   };
 

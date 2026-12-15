@@ -48,6 +48,7 @@ import {
   ajouterALaListe,
   demanderFiche,
 } from '../lib/rechercheGlobale';
+import { dureeTexte } from '../lib/menus/duree';
 
 const SLUG = 'product_purchase';
 const MAX_VOIR_TOUT = 40;
@@ -335,7 +336,7 @@ export default function RechercheGlobale({ visible, onClose }) {
           key={`r-${x.id}`}
           icone={ICONES.recettes}
           titre={x.titre}
-          detail={x.minutes > 0 ? t('rechercheGlobale.minutes', { n: x.minutes }) : ''}
+          detail={x.minutes > 0 ? dureeTexte((k, o) => t(`menus.${k}`, o), x.minutes) : ''}
           onPress={() => ouvrirDansMenus('recette', x.id)}
           dernier={dernier}
         />

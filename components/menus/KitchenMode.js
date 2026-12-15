@@ -94,6 +94,7 @@ import {
 } from './cuisine/ui';
 import Prep from './cuisine/Prep';
 import Fin from './cuisine/Fin';
+import { phraseDuree } from '../../lib/menus/duree';
 
 // ancienne clé unique (un seul repas en cours pour toutes les recettes) : relue une fois pour migrer
 export const SAVE_KEY = 'menus.cuisineEnCours';
@@ -659,10 +660,9 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   if (fini) {
     const duree =
       recipe && Number(recipe.timeMin) > 0
-        ? t('fix4menus.cuisineEnPrevu', {
+        ? phraseDuree(t, 'fix4menus.cuisineEnPrevu', 'duree.cuisineEnPrevu', {
             reel: minutes(S.t),
             prevu: Math.round(Number(recipe.timeMin)),
-            defaultValue: 'Cuisiné en {{reel}} min (temps prévu : {{prevu}} min)',
           })
         : t('fix4menus.cuisineEn', { reel: minutes(S.t), defaultValue: 'Cuisiné en {{reel}} min' });
     return (
@@ -857,10 +857,10 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
               x.cook
                 ? x.cook.kind === 'eau' || x.cook.kind === 'four'
                   ? t('cook.k.heatSelf', { min: minutes(x.d) })
-                  : t('cook.k.cookSelf', { min: minutes(x.d) })
+                  : phraseDuree(t, 'cook.k.cookSelf', 'duree.seul', { min: minutes(x.d) })
                 : x.sync
-                  ? t('cook.k.aboutSync', { min: minutes(x.d) })
-                  : t('cook.k.about', { min: minutes(x.d) })
+                  ? phraseDuree(t, 'cook.k.aboutSync', 'duree.environEnsemble', { min: minutes(x.d) })
+                  : phraseDuree(t, 'cook.k.about', 'duree.environ', { min: minutes(x.d) })
             )}
           </TexteEquilibre>
         ) : (
@@ -972,8 +972,8 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     if (x.sync && !can(plan, S, i)) return { sub: t('cook.k.duringCook'), attente: true };
     return {
       sub: x.cook
-        ? t('cook.k.cookMin', { min: minutes(x.d) })
-        : t('cook.k.min', { min: minutes(x.d) }),
+        ? phraseDuree(t, 'cook.k.cookMin', 'duree.cuisson', { min: minutes(x.d) })
+        : phraseDuree(t, 'cook.k.min', 'duree.valeur', { min: minutes(x.d) }),
       attente: false,
     };
   };
@@ -1023,7 +1023,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
       <View style={s.root}>
         <Entete
           titre={titre}
-          sousTitre={`${t('cook.k.doneOf', { n: nDone, total: N })} · ${t('cook.k.readyInMin', { min: minutes(rest) })}`}
+          sousTitre={`${t('cook.k.doneOf', { n: nDone, total: N })} · ${phraseDuree(t, 'cook.k.readyInMin', 'duree.pretDans', { min: minutes(rest) })}`}
           onFermer={demanderQuitter}
           labelFermer={t('cook.quit')}
           progression={nDone / N}
@@ -1068,7 +1068,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
               />
               <TexteEquilibre style={s.optTxt}>
                 {lierUnites(
-                  t('cook.k.optimized', { opt: minutes(best), seq: minutes(plan.seqSec) })
+                  phraseDuree(t, 'cook.k.optimized', 'duree.optimise', { opt: minutes(best), seq: minutes(plan.seqSec) })
                 )}
               </TexteEquilibre>
             </View>

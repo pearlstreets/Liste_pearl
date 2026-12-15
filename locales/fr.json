@@ -1286,6 +1286,25 @@
     "pilates": "Pilates"
   },
   "menus": {
+    "duree": {
+      "valeur": "{{min}}",
+      "jours_one": "{{count}} jour",
+      "jours_many": "{{count}} jours",
+      "jours_other": "{{count}} jours",
+      "prep": "Préparation : {{n}}",
+      "cuissonFiche": "Cuisson : {{n}}",
+      "repos": "Repos : {{n}}",
+      "pretDans": "Prêt dans {{min}}",
+      "optimise": "Ordre optimisé : {{opt}} au lieu de {{seq}}",
+      "seul": "Cuit tout seul {{min}}, vous faites la suite pendant ce temps.",
+      "environ": "Environ {{min}}",
+      "environEnsemble": "Environ {{min}}. Lancé maintenant, tout sera prêt en même temps.",
+      "cuisson": "Cuisson {{min}}",
+      "reposPrep": "Repos {{min}}",
+      "minuteur": "Minuteur {{min}}",
+      "lancerMinuteur": "Lancer un minuteur de {{min}}",
+      "cuisineEnPrevu": "Cuisiné en {{reel}} (temps prévu : {{prevu}})"
+    },
     "prefs": {
       "title": "Préférences des menus",
       "intro": "Facultatif. Vos choix s'appliquent à la prochaine semaine composée, la semaine en cours ne change pas.",
@@ -5359,7 +5378,6 @@
     "ajoute": "Ajouté à Ma liste",
     "prixDes": "Dès {{prix}}",
     "plusieursBoutiques": "Boutiques : {{n}}",
-    "minutes": "{{n}} min",
     "erreurTitre": "Ajout impossible",
     "erreurPartagee": "Cette liste est partagée avec vous : ouvrez une de vos listes pour y ajouter des articles.",
     "erreurAutre": "L'article n'a pas pu être ajouté. Réessayez."

@@ -1286,6 +1286,25 @@
     "pilates": "Pilates"
   },
   "menus": {
+    "duree": {
+      "valeur": "{{min}}",
+      "jours_one": "{{count}} day",
+      "jours_many": "{{count}} days",
+      "jours_other": "{{count}} days",
+      "prep": "Prep: {{n}}",
+      "cuissonFiche": "Cooking: {{n}}",
+      "repos": "Resting: {{n}}",
+      "pretDans": "Ready in {{min}}",
+      "optimise": "Optimized order: {{opt}} instead of {{seq}}",
+      "seul": "Cooks on its own for {{min}}, carry on with the next steps meanwhile.",
+      "environ": "About {{min}}",
+      "environEnsemble": "About {{min}}. Started now, everything will be ready at the same time.",
+      "cuisson": "Cooking {{min}}",
+      "reposPrep": "Rest {{min}}",
+      "minuteur": "Timer {{min}}",
+      "lancerMinuteur": "Start a {{min}} timer",
+      "cuisineEnPrevu": "Cooked in {{reel}} (planned time: {{prevu}})"
+    },
     "prefs": {
       "title": "Menu preferences",
       "intro": "Optional. Your choices apply to the next week you plan, the current week does not change.",
@@ -5363,7 +5382,6 @@
     "ajoute": "Added to My list",
     "prixDes": "From {{prix}}",
     "plusieursBoutiques": "Shops: {{n}}",
-    "minutes": "{{n}} min",
     "erreurTitre": "Could not add",
     "erreurPartagee": "This list is shared with you: open one of your own lists to add items.",
     "erreurAutre": "The item could not be added. Please try again."

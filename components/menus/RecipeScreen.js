@@ -87,6 +87,7 @@ import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { FaireOuAcheter, AcheterToutFaitSheet } from './FaireOuAcheter';
 import { estAchetable, termeAchat } from '../../lib/menus/toutFait';
+import { dureeTexte, phraseDuree } from '../../lib/menus/duree';
 
 // Ajout à la semaine : écran du calendrier chargé au premier ajout seulement.
 const AddToWeekSheet = (props) => {
@@ -122,8 +123,11 @@ function FicheInfos({ fiche, t, name }) {
   const rows = [];
   const tm = fiche.times;
   if (tm) {
-    const parts = [t('fiche.prep', { n: tm.prep }), t('fiche.cookTime', { n: tm.cook })];
-    if (tm.rest > 0) parts.push(t('fiche.rest', { n: tm.rest }));
+    const parts = [
+      phraseDuree(t, 'fiche.prep', 'duree.prep', { n: tm.prep }),
+      phraseDuree(t, 'fiche.cookTime', 'duree.cuissonFiche', { n: tm.cook }),
+    ];
+    if (tm.rest > 0) parts.push(phraseDuree(t, 'fiche.rest', 'duree.repos', { n: tm.rest }));
     rows.push({ key: 'time', text: [parts.join(' · ')] });
   }
   if (fiche.utensils.length)
@@ -868,7 +872,7 @@ export default function RecipeScreen({
             <View style={s.bandeCase}>
               <View style={[s.bandeRond, s.bandeRondAnneau]}>
                 <Text style={[s.bandeVal, { color: MARCHE.accent }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
-                  {t('recipe.minutes', { n: (tm && (tm.prep || 0) + (tm.cook || 0)) || recipe.timeMin })}
+                  {dureeTexte(t, (tm && (tm.prep || 0) + (tm.cook || 0)) || recipe.timeMin)}
                 </Text>
               </View>
               <Text style={s.bandeLab} numberOfLines={1}>{t('parcours.recipe.total')}</Text>
@@ -1198,7 +1202,7 @@ export default function RecipeScreen({
                   <Text style={s.sideName} numberOfLines={2}>
                     {texts.recipeTitle(side.id)}
                   </Text>
-                  <Text style={s.sideMeta}>{t('recipe.minutes', { n: side.timeMin })}</Text>
+                  <Text style={s.sideMeta}>{dureeTexte(t, side.timeMin)}</Text>
                 </View>
                 {onOpenRecipe ? (
                   <Ionicons name="chevron-forward" size={18} color={T.muted} />
@@ -1235,7 +1239,7 @@ export default function RecipeScreen({
                         {texts.recipeTitle(o.id)}
                       </Text>
                       <Text style={s.sideMeta}>
-                        {t('recipe.minutes', { n: o.timeMin })}
+                        {dureeTexte(t, o.timeMin)}
                         {Number(o.kcal) > 0 ? ` · ${o.kcal} ${t('kcal')}` : ''}
                       </Text>
                     </View>

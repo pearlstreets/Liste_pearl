@@ -13,6 +13,7 @@ import useT from '../useT';
 import { jourDeDate, repasDuPlan } from '../../../lib/menus/demanderRecettes';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { dureeTexte } from '../../../lib/menus/duree';
 
 const cap = (s) => (typeof s === 'string' && s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
@@ -134,7 +135,7 @@ export default function LignesRecettes({ actions, meta, fait, marquerFait, onVoi
         let ligne = '';
         try {
           ligne = [
-            recette.timeMin ? t('recipe.minutes', { n: recette.timeMin }) : '',
+            recette.timeMin ? dureeTexte(t, recette.timeMin) : '',
             recette.kcal ? `${recette.kcal} ${t('kcal')}` : '',
           ]
             .filter(Boolean)

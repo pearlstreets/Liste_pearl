@@ -18,6 +18,7 @@ import { pantryCatalog, recipesByPantry, catalogActive } from '../../../lib/menu
 import { aUtiliserVite, jourISO, ajouterJours, joursEntre, peremptionsReunies } from './logique';
 import { lirePeremptions, definirPeremption, lireAntiGaspi, changerAntiGaspi } from './stockage';
 import { programmerRappelsAntiGaspi } from './rappelAntiGaspi';
+import { dureeTexte } from '../../../lib/menus/duree';
 
 const RECETTES_MAX = 8;
 // Choix rapides de la date : aujourd'hui, demain, dans 3 jours, dans une semaine.
@@ -280,7 +281,7 @@ export const AntiGaspiFeuille = memo(function AntiGaspiFeuille({ antiGaspi, onCl
                       {it.recipe.custom ? it.recipe.title : texts.recipeTitle(it.recipe.id)}
                     </Text>
                     <Text style={s.recetteMeta} numberOfLines={1}>
-                      {`${t('recipe.minutes', { n: it.recipe.timeMin })} · ${t('gouts.antigaspi.utilise', {
+                      {`${dureeTexte(t, it.recipe.timeMin)} · ${t('gouts.antigaspi.utilise', {
                         noms: it.uses.map((k) => nomProduit(texts, k)).join(', '),
                         defaultValue: 'utilise {{noms}}',
                       })}`}

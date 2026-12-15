@@ -41,6 +41,7 @@ import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
 import { listeCarnets, CARNETS_MAX, NOM_CARNET_MAX } from '../../lib/menus/carnets';
+import { dureeTexte } from '../../lib/menus/duree';
 
 export function Sheet({ onClose, children, label }) {
   // Champ touché dans la feuille (budget, foyer, quantités) : la feuille remonte au-dessus du clavier.
@@ -733,7 +734,7 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
         prix = '';
       }
     }
-    return `${t('recipe.minutes', { n: r.timeMin })}${prix}`;
+    return `${dureeTexte(t, r.timeMin)}${prix}`;
   };
   const titreDe = (r) => (r.custom ? r.title : texts.recipeTitle(r.id));
   const fini = async (id, opts) => {

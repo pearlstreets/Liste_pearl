@@ -38,6 +38,7 @@ import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
 import { loadFavorite, saveFavorite } from '../../lib/menus/enseigneFavorite';
+import { dureeTexte } from '../../lib/menus/duree';
 const LOADING_MIN_MS = 1400; // l'écran « menu parfait » reste lisible même quand le calcul est immédiat
 
 // Poignée du haut (glisser fourni, écrans à croix) : la toucher ou glisser l'écran vers le bas ferme,
@@ -208,7 +209,7 @@ const MealCard = memo(function MealCard({
             {title}
           </Text>
           <Text style={s.meta}>
-            {[recipe && recipe.timeMin ? `${recipe.timeMin} min` : '', price]
+            {[recipe && recipe.timeMin ? dureeTexte(t, recipe.timeMin) : '', price]
               .filter(Boolean)
               .join(' · ')}
           </Text>

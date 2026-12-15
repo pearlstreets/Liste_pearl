@@ -1286,6 +1286,25 @@
     "pilates": "Pilates"
   },
   "menus": {
+    "duree": {
+      "valeur": "{{min}}",
+      "jours_one": "{{count}} día",
+      "jours_many": "{{count}} días",
+      "jours_other": "{{count}} días",
+      "prep": "Preparación: {{n}}",
+      "cuissonFiche": "Cocción: {{n}}",
+      "repos": "Reposo: {{n}}",
+      "pretDans": "Listo en {{min}}",
+      "optimise": "Orden optimizado: {{opt}} en lugar de {{seq}}",
+      "seul": "Se cocina solo durante {{min}}, siga con lo siguiente mientras tanto.",
+      "environ": "Aproximadamente {{min}}",
+      "environEnsemble": "Aproximadamente {{min}}. Si lo inicia ahora, todo estará listo al mismo tiempo.",
+      "cuisson": "Cocción {{min}}",
+      "reposPrep": "Reposo {{min}}",
+      "minuteur": "Temporizador {{min}}",
+      "lancerMinuteur": "Iniciar un temporizador de {{min}}",
+      "cuisineEnPrevu": "Cocinado en {{reel}} (tiempo previsto: {{prevu}})"
+    },
     "prefs": {
       "title": "Preferencias de los menús",
       "intro": "Opcional. Sus elecciones se aplican a la próxima semana que planifique, la semana actual no cambia.",
@@ -5369,7 +5388,6 @@
     "ajoute": "Añadido a Mi lista",
     "prixDes": "Desde {{prix}}",
     "plusieursBoutiques": "Tiendas: {{n}}",
-    "minutes": "{{n}} min",
     "erreurTitre": "No se pudo añadir",
     "erreurPartagee": "Esta lista se ha compartido contigo: abre una de tus listas para añadir artículos.",
     "erreurAutre": "No se pudo añadir el artículo. Inténtalo de nuevo."

@@ -1286,6 +1286,25 @@
     "pilates": "Pilates"
   },
   "menus": {
+    "duree": {
+      "valeur": "{{min}}",
+      "jours_one": "{{count}} dag",
+      "jours_many": "{{count}} dagen",
+      "jours_other": "{{count}} dagen",
+      "prep": "Bereiding: {{n}}",
+      "cuissonFiche": "Kooktijd: {{n}}",
+      "repos": "Rusttijd: {{n}}",
+      "pretDans": "Klaar over {{min}}",
+      "optimise": "Geoptimaliseerde volgorde: {{opt}} in plaats van {{seq}}",
+      "seul": "Kookt {{min}} vanzelf, gaat u ondertussen verder.",
+      "environ": "Ongeveer {{min}}",
+      "environEnsemble": "Ongeveer {{min}}. Nu gestart, is alles tegelijk klaar.",
+      "cuisson": "Koken {{min}}",
+      "reposPrep": "{{min}} rusten",
+      "minuteur": "Timer {{min}}",
+      "lancerMinuteur": "Start een timer van {{min}}",
+      "cuisineEnPrevu": "Gekookt in {{reel}} (geplande tijd: {{prevu}})"
+    },
     "prefs": {
       "title": "Menuvoorkeuren",
       "intro": "Optioneel. Uw keuzes gelden voor de volgende geplande week, de huidige week verandert niet.",
@@ -5361,7 +5380,6 @@
     "ajoute": "Toegevoegd aan Mijn lijst",
     "prixDes": "Vanaf {{prix}}",
     "plusieursBoutiques": "Winkels: {{n}}",
-    "minutes": "{{n}} min",
     "erreurTitre": "Toevoegen niet gelukt",
     "erreurPartagee": "Deze lijst is met je gedeeld: open een van je eigen lijsten om artikelen toe te voegen.",
     "erreurAutre": "Het artikel kon niet worden toegevoegd. Probeer het opnieuw."
