@@ -5425,7 +5425,7 @@
   "sante": {
     "titre": "Saúde conectada",
     "hintApple": "Ligue o Apple Saúde para importar automaticamente os seus passos, sono, peso e gordura corporal (balança), além das calorias, frequência cardíaca em repouso, treinos e distância do seu relógio, e a água que bebe. Servem para o seu acompanhamento. Se tiver sessão iniciada, o acompanhamento é guardado na sua conta Pearl Streets. Estes dados nunca são vendidos.",
-    "hintAndroid": "Ligue o Health Connect para importar automaticamente os seus passos, sono, peso e gordura corporal (balança), além das calorias, frequência cardíaca em repouso, treinos e distância do seu relógio, e a água que bebe. Servem para o seu acompanhamento. Se tiver sessão iniciada, o acompanhamento é guardado na sua conta Pearl Streets. Estes dados nunca são vendidos.",
+    "hintAndroid": "Ligue o Health Connect para importar automaticamente o seu sono, peso e gordura corporal (balança), além das calorias, treinos e distância do seu relógio, e a água que bebe. Servem para o seu acompanhamento. Se tiver sessão iniciada, o acompanhamento é guardado na sua conta Pearl Streets. Estes dados nunca são vendidos.",
     "connecterApple": "Ligar o Apple Saúde",
     "connecterAndroid": "Ligar o Health Connect",
     "connecte": "Ligado. Os seus passos, sono, peso, gordura corporal, calorias, frequência cardíaca em repouso, treinos, distância e água são importados em Hoje.",

@@ -79,7 +79,7 @@ export default function SanteSection() {
             })
           : t('sante.hintAndroid', {
               defaultValue:
-                "Reliez Health Connect pour reprendre automatiquement vos pas, votre sommeil, votre poids et votre masse grasse (balance), les calories, la fréquence cardiaque au repos, les séances et la distance de votre montre, et l'eau bue. Ces données restent sur votre téléphone.",
+                "Reliez Health Connect pour reprendre automatiquement votre sommeil, votre poids et votre masse grasse (balance), les calories, les séances et la distance de votre montre, et l'eau bue. Ces données restent sur votre téléphone.",
             })}
       </Text>
       {connecte ? (

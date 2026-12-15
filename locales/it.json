@@ -5425,7 +5425,7 @@
   "sante": {
     "titre": "Salute collegata",
     "hintApple": "Collega Salute di Apple per importare automaticamente passi, sonno, peso e massa grassa (bilancia), oltre a calorie, frequenza cardiaca a riposo, allenamenti e distanza dell'orologio, e l'acqua bevuta. Servono al tuo monitoraggio. Se hai effettuato l'accesso, il monitoraggio viene salvato sul tuo account Pearl Streets. Questi dati non vengono mai venduti.",
-    "hintAndroid": "Collega Health Connect per importare automaticamente passi, sonno, peso e massa grassa (bilancia), oltre a calorie, frequenza cardiaca a riposo, allenamenti e distanza dell'orologio, e l'acqua bevuta. Servono al tuo monitoraggio. Se hai effettuato l'accesso, il monitoraggio viene salvato sul tuo account Pearl Streets. Questi dati non vengono mai venduti.",
+    "hintAndroid": "Collega Health Connect per importare automaticamente sonno, peso e massa grassa (bilancia), oltre a calorie, allenamenti e distanza dell'orologio, e l'acqua bevuta. Servono al tuo monitoraggio. Se hai effettuato l'accesso, il monitoraggio viene salvato sul tuo account Pearl Streets. Questi dati non vengono mai venduti.",
     "connecterApple": "Collega Apple Salute",
     "connecterAndroid": "Collega Health Connect",
     "connecte": "Connesso. Passi, sonno, peso, massa grassa, calorie, frequenza cardiaca a riposo, allenamenti, distanza e acqua vengono importati in Oggi.",
