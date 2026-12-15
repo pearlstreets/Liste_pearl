@@ -139,11 +139,17 @@ function Ligne({ label, valeur, allumee, enCours, echelle }) {
           <View style={s.rond} />
         )}
       </View>
-      <Text style={[s.ligneTxt, !allumee && !enCours && s.ligneTxtOff]} numberOfLines={2}>
+      {/* Une seule ligne, jamais coupée : le texte rétrécit un peu (0,75) plutôt que de passer à la ligne. */}
+      <Text
+        style={[s.ligneTxt, !allumee && !enCours && s.ligneTxtOff]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.75}
+      >
         {label}
       </Text>
       {valeur && allumee ? (
-        <Text style={s.valeur} numberOfLines={1}>
+        <Text style={s.valeur} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
           {valeur}
         </Text>
       ) : null}
@@ -468,7 +474,8 @@ const s = creerStyles(() => ({
   ligneTxtOff: { opacity: 0.45 },
   valeur: {
     marginLeft: ESPACE.s,
-    maxWidth: '45%',
+    flexShrink: 0,
+    maxWidth: '55%',
     fontSize: 14,
     fontWeight: '700',
     color: MARCHE.accent,
