@@ -1255,10 +1255,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           : exName(active.exercises[cursor.i].exId)
       : '';
   // Étape après la série en cours (colonne de gauche) : repos qui suit, ou exercice suivant sans repos.
+  // Échauffement : la carte suivante est le repos qui le suit (45 s, ou 60 s après le dernier).
   const etape =
     cursor && cx && cst && !rest && !inWarm
       ? etapeApres(active, cursor, (a) => findCursor(a, focusRef.current), restAfter)
-      : { next: null, repos: 0 };
+      : !rest && inWarm
+        ? { next: null, repos: wCount + 1 < wSets.length ? 45 : 60 }
+        : { next: null, repos: 0 };
   const partner =
     cx && cx.superset ? active.exercises.find((y, k) => k !== cursor.i && y.superset === cx.superset) : null;
   /** « 60 kg x 10 », « 45 s » ou « PDC x 12 » pour une série de l'exercice x. */
@@ -1445,6 +1448,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       : t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })
                   }
                   reposApres={etape.repos}
+                  enPause={paused}
                   suivant={
                     rest
                       ? {

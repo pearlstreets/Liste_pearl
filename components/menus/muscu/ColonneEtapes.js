@@ -21,6 +21,7 @@ const TRI = 10; // demi-hauteur du triangle jaune
  *  - serie : { label, valeur } (« Série », « 1/2 ») ; reps : { label, valeur } (« Répétitions », « 3/6 »)
  *    ou la durée d'un exercice en secondes ; repsA11y : libellé lu du compteur ;
  *  - reposApres : secondes du repos qui suit la série (carte suivante « Temps de récupération ») ;
+ *  - enPause : série en pause (chiffre des répétitions estompé) ;
  *  - suivant : { anim, nom } exercice ou série qui suit (carte suivante pendant le repos, ou sans repos après).
  */
 export function ColonneEtapesVue({
@@ -35,6 +36,7 @@ export function ColonneEtapesVue({
   repsA11y,
   reposApres,
   suivant,
+  enPause = false,
 }) {
   const recup = t('muscu.sx.col_recup', 'Temps de récupération');
   const secondes = (n) => secondesTexte(t, n);
@@ -83,7 +85,13 @@ export function ColonneEtapesVue({
           <Text style={s.caseLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.2}>
             {reps.label}
           </Text>
-          <Text style={s.caseValeur} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.1}>
+          <Text
+            style={[s.caseValeur, enPause && s.valeurPause]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+            maxFontSizeMultiplier={1.1}
+          >
             {reps.valeur}
           </Text>
         </View>
@@ -171,6 +179,7 @@ const s = creerStyles(() => ({
     fontVariant: ['tabular-nums'],
     textAlign: 'center',
   },
+  valeurPause: { opacity: 0.6 },
   separateur: { width: 1.5, marginVertical: 6, backgroundColor: 'rgba(20,22,10,0.35)' },
   triangle: {
     position: 'absolute',

@@ -167,6 +167,21 @@ describe('écrans câblés', () => {
     expect(src).toContain('onPress={complete}');
     expect(src).not.toContain('stageRing');
   });
+  test('relecture : pause estompée, durée lisible en paysage, repos suivant pendant l’échauffement', () => {
+    const vals = (p) =>
+      elements(ColonneEtapesVue({ ...base, enPause: p })).filter(
+        (e) => e.type === 'Text' && [].concat(e.props.children).join('') === '3/6'
+      )[0];
+    const flat = (e) => Object.assign({}, ...[].concat(e.props.style).filter(Boolean));
+    expect(flat(vals(true)).opacity).toBe(0.6);
+    expect(flat(vals(false)).opacity).toBeUndefined();
+    const pay = lire('components/menus/muscu/PlayerLandscape.js');
+    expect(pay).toContain('valeur: `${Math.max(0, Math.min(count, target))} s / ${target} s`');
+    expect(pay).toContain('enPause={paused}');
+    const por = lire('components/menus/muscu/WorkoutScreen.js');
+    expect(por).toContain('enPause={paused}');
+    expect(por).toContain('? { next: null, repos: wCount + 1 < wSets.length ? 45 : 60 }');
+  });
 });
 
 describe('traductions des 13 langues', () => {

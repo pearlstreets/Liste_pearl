@@ -512,10 +512,11 @@ export default function PlayerLandscape({
                   serie={{ label: t('muscu.sx.col_serie', 'Série'), valeur: nSur(cur.j + 1, x.sets.length) }}
                   reps={
                     sec
-                      ? { label: t('muscu.sx.col_duree', 'Durée'), valeur: `${nSur(count, target)} s` }
+                      ? { label: t('muscu.sx.col_duree', 'Durée'), valeur: `${Math.max(0, Math.min(count, target))} s / ${target} s` }
                       : { label: t('muscu.sx.col_reps', 'Répétitions'), valeur: nSur(count, target) }
                   }
                   repsA11y={sec ? undefined : t('muscu.wk_reps_count', { n: Math.min(count, target), total: target })}
+                  enPause={paused}
                   reposApres={phase === 'work' ? etape.repos : 0}
                   suivant={
                     phase === 'rest'
