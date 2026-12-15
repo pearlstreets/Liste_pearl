@@ -3766,7 +3766,14 @@
         "seriesTotal_many": "{{count}} sets in total",
         "why_reprise_one": "{{count}} day without a workout: load reduced by {{pct}}% (last time: {{last}}). It climbs back in a few workouts.",
         "why_reprise_many": "{{count}} days without a workout: load reduced by {{pct}}% (last time: {{last}}). It climbs back in a few workouts.",
-        "why_reprise_other": "{{count}} days without a workout: load reduced by {{pct}}% (last time: {{last}}). It climbs back in a few workouts."
+        "why_reprise_other": "{{count}} days without a workout: load reduced by {{pct}}% (last time: {{last}}). It climbs back in a few workouts.",
+        "col_serie": "Set",
+        "col_reps": "Reps",
+        "col_duree": "Duration",
+        "col_recup": "Recovery time",
+        "col_secondes": "{{n}} seconds",
+        "col_seconde": "{{n}} second",
+        "col_echauffement": "Warm-up"
       },
       "mp_annuler": "Undo",
       "mp_auto": "Let the app adjust every week",

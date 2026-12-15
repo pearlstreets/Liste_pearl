@@ -49,7 +49,8 @@ import {
 } from './kit';
 import PastillesConseils from './PastillesConseils';
 import PastillesSeries from './PastillesSeries';
-import CompteurSerie from './CompteurSerie';
+import ColonneEtapes from './ColonneEtapes';
+import ChronoRepos from './ChronoRepos';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
 import BoutonSon from './BoutonSon';
 import { useMuscu } from './MuscuContext';
@@ -68,6 +69,7 @@ import {
   stopAll,
 } from '../../../services/muscuAudio';
 import { boutonSerie, doitValiderSeule, pasSerie } from '../../../lib/menus/muscuSerieAuto';
+import { etapeApres, nSur } from '../../../lib/menus/muscuColonne';
 import {
   compareWithLast,
   inheritedKg,
@@ -367,9 +369,9 @@ function Summary({ result, onClose, insets }) {
 
 export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const insets = useSafeAreaInsets();
-  // Animation pleine largeur (format 16/9), bornée à 30 % de la hauteur de l'écran (200 pt sur iPhone SE).
-  const { height: hauteurEcran } = useWindowDimensions();
-  const animH = Math.round(hauteurEcran * 0.3);
+  const { width: largeurEcran } = useWindowDimensions();
+  // Colonne des étapes à gauche de l'animation (demande du 16/12) : environ 38 % de la largeur utile.
+  const colW = Math.round(Math.max(136, (largeurEcran - 2 * TAILLES.marge) * 0.38));
   // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
   useEffect(() => {
     marquerSeanceAffichee(true);
@@ -1252,6 +1254,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           ? t('muscu.av_wk_next_set', { n: cursor.j + 1 })
           : exName(active.exercises[cursor.i].exId)
       : '';
+  // Étape après la série en cours (colonne de gauche) : repos qui suit, ou exercice suivant sans repos.
+  const etape =
+    cursor && cx && cst && !rest && !inWarm
+      ? etapeApres(active, cursor, (a) => findCursor(a, focusRef.current), restAfter)
+      : { next: null, repos: 0 };
   const partner =
     cx && cx.superset ? active.exercises.find((y, k) => k !== cursor.i && y.superset === cx.superset) : null;
   /** « 60 kg x 10 », « 45 s » ou « PDC x 12 » pour une série de l'exercice x. */
@@ -1399,16 +1406,92 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {/* Exercice terminé (toutes ses séries faites) : carte à partager pendant le repos qui suit. */}
-          {rest && !rest.warm && ldFini ? (
-            <CarteExerciceFini
-              nom={exName(ldx.exId)}
-              detail={detailExerciceFini(t, ldx, exerciseById(ldx.exId))}
-              t={t}
-            />
-          ) : null}
           {cursor && cx && cst ? (
             <>
+              {/* En haut : nom de la séance en gros, trait fin, puis l'étape en cours en gris (demande du 16/12) */}
+              <Text style={s.titreSeance} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+                {active.name || t('muscu.av_today_sessionOfDay')}
+              </Text>
+              <View style={s.trait} />
+              <Text style={s.sousTitre} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+                {rest ? t('muscu.sx.col_recup', 'Temps de récupération') : exName(cx.exId)}
+              </Text>
+              {/* Colonne des étapes à gauche (en cours bordée de jaune, suivante en gris), grande animation à
+                  droite sans rien par-dessus ; repos : grand chrono et secondes restantes. */}
+              <View style={s.etapes}>
+                <ColonneEtapes
+                  t={t}
+                  largeur={colW}
+                  hautVignette={Math.round(colW * 0.62)}
+                  hautSuivant={Math.round(colW * 0.48)}
+                  repos={rest ? { end: rest.end, total: rest.total } : null}
+                  anim={cAnim}
+                  serie={
+                    inWarm
+                      ? { label: t('muscu.sx.col_echauffement', 'Échauffement'), valeur: nSur(wCount + 1, wSets.length) }
+                      : { label: t('muscu.sx.col_serie', 'Série'), valeur: nSur(cursor.j + 1, cx.sets.length) }
+                  }
+                  reps={
+                    sec
+                      ? { label: t('muscu.sx.col_duree', 'Durée'), valeur: `${targetOf(cx, cst)} s` }
+                      : {
+                          label: t('muscu.sx.col_reps', 'Répétitions'),
+                          valeur: nSur(clockOn ? repCount : 0, inWarm && wCur ? wCur.reps : repTarget),
+                        }
+                  }
+                  repsA11y={
+                    sec || inWarm
+                      ? undefined
+                      : t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })
+                  }
+                  reposApres={etape.repos}
+                  suivant={
+                    rest
+                      ? {
+                          anim: cAnim,
+                          nom:
+                            cursor.i === rest.fromI && !inWarm
+                              ? `${exName(cx.exId)}, ${t('muscu.av_wk_p_set', { n: cursor.j + 1, total: cx.sets.length })}`
+                              : exName(cx.exId),
+                        }
+                      : etape.next
+                        ? {
+                            anim: animFor(active.exercises[etape.next.i].exId),
+                            nom: exName(active.exercises[etape.next.i].exId),
+                          }
+                        : null
+                  }
+                />
+                <View style={s.scene}>
+                  {rest ? (
+                    <ChronoRepos
+                      rest={{ end: rest.end, total: rest.total }}
+                      size={Math.round(Math.min(largeurEcran - colW - 2 * TAILLES.marge - ESPACE.m, colW) * 0.8)}
+                      texte
+                      vertical
+                      t={t}
+                    />
+                  ) : cAnim ? (
+                    <AnimLoop
+                      anim={cAnim}
+                      playing={!player}
+                      repMs={sec ? undefined : tempo}
+                      frame={clockOn ? fi : undefined}
+                      radius={0}
+                      resizeMode="contain"
+                      style={s.animScene}
+                    />
+                  ) : null}
+                </View>
+              </View>
+              {/* Exercice terminé (toutes ses séries faites) : carte à partager pendant le repos qui suit. */}
+              {rest && !rest.warm && ldFini ? (
+                <CarteExerciceFini
+                  nom={exName(ldx.exId)}
+                  detail={detailExerciceFini(t, ldx, exerciseById(ldx.exId))}
+                  t={t}
+                />
+              ) : null}
               <View style={s.labelRow}>
                 <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
                   {cx.superset ? (
@@ -1418,15 +1501,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       </Text>
                     </View>
                   ) : null}
-                  <Text style={s.setLabel} numberOfLines={1}>
-                    {inWarm
-                      ? t('muscu.sx.warm_label', {
-                          defaultValue: 'Échauffement {{n}} sur {{total}}',
-                          n: wCount + 1,
-                          total: wSets.length,
-                        })
-                      : t('muscu.av_wk_set_label', { n: cursor.j + 1, total: cx.sets.length })}
-                  </Text>
                 </View>
                 {nbSeances > 0 ? (
                   <View
@@ -1450,31 +1524,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   <Text style={s.chipTxt} numberOfLines={1}>{t('muscu.av_wk_fullscreen')}</Text>
                 </TouchableOpacity>
               </View>
-              <Text style={[TYPE.h1, s.exName]} maxFontSizeMultiplier={1.2}>
-                {exName(cx.exId)}
-              </Text>
-              {/* Animation pleine largeur juste sous le nom de l'exercice ; série lancée : gros compteur « 3 / 6 »
-                  en chiffres simples SOUS l'animation (aucun rond par-dessus, demande du 16/12). */}
-              {cAnim ? (
-                <View style={s.animWrap}>
-                  <AnimLoop
-                    anim={cAnim}
-                    playing={!player}
-                    repMs={sec ? undefined : tempo}
-                    frame={clockOn ? fi : undefined}
-                    radius={22}
-                    style={[s.anim, { maxHeight: animH }]}
-                  />
-                </View>
-              ) : null}
-              {clockOn ? (
-                <CompteurSerie
-                  n={repCount}
-                  total={repTarget}
-                  paused={paused}
-                  label={t('muscu.wk_reps_count', { n: repCount, total: repTarget })}
-                />
-              ) : null}
               <PastillesConseils ex={cx} partner={partner} lastSet={cursor.j === cx.sets.length - 1} />
 
               {clockOn ? (
@@ -1728,7 +1777,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             qu'on vient de faire. Sa hauteur est rendue à la liste (padTop), sans faire bouger le contenu. */}
         {rest ? (
           <View style={s.bandWrap} onLayout={(e) => setBandH(Math.round(e.nativeEvent.layout.height))}>
-            <RestBand rest={rest} next={restNext} onAdd={restAdd} onSkip={restStop} onDone={restStop} t={t}>
+            <RestBand rest={rest} next={restNext} onAdd={restAdd} onSkip={restStop} onDone={restStop} t={t} sansChrono={!!cursor}>
               {!rest.warm && ldst ? (
                 <EffortChips
                   value={ldEffort}
@@ -2108,8 +2157,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
 const s = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: A.bg },
-  animWrap: { marginBottom: ESPACE.m },
-  anim: { width: '100%', alignSelf: 'center' },
   flamme: {
     minHeight: 32,
     paddingHorizontal: ESPACE.s,
@@ -2149,8 +2196,13 @@ const s = creerStyles(() => ({
   headBars: { flex: 1, marginHorizontal: ESPACE.s },
   headCount: { ...TYPE.label, marginRight: 6, fontVariant: ['tabular-nums'] },
   content: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m, paddingBottom: ESPACE.xl },
-  labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  setLabel: { fontSize: 15, fontWeight: '700', color: A.greenText },
+  labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: ESPACE.s },
+  titreSeance: { fontSize: 26, lineHeight: 31, fontWeight: '800', letterSpacing: -0.6, color: A.ink, textAlign: 'center' },
+  trait: { height: StyleSheet.hairlineWidth * 2, backgroundColor: A.ring, marginTop: ESPACE.s },
+  sousTitre: { fontSize: 18, lineHeight: 23, fontWeight: '500', color: A.muted, textAlign: 'center', marginTop: ESPACE.s, marginBottom: ESPACE.m },
+  etapes: { flexDirection: 'row', alignItems: 'stretch', marginBottom: ESPACE.m },
+  scene: { flex: 1, marginLeft: ESPACE.m + 4, minHeight: 180, alignItems: 'center', justifyContent: 'center', backgroundColor: A.bg },
+  animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2165,7 +2217,6 @@ const s = creerStyles(() => ({
     elevation: 2,
   },
   chipTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
-  exName: { marginTop: ESPACE.xs, marginBottom: ESPACE.m, fontSize: 28, lineHeight: 32 },
   contentEmpty: { flexGrow: 1, justifyContent: 'center' },
   emptyBox: { alignItems: 'center', paddingHorizontal: ESPACE.l },
   emptyTitle: { textAlign: 'center', marginBottom: ESPACE.s },

@@ -3762,7 +3762,14 @@
         "seriesTotal_one": "共 {{count}} 组",
         "why_reprise_one": "{{count}}天没有训练：重量减轻{{pct}}%（上次：{{last}}），几次训练后会恢复。",
         "why_reprise_many": "{{count}}天没有训练：重量减轻{{pct}}%（上次：{{last}}），几次训练后会恢复。",
-        "why_reprise_other": "{{count}}天没有训练：重量减轻{{pct}}%（上次：{{last}}），几次训练后会恢复。"
+        "why_reprise_other": "{{count}}天没有训练：重量减轻{{pct}}%（上次：{{last}}），几次训练后会恢复。",
+        "col_serie": "组数",
+        "col_reps": "次数",
+        "col_duree": "时长",
+        "col_recup": "休息时间",
+        "col_secondes": "{{n}} 秒",
+        "col_seconde": "{{n}} 秒",
+        "col_echauffement": "热身"
       },
       "mp_annuler": "撤销",
       "mp_auto": "让应用每周自动调整",

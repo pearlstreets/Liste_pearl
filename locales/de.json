@@ -3764,7 +3764,14 @@
         "seriesTotal_many": "{{count}} Sätze insgesamt",
         "why_reprise_one": "{{count}} Tag ohne Training: Gewicht um {{pct}} % reduziert (letztes Mal: {{last}}). Es steigt in wenigen Einheiten wieder an.",
         "why_reprise_many": "{{count}} Tage ohne Training: Gewicht um {{pct}} % reduziert (letztes Mal: {{last}}). Es steigt in wenigen Einheiten wieder an.",
-        "why_reprise_other": "{{count}} Tage ohne Training: Gewicht um {{pct}} % reduziert (letztes Mal: {{last}}). Es steigt in wenigen Einheiten wieder an."
+        "why_reprise_other": "{{count}} Tage ohne Training: Gewicht um {{pct}} % reduziert (letztes Mal: {{last}}). Es steigt in wenigen Einheiten wieder an.",
+        "col_serie": "Satz",
+        "col_reps": "Wiederholungen",
+        "col_duree": "Dauer",
+        "col_recup": "Erholungszeit",
+        "col_secondes": "{{n}} Sekunden",
+        "col_seconde": "{{n}} Sekunde",
+        "col_echauffement": "Aufwärmen"
       },
       "mp_annuler": "Rückgängig",
       "mp_auto": "Die App jede Woche anpassen lassen",

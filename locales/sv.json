@@ -3766,7 +3766,14 @@
         "seriesTotal_many": "{{count}} set totalt",
         "why_reprise_one": "{{count}} dag utan pass: vikten sänkt med {{pct}} % (förra gången: {{last}}). Den ökar igen på några pass.",
         "why_reprise_many": "{{count}} dagar utan pass: vikten sänkt med {{pct}} % (förra gången: {{last}}). Den ökar igen på några pass.",
-        "why_reprise_other": "{{count}} dagar utan pass: vikten sänkt med {{pct}} % (förra gången: {{last}}). Den ökar igen på några pass."
+        "why_reprise_other": "{{count}} dagar utan pass: vikten sänkt med {{pct}} % (förra gången: {{last}}). Den ökar igen på några pass.",
+        "col_serie": "Set",
+        "col_reps": "Repetitioner",
+        "col_duree": "Tid",
+        "col_recup": "Återhämtningstid",
+        "col_secondes": "{{n}} sekunder",
+        "col_seconde": "{{n}} sekund",
+        "col_echauffement": "Uppvärmning"
       },
       "mp_annuler": "Ångra",
       "mp_auto": "Låt appen justera varje vecka",

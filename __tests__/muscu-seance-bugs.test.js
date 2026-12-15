@@ -71,12 +71,13 @@ describe('1. animation de l’exercice en haut de la séance', () => {
     expect(notes).toBeLessThan(reps);
     expect(src.match(/<AnimLoop/g)).toHaveLength(1);
   });
-  test('pleine largeur (16/9), hauteur bornée à 30 % de l’écran (refonte du 16/12)', () => {
-    expect(src).toMatch(/hauteurEcran \* 0\.3\)/);
-    expect(src).toMatch(/style=\{\[s\.anim, \{ maxHeight: animH \}\]\}/);
-    expect(src).not.toMatch(/maxWidth: \(animH \* 16\) \/ 9/);
-    // iPhone SE (667 pt) : 200 pt, assez pour 335 de large en 16/9 (188 pt).
-    expect(Math.round(667 * 0.3)).toBeGreaterThan((335 * 9) / 16);
+  test('à droite de la colonne des étapes, entière et sans rien par-dessus (écran façon vidéo du 16/12)', () => {
+    const col = src.indexOf('<ColonneEtapes');
+    expect(col).toBeGreaterThan(0);
+    expect(src.indexOf('<AnimLoop')).toBeGreaterThan(col);
+    expect(src).toMatch(/style=\{s\.animScene\}/);
+    expect(src).toMatch(/resizeMode="contain"\s+style=\{s\.animScene\}/);
+    expect(src).not.toMatch(/maxHeight: animH/);
   });
   test('pied de page dans le flux : la fin de la liste n’est jamais dessous', () => {
     expect(src).not.toMatch(/footer: \{[^}]*position: 'absolute'/);

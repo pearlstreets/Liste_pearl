@@ -3762,7 +3762,14 @@
         "seriesTotal_one": "合計 {{count}} セット",
         "why_reprise_one": "{{count}}日間トレーニングなし：重量を{{pct}}%軽くしています（前回：{{last}}）。数回のトレーニングで元に戻ります。",
         "why_reprise_many": "{{count}}日間トレーニングなし：重量を{{pct}}%軽くしています（前回：{{last}}）。数回のトレーニングで元に戻ります。",
-        "why_reprise_other": "{{count}}日間トレーニングなし：重量を{{pct}}%軽くしています（前回：{{last}}）。数回のトレーニングで元に戻ります。"
+        "why_reprise_other": "{{count}}日間トレーニングなし：重量を{{pct}}%軽くしています（前回：{{last}}）。数回のトレーニングで元に戻ります。",
+        "col_serie": "セット",
+        "col_reps": "回数",
+        "col_duree": "時間",
+        "col_recup": "休憩時間",
+        "col_secondes": "{{n}}秒",
+        "col_seconde": "{{n}}秒",
+        "col_echauffement": "ウォームアップ"
       },
       "mp_annuler": "元に戻す",
       "mp_auto": "毎週アプリに調整を任せる",

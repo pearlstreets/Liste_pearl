@@ -3768,7 +3768,14 @@
         "seriesTotal_other": "{{count}} séries no total",
         "why_reprise_one": "{{count}} dia sem treino: carga reduzida em {{pct}} % (última vez: {{last}}). Volta a subir em poucos treinos.",
         "why_reprise_many": "{{count}} dias sem treino: carga reduzida em {{pct}} % (última vez: {{last}}). Volta a subir em poucos treinos.",
-        "why_reprise_other": "{{count}} dias sem treino: carga reduzida em {{pct}} % (última vez: {{last}}). Volta a subir em poucos treinos."
+        "why_reprise_other": "{{count}} dias sem treino: carga reduzida em {{pct}} % (última vez: {{last}}). Volta a subir em poucos treinos.",
+        "col_serie": "Série",
+        "col_reps": "Repetições",
+        "col_duree": "Duração",
+        "col_recup": "Tempo de recuperação",
+        "col_secondes": "{{n}} segundos",
+        "col_seconde": "{{n}} segundo",
+        "col_echauffement": "Aquecimento"
       },
       "mp_annuler": "Desfazer",
       "mp_auto": "Deixar a app ajustar todas as semanas",

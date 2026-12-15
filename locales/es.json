@@ -3768,7 +3768,14 @@
         "seriesTotal_other": "{{count}} series en total",
         "why_reprise_one": "{{count}} día sin sesión: carga reducida un {{pct}} % (última vez: {{last}}). Vuelve a subir en pocas sesiones.",
         "why_reprise_many": "{{count}} días sin sesión: carga reducida un {{pct}} % (última vez: {{last}}). Vuelve a subir en pocas sesiones.",
-        "why_reprise_other": "{{count}} días sin sesión: carga reducida un {{pct}} % (última vez: {{last}}). Vuelve a subir en pocas sesiones."
+        "why_reprise_other": "{{count}} días sin sesión: carga reducida un {{pct}} % (última vez: {{last}}). Vuelve a subir en pocas sesiones.",
+        "col_serie": "Serie",
+        "col_reps": "Repeticiones",
+        "col_duree": "Duración",
+        "col_recup": "Tiempo de recuperación",
+        "col_secondes": "{{n}} segundos",
+        "col_seconde": "{{n}} segundo",
+        "col_echauffement": "Calentamiento"
       },
       "mp_annuler": "Deshacer",
       "mp_auto": "Dejar que la app ajuste cada semana",

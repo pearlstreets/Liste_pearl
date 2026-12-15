@@ -134,9 +134,13 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('onDoneRef.current = onDonePress');
     expect(src).toContain('if (valideSeule) onDoneRef.current()');
   });
-  test('gros compteur par-dessus l’animation, pastilles, son dans l’en-tête, flamme, carte à partager', () => {
-    const anim = src.indexOf('<AnimLoop');
-    expect(src.indexOf('<CompteurSerie', anim)).toBeGreaterThan(anim);
+  test('compteur dans le bandeau jaune de la colonne des étapes, pastilles, son dans l’en-tête, flamme, carte à partager', () => {
+    // colonne à gauche de l'animation, aucun compteur séparé (demande du 16/12)
+    const col = src.indexOf('<ColonneEtapes');
+    expect(col).toBeGreaterThan(-1);
+    expect(src.indexOf('<AnimLoop', col)).toBeGreaterThan(col);
+    expect(src).not.toContain('CompteurSerie');
+    expect(src).toContain('valeur: nSur(clockOn ? repCount : 0,');
     expect(src).toContain('<PastillesSeries');
     expect(src).toContain('<PastillesConseils ex={cx}');
     expect(src).toContain('<BoutonSon t={t}');

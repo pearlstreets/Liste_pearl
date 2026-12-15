@@ -3911,6 +3911,13 @@
       "pf_weightPlaceholder": "مثال: 70 كغ",
       "av_st_weightNone": "أضيفوا وزنكم لمتابعة تطوره.",
       "sx": {
+        "col_serie": "المجموعة",
+        "col_reps": "التكرارات",
+        "col_duree": "المدة",
+        "col_recup": "وقت الاستشفاء",
+        "col_secondes": "{{n}} ثانية",
+        "col_seconde": "{{n}} ثانية",
+        "col_echauffement": "الإحماء",
         "start": "ابدأ المجموعة",
         "son_couper": "كتم الصوت",
         "son_remettre": "تشغيل الصوت",

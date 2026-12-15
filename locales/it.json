@@ -3768,7 +3768,14 @@
         "seriesTotal_other": "{{count}} serie in totale",
         "why_reprise_one": "{{count}} giorno senza allenamento: carico ridotto del {{pct}}% (ultima volta: {{last}}). Risale in pochi allenamenti.",
         "why_reprise_many": "{{count}} giorni senza allenamento: carico ridotto del {{pct}}% (ultima volta: {{last}}). Risale in pochi allenamenti.",
-        "why_reprise_other": "{{count}} giorni senza allenamento: carico ridotto del {{pct}}% (ultima volta: {{last}}). Risale in pochi allenamenti."
+        "why_reprise_other": "{{count}} giorni senza allenamento: carico ridotto del {{pct}}% (ultima volta: {{last}}). Risale in pochi allenamenti.",
+        "col_serie": "Serie",
+        "col_reps": "Ripetizioni",
+        "col_duree": "Durata",
+        "col_recup": "Tempo di recupero",
+        "col_secondes": "{{n}} secondi",
+        "col_seconde": "{{n}} secondo",
+        "col_echauffement": "Riscaldamento"
       },
       "mp_annuler": "Annulla",
       "mp_auto": "Lasci che l'app regoli ogni settimana",

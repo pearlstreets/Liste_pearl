@@ -3762,7 +3762,14 @@
         "seriesTotal_other": "{{count}} séries au total",
         "why_reprise_one": "{{count}} jour sans séance : charge allégée de {{pct}} % (dernière fois : {{last}}). Elle remonte en quelques séances.",
         "why_reprise_many": "{{count}} jours sans séance : charge allégée de {{pct}} % (dernière fois : {{last}}). Elle remonte en quelques séances.",
-        "why_reprise_other": "{{count}} jours sans séance : charge allégée de {{pct}} % (dernière fois : {{last}}). Elle remonte en quelques séances."
+        "why_reprise_other": "{{count}} jours sans séance : charge allégée de {{pct}} % (dernière fois : {{last}}). Elle remonte en quelques séances.",
+        "col_serie": "Série",
+        "col_reps": "Répétitions",
+        "col_duree": "Durée",
+        "col_recup": "Temps de récupération",
+        "col_secondes": "{{n}} secondes",
+        "col_seconde": "{{n}} seconde",
+        "col_echauffement": "Échauffement"
       },
       "mp_annuler": "Annuler",
       "mp_auto": "Laisser l'app ajuster chaque semaine",

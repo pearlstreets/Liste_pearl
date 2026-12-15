@@ -19,10 +19,14 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { A, TYPE, IconBtn, RingTimer, ProgressSegments, ask } from './kit';
+import { A, TYPE, IconBtn, ProgressSegments, ask } from './kit';
 import { useMuscu } from './MuscuContext';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 import AnimLoop from './AnimLoop';
+import ColonneEtapes from './ColonneEtapes';
+import ChronoRepos from './ChronoRepos';
+import { animFor } from '../../../lib/menus/muscuAnim';
+import { etapeApres, nSur } from '../../../lib/menus/muscuColonne';
 import TempoControl, { useTempo } from './TempoControl';
 import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
 import SoundPills from './SoundPills';
@@ -113,7 +117,8 @@ export default function PlayerLandscape({
   phaseRef.current = phase;
   const sonReposRef = useRef(null);
   useEffect(() => () => clearTimeout(sonReposRef.current), []);
-  const [now, setNow] = useState(Date.now());
+  // Heure courante : redessine pendant le repos (le chrono affiché suit sa propre horloge).
+  const [, setNow] = useState(Date.now());
 
   // Série à faire : celle choisie sur l'écran portrait (exercice sauté, choisi dans la liste) quand il la donne.
   const pickRef = useRef(cursorOf);
@@ -462,9 +467,14 @@ export default function PlayerLandscape({
           (e.rest || 90);
   }
   const minLeft = Math.max(1, Math.round(left / 60));
-  const next = exs[cur.i + 1];
-  const nextEx = next ? exerciseById(next.exId) : null;
-  const restLeft = Math.max(0, Math.ceil((rest.end - now) / 1000));
+  // Colonne des étapes (environ 27 % de la largeur couchée) et hauteurs de ses images, bornées à l'écran.
+  const colW = Math.round(Math.min(240, Math.max(170, H * 0.27)));
+  const libre = Math.max(120, W - 32 - 52 - 21 - 32 - (prenom ? 20 : 0));
+  const hautVignette = Math.round(Math.min(colW * 0.56, libre * 0.56));
+  const hautSuivant = Math.round(Math.min(colW * 0.44, libre * 0.44));
+  const chronoGrand = Math.round(Math.max(90, Math.min(200, W - 200)));
+  // Étape après la série en cours : repos qui suit, ou exercice suivant sans repos (dernière série : rien).
+  const etape = phase === 'work' ? etapeApres(active, cur, pick, restAfter) : { next: null, repos: 0 };
   const sameNext = cur.j > 0; // la série qui vient est de l'exercice qu'on vient de faire
   const curKg = inheritedKg(x, cur.j);
   const info = setInfo ? setInfo(x.exId, curKg, target) : null;
@@ -483,158 +493,134 @@ export default function PlayerLandscape({
               },
             ]}
           >
-            {phase === 'work' ? (
-              <View style={s.workRow}>
-                {/* Colonne de gauche : série en cours, étape suivante, exercice suivant */}
-                <View style={s.left}>
-                  {/* Séance d'une autre personne que la principale : son prénom. */}
-                  {prenom ? (
-                    <Text style={s.pour} numberOfLines={1}>
-                      {t('muscu.seancePour', { prenom })}
-                    </Text>
-                  ) : null}
-                  <View style={s.tileNow}>
-                    <View style={s.tileHead}>
-                      <View style={s.icoNow}>
-                        <Ionicons name="barbell" size={22} color="#fff" />
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <Text style={s.tileNowName} numberOfLines={2}>
-                          {exName(x.exId)}
-                        </Text>
-                        <Text style={s.tileNowSub}>
-                          {t('muscu.av_wk_p_set', { n: cur.j + 1, total: x.sets.length })}
-                        </Text>
-                      </View>
-                    </View>
-                    <View style={s.tileCount}>
-                      <Text style={s.tileCountLab}>
-                        {t(sec ? 'muscu.av_wk_p_secs' : 'muscu.av_wk_p_reps')}
-                      </Text>
-                      <Text style={s.tileCountVal} maxFontSizeMultiplier={1.1}>
-                        {Math.min(count, target)}/{target}
-                      </Text>
-                    </View>
-                    {curKg > 0 ? (
-                      <>
-                        <Text style={s.tileLoad} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                          <Text style={s.tileLoadKg}>{`${fmt(curKg, 2)} kg`}</Text>
-                        </Text>
-                        {/* Disques par côté : sur leur propre ligne, réduits pour tenir en entier */}
-                        {info && info.sideTxt ? (
-                          <Text
-                            style={s.tileSide}
-                            numberOfLines={1}
-                            adjustsFontSizeToFit
-                            minimumFontScale={0.7}
-                            maxFontSizeMultiplier={1.2}
-                          >
-                            {info.sideTxt}
-                          </Text>
-                        ) : null}
-                      </>
-                    ) : null}
-                    {info && info.prevTxt ? (
-                      <Text style={s.tilePrev} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-                        {info.prevTxt}
-                        {info.deltaTxt ? (
-                          <Text style={s.tileDelta}>{`  ${info.deltaTxt}`}</Text>
-                        ) : null}
-                      </Text>
-                    ) : null}
-                  </View>
-                  <View style={s.tile}>
-                    <View style={s.icoSoft}>
-                      <Ionicons name="timer-outline" size={22} color={A.greenMid} />
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <Text style={s.tileTitle} numberOfLines={1}>
-                        {t('muscu.av_wk_p_rest')}
-                      </Text>
-                      <Text style={s.tileSub} numberOfLines={1}>
-                        {t('muscu.wk_sec', { n: x.rest || 90 })}
-                      </Text>
-                    </View>
-                  </View>
-                  {next && nextEx ? (
-                    <View style={s.tile}>
-                      <View style={s.icoSoft}>
-                        <Ionicons name="barbell-outline" size={22} color={A.greenMid} />
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <Text style={s.tileTitle} numberOfLines={1}>
-                          {exName(next.exId)}
-                        </Text>
-                        <Text style={s.tileSub} numberOfLines={1}>
-                          {t('muscu.av_wk_p_sets_of', {
-                            sets: next.sets.length,
-                            reps: next.repsMin || '',
-                          })}
-                        </Text>
-                      </View>
-                    </View>
-                  ) : null}
-                </View>
+            <View style={s.workRow}>
+              {/* Colonne des étapes à gauche (en cours bordée de jaune, suivante en gris), demande du 16/12 */}
+              <View style={[s.left, { width: colW }]}>
+                {/* Séance d'une autre personne que la principale : son prénom. */}
+                {prenom ? (
+                  <Text style={s.pour} numberOfLines={1}>
+                    {t('muscu.seancePour', { prenom })}
+                  </Text>
+                ) : null}
+                <ColonneEtapes
+                  t={t}
+                  largeur={colW}
+                  hautVignette={hautVignette}
+                  hautSuivant={hautSuivant}
+                  repos={phase === 'rest' ? rest : null}
+                  anim={animationSource}
+                  serie={{ label: t('muscu.sx.col_serie', 'Série'), valeur: nSur(cur.j + 1, x.sets.length) }}
+                  reps={
+                    sec
+                      ? { label: t('muscu.sx.col_duree', 'Durée'), valeur: `${nSur(count, target)} s` }
+                      : { label: t('muscu.sx.col_reps', 'Répétitions'), valeur: nSur(count, target) }
+                  }
+                  repsA11y={sec ? undefined : t('muscu.wk_reps_count', { n: Math.min(count, target), total: target })}
+                  reposApres={phase === 'work' ? etape.repos : 0}
+                  suivant={
+                    phase === 'rest'
+                      ? {
+                          anim: animFor(x.exId),
+                          nom: sameNext
+                            ? `${exName(x.exId)}, ${t('muscu.av_wk_p_set', { n: cur.j + 1, total: x.sets.length })}`
+                            : exName(x.exId),
+                        }
+                      : etape.next
+                        ? {
+                            anim: animFor(exs[etape.next.i].exId),
+                            nom: exName(exs[etape.next.i].exId),
+                          }
+                        : null
+                  }
+                />
+              </View>
 
-                {/* Colonne de droite : titre, athlète, progression, boutons */}
-                <View style={s.right}>
-                  <View style={s.titleRow}>
-                    <Text style={s.title} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                      {exName(x.exId)}
+              {/* À droite : titre de la séance, trait fin, étape en cours en gris, grande animation (ou chrono du
+                  repos), progression et boutons */}
+              <View style={s.right}>
+                <View style={s.titleRow}>
+                  <Text style={s.title} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                    {active.name || t('muscu.av_today_sessionOfDay')}
+                  </Text>
+                  <Text style={s.titleSide}>
+                    {t('muscu.av_wk_p_ex', { n: cur.i + 1, total: exs.length })}
+                  </Text>
+                  {soundBtns}
+                  <IconBtn nav name="close" onPress={onClose} label={t('muscu.wk_close')} />
+                </View>
+                <View style={s.trait} />
+                <Text style={s.sousTitre} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                  {phase === 'work' ? exName(x.exId) : t('muscu.sx.col_recup', 'Temps de récupération')}
+                </Text>
+                <View style={s.stage}>
+                  {phase === 'work' ? (
+                    <>
+                      {/* Toucher l'animation compte la répétition (calque sous les réglages). */}
+                      <Pressable
+                        style={s.stageTap}
+                        onPress={repDone}
+                        disabled={sec}
+                        accessibilityRole="button"
+                        accessibilityLabel={t('muscu.rep_done')}
+                      >
+                        {nFrames ? (
+                          <AnimLoop
+                            anim={animationSource}
+                            frame={sec ? undefined : fi}
+                            playing={running}
+                            radius={0}
+                            resizeMode="contain"
+                            style={s.frame}
+                          />
+                        ) : (
+                          <Animated.View
+                            style={[
+                              s.athlete,
+                              {
+                                transform: [
+                                  {
+                                    translateY: bob.interpolate({
+                                      inputRange: [0, 1],
+                                      outputRange: [0, -14],
+                                    }),
+                                  },
+                                ],
+                              },
+                            ]}
+                          >
+                            <View style={s.head} />
+                            <View style={s.torso} />
+                          </Animated.View>
+                        )}
+                      </Pressable>
+                      {!sec ? (
+                        <TempoControl value={tempo} onChange={changeTempo} style={s.tempoStage} />
+                      ) : null}
+                    </>
+                  ) : (
+                    <ChronoRepos rest={rest} size={chronoGrand} texte t={t} />
+                  )}
+                </View>
+                <ProgressSegments total={Math.max(1, total)} current={done} height={4} gap={3} />
+                <View style={s.foot}>
+                  <View style={s.footInfo}>
+                    <Text style={s.footTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                      {[
+                        curKg > 0 ? `${fmt(curKg, 2)} kg` : '',
+                        curKg > 0 && info && info.sideTxt ? info.sideTxt : '',
+                        t('muscu.av_wk_min_left', { n: minLeft }),
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
                     </Text>
-                    <Text style={s.titleSide}>
-                      {t('muscu.av_wk_p_ex', { n: cur.i + 1, total: exs.length })}
-                    </Text>
-                    <IconBtn nav name="close" onPress={onClose} label={t('muscu.wk_close')} />
-                  </View>
-                  <View style={s.stage}>
-                    <View pointerEvents="none" style={s.stageRing} />
-                    {/* Toucher l'animation compte la répétition (calque sous les réglages). */}
-                    <Pressable
-                      style={s.stageTap}
-                      onPress={repDone}
-                      disabled={sec}
-                      accessibilityRole="button"
-                      accessibilityLabel={t('muscu.rep_done')}
-                    >
-                      {nFrames ? (
-                        <AnimLoop
-                          anim={animationSource}
-                          frame={sec ? undefined : fi}
-                          playing={running}
-                          radius={0}
-                          resizeMode="contain"
-                          style={s.frame}
-                        />
-                      ) : (
-                        <Animated.View
-                          style={[
-                            s.athlete,
-                            {
-                              transform: [
-                                {
-                                  translateY: bob.interpolate({
-                                    inputRange: [0, 1],
-                                    outputRange: [0, -14],
-                                  }),
-                                },
-                              ],
-                            },
-                          ]}
-                        >
-                          <View style={s.head} />
-                          <View style={s.torso} />
-                        </Animated.View>
-                      )}
-                    </Pressable>
-                    {soundBtns ? <View style={s.sndStage}>{soundBtns}</View> : null}
-                    {!sec ? (
-                      <TempoControl value={tempo} onChange={changeTempo} style={s.tempoStage} />
+                    {info && info.prevTxt ? (
+                      <Text style={s.footPrev} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                        {info.prevTxt}
+                        {info.deltaTxt ? <Text style={s.tileDelta}>{`  ${info.deltaTxt}`}</Text> : null}
+                      </Text>
                     ) : null}
                   </View>
-                  <ProgressSegments total={Math.max(1, total)} current={done} height={4} gap={3} />
-                  <View style={s.foot}>
-                    <Text style={s.footTxt}>{t('muscu.av_wk_min_left', { n: minLeft })}</Text>
+                  {phase === 'work' ? (
                     <View style={s.btns}>
                       {!sec ? (
                         <TouchableOpacity
@@ -681,71 +667,35 @@ export default function PlayerLandscape({
                         />
                       </TouchableOpacity>
                     </View>
-                  </View>
+                  ) : (
+                    <View style={s.btns}>
+                      <TouchableOpacity
+                        onPress={addRest}
+                        activeOpacity={0.8}
+                        hitSlop={SLOP}
+                        accessibilityRole="button"
+                        style={s.btnWhite}
+                      >
+                        <Text style={[s.btnWhiteTxt, { marginLeft: 0 }]} numberOfLines={1}>
+                          {t('muscu.av_wk_plus15')}
+                        </Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={skipRest}
+                        activeOpacity={0.85}
+                        hitSlop={SLOP}
+                        accessibilityRole="button"
+                        style={s.btnBlack}
+                      >
+                        <Text style={s.btnBlackTxt} numberOfLines={1}>
+                          {t('muscu.wk_rest_skip')}
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  )}
                 </View>
               </View>
-            ) : (
-              <View style={s.restRow}>
-                <View style={s.restRingBox}>
-                  <RingTimer
-                    progress={restLeft / Math.max(1, rest.total)}
-                    size={Math.min(220, W - 70)}
-                    thickness={18}
-                  >
-                    <Text style={s.restNum} maxFontSizeMultiplier={1.1}>
-                      {restLeft}
-                    </Text>
-                    <Text style={s.restUnit}>{t('muscu.av_wk_p_seconds')}</Text>
-                  </RingTimer>
-                </View>
-                <View style={s.restInfo}>
-                  <Text style={s.restKicker}>{t('muscu.av_wk_p_recovery')}</Text>
-                  <Text style={s.restTitle}>{t('muscu.av_wk_p_breathe')}</Text>
-                  <View style={s.restNext}>
-                    <View style={s.icoNext}>
-                      <Ionicons name="barbell" size={22} color={A.greenMid} />
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <Text style={s.restNextLab}>{t('muscu.av_wk_p_then')}</Text>
-                      <Text style={s.restNextName} numberOfLines={2}>
-                        {sameNext
-                          ? `${exName(x.exId)}, ${t('muscu.av_wk_p_set', {
-                              n: cur.j + 1,
-                              total: x.sets.length,
-                            })}`
-                          : exName(x.exId)}
-                      </Text>
-                    </View>
-                  </View>
-                  <View style={s.restBtns}>
-                    <TouchableOpacity
-                      onPress={addRest}
-                      activeOpacity={0.8}
-                      accessibilityRole="button"
-                      style={[s.restBtn, s.restBtnWhite]}
-                    >
-                      <Text style={s.restBtnTxt} numberOfLines={1}>
-                        {t('muscu.av_wk_plus15')}
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={skipRest}
-                      activeOpacity={0.85}
-                      accessibilityRole="button"
-                      style={[s.restBtn, s.restBtnBlack]}
-                    >
-                      <Text style={[s.restBtnTxt, { color: MARCHE.surAccent }]} numberOfLines={1}>
-                        {t('muscu.wk_rest_skip')}
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
-                <View style={s.restClose}>
-                  {soundBtns}
-                  <IconBtn nav name="close" onPress={onClose} label={t('muscu.wk_close')} />
-                </View>
-              </View>
-            )}
+            </View>
           </View>
           {recordAt ? (
             <View pointerEvents="none" style={s.recWrap}>
@@ -768,59 +718,8 @@ const s = creerStyles(() => ({
   rotated: { position: 'absolute', backgroundColor: A.bg, transform: [{ rotate: '90deg' }] },
   body: { flex: 1, paddingTop: 16, paddingBottom: 16 },
   workRow: { flex: 1, flexDirection: 'row' },
-  left: { width: 196, marginRight: 16 },
+  left: { marginRight: 18 },
   pour: { ...TYPO.boutonPetit, color: A.muted, marginBottom: ESPACE.xs },
-  tileNow: {
-    backgroundColor: A.greenMid,
-    borderRadius: RAYON.carte,
-    padding: ESPACE.m,
-    marginBottom: ESPACE.s,
-    shadowColor: '#000',
-    shadowOpacity: 0.06,
-    elevation: 2,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-  },
-  tileHead: { flexDirection: 'row', alignItems: 'center' },
-  icoNow: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 10,
-  },
-  tileNowName: { color: '#fff', fontSize: 13, fontWeight: '700', lineHeight: 16 },
-  tileNowSub: { color: A.greenLight, fontSize: 12, fontWeight: '500', marginTop: 2 },
-  tileCount: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: 'rgba(255,255,255,0.14)',
-    borderRadius: 10,
-    paddingHorizontal: ESPACE.m,
-    height: 40,
-    marginTop: ESPACE.s,
-  },
-  tileCountLab: { color: A.greenLight, fontSize: 12, fontWeight: '600' },
-  tileCountVal: {
-    color: '#fff',
-    fontSize: 20,
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
-  },
-  tileLoad: { color: A.greenLight, fontSize: 12, fontWeight: '600', marginTop: 8, lineHeight: 16 },
-  tileLoadKg: { color: '#fff', fontWeight: '700' },
-  tileSide: {
-    color: A.greenLight,
-    fontSize: 12,
-    fontWeight: '600',
-    marginTop: 2,
-    lineHeight: 15,
-  },
-  tilePrev: { color: A.greenLight, fontSize: 12, fontWeight: '500', marginTop: 4, lineHeight: 16 },
-  tileDelta: { color: '#fff', fontWeight: '700' },
   recWrap: { position: 'absolute', top: 12, left: 0, right: 0, alignItems: 'center' },
   recBadge: {
     flexDirection: 'row',
@@ -836,54 +735,24 @@ const s = creerStyles(() => ({
     elevation: 2,
   },
   recTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
-  tile: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: A.card,
-    borderRadius: RAYON.carte,
-    padding: ESPACE.s,
-    marginBottom: ESPACE.s,
-    shadowColor: '#000',
-    shadowOpacity: 0.06,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-  icoSoft: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: A.greenSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 10,
-  },
-  tileTitle: { fontSize: 13, fontWeight: '700', color: A.ink },
-  tileSub: { fontSize: 12, fontWeight: '500', color: A.muted, marginTop: 1 },
   right: { flex: 1 },
   titleRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
-  title: { ...TYPE.h2, flex: 1, fontSize: 20 },
+  title: { flex: 1, fontSize: 24, lineHeight: 29, fontWeight: '800', letterSpacing: -0.5, color: A.ink },
+  trait: { height: StyleSheet.hairlineWidth * 2, backgroundColor: A.ring },
+  sousTitre: { fontSize: 17, lineHeight: 22, fontWeight: '500', color: A.muted, textAlign: 'center', marginTop: 6, marginBottom: 4 },
+  footInfo: { flex: 1, marginRight: ESPACE.m },
+  footPrev: { ...TYPE.label, fontSize: 12, marginTop: 1 },
+  tileDelta: { color: A.ink, fontWeight: '700' },
   titleSide: { ...TYPE.label, marginHorizontal: ESPACE.s, flexShrink: 0 },
   stage: {
     flex: 1,
-    backgroundColor: MARCHE.reussiFond,
-    borderRadius: RAYON.carte,
+    backgroundColor: A.bg,
     overflow: 'hidden',
     alignItems: 'center',
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
     marginBottom: ESPACE.s,
   },
-  stageTap: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'flex-end' },
-  stageRing: {
-    position: 'absolute',
-    left: '30%',
-    top: -40,
-    width: 250,
-    height: 250,
-    borderRadius: 125,
-    borderWidth: 1.5,
-    borderColor: 'rgba(47,125,56,0.18)',
-  },
+  stageTap: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   frame: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   athlete: { alignItems: 'center', marginBottom: -4 },
   head: { width: 56, height: 56, borderRadius: 28, backgroundColor: A.greenMid, marginBottom: 6 },
@@ -909,6 +778,8 @@ const s = creerStyles(() => ({
     paddingHorizontal: ESPACE.l,
     borderRadius: RAYON.bouton,
     backgroundColor: A.card,
+    borderWidth: 1,
+    borderColor: A.line,
     marginRight: ESPACE.m,
   },
   btnOff: { opacity: 0.45 },
@@ -922,47 +793,5 @@ const s = creerStyles(() => ({
     backgroundColor: A.black,
   },
   btnBlackTxt: { ...TYPO.boutonPetit, color: MARCHE.surAccent },
-  restRow: { flex: 1, flexDirection: 'row', alignItems: 'center' },
-  restRingBox: { marginRight: ESPACE.xl, alignItems: 'center', justifyContent: 'center' },
-  restNum: { fontSize: 64, lineHeight: 66, fontWeight: '700', letterSpacing: -2, color: A.ink },
-  restUnit: { fontSize: 15, fontWeight: '500', color: A.muted, marginTop: 2 },
-  restInfo: { flex: 1 },
-  restKicker: { fontSize: 15, fontWeight: '700', color: A.greenText },
-  restTitle: { ...TYPE.h1, marginTop: ESPACE.xs, marginBottom: ESPACE.m },
-  restNext: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: A.card,
-    borderRadius: RAYON.carte,
-    padding: ESPACE.m,
-    shadowColor: '#000',
-    shadowOpacity: 0.06,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-  icoNext: {
-    width: 48,
-    height: 48,
-    borderRadius: 14,
-    backgroundColor: A.greenSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  restNextLab: { ...TYPE.small },
-  restNextName: { fontSize: 20, fontWeight: '700', letterSpacing: -0.5, color: A.ink },
-  restBtns: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.l },
-  restBtn: {
-    height: TAILLES.bouton,
-    paddingHorizontal: ESPACE.xl,
-    borderRadius: RAYON.bouton,
-    justifyContent: 'center',
-  },
-  restBtnWhite: { backgroundColor: A.card },
-  restBtnBlack: { backgroundColor: A.black },
-  restBtnTxt: { ...TYPO.bouton, color: A.ink },
-  restClose: { position: 'absolute', right: 0, top: 0, flexDirection: 'row', alignItems: 'center' },
-  sndStage: { position: 'absolute', top: 10, right: 10 },
   tempoStage: { position: 'absolute', top: 10, left: 10 },
 }));

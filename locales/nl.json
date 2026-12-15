@@ -3764,7 +3764,14 @@
         "seriesTotal_many": "{{count}} sets in totaal",
         "why_reprise_one": "{{count}} dag zonder training: gewicht {{pct}}% lager (vorige keer: {{last}}). Het loopt in een paar trainingen weer op.",
         "why_reprise_many": "{{count}} dagen zonder training: gewicht {{pct}}% lager (vorige keer: {{last}}). Het loopt in een paar trainingen weer op.",
-        "why_reprise_other": "{{count}} dagen zonder training: gewicht {{pct}}% lager (vorige keer: {{last}}). Het loopt in een paar trainingen weer op."
+        "why_reprise_other": "{{count}} dagen zonder training: gewicht {{pct}}% lager (vorige keer: {{last}}). Het loopt in een paar trainingen weer op.",
+        "col_serie": "Set",
+        "col_reps": "Herhalingen",
+        "col_duree": "Duur",
+        "col_recup": "Hersteltijd",
+        "col_secondes": "{{n}} seconden",
+        "col_seconde": "{{n}} seconde",
+        "col_echauffement": "Opwarming"
       },
       "mp_annuler": "Ongedaan maken",
       "mp_auto": "De app elke week laten aanpassen",
