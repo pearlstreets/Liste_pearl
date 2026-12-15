@@ -129,7 +129,8 @@
     "listeSupprimee": "Lista raderad: {{nom}}",
     "achetesVoirTout": "Visa alla ({{count}})",
     "achetesVoirMoins": "Visa färre",
-    "viderAchetes": "Ta bort köpta"
+    "viderAchetes": "Ta bort köpta",
+    "avancementCoches": "{{n}} av {{total}} avbockade"
   },
   "productsScreen": {
     "clickAndCollect": "Klicka & Hämta",
@@ -1758,7 +1759,8 @@
       },
       "more": "Fler åtgärder",
       "noSteps": "Stegen för det här receptet är inte tillgängliga än.",
-      "alcoholNotice": "Det här receptet innehåller alkohol. Överkonsumtion av alkohol är skadligt för hälsan. Drick med måtta."
+      "alcoholNotice": "Det här receptet innehåller alkohol. Överkonsumtion av alkohol är skadligt för hälsan. Drick med måtta.",
+      "dejaSur": "{{n}} av {{total}} redan hemma"
     },
     "course": {
       "plat": "Varmrätt",
@@ -4040,7 +4042,10 @@
       "reprise_garde_record_other": "Ditt rekord på {{count}} veckor i rad finns kvar.",
       "reprise_go": "Kör",
       "reprise_garder": "Behåll mina vikter",
-      "compo_surtitre": "Vi förbereder ditt program"
+      "compo_surtitre": "Vi förbereder ditt program",
+      "surMesure_surtitre": "Skräddarsytt pass",
+      "surMesure_question": "Vad vill du träna?",
+      "surMesure_idees": "Eller välj en idé"
     },
     "courses": {
       "byAisle": "Per avdelning",

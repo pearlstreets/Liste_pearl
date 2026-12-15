@@ -129,7 +129,8 @@
     "listeSupprimee": "Lista eliminada: {{nom}}",
     "achetesVoirTout": "Ver tudo ({{count}})",
     "achetesVoirMoins": "Ver menos",
-    "viderAchetes": "Remover os comprados"
+    "viderAchetes": "Remover os comprados",
+    "avancementCoches": "{{n}} de {{total}} marcados"
   },
   "productsScreen": {
     "clickAndCollect": "Compre e Retire",
@@ -1759,7 +1760,8 @@
       },
       "more": "Mais ações",
       "noSteps": "Os passos desta receita ainda não estão disponíveis.",
-      "alcoholNotice": "Esta receita contém álcool. O abuso de álcool é perigoso para a saúde. Consuma com moderação."
+      "alcoholNotice": "Esta receita contém álcool. O abuso de álcool é perigoso para a saúde. Consuma com moderação.",
+      "dejaSur": "{{n}} de {{total}} já em casa"
     },
     "course": {
       "plat": "Prato principal",
@@ -4042,7 +4044,10 @@
       "reprise_garde_record_other": "O seu recorde de {{count}} semanas seguidas foi mantido.",
       "reprise_go": "Vamos lá",
       "reprise_garder": "Manter as minhas cargas",
-      "compo_surtitre": "Preparando seu programa"
+      "compo_surtitre": "Preparando seu programa",
+      "surMesure_surtitre": "Treino sob medida",
+      "surMesure_question": "O que você quer treinar?",
+      "surMesure_idees": "Ou escolha uma ideia"
     },
     "courses": {
       "byAisle": "Por corredor",

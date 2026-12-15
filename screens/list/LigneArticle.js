@@ -50,7 +50,7 @@ function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, t, tMe
   if (readOnly) {
     // Vue lecture seule d'une liste partagée par quelqu'un d'autre.
     return (
-      <View style={[lstyles.card, isCrossed && { opacity: 0.55 }]}>
+      <View style={[lstyles.card, isCrossed && { opacity: 0.45 }]}>
         {caseAchete}
         <View style={{ flex: 1, marginLeft: 12 }}>{nom}</View>
       </View>
@@ -80,12 +80,12 @@ function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, t, tMe
         style={[styles.pasBtn, minimum && styles.pasBtnOff]}
         accessibilityRole="button" accessibilityState={{ disabled: minimum }}
         accessibilityLabel={`${t('listeAvancee.diminuer', 'Diminuer la quantité')}, ${paquet.name}`}>
-        <Ionicons name="remove" size={14} color={THEME.muted} />
+        <Ionicons name="remove" size={16} color={THEME.ink} />
       </TouchableOpacity>
       <View style={styles.pasEcart} />
       <TouchableOpacity onPress={() => onQte(item, 1)} activeOpacity={0.6} hitSlop={ZONE_PAS} style={styles.pasBtn}
         accessibilityRole="button" accessibilityLabel={`${t('listeAvancee.augmenter', 'Augmenter la quantité')}, ${paquet.name}`}>
-        <Ionicons name="add" size={14} color={THEME.muted} />
+        <Ionicons name="add" size={16} color={THEME.ink} />
       </TouchableOpacity>
     </View>
   ) : null;
@@ -94,7 +94,7 @@ function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, t, tMe
     <Pressable
       onLongPress={drag}
       delayLongPress={220}
-      style={({ pressed }) => [lstyles.card, isCrossed && { opacity: 0.62 }, pressed && drag && { opacity: 0.9 }]}
+      style={({ pressed }) => [lstyles.card, isCrossed && { opacity: 0.45 }, pressed && drag && { opacity: 0.9 }]}
       accessibilityHint={drag ? t('listScreen.dragHint', 'Appui long pour déplacer') : undefined}
     >
       <TouchableOpacity onPress={() => onToggleCrossed(item.id, item)} activeOpacity={0.7} hitSlop={ZONE}
@@ -120,9 +120,9 @@ function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, t, tMe
 
 const styles = creerStyles(() => ({
   pas: { flexDirection: 'row', alignItems: 'center', marginLeft: 8, flexShrink: 0 },
-  pasBtn: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.card, alignItems: 'center', justifyContent: 'center' },
+  pasBtn: { width: 32, height: 32, minWidth: 32, borderRadius: 16, flexShrink: 0, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center' },
   pasBtnOff: { opacity: 0.35 },
-  pasEcart: { width: 12 },
+  pasEcart: { width: 10 },
   qteDevant: { fontWeight: '700', color: THEME.terra },
   qteDevantBarre: { color: THEME.faint },
 }));

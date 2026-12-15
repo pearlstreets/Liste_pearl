@@ -129,7 +129,8 @@
     "listeSupprimee": "Liste supprimée : {{nom}}",
     "achetesVoirTout": "Voir tout ({{count}})",
     "achetesVoirMoins": "Voir moins",
-    "viderAchetes": "Retirer les achetés"
+    "viderAchetes": "Retirer les achetés",
+    "avancementCoches": "{{n}} cochés sur {{total}}"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -1756,7 +1757,8 @@
       },
       "more": "Plus d’actions",
       "noSteps": "Les étapes de cette recette ne sont pas encore disponibles.",
-      "alcoholNotice": "Cette recette contient de l'alcool. L'abus d'alcool est dangereux pour la santé. À consommer avec modération."
+      "alcoholNotice": "Cette recette contient de l'alcool. L'abus d'alcool est dangereux pour la santé. À consommer avec modération.",
+      "dejaSur": "{{n}} sur {{total}} déjà chez vous"
     },
     "course": {
       "plat": "Plat",
@@ -4036,7 +4038,10 @@
       "reprise_garde_record_other": "Votre record de {{count}} semaines d'affilée est gardé.",
       "reprise_go": "C'est parti",
       "reprise_garder": "Garder mes charges",
-      "compo_surtitre": "On prépare votre programme"
+      "compo_surtitre": "On prépare votre programme",
+      "surMesure_surtitre": "Séance sur mesure",
+      "surMesure_question": "Que voulez-vous travailler ?",
+      "surMesure_idees": "Ou choisissez une idée"
     },
     "courses": {
       "byAisle": "Par rayon",

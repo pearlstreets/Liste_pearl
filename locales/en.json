@@ -129,7 +129,8 @@
     "listeSupprimee": "List deleted: {{nom}}",
     "achetesVoirTout": "See all ({{count}})",
     "achetesVoirMoins": "See less",
-    "viderAchetes": "Remove bought items"
+    "viderAchetes": "Remove bought items",
+    "avancementCoches": "{{n}} of {{total}} checked"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -1758,7 +1759,8 @@
       },
       "more": "More actions",
       "noSteps": "The steps for this recipe aren't available yet.",
-      "alcoholNotice": "This recipe contains alcohol. Alcohol abuse is dangerous for your health. Drink in moderation."
+      "alcoholNotice": "This recipe contains alcohol. Alcohol abuse is dangerous for your health. Drink in moderation.",
+      "dejaSur": "{{n}} of {{total}} already at home"
     },
     "course": {
       "plat": "Main course",
@@ -4040,7 +4042,10 @@
       "reprise_garde_record_other": "Your record of {{count}} weeks in a row is kept.",
       "reprise_go": "Let's go",
       "reprise_garder": "Keep my loads",
-      "compo_surtitre": "Preparing your programme"
+      "compo_surtitre": "Preparing your programme",
+      "surMesure_surtitre": "Custom workout",
+      "surMesure_question": "What do you want to work on?",
+      "surMesure_idees": "Or pick an idea"
     },
     "courses": {
       "byAisle": "By aisle",

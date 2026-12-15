@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Pressable, Alert, Linking } from "react-native";
-import { MARCHE, TAILLES } from "../../components/ui/marche";
+import { MARCHE, TAILLES, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { Ionicons } from "../../components/ui/IoniconsSens";
@@ -9,9 +9,10 @@ import PucesSuggestions from './PucesSuggestions';
 import { creerStyles } from '../../components/ui/apparence';
 import { demarrerDictee, arreterDictee, annulerDictee } from '../../lib/natif/dictee';
 
-// En-tête de Ma Liste.
-// Ligne 1 : sélecteur de liste (nom, puis « N articles » et l'état de synchro)
-// à gauche ; Scanner, Partage (pastille des demandes reçues) et ⋯ à droite.
+// En-tête de Ma Liste : carte héros sombre.
+// Haut : surtitre « MA LISTE » ; Scanner, Partage (pastille des demandes reçues) et ⋯ dans des ronds.
+// Bas : sélecteur de liste (nom, « cochés sur total », « N articles » et l'état de synchro)
+// à gauche ; anneau vert fluo « cochés/total » à droite.
 // Ligne 2 : champ « Ajouter un article ». Le texte du champ est local : la
 // saisie ne re-rend pas toute la liste.
 // Mode sélection (ouvert seulement par « Sélectionner » du menu ⋯) : l'en-tête
@@ -24,7 +25,7 @@ import { demarrerDictee, arreterDictee, annulerDictee } from '../../lib/natif/di
 // dicté s'écrit dans le champ pendant l'écoute (état local : la liste ne se re-rend pas), puis est remis au
 // parent (`onDicteeFinie(texte)`) qui en fait des articles ; le champ retrouve son texte d'avant.
 export default function EnteteListe({
-  t, readOnly, nomListe, nbArticles, etatSynchro, nbAcces, nbDemandes,
+  t, readOnly, nomListe, nbArticles, nbAchetes = 0, etatSynchro, nbAcces, nbDemandes,
   onOuvrirListes, onScanner, scanBusy, onPartage, onMenu, onAjouter, inputRef,
   modeSelection, toutCoche, nbCoches, onToutSelectionner, onSupprimerSelection, onFinSelection,
   peutAjouter = !readOnly, libellePartage, suggestionsPour, onChoisirPuce, titreHabituels, libelleAjouterNom,
@@ -94,53 +95,74 @@ export default function EnteteListe({
   if (readOnly) morceaux.push(libellePartage || t('listScreen.readOnlyShared', 'Liste partagée · lecture seule'));
   else if (etatSynchro) morceaux.push(etatSynchro);
 
+  const totalAvancement = nbArticles || 0;
+  const cochesAvancement = Math.min(nbAchetes || 0, totalAvancement);
+
   return (
     <View style={lstyles.header}>
-      <View style={lstyles.headerRow}>
-        <Pressable onPress={onOuvrirListes} style={lstyles.selecteur} accessibilityRole="button"
-          accessibilityLabel={`${t('listScreen.chooseList', 'Choisir une liste')}, ${nomListe}`}>
-          <View style={lstyles.selecteurLigne}>
-            <Text style={lstyles.titreListe} numberOfLines={1}>{nomListe}</Text>
-            <Ionicons name="chevron-down" size={20} color={THEME.faint} style={{ marginLeft: 4, flexShrink: 0 }} />
-          </View>
-          <View style={lstyles.etatLigne}>
-            <Text style={lstyles.etatTxt} numberOfLines={1}>{morceaux.join(' · ')}</Text>
-            {!readOnly && nbAcces > 0 ? (
-              <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 8, flexShrink: 0 }}
-                accessible accessibilityLabel={`${t('listScreen.grantedTitle', 'Qui a accès à ma liste')} : ${nbAcces}`}>
-                <Ionicons name="people-outline" size={14} color={THEME.muted} />
-                <Text style={[lstyles.etatTxt, { marginLeft: 4, fontVariant: ['tabular-nums'] }]}>{nbAcces}</Text>
-              </View>
-            ) : null}
-          </View>
-        </Pressable>
+      <View style={heros.carte}>
+        <View style={heros.ligneHaut}>
+          <Text style={heros.surtitre} numberOfLines={1}>{t('tabs.myList')}</Text>
+          {!readOnly && (
+            <TouchableOpacity onPress={onScanner} disabled={scanBusy} activeOpacity={0.8} style={heros.icone}
+              accessibilityRole="button" accessibilityLabel={t('listScreen.videScanner')} accessibilityState={{ busy: !!scanBusy }}>
+              {scanBusy
+                ? <ActivityIndicator size="small" color={MARCHE.accent} />
+                : <Ionicons name="scan-outline" size={20} color={MARCHE.accent} />}
+            </TouchableOpacity>
+          )}
+          {!readOnly && onPartage && (
+            <TouchableOpacity onPress={onPartage} activeOpacity={0.8} style={heros.icone}
+              accessibilityRole="button"
+              accessibilityLabel={nbDemandes > 0 ? `${t('profile.listShares')}, ${t('counts.pendingRequests', { count: nbDemandes })}` : t('profile.listShares')}>
+              <Ionicons name="share-social-outline" size={20} color={MARCHE.accent} />
+              {nbDemandes > 0 && (
+                <View style={lstyles.badge}>
+                  <Text style={lstyles.badgeTxt} numberOfLines={1}>{nbDemandes}</Text>
+                </View>
+              )}
+            </TouchableOpacity>
+          )}
+          {!readOnly && (
+            <TouchableOpacity onPress={onMenu} activeOpacity={0.8} style={heros.icone}
+              accessibilityRole="button" accessibilityLabel={t('listScreen.plusDOptions', "Plus d'options")}>
+              <Ionicons name="ellipsis-horizontal" size={20} color={MARCHE.accent} />
+            </TouchableOpacity>
+          )}
+        </View>
 
-        {!readOnly && (
-          <TouchableOpacity onPress={onScanner} disabled={scanBusy} activeOpacity={0.8} style={[lstyles.iconeBtn, natifStyles.iconeVert]}
-            accessibilityRole="button" accessibilityLabel={t('listScreen.videScanner')} accessibilityState={{ busy: !!scanBusy }}>
-            {scanBusy
-              ? <ActivityIndicator size="small" color={THEME.brandDark} />
-              : <Ionicons name="scan-outline" size={20} color={THEME.brandDark} />}
-          </TouchableOpacity>
-        )}
-        {!readOnly && onPartage && (
-          <TouchableOpacity onPress={onPartage} activeOpacity={0.8} style={[lstyles.iconeBtn, natifStyles.iconeVert]}
-            accessibilityRole="button"
-            accessibilityLabel={nbDemandes > 0 ? `${t('profile.listShares')}, ${t('counts.pendingRequests', { count: nbDemandes })}` : t('profile.listShares')}>
-            <Ionicons name="share-social-outline" size={20} color={THEME.brandDark} />
-            {nbDemandes > 0 && (
-              <View style={lstyles.badge}>
-                <Text style={lstyles.badgeTxt} numberOfLines={1}>{nbDemandes}</Text>
-              </View>
-            )}
-          </TouchableOpacity>
-        )}
-        {!readOnly && (
-          <TouchableOpacity onPress={onMenu} activeOpacity={0.8} style={[lstyles.iconeBtn, natifStyles.iconeVert]}
-            accessibilityRole="button" accessibilityLabel={t('listScreen.plusDOptions', "Plus d'options")}>
-            <Ionicons name="ellipsis-horizontal" size={20} color={THEME.brandDark} />
-          </TouchableOpacity>
-        )}
+        <View style={heros.ligneBas}>
+          <Pressable onPress={onOuvrirListes} style={lstyles.selecteur} accessibilityRole="button"
+            accessibilityLabel={`${t('listScreen.chooseList', 'Choisir une liste')}, ${nomListe}`}>
+            <View style={lstyles.selecteurLigne}>
+              <Text style={heros.nom} numberOfLines={1}>{nomListe}</Text>
+              <Ionicons name="chevron-down" size={20} color="rgba(255,255,255,0.7)" style={{ marginLeft: 4, flexShrink: 0 }} />
+            </View>
+            {totalAvancement > 0 ? (
+              <Text style={heros.avancement} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {t('listScreen.avancementCoches', { n: cochesAvancement, total: totalAvancement, defaultValue: '{{n}} cochés sur {{total}}' })}
+              </Text>
+            ) : null}
+            <View style={lstyles.etatLigne}>
+              <Text style={heros.etat} numberOfLines={1}>{morceaux.join(' · ')}</Text>
+              {!readOnly && nbAcces > 0 ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 8, flexShrink: 0 }}
+                  accessible accessibilityLabel={`${t('listScreen.grantedTitle', 'Qui a accès à ma liste')} : ${nbAcces}`}>
+                  <Ionicons name="people-outline" size={14} color="rgba(255,255,255,0.7)" />
+                  <Text style={[heros.etat, { marginLeft: 4, fontVariant: ['tabular-nums'] }]}>{nbAcces}</Text>
+                </View>
+              ) : null}
+            </View>
+          </Pressable>
+          {totalAvancement > 0 ? (
+            <View style={heros.anneau} accessible
+              accessibilityLabel={t('listScreen.avancementCoches', { n: cochesAvancement, total: totalAvancement, defaultValue: '{{n}} cochés sur {{total}}' })}>
+              <Text style={heros.anneauTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {cochesAvancement}/{totalAvancement}
+              </Text>
+            </View>
+          ) : null}
+        </View>
       </View>
 
       {scanBusy && (
@@ -152,7 +174,7 @@ export default function EnteteListe({
 
       {peutAjouter && (
         <View style={lstyles.inputWrap}>
-          <View style={{ flex: 1, height: TAILLES.champ, justifyContent: 'center' }}>
+          <View style={pilule.champ}>
           <TextInput
             ref={inputRef}
             autoCorrect={true}
@@ -166,7 +188,7 @@ export default function EnteteListe({
             placeholder={ecoute ? t('natif.dicteeEcoute') : t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}
             placeholderTextColor={THEME.faint}
             numberOfLines={1}
-            style={[lstyles.input, dicteePossible && { paddingEnd: 48 }]}
+            style={pilule.saisie}
             editable={!ecoute}
             returnKeyType="done"
             blurOnSubmit={false}
@@ -174,25 +196,27 @@ export default function EnteteListe({
           />
           {dicteePossible && (
             <TouchableOpacity onPress={basculerDictee} activeOpacity={0.85}
-              style={[natifStyles.micBtn, ecoute && natifStyles.micBtnOn]}
+              style={[pilule.rond, pilule.micro, ecoute && pilule.microOn]}
               accessibilityRole="button"
               accessibilityLabel={ecoute ? t('natif.dicteeArreter') : t('natif.dicter')}
               accessibilityState={{ selected: ecoute }}
               hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-              <Ionicons name={ecoute ? 'mic' : 'mic-outline'} size={20} color={ecoute ? MARCHE.surAccent : THEME.ink} />
+              <Ionicons name={ecoute ? 'mic' : 'mic-outline'} size={18} color={ecoute ? MARCHE.surAccent : MARCHE.accent} />
             </TouchableOpacity>
           )}
-          </View>
           {onScanCode && (
-            <TouchableOpacity onPress={onScanCode} activeOpacity={0.85} style={lstyles.addBtn}
+            <TouchableOpacity onPress={onScanCode} activeOpacity={0.85} style={[pilule.rond, pilule.gris]}
+              hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
               accessibilityRole="button" accessibilityLabel={t('natif.scannerA11y')}>
-              <Ionicons name="barcode-outline" size={22} color={MARCHE.ink} />
+              <Ionicons name="barcode-outline" size={18} color={THEME.ink} />
             </TouchableOpacity>
           )}
-          <TouchableOpacity onPress={() => ajouter(false)} activeOpacity={0.85} style={[lstyles.addBtn, natifStyles.ajoutVert]}
+          <TouchableOpacity onPress={() => ajouter(false)} activeOpacity={0.85} style={[pilule.rond, pilule.ajout]}
+            hitSlop={{ top: 6, bottom: 6, left: 4, right: 6 }}
             accessibilityRole="button" accessibilityLabel={t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}>
-            <Ionicons name="add" size={26} color={MARCHE.surAccent} />
+            <Ionicons name="add" size={24} color={MARCHE.surAccent} />
           </TouchableOpacity>
+          </View>
         </View>
       )}
       {peutAjouter && (
@@ -208,11 +232,31 @@ export default function EnteteListe({
   );
 }
 
-// Bouton micro posé dans le champ d'ajout (dictée), à droite en lecture gauche-droite.
-// Boutons du haut en vert pâle et « + » d'ajout en vert de l'app : écran moins vide.
-const natifStyles = creerStyles(() => ({
-  iconeVert: { backgroundColor: MARCHE.terraSoft, borderColor: MARCHE.terraSoft },
-  ajoutVert: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
-  micBtn: { position: 'absolute', end: 6, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  micBtnOn: { backgroundColor: MARCHE.accent },
+// Carte héros sombre (style Muscu) : surtitre vert fluo, nom de la liste, avancement
+// « cochés sur total » et anneau vert fluo ; icônes du haut dans des ronds translucides.
+const ROND_ANNEAU = 64;
+const heros = creerStyles(() => ({
+  carte: { backgroundColor: '#14211A', borderRadius: 20, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16 },
+  ligneHaut: { flexDirection: 'row', alignItems: 'center' },
+  surtitre: { flex: 1, minWidth: 0, color: MARCHE.accent, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
+  icone: { width: 40, height: 40, minWidth: 40, borderRadius: 20, flexShrink: 0, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
+  ligneBas: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+  nom: { fontSize: 26, fontWeight: '800', color: '#FFFFFF', letterSpacing: -0.5, lineHeight: 32, flexShrink: 1 },
+  avancement: { marginTop: 2, fontSize: 14, fontWeight: '600', color: '#FFFFFF', fontVariant: ['tabular-nums'] },
+  etat: { ...TYPO.detail, color: 'rgba(255,255,255,0.7)', flexShrink: 1 },
+  anneau: { width: ROND_ANNEAU, height: ROND_ANNEAU, minWidth: ROND_ANNEAU, borderRadius: ROND_ANNEAU / 2, flexShrink: 0, borderWidth: 3, borderColor: MARCHE.accent, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
+  anneauTxt: { color: MARCHE.accent, fontSize: 16, fontWeight: '800', fontVariant: ['tabular-nums'] },
+}));
+
+// Champ d'ajout en pilule : micro dans un rond sombre, code-barres dans un rond gris,
+// « + » dans un rond vert fluo.
+const ROND_CHAMP = 36;
+const pilule = creerStyles(() => ({
+  champ: { flex: 1, height: TAILLES.champ + 4, flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: (TAILLES.champ + 4) / 2, borderWidth: 1, borderColor: THEME.borderInput, paddingStart: 18, paddingEnd: 6 },
+  saisie: { flex: 1, height: '100%', fontSize: 15, color: THEME.ink, paddingVertical: 0 },
+  rond: { width: ROND_CHAMP, height: ROND_CHAMP, minWidth: ROND_CHAMP, borderRadius: ROND_CHAMP / 2, flexShrink: 0, alignItems: 'center', justifyContent: 'center', marginStart: 6 },
+  micro: { backgroundColor: '#14211A' },
+  microOn: { backgroundColor: MARCHE.accent },
+  gris: { backgroundColor: THEME.subtle },
+  ajout: { backgroundColor: MARCHE.accent },
 }));

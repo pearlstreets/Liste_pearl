@@ -129,7 +129,8 @@
     "listeSupprimee": "清单已删除：{{nom}}",
     "achetesVoirTout": "查看全部（{{count}}）",
     "achetesVoirMoins": "收起",
-    "viderAchetes": "移除已购商品"
+    "viderAchetes": "移除已购商品",
+    "avancementCoches": "已勾选 {{n}}/{{total}}"
   },
   "productsScreen": {
     "clickAndCollect": "点击并收取",
@@ -1756,7 +1757,8 @@
       },
       "more": "更多操作",
       "noSteps": "此食谱的步骤暂不可用。",
-      "alcoholNotice": "本食谱含有酒精。过量饮酒有害健康。请适量饮用。"
+      "alcoholNotice": "本食谱含有酒精。过量饮酒有害健康。请适量饮用。",
+      "dejaSur": "{{total}} 种中已有 {{n}} 种"
     },
     "course": {
       "plat": "主菜",
@@ -4036,7 +4038,10 @@
       "reprise_garde_record_other": "您连续{{count}}周的最佳记录已保留。",
       "reprise_go": "开始",
       "reprise_garder": "保留我的重量",
-      "compo_surtitre": "正在准备你的计划"
+      "compo_surtitre": "正在准备你的计划",
+      "surMesure_surtitre": "定制训练",
+      "surMesure_question": "你想练哪里?",
+      "surMesure_idees": "或选择一个想法"
     },
     "courses": {
       "byAisle": "按货架",

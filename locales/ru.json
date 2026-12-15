@@ -130,7 +130,8 @@
     "listeSupprimee": "Список удалён: {{nom}}",
     "achetesVoirTout": "Показать все ({{count}})",
     "achetesVoirMoins": "Свернуть",
-    "viderAchetes": "Убрать купленные"
+    "viderAchetes": "Убрать купленные",
+    "avancementCoches": "Отмечено {{n}} из {{total}}"
   },
   "productsScreen": {
     "clickAndCollect": "Заказать и забрать",
@@ -1768,7 +1769,8 @@
       },
       "more": "Другие действия",
       "noSteps": "Шаги этого рецепта пока недоступны.",
-      "alcoholNotice": "Этот рецепт содержит алкоголь. Чрезмерное употребление алкоголя вредит здоровью. Употребляйте умеренно."
+      "alcoholNotice": "Этот рецепт содержит алкоголь. Чрезмерное употребление алкоголя вредит здоровью. Употребляйте умеренно.",
+      "dejaSur": "{{n}} из {{total}} уже дома"
     },
     "course": {
       "plat": "Основное блюдо",
@@ -4190,7 +4192,10 @@
       "reprise_garde_record_other": "Ваш рекорд в {{count}} недели подряд сохранён.",
       "reprise_go": "Поехали",
       "reprise_garder": "Оставить мои веса",
-      "compo_surtitre": "Готовим вашу программу"
+      "compo_surtitre": "Готовим вашу программу",
+      "surMesure_surtitre": "Тренировка под вас",
+      "surMesure_question": "Что хотите проработать?",
+      "surMesure_idees": "Или выберите идею"
     },
     "courses": {
       "byAisle": "По отделам",

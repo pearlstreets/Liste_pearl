@@ -129,7 +129,8 @@
     "listeSupprimee": "Liste gelöscht: {{nom}}",
     "achetesVoirTout": "Alle anzeigen ({{count}})",
     "achetesVoirMoins": "Weniger anzeigen",
-    "viderAchetes": "Gekaufte entfernen"
+    "viderAchetes": "Gekaufte entfernen",
+    "avancementCoches": "{{n}} von {{total}} abgehakt"
   },
   "productsScreen": {
     "clickAndCollect": "Abholen",
@@ -1756,7 +1757,8 @@
       },
       "more": "Weitere Aktionen",
       "noSteps": "Die Schritte für dieses Rezept sind noch nicht verfügbar.",
-      "alcoholNotice": "Dieses Rezept enthält Alkohol. Übermäßiger Alkoholkonsum ist gesundheitsschädlich. In Maßen genießen."
+      "alcoholNotice": "Dieses Rezept enthält Alkohol. Übermäßiger Alkoholkonsum ist gesundheitsschädlich. In Maßen genießen.",
+      "dejaSur": "{{n}} von {{total}} schon zu Hause"
     },
     "course": {
       "plat": "Hauptgericht",
@@ -4038,7 +4040,10 @@
       "reprise_garde_record_other": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
       "reprise_go": "Los geht's",
       "reprise_garder": "Meine Gewichte behalten",
-      "compo_surtitre": "Wir bereiten dein Programm vor"
+      "compo_surtitre": "Wir bereiten dein Programm vor",
+      "surMesure_surtitre": "Training nach Maß",
+      "surMesure_question": "Was möchtest du trainieren?",
+      "surMesure_idees": "Oder wähle eine Idee"
     },
     "courses": {
       "byAisle": "Nach Regal",

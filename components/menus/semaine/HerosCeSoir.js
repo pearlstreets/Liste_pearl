@@ -14,6 +14,10 @@ import { cuisineEnCours } from '../../../lib/menus/menusElan';
 import { leger } from '../../../lib/natif/haptique';
 
 const BLANC = '#FFFFFF';
+// Fond fixe des cartes sombres (style Muscu), même en thème sombre.
+const FOND = '#14211A';
+// Vignette ronde de la photo du plat.
+const PHOTO = 76;
 const BLANC_DOUX = 'rgba(255,255,255,0.72)';
 
 /**
@@ -101,24 +105,32 @@ export default memo(function HerosCeSoir({
         accessibilityRole={onOpen ? 'button' : undefined}
         accessibilityLabel={[kicker, titre, sous].filter(Boolean).join('. ')}
       >
-        {recipe ? (
-          <View style={s.photo}>
-            <RecipeVisual recipe={recipe} ingredients={ingredients} height={150} radius={16} />
+        <View style={[s.tete, rangee]}>
+          <View style={s.texte}>
+            {kicker ? (
+              <Text style={s.kicker} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+                {kicker}
+              </Text>
+            ) : null}
+            <Text
+              style={[s.nom, kicker && s.nomSousKicker]}
+              numberOfLines={2}
+              maxFontSizeMultiplier={MAX_FONT}
+            >
+              {titre}
+            </Text>
+            {sous ? (
+              <Text style={s.sous} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
+                {sous}
+              </Text>
+            ) : null}
           </View>
-        ) : null}
-        {kicker ? (
-          <Text style={s.kicker} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
-            {kicker}
-          </Text>
-        ) : null}
-        <Text style={[s.nom, kicker && s.nomSousKicker]} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
-          {titre}
-        </Text>
-        {sous ? (
-          <Text style={s.sous} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
-            {sous}
-          </Text>
-        ) : null}
+          {recipe ? (
+            <View style={s.photo}>
+              <RecipeVisual recipe={recipe} ingredients={ingredients} height={PHOTO} round />
+            </View>
+          ) : null}
+        </View>
       </Tete>
       {children}
       {action ? (
@@ -151,8 +163,8 @@ export default memo(function HerosCeSoir({
 const s = creerStyles(() => ({
   heros: {
     padding: ESPACE.l,
-    borderRadius: 24,
-    backgroundColor: MARCHE.surAccent,
+    borderRadius: 20,
+    backgroundColor: FOND,
     overflow: 'hidden',
     borderWidth: SOMBRE ? 1 : 0,
     borderColor: 'rgba(255,255,255,0.08)',
@@ -166,12 +178,24 @@ const s = creerStyles(() => ({
     backgroundColor: MARCHE.accent,
     opacity: 0.12,
   },
-  photo: { marginBottom: ESPACE.m, borderRadius: 16, overflow: 'hidden' },
+  tete: { flexDirection: 'row', alignItems: 'center', columnGap: ESPACE.m },
+  texte: { flex: 1, minWidth: 0 },
+  photo: {
+    width: PHOTO + 6,
+    height: PHOTO + 6,
+    borderRadius: (PHOTO + 6) / 2,
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 3,
+    borderColor: MARCHE.accent,
+    overflow: 'hidden',
+  },
   kicker: {
     fontSize: 12,
     lineHeight: 16,
-    fontWeight: '700',
-    letterSpacing: 1,
+    fontWeight: '800',
+    letterSpacing: 0.6,
     textTransform: 'uppercase',
     color: MARCHE.accent,
   },
@@ -194,7 +218,7 @@ const s = creerStyles(() => ({
   boutonBloc: { marginTop: ESPACE.l },
   bouton: {
     height: TAILLES.bouton,
-    borderRadius: 14,
+    borderRadius: TAILLES.bouton / 2,
     backgroundColor: MARCHE.accent,
     flexDirection: 'row',
     alignItems: 'center',

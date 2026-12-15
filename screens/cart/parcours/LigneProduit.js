@@ -37,7 +37,7 @@ export default function LigneProduit({ item, coche, onCocher, onQuantite, onReti
           {coche ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
         </View>
       </TouchableOpacity>
-      <View style={{ marginLeft: 12 }}>
+      <View style={[ps.vignetteRonde, { marginLeft: 12 }]}>
         <VignetteProduit uri={item.image} name={item.name || item.title} size={60} />
       </View>
       <View style={ps.ligneCorps}>
@@ -50,10 +50,10 @@ export default function LigneProduit({ item, coche, onCocher, onQuantite, onReti
               accessibilityLabel={t('cart.qtyMinus', 'moins')}>
               <Ionicons name="remove" size={16} color={THEME.ink} />
             </RepeatButton>
-            <Text style={ps.stepQty}>{qty}</Text>
-            <RepeatButton onPress={() => onQuantite(1)} onLongAction={() => onQuantite(1)} style={ps.stepBtn}
+            <Text style={ps.stepQty} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{qty}</Text>
+            <RepeatButton onPress={() => onQuantite(1)} onLongAction={() => onQuantite(1)} style={[ps.stepBtn, ps.stepBtnPlus]}
               accessibilityLabel={t('cart.qtyPlus', 'plus')}>
-              <Ionicons name="add" size={16} color={THEME.ink} />
+              <Ionicons name="add" size={16} color={MARCHE.accent} />
             </RepeatButton>
           </View>
           {onChanger ? (
@@ -65,7 +65,7 @@ export default function LigneProduit({ item, coche, onCocher, onQuantite, onReti
         </View>
       </View>
       <View style={ps.ligneCote}>
-        <Text style={ps.lignePrix}>{fmtPrice(Number(item.price || 0) * qty)}</Text>
+        <Text style={ps.lignePrix} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{fmtPrice(Number(item.price || 0) * qty)}</Text>
         {qty > 1 ? <Text style={ps.ligneUnite}>{t('commande.prixLUnite', { prix: fmtPrice(Number(item.price || 0)) })}</Text> : null}
         {prixUnite ? <Text style={ps.ligneUnite}>{prixUnite}</Text> : null}
         <TouchableOpacity onPress={onRetirer} activeOpacity={0.8} style={ps.corbeille} accessibilityRole="button"

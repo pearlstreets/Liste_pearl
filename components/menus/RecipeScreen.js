@@ -13,6 +13,7 @@ import {
   DeviceEventEmitter,
   Alert,
   Platform,
+  ActivityIndicator,
 } from 'react-native';
 import { prefillProducts } from '../../lib/menus/listBridge';
 import { Ionicons } from '../ui/IoniconsSens';
@@ -115,14 +116,6 @@ const Repli = memo(function Repli({ titre, ouvert: ouvertInitial, children }) {
     </View>
   );
 });
-
-const Dots = ({ n }) => (
-  <View style={{ flexDirection: 'row', marginRight: 6 }}>
-    {[1, 2, 3].map((i) => (
-      <View key={i} style={[s.dot, i <= n && { backgroundColor: T.brand }]} />
-    ))}
-  </View>
-);
 
 // Infos pratiques de la fiche : seules les valeurs établies (non null) sont affichées.
 function FicheInfos({ fiche, t, name }) {
@@ -253,7 +246,6 @@ export default function RecipeScreen({
   const fenetre = useWindowDimensions();
   const compact = fenetre.height < 700;
   // Écran étroit (320 px, ou texte agrandi) : les deux boutons du bas l'un au-dessus de l'autre, libellé entier.
-  const barreEmpilee = fenetre.width / (fenetre.fontScale || 1) < 360;
   const m = useMenus();
   const { recipeById, texts, ingredients, lang, profile, plan, favorites, notes, cooked } = m;
   const recipe = recipeById.get(id);
@@ -819,82 +811,93 @@ export default function RecipeScreen({
             height={hautPhoto}
             zoomable
           />
+          {seasonal || grade ? (
+            <View style={s.photoBadges} pointerEvents="none">
+              {seasonal ? (
+                <View style={[s.photoBadge, s.photoBadgeSombre]}>
+                  <Ionicons name="leaf" size={12} color={MARCHE.accent} />
+                  <Text style={[s.photoBadgeTxt, { color: '#FFFFFF', marginLeft: 4 }]} numberOfLines={1}>
+                    {t('parcours.recipe.season')}
+                  </Text>
+                </View>
+              ) : null}
+              {grade ? (
+                <View style={s.photoBadge} accessibilityLabel={t('parcours.recipe.nutriScore', { grade })}>
+                  <Text style={s.photoBadgeTxt} numberOfLines={1}>
+                    {`${t('parcours.recipe.nutriScoreShort')} ${grade}`}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+          ) : null}
         </View>
         <View style={s.sheet}>
-          <Text style={[s.course, s.center]}>{t(`course.${recipe.course}`)}</Text>
-          <TexteEquilibre style={[s.title, s.center]}>{texts.recipeTitle(id)}</TexteEquilibre>
-          <NoteEnTete avis={avis} lang={normalizeLang(lang)} />
-          <View style={s.trait} />
-          {desc ? <TexteEquilibre style={s.desc}>{desc}</TexteEquilibre> : null}
-
-          <View style={s.infoRow}>
-            {pLevel ? (
-              <View style={s.info} accessibilityLabel={t('parcours.priceLevel', { count: pLevel })}>
-                <Text style={s.euros}>
-                  <Text style={{ color: T.ink }}>{'€'.repeat(pLevel)}</Text>
-                  {'€'.repeat(3 - pLevel)}
-                </Text>
-              </View>
-            ) : null}
-            {mine ? null : (
-              <View style={s.info}>
-                <Dots n={recipe.difficulty} />
-                <Text style={s.metaTxt}>{t(`recipe.difficulty.${recipe.difficulty}`)}</Text>
-              </View>
-            )}
-            {grade ? (
-              <View style={s.info} accessibilityLabel={t('parcours.recipe.nutriScore', { grade })}>
-                <Text style={s.metaTxt}>{t('parcours.recipe.nutriScoreShort')}</Text>
-                <View style={s.grade}>
-                  <Text style={s.gradeTxt}>{grade}</Text>
-                </View>
-              </View>
-            ) : null}
-            {seasonal ? (
-              <View style={s.info}>
-                <Ionicons name="leaf-outline" size={15} color={T.brand} />
-                <Text style={s.metaTxt}>{t('parcours.recipe.season')}</Text>
-              </View>
-            ) : null}
-            {times > 0 ? (
-              <View style={s.info}>
-                <Ionicons name="checkmark-circle" size={16} color={T.brandDark} />
-                <Text style={s.metaTxt}>{t('recipe.cookedTimes', { count: times })}</Text>
-              </View>
-            ) : null}
-          </View>
-
-          <View style={s.actRow}>
+          <Text style={s.course} numberOfLines={1}>
+            {[
+              t(`course.${recipe.course}`),
+              mine ? null : t(`recipe.difficulty.${recipe.difficulty}`),
+              pLevel ? '€'.repeat(pLevel) : null,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </Text>
+          <TexteEquilibre style={s.title}>{texts.recipeTitle(id)}</TexteEquilibre>
+          <View style={s.noteRang}>
+            <NoteEnTete avis={avis} lang={normalizeLang(lang)} />
             <TouchableOpacity
-              activeOpacity={0.8}
+              activeOpacity={0.7}
               onPress={share}
-              style={s.act}
+              style={s.partager}
+              hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
               accessibilityRole="button"
             >
-              <Ionicons name="share-outline" size={16} color={T.ink} />
-              <Text style={s.actTxt} numberOfLines={1}>{t('recipe.share')}</Text>
+              <Ionicons name="share-outline" size={15} color={T.ink} />
+              <Text style={s.partagerTxt} numberOfLines={1}>{t('recipe.share')}</Text>
             </TouchableOpacity>
           </View>
+          {times > 0 ? (
+            <View style={s.cuisineFois}>
+              <Ionicons name="checkmark-circle" size={16} color={T.brandDark} />
+              <Text style={s.cuisineFoisTxt}>{t('recipe.cookedTimes', { count: times })}</Text>
+            </View>
+          ) : null}
+          {desc ? <TexteEquilibre style={s.desc}>{desc}</TexteEquilibre> : null}
 
-          <View style={s.timeBox}>
-            {tm ? (
-              <>
-                <View style={s.timeCell}>
-                  <Text style={s.timeLab}>{t('parcours.recipe.prep')}</Text>
-                  <Text style={s.timeVal}>{t('recipe.minutes', { n: tm.prep })}</Text>
-                </View>
-                <View style={s.timeSep} />
-                <View style={s.timeCell}>
-                  <Text style={s.timeLab}>{t('parcours.recipe.cook')}</Text>
-                  <Text style={s.timeVal}>{t('recipe.minutes', { n: tm.cook })}</Text>
-                </View>
-              </>
-            ) : (
-              <View style={s.timeCell}>
-                <Text style={s.timeLab}>{t('parcours.recipe.total')}</Text>
-                <Text style={s.timeVal}>{t('recipe.minutes', { n: recipe.timeMin })}</Text>
+          {/* Bande sombre : temps, kcal, protéines, prix de la part (ronds verrouillés, jamais ovales). */}
+          <View style={s.bande} accessibilityRole="summary">
+            <View style={s.bandeCase}>
+              <View style={[s.bandeRond, s.bandeRondAnneau]}>
+                <Text style={[s.bandeVal, { color: MARCHE.accent }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+                  {t('recipe.minutes', { n: (tm && (tm.prep || 0) + (tm.cook || 0)) || recipe.timeMin })}
+                </Text>
               </View>
-            )}
+              <Text style={s.bandeLab} numberOfLines={1}>{t('parcours.recipe.total')}</Text>
+            </View>
+            {portion.map((c) => (
+              <View key={c.cle} style={s.bandeCase}>
+                <View style={[s.bandeRond, c.cle === 'prix' && s.bandeRondPrix]}>
+                  <Text
+                    style={[s.bandeVal, c.cle === 'prix' && { color: '#14160A' }]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.6}
+                  >
+                    {c.cle === 'kcal'
+                      ? String(c.valeur)
+                      : c.cle === 'proteines'
+                        ? t('gouts.portion.grammes', { n: c.valeur, defaultValue: '{{n}} g' })
+                        : isolerPrix(formatEur(c.valeur, lang), lang)}
+                  </Text>
+                </View>
+                <Text style={s.bandeLab} numberOfLines={1}>
+                  {c.cle === 'kcal'
+                    ? t('kcal')
+                    : c.cle === 'proteines'
+                      ? t('fiche.nutri.protein')
+                      : t('gouts.portion.prix', 'Prix')}
+                </Text>
+              </View>
+            ))}
           </View>
 
           {achetable ? (
@@ -903,35 +906,6 @@ export default function RecipeScreen({
               onFaire={() => cuisiner({ pasAPas: true })}
               onAcheter={() => setAcheterToutFait(true)}
             />
-          ) : null}
-
-          {portion.length ? (
-            <View style={s.portionCarte} accessibilityRole="summary">
-              <Text style={s.timeLab}>{t('parcours.recipe.perPortion')}</Text>
-              <View style={s.portionRangee}>
-                {portion.map((c, i) => (
-                  <React.Fragment key={c.cle}>
-                    {i ? <View style={s.timeSep} /> : null}
-                    <View style={s.timeCell}>
-                      <Text style={s.timeVal} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-                        {c.cle === 'kcal'
-                          ? `${c.valeur} ${t('kcal')}`
-                          : c.cle === 'proteines'
-                            ? t('gouts.portion.grammes', { n: c.valeur, defaultValue: '{{n}} g' })
-                            : isolerPrix(formatEur(c.valeur, lang), lang)}
-                      </Text>
-                      <Text style={s.portionLab} numberOfLines={1}>
-                        {c.cle === 'kcal'
-                          ? t('gouts.portion.energie', 'Énergie')
-                          : c.cle === 'proteines'
-                            ? t('fiche.nutri.protein') // « Protéines » : l'unité est déjà dans « 5 g »
-                            : t('gouts.portion.prix', 'Prix')}
-                      </Text>
-                    </View>
-                  </React.Fragment>
-                ))}
-              </View>
-            </View>
           ) : null}
 
           {noteEnHaut ? (
@@ -1001,6 +975,27 @@ export default function RecipeScreen({
                   defaultValue: nbChezVous === 1 ? '{{count}} ingrédient déjà chez vous' : '{{count}} ingrédients déjà chez vous',
                 })}
               </Text>
+            </View>
+          ) : null}
+          {shownLines.length > 0 ? (
+            <View style={s.dejaBloc}>
+              <View style={s.chezVousLegende}>
+                <Ionicons name="home" size={12} color={T.brandDark} />
+                <Text style={[s.chezVousTxt, { color: T.brandDark }]} numberOfLines={1}>
+                  {t('recipe.dejaSur', {
+                    n: shownLines.filter((l) => have[l.key]).length,
+                    total: shownLines.length,
+                  })}
+                </Text>
+              </View>
+              <View style={s.dejaPiste}>
+                <View
+                  style={[
+                    s.dejaBarre,
+                    { width: `${Math.round((100 * shownLines.filter((l) => have[l.key]).length) / shownLines.length)}%` },
+                  ]}
+                />
+              </View>
             </View>
           ) : null}
           {lines.length > 0 ? (
@@ -1143,14 +1138,15 @@ export default function RecipeScreen({
             <TexteEquilibre style={s.portionHint}>{texteSansEtapes}</TexteEquilibre>
           ) : null}
           {steps.map((st, i) => (
-            <View key={i} style={s.step}>
-              <View style={s.stepHead}>
-                <Text style={s.stepLab}>{t('parcours.recipe.step', { n: i + 1 })}</Text>
-                {stepKeys[i] ? <IngredientThumb ingKey={stepKeys[i]} size={44} /> : null}
+            <View key={i} style={s.etape}>
+              <View style={s.etapeRond} accessibilityLabel={t('parcours.recipe.step', { n: i + 1 })}>
+                <Text style={s.etapeRondTxt}>{i + 1}</Text>
               </View>
-              {/* paragraphe sur toute la largeur (le resserrement équilibré le tassait en colonne étroite) */}
-              <Text style={s.stepTxt}>{isolerUnitesLatines(st, lang)}</Text>
-              <PuceMinuteur index={i} sec={dureesMinuteurs[i] || 0} minuteurs={minuteurs} />
+              <View style={s.etapeCorps}>
+                <Text style={s.etapeTxt}>{isolerUnitesLatines(st, lang)}</Text>
+                <PuceMinuteur index={i} sec={dureesMinuteurs[i] || 0} minuteurs={minuteurs} />
+              </View>
+              {stepKeys[i] ? <IngredientThumb ingKey={stepKeys[i]} size={44} style={s.etapeImg} /> : null}
             </View>
           ))}
 
@@ -1351,7 +1347,7 @@ export default function RecipeScreen({
       </View>
       {/* Une seule rangée (52 pt + marges) : la photo et les ingrédients restent visibles ; les autres actions
           sont dans le menu ⋯ (au-dessus de la barre d'onglets, qui garde déjà la zone du bas). */}
-      <View style={[s.bar, barreEmpilee && s.barEmpilee]}>
+      <View style={s.bar}>
         {weekMeal ? (
           <PrimaryButton
             icon="play"
@@ -1359,7 +1355,7 @@ export default function RecipeScreen({
             lignes={2}
             loading={stepsSt.status === 'loading'}
             onPress={() => cuisiner()}
-            style={[s.barBtn, s.barBtnMenu, barreEmpilee && s.barBtnEmpile]}
+            style={s.barBtn}
           />
         ) : (
           <PrimaryButton
@@ -1367,19 +1363,20 @@ export default function RecipeScreen({
             label={t('parcours.recipe.addToMenu')}
             lignes={2}
             onPress={addToMenu}
-            style={[s.barBtn, s.barBtnMenu, barreEmpilee && s.barBtnEmpile]}
+            style={s.barBtn}
           />
         )}
-        <View style={barreEmpilee ? s.barGapEmpile : s.barGap} />
-        <PrimaryButton
-          soft
-          icon="cart"
-          label={t('recipe.addToList')}
-          lignes={2}
-          loading={adding}
-          onPress={openPick}
-          style={[s.barBtn, barreEmpilee && s.barBtnEmpile]}
-        />
+        <View style={s.barGap} />
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={adding ? undefined : openPick}
+          style={s.barPanier}
+          accessibilityRole="button"
+          accessibilityLabel={t('recipe.addToList')}
+          accessibilityState={{ busy: !!adding }}
+        >
+          {adding ? <ActivityIndicator color="#FFFFFF" /> : <Ionicons name="cart" size={22} color="#FFFFFF" />}
+        </TouchableOpacity>
       </View>
       {acheterToutFait ? (
         <AcheterToutFaitSheet
@@ -1719,11 +1716,80 @@ const s = creerStyles(() => ({
     paddingHorizontal: 12,
     paddingVertical: 4,
   },
-  barGap: { width: 8 },
-  barEmpilee: { flexDirection: 'column' },
-  barBtnEmpile: { flex: 0, alignSelf: 'stretch' },
-  barGapEmpile: { height: 8 },
-  barBtnMenu: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
+  barGap: { width: 10 },
+  // Liste de courses : rond sombre verrouillé (jamais ovale), à côté du gros bouton.
+  barPanier: {
+    width: TAILLES.bouton,
+    height: TAILLES.bouton,
+    minWidth: TAILLES.bouton,
+    borderRadius: TAILLES.bouton / 2,
+    flexShrink: 0,
+    alignSelf: 'center',
+    backgroundColor: '#14211A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  photoBadges: { position: 'absolute', left: TAILLES.marge, bottom: 34, flexDirection: 'row' },
+  photoBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    marginRight: 6,
+  },
+  photoBadgeSombre: { backgroundColor: '#14211A' },
+  photoBadgeTxt: { fontSize: 12, fontWeight: '700', color: '#14160A' },
+  noteRang: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', marginTop: 2 },
+  partager: { flexDirection: 'row', alignItems: 'center', marginTop: 8, marginLeft: 12 },
+  partagerTxt: { fontSize: 13, fontWeight: '600', color: T.ink, marginLeft: 4, textDecorationLine: 'underline' },
+  cuisineFois: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+  cuisineFoisTxt: { fontSize: 13, color: T.muted, fontWeight: '600', marginLeft: 6 },
+  bande: {
+    flexDirection: 'row',
+    backgroundColor: '#14211A',
+    borderRadius: 20,
+    paddingVertical: 14,
+    paddingHorizontal: 4,
+    marginTop: 16,
+  },
+  bandeCase: { flex: 1, alignItems: 'center', minWidth: 0 },
+  bandeRond: {
+    width: 56,
+    height: 56,
+    minWidth: 56,
+    minHeight: 56,
+    borderRadius: 28,
+    flexShrink: 0,
+    backgroundColor: 'rgba(255,255,255,0.10)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 5,
+  },
+  bandeRondAnneau: { backgroundColor: 'transparent', borderWidth: 3, borderColor: MARCHE.accent },
+  bandeRondPrix: { backgroundColor: MARCHE.accent },
+  bandeVal: { fontSize: 14, fontWeight: '700', color: '#FFFFFF', textAlign: 'center' },
+  bandeLab: { fontSize: 11, color: 'rgba(255,255,255,0.75)', marginTop: 6, textAlign: 'center', paddingHorizontal: 2 },
+  dejaBloc: { marginTop: 4 },
+  dejaPiste: { height: 6, borderRadius: 3, backgroundColor: T.border, marginTop: 6, overflow: 'hidden' },
+  dejaBarre: { height: 6, borderRadius: 3, backgroundColor: MARCHE.accent },
+  etape: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 16 },
+  etapeRond: {
+    width: 32,
+    height: 32,
+    minWidth: 32,
+    borderRadius: 16,
+    flexShrink: 0,
+    backgroundColor: '#14211A',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  etapeRondTxt: { color: MARCHE.accent, fontWeight: '700', fontSize: 14 },
+  etapeCorps: { flex: 1, minWidth: 0 },
+  etapeTxt: { fontSize: 16, color: T.ink, lineHeight: 24, marginTop: 4 },
+  etapeImg: { marginLeft: 10 },
   center: { textAlign: 'center' },
   trait: {
     alignSelf: 'center',
@@ -1733,7 +1799,7 @@ const s = creerStyles(() => ({
     backgroundColor: T.brand,
     marginTop: 12,
   },
-  desc: { fontSize: 15, color: T.muted, lineHeight: 22, textAlign: 'center', marginTop: 12 },
+  desc: { fontSize: 15, color: T.muted, lineHeight: 22, marginTop: 10 },
   infoRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',

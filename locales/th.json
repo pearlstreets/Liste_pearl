@@ -129,7 +129,8 @@
     "listeSupprimee": "ลบลิสต์แล้ว: {{nom}}",
     "achetesVoirTout": "ดูทั้งหมด ({{count}})",
     "achetesVoirMoins": "ดูน้อยลง",
-    "viderAchetes": "ลบรายการที่ซื้อแล้ว"
+    "viderAchetes": "ลบรายการที่ซื้อแล้ว",
+    "avancementCoches": "เลือกแล้ว {{n}} จาก {{total}}"
   },
   "productsScreen": {
     "clickAndCollect": "คลิกและรับสินค้า",
@@ -1756,7 +1757,8 @@
       },
       "more": "การดำเนินการเพิ่มเติม",
       "noSteps": "ยังไม่มีขั้นตอนสำหรับสูตรนี้",
-      "alcoholNotice": "สูตรนี้มีแอลกอฮอล์ การดื่มแอลกอฮอล์มากเกินไปเป็นอันตรายต่อสุขภาพ ควรดื่มอย่างพอประมาณ"
+      "alcoholNotice": "สูตรนี้มีแอลกอฮอล์ การดื่มแอลกอฮอล์มากเกินไปเป็นอันตรายต่อสุขภาพ ควรดื่มอย่างพอประมาณ",
+      "dejaSur": "มีอยู่แล้ว {{n}} จาก {{total}}"
     },
     "course": {
       "plat": "จานหลัก",
@@ -4036,7 +4038,10 @@
       "reprise_garde_record_other": "สถิติสูงสุด {{count}} สัปดาห์ติดกันของคุณยังคงอยู่",
       "reprise_go": "เริ่มเลย",
       "reprise_garder": "คงน้ำหนักเดิม",
-      "compo_surtitre": "กำลังเตรียมโปรแกรมของคุณ"
+      "compo_surtitre": "กำลังเตรียมโปรแกรมของคุณ",
+      "surMesure_surtitre": "เซสชันตามสั่ง",
+      "surMesure_question": "คุณอยากฝึกส่วนไหน?",
+      "surMesure_idees": "หรือเลือกไอเดีย"
     },
     "courses": {
       "byAisle": "ตามแผนก",

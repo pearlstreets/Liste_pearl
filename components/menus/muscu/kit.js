@@ -353,7 +353,7 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
 /** Feuille qui monte du bas, avec poignée, titre et bouton fermer. */
 // cache : feuille gardée ouverte (rien n'est perdu) mais invisible, quand une autre feuille la remplace
 // (résultats d'une demande) : un seul voile à l'écran.
-export function Sheet({ visible, onClose, title, children, footer, full, cache }) {
+export function Sheet({ visible, onClose, title, children, footer, full, cache, sombre, surtitre }) {
   const insets = useSafeAreaInsets();
   const t = useT();
   const closeLabel = t('common.close');
@@ -386,17 +386,48 @@ export function Sheet({ visible, onClose, title, children, footer, full, cache }
           style={[
             k.sheet,
             full && { height: '88%' },
+            sombre && k.sheetSombre,
             { paddingBottom: Math.max(16, insets.bottom + 8) },
             glisser.style,
           ]}
         >
-          <ZoneFermer glisser={glisser} label={closeLabel} poigneeStyle={k.handle} style={k.zoneFermer} />
-          <View style={k.sheetHead}>
-            <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.sheetTitle} numberOfLines={2}>
-              {title}
-            </TexteEquilibre>
-            <IconBtn nav name="close" onPress={onClose} label={closeLabel} />
-          </View>
+          <ZoneFermer
+            glisser={glisser}
+            label={closeLabel}
+            poigneeStyle={[k.handle, sombre && { backgroundColor: 'rgba(255,255,255,0.25)' }]}
+            style={k.zoneFermer}
+          />
+          {sombre ? (
+            // Version sombre (style Muscu) : surtitre vert fluo, titre blanc droit, croix dans un rond discret.
+            <View style={[k.sheetHead, { alignItems: 'flex-start' }]}>
+              <View style={{ flex: 1, marginRight: ESPACE.s }}>
+                {surtitre ? (
+                  <Text maxFontSizeMultiplier={MAX_FONT} style={k.sheetSurtitre} numberOfLines={1}>
+                    {String(surtitre).toUpperCase()}
+                  </Text>
+                ) : null}
+                <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.sheetTitreSombre} numberOfLines={2}>
+                  {title}
+                </TexteEquilibre>
+              </View>
+              <Pressable
+                onPress={onClose}
+                accessibilityRole="button"
+                accessibilityLabel={closeLabel}
+                hitSlop={8}
+                style={k.sheetFermerSombre}
+              >
+                <Ionicons name="close" size={20} color="#FFFFFF" />
+              </Pressable>
+            </View>
+          ) : (
+            <View style={k.sheetHead}>
+              <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={k.sheetTitle} numberOfLines={2}>
+                {title}
+              </TexteEquilibre>
+              <IconBtn nav name="close" onPress={onClose} label={closeLabel} />
+            </View>
+          )}
           <ScrollView
             style={full ? { flex: 1 } : { maxHeight: 520, flexGrow: 0 }}
             keyboardShouldPersistTaps="handled"
@@ -1117,6 +1148,25 @@ export const k = creerStyles(() => ({
   zoneFermer: { marginTop: -8, marginBottom: -8, marginHorizontal: -TAILLES.marge },
   sheetHead: { flexDirection: 'row', alignItems: 'center', marginBottom: ESPACE.m },
   sheetTitle: { flex: 1, ...TYPE.h2, marginRight: ESPACE.s },
+  sheetSombre: { backgroundColor: '#14211A' },
+  sheetSurtitre: {
+    color: MARCHE.accent,
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+    marginBottom: 4,
+  },
+  sheetTitreSombre: { color: '#FFFFFF', fontSize: 22, lineHeight: 28, fontWeight: '800' },
+  sheetFermerSombre: {
+    width: 40,
+    height: 40,
+    minWidth: 40,
+    flexShrink: 0,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   h2Row: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -369,6 +369,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         chevron
         compacte
         sousNom={<LigneOuverture boutique={item} />}
+        rond
       />
       <View style={shopStyles.carteBoutiqueInfos}>
         {item.id != null && recherche.produitParId.has(String(item.id)) ? (
@@ -499,26 +500,32 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         </View>
       )}
 
+      {/* Carte héros sombre (style « Muscu ») : surtitre, nombre de boutiques chargées, recherche en pilule. */}
       {!loading && !error && shops.length > 0 ? (
-        <View style={shopStyles.searchWrap}>
-          {chercheEnCours ? (
-            <ActivityIndicator size="small" color={THEME.faint} style={shopStyles.searchSpin}
-              accessibilityLabel={t('shops.searching', 'Recherche en cours')} />
-          ) : <Ionicons name="search-outline" size={18} color={THEME.faint} />}
-          <TextInput
-            value={shopSearch}
-            onChangeText={setShopSearch}
-            placeholder={t('shops.searchShopPlaceholder', 'Rechercher une boutique...')}
-            placeholderTextColor={THEME.faint}
-            style={shopStyles.searchInput}
-            returnKeyType="search"
-          />
-          {shopSearch.length > 0 ? (
-            <TouchableOpacity onPress={() => setShopSearch('')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              accessibilityRole="button" accessibilityLabel={t('rayons.effacer')}>
-              <Ionicons name="close-circle" size={18} color={THEME.faint} />
-            </TouchableOpacity>
-          ) : null}
+        <View style={shopStyles.hero}>
+          <Text style={shopStyles.heroSurtitre} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('shops.nearMe', 'Près de moi')}</Text>
+          <Text style={shopStyles.heroTitre} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('counts.shops', { count: shops.length })}</Text>
+          <View style={shopStyles.heroRecherche}>
+            {chercheEnCours ? (
+              <ActivityIndicator size="small" color={HERO_DOUX} style={shopStyles.searchSpin}
+                accessibilityLabel={t('shops.searching', 'Recherche en cours')} />
+            ) : <Ionicons name="search-outline" size={18} color={HERO_DOUX} />}
+            <TextInput
+              value={shopSearch}
+              onChangeText={setShopSearch}
+              placeholder={t('shops.searchShopPlaceholder', 'Rechercher une boutique...')}
+              placeholderTextColor={HERO_DOUX}
+              style={shopStyles.heroRechercheInput}
+              selectionColor={MARCHE.accent}
+              returnKeyType="search"
+            />
+            {shopSearch.length > 0 ? (
+              <TouchableOpacity onPress={() => setShopSearch('')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                accessibilityRole="button" accessibilityLabel={t('rayons.effacer')}>
+                <Ionicons name="close-circle" size={18} color={HERO_DOUX} />
+              </TouchableOpacity>
+            ) : null}
+          </View>
         </View>
       ) : null}
 
@@ -540,10 +547,13 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
           {puces.map((p) => (
             <TouchableOpacity key={p.cle} activeOpacity={0.8} onPress={() => { montrerPuce(p.cle); p.onPress(); }}
               onLayout={(e) => { pucesVue.current.puces[p.cle] = e.nativeEvent.layout; }}
-              style={[shopStyles.puce, p.on && shopStyles.puceOn]}
+              style={shopStyles.puce}
               accessibilityRole="button" accessibilityState={{ selected: p.on }} accessibilityLabel={p.libelle}>
-              <Ionicons name={p.icone} size={15} color={p.on ? MARCHE.blanc : THEME.muted} />
-              <Text style={[shopStyles.puceTxt, p.on && shopStyles.puceTxtOn]} numberOfLines={1}>{p.libelle}</Text>
+              {/* Rond sombre à icône vert fluo ; choisi = rond vert fluo à icône sombre. */}
+              <View style={[shopStyles.puceRond, p.on && shopStyles.puceRondOn]}>
+                <Ionicons name={p.icone} size={20} color={p.on ? '#14160A' : MARCHE.accent} />
+              </View>
+              <Text style={[shopStyles.puceTxt, p.on && shopStyles.puceTxtOn]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{p.libelle}</Text>
             </TouchableOpacity>
           ))}
         </ScrollView>
@@ -667,6 +677,9 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   );
 };
 
+// Icônes et texte d'appoint de la carte héros sombre.
+const HERO_DOUX = 'rgba(255,255,255,0.65)';
+
 const shopStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
   header: { paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 12 },
@@ -674,11 +687,19 @@ const shopStyles = creerStyles(() => ({
   // Puces de filtre sous la recherche (défilent si elles débordent).
   // flexShrink 0 : la liste des boutiques dessous ne la tasse jamais (pastilles rognées en haut).
   pucesWrap: { flexGrow: 0, flexShrink: 0, marginBottom: 4 },
-  puces: { paddingHorizontal: TAILLES.marge, paddingBottom: 4, alignItems: 'center' },
-  puce: { flexDirection: 'row', alignItems: 'center', height: 36, paddingHorizontal: 14, borderRadius: RAYON.puce, marginRight: 8, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border },
-  puceOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  puceTxt: { ...TYPO.boutonPetit, color: THEME.muted, marginLeft: 6 },
-  puceTxtOn: { color: MARCHE.blanc },
+  puces: { paddingHorizontal: TAILLES.marge, paddingBottom: 4, alignItems: 'flex-start' },
+  // Filtre = rond sombre verrouillé (jamais d'ovale) à icône vert fluo, libellé dessous.
+  puce: { width: 76, alignItems: 'center', marginRight: 4 },
+  puceRond: { width: 52, height: 52, minWidth: 52, borderRadius: 26, flexShrink: 0, backgroundColor: '#14211A', alignItems: 'center', justifyContent: 'center' },
+  puceRondOn: { backgroundColor: MARCHE.accent },
+  puceTxt: { fontSize: 12, fontWeight: '600', color: THEME.muted, marginTop: 6, textAlign: 'center' },
+  puceTxtOn: { color: THEME.ink, fontWeight: '800' },
+  // Carte héros sombre (style « Muscu ») : fond et texte fixes, surtitre vert fluo en petites capitales.
+  hero: { backgroundColor: '#14211A', borderRadius: 20, padding: 16, marginHorizontal: TAILLES.marge, marginBottom: 12 },
+  heroSurtitre: { fontSize: 12, fontWeight: '800', color: MARCHE.accent, letterSpacing: 0.6, textTransform: 'uppercase' },
+  heroTitre: { fontSize: 26, fontWeight: '800', color: '#FFFFFF', marginTop: 4, letterSpacing: -0.4 },
+  heroRecherche: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.10)', borderRadius: 999, paddingHorizontal: 16, height: TAILLES.champ, marginTop: 14 },
+  heroRechercheInput: { flex: 1, marginLeft: 8, fontSize: 16, color: '#FFFFFF', paddingVertical: 0 },
   // Carte boutique : en-tête CarteBoutique (enCarte false) + ligne horaires / distance alignée sur le texte.
   carteBoutique: { backgroundColor: THEME.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 8, borderWidth: 1, borderColor: THEME.border, ...THEME.shadowSm },
   carteBoutiqueInfos: { marginLeft: 64 + 16 },

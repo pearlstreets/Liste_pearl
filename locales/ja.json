@@ -129,7 +129,8 @@
     "listeSupprimee": "リストを削除しました: {{nom}}",
     "achetesVoirTout": "すべて表示 ({{count}})",
     "achetesVoirMoins": "表示を減らす",
-    "viderAchetes": "購入済みを削除"
+    "viderAchetes": "購入済みを削除",
+    "avancementCoches": "{{total}}件中{{n}}件チェック済み"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
@@ -1756,7 +1757,8 @@
       },
       "more": "その他の操作",
       "noSteps": "このレシピの手順はまだありません。",
-      "alcoholNotice": "このレシピにはアルコールが含まれています。過度の飲酒は健康を損ないます。適量を守りましょう。"
+      "alcoholNotice": "このレシピにはアルコールが含まれています。過度の飲酒は健康を損ないます。適量を守りましょう。",
+      "dejaSur": "{{total}}個中{{n}}個は家にあります"
     },
     "course": {
       "plat": "メイン",
@@ -4036,7 +4038,10 @@
       "reprise_garde_record_other": "{{count}}週連続の最高記録は保たれています。",
       "reprise_go": "始める",
       "reprise_garder": "重量をそのままにする",
-      "compo_surtitre": "プログラムを準備中"
+      "compo_surtitre": "プログラムを準備中",
+      "surMesure_surtitre": "オーダーメイドのセッション",
+      "surMesure_question": "どこを鍛えたいですか?",
+      "surMesure_idees": "またはアイデアを選ぶ"
     },
     "courses": {
       "byAisle": "売り場別",

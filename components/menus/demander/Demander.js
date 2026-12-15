@@ -32,6 +32,8 @@ export default function Demander({
   onChangeValeur,
   icone,
   onOuvert,
+  sombre,
+  titreIdees,
 }) {
   const t = useT();
   const { etat, lancer, fermer, reessayer } = useDemande({ domaine, local, ia, langue, membre });
@@ -78,6 +80,8 @@ export default function Demander({
         valeur={valeur}
         onChangeValeur={onChangeValeur}
         icone={icone}
+        sombre={sombre}
+        titreIdees={titreIdees}
       />
       <Feuille visible={!!etat && !masque} onClose={fermer} titre={etat ? etat.question : ''}>
         {etat && etat.phase === 'charge' ? (

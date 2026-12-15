@@ -27,7 +27,7 @@ export default function Creneaux({ titre, jours, jourIndex, onJour, creneaux, cr
           return (
             <TouchableOpacity key={i} activeOpacity={0.85} onPress={() => onJour(i)} style={[ps.jour, on && ps.jourOn]}
               accessibilityRole="button" accessibilityState={{ selected: on }}>
-              <Text style={[ps.jourTxt, on && ps.jourTxtOn]}>{j.long}</Text>
+              <Text style={[ps.jourTxt, on && ps.jourTxtOn]} numberOfLines={1}>{j.long}</Text>
             </TouchableOpacity>
           );
         })}
@@ -53,11 +53,11 @@ export default function Creneaux({ titre, jours, jourIndex, onJour, creneaux, cr
               {liste.map((c) => {
                 const on = creneau === c;
                 return (
-                  <TouchableOpacity key={c} activeOpacity={0.85} onPress={() => onCreneau(c)} style={[ps.creneau, on && ps.creneauOn]}
+                  <TouchableOpacity key={c} activeOpacity={0.85} onPress={() => onCreneau(c)} style={[ps.creneauPastille, on && ps.creneauPastilleOn]}
                     accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={c}>
-                    <Ionicons name={on ? 'radio-button-on' : 'radio-button-off'} size={20} color={on ? MARCHE.terra : THEME.borderInput} />
-                    <Text style={ps.creneauTxt}>{c}</Text>
-                    <Text style={gratuit ? ps.creneauGratuit : ps.creneauPrix}>{gratuit ? t('cart.free') : prixLabel}</Text>
+                    <Ionicons name={on ? 'radio-button-on' : 'radio-button-off'} size={20} color={on ? MARCHE.surAccent : THEME.borderInput} />
+                    <Text style={[ps.creneauTxt, on && ps.creneauTxtOn]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{c}</Text>
+                    <Text style={[gratuit ? ps.creneauGratuit : ps.creneauPrix, on && ps.creneauTxtOn]} numberOfLines={1}>{gratuit ? t('cart.free') : prixLabel}</Text>
                   </TouchableOpacity>
                 );
               })}

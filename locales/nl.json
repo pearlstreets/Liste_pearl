@@ -129,7 +129,8 @@
     "listeSupprimee": "Lijst verwijderd: {{nom}}",
     "achetesVoirTout": "Alles bekijken ({{count}})",
     "achetesVoirMoins": "Minder bekijken",
-    "viderAchetes": "Gekochte verwijderen"
+    "viderAchetes": "Gekochte verwijderen",
+    "avancementCoches": "{{n}} van {{total}} afgevinkt"
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",
@@ -1756,7 +1757,8 @@
       },
       "more": "Meer acties",
       "noSteps": "De stappen van dit recept zijn nog niet beschikbaar.",
-      "alcoholNotice": "Dit recept bevat alcohol. Overmatig alcoholgebruik is schadelijk voor de gezondheid. Geniet met mate."
+      "alcoholNotice": "Dit recept bevat alcohol. Overmatig alcoholgebruik is schadelijk voor de gezondheid. Geniet met mate.",
+      "dejaSur": "{{n}} van {{total}} al in huis"
     },
     "course": {
       "plat": "Hoofdgerecht",
@@ -4038,7 +4040,10 @@
       "reprise_garde_record_other": "Uw record van {{count}} weken op rij blijft behouden.",
       "reprise_go": "Aan de slag",
       "reprise_garder": "Mijn gewichten houden",
-      "compo_surtitre": "We maken je programma klaar"
+      "compo_surtitre": "We maken je programma klaar",
+      "surMesure_surtitre": "Training op maat",
+      "surMesure_question": "Wat wil je trainen?",
+      "surMesure_idees": "Of kies een idee"
     },
     "courses": {
       "byAisle": "Per schap",

@@ -236,6 +236,7 @@ function MealCard({
             </Text>
           ) : null}
         </View>
+        <Ionicons name="chevron-forward" size={18} color={T.muted} style={s.chevron} />
       </TouchableOpacity>
       {/* Case « Mangé » (jour même et jours passés) : écrite dans le suivi du jour. */}
       <CaseMange meal={meal} recipe={recipe} title={title} side={side} />
@@ -359,7 +360,7 @@ export default memo(MealCard);
 const s = creerStyles(() => ({
   card: {
     backgroundColor: MARCHE.card,
-    borderRadius: RAYON.carte,
+    borderRadius: 18,
     marginBottom: 12,
     borderWidth: 1,
     borderColor: T.border,
@@ -417,13 +418,15 @@ const s = creerStyles(() => ({
   },
   badgeTxt: { fontSize: 12, fontWeight: '600', color: T.ink, flexShrink: 1 },
   body: { padding: 16, paddingBottom: 12 },
+  // Surtitre MIDI / SOIR en vert olive (style Muscu).
   slot: {
     fontSize: 12,
-    fontWeight: '600',
-    color: T.brandDark,
+    fontWeight: '700',
+    color: MARCHE.terra,
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.6,
   },
+  chevron: { flexShrink: 0, marginLeft: 8 },
   title: {
     fontSize: 17,
     fontWeight: '700',
