@@ -50,7 +50,7 @@
     },
     "android": {
       "package": "com.pearlstreets.list",
-      "versionCode": 30,
+      "versionCode": 31,
       "googleServicesFile": "./google-services.json",
       "allowBackup": false,
       "config": {
