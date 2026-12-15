@@ -1,6 +1,8 @@
 // Santé connectée : Apple Santé (iOS, @kingstinct/react-native-healthkit) et Health Connect (Android,
 // react-native-health-connect). Lecture seule : pas, sommeil, poids, calories actives, fréquence cardiaque au
 // repos, séances de la montre, masse grasse, distance marche et course, eau bue.
+// Health Connect ne demande ni les pas ni la fréquence cardiaque au repos : Google Play a refusé la version 30
+// (15/12/2026, règle du minimum de données) faute de les voir dans une fonction de l'app. iOS les garde.
 // Les modules natifs sont chargés par require dans un try/catch : sur un ancien binaire (mise à jour OTA)
 // ou en cas de refus, chaque fonction répond « non disponible » (valeurs nulles) sans jamais lever d'exception.
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -42,11 +44,9 @@ const HK_ENDORMI = new Set([1, 3, 4, 5]);
 // SleepStageType (Health Connect) : 2 endormi, 4 léger, 5 profond, 6 paradoxal.
 const HC_ENDORMI = new Set([2, 4, 5, 6]);
 const HC_PERMISSIONS = [
-  { accessType: 'read', recordType: 'Steps' },
   { accessType: 'read', recordType: 'SleepSession' },
   { accessType: 'read', recordType: 'Weight' },
   { accessType: 'read', recordType: 'ActiveCaloriesBurned' },
-  { accessType: 'read', recordType: 'RestingHeartRate' },
   { accessType: 'read', recordType: 'ExerciseSession' },
   { accessType: 'read', recordType: 'BodyFat' },
   { accessType: 'read', recordType: 'Distance' },
@@ -374,10 +374,6 @@ async function hcLireJour(hc, b, dateKey) {
   };
   await Promise.all([
     essayer(async () => {
-      const x = await hc.aggregateRecord({ recordType: 'Steps', timeRangeFilter: entre(b.debut, b.fin) });
-      r.pas = pasOk(x && x.COUNT_TOTAL);
-    }, 'pas'),
-    essayer(async () => {
       const x = await hc.aggregateRecord({
         recordType: 'ActiveCaloriesBurned',
         timeRangeFilter: entre(b.debut, b.fin),
@@ -402,10 +398,6 @@ async function hcLireJour(hc, b, dateKey) {
       }
       r.sommeilH = sommeilOk(dureeUnionHeures(iv));
     }, 'sommeilH'),
-    essayer(async () => {
-      const x = await hc.aggregateRecord({ recordType: 'RestingHeartRate', timeRangeFilter: entre(b.debut, b.fin) });
-      r.fcRepos = fcOk(x && x.BPM_AVG);
-    }, 'fcRepos'),
     essayer(async () => {
       const x = await hc.readRecords('BodyFat', { timeRangeFilter: entre(b.debut, b.fin) });
       const l = (x && Array.isArray(x.records) ? x.records : []).filter((w) => w && num(w.percentage) !== null);

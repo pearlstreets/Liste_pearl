@@ -5415,7 +5415,7 @@
   "sante": {
     "titre": "Santé connectée",
     "hintApple": "Reliez Apple Santé pour reprendre automatiquement vos pas, votre sommeil, votre poids et votre masse grasse (balance), les calories, la fréquence cardiaque au repos, les séances et la distance de votre montre, et l'eau bue. Elles servent à votre suivi. Si vous êtes connecté, votre suivi est sauvegardé sur votre compte Pearl Streets. Ces données ne sont jamais vendues.",
-    "hintAndroid": "Reliez Health Connect pour reprendre automatiquement vos pas, votre sommeil, votre poids et votre masse grasse (balance), les calories, la fréquence cardiaque au repos, les séances et la distance de votre montre, et l'eau bue. Elles servent à votre suivi. Si vous êtes connecté, votre suivi est sauvegardé sur votre compte Pearl Streets. Ces données ne sont jamais vendues.",
+    "hintAndroid": "Reliez Health Connect pour reprendre automatiquement votre sommeil, votre poids et votre masse grasse (balance), les calories, les séances et la distance de votre montre, et l'eau bue. Elles servent à votre suivi. Si vous êtes connecté, votre suivi est sauvegardé sur votre compte Pearl Streets. Ces données ne sont jamais vendues.",
     "connecterApple": "Connecter Apple Santé",
     "connecterAndroid": "Connecter Health Connect",
     "connecte": "Connecté. Vos pas, votre sommeil, votre poids, votre masse grasse, les calories, la fréquence cardiaque au repos, les séances, la distance et l'eau se reprennent dans Aujourd'hui.",

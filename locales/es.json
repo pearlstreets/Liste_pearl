@@ -5425,7 +5425,7 @@
   "sante": {
     "titre": "Salud conectada",
     "hintApple": "Conecta Apple Salud para importar automáticamente tus pasos, tu sueño, tu peso y tu grasa corporal (báscula), además de las calorías, la frecuencia cardiaca en reposo, los entrenamientos y la distancia de tu reloj, y el agua que bebes. Sirven para tu seguimiento. Si has iniciado sesión, tu seguimiento se guarda en tu cuenta de Pearl Streets. Estos datos nunca se venden.",
-    "hintAndroid": "Conecta Health Connect para importar automáticamente tus pasos, tu sueño, tu peso y tu grasa corporal (báscula), además de las calorías, la frecuencia cardiaca en reposo, los entrenamientos y la distancia de tu reloj, y el agua que bebes. Sirven para tu seguimiento. Si has iniciado sesión, tu seguimiento se guarda en tu cuenta de Pearl Streets. Estos datos nunca se venden.",
+    "hintAndroid": "Conecta Health Connect para importar automáticamente tu sueño, tu peso y tu grasa corporal (báscula), además de las calorías, los entrenamientos y la distancia de tu reloj, y el agua que bebes. Sirven para tu seguimiento. Si has iniciado sesión, tu seguimiento se guarda en tu cuenta de Pearl Streets. Estos datos nunca se venden.",
     "connecterApple": "Conectar Apple Salud",
     "connecterAndroid": "Conectar Health Connect",
     "connecte": "Conectado. Tus pasos, sueño, peso, grasa corporal, calorías, frecuencia cardiaca en reposo, entrenamientos, distancia y agua se importan en Hoy.",

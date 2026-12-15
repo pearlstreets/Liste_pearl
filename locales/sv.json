@@ -5419,7 +5419,7 @@
   "sante": {
     "titre": "Ansluten hälsa",
     "hintApple": "Koppla Apple Hälsa för att automatiskt hämta dina steg, din sömn, din vikt och ditt kroppsfett (våg), samt kalorier, vilopuls, träningspass och sträcka från klockan och vattnet du dricker. De används för din uppföljning. Om du är inloggad säkerhetskopieras din uppföljning till ditt Pearl Streets konto. Uppgifterna säljs aldrig.",
-    "hintAndroid": "Koppla Health Connect för att automatiskt hämta dina steg, din sömn, din vikt och ditt kroppsfett (våg), samt kalorier, vilopuls, träningspass och sträcka från klockan och vattnet du dricker. De används för din uppföljning. Om du är inloggad säkerhetskopieras din uppföljning till ditt Pearl Streets konto. Uppgifterna säljs aldrig.",
+    "hintAndroid": "Koppla Health Connect för att automatiskt hämta din sömn, din vikt och ditt kroppsfett (våg), samt kalorier, träningspass och sträcka från klockan och vattnet du dricker. De används för din uppföljning. Om du är inloggad säkerhetskopieras din uppföljning till ditt Pearl Streets konto. Uppgifterna säljs aldrig.",
     "connecterApple": "Anslut Apple Hälsa",
     "connecterAndroid": "Anslut Health Connect",
     "connecte": "Ansluten. Dina steg, sömn, vikt, kroppsfett, kalorier, vilopuls, träningspass, sträcka och vatten hämtas till Idag.",

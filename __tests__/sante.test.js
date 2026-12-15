@@ -219,8 +219,9 @@ describe('module natif absent (ancien binaire)', () => {
   });
 });
 
+// Health Connect ne lit ni les pas ni la fréquence cardiaque au repos (refus Google Play du 15/12/2026).
 const ANDROID_NOUVEAUX = {
-  fcRepos: 61,
+  fcRepos: null,
   seances: { nombre: 1, minutes: 45, kcal: 180 },
   masseGrasse: 24.8,
   distanceKm: 4.5,
@@ -232,7 +233,7 @@ describe('Android, Health Connect', () => {
     const S = charger({ os: 'android', hc: hcSimule(), hkAbsent: true });
     expect(S.sourceSante()).toBe('android');
     expect(await S.lireJour('2026-12-10')).toEqual({
-      pas: 5000,
+      pas: null,
       sommeilH: 7.5,
       poidsKg: 79.6,
       kcalActives: 300,
@@ -261,10 +262,10 @@ describe('Android, Health Connect', () => {
     const vus = [];
     S.ecouterSante((v) => vus.push(v));
     const c = await S.synchroniser({ force: true, now: D(2026, 12, 10, 12) });
-    expect(c['2026-12-10']).toEqual({ pas: 5000, sommeilH: 7.5, poidsKg: 79.6, kcalActives: 300, ...ANDROID_NOUVEAUX });
+    expect(c['2026-12-10']).toEqual({ pas: null, sommeilH: 7.5, poidsKg: 79.6, kcalActives: 300, ...ANDROID_NOUVEAUX });
     expect(Object.keys(c).length).toBe(14); // le sommeil de la nuit est compté pour le jour du réveil
     expect(vus.length).toBe(1);
-    expect((await S.lireCache())['2026-12-10'].pas).toBe(5000);
+    expect((await S.lireCache())['2026-12-10'].poidsKg).toBe(79.6);
     await S.deconnecter();
     expect(await S.lireCache()).toEqual({});
   });
@@ -397,7 +398,13 @@ describe('utilitaires', () => {
     const A = charger({ os: 'android', hc, hkAbsent: true });
     await A.demanderAcces();
     expect(hc.requestPermission.mock.calls[0][0].map((p) => p.recordType)).toEqual(
-      expect.arrayContaining(['RestingHeartRate', 'ExerciseSession', 'BodyFat', 'Distance', 'Hydration'])
+      expect.arrayContaining(['SleepSession', 'ExerciseSession', 'BodyFat', 'Distance', 'Hydration'])
+    );
+    expect(hc.requestPermission.mock.calls[0][0].map((p) => p.recordType)).not.toEqual(
+      expect.arrayContaining(['Steps'])
+    );
+    expect(hc.requestPermission.mock.calls[0][0].map((p) => p.recordType)).not.toEqual(
+      expect.arrayContaining(['RestingHeartRate'])
     );
   });
   test('dureeUnionHeures', () => {
