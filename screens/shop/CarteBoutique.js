@@ -279,11 +279,11 @@ const st = creerStyles(() => ({
   zoneHaut: { alignItems: 'center' },
   // Carte compacte : même espace à droite de l'image qu'à sa gauche (bord de la carte), user 15/12.
   vignetteCompacte: { marginRight: 16 },
-  // Carte compacte, comme les grosses applis (user 15/12) : le texte occupe toute la hauteur de l'image,
-  // nom en haut, ville en bas, horaire au milieu (même écart des deux côtés), horaire et ville même taille.
-  texteCompacte: { justifyContent: 'space-between' },
+  // Carte compacte, comme les grosses applis (user 15/12) : texte centré sur la hauteur de l'image,
+  // même écart (5) entre nom, horaire et ville, horaire et ville même taille.
+  texteCompacte: { justifyContent: 'center' },
   nomCompacte: { fontSize: 17 },
-  adresseCompacte: { fontSize: 14, fontWeight: '500', marginTop: 0 },
+  adresseCompacte: { fontSize: 14, fontWeight: '500', marginTop: 5 },
   // Carte compacte (14/12) : haut (image, textes, cœur et flèche) puis pastilles sous l'image, sur une
   // seule ligne, taille d'origine, jamais rétrécies ni coupées.
   carteColonne: { flexDirection: 'column', alignItems: 'stretch' },
