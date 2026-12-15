@@ -4039,7 +4039,8 @@
       "reprise_garde_record_many": "Ditt rekord på {{count}} veckor i rad finns kvar.",
       "reprise_garde_record_other": "Ditt rekord på {{count}} veckor i rad finns kvar.",
       "reprise_go": "Kör",
-      "reprise_garder": "Behåll mina vikter"
+      "reprise_garder": "Behåll mina vikter",
+      "compo_surtitre": "Vi förbereder ditt program"
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -5045,6 +5046,18 @@
       "reprise_garde_record_many": "Ditt rekord på {{count}} veckor i rad finns kvar.",
       "reprise_garde_record_other": "Ditt rekord på {{count}} veckor i rad finns kvar.",
       "reprise_action": "Börja om från i dag"
+    },
+    "prep": {
+      "surtitre": "Vi förbereder dina menyer",
+      "titre": "Din vecka tar form…",
+      "recettes": "recept genomgångna",
+      "l_gouts": "Din smak och allergier",
+      "l_saison": "Säsongens recept",
+      "l_equilibre": "Balanserade måltider",
+      "l_courses": "Din inköpslista",
+      "pret": "Din vecka är klar",
+      "pretSous": "7 dagars måltider och inköpslistan som hör till.",
+      "voir": "Se mina menyer"
     }
   },
   "counts": {

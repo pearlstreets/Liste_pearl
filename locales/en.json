@@ -4039,7 +4039,8 @@
       "reprise_garde_record_many": "Your record of {{count}} weeks in a row is kept.",
       "reprise_garde_record_other": "Your record of {{count}} weeks in a row is kept.",
       "reprise_go": "Let's go",
-      "reprise_garder": "Keep my loads"
+      "reprise_garder": "Keep my loads",
+      "compo_surtitre": "Preparing your programme"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -5045,6 +5046,18 @@
       "reprise_garde_record_many": "Your record of {{count}} weeks in a row is kept.",
       "reprise_garde_record_other": "Your record of {{count}} weeks in a row is kept.",
       "reprise_action": "Start again from today"
+    },
+    "prep": {
+      "surtitre": "Preparing your menus",
+      "titre": "Building your week…",
+      "recettes": "recipes checked",
+      "l_gouts": "Your tastes and allergies",
+      "l_saison": "Seasonal recipes",
+      "l_equilibre": "Balanced meals",
+      "l_courses": "Your shopping list",
+      "pret": "Your week is ready",
+      "pretSous": "7 days of meals and the shopping list to match.",
+      "voir": "See my menus"
     }
   },
   "counts": {

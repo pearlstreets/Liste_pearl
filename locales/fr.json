@@ -4035,7 +4035,8 @@
       "reprise_garde_record_many": "Votre record de {{count}} semaines d'affilée est gardé.",
       "reprise_garde_record_other": "Votre record de {{count}} semaines d'affilée est gardé.",
       "reprise_go": "C'est parti",
-      "reprise_garder": "Garder mes charges"
+      "reprise_garder": "Garder mes charges",
+      "compo_surtitre": "On prépare votre programme"
     },
     "courses": {
       "byAisle": "Par rayon",
@@ -5041,6 +5042,18 @@
       "reprise_garde_record_many": "Votre record de {{count}} semaines d'affilée est gardé.",
       "reprise_garde_record_other": "Votre record de {{count}} semaines d'affilée est gardé.",
       "reprise_action": "Reprendre à partir d'aujourd'hui"
+    },
+    "prep": {
+      "surtitre": "On prépare vos menus",
+      "titre": "Votre semaine se compose…",
+      "recettes": "recettes passées au crible",
+      "l_gouts": "Vos goûts et allergies",
+      "l_saison": "Les recettes de saison",
+      "l_equilibre": "Des repas équilibrés",
+      "l_courses": "Votre liste de courses",
+      "pret": "Votre semaine est prête",
+      "pretSous": "7 jours de repas et la liste de courses qui va avec.",
+      "voir": "Voir mes menus"
     }
   },
   "counts": {

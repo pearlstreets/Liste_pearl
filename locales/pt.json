@@ -4041,7 +4041,8 @@
       "reprise_garde_record_many": "O seu recorde de {{count}} semanas seguidas foi mantido.",
       "reprise_garde_record_other": "O seu recorde de {{count}} semanas seguidas foi mantido.",
       "reprise_go": "Vamos lá",
-      "reprise_garder": "Manter as minhas cargas"
+      "reprise_garder": "Manter as minhas cargas",
+      "compo_surtitre": "Preparando seu programa"
     },
     "courses": {
       "byAisle": "Por corredor",
@@ -5051,6 +5052,18 @@
       "reprise_garde_record_many": "O seu recorde de {{count}} semanas seguidas foi mantido.",
       "reprise_garde_record_other": "O seu recorde de {{count}} semanas seguidas foi mantido.",
       "reprise_action": "Retomar a partir de hoje"
+    },
+    "prep": {
+      "surtitre": "Preparando seus menus",
+      "titre": "Sua semana está sendo montada…",
+      "recettes": "receitas analisadas",
+      "l_gouts": "Seus gostos e alergias",
+      "l_saison": "Receitas da estação",
+      "l_equilibre": "Refeições equilibradas",
+      "l_courses": "Sua lista de compras",
+      "pret": "Sua semana está pronta",
+      "pretSous": "7 dias de refeições e a lista de compras certa.",
+      "voir": "Ver meus menus"
     }
   },
   "counts": {

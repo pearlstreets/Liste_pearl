@@ -4037,7 +4037,8 @@
       "reprise_garde_record_many": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
       "reprise_garde_record_other": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
       "reprise_go": "Los geht's",
-      "reprise_garder": "Meine Gewichte behalten"
+      "reprise_garder": "Meine Gewichte behalten",
+      "compo_surtitre": "Wir bereiten dein Programm vor"
     },
     "courses": {
       "byAisle": "Nach Regal",
@@ -5043,6 +5044,18 @@
       "reprise_garde_record_many": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
       "reprise_garde_record_other": "Ihr Rekord von {{count}} Wochen am Stück bleibt erhalten.",
       "reprise_action": "Ab heute wieder einsteigen"
+    },
+    "prep": {
+      "surtitre": "Wir bereiten deine Menüs vor",
+      "titre": "Deine Woche entsteht…",
+      "recettes": "Rezepte geprüft",
+      "l_gouts": "Deine Vorlieben und Allergien",
+      "l_saison": "Saisonale Rezepte",
+      "l_equilibre": "Ausgewogene Mahlzeiten",
+      "l_courses": "Deine Einkaufsliste",
+      "pret": "Deine Woche ist fertig",
+      "pretSous": "7 Tage Mahlzeiten und die passende Einkaufsliste.",
+      "voir": "Meine Menüs ansehen"
     }
   },
   "counts": {

@@ -4035,7 +4035,8 @@
       "reprise_garde_record_many": "{{count}}週連続の最高記録は保たれています。",
       "reprise_garde_record_other": "{{count}}週連続の最高記録は保たれています。",
       "reprise_go": "始める",
-      "reprise_garder": "重量をそのままにする"
+      "reprise_garder": "重量をそのままにする",
+      "compo_surtitre": "プログラムを準備中"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -5041,6 +5042,18 @@
       "reprise_garde_record_many": "{{count}}週連続の最高記録は保たれています。",
       "reprise_garde_record_other": "{{count}}週連続の最高記録は保たれています。",
       "reprise_action": "今日から再開する"
+    },
+    "prep": {
+      "surtitre": "献立を準備中",
+      "titre": "1週間を組み立て中…",
+      "recettes": "件のレシピをチェック",
+      "l_gouts": "好みとアレルギー",
+      "l_saison": "旬のレシピ",
+      "l_equilibre": "バランスの良い食事",
+      "l_courses": "買い物リスト",
+      "pret": "1週間の準備ができました",
+      "pretSous": "7日分の食事と、それに合う買い物リスト。",
+      "voir": "献立を見る"
     }
   },
   "counts": {

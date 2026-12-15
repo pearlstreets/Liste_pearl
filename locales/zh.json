@@ -4035,7 +4035,8 @@
       "reprise_garde_record_many": "您连续{{count}}周的最佳记录已保留。",
       "reprise_garde_record_other": "您连续{{count}}周的最佳记录已保留。",
       "reprise_go": "开始",
-      "reprise_garder": "保留我的重量"
+      "reprise_garder": "保留我的重量",
+      "compo_surtitre": "正在准备你的计划"
     },
     "courses": {
       "byAisle": "按货架",
@@ -5041,6 +5042,18 @@
       "reprise_garde_record_many": "您连续{{count}}周的最佳记录已保留。",
       "reprise_garde_record_other": "您连续{{count}}周的最佳记录已保留。",
       "reprise_action": "从今天重新开始"
+    },
+    "prep": {
+      "surtitre": "正在准备你的菜单",
+      "titre": "正在安排你的一周…",
+      "recettes": "道食谱已筛选",
+      "l_gouts": "你的口味和过敏",
+      "l_saison": "当季食谱",
+      "l_equilibre": "均衡膳食",
+      "l_courses": "你的购物清单",
+      "pret": "你的一周已准备好",
+      "pretSous": "7 天的餐食和配套的购物清单。",
+      "voir": "查看我的菜单"
     }
   },
   "counts": {

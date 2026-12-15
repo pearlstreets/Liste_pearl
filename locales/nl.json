@@ -4037,7 +4037,8 @@
       "reprise_garde_record_many": "Uw record van {{count}} weken op rij blijft behouden.",
       "reprise_garde_record_other": "Uw record van {{count}} weken op rij blijft behouden.",
       "reprise_go": "Aan de slag",
-      "reprise_garder": "Mijn gewichten houden"
+      "reprise_garder": "Mijn gewichten houden",
+      "compo_surtitre": "We maken je programma klaar"
     },
     "courses": {
       "byAisle": "Per schap",
@@ -5043,6 +5044,18 @@
       "reprise_garde_record_many": "Uw record van {{count}} weken op rij blijft behouden.",
       "reprise_garde_record_other": "Uw record van {{count}} weken op rij blijft behouden.",
       "reprise_action": "Vanaf vandaag hervatten"
+    },
+    "prep": {
+      "surtitre": "We maken je menu's klaar",
+      "titre": "Je week wordt samengesteld…",
+      "recettes": "recepten bekeken",
+      "l_gouts": "Je smaak en allergieën",
+      "l_saison": "Seizoensrecepten",
+      "l_equilibre": "Gebalanceerde maaltijden",
+      "l_courses": "Je boodschappenlijst",
+      "pret": "Je week is klaar",
+      "pretSous": "7 dagen maaltijden en de bijpassende boodschappenlijst.",
+      "voir": "Bekijk mijn menu's"
     }
   },
   "counts": {
