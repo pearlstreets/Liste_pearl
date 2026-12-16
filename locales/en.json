@@ -4775,6 +4775,7 @@
       "minutes": "{{n}} min",
       "none": "No other dish this week under {{n}} min",
       "noneAny": "No other dish this week to swap",
+      "noneFilters": "No other meal this week matches these filters",
       "planned": "Planned {{day}} {{slot}}",
       "hint": "Tonight's dish will take its place."
     },

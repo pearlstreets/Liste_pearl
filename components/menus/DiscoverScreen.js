@@ -240,7 +240,7 @@ const RecipeRow = memo(function RecipeRow({
 });
 
 // Rond de mode rapide (Adapté à mon profil, Rapide, Équilibré, Facile) : icône dans un rond, libellé dessous.
-const RondMode = memo(function RondMode({ icon, label, on, onPress }) {
+export const RondMode = memo(function RondMode({ icon, label, on, onPress }) {
   return (
     <TouchableOpacity
       activeOpacity={0.85}

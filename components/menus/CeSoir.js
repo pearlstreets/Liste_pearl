@@ -24,6 +24,8 @@ import {
   suiviEnMemoire,
 } from '../../lib/menus/suivi';
 import { dureeTexte } from '../../lib/menus/duree';
+import { isBalanced } from '../../lib/menus/healthy';
+import { RondMode } from './DiscoverScreen';
 
 // Plat de ce soir déjà coché « Mangé » : on ne propose plus de l'échanger (la coche resterait sur l'ancien plat).
 function useDejaMange(plan, meal) {
@@ -111,10 +113,24 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
   const { plan, recipeById, texts, ingredients, lang, exchangeMeals } = useMenus() || {};
   const [maxMin, setMaxMin] = useState(null);
   const [busy, setBusy] = useState(false);
-  const list = useMemo(
-    () => propositionsCeSoir(plan, today, maxMin, recipeById, { exclure: exclude }),
-    [plan, today, maxMin, recipeById, exclude]
-  );
+  // Filtres en ronds, comme dans Recettes : Rapide (20 min), Équilibré, Facile.
+  const [equilibre, setEquilibre] = useState(false);
+  const [facile, setFacile] = useState(false);
+  const list = useMemo(() => {
+    const tous = propositionsCeSoir(plan, today, maxMin, recipeById, { exclure: exclude, max: 50 });
+    return tous
+      .filter(({ recipe }) => !facile || Number(recipe.difficulty) <= 1)
+      .filter(({ recipe }) => {
+        if (!equilibre) return true;
+        try {
+          return isBalanced(recipe, ingredients);
+        } catch {
+          return false;
+        }
+      })
+      .slice(0, 3);
+  }, [plan, today, maxMin, recipeById, exclude, equilibre, facile, ingredients]);
+  const filtresRonds = equilibre || facile;
   const pick = async (key) => {
     if (busy || !exchangeMeals) return;
     setBusy(true);
@@ -134,11 +150,16 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
           <Chip key={String(n)} label={chipLabel(n)} on={maxMin === n} onPress={() => setMaxMin(n)} small />
         ))}
       </View>
+      <View style={s.ronds}>
+        <RondMode icon="flash" label={t('tags.rapide')} on={maxMin === 20} onPress={() => setMaxMin(maxMin === 20 ? null : 20)} />
+        <RondMode icon="nutrition" label={t('discover.balanced')} on={equilibre} onPress={() => setEquilibre(!equilibre)} />
+        <RondMode icon="thumbs-up" label={t('recettesPlus.discover.easy', 'Facile')} on={facile} onPress={() => setFacile(!facile)} />
+      </View>
       <ScrollView style={{ maxHeight: 320 }} showsVerticalScrollIndicator={false}>
         {list.length === 0 ? (
           <View style={s.empty}>
             <TexteEquilibre style={s.emptyTxt}>
-              {maxMin === null ? t('ceSoir.noneAny') : t('ceSoir.none', { n: maxMin })}
+              {filtresRonds ? t('ceSoir.noneFilters') : maxMin === null ? t('ceSoir.noneAny') : t('ceSoir.none', { n: maxMin })}
             </TexteEquilibre>
           </View>
         ) : (
@@ -222,6 +243,7 @@ const s = creerStyles(() => ({
   title: { fontSize: 20, fontWeight: '700', color: T.ink },
   sub: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
+  ronds: { flexDirection: 'row', justifyContent: 'space-around', marginBottom: 12 },
   idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
   ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },

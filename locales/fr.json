@@ -4771,6 +4771,7 @@
       "minutes": "{{n}} min",
       "none": "Aucun autre plat de la semaine en moins de {{n}} min",
       "noneAny": "Aucun autre plat de la semaine à échanger",
+      "noneFilters": "Aucun autre plat de la semaine avec ces filtres",
       "planned": "Prévu {{day}} {{slot}}",
       "hint": "Le plat de ce soir prendra sa place."
     },
