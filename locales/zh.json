@@ -3686,6 +3686,10 @@
       "pf_weightPlaceholder": "例如 70 公斤",
       "av_st_weightNone": "添加您的体重以跟踪变化。",
       "sx": {
+        "recup_prochaine": "恢复 · 下一组 {{n}}/{{total}}",
+        "recup_ensuite": "恢复 · 接下来{{nom}}",
+        "recup_a_suivre": "接下来",
+        "recup_apres": "恢复之后",
         "start": "开始这组",
         "son_couper": "静音",
         "son_remettre": "打开声音",

@@ -50,9 +50,8 @@ import {
 } from './kit';
 import PastillesConseils from './PastillesConseils';
 import PastillesSeries from './PastillesSeries';
-import ChronoRepos from './ChronoRepos';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
-import LecteurPortrait, { partSerie } from './LecteurPortrait';
+import LecteurPortrait, { AnneauRepos, Fondu, partSerie } from './LecteurPortrait';
 import BoutonSon from './BoutonSon';
 import { CLE as CLE_VIDEO } from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
@@ -458,9 +457,6 @@ const deuxPoints = (lang) => {
 
 export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const insets = useSafeAreaInsets();
-  const { width: largeurEcran } = useWindowDimensions();
-  // Lecteur portrait (design 3, 16/12) : image 16:9 en pleine largeur ; au repos, chrono à la même place.
-  const tailleChrono = Math.round(((largeurEcran - 2 * TAILLES.marge) * 9) / 16 * 0.7);
   // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
   useEffect(() => {
     marquerSeanceAffichee(true);
@@ -1436,6 +1432,18 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           ? t('muscu.av_wk_next_set', { n: cursor.j + 1 })
           : exName(active.exercises[cursor.i].exId)
       : '';
+  // Sous le nom pendant la récupération (16/12), sur une ligne : la série qui vient du même exercice, sinon
+  // ce qui vient ensuite (échauffement suivant, autre exercice).
+  const ligneRepos =
+    rest && cursor && cx
+      ? !inWarm && cursor.i === rest.fromI
+        ? t('muscu.sx.recup_prochaine', {
+            defaultValue: 'Récupération · prochaine série {{n}}/{{total}}',
+            n: cursor.j + 1,
+            total: cx.sets.length,
+          })
+        : t('muscu.sx.recup_ensuite', { defaultValue: 'Récupération · ensuite {{nom}}', nom: restNext })
+      : '';
   // Carte suivante de la colonne de gauche (« comme la vidéo », demande du 16/12) : le repos qui suit la série,
   // ou l'étape qui suit sans repos ; pendant le repos, la série qui vient. Échauffement : repos de 45 s (60 s
   // après le dernier) ; pendant ce repos, l'échauffement suivant.
@@ -1645,26 +1653,35 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 {active.name || t('muscu.av_today_sessionOfDay')}
               </Text>
               {/* Style lecteur vidéo (design 3, demande du 16/12) : image de l'exercice en pleine largeur, rien posé
-                  dessus ; au repos, le grand chrono à la même place. Barre, boutons, nom et cartes dessous. */}
-              <View style={[s.ecran, { backgroundColor: rest ? FOND_REPOS() : FOND_ANIM }]}>
-                {rest ? (
-                  <ChronoRepos
-                    rest={{ end: rest.end, total: rest.total, gel: rest.gel }}
-                    size={tailleChrono}
-                    texte
-                    t={t}
-                  />
-                ) : cAnim ? (
-                  <AnimLoop
-                    anim={cAnim}
-                    playing={!player}
-                    repMs={sec ? undefined : tempo}
-                    frame={clockOn && !cSec ? fi : undefined}
-                    radius={0}
-                    resizeMode="contain"
-                    style={s.animScene}
-                  />
-                ) : null}
+                  dessus ; au repos, la vidéo de ce qui vient, figée et voilée. Barre, boutons, nom et cartes dessous. */}
+              <View style={[s.ecran, { backgroundColor: rest && !cAnim ? FOND_REPOS() : FOND_ANIM }]}>
+                {/* Récupération (16/12) : la vidéo de ce qui vient, figée et voilée, badge « À suivre · Après la
+                    récupération » (ne pas le faire maintenant) ; fondu entre série et récupération. */}
+                <Fondu cle={rest ? 'repos' : 'serie'} style={s.ecranFondu}>
+                  {cAnim ? (
+                    <AnimLoop
+                      anim={cAnim}
+                      playing={!player && !rest}
+                      repMs={sec ? undefined : tempo}
+                      frame={clockOn && !cSec ? fi : undefined}
+                      radius={0}
+                      resizeMode="contain"
+                      style={s.animScene}
+                    />
+                  ) : null}
+                  {rest ? (
+                    <View style={[s.voileRepos, !cAnim && s.voileVide]} pointerEvents="none">
+                      <View style={s.badgeSuivre}>
+                        <Text style={s.badgeSuivreTitre} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>
+                          {t('muscu.sx.recup_a_suivre', 'À suivre')}
+                        </Text>
+                        <Text style={s.badgeSuivreSous} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>
+                          {t('muscu.sx.recup_apres', 'Après la récupération')}
+                        </Text>
+                      </View>
+                    </View>
+                  ) : null}
+                </Fondu>
                 {/* Plein écran : petit rond dans le coin de l'image (rangement clair, 16/12) */}
                 <TouchableOpacity
                   onPress={openPlayer}
@@ -1689,16 +1706,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 nextOff={!rest && skipTarget(active, cursor.i) === null}
                 auRepos={!!rest}
                 nom={exName(cx.exId)}
-                ligne={
-                  rest
-                    ? `${t('muscu.sx.col_recuperation', 'Récupération')} ${t('muscu.sx.col_s', {
-                        defaultValue: '{{n}} s',
-                        n: Math.round(rest.total || 0),
-                      })}`
-                    : `${serieLect} · ${cibleLect}`
-                }
+                ligne={rest ? ligneRepos : `${serieLect} · ${cibleLect}`}
                 anneau={
-                  inWarm && wCur ? null : (
+                  rest ? (
+                    <AnneauRepos repos={{ end: rest.end, total: rest.total, gel: rest.gel }} t={t} />
+                  ) : inWarm && wCur ? null : (
                 <RingTimer
                   progress={clockOn ? partSerie(repCount, repTarget) : 0}
                   size={80}
@@ -1706,6 +1718,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   color={MARCHE.accent}
                   trackColor={A.line}
                 >
+                  <Fondu cle="serie" entree style={s.compteurFondu}>
                   <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
                     {Math.min(clockOn ? repCount : 0, repTarget)}
                   </Text>
@@ -1714,6 +1727,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       ? `/ ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
                       : `/ ${repTarget}`}
                   </Text>
+                  </Fondu>
                 </RingTimer>
                   )
                 }
@@ -2514,6 +2528,27 @@ const s = creerStyles(() => ({
   compteurSur: { fontSize: 11, lineHeight: 13, color: A.muted, fontVariant: ['tabular-nums'] },
   ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
+  ecranFondu: { width: '100%', height: '100%' },
+  voileRepos: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.6)',
+  },
+  voileVide: { backgroundColor: 'transparent' },
+  badgeSuivre: {
+    alignItems: 'center',
+    maxWidth: '80%',
+    paddingHorizontal: ESPACE.l,
+    paddingVertical: ESPACE.s,
+    borderRadius: 16,
+    backgroundColor: A.card,
+    borderWidth: 1,
+    borderColor: A.line,
+  },
+  badgeSuivreTitre: { fontSize: 20, lineHeight: 25, fontWeight: '800', color: A.ink },
+  badgeSuivreSous: { marginTop: 2, fontSize: 14, lineHeight: 18, fontWeight: '600', color: A.muted },
+  compteurFondu: { alignItems: 'center', justifyContent: 'center' },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',

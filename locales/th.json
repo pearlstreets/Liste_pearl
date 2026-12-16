@@ -3686,6 +3686,10 @@
       "pf_weightPlaceholder": "เช่น 70 กก.",
       "av_st_weightNone": "เพิ่มน้ำหนักของคุณเพื่อติดตามความเปลี่ยนแปลง",
       "sx": {
+        "recup_prochaine": "พัก · เซตถัดไป {{n}}/{{total}}",
+        "recup_ensuite": "พัก · ต่อไป {{nom}}",
+        "recup_a_suivre": "ถัดไป",
+        "recup_apres": "หลังพัก",
         "start": "เริ่มเซต",
         "son_couper": "ปิดเสียง",
         "son_remettre": "เปิดเสียง",

@@ -7,9 +7,10 @@
 //  3. nom de l'exercice centré en gras ;
 //  4. carte jaune « Série 1/2 · Rép. 1/6 » (au repos « Récupération 90 s ») et carte grise « Ensuite ».
 // Le plein écran couché (PlayerLandscape) garde sa colonne des étapes.
-import React, { useEffect, useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
-import { A } from './kit';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, Platform, Text, TouchableOpacity, View } from 'react-native';
+import { A, RingTimer } from './kit';
+import { bordeaux, secondesRestantes, secondesTexte } from './ChronoRepos';
 import BoutonVideo from './BoutonVideo';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { MARCHE, ESPACE } from '../../ui/marche';
@@ -44,6 +45,55 @@ export function BarreLecteur({ part = 0, repos = null }) {
   return (
     <View style={s.barre} accessible={false} importantForAccessibility="no-hide-descendants">
       <View style={[s.barrePleine, { width: `${Math.round(p * 1000) / 10}%` }]} />
+    </View>
+  );
+}
+
+/** Fondu (~300 ms) du contenu quand `cle` change (série ↔ récupération) ; entree : aussi à l'apparition. */
+export function Fondu({ cle, entree = false, style, children }) {
+  const v = useRef(new Animated.Value(entree ? 0 : 1)).current;
+  const avant = useRef(entree ? undefined : cle);
+  useEffect(() => {
+    if (avant.current === cle) return undefined;
+    avant.current = cle;
+    v.setValue(0);
+    const a = Animated.timing(v, { toValue: 1, duration: 300, useNativeDriver: Platform.OS !== 'web' });
+    a.start();
+    return () => a.stop();
+  }, [cle, v]);
+  return <Animated.View style={[style, { opacity: v }]}>{children}</Animated.View>;
+}
+
+/** « 2:14 » : minutes et secondes restantes. */
+export const minSec = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+
+/**
+ * Anneau de la récupération (à gauche du nom, à la place des répétitions) : rouge du chrono de repos, se vide
+ * avec le temps restant (repos { end, total, gel }), « 2:14 » au centre. Horloge propre au repos (4 fois par
+ * seconde pour un anneau qui se vide sans à-coups), arrêtée en pause et au démontage.
+ */
+export function AnneauRepos({ repos, t, size = 80, thickness = 8 }) {
+  const [now, setNow] = useState(Date.now());
+  const end = repos ? repos.end : 0;
+  const gel = repos && repos.gel != null ? repos.gel : null;
+  useEffect(() => {
+    if (!end || gel != null) return undefined;
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(id);
+  }, [end, gel]);
+  const totalMs = Math.max(1, (repos && repos.total) || 1) * 1000;
+  const resteMs = Math.max(0, gel != null ? gel : end - now);
+  const reste = secondesRestantes(end, now, gel);
+  return (
+    <View accessible accessibilityLabel={`${t('muscu.sx.col_recup', 'Temps de récupération')}, ${secondesTexte(t, reste)}`}>
+      <RingTimer progress={Math.min(1, resteMs / totalMs)} size={size} thickness={thickness} color={bordeaux()} trackColor={A.line}>
+        <Fondu cle="repos" entree>
+          <Text style={[s.reste, { color: bordeaux() }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.1}>
+            {minSec(reste)}
+          </Text>
+        </Fondu>
+      </RingTimer>
     </View>
   );
 }
@@ -131,5 +181,6 @@ const s = creerStyles(() => ({
     color: A.ink,
     textAlign: 'center',
   },
+  reste: { fontSize: 22, lineHeight: 28, fontWeight: '800', fontVariant: ['tabular-nums'] },
   ligne: { marginTop: 4, fontSize: 15, lineHeight: 20, fontWeight: '600', color: A.muted, textAlign: 'center' },
 }));

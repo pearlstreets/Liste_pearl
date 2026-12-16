@@ -355,3 +355,57 @@ describe('anneau des répétitions à gauche du nom et de la ligne (16/12)', () 
     expect(l.indexOf('{anneau}')).toBeLessThan(l.indexOf('{nom}'));
   });
 });
+
+describe('récupération dans le lecteur portrait (design validé du 16/12)', () => {
+  const lireF = (f) => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
+  const ws = lireF('components/menus/muscu/WorkoutScreen.js');
+  const lp = lireF('components/menus/muscu/LecteurPortrait.js');
+  test('anneau rouge du chrono de repos qui se vide, « m:ss » au centre, horloge nettoyée', () => {
+    const lect = ws.slice(ws.indexOf('<LecteurPortrait'), ws.indexOf('<Card style={s.now}>'));
+    expect(lect).toContain('<AnneauRepos repos={{ end: rest.end, total: rest.total, gel: rest.gel }} t={t} />');
+    expect(lect.indexOf('<AnneauRepos')).toBeLessThan(lect.indexOf('<RingTimer'));
+    const a = lp.slice(lp.indexOf('export function AnneauRepos'));
+    expect(a).toContain('color={bordeaux()}');
+    expect(a).toContain('progress={Math.min(1, resteMs / totalMs)}');
+    expect(a).toContain('if (!end || gel != null) return undefined;');
+    expect(a).toContain('return () => clearInterval(id);');
+    expect(a).toContain('{minSec(reste)}');
+    expect(lp).toContain("import { bordeaux, secondesRestantes, secondesTexte } from './ChronoRepos';");
+    expect(lp).toContain("export const minSec = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;");
+  });
+  test('ligne sur une ligne : prochaine série ou ensuite l’exercice suivant', () => {
+    expect(ws).toContain('ligne={rest ? ligneRepos : `${serieLect} · ${cibleLect}`}');
+    expect(ws).toContain("t('muscu.sx.recup_prochaine', {");
+    expect(ws).toContain("t('muscu.sx.recup_ensuite', { defaultValue: 'Récupération · ensuite {{nom}}', nom: restNext })");
+    expect(lp).toMatch(/style=\{\[s\.ligne[^\n]*numberOfLines=\{1\} adjustsFontSizeToFit/);
+  });
+  test('zone image au repos : vidéo figée et voilée, badge « À suivre », plus de grand chrono', () => {
+    const ecran = ws.slice(ws.indexOf('<View style={[s.ecran,'), ws.indexOf('<LecteurPortrait'));
+    expect(ecran).not.toContain('<ChronoRepos');
+    expect(ws).not.toContain("import ChronoRepos from './ChronoRepos';");
+    expect(ecran).toContain('playing={!player && !rest}');
+    expect(ecran).toContain('<View style={[s.voileRepos, !cAnim && s.voileVide]} pointerEvents="none">');
+    expect(ecran).toContain("t('muscu.sx.recup_a_suivre', 'À suivre')");
+    expect(ecran).toContain("t('muscu.sx.recup_apres', 'Après la récupération')");
+    expect(ecran.indexOf("t('muscu.sx.recup_a_suivre'")).toBeLessThan(ecran.indexOf("t('muscu.sx.recup_apres'"));
+    expect(ws).toContain("backgroundColor: 'rgba(255,255,255,0.6)',");
+  });
+  test('fondu ~300 ms sur l’image et le contenu de l’anneau, animation arrêtée au démontage', () => {
+    expect(ws).toContain("<Fondu cle={rest ? 'repos' : 'serie'} style={s.ecranFondu}>");
+    expect(ws).toContain('<Fondu cle="serie" entree style={s.compteurFondu}>');
+    expect(lp).toContain('<Fondu cle="repos" entree>');
+    const f = lp.slice(lp.indexOf('export function Fondu'), lp.indexOf('export const minSec'));
+    expect(f).toContain('duration: 300');
+    expect(f).toContain('useNativeDriver');
+    expect(f).toContain('return () => a.stop();');
+  });
+  test('clés de la récupération dans les 13 langues', () => {
+    for (const l of ['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pt', 'ru', 'sv', 'th', 'zh']) {
+      const sx = JSON.parse(lireF(`locales/${l}.json`)).menus.muscu.sx;
+      expect(sx.recup_prochaine).toContain('{{n}}/{{total}}');
+      expect(sx.recup_ensuite).toContain('{{nom}}');
+      expect(sx.recup_a_suivre).toBeTruthy();
+      expect(sx.recup_apres).toBeTruthy();
+    }
+  });
+});

@@ -3688,6 +3688,10 @@
       "pf_weightPlaceholder": "z. B. 70 kg",
       "av_st_weightNone": "Tragen Sie Ihr Gewicht ein, um den Verlauf zu verfolgen.",
       "sx": {
+        "recup_prochaine": "Erholung · nächster Satz {{n}}/{{total}}",
+        "recup_ensuite": "Erholung · danach {{nom}}",
+        "recup_a_suivre": "Als Nächstes",
+        "recup_apres": "Nach der Erholung",
         "start": "Satz starten",
         "son_couper": "Ton aus",
         "son_remettre": "Ton wieder an",

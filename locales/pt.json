@@ -3692,6 +3692,10 @@
       "pf_weightPlaceholder": "ex. 70 kg",
       "av_st_weightNone": "Adicione o seu peso para acompanhar a evolução.",
       "sx": {
+        "recup_prochaine": "Recuperação · próxima série {{n}}/{{total}}",
+        "recup_ensuite": "Recuperação · depois {{nom}}",
+        "recup_a_suivre": "A seguir",
+        "recup_apres": "Depois da recuperação",
         "start": "Começar a série",
         "son_couper": "Desligar o som",
         "son_remettre": "Voltar a ligar o som",

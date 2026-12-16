@@ -3690,6 +3690,10 @@
       "pf_weightPlaceholder": "e.g. 70 kg",
       "av_st_weightNone": "Add your weight to track how it changes.",
       "sx": {
+        "recup_prochaine": "Recovery · next set {{n}}/{{total}}",
+        "recup_ensuite": "Recovery · then {{nom}}",
+        "recup_a_suivre": "Up next",
+        "recup_apres": "After the recovery",
         "start": "Start set",
         "son_couper": "Mute sound",
         "son_remettre": "Turn sound back on",

@@ -3797,6 +3797,10 @@
       "pf_weightPlaceholder": "напр. 70 кг",
       "av_st_weightNone": "Добавьте свой вес, чтобы следить за его изменением.",
       "sx": {
+        "recup_prochaine": "Отдых · следующий подход {{n}}/{{total}}",
+        "recup_ensuite": "Отдых · далее {{nom}}",
+        "recup_a_suivre": "Далее",
+        "recup_apres": "После отдыха",
         "start": "Начать подход",
         "son_couper": "Выключить звук",
         "son_remettre": "Включить звук",

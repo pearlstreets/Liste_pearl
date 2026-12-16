@@ -3686,6 +3686,10 @@
       "pf_weightPlaceholder": "例：70 kg",
       "av_st_weightNone": "体重を入力して変化を記録しましょう。",
       "sx": {
+        "recup_prochaine": "休憩 · 次のセット {{n}}/{{total}}",
+        "recup_ensuite": "休憩 · 次は{{nom}}",
+        "recup_a_suivre": "この後",
+        "recup_apres": "休憩のあとで",
         "start": "セットを開始",
         "son_couper": "音を消す",
         "son_remettre": "音をオンにする",

@@ -3690,6 +3690,10 @@
       "pf_weightPlaceholder": "t.ex. 70 kg",
       "av_st_weightNone": "Lägg till din vikt för att följa hur den förändras.",
       "sx": {
+        "recup_prochaine": "Återhämtning · nästa set {{n}}/{{total}}",
+        "recup_ensuite": "Återhämtning · sedan {{nom}}",
+        "recup_a_suivre": "Härnäst",
+        "recup_apres": "Efter återhämtningen",
         "start": "Starta setet",
         "son_couper": "Stäng av ljudet",
         "son_remettre": "Slå på ljudet",
