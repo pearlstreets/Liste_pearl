@@ -79,13 +79,14 @@ export function useInfosCartesBoutiques(ids, actif = true) {
  * enCarte : fond de carte (Boutiques) ; false = en-tête posé dans une carte.
  * taille : côté de la vignette.
  * sousNom : ligne posée sous le nom, au-dessus de l'adresse (horaire de Boutiques).
+ * apresAdresse : texte court au bout de la ligne d'adresse (« · 1,7 km » dans Boutiques).
  * compacte : carte resserrée de Boutiques (vignette en haut, pastilles sous l'image sur une seule ligne, cœur 32 et flèche
  * dessous dans une colonne de droite).
  */
 export default function CarteBoutique({
   nom, image, adresse, nbProduits = null, favori = false, onFavori, onPress, gauche = null,
   infos = null, montrerModes = true, montrerMinimum = true, ligneFrais = '', enCarte = true,
-  taille = 64, chevron = false, fmtPrice, style, sousNom = null, compacte = false,
+  taille = 64, chevron = false, fmtPrice, style, sousNom = null, compacte = false, apresAdresse = '',
 }) {
   const { t, i18n } = useTranslation();
   const { texte: ligneAdresse, drapeau } = adresse ? villePaysDrapeau(adresse, i18n?.language) : { texte: '', drapeau: '' };
@@ -115,6 +116,7 @@ export default function CarteBoutique({
           <View style={st.ligneAdresse}>
             <Text style={[st.adresse, compacte && st.adresseCompacte, st.adresseTexte]} numberOfLines={1}>{ligneAdresse}</Text>
             {drapeau ? <Text style={[st.adresse, compacte && st.adresseCompacte]}>{' '}{drapeau}</Text> : null}
+            {apresAdresse ? <Text style={[st.adresse, compacte && st.adresseCompacte, st.apresAdresse]} numberOfLines={1}>{' · '}{apresAdresse}</Text> : null}
           </View>
         ) : null}
         {compacte ? null : (
@@ -271,6 +273,8 @@ const st = creerStyles(() => ({
   nom: { fontSize: 16, fontWeight: '600', color: THEME.ink },
   ligneAdresse: { flexDirection: 'row', alignItems: 'center', minWidth: 0 },
   adresseTexte: { flexShrink: 1 },
+  // Distance au bout de la ligne d'adresse (Boutiques), jamais coupée.
+  apresAdresse: { flexShrink: 0, fontVariant: ['tabular-nums'] },
   adresse: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '400' },
   meta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 6 },
   badge: { flexShrink: 1, backgroundColor: THEME.terraSoft, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999, marginRight: 6, marginTop: 2 },

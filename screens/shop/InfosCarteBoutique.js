@@ -34,9 +34,17 @@ export function LigneOuverture({ boutique }) {
 
 // Ligne d'infos d'une carte boutique : « 1,2 km », « Hors zone de livraison » (l'horaire est sous le nom,
 // LigneOuverture). Chaque élément n'apparaît que si son champ est connu (ancien serveur : rien du tout).
-export default function InfosCarteBoutique({ boutique, km = null, langue = 'fr' }) {
-  const { t } = useTranslation();
+// Texte de distance seul (« 830 m », « 1,7 km »), '' si inconnue : posé au bout de la ligne d'adresse.
+export function libelleDistance(t, km, langue = 'fr') {
   const dist = formatDistance(km, langue);
+  if (!dist) return '';
+  return dist.unite === 'm' ? t('shops.distanceM', { value: dist.valeur, defaultValue: '{{value}} m' }) : t('shops.distanceKm', { value: dist.valeur, defaultValue: '{{value}} km' });
+}
+
+// sansDistance : la distance est déjà au bout de la ligne d'adresse (Boutiques), seule « Hors zone » reste ici.
+export default function InfosCarteBoutique({ boutique, km = null, langue = 'fr', sansDistance = false }) {
+  const { t } = useTranslation();
+  const dist = sansDistance ? null : formatDistance(km, langue);
   const hors = horsZone(boutique, km);
   if (!dist && !hors) return null;
 

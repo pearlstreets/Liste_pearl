@@ -179,7 +179,7 @@ const s = StyleSheet.create({
   boutons: { marginTop: 22, gap: 10 },
   boutonsLigne: { flexDirection: 'row' },
   boutonsColonne: { flexDirection: 'column' },
-  bouton: { minHeight: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 12 },
+  bouton: { minHeight: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 12 },
   boutonLigne: { flex: 1 },
   boutonTxt: { fontSize: 16, fontWeight: '700', textAlign: 'center' },
   boutonTxtAnnuler: { fontWeight: '600' },
