@@ -25,7 +25,7 @@ import {
 } from '../../lib/menus/suivi';
 import { dureeTexte } from '../../lib/menus/duree';
 import { isBalanced } from '../../lib/menus/healthy';
-import { RondMode } from './DiscoverScreen';
+import RondMode from './RondMode';
 
 // Plat de ce soir déjà coché « Mangé » : on ne propose plus de l'échanger (la coche resterait sur l'ancien plat).
 function useDejaMange(plan, meal) {
