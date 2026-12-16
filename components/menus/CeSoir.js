@@ -110,7 +110,7 @@ export const CeSoirCard = memo(function CeSoirCard({
 /** Feuille « Envie d'autre chose ? » : temps, puis 2 ou 3 plats de la semaine à échanger avec ce soir. */
 export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, exclude, onClose }) {
   const t = useT();
-  const { plan, recipeById, texts, ingredients, lang, exchangeMeals } = useMenus() || {};
+  const { plan, recipeById, texts, ingredients, lang, exchangeMeals, suggest, swap } = useMenus() || {};
   const [maxMin, setMaxMin] = useState(null);
   const [busy, setBusy] = useState(false);
   // Filtres en ronds, comme dans Recettes : Rapide (20 min), Équilibré, Facile.
@@ -118,7 +118,7 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
   const [facile, setFacile] = useState(false);
   // Liste filtrée ; si aucun plat ne passe tous les filtres, on propose quand même les plus proches
   // (plus de filtres respectés d'abord, puis le plus rapide) au lieu d'une fenêtre vide.
-  const { list, proches } = useMemo(() => {
+  const { list, proches, nouvelles: sontNouvelles } = useMemo(() => {
     const equil = (recipe) => {
       try {
         return isBalanced(recipe, ingredients);
@@ -136,16 +136,39 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
       const o = ok(x);
       return o.temps && o.facile && o.equilibre;
     });
-    if (exacts.length > 0 || tous.length === 0) return { list: exacts.slice(0, 3), proches: false };
-    const score = (x) => {
-      const o = ok(x);
-      return (o.temps ? 1 : 0) + (o.facile ? 1 : 0) + (o.equilibre ? 1 : 0);
-    };
-    const tri = [...tous].sort(
-      (x, y) => score(y) - score(x) || (x.timeMin ?? Infinity) - (y.timeMin ?? Infinity)
-    );
-    return { list: tri.slice(0, 3), proches: true };
-  }, [plan, today, maxMin, recipeById, exclude, equilibre, facile, ingredients]);
+    if (exacts.length > 0) return { list: exacts.slice(0, 3), proches: false };
+    // Rien dans la semaine avec ces filtres : nouvelles recettes qui y correspondent (mêmes règles que
+    // « Changer » pour ce repas), elles remplacent le plat de ce soir.
+    let nouvelles = [];
+    try {
+      const vus = new Set();
+      nouvelles = (typeof suggest === 'function' ? suggest(60, mealKey) || [] : [])
+        .filter((r) => r && r.id && !vus.has(r.id) && vus.add(r.id))
+        .map((r) => {
+          const n = Number(r.timeMin);
+          return { meal: null, recipe: r, timeMin: Number.isFinite(n) && n > 0 ? n : null, nouveau: true };
+        })
+        .filter((x) => {
+          const o = ok(x);
+          return o.temps && o.facile && o.equilibre;
+        })
+        .sort((x, y) => (x.timeMin ?? Infinity) - (y.timeMin ?? Infinity))
+        .slice(0, 3);
+    } catch {
+      nouvelles = [];
+    }
+    if (nouvelles.length > 0) return { list: nouvelles, proches: false, nouvelles: true };
+    if (tous.length === 0) return { list: [], proches: false };
+  }, [plan, today, maxMin, recipeById, exclude, equilibre, facile, ingredients, suggest, mealKey]);
+  const choisirNouvelle = async (recipeId) => {
+    if (busy || !swap) return;
+    setBusy(true);
+    try {
+      await swap(mealKey, recipeId, { refus: false });
+    } catch {}
+    setBusy(false);
+    onClose();
+  };
   const pick = async (key) => {
     if (busy || !exchangeMeals) return;
     setBusy(true);
@@ -170,7 +193,9 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
         <RondMode icon="nutrition" label={t('discover.balanced')} on={equilibre} onPress={() => setEquilibre(!equilibre)} />
         <RondMode icon="thumbs-up" label={t('recettesPlus.discover.easy', 'Facile')} on={facile} onPress={() => setFacile(!facile)} />
       </View>
-      {proches ? <TexteEquilibre style={s.proches}>{t('ceSoir.noneFilters')}</TexteEquilibre> : null}
+      {proches || sontNouvelles ? (
+        <TexteEquilibre style={s.proches}>{sontNouvelles ? t('ceSoir.newFilters') : t('ceSoir.noneFilters')}</TexteEquilibre>
+      ) : null}
       <ScrollView style={{ maxHeight: 320 }} showsVerticalScrollIndicator={false}>
         {list.length === 0 ? (
           <View style={s.empty}>
@@ -179,14 +204,14 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
             </TexteEquilibre>
           </View>
         ) : (
-          list.map(({ meal, recipe, timeMin }) => {
-            const price = costs && costs[meal.key];
+          list.map(({ meal, recipe, timeMin, nouveau }) => {
+            const price = meal && costs ? costs[meal.key] : 0;
             return (
               <TouchableOpacity
-                key={meal.key}
+                key={meal ? meal.key : `n-${recipe.id}`}
                 activeOpacity={0.85}
                 disabled={busy}
-                onPress={() => pick(meal.key)}
+                onPress={() => (nouveau ? choisirNouvelle(recipe.id) : pick(meal.key))}
                 style={s.idea}
                 accessibilityRole="button"
               >
@@ -205,10 +230,12 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
                       : ''}
                   </Text>
                   <Text style={s.ideaWhen} numberOfLines={1}>
-                    {t('ceSoir.planned', {
-                      day: t(`days.long.${meal.day}`),
-                      slot: t(`slot.${meal.slot}`).toLowerCase(),
-                    })}
+                    {nouveau
+                      ? t('ceSoir.newIdea')
+                      : t('ceSoir.planned', {
+                        day: t(`days.long.${meal.day}`),
+                        slot: t(`slot.${meal.slot}`).toLowerCase(),
+                      })}
                   </Text>
                 </View>
                 <Ionicons name="swap-horizontal" size={20} color={T.faint} />
@@ -218,7 +245,7 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
         )}
       </ScrollView>
       {list.length > 0 ? (
-        <TexteEquilibre style={s.hint}>{t('ceSoir.hint')}</TexteEquilibre>
+        <TexteEquilibre style={s.hint}>{sontNouvelles ? t('ceSoir.hintNew') : t('ceSoir.hint')}</TexteEquilibre>
       ) : null}
       <View style={{ marginTop: 8 }}>
         <GhostButton label={t('common.cancel')} onPress={onClose} />

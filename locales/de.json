@@ -4774,6 +4774,9 @@
       "none": "Kein anderes Gericht der Woche unter {{n}} Min.",
       "noneAny": "Kein anderes Gericht der Woche zum Tauschen",
       "noneFilters": "Nichts passt genau zu diesen Filtern, hier die ähnlichsten",
+      "newIdea": "Neue Idee",
+      "newFilters": "Nichts in Ihrer Woche mit diesen Filtern, hier andere Rezepte",
+      "hintNew": "Es ersetzt das Gericht von heute Abend, Ihre Einkaufsliste wird aktualisiert.",
       "planned": "Geplant {{day}} {{slot}}",
       "hint": "Das Gericht von heute Abend nimmt seinen Platz ein."
     },

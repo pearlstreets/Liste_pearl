@@ -4774,6 +4774,9 @@
       "none": "Geen ander gerecht deze week onder {{n}} min",
       "noneAny": "Geen ander gerecht deze week om te ruilen",
       "noneFilters": "Niets precies met deze filters, dit zijn de dichtstbijzijnde",
+      "newIdea": "Nieuw idee",
+      "newFilters": "Niets in uw week met deze filters, hier andere recepten",
+      "hintNew": "Het vervangt het gerecht van vanavond, uw boodschappenlijst wordt bijgewerkt.",
       "planned": "Gepland {{day}} {{slot}}",
       "hint": "Het gerecht van vanavond neemt zijn plaats in."
     },

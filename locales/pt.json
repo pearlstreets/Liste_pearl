@@ -4778,6 +4778,9 @@
       "none": "Nenhum outro prato da semana em menos de {{n}} min",
       "noneAny": "Nenhum outro prato da semana para trocar",
       "noneFilters": "Nada exato com estes filtros, eis os mais próximos",
+      "newIdea": "Nova ideia",
+      "newFilters": "Nada na sua semana com estes filtros, eis outras receitas",
+      "hintNew": "Vai substituir o prato desta noite, a sua lista de compras será atualizada.",
       "planned": "Previsto {{day}} {{slot}}",
       "hint": "O prato desta noite ficará no lugar dele."
     },
