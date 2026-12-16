@@ -200,6 +200,14 @@ describe('écran portrait câblé', () => {
     expect(src).not.toContain("t('muscu.sx.start', 'Commencer la série')");
     expect(src).toContain('const repMs = cSec ? 1000 : tempo;');
   });
+  test('bouton du bas : Commencer / Pause / Reprendre, « Valider » seulement quand le compte est atteint (16/12)', () => {
+    const f = src.slice(src.indexOf('s.footer'), src.indexOf('ensuiteLect ? ('));
+    expect(f).toContain('{repsReached ? (');
+    expect(f).toContain('label={t(CLE_VIDEO[etatVideo] || CLE_VIDEO.commencer)}');
+    expect(f).toContain('onPress={onBoutonVideo}');
+    expect(f.indexOf('onPress={onDonePress}')).toBeLessThan(f.indexOf('onPress={onBoutonVideo}'));
+    expect(lire('components/menus/muscu/BoutonVideo.js')).toContain('export const CLE = {');
+  });
   test('« un » au lancement (horloge remise à zéro), voix coupée par le réglage Voix, rien en secondes', () => {
     const c = src.slice(src.indexOf('const lancerSerie = '), src.indexOf('const onDoneRef'));
     expect(c).toContain('clockRef.current.key = null');

@@ -54,6 +54,7 @@ import ChronoRepos from './ChronoRepos';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
 import LecteurPortrait, { partSerie } from './LecteurPortrait';
 import BoutonSon from './BoutonSon';
+import { CLE as CLE_VIDEO } from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
 import PlayerLandscape from './PlayerLandscape';
@@ -2012,17 +2013,28 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           {cursor ? (
             <>
               <Animated.View style={{ transform: [{ scale: enfonce }] }}>
-                <BlackButton
-                  label={
-                    bouton === 'echauffement'
-                      ? t('muscu.sx.warm_done', 'Valider l’échauffement')
-                      : t('muscu.sx.validate', 'Valider la série')
-                  }
-                  icon="checkmark"
-                  onPress={onDonePress}
-                  disabled={busy}
-                  style={repsReached ? s.doneHi : null}
-                />
+                {/* Bouton du bas : Commencer / Pause / Reprendre (demande du 16/12) ; la série se valide seule à
+                    la dernière répétition, « Valider » ne revient que si le compte est atteint sans validation. */}
+                {repsReached ? (
+                  <BlackButton
+                    label={
+                      bouton === 'echauffement'
+                        ? t('muscu.sx.warm_done', 'Valider l’échauffement')
+                        : t('muscu.sx.validate', 'Valider la série')
+                    }
+                    icon="checkmark"
+                    onPress={onDonePress}
+                    disabled={busy}
+                    style={s.doneHi}
+                  />
+                ) : (
+                  <BlackButton
+                    label={t(CLE_VIDEO[etatVideo] || CLE_VIDEO.commencer)}
+                    icon={etatVideo === 'pause' ? 'pause' : 'play'}
+                    onPress={onBoutonVideo}
+                    disabled={busy}
+                  />
+                )}
               </Animated.View>
               {ensuiteLect ? (
                 <Text style={s.ensuite} numberOfLines={1} maxFontSizeMultiplier={1.2}>
