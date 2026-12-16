@@ -391,10 +391,12 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(pay.match(/<BoutonSon /g)).toHaveLength(1);
     expect(pay).toContain("sonStage: { position: 'absolute', right: 8, bottom: 8 }");
     expect(pay).not.toContain('SoundPills');
-    // portrait : le son est dans la rangée du lecteur, plus rien sur l'image (design 3, 16/12)
-    expect(por).not.toContain('<BoutonSon');
+    // portrait : le son est en bas à droite de l'image (demande du 16/12), plus dans la rangée du lecteur
+    expect(por.match(/<BoutonSon /g)).toHaveLength(1);
+    expect(por).toContain('<BoutonSon t={t} size={34} style={s.sonEcran} />');
+    expect(por).toContain("sonEcran: { position: 'absolute', right: 8, bottom: 8 }");
     expect(por).not.toContain('coinsScene');
-    expect(lire('components/menus/muscu/LecteurPortrait.js').match(/<BoutonSon /g)).toHaveLength(1);
+    expect(lire('components/menus/muscu/LecteurPortrait.js')).not.toContain('<BoutonSon');
     const entete = por.slice(por.indexOf('style={s.header}'), por.indexOf('{prenom ? ('));
     expect(entete).not.toContain('<BoutonSon');
   });
@@ -451,11 +453,11 @@ describe('portrait style lecteur vidéo (design 3, demande du 16/12)', () => {
     expect(partRepos({ end: 10, total: 90 }, 999999)).toBe(1);
     expect(partRepos(null, 0)).toBe(0);
   });
-  test('rangée ⏮ ▶ ⏭ son, zones de 44 pt, libellés lus ; ⏮ grisé au premier', () => {
+  test('rangée ⏮ ▶ ⏭, zones de 44 pt, libellés lus ; ⏮ grisé au premier', () => {
     const arbre = Lecteur({ ...props, prevOff: true });
     const els = elements(arbre);
     const ordre = els.map((e) => (typeof e.type === 'string' ? e.type : e.type.name)).filter((n) => ['Touche', 'BoutonVideo', 'BoutonSon'].includes(n));
-    expect(ordre).toEqual(['Touche', 'BoutonVideo', 'Touche', 'BoutonSon']);
+    expect(ordre).toEqual(['Touche', 'BoutonVideo', 'Touche']);
     const [prev, , next] = els.filter((e) => ['Touche', 'BoutonVideo'].includes(typeof e.type === 'string' ? e.type : e.type.name));
     expect(prev.props.label).toBe('muscu.wk_col_prev');
     expect(prev.props.off).toBe(true);
@@ -465,7 +467,6 @@ describe('portrait style lecteur vidéo (design 3, demande du 16/12)', () => {
     const play = els.find((e) => e.type === 'BoutonVideo');
     expect(play.props.size).toBeGreaterThanOrEqual(44);
     expect(play.props.onPress).toBe(props.onPlay);
-    expect(els.find((e) => e.type === 'BoutonSon').props.size).toBeGreaterThanOrEqual(44);
     // au repos, ⏭ passe le repos
     const repos = elements(Lecteur({ ...props, auRepos: true }));
     expect(repos.filter((e) => e.type && e.type.name === 'Touche')[1].props.label).toBe('muscu.wk_rest_skip');

@@ -46,12 +46,14 @@ import {
   MuscleTag,
   ChipToggle,
   ask as askNative,
+  RingTimer,
 } from './kit';
 import PastillesConseils from './PastillesConseils';
 import PastillesSeries from './PastillesSeries';
 import ChronoRepos from './ChronoRepos';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
 import LecteurPortrait, { partSerie } from './LecteurPortrait';
+import BoutonSon from './BoutonSon';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
 import PlayerLandscape from './PlayerLandscape';
@@ -1267,14 +1269,16 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         { text: t('muscu.wk_finish'), style: 'destructive', onPress: doFinish },
       ]);
     } else if (done < total) {
-      ask(
-        t('muscu.wk_finish_confirm_title'),
-        t('muscu.wk_finish_confirm_text', { count: total - done }),
-        [
-          { text: t('muscu.wk_cancel'), style: 'cancel' },
-          { text: t('muscu.wk_finish'), onPress: doFinish },
-        ]
-      );
+      // Fenêtre maison avec anneau de l'avancée (choix B du 16/12), sur toutes les plateformes, plus l'alerte Apple.
+      setConfirm({
+        anneau: { done, total },
+        title: t('muscu.wk_finish_ring_title'),
+        text: t('muscu.wk_finish_ring_text', { count: total - done }),
+        buttons: [
+          { text: t('muscu.wk_keep_going'), style: 'cancel' },
+          { text: t('muscu.wk_finish_anyway'), onPress: doFinish },
+        ],
+      });
     } else doFinish();
   };
 
@@ -1674,6 +1678,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 >
                   <Ionicons name="expand-outline" size={18} color={A.ink} />
                 </TouchableOpacity>
+                {/* Son : en bas à droite de l'image (demande du 16/12) */}
+                <BoutonSon t={t} size={34} style={s.sonEcran} />
               </View>
               <LecteurPortrait
                 t={t}
@@ -2288,8 +2294,51 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           <View style={s.cfBack}>
             <Animated.View style={[s.cfBox, glisserConfirm.style]}>
               <ZoneFermer glisser={glisserConfirm} label={t('common.close')} style={s.cfZone} />
-              <TexteEquilibre style={s.cfTitle}>{confirm ? confirm.title : ''}</TexteEquilibre>
-              <TexteEquilibre style={s.cfText}>{confirm ? confirm.text : ''}</TexteEquilibre>
+              {confirm && confirm.anneau ? (
+                <View style={s.cfAnneau} accessible accessibilityLabel={`${confirm.anneau.done}/${confirm.anneau.total}`}>
+                  <RingTimer
+                    progress={confirm.anneau.done / Math.max(1, confirm.anneau.total)}
+                    size={88}
+                    thickness={8}
+                    color={MARCHE.accent}
+                    trackColor={A.line}
+                  >
+                    <Text style={s.cfAnneauTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                      {`${confirm.anneau.done}/${confirm.anneau.total}`}
+                    </Text>
+                  </RingTimer>
+                </View>
+              ) : null}
+              <TexteEquilibre style={[s.cfTitle, confirm && confirm.anneau && s.cfCentre]}>
+                {confirm ? confirm.title : ''}
+              </TexteEquilibre>
+              <TexteEquilibre style={[s.cfText, confirm && confirm.anneau && s.cfCentre]}>
+                {confirm ? confirm.text : ''}
+              </TexteEquilibre>
+              {confirm && confirm.anneau ? (
+                <View style={s.cfPile}>
+                  {confirm.buttons.map((b, n) => (
+                    <Pressable
+                      key={b.text}
+                      accessibilityRole="button"
+                      style={[s.cfPileBtn, { backgroundColor: n === 0 ? MARCHE.accent : A.rest }]}
+                      onPress={() => {
+                        setConfirm(null);
+                        if (b.onPress) b.onPress();
+                      }}
+                    >
+                      <Text
+                        style={[s.cfPileTxt, n === 0 && { color: MARCHE.surAccent }]}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.85}
+                      >
+                        {b.text}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+              ) : (
               <View style={s.cfBtns}>
                 {(confirm ? confirm.buttons : []).map((b) => (
                   <Pressable
@@ -2310,6 +2359,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   </Pressable>
                 ))}
               </View>
+              )}
             </Animated.View>
           </View>
         </Modal>
@@ -2404,6 +2454,7 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  sonEcran: { position: 'absolute', right: 8, bottom: 8 },
   pleinEcran: {
     position: 'absolute',
     top: 8,
@@ -2609,6 +2660,19 @@ const s = creerStyles(() => ({
     marginLeft: ESPACE.s,
   },
   cfBtnTxt: { ...TYPO.boutonPetit, color: A.ink },
+  // Fenêtre « Déjà fini ? » (choix B) : anneau de l'avancée, textes centrés, deux grands boutons empilés.
+  cfAnneau: { alignSelf: 'center', marginBottom: ESPACE.m },
+  cfAnneauTxt: { fontSize: 20, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
+  cfCentre: { textAlign: 'center' },
+  cfPile: { marginTop: ESPACE.l, gap: ESPACE.s },
+  cfPileBtn: {
+    minHeight: 52,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYON.bouton,
+  },
+  cfPileTxt: { ...TYPO.bouton, color: A.ink, textAlign: 'center' },
   sumHeroTitle: {
     fontSize: 26,
     fontWeight: '700',

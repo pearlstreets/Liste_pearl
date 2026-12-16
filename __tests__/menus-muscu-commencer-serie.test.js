@@ -298,7 +298,7 @@ describe('écran portrait câblé', () => {
     expect(src).not.toContain('s.repBtns');
     expect(src).toContain('<PastillesSeries');
     expect(src).toContain('<PastillesConseils ex={cx}');
-    expect(lire('components/menus/muscu/LecteurPortrait.js')).toContain('<BoutonSon t={t}');
+    expect(src).toContain('<BoutonSon t={t} size={34} style={s.sonEcran} />');
     expect(src).toContain("t('muscu.serie_medaille_total', { count: nbSeances, n: nbSeances })");
     expect(src).toContain('<CarteExerciceFini');
   });
