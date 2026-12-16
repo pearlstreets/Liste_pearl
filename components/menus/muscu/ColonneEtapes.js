@@ -85,7 +85,7 @@ export function ColonneEtapesVue({
         style={[s.caseValeur, estompe && s.valeurPause]}
         numberOfLines={1}
         adjustsFontSizeToFit
-        minimumFontScale={String(x.valeur).length > 5 ? 0.6 : 0.85}
+        minimumFontScale={String(x.valeur).length > 5 ? 0.6 : String(x.valeur).length === 5 ? 0.8 : 0.85}
         maxFontSizeMultiplier={1.1}
       >
         {x.valeur}
@@ -272,7 +272,7 @@ const s = creerStyles(() => ({
   nom: { fontSize: 14, lineHeight: 18, fontWeight: '800', color: A.ink, textAlign: 'center' },
   bandeau: { flexDirection: 'row', alignItems: 'stretch', backgroundColor: MARCHE.accent, minHeight: 56 },
   bandeauSeul: { flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingVertical: 4 },
-  case: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 4, paddingHorizontal: 4 },
+  case: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 4, paddingHorizontal: 0 },
   caseLabel: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: MARCHE.surAccent, textAlign: 'center' },
   caseValeur: {
     fontSize: 26,
@@ -280,6 +280,7 @@ const s = creerStyles(() => ({
     fontWeight: '800',
     color: MARCHE.surAccent,
     fontVariant: ['tabular-nums'],
+    letterSpacing: -0.5,
     textAlign: 'center',
   },
   valeurPause: { opacity: 0.6 },
