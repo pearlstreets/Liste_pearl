@@ -3,14 +3,13 @@
 //  1. barre de progression fine : répétitions faites / cible (secondes pour un exercice en secondes) ; au repos,
 //     temps de récupération écoulé ;
 //  2. rangée de boutons centrée : ⏮ exercice précédent (grisé au premier), gros rond ⏸ / ▶ (BoutonVideo :
-//     Commencer, Pause, Reprendre), ⏭ suivant (passer l'exercice, au repos passer le repos), son (BoutonSon) ;
+//     Commencer, Pause, Reprendre), ⏭ suivant (passer l'exercice, au repos passer le repos) ; le son est sur l'image, en bas à droite ;
 //  3. nom de l'exercice centré en gras ;
 //  4. carte jaune « Série 1/2 · Rép. 1/6 » (au repos « Récupération 90 s ») et carte grise « Ensuite ».
 // Le plein écran couché (PlayerLandscape) garde sa colonne des étapes.
 import React, { useEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { A } from './kit';
-import BoutonSon from './BoutonSon';
 import BoutonVideo from './BoutonVideo';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { MARCHE, ESPACE } from '../../ui/marche';
@@ -68,7 +67,7 @@ function Touche({ icone, label, onPress, off }) {
 /**
  * Props : t ; etat / onPlay (BoutonVideo) ; onPrev, prevOff ; onNext, nextOff, auRepos (⏭ = passer le repos) ;
  * nom ; ligne : « Série 1 sur 2 · 10 répétitions » sous le nom ; part / repos : barre de progression.
- * Rangement clair (16/12) : barre, nom, ligne, puis la rangée ⏮ ▶ ⏭ son.
+ * Rangement clair (16/12) : barre, nom, ligne, puis la rangée ⏮ ▶ ⏭.
  */
 export default function LecteurPortrait({
   t,
@@ -106,9 +105,6 @@ export default function LecteurPortrait({
           onPress={onNext}
           off={nextOff}
         />
-        <View style={s.toucheSon}>
-          <BoutonSon t={t} size={TOUCHE} />
-        </View>
       </View>
     </View>
   );
@@ -127,7 +123,6 @@ const s = creerStyles(() => ({
   touche: { width: TOUCHE, height: TOUCHE, alignItems: 'center', justifyContent: 'center', marginHorizontal: 6 },
   off: { opacity: 0.3 },
   play: { backgroundColor: MARCHE.accent, marginHorizontal: 10 },
-  toucheSon: { marginLeft: 6 },
   nom: {
     marginTop: ESPACE.m,
     fontSize: 20,

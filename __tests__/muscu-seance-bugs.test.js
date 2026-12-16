@@ -79,7 +79,8 @@ describe('1. animation de l’exercice en haut de la séance', () => {
     expect(src).not.toMatch(/maxHeight: animH/);
     const ecran = src.slice(src.indexOf('<View style={[s.ecran,'), src.indexOf('<LecteurPortrait'));
     expect(ecran).not.toContain('<BoutonVideo');
-    expect(ecran).not.toContain('<BoutonSon');
+    // seul le son est posé sur l'image, en bas à droite (demande du 16/12)
+    expect(ecran).toContain('<BoutonSon t={t} size={34} style={s.sonEcran} />');
   });
   test('pied de page dans le flux : la fin de la liste n’est jamais dessous', () => {
     expect(src).not.toMatch(/footer: \{[^}]*position: 'absolute'/);
@@ -271,5 +272,28 @@ describe('4. son seulement pendant la série', () => {
   });
   test('services/muscuAudio.js inchangé (règle dans seanceRegles.js)', () => {
     expect(lire('services/muscuAudio.js')).not.toMatch(/sonPendantSerie/);
+  });
+});
+
+describe('fenêtre « Déjà fini ? » maison (choix B du 16/12)', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const lireF = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  test('plus d’alerte Apple pour terminer avant la fin : anneau, Continuer puis Terminer quand même', () => {
+    const src = lireF('components/menus/muscu/WorkoutScreen.js');
+    const fin = src.slice(src.indexOf('const onFinish = () => {'), src.indexOf('const onDiscard = () => {'));
+    expect(fin).toContain('anneau: { done, total }');
+    expect(fin).toContain("t('muscu.wk_finish_ring_text', { count: total - done })");
+    expect(fin.indexOf("t('muscu.wk_keep_going')")).toBeLessThan(fin.indexOf("t('muscu.wk_finish_anyway')"));
+    expect(fin).not.toContain("t('muscu.wk_finish_confirm_title')");
+    expect(src).toContain('<RingTimer');
+  });
+  test.each(['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pt', 'ru', 'sv', 'th', 'zh'])('%s : textes présents', (l) => {
+    const m = JSON.parse(lireF(`locales/${l}.json`)).menus.muscu;
+    for (const k of ['wk_finish_ring_title', 'wk_finish_anyway', 'wk_keep_going', 'wk_finish_ring_text_other']) {
+      expect(typeof m[k]).toBe('string');
+      expect(m[k].trim().length).toBeGreaterThan(0);
+    }
+    expect(m.wk_finish_ring_text_other).toContain('{{count}}');
   });
 });
