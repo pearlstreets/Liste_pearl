@@ -1756,8 +1756,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         {/* Choix A du 16/12 : anneau vert qui se remplit, chiffre en cours au centre */}
                         <RingTimer
                           progress={clockOn ? partSerie(repCount, repTarget) : 0}
-                          size={92}
-                          thickness={9}
+                          size={60}
+                          thickness={6}
                           color={MARCHE.accent}
                           trackColor={A.line}
                         >
@@ -2529,9 +2529,9 @@ const s = creerStyles(() => ({
   compteur: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.m },
   compteurTextes: { flex: 1 },
   compteurLabel: { ...TYPO.boutonPetit, color: A.ink },
-  compteurNb: { fontSize: 30, lineHeight: 34, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
-  compteurSur: { fontSize: 12, lineHeight: 15, color: A.muted, fontVariant: ['tabular-nums'] },
-  compteurAide: { fontSize: 12, lineHeight: 16, color: A.muted, marginTop: 2 },
+  compteurNb: { fontSize: 20, lineHeight: 23, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
+  compteurSur: { fontSize: 10, lineHeight: 12, color: A.muted, fontVariant: ['tabular-nums'] },
+  compteurAide: { fontSize: 12, lineHeight: 15, color: A.muted, marginTop: 1 },
   ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   chip: {
@@ -2627,8 +2627,8 @@ const s = creerStyles(() => ({
   exSub: { ...TYPE.label, marginTop: 1 },
   optBlock: { paddingHorizontal: 4, paddingBottom: ESPACE.m },
   optLab: { ...TYPE.label, paddingHorizontal: 4, marginBottom: ESPACE.s },
-  now: { padding: ESPACE.l },
-  lastBox: { backgroundColor: A.greenPale, borderRadius: RAYON.petit, padding: ESPACE.m, marginTop: ESPACE.m },
+  now: { paddingHorizontal: ESPACE.l, paddingVertical: ESPACE.m },
+  lastBox: { backgroundColor: A.greenPale, borderRadius: RAYON.petit, paddingHorizontal: ESPACE.m, paddingVertical: ESPACE.s, marginTop: ESPACE.s },
   lastTxt: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: MARCHE.terra },
   plateRow: { flexDirection: 'row', alignItems: 'center', marginTop: 16 },
   plateTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: A.ink },
