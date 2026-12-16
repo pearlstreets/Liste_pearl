@@ -34,12 +34,17 @@ const mmss = (sec) => {
 /**
  * Bandeau de repos, fixé sous l'en-tête (toujours visible) : anneau, temps restant, suite, −15 s / +15 s /
  * Passer. Vibre à la fin (heure de fin : juste même après un verrouillage). children : puces d'effort.
+ * sansChrono : temps restant et suite déjà montrés par l'écran (chrono et colonne des étapes), seulement
+ * les boutons.
  */
-export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDone, t, children }) {
+export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDone, t, children, sansChrono }) {
   const [now, setNow] = useState(Date.now());
   const fini = useRef(false);
+  // Repos en pause (rest.gel : ms restantes figées) : aucune horloge, jamais de fin.
+  const gele = rest.gel != null;
   useEffect(() => {
     fini.current = false;
+    if (gele) return undefined;
     const tick = () => {
       const n = Date.now();
       setNow(n);
@@ -56,18 +61,22 @@ export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDo
     tick();
     const id = setInterval(tick, 250);
     return () => clearInterval(id);
-  }, [rest.end, onDone]);
-  const left = Math.max(0, (rest.end - now) / 1000);
+  }, [rest.end, onDone, gele]);
+  const left = Math.max(0, (gele ? rest.gel : rest.end - now) / 1000);
   return (
     <View style={s.band} accessibilityLiveRegion="polite">
       <View style={s.bandRow}>
-        <RingTimer progress={left / Math.max(1, rest.total)} size={44} thickness={5}>
-          <Ionicons name="timer-outline" size={18} color={A.ink} />
-        </RingTimer>
+        {sansChrono ? null : (
+          <RingTimer progress={left / Math.max(1, rest.total)} size={44} thickness={5}>
+            <Ionicons name="timer-outline" size={18} color={A.ink} />
+          </RingTimer>
+        )}
         <View style={s.bandMid}>
-          <Text style={s.bandTime} maxFontSizeMultiplier={1.1}>
-            {mmss(left)}
-          </Text>
+          {sansChrono ? null : (
+            <Text style={s.bandTime} maxFontSizeMultiplier={1.1}>
+              {mmss(left)}
+            </Text>
+          )}
         </View>
         <TouchableOpacity
           onPress={() => onAdd(-15)}
@@ -108,9 +117,11 @@ export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDo
         </TouchableOpacity>
       </View>
       {/* Ce qui suit, sur toute la largeur (deux lignes au plus) : jamais coupé par les boutons. */}
-      <Text style={s.bandNext} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-        {next ? t('muscu.av_wk_rest_then', { next }) : t('muscu.sx.rest', 'Repos')}
-      </Text>
+      {sansChrono ? null : (
+        <Text style={s.bandNext} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+          {next ? t('muscu.av_wk_rest_then', { next }) : t('muscu.sx.rest', 'Repos')}
+        </Text>
+      )}
       {children}
     </View>
   );

@@ -414,7 +414,7 @@ describe('sons branchés à leur moment', () => {
     expect(src).toContain("return 'record';");
     expect(src).toContain('const sonSerie = feedback(');
     expect(src).toContain('(apres ? dureeSon(apres) : 0) + 80');
-    expect(src).toContain("if (restRef.current && restRef.current.at === at) jouerSon('debut_repos')");
+    expect(src).toContain("if (r && r.at === at && r.gel == null) jouerSon('debut_repos')");
     expect(src).toContain('useEffect(() => () => clearTimeout(sonReposRef.current), [])');
     expect(src).toContain('sonDebutRepos(startRest(restAfter(ref.current, i, j, nxt), i, false), sonSerie)');
     // séance finie (pas de repos) : doFinish avant, aucun son de début de repos

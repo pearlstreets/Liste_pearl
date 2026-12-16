@@ -60,23 +60,25 @@ const reponseRepos = (date = 1, action = mockNotif.DEFAULT_ACTION_IDENTIFIER) =>
 
 describe('1. animation de l’exercice en haut de la séance', () => {
   const src = lire('components/menus/muscu/WorkoutScreen.js');
-  test('posée juste sous le nom de l’exercice, avant les consignes et les répétitions', () => {
-    const nom = src.indexOf('{exName(cx.exId)}');
+  test('en haut, au-dessus du nom de l’exercice (lecteur), avant les consignes et les répétitions', () => {
     const anim = src.indexOf('<AnimLoop');
-    const notes = src.indexOf('<IntensityNotes ex={cx}');
+    const nom = src.indexOf('nom={exName(cx.exId)}');
+    const notes = src.indexOf('<PastillesConseils ex={cx}');
     const reps = src.indexOf('{clockOn ? (', notes);
-    expect(nom).toBeGreaterThan(0);
-    expect(anim).toBeGreaterThan(nom);
-    expect(anim).toBeLessThan(notes);
+    expect(anim).toBeGreaterThan(0);
+    expect(nom).toBeGreaterThan(anim);
+    expect(nom).toBeLessThan(notes);
     expect(notes).toBeLessThan(reps);
     expect(src.match(/<AnimLoop/g)).toHaveLength(1);
   });
-  test('hauteur bornée à 22 % de l’écran, largeur tirée du 16/9', () => {
-    expect(src).toMatch(/hauteurEcran \* 0\.22/);
-    expect(src).toMatch(/maxHeight: animH, maxWidth: \(animH \* 16\) \/ 9/);
-    // iPhone SE (667 pt) : 147 pt ; Pro Max (932 pt) : 205 pt, 364 de large dans 390 utiles.
-    expect(Math.round(667 * 0.22)).toBe(147);
-    expect((Math.round(932 * 0.22) * 16) / 9).toBeLessThan(390);
+  test('pleine largeur, entière et sans rien par-dessus (style lecteur vidéo, design 3 du 16/12)', () => {
+    expect(src).not.toContain('<ColonneEtapes');
+    expect(src).toMatch(/style=\{s\.animScene\}/);
+    expect(src).toMatch(/resizeMode="contain"\s+style=\{s\.animScene\}/);
+    expect(src).not.toMatch(/maxHeight: animH/);
+    const ecran = src.slice(src.indexOf('<View style={[s.ecran,'), src.indexOf('<LecteurPortrait'));
+    expect(ecran).not.toContain('<BoutonVideo');
+    expect(ecran).not.toContain('<BoutonSon');
   });
   test('pied de page dans le flux : la fin de la liste n’est jamais dessous', () => {
     expect(src).not.toMatch(/footer: \{[^}]*position: 'absolute'/);
@@ -261,7 +263,7 @@ describe('4. son seulement pendant la série', () => {
   });
   test('lecteur plein écran : seulement en phase de série, tout arrêté au repos, « bravo » de fin gardé', () => {
     const src = lire('components/menus/muscu/PlayerLandscape.js');
-    expect(src).toMatch(/enSerie = phase === 'work'/);
+    expect(src).toMatch(/enSerie = lance && phase === 'work'/);
     expect(src).toMatch(/setMusic\(musicOn\)/);
     expect(src).toMatch(/if \(phase === 'rest'\) stopAll\(\);/);
     expect(src).toMatch(/sayPhrase\('bravo'\)/);
