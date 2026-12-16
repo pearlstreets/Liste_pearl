@@ -1753,25 +1753,31 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                             : t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })
                         }
                       >
-                        <Text style={s.compteurLabel} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                          {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_p_reps')}
-                        </Text>
-                        <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                          {sec
-                            ? `${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: Math.min(clockOn ? repCount : 0, repTarget) })} / ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
-                            : `${clockOn ? repCount : 0} / ${repTarget}`}
-                        </Text>
-                        <View style={s.compteurBarre}>
-                          <View
-                            style={[
-                              s.compteurPlein,
-                              { width: `${Math.round((clockOn ? partSerie(repCount, repTarget) : 0) * 1000) / 10}%` },
-                            ]}
-                          />
+                        {/* Choix A du 16/12 : anneau vert qui se remplit, chiffre en cours au centre */}
+                        <RingTimer
+                          progress={clockOn ? partSerie(repCount, repTarget) : 0}
+                          size={92}
+                          thickness={9}
+                          color={MARCHE.accent}
+                          trackColor={A.line}
+                        >
+                          <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+                            {Math.min(clockOn ? repCount : 0, repTarget)}
+                          </Text>
+                          <Text style={s.compteurSur} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+                            {sec
+                              ? `/ ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
+                              : `/ ${repTarget}`}
+                          </Text>
+                        </RingTimer>
+                        <View style={s.compteurTextes}>
+                          <Text style={s.compteurLabel} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                            {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_p_reps')}
+                          </Text>
+                          <Text style={s.compteurAide} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+                            {t('muscu.sx.auto_reps', 'Compteur de répétitions automatique')}
+                          </Text>
                         </View>
-                        <Text style={s.compteurAide} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                          {t('muscu.sx.auto_reps', 'Compteur de répétitions automatique')}
-                        </Text>
                       </View>
                     </View>
                     {lastTxt || whyTxt ? (
@@ -2511,12 +2517,12 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     backgroundColor: 'rgba(255,255,255,0.92)',
   },
-  compteur: { alignItems: 'center' },
-  compteurLabel: { ...TYPO.boutonPetit, color: A.muted, textTransform: 'uppercase', letterSpacing: 0.6 },
-  compteurNb: { fontSize: 40, lineHeight: 46, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'], marginTop: 2 },
-  compteurBarre: { alignSelf: 'stretch', height: 6, borderRadius: 3, overflow: 'hidden', backgroundColor: A.ring, marginTop: ESPACE.s },
-  compteurPlein: { height: 6, borderRadius: 3, backgroundColor: MARCHE.accent },
-  compteurAide: { fontSize: 12, lineHeight: 16, color: A.muted, marginTop: ESPACE.s },
+  compteur: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.m },
+  compteurTextes: { flex: 1 },
+  compteurLabel: { ...TYPO.boutonPetit, color: A.ink },
+  compteurNb: { fontSize: 30, lineHeight: 34, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
+  compteurSur: { fontSize: 12, lineHeight: 15, color: A.muted, fontVariant: ['tabular-nums'] },
+  compteurAide: { fontSize: 12, lineHeight: 16, color: A.muted, marginTop: 2 },
   ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   chip: {

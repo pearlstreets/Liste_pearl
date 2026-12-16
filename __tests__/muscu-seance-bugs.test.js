@@ -297,3 +297,15 @@ describe('fenêtre « Déjà fini ? » maison (choix B du 16/12)', () => {
     expect(m.wk_finish_ring_text_other).toContain('{{count}}');
   });
 });
+
+describe('carte Répétitions en anneau (choix A du 16/12)', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../components/menus/muscu/WorkoutScreen.js'), 'utf8');
+  test('anneau qui se remplit avec le compte, chiffre au centre, plus de barre', () => {
+    const c = src.slice(src.indexOf('style={s.compteur}'), src.indexOf('{lastTxt || whyTxt ? ('));
+    expect(c).toContain('<RingTimer');
+    expect(c).toContain('progress={clockOn ? partSerie(repCount, repTarget) : 0}');
+    expect(c).toContain('{Math.min(clockOn ? repCount : 0, repTarget)}');
+    expect(c).not.toContain('s.compteurBarre');
+    expect(c.indexOf('</RingTimer>')).toBeLessThan(c.indexOf("muscu.sx.auto_reps"));
+  });
+});
