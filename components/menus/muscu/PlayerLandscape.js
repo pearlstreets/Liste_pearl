@@ -25,7 +25,7 @@ import { exerciseById } from '../../../lib/menus/muscuExercises';
 import AnimLoop from './AnimLoop';
 import ColonneEtapes from './ColonneEtapes';
 import ChronoRepos from './ChronoRepos';
-import { etapesApres, nSur } from '../../../lib/menus/muscuColonne';
+import { etapesApres, etapesGroupees, nSur, suiteColonne } from '../../../lib/menus/muscuColonne';
 import TempoControl, { useTempo } from './TempoControl';
 import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
 import BoutonSon from './BoutonSon';
@@ -469,24 +469,21 @@ export default function PlayerLandscape({
   // Colonne des étapes, infos seulement (environ 27 % de la largeur couchée).
   const colW = Math.round(Math.min(240, Math.max(170, H * 0.27)));
   const chronoGrand = Math.round(Math.max(90, Math.min(200, W - 200)));
-  // Plein écran : toutes les étapes suivantes jusqu'à la fin de la séance (demande du 16/12). En série : repos
-  // qui suit, série suivante, exercice suivant… ; pendant le repos : la série qui vient puis la suite.
-  const sameNext = cur.j > 0; // la série qui vient est de l'exercice qu'on vient de faire
+  // Plein écran : toutes les étapes suivantes jusqu'à la fin de la séance (demande du 16/12), en frise : repos
+  // en petite ligne, séries d'un même exercice regroupées en une carte. En série : repos qui suit, suite de
+  // l'exercice, exercice suivant… ; pendant le repos : la série qui vient puis la suite.
   const etapes =
     phase === 'rest'
       ? [{ type: 'serie', i: cur.i, j: cur.j }, ...etapesApres(active, cur, pick, restAfter)]
       : etapesApres(active, cur, pick, restAfter);
-  let avant = phase === 'rest' ? (sameNext ? cur.i : -1) : cur.i;
-  const suivants = etapes.map((e) => {
-    if (e.type === 'repos')
-      return { repos: e.secondes, nom: t('muscu.sx.col_repos', { defaultValue: 'Repos · {{n}} s', n: e.secondes }) };
-    const xe = exs[e.i];
-    const memeEx = e.i === avant;
-    avant = e.i;
-    if (memeEx) return { nom: t('muscu.av_wk_p_set', { n: e.j + 1, total: xe.sets.length }) };
-    const ee = exerciseById(xe.exId);
-    const but = targetOf(xe, xe.sets[e.j]);
-    return { nom: `${exName(xe.exId)} · ${xe.sets.length} × ${ee && ee.unit === 'sec' ? `${but} s` : but}` };
+  const suite = suiteColonne(etapesGroupees(etapes), exs, {
+    t,
+    nom: (xe) => exName(xe.exId),
+    sec: (xe) => {
+      const ee = exerciseById(xe.exId);
+      return !!ee && ee.unit === 'sec';
+    },
+    but: (xe, j) => targetOf(xe, xe.sets[j]),
   });
   const curKg = inheritedKg(x, cur.j);
   const info = setInfo ? setInfo(x.exId, curKg, target) : null;
@@ -505,7 +502,7 @@ export default function PlayerLandscape({
             ]}
           >
             <View style={s.workRow}>
-              {/* Colonne des étapes à gauche (en cours bordée de jaune, suivante en gris), demande du 16/12 */}
+              {/* Colonne des étapes à gauche (frise : carte jaune en cours, puis toute la suite en gris), demande du 16/12 */}
               <View style={[s.left, { width: colW }]}>
                 {/* Séance d'une autre personne que la principale : son prénom. */}
                 {prenom ? (
@@ -521,16 +518,25 @@ export default function PlayerLandscape({
                   serie={{ label: t('muscu.sx.col_serie', 'Série'), valeur: nSur(cur.j + 1, x.sets.length) }}
                   reps={
                     sec
-                      ? { label: t('muscu.sx.col_duree', 'Durée'), valeur: `${Math.max(0, Math.min(count, target))} s / ${target} s` }
-                      : { label: t('muscu.sx.col_reps', 'Répétitions'), valeur: nSur(count, target) }
+                      ? {
+                          label: t('muscu.sx.col_duree', 'Durée'),
+                          court: t('muscu.sx.col_duree_court', 'Durée'),
+                          valeur: `${Math.max(0, Math.min(count, target))} s / ${target} s`,
+                        }
+                      : {
+                          label: t('muscu.sx.col_reps', 'Répétitions'),
+                          court: t('muscu.sx.col_reps_court', 'Rép.'),
+                          valeur: nSur(count, target),
+                        }
                   }
                   repsA11y={sec ? undefined : t('muscu.wk_reps_count', { n: Math.min(count, target), total: target })}
                   enPause={paused}
-                  suivants={suivants}
+                  suite={suite}
+                  defile
                 />
               </View>
 
-              {/* À droite : titre de la séance, trait fin, étape en cours en gris, grande animation (ou chrono du
+              {/* À droite : titre de la séance, trait fin, grande animation (ou chrono du
                   repos), progression et boutons */}
               <View style={s.right}>
                 <View style={s.titleRow}>
@@ -543,9 +549,6 @@ export default function PlayerLandscape({
                   <IconBtn nav name="close" onPress={onClose} label={t('muscu.wk_close')} />
                 </View>
                 <View style={s.trait} />
-                <Text style={s.sousTitre} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                  {phase === 'work' ? exName(x.exId) : t('muscu.sx.col_recup', 'Temps de récupération')}
-                </Text>
                 <View style={s.stage}>
                   {phase === 'work' ? (
                     <>
@@ -734,8 +737,7 @@ const s = creerStyles(() => ({
   right: { flex: 1 },
   titleRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   title: { flex: 1, fontSize: 24, lineHeight: 29, fontWeight: '800', letterSpacing: -0.5, color: A.ink },
-  trait: { height: StyleSheet.hairlineWidth * 2, backgroundColor: A.ring },
-  sousTitre: { fontSize: 17, lineHeight: 22, fontWeight: '500', color: A.muted, textAlign: 'center', marginTop: 6, marginBottom: 4 },
+  trait: { height: StyleSheet.hairlineWidth * 2, backgroundColor: A.ring, marginBottom: ESPACE.s },
   footInfo: { flex: 1, marginRight: ESPACE.m },
   footPrev: { ...TYPE.label, fontSize: 12, marginTop: 1 },
   tileDelta: { color: A.ink, fontWeight: '700' },

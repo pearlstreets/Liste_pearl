@@ -69,7 +69,7 @@ import {
   stopAll,
 } from '../../../services/muscuAudio';
 import { boutonSerie, doitValiderSeule, pasSerie } from '../../../lib/menus/muscuSerieAuto';
-import { etapeApres, nSur } from '../../../lib/menus/muscuColonne';
+import { etapesApres, etapesGroupees, nSur, suiteColonne } from '../../../lib/menus/muscuColonne';
 import {
   compareWithLast,
   inheritedKg,
@@ -1257,14 +1257,38 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           ? t('muscu.av_wk_next_set', { n: cursor.j + 1 })
           : exName(active.exercises[cursor.i].exId)
       : '';
-  // Étape après la série en cours (colonne de gauche) : repos qui suit, ou exercice suivant sans repos.
-  // Échauffement : la carte suivante est le repos qui le suit (45 s, ou 60 s après le dernier).
-  const etape =
-    cursor && cx && cst && !rest && !inWarm
-      ? etapeApres(active, cursor, (a) => findCursor(a, focusRef.current), restAfter)
-      : !rest && inWarm
-        ? { next: null, repos: wCount + 1 < wSets.length ? 45 : 60 }
-        : { next: null, repos: 0 };
+  // Suite de la colonne de gauche (frise, demande du 16/12) : repos qui suit puis la prochaine carte, séries
+  // d'un même exercice regroupées. Pendant le repos, la carte suivante est la série qui vient.
+  // Échauffement : repos de 45 s (60 s après le dernier) puis l'échauffement suivant ou la première série.
+  const pickCol = (a) => findCursor(a, focusRef.current);
+  const butCol = (x, j) => targetOf(x, x.sets[j]);
+  const secCol = (x) => {
+    const e = exerciseById(x.exId);
+    return !!e && e.unit === 'sec';
+  };
+  const suiteCol = (avecCourante) =>
+    suiteColonne(
+      etapesGroupees([
+        ...(avecCourante ? [{ type: 'serie', i: cursor.i, j: cursor.j }] : []),
+        ...etapesApres(active, cursor, pickCol, restAfter, 40),
+      ]),
+      active.exercises,
+      { t, nom: (x) => exName(x.exId), sec: secCol, but: butCol }
+    );
+  const echauffeCol = (n) => ({
+    nom: exName(cx.exId),
+    detail: `${t('muscu.sx.col_echauffement', 'Échauffement')} ${nSur(n, wSets.length)}`,
+  });
+  const suite =
+    !cursor || !cx || !cst
+      ? []
+      : inWarm
+        ? rest
+          ? [echauffeCol(wCount + 1)]
+          : wCount + 1 < wSets.length
+            ? [{ repos: 45 }, echauffeCol(wCount + 2)]
+            : [{ repos: 60 }, ...suiteCol(true)]
+        : suiteCol(!!rest);
   const partner =
     cx && cx.superset ? active.exercises.find((y, k) => k !== cursor.i && y.superset === cx.superset) : null;
   /** « 60 kg x 10 », « 45 s » ou « PDC x 12 » pour une série de l'exercice x. */
@@ -1413,15 +1437,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         >
           {cursor && cx && cst ? (
             <>
-              {/* En haut : nom de la séance en gros, trait fin, puis l'étape en cours en gris (demande du 16/12) */}
+              {/* En haut : nom de la séance en gros et trait fin ; le nom de l'exercice est dans la carte en cours
+                  de la colonne (demande du 16/12) */}
               <Text style={s.titreSeance} numberOfLines={2} maxFontSizeMultiplier={1.2}>
                 {active.name || t('muscu.av_today_sessionOfDay')}
               </Text>
               <View style={s.trait} />
-              <Text style={s.sousTitre} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-                {rest ? t('muscu.sx.col_recup', 'Temps de récupération') : exName(cx.exId)}
-              </Text>
-              {/* Colonne des étapes à gauche (en cours bordée de jaune, suivante en gris), grande animation à
+              {/* Colonne des étapes à gauche (frise : carte jaune en cours, puis ensuite en gris), grande animation à
                   droite sans rien par-dessus ; repos : grand chrono et secondes restantes. */}
               <View style={s.etapes}>
                 <ColonneEtapes
@@ -1431,14 +1453,23 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   repos={rest ? { end: rest.end, total: rest.total } : null}
                   serie={
                     inWarm
-                      ? { label: t('muscu.sx.col_echauffement', 'Échauffement'), valeur: nSur(wCount + 1, wSets.length) }
+                      ? {
+                          label: t('muscu.sx.col_echauffement', 'Échauffement'),
+                          court: t('muscu.sx.col_echauffement_court', 'Échauf.'),
+                          valeur: nSur(wCount + 1, wSets.length),
+                        }
                       : { label: t('muscu.sx.col_serie', 'Série'), valeur: nSur(cursor.j + 1, cx.sets.length) }
                   }
                   reps={
                     sec
-                      ? { label: t('muscu.sx.col_duree', 'Durée'), valeur: `${targetOf(cx, cst)} s` }
+                      ? {
+                          label: t('muscu.sx.col_duree', 'Durée'),
+                          court: t('muscu.sx.col_duree_court', 'Durée'),
+                          valeur: `${targetOf(cx, cst)} s`,
+                        }
                       : {
                           label: t('muscu.sx.col_reps', 'Répétitions'),
+                          court: t('muscu.sx.col_reps_court', 'Rép.'),
                           valeur: nSur(clockOn ? repCount : 0, inWarm && wCur ? wCur.reps : repTarget),
                         }
                   }
@@ -1447,20 +1478,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       ? undefined
                       : t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })
                   }
-                  reposApres={etape.repos}
                   enPause={paused}
-                  suivant={
-                    rest
-                      ? {
-                          nom:
-                            cursor.i === rest.fromI && !inWarm
-                              ? `${exName(cx.exId)}, ${t('muscu.av_wk_p_set', { n: cursor.j + 1, total: cx.sets.length })}`
-                              : exName(cx.exId),
-                        }
-                      : etape.next
-                        ? { nom: exName(active.exercises[etape.next.i].exId) }
-                        : null
-                  }
+                  suite={suite}
                 />
                 <View style={s.scene}>
                   {/* Le visuel seulement : animation (ou grand chrono au repos) en haut, alignée sur le haut de la
@@ -2204,8 +2223,7 @@ const s = creerStyles(() => ({
   labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: ESPACE.s },
   titreSeance: { fontSize: 26, lineHeight: 31, fontWeight: '800', letterSpacing: -0.6, color: A.ink, textAlign: 'center' },
   trait: { height: StyleSheet.hairlineWidth * 2, backgroundColor: A.ring, marginTop: ESPACE.s },
-  sousTitre: { fontSize: 18, lineHeight: 23, fontWeight: '500', color: A.muted, textAlign: 'center', marginTop: ESPACE.s, marginBottom: ESPACE.m },
-  etapes: { flexDirection: 'row', alignItems: 'stretch', marginBottom: ESPACE.m },
+  etapes: { flexDirection: 'row', alignItems: 'stretch', marginTop: ESPACE.m, marginBottom: ESPACE.m },
   scene: { flex: 1, marginLeft: ESPACE.m + 4, minHeight: 180, alignItems: 'center', justifyContent: 'flex-start', backgroundColor: A.bg },
   sonScene: { position: 'absolute', right: 6, bottom: 6 },
   animScene: { width: '100%', backgroundColor: 'transparent' },
