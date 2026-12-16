@@ -14,7 +14,7 @@ import BoutonSon from './BoutonSon';
 import BoutonVideo from './BoutonVideo';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { MARCHE, ESPACE } from '../../ui/marche';
-import { creerStyles, selonMode } from '../../ui/apparence';
+import { creerStyles } from '../../ui/apparence';
 
 export const TAILLE_PLAY = 64;
 const TOUCHE = 44; // zone de toucher minimale
@@ -67,8 +67,8 @@ function Touche({ icone, label, onPress, off }) {
 
 /**
  * Props : t ; etat / onPlay (BoutonVideo) ; onPrev, prevOff ; onNext, nextOff, auRepos (⏭ = passer le repos) ;
- * nom ; jaune : texte de la carte jaune ; jauneA11y : libellé lu ; ensuite : { repos } ou { nom, detail } (null :
- * pas de carte grise) ; part / repos : barre de progression.
+ * nom ; ligne : « Série 1 sur 2 · 10 répétitions » sous le nom ; part / repos : barre de progression.
+ * Rangement clair (16/12) : barre, nom, ligne, puis la rangée ⏮ ▶ ⏭ son.
  */
 export default function LecteurPortrait({
   t,
@@ -80,22 +80,23 @@ export default function LecteurPortrait({
   nextOff = false,
   auRepos = false,
   nom,
-  jaune,
-  jauneA11y,
-  ensuite,
+  ligne,
   part = 0,
   repos = null,
 }) {
-  const sec = (n) => t('muscu.sx.col_s', { defaultValue: '{{n}} s', n });
-  const recup = t('muscu.sx.col_recuperation', 'Récupération');
-  const ensuiteTxt = !ensuite
-    ? ''
-    : ensuite.repos > 0
-      ? `${recup} ${sec(ensuite.repos)}`
-      : ensuite.nom || '';
   return (
     <View style={s.racine}>
       <BarreLecteur part={part} repos={repos} />
+      {nom ? (
+        <Text style={s.nom} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.86} maxFontSizeMultiplier={1.2}>
+          {nom}
+        </Text>
+      ) : null}
+      {ligne ? (
+        <Text style={s.ligne} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.86} maxFontSizeMultiplier={1.2} accessibilityLiveRegion="polite">
+          {ligne}
+        </Text>
+      ) : null}
       <View style={s.commandes}>
         <Touche icone="play-skip-back" label={t('muscu.wk_col_prev')} onPress={onPrev} off={prevOff} />
         <BoutonVideo t={t} etat={etat} onPress={onPlay} size={TAILLE_PLAY} style={s.play} />
@@ -108,37 +109,6 @@ export default function LecteurPortrait({
         <View style={s.toucheSon}>
           <BoutonSon t={t} size={TOUCHE} />
         </View>
-      </View>
-      {nom ? (
-        <Text style={s.nom} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.86} maxFontSizeMultiplier={1.2}>
-          {nom}
-        </Text>
-      ) : null}
-      <View style={s.infos}>
-        <View style={s.carteJaune} accessible accessibilityLabel={jauneA11y || jaune} accessibilityLiveRegion="polite">
-          <Text style={s.jauneTxt} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8} maxFontSizeMultiplier={1.2}>
-            {jaune}
-          </Text>
-        </View>
-        {ensuiteTxt ? (
-          <View
-            style={s.carteGrise}
-            accessible
-            accessibilityLabel={`${t('muscu.av_wk_p_then')}, ${ensuiteTxt}${ensuite.detail ? `, ${ensuite.detail}` : ''}`}
-          >
-            <Text style={s.ensuiteLabel} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-              {t('muscu.av_wk_p_then')}
-            </Text>
-            <Text style={s.ensuiteNom} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.86} maxFontSizeMultiplier={1.2}>
-              {ensuiteTxt}
-            </Text>
-            {ensuite.detail ? (
-              <Text style={s.ensuiteDetail} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.86} maxFontSizeMultiplier={1.2}>
-                {ensuite.detail}
-              </Text>
-            ) : null}
-          </View>
-        ) : null}
       </View>
     </View>
   );
@@ -166,37 +136,5 @@ const s = creerStyles(() => ({
     color: A.ink,
     textAlign: 'center',
   },
-  infos: { flexDirection: 'row', alignItems: 'stretch', marginTop: ESPACE.m },
-  carteJaune: {
-    flex: 1,
-    minWidth: 0,
-    borderRadius: 12,
-    paddingHorizontal: 10,
-    paddingVertical: 10,
-    backgroundColor: MARCHE.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  jauneTxt: {
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: '800',
-    color: MARCHE.surAccent,
-    textAlign: 'center',
-    fontVariant: ['tabular-nums'],
-  },
-  carteGrise: {
-    flex: 1,
-    minWidth: 0,
-    marginLeft: ESPACE.s,
-    borderRadius: 12,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    backgroundColor: selonMode('#F0F1EF', '#1F2225'),
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  ensuiteLabel: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: A.muted, textAlign: 'center' },
-  ensuiteNom: { fontSize: 14, lineHeight: 18, fontWeight: '800', color: A.ink, textAlign: 'center' },
-  ensuiteDetail: { fontSize: 13, lineHeight: 16, fontWeight: '700', color: A.muted, textAlign: 'center' },
+  ligne: { marginTop: 4, fontSize: 15, lineHeight: 20, fontWeight: '600', color: A.muted, textAlign: 'center' },
 }));

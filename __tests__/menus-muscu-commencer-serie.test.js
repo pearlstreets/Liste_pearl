@@ -291,7 +291,10 @@ describe('écran portrait câblé', () => {
     expect(anim).toBeGreaterThan(-1);
     expect(src.indexOf('<LecteurPortrait', anim)).toBeGreaterThan(anim);
     expect(src).not.toContain('CompteurSerie');
-    expect(src).toContain("${nSur(clockOn ? repCount : 0, inWarm && wCur ? wCur.reps : repTarget)}");
+    // compteur tenu par l'app, sans − / + des répétitions (rangement clair, 16/12)
+    expect(src).toContain('`${clockOn ? repCount : 0} / ${repTarget}`');
+    expect(src).not.toContain('onStep={(d) => stepRepsAt(cursor.i, cursor.j, d)}');
+    expect(src).not.toContain('s.repBtns');
     expect(src).toContain('<PastillesSeries');
     expect(src).toContain('<PastillesConseils ex={cx}');
     expect(lire('components/menus/muscu/LecteurPortrait.js')).toContain('<BoutonSon t={t}');
