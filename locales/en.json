@@ -3775,8 +3775,6 @@
         "col_seconde": "{{n}} second",
         "col_echauffement": "Warm-up",
         "col_repos": "Rest · {{n}} s",
-        "col_maintenant": "Now",
-        "col_ensuite": "Next",
         "col_recuperation": "Recovery",
         "col_s": "{{n}} s",
         "col_une_rep": "1 rep",
@@ -3785,7 +3783,11 @@
         "col_encore": "{{n}} more sets · {{reps}}",
         "col_reps_court": "Reps",
         "col_echauffement_court": "Warm",
-        "col_duree_court": "Time"
+        "col_duree_court": "Time",
+        "col_a_suivre": "Up next",
+        "col_serie_n": "Set {{n}}/{{total}}",
+        "col_encore_une": "1 more set",
+        "col_encore_n": "{{n}} more sets"
       },
       "mp_annuler": "Undo",
       "mp_auto": "Let the app adjust every week",

@@ -3771,8 +3771,6 @@
         "col_seconde": "{{n}} วินาที",
         "col_echauffement": "วอร์มอัพ",
         "col_repos": "พัก · {{n}} วิ",
-        "col_maintenant": "ตอนนี้",
-        "col_ensuite": "ถัดไป",
         "col_recuperation": "พัก",
         "col_s": "{{n}} วิ",
         "col_une_rep": "1 ครั้ง",
@@ -3781,7 +3779,11 @@
         "col_encore": "อีก {{n}} เซ็ต · {{reps}}",
         "col_reps_court": "ครั้ง",
         "col_echauffement_court": "วอร์ม",
-        "col_duree_court": "เวลา"
+        "col_duree_court": "เวลา",
+        "col_a_suivre": "ถัดไป",
+        "col_serie_n": "เซ็ต {{n}}/{{total}}",
+        "col_encore_une": "อีก 1 เซ็ต",
+        "col_encore_n": "อีก {{n}} เซ็ต"
       },
       "mp_annuler": "เลิกทำ",
       "mp_auto": "ให้แอปปรับให้ทุกสัปดาห์",

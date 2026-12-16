@@ -13,12 +13,12 @@ import { creerStyles } from '../../ui/apparence';
 const PREFETCH_LIMIT = 4;
 
 /** Vignette fixe d'un exercice, 64 x 36 par défaut. */
-export function AnimPoster({ anim, width = 64, height = 36, radius = 10, style }) {
+export function AnimPoster({ anim, width = 64, height = 36, radius = 10, resizeMode = 'cover', style }) {
   if (!anim || !anim.poster) return null;
   return (
     <Image
       source={anim.poster}
-      resizeMode="cover"
+      resizeMode={resizeMode}
       style={[{ width, height, borderRadius: radius, backgroundColor: A.greenSoft }, style]}
     />
   );

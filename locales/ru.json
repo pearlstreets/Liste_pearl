@@ -3882,8 +3882,6 @@
         "col_seconde": "{{n}} с",
         "col_echauffement": "Разминка",
         "col_repos": "Отдых · {{n}} с",
-        "col_maintenant": "Сейчас",
-        "col_ensuite": "Далее",
         "col_recuperation": "Отдых",
         "col_s": "{{n}} с",
         "col_une_rep": "1 повторение",
@@ -3892,7 +3890,11 @@
         "col_encore": "Ещё подходов: {{n}} · {{reps}}",
         "col_reps_court": "Повт.",
         "col_echauffement_court": "Разм.",
-        "col_duree_court": "Время"
+        "col_duree_court": "Время",
+        "col_a_suivre": "Далее",
+        "col_serie_n": "Подход {{n}}/{{total}}",
+        "col_encore_une": "ещё 1 подход",
+        "col_encore_n": "ещё подходов: {{n}}"
       },
       "mp_annuler": "Отменить",
       "mp_auto": "Пусть приложение подстраивает каждую неделю",

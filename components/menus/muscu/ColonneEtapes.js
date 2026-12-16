@@ -1,24 +1,27 @@
-// Colonne des étapes de l'écran de séance, à gauche de la grande animation (portrait et paysage) : INFOS
-// SEULEMENT, aucune image (le visuel est à droite). Frise d'étapes façon grandes apps de sport (demande du
-// 16/12) : étiquette « MAINTENANT » puis carte jaune pleine de l'étape en cours (nom en gras, deux gros
-// chiffres « 4/5 » SÉRIE et « 3/6 » RÉPÉTITIONS ; pendant le repos « Récupération » et le temps restant),
-// triangle tourné vers l'animation ; puis « ENSUITE » et les étapes suivantes, même forme de carte en gris
-// clair (nom + une ligne de détail). Les repos ne sont pas des cartes : une petite ligne chrono + « 150 s » sur
-// le trait vertical qui relie les cartes. Portrait : une seule carte ensuite ; paysage (defile) : toute la
-// suite, qui défile. Simple affichage : ne capte aucun toucher.
+// Colonne des étapes de l'écran de séance, à gauche de la grande animation, « comme la vidéo » en mieux
+// (portrait et paysage, demande du 16/12) :
+//  1. carte EN COURS bordée de jaune, coins arrondis, triangle tourné vers l'animation : petite vignette de
+//     l'exercice (jamais rognée), son NOM en gras, puis le bandeau jaune à deux cases séparées par un filet,
+//     petit libellé « Série » / « Répétitions » et GROS chiffres « 4/5 » « 3/6 » ; pendant le repos le bandeau
+//     montre « Récupération » et les secondes restantes ;
+//  2. flèche discrète puis carte SUIVANTE, même largeur, même forme, fond gris clair : le repos qui suit
+//     (chrono, « Temps de récupération », « 150 s » en gros) ou l'étape qui suit (vignette, nom, « 3 × 6 ») ;
+//  3. paysage seulement (reste) : sous les deux cartes, « À suivre » et la liste qui défile du reste de la
+//     séance, lignes compactes (icône + texte), séries d'un même exercice regroupées, repos en petite ligne.
+// Simple affichage : ne capte aucun toucher (en paysage, la colonne défile).
 import React, { memo, useEffect, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { A, MARCHE } from './kit';
-import { secondesRestantes, secondesTexte } from './ChronoRepos';
+import { AnimPoster } from './AnimLoop';
+import { ChronoDessin, secondesRestantes, secondesTexte } from './ChronoRepos';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { creerStyles, selonMode } from '../../ui/apparence';
 
 const TRI = 10; // demi-hauteur du triangle jaune
-const PAD = 12; // marge intérieure des cartes
-const ECART = 8; // entre les deux chiffres
+const BORD = 2; // bordure jaune de la carte en cours
 
-/** Le libellé en capitales (13 pt) tient-il sur une ligne de `largeur` points ? Estimation prudente. */
-export const tient = (texte, largeur, taille = 13) => String(texte || '').length * taille * 0.72 <= largeur;
+/** Le libellé (12 pt) tient-il sur une ligne de `largeur` points ? Estimation prudente. */
+export const tient = (texte, largeur, taille = 12) => String(texte || '').length * taille * 0.62 <= largeur;
 
 /** Secondes restantes du repos, en gros, mises à jour 4 fois par seconde. */
 export function ResteRepos({ end, t, style }) {
@@ -30,7 +33,7 @@ export function ResteRepos({ end, t, style }) {
     return () => clearInterval(id);
   }, [end]);
   return (
-    <Text style={style} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.1}>
+    <Text style={style} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} maxFontSizeMultiplier={1.1}>
       {t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: secondesRestantes(end, now) })}
     </Text>
   );
@@ -38,19 +41,34 @@ export function ResteRepos({ end, t, style }) {
 
 /**
  * Props :
- *  - t, largeur (points) ;
- *  - nom : nom de l'exercice en cours (carte en cours, en gras) ;
- *  - repos : { end, total } pendant le repos (carte « Récupération » et le temps restant), sinon null ;
+ *  - t, largeur (points) ; hautVignette / hautSuivant : hauteur de la vignette de la carte en cours / suivante ;
+ *  - nom, anim : exercice en cours (nom en gras sous la vignette) ;
+ *  - repos : { end, total } pendant le repos (bandeau « Récupération » et secondes restantes), sinon null ;
  *  - serie : { label, court?, valeur } (« Série », « 4/5 ») ; reps : { label, court?, valeur } (« Répétitions »,
  *    « 3/6 », ou la durée) ; court : libellé court quand le long ne tient pas ; repsA11y : libellé lu ;
  *  - enPause : série en pause (chiffre des répétitions estompé) ;
- *  - suite : étapes suivantes, { repos: secondes } (petite ligne) ou { nom, detail } (carte grise) ;
- *  - defile : paysage, toute la suite dans une liste qui défile ; sinon la première carte seulement (et le
- *    repos qui la précède).
+ *  - suivant : carte suivante, { repos: secondes } ou { nom, detail, anim } (null : rien après) ;
+ *  - reste : paysage, liste « À suivre » ({ repos } ou { nom, detail }) ; absent en portrait.
  */
-export function ColonneEtapesVue({ t, largeur, nom, repos, serie, reps, repsA11y, enPause = false, suite, defile = false }) {
+export function ColonneEtapesVue({
+  t,
+  largeur,
+  hautVignette = 80,
+  hautSuivant = 64,
+  nom,
+  anim,
+  repos,
+  serie,
+  reps,
+  repsA11y,
+  enPause = false,
+  suivant,
+  reste,
+}) {
   const recup = t('muscu.sx.col_recup', 'Temps de récupération');
-  const caseW = (largeur - 2 * PAD - ECART) / 2;
+  const sec = (n) => t('muscu.sx.col_s', { defaultValue: '{{n}} s', n });
+  const interieur = Math.max(40, largeur - 2 * BORD);
+  const caseW = interieur / 2 - 8;
   const libelle = (x) => (x.court && !tient(x.label, caseW) ? x.court : x.label);
 
   const chiffre = (x, a11y, live, estompe) => (
@@ -60,123 +78,177 @@ export function ColonneEtapesVue({ t, largeur, nom, repos, serie, reps, repsA11y
       accessibilityLabel={a11y || `${x.label} ${x.valeur}`}
       accessibilityLiveRegion={live ? 'polite' : undefined}
     >
+      <Text style={s.caseLabel} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+        {libelle(x)}
+      </Text>
       <Text
-        style={[s.valeur, estompe && s.valeurPause]}
+        style={[s.caseValeur, estompe && s.valeurPause]}
         numberOfLines={1}
         adjustsFontSizeToFit
-        minimumFontScale={0.6}
+        minimumFontScale={String(x.valeur).length > 5 ? 0.6 : 0.85}
         maxFontSizeMultiplier={1.1}
       >
         {x.valeur}
-      </Text>
-      <Text style={s.legende} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} maxFontSizeMultiplier={1.1}>
-        {libelle(x)}
       </Text>
     </View>
   );
 
   const enCours = (
     <View style={s.carteEnCours}>
-      {repos ? (
-        <View accessible accessibilityLabel={`${recup}, ${secondesTexte(t, Math.round(repos.total || 0))}`}>
-          <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-            {t('muscu.sx.col_recuperation', 'Récupération')}
-          </Text>
-          <ResteRepos end={repos.end} t={t} style={s.reste} />
+      <View style={s.dedans}>
+        <View style={[s.image, { height: hautVignette }]}>
+          {repos ? (
+            <ChronoDessin progress={1} size={Math.round(hautVignette * 0.8)} />
+          ) : anim ? (
+            <AnimPoster
+              anim={anim}
+              width={interieur}
+              height={hautVignette}
+              radius={0}
+              resizeMode="contain"
+              style={s.poster}
+            />
+          ) : null}
         </View>
-      ) : (
-        <>
-          {nom ? (
-            <Text style={s.nom} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.85} maxFontSizeMultiplier={1.2}>
+        {!repos && nom ? (
+          <View style={s.nomBox}>
+            <Text style={s.nom} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.86} maxFontSizeMultiplier={1.2}>
               {nom}
             </Text>
-          ) : null}
-          <View style={s.chiffres}>
+          </View>
+        ) : null}
+        {repos ? (
+          <View
+            style={[s.bandeau, s.bandeauSeul]}
+            accessible
+            accessibilityLabel={`${recup}, ${secondesTexte(t, Math.round(repos.total || 0))}`}
+          >
+            <Text style={s.caseLabel} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+              {t('muscu.sx.col_recuperation', 'Récupération')}
+            </Text>
+            <ResteRepos end={repos.end} t={t} style={s.caseValeur} />
+          </View>
+        ) : (
+          <View style={s.bandeau}>
             {chiffre(serie)}
-            <View style={s.ecart} />
+            <View style={s.filet} />
             {chiffre(reps, repsA11y, true, enPause)}
           </View>
-        </>
-      )}
-      <View style={s.triangle} />
-    </View>
-  );
-
-  // Portrait : jusqu'à la première carte (le repos qui la précède compris) ; paysage : tout.
-  let items = Array.isArray(suite) ? suite.filter(Boolean) : [];
-  if (!defile) {
-    const k = items.findIndex((e) => !e.repos);
-    items = k < 0 ? [] : items.slice(0, k + 1);
-  }
-
-  /** Petite ligne de la frise : trait vertical, et le repos (chrono + « 150 s ») s'il y en a un. */
-  const liaison = (cle, secondes) =>
-    secondes > 0 ? (
-      <View key={cle} style={s.liaison} accessible accessibilityLabel={`${recup}, ${secondesTexte(t, secondes)}`}>
-        <Ionicons name="timer-outline" size={15} color={A.muted} />
-        <Text style={s.reposTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-          {t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: secondes })}
-        </Text>
+        )}
       </View>
-    ) : (
-      <View key={cle} style={[s.liaison, s.liaisonVide]} />
-    );
-
-  const carte = (cle, e) => (
-    <View key={cle} style={s.carteSuivante} accessible accessibilityLabel={e.detail ? `${e.nom}, ${e.detail}` : e.nom}>
-      <Text style={s.nomSuivant} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-        {e.nom}
-      </Text>
-      {e.detail ? (
-        <Text style={s.detail} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-          {e.detail}
-        </Text>
-      ) : null}
+      <View style={[s.triangle, { top: hautVignette / 2 - TRI }]} />
     </View>
   );
 
-  // Frise : liaison (repos ou simple trait), ENSUITE, carte, liaison, carte…
-  const frise = [];
-  if (items.length) {
-    let n = 0;
-    if (items[0].repos) {
-      frise.push(liaison('l0', items[0].repos));
-      n = 1;
-    } else frise.push(liaison('l0', 0));
-    frise.push(
-      <Text key="ensuite" style={[s.etiquette, s.etiquetteEnsuite]} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-        {t('muscu.sx.col_ensuite', 'Ensuite')}
-      </Text>
+  let carte = null;
+  if (suivant && suivant.repos > 0)
+    carte = (
+      <View style={s.carteSuivante} accessible accessibilityLabel={`${recup}, ${secondesTexte(t, suivant.repos)}`}>
+        <View style={[s.image, { height: hautSuivant }]}>
+          <ChronoDessin progress={1} size={Math.round(hautSuivant * 0.8)} />
+        </View>
+        <View style={s.texteSuivant}>
+          <Text style={s.petitSuivant} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+            {recup}
+          </Text>
+          <Text style={s.grosSuivant} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+            {sec(suivant.repos)}
+          </Text>
+        </View>
+      </View>
     );
-    let colle = true; // la carte suit directement l'étiquette ou un repos
-    for (; n < items.length; n += 1) {
-      const e = items[n];
-      if (e.repos) {
-        frise.push(liaison(`r${n}`, e.repos));
-        colle = true;
-      } else {
-        if (!colle) frise.push(liaison(`t${n}`, 0));
-        frise.push(carte(`c${n}`, e));
-        colle = false;
-      }
-    }
-  }
+  else if (suivant && suivant.nom)
+    carte = (
+      <View
+        style={s.carteSuivante}
+        accessible
+        accessibilityLabel={suivant.detail ? `${suivant.nom}, ${suivant.detail}` : suivant.nom}
+      >
+        <View style={[s.image, { height: hautSuivant }]}>
+          {suivant.anim ? (
+            <AnimPoster
+              anim={suivant.anim}
+              width={largeur}
+              height={hautSuivant}
+              radius={0}
+              resizeMode="contain"
+              style={s.poster}
+            />
+          ) : null}
+        </View>
+        <View style={s.texteSuivant}>
+          <Text style={s.nomSuivant} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.86} maxFontSizeMultiplier={1.2}>
+            {suivant.nom}
+          </Text>
+          {suivant.detail ? (
+            <Text style={s.detail} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.9} maxFontSizeMultiplier={1.2}>
+              {suivant.detail}
+            </Text>
+          ) : null}
+        </View>
+      </View>
+    );
 
-  return (
-    <View style={[{ width: largeur }, defile && s.racineListe]} pointerEvents={defile ? 'box-none' : 'none'}>
-      <Text style={s.etiquette} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-        {t('muscu.sx.col_maintenant', 'Maintenant')}
-      </Text>
+  const liste = Array.isArray(reste);
+  const lignes = liste && carte ? reste.filter(Boolean) : [];
+
+  const contenu = (
+    <>
       {enCours}
-      {frise.length ? (
-        defile ? (
-          <ScrollView style={s.liste} contentContainerStyle={s.listeContenu} showsVerticalScrollIndicator={false}>
-            {frise}
-          </ScrollView>
-        ) : (
-          frise
-        )
+      {carte ? (
+        <>
+          <View style={s.flecheBox}>
+            <View style={s.fleche} />
+          </View>
+          {carte}
+        </>
       ) : null}
+      {lignes.length ? (
+        <View style={s.liste}>
+          <Text style={s.etiquette} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+            {t('muscu.sx.col_a_suivre', 'À suivre')}
+          </Text>
+          {lignes.map((e, n) =>
+            e.repos ? (
+              <View key={n} style={s.ligneRepos} accessible accessibilityLabel={`${recup}, ${secondesTexte(t, e.repos)}`}>
+                <Ionicons name="timer-outline" size={14} color={A.muted} />
+                <Text style={s.reposTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                  {`${t('muscu.sx.col_recuperation', 'Récupération')} · ${sec(e.repos)}`}
+                </Text>
+              </View>
+            ) : (
+              <View
+                key={n}
+                style={s.ligne}
+                accessible
+                accessibilityLabel={e.detail ? `${e.nom}, ${e.detail}` : e.nom}
+              >
+                <Ionicons name="barbell-outline" size={16} color={A.ink} />
+                <Text style={s.ligneTxt} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+                  <Text style={s.ligneNom}>{e.nom}</Text>
+                  {e.detail ? ` · ${e.detail}` : ''}
+                </Text>
+              </View>
+            )
+          )}
+        </View>
+      ) : null}
+    </>
+  );
+
+  // Paysage : toute la colonne défile (cartes puis « À suivre »), rien n'est caché même sur iPhone SE ; la
+  // liste est plus large que la colonne de la pointe du triangle, qui n'est donc pas rognée.
+  return liste ? (
+    <ScrollView
+      style={[{ width: largeur + TRI + BORD }, s.racineListe]}
+      contentContainerStyle={[s.defileContenu, { width: largeur }]}
+      showsVerticalScrollIndicator={false}
+    >
+      {contenu}
+    </ScrollView>
+  ) : (
+    <View style={{ width: largeur }} pointerEvents="none">
+      {contenu}
     </View>
   );
 }
@@ -184,64 +256,37 @@ export function ColonneEtapesVue({ t, largeur, nom, repos, serie, reps, repsA11y
 export default memo(ColonneEtapesVue);
 
 const gris = () => selonMode('#F0F1EF', '#1F2225');
+const grisTexte = () => selonMode('#E4E6E2', '#2A2D31');
 
 const s = creerStyles(() => ({
-  etiquette: {
-    fontSize: 13,
-    lineHeight: 16,
-    fontWeight: '800',
-    letterSpacing: 1,
-    textTransform: 'uppercase',
-    color: A.muted,
-    marginBottom: 8,
-  },
-  etiquetteEnsuite: { marginTop: 4 },
   carteEnCours: {
+    borderWidth: BORD,
+    borderColor: MARCHE.accent,
+    borderRadius: 12,
     backgroundColor: MARCHE.accent,
-    borderRadius: 16,
-    padding: PAD,
-    shadowColor: '#000',
-    shadowOpacity: 0.12,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 4,
   },
-  nom: { fontSize: 16, lineHeight: 20, fontWeight: '800', color: MARCHE.surAccent, textAlign: 'left' },
-  chiffres: { flexDirection: 'row', marginTop: 8 },
-  ecart: { width: ECART },
-  case: { flex: 1, alignItems: 'flex-start' },
-  valeur: {
-    fontSize: 28,
-    lineHeight: 32,
+  dedans: { borderRadius: 10, overflow: 'hidden', backgroundColor: A.bg },
+  image: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: gris() },
+  poster: { backgroundColor: 'transparent' },
+  nomBox: { paddingHorizontal: 8, paddingVertical: 8, backgroundColor: A.bg },
+  nom: { fontSize: 14, lineHeight: 18, fontWeight: '800', color: A.ink, textAlign: 'center' },
+  bandeau: { flexDirection: 'row', alignItems: 'stretch', backgroundColor: MARCHE.accent, minHeight: 56 },
+  bandeauSeul: { flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingVertical: 4 },
+  case: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 4, paddingHorizontal: 4 },
+  caseLabel: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: MARCHE.surAccent, textAlign: 'center' },
+  caseValeur: {
+    fontSize: 26,
+    lineHeight: 30,
     fontWeight: '800',
     color: MARCHE.surAccent,
     fontVariant: ['tabular-nums'],
-    textAlign: 'left',
+    textAlign: 'center',
   },
   valeurPause: { opacity: 0.6 },
-  legende: {
-    fontSize: 13,
-    lineHeight: 16,
-    fontWeight: '700',
-    letterSpacing: 0.4,
-    textTransform: 'uppercase',
-    color: MARCHE.surAccent,
-    textAlign: 'left',
-  },
-  reste: {
-    marginTop: 4,
-    fontSize: 32,
-    lineHeight: 36,
-    fontWeight: '800',
-    color: MARCHE.surAccent,
-    fontVariant: ['tabular-nums'],
-    textAlign: 'left',
-  },
+  filet: { width: 1.5, marginVertical: 8, backgroundColor: 'rgba(20,22,10,0.35)' },
   triangle: {
     position: 'absolute',
-    top: '50%',
-    marginTop: -TRI,
-    right: -TRI + 1,
+    right: -TRI - BORD,
     width: 0,
     height: 0,
     borderTopWidth: TRI,
@@ -251,21 +296,45 @@ const s = creerStyles(() => ({
     borderBottomColor: 'transparent',
     borderLeftColor: MARCHE.accent,
   },
-  liaison: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginLeft: 16,
-    paddingLeft: 12,
-    paddingVertical: 8,
-    borderLeftWidth: 2,
-    borderLeftColor: A.ring,
+  flecheBox: { alignItems: 'center', paddingVertical: 4 },
+  fleche: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: 8,
+    borderRightWidth: 8,
+    borderTopWidth: 8,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+    borderTopColor: A.ring,
   },
-  liaisonVide: { paddingVertical: 0, height: 12 },
-  reposTxt: { marginLeft: 6, fontSize: 13, lineHeight: 16, fontWeight: '700', color: A.muted, fontVariant: ['tabular-nums'] },
-  carteSuivante: { backgroundColor: gris(), borderRadius: 14, paddingHorizontal: PAD, paddingVertical: PAD },
-  nomSuivant: { fontSize: 14, lineHeight: 18, fontWeight: '800', color: A.ink, textAlign: 'left' },
-  detail: { marginTop: 4, fontSize: 13, lineHeight: 16, fontWeight: '600', color: A.muted, textAlign: 'left' },
+  carteSuivante: { borderRadius: 12, overflow: 'hidden', backgroundColor: gris() },
+  texteSuivant: { backgroundColor: grisTexte(), paddingHorizontal: 8, paddingVertical: 8, alignItems: 'center' },
+  petitSuivant: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: A.ink, textAlign: 'center' },
+  grosSuivant: {
+    fontSize: 22,
+    lineHeight: 26,
+    fontWeight: '800',
+    color: A.ink,
+    fontVariant: ['tabular-nums'],
+    textAlign: 'center',
+  },
+  nomSuivant: { fontSize: 13, lineHeight: 17, fontWeight: '800', color: A.ink, textAlign: 'center' },
+  detail: { marginTop: 4, fontSize: 13, lineHeight: 16, fontWeight: '700', color: A.muted, textAlign: 'center' },
   racineListe: { flex: 1 },
-  liste: { flex: 1 },
-  listeContenu: { paddingBottom: 8 },
+  liste: { marginTop: 12 },
+  etiquette: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+    color: A.muted,
+    marginBottom: 4,
+  },
+  defileContenu: { paddingBottom: 8 },
+  ligne: { flexDirection: 'row', alignItems: 'center', paddingVertical: 4 },
+  ligneTxt: { flex: 1, marginLeft: 8, fontSize: 12, lineHeight: 16, fontWeight: '600', color: A.muted },
+  ligneNom: { fontSize: 13, fontWeight: '800', color: A.ink },
+  ligneRepos: { flexDirection: 'row', alignItems: 'center', paddingVertical: 4, paddingLeft: 4 },
+  reposTxt: { marginLeft: 8, fontSize: 12, lineHeight: 16, fontWeight: '600', color: A.muted, fontVariant: ['tabular-nums'] },
 }));

@@ -25,7 +25,8 @@ import { exerciseById } from '../../../lib/menus/muscuExercises';
 import AnimLoop from './AnimLoop';
 import ColonneEtapes from './ColonneEtapes';
 import ChronoRepos from './ChronoRepos';
-import { etapesApres, etapesGroupees, nSur, suiteColonne } from '../../../lib/menus/muscuColonne';
+import { animFor } from '../../../lib/menus/muscuAnim';
+import { colonneVideo, etapesApres, nSur } from '../../../lib/menus/muscuColonne';
 import TempoControl, { useTempo } from './TempoControl';
 import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
 import BoutonSon from './BoutonSon';
@@ -96,6 +97,8 @@ export default function PlayerLandscape({
   recsRef.current = recs;
   // Pastille « Nouveau record » pendant 1,5 s après une série record.
   const [recordAt, setRecordAt] = useState(0);
+  // Haut de l'animation sous le titre (mesuré) : la carte en cours de la colonne commence au même niveau.
+  const [hautTitre, setHautTitre] = useState(52);
   useEffect(() => {
     if (!recordAt) return undefined;
     const id = setTimeout(() => setRecordAt(0), 1500);
@@ -466,19 +469,25 @@ export default function PlayerLandscape({
           (e.rest || 90);
   }
   const minLeft = Math.max(1, Math.round(left / 60));
-  // Colonne des étapes, infos seulement (environ 27 % de la largeur couchée).
+  // Colonne des étapes « comme la vidéo » (environ 27 % de la largeur couchée). Vignettes bornées à la hauteur
+  // libre : la carte en cours commence au niveau de l'animation (hautTitre, mesuré), et il reste de la place
+  // pour la liste « À suivre » (iPhone SE couché compris).
   const colW = Math.round(Math.min(240, Math.max(170, H * 0.27)));
+  const libreCol = Math.max(0, W - 32 - hautTitre - (prenom ? 20 : 0) - 200);
+  const hautVignette = Math.round(Math.max(44, Math.min(colW * 0.56, libreCol * 0.6)));
+  const hautSuivant = Math.round(Math.max(36, Math.min(colW * 0.44, libreCol * 0.4)));
   const chronoGrand = Math.round(Math.max(90, Math.min(200, W - 200)));
-  // Plein écran : toutes les étapes suivantes jusqu'à la fin de la séance (demande du 16/12), en frise : repos
-  // en petite ligne, séries d'un même exercice regroupées en une carte. En série : repos qui suit, suite de
-  // l'exercice, exercice suivant… ; pendant le repos : la série qui vient puis la suite.
+  // Plein écran : toutes les étapes suivantes jusqu'à la fin de la séance (demande du 16/12) : la prochaine en
+  // carte grise, le reste dans « À suivre » (séries d'un même exercice regroupées, repos en petite ligne). En
+  // série : repos qui suit, suite de l'exercice, exercice suivant… ; pendant le repos : la série qui vient.
   const etapes =
     phase === 'rest'
       ? [{ type: 'serie', i: cur.i, j: cur.j }, ...etapesApres(active, cur, pick, restAfter)]
       : etapesApres(active, cur, pick, restAfter);
-  const suite = suiteColonne(etapesGroupees(etapes), exs, {
+  const colonne = colonneVideo(etapes, exs, {
     t,
     nom: (xe) => exName(xe.exId),
+    anim: (xe) => animFor(xe.exId),
     sec: (xe) => {
       const ee = exerciseById(xe.exId);
       return !!ee && ee.unit === 'sec';
@@ -502,8 +511,9 @@ export default function PlayerLandscape({
             ]}
           >
             <View style={s.workRow}>
-              {/* Colonne des étapes à gauche (frise : carte jaune en cours, puis toute la suite en gris), demande du 16/12 */}
-              <View style={[s.left, { width: colW }]}>
+              {/* Colonne des étapes à gauche « comme la vidéo » (carte en cours bordée de jaune, carte suivante grise, puis
+                  « À suivre »), alignée sur le haut de l'animation, demande du 16/12 */}
+              <View style={[s.left, { width: colW, paddingTop: Math.max(0, hautTitre - (prenom ? 20 : 0)) }]}>
                 {/* Séance d'une autre personne que la principale : son prénom. */}
                 {prenom ? (
                   <Text style={s.pour} numberOfLines={1}>
@@ -513,7 +523,10 @@ export default function PlayerLandscape({
                 <ColonneEtapes
                   t={t}
                   largeur={colW}
+                  hautVignette={hautVignette}
+                  hautSuivant={hautSuivant}
                   nom={exName(x.exId)}
+                  anim={animationSource}
                   repos={phase === 'rest' ? rest : null}
                   serie={{ label: t('muscu.sx.col_serie', 'Série'), valeur: nSur(cur.j + 1, x.sets.length) }}
                   reps={
@@ -531,8 +544,8 @@ export default function PlayerLandscape({
                   }
                   repsA11y={sec ? undefined : t('muscu.wk_reps_count', { n: Math.min(count, target), total: target })}
                   enPause={paused}
-                  suite={suite}
-                  defile
+                  suivant={colonne.suivant}
+                  reste={colonne.reste}
                 />
               </View>
 
@@ -549,10 +562,10 @@ export default function PlayerLandscape({
                   <IconBtn nav name="close" onPress={onClose} label={t('muscu.wk_close')} />
                 </View>
                 <View style={s.trait} />
-                <View style={s.stage}>
+                <View style={s.stage} onLayout={(e) => setHautTitre(Math.round(e.nativeEvent.layout.y))}>
                   {phase === 'work' ? (
                     <>
-                      {/* Toucher l'animation compte la répétition (calque sous les réglages). */}
+                      {/* Toucher l'animation compte la répétition. */}
                       <Pressable
                         style={s.stageTap}
                         onPress={repDone}
@@ -590,16 +603,17 @@ export default function PlayerLandscape({
                           </Animated.View>
                         )}
                       </Pressable>
-                      {!sec ? (
-                        <TempoControl value={tempo} onChange={changeTempo} style={s.tempoStage} />
-                      ) : null}
                     </>
                   ) : (
                     <ChronoRepos rest={rest} size={chronoGrand} texte t={t} />
                   )}
                   {/* Son (voix, musique, bruitages) en bas à droite de l'animation ou du chrono (demande du 16/12) */}
-                  <BoutonSon t={t} style={s.sonStage} />
+                  <BoutonSon t={t} size={36} style={s.sonStage} />
                 </View>
+                {/* Rythme hors de l'image, sous l'animation, sur une ligne : rien ne cache le personnage (16/12) */}
+                {phase === 'work' && !sec ? (
+                  <TempoControl value={tempo} onChange={changeTempo} style={s.tempoLigne} />
+                ) : null}
                 <ProgressSegments total={Math.max(1, total)} current={done} height={4} gap={3} />
                 <View style={s.foot}>
                   <View style={s.footInfo}>
@@ -791,6 +805,6 @@ const s = creerStyles(() => ({
     backgroundColor: A.black,
   },
   btnBlackTxt: { ...TYPO.boutonPetit, color: MARCHE.surAccent },
-  tempoStage: { position: 'absolute', top: 10, left: 10 },
-  sonStage: { position: 'absolute', right: 10, bottom: 10 },
+  tempoLigne: { alignSelf: 'center', marginBottom: ESPACE.s },
+  sonStage: { position: 'absolute', right: 8, bottom: 8 },
 }));

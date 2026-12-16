@@ -3771,8 +3771,6 @@
         "col_seconde": "{{n}}秒",
         "col_echauffement": "ウォームアップ",
         "col_repos": "休憩 · {{n}} 秒",
-        "col_maintenant": "今",
-        "col_ensuite": "次",
         "col_recuperation": "休憩",
         "col_s": "{{n}}秒",
         "col_une_rep": "1回",
@@ -3781,7 +3779,11 @@
         "col_encore": "あと{{n}}セット · {{reps}}",
         "col_reps_court": "回数",
         "col_echauffement_court": "アップ",
-        "col_duree_court": "時間"
+        "col_duree_court": "時間",
+        "col_a_suivre": "この後",
+        "col_serie_n": "セット {{n}}/{{total}}",
+        "col_encore_une": "あと1セット",
+        "col_encore_n": "あと{{n}}セット"
       },
       "mp_annuler": "元に戻す",
       "mp_auto": "毎週アプリに調整を任せる",

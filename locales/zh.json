@@ -3771,8 +3771,6 @@
         "col_seconde": "{{n}} 秒",
         "col_echauffement": "热身",
         "col_repos": "休息 · {{n}} 秒",
-        "col_maintenant": "现在",
-        "col_ensuite": "接下来",
         "col_recuperation": "恢复",
         "col_s": "{{n}} 秒",
         "col_une_rep": "1 次",
@@ -3781,7 +3779,11 @@
         "col_encore": "还剩 {{n}} 组 · {{reps}}",
         "col_reps_court": "次数",
         "col_echauffement_court": "热身",
-        "col_duree_court": "时长"
+        "col_duree_court": "时长",
+        "col_a_suivre": "接下来",
+        "col_serie_n": "第 {{n}}/{{total}} 组",
+        "col_encore_une": "还有 1 组",
+        "col_encore_n": "还有 {{n}} 组"
       },
       "mp_annuler": "撤销",
       "mp_auto": "让应用每周自动调整",

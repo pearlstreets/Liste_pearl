@@ -3777,8 +3777,6 @@
         "col_seconde": "{{n}} secondo",
         "col_echauffement": "Riscaldamento",
         "col_repos": "Recupero · {{n}} s",
-        "col_maintenant": "Ora",
-        "col_ensuite": "Dopo",
         "col_recuperation": "Recupero",
         "col_s": "{{n}} s",
         "col_une_rep": "1 ripetizione",
@@ -3787,7 +3785,11 @@
         "col_encore": "Ancora {{n}} serie · {{reps}}",
         "col_reps_court": "Rip.",
         "col_echauffement_court": "Risc.",
-        "col_duree_court": "Durata"
+        "col_duree_court": "Durata",
+        "col_a_suivre": "A seguire",
+        "col_serie_n": "Serie {{n}}/{{total}}",
+        "col_encore_une": "ancora 1 serie",
+        "col_encore_n": "ancora {{n}} serie"
       },
       "mp_annuler": "Annulla",
       "mp_auto": "Lasci che l'app regoli ogni settimana",

@@ -3777,8 +3777,6 @@
         "col_seconde": "{{n}} segundo",
         "col_echauffement": "Calentamiento",
         "col_repos": "Descanso · {{n}} s",
-        "col_maintenant": "Ahora",
-        "col_ensuite": "Después",
         "col_recuperation": "Recuperación",
         "col_s": "{{n}} s",
         "col_une_rep": "1 repetición",
@@ -3787,7 +3785,11 @@
         "col_encore": "{{n}} series más · {{reps}}",
         "col_reps_court": "Rep.",
         "col_echauffement_court": "Cal.",
-        "col_duree_court": "Dur."
+        "col_duree_court": "Dur.",
+        "col_a_suivre": "A continuación",
+        "col_serie_n": "Serie {{n}}/{{total}}",
+        "col_encore_une": "1 serie más",
+        "col_encore_n": "{{n}} series más"
       },
       "mp_annuler": "Deshacer",
       "mp_auto": "Dejar que la app ajuste cada semana",

@@ -3773,8 +3773,6 @@
         "col_seconde": "{{n}} seconde",
         "col_echauffement": "Opwarming",
         "col_repos": "Rust · {{n}} s",
-        "col_maintenant": "Nu",
-        "col_ensuite": "Hierna",
         "col_recuperation": "Herstel",
         "col_s": "{{n}} s",
         "col_une_rep": "1 herhaling",
@@ -3783,7 +3781,11 @@
         "col_encore": "Nog {{n}} sets · {{reps}}",
         "col_reps_court": "Herh.",
         "col_echauffement_court": "Opw.",
-        "col_duree_court": "Duur"
+        "col_duree_court": "Duur",
+        "col_a_suivre": "Hierna",
+        "col_serie_n": "Set {{n}}/{{total}}",
+        "col_encore_une": "nog 1 set",
+        "col_encore_n": "nog {{n}} sets"
       },
       "mp_annuler": "Ongedaan maken",
       "mp_auto": "De app elke week laten aanpassen",
