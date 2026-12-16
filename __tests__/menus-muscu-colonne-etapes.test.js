@@ -453,24 +453,13 @@ describe('portrait style lecteur vidéo (design 3, demande du 16/12)', () => {
     expect(partRepos({ end: 10, total: 90 }, 999999)).toBe(1);
     expect(partRepos(null, 0)).toBe(0);
   });
-  test('rangée ⏮ ▶ ⏭, zones de 44 pt, libellés lus ; ⏮ grisé au premier', () => {
-    const arbre = Lecteur({ ...props, prevOff: true });
-    const els = elements(arbre);
-    const ordre = els.map((e) => (typeof e.type === 'string' ? e.type : e.type.name)).filter((n) => ['Touche', 'BoutonVideo', 'BoutonSon'].includes(n));
-    expect(ordre).toEqual(['Touche', 'BoutonVideo', 'Touche']);
-    const [prev, , next] = els.filter((e) => ['Touche', 'BoutonVideo'].includes(typeof e.type === 'string' ? e.type : e.type.name));
-    expect(prev.props.label).toBe('muscu.wk_col_prev');
-    expect(prev.props.off).toBe(true);
-    expect(prev.props.icone).toBe('play-skip-back');
-    expect(next.props.label).toBe('muscu.av_wk_p_next');
-    expect(next.props.icone).toBe('play-skip-forward');
-    const play = els.find((e) => e.type === 'BoutonVideo');
-    expect(play.props.size).toBeGreaterThanOrEqual(44);
-    expect(play.props.onPress).toBe(props.onPlay);
-    // au repos, ⏭ passe le repos
-    const repos = elements(Lecteur({ ...props, auRepos: true }));
-    expect(repos.filter((e) => e.type && e.type.name === 'Touche')[1].props.label).toBe('muscu.wk_rest_skip');
-    expect(lire('components/menus/muscu/LecteurPortrait.js')).toContain('width: TOUCHE, height: TOUCHE');
+  test('plus de rangée ⏮ ▶ ⏭ ni de barre fine sous l’image (16/12) : commandes en bas de l’écran', () => {
+    const els = elements(Lecteur({ ...props, prevOff: true }));
+    const noms = els.map((e) => (typeof e.type === 'string' ? e.type : e.type && e.type.name));
+    expect(noms).not.toContain('Touche');
+    expect(noms).not.toContain('BoutonVideo');
+    expect(noms).not.toContain('BarreLecteur');
+    expect(lire('components/menus/muscu/WorkoutScreen.js')).not.toContain('<View style={s.trait} />');
   });
   test('rangement clair (16/12) : nom puis ligne « Série · cible » au-dessus des boutons, plus de cartes', () => {
     const tx = textes(Lecteur(props));
@@ -478,7 +467,7 @@ describe('portrait style lecteur vidéo (design 3, demande du 16/12)', () => {
     expect(tx).toContain('Série 1 sur 2 · 6 répétitions');
     expect(tx).not.toContain('muscu.av_wk_p_then');
     const src = lire('components/menus/muscu/LecteurPortrait.js');
-    expect(src.indexOf('{ligne}')).toBeLessThan(src.indexOf('<View style={s.commandes}>'));
+    expect(src).not.toContain('<View style={s.commandes}>');
     expect(src).not.toContain('carteJaune');
   });
   test('câblage portrait : même logique Commencer / Pause, ⏭ = passer, au repos passer le repos', () => {

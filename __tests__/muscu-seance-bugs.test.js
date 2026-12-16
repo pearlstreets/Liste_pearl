@@ -297,3 +297,30 @@ describe('fenêtre « Déjà fini ? » maison (choix B du 16/12)', () => {
     expect(m.wk_finish_ring_text_other).toContain('{{count}}');
   });
 });
+
+describe('carte Répétitions en anneau (choix A du 16/12)', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../components/menus/muscu/WorkoutScreen.js'), 'utf8');
+  test('anneau qui se remplit avec le compte, chiffre au centre, plus de barre', () => {
+    const c = src.slice(src.indexOf('style={s.compteur}'), src.indexOf('{lastTxt || whyTxt ? ('));
+    expect(c).toContain('<RingTimer');
+    expect(c).toContain('progress={clockOn ? partSerie(repCount, repTarget) : 0}');
+    expect(c).toContain('{Math.min(clockOn ? repCount : 0, repTarget)}');
+    expect(c).not.toContain('s.compteurBarre');
+    expect(c.indexOf('</RingTimer>')).toBeLessThan(c.indexOf("muscu.sx.auto_reps"));
+  });
+});
+
+describe('plein écran : « Précédent » à la place de « Répétition faite » (16/12)', () => {
+  const lireF = (f) => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
+  test('bouton Précédent style Suivant, exercice d’avant, grisé au premier', () => {
+    const pl = lireF('components/menus/muscu/PlayerLandscape.js');
+    const btns = pl.slice(pl.indexOf("{phase === 'work' ? (\n                    <View style={s.btns}>"));
+    expect(btns.indexOf("t('muscu.wk_col_prev')")).toBeLessThan(btns.indexOf("t('muscu.av_wk_p_next')"));
+    expect(btns.slice(0, btns.indexOf("t('muscu.av_wk_p_next')"))).not.toContain("t('muscu.rep_done')");
+    expect(pl).toContain('style={[s.btnBlack, (prevOff || !onPrev) && s.btnOff]}');
+    const ws = lireF('components/menus/muscu/WorkoutScreen.js');
+    const p = ws.slice(ws.indexOf('<PlayerLandscape'));
+    expect(p).toContain('onPrev={() => prevEx >= 0 && jumpTo(prevEx)}');
+    expect(p).toContain('prevOff={prevEx < 0}');
+  });
+});

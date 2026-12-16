@@ -81,6 +81,7 @@ export function coinsImage169({ w, h }) {
  *  - setInfo(exId, kg, reps) : textes de la série venant de l'écran portrait, { sideTxt (disques par côté),
  *    prevTxt (« Précédent »), deltaTxt (écart) } ; facultatif ;
  *  - prevRecords : records des séances d'avant (records()), sinon calculés ici ;
+ *  - onPrev, prevOff : « Précédent » (exercice d'avant, grisé au premier), à la place de « Répétition faite » ;
  *  - cursorOf(active) : série à faire (exercice choisi sur l'écran portrait), sinon findCursor ;
  *  - lanceDepart : séance déjà lancée avec « Commencer » sur l'écran portrait (absent : part tout seul, comme
  *    avant) ; sinon rien ne démarre avant « Commencer » (bouton en bas à gauche de la vidéo, demande du 16/12) ;
@@ -102,6 +103,8 @@ export default function PlayerLandscape({
   setInfo,
   prevRecords,
   cursorOf,
+  onPrev,
+  prevOff = false,
   lanceDepart,
   pauseDepart,
   onLancer,
@@ -731,21 +734,31 @@ export default function PlayerLandscape({
                   </View>
                   {phase === 'work' ? (
                     <View style={s.btns}>
-                      {!sec ? (
-                        <TouchableOpacity
-                          onPress={repDone}
-                          disabled={paused || count >= target}
-                          activeOpacity={0.8}
-                          hitSlop={SLOP}
-                          accessibilityRole="button"
-                          style={[s.btnWhite, (paused || count >= target) && s.btnOff]}
-                        >
-                          <Ionicons name="checkmark" size={16} color={A.ink} />
-                          <Text style={s.btnWhiteTxt} numberOfLines={1}>
-                            {t('muscu.rep_done')}
-                          </Text>
-                        </TouchableOpacity>
-                      ) : null}
+                      {/* « Précédent » à la place de « Répétition faite », même style que « Suivant » (16/12) :
+                          exercice d'avant, comme ⏮ de l'écran portrait ; grisé au premier. */}
+                      <TouchableOpacity
+                        onPress={() => {
+                          if (prevOff || !onPrev) return;
+                          setCount(0);
+                          onPrev();
+                        }}
+                        disabled={prevOff || !onPrev}
+                        activeOpacity={0.85}
+                        hitSlop={SLOP}
+                        accessibilityRole="button"
+                        accessibilityLabel={t('muscu.wk_col_prev')}
+                        style={[s.btnBlack, (prevOff || !onPrev) && s.btnOff]}
+                      >
+                        <Ionicons
+                          name="play-back"
+                          size={16}
+                          color={MARCHE.surAccent}
+                          style={{ marginRight: ESPACE.s }}
+                        />
+                        <Text style={s.btnBlackTxt} numberOfLines={1}>
+                          {t('muscu.wk_col_prev')}
+                        </Text>
+                      </TouchableOpacity>
                       <TouchableOpacity
                         onPress={basculerPause}
                         activeOpacity={0.8}

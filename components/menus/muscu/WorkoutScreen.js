@@ -54,6 +54,7 @@ import ChronoRepos from './ChronoRepos';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
 import LecteurPortrait, { partSerie } from './LecteurPortrait';
 import BoutonSon from './BoutonSon';
+import { CLE as CLE_VIDEO } from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
 import PlayerLandscape from './PlayerLandscape';
@@ -1641,11 +1642,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         >
           {cursor && cx && cst ? (
             <>
-              {/* En haut : nom de la séance en gros et trait fin ; le nom de l'exercice est sous les boutons du lecteur */}
+              {/* En haut : nom de la séance en gros (trait fin retiré le 16/12) ; le nom de l'exercice est sous les boutons du lecteur */}
               <Text style={s.titreSeance} numberOfLines={2} maxFontSizeMultiplier={1.2}>
                 {active.name || t('muscu.av_today_sessionOfDay')}
               </Text>
-              <View style={s.trait} />
               {/* Style lecteur vidéo (design 3, demande du 16/12) : image de l'exercice en pleine largeur, rien posé
                   dessus ; au repos, le grand chrono à la même place. Barre, boutons, nom et cartes dessous. */}
               <View style={[s.ecran, { backgroundColor: rest ? FOND_REPOS() : FOND_ANIM }]}>
@@ -1753,25 +1753,31 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                             : t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })
                         }
                       >
-                        <Text style={s.compteurLabel} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                          {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_p_reps')}
-                        </Text>
-                        <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                          {sec
-                            ? `${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: Math.min(clockOn ? repCount : 0, repTarget) })} / ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
-                            : `${clockOn ? repCount : 0} / ${repTarget}`}
-                        </Text>
-                        <View style={s.compteurBarre}>
-                          <View
-                            style={[
-                              s.compteurPlein,
-                              { width: `${Math.round((clockOn ? partSerie(repCount, repTarget) : 0) * 1000) / 10}%` },
-                            ]}
-                          />
+                        {/* Choix A du 16/12 : anneau vert qui se remplit, chiffre en cours au centre */}
+                        <RingTimer
+                          progress={clockOn ? partSerie(repCount, repTarget) : 0}
+                          size={92}
+                          thickness={9}
+                          color={MARCHE.accent}
+                          trackColor={A.line}
+                        >
+                          <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+                            {Math.min(clockOn ? repCount : 0, repTarget)}
+                          </Text>
+                          <Text style={s.compteurSur} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+                            {sec
+                              ? `/ ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
+                              : `/ ${repTarget}`}
+                          </Text>
+                        </RingTimer>
+                        <View style={s.compteurTextes}>
+                          <Text style={s.compteurLabel} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                            {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_p_reps')}
+                          </Text>
+                          <Text style={s.compteurAide} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+                            {t('muscu.sx.auto_reps', 'Compteur de répétitions automatique')}
+                          </Text>
                         </View>
-                        <Text style={s.compteurAide} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                          {t('muscu.sx.auto_reps', 'Compteur de répétitions automatique')}
-                        </Text>
                       </View>
                     </View>
                     {lastTxt || whyTxt ? (
@@ -2012,17 +2018,51 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           {cursor ? (
             <>
               <Animated.View style={{ transform: [{ scale: enfonce }] }}>
-                <BlackButton
-                  label={
-                    bouton === 'echauffement'
-                      ? t('muscu.sx.warm_done', 'Valider l’échauffement')
-                      : t('muscu.sx.validate', 'Valider la série')
-                  }
-                  icon="checkmark"
-                  onPress={onDonePress}
-                  disabled={busy}
-                  style={repsReached ? s.doneHi : null}
-                />
+                {/* Bouton du bas : Commencer / Pause / Reprendre (demande du 16/12) ; la série se valide seule à
+                    la dernière répétition, « Valider » ne revient que si le compte est atteint sans validation. */}
+                {repsReached ? (
+                  <BlackButton
+                    label={
+                      bouton === 'echauffement'
+                        ? t('muscu.sx.warm_done', 'Valider l’échauffement')
+                        : t('muscu.sx.validate', 'Valider la série')
+                    }
+                    icon="checkmark"
+                    onPress={onDonePress}
+                    disabled={busy}
+                    style={s.doneHi}
+                  />
+                ) : (
+                  // Choix C du 16/12 : ⏮ rond, grand Commencer / Pause / Reprendre, ⏭ rond (mêmes actions que la rangée).
+                  <View style={s.basRangee}>
+                    <TouchableOpacity
+                      onPress={() => prevEx >= 0 && jumpTo(prevEx)}
+                      disabled={prevEx < 0}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('muscu.wk_col_prev')}
+                      style={[s.basRond, prevEx < 0 && s.basRondOff]}
+                    >
+                      <Ionicons name="play-skip-back" size={20} color={A.ink} />
+                    </TouchableOpacity>
+                    <View style={s.basGrand}>
+                      <BlackButton
+                        label={t(CLE_VIDEO[etatVideo] || CLE_VIDEO.commencer)}
+                        icon={etatVideo === 'pause' ? 'pause' : 'play'}
+                        onPress={onBoutonVideo}
+                        disabled={busy}
+                      />
+                    </View>
+                    <TouchableOpacity
+                      onPress={rest ? restStop : () => skipEx(cursor.i)}
+                      disabled={!rest && skipTarget(active, cursor.i) === null}
+                      accessibilityRole="button"
+                      accessibilityLabel={t(rest ? 'muscu.wk_rest_skip' : 'muscu.av_wk_p_next')}
+                      style={[s.basRond, !rest && skipTarget(active, cursor.i) === null && s.basRondOff]}
+                    >
+                      <Ionicons name="play-skip-forward" size={20} color={A.ink} />
+                    </TouchableOpacity>
+                  </View>
+                )}
               </Animated.View>
               {ensuiteLect ? (
                 <Text style={s.ensuite} numberOfLines={1} maxFontSizeMultiplier={1.2}>
@@ -2389,6 +2429,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             setInfo={setInfo}
             prevRecords={prevRecs}
             cursorOf={playerCursor}
+            onPrev={() => prevEx >= 0 && jumpTo(prevEx)}
+            prevOff={prevEx < 0}
             onClose={() => setPlayer(false)}
             onFinish={() => {
               setPlayer(false);
@@ -2438,6 +2480,17 @@ const s = creerStyles(() => ({
   },
   repBtnTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   doneHi: { backgroundColor: A.greenMid },
+  basRangee: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.s },
+  basGrand: { flex: 1 },
+  basRond: {
+    width: TAILLES.bouton,
+    height: TAILLES.bouton,
+    borderRadius: TAILLES.bouton / 2,
+    backgroundColor: A.rest,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  basRondOff: { opacity: 0.4 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: 8 },
   headBars: { flex: 1, marginHorizontal: ESPACE.s },
   headCount: { ...TYPE.label, marginRight: 6, fontVariant: ['tabular-nums'] },
@@ -2466,12 +2519,12 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     backgroundColor: 'rgba(255,255,255,0.92)',
   },
-  compteur: { alignItems: 'center' },
-  compteurLabel: { ...TYPO.boutonPetit, color: A.muted, textTransform: 'uppercase', letterSpacing: 0.6 },
-  compteurNb: { fontSize: 40, lineHeight: 46, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'], marginTop: 2 },
-  compteurBarre: { alignSelf: 'stretch', height: 6, borderRadius: 3, overflow: 'hidden', backgroundColor: A.ring, marginTop: ESPACE.s },
-  compteurPlein: { height: 6, borderRadius: 3, backgroundColor: MARCHE.accent },
-  compteurAide: { fontSize: 12, lineHeight: 16, color: A.muted, marginTop: ESPACE.s },
+  compteur: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.m },
+  compteurTextes: { flex: 1 },
+  compteurLabel: { ...TYPO.boutonPetit, color: A.ink },
+  compteurNb: { fontSize: 30, lineHeight: 34, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
+  compteurSur: { fontSize: 12, lineHeight: 15, color: A.muted, fontVariant: ['tabular-nums'] },
+  compteurAide: { fontSize: 12, lineHeight: 16, color: A.muted, marginTop: 2 },
   ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   chip: {

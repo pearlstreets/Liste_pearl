@@ -200,6 +200,19 @@ describe('écran portrait câblé', () => {
     expect(src).not.toContain("t('muscu.sx.start', 'Commencer la série')");
     expect(src).toContain('const repMs = cSec ? 1000 : tempo;');
   });
+  test('bouton du bas : Commencer / Pause / Reprendre, « Valider » seulement quand le compte est atteint (16/12)', () => {
+    const f = src.slice(src.indexOf('s.footer'), src.indexOf('ensuiteLect ? ('));
+    expect(f).toContain('{repsReached ? (');
+    expect(f).toContain('label={t(CLE_VIDEO[etatVideo] || CLE_VIDEO.commencer)}');
+    expect(f).toContain('onPress={onBoutonVideo}');
+    expect(f.indexOf('onPress={onDonePress}')).toBeLessThan(f.indexOf('onPress={onBoutonVideo}'));
+    // choix C : ⏮ rond, grand bouton, ⏭ rond
+    const r = f.slice(f.indexOf('s.basRangee'));
+    expect(r.indexOf('play-skip-back')).toBeLessThan(r.indexOf('onPress={onBoutonVideo}'));
+    expect(r.indexOf('onPress={onBoutonVideo}')).toBeLessThan(r.indexOf('play-skip-forward'));
+    expect(r).toContain('onPress={rest ? restStop : () => skipEx(cursor.i)}');
+    expect(lire('components/menus/muscu/BoutonVideo.js')).toContain('export const CLE = {');
+  });
   test('« un » au lancement (horloge remise à zéro), voix coupée par le réglage Voix, rien en secondes', () => {
     const c = src.slice(src.indexOf('const lancerSerie = '), src.indexOf('const onDoneRef'));
     expect(c).toContain('clockRef.current.key = null');
@@ -293,7 +306,7 @@ describe('écran portrait câblé', () => {
     expect(src.indexOf('<LecteurPortrait', anim)).toBeGreaterThan(anim);
     expect(src).not.toContain('CompteurSerie');
     // compteur tenu par l'app, sans − / + des répétitions (rangement clair, 16/12)
-    expect(src).toContain('`${clockOn ? repCount : 0} / ${repTarget}`');
+    expect(src).toContain('{Math.min(clockOn ? repCount : 0, repTarget)}');
     expect(src).not.toContain('onStep={(d) => stepRepsAt(cursor.i, cursor.j, d)}');
     expect(src).not.toContain('s.repBtns');
     expect(src).toContain('<PastillesSeries');

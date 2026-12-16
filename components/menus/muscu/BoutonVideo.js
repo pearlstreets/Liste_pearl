@@ -32,7 +32,7 @@ export function RondVideo({ icone, label, onPress, size = TAILLE_ROND, style }) 
   );
 }
 
-const CLE = {
+export const CLE = {
   commencer: 'muscu.av_today_start',
   pause: 'muscu.av_wk_p_pause',
   reprendre: 'muscu.av_wk_p_resume',
