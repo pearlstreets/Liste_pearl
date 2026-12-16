@@ -213,7 +213,8 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('onPlay={onBoutonVideo}');
     expect(src).toContain('if (lanceSeule) lancerRef.current(false)');
     expect(src).toContain('setRest((r) => gelerRepos(r, p, Date.now()))');
-    expect(src).toContain('onPress={basculerPause}');
+    // pause : le gros bouton du lecteur (le bouton « Pause » en double est retiré, 16/12)
+    expect(src).toContain("const onBoutonVideo = etatVideo === 'commencer' ? commencer : basculerPause;");
     expect(src).not.toContain('setPaused((p) => !p)');
     expect(src).toContain('const restEnd = rest && rest.gel == null ? rest.end : 0;');
   });
