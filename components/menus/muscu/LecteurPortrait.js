@@ -67,7 +67,8 @@ function Touche({ icone, label, onPress, off }) {
 /**
  * Props : t ; etat / onPlay (BoutonVideo) ; onPrev, prevOff ; onNext, nextOff, auRepos (⏭ = passer le repos) ;
  * nom ; ligne : « Série 1 sur 2 · 10 répétitions » sous le nom ; part / repos : barre de progression.
- * Rangement clair (16/12) : barre, nom, ligne, puis la rangée ⏮ ▶ ⏭.
+ * Rangement clair (16/12) : nom puis ligne ; barre fine et rangée ⏮ ▶ ⏭ retirées (demande du 16/12, les
+ * commandes sont en bas de l'écran).
  */
 export default function LecteurPortrait({
   t,
@@ -85,7 +86,6 @@ export default function LecteurPortrait({
 }) {
   return (
     <View style={s.racine}>
-      <BarreLecteur part={part} repos={repos} />
       {nom ? (
         <Text style={s.nom} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.86} maxFontSizeMultiplier={1.2}>
           {nom}
@@ -96,16 +96,6 @@ export default function LecteurPortrait({
           {ligne}
         </Text>
       ) : null}
-      <View style={s.commandes}>
-        <Touche icone="play-skip-back" label={t('muscu.wk_col_prev')} onPress={onPrev} off={prevOff} />
-        <BoutonVideo t={t} etat={etat} onPress={onPlay} size={TAILLE_PLAY} style={s.play} />
-        <Touche
-          icone="play-skip-forward"
-          label={t(auRepos ? 'muscu.wk_rest_skip' : 'muscu.av_wk_p_next')}
-          onPress={onNext}
-          off={nextOff}
-        />
-      </View>
     </View>
   );
 }

@@ -1642,11 +1642,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         >
           {cursor && cx && cst ? (
             <>
-              {/* En haut : nom de la séance en gros et trait fin ; le nom de l'exercice est sous les boutons du lecteur */}
+              {/* En haut : nom de la séance en gros (trait fin retiré le 16/12) ; le nom de l'exercice est sous les boutons du lecteur */}
               <Text style={s.titreSeance} numberOfLines={2} maxFontSizeMultiplier={1.2}>
                 {active.name || t('muscu.av_today_sessionOfDay')}
               </Text>
-              <View style={s.trait} />
               {/* Style lecteur vidéo (design 3, demande du 16/12) : image de l'exercice en pleine largeur, rien posé
                   dessus ; au repos, le grand chrono à la même place. Barre, boutons, nom et cartes dessous. */}
               <View style={[s.ecran, { backgroundColor: rest ? FOND_REPOS() : FOND_ANIM }]}>
