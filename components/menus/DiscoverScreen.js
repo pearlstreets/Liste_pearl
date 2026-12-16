@@ -339,6 +339,23 @@ export default function DiscoverScreen({
     },
     []
   );
+  // « Voir tout » d'une ligne de l'accueil Recettes : De saison = son onglet ; sinon la liste des idées filtrée
+  // (30 min au plus, équilibré, ou triée du moins cher au plus cher), recherche vide.
+  const voirTout = useCallback((key) => {
+    setQ('');
+    setEasy(false);
+    if (key === 'season') {
+      setFiltres((f) => ({ ...filtresInitiaux(null), tri: f.tri }));
+      setMode('season');
+      return;
+    }
+    const base = filtresInitiaux(null);
+    if (key === 'quick30') base.maxTime = 30;
+    if (key === 'balanced') base.balanced = true;
+    if (key === 'budget') base.tri = 'prix';
+    setFiltres(base);
+    setMode('ideas');
+  }, []);
   // Changement d'onglet (Idées, Favoris, Mes recettes, Historique) : filtres et recherche repartent de zéro,
   // pour que chaque onglet montre tout (Favoris : tous les favoris).
   const changerMode = useCallback(
@@ -833,7 +850,22 @@ export default function DiscoverScreen({
     <View>
       {suggestions.map((row) => (
         <View key={row.key}>
-          <Text style={s.sectionTitre} numberOfLines={1} accessibilityRole="header">{t(`discover.suggest.${row.key}`)}</Text>
+          {/* Titre de la ligne + « Voir tout » : la liste complète du thème, déjà filtrée, avec la recherche. */}
+          <View style={s.ligneTete}>
+            <Text style={[s.sectionTitre, s.ligneTitre]} numberOfLines={1} accessibilityRole="header">
+              {t(`discover.suggest.${row.key}`)}
+            </Text>
+            <TouchableOpacity
+              onPress={() => voirTout(row.key)}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityRole="button"
+              accessibilityLabel={`${t('discover.voirTout')}, ${t(`discover.suggest.${row.key}`)}`}
+              style={s.voirTout}
+            >
+              <Text style={s.voirToutTxt}>{t('discover.voirTout')}</Text>
+              <Ionicons name="chevron-forward" size={15} color={T.ink} />
+            </TouchableOpacity>
+          </View>
           <FlatList
             horizontal
             data={row.recipes}
@@ -1502,6 +1534,10 @@ const s = creerStyles(() => ({
   modeNote: { fontSize: 14, color: T.muted, lineHeight: 20, marginTop: 4, marginBottom: 8 },
   label: { fontSize: 15, fontWeight: '600', color: T.ink, marginTop: 16, marginBottom: 8 },
   // Titre d'une rangée de suggestions : plus marqué que les libellés, pour lire la page par sections.
+  ligneTete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  ligneTitre: { flex: 1, marginRight: 8 },
+  voirTout: { flexDirection: 'row', alignItems: 'center', marginTop: 16, marginBottom: 8, gap: 2 },
+  voirToutTxt: { fontSize: 15, fontWeight: '600', color: T.ink },
   sectionTitre: { fontSize: 17, fontWeight: '700', color: T.ink, marginTop: 16, marginBottom: 8 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   tip: { fontSize: 12, color: T.muted },
