@@ -333,7 +333,7 @@ describe('ronds des séries : titre et centrage (16/12)', () => {
     expect(ws.indexOf("t('muscu.sx.series_aide'")).toBeLessThan(ws.indexOf('<PastillesSeries'));
     expect(lireF('components/menus/muscu/PastillesSeries.js')).toContain("justifyContent: 'center'");
     for (const l of ['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pt', 'ru', 'sv', 'th', 'zh']) {
-      const sx = JSON.parse(lireF(`locales/${l}.json`)).muscu.sx;
+      const sx = JSON.parse(lireF(`locales/${l}.json`)).menus.muscu.sx;
       expect(sx.series_titre).toBeTruthy();
       expect(sx.series_aide).toBeTruthy();
     }
