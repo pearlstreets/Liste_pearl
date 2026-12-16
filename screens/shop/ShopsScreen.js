@@ -267,6 +267,15 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     } catch (e) {}
   }, [t, lirePositionGps]);
 
+  // Localisation jamais demandée : dès l'arrivée sur l'écran (sans attendre les positions des boutiques), une
+  // fenêtre propose de l'activer pour voir d'abord les boutiques autour de soi, une seule fois.
+  const fenetreVue = React.useRef(false);
+  React.useEffect(() => {
+    if (!visible || fenetreVue.current) return;
+    fenetreVue.current = true;
+    proposerLocalisation();
+  }, [visible, proposerLocalisation]);
+
   // Une seule lecture de la position, quand l'écran est visible et qu'au moins une boutique a des coordonnées.
   const positionLue = React.useRef(false);
   React.useEffect(() => {
@@ -274,9 +283,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     positionLue.current = true;
     (async () => {
       if ((await lirePositionGps(false)) === 'ok') return;
-      // Localisation jamais demandée : une fenêtre propose de l'activer pour voir d'abord les boutiques autour
-      // de soi (une seule fois). En attendant, et si elle est refusée, l'adresse du compte sert au tri.
-      proposerLocalisation();
+      // Sans GPS (refusé ou pas encore demandé) : l'adresse du compte sert au tri.
       try {
         const liste = await fetchAddresses();
         const a = (liste || []).find((x) => x && x.is_default) || (liste || [])[0];
@@ -287,7 +294,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         }
       } catch (e) {}
     })();
-  }, [visible, aPositions, lirePositionGps, proposerLocalisation]);
+  }, [visible, aPositions, lirePositionGps]);
 
   // « Près de moi » : 1er tap = autorisation GPS demandée ; position GPS déjà là = tri par distance activé ou coupé.
   // Refus ou position introuvable : un message le dit (avec l'accès aux Réglages en cas de refus).
