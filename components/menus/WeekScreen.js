@@ -890,7 +890,7 @@ export default function WeekScreen({
     settings: onOpenSettings
       ? { icon: 'settings-outline', label: t('settings.title'), onPress: () => onOpenSettings('foyer') }
       : { icon: 'settings-outline', label: t('parcours.sheet.foyer'), onPress: () => setSettingsKind('foyer') },
-    regenerate: { icon: 'refresh', label: t('week.regenerate'), onPress: askRegenerate },
+    regenerate: { icon: 'refresh', label: t('week.regenerate'), onPress: askRegenerate, aPart: true },
   };
   const menuActions = menuSemaineCles({
     plan: !!plan,
@@ -911,7 +911,7 @@ export default function WeekScreen({
     onPress: () => setMenuOpen(true),
   };
   const menuSheet = menuOpen ? (
-    <FeuilleActions titre={t('week.title')} actions={menuActions} onClose={() => setMenuOpen(false)} />
+    <FeuilleActions grille titre={t('week.title')} actions={menuActions} onClose={() => setMenuOpen(false)} />
   ) : null;
 
   if (busy && !plan) return <ComposingScreen profile={m.profile} />;

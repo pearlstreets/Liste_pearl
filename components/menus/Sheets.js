@@ -70,9 +70,65 @@ export function Sheet({ onClose, children, label, entete }) {
  * Feuille d'actions à libellés texte (menu « ⋯ ») : actions = [{ key, icon, label, onPress, danger, hint }].
  * Toucher une action ferme la feuille puis lance l'action (une seule feuille ouverte à la fois).
  */
-export const FeuilleActions = memo(function FeuilleActions({ titre, actions, onClose }) {
+export const FeuilleActions = memo(function FeuilleActions({ titre, actions, onClose, grille = false }) {
   const t = useT();
   const liste = (Array.isArray(actions) ? actions : []).filter((a) => a && a.onPress);
+  const lancer = (a) => {
+    onClose && onClose();
+    try {
+      a.onPress();
+    } catch {
+      Alert.alert(t('added.err.error'));
+    }
+  };
+  if (grille) {
+    // Grille de tuiles (3 par ligne), tout visible sans défiler ; les actions `aPart` (ex. « Tout recomposer »)
+    // en lien texte sous la grille (demande du 16/12 : menu trop long).
+    const tuiles = liste.filter((a) => !a.aPart);
+    const aPart = liste.filter((a) => a.aPart);
+    return (
+      <Sheet onClose={onClose} label={t('common.close')}>
+        {titre ? (
+          <Text style={[s.title, { marginBottom: 12 }]} numberOfLines={1}>
+            {titre}
+          </Text>
+        ) : null}
+        <View style={s.grille}>
+          {tuiles.map((a, i) => (
+            <TouchableOpacity
+              key={a.key || String(i)}
+              activeOpacity={0.7}
+              onPress={() => lancer(a)}
+              style={s.tuile}
+              accessibilityRole="button"
+              accessibilityLabel={a.label}
+            >
+              <View style={s.tuileRond}>
+                <Ionicons name={a.icon || 'ellipse-outline'} size={22} color={T.ink} />
+              </View>
+              <Text style={s.tuileTxt} numberOfLines={2}>
+                {a.label}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+        {aPart.map((a, i) => (
+          <TouchableOpacity
+            key={a.key || String(i)}
+            activeOpacity={0.7}
+            onPress={() => lancer(a)}
+            style={s.lienAPart}
+            accessibilityRole="button"
+            accessibilityLabel={a.label}
+          >
+            {a.icon ? <Ionicons name={a.icon} size={16} color={T.muted} style={{ marginRight: 6 }} /> : null}
+            <Text style={s.lienAPartTxt}>{a.label}</Text>
+          </TouchableOpacity>
+        ))}
+        <GhostButton label={t('common.cancel')} onPress={onClose} />
+      </Sheet>
+    );
+  }
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
       {titre ? (
@@ -1158,6 +1214,20 @@ const s = creerStyles(() => ({
   action: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   actionSep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: T.border },
   actionTxt: { fontSize: 16, fontWeight: '600', color: T.ink },
+  grille: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -4 },
+  tuile: { width: '33.333%', alignItems: 'center', paddingHorizontal: 4, paddingVertical: 8, minHeight: 92 },
+  tuileRond: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: '#F1F3EC',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 6,
+  },
+  tuileTxt: { fontSize: 12.5, fontWeight: '600', color: T.ink, textAlign: 'center', lineHeight: 16 },
+  lienAPart: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minHeight: 44, marginTop: 4 },
+  lienAPartTxt: { fontSize: 14, fontWeight: '600', color: T.muted },
   ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },
   faitIcone: {
     width: 40,
