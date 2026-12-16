@@ -3,8 +3,10 @@ import { registerRootComponent } from 'expo';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import App from './App';
 import { poserCoupureTexte } from './components/ui/coupureTexte';
+import { poserAlertesMaison, HoteAlerte } from './components/ui/AlerteMaison';
 
 poserCoupureTexte();
+poserAlertesMaison();
 
 // Filet racine : une erreur d'affichage hors des filets des écrans (démarrage, choix de la langue,
 // connexion) montre l'écran sobre de FiletErreur au lieu d'un écran blanc ; « Réessayer » remonte
@@ -45,6 +47,7 @@ function Root() {
       <FiletRacine>
         <App />
       </FiletRacine>
+      <HoteAlerte />
     </SafeAreaProvider>
   );
 }
