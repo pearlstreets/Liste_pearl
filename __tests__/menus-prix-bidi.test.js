@@ -10,6 +10,7 @@ jest.mock('react-native', () => ({
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k) => k, i18n: {} }) }));
 jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: 'Ionicons' }));
 jest.mock('../components/menus/RecipeVisual', () => 'RecipeVisual');
+jest.mock('../components/ui/anim', () => ({ BoutonRessort: 'BoutonRessort', usePop: () => 1 }));
 jest.mock('../components/menus/theme', () => {
   const vide = new Proxy({}, { get: () => 0 });
   return { T: {}, TAILLES: vide, MARCHE: {}, SERIF: 'Georgia' };

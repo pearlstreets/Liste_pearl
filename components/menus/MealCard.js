@@ -13,6 +13,7 @@ import { langueEstRTL } from '../../lib/sensEcriture';
 import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { BoutonRessort } from '../ui/anim';
 import { dureeTexte } from '../../lib/menus/duree';
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
@@ -62,9 +63,9 @@ const Badge = ({ icon, label, tone }) => (
   </View>
 );
 
+// Bouton pilule : s'enfonce légèrement à l'appui.
 const Action = ({ icon, label, onPress, active, style }) => (
-  <TouchableOpacity
-    activeOpacity={0.8}
+  <BoutonRessort
     onPress={onPress}
     accessibilityRole="button"
     style={[s.action, active && { backgroundColor: T.brandSoft }, style]}
@@ -78,7 +79,7 @@ const Action = ({ icon, label, onPress, active, style }) => (
     >
       {label}
     </Text>
-  </TouchableOpacity>
+  </BoutonRessort>
 );
 
 function MealCard({
@@ -173,8 +174,8 @@ function MealCard({
   const nPeople = people > 0 ? people : Math.max(1, Math.round(Number(meal.persons) || 1));
   return (
     <View style={[s.card, style]}>
-      <TouchableOpacity
-        activeOpacity={0.9}
+      {/* Ligne principale (ouvre la recette) : s'enfonce légèrement à l'appui. */}
+      <BoutonRessort
         onPress={onOpen}
         accessibilityRole="button"
         accessibilityLabel={title}
@@ -238,7 +239,7 @@ function MealCard({
           ) : null}
         </View>
         <Ionicons name="chevron-forward" size={18} color={T.muted} style={s.chevron} />
-      </TouchableOpacity>
+      </BoutonRessort>
       {/* Case « Mangé » (jour même et jours passés) : écrite dans le suivi du jour. */}
       <CaseMange meal={meal} recipe={recipe} title={title} side={side} />
       {left || meal.batchOf || meal.locked || (meal.cookPersons > meal.persons + 0.01 && !meal.free) ? (

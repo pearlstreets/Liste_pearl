@@ -8,6 +8,7 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import { A, MARCHE } from './kit';
 import { ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
+import PopCoche from '../../ui/anim/PopCoche';
 
 const TAILLE = 44;
 
@@ -36,16 +37,19 @@ export default memo(function PastillesSeries({ items, t }) {
               it.open && s.ouverte,
             ]}
           >
-            {fait ? (
-              <Ionicons name="checkmark" size={20} color={warm ? A.ink : MARCHE.surAccent} />
-            ) : (
-              <Text
-                style={[s.num, cur && s.numCur, warm && s.numWarm]}
-                maxFontSizeMultiplier={1.1}
-              >
-                {warm ? t('muscu.sx.warm_short', 'É') : it.n}
-              </Text>
-            )}
+            {/* Toujours monté : la coche « pop » quand la série passe à faite. */}
+            <PopCoche actif={fait}>
+              {fait ? (
+                <Ionicons name="checkmark" size={20} color={warm ? A.ink : MARCHE.surAccent} />
+              ) : (
+                <Text
+                  style={[s.num, cur && s.numCur, warm && s.numWarm]}
+                  maxFontSizeMultiplier={1.1}
+                >
+                  {warm ? t('muscu.sx.warm_short', 'É') : it.n}
+                </Text>
+              )}
+            </PopCoche>
           </Conteneur>
         );
       })}

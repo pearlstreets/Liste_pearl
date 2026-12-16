@@ -3,7 +3,7 @@ import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, 
 import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, AppState } from 'react-native';
-import { leger, selection } from "../../lib/natif/haptique";
+import { leger, selection, succes } from "../../lib/natif/haptique";
 import { jouerCoche } from "../../lib/natif/sonsListe";
 // Coche d'un article : tapotement léger ; décoche : retour de sélection.
 const vibrerCoche = (dejaBarre) => (dejaBarre ? selection() : leger());
@@ -44,6 +44,7 @@ import { creerStyles } from '../../components/ui/apparence';
 import { useCurrency } from '../../components/commun/devise';
 import { useProduitsBoutiques, useFavorisProduits, useProduitsHabituels } from '../shop/rayons/useRayons';
 import LigneGlissable from './LigneGlissable';
+import { Celebration } from '../../components/ui/anim';
 import { ecouterReseau } from '../../lib/natif/reseau';
 import { lireFile, mettreOpsEnAttente, marquerSynchroMaListe, rejouerFile } from '../../lib/fileEnvois';
 import ScannerCodeBarres from '../../components/natif/ScannerCodeBarres';
@@ -860,7 +861,9 @@ export default function ListScreen() {
   // Décoché : l'article redevient « à acheter » (selected: true, lu par Menus
   // pour préparer l'onglet Produits).
   // `crossedAt` : l'état barré le plus récent gagne lors d'une fusion de conflit (409).
-  const toggleCrossed  = React.useCallback(id => setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), ...(it.crossed ? { selected: true } : {}) } : it)), []);
+  // Heure du dernier geste de coche (fête « liste terminée » seulement après un geste, pas au chargement).
+  const dernierGesteRef = React.useRef(0);
+  const toggleCrossed  = React.useCallback(id => { dernierGesteRef.current = Date.now(); setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), ...(it.crossed ? { selected: true } : {}) } : it)); }, []);
   // Bouton de coche d'une ligne : vibration (natif 1.0.18) puis bascule.
   const cocherLigne = React.useCallback((id, it) => { vibrerCoche(!!(it && it.crossed)); jouerCoche(sourceRef.current, (x) => x.id === id); toggleCrossed(id); }, [toggleCrossed]);
 
@@ -994,7 +997,7 @@ export default function ListScreen() {
       envoyerOpsPartage([op], liste);
     }, 400));
   };
-  const basculerPartage = (item) => { jouerCoche(sourceRef.current, (x) => x.name === item.name); return envoyerOpsPartage([{ op: 'toggle', name: item.name, crossed: !item.crossed }]); };
+  const basculerPartage = (item) => { dernierGesteRef.current = Date.now(); jouerCoche(sourceRef.current, (x) => x.name === item.name); return envoyerOpsPartage([{ op: 'toggle', name: item.name, crossed: !item.crossed }]); };
   const supprimerPartage = (item) => {
     const liste = activeShared;
     const shareId = String(liste.share_id);
@@ -1032,6 +1035,16 @@ export default function ListScreen() {
   // États des pastilles calculés sur les articles (et non un état local).
   const toutCoche = !!selection && activeItems.length > 0 && activeItems.every(i => selection.has(i.id));
   const toutBarre = sourceItems.length > 0 && sourceItems.every(i => i && i.crossed);
+  // Dernier article coché à la main : confettis une fois + vibration de réussite.
+  const [listeFinie, setListeFinie] = useState(false);
+  const toutBarreAvant = React.useRef(toutBarre);
+  useEffect(() => {
+    if (toutBarre && !toutBarreAvant.current && Date.now() - dernierGesteRef.current < 3000) {
+      setListeFinie(true);
+      succes();
+    } else if (!toutBarre) setListeFinie(false);
+    toutBarreAvant.current = toutBarre;
+  }, [toutBarre]);
 
   // --- Suggestions : habituels (commandes et favoris), historique des listes, catalogue ---
   const { produits } = useProduitsBoutiques(true);
@@ -1663,6 +1676,9 @@ export default function ListScreen() {
         }
         contentContainerStyle={(activeItems.length === 0 && nbAchetes === 0) ? { flexGrow: 1 } : { paddingBottom: margeBasListe }}
       />
+
+      {/* Liste terminée : couche décorative, ne bloque jamais le toucher. */}
+      <Celebration visible={listeFinie} taille="grande" />
 
       {/* Bouton du bas permanent : cochés s'il y en a, sinon tous les non barrés. */}
       {barreBasVisible && (

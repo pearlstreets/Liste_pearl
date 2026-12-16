@@ -22,6 +22,13 @@ import { lireSuivi, dateDe } from '../../../lib/menus/suivi';
 import { recipeLink, progressShareText } from '../../../lib/menus/partage';
 import { elanFin } from '../../../lib/menus/cuisineVue';
 import { BoutonIcone, Bouton, useBas, toucher, CREME, SECOND, CARTE } from './ui';
+import {
+  Celebration,
+  useMouvementReduit,
+  useCompteur,
+  RESSORT_REBOND,
+  DELAI_LECTURE_MS,
+} from '../../ui/anim';
 
 const natif = Platform.OS !== 'web';
 
@@ -62,11 +69,44 @@ export default function Fin({
   const [elan, setElan] = useState(null);
   const [envoi, setEnvoi] = useState(false);
   const a = useRef(new Animated.Value(0)).current;
+  const reduit = useMouvementReduit();
+  const [fete, setFete] = useState(false);
+  const parti = useRef(false);
+  // clé propre à cet affichage : les compteurs rejouent à chaque fin de recette
+  const cle = useRef(`cuisine-fin-${Date.now()}`).current;
 
   useEffect(() => {
     toucher('bravo');
-    Animated.spring(a, { toValue: 1, friction: 5, tension: 80, useNativeDriver: natif }).start();
-  }, [a]);
+  }, []);
+
+  // Arrivée : rebond appuyé de la médaille + confettis ; animations réduites : tout s'affiche directement.
+  useEffect(() => {
+    if (parti.current) {
+      if (reduit === true) {
+        a.stopAnimation();
+        a.setValue(1);
+      }
+      return undefined;
+    }
+    if (reduit === null) {
+      // réglage pas encore lu : affichage direct passé le délai
+      const id = setTimeout(() => {
+        if (parti.current) return;
+        parti.current = true;
+        a.setValue(1);
+      }, DELAI_LECTURE_MS);
+      return () => clearTimeout(id);
+    }
+    parti.current = true;
+    if (reduit) {
+      a.setValue(1);
+      return undefined;
+    }
+    const anim = Animated.spring(a, { toValue: 1, ...RESSORT_REBOND, useNativeDriver: natif });
+    anim.start();
+    setFete(true);
+    return () => anim.stop();
+  }, [a, reduit]);
 
   useEffect(() => {
     if (sansElan) return undefined;
@@ -117,6 +157,13 @@ export default function Fin({
   };
 
   const echelle = a.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] });
+  // chiffres de l'élan comptés de 0 à leur valeur (valeur finale directe si animations réduites)
+  const nAffiche = useCompteur(elan ? elan.n : 0, { cle: `${cle}-n`, reduit });
+  const semainesAffiche = useCompteur(elan && elan.semaines ? elan.semaines : 0, {
+    cle: `${cle}-s`,
+    delai: 120,
+    reduit,
+  });
 
   return (
     <View style={{ flex: 1 }}>
@@ -153,6 +200,8 @@ export default function Fin({
               </Text>
             </TouchableOpacity>
           ) : null}
+          {/* confettis derrière la médaille (couche décorative, ne bloque pas le toucher) */}
+          <Celebration visible={fete} taille="grande" />
           <Animated.View style={[s.medaille, { opacity: a, transform: [{ scale: echelle }] }]}>
             <Ionicons name="checkmark" size={34} color={MARCHE.surAccent} />
           </Animated.View>
@@ -178,14 +227,14 @@ export default function Fin({
         {elan && elan.n > 0 ? (
           <View style={s.elan}>
             <View style={s.elanCase}>
-              <Text style={s.elanN}>{elan.n}</Text>
+              <Text style={s.elanN}>{nAffiche}</Text>
               <Text style={s.elanTxt} numberOfLines={2}>
                 {t('cook.v2.end.meals', { count: elan.n })}
               </Text>
             </View>
             {elan.semaines ? (
               <View style={s.elanCase}>
-                <Text style={s.elanN}>{elan.semaines}</Text>
+                <Text style={s.elanN}>{semainesAffiche}</Text>
                 <Text style={s.elanTxt} numberOfLines={2}>
                   {t('cook.v2.end.weeks', { count: elan.semaines })}
                 </Text>

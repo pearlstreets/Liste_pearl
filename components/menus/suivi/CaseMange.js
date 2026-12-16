@@ -1,7 +1,7 @@
 // Case « Mangé » discrète d'une carte de repas (jour même et jours passés) : écrit dans MENUS_SUIVI avec la
 // même fonction que l'écran Aujourd'hui (basculerRepasPlan).
 import React, { memo, useEffect, useState } from 'react';
-import { Text, TouchableOpacity } from 'react-native';
+import { Animated, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import useT from '../useT';
 import {
@@ -15,6 +15,7 @@ import {
 } from '../../../lib/menus/suivi';
 import { MARCHE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
+import { usePop } from '../../ui/anim';
 
 const C = MARCHE || {};
 let lecture = null;
@@ -42,6 +43,8 @@ function CaseMangeVisible({ date, meal, recipe, title, side }) {
   const t = useT();
   const suivi = useSuiviPartage();
   const on = !!suivi && repasMange(suivi, date, `menu:${meal.key}`, recipe.id);
+  // petit pop de l'icône quand le repas passe à « mangé » (rien si les animations sont réduites)
+  const pop = usePop(on);
   return (
     <TouchableOpacity
       onPress={() => {
@@ -63,11 +66,13 @@ function CaseMangeVisible({ date, meal, recipe, title, side }) {
       accessibilityLabel={t('suivi.mange')}
       hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
     >
-      <Ionicons
-        name={on ? 'checkmark-circle' : 'ellipse-outline'}
-        size={16}
-        color={on ? C.terra : C.faint}
-      />
+      <Animated.View style={{ transform: [{ scale: pop }] }}>
+        <Ionicons
+          name={on ? 'checkmark-circle' : 'ellipse-outline'}
+          size={16}
+          color={on ? C.terra : C.faint}
+        />
+      </Animated.View>
       <Text style={[s.txt, on && { color: C.ink }]} numberOfLines={1}>{t('suivi.mange')}</Text>
     </TouchableOpacity>
   );

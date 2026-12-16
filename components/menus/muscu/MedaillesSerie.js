@@ -4,7 +4,7 @@
 // Section entière masquée quand il n'y a rien à montrer ; jamais de zéro affiché comme résultat.
 // CarrouselMedailles (titre, compteur, cartes déjà traduites) sert aussi à l'accueil Menus.
 import React, { memo, useEffect, useRef, useState } from 'react';
-import { Animated, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, Easing, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
@@ -42,6 +42,7 @@ const Medaille = memo(function Medaille({
   echelle,
   anneau,
   largeur,
+  halo,
 }) {
   const Conteneur = onPress ? TouchableOpacity : View;
   return (
@@ -56,6 +57,19 @@ const Medaille = memo(function Medaille({
         style={s.medaille}
       >
         <View style={s.zoneIcone}>
+          {halo ? (
+            // Halo décoratif du palier débloqué : s'élargit en s'estompant, une fois.
+            <Animated.View
+              pointerEvents="none"
+              style={[
+                s.halo,
+                {
+                  opacity: halo.interpolate({ inputRange: [0, 1], outputRange: [0.6, 0] }),
+                  transform: [{ scale: halo.interpolate({ inputRange: [0, 1], outputRange: [1, 1.4] }) }],
+                },
+              ]}
+            />
+          ) : null}
           {anneau ? (
             <RingTimer
               progress={anneau.p}
@@ -106,6 +120,15 @@ export default memo(function MedaillesSerie({ resume, total, onPress, reduit = t
 
   // Palier tout juste franchi : comparé à la valeur mémorisée (première lecture : mémorisé sans fête).
   const echelle = useRef(new Animated.Value(1)).current;
+  // Halo : 1 = fini, invisible (seule la fête le fait partir de 0).
+  const halo = useRef(new Animated.Value(1)).current;
+  const animHalo = useRef(null);
+  useEffect(
+    () => () => {
+      if (animHalo.current) animHalo.current.stop();
+    },
+    []
+  );
   // Réglage lu via une ref : sa réponse asynchrone ne relance pas l'effet (sinon la mémoire, déjà écrite, perdrait la fête).
   const reduitRef = useRef(reduit);
   reduitRef.current = reduit;
@@ -118,7 +141,17 @@ export default memo(function MedaillesSerie({ resume, total, onPress, reduit = t
         if (!vivant || vu === atteint) return;
         await AsyncStorage.setItem(CLE_PALIER, String(atteint));
         if (vu !== null && Number.isFinite(vu) && atteint > vu && vivant) {
-          if (reduitRef.current === false) rebondir(echelle, 1.12);
+          if (reduitRef.current === false) {
+            rebondir(echelle, 1.12);
+            halo.setValue(0);
+            animHalo.current = Animated.timing(halo, {
+              toValue: 1,
+              duration: 450,
+              easing: Easing.out(Easing.cubic),
+              useNativeDriver: true,
+            });
+            animHalo.current.start();
+          }
           try {
             leger();
           } catch {}
@@ -130,7 +163,7 @@ export default memo(function MedaillesSerie({ resume, total, onPress, reduit = t
     return () => {
       vivant = false;
     };
-  }, [atteint, echelle]);
+  }, [atteint, echelle, halo]);
 
   const medailles = [];
   // Nouveau venu (0 semaine) : le premier palier est montré comme un but, anneau vide.
@@ -156,6 +189,7 @@ export default memo(function MedaillesSerie({ resume, total, onPress, reduit = t
       valeur: t('muscu.serie_medaille_semaines', { count: atteint, n: atteint }),
       lbl: t('muscu.av_st_regularity'),
       echelle,
+      halo,
     });
   if (rec)
     medailles.push({
@@ -264,6 +298,16 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
   },
   rondVerrou: { backgroundColor: A.line },
+  halo: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: ICONE,
+    height: ICONE,
+    borderRadius: ICONE / 2,
+    borderWidth: 3,
+    borderColor: MARCHE.accent,
+  },
   centre: { fontSize: 18, fontWeight: '800', color: A.ink },
   valeur: {
     fontSize: 15,
