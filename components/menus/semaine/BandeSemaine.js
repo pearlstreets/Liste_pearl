@@ -6,7 +6,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { creerStyles } from '../../ui/apparence';
 import { MARCHE, MAX_FONT, useRangeeSens } from '../muscu/kit';
 
-const FOND = '#14211A';
+const FOND = '#4F6B00'; // vert olive (16/12)
 const BLANC = '#FFFFFF';
 const BLANC_DOUX = 'rgba(255,255,255,0.72)';
 const ENCRE = '#14160A';

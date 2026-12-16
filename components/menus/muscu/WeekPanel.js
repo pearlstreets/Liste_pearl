@@ -1471,7 +1471,7 @@ const s = creerStyles(() => ({
   heros: {
     padding: ESPACE.l,
     borderRadius: 24,
-    backgroundColor: MARCHE.surAccent,
+    backgroundColor: '#4F6B00', // vert olive (cartes sombres éclaircies, 16/12)
     overflow: 'hidden',
     borderWidth: SOMBRE ? 1 : 0,
     borderColor: 'rgba(255,255,255,0.08)',

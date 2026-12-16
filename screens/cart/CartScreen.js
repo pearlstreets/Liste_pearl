@@ -2732,7 +2732,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
 
 // Style Muscu du panier dans Acheter : carte héros sombre fixe, ronds verrouillés, bouton vert fluo.
 const hs = creerStyles(() => ({
-  heros: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#14211A', borderRadius: 20, paddingVertical: 16, paddingHorizontal: 16 },
+  heros: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#4F6B00', borderRadius: 20, paddingVertical: 16, paddingHorizontal: 16 },
   herosCorps: { flex: 1, minWidth: 0, marginRight: 12 },
   herosHaut: { flexDirection: 'row', alignItems: 'center' },
   herosSurtitre: { flex: 1, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, color: MARCHE.accent },
