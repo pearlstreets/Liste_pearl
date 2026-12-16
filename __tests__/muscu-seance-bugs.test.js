@@ -339,3 +339,17 @@ describe('ronds des séries : titre et centrage (16/12)', () => {
     }
   });
 });
+
+describe('anneau des répétitions à gauche du nom et de la ligne (16/12)', () => {
+  const lireF = (f) => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
+  test('anneau passé au lecteur, plus dans la carte', () => {
+    const ws = lireF('components/menus/muscu/WorkoutScreen.js');
+    const lp = ws.slice(ws.indexOf('<LecteurPortrait'), ws.indexOf('<Card style={s.now}>'));
+    expect(lp).toContain('anneau={');
+    expect(lp).toContain('progress={clockOn ? partSerie(repCount, repTarget) : 0}');
+    const carte = ws.slice(ws.indexOf('style={s.compteur}'), ws.indexOf('{lastTxt || whyTxt ? ('));
+    expect(carte).not.toContain('<RingTimer');
+    const l = lireF('components/menus/muscu/LecteurPortrait.js');
+    expect(l.indexOf('{anneau}')).toBeLessThan(l.indexOf('{nom}'));
+  });
+});

@@ -1699,6 +1699,26 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       })}`
                     : `${serieLect} · ${cibleLect}`
                 }
+                anneau={
+                  inWarm && wCur ? null : (
+                <RingTimer
+                  progress={clockOn ? partSerie(repCount, repTarget) : 0}
+                  size={60}
+                  thickness={6}
+                  color={MARCHE.accent}
+                  trackColor={A.line}
+                >
+                  <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+                    {Math.min(clockOn ? repCount : 0, repTarget)}
+                  </Text>
+                  <Text style={s.compteurSur} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+                    {sec
+                      ? `/ ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
+                      : `/ ${repTarget}`}
+                  </Text>
+                </RingTimer>
+                  )
+                }
                 part={clockOn ? partSerie(repCount, repTarget) : 0}
                 repos={rest ? { end: rest.end, total: rest.total, gel: rest.gel } : null}
               />
@@ -1753,23 +1773,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                             : t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })
                         }
                       >
-                        {/* Choix A du 16/12 : anneau vert qui se remplit, chiffre en cours au centre */}
-                        <RingTimer
-                          progress={clockOn ? partSerie(repCount, repTarget) : 0}
-                          size={60}
-                          thickness={6}
-                          color={MARCHE.accent}
-                          trackColor={A.line}
-                        >
-                          <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                            {Math.min(clockOn ? repCount : 0, repTarget)}
-                          </Text>
-                          <Text style={s.compteurSur} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                            {sec
-                              ? `/ ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
-                              : `/ ${repTarget}`}
-                          </Text>
-                        </RingTimer>
                         <View style={s.compteurTextes}>
                           <Text style={s.compteurLabel} numberOfLines={1} maxFontSizeMultiplier={1.2}>
                             {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_p_reps')}

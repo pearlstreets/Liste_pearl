@@ -1,3 +1,19 @@
+    <View style={[s.racine, anneau && s.racineRangee]}>
+      {/* Anneau des répétitions à gauche du nom et de la ligne (demande du 16/12) */}
+      {anneau}
+      <View style={anneau ? s.textes : null}>
+      {nom ? (
+        <Text style={[s.nom, anneau && s.aGauche, anneau && { marginTop: 0 }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.86} maxFontSizeMultiplier={1.2}>
+          {nom}
+        </Text>
+      ) : null}
+      {ligne ? (
+        <Text style={[s.ligne, anneau && s.aGauche]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.86} maxFontSizeMultiplier={1.2} accessibilityLiveRegion="polite">
+          {ligne}
+        </Text>
+      ) : null}
+      </View>
+    </View>
 // Écran de séance en portrait « style lecteur vidéo » (design 3, demande du 16/12), sous l'image de l'exercice
 // (ou le chrono au repos) posée en pleine largeur dans WorkoutScreen :
 //  1. barre de progression fine : répétitions faites / cible (secondes pour un exercice en secondes) ; au repos,
@@ -66,6 +82,7 @@ function Touche({ icone, label, onPress, off }) {
 
 /**
  * Props : t ; etat / onPlay (BoutonVideo) ; onPrev, prevOff ; onNext, nextOff, auRepos (⏭ = passer le repos) ;
+ * anneau : anneau des répétitions affiché à gauche du nom et de la ligne (16/12) ;
  * nom ; ligne : « Série 1 sur 2 · 10 répétitions » sous le nom ; part / repos : barre de progression.
  * Rangement clair (16/12) : nom puis ligne ; barre fine et rangée ⏮ ▶ ⏭ retirées (demande du 16/12, les
  * commandes sont en bas de l'écran).
@@ -83,6 +100,7 @@ export default function LecteurPortrait({
   ligne,
   part = 0,
   repos = null,
+  anneau = null,
 }) {
   return (
     <View style={s.racine}>
@@ -102,6 +120,9 @@ export default function LecteurPortrait({
 
 const s = creerStyles(() => ({
   racine: { marginBottom: ESPACE.m },
+  racineRangee: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.m, marginTop: ESPACE.m },
+  textes: { flex: 1 },
+  aGauche: { textAlign: 'left' },
   barre: { height: 4, borderRadius: 2, overflow: 'hidden', backgroundColor: A.ring, marginTop: ESPACE.s },
   barrePleine: { height: 4, borderRadius: 2, backgroundColor: MARCHE.accent },
   commandes: {
