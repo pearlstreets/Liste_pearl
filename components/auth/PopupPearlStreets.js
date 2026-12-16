@@ -63,7 +63,7 @@ export default function PopupPearlStreets({ actif, onEmail }) {
 }
 
 const styles = creerStyles(() => ({
-  voile: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)', justifyContent: 'center', paddingHorizontal: TAILLES.marge },
+  voile: { flex: 1, backgroundColor: 'transparent', justifyContent: 'center', paddingHorizontal: TAILLES.marge },
   carte: { backgroundColor: THEME.card, borderRadius: RAYON.grand, paddingHorizontal: 22, paddingTop: 28, paddingBottom: 12, alignItems: 'stretch', ...THEME.shadow },
   logo: { width: 72, height: 72, borderRadius: 24, borderWidth: 1, borderColor: THEME.border, alignSelf: 'center', marginBottom: 16 },
   titre: { fontSize: 34, fontWeight: '800', color: THEME.ink, letterSpacing: -0.68, lineHeight: 40, textAlign: 'center' },

@@ -478,7 +478,7 @@ export const st = creerStyles(() => ({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: 'transparent', // aucun voile derrière une fenêtre (16/12)
   },
   feuille: {
     backgroundColor: CARTE,

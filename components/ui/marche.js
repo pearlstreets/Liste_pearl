@@ -41,7 +41,7 @@ const PALETTE_SOMBRE = {
   ongletsFond: 'rgba(20,21,24,0.94)',
   ongletsContour: '#23252A',
   danger: '#EF4444',
-  voile: 'rgba(0,0,0,0.6)', // fond derrière une fenêtre
+  voile: 'transparent', // fond derrière une fenêtre : AUCUN voile, jamais (demande du 16/12)
 };
 
 const PALETTE_CLAIRE = {
@@ -67,7 +67,7 @@ const PALETTE_CLAIRE = {
   ongletsFond: 'rgba(255,255,255,0.96)',
   ongletsContour: '#E3E6E1',
   danger: '#D92D20',
-  voile: 'rgba(0,0,0,0.2)', // fond derrière une fenêtre : gris neutre léger (l'ancien vert sombre ternissait l'écran)
+  voile: 'transparent', // fond derrière une fenêtre : AUCUN voile, jamais (demande du 16/12)
 };
 
 // Objet unique mis à jour sur place au changement de mode (ne jamais copier une valeur au chargement d'un module).
