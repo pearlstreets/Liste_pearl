@@ -2429,6 +2429,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             setInfo={setInfo}
             prevRecords={prevRecs}
             cursorOf={playerCursor}
+            onPrev={() => prevEx >= 0 && jumpTo(prevEx)}
+            prevOff={prevEx < 0}
             onClose={() => setPlayer(false)}
             onFinish={() => {
               setPlayer(false);
