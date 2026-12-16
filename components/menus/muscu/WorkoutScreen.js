@@ -1131,9 +1131,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       return;
     }
     jumpTo(k);
-    showToast(
-      t('muscu.sx.skipped', { defaultValue: 'Passé : {{name}}. À reprendre dans « Exercices »', name: exName(ref.current.exercises[i].exId) })
-    );
+    // Plus de bandeau « Passé : … À reprendre dans « Exercices » » (retiré à la demande du 16/12).
   };
   /** « Passer » un exercice qui n'est pas en cours : placé en fin de séance, à faire après les autres. */
   const passerEnFin = (i) => {
