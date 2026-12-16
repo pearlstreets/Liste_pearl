@@ -3,6 +3,7 @@
 import React, { memo, useEffect, useState } from 'react';
 import {
   Animated,
+  Easing,
   View,
   Text,
   TouchableOpacity,
@@ -791,6 +792,9 @@ export const Timeline = ({ items, style }) => (
  * Anneau de compte à rebours construit avec des bordures et des rotations (aucune dépendance).
  * Props : progress 0..1 (part déjà remplie), size (250), thickness (20), color, trackColor,
  * children (au centre, dans un disque blanc), style.
+ * lisse (facultatif) : Animated.Value gardée par l'appelant ; la progression glisse en ~300 ms vers sa nouvelle
+ * valeur au lieu de sauter, y compris d'un anneau à l'autre s'ils partagent la même valeur (animation arrêtée
+ * à chaque changement et au démontage).
  */
 export const RingTimer = ({
   progress,
@@ -800,9 +804,37 @@ export const RingTimer = ({
   trackColor = A.line,
   children,
   style,
+  lisse,
 }) => {
   const p = Math.max(0, Math.min(1, progress || 0));
   const deg = p * 360;
+  const anime = !!lisse && typeof lisse.interpolate === 'function';
+  useEffect(() => {
+    if (!anime) return undefined;
+    const a = Animated.timing(lisse, {
+      toValue: p,
+      duration: 300,
+      easing: Easing.out(Easing.quad),
+      useNativeDriver: Platform.OS !== 'web',
+    });
+    a.start();
+    return () => a.stop();
+  }, [anime, lisse, p]);
+  const Moitie = anime ? Animated.View : View;
+  const tourDroite = anime
+    ? lisse.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: ['-135deg', '45deg', '45deg'],
+        extrapolate: 'clamp',
+      })
+    : `${-135 + Math.min(deg, 180)}deg`;
+  const tourGauche = anime
+    ? lisse.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: ['-135deg', '-135deg', '45deg'],
+        extrapolate: 'clamp',
+      })
+    : `${-135 + Math.max(deg - 180, 0)}deg`;
   const half = size / 2;
   const base = {
     position: 'absolute',
@@ -828,14 +860,14 @@ export const RingTimer = ({
           overflow: 'hidden',
         }}
       >
-        <View
+        <Moitie
           style={[
             base,
             {
               left: -half,
               borderTopColor: color,
               borderRightColor: color,
-              transform: [{ rotate: `${-135 + Math.min(deg, 180)}deg` }],
+              transform: [{ rotate: tourDroite }],
             },
           ]}
         />
@@ -851,14 +883,14 @@ export const RingTimer = ({
           overflow: 'hidden',
         }}
       >
-        <View
+        <Moitie
           style={[
             base,
             {
               left: 0,
               borderBottomColor: color,
               borderLeftColor: color,
-              transform: [{ rotate: `${-135 + Math.max(deg - 180, 0)}deg` }],
+              transform: [{ rotate: tourGauche }],
             },
           ]}
         />

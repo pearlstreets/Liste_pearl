@@ -362,7 +362,7 @@ describe('récupération dans le lecteur portrait (design validé du 16/12)', ()
   const lp = lireF('components/menus/muscu/LecteurPortrait.js');
   test('anneau rouge du chrono de repos qui se vide, « m:ss » au centre, horloge nettoyée', () => {
     const lect = ws.slice(ws.indexOf('<LecteurPortrait'), ws.indexOf('<Card style={s.now}>'));
-    expect(lect).toContain('<AnneauRepos repos={{ end: rest.end, total: rest.total, gel: rest.gel }} t={t} />');
+    expect(lect).toContain('<AnneauRepos repos={{ end: rest.end, total: rest.total, gel: rest.gel }} t={t} lisse={anneauV} />');
     expect(lect.indexOf('<AnneauRepos')).toBeLessThan(lect.indexOf('<RingTimer'));
     const a = lp.slice(lp.indexOf('export function AnneauRepos'));
     expect(a).toContain('color={bordeaux()}');
@@ -407,5 +407,41 @@ describe('récupération dans le lecteur portrait (design validé du 16/12)', ()
       expect(sx.recup_a_suivre).toBeTruthy();
       expect(sx.recup_apres).toBeTruthy();
     }
+  });
+});
+
+describe('passage fluide série ↔ récupération (16/12)', () => {
+  const lireF = (f) => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
+  const ws = lireF('components/menus/muscu/WorkoutScreen.js');
+  const lp = lireF('components/menus/muscu/LecteurPortrait.js');
+  const kit = lireF('components/menus/muscu/kit.js');
+  test('anneau : une valeur animée partagée par les deux anneaux, ~300 ms, arrêtée au changement et au démontage', () => {
+    expect(ws).toContain('const anneauV = useRef(new Animated.Value(0)).current;');
+    const c = ws.slice(ws.indexOf('anneau={'), ws.indexOf('part={clockOn ? partSerie(repCount, repTarget) : 0}'));
+    expect(c).toContain('lisse={anneauV} />');
+    expect(c.match(/lisse=\{anneauV\}/g)).toHaveLength(2);
+    const a = lp.slice(lp.indexOf('export function AnneauRepos'));
+    expect(a).toContain('lisse={lisse}');
+    const r = kit.slice(kit.indexOf('export const RingTimer'), kit.indexOf('export const ProgressSegments'));
+    expect(r).toContain('Animated.timing(lisse, {');
+    expect(r).toContain('duration: 300,');
+    expect(r).toContain('return () => a.stop();');
+    expect(r).toContain('}, [anime, lisse, p]);');
+    expect(r).toContain("outputRange: ['-135deg', '45deg', '45deg']");
+    expect(r).toContain("outputRange: ['-135deg', '-135deg', '45deg']");
+    // Sans lisse : rendu d'avant, inchangé
+    expect(r).toContain('`${-135 + Math.min(deg, 180)}deg`');
+    expect(r).toContain('`${-135 + Math.max(deg - 180, 0)}deg`');
+  });
+  test('image : fondu enchaîné, l’ancien contenu reste monté par-dessus et s’efface, sans passer par 0', () => {
+    const f = lp.slice(lp.indexOf('export function Fondu'), lp.indexOf('export const minSec'));
+    expect(f).not.toContain('v.setValue(0)');
+    expect(f).toContain('if (vue.cle !== cle) setVue({ cle, sortant: { cle: vue.cle, children: dernier.current } });');
+    expect(f).toContain('w.setValue(1);');
+    expect(f).toContain('Animated.timing(w, { toValue: 0, duration: 300');
+    expect(f).toContain('<Animated.View key={String(vue.cle)} style={style}>');
+    expect(f).toContain('key={String(sortant.cle)}');
+    expect(f).toContain('style={[style, StyleSheet.absoluteFill, { opacity: w }]}');
+    expect(f.indexOf('key={String(vue.cle)}')).toBeLessThan(f.indexOf('key={String(sortant.cle)}'));
   });
 });

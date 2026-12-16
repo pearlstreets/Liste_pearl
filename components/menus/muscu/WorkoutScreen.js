@@ -512,6 +512,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // Poignée du haut : la toucher ou glisser l'écran vers le bas fait comme la croix (onQuit : rien de noté =
   // fermée sans trace, séries notées = feuille « Faire une pause ? »). Bilan affiché : fermer. Même geste sur la
   // fenêtre de confirmation du web (vaut « fermer », comme le retour).
+  // Progression partagée par l'anneau des répétitions et celui de la récupération : glisse d'une valeur à l'autre
+  // (~300 ms) au lieu de sauter quand l'un remplace l'autre.
+  const anneauV = useRef(new Animated.Value(0)).current;
   const quitRef = useRef(onClose);
   const glisser = useGlisserPourFermer(() => quitRef.current());
   const glisserConfirm = useGlisserPourFermer(() => setConfirm(null));
@@ -1707,7 +1710,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 ligne={rest ? ligneRepos : `${serieLect} · ${cibleLect}`}
                 anneau={
                   rest ? (
-                    <AnneauRepos repos={{ end: rest.end, total: rest.total, gel: rest.gel }} t={t} />
+                    <AnneauRepos repos={{ end: rest.end, total: rest.total, gel: rest.gel }} t={t} lisse={anneauV} />
                   ) : inWarm && wCur ? null : (
                 <RingTimer
                   progress={clockOn ? partSerie(repCount, repTarget) : 0}
@@ -1715,6 +1718,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   thickness={8}
                   color={MARCHE.accent}
                   trackColor={A.line}
+                  lisse={anneauV}
                 >
                   <Fondu cle="serie" entree style={s.compteurFondu}>
                   <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
