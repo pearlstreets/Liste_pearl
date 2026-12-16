@@ -24,17 +24,17 @@ const BORD = 2; // bordure jaune de la carte en cours
 export const tient = (texte, largeur, taille = 12) => String(texte || '').length * taille * 0.62 <= largeur;
 
 /** Secondes restantes du repos, en gros, mises à jour 4 fois par seconde. */
-export function ResteRepos({ end, t, style }) {
+export function ResteRepos({ end, gel, t, style }) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
-    if (!end) return undefined;
+    if (!end || gel != null) return undefined;
     setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 250);
     return () => clearInterval(id);
-  }, [end]);
+  }, [end, gel]);
   return (
     <Text style={style} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} maxFontSizeMultiplier={1.1}>
-      {t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: secondesRestantes(end, now) })}
+      {t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: secondesRestantes(end, now, gel) })}
     </Text>
   );
 }
@@ -126,7 +126,7 @@ export function ColonneEtapesVue({
             <Text style={s.caseLabel} numberOfLines={1} maxFontSizeMultiplier={1.1}>
               {t('muscu.sx.col_recuperation', 'Récupération')}
             </Text>
-            <ResteRepos end={repos.end} t={t} style={s.caseValeur} />
+            <ResteRepos end={repos.end} gel={repos.gel} t={t} style={s.caseValeur} />
           </View>
         ) : (
           <View style={s.bandeau}>

@@ -12,7 +12,14 @@ jest.mock('react-native', () => ({ Platform: { OS: 'ios' } }));
 
 const fs = require('fs');
 const path = require('path');
-const { boutonSerie, pasSerie, doitValiderSeule } = require('../lib/menus/muscuSerieAuto');
+const {
+  boutonSerie,
+  boutonVideo,
+  doitLancerSeule,
+  gelerRepos,
+  pasSerie,
+  doitValiderSeule,
+} = require('../lib/menus/muscuSerieAuto');
 const { sonGlobal } = require('../components/menus/muscu/seanceRegles');
 
 const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
@@ -32,19 +39,83 @@ function simuler({ tempo, target, pas = 100, max = 60000 }) {
   return { dits, count: c.count, fin };
 }
 
-describe('bouton principal', () => {
-  test('« Commencer la série » tant que la série n’est pas lancée', () => {
-    expect(boutonSerie({ inWarm: false, sec: false, auto: false, lancee: false, target: 6 })).toBe('commencer');
-  });
-  test('« Valider la série » une fois lancée (pour finir plus tôt)', () => {
+describe('bouton principal du bas (le départ est sur la vidéo, 16/12)', () => {
+  test('jamais « Commencer la série » : validation manuelle, lancée ou non', () => {
+    expect(boutonSerie({ inWarm: false, sec: false, auto: false, lancee: false, target: 6 })).toBe('valider');
     expect(boutonSerie({ inWarm: false, sec: false, auto: false, lancee: true, target: 6 })).toBe('valider');
-  });
-  test('exercice en secondes : comportement d’avant (minuteur), jamais « Commencer »', () => {
     expect(boutonSerie({ inWarm: false, sec: true, auto: false, lancee: false, target: 45 })).toBe('valider');
   });
-  test('échauffement inchangé ; compteur automatique du réglage : part seul, comme avant', () => {
+  test('échauffement inchangé ; compteur automatique du réglage : valider, comme avant', () => {
     expect(boutonSerie({ inWarm: true, sec: false, auto: false, lancee: false, target: 6 })).toBe('echauffement');
     expect(boutonSerie({ inWarm: false, sec: false, auto: true, lancee: false, target: 6 })).toBe('valider');
+  });
+});
+
+describe('bouton de la vidéo en bas à gauche : Commencer, Pause, Reprendre', () => {
+  test('« Commencer » avant le départ, même en pause', () => {
+    expect(boutonVideo({ enchainement: false, paused: false })).toBe('commencer');
+    expect(boutonVideo({ enchainement: false, paused: true })).toBe('commencer');
+  });
+  test('séance lancée : « Pause », puis « Reprendre » en pause', () => {
+    expect(boutonVideo({ enchainement: true, paused: false })).toBe('pause');
+    expect(boutonVideo({ enchainement: true, paused: true })).toBe('reprendre');
+  });
+});
+
+describe('la séance s’enchaîne seule une fois lancée', () => {
+  const base = {
+    enchainement: true,
+    paused: false,
+    rest: null,
+    ended: false,
+    hasCursor: true,
+    busy: false,
+    lancee: false,
+    player: false,
+  };
+  test('fin du repos, série ou exercice suivant : la série part seule', () => {
+    expect(doitLancerSeule(base)).toBe(true);
+  });
+  test('rien tant que « Commencer » n’a pas été touché', () => {
+    expect(doitLancerSeule({ ...base, enchainement: false })).toBe(false);
+  });
+  test('jamais en pause, au repos, en enregistrement, séance finie, série déjà lancée ou plein écran ouvert', () => {
+    expect(doitLancerSeule({ ...base, paused: true })).toBe(false);
+    expect(doitLancerSeule({ ...base, rest: { end: 1 } })).toBe(false);
+    expect(doitLancerSeule({ ...base, busy: true })).toBe(false);
+    expect(doitLancerSeule({ ...base, ended: true })).toBe(false);
+    expect(doitLancerSeule({ ...base, hasCursor: false })).toBe(false);
+    expect(doitLancerSeule({ ...base, lancee: true })).toBe(false);
+    expect(doitLancerSeule({ ...base, player: true })).toBe(false);
+  });
+  test('déroulé complet : série validée seule, repos, série suivante lancée seule', () => {
+    // série 1 lancée, validée à la dernière répétition
+    const { fin } = simuler({ tempo: 2000, target: 2 });
+    expect(fin).toBe(4000);
+    // validation : repos, aucune relance pendant le repos
+    expect(doitLancerSeule({ ...base, rest: { end: fin + 60000 } })).toBe(false);
+    // repos fini : série 2 (nouvelle clé, pas encore lancée) part seule
+    expect(doitLancerSeule({ ...base, rest: null, lancee: false })).toBe(true);
+  });
+});
+
+describe('pause : le repos est figé puis repart où il était', () => {
+  test('pause à 40 s de la fin : 40 s restent figées', () => {
+    const r = gelerRepos({ end: 100000, total: 90, at: 10000 }, true, 60000);
+    expect(r.gel).toBe(40000);
+    expect(gelerRepos(r, true, 90000)).toBe(r);
+  });
+  test('reprise : la fin repart de maintenant avec le temps restant', () => {
+    const r = gelerRepos({ end: 100000, total: 90, gel: 40000 }, false, 500000);
+    expect(r.end).toBe(540000);
+    expect(r.gel).toBeUndefined();
+    expect(r.total).toBe(90);
+  });
+  test('sans repos ou repos déjà fini : inchangé', () => {
+    expect(gelerRepos(null, true, 0)).toBeNull();
+    const fini = { end: 1000, total: 1 };
+    expect(gelerRepos(fini, true, 2000)).toBe(fini);
+    expect(gelerRepos(fini, false, 2000)).toBe(fini);
   });
 });
 
@@ -118,17 +189,45 @@ describe('bouton son à une touche', () => {
 
 describe('écran portrait câblé', () => {
   const src = lire('components/menus/muscu/WorkoutScreen.js');
-  test('horloge lancée par « Commencer » même compteur automatique coupé, jamais en secondes', () => {
-    expect(src).toMatch(/\(reg\.autoReps \|\| lancee\) && !!cursor && !inWarm && !rest && !cSec/);
-    expect(src).toContain("bouton === 'commencer' ? commencer : onDonePress");
-    expect(src).toContain("t('muscu.sx.start', 'Commencer la série')");
+  test('horloge lancée par « Commencer » ou l’enchaînement (échauffement et secondes compris) ; compteur automatique seul comme avant', () => {
+    expect(src).toContain('(lancee || (reg.autoReps && !inWarm && !cSec)) && !!cursor && !rest && !ended');
+    expect(src).toContain('onPress={onDonePress}');
+    expect(src).not.toContain("t('muscu.sx.start', 'Commencer la série')");
+    expect(src).toContain('const repMs = cSec ? 1000 : tempo;');
   });
-  test('« un » au lancement (horloge remise à zéro), voix coupée par le réglage Voix', () => {
-    const c = src.slice(src.indexOf('const commencer = '), src.indexOf('const onDoneRef'));
+  test('« un » au lancement (horloge remise à zéro), voix coupée par le réglage Voix, rien en secondes', () => {
+    const c = src.slice(src.indexOf('const lancerSerie = '), src.indexOf('const onDoneRef'));
     expect(c).toContain('clockRef.current.key = null');
     expect(c).toContain('setSerieLancee(repKey)');
-    expect(src).toContain("if (voiceOn.current) playBeat('tac')");
-    expect(src).toContain('if (r.beat && voiceOn.current) playBeat(r.beat)');
+    expect(c).toContain('setEnchainement(true)');
+    expect(src).toContain("if (voiceOn.current && !cSec) playBeat('tac')");
+    expect(src).toContain('if (r.beat && voiceOn.current && !cSec) playBeat(r.beat)');
+  });
+  test('bouton de la vidéo en bas à gauche, le son en bas à droite ; enchaînement et pause câblés', () => {
+    expect(src).toContain('<BoutonVideo');
+    expect(src).toContain("departScene: { position: 'absolute', left: 8, bottom: 8 }");
+    expect(src).toContain("sonScene: { position: 'absolute', right: 8, bottom: 8 }");
+    expect(src).toContain('if (lanceSeule) lancerRef.current(false)');
+    expect(src).toContain('setRest((r) => gelerRepos(r, p, Date.now()))');
+    expect(src).toContain('onPress={basculerPause}');
+    expect(src).not.toContain('setPaused((p) => !p)');
+    expect(src).toContain('const restEnd = rest && rest.gel == null ? rest.end : 0;');
+  });
+  test('plein écran : même bouton, rien avant « Commencer », pause partagée, repos figé', () => {
+    const p = lire('components/menus/muscu/PlayerLandscape.js');
+    expect(p).toContain('<BoutonVideo');
+    expect(p).toContain("departStage: { position: 'absolute', left: 8, bottom: 8 }");
+    expect(p).toContain("const running = lance && phase === 'work' && !paused && !!cur;");
+    expect(p).toContain('setRest((r) => gelerRepos(r, p, Date.now()))');
+    expect(p).toContain("if (phase !== 'rest' || restGel) return undefined;");
+    expect(p).not.toContain('setPaused((p) => !p)');
+    expect(src).toContain('lanceDepart={enchainement}');
+    expect(src).toContain('onPause={setPaused}');
+  });
+  test('repos en pause : bandeau, chrono et colonne figés', () => {
+    expect(lire('components/menus/muscu/SeanceParts.js')).toContain('if (gele) return undefined;');
+    expect(lire('components/menus/muscu/ChronoRepos.js')).toContain('if (!end || gel != null) return undefined;');
+    expect(lire('components/menus/muscu/ColonneEtapes.js')).toContain('<ResteRepos end={repos.end} gel={repos.gel}');
   });
   test('validation automatique par le même chemin que « Valider la série »', () => {
     expect(src).toContain('onDoneRef.current = onDonePress');

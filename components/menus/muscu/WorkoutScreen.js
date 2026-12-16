@@ -53,6 +53,7 @@ import ColonneEtapes from './ColonneEtapes';
 import ChronoRepos from './ChronoRepos';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
 import BoutonSon from './BoutonSon';
+import BoutonVideo from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
 import PlayerLandscape from './PlayerLandscape';
@@ -68,7 +69,14 @@ import {
   setMusic as setBgMusic,
   stopAll,
 } from '../../../services/muscuAudio';
-import { boutonSerie, doitValiderSeule, pasSerie } from '../../../lib/menus/muscuSerieAuto';
+import {
+  boutonSerie,
+  boutonVideo,
+  doitLancerSeule,
+  doitValiderSeule,
+  gelerRepos,
+  pasSerie,
+} from '../../../lib/menus/muscuSerieAuto';
 import { colonneVideo, etapesApres, nSur } from '../../../lib/menus/muscuColonne';
 import {
   compareWithLast,
@@ -401,10 +409,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   } = useMuscu();
   // Réglages de l'écran (échauffement, compteur automatique, notes par exercice), gardés sur l'appareil.
   const reg = useSeanceReglages(personneId);
-  const [rest, setRest] = useState(null); // { end, total, fromI, at, warm }
+  const [rest, setRest] = useState(null); // { end, total, fromI, at, warm, gel (ms restantes, en pause) }
   // Fin du repos notifiée écran verrouillé : programmée à chaque début de repos et reprogrammée quand on
-  // change le temps (même identifiant), annulée quand le repos est passé ou la séance terminée.
-  const restEnd = rest ? rest.end : 0;
+  // change le temps (même identifiant), annulée quand le repos est passé, en pause ou la séance terminée.
+  const restEnd = rest && rest.gel == null ? rest.end : 0;
   useEffect(() => {
     try {
       if (restEnd)
@@ -681,6 +689,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // et repères rythmiques, seulement pendant la série en cours (coupés au repos, à la pause, à la réduction,
   // à la fin et à l'abandon). Lecteur plein écran ouvert : c'est lui qui pilote la musique.
   const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  pausedRef.current = paused;
+  // Séance lancée avec « Commencer » sur la vidéo (demande du 16/12) : gardé d'une série et d'un exercice à
+  // l'autre, tout s'enchaîne seul jusqu'à la fin (doitLancerSeule). Jamais rien tout seul avant.
+  const [enchainement, setEnchainement] = useState(false);
+  const enchainementRef = useRef(false);
+  enchainementRef.current = enchainement;
   useEffect(() => {
     beginSoundSession();
     return () => endSoundSession();
@@ -718,22 +733,25 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   voiceOn.current = sonPendantSerie({ ...regleSon, reglage: sndPrefs.voice });
 
   // Horloge des répétitions : une boucle de l'animation = une répétition ; elle fait avancer le compteur,
-  // l'image et la voix (« un » au départ de l'aller, « deux » au départ du retour). Elle part avec « Commencer
-  // la série » (lib/menus/muscuSerieAuto.js) : la série se valide seule à la dernière répétition. Compteur
+  // l'image et la voix (« un » au départ de l'aller, « deux » au départ du retour). Elle part avec « Commencer »
+  // sur la vidéo puis seule à chaque série (lib/menus/muscuSerieAuto.js) : la série se valide seule à la dernière répétition. Compteur
   // automatique du réglage (option, coupé par défaut) : elle part seule et s'arrête à la cible, l'utilisateur
   // valide. Exercices en secondes : jamais d'horloge (minuteur, sans voix).
+  // Séance lancée : l'échauffement (sa cible) et l'exercice en secondes (minuteur, une « répétition » par
+  // seconde, sans voix) passent aussi par l'horloge et se valident seuls.
   const cSec = !!cex && cex.unit === 'sec';
-  const repKey = cursor ? `${cursor.i}-${cursor.j}` : 'fin';
-  const repTarget = cx && cst ? targetOf(cx, cst) : 0;
+  const repKey = cursor ? (inWarm ? `w${wCount}-${cursor.i}` : `${cursor.i}-${cursor.j}`) : 'fin';
+  const repTarget = inWarm && wCur ? wCur.reps : cx && cst ? targetOf(cx, cst) : 0;
+  const repMs = cSec ? 1000 : tempo;
   const cAnim = cx ? animFor(cx.exId) : null;
   const animN = (cAnim && cAnim.count) || 0;
   const [reps, setReps] = useState({ key: null, n: 0 });
   const repCount = reps.key === repKey ? reps.n : 0;
-  // Série lancée avec « Commencer la série » : clé de la série (`${i}-${j}`), oubliée à la validation.
+  // Série lancée (« Commencer » ou enchaînement) : clé de la série (`${i}-${j}`), oubliée à la validation.
   const [serieLancee, setSerieLancee] = useState(null);
   const lancee = !!cursor && serieLancee === repKey;
   const clockOn =
-    (reg.autoReps || lancee) && !!cursor && !inWarm && !rest && !cSec && !ended && repTarget > 0;
+    (lancee || (reg.autoReps && !inWarm && !cSec)) && !!cursor && !rest && !ended && repTarget > 0;
   const repRunning = clockOn && !paused && !player && repCount < repTarget;
   const [fi, setFi] = useState(0);
   const clockRef = useRef({ start: 0, frac: 0, key: null });
@@ -746,11 +764,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       c.key = repKey;
       c.frac = 0;
       setFi(0);
-      // Début de série : « un » part avec le premier aller.
-      if (voiceOn.current) playBeat('tac');
+      // Début de série : « un » part avec le premier aller (minuteur en secondes : sans voix).
+      if (voiceOn.current && !cSec) playBeat('tac');
     }
-    c.start = Date.now() - c.frac * tempo;
-    const step = animN ? Math.min(100, tempo / animN) : 100;
+    c.start = Date.now() - c.frac * repMs;
+    const step = animN && !cSec ? Math.min(100, repMs / animN) : 100;
     let lastTick = Date.now();
     const id = setInterval(() => {
       const t0 = Date.now();
@@ -762,11 +780,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         start: c.start,
         frac: c.frac,
         now: t0,
-        tempo,
+        tempo: repMs,
         count: repCountRef.current,
         target: repTarget,
       });
-      if (r.beat && voiceOn.current) playBeat(r.beat);
+      if (r.beat && voiceOn.current && !cSec) playBeat(r.beat);
       const fait = r.count - repCountRef.current;
       c.start = r.start;
       c.frac = r.frac;
@@ -777,13 +795,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           n: Math.min(repTarget, (p.key === repKey ? p.n : 0) + fait),
         }));
       }
-      if (animN) setFi(Math.min(animN - 1, Math.floor(r.frac * animN)));
+      if (animN && !cSec) setFi(Math.min(animN - 1, Math.floor(r.frac * animN)));
     }, step);
     return () => {
       clearInterval(id);
-      c.frac = Math.min(0.999, Math.max(0, (Date.now() - c.start) / tempo));
+      c.frac = Math.min(0.999, Math.max(0, (Date.now() - c.start) / repMs));
     };
-  }, [repRunning, repKey, tempo, animN, repTarget]);
+  }, [repRunning, repKey, repMs, cSec, animN, repTarget]);
   // App quittée ou écran verrouillé pendant une série : pause.
   useEffect(() => {
     if (!repRunning) return undefined;
@@ -796,7 +814,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   }, [repRunning]);
   /** Répétition faite : compte tout de suite (sans dépasser la cible) et recale l'horloge. */
   const onRepDone = () => {
-    if (!repRunning) return;
+    if (!repRunning || cSec) return;
     const c = clockRef.current;
     c.start = Date.now();
     c.frac = 0;
@@ -807,7 +825,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
   const startRest = (sec, fromI, warm) => {
     const at = Date.now();
-    setRest({ end: at + sec * 1000, total: sec, fromI, at, warm: !!warm });
+    // Séance lancée et en pause (série finie à la main) : le repos part figé, il repart avec « Reprendre ».
+    const r = { end: at + sec * 1000, total: sec, fromI, at, warm: !!warm };
+    setRest(gelerRepos(r, enchainementRef.current && pausedRef.current, at));
     return at;
   };
   // Début du repos après une série validée : « debut_repos » part une fois le son de série (ou la fanfare
@@ -871,22 +891,58 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     validate(cursor.i, cursor.j);
   };
   const skipWarm = () => setWDone(noterEchauffements(wKey, wSets.length));
-  // Bouton principal : « Commencer la série » tant que la série n'est pas lancée (lib/menus/muscuSerieAuto.js).
+  // Bouton principal : validation manuelle (« Valider la série », finir plus tôt) ; le départ est sur la vidéo.
   const bouton = cursor
     ? boutonSerie({ inWarm, sec: cSec, auto: reg.autoReps, lancee, target: repTarget })
     : 'valider';
-  /** « Commencer la série » : l'horloge part de zéro (« un » tout de suite), le repos éventuel s'arrête. */
+  /**
+   * Lance la série en cours : l'horloge part de zéro (« un » tout de suite), le repos éventuel s'arrête.
+   * Compteur automatique déjà parti sur cette série (enchaînement) : il continue, sans second « un ».
+   */
+  const lancerSerie = (remettre) => {
+    if (remettre || !clockOn) {
+      clockRef.current.key = null;
+      repCountRef.current = 0;
+      setReps({ key: repKey, n: 0 });
+    }
+    setRest(null);
+    setSerieLancee(repKey);
+  };
+  /** « Commencer » sur la vidéo : la séance est lancée et s'enchaîne seule jusqu'à la fin. */
   const commencer = () => {
     // Double appui sur « Valider » : le second ne lance pas la série suivante (même règle que « Valider »).
     if (actionValider({ cursor, busy, rest, inWarm }) === 'rien') return;
     tapSet();
-    clockRef.current.key = null;
-    repCountRef.current = 0;
-    setReps({ key: repKey, n: 0 });
+    setEnchainement(true);
     setPaused(false);
-    setRest(null);
-    setSerieLancee(repKey);
+    lancerSerie(true);
   };
+  /** Pause / Reprendre (bouton de la vidéo et boutons « Pause ») : fige l'horloge, la voix et le repos. */
+  const basculerPause = () => {
+    const p = !pausedRef.current;
+    pausedRef.current = p;
+    setPaused(p);
+    setRest((r) => gelerRepos(r, p, Date.now()));
+  };
+  const etatVideo = boutonVideo({ enchainement, paused });
+  const onBoutonVideo = etatVideo === 'commencer' ? commencer : basculerPause;
+  // Séance lancée : fin du repos, série ou exercice suivant, échauffement, minuteur en secondes : la série
+  // à faire part seule (avec la voix), jamais en pause ni lecteur plein écran ouvert.
+  const lanceSeule = doitLancerSeule({
+    enchainement,
+    paused,
+    rest,
+    ended,
+    hasCursor: !!cursor && repTarget > 0,
+    busy,
+    lancee,
+    player,
+  });
+  const lancerRef = useRef(lancerSerie);
+  lancerRef.current = lancerSerie;
+  useEffect(() => {
+    if (lanceSeule) lancerRef.current(false);
+  }, [lanceSeule, repKey]);
   // Série lancée : la dernière répétition comptée la valide seule (même chemin que « Valider la série »).
   const onDoneRef = useRef(onDonePress);
   onDoneRef.current = onDonePress;
@@ -923,6 +979,12 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     (d) =>
       setRest((r) => {
         if (!r) return r;
+        // Repos en pause : le temps restant figé change, il repart à la reprise.
+        if (r.gel != null) {
+          const gel = r.gel + d * 1000;
+          if (gel <= 500) return null;
+          return { ...r, gel, total: Math.max(d > 0 ? r.total + d : r.total, gel / 1000) };
+        }
         const end = r.end + d * 1000;
         // −15 s au-delà de la fin : le repos est fini.
         if (end <= Date.now() + 500) return null;
@@ -1446,7 +1508,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   hautSuivant={Math.round(colW * 0.5)}
                   nom={exName(cx.exId)}
                   anim={cAnim}
-                  repos={rest ? { end: rest.end, total: rest.total } : null}
+                  repos={rest ? { end: rest.end, total: rest.total, gel: rest.gel } : null}
                   serie={
                     inWarm
                       ? {
@@ -1461,7 +1523,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       ? {
                           label: t('muscu.sx.col_duree', 'Durée'),
                           court: t('muscu.sx.col_duree_court', 'Durée'),
-                          valeur: `${targetOf(cx, cst)} s`,
+                          valeur: clockOn
+                            ? `${Math.min(repCount, repTarget)} s / ${repTarget} s`
+                            : `${targetOf(cx, cst)} s`,
                         }
                       : {
                           label: t('muscu.sx.col_reps', 'Répétitions'),
@@ -1483,7 +1547,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   <View style={s.animCadre}>
                     {rest ? (
                       <ChronoRepos
-                        rest={{ end: rest.end, total: rest.total }}
+                        rest={{ end: rest.end, total: rest.total, gel: rest.gel }}
                         size={Math.round(Math.min(sceneW, 220) * 0.8)}
                         texte
                         vertical
@@ -1494,12 +1558,22 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         anim={cAnim}
                         playing={!player}
                         repMs={sec ? undefined : tempo}
-                        frame={clockOn ? fi : undefined}
+                        frame={clockOn && !cSec ? fi : undefined}
                         radius={0}
                         resizeMode="contain"
                         style={s.animScene}
                       />
                     ) : null}
+                    {/* Commencer, puis Pause / Reprendre, en bas à gauche (symétrique du son, demande du 16/12) */}
+                    <BoutonVideo
+                      t={t}
+                      etat={etatVideo}
+                      onPress={onBoutonVideo}
+                      size={36}
+                      compact={sceneW < 150}
+                      maxWidth={Math.max(36, sceneW - 60)}
+                      style={s.departScene}
+                    />
                     <BoutonSon t={t} size={36} style={s.sonScene} />
                   </View>
                 </View>
@@ -1548,6 +1622,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
               {clockOn ? (
                 <View style={s.repBtns}>
+                  {cSec ? null : (
                   <TouchableOpacity
                     onPress={onRepDone}
                     disabled={paused || repsReached}
@@ -1560,8 +1635,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     <Ionicons name="checkmark" size={16} color={A.ink} />
                     <Text style={s.repBtnTxt} numberOfLines={1}>{t('muscu.rep_done')}</Text>
                   </TouchableOpacity>
+                  )}
                   <TouchableOpacity
-                    onPress={() => setPaused((p) => !p)}
+                    onPress={basculerPause}
                     disabled={repsReached}
                     activeOpacity={0.8}
                     hitSlop={6}
@@ -1844,12 +1920,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 label={
                   bouton === 'echauffement'
                     ? t('muscu.sx.warm_done', 'Valider l’échauffement')
-                    : bouton === 'commencer'
-                      ? t('muscu.sx.start', 'Commencer la série')
-                      : t('muscu.sx.validate', 'Valider la série')
+                    : t('muscu.sx.validate', 'Valider la série')
                 }
-                icon={bouton === 'commencer' ? 'play' : 'checkmark'}
-                onPress={bouton === 'commencer' ? commencer : onDonePress}
+                icon="checkmark"
+                onPress={onDonePress}
                 disabled={busy}
                 style={repsReached ? s.doneHi : null}
               />
@@ -2159,6 +2233,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
         {player ? (
           <PlayerLandscape
+            lanceDepart={enchainement}
+            pauseDepart={enchainement && paused}
+            onLancer={() => setEnchainement(true)}
+            onPause={setPaused}
             animationSource={cursor ? animFor(active.exercises[cursor.i].exId) : null}
             setInfo={setInfo}
             prevRecords={prevRecs}
@@ -2222,6 +2300,7 @@ const s = creerStyles(() => ({
   etapes: { flexDirection: 'row', alignItems: 'stretch', marginTop: ESPACE.m, marginBottom: ESPACE.m },
   scene: { flex: 1, marginLeft: ESPACE.m + 4, minHeight: 180, alignItems: 'center', justifyContent: 'flex-start', backgroundColor: A.bg },
   sonScene: { position: 'absolute', right: 8, bottom: 8 },
+  departScene: { position: 'absolute', left: 8, bottom: 8 },
   animScene: { width: '100%', backgroundColor: 'transparent' },
   animCadre: { width: '100%', alignItems: 'center', minHeight: 56 },
   chip: {

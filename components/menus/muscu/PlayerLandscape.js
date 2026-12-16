@@ -30,6 +30,8 @@ import { colonneVideo, etapesApres, nSur } from '../../../lib/menus/muscuColonne
 import TempoControl, { useTempo } from './TempoControl';
 import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
 import BoutonSon from './BoutonSon';
+import BoutonVideo from './BoutonVideo';
+import { boutonVideo, gelerRepos } from '../../../lib/menus/muscuSerieAuto';
 import { inheritedKg, records } from '../../../lib/menus/muscuTraining';
 import { findCursor, restAfter, targetOf } from '../../../lib/menus/muscuSeance';
 import { beatsRecord, buzzRecord, keepScreenAwake, tapSet } from '../../../lib/menus/muscuFeedback';
@@ -67,6 +69,9 @@ export { findCursor, targetOf };
  *    prevTxt (« Précédent »), deltaTxt (écart) } ; facultatif ;
  *  - prevRecords : records des séances d'avant (records()), sinon calculés ici ;
  *  - cursorOf(active) : série à faire (exercice choisi sur l'écran portrait), sinon findCursor ;
+ *  - lanceDepart : séance déjà lancée avec « Commencer » sur l'écran portrait (absent : part tout seul, comme
+ *    avant) ; sinon rien ne démarre avant « Commencer » (bouton en bas à gauche de la vidéo, demande du 16/12) ;
+ *  - pauseDepart, onPause(p) : pause partagée avec l'écran portrait ; onLancer : « Commencer » touché ici ;
  *  - animationSource : animation 3D de l'exercice en cours (lib/menus/muscuAnim.js), { count, fps } : une
  *    boucle d'images = une répétition, calée sur le compteur. Sans source, une silhouette simple est dessinée.
  * Une seule horloge par répétition (rythme réglable) pilote le compteur, l'image de l'animation et la voix ;
@@ -82,6 +87,10 @@ export default function PlayerLandscape({
   setInfo,
   prevRecords,
   cursorOf,
+  lanceDepart,
+  pauseDepart,
+  onLancer,
+  onPause,
 }) {
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -111,9 +120,16 @@ export default function PlayerLandscape({
   }, []);
 
   const [phase, setPhase] = useState('work'); // 'work' | 'rest'
-  const [paused, setPaused] = useState(false);
+  // Séance lancée (« Commencer ») : tout s'enchaîne seul ; pause partagée avec l'écran portrait.
+  const [lance, setLance] = useState(lanceDepart === undefined ? true : !!lanceDepart);
+  const [paused, setPaused] = useState(!!pauseDepart);
+  const onPauseRef = useRef(onPause);
+  onPauseRef.current = onPause;
+  useEffect(() => {
+    if (onPauseRef.current) onPauseRef.current(paused);
+  }, [paused]);
   const [count, setCount] = useState(0);
-  const [rest, setRest] = useState({ end: 0, total: 1 });
+  const [rest, setRest] = useState({ end: 0, total: 1 }); // gel : ms restantes figées pendant la pause
   // Son de début du repos en attente (après le son de série) : annulé si le repos est passé ou l'écran fermé.
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
@@ -149,7 +165,7 @@ export default function PlayerLandscape({
   const prefs = useSoundPrefs();
   // Son seulement pendant la série : rien au repos, en pause ni une fois la séance finie.
   const hasCur = !!cur;
-  const enSerie = phase === 'work' && hasCur;
+  const enSerie = lance && phase === 'work' && hasCur;
   const regle = { dispo: sound, pret: prefs.ready, enSerie, enPause: paused };
   const voiceRef = useRef(false);
   voiceRef.current = sonPendantSerie({ ...regle, reglage: prefs.voice });
@@ -182,8 +198,8 @@ export default function PlayerLandscape({
   }, [onFinish, onClose]);
 
   // Pause et compteur du moment, lus par « Suivant ».
-  const pauseRef = useRef({ paused: false, count: 0 });
-  pauseRef.current = { paused, count };
+  const pauseRef = useRef({ paused: false, count: 0, lance: false });
+  pauseRef.current = { paused, count, lance };
 
   /**
    * Valide la série en cours avec les valeurs prescrites, puis lance la récupération. « Suivant » pendant
@@ -195,7 +211,7 @@ export default function PlayerLandscape({
     if (!a || !c) return;
     const xx = a.exercises[c.i];
     const prevu = targetOf(xx, xx.sets[c.j]);
-    const { paused: enPause, count: compte } = pauseRef.current;
+    const { paused: enPause, count: compte, lance: lancee } = pauseRef.current;
     const reps = enPause && compte > 0 && compte < prevu ? compte : prevu;
     // Charge non saisie sur cette série : celle de la série faite juste avant (comme l'écran portrait).
     const kg = inheritedKg(xx, c.j);
@@ -240,7 +256,9 @@ export default function PlayerLandscape({
     }
     // Superset : repos court d'un membre au suivant dans le même tour, repos complet en fin de tour.
     const total = restAfter(next, c.i, c.j, nc);
-    setRest({ end: Date.now() + total * 1000, total });
+    // « Suivant » en pause : le repos part figé, il repart avec « Reprendre ».
+    const t1 = Date.now();
+    setRest(gelerRepos({ end: t1 + total * 1000, total }, lancee && enPause, t1));
     setNow(Date.now());
     setPhase('rest');
     phaseRef.current = 'rest';
@@ -266,7 +284,7 @@ export default function PlayerLandscape({
   targetRef.current = target;
   const countRef = useRef(0);
   countRef.current = count;
-  const running = phase === 'work' && !paused && !!cur;
+  const running = lance && phase === 'work' && !paused && !!cur;
   useEffect(() => {
     if (!running) return undefined;
     const c = clockRef.current;
@@ -348,7 +366,7 @@ export default function PlayerLandscape({
   const prevPhase = useRef(null);
   const finRepos = useRef(false);
   useEffect(() => {
-    if (!prefs.ready) return;
+    if (!prefs.ready || !lance) return;
     const before = prevPhase.current;
     prevPhase.current = phase;
     if (phase !== 'work' || !cur || !x) return;
@@ -361,11 +379,13 @@ export default function PlayerLandscape({
       else say(cur.j === x.sets.length - 1 ? 'derniere' : 'serie_suivante', apres);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, prefs.ready]);
+  }, [phase, prefs.ready, lance]);
 
   // Récupération : compte à rebours sur une heure de fin, vibration à la fin.
+  const restGel = rest.gel != null;
   useEffect(() => {
-    if (phase !== 'rest') return undefined;
+    // Repos en pause : figé, il ne finit jamais seul.
+    if (phase !== 'rest' || restGel) return undefined;
     const id = setInterval(() => {
       const n = Date.now();
       setNow(n);
@@ -379,11 +399,11 @@ export default function PlayerLandscape({
       }
     }, 250);
     return () => clearInterval(id);
-  }, [phase, rest.end]);
+  }, [phase, rest.end, restGel]);
 
   // Fin du repos notifiée écran verrouillé : programmée au début du repos, reprogrammée avec « +15 s »,
   // annulée quand on passe le repos, à sa fin ou en quittant le lecteur.
-  const restDue = phase === 'rest' ? rest.end : 0;
+  const restDue = phase === 'rest' && !restGel ? rest.end : 0;
   useEffect(() => {
     if (restDue)
       programmerFinRepos(restDue, {
@@ -430,9 +450,26 @@ export default function PlayerLandscape({
   };
   const addRest = () =>
     setRest((r) => {
+      if (r.gel != null) return { ...r, gel: r.gel + 15000, total: Math.max(r.total, (r.gel + 15000) / 1000) };
       const end = r.end + 15000;
       return { end, total: Math.max(r.total, (end - Date.now()) / 1000) };
     });
+
+  /** « Commencer » (bouton de la vidéo) : la séance part et s'enchaîne seule jusqu'à la fin. */
+  const commencer = () => {
+    tapSet();
+    setPaused(false);
+    setLance(true);
+    if (onLancer) onLancer();
+  };
+  /** Pause / Reprendre (bouton de la vidéo et « Pause ») : fige l'horloge, la voix et le repos. */
+  const basculerPause = () => {
+    const p = !pauseRef.current.paused;
+    pauseRef.current = { ...pauseRef.current, paused: p };
+    setPaused(p);
+    setRest((r) => gelerRepos(r, p, Date.now()));
+  };
+  const etatVideo = boutonVideo({ enchainement: lance, paused });
 
   // Retour Android pendant une série commencée : pause et confirmation (les répétitions comptées de la série
   // en cours ne sont pas gardées en quittant) ; sinon retour direct à l'écran portrait.
@@ -608,6 +645,14 @@ export default function PlayerLandscape({
                     <ChronoRepos rest={rest} size={chronoGrand} texte t={t} />
                   )}
                   {/* Son (voix, musique, bruitages) en bas à droite de l'animation ou du chrono (demande du 16/12) */}
+                  {/* Commencer, puis Pause / Reprendre, en bas à gauche de la vidéo ou du chrono (demande du 16/12) */}
+                  <BoutonVideo
+                    t={t}
+                    etat={etatVideo}
+                    onPress={etatVideo === 'commencer' ? commencer : basculerPause}
+                    size={36}
+                    style={s.departStage}
+                  />
                   <BoutonSon t={t} size={36} style={s.sonStage} />
                 </View>
                 {/* Rythme hors de l'image, sous l'animation, sur une ligne : rien ne cache le personnage (16/12) */}
@@ -651,7 +696,7 @@ export default function PlayerLandscape({
                         </TouchableOpacity>
                       ) : null}
                       <TouchableOpacity
-                        onPress={() => setPaused((p) => !p)}
+                        onPress={basculerPause}
                         activeOpacity={0.8}
                         hitSlop={SLOP}
                         accessibilityRole="button"
@@ -807,4 +852,5 @@ const s = creerStyles(() => ({
   btnBlackTxt: { ...TYPO.boutonPetit, color: MARCHE.surAccent },
   tempoLigne: { alignSelf: 'center', marginBottom: ESPACE.s },
   sonStage: { position: 'absolute', right: 8, bottom: 8 },
+  departStage: { position: 'absolute', left: 8, bottom: 8 },
 }));

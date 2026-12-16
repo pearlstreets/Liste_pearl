@@ -10,8 +10,10 @@ import { creerStyles, selonMode } from '../../ui/apparence';
 /** Couleur bordeaux du temps restant (lisible sur blanc et sur fond sombre). */
 export const bordeaux = () => selonMode('#A8233D', '#F08A9A');
 
-/** Secondes restantes d'un repos { end, total }, arrondies au-dessus, jamais négatives. */
-export const secondesRestantes = (end, now) => Math.max(0, Math.ceil((end - now) / 1000));
+/** Secondes restantes d'un repos { end, total }, arrondies au-dessus, jamais négatives ; gel : repos en pause
+ * (ms restantes figées). */
+export const secondesRestantes = (end, now, gel) =>
+  Math.max(0, Math.ceil((gel != null ? gel : end - now) / 1000));
 
 /** « 90 secondes » (« 1 seconde » au singulier). */
 export const secondesTexte = (t, n) =>
@@ -68,13 +70,15 @@ export const ChronoDessin = memo(function ChronoDessin({ progress = 1, size = 64
 export default function ChronoRepos({ rest, size = 64, texte = false, vertical = false, t }) {
   const [now, setNow] = useState(Date.now());
   const end = rest ? rest.end : 0;
+  // Repos en pause : temps restant figé, aucune horloge.
+  const gel = rest && rest.gel != null ? rest.gel : null;
   useEffect(() => {
-    if (!end) return undefined;
+    if (!end || gel != null) return undefined;
     setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 250);
     return () => clearInterval(id);
-  }, [end]);
-  const reste = secondesRestantes(end, now);
+  }, [end, gel]);
+  const reste = secondesRestantes(end, now, gel);
   const total = Math.max(1, (rest && rest.total) || 1);
   const libelle = secondesTexte(t, reste);
   return (

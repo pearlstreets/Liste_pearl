@@ -40,8 +40,11 @@ const mmss = (sec) => {
 export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDone, t, children, sansChrono }) {
   const [now, setNow] = useState(Date.now());
   const fini = useRef(false);
+  // Repos en pause (rest.gel : ms restantes figées) : aucune horloge, jamais de fin.
+  const gele = rest.gel != null;
   useEffect(() => {
     fini.current = false;
+    if (gele) return undefined;
     const tick = () => {
       const n = Date.now();
       setNow(n);
@@ -58,8 +61,8 @@ export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDo
     tick();
     const id = setInterval(tick, 250);
     return () => clearInterval(id);
-  }, [rest.end, onDone]);
-  const left = Math.max(0, (rest.end - now) / 1000);
+  }, [rest.end, onDone, gele]);
+  const left = Math.max(0, (gele ? rest.gel : rest.end - now) / 1000);
   return (
     <View style={s.band} accessibilityLiveRegion="polite">
       <View style={s.bandRow}>

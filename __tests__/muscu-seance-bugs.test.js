@@ -262,7 +262,7 @@ describe('4. son seulement pendant la série', () => {
   });
   test('lecteur plein écran : seulement en phase de série, tout arrêté au repos, « bravo » de fin gardé', () => {
     const src = lire('components/menus/muscu/PlayerLandscape.js');
-    expect(src).toMatch(/enSerie = phase === 'work'/);
+    expect(src).toMatch(/enSerie = lance && phase === 'work'/);
     expect(src).toMatch(/setMusic\(musicOn\)/);
     expect(src).toMatch(/if \(phase === 'rest'\) stopAll\(\);/);
     expect(src).toMatch(/sayPhrase\('bravo'\)/);
