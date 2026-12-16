@@ -1471,7 +1471,7 @@ const s = creerStyles(() => ({
   heros: {
     padding: ESPACE.l,
     borderRadius: 24,
-    backgroundColor: MARCHE.surAccent,
+    backgroundColor: '#3A4048', // gris ardoise (cartes sombres éclaircies, 16/12)
     overflow: 'hidden',
     borderWidth: SOMBRE ? 1 : 0,
     borderColor: 'rgba(255,255,255,0.08)',
@@ -1579,7 +1579,7 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dSel: { backgroundColor: A.ink },
+  dSel: { backgroundColor: SOMBRE ? A.ink : '#3A4048' },
   dFait: { backgroundColor: A.green },
   dJour: { borderWidth: 3, borderColor: SOMBRE ? MARCHE.accent : A.ink },
   dJourFait: { borderWidth: 3, borderColor: A.ink },
