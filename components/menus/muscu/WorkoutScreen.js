@@ -53,10 +53,10 @@ import ColonneEtapes from './ColonneEtapes';
 import ChronoRepos from './ChronoRepos';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
 import BoutonSon from './BoutonSon';
-import BoutonVideo, { TAILLE_ROND } from './BoutonVideo';
+import BoutonVideo from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
-import PlayerLandscape from './PlayerLandscape';
+import PlayerLandscape, { coinsImage169 } from './PlayerLandscape';
 import AnimLoop, { FOND_ANIM } from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
 import { animFor } from '../../../lib/menus/muscuAnim';
@@ -387,10 +387,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // le même fond clair que l'image (16:9 en contain, jamais rognée), plus de vide sous elle (demande du 16/12).
   const [hautEnCours, setHautEnCours] = useState(0);
   const hautAnim = hautEnCours || Math.round(colW * 0.62) + 120;
-  // Libellé « Commencer » à côté du rond seulement si le rond et le texte tiennent dans le fond vide sous l'image
-  // (rien sur le personnage) et entre les deux ronds ; sinon le rond seul.
-  const bandeSousImage = (hautAnim - (sceneW * 9) / 16) / 2;
-  const libelleDepart = bandeSousImage >= TAILLE_ROND + 8 && sceneW - 2 * (TAILLE_ROND + 16) >= 90;
+  // Boîte de l'animation mesurée : les ronds se calent sur l'image 16:9 en contain (coins bas de l'image, pas de
+  // la boîte), comme en plein écran ; repli sur la largeur calculée avant la mesure. Rond seul, sans libellé : à
+  // côté du rond, le texte serait posé sur l'image (relecture du 16/12).
+  const [dimScene, setDimScene] = useState({ w: 0, h: 0 });
   // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
   useEffect(() => {
     marquerSeanceAffichee(true);
@@ -753,6 +753,12 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const repMs = cSec ? 1000 : tempo;
   const cAnim = cx ? animFor(cx.exId) : null;
   const animN = (cAnim && cAnim.count) || 0;
+  // Coins bas de l'image (16:9 en contain dans la boîte de la hauteur de la carte) ; au repos ou sans
+  // animation, coins de la boîte (left / right 8, bottom 8).
+  const coinsScene =
+    !rest && cAnim
+      ? coinsImage169({ w: dimScene.w || sceneW, h: dimScene.w ? dimScene.h : hautAnim })
+      : { gauche: null, droite: null };
   const [reps, setReps] = useState({ key: null, n: 0 });
   const repCount = reps.key === repKey ? reps.n : 0;
   // Série lancée (« Commencer » ou enchaînement) : clé de la série (`${i}-${j}`), oubliée à la validation.
@@ -1568,6 +1574,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       s.animCadre,
                       !rest && cAnim ? { height: hautAnim, backgroundColor: FOND_ANIM } : { minHeight: hautAnim },
                     ]}
+                    onLayout={(e) => {
+                      const l = e.nativeEvent.layout;
+                      setDimScene({ w: Math.round(l.width), h: Math.round(l.height) });
+                    }}
                   >
                     {rest ? (
                       <ChronoRepos
@@ -1594,10 +1604,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                       t={t}
                       etat={etatVideo}
                       onPress={onBoutonVideo}
-                      libelle={libelleDepart}
-                      style={[s.departScene, { maxWidth: Math.max(TAILLE_ROND, sceneW - TAILLE_ROND - 24) }]}
+                      style={[s.departScene, coinsScene.gauche]}
                     />
-                    <BoutonSon t={t} style={s.sonScene} />
+                    <BoutonSon t={t} style={[s.sonScene, coinsScene.droite]} />
                   </View>
                 </View>
               </View>

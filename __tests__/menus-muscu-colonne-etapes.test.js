@@ -380,7 +380,7 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(pay).not.toContain('SoundPills');
     expect(por.match(/<BoutonSon /g)).toHaveLength(1);
     const scene = por.indexOf('<View style={s.scene}>');
-    expect(por.indexOf('<BoutonSon t={t} style={s.sonScene} />', scene)).toBeGreaterThan(scene);
+    expect(por.indexOf('<BoutonSon t={t} style={[s.sonScene, coinsScene.droite]} />', scene)).toBeGreaterThan(scene);
     expect(por).toContain("sonScene: { position: 'absolute', right: 8, bottom: 8 }");
     const entete = por.slice(por.indexOf('style={s.header}'), por.indexOf('{prenom ? ('));
     expect(entete).not.toContain('<BoutonSon');

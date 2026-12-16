@@ -241,8 +241,12 @@ describe('écran portrait câblé', () => {
     expect(b).toContain("if (!(libelle && etat === 'commencer'))");
     expect(lire('components/menus/muscu/BoutonSon.js')).toContain('<RondVideo');
     expect(src).not.toContain('size={36}');
-    expect(src).toContain('libelle={libelleDepart}');
-    expect(src).toContain('bandeSousImage >= TAILLE_ROND + 8');
+    // portrait : rond seul (un libellé à côté serait posé sur l'image), calé sur les coins de l'image mesurée
+    expect(src).not.toContain('libelle={');
+    expect(src).toContain('style={[s.departScene, coinsScene.gauche]}');
+    expect(src).toContain("import PlayerLandscape, { coinsImage169 } from './PlayerLandscape';");
+    expect(src).toContain('coinsImage169({ w: dimScene.w || sceneW, h: dimScene.w ? dimScene.h : hautAnim })');
+    expect(src).toContain('setDimScene({ w: Math.round(l.width), h: Math.round(l.height) });');
     const p = lire('components/menus/muscu/PlayerLandscape.js');
     expect(p).toContain('style={[s.departStage, coinsImage.gauche]}');
     expect(p).toContain('style={[s.sonStage, coinsImage.droite]}');
