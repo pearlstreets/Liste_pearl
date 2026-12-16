@@ -30,6 +30,7 @@ import { CeSoirSheet } from './CeSoir';
 import { repasCeSoir, peutEchanger } from '../../lib/menus/ceSoir';
 import { dateDuRepas, repasMange } from '../../lib/menus/suivi';
 import SectionAccueil from './muscu/SectionAccueil';
+import Raccourcis from './muscu/Raccourcis';
 import RubanElan from './muscu/RubanElan';
 import useMouvementReduit, { useJouerUneFois } from './muscu/useMouvementReduit';
 import HerosCeSoir, { useCuisineEnCours } from './semaine/HerosCeSoir';
@@ -270,6 +271,7 @@ export default function WeekScreen({
   const { plan, busy, genError, texts, recipeById, ingredients, lang } = m;
   const todayIdx = plan ? dayIndexIn(plan.weekStart) : -1;
   const [day, setDay] = useState(Math.max(0, todayIdx));
+  const [reglagesOuverts, setReglagesOuverts] = useState(false);
   const weekKey = plan ? plan.weekStart : null;
   useEffect(() => {
     setDay(Math.max(0, weekKey ? dayIndexIn(weekKey) : -1));
@@ -1374,16 +1376,17 @@ export default function WeekScreen({
     />
   );
 
-  // ── Accueil : une rangée de pastilles (courses, idée express, promos, anti-gaspi, Ce que j'ai déjà) ──
+  // ── Accueil : deux grandes tuiles, puis les pastilles (promos, anti-gaspi, Ce que j'ai déjà) ──
   const nCourses = partage.aAcheter.length;
-  const nChezVous = clesChezVous(m.fridge, m.profile && m.profile.pantry).length;
-  const nGaspi = antiGaspi && antiGaspi.bandeauVisible ? antiGaspi.items.length : 0;
-  const pastilles = [
+  const tuiles = [
     onOpenShop
       ? {
           cle: 'courses',
           icone: 'cart-outline',
-          label: t('accueilSemaine.tuile_courses'),
+          titre: t('accueilSemaine.tuile_courses'),
+          sous: nCourses
+            ? t('accueilSemaine.tuile_courses_sous', { count: nCourses })
+            : t('accueilSemaine.tuile_courses_vide'),
           badge: nCourses ? String(nCourses) : null,
           onPress: onOpenShop,
         }
@@ -1392,10 +1395,21 @@ export default function WeekScreen({
       ? {
           cle: 'express',
           icone: 'flash-outline',
-          label: t('accueilSemaine.tuile_express'),
+          titre: t('accueilSemaine.tuile_express'),
+          sous: t('accueilSemaine.tuile_express_sous'),
           onPress: onOpenExpress,
         }
       : null,
+  ].filter(Boolean);
+  const nChezVous = clesChezVous(m.fridge, m.profile && m.profile.pantry).length;
+  const nGaspi = antiGaspi && antiGaspi.bandeauVisible ? antiGaspi.items.length : 0;
+  const pastilles = [
+    {
+      cle: 'regler',
+      icone: reglagesOuverts ? 'chevron-up' : 'options-outline',
+      label: t('accueilSemaine.puce_regler'),
+      onPress: () => setReglagesOuverts((v) => !v),
+    },
     nPromos > 0 && onOpenShopRecipes
       ? {
           cle: 'promos',
@@ -1491,19 +1505,6 @@ export default function WeekScreen({
           </View>
         </Entree>
 
-        {/* Raccourcis en une rangée de pastilles (Idée express, promos, anti-gaspi, Ce que j'ai déjà), sans titre :
-            les jours sont dans Mes repas et les courses dans la bande et le bouton du bas (plus de doublon, 16/12). */}
-        <Entree index={1} jouer={entree}>
-          <View style={s.raccourcis}>
-            <PastillesSemaine items={pastilles} />
-          </View>
-        </Entree>
-
-        {/* MON ÉLAN : semaines d'affilée avec un repas fait maison, anneau repas faits / prévus, message. */}
-        <Entree index={2} jouer={entree}>
-          <SectionAccueil titre={t('accueilSemaine.section_elan')}>{ruban}</SectionAccueil>
-        </Entree>
-
         {/* MES REPAS : réglages, nombre de recettes, alertes, jours et cartes repas (tout ce qu'il y avait). */}
         <View
           onLayout={(e) => {
@@ -1511,36 +1512,6 @@ export default function WeekScreen({
           }}
         >
           <SectionAccueil titre={t('accueilSemaine.section_repas')}>
-            <SettingsBar profile={m.profile} onOpen={setSettingsKind} compact />
-
-            {/* Nombre de recettes (le chiffre n'apparaît qu'une fois, dans le compteur). Le libellé dit ce que fait le
-                bouton : « Choisir un plat » (plat du premier repas libre) s'il en reste un, sinon « Repas de la
-                semaine » (même titre que la fenêtre ouverte). Bouton secondaire : un seul bouton plein par écran. */}
-            <View style={s.countRow}>
-              <Stepper
-                value={recipeMeals.length}
-                min={0}
-                max={plan.meals.length}
-                onChange={onCount}
-                format={(v) => t('parcours.recipes', { count: v })}
-                label={t('parcours.recipes', { count: recipeMeals.length })}
-              />
-              <TouchableOpacity
-                activeOpacity={0.85}
-                onPress={onAdd}
-                style={s.addBtn}
-                accessibilityRole="button"
-                accessibilityLabel={openMeals.length ? undefined : t('parcours.sheet.repas', 'Repas de la semaine')}
-              >
-                <Ionicons name={openMeals.length ? 'add' : 'calendar-outline'} size={16} color={T.ink} />
-                <Text style={s.addBtnTxt} numberOfLines={1}>
-                  {openMeals.length
-                    ? t('week.choisirPlat', 'Choisir un plat')
-                    : t('week.mesRepas', 'Mes repas')}
-                </Text>
-              </TouchableOpacity>
-            </View>
-
             {unsuitable.length > 0 ? (
               <View style={s.alert} accessibilityRole="alert">
                 <View style={s.alertRow}>
@@ -1653,6 +1624,53 @@ export default function WeekScreen({
             ) : null}
           </SectionAccueil>
         </View>
+
+        {/* Raccourcis (design B, 16/12) : sous les repas du jour, les deux tuiles Mes courses et Idée express, puis les
+            pastilles ; « Régler ma semaine » déplie foyer, régime, goûts, équipement et nombre de recettes. */}
+        <Entree index={1} jouer={entree}>
+          <View style={s.raccourcis}>
+            {tuiles.length ? <Raccourcis items={tuiles} /> : null}
+            <PastillesSemaine items={pastilles} />
+            {reglagesOuverts ? (
+              <View style={s.reglages}>
+                <SettingsBar profile={m.profile} onOpen={setSettingsKind} compact />
+
+                {/* Nombre de recettes (le chiffre n'apparaît qu'une fois, dans le compteur). Le libellé dit ce que fait le
+                    bouton : « Choisir un plat » (plat du premier repas libre) s'il en reste un, sinon « Repas de la
+                    semaine » (même titre que la fenêtre ouverte). Bouton secondaire : un seul bouton plein par écran. */}
+                <View style={s.countRow}>
+                  <Stepper
+                    value={recipeMeals.length}
+                    min={0}
+                    max={plan.meals.length}
+                    onChange={onCount}
+                    format={(v) => t('parcours.recipes', { count: v })}
+                    label={t('parcours.recipes', { count: recipeMeals.length })}
+                  />
+                  <TouchableOpacity
+                    activeOpacity={0.85}
+                    onPress={onAdd}
+                    style={s.addBtn}
+                    accessibilityRole="button"
+                    accessibilityLabel={openMeals.length ? undefined : t('parcours.sheet.repas', 'Repas de la semaine')}
+                  >
+                    <Ionicons name={openMeals.length ? 'add' : 'calendar-outline'} size={16} color={T.ink} />
+                    <Text style={s.addBtnTxt} numberOfLines={1}>
+                      {openMeals.length
+                        ? t('week.choisirPlat', 'Choisir un plat')
+                        : t('week.mesRepas', 'Mes repas')}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            ) : null}
+          </View>
+        </Entree>
+
+        {/* MON ÉLAN : semaines d'affilée avec un repas fait maison, anneau repas faits / prévus, message. */}
+        <Entree index={2} jouer={entree}>
+          <SectionAccueil titre={t('accueilSemaine.section_elan')}>{ruban}</SectionAccueil>
+        </Entree>
 
         <MedaillesMenus medailles={elan.medailles} obtenues={elan.obtenues} t={t} lang={lang} />
 
@@ -1914,7 +1932,8 @@ export default function WeekScreen({
 }
 
 const s = creerStyles(() => ({
-  raccourcis: { marginTop: 14 },
+  raccourcis: { marginTop: 4, marginBottom: 8 },
+  reglages: { marginTop: 12 },
   undo: {
     position: 'absolute',
     left: TAILLES.marge,
