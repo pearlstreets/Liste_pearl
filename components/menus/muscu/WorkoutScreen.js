@@ -56,6 +56,7 @@ import BoutonSon from './BoutonSon';
 import { CLE as CLE_VIDEO } from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
+import FeuilleQuitter, { avanceeExercices } from './FeuilleQuitter';
 import PlayerLandscape from './PlayerLandscape';
 import AnimLoop, { FOND_ANIM } from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
@@ -506,8 +507,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [picker, setPicker] = useState(null); // { mode: 'add' } | { mode: 'swap', i }
   const [summary, setSummary] = useState(null);
   const [confirm, setConfirm] = useState(null);
+  // Feuille du bas « Faire une pause ? » (croix, poignée, retour avec des séries notées).
+  const [quitter, setQuitter] = useState(false);
   // Poignée du haut : la toucher ou glisser l'écran vers le bas fait comme la croix (onQuit : rien de noté =
-  // fermée sans trace, séries notées = « Quitter la séance ? »). Bilan affiché : fermer. Même geste sur la
+  // fermée sans trace, séries notées = feuille « Faire une pause ? »). Bilan affiché : fermer. Même geste sur la
   // fenêtre de confirmation du web (vaut « fermer », comme le retour).
   const quitRef = useRef(onClose);
   const glisser = useGlisserPourFermer(() => quitRef.current());
@@ -1294,8 +1297,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   };
 
   // Croix, poignée du haut et retour Android. Aucune série notée : la séance est fermée et oubliée, sans
-  // question (rien à perdre, plus de « Séance en cours » fantôme). Séries notées : « Reprendre plus tard »
-  // (la séance reste enregistrée sur l'appareil), « Abandonner » (seul choix qui efface) ou « Annuler ».
+  // question (rien à perdre, plus de « Séance en cours » fantôme). Séries notées : feuille du bas
+  // FeuilleQuitter, « Reprendre plus tard » (la séance reste enregistrée sur l'appareil), « Abandonner la
+  // séance » (seul choix qui efface) ou « Continuer la séance » (ferme la feuille).
   const onQuit = () => {
     Keyboard.dismiss();
     if (summary || !active) {
@@ -1309,23 +1313,17 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       return;
     }
     setSheet(null);
-    ask(
-      t('muscu.wk_quit_title', 'Quitter la séance ?'),
-      t('muscu.wk_quit_text', 'Vos séries notées sont gardées si vous reprenez plus tard.'),
-      [
-        { text: t('muscu.wk_cancel'), style: 'cancel' },
-        { text: t('muscu.wk_quit_later', 'Reprendre plus tard'), onPress: onClose },
-        {
-          text: t('muscu.wk_discard_ok'),
-          style: 'destructive',
-          onPress: () => {
-            setRest(null);
-            discard();
-            onClose();
-          },
-        },
-      ]
-    );
+    setQuitter(true);
+  };
+  const quitterPlusTard = () => {
+    setQuitter(false);
+    onClose();
+  };
+  const quitterAbandon = () => {
+    setQuitter(false);
+    setRest(null);
+    discard();
+    onClose();
   };
   quitRef.current = onQuit;
 
@@ -2409,6 +2407,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           </View>
         </Modal>
 
+        <FeuilleQuitter
+          visible={quitter}
+          t={t}
+          {...avanceeExercices(active)}
+          onContinuer={() => setQuitter(false)}
+          onPlusTard={quitterPlusTard}
+          onAbandonner={quitterAbandon}
+        />
+
         <ExercisePicker
           visible={!!picker}
           onClose={() => setPicker(null)}
@@ -2721,7 +2728,7 @@ const s = creerStyles(() => ({
   zoneResume: { position: 'absolute', left: 72, right: 72 },
   cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
   cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
-  // Trois choix (« Quitter la séance ? ») : les boutons passent à la ligne plutôt que de déborder.
+  // Boutons des confirmations : ils passent à la ligne plutôt que de déborder.
   cfBtns: {
     flexDirection: 'row',
     flexWrap: 'wrap',
