@@ -1417,7 +1417,7 @@ export default function DiscoverScreen({
 const s = creerStyles(() => ({
   head: { paddingHorizontal: TAILLES.marge, paddingTop: 8 },
   // Carte héros sombre (style Muscu) : couleurs fixes, lisibles en thème clair comme sombre.
-  hero: { backgroundColor: '#4F6B00', borderRadius: 20, padding: 16 },
+  hero: { backgroundColor: '#3A4048', borderRadius: 20, padding: 16 },
   heroSur: {
     fontSize: 12,
     fontWeight: '800',

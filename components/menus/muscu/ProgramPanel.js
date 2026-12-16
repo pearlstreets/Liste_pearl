@@ -877,7 +877,7 @@ export default function ProgramPanel() {
 }
 
 // Fond sombre de la séance ouverte (vert presque noir ; en sombre, un cran plus clair que la carte).
-const FONCE = () => (SOMBRE ? 'rgba(255,255,255,0.08)' : '#4F6B00');
+const FONCE = () => (SOMBRE ? 'rgba(255,255,255,0.08)' : '#3A4048');
 
 const s = creerStyles(() => ({
   title: { ...TYPE.h1, fontSize: 26, lineHeight: 28, letterSpacing: -0.8, marginTop: 2 },

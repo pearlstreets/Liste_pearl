@@ -15,7 +15,7 @@ import { leger } from '../../../lib/natif/haptique';
 
 const BLANC = '#FFFFFF';
 // Fond fixe des cartes sombres (style Muscu), même en thème sombre.
-const FOND = '#4F6B00'; // vert olive (16/12)
+const FOND = '#3A4048'; // gris ardoise (16/12)
 // Vignette ronde de la photo du plat.
 const PHOTO = 76;
 const BLANC_DOUX = 'rgba(255,255,255,0.72)';

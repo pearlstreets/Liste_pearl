@@ -236,7 +236,7 @@ export default function EnteteListe({
 // « cochés sur total » et anneau vert fluo ; icônes du haut dans des ronds translucides.
 const ROND_ANNEAU = 64;
 const heros = creerStyles(() => ({
-  carte: { backgroundColor: '#4F6B00', borderRadius: 20, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16 },
+  carte: { backgroundColor: '#3A4048', borderRadius: 20, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16 },
   ligneHaut: { flexDirection: 'row', alignItems: 'center' },
   surtitre: { flex: 1, minWidth: 0, color: MARCHE.accent, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
   icone: { width: 40, height: 40, minWidth: 40, borderRadius: 20, flexShrink: 0, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center', marginLeft: 8 },

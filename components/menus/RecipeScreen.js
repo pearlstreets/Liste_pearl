@@ -1752,7 +1752,7 @@ const s = creerStyles(() => ({
   cuisineFoisTxt: { fontSize: 13, color: T.muted, fontWeight: '600', marginLeft: 6 },
   bande: {
     flexDirection: 'row',
-    backgroundColor: '#4F6B00',
+    backgroundColor: '#3A4048',
     borderRadius: 20,
     paddingVertical: 14,
     paddingHorizontal: 4,
