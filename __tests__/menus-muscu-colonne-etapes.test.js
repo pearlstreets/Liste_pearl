@@ -340,7 +340,12 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(por).toContain('<View style={[s.ecran, { backgroundColor: rest ? FOND_REPOS() : FOND_ANIM }]}>');
     expect(por).toContain('aspectRatio: 16 / 9,');
     expect(por).toContain('<LecteurPortrait');
-    expect(por).toContain('{`${t(\'muscu.av_wk_p_then\')} : ${ensuiteLect}`}');
+    expect(por).toContain('{`${t(\'muscu.av_wk_p_then\')}${deuxPoints(lang)}${ensuiteLect}`}');
+    // Deux-points selon la langue : « Ensuite : » en français, « Next: » ailleurs, « 次は： » en japonais.
+    expect(por).toContain("if (l.startsWith('fr')) return ' : ';");
+    expect(por).toContain("return /^(ja|zh)/.test(l) ? '：' : ': ';");
+    // Unité des secondes traduite (秒, ث, с…), plus de « s » fixe.
+    expect(por).not.toContain('repTarget)} s / ${repTarget} s');
     expect(por).toContain('nom={exName(cx.exId)}');
     expect(por).not.toContain('s.sousTitre');
     expect(por).toContain('sansChrono={!!cursor}');
