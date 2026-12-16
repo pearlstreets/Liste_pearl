@@ -2002,7 +2002,7 @@
     },
     "discover": {
       "title": "食谱",
-      "countBadge": "12,000+ 道食谱",
+      "countBadge": "16,000+ 道食谱",
       "searchPlaceholder": "菜品、食材…",
       "modes": {
         "ideas": "灵感",
@@ -2041,7 +2041,7 @@
         "budget": "省钱之选",
         "balanced": "营养均衡"
       },
-      "barPlaceholder": "在 12,000+ 道食谱中搜索",
+      "barPlaceholder": "在 16,000+ 道食谱中搜索",
       "filters": {
         "title": "筛选",
         "button": "筛选（{{n}}）",
