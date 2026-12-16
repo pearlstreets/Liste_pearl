@@ -4,7 +4,7 @@ import { optionDOffice } from "../../lib/variantes";
 import { loadShops, peekShops, hydrateShops, enrichirBoutiques, hydrateInfosBoutiques, loadInfosBoutiques, ajouterInfos, trierBoutiques, distanceKm } from "../../lib/shopsCache";
 import { fetchAddresses } from "../../services/addresses";
 import * as Location from "expo-location";
-import InfosCarteBoutique, { LigneOuverture } from "./InfosCarteBoutique";
+import InfosCarteBoutique, { LigneOuverture, libelleDistance } from "./InfosCarteBoutique";
 import { chercherBoutiques } from "./rechercheBoutiques";
 import { takePendingShop, onOpenShop } from "../../lib/openShop";
 import { useTranslation } from "react-i18next";
@@ -404,6 +404,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         compacte
         taille={76}
         sousNom={<LigneOuverture boutique={item} />}
+        apresAdresse={libelleDistance(t, kmParId.get(String(item.id)), i18n.language)}
       />
       <View style={shopStyles.carteBoutiqueInfos}>
         {item.id != null && recherche.produitParId.has(String(item.id)) ? (
@@ -411,7 +412,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
             {t('shops.produitTrouve', { produit: recherche.produitParId.get(String(item.id)), defaultValue: 'Propose : {{produit}}' })}
           </Text>
         ) : null}
-        <InfosCarteBoutique boutique={item} km={kmParId.get(String(item.id))} langue={i18n.language} />
+        <InfosCarteBoutique boutique={item} km={kmParId.get(String(item.id))} langue={i18n.language} sansDistance />
       </View>
     </View>
   );
