@@ -1732,6 +1732,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
               ) : null}
               {/* Série en cours : compteur de répétitions tenu par l'app (rien à régler), charge − / + si besoin,
                   « Valider la série » en bas (rangement clair, 16/12) */}
+              {/* Carte : charge et conseil en vert ; « Répétitions / Compteur… » retiré (l'anneau est à côté du nom, 16/12) */}
+              {(inWarm && wCur) || showKg || lastTxt || whyTxt ? (
               <Card style={s.now}>
                 {inWarm && wCur ? (
                   <>
@@ -1762,26 +1764,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                           t={t}
                         />
                       ) : null}
-                      {showKg ? <View style={{ height: ESPACE.m }} /> : null}
-                      <View
-                        style={s.compteur}
-                        accessible
-                        accessibilityLiveRegion="polite"
-                        accessibilityLabel={
-                          sec
-                            ? `${t('muscu.av_wk_secs')} ${Math.min(clockOn ? repCount : 0, repTarget)} / ${repTarget}`
-                            : t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })
-                        }
-                      >
-                        <View style={s.compteurTextes}>
-                          <Text style={s.compteurLabel} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                            {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_p_reps')}
-                          </Text>
-                          <Text style={s.compteurAide} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-                            {t('muscu.sx.auto_reps', 'Compteur de répétitions automatique')}
-                          </Text>
-                        </View>
-                      </View>
                     </View>
                     {lastTxt || whyTxt ? (
                       <TouchableOpacity
@@ -1790,7 +1772,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         activeOpacity={0.75}
                         accessibilityRole={whyTxt ? 'button' : undefined}
                         accessibilityState={whyTxt ? { expanded: why } : undefined}
-                        style={s.lastBox}
+                        style={[s.lastBox, !showKg && { marginTop: 0 }]}
                       >
                         {lastTxt ? <Text style={s.lastTxt}>{lastTxt}</Text> : null}
                         {whyTxt ? (
@@ -1841,6 +1823,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   </TouchableOpacity>
                 ) : null}
               </Card>
+              ) : null}
 
               {/* Séries de l'exercice en pastilles rondes : échauffement, faites (touchées : corrigées sur place
                   dessous), en cours, à venir */}
@@ -2529,12 +2512,8 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     backgroundColor: 'rgba(255,255,255,0.92)',
   },
-  compteur: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.m },
-  compteurTextes: { flex: 1 },
-  compteurLabel: { ...TYPO.boutonPetit, color: A.ink },
   compteurNb: { fontSize: 20, lineHeight: 23, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
   compteurSur: { fontSize: 10, lineHeight: 12, color: A.muted, fontVariant: ['tabular-nums'] },
-  compteurAide: { fontSize: 12, lineHeight: 15, color: A.muted, marginTop: 1 },
   ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   chip: {

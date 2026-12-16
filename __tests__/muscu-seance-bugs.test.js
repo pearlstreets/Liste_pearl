@@ -306,7 +306,6 @@ describe('carte Répétitions en anneau (choix A du 16/12)', () => {
     expect(c).toContain('progress={clockOn ? partSerie(repCount, repTarget) : 0}');
     expect(c).toContain('{Math.min(clockOn ? repCount : 0, repTarget)}');
     expect(c).not.toContain('s.compteurBarre');
-    expect(c.indexOf('</RingTimer>')).toBeLessThan(c.indexOf("muscu.sx.auto_reps"));
   });
 });
 
@@ -347,8 +346,11 @@ describe('anneau des répétitions à gauche du nom et de la ligne (16/12)', () 
     const lp = ws.slice(ws.indexOf('<LecteurPortrait'), ws.indexOf('<Card style={s.now}>'));
     expect(lp).toContain('anneau={');
     expect(lp).toContain('progress={clockOn ? partSerie(repCount, repTarget) : 0}');
-    const carte = ws.slice(ws.indexOf('style={s.compteur}'), ws.indexOf('{lastTxt || whyTxt ? ('));
+    const carte = ws.slice(ws.indexOf('<Card style={s.now}>'), ws.indexOf('{lastTxt || whyTxt ? ('));
     expect(carte).not.toContain('<RingTimer');
+    // « Répétitions / Compteur automatique » retiré de la carte, conseil vert gardé
+    expect(carte).not.toContain('muscu.sx.auto_reps');
+    expect(ws).toContain('style={[s.lastBox, !showKg && { marginTop: 0 }]}');
     const l = lireF('components/menus/muscu/LecteurPortrait.js');
     expect(l.indexOf('{anneau}')).toBeLessThan(l.indexOf('{nom}'));
   });
