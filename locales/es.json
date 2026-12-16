@@ -3712,6 +3712,8 @@
         "advice": "Pasar a {{kg}} kg en las siguientes",
         "advice_done": "Siguientes series a {{kg}} kg",
         "auto_reps": "Contador de repeticiones automático",
+        "series_titre": "Series",
+        "series_aide": "Calculadas para usted. Toque un círculo para ajustar.",
         "auto_reps_sub": "Cuenta al ritmo de la animación",
         "done_ok": "OK",
         "down": "Bajar",

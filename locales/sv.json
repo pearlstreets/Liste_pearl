@@ -3710,6 +3710,8 @@
         "advice": "Gå till {{kg}} kg för nästa set",
         "advice_done": "Nästa set på {{kg}} kg",
         "auto_reps": "Automatisk repetitionsräknare",
+        "series_titre": "Set",
+        "series_aide": "Beräknade för dig. Tryck på en cirkel för att justera.",
         "auto_reps_sub": "Räknar i animationens takt",
         "done_ok": "OK",
         "down": "Flytta ned",

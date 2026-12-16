@@ -3706,6 +3706,8 @@
         "advice": "次のセットは {{kg}} kg に",
         "advice_done": "次のセット：{{kg}} kg",
         "auto_reps": "レップ自動カウント",
+        "series_titre": "セット",
+        "series_aide": "あなたに合わせて計算済み。丸をタップして調整。",
         "auto_reps_sub": "アニメーションのテンポで数えます",
         "done_ok": "OK",
         "down": "下へ",

@@ -3710,6 +3710,8 @@
         "advice": "Go to {{kg}} kg for the next sets",
         "advice_done": "Next sets at {{kg}} kg",
         "auto_reps": "Automatic rep counter",
+        "series_titre": "Sets",
+        "series_aide": "Calculated for you. Tap a circle to adjust.",
         "auto_reps_sub": "Counts at the pace of the animation",
         "done_ok": "OK",
         "down": "Move down",

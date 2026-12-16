@@ -3708,6 +3708,8 @@
         "advice": "Ga naar {{kg}} kg voor de volgende sets",
         "advice_done": "Volgende sets op {{kg}} kg",
         "auto_reps": "Automatische herhalingsteller",
+        "series_titre": "Sets",
+        "series_aide": "Voor u berekend. Tik op een cirkel om aan te passen.",
         "auto_reps_sub": "Telt in het tempo van de animatie",
         "done_ok": "OK",
         "down": "Omlaag",

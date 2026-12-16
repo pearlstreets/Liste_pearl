@@ -3706,6 +3706,8 @@
         "advice": "后续组改为 {{kg}} 公斤",
         "advice_done": "后续组：{{kg}} 公斤",
         "auto_reps": "自动计次",
+        "series_titre": "组数",
+        "series_aide": "已为您计算。点按圆圈即可调整。",
         "auto_reps_sub": "按动画节奏计数",
         "done_ok": "确定",
         "down": "下移",

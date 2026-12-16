@@ -324,3 +324,18 @@ describe('plein écran : « Précédent » à la place de « Répétition faite 
     expect(p).toContain('prevOff={prevEx < 0}');
   });
 });
+
+describe('ronds des séries : titre et centrage (16/12)', () => {
+  const lireF = (f) => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
+  test('titre « Séries » + aide au-dessus des ronds, ronds centrés, 13 langues', () => {
+    const ws = lireF('components/menus/muscu/WorkoutScreen.js');
+    expect(ws.indexOf("t('muscu.sx.series_titre'")).toBeLessThan(ws.indexOf('<PastillesSeries'));
+    expect(ws.indexOf("t('muscu.sx.series_aide'")).toBeLessThan(ws.indexOf('<PastillesSeries'));
+    expect(lireF('components/menus/muscu/PastillesSeries.js')).toContain("justifyContent: 'center'");
+    for (const l of ['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pt', 'ru', 'sv', 'th', 'zh']) {
+      const sx = JSON.parse(lireF(`locales/${l}.json`)).muscu.sx;
+      expect(sx.series_titre).toBeTruthy();
+      expect(sx.series_aide).toBeTruthy();
+    }
+  });
+});

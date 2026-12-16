@@ -58,7 +58,7 @@ export default memo(function PastillesSeries({ items, t }) {
 });
 
 const s = creerStyles(() => ({
-  rangee: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACE.s },
+  rangee: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: ESPACE.s },
   pastille: {
     width: TAILLE,
     height: TAILLE,

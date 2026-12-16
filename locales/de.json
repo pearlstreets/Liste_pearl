@@ -3708,6 +3708,8 @@
         "advice": "Für die nächsten Sätze {{kg}} kg nehmen",
         "advice_done": "Nächste Sätze mit {{kg}} kg",
         "auto_reps": "Automatischer Wiederholungszähler",
+        "series_titre": "Sätze",
+        "series_aide": "Für Sie berechnet. Tippen Sie auf einen Kreis, um anzupassen.",
         "auto_reps_sub": "Zählt im Takt der Animation",
         "done_ok": "OK",
         "down": "Nach unten",

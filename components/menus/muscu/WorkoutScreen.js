@@ -1842,6 +1842,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
               {/* Séries de l'exercice en pastilles rondes : échauffement, faites (touchées : corrigées sur place
                   dessous), en cours, à venir */}
               <View style={s.setList} onLayout={(e) => (setListY.current = e.nativeEvent.layout.y)}>
+                {/* Titre au-dessus des ronds pour comprendre (16/12) : séries calculées, un rond touché les ajuste. */}
+                <Text style={s.setTitre} maxFontSizeMultiplier={1.2}>
+                  {t('muscu.sx.series_titre', 'Séries')}
+                </Text>
+                <Text style={s.setAide} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+                  {t('muscu.sx.series_aide', 'Calculées pour vous. Touchez un rond pour ajuster.')}
+                </Text>
                 <PastillesSeries
                   t={t}
                   items={[
@@ -2559,6 +2566,8 @@ const s = creerStyles(() => ({
   whyLink: { flex: 1, marginLeft: ESPACE.xs, fontSize: 13, fontWeight: '700', color: A.greenText, textDecorationLine: 'underline' },
   whyTxt: { flex: 1, marginLeft: ESPACE.xs, fontSize: 13, lineHeight: 18, fontWeight: '500', color: A.ink },
   setList: { marginTop: ESPACE.m, marginBottom: ESPACE.m },
+  setTitre: { ...TYPO.boutonPetit, color: A.ink, textAlign: 'center' },
+  setAide: { fontSize: 12, lineHeight: 16, color: A.muted, textAlign: 'center', marginTop: 2, marginBottom: ESPACE.s },
   listBtns: { flexDirection: 'row', flexWrap: 'wrap', marginTop: ESPACE.s, rowGap: ESPACE.s },
   smallBtn: {
     flexDirection: 'row',
