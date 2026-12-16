@@ -4777,7 +4777,7 @@
       "minutes": "{{n}} min",
       "none": "Nessun altro piatto della settimana in meno di {{n}} min",
       "noneAny": "Nessun altro piatto della settimana da scambiare",
-      "noneFilters": "Nessun altro piatto della settimana con questi filtri",
+      "noneFilters": "Niente di esatto con questi filtri, ecco i più vicini",
       "planned": "Previsto {{day}} {{slot}}",
       "hint": "Il piatto di stasera prenderà il suo posto."
     },

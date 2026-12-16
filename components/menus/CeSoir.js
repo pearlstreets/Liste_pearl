@@ -116,21 +116,36 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
   // Filtres en ronds, comme dans Recettes : Rapide (20 min), Équilibré, Facile.
   const [equilibre, setEquilibre] = useState(false);
   const [facile, setFacile] = useState(false);
-  const list = useMemo(() => {
-    const tous = propositionsCeSoir(plan, today, maxMin, recipeById, { exclure: exclude, max: 50 });
-    return tous
-      .filter(({ recipe }) => !facile || Number(recipe.difficulty) <= 1)
-      .filter(({ recipe }) => {
-        if (!equilibre) return true;
-        try {
-          return isBalanced(recipe, ingredients);
-        } catch {
-          return false;
-        }
-      })
-      .slice(0, 3);
+  // Liste filtrée ; si aucun plat ne passe tous les filtres, on propose quand même les plus proches
+  // (plus de filtres respectés d'abord, puis le plus rapide) au lieu d'une fenêtre vide.
+  const { list, proches } = useMemo(() => {
+    const equil = (recipe) => {
+      try {
+        return isBalanced(recipe, ingredients);
+      } catch {
+        return false;
+      }
+    };
+    const ok = (x) => ({
+      temps: maxMin === null || (x.timeMin !== null && x.timeMin <= maxMin),
+      facile: !facile || Number(x.recipe.difficulty) <= 1,
+      equilibre: !equilibre || equil(x.recipe),
+    });
+    const tous = propositionsCeSoir(plan, today, null, recipeById, { exclure: exclude, max: 50 });
+    const exacts = tous.filter((x) => {
+      const o = ok(x);
+      return o.temps && o.facile && o.equilibre;
+    });
+    if (exacts.length > 0 || tous.length === 0) return { list: exacts.slice(0, 3), proches: false };
+    const score = (x) => {
+      const o = ok(x);
+      return (o.temps ? 1 : 0) + (o.facile ? 1 : 0) + (o.equilibre ? 1 : 0);
+    };
+    const tri = [...tous].sort(
+      (x, y) => score(y) - score(x) || (x.timeMin ?? Infinity) - (y.timeMin ?? Infinity)
+    );
+    return { list: tri.slice(0, 3), proches: true };
   }, [plan, today, maxMin, recipeById, exclude, equilibre, facile, ingredients]);
-  const filtresRonds = equilibre || facile;
   const pick = async (key) => {
     if (busy || !exchangeMeals) return;
     setBusy(true);
@@ -155,11 +170,12 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
         <RondMode icon="nutrition" label={t('discover.balanced')} on={equilibre} onPress={() => setEquilibre(!equilibre)} />
         <RondMode icon="thumbs-up" label={t('recettesPlus.discover.easy', 'Facile')} on={facile} onPress={() => setFacile(!facile)} />
       </View>
+      {proches ? <TexteEquilibre style={s.proches}>{t('ceSoir.noneFilters')}</TexteEquilibre> : null}
       <ScrollView style={{ maxHeight: 320 }} showsVerticalScrollIndicator={false}>
         {list.length === 0 ? (
           <View style={s.empty}>
             <TexteEquilibre style={s.emptyTxt}>
-              {filtresRonds ? t('ceSoir.noneFilters') : maxMin === null ? t('ceSoir.noneAny') : t('ceSoir.none', { n: maxMin })}
+              {t('ceSoir.noneAny')}
             </TexteEquilibre>
           </View>
         ) : (
@@ -244,6 +260,7 @@ const s = creerStyles(() => ({
   sub: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
   ronds: { flexDirection: 'row', justifyContent: 'space-around', marginBottom: 12 },
+  proches: { ...TYPO.detail, color: T.muted, textAlign: 'center', marginBottom: 8 },
   idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
   ideaMeta: { fontSize: 13, color: T.muted, marginTop: 3 },

@@ -4773,7 +4773,7 @@
       "minutes": "{{n}} min",
       "none": "Geen ander gerecht deze week onder {{n}} min",
       "noneAny": "Geen ander gerecht deze week om te ruilen",
-      "noneFilters": "Geen ander gerecht van de week met deze filters",
+      "noneFilters": "Niets precies met deze filters, dit zijn de dichtstbijzijnde",
       "planned": "Gepland {{day}} {{slot}}",
       "hint": "Het gerecht van vanavond neemt zijn plaats in."
     },

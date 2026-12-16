@@ -4773,7 +4773,7 @@
       "minutes": "{{n}} Min.",
       "none": "Kein anderes Gericht der Woche unter {{n}} Min.",
       "noneAny": "Kein anderes Gericht der Woche zum Tauschen",
-      "noneFilters": "Kein anderes Gericht der Woche passt zu diesen Filtern",
+      "noneFilters": "Nichts passt genau zu diesen Filtern, hier die ähnlichsten",
       "planned": "Geplant {{day}} {{slot}}",
       "hint": "Das Gericht von heute Abend nimmt seinen Platz ein."
     },
