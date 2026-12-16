@@ -252,6 +252,9 @@
     "prixSurDemande": "Preis auf Anfrage",
     "localisationRefuseeTitre": "Standortzugriff verweigert",
     "localisationRefuseeTexte": "Aktivieren Sie ihn in den Einstellungen, um die nächstgelegenen Geschäfte zu sehen.",
+    "localisationTitre": "Geschäfte in Ihrer Nähe",
+    "localisationTexte": "Aktivieren Sie Ihren Standort, um zuerst die nächstgelegenen Geschäfte zu sehen. Andernfalls wird die Adresse Ihres Kontos verwendet.",
+    "localisationActiver": "Standort aktivieren",
     "plusTard": "Später",
     "ouvrirReglages": "Einstellungen öffnen",
     "positionIntrouvableTitre": "Standort nicht verfügbar",
@@ -2039,6 +2042,7 @@
         "ameriques": "Amerika",
         "afrique": "Afrika"
       },
+      "voirTout": "Alle ansehen",
       "suggest": {
         "season": "Saisonal",
         "quick30": "In 30 Min. fertig",
@@ -5110,6 +5114,7 @@
       "tuile_courses_vide": "Alles bereit",
       "tuile_express": "Schnelle Idee",
       "tuile_express_sous": "Ein Menü in einem Satz",
+      "puce_regler": "Wocheneinstellungen",
       "puce_promos": "Angebote",
       "puce_antigaspi": "Bald verbrauchen",
       "etat_fait": "erledigt",

@@ -252,6 +252,9 @@
     "prixSurDemande": "Price on request",
     "localisationRefuseeTitre": "Location denied",
     "localisationRefuseeTexte": "Turn it on in Settings to see the nearest shops.",
+    "localisationTitre": "See shops around you",
+    "localisationTexte": "Turn on your location to see the nearest shops first. Otherwise, your account address is used.",
+    "localisationActiver": "Turn on my location",
     "plusTard": "Later",
     "ouvrirReglages": "Open Settings",
     "positionIntrouvableTitre": "Location unavailable",
@@ -2041,6 +2044,7 @@
         "ameriques": "Americas",
         "afrique": "Africa"
       },
+      "voirTout": "See all",
       "suggest": {
         "season": "In season",
         "quick30": "Ready in 30 min",
@@ -5112,6 +5116,7 @@
       "tuile_courses_vide": "All set",
       "tuile_express": "Quick idea",
       "tuile_express_sous": "A menu in one sentence",
+      "puce_regler": "Week settings",
       "puce_promos": "Deals",
       "puce_antigaspi": "Use soon",
       "etat_fait": "done",

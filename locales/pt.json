@@ -252,6 +252,9 @@
     "prixSurDemande": "Preço sob consulta",
     "localisationRefuseeTitre": "Localização recusada",
     "localisationRefuseeTexte": "Ative-a nas Definições para ver as lojas mais próximas.",
+    "localisationTitre": "Ver as lojas perto de si",
+    "localisationTexte": "Ative a sua localização para ver primeiro as lojas mais próximas. Caso contrário, é usado o endereço da sua conta.",
+    "localisationActiver": "Ativar a minha localização",
     "plusTard": "Mais tarde",
     "ouvrirReglages": "Abrir Definições",
     "positionIntrouvableTitre": "Localização indisponível",
@@ -2042,6 +2045,7 @@
         "ameriques": "Américas",
         "afrique": "África"
       },
+      "voirTout": "Ver tudo",
       "suggest": {
         "season": "Da estação",
         "quick30": "Pronto em 30 min",
@@ -5118,6 +5122,7 @@
       "tuile_courses_vide": "Tudo pronto",
       "tuile_express": "Ideia expressa",
       "tuile_express_sous": "Um menu numa frase",
+      "puce_regler": "Ajustes da semana",
       "puce_promos": "Promoções",
       "puce_antigaspi": "Usar logo",
       "etat_fait": "feito",

@@ -252,6 +252,9 @@
     "prixSurDemande": "สอบถามราคา",
     "localisationRefuseeTitre": "ไม่ได้รับอนุญาตให้เข้าถึงตำแหน่ง",
     "localisationRefuseeTexte": "โปรดเปิดในการตั้งค่าเพื่อดูร้านค้าที่ใกล้ที่สุด",
+    "localisationTitre": "ดูร้านค้าใกล้คุณ",
+    "localisationTexte": "เปิดตำแหน่งของคุณเพื่อดูร้านที่ใกล้ที่สุดก่อน หากไม่เปิด จะใช้ที่อยู่ในบัญชีของคุณ",
+    "localisationActiver": "เปิดตำแหน่งของฉัน",
     "plusTard": "ภายหลัง",
     "ouvrirReglages": "เปิดการตั้งค่า",
     "positionIntrouvableTitre": "ไม่พบตำแหน่ง",
@@ -2039,6 +2042,7 @@
         "ameriques": "อเมริกา",
         "afrique": "แอฟริกา"
       },
+      "voirTout": "ดูทั้งหมด",
       "suggest": {
         "season": "ตามฤดูกาล",
         "quick30": "เสร็จใน 30 นาที",
@@ -5108,6 +5112,7 @@
       "tuile_courses_vide": "พร้อมแล้ว",
       "tuile_express": "ไอเดียด่วน",
       "tuile_express_sous": "เมนูในประโยคเดียว",
+      "puce_regler": "ตั้งค่าสัปดาห์",
       "puce_promos": "โปรโมชั่น",
       "puce_antigaspi": "ควรใช้เร็ว",
       "etat_fait": "เสร็จแล้ว",

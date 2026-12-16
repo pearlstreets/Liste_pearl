@@ -255,6 +255,9 @@
     "prixSurDemande": "السعر عند الطلب",
     "localisationRefuseeTitre": "تم رفض الوصول إلى الموقع",
     "localisationRefuseeTexte": "فعّلوه من الإعدادات لرؤية أقرب المتاجر.",
+    "localisationTitre": "المتاجر القريبة منكم",
+    "localisationTexte": "فعّلوا موقعكم لرؤية أقرب المتاجر أولاً. وإلا فسيُستخدم عنوان حسابكم.",
+    "localisationActiver": "تفعيل موقعي",
     "plusTard": "لاحقًا",
     "ouvrirReglages": "فتح الإعدادات",
     "positionIntrouvableTitre": "تعذّر تحديد الموقع",
@@ -2136,6 +2139,7 @@
         "ameriques": "الأمريكتان",
         "afrique": "أفريقيا"
       },
+      "voirTout": "عرض الكل",
       "suggest": {
         "season": "من الموسم",
         "quick30": "جاهز في 30 دقيقة",
@@ -5595,6 +5599,7 @@
       "tuile_courses_vide": "كل شيء جاهز",
       "tuile_express": "فكرة سريعة",
       "tuile_express_sous": "قائمة في جملة واحدة",
+      "puce_regler": "إعدادات الأسبوع",
       "puce_promos": "عروض",
       "puce_antigaspi": "للاستخدام قريبًا",
       "etat_fait": "تم",

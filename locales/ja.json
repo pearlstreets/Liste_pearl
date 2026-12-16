@@ -252,6 +252,9 @@
     "prixSurDemande": "価格はお問い合わせください",
     "localisationRefuseeTitre": "位置情報が許可されていません",
     "localisationRefuseeTexte": "最寄りのお店を表示するには、設定で位置情報をオンにしてください。",
+    "localisationTitre": "近くのお店を見る",
+    "localisationTexte": "位置情報をオンにすると、近いお店から表示されます。オフの場合はアカウントの住所を使います。",
+    "localisationActiver": "位置情報をオンにする",
     "plusTard": "後で",
     "ouvrirReglages": "設定を開く",
     "positionIntrouvableTitre": "現在地を取得できません",
@@ -2039,6 +2042,7 @@
         "ameriques": "アメリカ大陸",
         "afrique": "アフリカ"
       },
+      "voirTout": "すべて見る",
       "suggest": {
         "season": "旬の料理",
         "quick30": "30分でできる",
@@ -5108,6 +5112,7 @@
       "tuile_courses_vide": "準備完了",
       "tuile_express": "クイック提案",
       "tuile_express_sous": "一言で献立",
+      "puce_regler": "週の設定",
       "puce_promos": "セール",
       "puce_antigaspi": "早めに使う",
       "etat_fait": "完了",

@@ -252,6 +252,9 @@
     "prixSurDemande": "Pris på förfrågan",
     "localisationRefuseeTitre": "Plats nekad",
     "localisationRefuseeTexte": "Aktivera den i Inställningar för att se de närmaste butikerna.",
+    "localisationTitre": "Se butiker nära dig",
+    "localisationTexte": "Slå på din plats för att se de närmaste butikerna först. Annars används adressen i ditt konto.",
+    "localisationActiver": "Slå på min plats",
     "plusTard": "Senare",
     "ouvrirReglages": "Öppna Inställningar",
     "positionIntrouvableTitre": "Platsen är inte tillgänglig",
@@ -2041,6 +2044,7 @@
         "ameriques": "Amerika",
         "afrique": "Afrika"
       },
+      "voirTout": "Visa alla",
       "suggest": {
         "season": "Säsongens",
         "quick30": "Klart på 30 min",
@@ -5112,6 +5116,7 @@
       "tuile_courses_vide": "Allt klart",
       "tuile_express": "Snabb idé",
       "tuile_express_sous": "En meny i en mening",
+      "puce_regler": "Veckoinställningar",
       "puce_promos": "Erbjudanden",
       "puce_antigaspi": "Använd snart",
       "etat_fait": "klart",

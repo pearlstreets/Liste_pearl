@@ -252,6 +252,9 @@
     "prixSurDemande": "Prijs op aanvraag",
     "localisationRefuseeTitre": "Locatie geweigerd",
     "localisationRefuseeTexte": "Schakel deze in via Instellingen om de dichtstbijzijnde winkels te zien.",
+    "localisationTitre": "Winkels bij u in de buurt",
+    "localisationTexte": "Zet uw locatie aan om eerst de dichtstbijzijnde winkels te zien. Anders wordt het adres van uw account gebruikt.",
+    "localisationActiver": "Mijn locatie aanzetten",
     "plusTard": "Later",
     "ouvrirReglages": "Instellingen openen",
     "positionIntrouvableTitre": "Locatie niet beschikbaar",
@@ -2039,6 +2042,7 @@
         "ameriques": "Amerika",
         "afrique": "Afrika"
       },
+      "voirTout": "Alles bekijken",
       "suggest": {
         "season": "Van het seizoen",
         "quick30": "Klaar in 30 min",
@@ -5110,6 +5114,7 @@
       "tuile_courses_vide": "Alles klaar",
       "tuile_express": "Snel idee",
       "tuile_express_sous": "Een menu in één zin",
+      "puce_regler": "Weekinstellingen",
       "puce_promos": "Aanbiedingen",
       "puce_antigaspi": "Snel opmaken",
       "etat_fait": "klaar",

@@ -253,6 +253,9 @@
     "prixSurDemande": "Цена по запросу",
     "localisationRefuseeTitre": "Доступ к геолокации запрещён",
     "localisationRefuseeTexte": "Включите его в Настройках, чтобы видеть ближайшие магазины.",
+    "localisationTitre": "Магазины рядом с вами",
+    "localisationTexte": "Включите геолокацию, чтобы сначала видеть ближайшие магазины. Иначе используется адрес вашего аккаунта.",
+    "localisationActiver": "Включить геолокацию",
     "plusTard": "Позже",
     "ouvrirReglages": "Открыть Настройки",
     "positionIntrouvableTitre": "Местоположение недоступно",
@@ -2078,6 +2081,7 @@
         "ameriques": "Америка",
         "afrique": "Африка"
       },
+      "voirTout": "Смотреть все",
       "suggest": {
         "season": "Сезонное",
         "quick30": "Готово за 30 мин",
@@ -5320,6 +5324,7 @@
       "tuile_courses_vide": "Всё готово",
       "tuile_express": "Быстрая идея",
       "tuile_express_sous": "Меню одной фразой",
+      "puce_regler": "Настройки недели",
       "puce_promos": "Акции",
       "puce_antigaspi": "Использовать скорее",
       "etat_fait": "готово",

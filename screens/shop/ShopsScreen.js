@@ -1,7 +1,7 @@
 import React from "react";
 import { getProductOptions, prefetchShopOptions, getShopCatalogue } from "../../services/products";
 import { optionDOffice } from "../../lib/variantes";
-import { loadShops, peekShops, hydrateShops, enrichirBoutiques, loadInfosBoutiques, ajouterInfos, trierBoutiques, distanceKm } from "../../lib/shopsCache";
+import { loadShops, peekShops, hydrateShops, enrichirBoutiques, hydrateInfosBoutiques, loadInfosBoutiques, ajouterInfos, trierBoutiques, distanceKm } from "../../lib/shopsCache";
 import { fetchAddresses } from "../../services/addresses";
 import * as Location from "expo-location";
 import InfosCarteBoutique, { LigneOuverture } from "./InfosCarteBoutique";
@@ -13,6 +13,9 @@ import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
 import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, ScrollView, RefreshControl, Animated, Alert, Linking } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+
+// Fenêtre « Voir les boutiques autour de vous » déjà montrée (une seule fois, 16/12).
+const CLE_FENETRE_LOCALISATION = 'shops:fenetreLocalisation:v1';
 import { SqueletteBoutiques } from "../../components/ui/Squelette";
 import { SqueletteRechercheBoutiques } from "../../components/ui/squelettes/Acheter";
 import { Ionicons } from "../../components/ui/IoniconsSens";
@@ -127,7 +130,10 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
 
   React.useEffect(() => {
     let vivant = true;
-    loadInfosBoutiques().then((m) => { if (vivant && m && m.size) setInfos(m); });
+    let reseau = false;
+    // Horaires gardés sur le téléphone d'abord (affichés tout de suite), le réseau les remplace ensuite.
+    hydrateInfosBoutiques().then((m) => { if (vivant && !reseau && m && m.size) setInfos(m); });
+    loadInfosBoutiques().then((m) => { if (vivant && m && m.size) { reseau = true; setInfos(m); } });
     return () => { vivant = false; };
   }, []);
 
@@ -243,6 +249,33 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   const aPositions = shopsInfos.some((s) => s && s.latitude != null && s.longitude != null);
   const aHoraires = shopsInfos.some((s) => s && typeof s.isOpenNow === 'boolean');
 
+  const proposerLocalisation = React.useCallback(async () => {
+    try {
+      if (!Location || typeof Location.getForegroundPermissionsAsync !== 'function') return;
+      const perm = await Location.getForegroundPermissionsAsync();
+      if (!perm || perm.granted || perm.canAskAgain === false) return;
+      if (await AsyncStorage.getItem(CLE_FENETRE_LOCALISATION)) return;
+      AsyncStorage.setItem(CLE_FENETRE_LOCALISATION, '1').catch(() => {});
+      Alert.alert(
+        t('shops.localisationTitre', 'Voir les boutiques autour de vous'),
+        t('shops.localisationTexte', 'Activez votre localisation pour voir d\'abord les boutiques les plus proches. Sinon, l\'adresse de votre compte est utilisée.'),
+        [
+          { text: t('shops.plusTard', 'Plus tard'), style: 'cancel' },
+          { text: t('shops.localisationActiver', 'Activer ma localisation'), onPress: () => { setTriProche(true); lirePositionGps(true); } },
+        ],
+      );
+    } catch (e) {}
+  }, [t, lirePositionGps]);
+
+  // Localisation jamais demandée : dès l'arrivée sur l'écran (sans attendre les positions des boutiques), une
+  // fenêtre propose de l'activer pour voir d'abord les boutiques autour de soi, une seule fois.
+  const fenetreVue = React.useRef(false);
+  React.useEffect(() => {
+    if (!visible || fenetreVue.current) return;
+    fenetreVue.current = true;
+    proposerLocalisation();
+  }, [visible, proposerLocalisation]);
+
   // Une seule lecture de la position, quand l'écran est visible et qu'au moins une boutique a des coordonnées.
   const positionLue = React.useRef(false);
   React.useEffect(() => {
@@ -250,6 +283,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     positionLue.current = true;
     (async () => {
       if ((await lirePositionGps(false)) === 'ok') return;
+      // Sans GPS (refusé ou pas encore demandé) : l'adresse du compte sert au tri.
       try {
         const liste = await fetchAddresses();
         const a = (liste || []).find((x) => x && x.is_default) || (liste || [])[0];
