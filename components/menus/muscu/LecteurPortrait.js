@@ -108,8 +108,8 @@ export default function LecteurPortrait({
 
 const s = creerStyles(() => ({
   racine: { marginBottom: ESPACE.m },
-  racineRangee: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.m, marginTop: ESPACE.m },
-  textes: { flex: 1 },
+  racineRangee: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: ESPACE.m, marginTop: ESPACE.m },
+  textes: { flexShrink: 1 },
   aGauche: { textAlign: 'left', marginTop: 0 },
   aGaucheLigne: { textAlign: 'left' },
   barre: { height: 4, borderRadius: 2, overflow: 'hidden', backgroundColor: A.ring, marginTop: ESPACE.s },
