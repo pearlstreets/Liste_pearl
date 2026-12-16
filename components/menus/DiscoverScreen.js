@@ -61,6 +61,7 @@ import { calculerPrixCatalogue, prixCatalogueEnMemoire } from '../../lib/menus/p
 import RecipeVisual from './RecipeVisual';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
+import RondMode from './RondMode';
 import { isolerPrix } from './MealCard';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import BarreDemander from './demander/BarreDemander';
@@ -236,32 +237,6 @@ const RecipeRow = memo(function RecipeRow({
         />
       </TouchableOpacity>
     </View>
-  );
-});
-
-// Rond de mode rapide (Adapté à mon profil, Rapide, Équilibré, Facile) : icône dans un rond, libellé dessous.
-const RondMode = memo(function RondMode({ icon, label, on, onPress }) {
-  return (
-    <TouchableOpacity
-      activeOpacity={0.85}
-      onPress={onPress}
-      style={s.rondMode}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ selected: !!on }}
-    >
-      <View style={[s.rondModeCercle, on && s.rondModeCercleOn]}>
-        <Ionicons name={icon} size={22} color={on ? '#14160A' : T.faint} />
-        {on ? (
-          <View style={s.rondModeCoche}>
-            <Ionicons name="checkmark" size={12} color="#FFFFFF" />
-          </View>
-        ) : null}
-      </View>
-      <Text style={[s.rondModeTxt, !on && s.rondModeTxtOff]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-        {label}
-      </Text>
-    </TouchableOpacity>
   );
 });
 
@@ -1434,41 +1409,6 @@ const s = creerStyles(() => ({
   heroChamp: { backgroundColor: 'rgba(255,255,255,0.10)', borderRadius: 999, padding: 5 },
   // Modes rapides : quatre ronds verrouillés (jamais d'ovale), libellé dessous.
   rondsModes: { flexDirection: 'row', marginTop: 8, marginBottom: 4, marginHorizontal: -4 },
-  rondMode: { flex: 1, alignItems: 'center', marginHorizontal: 4 },
-  rondModeCercle: {
-    width: 52,
-    height: 52,
-    minWidth: 52,
-    borderRadius: 26,
-    flexShrink: 0,
-    // Éteint : rond gris clair, icône grise ; allumé : rond vert, icône noire et coche (demande du 16/12).
-    backgroundColor: '#EEF0F2',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  rondModeCercleOn: { backgroundColor: MARCHE.accent },
-  rondModeCoche: {
-    position: 'absolute',
-    top: -2,
-    right: -2,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: '#14160A',
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  rondModeTxtOff: { fontWeight: '500', color: T.muted },
-  rondModeTxt: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: T.ink,
-    lineHeight: 15,
-    marginTop: 6,
-    textAlign: 'center',
-  },
   // Photo de recette arrondie 14 et sa pastille « N min ».
   rowPhoto: { width: 76, height: 76, borderRadius: 14, overflow: 'hidden', flexShrink: 0 },
   sugPhoto: { borderRadius: 14, overflow: 'hidden' },

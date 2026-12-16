@@ -36,6 +36,7 @@ import { listeRefusDefinitifs, lireGouts } from './gouts/api';
 import { listesRemplacement, noteDepuisGouts } from './gouts/logique';
 import { loadMenusSyncStatus } from '../../services/menusSync';
 import useT from './useT';
+import { FiltresRonds, FILTRES_VIDES, passeFiltres } from './RondMode';
 import useKeyboardLift from './useKeyboardLift';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
@@ -690,6 +691,9 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
     cooked,
   } = m;
   const [ideas, setIdeas] = useState([]);
+  // Filtres en ronds (Rapide, Équilibré, Facile) sur toutes les listes, et « Voir plus » pour les idées.
+  const [filtres, setFiltres] = useState(FILTRES_VIDES);
+  const [nIdees, setNIdees] = useState(SWAP_IDEES);
   const [q, setQ] = useState('');
   const [dq, setDq] = useState('');
   const [refus, setRefus] = useState([]);
@@ -699,7 +703,7 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
   const actuel = meal && meal.recipeId ? meal.recipeId : null;
   useEffect(() => {
     try {
-      setIdeas(suggest(SWAP_IDEES, mealKey) || []);
+      setIdeas(suggest(SWAP_IDEES * 8, mealKey) || []);
     } catch {
       setIdeas([]);
     }
@@ -766,7 +770,7 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
     return out.filter((r) => r && !exclus.has(r.id)).slice(0, SWAP_RECHERCHE);
   }, [dq, texts, useCat, recipeById, tl, recipes, exclus]);
   const sections = useMemo(() => {
-    const dejaIdees = new Set(ideas.map((r) => r.id));
+    const dejaIdees = new Set(ideas.slice(0, nIdees).map((r) => r.id));
     const l = listesRemplacement({
       favoris: favorites,
       cuits: cooked,
@@ -776,7 +780,7 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
     });
     const vers = (ids) => ids.map((id) => recipeById.get(id)).filter(Boolean);
     return { favoris: vers(l.favoris), apprecies: vers(l.apprecies) };
-  }, [ideas, favorites, cooked, gouts, exclus, recipeById]);
+  }, [ideas, nIdees, favorites, cooked, gouts, exclus, recipeById]);
   const persons = (meal && meal.persons) || 2;
   const pt = portionTarget(profile);
   const metaDe = (r) => {
@@ -832,9 +836,11 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
       ]
     );
   };
-  const mine = myRecipes.filter((r) => !ideas.some((x) => x.id === r.id) && !exclus.has(r.id));
+  const mine = myRecipes.filter((r) => !ideas.slice(0, nIdees).some((x) => x.id === r.id) && !exclus.has(r.id));
+  const passe = (r) => passeFiltres(r, filtres, ingredients);
+  const ideesFiltrees = ideas.filter(passe);
   const liste = (rs, onPress) =>
-    rs.map((r) => (
+    rs.filter(passe).map((r) => (
       <LigneRemplacer
         key={r.id}
         r={r}
@@ -870,13 +876,14 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
           </TouchableOpacity>
         ) : null}
       </View>
+      <FiltresRonds value={filtres} onChange={setFiltres} />
       <ScrollView
         style={{ maxHeight: 420 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
         {chercher ? (
-          resultats.length ? (
+          resultats.filter(passe).length ? (
             liste(resultats, pickManuel)
           ) : dq ? (
             <Empty
@@ -887,26 +894,38 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
           ) : null
         ) : (
           <>
-            {ideas.length === 0 && !sections.favoris.length && !sections.apprecies.length ? (
+            {ideesFiltrees.length === 0 &&
+            !sections.favoris.filter(passe).length &&
+            !sections.apprecies.filter(passe).length ? (
               <Empty icon="help-circle-outline" title={t('swap.noneTitle')} text={t('swap.noneText')} />
             ) : null}
-            {ideas.length ? (
+            {ideesFiltrees.length ? (
               <Text style={[s.mineLabel, { marginTop: 4 }]}>
                 {t('gouts.remplacer.idees', 'Idées pour ce repas')}
               </Text>
             ) : null}
-            {liste(ideas, pick)}
-            {sections.favoris.length ? (
+            {liste(ideesFiltrees.slice(0, nIdees), pick)}
+            {ideesFiltrees.length > nIdees ? (
+              <TouchableOpacity
+                onPress={() => setNIdees((n) => n + SWAP_IDEES)}
+                style={s.swapVoirPlus}
+                accessibilityRole="button"
+              >
+                <Text style={s.swapVoirPlusTxt}>{t('ceSoir.seeMore')}</Text>
+                <Ionicons name="chevron-down" size={16} color={T.ink} />
+              </TouchableOpacity>
+            ) : null}
+            {sections.favoris.filter(passe).length ? (
               <Text style={s.mineLabel}>{t('gouts.remplacer.favoris', 'Mes favoris')}</Text>
             ) : null}
             {liste(sections.favoris, pickManuel)}
-            {sections.apprecies.length ? (
+            {sections.apprecies.filter(passe).length ? (
               <Text style={s.mineLabel}>
                 {t('gouts.remplacer.apprecies', 'Déjà cuisinés appréciés')}
               </Text>
             ) : null}
             {liste(sections.apprecies, pickManuel)}
-            {mine.length ? <Text style={s.mineLabel}>{t('discover.modes.myRecipes')}</Text> : null}
+            {mine.filter(passe).length ? <Text style={s.mineLabel}>{t('discover.modes.myRecipes')}</Text> : null}
             {liste(mine, pickManuel)}
           </>
         )}
@@ -1166,6 +1185,8 @@ export const PickProductsSheet = memo(function PickProductsSheet({
 });
 
 const s = creerStyles(() => ({
+  swapVoirPlus: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, gap: 6 },
+  swapVoirPlusTxt: { fontSize: 15, fontWeight: '600', color: T.ink },
   swapRecherche: {
     flexDirection: 'row',
     alignItems: 'center',
