@@ -59,7 +59,7 @@ const Silhouette = memo(function Silhouette({ face, femme, recovery, choisi, onC
               key={m}
               id={`${cle}_${m}`}
               teinte={etat ? couleurEtat(etat) : MARCHE.anneau}
-              opacite={etat ? (choisi === m ? 1 : etat === 'pret' ? 0.55 : 0.9) : 1}
+              opacite={etat === 'pret' && choisi !== m ? 0.8 : 1}
             />
           );
         })}
