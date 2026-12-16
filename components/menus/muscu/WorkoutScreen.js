@@ -778,7 +778,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       c.key = repKey;
       c.frac = 0;
       setFi(0);
-      // Début de série : « un » part avec le premier aller (minuteur en secondes : sans voix).
+      // Début de série : bip aigu avec le premier aller (minuteur en secondes : sans voix).
       if (voiceOn.current && !cSec) playBeat('tac');
     }
     c.start = Date.now() - c.frac * repMs;
@@ -789,7 +789,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       // Minuterie suspendue (écran verrouillé) : le temps passé hors de l'app ne compte aucune répétition.
       if (t0 - lastTick > Math.max(1500, step * 4)) c.start += t0 - lastTick - step;
       lastTick = t0;
-      // Pas de « un » après le dernier retour : la série est finie (pasSerie).
+      // Pas de bip aigu après le dernier retour : la série est finie (pasSerie).
       const r = pasSerie({
         start: c.start,
         frac: c.frac,
@@ -799,6 +799,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         target: repTarget,
       });
       if (r.beat && voiceOn.current && !cSec) playBeat(r.beat);
+      // Dernière répétition finie : triple bip, une seule fois.
+      if (r.bipFin && voiceOn.current && !cSec) playBeat('fin');
       const fait = r.count - repCountRef.current;
       c.start = r.start;
       c.frac = r.frac;
@@ -833,6 +835,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     c.start = Date.now();
     c.frac = 0;
     setFi(0);
+    // Dernière répétition comptée à la main : triple bip, comme à l'horloge.
+    if (repCountRef.current + 1 >= repTarget && voiceOn.current) playBeat('fin');
     setReps((p) => ({ key: repKey, n: Math.min(repTarget, (p.key === repKey ? p.n : 0) + 1) }));
   };
   const repsReached = clockOn && repCount >= repTarget;

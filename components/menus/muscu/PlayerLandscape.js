@@ -329,7 +329,7 @@ export default function PlayerLandscape({
       c.key = key;
       c.frac = 0;
       setFi(0);
-      // Début de série : « un » part avec le premier aller.
+      // Début de série : bip aigu avec le premier aller.
       if (!sec && voiceRef.current) playBeat('tac');
     }
     c.start = Date.now() - c.frac * repMs;
@@ -344,9 +344,13 @@ export default function PlayerLandscape({
       const r = repClock(c.start, t0, repMs);
       // Repères rythmiques : « tic » à mi-boucle (descente), « tac » en fin de boucle (montée).
       const beat = sec ? null : beatBetween(c.frac, r.done + r.phase);
-      // Pas de « un » après le dernier retour : la série est finie.
+      // Pas de bip aigu après le dernier retour : la série est finie.
       const finie = beat === 'tac' && countRef.current + r.done >= targetRef.current;
       if (beat && !finie && voiceRef.current) playBeat(beat);
+      // Dernière répétition finie : triple bip, une seule fois.
+      const bipFin =
+        !sec && countRef.current < targetRef.current && countRef.current + r.done >= targetRef.current;
+      if (bipFin && voiceRef.current) playBeat('fin');
       c.start = r.start;
       c.frac = r.phase;
       if (r.done > 0) setCount((n) => Math.min(targetRef.current, n + r.done));
@@ -376,6 +380,9 @@ export default function PlayerLandscape({
     c.start = Date.now();
     c.frac = 0;
     setFi(0);
+    // Dernière répétition comptée à la main : triple bip, comme à l'horloge.
+    if (countRef.current < targetRef.current && countRef.current + 1 >= targetRef.current && voiceRef.current)
+      playBeat('fin');
     setCount((n) => Math.min(targetRef.current, n + 1));
   };
 

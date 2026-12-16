@@ -130,7 +130,10 @@ export function sayCount(n) {
   if (AUDIO.count[k]) say(`n${k}`, AUDIO.count[k]);
 }
 
-/** Repère rythmique dit par la voix : « un » (tac, départ de l'aller) ou « deux » (tic, départ du retour). */
+/**
+ * Repère rythmique en bip : 'tac' (bip aigu, départ de l'aller), 'tic' (bip grave, départ du retour) ou 'fin'
+ * (triple bip, fin de la dernière répétition).
+ */
 export function playBeat(kind) {
   const src = AUDIO.beat && AUDIO.beat[kind];
   const p = playerFor(`b_${kind}`, src);
