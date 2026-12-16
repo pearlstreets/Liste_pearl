@@ -1579,7 +1579,7 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dSel: { backgroundColor: A.ink },
+  dSel: { backgroundColor: SOMBRE ? A.ink : '#3A4048' },
   dFait: { backgroundColor: A.green },
   dJour: { borderWidth: 3, borderColor: SOMBRE ? MARCHE.accent : A.ink },
   dJourFait: { borderWidth: 3, borderColor: A.ink },
