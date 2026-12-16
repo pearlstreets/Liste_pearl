@@ -337,7 +337,7 @@ describe('écrans câblés (demande du 16/12)', () => {
   test('portrait style lecteur vidéo (design 3, 16/12) : plus de colonne, image pleine largeur, lecteur dessous', () => {
     expect(por).not.toContain('<ColonneEtapes');
     expect(por).not.toContain('largeurEcran - 2 * TAILLES.marge) * 0.38');
-    expect(por).toContain('<View style={[s.ecran, { backgroundColor: rest ? FOND_REPOS() : FOND_ANIM }]}>');
+    expect(por).toContain('<View style={[s.ecran, { backgroundColor: rest && !cAnim ? FOND_REPOS() : FOND_ANIM }]}>');
     expect(por).toContain('aspectRatio: 16 / 9,');
     expect(por).toContain('<LecteurPortrait');
     expect(por).toContain('{`${t(\'muscu.av_wk_p_then\')}${deuxPoints(lang)}${ensuiteLect}`}');
@@ -351,9 +351,9 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(por).toContain('sansChrono={!!cursor}');
     expect(por).toContain('...etapesApres(active, cursor, pickCol, restAfter, 2)');
     expect(por).toContain(': { repos: wCount + 1 < wSets.length ? 45 : 60 }');
-    // l'image (ou le chrono) d'abord, puis le lecteur, puis « Plein écran »
+    // l'image (au repos voilée, badge « À suivre ») d'abord, puis le lecteur, puis « Plein écran »
     const ecran = por.indexOf('<View style={[s.ecran,');
-    expect(por.indexOf('<ChronoRepos', ecran)).toBeGreaterThan(ecran);
+    expect(por.indexOf("t('muscu.sx.recup_a_suivre', 'À suivre')", ecran)).toBeGreaterThan(ecran);
     expect(por.indexOf('<AnimLoop', ecran)).toBeGreaterThan(ecran);
     const lect = por.indexOf('<LecteurPortrait', ecran);
     expect(lect).toBeGreaterThan(por.indexOf('<AnimLoop', ecran));

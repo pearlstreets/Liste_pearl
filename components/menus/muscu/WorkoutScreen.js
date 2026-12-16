@@ -50,13 +50,13 @@ import {
 } from './kit';
 import PastillesConseils from './PastillesConseils';
 import PastillesSeries from './PastillesSeries';
-import ChronoRepos from './ChronoRepos';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
-import LecteurPortrait, { partSerie } from './LecteurPortrait';
+import LecteurPortrait, { AnneauRepos, Fondu, partSerie } from './LecteurPortrait';
 import BoutonSon from './BoutonSon';
 import { CLE as CLE_VIDEO } from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
+import FeuilleQuitter, { avanceeExercices } from './FeuilleQuitter';
 import PlayerLandscape from './PlayerLandscape';
 import AnimLoop, { FOND_ANIM } from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
@@ -458,9 +458,6 @@ const deuxPoints = (lang) => {
 
 export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const insets = useSafeAreaInsets();
-  const { width: largeurEcran } = useWindowDimensions();
-  // Lecteur portrait (design 3, 16/12) : image 16:9 en pleine largeur ; au repos, chrono à la même place.
-  const tailleChrono = Math.round(((largeurEcran - 2 * TAILLES.marge) * 9) / 16 * 0.7);
   // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
   useEffect(() => {
     marquerSeanceAffichee(true);
@@ -510,9 +507,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [picker, setPicker] = useState(null); // { mode: 'add' } | { mode: 'swap', i }
   const [summary, setSummary] = useState(null);
   const [confirm, setConfirm] = useState(null);
+  // Feuille du bas « Faire une pause ? » (croix, poignée, retour avec des séries notées).
+  const [quitter, setQuitter] = useState(false);
   // Poignée du haut : la toucher ou glisser l'écran vers le bas fait comme la croix (onQuit : rien de noté =
-  // fermée sans trace, séries notées = « Quitter la séance ? »). Bilan affiché : fermer. Même geste sur la
+  // fermée sans trace, séries notées = feuille « Faire une pause ? »). Bilan affiché : fermer. Même geste sur la
   // fenêtre de confirmation du web (vaut « fermer », comme le retour).
+  // Progression partagée par l'anneau des répétitions et celui de la récupération : glisse d'une valeur à l'autre
+  // (~300 ms) au lieu de sauter quand l'un remplace l'autre.
+  const anneauV = useRef(new Animated.Value(0)).current;
   const quitRef = useRef(onClose);
   const glisser = useGlisserPourFermer(() => quitRef.current());
   const glisserConfirm = useGlisserPourFermer(() => setConfirm(null));
@@ -1131,9 +1133,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       return;
     }
     jumpTo(k);
-    showToast(
-      t('muscu.sx.skipped', { defaultValue: 'Passé : {{name}}. À reprendre dans « Exercices »', name: exName(ref.current.exercises[i].exId) })
-    );
+    // Plus de bandeau « Passé : … À reprendre dans « Exercices » » (retiré à la demande du 16/12).
   };
   /** « Passer » un exercice qui n'est pas en cours : placé en fin de séance, à faire après les autres. */
   const passerEnFin = (i) => {
@@ -1300,8 +1300,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   };
 
   // Croix, poignée du haut et retour Android. Aucune série notée : la séance est fermée et oubliée, sans
-  // question (rien à perdre, plus de « Séance en cours » fantôme). Séries notées : « Reprendre plus tard »
-  // (la séance reste enregistrée sur l'appareil), « Abandonner » (seul choix qui efface) ou « Annuler ».
+  // question (rien à perdre, plus de « Séance en cours » fantôme). Séries notées : feuille du bas
+  // FeuilleQuitter, « Reprendre plus tard » (la séance reste enregistrée sur l'appareil), « Abandonner la
+  // séance » (seul choix qui efface) ou « Continuer la séance » (ferme la feuille).
   const onQuit = () => {
     Keyboard.dismiss();
     if (summary || !active) {
@@ -1315,23 +1316,17 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       return;
     }
     setSheet(null);
-    ask(
-      t('muscu.wk_quit_title', 'Quitter la séance ?'),
-      t('muscu.wk_quit_text', 'Vos séries notées sont gardées si vous reprenez plus tard.'),
-      [
-        { text: t('muscu.wk_cancel'), style: 'cancel' },
-        { text: t('muscu.wk_quit_later', 'Reprendre plus tard'), onPress: onClose },
-        {
-          text: t('muscu.wk_discard_ok'),
-          style: 'destructive',
-          onPress: () => {
-            setRest(null);
-            discard();
-            onClose();
-          },
-        },
-      ]
-    );
+    setQuitter(true);
+  };
+  const quitterPlusTard = () => {
+    setQuitter(false);
+    onClose();
+  };
+  const quitterAbandon = () => {
+    setQuitter(false);
+    setRest(null);
+    discard();
+    onClose();
   };
   quitRef.current = onQuit;
 
@@ -1437,6 +1432,18 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         : cursor.i === rest.fromI
           ? t('muscu.av_wk_next_set', { n: cursor.j + 1 })
           : exName(active.exercises[cursor.i].exId)
+      : '';
+  // Sous le nom pendant la récupération (16/12), sur une ligne : la série qui vient du même exercice, sinon
+  // ce qui vient ensuite (échauffement suivant, autre exercice).
+  const ligneRepos =
+    rest && cursor && cx
+      ? !inWarm && cursor.i === rest.fromI
+        ? t('muscu.sx.recup_prochaine', {
+            defaultValue: 'Récupération · prochaine série {{n}}/{{total}}',
+            n: cursor.j + 1,
+            total: cx.sets.length,
+          })
+        : t('muscu.sx.recup_ensuite', { defaultValue: 'Récupération · ensuite {{nom}}', nom: restNext })
       : '';
   // Carte suivante de la colonne de gauche (« comme la vidéo », demande du 16/12) : le repos qui suit la série,
   // ou l'étape qui suit sans repos ; pendant le repos, la série qui vient. Échauffement : repos de 45 s (60 s
@@ -1647,26 +1654,35 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 {active.name || t('muscu.av_today_sessionOfDay')}
               </Text>
               {/* Style lecteur vidéo (design 3, demande du 16/12) : image de l'exercice en pleine largeur, rien posé
-                  dessus ; au repos, le grand chrono à la même place. Barre, boutons, nom et cartes dessous. */}
-              <View style={[s.ecran, { backgroundColor: rest ? FOND_REPOS() : FOND_ANIM }]}>
-                {rest ? (
-                  <ChronoRepos
-                    rest={{ end: rest.end, total: rest.total, gel: rest.gel }}
-                    size={tailleChrono}
-                    texte
-                    t={t}
-                  />
-                ) : cAnim ? (
-                  <AnimLoop
-                    anim={cAnim}
-                    playing={!player}
-                    repMs={sec ? undefined : tempo}
-                    frame={clockOn && !cSec ? fi : undefined}
-                    radius={0}
-                    resizeMode="contain"
-                    style={s.animScene}
-                  />
-                ) : null}
+                  dessus ; au repos, la vidéo de ce qui vient, figée et voilée. Barre, boutons, nom et cartes dessous. */}
+              <View style={[s.ecran, { backgroundColor: rest && !cAnim ? FOND_REPOS() : FOND_ANIM }]}>
+                {/* Récupération (16/12) : la vidéo de ce qui vient, figée et voilée, badge « À suivre · Après la
+                    récupération » (ne pas le faire maintenant) ; fondu entre série et récupération. */}
+                <Fondu cle={rest ? 'repos' : 'serie'} style={s.ecranFondu}>
+                  {cAnim ? (
+                    <AnimLoop
+                      anim={cAnim}
+                      playing={!player && !rest}
+                      repMs={sec ? undefined : tempo}
+                      frame={clockOn && !cSec ? fi : undefined}
+                      radius={0}
+                      resizeMode="contain"
+                      style={s.animScene}
+                    />
+                  ) : null}
+                  {rest ? (
+                    <View style={[s.voileRepos, !cAnim && s.voileVide]} pointerEvents="none">
+                      <View style={s.badgeSuivre}>
+                        <Text style={s.badgeSuivreTitre} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>
+                          {t('muscu.sx.recup_a_suivre', 'À suivre')}
+                        </Text>
+                        <Text style={s.badgeSuivreSous} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>
+                          {t('muscu.sx.recup_apres', 'Après la récupération')}
+                        </Text>
+                      </View>
+                    </View>
+                  ) : null}
+                </Fondu>
                 {/* Plein écran : petit rond dans le coin de l'image (rangement clair, 16/12) */}
                 <TouchableOpacity
                   onPress={openPlayer}
@@ -1691,13 +1707,31 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 nextOff={!rest && skipTarget(active, cursor.i) === null}
                 auRepos={!!rest}
                 nom={exName(cx.exId)}
-                ligne={
-                  rest
-                    ? `${t('muscu.sx.col_recuperation', 'Récupération')} ${t('muscu.sx.col_s', {
-                        defaultValue: '{{n}} s',
-                        n: Math.round(rest.total || 0),
-                      })}`
-                    : `${serieLect} · ${cibleLect}`
+                ligne={rest ? ligneRepos : `${serieLect} · ${cibleLect}`}
+                anneau={
+                  rest ? (
+                    <AnneauRepos repos={{ end: rest.end, total: rest.total, gel: rest.gel }} t={t} lisse={anneauV} />
+                  ) : inWarm && wCur ? null : (
+                <RingTimer
+                  progress={clockOn ? partSerie(repCount, repTarget) : 0}
+                  size={80}
+                  thickness={8}
+                  color={MARCHE.accent}
+                  trackColor={A.line}
+                  lisse={anneauV}
+                >
+                  <Fondu cle="serie" entree style={s.compteurFondu}>
+                  <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+                    {Math.min(clockOn ? repCount : 0, repTarget)}
+                  </Text>
+                  <Text style={s.compteurSur} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+                    {sec
+                      ? `/ ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
+                      : `/ ${repTarget}`}
+                  </Text>
+                  </Fondu>
+                </RingTimer>
+                  )
                 }
                 part={clockOn ? partSerie(repCount, repTarget) : 0}
                 repos={rest ? { end: rest.end, total: rest.total, gel: rest.gel } : null}
@@ -1712,6 +1746,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
               ) : null}
               {/* Série en cours : compteur de répétitions tenu par l'app (rien à régler), charge − / + si besoin,
                   « Valider la série » en bas (rangement clair, 16/12) */}
+              {/* Carte : charge et conseil en vert ; « Répétitions / Compteur… » retiré (l'anneau est à côté du nom, 16/12) */}
+              {(inWarm && wCur) || showKg || lastTxt || whyTxt ? (
               <Card style={s.now}>
                 {inWarm && wCur ? (
                   <>
@@ -1742,43 +1778,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                           t={t}
                         />
                       ) : null}
-                      {showKg ? <View style={{ height: ESPACE.m }} /> : null}
-                      <View
-                        style={s.compteur}
-                        accessible
-                        accessibilityLiveRegion="polite"
-                        accessibilityLabel={
-                          sec
-                            ? `${t('muscu.av_wk_secs')} ${Math.min(clockOn ? repCount : 0, repTarget)} / ${repTarget}`
-                            : t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })
-                        }
-                      >
-                        {/* Choix A du 16/12 : anneau vert qui se remplit, chiffre en cours au centre */}
-                        <RingTimer
-                          progress={clockOn ? partSerie(repCount, repTarget) : 0}
-                          size={92}
-                          thickness={9}
-                          color={MARCHE.accent}
-                          trackColor={A.line}
-                        >
-                          <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                            {Math.min(clockOn ? repCount : 0, repTarget)}
-                          </Text>
-                          <Text style={s.compteurSur} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                            {sec
-                              ? `/ ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
-                              : `/ ${repTarget}`}
-                          </Text>
-                        </RingTimer>
-                        <View style={s.compteurTextes}>
-                          <Text style={s.compteurLabel} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                            {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_p_reps')}
-                          </Text>
-                          <Text style={s.compteurAide} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-                            {t('muscu.sx.auto_reps', 'Compteur de répétitions automatique')}
-                          </Text>
-                        </View>
-                      </View>
                     </View>
                     {lastTxt || whyTxt ? (
                       <TouchableOpacity
@@ -1787,7 +1786,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         activeOpacity={0.75}
                         accessibilityRole={whyTxt ? 'button' : undefined}
                         accessibilityState={whyTxt ? { expanded: why } : undefined}
-                        style={s.lastBox}
+                        style={[s.lastBox, !showKg && { marginTop: 0 }]}
                       >
                         {lastTxt ? <Text style={s.lastTxt}>{lastTxt}</Text> : null}
                         {whyTxt ? (
@@ -1838,10 +1837,18 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   </TouchableOpacity>
                 ) : null}
               </Card>
+              ) : null}
 
               {/* Séries de l'exercice en pastilles rondes : échauffement, faites (touchées : corrigées sur place
                   dessous), en cours, à venir */}
               <View style={s.setList} onLayout={(e) => (setListY.current = e.nativeEvent.layout.y)}>
+                {/* Titre au-dessus des ronds pour comprendre (16/12) : séries calculées, un rond touché les ajuste. */}
+                <Text style={s.setTitre} maxFontSizeMultiplier={1.2}>
+                  {t('muscu.sx.series_titre', 'Séries')}
+                </Text>
+                <Text style={s.setAide} numberOfLines={2} maxFontSizeMultiplier={1.2}>
+                  {t('muscu.sx.series_aide', 'Calculées pour vous. Touchez un rond pour ajuster.')}
+                </Text>
                 <PastillesSeries
                   t={t}
                   items={[
@@ -2404,6 +2411,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           </View>
         </Modal>
 
+        <FeuilleQuitter
+          visible={quitter}
+          t={t}
+          {...avanceeExercices(active)}
+          onContinuer={() => setQuitter(false)}
+          onPlusTard={quitterPlusTard}
+          onAbandonner={quitterAbandon}
+        />
+
         <ExercisePicker
           visible={!!picker}
           onClose={() => setPicker(null)}
@@ -2519,14 +2535,31 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     backgroundColor: 'rgba(255,255,255,0.92)',
   },
-  compteur: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.m },
-  compteurTextes: { flex: 1 },
-  compteurLabel: { ...TYPO.boutonPetit, color: A.ink },
-  compteurNb: { fontSize: 30, lineHeight: 34, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
-  compteurSur: { fontSize: 12, lineHeight: 15, color: A.muted, fontVariant: ['tabular-nums'] },
-  compteurAide: { fontSize: 12, lineHeight: 16, color: A.muted, marginTop: 2 },
+  compteurNb: { fontSize: 26, lineHeight: 30, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
+  compteurSur: { fontSize: 11, lineHeight: 13, color: A.muted, fontVariant: ['tabular-nums'] },
   ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
+  ecranFondu: { width: '100%', height: '100%' },
+  voileRepos: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.6)',
+  },
+  voileVide: { backgroundColor: 'transparent' },
+  badgeSuivre: {
+    alignItems: 'center',
+    maxWidth: '80%',
+    paddingHorizontal: ESPACE.l,
+    paddingVertical: ESPACE.s,
+    borderRadius: 16,
+    backgroundColor: A.card,
+    borderWidth: 1,
+    borderColor: A.line,
+  },
+  badgeSuivreTitre: { fontSize: 20, lineHeight: 25, fontWeight: '800', color: A.ink },
+  badgeSuivreSous: { marginTop: 2, fontSize: 14, lineHeight: 18, fontWeight: '600', color: A.muted },
+  compteurFondu: { alignItems: 'center', justifyContent: 'center' },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2559,6 +2592,8 @@ const s = creerStyles(() => ({
   whyLink: { flex: 1, marginLeft: ESPACE.xs, fontSize: 13, fontWeight: '700', color: A.greenText, textDecorationLine: 'underline' },
   whyTxt: { flex: 1, marginLeft: ESPACE.xs, fontSize: 13, lineHeight: 18, fontWeight: '500', color: A.ink },
   setList: { marginTop: ESPACE.m, marginBottom: ESPACE.m },
+  setTitre: { ...TYPO.boutonPetit, color: A.ink, textAlign: 'center' },
+  setAide: { fontSize: 12, lineHeight: 16, color: A.muted, textAlign: 'center', marginTop: 2, marginBottom: ESPACE.s },
   listBtns: { flexDirection: 'row', flexWrap: 'wrap', marginTop: ESPACE.s, rowGap: ESPACE.s },
   smallBtn: {
     flexDirection: 'row',
@@ -2618,8 +2653,8 @@ const s = creerStyles(() => ({
   exSub: { ...TYPE.label, marginTop: 1 },
   optBlock: { paddingHorizontal: 4, paddingBottom: ESPACE.m },
   optLab: { ...TYPE.label, paddingHorizontal: 4, marginBottom: ESPACE.s },
-  now: { padding: ESPACE.l },
-  lastBox: { backgroundColor: A.greenPale, borderRadius: RAYON.petit, padding: ESPACE.m, marginTop: ESPACE.m },
+  now: { paddingHorizontal: ESPACE.l, paddingVertical: ESPACE.m },
+  lastBox: { backgroundColor: A.greenPale, borderRadius: RAYON.petit, paddingHorizontal: ESPACE.m, paddingVertical: ESPACE.s, marginTop: ESPACE.s },
   lastTxt: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: MARCHE.terra },
   plateRow: { flexDirection: 'row', alignItems: 'center', marginTop: 16 },
   plateTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: A.ink },
@@ -2697,7 +2732,7 @@ const s = creerStyles(() => ({
   zoneResume: { position: 'absolute', left: 72, right: 72 },
   cfTitle: { fontSize: 18, fontWeight: '700', color: A.ink },
   cfText: { fontSize: 15, color: A.muted, marginTop: 8, lineHeight: 21 },
-  // Trois choix (« Quitter la séance ? ») : les boutons passent à la ligne plutôt que de déborder.
+  // Boutons des confirmations : ils passent à la ligne plutôt que de déborder.
   cfBtns: {
     flexDirection: 'row',
     flexWrap: 'wrap',
