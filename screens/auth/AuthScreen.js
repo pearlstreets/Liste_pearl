@@ -19,6 +19,7 @@ import { KEY_RESTER_CONNECTE } from "./session";
 import WheelDatePicker from "./WheelDatePicker";
 import MotDePasseOublie from "./MotDePasseOublie";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
+import { BoutonRessort } from "../../components/ui/anim";
 import SelecteurLangue, { estLangueCourante } from "../../components/commun/SelecteurLangue";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
@@ -529,9 +530,9 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                 <Text style={authStyles.toggleTxtBrand}>{t('auth.forgotPassword', 'Mot de passe oublié ?')}</Text>
               </TouchableOpacity>
             </View>
-            <TouchableOpacity onPress={handleLogin} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
+            <BoutonRessort onPress={handleLogin} disabled={loading} vibrer="leger" style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
               {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.loginBtn')}</Text>}
-            </TouchableOpacity>
+            </BoutonRessort>
           </>
         ) : (
           <>
@@ -585,9 +586,9 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                     {t('auth.passwordRuleHint', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).')}
                   </TexteEquilibre>
                 ) : null}
-                <TouchableOpacity onPress={goToStep2} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
+                <BoutonRessort onPress={goToStep2} disabled={loading} vibrer="leger" style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
                   {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.continue', 'Continuer')}</Text>}
-                </TouchableOpacity>
+                </BoutonRessort>
               </>
             ) : (
               <>
@@ -692,9 +693,9 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                   </View>
                   {fieldErr.cgu ? <TexteEquilibre numberOfLines={3} style={authStyles.fieldError}>{fieldErr.cgu}</TexteEquilibre> : null}
                 </View>
-                <TouchableOpacity onPress={handleSignup} disabled={loading} activeOpacity={0.85} style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
+                <BoutonRessort onPress={handleSignup} disabled={loading} vibrer="leger" style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
                   {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.signupBtn')}</Text>}
-                </TouchableOpacity>
+                </BoutonRessort>
                 {/* Retour à l'étape 1 : la flèche en haut (un seul geste pour la même chose). */}
               </>
             )}

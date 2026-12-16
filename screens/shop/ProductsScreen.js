@@ -32,6 +32,10 @@ import { KEY_ITEMS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED
 import { sousCategorie } from "../../lib/sousCategorie";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
+import { BoutonRessort, usePop } from '../../components/ui/anim';
+
+// Confirmation « Ajouté » : même bouton, animable (rebond à l'apparition).
+const ToucheAnimee = Animated.createAnimatedComponent(TouchableOpacity);
 
 // Aucun vrai délai de livraison par boutique n'est connu de l'app : la
 // stratégie « Le plus rapide » reste masquée tant que c'est le cas.
@@ -930,6 +934,8 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
     setAjoutToast(true);
     toastTimer.current = setTimeout(() => { toastTimer.current = null; setAjoutToast(false); }, 2600);
   };
+  // Rebond de la confirmation à chaque apparition (rien si animations réduites).
+  const popToast = usePop(ajoutToast && !panneauVisible);
 
   // Après un ajout : articles rayés dans Ma liste, comparaison vidée.
   const viderApresAjout = async (pousses) => {
@@ -1143,11 +1149,11 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
           <Text style={prodStyles.toutTotalLabel}>{t('cart.total')}</Text>
           <Text style={[prodStyles.toutTotalLabel, { color: THEME.brand }]}>{fmtPrice(resume.total)}</Text>
         </View>
-        <TouchableOpacity onPress={ajouterChoisis} disabled={resume.articles === 0}
+        <BoutonRessort onPress={ajouterChoisis} disabled={resume.articles === 0}
           style={[prodStyles.ctaPlein, resume.articles === 0 && { opacity: 0.45 }]} accessibilityRole="button">
           <Ionicons name="cart" size={18} color={MARCHE.blanc} />
           <Text style={prodStyles.ctaTxt} numberOfLines={1}>{t('cart.addToCart')} ({resume.articles})</Text>
-        </TouchableOpacity>
+        </BoutonRessort>
       </View>
     </>
   );
@@ -1480,11 +1486,11 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
             </Text>
             <Text style={prodStyles.bottomTotal}>{fmtPrice(resume.total)}</Text>
           </View>
-          <TouchableOpacity activeOpacity={0.9} onPress={ajouterChoisis} disabled={resume.articles === 0}
+          <BoutonRessort onPress={ajouterChoisis} disabled={resume.articles === 0}
             style={[prodStyles.cta, resume.articles === 0 && { opacity: 0.45 }]} accessibilityRole="button">
             <Ionicons name="cart" size={18} color={MARCHE.blanc} />
             <Text style={prodStyles.ctaTxt} numberOfLines={1}>{t('cart.addToCart')} ({resume.articles})</Text>
-          </TouchableOpacity>
+          </BoutonRessort>
         </View>
       )}
 
@@ -1494,11 +1500,11 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         <BoutonPanierFlottant masque={panneauVisible} bas={12} avecInset={false} onPress={voirPanier} />
       ) : null}
       {ajoutToast && !panneauVisible ? (
-        <TouchableOpacity activeOpacity={0.85} onPress={() => { setAjoutToast(false); voirPanier(); }} style={prodStyles.toast}
+        <ToucheAnimee activeOpacity={0.85} onPress={() => { setAjoutToast(false); voirPanier(); }} style={[prodStyles.toast, { transform: [{ scale: popToast }] }]}
           accessibilityRole="button" accessibilityLabel={`${t('cart.added')} · ${t('cart.viewCart')}`}>
           <Ionicons name="checkmark-circle" size={18} color={MARCHE.ink} />
           <TexteEquilibre style={prodStyles.toastTxt}>{`${t('cart.added')} · ${t('cart.viewCart')}`}</TexteEquilibre>
-        </TouchableOpacity>
+        </ToucheAnimee>
       ) : null}
 
       <SearchPopup

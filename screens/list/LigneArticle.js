@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TouchableOpacity, Pressable } from "react-native";
+import { View, Text, TouchableOpacity, Pressable, Animated } from "react-native";
 import { listItemPack } from "../../lib/menus/shopping";
 import { MARCHE } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
@@ -7,10 +7,14 @@ import { lstyles } from "../../components/commun/lstyles";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { creerStyles } from "../../components/ui/apparence";
 import { libelleQuantite, quantiteVisible, auMinimum } from "./logiqueListe";
+import { usePop, useMouvementReduit, DUREES, SORTIE } from "../../components/ui/anim";
 
 const ZONE = { top: 9, bottom: 9, left: 9, right: 9 };
 // Boutons −/+ de 32 px : zone de toucher portée à 44 × 44 px.
 const ZONE_PAS = { top: 6, bottom: 6, left: 6, right: 6 };
+// Article coché il y a moins de ce délai : on joue l'animation de coche (la ligne cochée est un
+// nouveau montage dans la section « Achetés », le geste se repère donc par `crossedAt`).
+const COCHE_RECENTE_MS = 800;
 
 // Ligne d'un article de Ma liste. UNE seule case à gauche :
 // - la quantité est écrite DEVANT le nom, en gras vert (« 1 kg Tomates »,
@@ -32,19 +36,38 @@ function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, t, tMe
   const qteTexte = libelleQuantite(item);
   const choix = modeSelection && !isCrossed;
 
+  // Coche animée : pop de la case et nom barré qui apparaît en fondu (rendu final inchangé).
+  const reduit = useMouvementReduit();
+  const [cocheRecente, setCocheRecente] = React.useState(false);
+  React.useEffect(() => {
+    setCocheRecente(isCrossed && Date.now() - (Number(item.crossedAt) || 0) < COCHE_RECENTE_MS);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isCrossed]);
+  const popCase = usePop(cocheRecente);
+  const fonduNom = React.useRef(new Animated.Value(1)).current;
+  React.useEffect(() => {
+    if (!cocheRecente || reduit !== false) return undefined;
+    fonduNom.setValue(0.3);
+    const a = Animated.timing(fonduNom, { toValue: 1, duration: DUREES.moyen, easing: SORTIE, useNativeDriver: true });
+    a.start();
+    // Arrêt (décoché tout de suite ou démontage) : retour à l'opacité normale.
+    return () => { a.stop(); fonduNom.setValue(1); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cocheRecente]);
+
   const caseAchete = (
-    <View style={[lstyles.check, isCrossed && lstyles.checkOn]}>
+    <Animated.View style={[lstyles.check, isCrossed && lstyles.checkOn, { transform: [{ scale: popCase }] }]}>
       {isCrossed ? <Ionicons name="checkmark-sharp" size={16} color={MARCHE.surAccent} /> : null}
-    </View>
+    </Animated.View>
   );
   const nom = (
-    <>
+    <Animated.View style={{ opacity: fonduNom }}>
       <Text numberOfLines={1} style={[lstyles.itemName, isCrossed && lstyles.itemNameCrossed]}>
         {qteVisible ? <Text style={[styles.qteDevant, isCrossed && styles.qteDevantBarre]}>{qteVisible}{' '}</Text> : null}
         {paquet.name}
       </Text>
       {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
-    </>
+    </Animated.View>
   );
 
   if (readOnly) {

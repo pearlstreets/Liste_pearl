@@ -147,6 +147,8 @@ import { actionValider, lireEchauffements, noterEchauffements, sonPendantSerie }
 import { creerStyles, selonMode } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
+import useMouvementReduit from './useMouvementReduit';
+import { Celebration, useCompteur, RESSORT, RESSORT_REBOND, DELAI_LECTURE_MS } from '../../ui/anim';
 
 // Fond de l'écran du lecteur au repos (chrono bordeaux lisible, thème sombre compris).
 const FOND_REPOS = () => selonMode('#F0F1EF', '#1F2225');
@@ -198,6 +200,60 @@ const IMG_HERO = require('../../../assets/muscu/hero-green.png');
 const debutsJoues = new Set();
 const DEBUT_RECENT_MS = 20000;
 
+/**
+ * Arrivée en rebond (depart vers 1, ressort mou) jouée une fois au montage, seulement si le réglage
+ * « réduire les animations » est lu et faux à temps ; sinon échelle 1 directement. -> Animated.Value.
+ */
+function useRebondArrivee(reduit, depart = 0.6) {
+  const v = useRef(new Animated.Value(1)).current;
+  const decide = useRef(false);
+  const monte = useRef(Date.now());
+  useLayoutEffect(() => {
+    if (decide.current || reduit === null) return undefined;
+    decide.current = true;
+    if (reduit || Date.now() - monte.current > DELAI_LECTURE_MS) return undefined;
+    v.setValue(depart);
+    const a = Animated.spring(v, { toValue: 1, ...RESSORT_REBOND, useNativeDriver: true });
+    a.start();
+    // Démontage ou passage à « réduire » : arrêt, état final.
+    return () => {
+      a.stop();
+      v.setValue(1);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduit]);
+  return v;
+}
+
+/** Vrai juste après le montage (permet à Celebration de voir un passage de faux à vrai). */
+function useApresMontage() {
+  const [pret, setPret] = useState(false);
+  useEffect(() => {
+    setPret(true);
+  }, []);
+  return pret;
+}
+
+/** Pastille « Nouveau record » : entrée en rebond et petits confettis (remontée à chaque record, via key). */
+function BadgeRecord({ top, t }) {
+  const reduit = useMouvementReduit();
+  const echelle = useRebondArrivee(reduit);
+  const pret = useApresMontage();
+  return (
+    <View pointerEvents="none" style={[s.recWrap, { top }]}>
+      <Animated.View style={{ transform: [{ scale: echelle }] }}>
+        <View style={s.recBadge} accessibilityLiveRegion="polite">
+          <Ionicons name="trophy" size={16} color={A.ink} />
+          <Text style={s.recTxt} maxFontSizeMultiplier={1.2}>
+            {t('muscu.seance_new_record')}
+          </Text>
+        </View>
+        <Celebration visible={pret && reduit === false} taille="mini" />
+      </Animated.View>
+    </View>
+  );
+}
+
 function Summary({ result, onClose, insets }) {
   const { t, exName, fmt, profile, weekdays, lang, log } = useMuscu();
   // Apparition du bilan : seul son du bilan, avec une vibration de réussite.
@@ -209,6 +265,16 @@ function Summary({ result, onClose, insets }) {
   // Petit écran (moins de 700 de haut) : image du bilan moins haute, les chiffres restent visibles.
   const { height: hauteurBilan } = useWindowDimensions();
   const st = sessionStats(session);
+  // Animations du bilan : trophée en rebond, confettis, chiffres comptés (format final inchangé).
+  const reduit = useMouvementReduit();
+  const trophee = useRebondArrivee(reduit);
+  const pret = useApresMontage();
+  const cleBilan = `bilan:${session.id}`;
+  const minutesC = useCompteur(st.minutes, { cle: `${cleBilan}:min`, delai: 150, reduit });
+  const volumeC = useCompteur(st.volume, { cle: `${cleBilan}:kg`, delai: 150, reduit });
+  const seriesC = useCompteur(st.sets, { cle: `${cleBilan}:series`, delai: 150, reduit });
+  // Compteur arrivé au bout (ou valeur hors compteur) : valeur d'origine, formatée comme avant.
+  const aff = (c, v) => (!Number.isFinite(v) || c === Math.max(0, Math.round(v)) ? v : c);
   // Comparaison avec la dernière séance du même jour de programme (rien sans séance précédente).
   const cmp = useMemo(() => compareWithLast(log, session), [log, session]);
   const [detail, setDetail] = useState(null);
@@ -262,7 +328,9 @@ function Summary({ result, onClose, insets }) {
           style={[s.sumHero, hauteurBilan < 700 && s.sumHeroSerre]}
           imageStyle={{ width: '100%', height: '100%' }}
         >
-          <Ionicons name="trophy" size={78} color="#F2B630" />
+          <Animated.View style={{ transform: [{ scale: trophee }] }}>
+            <Ionicons name="trophy" size={78} color="#F2B630" />
+          </Animated.View>
           <TexteEquilibre style={s.sumHeroTitle}>
             {prs.length
               ? t('muscu.av_wk_record', { count: prs.length })
@@ -289,10 +357,10 @@ function Summary({ result, onClose, insets }) {
         ) : null}
         <View style={s.sumStats}>
           {[
-            [t('muscu.wk_stat_time'), String(st.minutes), 'min'],
-            [t('muscu.av_wk_stat_volume'), fmt(st.volume, 0), 'kg'],
-            [t('muscu.wk_stat_sets'), String(st.sets), ''],
-          ].map(([label, value, unit], i) => (
+            [t('muscu.wk_stat_time'), String(aff(minutesC, st.minutes)), 'min', String(st.minutes)],
+            [t('muscu.av_wk_stat_volume'), fmt(aff(volumeC, st.volume), 0), 'kg', fmt(st.volume, 0)],
+            [t('muscu.wk_stat_sets'), String(aff(seriesC, st.sets)), '', String(st.sets)],
+          ].map(([label, value, unit, fin], i) => (
             <View key={label} style={[s.sumStatCol, i > 0 && s.sumStatDiv]}>
               <Text style={s.sumStatLab} numberOfLines={1}>
                 {label}
@@ -301,9 +369,9 @@ function Summary({ result, onClose, insets }) {
                 style={[
                   s.sumStatVal,
                   // Chiffre long (volume « 3 968 ») : plus petit, pour rester lisible en entier (le web
-                  // ne réduit pas tout seul).
-                  value.length > 3 && {
-                    fontSize: value.length > 5 ? 16 : value.length > 4 ? 18 : 22,
+                  // ne réduit pas tout seul). Taille d'après la valeur finale : stable pendant le compteur.
+                  fin.length > 3 && {
+                    fontSize: fin.length > 5 ? 16 : fin.length > 4 ? 18 : 22,
                   },
                 ]}
                 numberOfLines={1}
@@ -371,6 +439,8 @@ function Summary({ result, onClose, insets }) {
       <View style={[s.footer, { paddingBottom: Math.max(16, insets.bottom + 8) }]}>
         <BlackButton label={t('muscu.wk_close')} onPress={onClose} />
       </View>
+      {/* Confettis une fois à l'arrivée du bilan (couche décorative, ne bloque pas le toucher) */}
+      <Celebration visible={pret && reduit === false} taille="grande" />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </View>
   );
@@ -866,6 +936,29 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     );
   };
 
+  // Bouton « Valider » qui s'enfonce (0,96) puis revient en ressort ; rien si les animations sont réduites.
+  const reduitAnim = useMouvementReduit();
+  const enfonce = useRef(new Animated.Value(1)).current;
+  const animEnfonce = useRef(null);
+  const enfoncer = () => {
+    if (animEnfonce.current) animEnfonce.current.stop();
+    if (reduitAnim !== false) {
+      enfonce.setValue(1);
+      return;
+    }
+    animEnfonce.current = Animated.sequence([
+      Animated.timing(enfonce, { toValue: 0.96, duration: 80, useNativeDriver: true }),
+      Animated.spring(enfonce, { toValue: 1, ...RESSORT, useNativeDriver: true }),
+    ]);
+    animEnfonce.current.start();
+  };
+  useEffect(
+    () => () => {
+      if (animEnfonce.current) animEnfonce.current.stop();
+    },
+    []
+  );
+
   /** Valide la série (i, j) avec ses valeurs (réglées avec − / +), puis repos ou fin de séance. */
   const validate = (i, j) => {
     const cur = ref.current;
@@ -894,6 +987,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     // Double appui sur « Valider » : le second (juste après la série validée) est ignoré (seanceRegles.js).
     const action = actionValider({ cursor, busy, rest, inWarm });
     if (action === 'rien') return;
+    enfoncer();
     if (action === 'echauffement') {
       tapSet();
       // dernière série d'échauffement : petit ding (rien pour les précédentes)
@@ -1902,14 +1996,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         </View>
 
         {recordAt ? (
-          <View pointerEvents="none" style={[s.recWrap, { top: Math.max(insets.top + 60, basEntete + 8) }]}>
-            <View style={s.recBadge} accessibilityLiveRegion="polite">
-              <Ionicons name="trophy" size={16} color={A.ink} />
-              <Text style={s.recTxt} maxFontSizeMultiplier={1.2}>
-                {t('muscu.seance_new_record')}
-              </Text>
-            </View>
-          </View>
+          <BadgeRecord key={recordAt} top={Math.max(insets.top + 60, basEntete + 8)} t={t} />
         ) : null}
 
         <View
@@ -1918,17 +2005,19 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         >
           {cursor ? (
             <>
-              <BlackButton
-                label={
-                  bouton === 'echauffement'
-                    ? t('muscu.sx.warm_done', 'Valider l’échauffement')
-                    : t('muscu.sx.validate', 'Valider la série')
-                }
-                icon="checkmark"
-                onPress={onDonePress}
-                disabled={busy}
-                style={repsReached ? s.doneHi : null}
-              />
+              <Animated.View style={{ transform: [{ scale: enfonce }] }}>
+                <BlackButton
+                  label={
+                    bouton === 'echauffement'
+                      ? t('muscu.sx.warm_done', 'Valider l’échauffement')
+                      : t('muscu.sx.validate', 'Valider la série')
+                  }
+                  icon="checkmark"
+                  onPress={onDonePress}
+                  disabled={busy}
+                  style={repsReached ? s.doneHi : null}
+                />
+              </Animated.View>
               {ensuiteLect ? (
                 <Text style={s.ensuite} numberOfLines={1} maxFontSizeMultiplier={1.2}>
                   {`${t('muscu.av_wk_p_then')}${deuxPoints(lang)}${ensuiteLect}`}
