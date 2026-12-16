@@ -121,9 +121,11 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
   }, []);
   const scroll = useRef(null);
   const focused = useIsFocused();
-  // Bas de page : la barre d'onglets de l'application ne doit rien cacher.
+  // Bas de page : la barre d'onglets est en dessous de la page (pas par-dessus), une simple marge suffit
+  // (avant : hauteur de la barre en plus, grand blanc sous la dernière carte, 16/12).
+  const bottomPad = ESPACE.xl;
+  // Bandeau « Annuler » : reste posé au-dessus de la barre d'onglets.
   const tabH = useContext(BottomTabBarHeightContext);
-  const bottomPad = Math.max(60, (tabH || 0) + 24);
 
   // Roue des réglages venue de l'extérieur (settingsTick) : ouvre les réglages Muscu. Seuls les appuis après
   // le montage comptent (pas la valeur déjà là).

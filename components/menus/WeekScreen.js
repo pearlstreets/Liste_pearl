@@ -1972,7 +1972,7 @@ const s = creerStyles(() => ({
   nextTxt: { color: T.brandDark, fontSize: 14, fontWeight: '600', lineHeight: 20 },
   scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 16 },
   // En-tête « Ma semaine » : 12 avant le premier bloc (carte de reprise ou CE SOIR).
-  enTete: { marginBottom: 12 },
+  enTete: { marginBottom: 8 },
   // Carte de reprise de Ma semaine : la section CE SOIR qui suit porte l'écart de 24 (comme entre sections).
   repriseCarte: { marginBottom: 0 },
   // Héros CE SOIR (son surtitre est dans la carte) : 24 sous la carte de reprise, comme entre sections.
