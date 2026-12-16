@@ -370,9 +370,10 @@ function Summary({ result, onClose, insets }) {
 export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const insets = useSafeAreaInsets();
   const { width: largeurEcran } = useWindowDimensions();
-  // Colonne des étapes à gauche de l'animation (demande du 16/12) : environ 38 % de la largeur utile.
-  const colW = Math.round(Math.max(136, (largeurEcran - 2 * TAILLES.marge) * 0.38));
-  // Largeur de la grande animation à droite de la colonne (16:9, en haut, face à la carte en cours).
+  // Colonne des étapes à gauche de l'animation, infos seulement (demande du 16/12) : environ 34 % de la
+  // largeur utile, pour une animation plus grande.
+  const colW = Math.round(Math.max(124, (largeurEcran - 2 * TAILLES.marge) * 0.34));
+  // Largeur du visuel à droite de la colonne (animation 16:9 ou grand chrono, en haut, face à la carte en cours).
   const sceneW = Math.max(0, largeurEcran - colW - 2 * TAILLES.marge - ESPACE.m - 4);
   // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
   useEffect(() => {
@@ -1426,10 +1427,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 <ColonneEtapes
                   t={t}
                   largeur={colW}
-                  hautVignette={Math.round(colW * 0.62)}
-                  hautSuivant={Math.round(colW * 0.48)}
+                  nom={exName(cx.exId)}
                   repos={rest ? { end: rest.end, total: rest.total } : null}
-                  anim={cAnim}
                   serie={
                     inWarm
                       ? { label: t('muscu.sx.col_echauffement', 'Échauffement'), valeur: nSur(wCount + 1, wSets.length) }
@@ -1453,28 +1452,24 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   suivant={
                     rest
                       ? {
-                          anim: cAnim,
                           nom:
                             cursor.i === rest.fromI && !inWarm
                               ? `${exName(cx.exId)}, ${t('muscu.av_wk_p_set', { n: cursor.j + 1, total: cx.sets.length })}`
                               : exName(cx.exId),
                         }
                       : etape.next
-                        ? {
-                            anim: animFor(active.exercises[etape.next.i].exId),
-                            nom: exName(active.exercises[etape.next.i].exId),
-                          }
+                        ? { nom: exName(active.exercises[etape.next.i].exId) }
                         : null
                   }
                 />
                 <View style={s.scene}>
-                  {/* Animation (ou grand chrono au repos) en haut, face à la carte en cours ; son (voix, musique,
-                      bruitages) en bas à droite de l'animation ou du chrono (demande du 16/12). */}
-                  <View style={[s.animCadre, { marginTop: Math.max(0, Math.round(colW * 0.31 - sceneW * 9 / 32)) }]}>
+                  {/* Le visuel seulement : animation (ou grand chrono au repos) en haut, alignée sur le haut de la
+                      carte en cours ; son (voix, musique, bruitages) en bas à droite (demande du 16/12). */}
+                  <View style={s.animCadre}>
                     {rest ? (
                       <ChronoRepos
                         rest={{ end: rest.end, total: rest.total }}
-                        size={Math.round(Math.min(largeurEcran - colW - 2 * TAILLES.marge - ESPACE.m, colW) * 0.8)}
+                        size={Math.round(Math.min(sceneW, 220) * 0.8)}
                         texte
                         vertical
                         t={t}

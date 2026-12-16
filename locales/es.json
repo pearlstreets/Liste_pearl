@@ -3775,7 +3775,8 @@
         "col_recup": "Tiempo de recuperación",
         "col_secondes": "{{n}} segundos",
         "col_seconde": "{{n}} segundo",
-        "col_echauffement": "Calentamiento"
+        "col_echauffement": "Calentamiento",
+        "col_repos": "Descanso · {{n}} s"
       },
       "mp_annuler": "Deshacer",
       "mp_auto": "Dejar que la app ajuste cada semana",

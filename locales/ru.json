@@ -3880,7 +3880,8 @@
         "col_recup": "Время отдыха",
         "col_secondes": "{{n}} с",
         "col_seconde": "{{n}} с",
-        "col_echauffement": "Разминка"
+        "col_echauffement": "Разминка",
+        "col_repos": "Отдых · {{n}} с"
       },
       "mp_annuler": "Отменить",
       "mp_auto": "Пусть приложение подстраивает каждую неделю",

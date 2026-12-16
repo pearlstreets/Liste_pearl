@@ -3773,7 +3773,8 @@
         "col_recup": "Återhämtningstid",
         "col_secondes": "{{n}} sekunder",
         "col_seconde": "{{n}} sekund",
-        "col_echauffement": "Uppvärmning"
+        "col_echauffement": "Uppvärmning",
+        "col_repos": "Vila · {{n}} s"
       },
       "mp_annuler": "Ångra",
       "mp_auto": "Låt appen justera varje vecka",

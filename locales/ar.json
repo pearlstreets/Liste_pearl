@@ -3918,6 +3918,7 @@
         "col_secondes": "{{n}} ثانية",
         "col_seconde": "{{n}} ثانية",
         "col_echauffement": "الإحماء",
+        "col_repos": "راحة · {{n}} ث",
         "start": "ابدأ المجموعة",
         "son_couper": "كتم الصوت",
         "son_remettre": "تشغيل الصوت",

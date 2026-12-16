@@ -3773,7 +3773,8 @@
         "col_recup": "Recovery time",
         "col_secondes": "{{n}} seconds",
         "col_seconde": "{{n}} second",
-        "col_echauffement": "Warm-up"
+        "col_echauffement": "Warm-up",
+        "col_repos": "Rest · {{n}} s"
       },
       "mp_annuler": "Undo",
       "mp_auto": "Let the app adjust every week",

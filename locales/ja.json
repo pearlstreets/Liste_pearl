@@ -3769,7 +3769,8 @@
         "col_recup": "休憩時間",
         "col_secondes": "{{n}}秒",
         "col_seconde": "{{n}}秒",
-        "col_echauffement": "ウォームアップ"
+        "col_echauffement": "ウォームアップ",
+        "col_repos": "休憩 · {{n}} 秒"
       },
       "mp_annuler": "元に戻す",
       "mp_auto": "毎週アプリに調整を任せる",

@@ -3769,7 +3769,8 @@
         "col_recup": "休息时间",
         "col_secondes": "{{n}} 秒",
         "col_seconde": "{{n}} 秒",
-        "col_echauffement": "热身"
+        "col_echauffement": "热身",
+        "col_repos": "休息 · {{n}} 秒"
       },
       "mp_annuler": "撤销",
       "mp_auto": "让应用每周自动调整",

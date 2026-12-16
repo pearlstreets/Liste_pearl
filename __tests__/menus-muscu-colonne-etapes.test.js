@@ -15,6 +15,7 @@ jest.mock('../components/menus/muscu/kit', () => ({
   RingTimer: 'RingTimer',
 }));
 jest.mock('../components/menus/muscu/AnimLoop', () => ({ __esModule: true, default: 'AnimLoop', AnimPoster: 'AnimPoster' }));
+jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: 'Ionicons' }));
 jest.mock('../components/ui/apparence', () => ({ creerStyles: (f) => f(), selonMode: (a) => a }));
 
 const fs = require('fs');
@@ -53,19 +54,20 @@ const ANIM = { id: 'pompes', poster: 1, count: 10 };
 const base = {
   t,
   largeur: 150,
-  hautVignette: 90,
-  hautSuivant: 70,
-  anim: ANIM,
+  nom: 'Pompes',
   serie: { label: 'Série', valeur: '1/2' },
   reps: { label: 'Répétitions', valeur: '3/6' },
 };
 
 describe('colonne des étapes', () => {
-  test('série en cours : vignette, bandeau jaune « Série 1/2 » et « Répétitions 3/6 », triangle jaune', () => {
+  test('série en cours : nom en gras, bandeau jaune « Série 1/2 » et « Répétitions 3/6 », triangle jaune, aucune image', () => {
     const arbre = ColonneEtapesVue({ ...base, reposApres: 90 });
     const tx = textes(arbre);
-    expect(tx.slice(0, 4)).toEqual(['Série', '1/2', 'Répétitions', '3/6']);
-    expect(de(arbre, 'AnimPoster')[0].props.anim).toBe(ANIM);
+    expect(tx.slice(0, 5)).toEqual(['Pompes', 'Série', '1/2', 'Répétitions', '3/6']);
+    const nom = de(arbre, 'Text')[0];
+    expect(nom.props.numberOfLines).toBe(2);
+    expect([].concat(nom.props.style)[0].fontWeight).toBe('800');
+    expect(de(arbre, 'AnimPoster')).toHaveLength(0);
     const jaunes = elements(arbre).filter((e) => {
       const st = [].concat(e.props && e.props.style).filter(Boolean);
       return st.some((x) => x.backgroundColor === '#D7F25C' || x.borderLeftColor === '#D7F25C' || x.borderColor === '#D7F25C');
@@ -76,12 +78,11 @@ describe('colonne des étapes', () => {
     expect(arbre.props.pointerEvents).toBe('none');
   });
 
-  test('carte suivante pendant la série : le repos qui suit, chrono dessiné et « Temps de récupération »', () => {
+  test('carte suivante pendant la série : le repos qui suit, texte « Repos · 90 s » et icône chrono', () => {
     const arbre = ColonneEtapesVue({ ...base, reposApres: 90 });
-    expect(textes(arbre)).toContain('Temps de récupération');
-    const dessin = de(arbre, ChronoMod.ChronoDessin);
-    expect(dessin).toHaveLength(1);
-    expect(dessin[0].props.progress).toBe(1);
+    expect(textes(arbre)).toContain('Repos · 90 s');
+    expect(de(arbre, ChronoMod.ChronoDessin)).toHaveLength(0);
+    expect(de(arbre, 'Ionicons').map((e) => e.props.name)).toEqual(['timer-outline']);
     const carte = elements(arbre).find((e) => e.props && e.props.accessibilityLabel === 'Temps de récupération, 90 secondes');
     expect(carte).toBeTruthy();
   });
@@ -89,24 +90,22 @@ describe('colonne des étapes', () => {
   test('sans repos après (dernière série d’un superset) : l’exercice suivant ; dernière série : aucune carte', () => {
     const arbre = ColonneEtapesVue({ ...base, reposApres: 0, suivant: { anim: ANIM, nom: 'Dips' } });
     expect(textes(arbre)).toContain('Dips');
-    expect(de(arbre, ChronoMod.ChronoDessin)).toHaveLength(0);
+    expect(de(arbre, 'Ionicons').map((e) => e.props.name)).toEqual(['barbell-outline']);
     const fin = ColonneEtapesVue({ ...base, reposApres: 0, suivant: null });
-    expect(textes(fin)).toEqual(['Série', '1/2', 'Répétitions', '3/6']);
+    expect(textes(fin)).toEqual(['Pompes', 'Série', '1/2', 'Répétitions', '3/6']);
   });
 
-  test('mode repos : carte en cours = chrono qui tourne, « Temps de récupération » et « 90 secondes » ; suivante = exercice', () => {
+  test('mode repos : carte en cours = « Temps de récupération » et « 90 secondes » (chrono à droite) ; suivante = exercice', () => {
     const repos = { end: Date.now() + 90000, total: 90 };
     const arbre = ColonneEtapesVue({
       ...base,
       repos,
       reposApres: 90,
-      suivant: { anim: ANIM, nom: 'Pompes, Série 2/2' },
+      suivant: { nom: 'Pompes, Série 2/2' },
     });
     const tx = textes(arbre);
     expect(tx).toEqual(['Temps de récupération', '90 secondes', 'Pompes, Série 2/2']);
-    const chrono = de(arbre, ChronoMod.default);
-    expect(chrono).toHaveLength(1);
-    expect(chrono[0].props.rest).toBe(repos);
+    expect(de(arbre, ChronoMod.default)).toHaveLength(0);
     // ni bandeau Série / Répétitions ni carte « repos » en double
     expect(tx).not.toContain('Répétitions');
     expect(de(arbre, ChronoMod.ChronoDessin)).toHaveLength(0);
@@ -171,25 +170,49 @@ describe('étape suivante (logique pure)', () => {
 
 describe('liste des étapes suivantes (paysage)', () => {
   const suivants = [
-    { repos: 90, nom: 'Repos 90 s' },
-    { anim: ANIM, nom: 'Série 2/3' },
-    { anim: ANIM, nom: 'Dips · 3 × 10' },
+    { repos: 90, nom: 'Repos · 90 s' },
+    { nom: 'Série 2/3' },
+    { nom: 'Dips · 3 × 10' },
   ];
-  test('toutes les étapes dans une liste qui défile, la première en grande carte', () => {
+  test('toutes les étapes dans une liste qui défile, en cartes texte compactes', () => {
     const arbre = ColonneEtapesVue({ ...base, suivants });
     const sv = de(arbre, 'ScrollView');
     expect(sv).toHaveLength(1);
     const tx = textes(sv[0]);
-    expect(tx).toEqual(expect.arrayContaining(['Repos 90 s', 'Série 2/3', 'Dips · 3 × 10']));
+    expect(tx).toEqual(['Repos · 90 s', 'Série 2/3', 'Dips · 3 × 10']);
     expect(arbre.props.pointerEvents).toBe('box-none');
-    // première : grande carte (chrono gris), les suivantes compactes
-    expect(de(sv[0], ChronoMod.ChronoDessin)).toHaveLength(1);
+    expect(de(sv[0], 'Ionicons').map((e) => e.props.name)).toEqual(['timer-outline', 'barbell-outline', 'barbell-outline']);
+    expect(de(sv[0], 'AnimPoster')).toHaveLength(0);
+    expect(de(sv[0], ChronoMod.ChronoDessin)).toHaveLength(0);
   });
   test('liste vide : ni flèche ni liste ; portrait sans suivants : inchangé', () => {
     expect(de(ColonneEtapesVue({ ...base, suivants: [] }), 'ScrollView')).toHaveLength(0);
     const por = ColonneEtapesVue({ ...base, reposApres: 90 });
     expect(de(por, 'ScrollView')).toHaveLength(0);
     expect(por.props.pointerEvents).toBe('none');
+  });
+});
+
+describe('infos à gauche, visuel à droite (demande du 16/12)', () => {
+  test('aucune AnimPoster ni ChronoDessin dans ColonneEtapes', () => {
+    const src = lire('components/menus/muscu/ColonneEtapes.js');
+    expect(src).not.toContain('AnimPoster');
+    expect(src).not.toContain('ChronoDessin');
+    expect(src).not.toContain('<ChronoRepos');
+  });
+  test('portrait : colonne plus étroite, animation en haut sans décalage, grand chrono à droite', () => {
+    const src = lire('components/menus/muscu/WorkoutScreen.js');
+    expect(src).toContain('Math.max(124, (largeurEcran - 2 * TAILLES.marge) * 0.34)');
+    expect(src).toContain('<View style={s.animCadre}>');
+    expect(src).not.toContain('sceneW * 9 / 32');
+    expect(src).not.toContain('hautVignette');
+    expect(src).toContain('nom={exName(cx.exId)}');
+  });
+  test('paysage : nom de l’exercice dans la carte en cours, repos en texte, aucune vignette', () => {
+    const src = lire('components/menus/muscu/PlayerLandscape.js');
+    expect(src).toContain('nom={exName(x.exId)}');
+    expect(src).not.toContain('hautVignette');
+    expect(src).toContain("t('muscu.sx.col_repos', { defaultValue: 'Repos · {{n}} s', n: e.secondes })");
   });
 });
 
@@ -254,7 +277,7 @@ describe('écrans câblés', () => {
 
 describe('traductions des 13 langues', () => {
   const LANGS = ['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pt', 'ru', 'sv', 'th', 'zh'];
-  const CLES = ['col_serie', 'col_reps', 'col_duree', 'col_recup', 'col_secondes', 'col_seconde', 'col_echauffement'];
+  const CLES = ['col_serie', 'col_reps', 'col_duree', 'col_recup', 'col_secondes', 'col_seconde', 'col_echauffement', 'col_repos'];
   test.each(LANGS)('%s : clés présentes, {{n}} gardé', (l) => {
     const sx = JSON.parse(lire(`locales/${l}.json`)).menus.muscu.sx;
     for (const k of CLES) {
@@ -263,5 +286,6 @@ describe('traductions des 13 langues', () => {
     }
     expect(sx.col_secondes).toContain('{{n}}');
     expect(sx.col_seconde).toContain('{{n}}');
+    expect(sx.col_repos).toContain('{{n}}');
   });
 });

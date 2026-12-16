@@ -25,7 +25,6 @@ import { exerciseById } from '../../../lib/menus/muscuExercises';
 import AnimLoop from './AnimLoop';
 import ColonneEtapes from './ColonneEtapes';
 import ChronoRepos from './ChronoRepos';
-import { animFor } from '../../../lib/menus/muscuAnim';
 import { etapesApres, nSur } from '../../../lib/menus/muscuColonne';
 import TempoControl, { useTempo } from './TempoControl';
 import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
@@ -467,11 +466,8 @@ export default function PlayerLandscape({
           (e.rest || 90);
   }
   const minLeft = Math.max(1, Math.round(left / 60));
-  // Colonne des étapes (environ 27 % de la largeur couchée) et hauteurs de ses images, bornées à l'écran.
+  // Colonne des étapes, infos seulement (environ 27 % de la largeur couchée).
   const colW = Math.round(Math.min(240, Math.max(170, H * 0.27)));
-  const libre = Math.max(120, W - 32 - 52 - 21 - 32 - (prenom ? 20 : 0));
-  const hautVignette = Math.round(Math.min(colW * 0.56, libre * 0.56));
-  const hautSuivant = Math.round(Math.min(colW * 0.44, libre * 0.44));
   const chronoGrand = Math.round(Math.max(90, Math.min(200, W - 200)));
   // Plein écran : toutes les étapes suivantes jusqu'à la fin de la séance (demande du 16/12). En série : repos
   // qui suit, série suivante, exercice suivant… ; pendant le repos : la série qui vient puis la suite.
@@ -482,17 +478,15 @@ export default function PlayerLandscape({
       : etapesApres(active, cur, pick, restAfter);
   let avant = phase === 'rest' ? (sameNext ? cur.i : -1) : cur.i;
   const suivants = etapes.map((e) => {
-    if (e.type === 'repos') return { repos: e.secondes, nom: t('muscu.wk_rest_pill', { time: `${e.secondes} s` }) };
+    if (e.type === 'repos')
+      return { repos: e.secondes, nom: t('muscu.sx.col_repos', { defaultValue: 'Repos · {{n}} s', n: e.secondes }) };
     const xe = exs[e.i];
     const memeEx = e.i === avant;
     avant = e.i;
-    if (memeEx) return { anim: animFor(xe.exId), nom: t('muscu.av_wk_p_set', { n: e.j + 1, total: xe.sets.length }) };
+    if (memeEx) return { nom: t('muscu.av_wk_p_set', { n: e.j + 1, total: xe.sets.length }) };
     const ee = exerciseById(xe.exId);
     const but = targetOf(xe, xe.sets[e.j]);
-    return {
-      anim: animFor(xe.exId),
-      nom: `${exName(xe.exId)} · ${xe.sets.length} × ${ee && ee.unit === 'sec' ? `${but} s` : but}`,
-    };
+    return { nom: `${exName(xe.exId)} · ${xe.sets.length} × ${ee && ee.unit === 'sec' ? `${but} s` : but}` };
   });
   const curKg = inheritedKg(x, cur.j);
   const info = setInfo ? setInfo(x.exId, curKg, target) : null;
@@ -522,10 +516,8 @@ export default function PlayerLandscape({
                 <ColonneEtapes
                   t={t}
                   largeur={colW}
-                  hautVignette={hautVignette}
-                  hautSuivant={hautSuivant}
+                  nom={exName(x.exId)}
                   repos={phase === 'rest' ? rest : null}
-                  anim={animationSource}
                   serie={{ label: t('muscu.sx.col_serie', 'Série'), valeur: nSur(cur.j + 1, x.sets.length) }}
                   reps={
                     sec

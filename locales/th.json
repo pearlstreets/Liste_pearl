@@ -3769,7 +3769,8 @@
         "col_recup": "เวลาพัก",
         "col_secondes": "{{n}} วินาที",
         "col_seconde": "{{n}} วินาที",
-        "col_echauffement": "วอร์มอัพ"
+        "col_echauffement": "วอร์มอัพ",
+        "col_repos": "พัก · {{n}} วิ"
       },
       "mp_annuler": "เลิกทำ",
       "mp_auto": "ให้แอปปรับให้ทุกสัปดาห์",

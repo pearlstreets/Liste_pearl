@@ -3771,7 +3771,8 @@
         "col_recup": "Hersteltijd",
         "col_secondes": "{{n}} seconden",
         "col_seconde": "{{n}} seconde",
-        "col_echauffement": "Opwarming"
+        "col_echauffement": "Opwarming",
+        "col_repos": "Rust · {{n}} s"
       },
       "mp_annuler": "Ongedaan maken",
       "mp_auto": "De app elke week laten aanpassen",

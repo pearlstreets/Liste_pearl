@@ -3771,7 +3771,8 @@
         "col_recup": "Erholungszeit",
         "col_secondes": "{{n}} Sekunden",
         "col_seconde": "{{n}} Sekunde",
-        "col_echauffement": "Aufwärmen"
+        "col_echauffement": "Aufwärmen",
+        "col_repos": "Pause · {{n}} s"
       },
       "mp_annuler": "Rückgängig",
       "mp_auto": "Die App jede Woche anpassen lassen",
