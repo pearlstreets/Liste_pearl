@@ -229,6 +229,52 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('lanceDepart={enchainement}');
     expect(src).toContain('onPause={setPaused}');
   });
+  test('ronds compacts icône seule dans les coins de l’image, même rond pour la vidéo et le son (16/12)', () => {
+    const b = lire('components/menus/muscu/BoutonVideo.js');
+    expect(b).toContain('export const TAILLE_ROND = 40;');
+    expect(b).toContain("const FOND_ROND = 'rgba(255,255,255,0.86)';");
+    expect(b).toContain('accessibilityLabel={label}');
+    expect(b).toContain("commencer: 'muscu.av_today_start'");
+    expect(b).toContain("pause: 'muscu.av_wk_p_pause'");
+    expect(b).toContain("reprendre: 'muscu.av_wk_p_resume'");
+    // libellé seulement avant le premier départ
+    expect(b).toContain("if (!(libelle && etat === 'commencer'))");
+    expect(lire('components/menus/muscu/BoutonSon.js')).toContain('<RondVideo');
+    expect(src).not.toContain('size={36}');
+    expect(src).toContain('libelle={libelleDepart}');
+    expect(src).toContain('bandeSousImage >= TAILLE_ROND + 8');
+    const p = lire('components/menus/muscu/PlayerLandscape.js');
+    expect(p).toContain('style={[s.departStage, coinsImage.gauche]}');
+    expect(p).toContain('style={[s.sonStage, coinsImage.droite]}');
+  });
+  test('plein écran : coins bas de l’image 16:9 en contain, pas les bords de la zone', () => {
+    const fichier = lire('components/menus/muscu/PlayerLandscape.js');
+    const corps = fichier.slice(fichier.indexOf('export function coinsImage169'), fichier.indexOf('/**\n * Props :'));
+    // eslint-disable-next-line no-new-func
+    const coins = new Function(`${corps.replace('export ', '')}; return coinsImage169;`)();
+    // zone plus large que l'image (bandes à gauche et à droite)
+    expect(coins({ w: 526, h: 200 })).toEqual({
+      gauche: { left: 8 + 85, bottom: 8 },
+      droite: { right: 8 + 85, bottom: 8 },
+    });
+    // zone plus haute que l'image (bandes en haut et en bas)
+    expect(coins({ w: 320, h: 300 })).toEqual({
+      gauche: { left: 8, bottom: 8 + 60 },
+      droite: { right: 8, bottom: 8 + 60 },
+    });
+    expect(coins({ w: 0, h: 0 })).toEqual({ gauche: null, droite: null });
+  });
+  test('passage au plein écran pendant une série : le compte continue, et revient au portrait', () => {
+    const p = lire('components/menus/muscu/PlayerLandscape.js');
+    expect(src).toContain('compteDepart={clockOn ? { key: repKey, n: repCount } : null}');
+    expect(src).toContain('onCompte={reprendreCompte}');
+    expect(src).toContain('if (k !== repKeyRef.current) return;');
+    expect(p).toContain('const [count, setCount] = useState(depart ? depart.n : 0);');
+    expect(p).toContain("return c0 && `${c0.i}-${c0.j}` === compteDepart.key ? compteDepart : null;");
+    // pas de second « un » au départ : l'horloge connaît déjà la série
+    expect(p).toContain('key: depart ? depart.key : null');
+    expect(p).toContain('if (onCompteRef.current && cur) onCompteRef.current(key, count);');
+  });
   test('repos en pause : bandeau, chrono et colonne figés', () => {
     expect(lire('components/menus/muscu/SeanceParts.js')).toContain('if (gele) return undefined;');
     expect(lire('components/menus/muscu/ChronoRepos.js')).toContain('if (!end || gel != null) return undefined;');

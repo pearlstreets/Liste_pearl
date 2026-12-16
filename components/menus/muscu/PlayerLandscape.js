@@ -62,6 +62,19 @@ const SLOP = { top: 6, bottom: 6, left: 4, right: 4 };
 export { findCursor, targetOf };
 
 /**
+ * Décalage des ronds pour les poser dans les coins bas de l'image 16:9 affichée en contain dans la zone
+ * { w, h } (bandes vides à gauche et à droite, ou en haut et en bas) ; zone pas encore mesurée : bords à 8.
+ */
+export function coinsImage169({ w, h }) {
+  if (!(w > 0 && h > 0)) return { gauche: null, droite: null };
+  const imgW = Math.min(w, (h * 16) / 9);
+  const imgH = (imgW * 9) / 16;
+  const bx = Math.max(0, Math.round((w - imgW) / 2));
+  const by = Math.max(0, Math.round((h - imgH) / 2));
+  return { gauche: { left: 8 + bx, bottom: 8 + by }, droite: { right: 8 + bx, bottom: 8 + by } };
+}
+
+/**
  * Props :
  *  - onClose : retour à l'écran portrait ;
  *  - onFinish : appelé quand la dernière série est faite (sinon onClose) ;
@@ -72,6 +85,8 @@ export { findCursor, targetOf };
  *  - lanceDepart : séance déjà lancée avec « Commencer » sur l'écran portrait (absent : part tout seul, comme
  *    avant) ; sinon rien ne démarre avant « Commencer » (bouton en bas à gauche de la vidéo, demande du 16/12) ;
  *  - pauseDepart, onPause(p) : pause partagée avec l'écran portrait ; onLancer : « Commencer » touché ici ;
+ *  - compteDepart { key, n } : répétitions déjà comptées sur l'écran portrait pour la série en cours (le compte
+ *    continue au lieu de repartir de zéro) ; onCompte(key, n) : le compte rendu à l'écran portrait ;
  *  - animationSource : animation 3D de l'exercice en cours (lib/menus/muscuAnim.js), { count, fps } : une
  *    boucle d'images = une répétition, calée sur le compteur. Sans source, une silhouette simple est dessinée.
  * Une seule horloge par répétition (rythme réglable) pilote le compteur, l'image de l'animation et la voix ;
@@ -91,6 +106,8 @@ export default function PlayerLandscape({
   pauseDepart,
   onLancer,
   onPause,
+  compteDepart,
+  onCompte,
 }) {
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -108,6 +125,9 @@ export default function PlayerLandscape({
   const [recordAt, setRecordAt] = useState(0);
   // Haut de l'animation sous le titre (mesuré) : la carte en cours de la colonne commence au même niveau.
   const [hautTitre, setHautTitre] = useState(52);
+  // Taille de la zone de l'animation (mesurée) : les ronds se posent dans les coins de l'image 16:9 en contain,
+  // pas aux bords de la zone (demande du 16/12).
+  const [stageDim, setStageDim] = useState({ w: 0, h: 0 });
   useEffect(() => {
     if (!recordAt) return undefined;
     const id = setTimeout(() => setRecordAt(0), 1500);
@@ -128,7 +148,18 @@ export default function PlayerLandscape({
   useEffect(() => {
     if (onPauseRef.current) onPauseRef.current(paused);
   }, [paused]);
-  const [count, setCount] = useState(0);
+  // Série lancée sur l'écran portrait : le compte reprend où il en était (même série), sans « un » de départ.
+  const [depart] = useState(() => {
+    if (!compteDepart || !(compteDepart.n > 0) || !active) return null;
+    let c0;
+    try {
+      c0 = cursorOf ? cursorOf(active) : findCursor(active);
+    } catch {
+      c0 = findCursor(active);
+    }
+    return c0 && `${c0.i}-${c0.j}` === compteDepart.key ? compteDepart : null;
+  });
+  const [count, setCount] = useState(depart ? depart.n : 0);
   const [rest, setRest] = useState({ end: 0, total: 1 }); // gel : ms restantes figées pendant la pause
   // Son de début du repos en attente (après le son de série) : annulé si le repos est passé ou l'écran fermé.
   const phaseRef = useRef(phase);
@@ -279,11 +310,17 @@ export default function PlayerLandscape({
   // changement de rythme, remise à zéro à chaque nouvelle série. Elle fait avancer le compteur et l'image.
   const nFrames = (animationSource && animationSource.count) || 0;
   const [fi, setFi] = useState(0);
-  const clockRef = useRef({ start: null, frac: 0, key: null });
+  const clockRef = useRef({ start: null, frac: 0, key: depart ? depart.key : null });
   const targetRef = useRef(target);
   targetRef.current = target;
   const countRef = useRef(0);
   countRef.current = count;
+  // Compte rendu à l'écran portrait : en revenant, la série continue au même compte.
+  const onCompteRef = useRef(onCompte);
+  onCompteRef.current = onCompte;
+  useEffect(() => {
+    if (onCompteRef.current && cur) onCompteRef.current(key, count);
+  }, [key, count]);
   const running = lance && phase === 'work' && !paused && !!cur;
   useEffect(() => {
     if (!running) return undefined;
@@ -470,6 +507,7 @@ export default function PlayerLandscape({
     setRest((r) => gelerRepos(r, p, Date.now()));
   };
   const etatVideo = boutonVideo({ enchainement: lance, paused });
+  const coinsImage = coinsImage169(stageDim);
 
   // Retour Android pendant une série commencée : pause et confirmation (les répétitions comptées de la série
   // en cours ne sont pas gardées en quittant) ; sinon retour direct à l'écran portrait.
@@ -599,7 +637,14 @@ export default function PlayerLandscape({
                   <IconBtn nav name="close" onPress={onClose} label={t('muscu.wk_close')} />
                 </View>
                 <View style={s.trait} />
-                <View style={s.stage} onLayout={(e) => setHautTitre(Math.round(e.nativeEvent.layout.y))}>
+                <View
+                  style={s.stage}
+                  onLayout={(e) => {
+                    const l = e.nativeEvent.layout;
+                    setHautTitre(Math.round(l.y));
+                    setStageDim({ w: Math.round(l.width), h: Math.round(l.height) });
+                  }}
+                >
                   {phase === 'work' ? (
                     <>
                       {/* Toucher l'animation compte la répétition. */}
@@ -644,16 +689,15 @@ export default function PlayerLandscape({
                   ) : (
                     <ChronoRepos rest={rest} size={chronoGrand} texte t={t} />
                   )}
-                  {/* Son (voix, musique, bruitages) en bas à droite de l'animation ou du chrono (demande du 16/12) */}
-                  {/* Commencer, puis Pause / Reprendre, en bas à gauche de la vidéo ou du chrono (demande du 16/12) */}
+                  {/* Ronds compacts dans les coins bas de l'image : Commencer, puis Pause / Reprendre à gauche, son
+                      (voix, musique, bruitages) à droite (demande du 16/12) */}
                   <BoutonVideo
                     t={t}
                     etat={etatVideo}
                     onPress={etatVideo === 'commencer' ? commencer : basculerPause}
-                    size={36}
-                    style={s.departStage}
+                    style={[s.departStage, coinsImage.gauche]}
                   />
-                  <BoutonSon t={t} size={36} style={s.sonStage} />
+                  <BoutonSon t={t} style={[s.sonStage, coinsImage.droite]} />
                 </View>
                 {/* Rythme hors de l'image, sous l'animation, sur une ligne : rien ne cache le personnage (16/12) */}
                 {phase === 'work' && !sec ? (

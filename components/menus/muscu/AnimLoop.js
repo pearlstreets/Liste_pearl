@@ -11,6 +11,8 @@ import { prefetchAll, isReady } from '../../../lib/menus/muscuPrefetch';
 import { creerStyles } from '../../ui/apparence';
 
 const PREFETCH_LIMIT = 4;
+/** Fond clair des images de l'animation : une boîte plus haute que l'image (contain) garde le même fond. */
+export const FOND_ANIM = '#F4F1E9';
 
 /** Vignette fixe d'un exercice, 64 x 36 par défaut. */
 export function AnimPoster({ anim, width = 64, height = 36, radius = 10, resizeMode = 'cover', style }) {

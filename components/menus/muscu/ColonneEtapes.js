@@ -48,7 +48,8 @@ export function ResteRepos({ end, gel, t, style }) {
  *    « 3/6 », ou la durée) ; court : libellé court quand le long ne tient pas ; repsA11y : libellé lu ;
  *  - enPause : série en pause (chiffre des répétitions estompé) ;
  *  - suivant : carte suivante, { repos: secondes } ou { nom, detail, anim } (null : rien après) ;
- *  - reste : paysage, liste « À suivre » ({ repos } ou { nom, detail }) ; absent en portrait.
+ *  - reste : paysage, liste « À suivre » ({ repos } ou { nom, detail }) ; absent en portrait ;
+ *  - onHautEnCours(h) : hauteur mesurée de la carte en cours (portrait : l'animation prend cette hauteur).
  */
 export function ColonneEtapesVue({
   t,
@@ -64,6 +65,7 @@ export function ColonneEtapesVue({
   enPause = false,
   suivant,
   reste,
+  onHautEnCours,
 }) {
   const recup = t('muscu.sx.col_recup', 'Temps de récupération');
   const sec = (n) => t('muscu.sx.col_s', { defaultValue: '{{n}} s', n });
@@ -94,7 +96,10 @@ export function ColonneEtapesVue({
   );
 
   const enCours = (
-    <View style={s.carteEnCours}>
+    <View
+      style={s.carteEnCours}
+      onLayout={onHautEnCours ? (e) => onHautEnCours(Math.round(e.nativeEvent.layout.height)) : undefined}
+    >
       <View style={s.dedans}>
         <View style={[s.image, { height: hautVignette }]}>
           {repos ? (

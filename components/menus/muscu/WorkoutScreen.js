@@ -53,11 +53,11 @@ import ColonneEtapes from './ColonneEtapes';
 import ChronoRepos from './ChronoRepos';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
 import BoutonSon from './BoutonSon';
-import BoutonVideo from './BoutonVideo';
+import BoutonVideo, { TAILLE_ROND } from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
 import PlayerLandscape from './PlayerLandscape';
-import AnimLoop from './AnimLoop';
+import AnimLoop, { FOND_ANIM } from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
 import { animFor } from '../../../lib/menus/muscuAnim';
 import {
@@ -383,6 +383,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const colW = Math.round(Math.max(132, (largeurEcran - 2 * TAILLES.marge) * 0.38));
   // Largeur du visuel à droite de la colonne (animation 16:9 ou grand chrono, en haut, face à la carte en cours).
   const sceneW = Math.max(0, largeurEcran - colW - 2 * TAILLES.marge - ESPACE.m - 4);
+  // Animation de la hauteur de la carte en cours (mesurée), alignée en haut avec elle : boîte presque carrée sur
+  // le même fond clair que l'image (16:9 en contain, jamais rognée), plus de vide sous elle (demande du 16/12).
+  const [hautEnCours, setHautEnCours] = useState(0);
+  const hautAnim = hautEnCours || Math.round(colW * 0.62) + 120;
+  // Libellé « Commencer » à côté du rond seulement si le rond et le texte tiennent dans le fond vide sous l'image
+  // (rien sur le personnage) et entre les deux ronds ; sinon le rond seul.
+  const bandeSousImage = (hautAnim - (sceneW * 9) / 16) / 2;
+  const libelleDepart = bandeSousImage >= TAILLE_ROND + 8 && sceneW - 2 * (TAILLE_ROND + 16) >= 90;
   // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
   useEffect(() => {
     marquerSeanceAffichee(true);
@@ -822,6 +830,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setReps((p) => ({ key: repKey, n: Math.min(repTarget, (p.key === repKey ? p.n : 0) + 1) }));
   };
   const repsReached = clockOn && repCount >= repTarget;
+  /** Retour du plein écran : la série continue au compte atteint là-bas (même série), pas à l'ancien. */
+  const repKeyRef = useRef(repKey);
+  repKeyRef.current = repKey;
+  const reprendreCompte = useCallback((k, n) => {
+    if (k !== repKeyRef.current) return;
+    setReps((p) => (p.key === k && p.n === n ? p : { key: k, n }));
+  }, []);
 
   const startRest = (sec, fromI, warm) => {
     const at = Date.now();
@@ -1543,11 +1558,17 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   }
                   enPause={paused}
                   suivant={suivantCol}
+                  onHautEnCours={setHautEnCours}
                 />
                 <View style={s.scene}>
                   {/* Le visuel seulement : animation (ou grand chrono au repos) en haut, alignée sur le haut de la
-                      carte en cours ; son (voix, musique, bruitages) en bas à droite (demande du 16/12). */}
-                  <View style={s.animCadre}>
+                      carte en cours et de sa hauteur ; ronds dans les coins bas de l'image (demande du 16/12). */}
+                  <View
+                    style={[
+                      s.animCadre,
+                      !rest && cAnim ? { height: hautAnim, backgroundColor: FOND_ANIM } : { minHeight: hautAnim },
+                    ]}
+                  >
                     {rest ? (
                       <ChronoRepos
                         rest={{ end: rest.end, total: rest.total, gel: rest.gel }}
@@ -1567,17 +1588,16 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         style={s.animScene}
                       />
                     ) : null}
-                    {/* Commencer, puis Pause / Reprendre, en bas à gauche (symétrique du son, demande du 16/12) */}
+                    {/* Ronds compacts icône seule : Commencer, puis Pause / Reprendre, coin bas-gauche de l'image ;
+                        son coin bas-droit (demande du 16/12) */}
                     <BoutonVideo
                       t={t}
                       etat={etatVideo}
                       onPress={onBoutonVideo}
-                      size={36}
-                      compact={sceneW < 150}
-                      maxWidth={Math.max(36, sceneW - 60)}
-                      style={s.departScene}
+                      libelle={libelleDepart}
+                      style={[s.departScene, { maxWidth: Math.max(TAILLE_ROND, sceneW - TAILLE_ROND - 24) }]}
                     />
-                    <BoutonSon t={t} size={36} style={s.sonScene} />
+                    <BoutonSon t={t} style={s.sonScene} />
                   </View>
                 </View>
               </View>
@@ -2240,6 +2260,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             pauseDepart={enchainement && paused}
             onLancer={() => setEnchainement(true)}
             onPause={setPaused}
+            compteDepart={clockOn ? { key: repKey, n: repCount } : null}
+            onCompte={reprendreCompte}
             animationSource={cursor ? animFor(active.exercises[cursor.i].exId) : null}
             setInfo={setInfo}
             prevRecords={prevRecs}
@@ -2304,8 +2326,8 @@ const s = creerStyles(() => ({
   scene: { flex: 1, marginLeft: ESPACE.m + 4, minHeight: 180, alignItems: 'center', justifyContent: 'flex-start', backgroundColor: A.bg },
   sonScene: { position: 'absolute', right: 8, bottom: 8 },
   departScene: { position: 'absolute', left: 8, bottom: 8 },
-  animScene: { width: '100%', backgroundColor: 'transparent' },
-  animCadre: { width: '100%', alignItems: 'center', minHeight: 56 },
+  animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
+  animCadre: { width: '100%', alignItems: 'center' },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -332,7 +332,11 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(por).toContain('anim={cAnim}');
     expect(por).toContain('nom={exName(cx.exId)}');
     expect(por).toContain('suivant={suivantCol}');
-    expect(por).toContain('<View style={s.animCadre}>');
+    expect(por).toContain('s.animCadre,');
+    // animation de la hauteur de la carte en cours (mesurée), même fond clair que l'image (16/12)
+    expect(por).toContain('onHautEnCours={setHautEnCours}');
+    expect(por).toContain('!rest && cAnim ? { height: hautAnim, backgroundColor: FOND_ANIM } : { minHeight: hautAnim }');
+    expect(lire('components/menus/muscu/ColonneEtapes.js')).toContain('onHautEnCours(Math.round(e.nativeEvent.layout.height))');
     expect(por).not.toContain('s.sousTitre');
     expect(por).toContain('sansChrono={!!cursor}');
     expect(por).toContain('...etapesApres(active, cursor, pickCol, restAfter, 2)');
@@ -349,7 +353,8 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(pay).toContain('reste={colonne.reste}');
     expect(pay).toContain('const colonne = colonneVideo(etapes, exs, {');
     expect(pay).toContain('paddingTop: Math.max(0, hautTitre - (prenom ? 20 : 0))');
-    expect(pay).toContain('onLayout={(e) => setHautTitre(Math.round(e.nativeEvent.layout.y))}');
+    expect(pay).toContain('setHautTitre(Math.round(l.y));');
+    expect(pay).toContain('setStageDim({ w: Math.round(l.width), h: Math.round(l.height) });');
     expect(pay).not.toContain('s.sousTitre');
     expect(pay).toContain('t(\'muscu.av_wk_p_ex\', { n: cur.i + 1, total: exs.length })');
     expect(pay).toContain('valeur: `${Math.max(0, Math.min(count, target))} s / ${target} s`,');
@@ -360,7 +365,7 @@ describe('écrans câblés (demande du 16/12)', () => {
   });
   test('paysage : le Rythme n’est plus sur l’image, sous l’animation sur une ligne, toujours là en série', () => {
     const stage = pay.indexOf('<View style={s.stage}');
-    const finStage = pay.indexOf('<BoutonSon t={t} size={36} style={s.sonStage} />', stage);
+    const finStage = pay.indexOf('<BoutonSon t={t} style={[s.sonStage, coinsImage.droite]} />', stage);
     expect(finStage).toBeGreaterThan(stage);
     const tempo = pay.indexOf('<TempoControl value={tempo} onChange={changeTempo} style={s.tempoLigne} />');
     expect(tempo).toBeGreaterThan(finStage);
@@ -375,7 +380,7 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(pay).not.toContain('SoundPills');
     expect(por.match(/<BoutonSon /g)).toHaveLength(1);
     const scene = por.indexOf('<View style={s.scene}>');
-    expect(por.indexOf('<BoutonSon t={t} size={36} style={s.sonScene} />', scene)).toBeGreaterThan(scene);
+    expect(por.indexOf('<BoutonSon t={t} style={s.sonScene} />', scene)).toBeGreaterThan(scene);
     expect(por).toContain("sonScene: { position: 'absolute', right: 8, bottom: 8 }");
     const entete = por.slice(por.indexOf('style={s.header}'), por.indexOf('{prenom ? ('));
     expect(entete).not.toContain('<BoutonSon');

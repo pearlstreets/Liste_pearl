@@ -1,15 +1,14 @@
 // Bouton son de la séance, en bas à droite de l'animation (portrait et plein écran, demande du 16/12) : une touche coupe la musique, la voix (un-deux compris) et
 // les bruitages ; une autre les rallume. Musique et voix : réglage partagé de muscuAudio (toggleSoundPref) ;
-// bruitages : réglage de lib/natif/sons.js (definirSons). Haut-parleur barré quand tout est coupé. Petit rond
-// blanc ombré de 44 points ; style : sa position dans la zone de l'animation.
+// bruitages : réglage de lib/natif/sons.js (definirSons). Haut-parleur barré quand tout est coupé. Petit
+// rond icône seule, le même que le bouton de la vidéo (RondVideo) ; style : sa position dans le coin de l'image.
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
-import { A, IconBtn } from './kit';
+import { RondVideo, TAILLE_ROND } from './BoutonVideo';
 import { muscuAudioAvailable, useSoundPrefs } from '../../../services/muscuAudio';
 import { definirSons, sonsActifs, surSons } from '../../../lib/natif/sons';
 import { sonGlobal } from './seanceRegles';
 
-export default function BoutonSon({ t, size = 44, style }) {
+export default function BoutonSon({ t, size = TAILLE_ROND, style }) {
   const prefs = useSoundPrefs();
   const [bruitages, setBruitages] = useState(sonsActifs);
   useEffect(() => surSons(setBruitages), []);
@@ -20,21 +19,12 @@ export default function BoutonSon({ t, size = 44, style }) {
     definirSons(cible);
   };
   return (
-    <View style={[ombre, { borderRadius: size / 2, backgroundColor: A.card }, style]}>
-      <IconBtn
-        name={allume ? 'volume-high-outline' : 'volume-mute-outline'}
-        onPress={basculer}
-        label={t(allume ? 'muscu.sx.son_couper' : 'muscu.sx.son_remettre')}
-        size={size}
-      />
-    </View>
+    <RondVideo
+      icone={allume ? 'volume-high-outline' : 'volume-mute-outline'}
+      onPress={basculer}
+      label={t(allume ? 'muscu.sx.son_couper' : 'muscu.sx.son_remettre')}
+      size={size}
+      style={style}
+    />
   );
 }
-
-const ombre = {
-  shadowColor: '#000',
-  shadowOpacity: 0.18,
-  shadowRadius: 6,
-  shadowOffset: { width: 0, height: 2 },
-  elevation: 4,
-};
