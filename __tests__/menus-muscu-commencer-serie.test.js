@@ -206,6 +206,11 @@ describe('écran portrait câblé', () => {
     expect(f).toContain('label={t(CLE_VIDEO[etatVideo] || CLE_VIDEO.commencer)}');
     expect(f).toContain('onPress={onBoutonVideo}');
     expect(f.indexOf('onPress={onDonePress}')).toBeLessThan(f.indexOf('onPress={onBoutonVideo}'));
+    // choix C : ⏮ rond, grand bouton, ⏭ rond
+    const r = f.slice(f.indexOf('s.basRangee'));
+    expect(r.indexOf('play-skip-back')).toBeLessThan(r.indexOf('onPress={onBoutonVideo}'));
+    expect(r.indexOf('onPress={onBoutonVideo}')).toBeLessThan(r.indexOf('play-skip-forward'));
+    expect(r).toContain('onPress={rest ? restStop : () => skipEx(cursor.i)}');
     expect(lire('components/menus/muscu/BoutonVideo.js')).toContain('export const CLE = {');
   });
   test('« un » au lancement (horloge remise à zéro), voix coupée par le réglage Voix, rien en secondes', () => {

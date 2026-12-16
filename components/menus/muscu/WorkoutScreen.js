@@ -2028,12 +2028,35 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     style={s.doneHi}
                   />
                 ) : (
-                  <BlackButton
-                    label={t(CLE_VIDEO[etatVideo] || CLE_VIDEO.commencer)}
-                    icon={etatVideo === 'pause' ? 'pause' : 'play'}
-                    onPress={onBoutonVideo}
-                    disabled={busy}
-                  />
+                  // Choix C du 16/12 : ⏮ rond, grand Commencer / Pause / Reprendre, ⏭ rond (mêmes actions que la rangée).
+                  <View style={s.basRangee}>
+                    <TouchableOpacity
+                      onPress={() => prevEx >= 0 && jumpTo(prevEx)}
+                      disabled={prevEx < 0}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('muscu.wk_col_prev')}
+                      style={[s.basRond, prevEx < 0 && s.basRondOff]}
+                    >
+                      <Ionicons name="play-skip-back" size={20} color={A.ink} />
+                    </TouchableOpacity>
+                    <View style={s.basGrand}>
+                      <BlackButton
+                        label={t(CLE_VIDEO[etatVideo] || CLE_VIDEO.commencer)}
+                        icon={etatVideo === 'pause' ? 'pause' : 'play'}
+                        onPress={onBoutonVideo}
+                        disabled={busy}
+                      />
+                    </View>
+                    <TouchableOpacity
+                      onPress={rest ? restStop : () => skipEx(cursor.i)}
+                      disabled={!rest && skipTarget(active, cursor.i) === null}
+                      accessibilityRole="button"
+                      accessibilityLabel={t(rest ? 'muscu.wk_rest_skip' : 'muscu.av_wk_p_next')}
+                      style={[s.basRond, !rest && skipTarget(active, cursor.i) === null && s.basRondOff]}
+                    >
+                      <Ionicons name="play-skip-forward" size={20} color={A.ink} />
+                    </TouchableOpacity>
+                  </View>
                 )}
               </Animated.View>
               {ensuiteLect ? (
@@ -2450,6 +2473,17 @@ const s = creerStyles(() => ({
   },
   repBtnTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
   doneHi: { backgroundColor: A.greenMid },
+  basRangee: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.s },
+  basGrand: { flex: 1 },
+  basRond: {
+    width: TAILLES.bouton,
+    height: TAILLES.bouton,
+    borderRadius: TAILLES.bouton / 2,
+    backgroundColor: A.rest,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  basRondOff: { opacity: 0.4 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: 8 },
   headBars: { flex: 1, marginHorizontal: ESPACE.s },
   headCount: { ...TYPE.label, marginRight: 6, fontVariant: ['tabular-nums'] },
