@@ -208,10 +208,9 @@ describe('écran portrait câblé', () => {
     expect(src).toContain("if (voiceOn.current && !cSec) playBeat('tac')");
     expect(src).toContain('if (r.beat && voiceOn.current && !cSec) playBeat(r.beat)');
   });
-  test('bouton de la vidéo en bas à gauche, le son en bas à droite ; enchaînement et pause câblés', () => {
-    expect(src).toContain('<BoutonVideo');
-    expect(src).toContain("departScene: { position: 'absolute', left: 8, bottom: 8 }");
-    expect(src).toContain("sonScene: { position: 'absolute', right: 8, bottom: 8 }");
+  test('bouton de la vidéo et son dans la rangée du lecteur ; enchaînement et pause câblés', () => {
+    expect(src).toContain('etat={etatVideo}');
+    expect(src).toContain('onPlay={onBoutonVideo}');
     expect(src).toContain('if (lanceSeule) lancerRef.current(false)');
     expect(src).toContain('setRest((r) => gelerRepos(r, p, Date.now()))');
     expect(src).toContain('onPress={basculerPause}');
@@ -241,12 +240,10 @@ describe('écran portrait câblé', () => {
     expect(b).toContain("if (!(libelle && etat === 'commencer'))");
     expect(lire('components/menus/muscu/BoutonSon.js')).toContain('<RondVideo');
     expect(src).not.toContain('size={36}');
-    // portrait : rond seul (un libellé à côté serait posé sur l'image), calé sur les coins de l'image mesurée
+    // portrait : plus rien posé sur l'image, rond dans la rangée du lecteur (design 3, 16/12)
     expect(src).not.toContain('libelle={');
-    expect(src).toContain('style={[s.departScene, coinsScene.gauche]}');
-    expect(src).toContain("import PlayerLandscape, { coinsImage169 } from './PlayerLandscape';");
-    expect(src).toContain('coinsImage169({ w: dimScene.w || sceneW, h: dimScene.w ? dimScene.h : hautAnim })');
-    expect(src).toContain('setDimScene({ w: Math.round(l.width), h: Math.round(l.height) });');
+    expect(src).not.toContain('coinsImage169');
+    expect(src).not.toContain('setDimScene');
     const p = lire('components/menus/muscu/PlayerLandscape.js');
     expect(p).toContain('style={[s.departStage, coinsImage.gauche]}');
     expect(p).toContain('style={[s.sonStage, coinsImage.droite]}');
@@ -288,16 +285,16 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('onDoneRef.current = onDonePress');
     expect(src).toContain('if (valideSeule) onDoneRef.current()');
   });
-  test('compteur dans le bandeau jaune de la colonne des étapes, pastilles, son sur l’animation, flamme, carte à partager', () => {
-    // colonne à gauche de l'animation, aucun compteur séparé (demande du 16/12)
-    const col = src.indexOf('<ColonneEtapes');
-    expect(col).toBeGreaterThan(-1);
-    expect(src.indexOf('<AnimLoop', col)).toBeGreaterThan(col);
+  test('compteur dans la carte jaune du lecteur, pastilles, son, flamme, carte à partager', () => {
+    // lecteur sous l'animation, aucun compteur séparé (design 3, 16/12)
+    const anim = src.indexOf('<AnimLoop');
+    expect(anim).toBeGreaterThan(-1);
+    expect(src.indexOf('<LecteurPortrait', anim)).toBeGreaterThan(anim);
     expect(src).not.toContain('CompteurSerie');
-    expect(src).toContain('valeur: nSur(clockOn ? repCount : 0,');
+    expect(src).toContain("${nSur(clockOn ? repCount : 0, inWarm && wCur ? wCur.reps : repTarget)}");
     expect(src).toContain('<PastillesSeries');
     expect(src).toContain('<PastillesConseils ex={cx}');
-    expect(src).toContain('<BoutonSon t={t}');
+    expect(lire('components/menus/muscu/LecteurPortrait.js')).toContain('<BoutonSon t={t}');
     expect(src).toContain("t('muscu.serie_medaille_total', { count: nbSeances, n: nbSeances })");
     expect(src).toContain('<CarteExerciceFini');
   });

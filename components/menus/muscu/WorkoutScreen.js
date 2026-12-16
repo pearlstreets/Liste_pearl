@@ -49,14 +49,12 @@ import {
 } from './kit';
 import PastillesConseils from './PastillesConseils';
 import PastillesSeries from './PastillesSeries';
-import ColonneEtapes from './ColonneEtapes';
 import ChronoRepos from './ChronoRepos';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
-import BoutonSon from './BoutonSon';
-import BoutonVideo from './BoutonVideo';
+import LecteurPortrait, { partSerie } from './LecteurPortrait';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
-import PlayerLandscape, { coinsImage169 } from './PlayerLandscape';
+import PlayerLandscape from './PlayerLandscape';
 import AnimLoop, { FOND_ANIM } from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
 import { animFor } from '../../../lib/menus/muscuAnim';
@@ -146,9 +144,12 @@ import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
 import { marquerSeanceAffichee } from '../../../lib/menus/muscuResume';
 import { actionValider, lireEchauffements, noterEchauffements, sonPendantSerie } from './seanceRegles';
-import { creerStyles } from '../../ui/apparence';
+import { creerStyles, selonMode } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
+
+// Fond de l'écran du lecteur au repos (chrono bordeaux lisible, thème sombre compris).
+const FOND_REPOS = () => selonMode('#F0F1EF', '#1F2225');
 
 // Exercices tenus avec UN seul haltère : la charge n'est pas « par haltère ».
 const ONE_DUMBBELL = [
@@ -378,19 +379,8 @@ function Summary({ result, onClose, insets }) {
 export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const insets = useSafeAreaInsets();
   const { width: largeurEcran } = useWindowDimensions();
-  // Colonne des étapes à gauche de l'animation, « comme la vidéo » (demande du 16/12) : environ 38 % de la
-  // largeur utile, 132 points au moins (iPhone SE).
-  const colW = Math.round(Math.max(132, (largeurEcran - 2 * TAILLES.marge) * 0.38));
-  // Largeur du visuel à droite de la colonne (animation 16:9 ou grand chrono, en haut, face à la carte en cours).
-  const sceneW = Math.max(0, largeurEcran - colW - 2 * TAILLES.marge - ESPACE.m - 4);
-  // Animation de la hauteur de la carte en cours (mesurée), alignée en haut avec elle : boîte presque carrée sur
-  // le même fond clair que l'image (16:9 en contain, jamais rognée), plus de vide sous elle (demande du 16/12).
-  const [hautEnCours, setHautEnCours] = useState(0);
-  const hautAnim = hautEnCours || Math.round(colW * 0.62) + 120;
-  // Boîte de l'animation mesurée : les ronds se calent sur l'image 16:9 en contain (coins bas de l'image, pas de
-  // la boîte), comme en plein écran ; repli sur la largeur calculée avant la mesure. Rond seul, sans libellé : à
-  // côté du rond, le texte serait posé sur l'image (relecture du 16/12).
-  const [dimScene, setDimScene] = useState({ w: 0, h: 0 });
+  // Lecteur portrait (design 3, 16/12) : image 16:9 en pleine largeur ; au repos, chrono à la même place.
+  const tailleChrono = Math.round(((largeurEcran - 2 * TAILLES.marge) * 9) / 16 * 0.7);
   // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
   useEffect(() => {
     marquerSeanceAffichee(true);
@@ -753,12 +743,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const repMs = cSec ? 1000 : tempo;
   const cAnim = cx ? animFor(cx.exId) : null;
   const animN = (cAnim && cAnim.count) || 0;
-  // Coins bas de l'image (16:9 en contain dans la boîte de la hauteur de la carte) ; au repos ou sans
-  // animation, coins de la boîte (left / right 8, bottom 8).
-  const coinsScene =
-    !rest && cAnim
-      ? coinsImage169({ w: dimScene.w || sceneW, h: dimScene.w ? dimScene.h : hautAnim })
-      : { gauche: null, droite: null };
   const [reps, setReps] = useState({ key: null, n: 0 });
   const repCount = reps.key === repKey ? reps.n : 0;
   // Série lancée (« Commencer » ou enchaînement) : clé de la série (`${i}-${j}`), oubliée à la validation.
@@ -1372,6 +1356,30 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             active.exercises,
             { t, nom: (x) => exName(x.exId), anim: (x) => animFor(x.exId), sec: secCol, but: butCol }
           ).suivant;
+  // Lecteur portrait (design 3, 16/12) : carte jaune « Série 1/2 · Rép. 1/6 » (échauffement, durée en secondes).
+  const serieLect = !cursor || !cx
+    ? ''
+    : inWarm
+      ? `${t('muscu.sx.col_echauffement_court', 'Échauf.')} ${nSur(wCount + 1, wSets.length)}`
+      : `${t('muscu.sx.col_serie', 'Série')} ${nSur(cursor.j + 1, cx.sets.length)}`;
+  const repsLect = !cursor || !cx || !cst
+    ? ''
+    : sec
+      ? `${t('muscu.sx.col_duree_court', 'Durée')} ${
+          clockOn ? `${Math.min(repCount, repTarget)} s / ${repTarget} s` : `${targetOf(cx, cst)} s`
+        }`
+      : `${t('muscu.sx.col_reps_court', 'Rép.')} ${nSur(clockOn ? repCount : 0, inWarm && wCur ? wCur.reps : repTarget)}`;
+  // ⏮ : l'exercice d'avant (hors superset en cours) qui a encore des séries à faire ; aucun : grisé.
+  let prevEx = -1;
+  if (cursor && cx)
+    for (let k = cursor.i - 1; k >= 0; k--) {
+      const y = active.exercises[k];
+      if (!y || (cx.superset && y.superset === cx.superset)) continue;
+      if (Array.isArray(y.sets) && y.sets.some((st) => st && !st.done)) {
+        prevEx = k;
+        break;
+      }
+    }
   const partner =
     cx && cx.superset ? active.exercises.find((y, k) => k !== cursor.i && y.superset === cx.superset) : null;
   /** « 60 kg x 10 », « 45 s » ou « PDC x 12 » pour une série de l'exercice x. */
@@ -1520,110 +1528,60 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         >
           {cursor && cx && cst ? (
             <>
-              {/* En haut : nom de la séance en gros et trait fin ; le nom de l'exercice est dans la carte en cours
-                  de la colonne (demande du 16/12) */}
+              {/* En haut : nom de la séance en gros et trait fin ; le nom de l'exercice est sous les boutons du lecteur */}
               <Text style={s.titreSeance} numberOfLines={2} maxFontSizeMultiplier={1.2}>
                 {active.name || t('muscu.av_today_sessionOfDay')}
               </Text>
               <View style={s.trait} />
-              {/* Colonne des étapes à gauche (carte en cours bordée de jaune, carte suivante grise), grande animation
-                  à droite sans rien par-dessus ; repos : grand chrono et secondes restantes. */}
-              <View style={s.etapes}>
-                <ColonneEtapes
-                  t={t}
-                  largeur={colW}
-                  hautVignette={Math.round(colW * 0.62)}
-                  hautSuivant={Math.round(colW * 0.5)}
-                  nom={exName(cx.exId)}
-                  anim={cAnim}
-                  repos={rest ? { end: rest.end, total: rest.total, gel: rest.gel } : null}
-                  serie={
-                    inWarm
-                      ? {
-                          label: t('muscu.sx.col_echauffement', 'Échauffement'),
-                          court: t('muscu.sx.col_echauffement_court', 'Échauf.'),
-                          valeur: nSur(wCount + 1, wSets.length),
-                        }
-                      : { label: t('muscu.sx.col_serie', 'Série'), valeur: nSur(cursor.j + 1, cx.sets.length) }
-                  }
-                  reps={
-                    sec
-                      ? {
-                          label: t('muscu.sx.col_duree', 'Durée'),
-                          court: t('muscu.sx.col_duree_court', 'Durée'),
-                          valeur: clockOn
-                            ? `${Math.min(repCount, repTarget)} s / ${repTarget} s`
-                            : `${targetOf(cx, cst)} s`,
-                        }
-                      : {
-                          label: t('muscu.sx.col_reps', 'Répétitions'),
-                          court: t('muscu.sx.col_reps_court', 'Rép.'),
-                          valeur: nSur(clockOn ? repCount : 0, inWarm && wCur ? wCur.reps : repTarget),
-                        }
-                  }
-                  repsA11y={
-                    sec || inWarm
-                      ? undefined
-                      : t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })
-                  }
-                  enPause={paused}
-                  suivant={suivantCol}
-                  onHautEnCours={setHautEnCours}
-                />
-                <View style={s.scene}>
-                  {/* Le visuel seulement : animation (ou grand chrono au repos) en haut, alignée sur le haut de la
-                      carte en cours et de sa hauteur ; ronds dans les coins bas de l'image (demande du 16/12). */}
-                  <View
-                    style={[
-                      s.animCadre,
-                      !rest && cAnim ? { height: hautAnim, backgroundColor: FOND_ANIM } : { minHeight: hautAnim },
-                    ]}
-                    onLayout={(e) => {
-                      const l = e.nativeEvent.layout;
-                      setDimScene({ w: Math.round(l.width), h: Math.round(l.height) });
-                    }}
-                  >
-                    {rest ? (
-                      <ChronoRepos
-                        rest={{ end: rest.end, total: rest.total, gel: rest.gel }}
-                        size={Math.round(Math.min(sceneW, 220) * 0.8)}
-                        texte
-                        vertical
-                        t={t}
-                      />
-                    ) : cAnim ? (
-                      <AnimLoop
-                        anim={cAnim}
-                        playing={!player}
-                        repMs={sec ? undefined : tempo}
-                        frame={clockOn && !cSec ? fi : undefined}
-                        radius={0}
-                        resizeMode="contain"
-                        style={s.animScene}
-                      />
-                    ) : null}
-                    {/* Ronds compacts icône seule : Commencer, puis Pause / Reprendre, coin bas-gauche de l'image ;
-                        son coin bas-droit (demande du 16/12) */}
-                    {rest ? (
-                      // Au repos : ronds sous le chrono, jamais sur « 150 secondes » (16/12)
-                      <View style={s.rondsRepos}>
-                        <BoutonVideo t={t} etat={etatVideo} onPress={onBoutonVideo} />
-                        <BoutonSon t={t} />
-                      </View>
-                    ) : (
-                      <>
-                        <BoutonVideo
-                          t={t}
-                          etat={etatVideo}
-                          onPress={onBoutonVideo}
-                          style={[s.departScene, coinsScene.gauche]}
-                        />
-                        <BoutonSon t={t} style={[s.sonScene, coinsScene.droite]} />
-                      </>
-                    )}
-                  </View>
-                </View>
+              {/* Style lecteur vidéo (design 3, demande du 16/12) : image de l'exercice en pleine largeur, rien posé
+                  dessus ; au repos, le grand chrono à la même place. Barre, boutons, nom et cartes dessous. */}
+              <View style={[s.ecran, { backgroundColor: rest ? FOND_REPOS() : FOND_ANIM }]}>
+                {rest ? (
+                  <ChronoRepos
+                    rest={{ end: rest.end, total: rest.total, gel: rest.gel }}
+                    size={tailleChrono}
+                    texte
+                    t={t}
+                  />
+                ) : cAnim ? (
+                  <AnimLoop
+                    anim={cAnim}
+                    playing={!player}
+                    repMs={sec ? undefined : tempo}
+                    frame={clockOn && !cSec ? fi : undefined}
+                    radius={0}
+                    resizeMode="contain"
+                    style={s.animScene}
+                  />
+                ) : null}
               </View>
+              <LecteurPortrait
+                t={t}
+                etat={etatVideo}
+                onPlay={onBoutonVideo}
+                onPrev={() => prevEx >= 0 && jumpTo(prevEx)}
+                prevOff={prevEx < 0}
+                onNext={rest ? restStop : () => skipEx(cursor.i)}
+                nextOff={!rest && skipTarget(active, cursor.i) === null}
+                auRepos={!!rest}
+                nom={exName(cx.exId)}
+                jaune={
+                  rest
+                    ? `${t('muscu.sx.col_recuperation', 'Récupération')} ${t('muscu.sx.col_s', {
+                        defaultValue: '{{n}} s',
+                        n: Math.round(rest.total || 0),
+                      })}`
+                    : `${serieLect} · ${repsLect}`
+                }
+                jauneA11y={
+                  rest || sec || inWarm
+                    ? undefined
+                    : `${serieLect}, ${t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })}`
+                }
+                ensuite={suivantCol}
+                part={clockOn ? partSerie(repCount, repTarget) : 0}
+                repos={rest ? { end: rest.end, total: rest.total, gel: rest.gel } : null}
+              />
               {/* Exercice terminé (toutes ses séries faites) : carte à partager pendant le repos qui suit. */}
               {rest && !rest.warm && ldFini ? (
                 <CarteExerciceFini
@@ -2345,13 +2303,16 @@ const s = creerStyles(() => ({
   labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: ESPACE.s },
   titreSeance: { fontSize: 26, lineHeight: 31, fontWeight: '800', letterSpacing: -0.6, color: A.ink, textAlign: 'center' },
   trait: { height: StyleSheet.hairlineWidth * 2, backgroundColor: A.ring, marginTop: ESPACE.s },
-  etapes: { flexDirection: 'row', alignItems: 'stretch', marginTop: ESPACE.m, marginBottom: ESPACE.m },
-  scene: { flex: 1, marginLeft: ESPACE.m + 4, minHeight: 180, alignItems: 'center', justifyContent: 'flex-start', backgroundColor: A.bg },
-  sonScene: { position: 'absolute', right: 8, bottom: 8 },
-  departScene: { position: 'absolute', left: 8, bottom: 8 },
-  rondsRepos: { flexDirection: 'row', justifyContent: 'space-between', alignSelf: 'stretch', paddingHorizontal: 8, marginTop: 8 },
+  ecran: {
+    width: '100%',
+    aspectRatio: 16 / 9,
+    marginTop: ESPACE.m,
+    borderRadius: 14,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
-  animCadre: { width: '100%', alignItems: 'center' },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',

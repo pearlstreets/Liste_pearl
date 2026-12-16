@@ -6,6 +6,7 @@ jest.mock('react-native', () => ({
   View: 'View',
   Text: 'Text',
   ScrollView: 'ScrollView',
+  TouchableOpacity: 'TouchableOpacity',
   StyleSheet: { create: (x) => x, hairlineWidth: 0.5, absoluteFillObject: {} },
   Platform: { OS: 'ios' },
 }));
@@ -16,6 +17,12 @@ jest.mock('../components/menus/muscu/kit', () => ({
 }));
 jest.mock('../components/menus/muscu/AnimLoop', () => ({ __esModule: true, default: 'AnimLoop', AnimPoster: 'AnimPoster' }));
 jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: 'Ionicons' }));
+jest.mock('../components/ui/marche', () => ({
+  MARCHE: { accent: '#D7F25C', surAccent: '#14160A' },
+  ESPACE: { xs: 4, s: 8, m: 16, l: 24 },
+}));
+jest.mock('../components/menus/muscu/BoutonSon', () => ({ __esModule: true, default: 'BoutonSon' }));
+jest.mock('../components/menus/muscu/BoutonVideo', () => ({ __esModule: true, default: 'BoutonVideo' }));
 jest.mock('../components/ui/apparence', () => ({ creerStyles: (f) => f(), selonMode: (a) => a }));
 
 const fs = require('fs');
@@ -23,6 +30,7 @@ const path = require('path');
 const React = require('react');
 const { ColonneEtapesVue, ResteRepos, tient } = require('../components/menus/muscu/ColonneEtapes');
 const ChronoMod = require('../components/menus/muscu/ChronoRepos');
+const LecteurMod = require('../components/menus/muscu/LecteurPortrait');
 const {
   etapeApres,
   etapesApres,
@@ -326,25 +334,25 @@ describe('paysage : « À suivre » sous les deux cartes', () => {
 describe('écrans câblés (demande du 16/12)', () => {
   const por = lire('components/menus/muscu/WorkoutScreen.js');
   const pay = lire('components/menus/muscu/PlayerLandscape.js');
-  test('portrait : colonne ≈ 38 % (min 132), vignettes, animation en haut, plus de sous-titre en doublon', () => {
-    expect(por).toContain('Math.max(132, (largeurEcran - 2 * TAILLES.marge) * 0.38)');
-    expect(por).toContain('hautVignette={Math.round(colW * 0.62)}');
-    expect(por).toContain('anim={cAnim}');
+  test('portrait style lecteur vidéo (design 3, 16/12) : plus de colonne, image pleine largeur, lecteur dessous', () => {
+    expect(por).not.toContain('<ColonneEtapes');
+    expect(por).not.toContain('largeurEcran - 2 * TAILLES.marge) * 0.38');
+    expect(por).toContain('<View style={[s.ecran, { backgroundColor: rest ? FOND_REPOS() : FOND_ANIM }]}>');
+    expect(por).toContain('aspectRatio: 16 / 9,');
+    expect(por).toContain('<LecteurPortrait');
+    expect(por).toContain('ensuite={suivantCol}');
     expect(por).toContain('nom={exName(cx.exId)}');
-    expect(por).toContain('suivant={suivantCol}');
-    expect(por).toContain('s.animCadre,');
-    // animation de la hauteur de la carte en cours (mesurée), même fond clair que l'image (16/12)
-    expect(por).toContain('onHautEnCours={setHautEnCours}');
-    expect(por).toContain('!rest && cAnim ? { height: hautAnim, backgroundColor: FOND_ANIM } : { minHeight: hautAnim }');
-    expect(lire('components/menus/muscu/ColonneEtapes.js')).toContain('onHautEnCours(Math.round(e.nativeEvent.layout.height))');
     expect(por).not.toContain('s.sousTitre');
     expect(por).toContain('sansChrono={!!cursor}');
     expect(por).toContain('...etapesApres(active, cursor, pickCol, restAfter, 2)');
     expect(por).toContain(': { repos: wCount + 1 < wSets.length ? 45 : 60 }');
-    expect(por).toContain('enPause={paused}');
-    const col = por.indexOf('<ColonneEtapes');
-    expect(por.indexOf('<View style={s.scene}>', col)).toBeGreaterThan(col);
-    expect(por).toContain('<ChronoRepos');
+    // l'image (ou le chrono) d'abord, puis le lecteur, puis « Plein écran »
+    const ecran = por.indexOf('<View style={[s.ecran,');
+    expect(por.indexOf('<ChronoRepos', ecran)).toBeGreaterThan(ecran);
+    expect(por.indexOf('<AnimLoop', ecran)).toBeGreaterThan(ecran);
+    const lect = por.indexOf('<LecteurPortrait', ecran);
+    expect(lect).toBeGreaterThan(por.indexOf('<AnimLoop', ecran));
+    expect(por.indexOf('<View style={s.labelRow}>', lect)).toBeGreaterThan(lect);
   });
   test('paysage : vignettes, carte suivante et « À suivre », alignée sur le haut de l’animation', () => {
     expect(pay).toContain('anim={animationSource}');
@@ -378,12 +386,10 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(pay.match(/<BoutonSon /g)).toHaveLength(1);
     expect(pay).toContain("sonStage: { position: 'absolute', right: 8, bottom: 8 }");
     expect(pay).not.toContain('SoundPills');
-    // un seul affiché : coin de l'image en série, sous le chrono au repos (jamais sur « 150 secondes »)
-    expect(por.match(/<BoutonSon /g)).toHaveLength(2);
-    expect(por).toContain('<View style={s.rondsRepos}>');
-    const scene = por.indexOf('<View style={s.scene}>');
-    expect(por.indexOf('<BoutonSon t={t} style={[s.sonScene, coinsScene.droite]} />', scene)).toBeGreaterThan(scene);
-    expect(por).toContain("sonScene: { position: 'absolute', right: 8, bottom: 8 }");
+    // portrait : le son est dans la rangée du lecteur, plus rien sur l'image (design 3, 16/12)
+    expect(por).not.toContain('<BoutonSon');
+    expect(por).not.toContain('coinsScene');
+    expect(lire('components/menus/muscu/LecteurPortrait.js').match(/<BoutonSon /g)).toHaveLength(1);
     const entete = por.slice(por.indexOf('style={s.header}'), por.indexOf('{prenom ? ('));
     expect(entete).not.toContain('<BoutonSon');
   });
@@ -416,5 +422,69 @@ describe('traductions des 13 langues', () => {
     expect(sx.col_encore_n).toContain('{{n}}');
     expect(sx.col_maintenant).toBeUndefined();
     expect(sx.col_ensuite).toBeUndefined();
+  });
+});
+
+describe('portrait style lecteur vidéo (design 3, demande du 16/12)', () => {
+  const Lecteur = LecteurMod.default;
+  const { partSerie, partRepos } = LecteurMod;
+  const props = {
+    t,
+    etat: 'commencer',
+    onPlay: jest.fn(),
+    onPrev: jest.fn(),
+    onNext: jest.fn(),
+    nom: 'Pompes',
+    jaune: 'Série 1/2 · Rép. 1/6',
+    ensuite: { repos: 90 },
+  };
+  test('barre : répétitions faites sur la cible, repos écoulé (figé en pause), bornée', () => {
+    expect(partSerie(3, 6)).toBe(0.5);
+    expect(partSerie(9, 6)).toBe(1);
+    expect(partSerie(2, 0)).toBe(0);
+    expect(partRepos({ end: 60000, total: 90 }, 0)).toBeCloseTo(1 / 3);
+    expect(partRepos({ end: 0, total: 90, gel: 45000 }, 123456)).toBeCloseTo(0.5);
+    expect(partRepos({ end: 10, total: 90 }, 999999)).toBe(1);
+    expect(partRepos(null, 0)).toBe(0);
+  });
+  test('rangée ⏮ ▶ ⏭ son, zones de 44 pt, libellés lus ; ⏮ grisé au premier', () => {
+    const arbre = Lecteur({ ...props, prevOff: true });
+    const els = elements(arbre);
+    const ordre = els.map((e) => (typeof e.type === 'string' ? e.type : e.type.name)).filter((n) => ['Touche', 'BoutonVideo', 'BoutonSon'].includes(n));
+    expect(ordre).toEqual(['Touche', 'BoutonVideo', 'Touche', 'BoutonSon']);
+    const [prev, , next] = els.filter((e) => ['Touche', 'BoutonVideo'].includes(typeof e.type === 'string' ? e.type : e.type.name));
+    expect(prev.props.label).toBe('muscu.wk_col_prev');
+    expect(prev.props.off).toBe(true);
+    expect(prev.props.icone).toBe('play-skip-back');
+    expect(next.props.label).toBe('muscu.av_wk_p_next');
+    expect(next.props.icone).toBe('play-skip-forward');
+    const play = els.find((e) => e.type === 'BoutonVideo');
+    expect(play.props.size).toBeGreaterThanOrEqual(44);
+    expect(play.props.onPress).toBe(props.onPlay);
+    expect(els.find((e) => e.type === 'BoutonSon').props.size).toBeGreaterThanOrEqual(44);
+    // au repos, ⏭ passe le repos
+    const repos = elements(Lecteur({ ...props, auRepos: true }));
+    expect(repos.filter((e) => e.type && e.type.name === 'Touche')[1].props.label).toBe('muscu.wk_rest_skip');
+    expect(lire('components/menus/muscu/LecteurPortrait.js')).toContain('width: TOUCHE, height: TOUCHE');
+  });
+  test('nom centré gras, carte jaune, carte grise « Ensuite » (repos ou exercice suivant)', () => {
+    const tx = textes(Lecteur(props));
+    expect(tx).toContain('Pompes');
+    expect(tx).toContain('Série 1/2 · Rép. 1/6');
+    expect(tx).toContain('muscu.av_wk_p_then');
+    expect(tx).toContain('Récupération 90 s');
+    const ex = textes(Lecteur({ ...props, ensuite: { nom: 'Dips', detail: '3 × 8' } }));
+    expect(ex).toEqual(expect.arrayContaining(['Dips', '3 × 8']));
+    expect(textes(Lecteur({ ...props, ensuite: null }))).not.toContain('muscu.av_wk_p_then');
+  });
+  test('câblage portrait : même logique Commencer / Pause, ⏭ = passer, au repos passer le repos', () => {
+    const por = lire('components/menus/muscu/WorkoutScreen.js');
+    expect(por).toContain('etat={etatVideo}');
+    expect(por).toContain('onPlay={onBoutonVideo}');
+    expect(por).toContain('onNext={rest ? restStop : () => skipEx(cursor.i)}');
+    expect(por).toContain('onPrev={() => prevEx >= 0 && jumpTo(prevEx)}');
+    expect(por).toContain('prevOff={prevEx < 0}');
+    expect(por).toContain('part={clockOn ? partSerie(repCount, repTarget) : 0}');
+    expect(por).toContain('repos={rest ? { end: rest.end, total: rest.total, gel: rest.gel } : null}');
   });
 });
