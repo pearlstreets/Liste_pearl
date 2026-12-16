@@ -1,4 +1,4 @@
-import { villePays } from '../lib/adresse';
+import { villePays, villePaysDrapeau, drapeauPays } from '../lib/adresse';
 
 describe('villePays : ligne « Ville, Pays » des cartes boutique', () => {
   test.each([
@@ -22,5 +22,22 @@ describe('villePays : ligne « Ville, Pays » des cartes boutique', () => {
 
   test('vide', () => {
     expect(villePays('', 'fr')).toBe('');
+  });
+});
+
+describe('drapeau après le pays (cartes boutique)', () => {
+  test('nom français, anglais, code, accents', () => {
+    expect(drapeauPays('France')).toBe('🇫🇷');
+    expect(drapeauPays('United Arab Emirates')).toBe('🇦🇪');
+    expect(drapeauPays('BE')).toBe('🇧🇪');
+    expect(drapeauPays('Émirats arabes unis')).toBe('🇦🇪');
+    expect(drapeauPays('Atlantide')).toBe('');
+  });
+  test('drapeau à part du texte, texte inchangé', () => {
+    expect(villePaysDrapeau('48 bis rue de Colmar, 94170 Le Perreux-sur-Marne Le Perreux-sur-Marne France', 'fr'))
+      .toEqual({ texte: 'Le Perreux-sur-Marne, France', drapeau: '🇫🇷' });
+    expect(villePaysDrapeau('Office 5, 00000 Dubai AE', 'fr').drapeau).toBe('🇦🇪');
+    expect(villePaysDrapeau('Paris', 'fr')).toEqual({ texte: 'Paris', drapeau: '' });
+    expect(villePays('60 rue François 1er, 75008 Paris Paris France', 'fr')).toBe('Paris, France');
   });
 });
