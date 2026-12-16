@@ -1604,13 +1604,23 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     ) : null}
                     {/* Ronds compacts icône seule : Commencer, puis Pause / Reprendre, coin bas-gauche de l'image ;
                         son coin bas-droit (demande du 16/12) */}
-                    <BoutonVideo
-                      t={t}
-                      etat={etatVideo}
-                      onPress={onBoutonVideo}
-                      style={[s.departScene, coinsScene.gauche]}
-                    />
-                    <BoutonSon t={t} style={[s.sonScene, coinsScene.droite]} />
+                    {rest ? (
+                      // Au repos : ronds sous le chrono, jamais sur « 150 secondes » (16/12)
+                      <View style={s.rondsRepos}>
+                        <BoutonVideo t={t} etat={etatVideo} onPress={onBoutonVideo} />
+                        <BoutonSon t={t} />
+                      </View>
+                    ) : (
+                      <>
+                        <BoutonVideo
+                          t={t}
+                          etat={etatVideo}
+                          onPress={onBoutonVideo}
+                          style={[s.departScene, coinsScene.gauche]}
+                        />
+                        <BoutonSon t={t} style={[s.sonScene, coinsScene.droite]} />
+                      </>
+                    )}
                   </View>
                 </View>
               </View>
@@ -2339,6 +2349,7 @@ const s = creerStyles(() => ({
   scene: { flex: 1, marginLeft: ESPACE.m + 4, minHeight: 180, alignItems: 'center', justifyContent: 'flex-start', backgroundColor: A.bg },
   sonScene: { position: 'absolute', right: 8, bottom: 8 },
   departScene: { position: 'absolute', left: 8, bottom: 8 },
+  rondsRepos: { flexDirection: 'row', justifyContent: 'space-between', alignSelf: 'stretch', paddingHorizontal: 8, marginTop: 8 },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   animCadre: { width: '100%', alignItems: 'center' },
   chip: {
