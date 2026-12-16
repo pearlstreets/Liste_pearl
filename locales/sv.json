@@ -4776,6 +4776,8 @@
       "none": "Ingen annan rätt i veckan under {{n}} min",
       "noneAny": "Ingen annan rätt i veckan att byta",
       "noneFilters": "Inget exakt med de här filtren, här är de närmaste",
+      "seeMore": "Visa fler",
+      "noneSearch": "Inget recept matchar sökningen",
       "newIdea": "Ny idé",
       "newFilters": "Inget i din vecka med de här filtren, här är andra recept",
       "hintNew": "Den ersätter kvällens rätt, din inköpslista uppdateras.",

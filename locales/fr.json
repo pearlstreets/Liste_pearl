@@ -4772,6 +4772,8 @@
       "none": "Aucun autre plat de la semaine en moins de {{n}} min",
       "noneAny": "Aucun autre plat de la semaine à échanger",
       "noneFilters": "Rien d'exact avec ces filtres, voici les plus proches",
+      "seeMore": "Voir plus",
+      "noneSearch": "Aucune recette ne correspond à cette recherche",
       "newIdea": "Nouvelle idée",
       "newFilters": "Rien dans votre semaine avec ces filtres, voici d'autres recettes",
       "hintNew": "Elle remplacera le plat de ce soir, vos courses seront mises à jour.",

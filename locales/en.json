@@ -4776,6 +4776,8 @@
       "none": "No other dish this week under {{n}} min",
       "noneAny": "No other dish this week to swap",
       "noneFilters": "Nothing exact with these filters, here are the closest",
+      "seeMore": "See more",
+      "noneSearch": "No recipe matches this search",
       "newIdea": "New idea",
       "newFilters": "Nothing in your week with these filters, here are other recipes",
       "hintNew": "It will replace tonight's meal, your shopping list will be updated.",

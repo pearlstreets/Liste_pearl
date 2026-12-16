@@ -4778,6 +4778,8 @@
       "none": "Nessun altro piatto della settimana in meno di {{n}} min",
       "noneAny": "Nessun altro piatto della settimana da scambiare",
       "noneFilters": "Niente di esatto con questi filtri, ecco i più vicini",
+      "seeMore": "Vedi altro",
+      "noneSearch": "Nessuna ricetta corrisponde a questa ricerca",
       "newIdea": "Nuova idea",
       "newFilters": "Niente nella sua settimana con questi filtri, ecco altre ricette",
       "hintNew": "Sostituirà il piatto di stasera, la lista della spesa sarà aggiornata.",

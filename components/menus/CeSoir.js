@@ -8,7 +8,7 @@ import { T } from './theme';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
-import { Chip, GhostButton } from './ui';
+import { Chip, GhostButton, Field } from './ui';
 import { Sheet } from './Sheets';
 import RecipeVisual from './RecipeVisual';
 import { useMenus } from './MenusContext';
@@ -116,9 +116,41 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
   // Filtres en ronds, comme dans Recettes : Rapide (20 min), Équilibré, Facile.
   const [equilibre, setEquilibre] = useState(false);
   const [facile, setFacile] = useState(false);
-  // Liste filtrée ; si aucun plat ne passe tous les filtres, on propose quand même les plus proches
+  // Barre de recherche et « Voir plus » : plats de la semaine d'abord, puis nouvelles recettes.
+  const [query, setQuery] = useState('');
+  const [shown, setShown] = useState(3);
+  useEffect(() => {
+    setShown(3);
+  }, [query, maxMin, equilibre, facile]);
+  // Réservoir de nouvelles recettes pour ce repas (mêmes règles que « Changer »), calculé une fois.
+  const reservoir = useMemo(() => {
+    try {
+      const vus = new Set();
+      return (typeof suggest === 'function' ? suggest(150, mealKey) || [] : []).filter(
+        (r) => r && r.id && !vus.has(r.id) && vus.add(r.id)
+      );
+    } catch {
+      return [];
+    }
+  }, [suggest, mealKey]);
+  // Liste filtrée ; si rien ne passe tous les filtres, les plats de la semaine les plus proches
   // (plus de filtres respectés d'abord, puis le plus rapide) au lieu d'une fenêtre vide.
-  const { list, proches, nouvelles: sontNouvelles } = useMemo(() => {
+  const { list, proches, nouvelles: sontNouvelles, plus, vide } = useMemo(() => {
+    const sansAccent = (x) =>
+      String(x || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    const q = sansAccent(query);
+    const titre = (r) => {
+      try {
+        return sansAccent(texts ? texts.recipeTitle(r.id) : '');
+      } catch {
+        return '';
+      }
+    };
+    const cherche = (x) => !q || titre(x.recipe).includes(q);
     const equil = (recipe) => {
       try {
         return isBalanced(recipe, ingredients);
@@ -131,35 +163,43 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
       facile: !facile || Number(x.recipe.difficulty) <= 1,
       equilibre: !equilibre || equil(x.recipe),
     });
-    const tous = propositionsCeSoir(plan, today, null, recipeById, { exclure: exclude, max: 50 });
-    const exacts = tous.filter((x) => {
+    const passe = (x) => {
       const o = ok(x);
       return o.temps && o.facile && o.equilibre;
-    });
-    if (exacts.length > 0) return { list: exacts.slice(0, 3), proches: false };
-    // Rien dans la semaine avec ces filtres : nouvelles recettes qui y correspondent (mêmes règles que
-    // « Changer » pour ce repas), elles remplacent le plat de ce soir.
-    let nouvelles = [];
-    try {
-      const vus = new Set();
-      nouvelles = (typeof suggest === 'function' ? suggest(60, mealKey) || [] : [])
-        .filter((r) => r && r.id && !vus.has(r.id) && vus.add(r.id))
-        .map((r) => {
-          const n = Number(r.timeMin);
-          return { meal: null, recipe: r, timeMin: Number.isFinite(n) && n > 0 ? n : null, nouveau: true };
-        })
-        .filter((x) => {
-          const o = ok(x);
-          return o.temps && o.facile && o.equilibre;
-        })
-        .sort((x, y) => (x.timeMin ?? Infinity) - (y.timeMin ?? Infinity))
-        .slice(0, 3);
-    } catch {
-      nouvelles = [];
+    };
+    const tous = propositionsCeSoir(plan, today, null, recipeById, { exclure: exclude, max: 50 });
+    const dejaSemaine = new Set(
+      ((plan && plan.meals) || []).map((m) => m && m.recipeId).filter(Boolean)
+    );
+    const semaine = tous.filter((x) => cherche(x) && passe(x));
+    const nouvelles = reservoir
+      .filter((r) => !dejaSemaine.has(r.id))
+      .map((r) => {
+        const n = Number(r.timeMin);
+        return { meal: null, recipe: r, timeMin: Number.isFinite(n) && n > 0 ? n : null, nouveau: true };
+      })
+      .filter((x) => cherche(x) && passe(x))
+      .sort((x, y) => (x.timeMin ?? Infinity) - (y.timeMin ?? Infinity));
+    const tout = [...semaine, ...nouvelles];
+    if (tout.length > 0) {
+      return {
+        list: tout.slice(0, shown),
+        proches: false,
+        nouvelles: semaine.length === 0,
+        plus: tout.length > shown,
+      };
     }
-    if (nouvelles.length > 0) return { list: nouvelles, proches: false, nouvelles: true };
+    if (q) return { list: [], proches: false, vide: 'search' };
     if (tous.length === 0) return { list: [], proches: false };
-  }, [plan, today, maxMin, recipeById, exclude, equilibre, facile, ingredients, suggest, mealKey]);
+    const score = (x) => {
+      const o = ok(x);
+      return (o.temps ? 1 : 0) + (o.facile ? 1 : 0) + (o.equilibre ? 1 : 0);
+    };
+    const tri = [...tous].sort(
+      (x, y) => score(y) - score(x) || (x.timeMin ?? Infinity) - (y.timeMin ?? Infinity)
+    );
+    return { list: tri.slice(0, shown), proches: true, plus: tri.length > shown };
+  }, [plan, today, maxMin, recipeById, exclude, equilibre, facile, ingredients, reservoir, query, shown, texts]);
   const choisirNouvelle = async (recipeId) => {
     if (busy || !swap) return;
     setBusy(true);
@@ -193,6 +233,23 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
         <RondMode icon="nutrition" label={t('discover.balanced')} on={equilibre} onPress={() => setEquilibre(!equilibre)} />
         <RondMode icon="thumbs-up" label={t('recettesPlus.discover.easy', 'Facile')} on={facile} onPress={() => setFacile(!facile)} />
       </View>
+      <View style={s.recherche}>
+        <Ionicons name="search" size={18} color={T.faint} />
+        <Field
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t('discover.searchPlaceholder')}
+          returnKeyType="search"
+          autoCorrect={false}
+          style={s.rechercheChamp}
+          accessibilityLabel={t('discover.searchPlaceholder')}
+        />
+        {query ? (
+          <TouchableOpacity onPress={() => setQuery('')} accessibilityRole="button" accessibilityLabel={t('common.close')} hitSlop={10}>
+            <Ionicons name="close-circle" size={18} color={T.faint} />
+          </TouchableOpacity>
+        ) : null}
+      </View>
       {proches || sontNouvelles ? (
         <TexteEquilibre style={s.proches}>{sontNouvelles ? t('ceSoir.newFilters') : t('ceSoir.noneFilters')}</TexteEquilibre>
       ) : null}
@@ -200,7 +257,7 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
         {list.length === 0 ? (
           <View style={s.empty}>
             <TexteEquilibre style={s.emptyTxt}>
-              {t('ceSoir.noneAny')}
+              {vide === 'search' ? t('ceSoir.noneSearch') : t('ceSoir.noneAny')}
             </TexteEquilibre>
           </View>
         ) : (
@@ -243,6 +300,12 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
             );
           })
         )}
+        {plus ? (
+          <TouchableOpacity onPress={() => setShown((n) => n + 5)} style={s.voirPlus} accessibilityRole="button">
+            <Text style={s.voirPlusTxt}>{t('ceSoir.seeMore')}</Text>
+            <Ionicons name="chevron-down" size={16} color={T.ink} />
+          </TouchableOpacity>
+        ) : null}
       </ScrollView>
       {list.length > 0 ? (
         <TexteEquilibre style={s.hint}>{sontNouvelles ? t('ceSoir.hintNew') : t('ceSoir.hint')}</TexteEquilibre>
@@ -287,6 +350,19 @@ const s = creerStyles(() => ({
   sub: { fontSize: 14, color: T.muted, marginTop: 4, marginBottom: 12, lineHeight: 20 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
   ronds: { flexDirection: 'row', justifyContent: 'space-around', marginBottom: 12 },
+  recherche: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: T.border,
+    borderRadius: RAYON.pilule,
+    paddingHorizontal: 14,
+    marginBottom: 10,
+  },
+  rechercheChamp: { flex: 1, borderWidth: 0, backgroundColor: 'transparent', marginLeft: 6, paddingVertical: 10, minHeight: 0 },
+  voirPlus: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, gap: 6 },
+  voirPlusTxt: { ...TYPO.boutonPetit, color: T.ink },
   proches: { ...TYPO.detail, color: T.muted, textAlign: 'center', marginBottom: 8 },
   idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
