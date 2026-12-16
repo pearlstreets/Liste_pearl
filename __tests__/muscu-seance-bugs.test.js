@@ -64,11 +64,12 @@ describe('1. animation de l’exercice en haut de la séance', () => {
     const anim = src.indexOf('<AnimLoop');
     const nom = src.indexOf('nom={exName(cx.exId)}');
     const notes = src.indexOf('<PastillesConseils ex={cx}');
-    const reps = src.indexOf('{clockOn ? (', notes);
+    const reps = src.indexOf('<PastillesSeries');
     expect(anim).toBeGreaterThan(0);
     expect(nom).toBeGreaterThan(anim);
-    expect(nom).toBeLessThan(notes);
-    expect(notes).toBeLessThan(reps);
+    expect(nom).toBeLessThan(reps);
+    // consignes et flamme en bas, après les séries (rangement clair, 16/12)
+    expect(notes).toBeGreaterThan(reps);
     expect(src.match(/<AnimLoop/g)).toHaveLength(1);
   });
   test('pleine largeur, entière et sans rien par-dessus (style lecteur vidéo, design 3 du 16/12)', () => {

@@ -1,12 +1,11 @@
-// Carte de récupération : silhouettes de face et de dos (mêmes formes que le corps cliquable du profil),
+// Carte de récupération : corps réaliste de face et de dos (silhouette de femme si le profil le dit),
 // chaque muscle coloré selon sa récupération (rouge = fatigué, orange = en cours, vert = prêt). Toucher un
 // muscle : dernière séance, récupération, temps restant et prochaine séance du programme qui le travaille.
 // Alerte de fatigue pour la prochaine séance du programme au-dessus.
 import React, { memo, useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { useMuscu } from '../MuscuContext';
 import { A, Card } from '../kit';
-import { CORPS_W, CORPS_H, SILHOUETTE, ZONES } from '../../../../lib/menus/sport';
 import { couleurRecup, ficheMuscle } from '../../../../lib/menus/muscuStats';
 import { nextDay, exerciseById } from '../../../../lib/menus/muscuTraining';
 import { recoveryStatus } from '../../../../lib/menus/muscuSetup';
@@ -15,29 +14,60 @@ import { creerStyles } from '../../../ui/apparence';
 import TexteEquilibre from '../../../ui/TexteEquilibre';
 import AlerteFatigue from './AlerteFatigue';
 import { couleurEtat, ilYa, Titre } from './commun';
+import { CORPS_R_W, CORPS_R_H, IMAGES, ZONES_R, musclesR } from './corpsRealiste';
 
 const LARGEUR = 118;
+const K = LARGEUR / CORPS_R_W;
+const HAUTEUR = CORPS_R_H * K;
 
-const Silhouette = memo(function Silhouette({ face, recovery, choisi, onChoisir, nom, t }) {
-  const k = LARGEUR / CORPS_W;
-  const box = (x, y, w, h, r) => ({
-    position: 'absolute',
-    left: x * k,
-    top: y * k,
-    width: w * k,
-    height: h * k,
-    borderRadius: r * k,
-  });
+/** Calque du corps : forme blanche teintée, posée sur toute la figure. */
+function Calque({ id, teinte, opacite }) {
+  const src = IMAGES[id];
+  if (!src) return null;
+  return (
+    <Image
+      source={src}
+      pointerEvents="none"
+      resizeMode="contain"
+      style={[
+        s.calque,
+        { width: LARGEUR, height: HAUTEUR, tintColor: teinte },
+        opacite != null && { opacity: opacite },
+      ]}
+    />
+  );
+}
+
+// Corps réaliste (homme, ou femme si le profil le dit) : chaque muscle est un calque teinté selon sa
+// récupération ; des zones invisibles posées par-dessus le rendent touchable.
+const Silhouette = memo(function Silhouette({ face, femme, recovery, choisi, onChoisir, nom, t }) {
+  const cle = `${femme ? 'f' : 'm'}_${face}`;
+  const etatDe = (m) => {
+    const rec = recovery && recovery[m];
+    return rec ? couleurRecup(rec.pct) : null;
+  };
   return (
     <View style={s.fig}>
-      <View style={{ width: LARGEUR, height: CORPS_H * k }}>
-        {SILHOUETTE.map(([x, y, w, h, r], i) => (
-          <View key={`s${i}`} pointerEvents="none" style={[box(x, y, w, h, r), s.sil]} />
-        ))}
-        {(ZONES[face] || []).map(([m, x, y, w, h, r], i) => {
+      <View style={{ width: LARGEUR, height: HAUTEUR }}>
+        {femme ? <Calque id={`${cle}_cheveux0`} teinte={MARCHE.borderInput} /> : null}
+        <Calque id={`${cle}_corps`} teinte={MARCHE.subtle} />
+        {femme ? <Calque id={`${cle}_cheveux1`} teinte={MARCHE.borderInput} /> : null}
+        {musclesR(cle).map((m) => {
+          const etat = etatDe(m);
+          return (
+            <Calque
+              key={m}
+              id={`${cle}_${m}`}
+              teinte={etat ? couleurEtat(etat) : MARCHE.anneau}
+              opacite={etat === 'pret' && choisi !== m ? 0.8 : 1}
+            />
+          );
+        })}
+        {choisi && musclesR(cle).includes(choisi) ? (
+          <Calque id={`${cle}_${choisi}_contour`} teinte={A.ink} />
+        ) : null}
+        {(ZONES_R[cle] || []).map(([m, x, y, w, h], i) => {
           const rec = recovery && recovery[m];
-          const etat = rec ? couleurRecup(rec.pct) : null;
-          const on = choisi === m;
           const pct = rec ? Math.round(rec.pct * 100) : 100;
           return (
             <TouchableOpacity
@@ -47,15 +77,8 @@ const Silhouette = memo(function Silhouette({ face, recovery, choisi, onChoisir,
               hitSlop={3}
               accessibilityRole="button"
               accessibilityLabel={`${nom(m)}, ${t('muscu.av_st_pct', { n: pct })}`}
-              accessibilityState={{ selected: on }}
-              style={[
-                box(x, y, w, h, r),
-                s.zone,
-                etat
-                  ? { backgroundColor: couleurEtat(etat), opacity: etat === 'pret' ? 0.55 : 0.9 }
-                  : null,
-                on && s.zoneOn,
-              ]}
+              accessibilityState={{ selected: choisi === m }}
+              style={{ position: 'absolute', left: x * K, top: y * K, width: w * K, height: h * K }}
             />
           );
         })}
@@ -72,6 +95,7 @@ const Silhouette = memo(function Silhouette({ face, recovery, choisi, onChoisir,
 function CarteRecup({ journal, sansTitre, muscle }) {
   const ctx = useMuscu();
   const { t, program, muscleName, dayName } = ctx;
+  const femme = !!(ctx.profile && ctx.profile.sex === 'f');
   const log = Array.isArray(journal) ? journal : ctx.log;
   // Journal affiché par le volet (séance en cours de suppression retirée, import tout juste écrit) : la
   // récupération est recalculée dessus pour rester cohérente avec le reste de l'écran.
@@ -158,6 +182,7 @@ function CarteRecup({ journal, sansTitre, muscle }) {
             <Silhouette
               key={f}
               face={f}
+              femme={femme}
               recovery={recovery}
               choisi={choisi}
               onChoisir={(m) => setChoisi((c) => (c === m ? null : m))}
@@ -198,9 +223,7 @@ const s = creerStyles(() => ({
   figs: { flexDirection: 'row', justifyContent: 'space-around' },
   fig: { alignItems: 'center' },
   figTxt: { fontSize: 12, fontWeight: '600', color: A.muted, marginTop: ESPACE.xs },
-  sil: { backgroundColor: MARCHE.subtle },
-  zone: { backgroundColor: MARCHE.anneau, borderWidth: 1, borderColor: MARCHE.card },
-  zoneOn: { borderWidth: 2, borderColor: A.ink, opacity: 1 },
+  calque: { position: 'absolute', left: 0, top: 0 },
   legende: {
     flexDirection: 'row',
     justifyContent: 'center',

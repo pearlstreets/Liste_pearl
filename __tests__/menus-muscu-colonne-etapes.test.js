@@ -340,7 +340,7 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(por).toContain('<View style={[s.ecran, { backgroundColor: rest ? FOND_REPOS() : FOND_ANIM }]}>');
     expect(por).toContain('aspectRatio: 16 / 9,');
     expect(por).toContain('<LecteurPortrait');
-    expect(por).toContain('ensuite={suivantCol}');
+    expect(por).toContain('{`${t(\'muscu.av_wk_p_then\')} : ${ensuiteLect}`}');
     expect(por).toContain('nom={exName(cx.exId)}');
     expect(por).not.toContain('s.sousTitre');
     expect(por).toContain('sansChrono={!!cursor}');
@@ -435,8 +435,7 @@ describe('portrait style lecteur vidéo (design 3, demande du 16/12)', () => {
     onPrev: jest.fn(),
     onNext: jest.fn(),
     nom: 'Pompes',
-    jaune: 'Série 1/2 · Rép. 1/6',
-    ensuite: { repos: 90 },
+    ligne: 'Série 1 sur 2 · 6 répétitions',
   };
   test('barre : répétitions faites sur la cible, repos écoulé (figé en pause), bornée', () => {
     expect(partSerie(3, 6)).toBe(0.5);
@@ -467,15 +466,14 @@ describe('portrait style lecteur vidéo (design 3, demande du 16/12)', () => {
     expect(repos.filter((e) => e.type && e.type.name === 'Touche')[1].props.label).toBe('muscu.wk_rest_skip');
     expect(lire('components/menus/muscu/LecteurPortrait.js')).toContain('width: TOUCHE, height: TOUCHE');
   });
-  test('nom centré gras, carte jaune, carte grise « Ensuite » (repos ou exercice suivant)', () => {
+  test('rangement clair (16/12) : nom puis ligne « Série · cible » au-dessus des boutons, plus de cartes', () => {
     const tx = textes(Lecteur(props));
     expect(tx).toContain('Pompes');
-    expect(tx).toContain('Série 1/2 · Rép. 1/6');
-    expect(tx).toContain('muscu.av_wk_p_then');
-    expect(tx).toContain('Récupération 90 s');
-    const ex = textes(Lecteur({ ...props, ensuite: { nom: 'Dips', detail: '3 × 8' } }));
-    expect(ex).toEqual(expect.arrayContaining(['Dips', '3 × 8']));
-    expect(textes(Lecteur({ ...props, ensuite: null }))).not.toContain('muscu.av_wk_p_then');
+    expect(tx).toContain('Série 1 sur 2 · 6 répétitions');
+    expect(tx).not.toContain('muscu.av_wk_p_then');
+    const src = lire('components/menus/muscu/LecteurPortrait.js');
+    expect(src.indexOf('{ligne}')).toBeLessThan(src.indexOf('<View style={s.commandes}>'));
+    expect(src).not.toContain('carteJaune');
   });
   test('câblage portrait : même logique Commencer / Pause, ⏭ = passer, au repos passer le repos', () => {
     const por = lire('components/menus/muscu/WorkoutScreen.js');

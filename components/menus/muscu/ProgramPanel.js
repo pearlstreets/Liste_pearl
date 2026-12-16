@@ -485,7 +485,7 @@ export default function ProgramPanel() {
                 ]}
               >
                 {r.done ? (
-                  <Ionicons name="checkmark" size={16} color={A.white} />
+                  <Ionicons name="checkmark" size={16} color={MARCHE.accent} />
                 ) : r.day ? (
                   <Ionicons name="barbell" size={15} color={sel ? MARCHE.accent : MARCHE.surAccent} />
                 ) : null}
@@ -961,7 +961,7 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  rondFait: { backgroundColor: A.green },
+  rondFait: { backgroundColor: FONCE() }, // gris ardoise + coche fluo, comme Aujourd'hui (16/12)
   rondPrevu: { backgroundColor: MARCHE.accent },
   rondRepos: { backgroundColor: SOMBRE ? 'rgba(255,255,255,0.10)' : '#DADDD6' },
   rondSel: { backgroundColor: FONCE() },

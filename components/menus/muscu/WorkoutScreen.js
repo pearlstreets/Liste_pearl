@@ -1362,13 +1362,20 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     : inWarm
       ? `${t('muscu.sx.col_echauffement_court', 'Échauf.')} ${nSur(wCount + 1, wSets.length)}`
       : `${t('muscu.sx.col_serie', 'Série')} ${nSur(cursor.j + 1, cx.sets.length)}`;
-  const repsLect = !cursor || !cx || !cst
+  // Sous le nom (rangement clair, 16/12) : la cible fixée par l'app, « 10 répétitions » / « 30 s ».
+  const cibleLect = !cursor || !cx || !cst
     ? ''
     : sec
-      ? `${t('muscu.sx.col_duree_court', 'Durée')} ${
-          clockOn ? `${Math.min(repCount, repTarget)} s / ${repTarget} s` : `${targetOf(cx, cst)} s`
-        }`
-      : `${t('muscu.sx.col_reps_court', 'Rép.')} ${nSur(clockOn ? repCount : 0, inWarm && wCur ? wCur.reps : repTarget)}`;
+      ? t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })
+      : repTarget === 1
+        ? t('muscu.sx.col_une_rep', '1 répétition')
+        : t('muscu.sx.col_n_reps', { defaultValue: '{{n}} répétitions', n: repTarget });
+  // « Ensuite : … » sous « Valider la série » : repos à venir ou exercice suivant.
+  const ensuiteLect = !suivantCol
+    ? ''
+    : suivantCol.repos > 0
+      ? `${t('muscu.sx.col_recuperation', 'Récupération')} ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: suivantCol.repos })}`
+      : suivantCol.nom || '';
   // ⏮ : l'exercice d'avant (hors superset en cours) qui a encore des séries à faire ; aucun : grisé.
   let prevEx = -1;
   if (cursor && cx)
@@ -1554,6 +1561,17 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     style={s.animScene}
                   />
                 ) : null}
+                {/* Plein écran : petit rond dans le coin de l'image (rangement clair, 16/12) */}
+                <TouchableOpacity
+                  onPress={openPlayer}
+                  activeOpacity={0.8}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('muscu.av_wk_fullscreen')}
+                  hitSlop={8}
+                  style={s.pleinEcran}
+                >
+                  <Ionicons name="expand-outline" size={18} color={A.ink} />
+                </TouchableOpacity>
               </View>
               <LecteurPortrait
                 t={t}
@@ -1565,20 +1583,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 nextOff={!rest && skipTarget(active, cursor.i) === null}
                 auRepos={!!rest}
                 nom={exName(cx.exId)}
-                jaune={
+                ligne={
                   rest
                     ? `${t('muscu.sx.col_recuperation', 'Récupération')} ${t('muscu.sx.col_s', {
                         defaultValue: '{{n}} s',
                         n: Math.round(rest.total || 0),
                       })}`
-                    : `${serieLect} · ${repsLect}`
+                    : `${serieLect} · ${cibleLect}`
                 }
-                jauneA11y={
-                  rest || sec || inWarm
-                    ? undefined
-                    : `${serieLect}, ${t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })}`
-                }
-                ensuite={suivantCol}
                 part={clockOn ? partSerie(repCount, repTarget) : 0}
                 repos={rest ? { end: rest.end, total: rest.total, gel: rest.gel } : null}
               />
@@ -1590,74 +1602,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   t={t}
                 />
               ) : null}
-              <View style={s.labelRow}>
-                <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-                  {cx.superset ? (
-                    <View style={s.ssBadge}>
-                      <Text style={s.ssTxt} numberOfLines={1}>
-                        {t('muscu.sx.superset', { defaultValue: 'Superset {{tag}}', tag: cx.superset })}
-                      </Text>
-                    </View>
-                  ) : null}
-                </View>
-                {nbSeances > 0 ? (
-                  <View
-                    style={s.flamme}
-                    accessible
-                    accessibilityLabel={t('muscu.serie_medaille_total', { count: nbSeances, n: nbSeances })}
-                  >
-                    <Text style={s.flammeTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                      {`🔥 ${t('muscu.serie_medaille_total', { count: nbSeances, n: nbSeances })}`}
-                    </Text>
-                  </View>
-                ) : null}
-                <TouchableOpacity
-                  onPress={openPlayer}
-                  activeOpacity={0.8}
-                  accessibilityRole="button"
-                  hitSlop={6}
-                  style={s.chip}
-                >
-                  <Ionicons name="expand-outline" size={16} color={A.ink} />
-                  <Text style={s.chipTxt} numberOfLines={1}>{t('muscu.av_wk_fullscreen')}</Text>
-                </TouchableOpacity>
-              </View>
-              <PastillesConseils ex={cx} partner={partner} lastSet={cursor.j === cx.sets.length - 1} />
-
-              {clockOn ? (
-                <View style={s.repBtns}>
-                  {cSec ? null : (
-                  <TouchableOpacity
-                    onPress={onRepDone}
-                    disabled={paused || repsReached}
-                    activeOpacity={0.8}
-                    hitSlop={6}
-                    accessibilityRole="button"
-                    accessibilityLabel={t('muscu.rep_done')}
-                    style={[s.repBtn, (paused || repsReached) && { opacity: 0.4 }]}
-                  >
-                    <Ionicons name="checkmark" size={16} color={A.ink} />
-                    <Text style={s.repBtnTxt} numberOfLines={1}>{t('muscu.rep_done')}</Text>
-                  </TouchableOpacity>
-                  )}
-                  <TouchableOpacity
-                    onPress={basculerPause}
-                    disabled={repsReached}
-                    activeOpacity={0.8}
-                    hitSlop={6}
-                    accessibilityRole="button"
-                    accessibilityLabel={t(paused ? 'muscu.av_wk_p_resume' : 'muscu.av_wk_p_pause')}
-                    style={[s.repBtn, repsReached && { opacity: 0.4 }]}
-                  >
-                    <Ionicons name={paused ? 'play' : 'pause'} size={16} color={A.ink} />
-                    <Text style={s.repBtnTxt} numberOfLines={1}>
-                      {t(paused ? 'muscu.av_wk_p_resume' : 'muscu.av_wk_p_pause')}
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              ) : null}
-
-              {/* Série en cours : − / + pré-remplis, « Valider la série » en bas */}
+              {/* Série en cours : compteur de répétitions tenu par l'app (rien à régler), charge − / + si besoin,
+                  « Valider la série » en bas (rangement clair, 16/12) */}
               <Card style={s.now}>
                 {inWarm && wCur ? (
                   <>
@@ -1689,16 +1635,36 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         />
                       ) : null}
                       {showKg ? <View style={{ height: ESPACE.m }} /> : null}
-                      <Stepper
-                        big
-                        label={t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_reps')}
-                        value={targetOf(cx, cst)}
-                        display={String(targetOf(cx, cst))}
-                        parse={(v) => parseReps(v, sec ? 600 : 100)}
-                        onStep={(d) => stepRepsAt(cursor.i, cursor.j, d)}
-                        onSubmit={(v) => typeRepsAt(cursor.i, cursor.j, v)}
-                        t={t}
-                      />
+                      <View
+                        style={s.compteur}
+                        accessible
+                        accessibilityLiveRegion="polite"
+                        accessibilityLabel={
+                          sec
+                            ? `${t('muscu.av_wk_secs')} ${Math.min(clockOn ? repCount : 0, repTarget)} / ${repTarget}`
+                            : t('muscu.wk_reps_count', { n: clockOn ? repCount : 0, total: repTarget })
+                        }
+                      >
+                        <Text style={s.compteurLabel} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                          {t(sec ? 'muscu.av_wk_secs' : 'muscu.av_wk_p_reps')}
+                        </Text>
+                        <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+                          {sec
+                            ? `${Math.min(clockOn ? repCount : 0, repTarget)} s / ${repTarget} s`
+                            : `${clockOn ? repCount : 0} / ${repTarget}`}
+                        </Text>
+                        <View style={s.compteurBarre}>
+                          <View
+                            style={[
+                              s.compteurPlein,
+                              { width: `${Math.round((clockOn ? partSerie(repCount, repTarget) : 0) * 1000) / 10}%` },
+                            ]}
+                          />
+                        </View>
+                        <Text style={s.compteurAide} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                          {t('muscu.sx.auto_reps', 'Compteur de répétitions automatique')}
+                        </Text>
+                      </View>
                     </View>
                     {lastTxt || whyTxt ? (
                       <TouchableOpacity
@@ -1851,6 +1817,30 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   </TouchableOpacity>
                 ) : null}
               </View>
+              {/* Consignes (niveau, repos, effort) et flamme : en bas, pour garder le haut simple (16/12) */}
+              <View style={s.labelRow}>
+                <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
+                  {cx.superset ? (
+                    <View style={s.ssBadge}>
+                      <Text style={s.ssTxt} numberOfLines={1}>
+                        {t('muscu.sx.superset', { defaultValue: 'Superset {{tag}}', tag: cx.superset })}
+                      </Text>
+                    </View>
+                  ) : null}
+                </View>
+                {nbSeances > 0 ? (
+                  <View
+                    style={s.flamme}
+                    accessible
+                    accessibilityLabel={t('muscu.serie_medaille_total', { count: nbSeances, n: nbSeances })}
+                  >
+                    <Text style={s.flammeTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                      {`🔥 ${t('muscu.serie_medaille_total', { count: nbSeances, n: nbSeances })}`}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+              <PastillesConseils ex={cx} partner={partner} lastSet={cursor.j === cx.sets.length - 1} />
 
             </>
           ) : (
@@ -1931,6 +1921,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 disabled={busy}
                 style={repsReached ? s.doneHi : null}
               />
+              {ensuiteLect ? (
+                <Text style={s.ensuite} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                  {`${t('muscu.av_wk_p_then')} : ${ensuiteLect}`}
+                </Text>
+              ) : null}
               {inWarm ? (
                 <TextLink
                   label={t('muscu.sx.warm_skip', 'Passer l’échauffement')}
@@ -2312,6 +2307,24 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  pleinEcran: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.92)',
+  },
+  compteur: { alignItems: 'center' },
+  compteurLabel: { ...TYPO.boutonPetit, color: A.muted, textTransform: 'uppercase', letterSpacing: 0.6 },
+  compteurNb: { fontSize: 40, lineHeight: 46, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'], marginTop: 2 },
+  compteurBarre: { alignSelf: 'stretch', height: 6, borderRadius: 3, overflow: 'hidden', backgroundColor: A.ring, marginTop: ESPACE.s },
+  compteurPlein: { height: 6, borderRadius: 3, backgroundColor: MARCHE.accent },
+  compteurAide: { fontSize: 12, lineHeight: 16, color: A.muted, marginTop: ESPACE.s },
+  ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   chip: {
     flexDirection: 'row',

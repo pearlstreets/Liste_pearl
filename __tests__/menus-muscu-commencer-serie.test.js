@@ -213,7 +213,8 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('onPlay={onBoutonVideo}');
     expect(src).toContain('if (lanceSeule) lancerRef.current(false)');
     expect(src).toContain('setRest((r) => gelerRepos(r, p, Date.now()))');
-    expect(src).toContain('onPress={basculerPause}');
+    // pause : le gros bouton du lecteur (le bouton « Pause » en double est retiré, 16/12)
+    expect(src).toContain("const onBoutonVideo = etatVideo === 'commencer' ? commencer : basculerPause;");
     expect(src).not.toContain('setPaused((p) => !p)');
     expect(src).toContain('const restEnd = rest && rest.gel == null ? rest.end : 0;');
   });
@@ -291,7 +292,10 @@ describe('écran portrait câblé', () => {
     expect(anim).toBeGreaterThan(-1);
     expect(src.indexOf('<LecteurPortrait', anim)).toBeGreaterThan(anim);
     expect(src).not.toContain('CompteurSerie');
-    expect(src).toContain("${nSur(clockOn ? repCount : 0, inWarm && wCur ? wCur.reps : repTarget)}");
+    // compteur tenu par l'app, sans − / + des répétitions (rangement clair, 16/12)
+    expect(src).toContain('`${clockOn ? repCount : 0} / ${repTarget}`');
+    expect(src).not.toContain('onStep={(d) => stepRepsAt(cursor.i, cursor.j, d)}');
+    expect(src).not.toContain('s.repBtns');
     expect(src).toContain('<PastillesSeries');
     expect(src).toContain('<PastillesConseils ex={cx}');
     expect(lire('components/menus/muscu/LecteurPortrait.js')).toContain('<BoutonSon t={t}');
