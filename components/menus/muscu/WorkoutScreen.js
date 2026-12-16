@@ -376,6 +376,13 @@ function Summary({ result, onClose, insets }) {
   );
 }
 
+// Deux-points selon la langue : espace avant en français, pleine chasse en chinois et japonais.
+const deuxPoints = (lang) => {
+  const l = String(lang || '');
+  if (l.startsWith('fr')) return ' : ';
+  return /^(ja|zh)/.test(l) ? '：' : ': ';
+};
+
 export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const insets = useSafeAreaInsets();
   const { width: largeurEcran } = useWindowDimensions();
@@ -398,6 +405,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     muscleName,
     fmt,
     t,
+    lang,
     ownedFor,
     whereOf,
     loadFor,
@@ -1650,7 +1658,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         </Text>
                         <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
                           {sec
-                            ? `${Math.min(clockOn ? repCount : 0, repTarget)} s / ${repTarget} s`
+                            ? `${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: Math.min(clockOn ? repCount : 0, repTarget) })} / ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
                             : `${clockOn ? repCount : 0} / ${repTarget}`}
                         </Text>
                         <View style={s.compteurBarre}>
@@ -1923,7 +1931,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
               />
               {ensuiteLect ? (
                 <Text style={s.ensuite} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                  {`${t('muscu.av_wk_p_then')} : ${ensuiteLect}`}
+                  {`${t('muscu.av_wk_p_then')}${deuxPoints(lang)}${ensuiteLect}`}
                 </Text>
               ) : null}
               {inWarm ? (
