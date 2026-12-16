@@ -2004,7 +2004,7 @@
     },
     "discover": {
       "title": "Recipes",
-      "countBadge": "12,000+ recipes",
+      "countBadge": "16,000+ recipes",
       "searchPlaceholder": "A dish, an ingredient...",
       "modes": {
         "ideas": "Ideas",
@@ -2043,7 +2043,7 @@
         "budget": "Budget friendly",
         "balanced": "Balanced"
       },
-      "barPlaceholder": "Search 12,000+ recipes",
+      "barPlaceholder": "Search 16,000+ recipes",
       "filters": {
         "title": "Filters",
         "button": "Filters ({{n}})",

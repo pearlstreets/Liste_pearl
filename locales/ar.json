@@ -2096,7 +2096,7 @@
     },
     "discover": {
       "title": "وصفات",
-      "countBadge": "+12٬000 وصفة",
+      "countBadge": "+16٬000 وصفة",
       "searchPlaceholder": "طبق، مكون...",
       "modes": {
         "ideas": "أفكار",
@@ -2135,7 +2135,7 @@
         "budget": "ميزانية صغيرة",
         "balanced": "متوازن"
       },
-      "barPlaceholder": "ابحث بين أكثر من 12000 وصفة",
+      "barPlaceholder": "ابحث بين أكثر من 16000 وصفة",
       "filters": {
         "title": "عوامل التصفية",
         "button": "عوامل التصفية ({{n}})",

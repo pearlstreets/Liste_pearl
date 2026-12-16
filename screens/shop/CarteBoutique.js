@@ -15,7 +15,7 @@ import { creerStyles } from '../../components/ui/apparence';
 import { getShopDetails } from '../../services/shops';
 import { lireInfosBoutique } from '../cart/parcours/logique';
 import { avecConcurrence } from '../../lib/limiteConcurrence';
-import { villePays } from '../../lib/adresse';
+import { villePaysDrapeau } from '../../lib/adresse';
 
 const INFOS_DUREE_MS = 5 * 60 * 1000;
 const _infosBoutiques = new Map(); // id -> { at, info }
@@ -88,7 +88,7 @@ export default function CarteBoutique({
   taille = 64, chevron = false, fmtPrice, style, sousNom = null, compacte = false,
 }) {
   const { t, i18n } = useTranslation();
-  const ligneAdresse = adresse ? villePays(adresse, i18n?.language) : '';
+  const { texte: ligneAdresse, drapeau } = adresse ? villePaysDrapeau(adresse, i18n?.language) : { texte: '', drapeau: '' };
   const modes = [];
   if (montrerModes && infos) {
     if (infos.retraitPossible === true) modes.push({ cle: 'collect', icone: 'bag-handle-outline', libelle: t('productsScreen.clickAndCollect') });
@@ -111,7 +111,12 @@ export default function CarteBoutique({
       <View style={[st.texte, compacte && { height: taille }, compacte && st.texteCompacte]}>
         <Text style={[st.nom, compacte && st.nomCompacte]} numberOfLines={1}>{nom || t('productsScreen.defaultShop')}</Text>
         {sousNom}
-        {ligneAdresse ? <Text style={[st.adresse, compacte && st.adresseCompacte]} numberOfLines={1}>{ligneAdresse}</Text> : null}
+        {ligneAdresse ? (
+          <View style={st.ligneAdresse}>
+            <Text style={[st.adresse, compacte && st.adresseCompacte, st.adresseTexte]} numberOfLines={1}>{ligneAdresse}</Text>
+            {drapeau ? <Text style={[st.adresse, compacte && st.adresseCompacte]}>{' '}{drapeau}</Text> : null}
+          </View>
+        ) : null}
         {compacte ? null : (
         <View style={st.meta}>
           {nbProduits != null ? (
@@ -264,6 +269,8 @@ const st = creerStyles(() => ({
   image: { width: '100%', height: '100%' },
   texte: { flex: 1, minWidth: 0 },
   nom: { fontSize: 16, fontWeight: '600', color: THEME.ink },
+  ligneAdresse: { flexDirection: 'row', alignItems: 'center', minWidth: 0 },
+  adresseTexte: { flexShrink: 1 },
   adresse: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '400' },
   meta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 6 },
   badge: { flexShrink: 1, backgroundColor: THEME.terraSoft, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999, marginRight: 6, marginTop: 2 },

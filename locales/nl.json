@@ -2002,7 +2002,7 @@
     },
     "discover": {
       "title": "Recepten",
-      "countBadge": "12.000+ recepten",
+      "countBadge": "16.000+ recepten",
       "searchPlaceholder": "Een gerecht, een ingrediënt...",
       "modes": {
         "ideas": "Ideeën",
@@ -2041,7 +2041,7 @@
         "budget": "Klein budget",
         "balanced": "Gebalanceerd"
       },
-      "barPlaceholder": "Zoek in 12.000+ recepten",
+      "barPlaceholder": "Zoek in 16.000+ recepten",
       "filters": {
         "title": "Filters",
         "button": "Filters ({{n}})",

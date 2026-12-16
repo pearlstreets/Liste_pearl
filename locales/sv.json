@@ -2004,7 +2004,7 @@
     },
     "discover": {
       "title": "Recept",
-      "countBadge": "12 000+ recept",
+      "countBadge": "16 000+ recept",
       "searchPlaceholder": "En maträtt, en ingrediens...",
       "modes": {
         "ideas": "Idéer",
@@ -2043,7 +2043,7 @@
         "budget": "Liten budget",
         "balanced": "Balanserat"
       },
-      "barPlaceholder": "Sök bland 12 000+ recept",
+      "barPlaceholder": "Sök bland 16 000+ recept",
       "filters": {
         "title": "Filter",
         "button": "Filter ({{n}})",

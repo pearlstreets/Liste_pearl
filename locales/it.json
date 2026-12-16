@@ -2005,7 +2005,7 @@
     },
     "discover": {
       "title": "Ricette",
-      "countBadge": "+12.000 ricette",
+      "countBadge": "+16.000 ricette",
       "searchPlaceholder": "Un piatto, un ingrediente...",
       "modes": {
         "ideas": "Idee",
@@ -2044,7 +2044,7 @@
         "budget": "Spesa contenuta",
         "balanced": "Equilibrato"
       },
-      "barPlaceholder": "Cerca tra oltre 12.000 ricette",
+      "barPlaceholder": "Cerca tra oltre 16.000 ricette",
       "filters": {
         "title": "Filtri",
         "button": "Filtri ({{n}})",

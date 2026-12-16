@@ -251,9 +251,14 @@ const RondMode = memo(function RondMode({ icon, label, on, onPress }) {
       accessibilityState={{ selected: !!on }}
     >
       <View style={[s.rondModeCercle, on && s.rondModeCercleOn]}>
-        <Ionicons name={icon} size={22} color={on ? '#14160A' : MARCHE.accent} />
+        <Ionicons name={icon} size={22} color={on ? '#14160A' : T.faint} />
+        {on ? (
+          <View style={s.rondModeCoche}>
+            <Ionicons name="checkmark" size={12} color="#FFFFFF" />
+          </View>
+        ) : null}
       </View>
-      <Text style={s.rondModeTxt} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+      <Text style={[s.rondModeTxt, !on && s.rondModeTxtOff]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
         {label}
       </Text>
     </TouchableOpacity>
@@ -1436,11 +1441,26 @@ const s = creerStyles(() => ({
     minWidth: 52,
     borderRadius: 26,
     flexShrink: 0,
-    backgroundColor: '#14211A',
+    // Éteint : rond gris clair, icône grise ; allumé : rond vert, icône noire et coche (demande du 16/12).
+    backgroundColor: '#EEF0F2',
     alignItems: 'center',
     justifyContent: 'center',
   },
   rondModeCercleOn: { backgroundColor: MARCHE.accent },
+  rondModeCoche: {
+    position: 'absolute',
+    top: -2,
+    right: -2,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: '#14160A',
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rondModeTxtOff: { fontWeight: '500', color: T.muted },
   rondModeTxt: {
     fontSize: 12,
     fontWeight: '700',

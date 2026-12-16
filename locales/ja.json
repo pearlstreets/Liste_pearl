@@ -2002,7 +2002,7 @@
     },
     "discover": {
       "title": "レシピ",
-      "countBadge": "12,000件以上のレシピ",
+      "countBadge": "16,000件以上のレシピ",
       "searchPlaceholder": "料理名、食材など",
       "modes": {
         "ideas": "アイデア",
@@ -2041,7 +2041,7 @@
         "budget": "お手頃",
         "balanced": "バランスの良い食事"
       },
-      "barPlaceholder": "12,000以上のレシピから検索",
+      "barPlaceholder": "16,000以上のレシピから検索",
       "filters": {
         "title": "絞り込み",
         "button": "絞り込み（{{n}}）",

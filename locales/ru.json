@@ -2040,7 +2040,7 @@
     },
     "discover": {
       "title": "Рецепты",
-      "countBadge": "12 000+ рецептов",
+      "countBadge": "16 000+ рецептов",
       "searchPlaceholder": "Блюдо, ингредиент...",
       "modes": {
         "ideas": "Идеи",
@@ -2079,7 +2079,7 @@
         "budget": "Бюджетно",
         "balanced": "Сбалансированно"
       },
-      "barPlaceholder": "Поиск среди 12 000+ рецептов",
+      "barPlaceholder": "Поиск среди 16 000+ рецептов",
       "filters": {
         "title": "Фильтры",
         "button": "Фильтры ({{n}})",
