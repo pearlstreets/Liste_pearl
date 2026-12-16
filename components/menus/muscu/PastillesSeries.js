@@ -10,7 +10,7 @@ import { ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import PopCoche from '../../ui/anim/PopCoche';
 
-const TAILLE = 44;
+const TAILLE = 34;
 
 export default memo(function PastillesSeries({ items, t }) {
   return (
@@ -40,7 +40,7 @@ export default memo(function PastillesSeries({ items, t }) {
             {/* Toujours monté : la coche « pop » quand la série passe à faite. */}
             <PopCoche actif={fait}>
               {fait ? (
-                <Ionicons name="checkmark" size={20} color={warm ? A.ink : MARCHE.surAccent} />
+                <Ionicons name="checkmark" size={16} color={warm ? A.ink : MARCHE.surAccent} />
               ) : (
                 <Text
                   style={[s.num, cur && s.numCur, warm && s.numWarm]}
@@ -72,7 +72,7 @@ const s = creerStyles(() => ({
   warm: { backgroundColor: A.rest, borderColor: A.rest },
   cur: { borderColor: A.greenText, borderWidth: 3, backgroundColor: A.greenPale },
   ouverte: { borderColor: A.ink, borderWidth: 2 },
-  num: { fontSize: 15, fontWeight: '700', color: A.muted, fontVariant: ['tabular-nums'] },
+  num: { fontSize: 13, fontWeight: '700', color: A.muted, fontVariant: ['tabular-nums'] },
   numCur: { color: A.greenText, fontWeight: '800' },
   numWarm: { color: A.muted },
 }));
