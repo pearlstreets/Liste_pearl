@@ -165,10 +165,11 @@ function Entree({ index, jouer, children }) {
 /**
  * Jour de la semaine de l'accueil : rond verrouillé de 34 px. Fait = plein vert et coche blanche ; aujourd'hui =
  * anneau encre de 3 px (haltère si séance, sinon point) ; prévu = rond vert fluo plein et haltère encre ; manqué =
- * contour en pointillés ; repos = rond gris ; choisi = rond plein encre, icône vert fluo.
+ * contour en pointillés ; repos = rond gris ; choisi = rond plein encre, icône vert fluo. Séance du jour commencée
+ * mais pas finie = sablier (16/12), finie = coche.
  */
-const DayDisque = memo(function DayDisque({ label, selected, today, state, onPress, a11y, anime }) {
-  const point = usePulsation(anime && today && !selected && state !== 'done', {
+const DayDisque = memo(function DayDisque({ label, selected, today, state, onPress, a11y, anime, enCours }) {
+  const point = usePulsation(anime && today && !selected && state !== 'done' && !enCours, {
     bas: 1,
     haut: 0.4,
     periode: 1400,
@@ -208,6 +209,8 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
       <View style={[s.disque, rond]}>
         {fait ? (
           <Ionicons name="checkmark" size={20} color={selected ? MARCHE.accent : '#FFFFFF'} />
+        ) : enCours ? (
+          <Ionicons name="hourglass-outline" size={17} color={selected ? MARCHE.accent : A.ink} />
         ) : state === 'train' ? (
           <Ionicons
             name="barbell-outline"
@@ -550,6 +553,7 @@ export default function WeekPanel({
       a11y={t(`days.long.${i}`)}
       selected={i === sel}
       today={i === todayIdx}
+      enCours={i === todayIdx && !!active && !doneByDay[i]}
       state={
         doneByDay[i]
           ? 'done'

@@ -4,7 +4,7 @@
 // « Demander ») s'ouvre en feuille depuis Aujourd'hui. La roue des réglages en haut à droite (la seule de l'onglet, avec
 // l'ajout d'une personne), la séance en cours (lecteur paysage compris).
 // Moteur : lib/menus/muscu*.js. Suivi du jour (humeur, repas, poids, eau) : lib/menus/suivi.js.
-import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -14,7 +14,6 @@ import {
   DeviceEventEmitter,
   BackHandler,
 } from 'react-native';
-import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
@@ -121,9 +120,9 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
   }, []);
   const scroll = useRef(null);
   const focused = useIsFocused();
-  // Bas de page : la barre d'onglets de l'application ne doit rien cacher.
-  const tabH = useContext(BottomTabBarHeightContext);
-  const bottomPad = Math.max(60, (tabH || 0) + 24);
+  // Bas de page : la barre d'onglets est en dessous de la page (pas par-dessus), une simple marge suffit
+  // (avant : hauteur de la barre en plus, grand blanc sous la dernière carte, 16/12).
+  const bottomPad = ESPACE.xl;
 
   // Roue des réglages venue de l'extérieur (settingsTick) : ouvre les réglages Muscu. Seuls les appuis après
   // le montage comptent (pas la valeur déjà là).
