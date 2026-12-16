@@ -1815,7 +1815,7 @@ export default function WeekScreen({
               ? t('shop.alreadyAdded')
               : listState.kind === 'delta'
                 ? t('shop.addDelta', { count: listState.count })
-                : t('recipe.addToList')
+                : t('shop.addWeek', { count: m.activeLines.length })
           }
           disabled={!hasMeals || !m.shopping || m.activeLines.length === 0}
           loading={sending}
