@@ -108,7 +108,71 @@ const SessionRow = memo(function SessionRow({ session, onPress, last }) {
   );
 });
 
-export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
+/**
+ * Séance commencée mais pas terminée (gardée par « Reprendre plus tard ») : nom, début, séries faites et
+ * exercices commencés ; « Reprendre » rouvre la séance, « Réinitialiser » l'efface après confirmation.
+ * Mode lecture : carte seule, sans boutons.
+ */
+function SeanceNonTerminee({ onReprendre }) {
+  const { t, active, discard, lecture, lang, dayName, exName } = useMuscu();
+  if (!active) return null;
+  const exos = Array.isArray(active.exercises) ? active.exercises : [];
+  const faites = exos.reduce((n, x) => n + (x.sets || []).filter((z) => z && z.done).length, 0);
+  const commences = exos.filter((x) => (x.sets || []).some((z) => z && z.done));
+  const d = new Date(Number(active.startedAt) || Date.now());
+  const cle = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
+    d.getDate()
+  ).padStart(2, '0')}`;
+  const reinitialiser = () =>
+    ask(t('muscu.pr_enCoursResetTitle'), t('muscu.pr_enCoursResetText'), [
+      { text: t('muscu.wk_cancel'), style: 'cancel' },
+      { text: t('muscu.pr_enCoursReset'), style: 'destructive', onPress: () => discard() },
+    ]);
+  return (
+    <Card style={s.enCours}>
+      <View style={s.enCoursTete}>
+        <Ionicons name="time-outline" size={16} color={A.greenText} />
+        <Text style={s.enCoursLbl} numberOfLines={1}>
+          {t('muscu.pr_enCoursTitle')}
+        </Text>
+      </View>
+      <Text style={s.enCoursNom} numberOfLines={2}>
+        {dayName(active)}
+      </Text>
+      <Text style={s.histMeta} numberOfLines={1}>
+        {`${longDate(cle, lang)} · ${t('muscu.pr_enCoursSeries', { count: faites, n: faites })}`}
+      </Text>
+      {commences.length ? (
+        <View style={s.enCoursExos}>
+          {commences.map((x, i) => (
+            <Text key={`${x.exId}-${i}`} style={s.enCoursExo} numberOfLines={1}>
+              {`· ${exName(x.exId)}`}
+            </Text>
+          ))}
+        </View>
+      ) : null}
+      {lecture ? null : (
+        <>
+          <BlackButton
+            label={t('muscu.pr_enCoursResume')}
+            icon="play"
+            onPress={onReprendre}
+            style={s.enCoursBtn}
+          />
+          <BlackButton
+            white
+            label={t('muscu.pr_enCoursReset')}
+            icon="refresh-outline"
+            onPress={reinitialiser}
+            style={s.enCoursBtn2}
+          />
+        </>
+      )}
+    </Card>
+  );
+}
+
+export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui, onReprendre } = {}) {
   const {
     t,
     log: logCtx,
@@ -241,6 +305,8 @@ export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui } = {}) {
 
   return (
     <View>
+      {/* Séance commencée, pas terminée : en haut, avant les tuiles ou la carte vide. */}
+      <SeanceNonTerminee onReprendre={onReprendre || onOuvrirAujourdhui} />
       {hasLog ? (
         <View style={s.statsRow}>
           <View style={[s.tuile, s.tuileFoncee]}>
@@ -807,6 +873,14 @@ const s = creerStyles(() => ({
   emptyTitle: { ...TYPE.title, marginTop: ESPACE.m, textAlign: 'center' },
   emptyText: { ...TYPE.small, textAlign: 'center', marginTop: ESPACE.s },
   emptyBtn: { alignSelf: 'stretch', marginTop: ESPACE.l },
+  enCours: { marginBottom: ESPACE.l, paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
+  enCoursTete: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  enCoursLbl: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: A.greenText },
+  enCoursNom: { ...TYPE.title, marginTop: ESPACE.s },
+  enCoursExos: { marginTop: ESPACE.s },
+  enCoursExo: { ...TYPE.small, marginTop: 2 },
+  enCoursBtn: { alignSelf: 'stretch', marginTop: ESPACE.l },
+  enCoursBtn2: { alignSelf: 'stretch', marginTop: ESPACE.s },
   sectionLabel: {
     fontSize: 12,
     lineHeight: 16,

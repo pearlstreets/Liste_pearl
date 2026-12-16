@@ -454,7 +454,11 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
             />
           ) : null}
           {tab === 'progres' ? (
-            <ProgresDiffere suivi={suiviPartage} onOuvrirAujourdhui={() => openTab('aujourdhui')} />
+            <ProgresDiffere
+              suivi={suiviPartage}
+              onOuvrirAujourdhui={() => openTab('aujourdhui')}
+              onReprendre={openWorkout}
+            />
           ) : null}
         </View>
       </ScrollView>
