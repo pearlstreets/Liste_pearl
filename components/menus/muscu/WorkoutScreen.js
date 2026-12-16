@@ -841,7 +841,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     sonReposRef.current = setTimeout(
       () => {
         sonReposRef.current = null;
-        if (restRef.current && restRef.current.at === at) jouerSon('debut_repos');
+        // Repos figé (séance en pause) : pas de « debut_repos ».
+        const r = restRef.current;
+        if (r && r.at === at && r.gel == null) jouerSon('debut_repos');
       },
       (apres ? dureeSon(apres) : 0) + 80
     );
@@ -924,7 +926,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setPaused(p);
     setRest((r) => gelerRepos(r, p, Date.now()));
   };
-  const etatVideo = boutonVideo({ enchainement, paused });
+  // Compteur automatique du réglage déjà parti : la vidéo montre « Pause » / « Reprendre », pas « Commencer ».
+  const etatVideo = boutonVideo({ enchainement, paused, enCours: clockOn });
   const onBoutonVideo = etatVideo === 'commencer' ? commencer : basculerPause;
   // Séance lancée : fin du repos, série ou exercice suivant, échauffement, minuteur en secondes : la série
   // à faire part seule (avec la voix), jamais en pause ni lecteur plein écran ouvert.

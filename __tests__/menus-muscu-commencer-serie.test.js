@@ -60,6 +60,11 @@ describe('bouton de la vidéo en bas à gauche : Commencer, Pause, Reprendre', (
     expect(boutonVideo({ enchainement: true, paused: false })).toBe('pause');
     expect(boutonVideo({ enchainement: true, paused: true })).toBe('reprendre');
   });
+  test('compteur automatique déjà parti (enCours) : « Pause » / « Reprendre », jamais « Commencer »', () => {
+    expect(boutonVideo({ enchainement: false, paused: false, enCours: true })).toBe('pause');
+    expect(boutonVideo({ enchainement: false, paused: true, enCours: true })).toBe('reprendre');
+    expect(boutonVideo({ enchainement: false, paused: false, enCours: false })).toBe('commencer');
+  });
 });
 
 describe('la séance s’enchaîne seule une fois lancée', () => {
