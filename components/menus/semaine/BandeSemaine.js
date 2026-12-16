@@ -10,7 +10,7 @@ const FOND = '#3A4048'; // gris ardoise (16/12)
 const BLANC = '#FFFFFF';
 const BLANC_DOUX = 'rgba(255,255,255,0.72)';
 const ENCRE = '#14160A';
-const ROND = 62;
+const ROND = 54;
 
 /** items = [{ cle, valeur, label, a11y, avant (rond vert fluo), onPress }] */
 export default memo(function BandeSemaine({ items, style }) {
@@ -64,9 +64,9 @@ const s = creerStyles(() => ({
     justifyContent: 'space-between',
     backgroundColor: FOND,
     borderRadius: 20,
-    paddingVertical: 14,
+    paddingVertical: 10,
     paddingHorizontal: 8,
-    marginTop: 12,
+    marginTop: 8,
   },
   case: { flex: 1, minWidth: 0, alignItems: 'center', paddingHorizontal: 2 },
   rond: {
