@@ -1703,8 +1703,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   inWarm && wCur ? null : (
                 <RingTimer
                   progress={clockOn ? partSerie(repCount, repTarget) : 0}
-                  size={60}
-                  thickness={6}
+                  size={80}
+                  thickness={8}
                   color={MARCHE.accent}
                   trackColor={A.line}
                 >
@@ -2512,8 +2512,8 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     backgroundColor: 'rgba(255,255,255,0.92)',
   },
-  compteurNb: { fontSize: 20, lineHeight: 23, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
-  compteurSur: { fontSize: 10, lineHeight: 12, color: A.muted, fontVariant: ['tabular-nums'] },
+  compteurNb: { fontSize: 26, lineHeight: 30, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
+  compteurSur: { fontSize: 11, lineHeight: 13, color: A.muted, fontVariant: ['tabular-nums'] },
   ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   chip: {
