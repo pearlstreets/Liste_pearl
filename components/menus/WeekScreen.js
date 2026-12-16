@@ -30,11 +30,9 @@ import { CeSoirSheet } from './CeSoir';
 import { repasCeSoir, peutEchanger } from '../../lib/menus/ceSoir';
 import { dateDuRepas, repasMange } from '../../lib/menus/suivi';
 import SectionAccueil from './muscu/SectionAccueil';
-import Raccourcis from './muscu/Raccourcis';
 import RubanElan from './muscu/RubanElan';
 import useMouvementReduit, { useJouerUneFois } from './muscu/useMouvementReduit';
 import HerosCeSoir, { useCuisineEnCours } from './semaine/HerosCeSoir';
-import RondsSemaine from './semaine/RondsSemaine';
 import BandeSemaine from './semaine/BandeSemaine';
 import MedaillesMenus from './semaine/MedaillesMenus';
 import PastillesSemaine from './semaine/PastillesSemaine';
@@ -1376,17 +1374,16 @@ export default function WeekScreen({
     />
   );
 
-  // ── Accueil : deux grandes tuiles, puis les pastilles (promos, anti-gaspi, Ce que j'ai déjà) ──
+  // ── Accueil : une rangée de pastilles (courses, idée express, promos, anti-gaspi, Ce que j'ai déjà) ──
   const nCourses = partage.aAcheter.length;
-  const tuiles = [
+  const nChezVous = clesChezVous(m.fridge, m.profile && m.profile.pantry).length;
+  const nGaspi = antiGaspi && antiGaspi.bandeauVisible ? antiGaspi.items.length : 0;
+  const pastilles = [
     onOpenShop
       ? {
           cle: 'courses',
           icone: 'cart-outline',
-          titre: t('accueilSemaine.tuile_courses'),
-          sous: nCourses
-            ? t('accueilSemaine.tuile_courses_sous', { count: nCourses })
-            : t('accueilSemaine.tuile_courses_vide'),
+          label: t('accueilSemaine.tuile_courses'),
           badge: nCourses ? String(nCourses) : null,
           onPress: onOpenShop,
         }
@@ -1395,15 +1392,10 @@ export default function WeekScreen({
       ? {
           cle: 'express',
           icone: 'flash-outline',
-          titre: t('accueilSemaine.tuile_express'),
-          sous: t('accueilSemaine.tuile_express_sous'),
+          label: t('accueilSemaine.tuile_express'),
           onPress: onOpenExpress,
         }
       : null,
-  ].filter(Boolean);
-  const nChezVous = clesChezVous(m.fridge, m.profile && m.profile.pantry).length;
-  const nGaspi = antiGaspi && antiGaspi.bandeauVisible ? antiGaspi.items.length : 0;
-  const pastilles = [
     nPromos > 0 && onOpenShopRecipes
       ? {
           cle: 'promos',
@@ -1499,29 +1491,17 @@ export default function WeekScreen({
           </View>
         </Entree>
 
-        {/* MON ÉLAN : semaines d'affilée avec un repas fait maison, anneau repas faits / prévus, message. */}
+        {/* Raccourcis en une rangée de pastilles (Idée express, promos, anti-gaspi, Ce que j'ai déjà), sans titre :
+            les jours sont dans Mes repas et les courses dans la bande et le bouton du bas (plus de doublon, 16/12). */}
         <Entree index={1} jouer={entree}>
-          <SectionAccueil titre={t('accueilSemaine.section_elan')}>{ruban}</SectionAccueil>
+          <View style={s.raccourcis}>
+            <PastillesSemaine items={pastilles} />
+          </View>
         </Entree>
 
-        {/* CETTE SEMAINE : 7 ronds, deux grandes tuiles, puis promos, anti-gaspi et « Ce que j'ai déjà » en pastilles. */}
+        {/* MON ÉLAN : semaines d'affilée avec un repas fait maison, anneau repas faits / prévus, message. */}
         <Entree index={2} jouer={entree}>
-          <SectionAccueil titre={t('accueilSemaine.section_semaine')}>
-            <RondsSemaine
-              etats={elan.etats}
-              jour={day}
-              anime={anime}
-              libelles={(d) => ({ court: t(`days.short.${d}`), long: t(`days.long.${d}`) })}
-              etatTexte={(e) => t(`accueilSemaine.etat_${e}`)}
-              onChoisir={choisirJour}
-            />
-            {tuiles.length ? (
-              <View style={s.tuiles}>
-                <Raccourcis items={tuiles} />
-              </View>
-            ) : null}
-            <PastillesSemaine items={pastilles} />
-          </SectionAccueil>
+          <SectionAccueil titre={t('accueilSemaine.section_elan')}>{ruban}</SectionAccueil>
         </Entree>
 
         {/* MES REPAS : réglages, nombre de recettes, alertes, jours et cartes repas (tout ce qu'il y avait). */}
@@ -1934,6 +1914,7 @@ export default function WeekScreen({
 }
 
 const s = creerStyles(() => ({
+  raccourcis: { marginTop: 14 },
   undo: {
     position: 'absolute',
     left: TAILLES.marge,
