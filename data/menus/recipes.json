@@ -59607,5 +59607,559 @@
    "0": "repos",
    "3": "repos"
   }
+ },
+ {
+  "id": "salade-fruits-exotiques-passion",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "hiver",
+   "sans-cuisson"
+  ],
+  "kcal": 380,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "mangue",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "kiwi",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "banane",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "fruit-passion",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-rouges-menthe-citron",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 35,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "printemps",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 135,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "fraise",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "framboise",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "myrtille",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "mure",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "groseille",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "menthe",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1200
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-agrumes-grenade-fleur-oranger",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 50,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "hiver",
+   "sans-cuisson"
+  ],
+  "kcal": 275,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "orange",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "pamplemousse",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "clementine",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "grenade",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "miel",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "eau-fleur-oranger",
+    "qty": 1,
+    "unit": "cs"
+   },
+   {
+    "key": "menthe",
+    "qty": 10,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-pasteque-melon-peches-menthe",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 285,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pasteque",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "melon",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "peche",
+    "qty": 3,
+    "unit": "u"
+   },
+   {
+    "key": "nectarine",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "miel",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "menthe",
+    "qty": 10,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1200
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-hiver-cannelle",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "economique",
+   "hiver",
+   "automne",
+   "sans-cuisson"
+  ],
+  "kcal": 290,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "orange",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-figues-prunes-raisin-miel",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 45,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "ete",
+   "automne",
+   "sans-cuisson"
+  ],
+  "kcal": 245,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "figue",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "prune",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "miel",
+    "qty": 40,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "macedoine-fruits-frais-vanille",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "enfants",
+   "printemps",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 295,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "orange",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "banane",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-jaunes-gingembre",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 275,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mangue",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "abricot",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "peche",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "gingembre",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
  }
 ]

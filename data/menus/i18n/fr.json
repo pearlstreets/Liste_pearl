@@ -7743,6 +7743,78 @@
         "Laisser reposer 3 à 4 semaines à l'abri de la lumière, vers 22 à 26 °C, sans déplacer le bocal : un voile fin se forme puis s'épaissit en un disque d'environ 5 mm.",
         "Garder la mère dans son liquide, qui sert de départ au prochain kombucha, et tout jeter si une moisissure duveteuse apparaît en surface."
       ]
+    },
+    "salade-fruits-exotiques-passion": {
+      "title": "Salade de fruits exotiques au fruit de la passion",
+      "steps": [
+        "Éplucher l'ananas, les mangues et les kiwis, puis les couper en dés.",
+        "Couper les bananes en rondelles et les arroser aussitôt du jus du citron vert.",
+        "Couper les fruits de la passion en deux, vider la pulpe sur les fruits et saupoudrer de sucre.",
+        "Mélanger délicatement et réserver 30 minutes au frais avant de servir."
+      ]
+    },
+    "salade-fruits-rouges-menthe-citron": {
+      "title": "Salade de fruits rouges à la menthe et au citron",
+      "steps": [
+        "Rincer rapidement les fraises, les équeuter et les couper en quatre.",
+        "Égrapper les groseilles, puis les réunir dans un saladier avec les fraises, les framboises, les myrtilles et les mûres.",
+        "Mélanger le jus du citron avec le sucre et la menthe ciselée, puis verser sur les fruits.",
+        "Remuer délicatement et réserver 20 minutes au frais."
+      ]
+    },
+    "salade-agrumes-grenade-fleur-oranger": {
+      "title": "Salade d'agrumes et grenade à la fleur d'oranger",
+      "steps": [
+        "Peler à vif les oranges et les pamplemousses, puis prélever les suprêmes au-dessus d’un saladier pour garder le jus.",
+        "Éplucher les clémentines et les séparer en quartiers.",
+        "Égrener la grenade et parsemer les grains sur les agrumes.",
+        "Délayer le miel dans le jus recueilli avec l'eau de fleur d'oranger, arroser les fruits, parsemer de menthe ciselée et réserver 30 minutes au frais."
+      ]
+    },
+    "salade-pasteque-melon-peches-menthe": {
+      "title": "Salade de pastèque, melon et pêches à la menthe",
+      "steps": [
+        "Retirer l'écorce et les pépins de la pastèque et du melon, puis les couper en cubes.",
+        "Couper les pêches et les nectarines en quartiers fins sans les éplucher, en retirant les noyaux.",
+        "Mélanger le jus du citron vert avec le miel, puis verser sur les fruits.",
+        "Ajouter la menthe ciselée, mélanger et servir bien frais après 20 minutes au réfrigérateur."
+      ]
+    },
+    "salade-fruits-hiver-cannelle": {
+      "title": "Salade de fruits d'hiver à la cannelle",
+      "steps": [
+        "Presser le citron dans un saladier, puis y couper les pommes et les poires en dés au fur et à mesure.",
+        "Peler les oranges à vif et les couper en morceaux en gardant le jus.",
+        "Éplucher les kiwis, les couper en rondelles et couper les grains de raisin en deux.",
+        "Réunir tous les fruits, saupoudrer de sucre et de cannelle, mélanger et réserver 30 minutes au frais."
+      ]
+    },
+    "salade-figues-prunes-raisin-miel": {
+      "title": "Salade de figues, prunes et raisin au miel",
+      "steps": [
+        "Couper les figues en quartiers et les prunes en deux en retirant les noyaux.",
+        "Éplucher les poires, les couper en lamelles et les arroser du jus du citron.",
+        "Couper les grains de raisin en deux et réunir tous les fruits dans un saladier.",
+        "Arroser de miel, mélanger délicatement et réserver 30 minutes au frais."
+      ]
+    },
+    "macedoine-fruits-frais-vanille": {
+      "title": "Macédoine de fruits frais à la vanille",
+      "steps": [
+        "Mélanger dans un saladier le jus du citron, le sucre et la vanille.",
+        "Éplucher les pommes, les poires et les oranges, puis les couper en petits dés directement dans le saladier.",
+        "Ajouter les fraises coupées en quatre, les grains de raisin coupés en deux et les bananes en rondelles.",
+        "Mélanger délicatement et réserver 30 minutes au frais."
+      ]
+    },
+    "salade-fruits-jaunes-gingembre": {
+      "title": "Salade de fruits jaunes au gingembre et citron vert",
+      "steps": [
+        "Éplucher la mangue et l'ananas, puis les couper en dés.",
+        "Couper les abricots et les pêches en quartiers en retirant les noyaux.",
+        "Râper finement le gingembre et le mélanger avec le jus et le zeste du citron vert et le sucre.",
+        "Verser sur les fruits, mélanger et réserver 30 minutes au frais."
+      ]
     }
   },
   "ingredients": {

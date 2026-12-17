@@ -7743,6 +7743,78 @@
         "Lasciar riposare da 3 a 4 settimane al riparo dalla luce, a circa 22 a 26 °C, senza spostare il barattolo: si forma un velo sottile che si ispessisce in un disco di circa 5 mm.",
         "Conservare la madre nel suo liquido, che fa da base per il prossimo kombucha, e buttare tutto se in superficie compare una muffa lanuginosa."
       ]
+    },
+    "salade-fruits-exotiques-passion": {
+      "title": "Macedonia di frutta esotica al frutto della passione",
+      "steps": [
+        "Sbucciare l'ananas, i manghi e i kiwi, poi tagliarli a dadini.",
+        "Tagliare le banane a rondelle e irrorarle subito con il succo del lime.",
+        "Tagliare a metà i frutti della passione, versare la polpa sulla frutta e cospargere di zucchero.",
+        "Mescolare delicatamente e lasciare in frigorifero 30 minuti prima di servire."
+      ]
+    },
+    "salade-fruits-rouges-menthe-citron": {
+      "title": "Insalata di frutti rossi alla menta e limone",
+      "steps": [
+        "Sciacquare velocemente le fragole, togliere il picciolo e tagliarle in quattro.",
+        "Sgranare il ribes e riunirlo in una ciotola con le fragole, i lamponi, i mirtilli e le more.",
+        "Mescolare il succo del limone con lo zucchero e la menta tritata, poi versare sulla frutta.",
+        "Mescolare delicatamente e lasciare 20 minuti in frigorifero."
+      ]
+    },
+    "salade-agrumes-grenade-fleur-oranger": {
+      "title": "Insalata di agrumi e melagrana all'acqua di fiori d'arancio",
+      "steps": [
+        "Pelare a vivo le arance e i pompelmi, poi ricavare gli spicchi sopra una ciotola per raccogliere il succo.",
+        "Sbucciare le clementine e dividerle in spicchi.",
+        "Sgranare la melagrana e distribuire i chicchi sugli agrumi.",
+        "Sciogliere il miele e l'acqua di fiori d'arancio nel succo raccolto, versare sulla frutta, cospargere di menta tritata e lasciare 30 minuti in frigorifero."
+      ]
+    },
+    "salade-pasteque-melon-peches-menthe": {
+      "title": "Insalata di anguria, melone e pesche alla menta",
+      "steps": [
+        "Togliere la buccia e i semi dall'anguria e dal melone, poi tagliarli a cubetti.",
+        "Tagliare le pesche e le pesche noci a spicchi sottili senza sbucciarle, eliminando i noccioli.",
+        "Mescolare il succo del lime con il miele, poi versare sulla frutta.",
+        "Aggiungere la menta tritata, mescolare e servire ben fredda dopo 20 minuti in frigorifero."
+      ]
+    },
+    "salade-fruits-hiver-cannelle": {
+      "title": "Macedonia invernale alla cannella",
+      "steps": [
+        "Spremere il limone in una ciotola, poi tagliarvi direttamente a dadini le mele e le pere man mano.",
+        "Pelare a vivo le arance e tagliarle a pezzi conservando il succo.",
+        "Sbucciare i kiwi, tagliarli a rondelle e dividere a metà gli acini d'uva.",
+        "Riunire tutta la frutta, cospargere di zucchero e cannella, mescolare e lasciare 30 minuti in frigorifero."
+      ]
+    },
+    "salade-figues-prunes-raisin-miel": {
+      "title": "Insalata di fichi, prugne e uva al miele",
+      "steps": [
+        "Tagliare i fichi in quattro e le prugne a metà, eliminando i noccioli.",
+        "Sbucciare le pere, tagliarle a fettine e irrorarle con il succo del limone.",
+        "Dividere a metà gli acini d'uva e riunire tutta la frutta in una ciotola.",
+        "Irrorare di miele, mescolare delicatamente e lasciare 30 minuti in frigorifero."
+      ]
+    },
+    "macedoine-fruits-frais-vanille": {
+      "title": "Macedonia di frutta fresca alla vaniglia",
+      "steps": [
+        "Mescolare in una ciotola il succo del limone, lo zucchero e la vaniglia.",
+        "Sbucciare le mele, le pere e le arance, poi tagliarle a dadini direttamente nella ciotola.",
+        "Aggiungere le fragole tagliate in quattro, gli acini d'uva divisi a metà e le banane a rondelle.",
+        "Mescolare delicatamente e lasciare 30 minuti in frigorifero."
+      ]
+    },
+    "salade-fruits-jaunes-gingembre": {
+      "title": "Macedonia di frutta gialla allo zenzero e lime",
+      "steps": [
+        "Sbucciare il mango e l'ananas, poi tagliarli a dadini.",
+        "Tagliare le albicocche e le pesche in quattro, eliminando i noccioli.",
+        "Grattugiare finemente lo zenzero e mescolarlo con il succo e la scorza del lime e lo zucchero.",
+        "Versare sulla frutta, mescolare e lasciare 30 minuti in frigorifero."
+      ]
     }
   },
   "ingredients": {
