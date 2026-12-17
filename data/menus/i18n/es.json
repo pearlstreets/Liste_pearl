@@ -7815,6 +7815,366 @@
         "Rallar finamente el jengibre y mezclarlo con el zumo y la ralladura de la lima y el azúcar.",
         "Verter sobre la fruta, mezclar y reservar 30 minutos en la nevera."
       ]
+    },
+    "salade-fraises-rhubarbe-vanille": {
+      "title": "Ensalada de fresas y ruibarbo con vainilla",
+      "steps": [
+        "Lavar el ruibarbo y cortarlo en trozos de 2 cm.",
+        "Cocer el ruibarbo 5 minutos a fuego lento con el azúcar, la vainilla y 3 cucharadas de agua.",
+        "Dejar enfriar y cortar las fresas en cuartos.",
+        "Mezclar con cuidado las fresas y el ruibarbo y reservar 1 hora en la nevera."
+      ]
+    },
+    "salade-pasteque-fraises-basilic": {
+      "title": "Ensalada de sandía, fresas y albahaca con lima",
+      "steps": [
+        "Cortar la sandía en cubos y quitar las pepitas.",
+        "Lavar las fresas y cortarlas en cuartos.",
+        "Picar la albahaca y mezclarla con la fruta y el zumo de la lima.",
+        "Reservar 10 minutos en la nevera antes de servir."
+      ]
+    },
+    "salade-melon-framboises-thym-miel": {
+      "title": "Ensalada de melón y frambuesas con tomillo y miel",
+      "steps": [
+        "Partir el melón por la mitad, quitar las semillas y cortarlo en bolitas o dados.",
+        "Poner el melón en una ensaladera con las frambuesas.",
+        "Rociar con miel y espolvorear con hojas de tomillo.",
+        "Mezclar con cuidado y reservar 20 minutos en la nevera."
+      ]
+    },
+    "salade-peches-abricots-romarin-miel": {
+      "title": "Ensalada de melocotones y albaricoques con romero y miel",
+      "steps": [
+        "Calentar 2 minutos a fuego lento la miel, el romero y 3 cucharadas de agua y dejar reposar.",
+        "Cortar los melocotones y los albaricoques en gajos, quitando los huesos.",
+        "Rociar la fruta con el zumo del limón y verter el almíbar colado por encima.",
+        "Mezclar con cuidado y reservar 30 minutos en la nevera."
+      ]
+    },
+    "salade-poires-raisin-sirop-badiane": {
+      "title": "Ensalada de peras y uvas con almíbar de anís estrellado",
+      "steps": [
+        "Hervir 5 minutos 250 ml de agua con el azúcar y el anís estrellado y dejar enfriar por completo.",
+        "Pelar las peras, cortarlas en dados y rociarlas con el zumo del limón.",
+        "Partir las uvas por la mitad y añadirlas a las peras.",
+        "Verter el almíbar frío sobre la fruta y reservar 1 hora en la nevera."
+      ]
+    },
+    "salade-mangue-fraises-cardamome": {
+      "title": "Ensalada de mango y fresas con cardamomo",
+      "steps": [
+        "Pelar los mangos y cortarlos en dados.",
+        "Lavar las fresas y cortarlas en cuartos.",
+        "Mezclar el azúcar, el cardamomo y el zumo de la lima y verterlo sobre la fruta.",
+        "Remover con cuidado y reservar 10 minutos en la nevera."
+      ]
+    },
+    "salade-cerises-abricots-estragon": {
+      "title": "Ensalada de cerezas y albaricoques con estragón",
+      "steps": [
+        "Lavar las cerezas y quitarles los huesos.",
+        "Cortar los albaricoques en gajos, quitando los huesos.",
+        "Mezclar la fruta con el azúcar, el estragón picado y el zumo del limón.",
+        "Reservar 20 minutos en la nevera, removiendo una vez."
+      ]
+    },
+    "salade-pommes-poires-prunes-erable-cannelle": {
+      "title": "Ensalada otoñal de manzanas, peras y ciruelas con sirope de arce y canela",
+      "steps": [
+        "Lavar las manzanas, las peras y las ciruelas y cortarlas en dados, quitando los corazones y los huesos.",
+        "Rociar enseguida la fruta con el zumo del limón para que no se oscurezca.",
+        "Añadir el sirope de arce y la canela y mezclar con cuidado.",
+        "Reservar 30 minutos en la nevera antes de servir."
+      ]
+    },
+    "fruit-chaat-indien-epices": {
+      "title": "Fruit chaat indio, ensalada de frutas con especias",
+      "steps": [
+        "Pelar la manzana y la naranja y cortarlas en dados, y cortar el plátano en rodajas.",
+        "Abrir la granada y sacar los granos.",
+        "Poner toda la fruta en una ensaladera y exprimir el limón por encima.",
+        "Añadir la sal, el comino y la pimienta, mezclar con cuidado y servir enseguida."
+      ]
+    },
+    "fruta-con-chile-limon-mexicaine": {
+      "title": "Fruta con chile y limón mexicana, fruta fresca con chile y lima",
+      "steps": [
+        "Pelar los mangos, la sandía y el pepino y cortarlos en bastones.",
+        "Colocar la fruta y el pepino en una fuente grande o en vasos.",
+        "Rociar con el zumo de las limas.",
+        "Espolvorear con chile y sal y servir enseguida."
+      ]
+    },
+    "salada-de-frutas-bresilienne-orange": {
+      "title": "Salada de frutas brasileña con zumo de naranja",
+      "steps": [
+        "Pelar el mango, la manzana y la naranja y cortarlos en dados pequeños.",
+        "Cortar las uvas por la mitad.",
+        "Verter el zumo de naranja y el azúcar en una ensaladera y remover hasta que el azúcar se disuelva, luego añadir la fruta.",
+        "Mezclar y dejar 1 hora en la nevera antes de servir."
+      ]
+    },
+    "hwachae-coreen-pasteque-petillante": {
+      "title": "Hwachae coreano, ensalada de frutas con sandía burbujeante",
+      "steps": [
+        "Quitar la corteza y las pepitas de la sandía y cortarla en dados pequeños.",
+        "Pelar los kiwis y cortarlos en dados, y cortar las uvas por la mitad.",
+        "Mezclar la fruta y la miel en un bol grande.",
+        "Verter el agua con gas bien fría justo antes de servir."
+      ]
+    },
+    "ambrosia-americaine-coco-yaourt-grec": {
+      "title": "Ambrosía estadounidense, ensalada de frutas con coco y yogur griego",
+      "steps": [
+        "Pelar las clementinas y separar los gajos, y pelar la piña y cortarla en trozos.",
+        "Cortar las uvas por la mitad.",
+        "Mezclar el yogur griego y la miel en una ensaladera y añadir la fruta.",
+        "Añadir el coco rallado, mezclar con cuidado y dejar 30 minutos en la nevera antes de servir."
+      ]
+    },
+    "macedonia-italienne-orange-citron": {
+      "title": "Macedonia italiana, ensalada de frutas con zumo de naranja y limón",
+      "steps": [
+        "Pelar la manzana, la pera y la naranja y cortarlas en dados pequeños.",
+        "Cortar las fresas en cuartos y las uvas por la mitad.",
+        "Mezclar el zumo de naranja, el zumo del limón y el azúcar y verterlo sobre la fruta.",
+        "Remover y dejar macerar 1 hora en la nevera antes de servir."
+      ]
+    },
+    "ensalada-de-frutas-chilienne-melon-kiwi": {
+      "title": "Ensalada de frutas chilena, melón y kiwi con zumo de naranja",
+      "steps": [
+        "Partir el melón por la mitad, quitar las pepitas y la piel y cortar la pulpa en dados.",
+        "Pelar la manzana y los kiwis y cortarlos en dados, y cortar las uvas por la mitad.",
+        "Verter el zumo de naranja y la miel sobre la fruta.",
+        "Mezclar con cuidado y servir bien fría."
+      ]
+    },
+    "phonlamai-thai-sel-sucre-piment": {
+      "title": "Phonlamai tailandés, fruta con sal, azúcar y chile",
+      "steps": [
+        "Pelar la piña, el mango y la sandía y cortarlos en trozos.",
+        "Disponer la fruta en un plato grande.",
+        "Mezclar el azúcar, la sal y el chile en un cuenco pequeño.",
+        "Servir la fruta bien fría, para mojar en esta mezcla."
+      ]
+    },
+    "salade-fruits-yaourt-grec-miel": {
+      "title": "Macedonia con yogur griego y miel",
+      "steps": [
+        "Lavar la fruta, pelar las manzanas y los kiwis y cortarlos en dados.",
+        "Cortar las fresas en cuartos y las uvas por la mitad, y poner toda la fruta en una ensaladera.",
+        "Batir los yogures griegos con la miel hasta obtener una mezcla lisa.",
+        "Verter sobre la fruta, mezclar con cuidado y servir bien fría."
+      ]
+    },
+    "salade-fruits-fromage-blanc-vanille": {
+      "title": "Macedonia con queso fresco a la vainilla",
+      "steps": [
+        "Pelar las peras y los kiwis y cortarlos en dados pequeños.",
+        "Cortar las fresas en trozos y mezclarlas con las peras y los kiwis.",
+        "Mezclar el queso fresco con la vainilla y la miel.",
+        "Repartir la fruta en cuatro vasos, cubrir con el queso fresco avainillado y decorar con frambuesas."
+      ]
+    },
+    "salade-tiede-fruits-poeles-miel": {
+      "title": "Macedonia templada de frutas salteadas con miel",
+      "steps": [
+        "Pelar las manzanas, las peras y la piña y cortarlas en dados.",
+        "Calentar una sartén antiadherente a fuego medio y dorar la fruta 8 minutos, removiendo a menudo.",
+        "Añadir la miel y seguir cocinando 2 minutos, hasta que la fruta esté ligeramente caramelizada.",
+        "Pasar a una ensaladera y servir templada."
+      ]
+    },
+    "salade-fruits-jus-orange-sans-sucre": {
+      "title": "Macedonia en zumo de naranja natural, sin azúcar añadido",
+      "steps": [
+        "Exprimir la mitad de las naranjas en una ensaladera grande para obtener el zumo.",
+        "Pelar a vivo las demás naranjas y cortarlas en gajos, luego pelar las manzanas y los kiwis y cortarlos en dados.",
+        "Cortar las fresas y las uvas por la mitad y añadir toda la fruta al zumo de naranja.",
+        "Mezclar y dejar reposar 10 minutos en la nevera antes de servir."
+      ]
+    },
+    "salade-fruits-lait-coco-citron-vert": {
+      "title": "Macedonia con leche de coco y lima",
+      "steps": [
+        "Pelar la piña, el mango y los kiwis y cortarlos en dados.",
+        "Cortar los plátanos en rodajas y rociarlos enseguida con el zumo de la lima.",
+        "Mezclar la leche de coco con la miel y la ralladura de la lima.",
+        "Verter sobre la fruta, mezclar con cuidado y servir fría."
+      ]
+    },
+    "salade-fruits-chocolat-noir-menthe": {
+      "title": "Macedonia con chocolate negro rallado y menta",
+      "steps": [
+        "Pelar a vivo las naranjas y cortarlas en trozos, luego pelar las peras y los kiwis y cortarlos en dados.",
+        "Cortar las fresas en cuartos y mezclar toda la fruta en una ensaladera.",
+        "Picar la menta y repartirla sobre la fruta.",
+        "Rallar el chocolate negro y espolvorearlo sobre la ensalada justo antes de servir."
+      ]
+    },
+    "salade-fruits-amandes-pistaches-grillees": {
+      "title": "Macedonia con almendras y pistachos tostados",
+      "steps": [
+        "Tostar en seco las almendras y los pistachos en una sartén a fuego lento 4 minutos y triturarlos groseramente.",
+        "Pelar a vivo las naranjas y cortarlas en trozos, cortar las manzanas y las peras en dados y las uvas por la mitad.",
+        "Mezclar toda la fruta con la miel en una ensaladera.",
+        "Espolvorear con las almendras y los pistachos tostados justo antes de servir."
+      ]
+    },
+    "salade-fruits-sirop-the-vert-miel": {
+      "title": "Macedonia con almíbar de té verde y miel",
+      "steps": [
+        "Infusionar el té verde 3 minutos en 300 ml de agua caliente sin hervir, colar y disolver la miel en ella.",
+        "Dejar enfriar el almíbar 30 minutos a temperatura ambiente y reservarlo en la nevera.",
+        "Pelar las peras, las manzanas y los kiwis y cortarlos en dados, cortar las fresas y las uvas por la mitad, ponerlos en una ensaladera y verter el almíbar frío.",
+        "Mezclar con cuidado y dejar reposar 20 minutos en la nevera antes de servir."
+      ]
+    },
+    "salade-fruits-antillaise-rhum-vanille": {
+      "title": "Macedonia de frutas exóticas al ron y a la vainilla",
+      "steps": [
+        "Pelar la piña, el mango y los kiwis y cortarlos en dados.",
+        "Cortar los plátanos en rodajas y rociarlos enseguida con el zumo de la lima.",
+        "Mezclar el azúcar, el ron y la vainilla con la pulpa de los maracuyás y verter sobre la fruta.",
+        "Mezclar con cuidado y dejar macerar 1 hora en la nevera antes de servir."
+      ]
+    },
+    "fruits-rouges-vin-rouge-cannelle": {
+      "title": "Frutos rojos al vino tinto y a la canela",
+      "steps": [
+        "Calentar el vino tinto con el azúcar y la canela durante 5 minutos a fuego lento y dejar enfriar por completo.",
+        "Enjuagar con cuidado las frambuesas, las moras y los arándanos y escurrirlos.",
+        "Colocar la fruta en una ensaladera y verter encima el vino frío.",
+        "Mezclar con cuidado y reservar 2 horas en la nevera antes de servir."
+      ]
+    },
+    "peches-nectarines-vin-blanc-menthe": {
+      "title": "Melocotones y nectarinas al vino blanco y a la menta",
+      "steps": [
+        "Lavar los melocotones y las nectarinas y cortarlos en gajos finos sin pelarlos.",
+        "Mezclar el vino blanco y el azúcar hasta que el azúcar se disuelva.",
+        "Verter el vino sobre la fruta y añadir la mitad de la menta picada.",
+        "Reservar 1 hora en la nevera y espolvorear con el resto de la menta antes de servir."
+      ]
+    },
+    "salade-agrumes-caramel": {
+      "title": "Ensalada de cítricos al caramelo",
+      "steps": [
+        "Pelar a vivo las naranjas, el pomelo y las clementinas y cortarlos en rodajas recogiendo el jugo.",
+        "Fundir el azúcar con 3 cucharadas de agua en un cazo a fuego medio, sin remover, unos 6 minutos, hasta obtener un caramelo ámbar.",
+        "Fuera del fuego, verter el jugo de los cítricos en el caramelo con cuidado por las salpicaduras y remover para disolverlo.",
+        "Verter el caramelo sobre los cítricos, dejar enfriar y reservar 2 horas en la nevera antes de servir."
+      ]
+    },
+    "salade-fruits-petillante-eau-gazeuse-citron": {
+      "title": "Macedonia burbujeante con agua con gas y limón",
+      "steps": [
+        "Pelar las naranjas y los kiwis y cortarlos en trozos, y partir las uvas por la mitad.",
+        "Disolver el azúcar en el zumo del limón, verter sobre la fruta y añadir los arándanos.",
+        "Mezclar con cuidado y reservar 20 minutos en la nevera.",
+        "Verter el agua con gas muy fría sobre la fruta justo antes de servir."
+      ]
+    },
+    "salade-fruits-sirop-gingembre-citronnelle": {
+      "title": "Macedonia con almíbar de jengibre y hierba limón",
+      "steps": [
+        "Llevar a ebullición 15 cl de agua con el azúcar, el jengibre pelado y laminado y la hierba limón abierta, y dejar infusionar 10 minutos fuera del fuego.",
+        "Pelar el mango, los kiwis y las naranjas, cortarlos en trozos y partir las uvas por la mitad.",
+        "Colar el almíbar frío y verterlo sobre la fruta.",
+        "Mezclar con cuidado y reservar 1 hora en la nevera antes de servir."
+      ]
+    },
+    "salade-fruits-dans-ananas-evide": {
+      "title": "Macedonia servida en una piña vaciada",
+      "steps": [
+        "Cortar la piña por la mitad a lo largo, con las hojas, y retirar la pulpa manteniendo intactas las dos cáscaras.",
+        "Cortar en dados la pulpa de piña, el mango pelado, las fresas y los kiwis, y partir las uvas por la mitad.",
+        "Mezclar toda la fruta con el zumo de la lima y el azúcar.",
+        "Rellenar las dos mitades de piña con la macedonia y reservar 30 minutos en la nevera antes de servir."
+      ]
+    },
+    "salade-fruits-dans-demi-pasteque": {
+      "title": "Macedonia servida en media sandía vaciada",
+      "steps": [
+        "Cortar la sandía por la mitad, vaciar la pulpa con el vaciador de melón retirando las pepitas y conservar una mitad de la corteza como ensaladera.",
+        "Hacer bolitas de melón con el vaciador y partir las uvas por la mitad.",
+        "Mezclar las bolitas de sandía y de melón, las uvas y los arándanos con el zumo de la lima y la menta picada.",
+        "Rellenar la media sandía con la macedonia y reservar 1 hora en la nevera antes de servir."
+      ]
+    },
+    "salade-fruits-express-enfants": {
+      "title": "Macedonia exprés para niños",
+      "steps": [
+        "Pelar las clementinas y separar los gajos.",
+        "Cortar las manzanas en dados pequeños.",
+        "Cortar los plátanos en rodajas.",
+        "Mezclar todas las frutas en una ensaladera y servir enseguida."
+      ]
+    },
+    "salade-fruits-petit-dejeuner-skyr-chia": {
+      "title": "Macedonia de desayuno con skyr y semillas de chía",
+      "steps": [
+        "Mezclar el skyr, las semillas de chía y la miel, y dejar que hinchen 10 minutos.",
+        "Cortar las fresas en cuartos y los kiwis en dados.",
+        "Cortar el plátano en rodajas y mezclarlo con las demás frutas.",
+        "Repartir el skyr en 4 cuencos y cubrir con la macedonia."
+      ]
+    },
+    "salade-fruits-matin-flocons-avoine-miel": {
+      "title": "Macedonia matinal con copos de avena y miel",
+      "steps": [
+        "Cortar las manzanas en dados y las uvas por la mitad.",
+        "Cortar el plátano en rodajas.",
+        "Mezclar las frutas con los copos de avena en una ensaladera.",
+        "Rociar con miel, dejar reposar 10 minutos y servir."
+      ]
+    },
+    "salade-fruits-verts-citron-vert-menthe": {
+      "title": "Macedonia de frutas verdes con lima y menta",
+      "steps": [
+        "Pelar los kiwis y el melón y cortarlos en dados.",
+        "Cortar las uvas por la mitad y la manzana en dados.",
+        "Exprimir la lima sobre la fruta y picar la menta por encima.",
+        "Mezclar con cuidado y reservar 15 minutos en la nevera antes de servir."
+      ]
+    },
+    "salade-mirabelles-prunes-figues": {
+      "title": "Ensalada de ciruelas mirabel, ciruelas e higos",
+      "steps": [
+        "Lavar las ciruelas mirabel y las ciruelas, deshuesarlas y cortar las ciruelas en cuartos.",
+        "Cortar los higos en cuartos.",
+        "Mezclar todas las frutas en una ensaladera y rociar con miel.",
+        "Reservar 20 minutos en la nevera antes de servir."
+      ]
+    },
+    "salade-fruits-arc-en-ciel": {
+      "title": "Macedonia arcoíris",
+      "steps": [
+        "Cortar las fresas en cuartos, pelar las naranjas a vivo y cortarlas en trozos.",
+        "Pelar el mango y los kiwis y cortarlos en dados.",
+        "Cortar las uvas por la mitad y añadir los arándanos.",
+        "Disponer la fruta por colores en una fuente grande, o mezclarla con cuidado, y servir fría."
+      ]
+    },
+    "salade-fruits-rouges-pasteque": {
+      "title": "Macedonia de frutos rojos y sandía",
+      "steps": [
+        "Cortar la sandía en cubos quitando las pepitas.",
+        "Cortar las fresas en cuartos.",
+        "Mezclar la sandía, las fresas y las frambuesas y rociar con el zumo de la lima.",
+        "Servir muy fría, sin esperar."
+      ]
+    },
+    "salade-clementines-kiwis-grenade-noel": {
+      "title": "Ensalada navideña de clementinas, kiwis y granada",
+      "steps": [
+        "Pelar las clementinas y separar los gajos.",
+        "Pelar los kiwis y cortarlos en rodajas.",
+        "Abrir la granada y desgranarla sobre un bol para recoger los granos.",
+        "Disponer la fruta en una fuente, esparcir la granada, rociar con miel y reservar 10 minutos en la nevera."
+      ]
     }
   },
   "ingredients": {

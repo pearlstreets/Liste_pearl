@@ -60161,5 +60161,2399 @@
   "stepKinds": {
    "3": "repos"
   }
+ },
+ {
+  "id": "salade-fraises-rhubarbe-vanille",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 80,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "economique",
+   "leger",
+   "printemps"
+  ],
+  "kcal": 130,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "fraise",
+    "qty": 450,
+    "unit": "g"
+   },
+   {
+    "key": "rhubarbe",
+    "qty": 450,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "1": 300,
+   "3": 3600
+  },
+  "stepKinds": {
+   "1": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-pasteque-fraises-basilic",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 115,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pasteque",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "basilic",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "3": 600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-melon-framboises-thym-miel",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 155,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "melon",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "framboise",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "thym",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "miel",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1200
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-peches-abricots-romarin-miel",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "ete"
+  ],
+  "kcal": 160,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "peche",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "abricot",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "romarin",
+    "qty": 4,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 120,
+   "3": 1800
+  },
+  "stepKinds": {
+   "0": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-poires-raisin-sirop-badiane",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 70,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 225,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "poire",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "badiane",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "3": 3600
+  },
+  "stepKinds": {
+   "0": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-mangue-fraises-cardamome",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 150,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mangue",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "fraise",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "cardamome",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-cerises-abricots-estragon",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 35,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 145,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "cerise",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "abricot",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "estragon",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1200
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-pommes-poires-prunes-erable-cannelle",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 45,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "leger",
+   "automne",
+   "sans-cuisson"
+  ],
+  "kcal": 235,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "prune",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "sirop-erable",
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "fruit-chaat-indien-epices",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "hiver",
+   "automne",
+   "sans-cuisson"
+  ],
+  "kcal": 220,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "banane",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "orange",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "grenade",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "cumin",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "fruta-con-chile-limon-mexicaine",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 170,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mangue",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "pasteque",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "concombre",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "piment",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "salada-de-frutas-bresilienne-orange",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 75,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 205,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mangue",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "pomme",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "orange",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "jus-orange",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 3600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "hwachae-coreen-pasteque-petillante",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 150,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pasteque",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 300,
+    "unit": "ml"
+   }
+  ]
+ },
+ {
+  "id": "ambrosia-americaine-coco-yaourt-grec",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 45,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "enfants",
+   "hiver",
+   "automne",
+   "sans-cuisson"
+  ],
+  "kcal": 385,
+  "protein": 7,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "clementine",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "raisin",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "yaourt-grec",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "miel",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "noix-coco-rapee",
+    "qty": 50,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "macedonia-italienne-orange-citron",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 75,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "printemps",
+   "automne",
+   "sans-cuisson"
+  ],
+  "kcal": 200,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "orange",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "jus-orange",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 3600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "ensalada-de-frutas-chilienne-melon-kiwi",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "printemps",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 230,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "melon",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "pomme",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "jus-orange",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "miel",
+    "qty": 20,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "phonlamai-thai-sel-sucre-piment",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 230,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "mangue",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "pasteque",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "piment",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ]
+ },
+ {
+  "id": "salade-fruits-yaourt-grec-miel",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 15,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 245,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "yaourt-grec",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "miel",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "pomme",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 200,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "salade-fruits-fromage-blanc-vanille",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "leger",
+   "printemps",
+   "sans-cuisson"
+  ],
+  "kcal": 205,
+  "protein": 10,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "fromage-blanc",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "miel",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "framboise",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "salade-tiede-fruits-poeles-miel",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 25,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 250,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "miel",
+    "qty": 40,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 480,
+   "2": 120
+  },
+  "stepKinds": {
+   "1": "feu",
+   "2": "feu"
+  }
+ },
+ {
+  "id": "salade-fruits-jus-orange-sans-sucre",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "economique",
+   "leger",
+   "hiver",
+   "sans-cuisson"
+  ],
+  "kcal": 205,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "orange",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "pomme",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 200,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-lait-coco-citron-vert",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "rapide",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 360,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "lait-coco",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "miel",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "mangue",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "banane",
+    "qty": 200,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "salade-fruits-chocolat-noir-menthe",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "leger",
+   "hiver",
+   "sans-cuisson"
+  ],
+  "kcal": 195,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "chocolat-noir",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "menthe",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "orange",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "salade-fruits-amandes-pistaches-grillees",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "rapide",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 285,
+  "protein": 6,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "amande",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "key": "pistache",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "orange",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "pomme",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 240
+  },
+  "stepKinds": {
+   "0": "feu"
+  }
+ },
+ {
+  "id": "salade-fruits-sirop-the-vert-miel",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 70,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "printemps",
+   "ete"
+  ],
+  "kcal": 185,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "the-vert",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "key": "poire",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "pomme",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 200,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 180,
+   "1": 1800,
+   "3": 1200
+  },
+  "stepKinds": {
+   "0": "repos",
+   "1": "repos",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-antillaise-rhum-vanille",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 75,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 355,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "mangue",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "kiwi",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "banane",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "fruit-passion",
+    "qty": 2,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "rhum",
+    "qty": 40,
+    "unit": "ml"
+   },
+   {
+    "key": "vanille",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "3": 3600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "fruits-rouges-vin-rouge-cannelle",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 160,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "leger",
+   "ete",
+   "automne"
+  ],
+  "kcal": 210,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "framboise",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "mure",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "myrtille",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "vin-rouge",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "cannelle",
+    "qty": 1,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 300,
+   "3": 7200
+  },
+  "stepKinds": {
+   "0": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "peches-nectarines-vin-blanc-menthe",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 75,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "sans-fruits-a-coque",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 200,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "peche",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "nectarine",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "vin-blanc",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "menthe",
+    "qty": 10,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 3600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-agrumes-caramel",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 165,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "hiver"
+  ],
+  "kcal": 230,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "orange",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "pamplemousse",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "clementine",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "sucre",
+    "qty": 80,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "1": 360,
+   "3": 7200
+  },
+  "stepKinds": {
+   "1": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-petillante-eau-gazeuse-citron",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 40,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 180,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "orange",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "myrtille",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "citron",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "eau-gazeuse",
+    "qty": 200,
+    "unit": "ml"
+   }
+  ],
+  "stepTimers": {
+   "2": 1200
+  },
+  "stepKinds": {
+   "2": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-sirop-gingembre-citronnelle",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 90,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "ete"
+  ],
+  "kcal": 235,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mangue",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "kiwi",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "orange",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "gingembre",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "key": "citronnelle",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 60,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 600,
+   "3": 3600
+  },
+  "stepKinds": {
+   "0": "feu",
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-dans-ananas-evide",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 50,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 285,
+  "protein": 4,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "ananas",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "mangue",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "fraise",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "sucre",
+    "qty": 20,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1800
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-dans-demi-pasteque",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 60,
+  "difficulty": 2,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 320,
+  "protein": 5,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pasteque",
+    "qty": 1500,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "myrtille",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "melon",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "menthe",
+    "qty": 8,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 3600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-express-enfants",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 10,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "economique",
+   "leger",
+   "sans-cuisson"
+  ],
+  "kcal": 155,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "banane",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "pomme",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "clementine",
+    "qty": 400,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "salade-fruits-petit-dejeuner-skyr-chia",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "sans-cuisson"
+  ],
+  "kcal": 190,
+  "protein": 11,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "skyr",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "chia",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "key": "banane",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "0": 600
+  },
+  "stepKinds": {
+   "0": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-matin-flocons-avoine-miel",
+  "image": false,
+  "course": "petit-dejeuner",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "economique",
+   "leger",
+   "sans-cuisson"
+  ],
+  "kcal": 200,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "banane",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "flocons-avoine",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-verts-citron-vert-menthe",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 30,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "printemps",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 225,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "kiwi",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "pomme",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "key": "melon",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "menthe",
+    "qty": 10,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 900
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-mirabelles-prunes-figues",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 35,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "leger",
+   "ete",
+   "automne",
+   "sans-cuisson"
+  ],
+  "kcal": 155,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "mirabelle",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "prune",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "figue",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "miel",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 1200
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
+ },
+ {
+  "id": "salade-fruits-arc-en-ciel",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "enfants",
+   "rapide",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 185,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "fraise",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "orange",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "mangue",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "kiwi",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "myrtille",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "raisin",
+    "qty": 200,
+    "unit": "g"
+   }
+  ]
+ },
+ {
+  "id": "salade-fruits-rouges-pasteque",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "vegan",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "ete",
+   "sans-cuisson"
+  ],
+  "kcal": 105,
+  "protein": 2,
+  "leftoverOk": true,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pasteque",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "key": "fraise",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "framboise",
+    "qty": 125,
+    "unit": "g"
+   },
+   {
+    "key": "citron-vert",
+    "qty": 1,
+    "unit": "u"
+   }
+  ]
+ },
+ {
+  "id": "salade-clementines-kiwis-grenade-noel",
+  "image": false,
+  "course": "dessert",
+  "timeMin": 20,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-lactose",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "rapide",
+   "leger",
+   "hiver",
+   "sans-cuisson"
+  ],
+  "kcal": 185,
+  "protein": 3,
+  "leftoverOk": true,
+  "keepDays": 2,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "clementine",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "kiwi",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "grenade",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "miel",
+    "qty": 20,
+    "unit": "g"
+   }
+  ],
+  "stepTimers": {
+   "3": 600
+  },
+  "stepKinds": {
+   "3": "repos"
+  }
  }
 ]

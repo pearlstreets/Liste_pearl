@@ -7815,6 +7815,366 @@
         "Finely grate the ginger and mix it with the lime juice and zest and the sugar.",
         "Pour over the fruit, stir and chill for 30 minutes."
       ]
+    },
+    "salade-fraises-rhubarbe-vanille": {
+      "title": "Strawberry and vanilla-poached rhubarb salad",
+      "steps": [
+        "Wash the rhubarb and cut it into 2 cm pieces.",
+        "Cook the rhubarb for 5 minutes over low heat with the sugar, the vanilla and 3 tablespoons of water.",
+        "Let cool, then cut the strawberries into quarters.",
+        "Gently mix the strawberries and rhubarb, then chill for 1 hour."
+      ]
+    },
+    "salade-pasteque-fraises-basilic": {
+      "title": "Watermelon, strawberry and basil salad with lime",
+      "steps": [
+        "Cut the watermelon into cubes, removing the seeds.",
+        "Wash the strawberries and cut them into quarters.",
+        "Finely chop the basil and toss it with the fruit and the lime juice.",
+        "Chill for 10 minutes before serving."
+      ]
+    },
+    "salade-melon-framboises-thym-miel": {
+      "title": "Melon and raspberry salad with thyme and honey",
+      "steps": [
+        "Halve the melon, remove the seeds and cut it into balls or cubes.",
+        "Put the melon in a bowl with the raspberries.",
+        "Drizzle with honey and sprinkle with thyme leaves.",
+        "Stir gently and chill for 20 minutes."
+      ]
+    },
+    "salade-peches-abricots-romarin-miel": {
+      "title": "Peach and apricot salad with rosemary and honey",
+      "steps": [
+        "Heat the honey, rosemary and 3 tablespoons of water over low heat for 2 minutes, then let infuse.",
+        "Cut the peaches and apricots into wedges, removing the stones.",
+        "Sprinkle the fruit with the lemon juice, then strain the syrup over it.",
+        "Stir gently and chill for 30 minutes."
+      ]
+    },
+    "salade-poires-raisin-sirop-badiane": {
+      "title": "Pear and grape salad in star anise syrup",
+      "steps": [
+        "Boil 250 ml of water with the sugar and star anise for 5 minutes, then let cool completely.",
+        "Peel the pears, dice them and sprinkle with the lemon juice.",
+        "Halve the grapes and add them to the pears.",
+        "Pour the cooled syrup over the fruit and chill for 1 hour."
+      ]
+    },
+    "salade-mangue-fraises-cardamome": {
+      "title": "Mango and strawberry salad with cardamom",
+      "steps": [
+        "Peel the mangoes and dice them.",
+        "Wash the strawberries and cut them into quarters.",
+        "Mix the sugar, cardamom and lime juice, then pour over the fruit.",
+        "Stir gently and chill for 10 minutes."
+      ]
+    },
+    "salade-cerises-abricots-estragon": {
+      "title": "Cherry and apricot salad with tarragon",
+      "steps": [
+        "Wash the cherries and remove the stones.",
+        "Cut the apricots into wedges, removing the stones.",
+        "Toss the fruit with the sugar, the chopped tarragon and the lemon juice.",
+        "Chill for 20 minutes, stirring once."
+      ]
+    },
+    "salade-pommes-poires-prunes-erable-cannelle": {
+      "title": "Autumn salad of apples, pears and plums with maple syrup and cinnamon",
+      "steps": [
+        "Wash the apples, pears and plums, then dice them, removing the cores and stones.",
+        "Immediately sprinkle the fruit with the lemon juice so it does not turn brown.",
+        "Add the maple syrup and cinnamon, then stir gently.",
+        "Chill for 30 minutes before serving."
+      ]
+    },
+    "fruit-chaat-indien-epices": {
+      "title": "Indian fruit chaat, spiced fruit salad",
+      "steps": [
+        "Peel the apple and the orange and dice them, then slice the banana.",
+        "Open the pomegranate and remove the seeds.",
+        "Put all the fruit in a bowl and squeeze the lemon over it.",
+        "Add the salt, cumin and pepper, toss gently and serve right away."
+      ]
+    },
+    "fruta-con-chile-limon-mexicaine": {
+      "title": "Mexican fruta con chile y limón, fresh fruit with chili and lime",
+      "steps": [
+        "Peel the mangoes, the watermelon and the cucumber, then cut them into sticks.",
+        "Arrange the fruit and cucumber on a large dish or in glasses.",
+        "Drizzle with the juice of the limes.",
+        "Sprinkle with chili and salt, then serve at once."
+      ]
+    },
+    "salada-de-frutas-bresilienne-orange": {
+      "title": "Brazilian salada de frutas with orange juice",
+      "steps": [
+        "Peel the mango, the apple and the orange, then cut them into small dice.",
+        "Halve the grapes.",
+        "Pour the orange juice and the sugar into a bowl and stir until the sugar dissolves, then add the fruit.",
+        "Mix and chill for 1 hour before serving."
+      ]
+    },
+    "hwachae-coreen-pasteque-petillante": {
+      "title": "Korean hwachae, sparkling watermelon fruit salad",
+      "steps": [
+        "Remove the rind and seeds from the watermelon, then cut it into small dice.",
+        "Peel the kiwis and dice them, then halve the grapes.",
+        "Mix the fruit and the honey in a large bowl.",
+        "Pour in the well chilled sparkling water just before serving."
+      ]
+    },
+    "ambrosia-americaine-coco-yaourt-grec": {
+      "title": "American ambrosia, fruit salad with coconut and Greek yogurt",
+      "steps": [
+        "Peel the clementines and separate the segments, then peel the pineapple and cut it into pieces.",
+        "Halve the grapes.",
+        "Mix the Greek yogurt and the honey in a bowl, then add the fruit.",
+        "Add the grated coconut, stir gently and chill for 30 minutes before serving."
+      ]
+    },
+    "macedonia-italienne-orange-citron": {
+      "title": "Italian macedonia, fruit salad with orange and lemon juice",
+      "steps": [
+        "Peel the apple, the pear and the orange, then cut them into small dice.",
+        "Quarter the strawberries and halve the grapes.",
+        "Mix the orange juice, the lemon juice and the sugar, then pour over the fruit.",
+        "Stir and leave to macerate for 1 hour in the fridge before serving."
+      ]
+    },
+    "ensalada-de-frutas-chilienne-melon-kiwi": {
+      "title": "Chilean ensalada de frutas, melon and kiwi with orange juice",
+      "steps": [
+        "Halve the melon, remove the seeds and the rind, then dice the flesh.",
+        "Peel the apple and the kiwis and dice them, then halve the grapes.",
+        "Pour the orange juice and the honey over the fruit.",
+        "Toss gently and serve well chilled."
+      ]
+    },
+    "phonlamai-thai-sel-sucre-piment": {
+      "title": "Thai phonlamai, fruit with salt, sugar and chili",
+      "steps": [
+        "Peel the pineapple, the mango and the watermelon, then cut them into pieces.",
+        "Arrange the fruit on a large plate.",
+        "Mix the sugar, the salt and the chili in a small bowl.",
+        "Serve the fruit well chilled, to dip into this mixture."
+      ]
+    },
+    "salade-fruits-yaourt-grec-miel": {
+      "title": "Fruit salad with Greek yogurt and honey",
+      "steps": [
+        "Wash the fruit, peel the apples and kiwis, then dice them.",
+        "Cut the strawberries into quarters and the grapes in half, then put all the fruit in a large bowl.",
+        "Whisk the Greek yogurts with the honey until smooth.",
+        "Pour over the fruit, stir gently and serve well chilled."
+      ]
+    },
+    "salade-fruits-fromage-blanc-vanille": {
+      "title": "Fruit salad with vanilla fromage blanc",
+      "steps": [
+        "Peel the pears and kiwis, then cut them into small cubes.",
+        "Cut the strawberries into pieces and mix them with the pears and kiwis.",
+        "Stir the fromage blanc with the vanilla and the honey.",
+        "Divide the fruit among four glasses, top with the vanilla fromage blanc and decorate with raspberries."
+      ]
+    },
+    "salade-tiede-fruits-poeles-miel": {
+      "title": "Warm pan-fried fruit salad with honey",
+      "steps": [
+        "Peel the apples, pears and pineapple, then dice them.",
+        "Heat a non-stick pan over medium heat and brown the fruit for 8 minutes, stirring often.",
+        "Add the honey and keep cooking for 2 minutes, until the fruit is lightly caramelized.",
+        "Tip into a bowl and serve warm."
+      ]
+    },
+    "salade-fruits-jus-orange-sans-sucre": {
+      "title": "Fruit salad in fresh orange juice, no added sugar",
+      "steps": [
+        "Squeeze half of the oranges into a large bowl to get the juice.",
+        "Peel the remaining oranges, removing all the white pith, and cut into segments, then peel the apples and kiwis and dice them.",
+        "Halve the strawberries and grapes and add all the fruit to the orange juice.",
+        "Stir and let rest for 10 minutes in the fridge before serving."
+      ]
+    },
+    "salade-fruits-lait-coco-citron-vert": {
+      "title": "Fruit salad with coconut milk and lime",
+      "steps": [
+        "Peel the pineapple, mango and kiwis, then dice them.",
+        "Slice the bananas and immediately drizzle them with the lime juice.",
+        "Stir the coconut milk with the honey and the grated lime zest.",
+        "Pour over the fruit, stir gently and serve chilled."
+      ]
+    },
+    "salade-fruits-chocolat-noir-menthe": {
+      "title": "Fruit salad with grated dark chocolate and mint",
+      "steps": [
+        "Peel the oranges, removing all the white pith, and cut into pieces, then peel the pears and kiwis and dice them.",
+        "Cut the strawberries into quarters and mix all the fruit in a bowl.",
+        "Finely chop the mint and scatter it over the fruit.",
+        "Grate the dark chocolate and sprinkle it over the salad just before serving."
+      ]
+    },
+    "salade-fruits-amandes-pistaches-grillees": {
+      "title": "Fruit salad with toasted almonds and pistachios",
+      "steps": [
+        "Dry-toast the almonds and pistachios in a pan over low heat for 4 minutes, then coarsely crush them.",
+        "Peel the oranges, removing all the white pith, and cut into pieces, then dice the apples and pears and halve the grapes.",
+        "Mix all the fruit with the honey in a bowl.",
+        "Scatter with the toasted almonds and pistachios just before serving."
+      ]
+    },
+    "salade-fruits-sirop-the-vert-miel": {
+      "title": "Fruit salad with green tea and honey syrup",
+      "steps": [
+        "Steep the green tea for 3 minutes in 300 ml of hot, not boiling, water, strain, then dissolve the honey in it.",
+        "Let the syrup cool for 30 minutes at room temperature, then chill it.",
+        "Peel the pears, apples and kiwis and dice them, halve the strawberries and grapes, then put them in a bowl and pour over the cold syrup.",
+        "Stir gently and let rest for 20 minutes in the fridge before serving."
+      ]
+    },
+    "salade-fruits-antillaise-rhum-vanille": {
+      "title": "Exotic fruit salad with rum and vanilla",
+      "steps": [
+        "Peel the pineapple, mango and kiwis, then dice them.",
+        "Slice the bananas and immediately drizzle them with the lime juice.",
+        "Mix the sugar, rum and vanilla with the passion fruit pulp, then pour over the fruit.",
+        "Stir gently and let macerate for 1 hour in the fridge before serving."
+      ]
+    },
+    "fruits-rouges-vin-rouge-cannelle": {
+      "title": "Red berries in red wine and cinnamon",
+      "steps": [
+        "Heat the red wine with the sugar and cinnamon for 5 minutes over low heat, then let it cool completely.",
+        "Gently rinse the raspberries, blackberries and blueberries, then drain them.",
+        "Place the fruit in a bowl and pour the cooled wine over it.",
+        "Stir gently and chill for 2 hours before serving."
+      ]
+    },
+    "peches-nectarines-vin-blanc-menthe": {
+      "title": "Peaches and nectarines in white wine with mint",
+      "steps": [
+        "Wash the peaches and nectarines, then cut them into thin wedges without peeling.",
+        "Stir the white wine and sugar together until the sugar has dissolved.",
+        "Pour the wine over the fruit and add half of the chopped mint.",
+        "Chill for 1 hour, then scatter with the remaining mint before serving."
+      ]
+    },
+    "salade-agrumes-caramel": {
+      "title": "Citrus salad with caramel",
+      "steps": [
+        "Peel the oranges, grapefruit and clementines down to the flesh, then slice them into rounds, keeping the juice.",
+        "Melt the sugar with 3 tablespoons of water in a saucepan over medium heat, without stirring, for about 6 minutes, until it turns into an amber caramel.",
+        "Off the heat, pour the citrus juice into the caramel, taking care as it splutters, then stir to dissolve it.",
+        "Pour the caramel over the citrus, let it cool, then chill for 2 hours before serving."
+      ]
+    },
+    "salade-fruits-petillante-eau-gazeuse-citron": {
+      "title": "Sparkling fruit salad with soda water and lemon",
+      "steps": [
+        "Peel the oranges and kiwis and cut them into pieces, then halve the grapes.",
+        "Dissolve the sugar in the lemon juice, pour over the fruit and add the blueberries.",
+        "Stir gently and chill for 20 minutes.",
+        "Pour the very cold sparkling water over the fruit just before serving."
+      ]
+    },
+    "salade-fruits-sirop-gingembre-citronnelle": {
+      "title": "Fruit salad with ginger and lemongrass syrup",
+      "steps": [
+        "Bring 150 ml of water to the boil with the sugar, the peeled and sliced ginger and the split lemongrass, then leave to infuse for 10 minutes off the heat.",
+        "Peel the mango, kiwis and oranges, cut them into pieces and halve the grapes.",
+        "Strain the cooled syrup and pour it over the fruit.",
+        "Stir gently and chill for 1 hour before serving."
+      ]
+    },
+    "salade-fruits-dans-ananas-evide": {
+      "title": "Fruit salad served in a hollowed pineapple",
+      "steps": [
+        "Cut the pineapple in half lengthways, leaves included, then cut out the flesh, keeping the two shells intact.",
+        "Dice the pineapple flesh, the peeled mango, the strawberries and the kiwis, and halve the grapes.",
+        "Mix all the fruit with the lime juice and the sugar.",
+        "Fill the two pineapple shells with the fruit salad and chill for 30 minutes before serving."
+      ]
+    },
+    "salade-fruits-dans-demi-pasteque": {
+      "title": "Fruit salad served in a hollowed half watermelon",
+      "steps": [
+        "Cut the watermelon in half, scoop out the flesh with a melon baller, removing the seeds, and keep one rind half as a bowl.",
+        "Scoop balls from the melon with the melon baller and halve the grapes.",
+        "Mix the watermelon and melon balls, the grapes and the blueberries with the lime juice and the chopped mint.",
+        "Fill the watermelon half with the fruit salad and chill for 1 hour before serving."
+      ]
+    },
+    "salade-fruits-express-enfants": {
+      "title": "Fruit salad express for kids",
+      "steps": [
+        "Peel the clementines and separate the segments.",
+        "Cut the apples into small dice.",
+        "Slice the bananas.",
+        "Mix all the fruit in a bowl and serve right away."
+      ]
+    },
+    "salade-fruits-petit-dejeuner-skyr-chia": {
+      "title": "Breakfast fruit salad with skyr and chia seeds",
+      "steps": [
+        "Mix the skyr, chia seeds and honey, then let swell for 10 minutes.",
+        "Cut the strawberries into quarters and dice the kiwis.",
+        "Slice the banana and mix it with the other fruit.",
+        "Divide the skyr among 4 bowls and top with the fruit salad."
+      ]
+    },
+    "salade-fruits-matin-flocons-avoine-miel": {
+      "title": "Morning fruit salad with oats and honey",
+      "steps": [
+        "Dice the apples and halve the grapes.",
+        "Slice the banana.",
+        "Mix the fruit with the oats in a bowl.",
+        "Drizzle with honey, let rest for 10 minutes and serve."
+      ]
+    },
+    "salade-fruits-verts-citron-vert-menthe": {
+      "title": "Green fruit salad with lime and mint",
+      "steps": [
+        "Peel the kiwis and the melon and dice them.",
+        "Halve the grapes and dice the apple.",
+        "Squeeze the lime over the fruit and snip the mint on top.",
+        "Stir gently and chill for 15 minutes before serving."
+      ]
+    },
+    "salade-mirabelles-prunes-figues": {
+      "title": "Mirabelle plum, plum and fig salad",
+      "steps": [
+        "Wash the mirabelles and plums, pit them and cut the plums into quarters.",
+        "Cut the figs into quarters.",
+        "Mix all the fruit in a bowl and drizzle with honey.",
+        "Chill for 20 minutes before serving."
+      ]
+    },
+    "salade-fruits-arc-en-ciel": {
+      "title": "Rainbow fruit salad",
+      "steps": [
+        "Cut the strawberries into quarters, peel and segment the oranges and cut them into pieces.",
+        "Peel the mango and the kiwis, then dice them.",
+        "Halve the grapes and add the blueberries.",
+        "Arrange the fruit by colour on a large dish, or stir gently, and serve chilled."
+      ]
+    },
+    "salade-fruits-rouges-pasteque": {
+      "title": "Red fruit and watermelon salad",
+      "steps": [
+        "Cut the watermelon into cubes, removing the seeds.",
+        "Cut the strawberries into quarters.",
+        "Mix the watermelon, strawberries and raspberries, then drizzle with the lime juice.",
+        "Serve very cold, without waiting."
+      ]
+    },
+    "salade-clementines-kiwis-grenade-noel": {
+      "title": "Christmas clementine, kiwi and pomegranate salad",
+      "steps": [
+        "Peel the clementines and separate the segments.",
+        "Peel the kiwis and cut them into slices.",
+        "Open the pomegranate and deseed it over a bowl to collect the seeds.",
+        "Arrange the fruit on a dish, scatter with pomegranate, drizzle with honey and chill for 10 minutes."
+      ]
     }
   },
   "ingredients": {

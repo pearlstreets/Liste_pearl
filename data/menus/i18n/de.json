@@ -7815,6 +7815,366 @@
         "Den Ingwer fein reiben und mit Saft und Schale der Limette sowie dem Zucker verrühren.",
         "Über die Früchte gießen, mischen und 30 Minuten kalt stellen."
       ]
+    },
+    "salade-fraises-rhubarbe-vanille": {
+      "title": "Erdbeer-Rhabarber-Salat mit Vanille",
+      "steps": [
+        "Den Rhabarber waschen und in 2 cm lange Stücke schneiden.",
+        "Den Rhabarber 5 Minuten bei schwacher Hitze mit dem Zucker, der Vanille und 3 Esslöffeln Wasser garen.",
+        "Abkühlen lassen, dann die Erdbeeren vierteln.",
+        "Erdbeeren und Rhabarber vorsichtig mischen und 1 Stunde kalt stellen."
+      ]
+    },
+    "salade-pasteque-fraises-basilic": {
+      "title": "Wassermelonen-Erdbeer-Salat mit Basilikum und Limette",
+      "steps": [
+        "Die Wassermelone in Würfel schneiden und die Kerne entfernen.",
+        "Die Erdbeeren waschen und vierteln.",
+        "Das Basilikum fein schneiden und mit dem Obst und dem Limettensaft mischen.",
+        "Vor dem Servieren 10 Minuten kalt stellen."
+      ]
+    },
+    "salade-melon-framboises-thym-miel": {
+      "title": "Melonen-Himbeer-Salat mit Thymian und Honig",
+      "steps": [
+        "Die Melone halbieren, die Kerne entfernen und in Kugeln oder Würfel schneiden.",
+        "Die Melone mit den Himbeeren in eine Schüssel geben.",
+        "Mit Honig beträufeln und mit Thymianblättchen bestreuen.",
+        "Vorsichtig mischen und 20 Minuten kalt stellen."
+      ]
+    },
+    "salade-peches-abricots-romarin-miel": {
+      "title": "Pfirsich-Aprikosen-Salat mit Rosmarin und Honig",
+      "steps": [
+        "Honig, Rosmarin und 3 Esslöffel Wasser 2 Minuten bei schwacher Hitze erwärmen und dann ziehen lassen.",
+        "Pfirsiche und Aprikosen entsteinen und in Spalten schneiden.",
+        "Das Obst mit dem Zitronensaft beträufeln und den Sirup darübergießen.",
+        "Vorsichtig mischen und 30 Minuten kalt stellen."
+      ]
+    },
+    "salade-poires-raisin-sirop-badiane": {
+      "title": "Birnen-Trauben-Salat mit Sternanissirup",
+      "steps": [
+        "250 ml Wasser mit dem Zucker und dem Sternanis 5 Minuten kochen und dann vollständig abkühlen lassen.",
+        "Die Birnen schälen, würfeln und mit dem Zitronensaft beträufeln.",
+        "Die Trauben halbieren und zu den Birnen geben.",
+        "Den abgekühlten Sirup über das Obst gießen und 1 Stunde kalt stellen."
+      ]
+    },
+    "salade-mangue-fraises-cardamome": {
+      "title": "Mango-Erdbeer-Salat mit Kardamom",
+      "steps": [
+        "Die Mangos schälen und in Würfel schneiden.",
+        "Die Erdbeeren waschen und vierteln.",
+        "Zucker, Kardamom und Limettensaft verrühren und über das Obst gießen.",
+        "Vorsichtig umrühren und 10 Minuten kalt stellen."
+      ]
+    },
+    "salade-cerises-abricots-estragon": {
+      "title": "Kirsch-Aprikosen-Salat mit Estragon",
+      "steps": [
+        "Die Kirschen waschen und entsteinen.",
+        "Die Aprikosen entsteinen und in Spalten schneiden.",
+        "Das Obst mit dem Zucker, dem gehackten Estragon und dem Zitronensaft mischen.",
+        "20 Minuten kalt stellen und einmal umrühren."
+      ]
+    },
+    "salade-pommes-poires-prunes-erable-cannelle": {
+      "title": "Herbstlicher Obstsalat aus Äpfeln, Birnen und Pflaumen mit Ahornsirup und Zimt",
+      "steps": [
+        "Äpfel, Birnen und Pflaumen waschen und würfeln, dabei Kerngehäuse und Steine entfernen.",
+        "Das Obst sofort mit dem Zitronensaft beträufeln, damit es nicht braun wird.",
+        "Ahornsirup und Zimt zugeben und vorsichtig mischen.",
+        "Vor dem Servieren 30 Minuten kalt stellen."
+      ]
+    },
+    "fruit-chaat-indien-epices": {
+      "title": "Indischer Fruit Chaat, gewürzter Obstsalat",
+      "steps": [
+        "Apfel und Orange schälen und würfeln, die Banane in Scheiben schneiden.",
+        "Den Granatapfel öffnen und die Kerne herauslösen.",
+        "Das gesamte Obst in eine Schüssel geben und die Zitrone darüber auspressen.",
+        "Salz, Kreuzkümmel und Pfeffer zugeben, vorsichtig mischen und sofort servieren."
+      ]
+    },
+    "fruta-con-chile-limon-mexicaine": {
+      "title": "Mexikanische Fruta con chile y limón, frisches Obst mit Chili und Limette",
+      "steps": [
+        "Mangos, Wassermelone und Gurke schälen und in Stifte schneiden.",
+        "Obst und Gurke auf einer großen Platte oder in Gläsern anrichten.",
+        "Mit dem Saft der Limetten beträufeln.",
+        "Mit Chili und Salz bestreuen und sofort servieren."
+      ]
+    },
+    "salada-de-frutas-bresilienne-orange": {
+      "title": "Brasilianische Salada de frutas mit Orangensaft",
+      "steps": [
+        "Mango, Apfel und Orange schälen und in kleine Würfel schneiden.",
+        "Die Trauben halbieren.",
+        "Orangensaft und Zucker in eine Schüssel geben und rühren, bis sich der Zucker auflöst, dann das Obst zugeben.",
+        "Mischen und vor dem Servieren 1 Stunde kalt stellen."
+      ]
+    },
+    "hwachae-coreen-pasteque-petillante": {
+      "title": "Koreanischer Hwachae, prickelnder Wassermelonen-Obstsalat",
+      "steps": [
+        "Schale und Kerne der Wassermelone entfernen und das Fruchtfleisch in kleine Würfel schneiden.",
+        "Die Kiwis schälen und würfeln, die Trauben halbieren.",
+        "Obst und Honig in einer großen Schüssel mischen.",
+        "Kurz vor dem Servieren das gut gekühlte Sprudelwasser darübergießen."
+      ]
+    },
+    "ambrosia-americaine-coco-yaourt-grec": {
+      "title": "Amerikanische Ambrosia, Obstsalat mit Kokos und griechischem Joghurt",
+      "steps": [
+        "Die Clementinen schälen und in Spalten teilen, die Ananas schälen und in Stücke schneiden.",
+        "Die Trauben halbieren.",
+        "Griechischen Joghurt und Honig in einer Schüssel verrühren, dann das Obst zugeben.",
+        "Die Kokosraspel zugeben, vorsichtig mischen und vor dem Servieren 30 Minuten kalt stellen."
+      ]
+    },
+    "macedonia-italienne-orange-citron": {
+      "title": "Italienische Macedonia, Obstsalat mit Orangen- und Zitronensaft",
+      "steps": [
+        "Apfel, Birne und Orange schälen und in kleine Würfel schneiden.",
+        "Die Erdbeeren vierteln und die Trauben halbieren.",
+        "Orangensaft, Zitronensaft und Zucker verrühren und über das Obst gießen.",
+        "Umrühren und vor dem Servieren 1 Stunde im Kühlschrank ziehen lassen."
+      ]
+    },
+    "ensalada-de-frutas-chilienne-melon-kiwi": {
+      "title": "Chilenische Ensalada de frutas, Melone und Kiwi mit Orangensaft",
+      "steps": [
+        "Die Melone halbieren, Kerne und Schale entfernen und das Fruchtfleisch würfeln.",
+        "Apfel und Kiwis schälen und würfeln, die Trauben halbieren.",
+        "Orangensaft und Honig über das Obst gießen.",
+        "Vorsichtig mischen und gut gekühlt servieren."
+      ]
+    },
+    "phonlamai-thai-sel-sucre-piment": {
+      "title": "Thailändisches Phonlamai, Obst mit Salz, Zucker und Chili",
+      "steps": [
+        "Ananas, Mango und Wassermelone schälen und in Stücke schneiden.",
+        "Das Obst auf einem großen Teller anrichten.",
+        "Zucker, Salz und Chili in einem kleinen Schälchen mischen.",
+        "Das Obst gut gekühlt servieren und in die Mischung tunken."
+      ]
+    },
+    "salade-fruits-yaourt-grec-miel": {
+      "title": "Obstsalat mit griechischem Joghurt und Honig",
+      "steps": [
+        "Das Obst waschen, Äpfel und Kiwis schälen und in Würfel schneiden.",
+        "Die Erdbeeren vierteln, die Trauben halbieren und alles Obst in eine Schüssel geben.",
+        "Den griechischen Joghurt mit dem Honig glatt rühren.",
+        "Über das Obst geben, vorsichtig mischen und gut gekühlt servieren."
+      ]
+    },
+    "salade-fruits-fromage-blanc-vanille": {
+      "title": "Obstsalat mit Vanille-Frischkäse (Fromage blanc)",
+      "steps": [
+        "Birnen und Kiwis schälen und in kleine Würfel schneiden.",
+        "Die Erdbeeren in Stücke schneiden und mit den Birnen und Kiwis mischen.",
+        "Den Fromage blanc mit der Vanille und dem Honig verrühren.",
+        "Das Obst auf vier Gläser verteilen, mit dem Vanille-Fromage-blanc bedecken und mit Himbeeren verzieren."
+      ]
+    },
+    "salade-tiede-fruits-poeles-miel": {
+      "title": "Lauwarmer Obstsalat aus der Pfanne mit Honig",
+      "steps": [
+        "Äpfel, Birnen und Ananas schälen und in Würfel schneiden.",
+        "Eine beschichtete Pfanne bei mittlerer Hitze erhitzen und das Obst 8 Minuten unter häufigem Rühren anbraten.",
+        "Den Honig zugeben und 2 Minuten weitergaren, bis das Obst leicht karamellisiert ist.",
+        "In eine Schüssel geben und lauwarm servieren."
+      ]
+    },
+    "salade-fruits-jus-orange-sans-sucre": {
+      "title": "Obstsalat in frischem Orangensaft ohne Zuckerzusatz",
+      "steps": [
+        "Die Hälfte der Orangen in einer großen Schüssel auspressen.",
+        "Die übrigen Orangen filetieren, dann Äpfel und Kiwis schälen und in Würfel schneiden.",
+        "Erdbeeren und Trauben halbieren und das gesamte Obst in den Orangensaft geben.",
+        "Mischen und vor dem Servieren 10 Minuten kühl ruhen lassen."
+      ]
+    },
+    "salade-fruits-lait-coco-citron-vert": {
+      "title": "Obstsalat mit Kokosmilch und Limette",
+      "steps": [
+        "Ananas, Mango und Kiwis schälen und in Würfel schneiden.",
+        "Die Bananen in Scheiben schneiden und sofort mit dem Limettensaft beträufeln.",
+        "Die Kokosmilch mit dem Honig und der geriebenen Limettenschale verrühren.",
+        "Über das Obst gießen, vorsichtig mischen und kühl servieren."
+      ]
+    },
+    "salade-fruits-chocolat-noir-menthe": {
+      "title": "Obstsalat mit geriebener Zartbitterschokolade und Minze",
+      "steps": [
+        "Die Orangen filetieren und in Stücke schneiden, dann Birnen und Kiwis schälen und würfeln.",
+        "Die Erdbeeren vierteln und alles Obst in einer Schüssel mischen.",
+        "Die Minze fein schneiden und über das Obst streuen.",
+        "Die Zartbitterschokolade reiben und kurz vor dem Servieren über den Salat streuen."
+      ]
+    },
+    "salade-fruits-amandes-pistaches-grillees": {
+      "title": "Obstsalat mit gerösteten Mandeln und Pistazien",
+      "steps": [
+        "Mandeln und Pistazien in einer Pfanne bei niedriger Hitze 4 Minuten ohne Fett rösten und grob hacken.",
+        "Die Orangen filetieren und in Stücke schneiden, Äpfel und Birnen würfeln und die Trauben halbieren.",
+        "Das gesamte Obst mit dem Honig in einer Schüssel mischen.",
+        "Kurz vor dem Servieren mit den gerösteten Mandeln und Pistazien bestreuen."
+      ]
+    },
+    "salade-fruits-sirop-the-vert-miel": {
+      "title": "Obstsalat mit Grüntee-Honig-Sirup",
+      "steps": [
+        "Den grünen Tee 3 Minuten in 300 ml heißem, nicht kochendem Wasser ziehen lassen, abseihen und den Honig darin auflösen.",
+        "Den Sirup 30 Minuten bei Raumtemperatur abkühlen lassen und dann kalt stellen.",
+        "Birnen, Äpfel und Kiwis schälen und würfeln, Erdbeeren und Trauben halbieren, in eine Schüssel geben und den kalten Sirup darübergießen.",
+        "Vorsichtig mischen und vor dem Servieren 20 Minuten kühl ruhen lassen."
+      ]
+    },
+    "salade-fruits-antillaise-rhum-vanille": {
+      "title": "Exotischer Obstsalat mit Rum und Vanille",
+      "steps": [
+        "Ananas, Mango und Kiwis schälen und in Würfel schneiden.",
+        "Die Bananen in Scheiben schneiden und sofort mit dem Limettensaft beträufeln.",
+        "Zucker, Rum und Vanille mit dem Fruchtfleisch der Passionsfrüchte verrühren und über das Obst gießen.",
+        "Vorsichtig mischen und vor dem Servieren 1 Stunde im Kühlschrank durchziehen lassen."
+      ]
+    },
+    "fruits-rouges-vin-rouge-cannelle": {
+      "title": "Rote Beeren in Rotwein mit Zimt",
+      "steps": [
+        "Den Rotwein mit Zucker und Zimt 5 Minuten bei schwacher Hitze erwärmen und dann vollständig abkühlen lassen.",
+        "Himbeeren, Brombeeren und Heidelbeeren vorsichtig abspülen und abtropfen lassen.",
+        "Die Beeren in eine Schüssel geben und den abgekühlten Wein darübergießen.",
+        "Vorsichtig mischen und vor dem Servieren 2 Stunden kalt stellen."
+      ]
+    },
+    "peches-nectarines-vin-blanc-menthe": {
+      "title": "Pfirsiche und Nektarinen in Weißwein mit Minze",
+      "steps": [
+        "Pfirsiche und Nektarinen waschen und ungeschält in dünne Spalten schneiden.",
+        "Weißwein und Zucker verrühren, bis sich der Zucker aufgelöst hat.",
+        "Den Wein über das Obst gießen und die Hälfte der gehackten Minze hinzufügen.",
+        "1 Stunde kalt stellen und vor dem Servieren mit der restlichen Minze bestreuen."
+      ]
+    },
+    "salade-agrumes-caramel": {
+      "title": "Zitrusfrüchtesalat mit Karamell",
+      "steps": [
+        "Orangen, Grapefruit und Clementinen großzügig schälen, sodass das Fruchtfleisch frei liegt, in Scheiben schneiden und den Saft auffangen.",
+        "Den Zucker mit 3 Esslöffeln Wasser in einem Topf bei mittlerer Hitze etwa 6 Minuten ohne Rühren schmelzen, bis ein bernsteinfarbener Karamell entsteht.",
+        "Vom Herd nehmen, den Zitrussaft vorsichtig in den Karamell gießen, da er spritzen kann, und rühren, bis er sich auflöst.",
+        "Den Karamell über die Zitrusfrüchte gießen, abkühlen lassen und vor dem Servieren 2 Stunden kalt stellen."
+      ]
+    },
+    "salade-fruits-petillante-eau-gazeuse-citron": {
+      "title": "Spritziger Obstsalat mit Mineralwasser und Zitrone",
+      "steps": [
+        "Orangen und Kiwis schälen und in Stücke schneiden, die Trauben halbieren.",
+        "Den Zucker im Zitronensaft auflösen, über das Obst gießen und die Heidelbeeren hinzufügen.",
+        "Vorsichtig mischen und 20 Minuten kalt stellen.",
+        "Kurz vor dem Servieren das eiskalte Mineralwasser mit Kohlensäure über das Obst gießen."
+      ]
+    },
+    "salade-fruits-sirop-gingembre-citronnelle": {
+      "title": "Obstsalat mit Ingwer-Zitronengras-Sirup",
+      "steps": [
+        "150 ml Wasser mit dem Zucker, dem geschälten und in Scheiben geschnittenen Ingwer und dem aufgeschlitzten Zitronengras aufkochen, dann vom Herd nehmen und 10 Minuten ziehen lassen.",
+        "Mango, Kiwis und Orangen schälen, in Stücke schneiden und die Trauben halbieren.",
+        "Den abgekühlten Sirup abseihen und über das Obst gießen.",
+        "Vorsichtig mischen und vor dem Servieren 1 Stunde kalt stellen."
+      ]
+    },
+    "salade-fruits-dans-ananas-evide": {
+      "title": "Obstsalat in ausgehöhlter Ananas serviert",
+      "steps": [
+        "Die Ananas samt Blattschopf der Länge nach halbieren und das Fruchtfleisch herauslösen, sodass beide Hälften unversehrt bleiben.",
+        "Das Ananasfruchtfleisch, die geschälte Mango, die Erdbeeren und die Kiwis würfeln und die Trauben halbieren.",
+        "Alle Früchte mit dem Limettensaft und dem Zucker mischen.",
+        "Den Obstsalat in die beiden Ananashälften füllen und vor dem Servieren 30 Minuten kalt stellen."
+      ]
+    },
+    "salade-fruits-dans-demi-pasteque": {
+      "title": "Obstsalat in ausgehöhlter halber Wassermelone serviert",
+      "steps": [
+        "Die Wassermelone halbieren, das Fruchtfleisch mit dem Kugelausstecher herauslösen, die Kerne entfernen und eine Schalenhälfte als Schüssel behalten.",
+        "Aus der Melone mit dem Kugelausstecher Kugeln formen und die Trauben halbieren.",
+        "Wassermelonen- und Melonenkugeln, Trauben und Heidelbeeren mit dem Limettensaft und der gehackten Minze mischen.",
+        "Die Wassermelonenhälfte mit dem Obstsalat füllen und vor dem Servieren 1 Stunde kalt stellen."
+      ]
+    },
+    "salade-fruits-express-enfants": {
+      "title": "Schneller Obstsalat für Kinder",
+      "steps": [
+        "Die Clementinen schälen und in Spalten teilen.",
+        "Die Äpfel in kleine Würfel schneiden.",
+        "Die Bananen in Scheiben schneiden.",
+        "Alle Früchte in einer Schüssel mischen und sofort servieren."
+      ]
+    },
+    "salade-fruits-petit-dejeuner-skyr-chia": {
+      "title": "Frühstücks-Obstsalat mit Skyr und Chiasamen",
+      "steps": [
+        "Skyr, Chiasamen und Honig verrühren und 10 Minuten quellen lassen.",
+        "Die Erdbeeren vierteln und die Kiwis würfeln.",
+        "Die Banane in Scheiben schneiden und mit dem übrigen Obst mischen.",
+        "Den Skyr auf 4 Schalen verteilen und mit dem Obstsalat belegen."
+      ]
+    },
+    "salade-fruits-matin-flocons-avoine-miel": {
+      "title": "Morgen-Obstsalat mit Haferflocken und Honig",
+      "steps": [
+        "Die Äpfel würfeln und die Trauben halbieren.",
+        "Die Banane in Scheiben schneiden.",
+        "Das Obst in einer Schüssel mit den Haferflocken mischen.",
+        "Mit Honig beträufeln, 10 Minuten ziehen lassen und servieren."
+      ]
+    },
+    "salade-fruits-verts-citron-vert-menthe": {
+      "title": "Grüner Obstsalat mit Limette und Minze",
+      "steps": [
+        "Kiwis und Melone schälen und würfeln.",
+        "Die Trauben halbieren und den Apfel würfeln.",
+        "Die Limette über dem Obst auspressen und die Minze darüber schneiden.",
+        "Vorsichtig mischen und vor dem Servieren 15 Minuten kalt stellen."
+      ]
+    },
+    "salade-mirabelles-prunes-figues": {
+      "title": "Salat aus Mirabellen, Pflaumen und Feigen",
+      "steps": [
+        "Mirabellen und Pflaumen waschen, entsteinen und die Pflaumen vierteln.",
+        "Die Feigen vierteln.",
+        "Alle Früchte in einer Schüssel mischen und mit Honig beträufeln.",
+        "Vor dem Servieren 20 Minuten kalt stellen."
+      ]
+    },
+    "salade-fruits-arc-en-ciel": {
+      "title": "Regenbogen-Obstsalat",
+      "steps": [
+        "Die Erdbeeren vierteln, die Orangen filetieren und in Stücke schneiden.",
+        "Mango und Kiwis schälen und würfeln.",
+        "Die Trauben halbieren und die Heidelbeeren dazugeben.",
+        "Das Obst nach Farben auf einer großen Platte anrichten oder vorsichtig mischen und gekühlt servieren."
+      ]
+    },
+    "salade-fruits-rouges-pasteque": {
+      "title": "Obstsalat mit roten Früchten und Wassermelone",
+      "steps": [
+        "Die Wassermelone würfeln und die Kerne entfernen.",
+        "Die Erdbeeren vierteln.",
+        "Wassermelone, Erdbeeren und Himbeeren mischen und mit dem Limettensaft beträufeln.",
+        "Sehr kalt und ohne Wartezeit servieren."
+      ]
+    },
+    "salade-clementines-kiwis-grenade-noel": {
+      "title": "Weihnachtlicher Salat aus Clementinen, Kiwis und Granatapfel",
+      "steps": [
+        "Die Clementinen schälen und in Spalten teilen.",
+        "Die Kiwis schälen und in Scheiben schneiden.",
+        "Den Granatapfel öffnen und die Kerne über einer Schüssel herauslösen.",
+        "Das Obst auf einer Platte anrichten, mit Granatapfelkernen bestreuen, mit Honig beträufeln und 10 Minuten kalt stellen."
+      ]
     }
   },
   "ingredients": {

@@ -7815,6 +7815,366 @@
         "Grattugiare finemente lo zenzero e mescolarlo con il succo e la scorza del lime e lo zucchero.",
         "Versare sulla frutta, mescolare e lasciare 30 minuti in frigorifero."
       ]
+    },
+    "salade-fraises-rhubarbe-vanille": {
+      "title": "Insalata di fragole e rabarbaro alla vaniglia",
+      "steps": [
+        "Lavare il rabarbaro e tagliarlo a pezzi di 2 cm.",
+        "Cuocere il rabarbaro 5 minuti a fuoco basso con lo zucchero, la vaniglia e 3 cucchiai di acqua.",
+        "Lasciare raffreddare, poi tagliare le fragole in quarti.",
+        "Mescolare delicatamente le fragole e il rabarbaro e lasciare 1 ora in frigorifero."
+      ]
+    },
+    "salade-pasteque-fraises-basilic": {
+      "title": "Insalata di anguria, fragole e basilico al lime",
+      "steps": [
+        "Tagliare l'anguria a cubetti eliminando i semi.",
+        "Lavare le fragole e tagliarle in quarti.",
+        "Tritare il basilico e mescolarlo alla frutta con il succo del lime.",
+        "Lasciare 10 minuti in frigorifero prima di servire."
+      ]
+    },
+    "salade-melon-framboises-thym-miel": {
+      "title": "Insalata di melone e lamponi al timo e miele",
+      "steps": [
+        "Tagliare il melone a metà, eliminare i semi e ricavarne palline o dadini.",
+        "Mettere il melone in un'insalatiera con i lamponi.",
+        "Irrorare con il miele e cospargere di foglioline di timo.",
+        "Mescolare delicatamente e lasciare 20 minuti in frigorifero."
+      ]
+    },
+    "salade-peches-abricots-romarin-miel": {
+      "title": "Insalata di pesche e albicocche al rosmarino e miele",
+      "steps": [
+        "Scaldare per 2 minuti a fuoco basso il miele, il rosmarino e 3 cucchiai di acqua, poi lasciare in infusione.",
+        "Tagliare le pesche e le albicocche a spicchi, eliminando i noccioli.",
+        "Irrorare la frutta con il succo del limone e filtrare lo sciroppo sopra.",
+        "Mescolare delicatamente e lasciare 30 minuti in frigorifero."
+      ]
+    },
+    "salade-poires-raisin-sirop-badiane": {
+      "title": "Insalata di pere e uva con sciroppo di anice stellato",
+      "steps": [
+        "Far bollire per 5 minuti 250 ml di acqua con lo zucchero e l'anice stellato, poi lasciare raffreddare completamente.",
+        "Sbucciare le pere, tagliarle a dadini e irrorarle con il succo del limone.",
+        "Tagliare a metà gli acini d'uva e unirli alle pere.",
+        "Versare lo sciroppo freddo sulla frutta e lasciare 1 ora in frigorifero."
+      ]
+    },
+    "salade-mangue-fraises-cardamome": {
+      "title": "Insalata di mango e fragole al cardamomo",
+      "steps": [
+        "Sbucciare i manghi e tagliarli a dadini.",
+        "Lavare le fragole e tagliarle in quarti.",
+        "Mescolare lo zucchero, il cardamomo e il succo del lime e versare sulla frutta.",
+        "Mescolare delicatamente e lasciare 10 minuti in frigorifero."
+      ]
+    },
+    "salade-cerises-abricots-estragon": {
+      "title": "Insalata di ciliegie e albicocche al dragoncello",
+      "steps": [
+        "Lavare le ciliegie e togliere i noccioli.",
+        "Tagliare le albicocche a spicchi, eliminando i noccioli.",
+        "Mescolare la frutta con lo zucchero, il dragoncello tritato e il succo del limone.",
+        "Lasciare 20 minuti in frigorifero, mescolando una volta."
+      ]
+    },
+    "salade-pommes-poires-prunes-erable-cannelle": {
+      "title": "Insalata autunnale di mele, pere e prugne allo sciroppo d'acero e cannella",
+      "steps": [
+        "Lavare le mele, le pere e le prugne e tagliarle a dadini, eliminando torsoli e noccioli.",
+        "Irrorare subito la frutta con il succo del limone perché non annerisca.",
+        "Aggiungere lo sciroppo d'acero e la cannella e mescolare delicatamente.",
+        "Lasciare 30 minuti in frigorifero prima di servire."
+      ]
+    },
+    "fruit-chaat-indien-epices": {
+      "title": "Fruit chaat indiano, macedonia speziata",
+      "steps": [
+        "Sbucciare la mela e l'arancia e tagliarle a dadini, poi tagliare la banana a rondelle.",
+        "Aprire il melograno ed estrarre i chicchi.",
+        "Mettere tutta la frutta in un'insalatiera e spremere il limone sopra.",
+        "Aggiungere sale, cumino e pepe, mescolare delicatamente e servire subito."
+      ]
+    },
+    "fruta-con-chile-limon-mexicaine": {
+      "title": "Fruta con chile y limón messicana, frutta fresca con peperoncino e lime",
+      "steps": [
+        "Sbucciare i manghi, l'anguria e il cetriolo e tagliarli a bastoncini.",
+        "Disporre la frutta e il cetriolo in un piatto grande o nei bicchieri.",
+        "Irrorare con il succo dei lime.",
+        "Cospargere di peperoncino e sale e servire subito."
+      ]
+    },
+    "salada-de-frutas-bresilienne-orange": {
+      "title": "Salada de frutas brasiliana al succo d'arancia",
+      "steps": [
+        "Sbucciare il mango, la mela e l'arancia e tagliarli a dadini piccoli.",
+        "Tagliare l'uva a metà.",
+        "Versare il succo d'arancia e lo zucchero in un'insalatiera e mescolare finché lo zucchero si scioglie, poi aggiungere la frutta.",
+        "Mescolare e lasciare 1 ora in frigorifero prima di servire."
+      ]
+    },
+    "hwachae-coreen-pasteque-petillante": {
+      "title": "Hwachae coreano, macedonia di anguria frizzante",
+      "steps": [
+        "Eliminare la buccia e i semi dell'anguria e tagliarla a dadini piccoli.",
+        "Sbucciare i kiwi e tagliarli a dadini, poi tagliare l'uva a metà.",
+        "Mescolare la frutta e il miele in una ciotola grande.",
+        "Versare l'acqua frizzante ben fredda subito prima di servire."
+      ]
+    },
+    "ambrosia-americaine-coco-yaourt-grec": {
+      "title": "Ambrosia americana, macedonia con cocco e yogurt greco",
+      "steps": [
+        "Sbucciare le clementine e dividere gli spicchi, poi sbucciare l'ananas e tagliarlo a pezzi.",
+        "Tagliare l'uva a metà.",
+        "Mescolare lo yogurt greco e il miele in un'insalatiera, poi aggiungere la frutta.",
+        "Aggiungere il cocco grattugiato, mescolare delicatamente e lasciare 30 minuti in frigorifero prima di servire."
+      ]
+    },
+    "macedonia-italienne-orange-citron": {
+      "title": "Macedonia italiana, frutta al succo d'arancia e limone",
+      "steps": [
+        "Sbucciare la mela, la pera e l'arancia e tagliarle a dadini piccoli.",
+        "Tagliare le fragole in quattro e l'uva a metà.",
+        "Mescolare il succo d'arancia, il succo del limone e lo zucchero, poi versare sulla frutta.",
+        "Mescolare e lasciare macerare 1 ora in frigorifero prima di servire."
+      ]
+    },
+    "ensalada-de-frutas-chilienne-melon-kiwi": {
+      "title": "Ensalada de frutas cilena, melone e kiwi al succo d'arancia",
+      "steps": [
+        "Tagliare il melone a metà, eliminare i semi e la buccia e tagliare la polpa a dadini.",
+        "Sbucciare la mela e i kiwi e tagliarli a dadini, poi tagliare l'uva a metà.",
+        "Versare il succo d'arancia e il miele sulla frutta.",
+        "Mescolare delicatamente e servire ben fredda."
+      ]
+    },
+    "phonlamai-thai-sel-sucre-piment": {
+      "title": "Phonlamai thailandese, frutta con sale, zucchero e peperoncino",
+      "steps": [
+        "Sbucciare l'ananas, il mango e l'anguria e tagliarli a pezzi.",
+        "Disporre la frutta su un piatto grande.",
+        "Mescolare lo zucchero, il sale e il peperoncino in una ciotolina.",
+        "Servire la frutta ben fredda, da intingere in questo miscuglio."
+      ]
+    },
+    "salade-fruits-yaourt-grec-miel": {
+      "title": "Macedonia con yogurt greco e miele",
+      "steps": [
+        "Lavare la frutta, sbucciare le mele e i kiwi e tagliarli a dadini.",
+        "Tagliare le fragole in quarti e l'uva a metà, poi mettere tutta la frutta in una ciotola.",
+        "Sbattere gli yogurt greci con il miele fino a ottenere un composto liscio.",
+        "Versare sulla frutta, mescolare delicatamente e servire ben freddo."
+      ]
+    },
+    "salade-fruits-fromage-blanc-vanille": {
+      "title": "Macedonia al formaggio bianco alla vaniglia",
+      "steps": [
+        "Sbucciare le pere e i kiwi e tagliarli a dadini piccoli.",
+        "Tagliare a pezzi le fragole e unirle alle pere e ai kiwi.",
+        "Mescolare il formaggio bianco con la vaniglia e il miele.",
+        "Distribuire la frutta in quattro bicchieri, coprire con il formaggio bianco alla vaniglia e decorare con i lamponi."
+      ]
+    },
+    "salade-tiede-fruits-poeles-miel": {
+      "title": "Macedonia tiepida di frutta in padella al miele",
+      "steps": [
+        "Sbucciare le mele, le pere e l'ananas e tagliarli a dadini.",
+        "Scaldare una padella antiaderente a fuoco medio e rosolare la frutta per 8 minuti, mescolando spesso.",
+        "Aggiungere il miele e proseguire la cottura per 2 minuti, finché la frutta è leggermente caramellata.",
+        "Versare in una ciotola e servire tiepida."
+      ]
+    },
+    "salade-fruits-jus-orange-sans-sucre": {
+      "title": "Macedonia al succo d'arancia fresco, senza zucchero aggiunto",
+      "steps": [
+        "Spremere metà delle arance in una grande ciotola per ottenere il succo.",
+        "Pelare al vivo le altre arance e tagliarle a spicchi, poi sbucciare le mele e i kiwi e tagliarli a dadini.",
+        "Tagliare a metà le fragole e l'uva e aggiungere tutta la frutta al succo d'arancia.",
+        "Mescolare e lasciar riposare 10 minuti in frigorifero prima di servire."
+      ]
+    },
+    "salade-fruits-lait-coco-citron-vert": {
+      "title": "Macedonia al latte di cocco e lime",
+      "steps": [
+        "Sbucciare l'ananas, il mango e i kiwi e tagliarli a dadini.",
+        "Tagliare le banane a rondelle e irrorarle subito con il succo del lime.",
+        "Mescolare il latte di cocco con il miele e la scorza grattugiata del lime.",
+        "Versare sulla frutta, mescolare delicatamente e servire fredda."
+      ]
+    },
+    "salade-fruits-chocolat-noir-menthe": {
+      "title": "Macedonia al cioccolato fondente grattugiato e menta",
+      "steps": [
+        "Pelare al vivo le arance e tagliarle a pezzi, poi sbucciare le pere e i kiwi e tagliarli a dadini.",
+        "Tagliare le fragole in quarti e mescolare tutta la frutta in una ciotola.",
+        "Tritare finemente la menta e distribuirla sulla frutta.",
+        "Grattugiare il cioccolato fondente e cospargerlo sulla macedonia poco prima di servire."
+      ]
+    },
+    "salade-fruits-amandes-pistaches-grillees": {
+      "title": "Macedonia con mandorle e pistacchi tostati",
+      "steps": [
+        "Tostare a secco le mandorle e i pistacchi in una padella a fuoco basso per 4 minuti, poi tritarli grossolanamente.",
+        "Pelare al vivo le arance e tagliarle a pezzi, tagliare a dadini le mele e le pere e a metà l'uva.",
+        "Mescolare tutta la frutta con il miele in una ciotola.",
+        "Cospargere con le mandorle e i pistacchi tostati poco prima di servire."
+      ]
+    },
+    "salade-fruits-sirop-the-vert-miel": {
+      "title": "Macedonia con sciroppo di tè verde e miele",
+      "steps": [
+        "Lasciare in infusione il tè verde per 3 minuti in 300 ml di acqua calda non bollente, filtrare e sciogliervi il miele.",
+        "Lasciar raffreddare lo sciroppo per 30 minuti a temperatura ambiente, poi conservarlo in frigorifero.",
+        "Sbucciare le pere, le mele e i kiwi e tagliarli a dadini, tagliare a metà le fragole e l'uva, metterli in una ciotola e versare lo sciroppo freddo.",
+        "Mescolare delicatamente e lasciar riposare 20 minuti in frigorifero prima di servire."
+      ]
+    },
+    "salade-fruits-antillaise-rhum-vanille": {
+      "title": "Macedonia di frutta esotica al rum e alla vaniglia",
+      "steps": [
+        "Sbucciare l'ananas, il mango e i kiwi, poi tagliarli a dadini.",
+        "Tagliare le banane a rondelle e irrorarle subito con il succo del lime.",
+        "Mescolare lo zucchero, il rum e la vaniglia con la polpa dei frutti della passione e versare sulla frutta.",
+        "Mescolare delicatamente e lasciar macerare 1 ora in frigorifero prima di servire."
+      ]
+    },
+    "fruits-rouges-vin-rouge-cannelle": {
+      "title": "Frutti rossi al vino rosso e cannella",
+      "steps": [
+        "Scaldare il vino rosso con lo zucchero e la cannella per 5 minuti a fuoco dolce, poi lasciar raffreddare completamente.",
+        "Sciacquare delicatamente i lamponi, le more e i mirtilli e scolarli.",
+        "Disporre la frutta in una ciotola e versarvi sopra il vino freddo.",
+        "Mescolare delicatamente e lasciare in frigorifero 2 ore prima di servire."
+      ]
+    },
+    "peches-nectarines-vin-blanc-menthe": {
+      "title": "Pesche e nettarine al vino bianco e alla menta",
+      "steps": [
+        "Lavare le pesche e le nettarine e tagliarle a spicchi sottili senza sbucciarle.",
+        "Mescolare il vino bianco e lo zucchero fino a sciogliere lo zucchero.",
+        "Versare il vino sulla frutta e aggiungere metà della menta tritata.",
+        "Lasciare 1 ora in frigorifero, poi cospargere con la menta rimasta prima di servire."
+      ]
+    },
+    "salade-agrumes-caramel": {
+      "title": "Insalata di agrumi al caramello",
+      "steps": [
+        "Pelare a vivo le arance, il pompelmo e le clementine e tagliarli a rondelle, raccogliendo il succo.",
+        "Sciogliere lo zucchero con 3 cucchiai di acqua in un pentolino a fuoco medio, senza mescolare, per circa 6 minuti, fino a ottenere un caramello ambrato.",
+        "Fuori dal fuoco, versare il succo degli agrumi nel caramello facendo attenzione agli schizzi e mescolare per scioglierlo.",
+        "Versare il caramello sugli agrumi, lasciar raffreddare e tenere 2 ore in frigorifero prima di servire."
+      ]
+    },
+    "salade-fruits-petillante-eau-gazeuse-citron": {
+      "title": "Macedonia frizzante all'acqua gassata e limone",
+      "steps": [
+        "Sbucciare le arance e i kiwi e tagliarli a pezzi, poi tagliare a metà gli acini d'uva.",
+        "Sciogliere lo zucchero nel succo del limone, versare sulla frutta e aggiungere i mirtilli.",
+        "Mescolare delicatamente e lasciare 20 minuti in frigorifero.",
+        "Versare l'acqua gassata ben fredda sulla frutta subito prima di servire."
+      ]
+    },
+    "salade-fruits-sirop-gingembre-citronnelle": {
+      "title": "Macedonia con sciroppo di zenzero e citronella",
+      "steps": [
+        "Portare a ebollizione 15 cl di acqua con lo zucchero, lo zenzero sbucciato e affettato e la citronella incisa, poi lasciar in infusione 10 minuti fuori dal fuoco.",
+        "Sbucciare il mango, i kiwi e le arance, tagliarli a pezzi e tagliare a metà gli acini d'uva.",
+        "Filtrare lo sciroppo freddo e versarlo sulla frutta.",
+        "Mescolare delicatamente e lasciare 1 ora in frigorifero prima di servire."
+      ]
+    },
+    "salade-fruits-dans-ananas-evide": {
+      "title": "Macedonia servita in un ananas svuotato",
+      "steps": [
+        "Tagliare l'ananas a metà nel senso della lunghezza, foglie comprese, poi scavare la polpa mantenendo intatte le due metà.",
+        "Tagliare a dadini la polpa di ananas, il mango sbucciato, le fragole e i kiwi, e tagliare a metà gli acini d'uva.",
+        "Mescolare tutta la frutta con il succo del lime e lo zucchero.",
+        "Riempire le due metà di ananas con la macedonia e lasciare 30 minuti in frigorifero prima di servire."
+      ]
+    },
+    "salade-fruits-dans-demi-pasteque": {
+      "title": "Macedonia servita in mezza anguria svuotata",
+      "steps": [
+        "Tagliare l'anguria a metà, svuotare la polpa con lo scavino togliendo i semi e tenere una metà di buccia come ciotola.",
+        "Ricavare palline di melone con lo scavino e tagliare a metà gli acini d'uva.",
+        "Mescolare le palline di anguria e di melone, l'uva e i mirtilli con il succo del lime e la menta tritata.",
+        "Riempire la mezza anguria con la macedonia e lasciare 1 ora in frigorifero prima di servire."
+      ]
+    },
+    "salade-fruits-express-enfants": {
+      "title": "Macedonia veloce per bambini",
+      "steps": [
+        "Sbucciare i mandarini e separare gli spicchi.",
+        "Tagliare le mele a dadini piccoli.",
+        "Tagliare le banane a rondelle.",
+        "Mescolare tutta la frutta in una ciotola e servire subito."
+      ]
+    },
+    "salade-fruits-petit-dejeuner-skyr-chia": {
+      "title": "Macedonia da colazione con skyr e semi di chia",
+      "steps": [
+        "Mescolare lo skyr, i semi di chia e il miele, poi lasciar gonfiare 10 minuti.",
+        "Tagliare le fragole in quarti e i kiwi a dadini.",
+        "Tagliare la banana a rondelle e unirla all'altra frutta.",
+        "Distribuire lo skyr in 4 ciotole e guarnire con la macedonia."
+      ]
+    },
+    "salade-fruits-matin-flocons-avoine-miel": {
+      "title": "Macedonia del mattino con fiocchi d'avena e miele",
+      "steps": [
+        "Tagliare le mele a dadini e l'uva a metà.",
+        "Tagliare la banana a rondelle.",
+        "Mescolare la frutta con i fiocchi d'avena in una ciotola.",
+        "Irrorare con il miele, lasciar riposare 10 minuti e servire."
+      ]
+    },
+    "salade-fruits-verts-citron-vert-menthe": {
+      "title": "Macedonia di frutta verde con lime e menta",
+      "steps": [
+        "Sbucciare i kiwi e il melone e tagliarli a dadini.",
+        "Tagliare l'uva a metà e la mela a dadini.",
+        "Spremere il lime sulla frutta e tritare la menta sopra.",
+        "Mescolare delicatamente e lasciare 15 minuti in frigorifero prima di servire."
+      ]
+    },
+    "salade-mirabelles-prunes-figues": {
+      "title": "Insalata di mirabelle, prugne e fichi",
+      "steps": [
+        "Lavare le mirabelle e le prugne, snocciolarle e tagliare le prugne in quarti.",
+        "Tagliare i fichi in quarti.",
+        "Mescolare tutta la frutta in una ciotola e irrorare con il miele.",
+        "Lasciare 20 minuti in frigorifero prima di servire."
+      ]
+    },
+    "salade-fruits-arc-en-ciel": {
+      "title": "Macedonia arcobaleno",
+      "steps": [
+        "Tagliare le fragole in quarti, pelare al vivo le arance e tagliarle a pezzi.",
+        "Sbucciare il mango e i kiwi e tagliarli a dadini.",
+        "Tagliare l'uva a metà e aggiungere i mirtilli.",
+        "Disporre la frutta per colori su un grande piatto, o mescolarla delicatamente, e servire fredda."
+      ]
+    },
+    "salade-fruits-rouges-pasteque": {
+      "title": "Macedonia di frutti rossi e anguria",
+      "steps": [
+        "Tagliare l'anguria a cubetti eliminando i semi.",
+        "Tagliare le fragole in quarti.",
+        "Mescolare l'anguria, le fragole e i lamponi, poi irrorare con il succo del lime.",
+        "Servire ben fredda, senza attendere."
+      ]
+    },
+    "salade-clementines-kiwis-grenade-noel": {
+      "title": "Insalata natalizia di mandarini, kiwi e melograno",
+      "steps": [
+        "Sbucciare i mandarini e separare gli spicchi.",
+        "Sbucciare i kiwi e tagliarli a rondelle.",
+        "Aprire il melograno e sgranarlo sopra una ciotola per raccogliere i chicchi.",
+        "Disporre la frutta su un piatto, cospargere di melograno, irrorare con il miele e lasciare 10 minuti in frigorifero."
+      ]
     }
   },
   "ingredients": {

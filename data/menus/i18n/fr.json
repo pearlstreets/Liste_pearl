@@ -7815,6 +7815,366 @@
         "Râper finement le gingembre et le mélanger avec le jus et le zeste du citron vert et le sucre.",
         "Verser sur les fruits, mélanger et réserver 30 minutes au frais."
       ]
+    },
+    "salade-fraises-rhubarbe-vanille": {
+      "title": "Salade de fraises et rhubarbe pochée à la vanille",
+      "steps": [
+        "Laver la rhubarbe et la couper en tronçons de 2 cm.",
+        "Cuire la rhubarbe 5 minutes à feu doux avec le sucre, la vanille et 3 cuillères à soupe d'eau.",
+        "Laisser refroidir, puis couper les fraises en quartiers.",
+        "Mélanger délicatement les fraises et la rhubarbe, puis réserver 1 heure au frais."
+      ]
+    },
+    "salade-pasteque-fraises-basilic": {
+      "title": "Salade de pastèque, fraises et basilic au citron vert",
+      "steps": [
+        "Couper la pastèque en cubes en retirant les pépins.",
+        "Laver les fraises et les couper en quartiers.",
+        "Ciseler le basilic et le mélanger aux fruits avec le jus du citron vert.",
+        "Réserver 10 minutes au frais avant de servir."
+      ]
+    },
+    "salade-melon-framboises-thym-miel": {
+      "title": "Salade de melon et framboises au thym et au miel",
+      "steps": [
+        "Couper le melon en deux, retirer les graines et le tailler en billes ou en dés.",
+        "Déposer les dés de melon dans un saladier avec les framboises.",
+        "Arroser de miel et parsemer de thym effeuillé.",
+        "Mélanger délicatement et réserver 20 minutes au frais."
+      ]
+    },
+    "salade-peches-abricots-romarin-miel": {
+      "title": "Salade de pêches et abricots au romarin et au miel",
+      "steps": [
+        "Chauffer 2 minutes à feu doux le miel, le romarin et 3 cuillères à soupe d'eau, puis laisser infuser.",
+        "Couper les pêches et les abricots en quartiers, en retirant les noyaux.",
+        "Arroser les fruits du jus du citron, puis filtrer le sirop sur les fruits.",
+        "Mélanger délicatement et réserver 30 minutes au frais."
+      ]
+    },
+    "salade-poires-raisin-sirop-badiane": {
+      "title": "Salade de poires et raisin au sirop de badiane",
+      "steps": [
+        "Faire bouillir 5 minutes 250 ml d'eau avec le sucre et la badiane, puis laisser refroidir complètement.",
+        "Éplucher les poires, les couper en dés et les arroser du jus du citron.",
+        "Couper les grains de raisin en deux et les ajouter aux poires.",
+        "Verser le sirop refroidi sur les fruits et réserver 1 heure au frais."
+      ]
+    },
+    "salade-mangue-fraises-cardamome": {
+      "title": "Salade de mangue et fraises à la cardamome",
+      "steps": [
+        "Éplucher les mangues et les couper en dés.",
+        "Laver les fraises et les couper en quartiers.",
+        "Mélanger le sucre, la cardamome et le jus du citron vert, puis verser sur les fruits.",
+        "Remuer délicatement et réserver 10 minutes au frais."
+      ]
+    },
+    "salade-cerises-abricots-estragon": {
+      "title": "Salade de cerises et abricots à l'estragon",
+      "steps": [
+        "Laver les cerises et retirer les noyaux.",
+        "Couper les abricots en quartiers, en retirant les noyaux.",
+        "Mélanger les fruits avec le sucre, l'estragon haché et le jus du citron.",
+        "Réserver 20 minutes au frais en remuant une fois."
+      ]
+    },
+    "salade-pommes-poires-prunes-erable-cannelle": {
+      "title": "Salade d'automne pommes, poires et prunes à l'érable et à la cannelle",
+      "steps": [
+        "Laver les pommes, les poires et les prunes, puis les couper en dés en retirant les pépins et les noyaux.",
+        "Arroser immédiatement les fruits du jus du citron pour qu'ils ne noircissent pas.",
+        "Ajouter le sirop d'érable et la cannelle, puis mélanger délicatement.",
+        "Réserver 30 minutes au frais avant de servir."
+      ]
+    },
+    "fruit-chaat-indien-epices": {
+      "title": "Fruit chaat indien, salade de fruits aux épices",
+      "steps": [
+        "Éplucher les pommes et les oranges, puis les couper en dés, et couper les bananes en rondelles.",
+        "Ouvrir la grenade et en extraire les graines.",
+        "Réunir tous les fruits dans un saladier et presser le citron dessus.",
+        "Ajouter le sel, le cumin et le poivre, mélanger délicatement et servir aussitôt."
+      ]
+    },
+    "fruta-con-chile-limon-mexicaine": {
+      "title": "Fruta con chile y limón mexicaine, fruits frais au piment et citron vert",
+      "steps": [
+        "Éplucher les mangues, la pastèque et le concombre, puis les couper en bâtonnets.",
+        "Disposer les fruits et le concombre dans un grand plat ou dans des verres.",
+        "Arroser du jus des citrons verts.",
+        "Saupoudrer de piment et de sel, puis servir tout de suite."
+      ]
+    },
+    "salada-de-frutas-bresilienne-orange": {
+      "title": "Salada de frutas brésilienne au jus d'orange",
+      "steps": [
+        "Éplucher la mangue, les pommes et les oranges, puis les couper en petits dés.",
+        "Couper les raisins en deux.",
+        "Verser le jus d'orange et le sucre dans un saladier et remuer jusqu'à ce que le sucre soit dissous, puis ajouter les fruits.",
+        "Mélanger et laisser 1 heure au frais avant de servir."
+      ]
+    },
+    "hwachae-coreen-pasteque-petillante": {
+      "title": "Hwachae coréen, salade de fruits à la pastèque pétillante",
+      "steps": [
+        "Retirer l'écorce et les pépins de la pastèque, puis la couper en petits dés.",
+        "Éplucher les kiwis et les couper en dés, puis couper les raisins en deux.",
+        "Mélanger les fruits et le miel dans un grand bol.",
+        "Verser l'eau gazeuse bien froide juste avant de servir."
+      ]
+    },
+    "ambrosia-americaine-coco-yaourt-grec": {
+      "title": "Ambrosia américaine, salade de fruits à la noix de coco et au yaourt grec",
+      "steps": [
+        "Peler les clémentines et séparer les quartiers, puis éplucher l'ananas et le couper en morceaux.",
+        "Couper les raisins en deux.",
+        "Mélanger le yaourt grec et le miel dans un saladier, puis ajouter les fruits.",
+        "Ajouter la noix de coco râpée, mélanger délicatement et garder 30 minutes au frais avant de servir."
+      ]
+    },
+    "macedonia-italienne-orange-citron": {
+      "title": "Macedonia italienne, salade de fruits au jus d'orange et au citron",
+      "steps": [
+        "Éplucher les pommes, les poires et les oranges, puis les couper en petits dés.",
+        "Couper les fraises en quatre et les raisins en deux.",
+        "Mélanger le jus d'orange, le jus du citron et le sucre, puis verser sur les fruits.",
+        "Remuer et laisser macérer 1 heure au frais avant de servir."
+      ]
+    },
+    "ensalada-de-frutas-chilienne-melon-kiwi": {
+      "title": "Ensalada de frutas chilienne, melon et kiwi au jus d'orange",
+      "steps": [
+        "Couper le melon en deux, retirer les pépins et la peau, puis tailler la chair en dés.",
+        "Éplucher les pommes et les kiwis et les couper en dés, puis couper les raisins en deux.",
+        "Verser le jus d'orange et le miel sur les fruits.",
+        "Mélanger délicatement et servir bien frais."
+      ]
+    },
+    "phonlamai-thai-sel-sucre-piment": {
+      "title": "Phonlamai thaï, salade de fruits au sel, sucre et piment",
+      "steps": [
+        "Éplucher l'ananas, la mangue et la pastèque, puis les couper en morceaux.",
+        "Disposer les fruits sur une grande assiette.",
+        "Mélanger le sucre, le sel et le piment dans un petit bol.",
+        "Servir les fruits bien frais, à tremper dans ce mélange."
+      ]
+    },
+    "salade-fruits-yaourt-grec-miel": {
+      "title": "Salade de fruits au yaourt grec et au miel",
+      "steps": [
+        "Laver les fruits, éplucher les pommes et les kiwis, puis les couper en dés.",
+        "Couper les fraises en quartiers et les raisins en deux, puis mettre tous les fruits dans un saladier.",
+        "Fouetter les yaourts grecs avec le miel jusqu'à obtenir un mélange lisse.",
+        "Verser sur les fruits, mélanger délicatement et servir bien frais."
+      ]
+    },
+    "salade-fruits-fromage-blanc-vanille": {
+      "title": "Salade de fruits au fromage blanc vanillé",
+      "steps": [
+        "Éplucher les poires et les kiwis, puis les couper en petits dés.",
+        "Couper les fraises en morceaux et les mélanger aux poires et aux kiwis.",
+        "Mélanger le fromage blanc avec la vanille et le miel.",
+        "Répartir les fruits dans quatre verrines, couvrir de fromage blanc vanillé et décorer de framboises."
+      ]
+    },
+    "salade-tiede-fruits-poeles-miel": {
+      "title": "Salade tiède de fruits poêlés au miel",
+      "steps": [
+        "Éplucher les pommes, les poires et l'ananas, puis les couper en dés.",
+        "Faire chauffer une poêle antiadhésive à feu moyen et y faire dorer les fruits 8 minutes en remuant souvent.",
+        "Ajouter le miel et poursuivre la cuisson 2 minutes, jusqu'à ce que les fruits soient légèrement caramélisés.",
+        "Verser dans un saladier et servir tiède."
+      ]
+    },
+    "salade-fruits-jus-orange-sans-sucre": {
+      "title": "Salade de fruits au jus d'orange frais, sans sucre ajouté",
+      "steps": [
+        "Presser la moitié des oranges dans un grand saladier pour obtenir le jus.",
+        "Peler à vif les autres oranges et les couper en quartiers, puis éplucher les pommes et les kiwis et les couper en dés.",
+        "Couper les fraises et les raisins en deux et ajouter tous les fruits dans le jus d'orange.",
+        "Mélanger et laisser reposer 10 minutes au frais avant de servir."
+      ]
+    },
+    "salade-fruits-lait-coco-citron-vert": {
+      "title": "Salade de fruits au lait de coco et citron vert",
+      "steps": [
+        "Éplucher l'ananas, la mangue et les kiwis, puis les couper en dés.",
+        "Couper les bananes en rondelles et les arroser aussitôt du jus du citron vert.",
+        "Mélanger le lait de coco avec le miel et le zeste râpé du citron vert.",
+        "Verser sur les fruits, mélanger délicatement et servir frais."
+      ]
+    },
+    "salade-fruits-chocolat-noir-menthe": {
+      "title": "Salade de fruits au chocolat noir râpé et menthe",
+      "steps": [
+        "Peler à vif les oranges et les couper en morceaux, puis éplucher les poires et les kiwis et les couper en dés.",
+        "Couper les fraises en quartiers et mélanger tous les fruits dans un saladier.",
+        "Ciseler la menthe et la répartir sur les fruits.",
+        "Râper le chocolat noir et en saupoudrer la salade au moment de servir."
+      ]
+    },
+    "salade-fruits-amandes-pistaches-grillees": {
+      "title": "Salade de fruits aux amandes et pistaches grillées",
+      "steps": [
+        "Faire griller à sec les amandes et les pistaches dans une poêle à feu doux 4 minutes, puis les concasser grossièrement.",
+        "Peler à vif les oranges et les couper en morceaux, puis couper les pommes et les poires en dés et les raisins en deux.",
+        "Mélanger tous les fruits avec le miel dans un saladier.",
+        "Parsemer d'amandes et de pistaches grillées juste avant de servir."
+      ]
+    },
+    "salade-fruits-sirop-the-vert-miel": {
+      "title": "Salade de fruits au sirop de thé vert et miel",
+      "steps": [
+        "Faire infuser le thé vert 3 minutes dans 300 ml d'eau chaude non bouillante, filtrer, puis y dissoudre le miel.",
+        "Laisser refroidir le sirop 30 minutes à température ambiante, puis le réserver au frais.",
+        "Éplucher les poires, les pommes et les kiwis et les couper en dés, couper les fraises et les raisins en deux, puis les mettre dans un saladier et verser le sirop froid.",
+        "Mélanger délicatement et laisser reposer 20 minutes au frais avant de servir."
+      ]
+    },
+    "salade-fruits-antillaise-rhum-vanille": {
+      "title": "Salade de fruits exotiques au rhum et à la vanille",
+      "steps": [
+        "Éplucher l'ananas, la mangue et les kiwis, puis les couper en dés.",
+        "Couper les bananes en rondelles et les arroser aussitôt du jus du citron vert.",
+        "Mélanger le sucre, le rhum et la vanille avec la pulpe des fruits de la passion, puis verser sur les fruits.",
+        "Mélanger délicatement et laisser macérer 1 heure au frais avant de servir."
+      ]
+    },
+    "fruits-rouges-vin-rouge-cannelle": {
+      "title": "Fruits rouges au vin rouge et à la cannelle",
+      "steps": [
+        "Chauffer le vin rouge avec le sucre et la cannelle pendant 5 minutes à feu doux, puis laisser refroidir complètement.",
+        "Rincer délicatement les framboises, les mûres et les myrtilles, puis les égoutter.",
+        "Disposer les fruits dans un saladier et verser le vin refroidi dessus.",
+        "Mélanger délicatement et réserver 2 heures au frais avant de servir."
+      ]
+    },
+    "peches-nectarines-vin-blanc-menthe": {
+      "title": "Pêches et nectarines au vin blanc et à la menthe",
+      "steps": [
+        "Laver les pêches et les nectarines, puis les couper en quartiers fins sans les éplucher.",
+        "Mélanger le vin blanc et le sucre jusqu'à ce que le sucre soit dissous.",
+        "Verser le vin sur les fruits et ajouter la moitié de la menthe ciselée.",
+        "Réserver 1 heure au frais, puis parsemer du reste de menthe avant de servir."
+      ]
+    },
+    "salade-agrumes-caramel": {
+      "title": "Salade d'agrumes au caramel",
+      "steps": [
+        "Peler à vif les oranges, le pamplemousse et les clémentines, puis les couper en rondelles en recueillant le jus.",
+        "Faire fondre le sucre avec 3 cuillères à soupe d'eau dans une casserole à feu moyen, sans remuer, environ 6 minutes, jusqu'à obtenir un caramel ambré.",
+        "Hors du feu, verser le jus des agrumes dans le caramel en prenant garde aux projections, puis remuer pour le dissoudre.",
+        "Verser le caramel sur les agrumes, laisser refroidir puis réserver 2 heures au frais avant de servir."
+      ]
+    },
+    "salade-fruits-petillante-eau-gazeuse-citron": {
+      "title": "Salade de fruits pétillante à l'eau gazeuse et au citron",
+      "steps": [
+        "Éplucher les oranges et les kiwis et les couper en morceaux, puis couper les raisins en deux.",
+        "Dissoudre le sucre dans le jus du citron, verser sur les fruits et ajouter les myrtilles.",
+        "Mélanger délicatement et réserver 20 minutes au frais.",
+        "Verser l'eau gazeuse bien froide sur les fruits juste avant de servir."
+      ]
+    },
+    "salade-fruits-sirop-gingembre-citronnelle": {
+      "title": "Salade de fruits au sirop de gingembre et de citronnelle",
+      "steps": [
+        "Porter à ébullition 15 cl d'eau avec le sucre, le gingembre épluché et émincé et la citronnelle fendue, puis laisser infuser 10 minutes hors du feu.",
+        "Éplucher la mangue, les kiwis et les oranges, les couper en morceaux et couper les raisins en deux.",
+        "Filtrer le sirop refroidi et le verser sur les fruits.",
+        "Mélanger délicatement et réserver 1 heure au frais avant de servir."
+      ]
+    },
+    "salade-fruits-dans-ananas-evide": {
+      "title": "Salade de fruits servie dans un ananas évidé",
+      "steps": [
+        "Couper l'ananas en deux dans la longueur, feuilles comprises, puis découper la chair en gardant les deux coques intactes.",
+        "Couper la chair d'ananas, la mangue épluchée, les fraises et les kiwis en dés, et couper les raisins en deux.",
+        "Mélanger tous les fruits avec le jus du citron vert et le sucre.",
+        "Garnir les deux coques d'ananas de salade de fruits et réserver 30 minutes au frais avant de servir."
+      ]
+    },
+    "salade-fruits-dans-demi-pasteque": {
+      "title": "Salade de fruits servie dans une demi-pastèque évidée",
+      "steps": [
+        "Couper la pastèque en deux, évider la chair à la cuillère à melon en retirant les pépins et garder une moitié d'écorce comme saladier.",
+        "Faire des billes de melon avec la cuillère à melon et couper les raisins en deux.",
+        "Mélanger les billes de pastèque et de melon, les raisins et les myrtilles avec le jus du citron vert et la menthe ciselée.",
+        "Remplir la demi-pastèque avec la salade de fruits et réserver 1 heure au frais avant de servir."
+      ]
+    },
+    "salade-fruits-express-enfants": {
+      "title": "Salade de fruits express pour les enfants",
+      "steps": [
+        "Éplucher les clémentines et séparer les quartiers.",
+        "Couper les pommes en petits dés.",
+        "Couper les bananes en rondelles.",
+        "Mélanger tous les fruits dans un saladier et servir aussitôt."
+      ]
+    },
+    "salade-fruits-petit-dejeuner-skyr-chia": {
+      "title": "Salade de fruits du petit-déjeuner au skyr et graines de chia",
+      "steps": [
+        "Mélanger le skyr, les graines de chia et le miel, puis laisser gonfler 10 minutes.",
+        "Couper les fraises en quartiers et les kiwis en dés.",
+        "Couper la banane en rondelles et la mélanger aux autres fruits.",
+        "Répartir le skyr dans 4 bols et garnir de salade de fruits."
+      ]
+    },
+    "salade-fruits-matin-flocons-avoine-miel": {
+      "title": "Salade de fruits du matin aux flocons d'avoine et miel",
+      "steps": [
+        "Couper les pommes en dés et les raisins en deux.",
+        "Couper la banane en rondelles.",
+        "Mélanger les fruits avec les flocons d'avoine dans un saladier.",
+        "Napper de miel, laisser reposer 10 minutes et servir."
+      ]
+    },
+    "salade-fruits-verts-citron-vert-menthe": {
+      "title": "Salade de fruits verts au citron vert et menthe",
+      "steps": [
+        "Éplucher les kiwis et le melon, les couper en dés.",
+        "Couper les raisins en deux et la pomme en dés.",
+        "Presser le citron vert sur les fruits et ciseler la menthe par-dessus.",
+        "Mélanger délicatement et réserver 15 minutes au frais avant de servir."
+      ]
+    },
+    "salade-mirabelles-prunes-figues": {
+      "title": "Salade de mirabelles, prunes et figues",
+      "steps": [
+        "Laver les mirabelles et les prunes, les dénoyauter et couper les prunes en quartiers.",
+        "Couper les figues en quartiers.",
+        "Mélanger tous les fruits dans un saladier et arroser de miel.",
+        "Réserver 20 minutes au frais avant de servir."
+      ]
+    },
+    "salade-fruits-arc-en-ciel": {
+      "title": "Salade de fruits arc-en-ciel",
+      "steps": [
+        "Couper les fraises en quartiers, éplucher les oranges à vif et les couper en morceaux.",
+        "Éplucher la mangue et les kiwis, puis les couper en dés.",
+        "Couper les raisins en deux et ajouter les myrtilles.",
+        "Disposer les fruits par couleurs dans un grand plat, ou les mélanger délicatement, et servir frais."
+      ]
+    },
+    "salade-fruits-rouges-pasteque": {
+      "title": "Salade de fruits rouges et pastèque",
+      "steps": [
+        "Couper la pastèque en cubes en retirant les pépins.",
+        "Couper les fraises en quartiers.",
+        "Mélanger la pastèque, les fraises et les framboises, puis arroser du jus du citron vert.",
+        "Servir très frais, sans attendre."
+      ]
+    },
+    "salade-clementines-kiwis-grenade-noel": {
+      "title": "Salade de clémentines, kiwis et grenade de Noël",
+      "steps": [
+        "Éplucher les clémentines et séparer les quartiers.",
+        "Éplucher les kiwis et les couper en rondelles.",
+        "Ouvrir la grenade et l'égrener au-dessus d'un bol pour récupérer les graines.",
+        "Disposer les fruits dans un plat, parsemer de grenade, arroser de miel et réserver 10 minutes au frais."
+      ]
     }
   },
   "ingredients": {
