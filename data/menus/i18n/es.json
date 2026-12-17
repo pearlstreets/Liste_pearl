@@ -7743,6 +7743,78 @@
         "Dejar reposar 3 a 4 semanas protegido de la luz, a unos 22 a 26 °C, sin mover el tarro: se forma un velo fino que se espesa hasta un disco de unos 5 mm.",
         "Guardar la madre en su líquido, que sirve de inicio para la próxima kombucha, y desecharlo todo si aparece moho algodonoso en la superficie."
       ]
+    },
+    "salade-fruits-exotiques-passion": {
+      "title": "Macedonia de frutas tropicales con maracuyá",
+      "steps": [
+        "Pelar la piña, los mangos y los kiwis y cortarlos en dados.",
+        "Cortar los plátanos en rodajas y rociarlos enseguida con el zumo de la lima.",
+        "Partir los maracuyás por la mitad, vaciar la pulpa sobre la fruta y espolvorear con azúcar.",
+        "Mezclar con cuidado y reservar 30 minutos en la nevera antes de servir."
+      ]
+    },
+    "salade-fruits-rouges-menthe-citron": {
+      "title": "Ensalada de frutos rojos con menta y limón",
+      "steps": [
+        "Enjuagar rápidamente las fresas, quitarles el rabito y cortarlas en cuartos.",
+        "Desgranar las grosellas y ponerlas en un bol con las fresas, las frambuesas, los arándanos y las moras.",
+        "Mezclar el zumo del limón con el azúcar y la menta picada y verterlo sobre la fruta.",
+        "Remover con cuidado y reservar 20 minutos en la nevera."
+      ]
+    },
+    "salade-agrumes-grenade-fleur-oranger": {
+      "title": "Ensalada de cítricos y granada con agua de azahar",
+      "steps": [
+        "Pelar a lo vivo las naranjas y los pomelos y sacar los gajos sobre un bol para recoger el zumo.",
+        "Pelar las clementinas y separarlas en gajos.",
+        "Desgranar la granada y repartir los granos sobre los cítricos.",
+        "Disolver la miel y el agua de azahar en el zumo recogido, regar la fruta, espolvorear con menta picada y reservar 30 minutos en la nevera."
+      ]
+    },
+    "salade-pasteque-melon-peches-menthe": {
+      "title": "Ensalada de sandía, melón y melocotón con menta",
+      "steps": [
+        "Quitar la corteza y las pepitas de la sandía y del melón y cortarlos en cubos.",
+        "Cortar los melocotones y las nectarinas en gajos finos sin pelarlos, quitando los huesos.",
+        "Mezclar el zumo de la lima con la miel y verterlo sobre la fruta.",
+        "Añadir la menta picada, mezclar y servir bien frío tras 20 minutos en la nevera."
+      ]
+    },
+    "salade-fruits-hiver-cannelle": {
+      "title": "Macedonia de frutas de invierno con canela",
+      "steps": [
+        "Exprimir el limón en un bol y cortar encima las manzanas y las peras en dados a medida que se pelan.",
+        "Pelar a lo vivo las naranjas y cortarlas en trozos conservando el zumo.",
+        "Pelar los kiwis, cortarlos en rodajas y partir las uvas por la mitad.",
+        "Juntar toda la fruta, espolvorear con azúcar y canela, mezclar y reservar 30 minutos en la nevera."
+      ]
+    },
+    "salade-figues-prunes-raisin-miel": {
+      "title": "Ensalada de higos, ciruelas y uvas con miel",
+      "steps": [
+        "Cortar los higos en cuartos y las ciruelas por la mitad, quitando los huesos.",
+        "Pelar las peras, cortarlas en láminas y rociarlas con el zumo del limón.",
+        "Partir las uvas por la mitad y juntar toda la fruta en un bol.",
+        "Rociar con miel, mezclar con cuidado y reservar 30 minutos en la nevera."
+      ]
+    },
+    "macedoine-fruits-frais-vanille": {
+      "title": "Macedonia de frutas frescas a la vainilla",
+      "steps": [
+        "Mezclar en un bol el zumo del limón, el azúcar y la vainilla.",
+        "Pelar las manzanas, las peras y las naranjas y cortarlas en daditos directamente en el bol.",
+        "Añadir las fresas cortadas en cuartos, las uvas partidas por la mitad y los plátanos en rodajas.",
+        "Mezclar con cuidado y reservar 30 minutos en la nevera."
+      ]
+    },
+    "salade-fruits-jaunes-gingembre": {
+      "title": "Ensalada de frutas amarillas con jengibre y lima",
+      "steps": [
+        "Pelar el mango y la piña y cortarlos en dados.",
+        "Cortar los albaricoques y los melocotones en cuartos, quitando los huesos.",
+        "Rallar finamente el jengibre y mezclarlo con el zumo y la ralladura de la lima y el azúcar.",
+        "Verter sobre la fruta, mezclar y reservar 30 minutos en la nevera."
+      ]
     }
   },
   "ingredients": {

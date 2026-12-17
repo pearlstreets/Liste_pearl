@@ -7743,6 +7743,78 @@
         "Låt stå mörkt i 3 till 4 veckor vid cirka 22 till 26 °C utan att flytta burken: en tunn hinna bildas och tjocknar till en skiva på cirka 5 mm.",
         "Förvara modern i sin vätska, som blir start till nästa kombucha, och släng allt om luddigt mögel syns på ytan."
       ]
+    },
+    "salade-fruits-exotiques-passion": {
+      "title": "Exotisk fruktsallad med passionsfrukt",
+      "steps": [
+        "Skala ananasen, mangorna och kiwifrukterna och skär dem i tärningar.",
+        "Skiva bananerna och ringla genast över limesaften.",
+        "Dela passionsfrukterna, skrapa ut fruktköttet över frukten och strö över sockret.",
+        "Blanda försiktigt och ställ kallt i 30 minuter före servering."
+      ]
+    },
+    "salade-fruits-rouges-menthe-citron": {
+      "title": "Bärsallad med mynta och citron",
+      "steps": [
+        "Skölj jordgubbarna snabbt, ta bort blasten och dela dem i fyra.",
+        "Repa vinbären från stjälkarna och lägg dem i en skål med jordgubbarna, hallonen, blåbären och björnbären.",
+        "Blanda citronsaften med sockret och den hackade myntan och häll över bären.",
+        "Blanda försiktigt och ställ kallt i 20 minuter."
+      ]
+    },
+    "salade-agrumes-grenade-fleur-oranger": {
+      "title": "Citrussallad med granatäpple och apelsinblomvatten",
+      "steps": [
+        "Skala apelsinerna och grapefruktarna ända in till fruktköttet och skär ut klyftorna över en skål så att saften samlas upp.",
+        "Skala klementinerna och dela dem i klyftor.",
+        "Plocka ur granatäppelkärnorna och strö dem över citrusfrukterna.",
+        "Rör ner honungen och apelsinblomvattnet i den uppsamlade saften, häll över frukten, strö över hackad mynta och ställ kallt i 30 minuter."
+      ]
+    },
+    "salade-pasteque-melon-peches-menthe": {
+      "title": "Sallad på vattenmelon, melon och persika med mynta",
+      "steps": [
+        "Ta bort skal och kärnor från vattenmelonen och melonen och skär dem i tärningar.",
+        "Skär persikorna och nektarinerna i tunna klyftor utan att skala dem och ta bort stenarna.",
+        "Blanda limesaften med honungen och häll över frukten.",
+        "Tillsätt den hackade myntan, blanda och servera väl kyld efter 20 minuter i kylskåpet."
+      ]
+    },
+    "salade-fruits-hiver-cannelle": {
+      "title": "Vinterfruktsallad med kanel",
+      "steps": [
+        "Pressa citronen i en skål och tärna äpplena och päronen direkt ner i den efter hand.",
+        "Skala apelsinerna ända in till fruktköttet och skär dem i bitar, spara saften.",
+        "Skala kiwifrukterna, skiva dem och halvera vindruvorna.",
+        "Blanda all frukt, strö över socker och kanel, rör om och ställ kallt i 30 minuter."
+      ]
+    },
+    "salade-figues-prunes-raisin-miel": {
+      "title": "Sallad på fikon, plommon och vindruvor med honung",
+      "steps": [
+        "Dela fikonen i fyra och plommonen på mitten, ta bort kärnorna.",
+        "Skala päronen, skiva dem tunt och ringla över citronsaften.",
+        "Halvera vindruvorna och lägg all frukt i en skål.",
+        "Ringla över honung, blanda försiktigt och ställ kallt i 30 minuter."
+      ]
+    },
+    "macedoine-fruits-frais-vanille": {
+      "title": "Färsk fruktcocktail med vanilj",
+      "steps": [
+        "Blanda citronsaften, sockret och vaniljen i en skål.",
+        "Skala äpplena, päronen och apelsinerna och tärna dem smått direkt ner i skålen.",
+        "Tillsätt de kvartade jordgubbarna, de halverade vindruvorna och de skivade bananerna.",
+        "Blanda försiktigt och ställ kallt i 30 minuter."
+      ]
+    },
+    "salade-fruits-jaunes-gingembre": {
+      "title": "Gul fruktsallad med ingefära och lime",
+      "steps": [
+        "Skala mangon och ananasen och skär dem i tärningar.",
+        "Dela aprikoserna och persikorna i fyra och ta bort kärnorna.",
+        "Riv ingefäran fint och blanda med limens saft och skal och sockret.",
+        "Häll över frukten, blanda och ställ kallt i 30 minuter."
+      ]
     }
   },
   "ingredients": {

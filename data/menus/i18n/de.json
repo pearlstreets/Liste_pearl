@@ -7743,6 +7743,78 @@
         "3 bis 4 Wochen lichtgeschützt bei etwa 22 bis 26 °C stehen lassen, ohne das Glas zu bewegen: Es bildet sich eine dünne Haut, die zu einer etwa 5 mm dicken Scheibe wird.",
         "Den Pilz in seiner Flüssigkeit aufbewahren, die als Starter für den nächsten Kombucha dient, und alles wegwerfen, wenn flauschiger Schimmel auf der Oberfläche erscheint."
       ]
+    },
+    "salade-fruits-exotiques-passion": {
+      "title": "Exotischer Obstsalat mit Passionsfrucht",
+      "steps": [
+        "Ananas, Mangos und Kiwis schälen und in Würfel schneiden.",
+        "Die Bananen in Scheiben schneiden und sofort mit dem Limettensaft beträufeln.",
+        "Die Passionsfrüchte halbieren, das Fruchtfleisch über das Obst geben und mit Zucker bestreuen.",
+        "Vorsichtig mischen und vor dem Servieren 30 Minuten kalt stellen."
+      ]
+    },
+    "salade-fruits-rouges-menthe-citron": {
+      "title": "Beerensalat mit Minze und Zitrone",
+      "steps": [
+        "Die Erdbeeren kurz abspülen, entstielen und vierteln.",
+        "Die Johannisbeeren von den Rispen streifen und mit den Erdbeeren, Himbeeren, Heidelbeeren und Brombeeren in eine Schüssel geben.",
+        "Den Zitronensaft mit dem Zucker und der gehackten Minze verrühren und über die Früchte gießen.",
+        "Vorsichtig mischen und 20 Minuten kalt stellen."
+      ]
+    },
+    "salade-agrumes-grenade-fleur-oranger": {
+      "title": "Zitrussalat mit Granatapfel und Orangenblütenwasser",
+      "steps": [
+        "Orangen und Grapefruits bis aufs Fruchtfleisch schälen und die Filets über einer Schüssel herausschneiden, um den Saft aufzufangen.",
+        "Die Clementinen schälen und in Spalten teilen.",
+        "Die Granatapfelkerne auslösen und über die Zitrusfrüchte streuen.",
+        "Den Honig und das Orangenblütenwasser im aufgefangenen Saft verrühren, über die Früchte geben, mit gehackter Minze bestreuen und 30 Minuten kalt stellen."
+      ]
+    },
+    "salade-pasteque-melon-peches-menthe": {
+      "title": "Wassermelonen-Salat mit Melone, Pfirsichen und Minze",
+      "steps": [
+        "Schale und Kerne von Wassermelone und Melone entfernen und das Fruchtfleisch würfeln.",
+        "Pfirsiche und Nektarinen ungeschält in schmale Spalten schneiden und dabei die Steine entfernen.",
+        "Den Limettensaft mit dem Honig verrühren und über die Früchte gießen.",
+        "Die gehackte Minze zugeben, mischen und nach 20 Minuten im Kühlschrank gut gekühlt servieren."
+      ]
+    },
+    "salade-fruits-hiver-cannelle": {
+      "title": "Winterlicher Obstsalat mit Zimt",
+      "steps": [
+        "Die Zitrone in eine Schüssel auspressen und Äpfel und Birnen nach und nach direkt hineinwürfeln.",
+        "Die Orangen bis aufs Fruchtfleisch schälen und in Stücke schneiden, dabei den Saft auffangen.",
+        "Die Kiwis schälen und in Scheiben schneiden, die Weintrauben halbieren.",
+        "Alle Früchte mischen, mit Zucker und Zimt bestreuen, umrühren und 30 Minuten kalt stellen."
+      ]
+    },
+    "salade-figues-prunes-raisin-miel": {
+      "title": "Feigen-Pflaumen-Salat mit Trauben und Honig",
+      "steps": [
+        "Die Feigen vierteln, die Pflaumen halbieren und entsteinen.",
+        "Die Birnen schälen, in Scheiben schneiden und mit dem Zitronensaft beträufeln.",
+        "Die Weintrauben halbieren und alle Früchte in einer Schüssel vereinen.",
+        "Mit Honig beträufeln, vorsichtig mischen und 30 Minuten kalt stellen."
+      ]
+    },
+    "macedoine-fruits-frais-vanille": {
+      "title": "Frischer Obstsalat mit Vanille",
+      "steps": [
+        "Zitronensaft, Zucker und Vanille in einer Schüssel verrühren.",
+        "Äpfel, Birnen und Orangen schälen und direkt in die Schüssel in kleine Würfel schneiden.",
+        "Die geviertelten Erdbeeren, die halbierten Weintrauben und die Bananenscheiben zugeben.",
+        "Vorsichtig mischen und 30 Minuten kalt stellen."
+      ]
+    },
+    "salade-fruits-jaunes-gingembre": {
+      "title": "Gelber Obstsalat mit Ingwer und Limette",
+      "steps": [
+        "Mango und Ananas schälen und in Würfel schneiden.",
+        "Aprikosen und Pfirsiche vierteln und entsteinen.",
+        "Den Ingwer fein reiben und mit Saft und Schale der Limette sowie dem Zucker verrühren.",
+        "Über die Früchte gießen, mischen und 30 Minuten kalt stellen."
+      ]
     }
   },
   "ingredients": {

@@ -7743,6 +7743,78 @@
         "Leave for 3 to 4 weeks away from light, at around 22 to 26 °C, without moving the jar: a thin film forms, then thickens into a disc about 5 mm thick.",
         "Keep the mother in its liquid, which starts your next kombucha, and throw everything away if fuzzy mould appears on the surface."
       ]
+    },
+    "salade-fruits-exotiques-passion": {
+      "title": "Tropical fruit salad with passion fruit",
+      "steps": [
+        "Peel the pineapple, mangoes and kiwis, then dice them.",
+        "Slice the bananas and immediately drizzle them with the lime juice.",
+        "Halve the passion fruits, scoop the pulp over the fruit and sprinkle with sugar.",
+        "Stir gently and chill for 30 minutes before serving."
+      ]
+    },
+    "salade-fruits-rouges-menthe-citron": {
+      "title": "Red berry salad with mint and lemon",
+      "steps": [
+        "Quickly rinse the strawberries, hull them and cut them into quarters.",
+        "Strip the redcurrants from their stems, then put them in a bowl with the strawberries, raspberries, blueberries and blackberries.",
+        "Mix the lemon juice with the sugar and the chopped mint, then pour over the fruit.",
+        "Stir gently and chill for 20 minutes."
+      ]
+    },
+    "salade-agrumes-grenade-fleur-oranger": {
+      "title": "Citrus and pomegranate salad with orange blossom",
+      "steps": [
+        "Peel the oranges and grapefruits down to the flesh, then cut out the segments over a bowl to catch the juice.",
+        "Peel the clementines and separate them into segments.",
+        "Seed the pomegranate and scatter the seeds over the citrus.",
+        "Stir the honey and orange blossom water into the collected juice, pour over the fruit, sprinkle with chopped mint and chill for 30 minutes."
+      ]
+    },
+    "salade-pasteque-melon-peches-menthe": {
+      "title": "Watermelon, melon and peach salad with mint",
+      "steps": [
+        "Remove the rind and seeds from the watermelon and melon, then cut them into cubes.",
+        "Cut the peaches and nectarines into thin wedges without peeling them, removing the stones.",
+        "Mix the lime juice with the honey, then pour over the fruit.",
+        "Add the chopped mint, stir and serve well chilled after 20 minutes in the fridge."
+      ]
+    },
+    "salade-fruits-hiver-cannelle": {
+      "title": "Winter fruit salad with cinnamon",
+      "steps": [
+        "Squeeze the lemon into a bowl, then dice the apples and pears straight into it as you go.",
+        "Peel the oranges down to the flesh and cut them into pieces, keeping the juice.",
+        "Peel the kiwis, slice them and halve the grapes.",
+        "Combine all the fruit, sprinkle with sugar and cinnamon, stir and chill for 30 minutes."
+      ]
+    },
+    "salade-figues-prunes-raisin-miel": {
+      "title": "Fig, plum and grape salad with honey",
+      "steps": [
+        "Cut the figs into quarters and halve the plums, removing the stones.",
+        "Peel the pears, slice them thinly and drizzle with the lemon juice.",
+        "Halve the grapes and put all the fruit in a bowl.",
+        "Drizzle with honey, stir gently and chill for 30 minutes."
+      ]
+    },
+    "macedoine-fruits-frais-vanille": {
+      "title": "Fresh fruit cocktail with vanilla",
+      "steps": [
+        "Mix the lemon juice, sugar and vanilla in a bowl.",
+        "Peel the apples, pears and oranges, then dice them small straight into the bowl.",
+        "Add the quartered strawberries, the halved grapes and the sliced bananas.",
+        "Stir gently and chill for 30 minutes."
+      ]
+    },
+    "salade-fruits-jaunes-gingembre": {
+      "title": "Yellow fruit salad with ginger and lime",
+      "steps": [
+        "Peel the mango and pineapple, then dice them.",
+        "Cut the apricots and peaches into quarters, removing the stones.",
+        "Finely grate the ginger and mix it with the lime juice and zest and the sugar.",
+        "Pour over the fruit, stir and chill for 30 minutes."
+      ]
     }
   },
   "ingredients": {

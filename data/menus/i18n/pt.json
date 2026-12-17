@@ -7743,6 +7743,78 @@
         "Deixar repousar 3 a 4 semanas ao abrigo da luz, a cerca de 22 a 26 °C, sem mexer o frasco: forma-se um véu fino que engrossa até um disco de cerca de 5 mm.",
         "Guardar a mãe no seu líquido, que serve de arranque para o próximo kombucha, e deitar tudo fora se aparecer bolor felpudo à superfície."
       ]
+    },
+    "salade-fruits-exotiques-passion": {
+      "title": "Salada de frutas tropicais com maracujá",
+      "steps": [
+        "Descascar o ananás, as mangas e os kiwis e cortá-los em cubos.",
+        "Cortar as bananas às rodelas e regá-las logo com o sumo da lima.",
+        "Cortar os maracujás ao meio, espalhar a polpa sobre a fruta e polvilhar com açúcar.",
+        "Misturar com cuidado e deixar 30 minutos no frigorífico antes de servir."
+      ]
+    },
+    "salade-fruits-rouges-menthe-citron": {
+      "title": "Salada de frutos vermelhos com hortelã e limão",
+      "steps": [
+        "Passar rapidamente os morangos por água, tirar o pé e cortá-los em quartos.",
+        "Desbagoar as groselhas e juntá-las numa taça com os morangos, as framboesas, os mirtilos e as amoras.",
+        "Misturar o sumo do limão com o açúcar e a hortelã picada e regar a fruta.",
+        "Envolver com cuidado e deixar 20 minutos no frigorífico."
+      ]
+    },
+    "salade-agrumes-grenade-fleur-oranger": {
+      "title": "Salada de citrinos e romã com água de flor de laranjeira",
+      "steps": [
+        "Descascar as laranjas e as toranjas até à polpa e tirar os gomos por cima de uma taça para aproveitar o sumo.",
+        "Descascar as clementinas e separá-las em gomos.",
+        "Debulhar a romã e espalhar os bagos sobre os citrinos.",
+        "Dissolver o mel e a água de flor de laranjeira no sumo recolhido, regar a fruta, polvilhar com hortelã picada e deixar 30 minutos no frigorífico."
+      ]
+    },
+    "salade-pasteque-melon-peches-menthe": {
+      "title": "Salada de melancia, melão e pêssego com hortelã",
+      "steps": [
+        "Retirar a casca e as sementes da melancia e do melão e cortá-los em cubos.",
+        "Cortar os pêssegos e as nectarinas em gomos finos sem descascar, retirando os caroços.",
+        "Misturar o sumo da lima com o mel e regar a fruta.",
+        "Juntar a hortelã picada, envolver e servir bem fresco após 20 minutos no frigorífico."
+      ]
+    },
+    "salade-fruits-hiver-cannelle": {
+      "title": "Salada de fruta de inverno com canela",
+      "steps": [
+        "Espremer o limão para uma taça e cortar diretamente as maçãs e as peras em cubos à medida que se descascam.",
+        "Descascar as laranjas até à polpa e cortá-las em pedaços, guardando o sumo.",
+        "Descascar os kiwis, cortá-los às rodelas e cortar as uvas ao meio.",
+        "Juntar toda a fruta, polvilhar com açúcar e canela, misturar e deixar 30 minutos no frigorífico."
+      ]
+    },
+    "salade-figues-prunes-raisin-miel": {
+      "title": "Salada de figos, ameixas e uvas com mel",
+      "steps": [
+        "Cortar os figos em quartos e as ameixas ao meio, retirando os caroços.",
+        "Descascar as peras, cortá-las em lâminas e regá-las com o sumo do limão.",
+        "Cortar as uvas ao meio e juntar toda a fruta numa taça.",
+        "Regar com mel, envolver com cuidado e deixar 30 minutos no frigorífico."
+      ]
+    },
+    "macedoine-fruits-frais-vanille": {
+      "title": "Salada de fruta fresca com baunilha",
+      "steps": [
+        "Misturar numa taça o sumo do limão, o açúcar e a baunilha.",
+        "Descascar as maçãs, as peras e as laranjas e cortá-las em cubinhos diretamente na taça.",
+        "Juntar os morangos cortados em quartos, as uvas cortadas ao meio e as bananas às rodelas.",
+        "Envolver com cuidado e deixar 30 minutos no frigorífico."
+      ]
+    },
+    "salade-fruits-jaunes-gingembre": {
+      "title": "Salada de frutas amarelas com gengibre e lima",
+      "steps": [
+        "Descascar a manga e o ananás e cortá-los em cubos.",
+        "Cortar os alperces e os pêssegos em quartos, retirando os caroços.",
+        "Ralar finamente o gengibre e misturá-lo com o sumo e a raspa da lima e o açúcar.",
+        "Regar a fruta, envolver e deixar 30 minutos no frigorífico."
+      ]
     }
   },
   "ingredients": {

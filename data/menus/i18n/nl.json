@@ -7743,6 +7743,78 @@
         "Laat 3 tot 4 weken donker staan bij ongeveer 22 tot 26 °C zonder de pot te verplaatsen: er vormt zich een dun vlies dat dikker wordt tot een schijf van ongeveer 5 mm.",
         "Bewaar de moeder in haar vocht, dat dient als starter voor de volgende kombucha, en gooi alles weg als er pluizige schimmel op het oppervlak verschijnt."
       ]
+    },
+    "salade-fruits-exotiques-passion": {
+      "title": "Tropische fruitsalade met passievrucht",
+      "steps": [
+        "Schil de ananas, de mango’s en de kiwi’s en snijd ze in blokjes.",
+        "Snijd de bananen in plakjes en besprenkel ze meteen met het limoensap.",
+        "Halveer de passievruchten, schep het vruchtvlees over het fruit en bestrooi met suiker.",
+        "Voorzichtig mengen en 30 minuten in de koelkast zetten voor het serveren."
+      ]
+    },
+    "salade-fruits-rouges-menthe-citron": {
+      "title": "Salade van rood fruit met munt en citroen",
+      "steps": [
+        "Spoel de aardbeien kort af, verwijder het kroontje en snijd ze in vieren.",
+        "Ris de aalbessen van de steeltjes en doe ze in een schaal met de aardbeien, frambozen, blauwe bessen en bramen.",
+        "Meng het citroensap met de suiker en de fijngesneden munt en giet het over het fruit.",
+        "Voorzichtig omscheppen en 20 minuten in de koelkast zetten."
+      ]
+    },
+    "salade-agrumes-grenade-fleur-oranger": {
+      "title": "Citrussalade met granaatappel en oranjebloesemwater",
+      "steps": [
+        "Schil de sinaasappels en grapefruits tot op het vruchtvlees en snijd de partjes los boven een schaal om het sap op te vangen.",
+        "Pel de clementines en verdeel ze in partjes.",
+        "Haal de pitjes uit de granaatappel en strooi ze over de citrusvruchten.",
+        "Roer de honing en het oranjebloesemwater door het opgevangen sap, giet het over het fruit, bestrooi met fijngesneden munt en zet 30 minuten in de koelkast."
+      ]
+    },
+    "salade-pasteque-melon-peches-menthe": {
+      "title": "Salade van watermeloen, meloen en perzik met munt",
+      "steps": [
+        "Verwijder de schil en de pitten van de watermeloen en de meloen en snijd ze in blokjes.",
+        "Snijd de perziken en nectarines ongeschild in dunne partjes en verwijder de pitten.",
+        "Meng het limoensap met de honing en giet het over het fruit.",
+        "Voeg de fijngesneden munt toe, meng en serveer goed gekoeld na 20 minuten in de koelkast."
+      ]
+    },
+    "salade-fruits-hiver-cannelle": {
+      "title": "Winterse fruitsalade met kaneel",
+      "steps": [
+        "Pers de citroen uit boven een schaal en snijd de appels en peren er meteen in blokjes in.",
+        "Schil de sinaasappels tot op het vruchtvlees en snijd ze in stukjes, vang het sap op.",
+        "Schil de kiwi’s, snijd ze in plakjes en halveer de druiven.",
+        "Meng al het fruit, bestrooi met suiker en kaneel, schep om en zet 30 minuten in de koelkast."
+      ]
+    },
+    "salade-figues-prunes-raisin-miel": {
+      "title": "Salade van vijgen, pruimen en druiven met honing",
+      "steps": [
+        "Snijd de vijgen in vieren en halveer de pruimen, verwijder de pitten.",
+        "Schil de peren, snijd ze in plakjes en besprenkel ze met het citroensap.",
+        "Halveer de druiven en doe al het fruit in een schaal.",
+        "Besprenkel met honing, voorzichtig omscheppen en 30 minuten in de koelkast zetten."
+      ]
+    },
+    "macedoine-fruits-frais-vanille": {
+      "title": "Verse fruitcocktail met vanille",
+      "steps": [
+        "Meng in een schaal het citroensap, de suiker en de vanille.",
+        "Schil de appels, peren en sinaasappels en snijd ze direct boven de schaal in kleine blokjes.",
+        "Voeg de in vieren gesneden aardbeien, de gehalveerde druiven en de plakjes banaan toe.",
+        "Voorzichtig omscheppen en 30 minuten in de koelkast zetten."
+      ]
+    },
+    "salade-fruits-jaunes-gingembre": {
+      "title": "Gele fruitsalade met gember en limoen",
+      "steps": [
+        "Schil de mango en de ananas en snijd ze in blokjes.",
+        "Snijd de abrikozen en perziken in vieren en verwijder de pitten.",
+        "Rasp de gember fijn en meng met het sap en de rasp van de limoen en de suiker.",
+        "Giet over het fruit, meng en zet 30 minuten in de koelkast."
+      ]
     }
   },
   "ingredients": {
