@@ -7815,6 +7815,366 @@
         "Ralar finamente o gengibre e misturá-lo com o sumo e a raspa da lima e o açúcar.",
         "Regar a fruta, envolver e deixar 30 minutos no frigorífico."
       ]
+    },
+    "salade-fraises-rhubarbe-vanille": {
+      "title": "Salada de morangos e ruibarbo com baunilha",
+      "steps": [
+        "Lavar o ruibarbo e cortá-lo em pedaços de 2 cm.",
+        "Cozinhar o ruibarbo 5 minutos em lume brando com o açúcar, a baunilha e 3 colheres de sopa de água.",
+        "Deixar arrefecer e cortar os morangos em quartos.",
+        "Misturar com cuidado os morangos e o ruibarbo e deixar 1 hora no frigorífico."
+      ]
+    },
+    "salade-pasteque-fraises-basilic": {
+      "title": "Salada de melancia, morangos e manjericão com lima",
+      "steps": [
+        "Cortar a melancia em cubos, retirando as sementes.",
+        "Lavar os morangos e cortá-los em quartos.",
+        "Picar o manjericão e misturá-lo com a fruta e o sumo da lima.",
+        "Deixar 10 minutos no frigorífico antes de servir."
+      ]
+    },
+    "salade-melon-framboises-thym-miel": {
+      "title": "Salada de melão e framboesas com tomilho e mel",
+      "steps": [
+        "Cortar o melão ao meio, retirar as sementes e cortá-lo em bolinhas ou cubos.",
+        "Colocar o melão numa saladeira com as framboesas.",
+        "Regar com mel e polvilhar com folhas de tomilho.",
+        "Misturar com cuidado e deixar 20 minutos no frigorífico."
+      ]
+    },
+    "salade-peches-abricots-romarin-miel": {
+      "title": "Salada de pêssegos e alperces com alecrim e mel",
+      "steps": [
+        "Aquecer 2 minutos em lume brando o mel, o alecrim e 3 colheres de sopa de água e deixar em infusão.",
+        "Cortar os pêssegos e os alperces em gomos, retirando os caroços.",
+        "Regar a fruta com o sumo do limão e coar o xarope por cima.",
+        "Misturar com cuidado e deixar 30 minutos no frigorífico."
+      ]
+    },
+    "salade-poires-raisin-sirop-badiane": {
+      "title": "Salada de peras e uvas com xarope de anis-estrelado",
+      "steps": [
+        "Ferver 5 minutos 250 ml de água com o açúcar e o anis-estrelado e deixar arrefecer completamente.",
+        "Descascar as peras, cortá-las em cubos e regá-las com o sumo do limão.",
+        "Cortar as uvas ao meio e juntá-las às peras.",
+        "Verter o xarope frio sobre a fruta e deixar 1 hora no frigorífico."
+      ]
+    },
+    "salade-mangue-fraises-cardamome": {
+      "title": "Salada de manga e morangos com cardamomo",
+      "steps": [
+        "Descascar as mangas e cortá-las em cubos.",
+        "Lavar os morangos e cortá-los em quartos.",
+        "Misturar o açúcar, o cardamomo e o sumo da lima e verter sobre a fruta.",
+        "Mexer com cuidado e deixar 10 minutos no frigorífico."
+      ]
+    },
+    "salade-cerises-abricots-estragon": {
+      "title": "Salada de cerejas e alperces com estragão",
+      "steps": [
+        "Lavar as cerejas e retirar os caroços.",
+        "Cortar os alperces em gomos, retirando os caroços.",
+        "Misturar a fruta com o açúcar, o estragão picado e o sumo do limão.",
+        "Deixar 20 minutos no frigorífico, mexendo uma vez."
+      ]
+    },
+    "salade-pommes-poires-prunes-erable-cannelle": {
+      "title": "Salada de outono de maçãs, peras e ameixas com xarope de ácer e canela",
+      "steps": [
+        "Lavar as maçãs, as peras e as ameixas e cortá-las em cubos, retirando os centros e os caroços.",
+        "Regar logo a fruta com o sumo do limão para não escurecer.",
+        "Juntar o xarope de ácer e a canela e misturar com cuidado.",
+        "Deixar 30 minutos no frigorífico antes de servir."
+      ]
+    },
+    "fruit-chaat-indien-epices": {
+      "title": "Fruit chaat indiano, salada de frutas com especiarias",
+      "steps": [
+        "Descascar a maçã e a laranja e cortá-las em cubos, e cortar a banana às rodelas.",
+        "Abrir a romã e retirar os grãos.",
+        "Pôr toda a fruta numa saladeira e espremer o limão por cima.",
+        "Juntar o sal, o cominho e a pimenta, misturar com cuidado e servir logo."
+      ]
+    },
+    "fruta-con-chile-limon-mexicaine": {
+      "title": "Fruta con chile y limón mexicana, fruta fresca com piri-piri e lima",
+      "steps": [
+        "Descascar as mangas, a melancia e o pepino e cortá-los em palitos.",
+        "Dispor a fruta e o pepino num prato grande ou em copos.",
+        "Regar com o sumo das limas.",
+        "Polvilhar com piri-piri e sal e servir logo."
+      ]
+    },
+    "salada-de-frutas-bresilienne-orange": {
+      "title": "Salada de frutas brasileira com sumo de laranja",
+      "steps": [
+        "Descascar a manga, a maçã e a laranja e cortá-las em cubinhos.",
+        "Cortar as uvas ao meio.",
+        "Verter o sumo de laranja e o açúcar numa saladeira e mexer até o açúcar dissolver, depois juntar a fruta.",
+        "Misturar e deixar 1 hora no frigorífico antes de servir."
+      ]
+    },
+    "hwachae-coreen-pasteque-petillante": {
+      "title": "Hwachae coreano, salada de frutas com melancia gaseificada",
+      "steps": [
+        "Retirar a casca e as sementes da melancia e cortá-la em cubinhos.",
+        "Descascar os kiwis e cortá-los em cubos, e cortar as uvas ao meio.",
+        "Misturar a fruta e o mel numa taça grande.",
+        "Verter a água com gás bem fria mesmo antes de servir."
+      ]
+    },
+    "ambrosia-americaine-coco-yaourt-grec": {
+      "title": "Ambrosia americana, salada de frutas com coco e iogurte grego",
+      "steps": [
+        "Descascar as clementinas e separar os gomos, depois descascar o ananás e cortá-lo em pedaços.",
+        "Cortar as uvas ao meio.",
+        "Misturar o iogurte grego e o mel numa saladeira e juntar a fruta.",
+        "Juntar o coco ralado, misturar com cuidado e deixar 30 minutos no frigorífico antes de servir."
+      ]
+    },
+    "macedonia-italienne-orange-citron": {
+      "title": "Macedónia italiana, salada de frutas com sumo de laranja e limão",
+      "steps": [
+        "Descascar a maçã, a pera e a laranja e cortá-las em cubinhos.",
+        "Cortar os morangos em quartos e as uvas ao meio.",
+        "Misturar o sumo de laranja, o sumo do limão e o açúcar e verter sobre a fruta.",
+        "Mexer e deixar macerar 1 hora no frigorífico antes de servir."
+      ]
+    },
+    "ensalada-de-frutas-chilienne-melon-kiwi": {
+      "title": "Ensalada de frutas chilena, melão e kiwi com sumo de laranja",
+      "steps": [
+        "Cortar o melão ao meio, retirar as sementes e a casca e cortar a polpa em cubos.",
+        "Descascar a maçã e os kiwis e cortá-los em cubos, e cortar as uvas ao meio.",
+        "Verter o sumo de laranja e o mel sobre a fruta.",
+        "Misturar com cuidado e servir bem fria."
+      ]
+    },
+    "phonlamai-thai-sel-sucre-piment": {
+      "title": "Phonlamai tailandês, fruta com sal, açúcar e piri-piri",
+      "steps": [
+        "Descascar o ananás, a manga e a melancia e cortá-los em pedaços.",
+        "Dispor a fruta num prato grande.",
+        "Misturar o açúcar, o sal e o piri-piri numa tigelinha.",
+        "Servir a fruta bem fria, para molhar nesta mistura."
+      ]
+    },
+    "salade-fruits-yaourt-grec-miel": {
+      "title": "Salada de frutas com iogurte grego e mel",
+      "steps": [
+        "Lavar a fruta, descascar as maçãs e os kiwis e cortá-los em cubos.",
+        "Cortar os morangos em quartos e as uvas ao meio e colocar toda a fruta numa taça grande.",
+        "Bater os iogurtes gregos com o mel até obter uma mistura lisa.",
+        "Verter sobre a fruta, misturar com cuidado e servir bem frio."
+      ]
+    },
+    "salade-fruits-fromage-blanc-vanille": {
+      "title": "Salada de frutas com queijo fresco de baunilha",
+      "steps": [
+        "Descascar as peras e os kiwis e cortá-los em cubos pequenos.",
+        "Cortar os morangos em pedaços e misturá-los com as peras e os kiwis.",
+        "Misturar o queijo fresco com a baunilha e o mel.",
+        "Repartir a fruta por quatro taças, cobrir com o queijo fresco de baunilha e decorar com framboesas."
+      ]
+    },
+    "salade-tiede-fruits-poeles-miel": {
+      "title": "Salada morna de frutas salteadas com mel",
+      "steps": [
+        "Descascar as maçãs, as peras e o ananás e cortá-los em cubos.",
+        "Aquecer uma frigideira antiaderente em lume médio e dourar a fruta durante 8 minutos, mexendo com frequência.",
+        "Juntar o mel e continuar a cozinhar 2 minutos, até a fruta ficar ligeiramente caramelizada.",
+        "Passar para uma taça e servir morna."
+      ]
+    },
+    "salade-fruits-jus-orange-sans-sucre": {
+      "title": "Salada de frutas com sumo de laranja fresco, sem açúcar adicionado",
+      "steps": [
+        "Espremer metade das laranjas numa taça grande para obter o sumo.",
+        "Descascar as restantes laranjas à faca e cortá-las em gomos, depois descascar as maçãs e os kiwis e cortá-los em cubos.",
+        "Cortar os morangos e as uvas ao meio e juntar toda a fruta ao sumo de laranja.",
+        "Misturar e deixar repousar 10 minutos no frigorífico antes de servir."
+      ]
+    },
+    "salade-fruits-lait-coco-citron-vert": {
+      "title": "Salada de frutas com leite de coco e lima",
+      "steps": [
+        "Descascar o ananás, a manga e os kiwis e cortá-los em cubos.",
+        "Cortar as bananas às rodelas e regá-las logo com o sumo da lima.",
+        "Misturar o leite de coco com o mel e a raspa da lima.",
+        "Verter sobre a fruta, misturar com cuidado e servir fria."
+      ]
+    },
+    "salade-fruits-chocolat-noir-menthe": {
+      "title": "Salada de frutas com chocolate negro ralado e hortelã",
+      "steps": [
+        "Descascar as laranjas à faca e cortá-las em pedaços, depois descascar as peras e os kiwis e cortá-los em cubos.",
+        "Cortar os morangos em quartos e misturar toda a fruta numa taça.",
+        "Picar a hortelã e espalhá-la sobre a fruta.",
+        "Ralar o chocolate negro e polvilhar a salada mesmo antes de servir."
+      ]
+    },
+    "salade-fruits-amandes-pistaches-grillees": {
+      "title": "Salada de frutas com amêndoas e pistácios tostados",
+      "steps": [
+        "Tostar a seco as amêndoas e os pistácios numa frigideira em lume brando durante 4 minutos e picá-los grosseiramente.",
+        "Descascar as laranjas à faca e cortá-las em pedaços, cortar as maçãs e as peras em cubos e as uvas ao meio.",
+        "Misturar toda a fruta com o mel numa taça.",
+        "Polvilhar com as amêndoas e os pistácios tostados mesmo antes de servir."
+      ]
+    },
+    "salade-fruits-sirop-the-vert-miel": {
+      "title": "Salada de frutas com xarope de chá verde e mel",
+      "steps": [
+        "Deixar o chá verde em infusão 3 minutos em 300 ml de água quente sem ferver, coar e dissolver o mel.",
+        "Deixar arrefecer o xarope 30 minutos à temperatura ambiente e depois reservá-lo no frigorífico.",
+        "Descascar as peras, as maçãs e os kiwis e cortá-los em cubos, cortar os morangos e as uvas ao meio, colocá-los numa taça e verter o xarope frio.",
+        "Misturar com cuidado e deixar repousar 20 minutos no frigorífico antes de servir."
+      ]
+    },
+    "salade-fruits-antillaise-rhum-vanille": {
+      "title": "Salada de frutas exóticas com rum e baunilha",
+      "steps": [
+        "Descascar o ananás, a manga e os kiwis e cortá-los em cubos.",
+        "Cortar as bananas às rodelas e regá-las logo com o sumo da lima.",
+        "Misturar o açúcar, o rum e a baunilha com a polpa dos maracujás e deitar sobre a fruta.",
+        "Misturar com cuidado e deixar macerar 1 hora no frigorífico antes de servir."
+      ]
+    },
+    "fruits-rouges-vin-rouge-cannelle": {
+      "title": "Frutos vermelhos em vinho tinto e canela",
+      "steps": [
+        "Aquecer o vinho tinto com o açúcar e a canela durante 5 minutos em lume brando e deixar arrefecer por completo.",
+        "Passar cuidadosamente por água as framboesas, as amoras e os mirtilos e escorrê-los.",
+        "Colocar a fruta numa saladeira e deitar por cima o vinho frio.",
+        "Misturar com cuidado e deixar 2 horas no frigorífico antes de servir."
+      ]
+    },
+    "peches-nectarines-vin-blanc-menthe": {
+      "title": "Pêssegos e nectarinas em vinho branco e hortelã",
+      "steps": [
+        "Lavar os pêssegos e as nectarinas e cortá-los em gomos finos sem os descascar.",
+        "Misturar o vinho branco e o açúcar até o açúcar se dissolver.",
+        "Deitar o vinho sobre a fruta e juntar metade da hortelã picada.",
+        "Deixar 1 hora no frigorífico e polvilhar com o resto da hortelã antes de servir."
+      ]
+    },
+    "salade-agrumes-caramel": {
+      "title": "Salada de citrinos com caramelo",
+      "steps": [
+        "Descascar a vivo as laranjas, a toranja e as clementinas e cortá-las em rodelas, recolhendo o sumo.",
+        "Derreter o açúcar com 3 colheres de sopa de água num tacho em lume médio, sem mexer, cerca de 6 minutos, até obter um caramelo dourado.",
+        "Fora do lume, deitar o sumo dos citrinos no caramelo, com cuidado com os salpicos, e mexer para o dissolver.",
+        "Deitar o caramelo sobre os citrinos, deixar arrefecer e reservar 2 horas no frigorífico antes de servir."
+      ]
+    },
+    "salade-fruits-petillante-eau-gazeuse-citron": {
+      "title": "Salada de frutas efervescente com água com gás e limão",
+      "steps": [
+        "Descascar as laranjas e os kiwis e cortá-los em pedaços, e partir as uvas ao meio.",
+        "Dissolver o açúcar no sumo do limão, deitar sobre a fruta e juntar os mirtilos.",
+        "Misturar com cuidado e deixar 20 minutos no frigorífico.",
+        "Deitar a água com gás bem fria sobre a fruta mesmo antes de servir."
+      ]
+    },
+    "salade-fruits-sirop-gingembre-citronnelle": {
+      "title": "Salada de frutas com xarope de gengibre e erva-príncipe",
+      "steps": [
+        "Levar a ferver 15 cl de água com o açúcar, o gengibre descascado e laminado e a erva-príncipe aberta, e deixar em infusão 10 minutos fora do lume.",
+        "Descascar a manga, os kiwis e as laranjas, cortá-los em pedaços e partir as uvas ao meio.",
+        "Coar o xarope frio e deitá-lo sobre a fruta.",
+        "Misturar com cuidado e deixar 1 hora no frigorífico antes de servir."
+      ]
+    },
+    "salade-fruits-dans-ananas-evide": {
+      "title": "Salada de frutas servida num ananás esvaziado",
+      "steps": [
+        "Cortar o ananás ao meio no sentido do comprimento, com as folhas, e retirar a polpa mantendo as duas cascas intactas.",
+        "Cortar em cubos a polpa do ananás, a manga descascada, os morangos e os kiwis, e partir as uvas ao meio.",
+        "Misturar toda a fruta com o sumo da lima e o açúcar.",
+        "Encher as duas metades de ananás com a salada de frutas e deixar 30 minutos no frigorífico antes de servir."
+      ]
+    },
+    "salade-fruits-dans-demi-pasteque": {
+      "title": "Salada de frutas servida em meia melancia esvaziada",
+      "steps": [
+        "Cortar a melancia ao meio, retirar a polpa com o boleador de melão removendo as sementes e guardar uma metade da casca como saladeira.",
+        "Fazer bolinhas de melão com o boleador e partir as uvas ao meio.",
+        "Misturar as bolinhas de melancia e de melão, as uvas e os mirtilos com o sumo da lima e a hortelã picada.",
+        "Encher a meia melancia com a salada de frutas e deixar 1 hora no frigorífico antes de servir."
+      ]
+    },
+    "salade-fruits-express-enfants": {
+      "title": "Salada de frutas rápida para crianças",
+      "steps": [
+        "Descascar as clementinas e separar os gomos.",
+        "Cortar as maçãs em cubos pequenos.",
+        "Cortar as bananas às rodelas.",
+        "Misturar todas as frutas numa saladeira e servir logo."
+      ]
+    },
+    "salade-fruits-petit-dejeuner-skyr-chia": {
+      "title": "Salada de frutas de pequeno-almoço com skyr e sementes de chia",
+      "steps": [
+        "Misturar o skyr, as sementes de chia e o mel e deixar inchar 10 minutos.",
+        "Cortar os morangos em quartos e os kiwis em cubos.",
+        "Cortar a banana às rodelas e misturá-la com as outras frutas.",
+        "Repartir o skyr por 4 taças e cobrir com a salada de frutas."
+      ]
+    },
+    "salade-fruits-matin-flocons-avoine-miel": {
+      "title": "Salada de frutas da manhã com flocos de aveia e mel",
+      "steps": [
+        "Cortar as maçãs em cubos e as uvas ao meio.",
+        "Cortar a banana às rodelas.",
+        "Misturar as frutas com os flocos de aveia numa saladeira.",
+        "Regar com mel, deixar repousar 10 minutos e servir."
+      ]
+    },
+    "salade-fruits-verts-citron-vert-menthe": {
+      "title": "Salada de frutas verdes com lima e hortelã",
+      "steps": [
+        "Descascar os kiwis e o melão e cortá-los em cubos.",
+        "Cortar as uvas ao meio e a maçã em cubos.",
+        "Espremer a lima sobre a fruta e picar a hortelã por cima.",
+        "Misturar com cuidado e deixar 15 minutos no frigorífico antes de servir."
+      ]
+    },
+    "salade-mirabelles-prunes-figues": {
+      "title": "Salada de ameixas mirabelle, ameixas e figos",
+      "steps": [
+        "Lavar as ameixas mirabelle e as ameixas, tirar os caroços e cortar as ameixas em quartos.",
+        "Cortar os figos em quartos.",
+        "Misturar todas as frutas numa saladeira e regar com mel.",
+        "Deixar 20 minutos no frigorífico antes de servir."
+      ]
+    },
+    "salade-fruits-arc-en-ciel": {
+      "title": "Salada de frutas arco-íris",
+      "steps": [
+        "Cortar os morangos em quartos, descascar as laranjas a vivo e cortá-las em pedaços.",
+        "Descascar a manga e os kiwis e cortá-los em cubos.",
+        "Cortar as uvas ao meio e juntar os mirtilos.",
+        "Dispor a fruta por cores num prato grande, ou misturá-la com cuidado, e servir fresca."
+      ]
+    },
+    "salade-fruits-rouges-pasteque": {
+      "title": "Salada de frutas vermelhas e melancia",
+      "steps": [
+        "Cortar a melancia em cubos retirando as sementes.",
+        "Cortar os morangos em quartos.",
+        "Misturar a melancia, os morangos e as framboesas e regar com o sumo da lima.",
+        "Servir bem fresca, sem esperar."
+      ]
+    },
+    "salade-clementines-kiwis-grenade-noel": {
+      "title": "Salada de Natal de clementinas, kiwis e romã",
+      "steps": [
+        "Descascar as clementinas e separar os gomos.",
+        "Descascar os kiwis e cortá-los às rodelas.",
+        "Abrir a romã e desgranar sobre uma tigela para recolher os grãos.",
+        "Dispor a fruta num prato, espalhar a romã, regar com mel e deixar 10 minutos no frigorífico."
+      ]
     }
   },
   "ingredients": {

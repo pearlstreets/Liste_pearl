@@ -7815,6 +7815,366 @@
         "Riv ingefäran fint och blanda med limens saft och skal och sockret.",
         "Häll över frukten, blanda och ställ kallt i 30 minuter."
       ]
+    },
+    "salade-fraises-rhubarbe-vanille": {
+      "title": "Jordgubbs- och rabarbersallad med vanilj",
+      "steps": [
+        "Skölj rabarbern och skär den i bitar på 2 cm.",
+        "Koka rabarbern 5 minuter på låg värme med sockret, vaniljen och 3 matskedar vatten.",
+        "Låt svalna och skär sedan jordgubbarna i fjärdedelar.",
+        "Blanda jordgubbarna och rabarbern försiktigt och ställ kallt i 1 timme."
+      ]
+    },
+    "salade-pasteque-fraises-basilic": {
+      "title": "Vattenmelon- och jordgubbssallad med basilika och lime",
+      "steps": [
+        "Skär vattenmelonen i bitar och ta bort kärnorna.",
+        "Skölj jordgubbarna och skär dem i fjärdedelar.",
+        "Hacka basilikan fint och blanda den med frukten och limesaften.",
+        "Ställ kallt i 10 minuter före servering."
+      ]
+    },
+    "salade-melon-framboises-thym-miel": {
+      "title": "Melon- och hallonsallad med timjan och honung",
+      "steps": [
+        "Halvera melonen, ta bort kärnorna och skär den i kulor eller tärningar.",
+        "Lägg melonen i en skål tillsammans med hallonen.",
+        "Ringla över honung och strö över timjanblad.",
+        "Blanda försiktigt och ställ kallt i 20 minuter."
+      ]
+    },
+    "salade-peches-abricots-romarin-miel": {
+      "title": "Persiko- och aprikossallad med rosmarin och honung",
+      "steps": [
+        "Värm honungen, rosmarinen och 3 matskedar vatten i 2 minuter på låg värme och låt dra.",
+        "Skär persikorna och aprikoserna i klyftor och ta bort stenarna.",
+        "Ringla citronsaften över frukten och sila sirapen över den.",
+        "Blanda försiktigt och ställ kallt i 30 minuter."
+      ]
+    },
+    "salade-poires-raisin-sirop-badiane": {
+      "title": "Päron- och druvsallad med stjärnanissirap",
+      "steps": [
+        "Koka 250 ml vatten med sockret och stjärnanisen i 5 minuter och låt svalna helt.",
+        "Skala päronen, skär dem i tärningar och ringla över citronsaften.",
+        "Dela druvorna på mitten och blanda ner dem med päronen.",
+        "Häll den kalla sirapen över frukten och ställ kallt i 1 timme."
+      ]
+    },
+    "salade-mangue-fraises-cardamome": {
+      "title": "Mango- och jordgubbssallad med kardemumma",
+      "steps": [
+        "Skala mangon och skär den i tärningar.",
+        "Skölj jordgubbarna och skär dem i fjärdedelar.",
+        "Blanda sockret, kardemumman och limesaften och häll över frukten.",
+        "Rör försiktigt och ställ kallt i 10 minuter."
+      ]
+    },
+    "salade-cerises-abricots-estragon": {
+      "title": "Körsbärs- och aprikossallad med dragon",
+      "steps": [
+        "Skölj körsbären och ta bort stenarna.",
+        "Skär aprikoserna i klyftor och ta bort stenarna.",
+        "Blanda frukten med sockret, den hackade dragonen och citronsaften.",
+        "Ställ kallt i 20 minuter och rör om en gång."
+      ]
+    },
+    "salade-pommes-poires-prunes-erable-cannelle": {
+      "title": "Höstsallad med äpplen, päron och plommon med lönnsirap och kanel",
+      "steps": [
+        "Skölj äpplena, päronen och plommonen och skär dem i tärningar utan kärnhus och stenar.",
+        "Ringla genast citronsaften över frukten så att den inte blir brun.",
+        "Tillsätt lönnsirapen och kanelen och blanda försiktigt.",
+        "Ställ kallt i 30 minuter före servering."
+      ]
+    },
+    "fruit-chaat-indien-epices": {
+      "title": "Indisk fruit chaat, kryddad fruktsallad",
+      "steps": [
+        "Skala äpplet och apelsinen och skär dem i tärningar, skiva bananen.",
+        "Öppna granatäpplet och ta ut kärnorna.",
+        "Lägg all frukt i en skål och pressa citronen över.",
+        "Tillsätt salt, spiskummin och peppar, blanda försiktigt och servera genast."
+      ]
+    },
+    "fruta-con-chile-limon-mexicaine": {
+      "title": "Mexikansk fruta con chile y limón, färsk frukt med chili och lime",
+      "steps": [
+        "Skala mangon, vattenmelonen och gurkan och skär dem i stavar.",
+        "Lägg upp frukten och gurkan på ett stort fat eller i glas.",
+        "Ringla över limesaften.",
+        "Strö över chili och salt och servera genast."
+      ]
+    },
+    "salada-de-frutas-bresilienne-orange": {
+      "title": "Brasiliansk salada de frutas med apelsinjuice",
+      "steps": [
+        "Skala mangon, äpplet och apelsinen och skär dem i små tärningar.",
+        "Dela vindruvorna på mitten.",
+        "Häll apelsinjuice och socker i en skål och rör tills sockret löst sig, tillsätt sedan frukten.",
+        "Blanda och ställ kallt i 1 timme före servering."
+      ]
+    },
+    "hwachae-coreen-pasteque-petillante": {
+      "title": "Koreansk hwachae, bubblande fruktsallad med vattenmelon",
+      "steps": [
+        "Ta bort skalet och kärnorna från vattenmelonen och skär den i små tärningar.",
+        "Skala kiwifrukterna och skär dem i tärningar, dela vindruvorna på mitten.",
+        "Blanda frukten och honungen i en stor skål.",
+        "Häll i det iskalla kolsyrade vattnet strax före servering."
+      ]
+    },
+    "ambrosia-americaine-coco-yaourt-grec": {
+      "title": "Amerikansk ambrosia, fruktsallad med kokos och grekisk yoghurt",
+      "steps": [
+        "Skala klementinerna och dela dem i klyftor, skala ananasen och skär den i bitar.",
+        "Dela vindruvorna på mitten.",
+        "Blanda grekisk yoghurt och honung i en skål och tillsätt frukten.",
+        "Tillsätt den rivna kokosen, blanda försiktigt och ställ kallt i 30 minuter före servering."
+      ]
+    },
+    "macedonia-italienne-orange-citron": {
+      "title": "Italiensk macedonia, fruktsallad med apelsin- och citronjuice",
+      "steps": [
+        "Skala äpplet, päronet och apelsinen och skär dem i små tärningar.",
+        "Dela jordgubbarna i fyra och vindruvorna på mitten.",
+        "Blanda apelsinjuice, citronsaft och socker och häll över frukten.",
+        "Rör om och låt dra 1 timme i kylen före servering."
+      ]
+    },
+    "ensalada-de-frutas-chilienne-melon-kiwi": {
+      "title": "Chilensk ensalada de frutas, melon och kiwi med apelsinjuice",
+      "steps": [
+        "Dela melonen på mitten, ta bort kärnor och skal och skär fruktköttet i tärningar.",
+        "Skala äpplet och kiwifrukterna och skär dem i tärningar, dela vindruvorna på mitten.",
+        "Häll apelsinjuice och honung över frukten.",
+        "Blanda försiktigt och servera väl kyld."
+      ]
+    },
+    "phonlamai-thai-sel-sucre-piment": {
+      "title": "Thailändsk phonlamai, frukt med salt, socker och chili",
+      "steps": [
+        "Skala ananasen, mangon och vattenmelonen och skär dem i bitar.",
+        "Lägg upp frukten på ett stort fat.",
+        "Blanda socker, salt och chili i en liten skål.",
+        "Servera frukten väl kyld, att doppa i blandningen."
+      ]
+    },
+    "salade-fruits-yaourt-grec-miel": {
+      "title": "Fruktsallad med grekisk yoghurt och honung",
+      "steps": [
+        "Skölj frukten, skala äpplena och kiwifrukterna och skär dem i tärningar.",
+        "Dela jordgubbarna i fjärdedelar och druvorna på mitten och lägg all frukt i en stor skål.",
+        "Vispa den grekiska yoghurten med honungen till en slät blandning.",
+        "Häll över frukten, blanda försiktigt och servera väl kyld."
+      ]
+    },
+    "salade-fruits-fromage-blanc-vanille": {
+      "title": "Fruktsallad med vaniljfärskost",
+      "steps": [
+        "Skala päronen och kiwifrukterna och skär dem i små tärningar.",
+        "Skär jordgubbarna i bitar och blanda dem med päron och kiwi.",
+        "Rör ihop färskosten med vaniljen och honungen.",
+        "Fördela frukten i fyra glas, toppa med vaniljfärskosten och garnera med hallon."
+      ]
+    },
+    "salade-tiede-fruits-poeles-miel": {
+      "title": "Ljummen stekt fruktsallad med honung",
+      "steps": [
+        "Skala äpplena, päronen och ananasen och skär dem i tärningar.",
+        "Hetta upp en non-stickpanna på medelvärme och bryn frukten i 8 minuter under omrörning.",
+        "Tillsätt honungen och stek ytterligare 2 minuter, tills frukten är lätt karamelliserad.",
+        "Lägg över i en skål och servera ljummen."
+      ]
+    },
+    "salade-fruits-jus-orange-sans-sucre": {
+      "title": "Fruktsallad i färskpressad apelsinjuice, utan tillsatt socker",
+      "steps": [
+        "Pressa hälften av apelsinerna i en stor skål för att få juicen.",
+        "Skala de övriga apelsinerna helt och skär dem i klyftor, skala sedan äpplena och kiwifrukterna och skär dem i tärningar.",
+        "Halvera jordgubbarna och druvorna och lägg all frukt i apelsinjuicen.",
+        "Blanda och låt stå svalt i 10 minuter före servering."
+      ]
+    },
+    "salade-fruits-lait-coco-citron-vert": {
+      "title": "Fruktsallad med kokosmjölk och lime",
+      "steps": [
+        "Skala ananasen, mangon och kiwifrukterna och skär dem i tärningar.",
+        "Skiva bananerna och ringla genast över limesaften.",
+        "Blanda kokosmjölken med honungen och det rivna limeskalet.",
+        "Häll över frukten, blanda försiktigt och servera kall."
+      ]
+    },
+    "salade-fruits-chocolat-noir-menthe": {
+      "title": "Fruktsallad med riven mörk choklad och mynta",
+      "steps": [
+        "Skala apelsinerna helt och skär dem i bitar, skala sedan päronen och kiwifrukterna och skär dem i tärningar.",
+        "Dela jordgubbarna i fjärdedelar och blanda all frukt i en skål.",
+        "Hacka myntan fint och strö över frukten.",
+        "Riv den mörka chokladen och strö över salladen strax före servering."
+      ]
+    },
+    "salade-fruits-amandes-pistaches-grillees": {
+      "title": "Fruktsallad med rostade mandlar och pistaschnötter",
+      "steps": [
+        "Rosta mandlarna och pistaschnötterna torrt i en panna på låg värme i 4 minuter och hacka dem grovt.",
+        "Skala apelsinerna helt och skär dem i bitar, skär äpplena och päronen i tärningar och druvorna på mitten.",
+        "Blanda all frukt med honungen i en skål.",
+        "Strö över de rostade mandlarna och pistaschnötterna strax före servering."
+      ]
+    },
+    "salade-fruits-sirop-the-vert-miel": {
+      "title": "Fruktsallad med grönt tésirap och honung",
+      "steps": [
+        "Låt det gröna tét dra i 3 minuter i 300 ml varmt, inte kokande, vatten, sila och lös upp honungen i det.",
+        "Låt sirapen svalna i 30 minuter i rumstemperatur och ställ den sedan kallt.",
+        "Skala päronen, äpplena och kiwifrukterna och skär dem i tärningar, halvera jordgubbarna och druvorna, lägg i en skål och häll över den kalla sirapen.",
+        "Blanda försiktigt och låt stå svalt i 20 minuter före servering."
+      ]
+    },
+    "salade-fruits-antillaise-rhum-vanille": {
+      "title": "Exotisk fruktsallad med rom och vanilj",
+      "steps": [
+        "Skala ananasen, mangon och kiwifrukterna och skär dem i tärningar.",
+        "Skiva bananerna och ringla genast över limesaften.",
+        "Blanda sockret, romen och vaniljen med fruktköttet från passionsfrukterna och häll över frukten.",
+        "Blanda försiktigt och låt dra i kylen i 1 timme före servering."
+      ]
+    },
+    "fruits-rouges-vin-rouge-cannelle": {
+      "title": "Röda bär i rödvin och kanel",
+      "steps": [
+        "Värm rödvinet med sockret och kanelen i 5 minuter på låg värme och låt det svalna helt.",
+        "Skölj hallonen, björnbären och blåbären försiktigt och låt dem rinna av.",
+        "Lägg bären i en skål och häll det kalla vinet över.",
+        "Blanda försiktigt och ställ kallt i 2 timmar före servering."
+      ]
+    },
+    "peches-nectarines-vin-blanc-menthe": {
+      "title": "Persikor och nektariner i vitt vin med mynta",
+      "steps": [
+        "Tvätta persikorna och nektarinerna och skär dem i tunna klyftor utan att skala dem.",
+        "Rör ihop det vita vinet och sockret tills sockret har löst sig.",
+        "Häll vinet över frukten och tillsätt hälften av den hackade myntan.",
+        "Ställ kallt i 1 timme och strö över resten av myntan före servering."
+      ]
+    },
+    "salade-agrumes-caramel": {
+      "title": "Citrussallad med karamell",
+      "steps": [
+        "Skala apelsinerna, grapefrukten och klementinerna så att fruktköttet blottas, skär dem i skivor och spara saften.",
+        "Smält sockret med 3 matskedar vatten i en kastrull på medelvärme, utan att röra, i cirka 6 minuter tills det blir en bärnstensfärgad karamell.",
+        "Ta kastrullen från värmen, häll försiktigt citrussaften i karamellen eftersom den stänker, och rör tills den löst sig.",
+        "Häll karamellen över citrusfrukterna, låt svalna och ställ kallt i 2 timmar före servering."
+      ]
+    },
+    "salade-fruits-petillante-eau-gazeuse-citron": {
+      "title": "Bubblig fruktsallad med kolsyrat vatten och citron",
+      "steps": [
+        "Skala apelsinerna och kiwifrukterna och skär dem i bitar, halvera druvorna.",
+        "Lös sockret i citronsaften, häll över frukten och tillsätt blåbären.",
+        "Blanda försiktigt och ställ kallt i 20 minuter.",
+        "Häll det iskalla kolsyrade vattnet över frukten precis före servering."
+      ]
+    },
+    "salade-fruits-sirop-gingembre-citronnelle": {
+      "title": "Fruktsallad med ingefärs- och citrongrässirap",
+      "steps": [
+        "Koka upp 15 cl vatten med sockret, den skalade och skivade ingefäran och det kluvna citrongräset och låt dra i 10 minuter utanför värmen.",
+        "Skala mangon, kiwifrukterna och apelsinerna, skär dem i bitar och halvera druvorna.",
+        "Sila den kalla sirapen och häll den över frukten.",
+        "Blanda försiktigt och ställ kallt i 1 timme före servering."
+      ]
+    },
+    "salade-fruits-dans-ananas-evide": {
+      "title": "Fruktsallad serverad i en urholkad ananas",
+      "steps": [
+        "Skär ananasen på mitten på längden, med bladen kvar, och skär ut fruktköttet så att de två halvorna förblir hela.",
+        "Skär ananasköttet, den skalade mangon, jordgubbarna och kiwifrukterna i tärningar och halvera druvorna.",
+        "Blanda all frukt med limesaften och sockret.",
+        "Fyll de två ananashalvorna med fruktsalladen och ställ kallt i 30 minuter före servering."
+      ]
+    },
+    "salade-fruits-dans-demi-pasteque": {
+      "title": "Fruktsallad serverad i en urholkad halv vattenmelon",
+      "steps": [
+        "Dela vattenmelonen på mitten, gröp ur fruktköttet med en melonkulsked, ta bort kärnorna och spara en halva av skalet som skål.",
+        "Gör kulor av melonen med melonkulskeden och halvera druvorna.",
+        "Blanda vattenmelon- och melonkulorna, druvorna och blåbären med limesaften och den hackade myntan.",
+        "Fyll den halva vattenmelonen med fruktsalladen och ställ kallt i 1 timme före servering."
+      ]
+    },
+    "salade-fruits-express-enfants": {
+      "title": "Snabb fruktsallad för barn",
+      "steps": [
+        "Skala klementinerna och dela dem i klyftor.",
+        "Skär äpplena i små tärningar.",
+        "Skiva bananerna.",
+        "Blanda all frukt i en skål och servera genast."
+      ]
+    },
+    "salade-fruits-petit-dejeuner-skyr-chia": {
+      "title": "Frukostfruktsallad med skyr och chiafrön",
+      "steps": [
+        "Blanda skyr, chiafrön och honung och låt svälla i 10 minuter.",
+        "Dela jordgubbarna i fjärdedelar och tärna kiwifrukterna.",
+        "Skiva bananen och blanda med den övriga frukten.",
+        "Fördela skyrn i 4 skålar och toppa med fruktsalladen."
+      ]
+    },
+    "salade-fruits-matin-flocons-avoine-miel": {
+      "title": "Morgonfruktsallad med havregryn och honung",
+      "steps": [
+        "Tärna äpplena och halvera druvorna.",
+        "Skiva bananen.",
+        "Blanda frukten med havregrynen i en skål.",
+        "Ringla över honung, låt stå i 10 minuter och servera."
+      ]
+    },
+    "salade-fruits-verts-citron-vert-menthe": {
+      "title": "Grön fruktsallad med lime och mynta",
+      "steps": [
+        "Skala kiwifrukterna och melonen och skär dem i tärningar.",
+        "Halvera druvorna och tärna äpplet.",
+        "Pressa limen över frukten och klipp myntan ovanpå.",
+        "Blanda försiktigt och ställ kallt i 15 minuter före servering."
+      ]
+    },
+    "salade-mirabelles-prunes-figues": {
+      "title": "Sallad med mirabeller, plommon och fikon",
+      "steps": [
+        "Tvätta mirabellerna och plommonen, ta ur stenarna och dela plommonen i fjärdedelar.",
+        "Dela fikonen i fjärdedelar.",
+        "Blanda all frukt i en skål och ringla över honung.",
+        "Ställ kallt i 20 minuter före servering."
+      ]
+    },
+    "salade-fruits-arc-en-ciel": {
+      "title": "Regnbågsfruktsallad",
+      "steps": [
+        "Dela jordgubbarna i fjärdedelar, skala apelsinerna helt och skär dem i bitar.",
+        "Skala mangon och kiwifrukterna och skär dem i tärningar.",
+        "Halvera druvorna och tillsätt blåbären.",
+        "Lägg frukten i färggrupper på ett stort fat, eller blanda försiktigt, och servera kall."
+      ]
+    },
+    "salade-fruits-rouges-pasteque": {
+      "title": "Fruktsallad med röda frukter och vattenmelon",
+      "steps": [
+        "Skär vattenmelonen i kuber och ta bort kärnorna.",
+        "Dela jordgubbarna i fjärdedelar.",
+        "Blanda vattenmelon, jordgubbar och hallon och ringla över limesaften.",
+        "Servera iskall, utan att vänta."
+      ]
+    },
+    "salade-clementines-kiwis-grenade-noel": {
+      "title": "Julsallad med klementiner, kiwi och granatäpple",
+      "steps": [
+        "Skala klementinerna och dela dem i klyftor.",
+        "Skala kiwifrukterna och skär dem i skivor.",
+        "Öppna granatäpplet och lossa kärnorna över en skål.",
+        "Lägg frukten på ett fat, strö över granatäpple, ringla över honung och ställ kallt i 10 minuter."
+      ]
     }
   },
   "ingredients": {
