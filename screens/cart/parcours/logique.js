@@ -5,7 +5,7 @@
 import { memeArticle } from '../../../lib/panier';
 import { plafonner } from '../../../lib/variantes';
 import { sansMotRepete } from '../../../lib/adresse';
-import { driveActifBoutique } from '../../../lib/drive';
+import { driveActifBoutique, vitrinesDrive } from '../../../lib/drive';
 
 const nombre = (v) => {
   if (v === null || v === undefined || v === '') return null;
@@ -48,6 +48,8 @@ export function lireInfosBoutique(res) {
     livraisonPossible: types ? types.delivery !== false : null,
     // Drive (retrait sans descendre de voiture) : absent = non.
     driveActif: driveActifBoutique(d),
+    // Drive réglé par vitrine (categoryStores[].drive_active) : [{ slug, drive }].
+    vitrines: vitrinesDrive(d),
   };
 }
 

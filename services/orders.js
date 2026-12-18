@@ -151,7 +151,14 @@ export async function getMarketplaceOrdersCompte() {
   }
 }
 
-// Drive : « Je suis arrivé ». Idempotent côté serveur. Rend { ok, status, data }.
+// Détail serveur d'une commande par sa référence (ex. I6TLE3SJ4P) : porte
+// `internal_id` (pk attendu par drive-arrive) et `drive` ({ ..., arrive_le }).
+export function getDetailCommandeServeur(orderId) {
+  return apiGet(`/users/orders/fulfilled/${encodeURIComponent(orderId)}/`);
+}
+
+// Drive : « Je suis arrivé ». orderId = identifiant INTERNE (pk numérique),
+// lu par getDetailCommandeServeur. Idempotent côté serveur. Rend { ok, status, data }.
 export function driveArrive(orderId) {
   return apiJsonWithStatus('POST', `/users/orders/${encodeURIComponent(orderId)}/drive-arrive/`, {});
 }
