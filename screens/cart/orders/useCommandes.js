@@ -1,8 +1,8 @@
 import React from "react";
 import { refusAnnulation } from "../../../lib/annulation";
-import { getMarketplaceOrdersCompte, driveArrive } from "../../../services/orders";
+import { getMarketplaceOrdersCompte, driveArrive, getDetailCommandeServeur } from "../../../services/orders";
 import { fusionnerHistorique } from "../../../lib/historiqueServeur";
-import { lireDriveCommande } from "../../../lib/drive";
+import { lireDriveCommande, idInterneCommande, driveDetailCommande } from "../../../lib/drive";
 import { cancelDelivery, getDeliveryStatus, addDeliveryTip, reportDeliveryProblem, rateDelivery, DELIVERY_STATUS, getDeliveryStatusInfo } from "../../../services/delivery";
 import { Alert, Platform, AppState } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
@@ -355,8 +355,15 @@ export function useCommandes(t) {
         { text: t('drive.arriveBouton'), onPress: async () => {
           setArrivee(p => ({ ...p, [order.id]: 'busy' }));
           try {
-            const reponses = await Promise.all(ids.map(id => driveArrive(id)));
-            if (!reponses.every(r => r && r.ok)) throw new Error('drive-arrive');
+            // drive-arrive attend le pk : lu sur le détail serveur de chaque
+            // référence ; une commande sans drive côté serveur est laissée.
+            const reponses = (await Promise.all(ids.map(async id => {
+              const det = await getDetailCommandeServeur(id);
+              if (!driveDetailCommande(det)) return undefined;
+              const pk = idInterneCommande(det);
+              return pk ? driveArrive(pk) : null;
+            }))).filter(r => r !== undefined);
+            if (!reponses.length || !reponses.every(r => r && r.ok)) throw new Error('drive-arrive');
             const quand = (reponses.map(r => r.data && r.data.data && r.data.data.arrive_le).find(Boolean)) || new Date().toISOString();
             await majCommandeLocale(order.id, { drive: { ...d, arrive_le: quand } });
             setArrivee(p => { const n = { ...p }; delete n[order.id]; return n; });
@@ -368,6 +375,30 @@ export function useCommandes(t) {
       ],
     );
   }, [t, majCommandeLocale]);
+
+  // Drive : à l'ouverture du détail, arrivée relue sur le serveur (gardée
+  // après un redémarrage ou un signalement depuis un autre appareil).
+  const detailId = detailOrder ? detailOrder.id : null;
+  React.useEffect(() => {
+    const order = detailOrder;
+    const d = lireDriveCommande(order);
+    const ids = order && Array.isArray(order.marketplaceOrderIds) ? order.marketplaceOrderIds : [];
+    if (!d || d.arrive_le || !ids.length) return;
+    let vivant = true;
+    (async () => {
+      for (const id of ids) {
+        let det = null;
+        try { det = await getDetailCommandeServeur(id); } catch (_) { continue; }
+        const ds = driveDetailCommande(det);
+        if (ds && ds.arrive_le) {
+          if (vivant) await majCommandeLocale(order.id, { drive: { ...d, arrive_le: ds.arrive_le } });
+          return;
+        }
+      }
+    })();
+    return () => { vivant = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detailId, majCommandeLocale]);
 
   // Get order status - uses delivery API for delivery orders, simulated for collect
   const getOrderStatus = (order) => {

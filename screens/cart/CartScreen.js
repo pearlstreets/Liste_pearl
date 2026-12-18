@@ -34,7 +34,7 @@ import { getSecureItem } from "../../services/secureStorage";
 import { createDeliveryOrder, DELIVERY_STATUS } from "../../services/delivery";
 // Paiement carte réel (Option A) : tunnel commande Marketplace + SDK Stripe natif.
 import { addToCartApi, updateCartMetaApi, updateCartMetaAvecStatut, createOrderApi } from "../../services/payment";
-import { driveComplet, corpsDrive, codeErreur, nettoyerDrive } from "../../lib/drive";
+import { driveComplet, corpsDrive, codeErreur, nettoyerDrive, driveActifPourCategorie } from "../../lib/drive";
 import { estRefusSurPlaceSeul } from "../../lib/surPlaceSeul";
 import { libelleDetail } from "../../lib/libelleDetail";
 import { StripeAvailable } from "../../services/stripeNative";
@@ -435,7 +435,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       minimum: info ? info.minimum : null, preparationRetrait: info ? info.preparationRetrait : null,
       adresse: info ? info.adresse : '', lat: info ? info.lat : null, lng: info ? info.lng : null,
       livraisonPossible: info ? info.livraisonPossible : null, retraitPossible: info ? info.retraitPossible : null,
-      driveActif: !!(info && info.driveActif),
+      // Vitrine de la catégorie des articles, sinon n'importe quelle vitrine de la société.
+      driveActif: driveActifPourCategorie(info, g.category),
     };
   }), [groupesCoches, infosBoutiques, t]);
   // Drive proposé quand TOUTES les boutiques du panier le proposent ; actif
