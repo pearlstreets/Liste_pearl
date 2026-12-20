@@ -10,7 +10,6 @@ import { MARCHE, RAYON, TYPO, ESPACE, TAILLES } from '../../ui/marche';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import AvisLecture from '../suivi/AvisLecture';
-import usePersonnes from '../personnes/usePersonnes';
 import NutritionPanel from './NutritionPanel';
 import MonteeCard, { stepLabel } from './MonteeCard';
 import ExerciseDetail from './ExerciseDetail';
@@ -342,6 +341,8 @@ function CocheFaite({ label, cle, reduit }) {
 }
 
 export default function WeekPanel({
+  // Résultat de usePersonnes() déjà calculé par MuscuScreen (pas de seconde lecture).
+  personnes: personnesProp,
   onOpenWorkout,
   onScrollTop,
   vue = 'semaine',
@@ -361,7 +362,7 @@ export default function WeekPanel({
   const anime = pret && !reduit && focused !== false;
   const reduitEnfants = reduit !== false;
   // Fin de Pearl One : personne passée en lecture seule signalée une fois (même message qu'Aujourd'hui).
-  const personnes = usePersonnes();
+  const personnes = personnesProp;
   const compact = vue === 'aujourdhui';
   const avecSeance = vue !== 'nutrition';
   const avecNutrition = vue !== 'aujourdhui';
@@ -406,10 +407,11 @@ export default function WeekPanel({
   // Séances déjà faites cette semaine, par jour.
   const doneByDay = useMemo(() => {
     const out = {};
+    const cles = [];
+    for (let i = 0; i < 7; i++) cles.push(dateKey(monday + i * DAY_MS));
     for (const x of Array.isArray(log) ? log : []) {
-      for (let i = 0; i < 7; i++) {
-        if (x.date === dateKey(monday + i * DAY_MS)) out[i] = x;
-      }
+      const i = cles.indexOf(x.date);
+      if (i >= 0) out[i] = x;
     }
     return out;
   }, [log, monday]);

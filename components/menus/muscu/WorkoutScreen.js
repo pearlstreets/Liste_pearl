@@ -57,7 +57,6 @@ import { CLE as CLE_VIDEO } from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
 import FeuilleQuitter, { avanceeExercices } from './FeuilleQuitter';
-import PlayerLandscape from './PlayerLandscape';
 import AnimLoop, { FOND_ANIM } from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
 import { animFor } from '../../../lib/menus/muscuAnim';
@@ -154,6 +153,14 @@ import useMouvementReduit from './useMouvementReduit';
 import { Celebration, useCompteur, RESSORT, RESSORT_REBOND, DELAI_LECTURE_MS } from '../../ui/anim';
 
 // Fond de l'écran du lecteur au repos (chrono bordeaux lisible, thème sombre compris).
+// Lecteur paysage chargé au premier passage en paysage (module paresseux, identité stable).
+let PlayerCharge = null;
+function PlayerLandscape(props) {
+  if (!PlayerCharge) PlayerCharge = require('./PlayerLandscape').default;
+  const E = PlayerCharge;
+  return <E {...props} />;
+}
+
 const FOND_REPOS = () => selonMode('#F0F1EF', '#1F2225');
 
 // Exercices tenus avec UN seul haltère : la charge n'est pas « par haltère ».

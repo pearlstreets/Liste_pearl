@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { View, Text, TouchableOpacity, DeviceEventEmitter } from "react-native";
+import { View, Text, TouchableOpacity, DeviceEventEmitter, InteractionManager } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRoute, useNavigation } from "@react-navigation/native";
@@ -14,20 +14,14 @@ import {
 } from "../../app/onglets";
 import { KEY_CART, KEY_SELECTED } from "../../lib/constants";
 import ProductsScreen from "./ProductsScreen";
-import ShopsScreen from "./ShopsScreen";
-import FavoritesScreen from "./FavoritesScreen";
 import RayonsScreen, { PUCE_TOUT } from "./rayons/RayonsScreen";
 import { requestOpenShop } from "../../lib/openShop";
-import CartScreen from "../cart/CartScreen";
 import FocusDuSegment from "./FocusDuSegment";
 import FiletErreur from "../../components/ui/FiletErreur";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
-import { AvecMenus } from "../../components/menus/MenusPartage";
-import { useMenus } from "../../components/menus/MenusContext";
-import useT from "../../components/menus/useT";
-import { Chip, ErrorBox, Loading, Empty, PrimaryButton } from "../../components/menus/ui";
-import ShoppingScreen from "../../components/menus/ShoppingScreen";
+import { Chip } from "../../components/menus/ui";
 import { dispositionPanier } from "./logiqueAcheter";
+import { attentesAcheter, EVT_OUVRIR_FAVORIS, EVT_MES_COMMANDES } from "./attentesAcheter";
 import { creerStyles } from '../../components/ui/apparence';
 
 // Onglet « Acheter » : segments « Panier » et « Boutiques ». Le Panier montre le
@@ -49,25 +43,21 @@ import { creerStyles } from '../../components/ui/apparence';
 // en tête ; rien du tout, UN seul état vide (Remplir ma liste, Parcourir les boutiques). Une seule barre « Voir le panier », sous Boutiques
 // (jamais par-dessus ses boutons du bas), tant que le panier n'est pas vide.
 
-// Demande d'ouverture des Favoris arrivée avant le montage de l'onglet.
-let favorisEnAttente = false;
-DeviceEventEmitter.addListener('OUVRIR_FAVORIS', () => { favorisEnAttente = true; });
-// « Mes commandes » demandé par le Profil (navigate('cart') puis l'évènement
-// 350 ms après) : si le Panier n'était pas encore monté, l'évènement est rejoué
-// juste après son montage (sinon l'écouteur du Panier l'a déjà reçu).
-const EVT_MES_COMMANDES = 'OUVRIR_MES_COMMANDES';
+// Demandes arrivées avant le montage de l'onglet (Favoris, « Mes commandes ») : gardées par
+// screens/shop/attentesAcheter.js, chargé dès le démarrage (ce module-ci ne l'est qu'à la
+// première ouverture d'Acheter). « Mes commandes » demandé par le Profil (navigate('cart')
+// puis l'évènement 350 ms après) : si le Panier n'était pas encore monté, l'évènement est
+// rejoué juste après son montage (sinon l'écouteur du Panier l'a déjà reçu).
 // Heure de la demande : périmée après quelques secondes (navigation ratée), elle n'est plus rejouée.
 const DELAI_MES_COMMANDES = 5000;
-let commandesEnAttente = 0;
-DeviceEventEmitter.addListener(EVT_MES_COMMANDES, () => { commandesEnAttente = Date.now(); });
 function RejouerMesCommandes() {
   React.useEffect(() => {
     // Écouteur d'abord : il passe après celui du module, la demande rejouée ne reste pas en attente.
-    const sub = DeviceEventEmitter.addListener(EVT_MES_COMMANDES, () => { commandesEnAttente = 0; });
-    if (commandesEnAttente && Date.now() - commandesEnAttente < DELAI_MES_COMMANDES) {
+    const sub = DeviceEventEmitter.addListener(EVT_MES_COMMANDES, () => { attentesAcheter.commandes = 0; });
+    if (attentesAcheter.commandes && Date.now() - attentesAcheter.commandes < DELAI_MES_COMMANDES) {
       try { DeviceEventEmitter.emit(EVT_MES_COMMANDES); } catch {}
     }
-    commandesEnAttente = 0;
+    attentesAcheter.commandes = 0;
     return () => sub.remove();
   }, []);
   return null;
@@ -85,32 +75,14 @@ const BoutonSegment = React.memo(function BoutonSegment({ valeur, icone, libelle
   );
 });
 
-// Courses du menu (source « Menus » de « À acheter ») : mêmes états que l'onglet
-// Menus (erreur avec Réessayer, chargement) avant la liste. Présentation pas
-// faite : renvoi vers Menus (la présentation plein écran ne tient pas dans une
-// partie de liste qui défile).
-function CoursesContenu({ navigation, vue }) {
-  const t = useT();
-  const { t: tg } = useTranslation();
-  const m = useMenus();
-  const ouvrirSemaine = React.useCallback(() => {
-    allerA(navigation, 'menus', { segment: 'week', n: Date.now() });
-  }, [navigation]);
-  if (m && m.loadError) {
-    return <ErrorBox text={t('week.error')} onRetry={m.reload} />;
-  }
-  if (!m || !m.ready) return <View style={styles.attente}><Loading /></View>;
-  if (!m.onboarded) {
-    return (
-      <Empty icon="basket-outline" title={t('shop.noneTitle')} text={t('shop.noneText')}
-        action={<PrimaryButton icon="restaurant-outline" label={tg('tabs.menus')} onPress={ouvrirSemaine} />} />
-    );
-  }
-  return <ShoppingScreen navigation={navigation} onOpenPlan={ouvrirSemaine} vueDemandee={vue} />;
-}
-function CoursesDuMenu(props) {
-  return <AvecMenus><CoursesContenu {...props} /></AvecMenus>;
-}
+// Écrans lourds chargés à la première utilisation (require paresseux, wrappers définis ici : identité
+// stable, jamais remontés). Chacun est rendu sous un FiletErreur ou un bloc monté à la demande.
+// Panier (Stripe, cartes, commandes) : aucun écouteur de module (« Mes commandes » est rejoué par attentesAcheter).
+const CartScreen = React.memo((p) => { const C = require("../cart/CartScreen").default; return <C {...p} />; });
+const ShopsScreen = React.memo((p) => { const C = require("./ShopsScreen").default; return <C {...p} />; });
+const FavoritesScreen = (p) => { const C = require("./FavoritesScreen").default; return <C {...p} />; };
+// Courses du menu (source « Menus » de « À acheter ») avec le moteur des Menus.
+const CoursesDuMenu = (p) => { const C = require("./CoursesDuMenu").default; return <C {...p} />; };
 
 const AcheterScreen = ({ isAuth, cartCount }) => {
   const { t } = useTranslation();
@@ -157,6 +129,19 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
     // Une seule fois, à l'ouverture de l'onglet.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Segment voisin préchargé après la première image et les interactions (le changement de segment
+  // reste immédiat) : Panier si on est sur Boutiques, Boutiques si on est sur le Panier.
+  React.useEffect(() => {
+    if (!segment) return undefined;
+    let minut = null;
+    const tache = InteractionManager.runAfterInteractions(() => {
+      minut = setTimeout(() => {
+        try { if (segment === SEGMENT_PANIER) require("./ShopsScreen"); else require("../cart/CartScreen"); } catch {}
+      }, 800);
+    });
+    return () => { tache.cancel(); if (minut) clearTimeout(minut); };
+  }, [segment]);
 
   // navigate('acheter', { segment, source, vue, n }) ou ancienne route 'products' / 'shops' / 'cart'.
   React.useEffect(() => {
@@ -218,9 +203,9 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
   // L'onglet peut ne pas être monté quand l'évènement part : la demande gardée
   // par l'écouteur du module est aussi prise au montage.
   React.useEffect(() => {
-    const ouvrir = () => { favorisEnAttente = false; setFavVue(null); setFavVisible(true); };
-    if (favorisEnAttente) ouvrir();
-    const sub = DeviceEventEmitter.addListener('OUVRIR_FAVORIS', ouvrir);
+    const ouvrir = () => { attentesAcheter.favoris = false; setFavVue(null); setFavVisible(true); };
+    if (attentesAcheter.favoris) ouvrir();
+    const sub = DeviceEventEmitter.addListener(EVT_OUVRIR_FAVORIS, ouvrir);
     return () => sub.remove();
   }, []);
 
@@ -268,69 +253,74 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
   // clairs (et les courses des menus en lien discret, pour ne rien rendre inaccessible).
   // Lien discret vers les courses des menus : dans l'état vide, et sous le panier
   // garni quand Ma liste n'a rien à acheter (titre et puces alors cachés).
-  const lienCoursesMenus = (
-    <TouchableOpacity activeOpacity={0.8} onPress={voirCoursesMenus} style={styles.lienMenus} accessibilityRole="button"
-      hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-      <Ionicons name="restaurant-outline" size={15} color={MARCHE.terra} />
-      <Text style={styles.lienMenusTxt} numberOfLines={1}>{t('achats.coursesMenus', 'Comparer les courses de mes menus')}</Text>
-    </TouchableOpacity>
-  );
-  const accueilVide = disposition.accueil ? (
-    <View style={styles.accueil}>
-      <View style={styles.accueilCercle}>
-        <Ionicons name="basket" size={40} color={MARCHE.surAccent} />
-        <View style={styles.accueilPastille}>
-          <Ionicons name="pricetag" size={13} color={MARCHE.surAccent} />
-        </View>
-      </View>
-      <Text style={styles.accueilTitre}>{t('achats.videTitre', 'Vos courses au meilleur prix')}</Text>
-      <Text style={styles.accueilTexte}>{t('achats.videTexte', 'Notez ce qu’il vous faut dans Ma liste : on compare les boutiques près de chez vous.')}</Text>
-      <TouchableOpacity activeOpacity={0.9} onPress={remplirListe} style={styles.btnPlein} accessibilityRole="button">
-        <Ionicons name="list" size={18} color={MARCHE.blanc} style={styles.btnIcone} />
-        <Text style={styles.btnPleinTxt} numberOfLines={1}>{t('achats.remplirListe', 'Remplir ma liste')}</Text>
+  // Pied du Panier mémoïsé : sans lui CartScreen et ProductsScreen se re-rendaient à chaque état d'AcheterScreen.
+  const aAcheter = React.useMemo(() => {
+    const lienCoursesMenus = (
+      <TouchableOpacity activeOpacity={0.8} onPress={voirCoursesMenus} style={styles.lienMenus} accessibilityRole="button"
+        hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+        <Ionicons name="restaurant-outline" size={15} color={MARCHE.terra} />
+        <Text style={styles.lienMenusTxt} numberOfLines={1}>{t('achats.coursesMenus', 'Comparer les courses de mes menus')}</Text>
       </TouchableOpacity>
-      <TouchableOpacity activeOpacity={0.9} onPress={voirBoutiques} style={styles.btnContour} accessibilityRole="button">
-        <Ionicons name="storefront-outline" size={18} color={THEME.ink} style={styles.btnIcone} />
-        <Text style={styles.btnContourTxt} numberOfLines={1}>{t('cart.parcourirBoutiques', 'Parcourir les boutiques')}</Text>
-      </TouchableOpacity>
-      {lienCoursesMenus}
-    </View>
-  ) : null;
-
-  const aAcheter = montes[SEGMENT_PANIER] ? (
-    <View>
-      {accueilVide}
-      {/* « À acheter » : une seule ligne, titre à gauche et choix de la source à droite.
-          Panier vide : pas de titre (le segment « Panier » en sert déjà), les puces seules. */}
-      {disposition.aAcheter ? (
-        <View style={[styles.ligneSources, disposition.panierVideCourt && styles.ligneSourcesEnTete]}>
-          {disposition.panierVideCourt ? null : (
-            <Text style={styles.titreSection} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t('achats.aAcheter', 'À acheter')}</Text>
-          )}
-          <View style={styles.sources} accessibilityRole="tablist">
-            <Chip small icon="list" label={t('tabs.myList')} on={source === SOURCE_LISTE} onPress={() => setSource(SOURCE_LISTE)} />
-            <Chip small icon="restaurant-outline" label={t('tabs.menus')} on={source === SOURCE_MENUS} onPress={() => setSource(SOURCE_MENUS)} />
+    );
+    const accueilVide = disposition.accueil ? (
+      <View style={styles.accueil}>
+        <View style={styles.accueilCercle}>
+          <Ionicons name="basket" size={40} color={MARCHE.surAccent} />
+          <View style={styles.accueilPastille}>
+            <Ionicons name="pricetag" size={13} color={MARCHE.surAccent} />
           </View>
         </View>
-      ) : null}
-      {disposition.lienMenus ? <View style={styles.lienMenusSeul}>{lienCoursesMenus}</View> : null}
-      {/* Ma liste reste montée même cachée : elle remonte son état (onEtat). */}
-      {montes[`aacheter:${SOURCE_LISTE}`] ? (
-        <View style={source !== SOURCE_LISTE && styles.cache}>
-          <ProductsScreen integre sansTitre enSection masquerBarreLocale actif={surPanier && source === SOURCE_LISTE} favTick={favTick} onEtat={surEtatListe} />
-        </View>
-      ) : null}
-      {montes[`aacheter:${SOURCE_MENUS}`] ? (
-        <View style={source !== SOURCE_MENUS && styles.cache}>
-          <FiletErreur>
-            <FocusDuSegment actif={surPanier && source === SOURCE_MENUS}>
-              <CoursesDuMenu navigation={navigation} vue={vueCourses} />
-            </FocusDuSegment>
-          </FiletErreur>
-        </View>
-      ) : null}
-    </View>
-  ) : null;
+        <Text style={styles.accueilTitre}>{t('achats.videTitre', 'Vos courses au meilleur prix')}</Text>
+        <Text style={styles.accueilTexte}>{t('achats.videTexte', 'Notez ce qu’il vous faut dans Ma liste : on compare les boutiques près de chez vous.')}</Text>
+        <TouchableOpacity activeOpacity={0.9} onPress={remplirListe} style={styles.btnPlein} accessibilityRole="button">
+          <Ionicons name="list" size={18} color={MARCHE.blanc} style={styles.btnIcone} />
+          <Text style={styles.btnPleinTxt} numberOfLines={1}>{t('achats.remplirListe', 'Remplir ma liste')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity activeOpacity={0.9} onPress={voirBoutiques} style={styles.btnContour} accessibilityRole="button">
+          <Ionicons name="storefront-outline" size={18} color={THEME.ink} style={styles.btnIcone} />
+          <Text style={styles.btnContourTxt} numberOfLines={1}>{t('cart.parcourirBoutiques', 'Parcourir les boutiques')}</Text>
+        </TouchableOpacity>
+        {lienCoursesMenus}
+      </View>
+    ) : null;
+
+    const aAcheterEl = montes[SEGMENT_PANIER] ? (
+      <View>
+        {accueilVide}
+        {/* « À acheter » : une seule ligne, titre à gauche et choix de la source à droite.
+            Panier vide : pas de titre (le segment « Panier » en sert déjà), les puces seules. */}
+        {disposition.aAcheter ? (
+          <View style={[styles.ligneSources, disposition.panierVideCourt && styles.ligneSourcesEnTete]}>
+            {disposition.panierVideCourt ? null : (
+              <Text style={styles.titreSection} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{t('achats.aAcheter', 'À acheter')}</Text>
+            )}
+            <View style={styles.sources} accessibilityRole="tablist">
+              <Chip small icon="list" label={t('tabs.myList')} on={source === SOURCE_LISTE} onPress={() => setSource(SOURCE_LISTE)} />
+              <Chip small icon="restaurant-outline" label={t('tabs.menus')} on={source === SOURCE_MENUS} onPress={() => setSource(SOURCE_MENUS)} />
+            </View>
+          </View>
+        ) : null}
+        {disposition.lienMenus ? <View style={styles.lienMenusSeul}>{lienCoursesMenus}</View> : null}
+        {/* Ma liste reste montée même cachée : elle remonte son état (onEtat). */}
+        {montes[`aacheter:${SOURCE_LISTE}`] ? (
+          <View style={source !== SOURCE_LISTE && styles.cache}>
+            <ProductsScreen integre sansTitre enSection masquerBarreLocale actif={surPanier && source === SOURCE_LISTE} favTick={favTick} onEtat={surEtatListe} />
+          </View>
+        ) : null}
+        {montes[`aacheter:${SOURCE_MENUS}`] ? (
+          <View style={source !== SOURCE_MENUS && styles.cache}>
+            <FiletErreur>
+              <FocusDuSegment actif={surPanier && source === SOURCE_MENUS}>
+                <CoursesDuMenu navigation={navigation} vue={vueCourses} />
+              </FocusDuSegment>
+            </FiletErreur>
+          </View>
+        ) : null}
+      </View>
+    ) : null;
+    return aAcheterEl;
+  }, [montes, disposition.accueil, disposition.aAcheter, disposition.panierVideCourt, disposition.lienMenus,
+    source, surPanier, favTick, vueCourses, navigation, t, surEtatListe, remplirListe, voirBoutiques, voirCoursesMenus]);
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
@@ -412,7 +402,6 @@ const styles = creerStyles(() => ({
   lienMenus: { flexDirection: 'row', alignItems: 'center', marginTop: 16, paddingVertical: 4, gap: 6 },
   lienMenusSeul: { alignItems: 'flex-start', paddingHorizontal: TAILLES.marge, paddingTop: 4 },
   lienMenusTxt: { ...TYPO.boutonPetit, color: MARCHE.terra, flexShrink: 1 },
-  attente: { paddingVertical: 32 },
   // Les puces portent leur marge droite et basse : annulées ici pour tomber pile sur la marge de la page.
   sources: { flexDirection: 'row', alignItems: 'center', marginRight: -8, marginBottom: -8 },
   // Barre « Voir le panier » sous l'écran : la zone sûre du bas est déjà comptée par la barre d'onglets.

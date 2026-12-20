@@ -464,6 +464,8 @@ export default function SearchPopup({
   const realMode = realShopMode || hasData;
 
   useEffect(() => {
+    // Fenêtre fermée : rien à calculer (la liste est recalculée à l'ouverture).
+    if (!visible) return;
     // En mode boutique réelle : NE PAS « corriger » la requête. Le correcteur
     // (dictionnaire épicerie) peut remonter un produit sans rapport. Texte brut.
     const q = realMode ? (query || '') : autocorrectName(query || '');
@@ -541,7 +543,7 @@ export default function SearchPopup({
       }
     }
     setResults(out);
-  }, [query, dataset, fmtPriceProp, realMode]);
+  }, [query, dataset, fmtPriceProp, realMode, visible]);
 
   const onQtyChange = useCallback((item, qty) => {
     setSelectedItems((prev) => {

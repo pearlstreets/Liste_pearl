@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, searchUsers, getGrantedShares, getPublicProfile, editSharedList } from "../../services/sharedLists";
 import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
-import { DeviceEventEmitter, AppState } from 'react-native';
+import { DeviceEventEmitter, AppState, InteractionManager } from 'react-native';
 import { leger, selection, succes } from "../../lib/natif/haptique";
 import { jouerCoche } from "../../lib/natif/sonsListe";
 // Coche d'un article : tapotement léger ; décoche : retour de sélection.
@@ -202,7 +202,8 @@ export default function ListScreen() {
     }
   };
   // Demandes de partage reçues + utilisateurs bloqués (fenêtre « Partage de listes »).
-  const partage = useDemandesPartage(t);
+  // Le rechargement se fait au focus de l'onglet (useFocusEffect plus bas) : pas de doublon au montage.
+  const partage = useDemandesPartage(t, { chargerAuMontage: false });
   const { shareRequests, setShareRequestsVisible, loadShareData } = partage;
   // Demande de partage (push ou lien pearl-list://partage, services/pushToucher.js) :
   // feuille « Partage de listes », rechargée. Une autre feuille ouverte est
@@ -748,9 +749,13 @@ export default function ListScreen() {
   // --- Code-barres (expo-camera), dictée (expo-speech-recognition), texte partagé vers l'app ---
   // Modules natifs par lib/natif : sur un binaire qui ne les a pas, boutons cachés et rien ne se passe.
   // La dictée elle-même (micro, texte entendu dans le champ) vit dans EnteteListe.
-  const scanCodePossible = cameraDisponible();
-  const dicteePossible = dicteeDisponible();
+  // Disponibilité lue une fois (elle ne change pas pendant la vie de l'écran).
+  const scanCodePossible = useMemo(() => cameraDisponible(), []);
+  const dicteePossible = useMemo(() => dicteeDisponible(), []);
   const [scanCodeOuvert, setScanCodeOuvert] = useState(false);
+  // Scanner monté à la première ouverture seulement (il reste ensuite monté pour sa fermeture animée).
+  const [scanDejaOuvert, setScanDejaOuvert] = useState(false);
+  useEffect(() => { if (scanCodeOuvert) setScanDejaOuvert(true); }, [scanCodeOuvert]);
   const ajouterArticlesRef = React.useRef(ajouterArticles);
   ajouterArticlesRef.current = ajouterArticles;
   // Produit reconnu : catalogue des boutiques en cache, sinon Open Food Facts, sinon saisie du nom.
@@ -1047,9 +1052,19 @@ export default function ListScreen() {
   }, [toutBarre]);
 
   // --- Suggestions : habituels (commandes et favoris), historique des listes, catalogue ---
-  const { produits } = useProduitsBoutiques(true);
-  const { favoris } = useFavorisProduits(true);
-  const { habituels } = useProduitsHabituels(produits, favoris, true);
+  // Lecture du catalogue et des commandes différée après les interactions du démarrage :
+  // suggestions, rayons et prix estimé arrivent un peu plus tard, sans re-rendus pendant l'ouverture.
+  const [donneesProduitsPretes, setDonneesProduitsPretes] = useState(false);
+  useEffect(() => {
+    let minuteur = null;
+    const tache = InteractionManager.runAfterInteractions(() => {
+      minuteur = setTimeout(() => setDonneesProduitsPretes(true), 1200);
+    });
+    return () => { tache.cancel(); if (minuteur) clearTimeout(minuteur); };
+  }, []);
+  const { produits } = useProduitsBoutiques(donneesProduitsPretes);
+  const { favoris } = useFavorisProduits(donneesProduitsPretes);
+  const { habituels } = useProduitsHabituels(produits, favoris, donneesProduitsPretes);
   const { fmtPrice } = useCurrency();
   const [historique, setHistorique] = useState([]);
   const historiqueRef = React.useRef(historique);
@@ -1728,7 +1743,7 @@ export default function ListScreen() {
         </View>
       )}
 
-      {scanCodePossible && (
+      {scanCodePossible && (scanCodeOuvert || scanDejaOuvert) && (
         <ScannerCodeBarres visible={scanCodeOuvert} onClose={() => setScanCodeOuvert(false)} onCode={surCodeBarres} />
       )}
 

@@ -79,7 +79,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   // l'anneau de l'avatar (bleu tant qu'aucune commande).
   const [nbCommandes, setNbCommandes] = React.useState(0);
   // Partage de listes : seul le nombre de demandes reçues reste ici (pastille).
-  const { shareRequests, loadShareData } = useDemandesPartage(t);
+  const { shareRequests, loadShareData } = useDemandesPartage(t, { chargerAuMontage: false });
   const nbDemandes = Array.isArray(shareRequests) ? shareRequests.length : 0;
   const [addresses, setAddresses] = React.useState([]);
   const [addressLoading, setAddressLoading] = React.useState(false);
