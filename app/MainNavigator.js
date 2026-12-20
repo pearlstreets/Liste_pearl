@@ -1,24 +1,63 @@
 import React from "react";
 import { useTranslation } from 'react-i18next';
-import { DeviceEventEmitter, View } from 'react-native';
+import { DeviceEventEmitter, InteractionManager, View } from 'react-native';
 import { useFocusEffect } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "../components/ui/IoniconsSens";
-import MenusScreen from "../components/menus/MenusScreen";
-import MuscuOnglet from "../components/menus/MuscuOnglet";
 import { MenusPartage } from "../components/menus/MenusPartage";
 import TabLabel from "../components/menus/TabLabel";
 import { THEME } from "../components/commun/theme";
 import { MARCHE } from "../components/ui/marche";
 import { SOMBRE } from "../components/ui/apparence";
 import { KEY_CART } from "../lib/constants";
-import AcheterScreen from "../screens/shop/AcheterScreen";
 import { ROUTE_ACHETER, ROUTE_ACCUEIL, ANCIENNES_ROUTES, routeurOnglets, compterPanier } from "./onglets";
 import ListScreen from "../screens/list/ListScreen";
-import FakeProfileScreen from "../screens/profile/ProfileScreen";
 import FiletErreur from "../components/ui/FiletErreur";
+// Chargés dès le démarrage pour leurs écouteurs de niveau module, qui doivent exister même
+// tant que les onglets qui les utilisent ne sont pas chargés : demandes adressées à Acheter
+// (Favoris, Mes commandes) et effacement des recherches récentes à la déconnexion.
+import "../screens/shop/attentesAcheter";
+import "../lib/rechercheGlobale";
+
+// Démarrage rapide : seul l'onglet d'ouverture (Ma Liste) est chargé avec l'app. Les autres
+// onglets (et tout ce qu'ils importent : Panier, Stripe, cartes, moteur des Menus et de Muscu)
+// sont chargés à leur premier affichage, au préchargement d'après le démarrage (Racine) ou
+// par prechaufferOnglets ; avant, ils l'étaient tous avant la première image (≈ 1 000 modules).
+const ECRANS = {
+  acheter: () => require("../screens/shop/AcheterScreen").default,
+  menus: () => require("../components/menus/MenusScreen").default,
+  muscu: () => require("../components/menus/MuscuOnglet").default,
+  profile: () => require("../screens/profile/ProfileScreen").default,
+};
+// Chargement fait au rendu, sous le filet de l'onglet : une erreur de chargement n'emporte que lui.
+const paresseux = (charger) => function EcranParesseux(props) {
+  const Ecran = charger();
+  return <Ecran {...props} />;
+};
+const AcheterScreen = paresseux(ECRANS.acheter);
+const FakeProfileScreen = paresseux(ECRANS.profile);
+
+// Modules des onglets non préchargés par Racine (Menus, Muscu : leur montage déclenche du
+// métier) chargés sans montage, un par un, une fois l'app calme : leur première ouverture
+// reste instantanée. Une erreur ici est ignorée : elle reparaît au rendu, sous le filet.
+export function prechaufferOnglets(planifier = setTimeout) {
+  ["menus", "muscu"].forEach((nom, i) => {
+    planifier(() => {
+      try { ECRANS[nom](); } catch {}
+    }, i * 600);
+  });
+  // Données du moteur Menus (recettes, catalogue, titres) préparées en tranches courtes au repos :
+  // preloadMenusData est mémoïsée par langue, le provider des Menus reprend la même promesse.
+  planifier(() => {
+    InteractionManager.runAfterInteractions(() => {
+      try {
+        require("../lib/menus/prechauffage").prechaufferMenus();
+      } catch {}
+    });
+  }, 1800);
+}
 
 const Tab = createBottomTabNavigator();
 
@@ -27,8 +66,8 @@ const avecFilet = (Ecran) => function EcranProtege(props) {
   return <FiletErreur><Ecran {...props} /></FiletErreur>;
 };
 const ListeProtegee = avecFilet(ListScreen);
-const MenusProtege = avecFilet(MenusScreen);
-const MuscuProtege = avecFilet(MuscuOnglet);
+const MenusProtege = avecFilet(paresseux(ECRANS.menus));
+const MuscuProtege = avecFilet(paresseux(ECRANS.muscu));
 // Acheter (avec le Panier) et Profil reçoivent des props du navigateur :
 // mémorisés, ils ne sont redessinés que quand ces props changent.
 const AcheterProtege = React.memo(function AcheterProtege({ isAuth, cartCount }) {

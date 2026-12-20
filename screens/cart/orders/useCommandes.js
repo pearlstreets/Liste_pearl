@@ -25,6 +25,16 @@ const C_PROCHE = () => selonMode('#6D28D9', '#A78BFA');
 // liste et rend la nouvelle liste, ou null pour ne rien écrire. Un
 // historique illisible n'est jamais écrasé.
 export const MAX_HISTORIQUE = 200;
+
+// Contenu identique (comparaison structurelle) : évite un setState et un rendu
+// du panier quand une relecture ne change rien.
+function memeContenu(a, b) {
+  if (a === b) return true;
+  try { return JSON.stringify(a) === JSON.stringify(b); } catch (_) { return false; }
+}
+// Mise à jour fonctionnelle d'un statut de livraison : rend `prev` tel quel si
+// le statut reçu est identique (statut, ETA, livreur, position…).
+const avecStatut = (id, status) => (prev) => (memeContenu(prev[id], status) ? prev : { ...prev, [id]: status });
 let fileHistorique = Promise.resolve();
 export function modifierHistorique(modifier) {
   const tache = async () => {
@@ -97,7 +107,7 @@ export function useCommandes(t) {
       if (raw) {
         const lues = JSON.parse(raw);
         const liste = Array.isArray(lues) ? lues.filter(Boolean) : [];
-        setOrders(liste);
+        setOrders((prev) => (memeContenu(prev, liste) ? prev : liste));
         if (liste.length > 0) setCommandesChargees(true);
       }
     } catch(e) {}
@@ -108,7 +118,7 @@ export function useCommandes(t) {
     try {
       const srv = await getMarketplaceOrdersCompte();
       if (srv) {
-        setMarketplaceStatuses(srv.statuts);
+        setMarketplaceStatuses((prev) => (memeContenu(prev, srv.statuts) ? prev : srv.statuts));
         const fusion = await modifierHistorique((hist) => {
           const r = fusionnerHistorique(hist, srv.commandes, MAX_HISTORIQUE);
           return r.change ? r.liste : null;
@@ -147,7 +157,7 @@ export function useCommandes(t) {
         try {
           const status = await getDeliveryStatus(order.id);
           if (mounted && status && status.status) {
-            setDeliveryStatuses(prev => ({ ...prev, [order.id]: status }));
+            setDeliveryStatuses(avecStatut(order.id, status));
             // Update order in history
             await modifierHistorique((hist) => {
               const idx = hist.findIndex(o => o && o.id === order.id);
@@ -183,7 +193,7 @@ export function useCommandes(t) {
       if (!retraitsASuivre(ordersRef.current, statutsMarketplaceRef.current).length) return;
       try {
         const srv = await getMarketplaceOrdersCompte();
-        if (mounted && srv && srv.statuts) setMarketplaceStatuses(srv.statuts);
+        if (mounted && srv && srv.statuts) setMarketplaceStatuses((prev) => (memeContenu(prev, srv.statuts) ? prev : srv.statuts));
       } catch (_) {}
     };
     const iv = setInterval(sonder, 60000);
@@ -203,7 +213,7 @@ export function useCommandes(t) {
       try {
         const status = await getDeliveryStatus(detailOrder.id);
         if (mounted && status && status.status) {
-          setDeliveryStatuses(prev => ({ ...prev, [detailOrder.id]: status }));
+          setDeliveryStatuses(avecStatut(detailOrder.id, status));
           const s2 = String(status.status).toLowerCase();
           if (s2 === 'delivered' || s2 === 'cancelled') stopped = true;
         }
@@ -232,7 +242,7 @@ export function useCommandes(t) {
       delete clesPourboire.current[intention];
       if (res && res.status === 'success') {
         const s = await getDeliveryStatus(orderId);
-        if (s && s.status) setDeliveryStatuses(prev => ({ ...prev, [orderId]: s }));
+        if (s && s.status) setDeliveryStatuses(avecStatut(orderId, s));
         Alert.alert(t('cart.tipThanks', 'Merci !'), t('cart.tipAdded', 'Pourboire ajouté.'));
       } else {
         Alert.alert(t('cart.tip', 'Pourboire'), (res && res.message) || t('cart.tipFailed', 'Échec du pourboire.'));
@@ -251,7 +261,7 @@ export function useCommandes(t) {
       const res = await rateDelivery(orderId, stars);
       if (res && (res.status === 'success' || res.status === true)) {
         const s = await getDeliveryStatus(orderId);
-        if (s && s.status) setDeliveryStatuses(prev => ({ ...prev, [orderId]: s }));
+        if (s && s.status) setDeliveryStatuses(avecStatut(orderId, s));
         Alert.alert(t('rating.thanks', 'Merci !'), t('rating.saved', 'Votre note a été enregistrée.'));
       } else {
         Alert.alert(t('rating.rateDriver', 'Noter votre livreur'), t('rating.failed', "Votre note n'a pas pu être enregistrée. Veuillez réessayer."));

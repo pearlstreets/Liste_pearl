@@ -13,7 +13,7 @@ import { cartStyles } from '../cartStyles';
 import { prixAuKgL } from './logique';
 import { ps } from './styles';
 
-export default function LigneProduit({ item, coche, onCocher, onQuantite, onRetirer, onChanger, fmtPrice, t, separateur }) {
+function LigneProduit({ item, coche, onCocher, onQuantite, onRetirer, onChanger, fmtPrice, t, separateur }) {
   const nom = t('productNames.' + (item.name || item.title), { defaultValue: item.name || item.title });
   const marque = item.brand || item.marque || item.shop || '';
   const format = [
@@ -76,3 +76,12 @@ export default function LigneProduit({ item, coche, onCocher, onQuantite, onReti
     </TouchableOpacity>
   );
 }
+
+// Rangée mémoïsée : les callbacks (onCocher, onQuantite…) sont recréés à chaque
+// rendu du panier mais passent par une ref côté écran, donc seuls les
+// données affichées comptent pour décider de re-rendre.
+function memeLigne(a, b) {
+  return a.item === b.item && a.coche === b.coche && a.fmtPrice === b.fmtPrice
+    && a.t === b.t && a.separateur === b.separateur;
+}
+export default React.memo(LigneProduit, memeLigne);

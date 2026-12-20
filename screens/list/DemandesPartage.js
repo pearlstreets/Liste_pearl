@@ -8,11 +8,17 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
-import { profStyles } from "../profile/profStyles";
+// Styles du profil (gros module) chargés au premier affichage du contenu, pas au montage de Ma Liste.
+let moduleProfStyles = null;
+const profStylesChargees = () => {
+  if (!moduleProfStyles) moduleProfStyles = require("../profile/profStyles");
+  return moduleProfStyles.profStyles;
+};
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 
 // Partage de listes : demandes reçues + utilisateurs bloqués
-export function useDemandesPartage(t) {
+// `chargerAuMontage: false` : l'écran appelant recharge déjà (focus, chargement global).
+export function useDemandesPartage(t, { chargerAuMontage = true } = {}) {
   const [shareRequests, setShareRequests] = React.useState([]);
   const [blockedUsers, setBlockedUsers] = React.useState([]);
   const [shareRequestsVisible, setShareRequestsVisible] = React.useState(false);
@@ -25,7 +31,7 @@ export function useDemandesPartage(t) {
       if (blk && blk.status) setBlockedUsers(blk.data?.blocked || []);
     } catch {}
   }, []);
-  React.useEffect(() => { loadShareData(); }, [loadShareData]);
+  React.useEffect(() => { if (chargerAuMontage) loadShareData(); }, [loadShareData, chargerAuMontage]);
   // Exécute une action de partage avec retour d'erreur (les appels API ne throwent
   // pas sur non-2xx : on vérifie res.status et on prévient l'utilisateur si échec).
   const runShareAction = async (fn) => {
@@ -47,7 +53,7 @@ export function useDemandesPartage(t) {
 // partage de Ma Liste. `styleTitre` : style des titres de section.
 export function DemandesPartageContenu({ t, partage, styleTitre }) {
   const { shareRequests, blockedUsers, runShareAction } = partage;
-  const titre = styleTitre || profStyles.sectionTitle;
+  const titre = styleTitre || profStylesChargees().sectionTitle;
   // Bloquer est rare et lourd : une confirmation évite un blocage par erreur.
   const confirmerBlocage = (r) => {
     if (!r.from?.id) return;

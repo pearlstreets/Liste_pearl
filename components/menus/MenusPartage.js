@@ -3,8 +3,18 @@
 // onglets, comme avant à la première ouverture de Menus (lectures, catalogue, effacement à la déconnexion),
 // puis gardé. Le pop-up des formules Pearl One est monté une seule fois avec lui (Menus et Muscu l'ouvrent).
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { MenusProvider, MenusContexte, useMenus } from './MenusContext';
-import { PopupFormulesHost } from './pearlOne/PopupFormules';
+// MenusContext (tout le moteur des Menus et de Muscu) et le pop-up des formules sont chargés
+// à la première ouverture de Menus, Muscu ou Acheter, pas avec la barre d'onglets.
+const menus = () => require('./MenusContext');
+const PopupFormulesHost = (props) => {
+  const { PopupFormulesHost: Hote } = require('./pearlOne/PopupFormules');
+  return <Hote {...props} />;
+};
+
+function MenusProviderParesseux(props) {
+  const { MenusProvider } = menus();
+  return <MenusProvider {...props} />;
+}
 
 const Relais = createContext(null);
 
@@ -12,7 +22,7 @@ const Relais = createContext(null);
 const EN_ATTENTE = Object.freeze({ ready: false, localReady: false, loadError: false, onboarded: false });
 
 function Publieur({ publier }) {
-  const m = useMenus();
+  const m = menus().useMenus();
   useLayoutEffect(() => {
     publier(m);
   }, [m, publier]);
@@ -30,9 +40,9 @@ export function MenusPartage({ children }) {
     () =>
       actif ? (
         <>
-          <MenusProvider>
+          <MenusProviderParesseux>
             <Publieur publier={setValeur} />
-          </MenusProvider>
+          </MenusProviderParesseux>
           <PopupFormulesHost />
         </>
       ) : null,
@@ -54,10 +64,11 @@ export function AvecMenus({ children }) {
   useEffect(() => {
     if (activer) activer();
   }, [activer]);
+  const { MenusContexte } = menus();
   if (!relais) {
     return (
       <>
-        <MenusProvider>{children}</MenusProvider>
+        <MenusProviderParesseux>{children}</MenusProviderParesseux>
         <PopupFormulesHost />
       </>
     );

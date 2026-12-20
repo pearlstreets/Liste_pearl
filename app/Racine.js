@@ -3,25 +3,12 @@
 import { brancherNavigation, consommerDestination, oublierDestination, definirConnexion, ouvrirDemandesPartage, ouvrirLien } from "../services/pushToucher";
 import { analyserLien, SCHEMA } from "../screens/accueil/liens";
 import { demanderPermission, enregistrerAppareil } from "../services/pushDirect";
-import { autocorrectName } from "../utils/spellcheck";
 import React from "react";
 
 // Marketplace API Services
-import { forgotPassword as apiForgotPassword, purgeLegacyLocalAccounts } from "../services/auth";
-import { blockUser } from "../services/sharedLists";
-import { getAllProducts, getCompanyProducts, searchProducts as apiSearchProducts, getCategories, getShopsByCategory } from "../services/products";
-import { getAllShops, getShopDetails } from "../services/shops";
-import { getCart, saveCart, addToCart as apiAddToCart, removeFromCart as apiRemoveFromCart } from "../services/orders";
+import { purgeLegacyLocalAccounts } from "../services/auth";
 import { getSecureItem } from "../services/secureStorage";
-import { trackDelivery, toggleDriverMode, setDriverCountry, COUNTRY_LIMITS, getCountryLimit } from "../services/delivery";
 
-
-function itemsToRenderForShop(allUserItems, assignedForThisShop, optimized){
-  const A = Array.isArray(allUserItems) ? allUserItems : [];
-  const B = Array.isArray(assignedForThisShop) ? assignedForThisShop : [];
-  const opt = typeof optimized === "boolean" ? optimized : false;
-  return opt ? B : A;
-}
 
 import i18nApi, { CLE_ONGLET_APRES_RECHARGEMENT } from '../i18n';
 import { useTranslation } from 'react-i18next';
@@ -29,7 +16,7 @@ import { DeviceEventEmitter, AppState } from 'react-native';
 // Modal de react-native, sauf sur l'ecran deplie d'un pliable Android :
 // liste a gauche, page ouverte a droite (voir le fichier).
 import Modal, { DeuxEcrans, AuMilieu } from '../components/DeuxEcrans';
-import { View, ActivityIndicator, Animated, InputAccessoryView, Linking, Alert, InteractionManager } from "react-native";
+import { Linking, Alert, InteractionManager } from "react-native";
 import { recevoirUrl, lienEnAttente } from "../lib/liensUniversels";
 import { noterLancement } from "../services/avisStore";
 import { analyserPartage, poserPartage, partageEnAttente, estUrlPartageEntrant, lienPourNavigation } from "../lib/partageEntrant";
@@ -46,17 +33,14 @@ import { startMenusSync } from "../services/menusSync";
 import { startMenuReminders, onMenuReminderOpen, hasPendingMenuReminder, onMuscuReposOpen, hasPendingMuscuRepos, takePendingMuscuRepos } from "../services/menuReminders";
 import { muscuResumeAtLaunch, demanderRepriseMuscu } from "../lib/menus/muscuResume";
 
-import { PRODUCT_IMAGES, DEFAULT_PRODUCT, CATEGORY_FALLBACKS } from "../lib/productImages";
 import { CURRENCIES } from "../data/currencies";
 import { RATES_CACHE_MS, fetchLiveRates, getCurrencyWithLiveRate, getCachedLiveRates } from "../lib/rates";
-import { BRAND, THEME } from "../components/commun/theme";
 import { SOMBRE, abonnerTheme, versionTheme } from "../components/ui/apparence";
 import { CurrencyContext } from "../components/commun/devise";
 import { KEY_AUTH } from "../lib/constants";
-import AuthScreen, { oublierModeAuth } from "../screens/auth/AuthScreen";
 import FirstLaunchLanguage from "../screens/auth/FirstLaunchLanguage";
 import { purgerSessionSiNonConservee } from "../screens/auth/session";
-import MainNavigator from "./MainNavigator";
+import MainNavigator, { prechaufferOnglets } from "./MainNavigator";
 import FiletErreur, { installerJournalErreurs } from "../components/ui/FiletErreur";
 import MargesCotes from "./MargesCotes";
 import { routeDOnglet, ROUTE_MUSCU } from "./onglets";
@@ -75,6 +59,21 @@ import BandeauHorsConnexion from '../components/ui/BandeauHorsConnexion';
 
 
 // Notification de rappel touchée : ouverture de l'onglet Menus, qui prend ensuite le bon écran.
+// Écran de connexion (et ses dépendances) chargé à sa première ouverture, pas au démarrage :
+// la modale cachée ne monte rien. Tant qu'il n'est pas chargé, il n'a aucun mode à oublier.
+let ModuleAuth = null;
+const moduleAuth = () => {
+  if (!ModuleAuth) ModuleAuth = require("../screens/auth/AuthScreen");
+  return ModuleAuth;
+};
+const oublierModeAuth = () => {
+  if (ModuleAuth) ModuleAuth.oublierModeAuth();
+};
+function AuthScreen(props) {
+  const Ecran = moduleAuth().default;
+  return <Ecran {...props} />;
+}
+
 const navRef = createNavigationContainerRef();
 // Notification de commande touchée : Panier > Mes commandes puis détail (services/pushToucher.js).
 brancherNavigation(navRef);
@@ -153,7 +152,7 @@ const ouvrirOngletApresRechargement = () => {
 // Ma Liste en premier : avant l'Accueil, c'était l'onglet monté au lancement
 // (demandes de partage ouvertes depuis le Profil, « Reprendre ma liste »).
 const ONGLETS_A_PRECHARGER = ['myList', 'acheter', 'profile'];
-const prechargerOnglets = () => {
+const prechargerOnglets = (invite) => {
   InteractionManager.runAfterInteractions(() => {
     ONGLETS_A_PRECHARGER.forEach((nom, i) => setTimeout(() => {
       try {
@@ -163,6 +162,16 @@ const prechargerOnglets = () => {
         navRef.dispatch(CommonActions.preload(nom));
       } catch {}
     }, 1500 + i * 600));
+    // Puis les modules de Menus et Muscu (chargés sans montage, voir MainNavigator).
+    setTimeout(() => {
+      InteractionManager.runAfterInteractions(() => prechaufferOnglets());
+    }, 1500 + ONGLETS_A_PRECHARGER.length * 600);
+    // Invité seulement : écran de connexion chargé au repos, après Menus et Muscu.
+    if (invite) {
+      setTimeout(() => {
+        InteractionManager.runAfterInteractions(() => { try { moduleAuth(); } catch {} });
+      }, 1500 + ONGLETS_A_PRECHARGER.length * 600 + 1200);
+    }
   });
 };
 // Liens profonds pearl-list:// pendant que l'app tourne (lien d'ouverture : plus haut).
@@ -341,13 +350,21 @@ export default function App() {
 
   const [currency, setCurrencyState] = React.useState(CURRENCIES[0]);
   const [liveRates, setLiveRates] = React.useState(null);
+  // Derniers taux relevés et devise courante, lus sans re-rendre : un relevé qui ne
+  // change pas le taux de la devise courante (toujours le cas en EUR) ne fait aucun rendu.
+  const liveRatesRef = React.useRef(null);
+  const currencyRef = React.useRef(currency);
+  currencyRef.current = currency;
 
   // Fetch live exchange rates on mount and every 30 min
   React.useEffect(() => {
     let mounted = true;
     const load = async () => {
       const rates = await fetchLiveRates();
-      if (mounted && rates) setLiveRates(rates);
+      if (!mounted || !rates) return;
+      liveRatesRef.current = rates;
+      const code = currencyRef.current.code;
+      setLiveRates((cur) => (code === 'EUR' || (cur && cur[code] === rates[code]) ? cur : rates));
     };
     // Premier relevé après l'affichage (taux en cache ou statiques d'ici là).
     const tache = InteractionManager.runAfterInteractions(load);
@@ -376,10 +393,10 @@ export default function App() {
 
   const setCurrency = React.useCallback(async (cur) => {
     // Apply live rate if available
-    const updated = getCurrencyWithLiveRate(cur, liveRates || getCachedLiveRates());
+    const updated = getCurrencyWithLiveRate(cur, liveRatesRef.current || getCachedLiveRates());
     setCurrencyState(updated);
     await AsyncStorage.setItem('APP_CURRENCY', cur.code);
-  }, [liveRates]);
+  }, []);
 
   React.useEffect(() => onMenuReminderOpen(ouvrirMenusDepuisRappel), []);
   React.useEffect(() => {
@@ -501,7 +518,7 @@ export default function App() {
       <DeuxEcrans>
       <MargesCotes>
       <FiletErreur>
-      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); ouvrirMuscuDepuisRepos(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(); demarrerServicesDifferes(i18nApp); ouvrirPartageEnAttente(); }} theme={navTheme}>
+      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); ouvrirMuscuDepuisRepos(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(isAuth === false); demarrerServicesDifferes(i18nApp); ouvrirPartageEnAttente(); }} theme={navTheme}>
         <MainNavigator onLogout={surDeconnexion} isAuth={isAuth} />
       </NavigationContainer>
       </FiletErreur>

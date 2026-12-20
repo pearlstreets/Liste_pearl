@@ -82,7 +82,6 @@ import { LigneInfo, CodePromo, DetailFrais, CaseCGV, BesoinAide, BoutonBasFixe, 
 import { formatEuros, prixConvertis } from "../../lib/rates";
 import { ps } from "./parcours/styles";
 import ListeMagique from "./parcours/ListeMagique";
-import RayonsScreen from "../shop/rayons/RayonsScreen";
 import TexteEquilibre from "../../components/ui/TexteEquilibre";
 import { allerA } from "../../app/onglets";
 import { creerStyles } from "../../components/ui/apparence";
@@ -99,6 +98,12 @@ const KEY_CGV_ACCEPTEES = 'PL_CGV_ACCEPTEES';
 const CGV_VERSION = '1';
 
 const SEARCH_MAP = require('../../data/search-map.json');
+
+// Rayons chargé à la première ouverture (wrapper d'identité stable, module en cache ensuite).
+function RayonsScreen(props) {
+  const Ecran = require('../shop/rayons/RayonsScreen').default;
+  return <Ecran {...props} />;
+}
 
 // integre : affiché dans l'onglet Acheter (sous son segment, sans marge du haut).
 // pied : partie « À acheter » montée par Acheter sous le panier, dans la même
@@ -277,8 +282,11 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   const profilCompteRef = React.useRef(null);
   const adresseCompteTenteeRef = React.useRef(false);
 
+  const addressesRef = React.useRef(addresses);
+  addressesRef.current = addresses;
   const loadAddresses = React.useCallback(async () => {
-    setAddressesLoading(true);
+    // Liste déjà affichée : relecture silencieuse (pas de clignotement ni de rendu inutile).
+    if (addressesRef.current.length === 0) setAddressesLoading(true);
     try {
       const list = await fetchAddresses();
       let arr = Array.isArray(list) ? list : [];
@@ -305,14 +313,14 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
           } catch (_) {}
         }
       }
-      setAddresses(arr);
+      setAddresses((prev) => (JSON.stringify(prev) === JSON.stringify(arr) ? prev : arr));
       setSelectedAddressId((prev) => {
         if (prev != null && arr.some((a) => String(a.id) === String(prev))) return prev;
         const def = arr.find((a) => a.is_default) || arr[0];
         return def ? def.id : null;
       });
     } catch (e) {
-      setAddresses([]);
+      setAddresses((prev) => (prev.length === 0 ? prev : []));
     }
     setAddressesLoading(false);
   }, []);
@@ -519,11 +527,6 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   }, [modeForce, orderMode]);
   // Instructions d'accès par adresse (digicode, interphone, étage, commentaire).
   const [instructionsParAdresse, setInstructionsParAdresse] = React.useState({});
-  React.useEffect(() => {
-    AsyncStorage.getItem(KEY_INSTRUCTIONS_ADRESSE)
-      .then((raw) => { const o = raw ? JSON.parse(raw) : null; if (o && typeof o === 'object') setInstructionsParAdresse(o); })
-      .catch(() => {});
-  }, []);
   const instructions = (selectedAddressId != null && instructionsParAdresse[String(selectedAddressId)]) || {};
   const changerInstructions = React.useCallback((valeurs, adresseId) => {
     const id = adresseId != null ? adresseId : selectedAddressId;
@@ -582,11 +585,21 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   }, [groupesCoches]);
   // CGV déjà acceptées (même version) : la case reste cochée d'une commande à l'autre.
   const cgvMemoriseesRef = React.useRef(false);
+  // Une seule lecture pour les instructions d'adresse et les CGV : un seul rendu au lieu de deux.
   React.useEffect(() => {
-    AsyncStorage.getItem(KEY_CGV_ACCEPTEES)
-      .then((raw) => {
-        const o = raw ? JSON.parse(raw) : null;
-        if (o && typeof o === 'object' && o.version === CGV_VERSION) { cgvMemoriseesRef.current = true; setCgvAcceptees(true); }
+    AsyncStorage.multiGet([KEY_INSTRUCTIONS_ADRESSE, KEY_CGV_ACCEPTEES])
+      .then((paires) => {
+        const lire = (cle) => {
+          try {
+            const p = (paires || []).find((x) => x && x[0] === cle);
+            const raw = p ? p[1] : null;
+            return raw ? JSON.parse(raw) : null;
+          } catch (_) { return null; }
+        };
+        const instr = lire(KEY_INSTRUCTIONS_ADRESSE);
+        const cgv = lire(KEY_CGV_ACCEPTEES);
+        if (instr && typeof instr === 'object') setInstructionsParAdresse(instr);
+        if (cgv && typeof cgv === 'object' && cgv.version === CGV_VERSION) { cgvMemoriseesRef.current = true; setCgvAcceptees(true); }
       })
       .catch(() => {});
   }, []);
@@ -633,7 +646,14 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     setPanierLu(true);
   }, []);
 
-  useFocusEffect(React.useCallback(() => { loadCart(); loadAddresses(); loadOrders(); }, [loadCart, loadAddresses, loadOrders]));
+  // Date du dernier chargement des commandes lancé par le focus : l'effet de
+  // connexion juste dessous ne le double pas au premier montage.
+  const focusCommandesRef = React.useRef(0);
+  useFocusEffect(React.useCallback(() => {
+    loadCart(); loadAddresses();
+    focusCommandesRef.current = Date.now();
+    loadOrders();
+  }, [loadCart, loadAddresses, loadOrders]));
   // Connexion demandée depuis « Confirmer » : la feuille s'ouvre d'elle-même
   // une fois connecté (l'intention n'est pas perdue).
   const veutConfirmerRef = React.useRef(false);
@@ -642,7 +662,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   useFocusEffect(React.useCallback(() => () => { veutConfirmerRef.current = false; }, []));
   React.useEffect(() => {
     if (!isAuth) return;
-    loadOrders();
+    if (Date.now() - focusCommandesRef.current > 3000) loadOrders();
     if (veutConfirmerRef.current) {
       veutConfirmerRef.current = false;
       planifier(() => { setPopup(null); setEtape('livraison'); setConfirmVisible(true); }, 450);
@@ -1430,6 +1450,10 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     setCartSearchShop(item.shop || '');
     setCartSearchVisible(true);
   }, [cartItems]);
+  // Actions des lignes lues via une ref : les rangées mémoïsées gardent des
+  // callbacks qui appellent toujours la version à jour (jamais un état périmé).
+  const actionsLignesRef = React.useRef({});
+  actionsLignesRef.current = { updateQty, removeFromCart, changerArticle };
   const remplacerArticle = React.useCallback(async (r, product) => {
     const ancien = cartItems[r.index];
     if (!ancien || !product) return;
@@ -1834,6 +1858,9 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
       <FlatList
         ref={listeRef}
         data={groupedCart}
+        extraData={selectedCart}
+        initialNumToRender={6}
+        windowSize={5}
         keyExtractor={(item, i) => item.shop + i}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: 4, paddingBottom: 200 }}
@@ -1871,9 +1898,9 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                   item={item}
                   coche={!!selectedCart[idx]}
                   onCocher={() => setSelectedCart(prev => ({...prev, [idx]: !prev[idx]}))}
-                  onQuantite={(d) => updateQty(idx, d)}
-                  onRetirer={() => removeFromCart(idx)}
-                  onChanger={() => changerArticle(idx)}
+                  onQuantite={(d) => actionsLignesRef.current.updateQty(idx, d)}
+                  onRetirer={() => actionsLignesRef.current.removeFromCart(idx)}
+                  onChanger={() => actionsLignesRef.current.changerArticle(idx)}
                   fmtPrice={fmtPrice}
                   t={t}
                   separateur={pi < group.items.length - 1}

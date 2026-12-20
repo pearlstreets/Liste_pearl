@@ -5,7 +5,6 @@
 // article est sa boutique, toucher une boutique la centre sur la carte.
 import React from 'react';
 import { View, Text, Platform } from 'react-native';
-import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import { TAILLES } from '../../../components/ui/marche';
 import ListeRetrait from './ListeRetrait';
 import { ps } from './styles';
@@ -34,6 +33,11 @@ export default function CarteRetrait({ boutiques, t }) {
       carte.current.animateToRegion({ latitude: b.lat, longitude: b.lng, latitudeDelta: 0.01, longitudeDelta: 0.01 }, 350);
     }
   };
+  // react-native-maps chargé seulement quand la carte s'affiche (jamais sur Android).
+  const Cartes = avecCarte ? require('react-native-maps') : null;
+  const MapView = Cartes && Cartes.default;
+  const Marker = Cartes && Cartes.Marker;
+  const PROVIDER_DEFAULT = Cartes && Cartes.PROVIDER_DEFAULT;
   return (
     <View style={ps.section}>
       <Text style={ps.sectionTitre}>{t('commande.lieuxRetrait')}</Text>

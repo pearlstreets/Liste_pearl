@@ -196,6 +196,10 @@ const prodStyles = creerStyles(() => ({
 // (pied de sélection à la suite des boutiques, sans toast « Voir le panier »,
 // articles déjà au panier non proposés une deuxième fois).
 // Rapprochement sûr entre un article de la liste et les lignes du panier.
+// Deux listes de boutiques équivalentes pour le calcul (mêmes boutiques, mêmes produits, prix et
+// disponibilités) : le réseau qui renvoie la copie déjà connue ne relance pas un calcul complet.
+const signatureBoutiques = (l) => (Array.isArray(l) ? l : []).map((s) => (s ? `${s.id}|${s.name}|${s.category}|${s.image || ''}|${s.total}|${(s.products || []).map((p) => (p ? `${p.id}/${p.name}/${p.price}/${p.available !== false}/${p.image || ''}` : '')).join(',')}` : '')).join(';');
+const memesBoutiques = (a, b) => Array.isArray(a) && Array.isArray(b) && (a === b || signatureBoutiques(a) === signatureBoutiques(b));
 const trouverAuPanier = (noms, lignes) => matchProduct(noms, lignes, { seuil: SEUIL_SUR });
 // onEtat({ pret, nbAAcheter, nbBoutiques, economie }) : état de « À acheter » (enSection) remonté au Panier, qui
 // en déduit sa disposition (état vide unique, ordre des parties). Appelé seulement quand il change.
@@ -290,7 +294,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   React.useEffect(()=>{ let a=true; (async()=>{
     const local=await hydrateShops('product_purchase');
     if(a&&local) setRealShops(prev=>prev||local);
-    try{ const d=await loadShops('product_purchase'); if(a&&(d.length||!local)) setRealShops(d); }
+    try{ const d=await loadShops('product_purchase'); if(a&&(d.length||!local)) setRealShops(prev=>memesBoutiques(prev,d)?prev:d); }
     catch(e){ if(a&&!local){ setEchecBoutiques(true); setRealShops([]); } }
   })(); return ()=>{a=false}; },[]);
 
@@ -752,7 +756,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         if (mots.length) {
           const enrichi=await enrichirBoutiques(realShops, mots, {
             timeoutMs: 2000,
-            onComplete: (b)=>setRealShops(prev=>Array.isArray(prev)&&prev.length?fusionnerBoutiques(prev,[b]):prev),
+            onComplete: (b)=>setRealShops(prev=>{ if(!(Array.isArray(prev)&&prev.length)) return prev; const f=fusionnerBoutiques(prev,[b]); return memesBoutiques(prev,f)?prev:f; }),
           });
           if (enrichi !== realShops) { relance=true; setRealShops(enrichi); return; }
         }
@@ -1560,4 +1564,5 @@ function PuceChoix({ label, active, onPress }) {
   );
 }
 
-export default ProductsScreen;
+// Mémoïsé : AcheterScreen lui passe des props stables (onEtat en useCallback), il ne se re-rend plus pour rien.
+export default React.memo(ProductsScreen);

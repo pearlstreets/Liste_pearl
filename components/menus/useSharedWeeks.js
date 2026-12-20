@@ -18,7 +18,12 @@ export default function useSharedWeeks(active) {
     if (n !== seq.current) return;
     // Coupure réseau : les semaines déjà affichées restent, nouvel essai au prochain retour.
     if (list === null) last.current = 0;
-    else setWeeks(list);
+    else
+      setWeeks((cur) =>
+        (cur.length === 0 && list.length === 0) || JSON.stringify(cur) === JSON.stringify(list)
+          ? cur
+          : list
+      );
   }, []);
 
   useEffect(() => {
@@ -35,7 +40,7 @@ export default function useSharedWeeks(active) {
     const sub = DeviceEventEmitter.addListener('USER_DATA_CLEARED', () => {
       seq.current += 1;
       last.current = 0;
-      setWeeks([]);
+      setWeeks((cur) => (cur.length ? [] : cur));
     });
     return () => {
       seq.current += 1;

@@ -478,14 +478,18 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   const boutiquesCherchees = recherche.boutiques;
   // Puces Favoris / mode de réception, puis favoris en tête (ordre d'origine gardé, comme Comparer),
   // les plus proches si la position est connue, « Ouvert maintenant ».
-  const boutiquesFiltrees = filtrerBoutiques(boutiquesCherchees, { favorisSeuls, mode: filtreMode, favShops, infos: infosShops });
-  const lignesTriees = trierBoutiques(boutiquesFiltrees, {
-    estFavori: (b) => isShopFav(b.name),
-    position: triProche ? position : null,
-    ouvertSeul: ouvertSeul && aHoraires,
-  });
-  const kmParId = new Map();
-  if (position) lignesTriees.forEach((l) => kmParId.set(String(l.boutique.id), distanceKm(position, l.boutique)));
+  // Filtre, tri et distances recalculés seulement quand leurs entrées changent (pas à chaque rendu).
+  const { lignesTriees, kmParId } = React.useMemo(() => {
+    const filtrees = filtrerBoutiques(boutiquesCherchees, { favorisSeuls, mode: filtreMode, favShops, infos: infosShops });
+    const triees = trierBoutiques(filtrees, {
+      estFavori: (b) => favShops.includes(String((b && b.name) || '')),
+      position: triProche ? position : null,
+      ouvertSeul: ouvertSeul && aHoraires,
+    });
+    const km = new Map();
+    if (position) triees.forEach((l) => km.set(String(l.boutique.id), distanceKm(position, l.boutique)));
+    return { lignesTriees: triees, kmParId: km };
+  }, [boutiquesCherchees, favorisSeuls, filtreMode, favShops, infosShops, triProche, position, ouvertSeul, aHoraires]);
   const filteredShops = lignesTriees.map((l) => l.boutique);
   const procheActif = triProche && !!position && position.source === 'gps';
   const filtreActif = !!qRecherche || favorisSeuls || !!filtreMode || (ouvertSeul && aHoraires);

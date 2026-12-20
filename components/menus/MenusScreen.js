@@ -7,6 +7,7 @@ import {
   BackHandler,
   StyleSheet,
   DeviceEventEmitter,
+  InteractionManager,
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -16,17 +17,7 @@ import { ErrorBox } from './ui';
 import { useMenus } from './MenusContext';
 import { AvecMenus } from './MenusPartage';
 import useT from './useT';
-import Onboarding from './Onboarding';
 import WeekScreen from './WeekScreen';
-import DiscoverScreen from './DiscoverScreen';
-import RecipeScreen from './RecipeScreen';
-import CookMode from './CookMode';
-import BatchScreen from './BatchScreen';
-import ExpressScreen from './ExpressScreen';
-import RecipeEditScreen from './RecipeEditScreen';
-import SettingsScreen from './SettingsScreen';
-import SharedWeekScreen from './SharedWeekScreen';
-import MonthScreen from './MonthScreen';
 import useSharedWeeks from './useSharedWeeks';
 import { onMenuReminderOpen, takePendingMenuReminder } from '../../services/menuReminders';
 import { usePhotoManifestRefresh } from '../../services/photoManifest';
@@ -50,6 +41,27 @@ import {
   allerA,
   ongletDOrigine,
 } from '../../app/onglets';
+
+// Écrans secondaires chargés à leur premier affichage (wrappers à identité stable, définis ici) :
+// MenusScreen n'évalue plus leurs ~200 modules à l'ouverture de l'onglet. Un préchargement au repos
+// (voir l'effet plus bas) garde instantanée la première ouverture de Recettes ou d'une recette.
+const paresseux = (charger) => {
+  let E = null;
+  return function Differe(p) {
+    if (!E) E = charger();
+    return <E {...p} />;
+  };
+};
+const Onboarding = paresseux(() => require('./Onboarding').default);
+const DiscoverScreen = paresseux(() => require('./DiscoverScreen').default);
+const RecipeScreen = paresseux(() => require('./RecipeScreen').default);
+const CookMode = paresseux(() => require('./CookMode').default);
+const BatchScreen = paresseux(() => require('./BatchScreen').default);
+const ExpressScreen = paresseux(() => require('./ExpressScreen').default);
+const RecipeEditScreen = paresseux(() => require('./RecipeEditScreen').default);
+const SettingsScreen = paresseux(() => require('./SettingsScreen').default);
+const SharedWeekScreen = paresseux(() => require('./SharedWeekScreen').default);
+const MonthScreen = paresseux(() => require('./MonthScreen').default);
 
 // Menus = les recettes seulement : Ma semaine (ouverte directement, sans l'ancien Accueil) et Recettes. Muscu a
 // son propre onglet en bas (à droite de Menus), suivi du jour compris ; les Courses du menu vivent dans
@@ -138,6 +150,25 @@ function Inner({ navigation, route }) {
   // Notification de rappel touchée : on arrive sur le bon écran, sans calque par-dessus.
   const { ready, onboarded, recipeById } = m;
   const sharedWeeks = useSharedWeeks(focused && ready && onboarded);
+  // Préchargement au repos des écrans les plus ouverts (Recettes, fiche, mode cuisine) : leur premier
+  // affichage reste instantané bien qu'ils ne soient plus évalués avec l'onglet.
+  useEffect(() => {
+    if (!ready) return undefined;
+    let t = null;
+    const task = InteractionManager.runAfterInteractions(() => {
+      t = setTimeout(() => {
+        try {
+          require('./DiscoverScreen');
+          require('./RecipeScreen');
+          require('./CookMode');
+        } catch {}
+      }, 1500);
+    });
+    return () => {
+      if (task && typeof task.cancel === 'function') task.cancel();
+      clearTimeout(t);
+    };
+  }, [ready]);
   usePhotoManifestRefresh(focused); // photos en ligne : manifeste au démarrage, puis toutes les 30 min
   useEffect(() => {
     if (!ready || !onboarded) return undefined;

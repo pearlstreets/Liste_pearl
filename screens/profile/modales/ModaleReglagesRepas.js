@@ -11,14 +11,20 @@ import { useTranslation } from 'react-i18next';
 import Modal from '../../../components/DeuxEcrans';
 import { THEME } from '../../../components/commun/theme';
 import { AvecMenus } from '../../../components/menus/MenusPartage';
-import { useMenus } from '../../../components/menus/MenusContext';
-import SettingsScreen from '../../../components/menus/SettingsScreen';
 import { ZoneFermer, useGlisserPourFermer } from '../../../components/ui/GlisserPourFermer';
 import { profStyles } from '../profStyles';
 
+// Moteur des Menus et écran des réglages chargés à la première ouverture de la page,
+// pas avec le Profil : Contenu n'est monté qu'ouvert, sous AvecMenus.
+const contexteMenus = () => require('../../../components/menus/MenusContext');
+function SettingsScreen(props) {
+  const Ecran = require('../../../components/menus/SettingsScreen').default;
+  return <Ecran {...props} />;
+}
+
 function Contenu({ onClose, onPasPret }) {
   const { t } = useTranslation();
-  const m = useMenus() || {};
+  const m = contexteMenus().useMenus() || {};
   const pasPret = !!m.ready && !m.onboarded;
   React.useEffect(() => {
     if (pasPret && typeof onPasPret === 'function') onPasPret();
@@ -43,7 +49,7 @@ function Contenu({ onClose, onPasPret }) {
   return <SettingsScreen onClose={onClose} />;
 }
 
-export default function ModaleReglagesRepas({ visible, onClose, onDismiss, onPasPret }) {
+function ModaleReglagesRepas({ visible, onClose, onDismiss, onPasPret }) {
   const { t } = useTranslation();
   // Haut de la page : toucher la poignée ou glisser vers le bas ferme (même geste partout).
   const glisser = useGlisserPourFermer(onClose);
@@ -64,3 +70,5 @@ export default function ModaleReglagesRepas({ visible, onClose, onDismiss, onPas
     </Modal>
   );
 }
+
+export default React.memo(ModaleReglagesRepas);

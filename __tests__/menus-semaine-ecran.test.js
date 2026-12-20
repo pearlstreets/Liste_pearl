@@ -25,6 +25,9 @@ jest.mock('../lib/menus/listBridge', () => ({}));
 jest.mock('../lib/menus/pearl', () => ({ nearbyShops: () => [] }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 // Accueil (héros, élan, ronds, médailles) : composants visuels, sans objet pour ces fonctions pures.
+// Case « mangé » des cartes (animations de components/ui/anim) : hors sujet ici.
+jest.mock('../components/menus/suivi/CaseMange', () => 'CaseMange');
+jest.mock('../components/ui/anim', () => ({ BoutonRessort: 'BoutonRessort' }));
 jest.mock('../components/menus/muscu/SectionAccueil', () => 'SectionAccueil');
 jest.mock('../components/menus/muscu/Raccourcis', () => 'Raccourcis');
 jest.mock('../components/menus/muscu/RubanElan', () => 'RubanElan');

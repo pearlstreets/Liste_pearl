@@ -286,7 +286,7 @@ export function MenusProvider({ children }) {
     // goûts relus aussi (compte changé, retour d'arrière-plan) : jamais bloquant
     chargerGouts({ force: true }).catch(() => null);
     try {
-      const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs] = await Promise.all([
+      const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs, ca, fd, su, fm] = await Promise.all([
         // Fiche « Moi » : sexe et âge encore vides préremplis depuis le compte.
         lireMoiDuCompte().then((compte) => loadProfile({ compte })),
         loadPlan(),
@@ -300,6 +300,11 @@ export function MenusProvider({ children }) {
         loadReminders(),
         loadBatch(),
         loadFamilyShare(),
+        // lues avec le reste (un seul rendu), mais une lecture qui échoue ne bloque pas les autres
+        loadCarnets().catch(() => null),
+        loadFridgeDetails().catch(() => null),
+        loadSubstitutions().catch(() => null),
+        loadFaitMaison().catch(() => null),
       ]);
       if (opts.remote && seq !== editSeq.current) return false;
       let plan0 = pl || null;
@@ -319,33 +324,13 @@ export function MenusProvider({ children }) {
       setPlan(plan0);
       setHistory(Array.isArray(hist) ? hist : []);
       setFavorites(Array.isArray(fa) ? fa : []);
-      // carnets de favoris : lus à part (une lecture qui échoue ne bloque pas le reste)
-      loadCarnets()
-        .then((c) => {
-          if (mounted.current && !(opts.remote && seq !== editSeq.current))
-            setCarnets(cleanCarnets(c));
-        })
-        .catch(() => {});
+      if (ca) setCarnets(cleanCarnets(ca));
       setNotes(no || {});
       setCooked(co || {});
       setFridgeState(Array.isArray(fr) ? fr : []);
-      // détails du frigo : lus à part (une lecture qui échoue ne bloque pas le reste)
-      loadFridgeDetails()
-        .then((d) => {
-          if (mounted.current && !(opts.remote && seq !== editSeq.current) && d)
-            setFridgeDetailsState(d);
-        })
-        .catch(() => {});
-      loadSubstitutions()
-        .then((v) => {
-          if (mounted.current && v && typeof v === 'object') setSubstitutions(v);
-        })
-        .catch(() => {});
-      loadFaitMaison()
-        .then((v) => {
-          if (mounted.current && v && typeof v === 'object') setFaitMaison(v);
-        })
-        .catch(() => {});
+      if (fd) setFridgeDetailsState(fd);
+      if (su && typeof su === 'object') setSubstitutions(su);
+      if (fm && typeof fm === 'object') setFaitMaison(fm);
       setMyRecipes(Array.isArray(my) ? my : []);
       remindersRef.current = cleanReminders(rm);
       setReminders(remindersRef.current);

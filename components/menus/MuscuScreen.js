@@ -426,6 +426,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
           {tab === 'aujourdhui' ? (
             <WeekPanel
               vue="aujourdhui"
+              personnes={p}
               onOpenWorkout={openWorkout}
               onScrollTop={scrollTop}
               suiviJour={suiviJour}
@@ -450,6 +451,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
           {tab === 'nutrition' ? (
             <WeekPanel
               vue="nutrition"
+              personnes={p}
               onOpenWorkout={openWorkout}
               onScrollTop={scrollTop}
               suiviJour={suiviJour}

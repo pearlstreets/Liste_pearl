@@ -261,17 +261,14 @@ export function MuscuProvider({
     let vivant = true;
     // Fiche « Moi » accordée avec le foyer (et le compte pour le sexe et l'âge vides) avant la lecture.
     // (Autre personne : sa fiche vient de MENUS_PERSONNES, reprise du membre du foyer à la première ouverture.)
-    (pid ? Promise.resolve(null) : lireMoiDuCompte())
-      .then(async (compte) => {
-        if (!pid) await accorderFicheMoi({ compte });
-        return Promise.all([
-          loadMuscu(pid),
-          loadMuscuProgram(pid),
-          loadMuscuLog(pid),
-          loadMuscuActive(pid),
-          compte,
-        ]);
-      })
+    // Programme, journal et séance active ne dépendent pas de la fiche : lus pendant SecureStore et l'accord.
+    const autres = Promise.all([loadMuscuProgram(pid), loadMuscuLog(pid), loadMuscuActive(pid)]);
+    const fiche = (pid ? Promise.resolve(null) : lireMoiDuCompte()).then(async (compte) => {
+      if (!pid) await accorderFicheMoi({ compte });
+      return [await loadMuscu(pid), compte];
+    });
+    Promise.all([fiche, autres])
+      .then(([[p, compte], [pr, l, a]]) => [p, pr, l, a, compte])
       .then(([p, pr, l, a, compte]) => {
         if (!vivant) return;
         let next = cleanMuscu(p);
