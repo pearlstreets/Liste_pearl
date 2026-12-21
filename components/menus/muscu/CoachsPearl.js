@@ -4,7 +4,7 @@
 // Aucun coach reçu (hors ligne, serveur muet) : la rubrique ne s'affiche pas.
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, Image, Linking } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '../../ui/IoniconsSens';
 import { MARCHE, ESPACE, TAILLES, RAYON as RAYONS } from '../../ui/marche';
 import { useCurrency } from '../../commun/devise';
 import { creerStyles } from '../../ui/apparence';
