@@ -60,6 +60,7 @@ import { leger } from '../../../lib/natif/haptique';
 import { serieEnDanger, totalSeries } from '../../../lib/menus/muscuSerie';
 import CarteSemaine from './CarteSemaine';
 import SectionAccueil from './SectionAccueil';
+import CoachsPearl from './CoachsPearl';
 import useMouvementReduit, {
   useCompteur,
   usePulsation,
@@ -1367,6 +1368,11 @@ export default function WeekPanel({
           </Entree>
         ) : null}
         {eauCarte || suiviDuJour ? null : lienSuivi}
+        {avecSeance ? (
+          <Entree index={7} jouer={entree}>
+            <CoachsPearl t={t} />
+          </Entree>
+        ) : null}
         <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
         <Sheet
           visible={corpsOuvert}
