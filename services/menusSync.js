@@ -5,6 +5,7 @@
 // retour au premier plan. Aucune nouvelle tentative automatique, donc aucune boucle.
 import { apiJsonWithStatus, getTokens } from './api';
 import { getSecureItem } from './secureStorage';
+import { onMenusRemoteChange, notifierMenusRemoteChange, viderMenusRemoteChange } from './menusRemoteRegistre';
 import { SYNC_KEYS, lireEtatServeur, mergeSync, mergeFirstLogin } from '../lib/menus/sync';
 import { personnesPourCompte } from '../lib/menus/personnes';
 import {
@@ -31,14 +32,10 @@ let appStateSub = null;
 let lastAppState = null;
 let againNow = false; // passage suivant tout de suite (départ en arrière-plan), sans délai
 
-const mergeListeners = new Set();
 const statusListeners = new Set();
 
-/** fn({ keys, filled }) après une fusion qui a changé des données locales. */
-export function onMenusRemoteChange(fn) {
-  mergeListeners.add(fn);
-  return () => mergeListeners.delete(fn);
-}
+// Le registre vit dans un module minuscule (les écrans s'abonnent sans charger toute la synchro).
+export { onMenusRemoteChange };
 export function onMenusSyncStatus(fn) {
   statusListeners.add(fn);
   return () => statusListeners.delete(fn);
@@ -46,11 +43,7 @@ export function onMenusSyncStatus(fn) {
 
 function notifyMerge(keys, filled) {
   if (keys.length === 0) return;
-  for (const fn of [...mergeListeners]) {
-    try {
-      fn({ keys, filled });
-    } catch {}
-  }
+  notifierMenusRemoteChange({ keys, filled });
 }
 function notifyStatus() {
   for (const fn of [...statusListeners]) {
@@ -388,6 +381,6 @@ export function _resetMenusSyncForTests() {
   if (appStateSub && appStateSub.remove) appStateSub.remove();
   appStateSub = null;
   lastAppState = null;
-  mergeListeners.clear();
+  viderMenusRemoteChange();
   statusListeners.clear();
 }

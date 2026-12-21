@@ -1748,6 +1748,8 @@
       "missingTitle": "ไม่พบสูตรอาหาร",
       "missingText": "สูตรนี้ไม่มีให้บริการแล้ว",
       "cookedTimes": "ทำไปแล้ว {{count}} ครั้ง",
+      "cookedTimes_one": "ทำไปแล้ว {{count}} ครั้ง",
+      "cookedTimes_other": "ทำไปแล้ว {{count}} ครั้ง",
       "addToList": "เพิ่มลงในรายการของฉัน",
       "pickTitle": "เลือกสินค้า",
       "selectAll": "เลือกทั้งหมด",
@@ -2087,6 +2089,8 @@
       "emptyText": "สัปดาห์ที่บันทึกไว้จะแสดงที่นี่",
       "week": "สัปดาห์ที่ผ่านมา",
       "meals": "{{count}} มื้ออาหาร",
+      "meals_one": "{{count}} มื้ออาหาร",
+      "meals_other": "{{count}} มื้ออาหาร",
       "redo": "ทำซ้ำ"
     },
     "pearl": {

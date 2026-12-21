@@ -33,9 +33,22 @@ const cacherLancement = () => {
 };
 
 let Racine = null;
+// Metro inline les require (metro.config.js) : un module n'est évalué qu'à sa première utilisation.
+// Ceux-ci ont un effet à leur chargement (réglage lu, écouteur posé, langue initialisée) que le
+// démarrage attendait : ils sont chargés ici, juste avant la racine, comme avant.
+const modulesAEffetDeChargement = () => {
+  require("./i18n");
+  require("./lib/natif/sons");
+  require("./lib/natif/haptique");
+  require("./services/menusSync");
+  require("./services/provenanceInstall");
+};
 // Une erreur au chargement remonte au rendu, comme avant (aucune n'est avalée).
 const racine = () => {
-  if (!Racine) Racine = require("./app/Racine").default;
+  if (!Racine) {
+    modulesAEffetDeChargement();
+    Racine = require("./app/Racine").default;
+  }
   return Racine;
 };
 

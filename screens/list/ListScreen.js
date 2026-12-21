@@ -22,7 +22,7 @@ import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
 import { fusionnerArticles, fusionnerSynchro, majusculeInitiale } from "../../lib/fusionListe";
 import { reconcilierListes } from "../../lib/listesCompte";
-import { onMenusRemoteChange } from "../../services/menusSync";
+import { onMenusRemoteChange } from "../../services/menusRemoteRegistre";
 import { scanListPhoto } from "../../services/listScan";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
@@ -556,6 +556,7 @@ export default function ListScreen() {
   // Listes nommées sur le compte : fusion avec celles du compte après chaque changement de listes
   // ou d'articles (envoi différé), à la reprise et quand le compte en reçoit de nouvelles.
   const listesCompteRef = React.useRef(null);
+  const reconcilierTache = React.useRef(null);
   const fusionnerListesCompte = React.useCallback(async () => {
     const r = await reconcilierListes();
     if (r && r.changed) DeviceEventEmitter.emit('LISTS_UPDATED');
@@ -622,8 +623,12 @@ export default function ListScreen() {
     if (!lisible) return;
     hydrated.current = true;
     reprendreMaListe();
-    reconcilierListes().then(r => { if (r && r.changed) DeviceEventEmitter.emit('LISTS_UPDATED'); }).catch(() => {});
-  })(); }, []);
+    // Fusion avec les listes du compte : après l'affichage (charge le stockage des menus), annulée au démontage.
+    reconcilierTache.current = InteractionManager.runAfterInteractions(() => {
+      reconcilierTache.current = null;
+      reconcilierListes().then(r => { if (r && r.changed) DeviceEventEmitter.emit('LISTS_UPDATED'); }).catch(() => {});
+    });
+  })(); return () => { if (reconcilierTache.current) { reconcilierTache.current.cancel(); reconcilierTache.current = null; } }; }, []);
   // Déconnexion ou suppression du compte : les listes ont été effacées de
   // l'appareil, on vide aussi celles affichées en mémoire.
   useEffect(() => {

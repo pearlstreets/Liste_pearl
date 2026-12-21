@@ -10,21 +10,15 @@ import { Platform, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getIngredients, getRecipeIndex, getTexts, normalizeLang } from '../lib/menus/recipes';
 import { withMyTexts } from '../lib/menus/myRecipes';
-import {
-  loadMuscu,
-  loadMuscuLog,
-  loadMyRecipes,
-  loadPlan,
-  loadReminders,
-  onMenusLocalWrite,
-} from '../lib/menus/storage';
+// Chargé à la demande : le stockage des menus est lourd.
+const stockageMenus = () => require('../lib/menus/storage');
 import {
   anyReminderOn,
   buildReminderSchedule,
   reminderTarget,
   REMINDER_ID_PREFIX,
 } from '../lib/menus/reminders';
-import { onMenusRemoteChange } from './menusSync';
+import { onMenusRemoteChange } from './menusRemoteRegistre';
 
 export const REMINDER_CHANNEL_ID = 'menus-rappels';
 export const REFRESH_DELAY_MS = 800;
@@ -156,13 +150,13 @@ async function annuler(nat, ids) {
 
 // Calendrier voulu : vide si aucun rappel n'est actif ou si la permission manque sur cet appareil.
 async function calendrierVoulu(permission) {
-  const reminders = await loadReminders();
+  const reminders = await stockageMenus().loadReminders();
   if (!permission.granted || !anyReminderOn(reminders)) return [];
   const [plan, myRecipes, muscu, log] = await Promise.all([
-    loadPlan(),
-    loadMyRecipes(),
-    loadMuscu().catch(() => null),
-    loadMuscuLog().catch(() => []),
+    stockageMenus().loadPlan(),
+    stockageMenus().loadMyRecipes(),
+    stockageMenus().loadMuscu().catch(() => null),
+    stockageMenus().loadMuscuLog().catch(() => []),
   ]);
   const recipeById = getRecipeIndex({ extra: myRecipes });
   const lang = normalizeLang(i18nRef && i18nRef.language);
@@ -463,7 +457,7 @@ export function startMenuReminders(AppState, i18n) {
       .catch(() => {});
   } catch {}
   arrets.push(
-    onMenusLocalWrite((noms) => {
+    stockageMenus().onMenusLocalWrite((noms) => {
       if (noms.some((n) => CLES_UTILES.includes(n))) refreshDiffere();
     })
   );

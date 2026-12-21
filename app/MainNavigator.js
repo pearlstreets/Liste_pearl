@@ -188,10 +188,14 @@ export default function MainNavigator({ onLogout, isAuth }) {
       })}
     >
       <Tab.Screen name="myList" component={ListeProtegee} options={{ headerShown: false }} />
-      <Tab.Screen name="acheter" options={{ headerShown: false, tabBarBadge: cartCount > 0 ? cartCount : undefined, tabBarBadgeStyle: { top: -5, end: -8, backgroundColor: MARCHE.jaune, color: MARCHE.surAccent } }}>{() => <AcheterProtege isAuth={isAuth} cartCount={cartCount} />}</Tab.Screen>
+      {/* freezeOnBlur par onglet, pas partout : un onglet gelé garde son état et ses écouteurs, ses mises à jour
+          sont appliquées au retour. Un onglet encore « préchargé » n'est jamais gelé (shouldFreeze du
+          navigateur), le rendu d'arrière-plan est donc gardé. Ma Liste (synchro), Menus et Muscu (minuteurs,
+          audio de séance) restent hors du gel. */}
+      <Tab.Screen name="acheter" options={{ headerShown: false, freezeOnBlur: true, tabBarBadge: cartCount > 0 ? cartCount : undefined, tabBarBadgeStyle: { top: -5, end: -8, backgroundColor: MARCHE.jaune, color: MARCHE.surAccent } }}>{() => <AcheterProtege isAuth={isAuth} cartCount={cartCount} />}</Tab.Screen>
       <Tab.Screen name="menus" component={MenusProtege} options={{ headerShown: false }} />
       <Tab.Screen name="muscu" component={MuscuProtege} options={{ headerShown: false }} />
-      <Tab.Screen name="profile" options={{ headerShown: false }}>{() => <ProfilProtege onLogout={onLogout} isAuth={isAuth} />}</Tab.Screen>
+      <Tab.Screen name="profile" options={{ headerShown: false, freezeOnBlur: true }}>{() => <ProfilProtege onLogout={onLogout} isAuth={isAuth} />}</Tab.Screen>
       <Tab.Screen name="products" component={AncienProduits} options={CACHE} />
       <Tab.Screen name="shops" component={AncienneBoutiques} options={CACHE} />
       <Tab.Screen name="cart" component={AncienPanier} options={CACHE} />

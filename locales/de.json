@@ -1748,6 +1748,8 @@
       "missingTitle": "Rezept nicht gefunden",
       "missingText": "Dieses Rezept ist nicht mehr verfügbar.",
       "cookedTimes": "{{count}} Mal gekocht",
+      "cookedTimes_one": "{{count}} Mal gekocht",
+      "cookedTimes_other": "{{count}} Mal gekocht",
       "addToList": "Zu meiner Liste hinzufügen",
       "pickTitle": "Produkte auswählen",
       "selectAll": "Alle auswählen",

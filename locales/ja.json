@@ -1748,6 +1748,8 @@
       "missingTitle": "レシピが見つかりません",
       "missingText": "このレシピはもう利用できません。",
       "cookedTimes": "{{count}}回作りました",
+      "cookedTimes_one": "{{count}}回作りました",
+      "cookedTimes_other": "{{count}}回作りました",
       "addToList": "マイリストに追⁠加",
       "pickTitle": "商品を選択",
       "selectAll": "すべて選択",
@@ -2087,6 +2089,8 @@
       "emptyText": "確定済みの週がこちらに表示されます。",
       "week": "前の週",
       "meals": "{{count}}食",
+      "meals_one": "{{count}}食",
+      "meals_other": "{{count}}食",
       "redo": "もう一度実施します"
     },
     "pearl": {

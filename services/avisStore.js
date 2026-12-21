@@ -5,7 +5,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { doitDemanderAvis, doitDemanderAvisMoment } from '../lib/menus/avisStoreRegle';
 import { avisDisponible, avisPossible, demanderAvisSysteme } from '../lib/natif/avis';
-import { loadHistory, loadMuscuLog, loadPlan } from '../lib/menus/storage';
+// Chargé à la demande : le stockage des menus est lourd et ne sert pas au démarrage.
+const stockageMenus = () => require('../lib/menus/storage');
 
 export const CLE_AVIS = 'MENUS_AVIS_STORE';
 
@@ -52,15 +53,15 @@ async function usage() {
   let semaines = 0;
   let seances = 0;
   try {
-    const h = await loadHistory();
+    const h = await stockageMenus().loadHistory();
     semaines = Array.isArray(h) ? h.length : 0;
-    const p = await loadPlan();
+    const p = await stockageMenus().loadPlan();
     if (p && Array.isArray(p.meals) && p.meals.some((m) => m && m.recipeId)) semaines += 1;
   } catch {
     /* 0 */
   }
   try {
-    const l = await loadMuscuLog();
+    const l = await stockageMenus().loadMuscuLog();
     seances = (Array.isArray(l) ? l : []).filter(
       (x) => x && Number(x.endedAt) > Number(x.startedAt)
     ).length;
