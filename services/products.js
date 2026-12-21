@@ -110,10 +110,12 @@ export async function getAllProducts() {
 // plus ancien ignore ces deux paramètres.
 // onPremiere(boutiques) : appelé avec les boutiques de la 1re page dès qu'elle est lue, quand
 // d'autres pages suivent (affichage des premières cartes sans attendre la liste complète).
-export async function getShopsByCategory(slug = 'product_purchase', { pages = 3, pageSize = 100, parBoutique = 0, company = null, onPremiere = null } = {}) {
+export async function getShopsByCategory(slug = 'product_purchase', { pages = 3, pageSize = 100, parBoutique = 0, company = null, subcategory = null, onPremiere = null } = {}) {
   const byShop = new Map();
   const extra = (parBoutique > 0 ? `&par_boutique=${parBoutique}` : '')
-    + (company !== null && company !== undefined ? `&company=${encodeURIComponent(String(company))}` : '');
+    + (company !== null && company !== undefined ? `&company=${encodeURIComponent(String(company))}` : '')
+    // Une seule sous-catégorie (coachs de Muscu : sports_coaching) ; ignoré par les anciens serveurs.
+    + (subcategory ? `&subcategory=${encodeURIComponent(String(subcategory))}` : '');
   const lire = (page) => apiGet(`/users/products-by-category/${slug}/?page=${page}&page_size=${pageSize}${extra}`).catch(() => null);
   const lignes = (data) => (Array.isArray(data) ? data : (data && (data.results || data.data)) || []);
   // Page 1 d'abord (elle donne le total), puis toutes les suivantes EN MÊME
