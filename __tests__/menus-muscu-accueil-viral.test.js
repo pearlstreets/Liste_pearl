@@ -120,6 +120,7 @@ jest.mock('../components/menus/muscu/MonteeCard', () => ({
   stepLabel: () => '',
 }));
 jest.mock('../components/menus/muscu/ExerciseDetail', () => () => null);
+jest.mock('../components/menus/muscu/CoachsPearl', () => () => null);
 jest.mock('../components/menus/muscu/AnimLoop', () => ({ AnimPoster: () => null }));
 jest.mock('../components/menus/muscu/progres/AlerteFatigue', () => () => null);
 jest.mock('../components/menus/muscu/progres/CarteRecup', () => () => null);
