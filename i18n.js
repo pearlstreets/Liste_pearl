@@ -2,7 +2,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import * as Localization from 'expo-localization';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { I18nManager, DevSettings } from 'react-native';
+import { I18nManager, DevSettings, InteractionManager } from 'react-native';
 import { appliquerSensEcriture } from './lib/sensEcriture';
 
 // Textes chargés à la demande (13 fichiers d'environ 200 Ko) : au démarrage,
@@ -24,10 +24,21 @@ const CHARGEURS = {
   ru: () => require('./locales/ru.json'),
 };
 
+// L'anglais (secours) n'est pas lu au démarrage quand la langue de l'appareil est une autre :
+// toutes les locales sont complètes (test i18n-locales-completes), le secours ne sert donc
+// qu'en filet de sécurité. Il est chargé après les interactions, ou tout de suite si
+// on passe à l'anglais avant (voir chargerAnglais).
+let anglaisDiffere = false;
+let anglaisCharge = true;
+
 const chargeurTextes = {
   type: 'backend',
   init() {},
   read(langue, _espace, rendre) {
+    if (langue === 'en' && anglaisDiffere) {
+      rendre(null, {});
+      return;
+    }
     const charger = CHARGEURS[langue];
     if (!charger) {
       rendre(null, {});
@@ -160,6 +171,9 @@ const deviceLocale = langueAppareil();
 const deviceLang = deviceLocale.toLowerCase().split(/[-_]/)[0]; // e.g. 'zh-Hans-CN' → 'zh'
 const initialLanguage = SUPPORTED_LANGUAGES.includes(deviceLang) ? deviceLang : 'en';
 
+anglaisDiffere = initialLanguage !== 'en';
+anglaisCharge = !anglaisDiffere;
+
 i18n
   .use(chargeurTextes)
   .use(initReactI18next)
@@ -172,6 +186,35 @@ i18n
       escapeValue: false
     },
   });
+
+// Charge le vrai fichier anglais (une seule fois, synchrone) dans le bundle laissé vide au démarrage.
+function chargerAnglais() {
+  if (anglaisCharge) return;
+  anglaisCharge = true;
+  anglaisDiffere = false;
+  try {
+    i18n.addResourceBundle('en', 'translation', CHARGEURS.en(), true, false);
+  } catch (_) {
+    anglaisCharge = false;
+  }
+}
+
+// Tout changement de langue (vers l'anglais surtout) passe d'abord par le chargement de l'anglais.
+const changerLangueOrigine = i18n.changeLanguage.bind(i18n);
+i18n.changeLanguage = (...args) => {
+  chargerAnglais();
+  return changerLangueOrigine(...args);
+};
+
+if (!anglaisCharge) {
+  // Après le premier affichage ; filet de temps si les interactions ne se terminent jamais.
+  let lance = false;
+  const lancer = () => { if (!lance) { lance = true; chargerAnglais(); } };
+  try {
+    InteractionManager.runAfterInteractions(lancer);
+  } catch (_) { /* filet ci-dessous */ }
+  setTimeout(lancer, 4000);
+}
 
 // Recharge le JS pour appliquer le sens d'écriture (droite à gauche en arabe).
 function rechargerApp() {

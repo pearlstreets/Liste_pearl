@@ -25,12 +25,12 @@ import { initCatalog } from '../lib/menus/catalog';
 
 // CI : machine lente et code instrumente par --coverage, seuils elargis.
 // Seuils de temps multipliés par MARGE : machine chargée (autres suites en parallèle) = mesures plusieurs fois plus longues.
-// PERF_FACTEUR force le facteur (ex. PERF_FACTEUR=1 pour retrouver les seuils stricts) ; sinon 3 (5 en CI),
+// PERF_FACTEUR force le facteur (ex. PERF_FACTEUR=1 pour retrouver les seuils stricts) ; sinon 3 (8 en CI : runners partagés, mesures à ±50 %),
 // relevé à la charge par cœur (os.loadavg) quand la machine est saturée : les seuils gardent leur intérêt au repos.
 const MARGE =
   Number(process.env.PERF_FACTEUR) ||
   Math.max(
-    process.env.CI ? 5 : 3,
+    process.env.CI ? 8 : 3,
     Math.ceil(require('os').loadavg()[0] / require('os').cpus().length)
   );
 

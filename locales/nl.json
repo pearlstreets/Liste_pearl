@@ -1748,6 +1748,8 @@
       "missingTitle": "Recept niet gevonden",
       "missingText": "Dit recept is niet meer beschikbaar.",
       "cookedTimes": "{{count}} keer bereid",
+      "cookedTimes_one": "{{count}} keer bereid",
+      "cookedTimes_other": "{{count}} keer bereid",
       "addToList": "Toevoegen aan mijn lijst",
       "pickTitle": "Kies de producten",
       "selectAll": "Alles selecteren",

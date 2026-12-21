@@ -1748,6 +1748,8 @@
       "missingTitle": "Recette introuvable",
       "missingText": "Cette recette n'est plus disponible.",
       "cookedTimes": "Cuisinée {{count}} fois",
+      "cookedTimes_one": "Cuisinée {{count}} fois",
+      "cookedTimes_other": "Cuisinée {{count}} fois",
       "addToList": "Ajouter à ma liste",
       "pickTitle": "Choisir les produits",
       "selectAll": "Tout sélectionner",
@@ -2087,6 +2089,8 @@
       "emptyText": "Vos semaines validées apparaîtront ici.",
       "week": "Semaine passée",
       "meals": "{{count}} repas",
+      "meals_one": "{{count}} repas",
+      "meals_other": "{{count}} repas",
       "redo": "Refaire"
     },
     "pearl": {

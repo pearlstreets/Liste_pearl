@@ -1748,6 +1748,8 @@
       "missingTitle": "找不到食谱",
       "missingText": "该食谱已不可用。",
       "cookedTimes": "已做 {{count}} 次",
+      "cookedTimes_one": "已做 {{count}} 次",
+      "cookedTimes_other": "已做 {{count}} 次",
       "addToList": "添加到我的清单",
       "pickTitle": "选择商品",
       "selectAll": "全选",
@@ -2087,6 +2089,8 @@
       "emptyText": "您已确认的周计划将在此显示。",
       "week": "过去的一周",
       "meals": "{{count}} 餐",
+      "meals_one": "{{count}} 餐",
+      "meals_other": "{{count}} 餐",
       "redo": "重做"
     },
     "pearl": {
