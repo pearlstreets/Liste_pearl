@@ -75,7 +75,7 @@ function CoachsPearl({ t }) {
     typeof fmtPrice === 'function' ? fmtPrice(Number(n)) : `${Number(n).toFixed(2)} €`;
 
   return (
-    <SectionAccueil titre={t('muscu.coachs_titre')}>
+    <SectionAccueil titre={t('muscu.coachs_titre')} titreNoir>
       <Text style={s.sous} maxFontSizeMultiplier={MAX_FONT}>
         {t('muscu.coachs_sous')}
       </Text>
