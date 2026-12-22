@@ -47,7 +47,7 @@ import {
   releaseSoon,
   useSoundPrefs,
 } from '../../../services/muscuAudio';
-import { sonPendantSerie } from './seanceRegles';
+import { actionFlecheGauche, sonPendantSerie } from './seanceRegles';
 import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
@@ -387,6 +387,28 @@ export default function PlayerLandscape({
     if (countRef.current < targetRef.current && countRef.current + 1 >= targetRef.current && voiceRef.current)
       playBeat('fin');
     setCount((n) => Math.min(targetRef.current, n + 1));
+  };
+
+  // « Précédent » : série entamée, il la recommence (en pause, elle reste en pause) ; revenue au début, il passe
+  // à l'exercice d'avant (demande du 22/12, comme ⏮ de l'écran portrait).
+  const recommence = actionFlecheGauche({ enSerie: lance && phase === 'work', count, sec }) === 'recommencer';
+  const flecheOff = !recommence && (prevOff || !onPrev);
+  const onFleche = () => {
+    if (flecheOff) return;
+    if (recommence) {
+      const c = clockRef.current;
+      c.start = Date.now();
+      c.frac = 0;
+      if (!running) c.key = null;
+      else if (!sec && voiceRef.current) playBeat('tac');
+      countRef.current = 0;
+      setFi(0);
+      setCount(0);
+      tapSet();
+      return;
+    }
+    setCount(0);
+    onPrev();
   };
 
   // Pause : la voix se tait et les annonces en attente sont annulées.
@@ -737,26 +759,22 @@ export default function PlayerLandscape({
                       {/* « Précédent » à la place de « Répétition faite », même style que « Suivant » (16/12) :
                           exercice d'avant, comme ⏮ de l'écran portrait ; grisé au premier. */}
                       <TouchableOpacity
-                        onPress={() => {
-                          if (prevOff || !onPrev) return;
-                          setCount(0);
-                          onPrev();
-                        }}
-                        disabled={prevOff || !onPrev}
+                        onPress={onFleche}
+                        disabled={flecheOff}
                         activeOpacity={0.85}
                         hitSlop={SLOP}
                         accessibilityRole="button"
-                        accessibilityLabel={t('muscu.wk_col_prev')}
-                        style={[s.btnBlack, (prevOff || !onPrev) && s.btnOff]}
+                        accessibilityLabel={t(recommence ? 'cook.k.restart' : 'muscu.wk_col_prev')}
+                        style={[s.btnBlack, flecheOff && s.btnOff]}
                       >
                         <Ionicons
-                          name="play-back"
+                          name={recommence ? 'refresh' : 'play-back'}
                           size={16}
                           color={MARCHE.surAccent}
                           style={{ marginRight: ESPACE.s }}
                         />
                         <Text style={s.btnBlackTxt} numberOfLines={1}>
-                          {t('muscu.wk_col_prev')}
+                          {t(recommence ? 'cook.k.restart' : 'muscu.wk_col_prev')}
                         </Text>
                       </TouchableOpacity>
                       <TouchableOpacity
