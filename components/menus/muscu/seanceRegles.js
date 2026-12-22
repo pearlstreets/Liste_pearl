@@ -60,3 +60,14 @@ export function sonGlobal({ dispo, music, voice, bruitages }) {
   const allume = !!(bruitages || (dispo && (music || voice)));
   return { allume, cible: !allume };
 }
+
+/** Exercice en secondes : après ce délai (s), ⏮ recommence au lieu de revenir en arrière. */
+export const RECOMMENCER_SEC = 3;
+
+/**
+ * Bouton ⏮ de la séance (demande du 22/12), comme sur un lecteur de musique : série entamée -> 'recommencer'
+ * (elle repart de zéro) ; série au début (pas lancée, ou tout juste recommencée) -> 'precedent' (exercice d'avant).
+ */
+export function actionFlecheGauche({ enSerie, count, sec }) {
+  return enSerie && count >= (sec ? RECOMMENCER_SEC : 1) ? 'recommencer' : 'precedent';
+}

@@ -145,7 +145,7 @@ import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises'
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
 import { marquerSeanceAffichee } from '../../../lib/menus/muscuResume';
-import { actionValider, lireEchauffements, noterEchauffements, sonPendantSerie } from './seanceRegles';
+import { actionFlecheGauche, actionValider, lireEchauffements, noterEchauffements, sonPendantSerie } from './seanceRegles';
 import { creerStyles, selonMode } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
@@ -1033,6 +1033,18 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setRest(null);
     setSerieLancee(repKey);
   };
+  /** ⏮ sur une série entamée : elle repart de zéro ; en pause, elle reste en pause jusqu'à « Reprendre ». */
+  const recommencerSerie = () => {
+    const c = clockRef.current;
+    c.start = Date.now();
+    c.frac = 0;
+    if (!repRunning) c.key = null;
+    else if (voiceOn.current && !cSec) playBeat('tac');
+    repCountRef.current = 0;
+    setFi(0);
+    setReps({ key: repKey, n: 0 });
+    tapSet();
+  };
   /** « Commencer » sur la vidéo : la séance est lancée et s'enchaîne seule jusqu'à la fin. */
   const commencer = () => {
     // Double appui sur « Valider » : le second ne lance pas la série suivante (même règle que « Valider »).
@@ -1508,6 +1520,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         break;
       }
     }
+  // ⏮ : série entamée, il la recommence ; revenue au début, il passe à l'exercice d'avant (demande du 22/12).
+  const recommence = actionFlecheGauche({ enSerie: clockOn, count: repCount, sec: cSec }) === 'recommencer';
+  const flecheOff = !recommence && prevEx < 0;
+  const onFleche = () => {
+    if (recommence) recommencerSerie();
+    else if (prevEx >= 0) jumpTo(prevEx);
+  };
   const partner =
     cx && cx.superset ? active.exercises.find((y, k) => k !== cursor.i && y.superset === cx.superset) : null;
   /** « 60 kg x 10 », « 45 s » ou « PDC x 12 » pour une série de l'exercice x. */
@@ -2050,13 +2069,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   // Choix C du 16/12 : ⏮ rond, grand Commencer / Pause / Reprendre, ⏭ rond (mêmes actions que la rangée).
                   <View style={s.basRangee}>
                     <TouchableOpacity
-                      onPress={() => prevEx >= 0 && jumpTo(prevEx)}
-                      disabled={prevEx < 0}
+                      onPress={onFleche}
+                      disabled={flecheOff}
                       accessibilityRole="button"
-                      accessibilityLabel={t('muscu.wk_col_prev')}
-                      style={[s.basRond, prevEx < 0 && s.basRondOff]}
+                      accessibilityLabel={t(recommence ? 'cook.k.restart' : 'muscu.wk_col_prev')}
+                      style={[s.basRond, flecheOff && s.basRondOff]}
                     >
-                      <Ionicons name="play-skip-back" size={20} color={A.ink} />
+                      <Ionicons name={recommence ? 'refresh' : 'play-skip-back'} size={recommence ? 24 : 20} color={A.ink} />
                     </TouchableOpacity>
                     <View style={s.basGrand}>
                       <BlackButton
