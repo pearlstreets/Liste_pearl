@@ -5,13 +5,13 @@ import { Text, View } from 'react-native';
 import { A, MAX_FONT, useRangeeSens } from './kit';
 import { creerStyles } from '../../ui/apparence';
 
-export default memo(function SectionAccueil({ titre, compteur, children, premier }) {
+export default memo(function SectionAccueil({ titre, compteur, children, premier, titreNoir }) {
   const rangee = useRangeeSens();
   return (
     <View>
       <View style={[s.tete, rangee, premier && { marginTop: 0 }]}>
         <Text
-          style={s.titre}
+          style={[s.titre, titreNoir && s.titreNoir]}
           numberOfLines={1}
           maxFontSizeMultiplier={MAX_FONT}
           accessibilityRole="header"
@@ -45,5 +45,6 @@ const s = creerStyles(() => ({
     textTransform: 'uppercase',
     color: A.muted,
   },
+  titreNoir: { color: A.ink },
   compteur: { fontSize: 12, fontWeight: '700', color: A.muted, fontVariant: ['tabular-nums'] },
 }));
