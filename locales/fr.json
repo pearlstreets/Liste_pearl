@@ -990,7 +990,18 @@
     "keep": "Garder",
     "done": "Commande annulée, remboursement en cours.",
     "tooLate": "Votre commande est déjà en préparation, elle ne peut plus être annulée.",
-    "failed": "L'annulation n'a pas abouti. Réessayez dans un instant."
+    "failed": "L'annulation n'a pas abouti. Réessayez dans un instant.",
+    "delaiPasse": "Le délai d'annulation est dépassé, cette commande ne peut plus être annulée.",
+    "dejaTerminee": "Cette commande est déjà terminée ou annulée.",
+    "dejaPartie": "Votre commande est déjà partie, elle ne peut plus être annulée.",
+    "annulee": "Commande annulée.",
+    "rembourse": "Commande annulée. Remboursement : {{montant}}.",
+    "sansRemboursement": "Commande annulée. Aucun remboursement n'est prévu.",
+    "remboursementEnAttente": "Commande annulée. Le remboursement n'est pas encore confirmé, notre équipe le vérifie.",
+    "partielle": "Une partie de la commande n'a pas pu être annulée. Réessayez dans un instant.",
+    "confirmMontant": "Vous serez remboursé de {{montant}}.",
+    "confirmSans": "Aucun remboursement n'est prévu pour cette annulation.",
+    "confirmNeutre": "Le remboursement dépend des conditions de la boutique."
   },
   "tracking": {
     "pickup": "Boutique",
@@ -5616,5 +5627,23 @@
     "choixTitre": "Ajouter ce partage comme recette ou comme liste de courses ?",
     "choixRecette": "Recette",
     "choixListe": "Liste de courses"
+  },
+  "refus": {
+    "boutiqueFermee": "{{boutique}} est fermée pour le moment et ne prend pas de commande.",
+    "boutiqueIndisponible": "{{boutique}} ne prend pas de commande en ligne pour le moment.",
+    "retraitIndisponible": "{{boutique}} ne propose pas le retrait en magasin pour ces articles.",
+    "retraitArticle": "{{boutique}} ne propose plus le retrait en magasin pour {{article}}. Décochez cet article ou choisissez la livraison.",
+    "minimum": "Le minimum de commande de {{boutique}} n'est pas atteint.",
+    "creneau": "Ce créneau n'est plus disponible chez {{boutique}}. Choisissez-en un autre.",
+    "alcool": "{{boutique}} vend de l'alcool : votre âge doit être vérifié sur votre compte Pearl Streets avant de commander.",
+    "categories": "{{boutique}} : ces articles se commandent séparément, décochez-les puis réessayez : {{article}}",
+    "ecart": "La commande préparée chez {{boutique}} ne correspond pas aux articles affichés. Rien n'a été débité. Réessayez.",
+    "option": "{{article}} : l'option choisie n'est pas disponible chez {{boutique}}. Choisissez-la à nouveau sur la fiche du produit.",
+    "articleIndisponible": "{{article}} n'est plus disponible chez {{boutique}}.",
+    "articleHorsApp": "{{article}} ne peut pas être commandé depuis l'application chez {{boutique}}.",
+    "autre": "La commande chez {{boutique}} n'a pas pu être créée. Rien n'a été débité. Réessayez.",
+    "paiementEnCours": "Le paiement chez {{boutique}} est en cours de confirmation par la banque. Rien ne sera débité deux fois. Réessayez dans quelques minutes.",
+    "verification": "Nous n'avons pas pu vérifier votre commande chez {{boutique}}. Rien de nouveau n'a été débité. Réessayez dans un instant.",
+    "dejaPayee": "Votre commande chez {{boutique}} est déjà payée, elle est dans Mes commandes. Vérifiez votre panier avant de commander à nouveau."
   }
 }

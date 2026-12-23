@@ -230,6 +230,7 @@ export async function logoutUser(opts = {}) {
 const USER_KEYS_TO_REMOVE = [
   KEY_AUTH,
   'SG_PENDING_PAYMENT',
+  'SG_PAIEMENTS_SUSPENS',
   KEY_PROFILE,
   'KEY_ORDER_HISTORY',
   'MARKETPLACE_TOKENS',

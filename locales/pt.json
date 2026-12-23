@@ -990,7 +990,18 @@
     "keep": "Manter",
     "done": "Pedido cancelado, reembolso em andamento.",
     "tooLate": "Seu pedido já está em preparação e não pode mais ser cancelado.",
-    "failed": "O cancelamento não foi concluído. Tente novamente em instantes."
+    "failed": "O cancelamento não foi concluído. Tente novamente em instantes.",
+    "delaiPasse": "O prazo de cancelamento terminou, esta encomenda já não pode ser cancelada.",
+    "dejaTerminee": "Esta encomenda já está concluída ou cancelada.",
+    "dejaPartie": "A sua encomenda já seguiu e já não pode ser cancelada.",
+    "annulee": "Encomenda cancelada.",
+    "rembourse": "Encomenda cancelada. Reembolso: {{montant}}.",
+    "sansRemboursement": "Encomenda cancelada. Não está previsto qualquer reembolso.",
+    "remboursementEnAttente": "Encomenda cancelada. O reembolso ainda não está confirmado, a nossa equipa está a verificar.",
+    "partielle": "Não foi possível cancelar uma parte da encomenda. Tente novamente dentro de momentos.",
+    "confirmMontant": "Será reembolsado em {{montant}}.",
+    "confirmSans": "Não está previsto qualquer reembolso para este cancelamento.",
+    "confirmNeutre": "O reembolso depende das condições da loja."
   },
   "tracking": {
     "pickup": "Loja",
@@ -5622,5 +5633,23 @@
     "choixTitre": "Adicionar como receita ou como lista de compras?",
     "choixRecette": "Receita",
     "choixListe": "Lista de compras"
+  },
+  "refus": {
+    "boutiqueFermee": "{{boutique}} está fechada de momento e não aceita encomendas.",
+    "boutiqueIndisponible": "{{boutique}} não aceita encomendas online de momento.",
+    "retraitIndisponible": "{{boutique}} não oferece levantamento na loja para estes artigos.",
+    "retraitArticle": "{{boutique}} já não oferece levantamento na loja para {{article}}. Desmarque este artigo ou escolha a entrega.",
+    "minimum": "O valor mínimo de encomenda de {{boutique}} não foi atingido.",
+    "creneau": "Este horário já não está disponível em {{boutique}}. Escolha outro.",
+    "alcool": "{{boutique}} vende álcool: a sua idade tem de ser verificada na sua conta Pearl Streets antes de encomendar.",
+    "categories": "{{boutique}}: estes artigos encomendam-se em separado, desmarque-os e tente novamente: {{article}}",
+    "ecart": "A encomenda preparada em {{boutique}} não corresponde aos artigos apresentados. Nada foi cobrado. Tente novamente.",
+    "option": "{{article}}: a opção escolhida não está disponível em {{boutique}}. Escolha-a novamente na página do produto.",
+    "articleIndisponible": "{{article}} já não está disponível em {{boutique}}.",
+    "articleHorsApp": "{{article}} não pode ser encomendado na aplicação em {{boutique}}.",
+    "autre": "Não foi possível criar a encomenda em {{boutique}}. Nada foi cobrado. Tente novamente.",
+    "paiementEnCours": "O banco está a confirmar o seu pagamento em {{boutique}}. Nada será cobrado duas vezes. Tente novamente dentro de alguns minutos.",
+    "verification": "Não conseguimos verificar a sua encomenda em {{boutique}}. Nada de novo foi cobrado. Tente novamente dentro de momentos.",
+    "dejaPayee": "A sua encomenda em {{boutique}} já está paga, encontra-a em As minhas encomendas. Verifique o carrinho antes de encomendar de novo."
   }
 }

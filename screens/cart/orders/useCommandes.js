@@ -1,6 +1,8 @@
 import React from "react";
 import { refusAnnulation } from "../../../lib/annulation";
-import { getMarketplaceOrdersCompte, driveArrive, getDetailCommandeServeur } from "../../../services/orders";
+import { etatDetail, idsAAnnuler, annulationRetraitPossible, lireAnnulationRetrait, bilanAnnulation, lireApercu } from "../../../lib/annulationRetrait";
+import { formatEuros } from "../../../lib/rates";
+import { getMarketplaceOrdersCompte, driveArrive, getDetailCommandeServeur, annulerCommandeRetrait, apercuAnnulation } from "../../../services/orders";
 import { fusionnerHistorique } from "../../../lib/historiqueServeur";
 import { lireDriveCommande, idInterneCommande, driveDetailCommande } from "../../../lib/drive";
 import { cancelDelivery, getDeliveryStatus, addDeliveryTip, reportDeliveryProblem, rateDelivery, DELIVERY_STATUS, getDeliveryStatusInfo } from "../../../services/delivery";
@@ -350,6 +352,57 @@ export function useCommandes(t) {
     );
   }, [t, majCommandeLocale]);
 
+  // Annulation par le client (retrait / drive) : statut réel relu à l'ouverture
+  // du détail (le bouton n'apparaît que si le serveur la permet encore), montant
+  // remboursé annoncé d'après le serveur, avant et après.
+  const [etatsRetrait, setEtatsRetrait] = React.useState({}); // order_id -> etatDetail
+  const [messagesAnnulation, setMessagesAnnulation] = React.useState({}); // orderId -> texte
+  const detailRetraitId = detailOrder && detailOrder.mode === 'collect' ? detailOrder.id : null;
+  React.useEffect(() => {
+    const ids = detailRetraitId != null && Array.isArray(detailOrder.marketplaceOrderIds) ? detailOrder.marketplaceOrderIds : [];
+    if (!ids.length || detailOrder.annulee || detailOrder.cancelRefused) return undefined;
+    let vivant = true;
+    ids.forEach(async (id) => {
+      try {
+        const e = etatDetail(await getDetailCommandeServeur(id));
+        if (vivant && e) setEtatsRetrait((p) => ({ ...p, [String(id)]: e }));
+      } catch (_) {}
+    });
+    return () => { vivant = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detailRetraitId]);
+  const retraitAnnulable = (order) => annulationRetraitPossible(order, etatsRetrait);
+  const annulerRetrait = React.useCallback(async (order) => {
+    const ids = idsAAnnuler(order, etatsRetrait);
+    let lng = null;
+    try { lng = require('../../../i18n').default.language; } catch (_) {}
+    const etat = (v) => setAnnulation(p => ({ ...p, [order.id]: v }));
+    const texte = ({ cle, montant }) => t(cle, { montant: formatEuros(montant, lng) });
+    etat('busy');
+    const apercu = lireApercu(await Promise.all(ids.map((id) => apercuAnnulation(id).catch(() => null))));
+    const garder = () => etat(undefined);
+    Alert.alert(t('cancel.confirmTitle', 'Annuler la commande ?'), texte(apercu), [
+      { text: t('cancel.keep', 'Garder'), style: 'cancel', onPress: garder },
+      { text: t('cancel.button', 'Annuler la commande'), style: 'destructive', onPress: async () => {
+        const resultats = [];
+        for (const id of ids) {
+          let rep = null;
+          try { rep = await annulerCommandeRetrait(id); } catch (_) {}
+          const r = lireAnnulationRetrait(rep);
+          resultats.push(r);
+          // Annulée : ne se propose plus, même si une autre boutique refuse.
+          if (r.ok) setEtatsRetrait(p => ({ ...p, [String(id)]: { ...(p[String(id)] || {}), status: 'cancelled' } }));
+        }
+        const bilan = bilanAnnulation(resultats);
+        setMessagesAnnulation(p => ({ ...p, [order.id]: texte(bilan) }));
+        if (bilan.ok) await majCommandeLocale(order.id, { annulee: true });
+        else if (bilan.definitif) await majCommandeLocale(order.id, { cancelRefused: true });
+        etat(bilan.ok ? 'done' : bilan.definitif ? 'tooLate' : 'failed');
+        if (bilan.ok) loadOrders();
+      } },
+    ], { cancelable: true, onDismiss: garder });
+  }, [t, etatsRetrait, majCommandeLocale, loadOrders]);
+
   // Drive : « Je suis arrivé » prévient la boutique (confirmation d'abord).
   // Idempotent côté serveur : un nouvel essai après un échec est sans risque.
   const [arrivee, setArrivee] = React.useState({}); // orderId -> 'busy' | 'failed'
@@ -440,6 +493,8 @@ export function useCommandes(t) {
         return { step: 0, label: t('orderStatus.confirmed'), color: C_OK(), icon: 'checkmark-circle' };
       }
     }
+    // Retrait annulé depuis l'app, statut serveur pas encore relu.
+    if (order.annulee) return { step: -1, label: t('orderStatus.cancelled'), color: C_ERREUR(), icon: 'close-circle' };
     // For delivery orders, check real delivery status from API
     if (order.mode === 'delivery' && order.deliveryStatus) {
       const apiStatus = deliveryStatuses[order.id];
@@ -460,5 +515,5 @@ export function useCommandes(t) {
     if (minutes < 45) return { step: 3, label: isCollect ? t('orderStatus.waitingPickup') : t('orderStatus.almostThere'), color: C_PROCHE(), icon: isCollect ? 'walk' : 'location' };
     return { step: 4, label: isCollect ? t('orderStatus.collected') : t('orderStatus.delivered'), color: C_OK(), icon: 'checkmark-done' };
   };
-  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, commandesChargees, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, getOrderStatus, arrivee, signalerArrivee };
+  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, commandesChargees, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, arrivee, signalerArrivee };
 }

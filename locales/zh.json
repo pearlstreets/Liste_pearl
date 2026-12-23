@@ -990,7 +990,18 @@
     "keep": "保留订单",
     "done": "订单已取消，正在退款。",
     "tooLate": "您的订单已在准备中，无法再取消。",
-    "failed": "取消未完成，请稍后再试。"
+    "failed": "取消未完成，请稍后再试。",
+    "delaiPasse": "已超过取消期限，此订单无法再取消。",
+    "dejaTerminee": "此订单已完成或已取消。",
+    "dejaPartie": "您的订单已发出，无法再取消。",
+    "annulee": "订单已取消。",
+    "rembourse": "订单已取消。退款金额：{{montant}}。",
+    "sansRemboursement": "订单已取消，没有退款。",
+    "remboursementEnAttente": "订单已取消。退款尚未确认，我们的团队正在核实。",
+    "partielle": "部分订单未能取消，请稍后重试。",
+    "confirmMontant": "您将获得 {{montant}} 退款。",
+    "confirmSans": "此次取消没有退款。",
+    "confirmNeutre": "退款取决于商店的条款。"
   },
   "tracking": {
     "pickup": "商店",
@@ -5616,5 +5627,23 @@
     "choixTitre": "添加为食谱还是购物清单?",
     "choixRecette": "食谱",
     "choixListe": "购物清单"
+  },
+  "refus": {
+    "boutiqueFermee": "{{boutique}} 目前暂停营业，不接受订单。",
+    "boutiqueIndisponible": "{{boutique}} 目前不接受在线订单。",
+    "retraitIndisponible": "{{boutique}} 不支持这些商品到店自取。",
+    "retraitArticle": "{{boutique}} 已不再支持 {{article}} 到店自取。请取消勾选该商品，或选择配送。",
+    "minimum": "未达到 {{boutique}} 的最低订购金额。",
+    "creneau": "{{boutique}} 的该时段已不可用，请选择其他时段。",
+    "alcool": "{{boutique}} 销售酒类：下单前需要在您的 Pearl Streets 账户中验证年龄。",
+    "categories": "{{boutique}}：以下商品需要分开下单，请取消勾选后重试：{{article}}",
+    "ecart": "{{boutique}} 生成的订单与显示的商品不一致。未扣款，请重试。",
+    "option": "{{article}}：所选规格在 {{boutique}} 不可用，请在商品页面重新选择。",
+    "articleIndisponible": "{{article}} 在 {{boutique}} 已无法购买。",
+    "articleHorsApp": "{{article}} 无法通过应用在 {{boutique}} 订购。",
+    "autre": "无法在 {{boutique}} 创建订单。未扣款，请重试。",
+    "paiementEnCours": "银行正在确认您在 {{boutique}} 的付款，不会重复扣款。请几分钟后再试。",
+    "verification": "我们无法核实您在 {{boutique}} 的订单，没有产生新的扣款。请稍后再试。",
+    "dejaPayee": "您在 {{boutique}} 的订单已付款，可在“我的订单”中查看。再次下单前请检查购物车。"
   }
 }

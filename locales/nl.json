@@ -990,7 +990,18 @@
     "keep": "Behouden",
     "done": "Bestelling geannuleerd, terugbetaling loopt.",
     "tooLate": "Uw bestelling wordt al voorbereid en kan niet meer worden geannuleerd.",
-    "failed": "De annulering is niet gelukt. Probeer het zo opnieuw."
+    "failed": "De annulering is niet gelukt. Probeer het zo opnieuw.",
+    "delaiPasse": "De annuleringstermijn is verstreken, deze bestelling kan niet meer worden geannuleerd.",
+    "dejaTerminee": "Deze bestelling is al afgerond of geannuleerd.",
+    "dejaPartie": "Uw bestelling is al onderweg en kan niet meer worden geannuleerd.",
+    "annulee": "Bestelling geannuleerd.",
+    "rembourse": "Bestelling geannuleerd. Terugbetaling: {{montant}}.",
+    "sansRemboursement": "Bestelling geannuleerd. Er volgt geen terugbetaling.",
+    "remboursementEnAttente": "Bestelling geannuleerd. De terugbetaling is nog niet bevestigd, ons team controleert dit.",
+    "partielle": "Een deel van de bestelling kon niet worden geannuleerd. Probeer het zo opnieuw.",
+    "confirmMontant": "U krijgt {{montant}} terugbetaald.",
+    "confirmSans": "Voor deze annulering volgt geen terugbetaling.",
+    "confirmNeutre": "De terugbetaling hangt af van de voorwaarden van de winkel."
   },
   "tracking": {
     "pickup": "Winkel",
@@ -5616,5 +5627,23 @@
     "choixTitre": "Toevoegen als recept of als boodschappenlijst?",
     "choixRecette": "Recept",
     "choixListe": "Boodschappenlijst"
+  },
+  "refus": {
+    "boutiqueFermee": "{{boutique}} is momenteel gesloten en neemt geen bestellingen aan.",
+    "boutiqueIndisponible": "{{boutique}} neemt momenteel geen onlinebestellingen aan.",
+    "retraitIndisponible": "{{boutique}} biedt voor deze artikelen geen afhaling in de winkel aan.",
+    "retraitArticle": "{{boutique}} biedt voor {{article}} geen afhaling in de winkel meer aan. Vink dit artikel uit of kies voor bezorging.",
+    "minimum": "Het minimale bestelbedrag van {{boutique}} is niet bereikt.",
+    "creneau": "Dit tijdslot is niet meer beschikbaar bij {{boutique}}. Kies een ander tijdslot.",
+    "alcool": "{{boutique}} verkoopt alcohol: uw leeftijd moet in uw Pearl Streets-account zijn geverifieerd voordat u bestelt.",
+    "categories": "{{boutique}}: deze artikelen moeten apart worden besteld. Vink ze uit en probeer het opnieuw: {{article}}",
+    "ecart": "De bestelling die bij {{boutique}} is klaargezet, komt niet overeen met de getoonde artikelen. Er is niets afgeschreven. Probeer het opnieuw.",
+    "option": "{{article}}: de gekozen optie is niet beschikbaar bij {{boutique}}. Kies deze opnieuw op de productpagina.",
+    "articleIndisponible": "{{article}} is niet meer beschikbaar bij {{boutique}}.",
+    "articleHorsApp": "{{article}} kan bij {{boutique}} niet via de app worden besteld.",
+    "autre": "De bestelling bij {{boutique}} kon niet worden aangemaakt. Er is niets afgeschreven. Probeer het opnieuw.",
+    "paiementEnCours": "De bank bevestigt uw betaling bij {{boutique}}. Er wordt niets dubbel afgeschreven. Probeer het over een paar minuten opnieuw.",
+    "verification": "We konden uw bestelling bij {{boutique}} niet controleren. Er is niets nieuws afgeschreven. Probeer het zo opnieuw.",
+    "dejaPayee": "Uw bestelling bij {{boutique}} is al betaald, u vindt deze in Mijn bestellingen. Controleer uw winkelwagen voordat u opnieuw bestelt."
   }
 }

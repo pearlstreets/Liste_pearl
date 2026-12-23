@@ -157,6 +157,17 @@ export function getDetailCommandeServeur(orderId) {
   return apiGet(`/users/orders/fulfilled/${encodeURIComponent(orderId)}/`);
 }
 
+// Annulation par le client (retrait / drive), par référence ou pk. HTTP 200 même
+// en refus : { status: false, reason } (lu par lib/annulationRetrait.js).
+export function annulerCommandeRetrait(orderId) {
+  return apiPost(`/users/orders/cancel/${encodeURIComponent(orderId)}/`, {});
+}
+
+// Ce que le client récupérerait en annulant maintenant (lecture seule).
+export function apercuAnnulation(orderId) {
+  return apiGet(`/users/cancellation-preview/order/${encodeURIComponent(orderId)}/`);
+}
+
 // Drive : « Je suis arrivé ». orderId = identifiant INTERNE (pk numérique),
 // lu par getDetailCommandeServeur. Idempotent côté serveur. Rend { ok, status, data }.
 export function driveArrive(orderId) {

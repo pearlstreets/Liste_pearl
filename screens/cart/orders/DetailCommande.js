@@ -1,11 +1,14 @@
 import React from "react";
 import { annulationPossible } from "../../../lib/annulation";
 import { ajouterAuPanier, champsCommande } from "../../../lib/panier";
+import { avecOptions, choisirOption, optionsManquantes, sansOptionConnue } from "../../../lib/recommander";
+import { cleVariante, optionEpuisee } from "../../../lib/variantes";
+import { getProductOptions } from "../../../services/products";
 import { DELIVERY_STATUS } from "../../../services/delivery";
 import LiveDeliveryMap from "../../../components/LiveDeliveryMap";
 import { DeviceEventEmitter, Linking } from 'react-native';
 import Modal from '../../../components/DeuxEcrans';
-import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView, Animated } from "react-native";
+import { Alert, View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView, Animated } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "./PoigneePage";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -32,7 +35,8 @@ const numeroAppel = (n) => String(n || '').replace(/[^\d+]/g, '');
 const ZONE_FERMER = { marginTop: -8, marginBottom: -8 };
 
 export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecommande }) {
-  const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
+  const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
+  const [optionsEnLecture, setOptionsEnLecture] = React.useState(false);
   // Commande livrée ouverte : avis sur le store proposé après un court instant, au plus une fois tous les
   // 120 jours (services/avisStore.js), jamais pendant le paiement d'un pourboire.
   const stDetail = detailOrder ? (deliveryStatuses[detailOrder.id]?.status || detailOrder.deliveryStatus) : null;
@@ -292,13 +296,15 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                 );
               })()}
 
-              {/* Annuler la commande : livraison encore en attente seulement ;
-                  le serveur a le dernier mot (messages neutres). */}
+              {/* Annuler la commande : livraison encore en attente, ou retrait pas
+                  encore préparé ; le serveur a le dernier mot (messages neutres). */}
               {(() => {
                 const etat = annulation[detailOrder.id];
+                const retrait = detailOrder.mode === 'collect';
                 const bouton = etat !== 'done' && etat !== 'tooLate'
-                  && annulationPossible(detailOrder, deliveryStatuses[detailOrder.id]);
-                const msg = etat === 'done' ? t('cancel.done', 'Commande annulée, remboursement en cours.')
+                  && (retrait ? retraitAnnulable(detailOrder) : annulationPossible(detailOrder, deliveryStatuses[detailOrder.id]));
+                const msg = retrait ? (etat && etat !== 'busy' ? messagesAnnulation[detailOrder.id] : '')
+                  : etat === 'done' ? t('cancel.done', 'Commande annulée, remboursement en cours.')
                   : etat === 'tooLate' ? t('cancel.tooLate', 'Votre commande est déjà en préparation, elle ne peut plus être annulée.')
                   : etat === 'failed' ? t('cancel.failed', "L'annulation n'a pas abouti. Réessayez dans un instant.")
                   : '';
@@ -308,7 +314,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                     {msg ? <TexteEquilibre style={profStyles.cancelMsg}>{msg}</TexteEquilibre> : null}
                     {bouton ? (
                       <TouchableOpacity activeOpacity={0.85} disabled={etat === 'busy'}
-                        onPress={() => annulerCommande(detailOrder.id)} style={profStyles.cancelBtn}
+                        onPress={() => (retrait ? annulerRetrait(detailOrder) : annulerCommande(detailOrder.id))} style={profStyles.cancelBtn}
                         accessibilityRole="button" accessibilityLabel={t('cancel.button', 'Annuler la commande')}>
                         {etat === 'busy' ? <ActivityIndicator color={THEME.danger} /> : (
                           <Text style={profStyles.cancelBtnTxt}>{t('cancel.button', 'Annuler la commande')}</Text>
@@ -377,6 +383,14 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   }));
                   setReorderItems(items);
                   setReorderVisible(true);
+                  // Option absente (commande revenue du serveur) : relue sur la fiche.
+                  const aLire = sansOptionConnue(items);
+                  if (aLire.length) {
+                    setOptionsEnLecture(true);
+                    Promise.all(aLire.map(async it => [String(it.productId), await getProductOptions(it.productId, it.companyId).catch(() => null)]))
+                      .then(lus => setReorderItems(prev => avecOptions(prev, Object.fromEntries(lus))))
+                      .finally(() => setOptionsEnLecture(false));
+                  }
                 }}
                 style={profStyles.primaryBtn}
               >
@@ -427,6 +441,22 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   <View style={profStyles.reorderBody}>
                     <Text style={profStyles.reorderName}>{item.name}</Text>
                     {item.shop ? <Text style={profStyles.reorderShop}>{item.shop}</Text> : null}
+                    {item.options ? (
+                      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }} accessibilityLabel={t('stock.chooseOption', 'Choisissez une option')}>
+                        {item.options.map(o => {
+                          const choisie = !!item.variant && cleVariante(item.variant) === cleVariante(o);
+                          const epuisee = optionEpuisee(o);
+                          return (
+                            <TouchableOpacity key={cleVariante(o)} disabled={epuisee}
+                              onPress={() => setReorderItems(prev => choisirOption(prev, item.id, o))}
+                              style={[profStyles.selectAllPill, { marginRight: 0 }, choisie && { borderColor: MARCHE.vert }, epuisee && { opacity: 0.4 }]}
+                              accessibilityRole="button" accessibilityState={{ selected: choisie, disabled: epuisee }}>
+                              <Text style={profStyles.selectAllTxt}>{o.title}</Text>
+                            </TouchableOpacity>
+                          );
+                        })}
+                      </View>
+                    ) : null}
                   </View>
                   <View style={profStyles.reorderSide}>
                     <Text style={profStyles.reorderQty}>x{item.qty||1}</Text>
@@ -450,6 +480,8 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                     ...champsCommande(it),
                   }));
                   if (!selected.length) return;
+                  const sansOption = optionsManquantes(reorderItems);
+                  if (sansOption.length) { Alert.alert(t('stock.chooseOption', 'Choisissez une option'), sansOption.join('\n')); return; }
                   // Panier existant GARDÉ : les articles recommandés s'y ajoutent.
                   let existant = [];
                   try { const rawC = await AsyncStorage.getItem(KEY_CART); const luC = rawC ? JSON.parse(rawC) : []; if (Array.isArray(luC)) existant = luC; } catch (e) {}
@@ -462,7 +494,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   allerA(navigation, 'cart');
                   if (typeof apresRecommande === 'function') apresRecommande();
                 }}
-                disabled={!reorderItems.some(it => it.selected)}
+                disabled={optionsEnLecture || !reorderItems.some(it => it.selected)}
                 style={[profStyles.primaryBtn, !reorderItems.some(it => it.selected) && profStyles.primaryBtnDisabled]}
               >
                 <Ionicons name="cart-outline" size={18} color={MARCHE.ink} />
