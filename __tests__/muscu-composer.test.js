@@ -238,6 +238,32 @@ describe('semaine de montée', () => {
     const plan = weekPlan(p, [], [0, 2, 4], 0, { 0: { dayId: c } }, LUN);
     expect([plan[0].id, plan[2].id, plan[4].id]).toEqual([c, b, a]);
   });
+  test('séance manquée faite plus tard : échangée aussi avec un jour passé', () => {
+    const p = programmeDe(tirerSemaine(depart([0, 2, 4]), ctx()), profil(), 3);
+    const [a, b, c] = p.days.map((d) => d.id);
+    const plan = weekPlan(p, [], [0, 2, 4], 2, { 2: { dayId: a } }, LUN);
+    expect([plan[0].id, plan[2].id, plan[4].id]).toEqual([b, a, c]);
+  });
+  test('séance affichée : jamais deux fois le même exercice, variantes comprises', () => {
+    for (const level of ['debutant', 'intermediaire', 'avance'])
+      for (const theme of THEMES)
+        for (const owned of [NU, ownedAt('maison'), SALLE])
+          for (let n = 1; n <= 15; n++) {
+            const pr = profil({ level, place: owned === SALLE ? 'salle' : 'maison' });
+            const c = { ...ctx({}, owned, n), profile: pr };
+            let j = tirerSeance(changerTheme(depart([0]), 0, theme, c), 0, c);
+            const sansDoublon = () => {
+              const l = ids(montee(programmeDe(j, pr, 1), pr, owned).program.days[0]);
+              expect(new Set(l).size).toBe(l.length);
+              return l;
+            };
+            const affiches = sansDoublon();
+            j = autreExercice(j, 0, n % j[0].exercises.length, c, affiches);
+            sansDoublon();
+            ['dips', 'dips-banc', 'pompes'].forEach((id) => (j = ajouterExercice(j, 0, id, pr)));
+            sansDoublon();
+          }
+  });
   test('sans `fixe`, la rotation ne change pas', () => {
     const p = buildProgram({ days: 3 });
     expect(cleanProgram(p).fixe).toBeUndefined();
@@ -289,6 +315,12 @@ describe('branchements', () => {
     expect(panneau.match(/onPress=\{\(\) => setComposer\(true\)\}/g)).toHaveLength(2);
     expect(panneau.match(/\{feuilleComposer\}/g)).toHaveLength(2);
     expect(panneau).toMatch(/\[brouillon, setBrouillon\] = useState\(null\)/);
+  });
+  test('brouillon vidé quand le programme ou les jours changent', () => {
+    expect(panneau).toMatch(/setBrouillon\(null\);\s+setJourCompose\(null\);\s+\}, \[semaineActuelle\]\)/);
+  });
+  test('« Mettre au repos » garde le jour affiché', () => {
+    expect(feuille).toMatch(/setJour\(w\);\s+modifier\(\(c\) => mettreAuRepos\(c, w\)\)/);
   });
   test('rien n’est écrit avant « Utiliser ma semaine »', () => {
     expect(feuille).not.toMatch(/setProgram|patchProfile|replaceProgram/);

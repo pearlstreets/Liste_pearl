@@ -29,6 +29,7 @@ import {
   ajouterExercice,
   ajouterSeance,
   autreExercice,
+  avecVariantes,
   changerTheme,
   joursActifs,
   manque,
@@ -196,6 +197,14 @@ export default function ComposerSheet({ visible, onClose, brouillon, setBrouillo
   const j = jours[w];
   const ctx = { profile, today, ownedFor };
   const long = (i) => t(`days.long.${i}`);
+  // Mots courts : les 5 thèmes tiennent sur une rangée d'iPhone.
+  const puces = {
+    full: t('muscu.co_full', 'Tout'),
+    haut: t('muscu.co_haut', 'Haut'),
+    bas: t('muscu.co_bas', 'Bas'),
+    push: t('muscu.split_push'),
+    pull: t('muscu.split_pull'),
+  };
 
   const vu = j.actif && apercu ? apercu.days[actifs.indexOf(w)] : null;
   const affiche = (x, i) => (vu && vu.exercises.find((y) => y.src === i)) || x;
@@ -323,7 +332,7 @@ export default function ComposerSheet({ visible, onClose, brouillon, setBrouillo
               {THEMES.map((th) => (
                 <ChipToggle
                   key={th}
-                  label={t(`muscu.split_${th}`)}
+                  label={puces[th]}
                   on={themeDe(j.split) === th}
                   onPress={() => {
                     selection();
@@ -377,6 +386,8 @@ export default function ComposerSheet({ visible, onClose, brouillon, setBrouillo
               label={t('muscu.co_repos', 'Mettre au repos')}
               onPress={() => {
                 selection();
+                // Le jour affiché reste le même : on voit « Repos », pas un autre jour.
+                setJour(w);
                 modifier((c) => mettreAuRepos(c, w));
               }}
               style={s.lienRepos}
@@ -394,7 +405,7 @@ export default function ComposerSheet({ visible, onClose, brouillon, setBrouillo
         }}
         place={ownedFor(j)}
         title={t('muscu.pg_addExercise')}
-        exclude={[...j.exercises.map((x) => x.exId), ...affiches]}
+        exclude={[...avecVariantes([...j.exercises.map((x) => x.exId), ...affiches])]}
       />
     </Sheet>
   );
@@ -432,8 +443,20 @@ const s = creerStyles(() => ({
   jour: { ...TYPE.title, fontSize: 20, lineHeight: 26, fontWeight: '800', color: A.ink, flexShrink: 1 },
   duree: { fontSize: 14, fontWeight: '700', color: A.muted, marginLeft: ESPACE.s },
   themes: { marginTop: ESPACE.s, marginHorizontal: -ESPACE.l, flexGrow: 0 },
-  themesIn: { flexDirection: 'row', paddingHorizontal: ESPACE.l },
-  puce: { height: TAILLES.boutonPetit, marginBottom: 0 },
+  themesIn: {
+    flexDirection: 'row',
+    flexGrow: 1,
+    justifyContent: 'space-between',
+    gap: ESPACE.xs,
+    paddingHorizontal: ESPACE.l,
+  },
+  puce: {
+    height: TAILLES.boutonPetit,
+    minWidth: TAILLES.boutonPetit,
+    paddingHorizontal: ESPACE.s,
+    marginRight: 0,
+    marginBottom: 0,
+  },
   puceOff: { backgroundColor: A.rest },
   ligne: { minHeight: 52, flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.xs },
   ligneSep: { borderTopWidth: 1, borderTopColor: A.line },

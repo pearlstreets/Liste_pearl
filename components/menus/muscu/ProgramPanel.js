@@ -4,7 +4,7 @@
 // déplacée à un autre jour, modèles de programme et bibliothèque d'exercices.
 // Séries, repos et durée affichés : toujours ceux de la semaine (plan du contexte), les mêmes que la séance.
 // Rendu dans le ScrollView du parent : pas de défilement vertical ici.
-import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { Stepper, GhostButton, Field } from '../ui';
@@ -175,6 +175,15 @@ export default function ProgramPanel() {
   const [composer, setComposer] = useState(false);
   const [brouillon, setBrouillon] = useState(null);
   const [jourCompose, setJourCompose] = useState(null);
+  // Programme ou jours changés ailleurs (modèle, « Recréer », à la main) : le brouillon repart de la nouvelle semaine.
+  const semaineActuelle = useMemo(
+    () => JSON.stringify([program ? program.days : null, weekdays]),
+    [program, weekdays]
+  );
+  useEffect(() => {
+    setBrouillon(null);
+    setJourCompose(null);
+  }, [semaineActuelle]);
   const fromLibrary = useRef(false);
   // Mode modification de la semaine et ligne dépliée (index de jour de semaine, null = automatique).
   const [editing, setEditing] = useState(false);
