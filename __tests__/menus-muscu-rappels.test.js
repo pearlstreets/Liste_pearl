@@ -189,13 +189,83 @@ describe('séances déplacées ou déjà faites', () => {
     expect(iso(reprise.trigger.date)).toBe('2026-12-26');
   });
 
-  it('journal vide : hebdomadaire, sauf les jours touchés par un déplacement', () => {
-    const out = seances(calendrier({ muscu: deplacee }));
-    const par = Object.fromEntries(
-      out.map((x) => [x.identifier.slice(-1), x.trigger.type === 'date' ? iso(x.trigger.date) : 'hebdo'])
-    );
-    // Mercredi : seulement à partir de la semaine suivante. Jeudi : une fois, cette semaine.
-    expect(par).toEqual({ 0: 'hebdo', 2: '2026-12-23', 3: '2026-12-17', 4: 'hebdo' });
+  // Jour de semaine (0 = lundi) → 'hebdo' ou dates programmées, dans l'ordre.
+  const parJour = (out) => {
+    const par = {};
+    for (const x of seances(out)) {
+      const d = x.identifier.slice('menus-rappel-seance-'.length)[0];
+      if (x.trigger.type === 'date') (par[d] = par[d] || []).push(iso(x.trigger.date));
+      else par[d] = 'hebdo';
+    }
+    return par;
+  };
+  const suiviFait = (...jours) => ({
+    jours: Object.fromEntries(
+      jours.map((d) => [d, { repas: [], seance: { faite: true, minutes: 40 } }])
+    ),
+  });
+
+  it('journal vide : hebdomadaire, et les jours déplacés continuent les semaines suivantes', () => {
+    const out = calendrier({ muscu: deplacee });
+    // Mercredi : à partir de la semaine suivante, plusieurs semaines. Jeudi : une fois, cette semaine.
+    expect(parJour(out)).toEqual({
+      0: 'hebdo',
+      2: ['2026-12-23', '2026-12-30', '2027-01-06', '2027-01-13'],
+      3: ['2026-12-17'],
+      4: 'hebdo',
+    });
+    const ids = out.map((x) => x.identifier);
+    expect(new Set(ids).size).toBe(ids.length);
+    // Rouverte le lendemain du mercredi déplacé : tout redevient hebdomadaire.
+    const apres = calendrier({ muscu: deplacee, now: new Date(2026, 11, 17, 20, 0) });
+    expect(parJour(apres)).toEqual({ 0: 'hebdo', 2: 'hebdo', 4: 'hebdo' });
+  });
+
+  it('journal vide : une autre semaine déjà passée est sautée, sans perdre les suivantes', () => {
+    const moves = { '2026-12-16': 'skip', '2026-12-23': 'skip', '2027-01-06': 'rest' };
+    expect(parJour(calendrier({ muscu: { ...fiche, moves } }))[2]).toEqual([
+      '2026-12-30',
+      '2027-01-13',
+    ]);
+  });
+
+  it('journal vide et une coche ancienne : rappels hebdomadaires toujours programmés', () => {
+    const out = calendrier({ suivi: suiviFait('2026-11-02') });
+    expect(parJour(out)).toEqual({ 0: 'hebdo', 2: 'hebdo', 4: 'hebdo' });
+    expect(manquees(out)).toEqual(['2026-12-16', '2026-12-18', '2026-12-21']);
+    expect(out.some((x) => x.identifier === 'menus-rappel-reprise')).toBe(false);
+  });
+
+  it('journal vide et séance cochée aujourd’hui : seul ce jour se tait', () => {
+    const out = calendrier({ suivi: suiviFait('2026-12-16') });
+    expect(parJour(out)).toEqual({
+      0: 'hebdo',
+      2: ['2026-12-23', '2026-12-30', '2027-01-06', '2027-01-13'],
+      4: 'hebdo',
+    });
+    expect(manquees(out)).toEqual(['2026-12-18', '2026-12-21']);
+  });
+
+  it('journal rempli : une séance cochée à la main repousse l’absence', () => {
+    const out = calendrier({ log: [{ date: '2026-12-09' }], suivi: suiviFait('2026-12-14') });
+    expect(dates(out)).toEqual(['2026-12-16', '2026-12-18']);
+    const reprise = out.find((x) => x.identifier === 'menus-rappel-reprise');
+    expect(iso(reprise.trigger.date)).toBe('2026-12-19');
+  });
+
+  it('place limitée : les dates les plus lointaines partent en premier, jamais les autres rappels', () => {
+    const tout = calendrier({ muscu: deplacee });
+    const juste = calendrier({ muscu: deplacee, place: tout.length - 2 });
+    expect(juste).toHaveLength(tout.length - 2);
+    expect(parJour(juste)[2]).toEqual(['2026-12-23', '2026-12-30']);
+    const plein = calendrier({ muscu: deplacee, place: 0 });
+    expect(parJour(plein)).toEqual({
+      0: 'hebdo',
+      2: ['2026-12-23'],
+      3: ['2026-12-17'],
+      4: 'hebdo',
+    });
+    expect(manquees(plein)).toEqual(manquees(tout));
   });
 
   it('déplacement vers une séance disparue du programme : ignoré, comme dans la semaine affichée', () => {
@@ -206,4 +276,3 @@ describe('séances déplacées ou déjà faites', () => {
     expect(dates(out)).toEqual(['2026-12-16', '2026-12-18']);
   });
 });
-

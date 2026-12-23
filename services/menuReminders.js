@@ -16,7 +16,7 @@ const suiviMenus = () => require('../lib/menus/suivi');
 import {
   anyReminderOn,
   buildReminderSchedule,
-  journalAvecSuivi,
+  placeRappels,
   seancesDuSuivi,
   reminderTarget,
   REMINDER_ID_PREFIX,
@@ -133,16 +133,17 @@ async function creerCanal(nat) {
   } catch {}
 }
 
-async function nosRappels(nat) {
+async function programmees(nat) {
   try {
     const tout = await nat.getAllScheduledNotificationsAsync();
-    return (Array.isArray(tout) ? tout : [])
-      .map((x) => x && x.identifier)
-      .filter((id) => typeof id === 'string' && id.startsWith(REMINDER_ID_PREFIX));
+    return (Array.isArray(tout) ? tout : []).map((x) => x && x.identifier);
   } catch {
     return [];
   }
 }
+
+const estRappel = (id) => typeof id === 'string' && id.startsWith(REMINDER_ID_PREFIX);
+const nosRappels = async (nat) => (await programmees(nat)).filter(estRappel);
 
 async function annuler(nat, ids) {
   for (const id of ids) {
@@ -153,7 +154,7 @@ async function annuler(nat, ids) {
 }
 
 // Calendrier voulu : vide si aucun rappel n'est actif ou si la permission manque sur cet appareil.
-async function calendrierVoulu(permission) {
+async function calendrierVoulu(permission, place) {
   const reminders = await stockageMenus().loadReminders();
   if (!permission.granted || !anyReminderOn(reminders)) return [];
   const [plan, myRecipes, muscu, log, program, suivi] = await Promise.all([
@@ -175,7 +176,9 @@ async function calendrierVoulu(permission) {
     t: traduire,
     muscu,
     program,
-    log: journalAvecSuivi(log, suivi),
+    log,
+    suivi,
+    place,
   });
 }
 
@@ -199,10 +202,11 @@ async function appliquer() {
   const gen = generation;
   try {
     const permission = await getMenuReminderPermission();
-    const voulu = await calendrierVoulu(permission);
+    const toutes = await programmees(nat);
+    const anciens = toutes.filter(estRappel);
+    const voulu = await calendrierVoulu(permission, placeRappels(toutes.length - anciens.length));
     if (gen !== generation) return;
     const ids = new Set(voulu.map((x) => x.identifier));
-    const anciens = await nosRappels(nat);
     await annuler(
       nat,
       anciens.filter((id) => !ids.has(id))
