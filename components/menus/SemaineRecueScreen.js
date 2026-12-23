@@ -58,7 +58,7 @@ function Plat({ meal, onAdd }) {
   );
 }
 
-export default function SemaineRecueScreen({ code, onClose }) {
+export default function SemaineRecueScreen({ code, onClose, onComposer }) {
   const t = useT();
   const { catalogStatus } = useMenus();
   const [lecture, setLecture] = useState({ etat: 'chargement' });
@@ -158,7 +158,12 @@ export default function SemaineRecueScreen({ code, onClose }) {
       </View>
       {contenu}
       {choix ? (
-        <PlanPickSheet recipe={choix.recipe} onClose={() => setChoix(null)} onDone={choix.fait} />
+        <PlanPickSheet
+          recipe={choix.recipe}
+          onClose={() => setChoix(null)}
+          onDone={choix.fait}
+          onComposer={onComposer}
+        />
       ) : null}
     </View>
   );

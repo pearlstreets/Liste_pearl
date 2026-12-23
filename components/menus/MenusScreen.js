@@ -518,7 +518,7 @@ function Inner({ navigation, route }) {
             <SharedWeekScreen weeks={sharedWeeks} onClose={pop} />
           ) : null}
           {top.type === 'receivedWeek' ? (
-            <SemaineRecueScreen key={top.code} code={top.code} onClose={pop} />
+            <SemaineRecueScreen key={top.code} code={top.code} onClose={pop} onComposer={goWeek} />
           ) : null}
         </View>
       ) : null}

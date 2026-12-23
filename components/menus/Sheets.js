@@ -353,7 +353,7 @@ export const BudgetUpdateSheet = memo(function BudgetUpdateSheet({ onClose, onUp
 });
 
 /** Choisir le repas du plan où poser une recette personnelle. */
-export const PlanPickSheet = memo(function PlanPickSheet({ recipe, onClose, onDone }) {
+export const PlanPickSheet = memo(function PlanPickSheet({ recipe, onClose, onDone, onComposer }) {
   const t = useT();
   const { plan, swap, texts, warningOf } = useMenus();
   const meals = ((plan && plan.meals) || []).filter((x) => x && !x.leftoverOf);
@@ -371,6 +371,7 @@ export const PlanPickSheet = memo(function PlanPickSheet({ recipe, onClose, onDo
           icon="calendar-outline"
           title={t('myRecipes.noPlanTitle')}
           text={t('myRecipes.noPlanText')}
+          action={onComposer ? <PrimaryButton label={t('week.compose')} onPress={onComposer} /> : null}
         />
       ) : (
         <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
