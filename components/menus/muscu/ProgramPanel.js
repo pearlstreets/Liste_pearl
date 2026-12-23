@@ -67,8 +67,6 @@ const repsRange = (x, ex, t) => {
 };
 
 /** Image de l'exercice, ou une icône sobre (exercice personnel, sans animation). */
-const EX_VUS = 3;
-
 const Vignette = memo(function Vignette({ exId, style }) {
   const anim = animFor(exId);
   if (anim && anim.poster) return <AnimPoster anim={anim} style={[s.poster, style]} />;
@@ -188,8 +186,6 @@ export default function ProgramPanel({ onReinitialiser }) {
   // Mode modification de la semaine et ligne dépliée (index de jour de semaine, null = automatique).
   const [editing, setEditing] = useState(false);
   const [openW, setOpenW] = useState(null);
-  // Séance ouverte : 3 exercices, puis « Et N autres exercices » pour tout voir.
-  const [tousEx, setTousEx] = useState(false);
   // Matériel manquant (aussi dans les réglages) : nombre affiché sur le lien, détail dans une feuille.
   const [sport] = useSportPrefs();
   const [materielOpen, setMaterielOpen] = useState(false);
@@ -581,23 +577,14 @@ export default function ProgramPanel({ onReinitialiser }) {
                 <TexteEquilibre style={s.emptyDay}>{t('muscu.pg_emptyDay')}</TexteEquilibre>
               )
             ) : day.exercises.length ? (
-              <>
-                {(tousEx ? day.exercises : day.exercises.slice(0, EX_VUS)).map((x, i) => (
-                  <ExerciseLine
-                    key={`${x.exId}-${i}`}
-                    x={x}
-                    first={i === 0}
-                    onPress={() => setDetail(x.exId)}
-                  />
-                ))}
-                {!tousEx && day.exercises.length > EX_VUS ? (
-                  <TextLink
-                    label={t('muscu.td_more', { count: day.exercises.length - EX_VUS })}
-                    onPress={() => setTousEx(true)}
-                    style={s.plusEx}
-                  />
-                ) : null}
-              </>
+              day.exercises.map((x, i) => (
+                <ExerciseLine
+                  key={`${x.exId}-${i}`}
+                  x={x}
+                  first={i === 0}
+                  onPress={() => setDetail(x.exId)}
+                />
+              ))
             ) : (
               <TexteEquilibre style={s.emptyDay}>{t('muscu.pg_emptyDay')}</TexteEquilibre>
             )}
@@ -971,7 +958,6 @@ const s = creerStyles(() => ({
   },
   tagTxt: { fontSize: 12, fontWeight: '800', color: MARCHE.surAccent },
   ronds: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.m, marginBottom: ESPACE.s },
-  plusEx: { alignSelf: 'center', marginTop: ESPACE.xs },
   exLine: { minHeight: 44, flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.s },
   exLineSep: { borderTopWidth: 1, borderTopColor: A.line },
   poster: { marginRight: 12 },
