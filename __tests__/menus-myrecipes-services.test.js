@@ -18,7 +18,7 @@ jest.mock(
   }),
   { virtual: true }
 );
-jest.mock('expo-image-picker', () => ({}), { virtual: true });
+jest.mock('expo-image-picker', () => ({}));
 const mockList = [];
 jest.mock('../lib/menus/storage', () => ({
   loadMyRecipes: async () => mockList,
@@ -27,7 +27,12 @@ jest.mock('../lib/menus/storage', () => ({
 
 import * as mockFs from 'expo-file-system/legacy';
 import { importRecipe, uploadRecipePhoto, extractUrl } from '../services/myRecipesApi';
-import { persistPhoto, photoSources, flushPendingPhotos, deletePhotoFile } from '../services/recipePhotos';
+import {
+  persistPhoto,
+  photoSources,
+  flushPendingPhotos,
+  deletePhotoFile,
+} from '../services/recipePhotos';
 import { setMyRecipePhotoUrl } from '../lib/menus/storage';
 
 beforeEach(() => {
@@ -72,10 +77,13 @@ describe('photos', () => {
     expect(await persistPhoto('file:///tmp/b.jpg')).toBeNull();
   });
   test('ordre d affichage : local puis compte', () => {
-    expect(photoSources({ custom: true, photoFile: 'menus-photos/a.jpg', photoUrl: 'https://x.fr/a.jpg' })).toEqual([
-      'file:///docs/menus-photos/a.jpg',
-      'https://x.fr/a.jpg',
-    ]);
+    expect(
+      photoSources({
+        custom: true,
+        photoFile: 'menus-photos/a.jpg',
+        photoUrl: 'https://x.fr/a.jpg',
+      })
+    ).toEqual(['file:///docs/menus-photos/a.jpg', 'https://x.fr/a.jpg']);
     expect(photoSources({ id: 'catalogue' })).toEqual([]);
     expect(photoSources(null)).toEqual([]);
   });
@@ -87,11 +95,18 @@ describe('photos', () => {
     mockList.push({ id: 'my-1', photoFile: 'menus-photos/a.jpg', photoUrl: null });
     mockUpload.mockResolvedValue({ ok: true, status: 200, data: { url: 'https://x.fr/a.jpg' } });
     const l = await flushPendingPhotos();
-    expect(setMyRecipePhotoUrl).toHaveBeenCalledWith('my-1', 'https://x.fr/a.jpg', 'menus-photos/a.jpg');
+    expect(setMyRecipePhotoUrl).toHaveBeenCalledWith(
+      'my-1',
+      'https://x.fr/a.jpg',
+      'menus-photos/a.jpg'
+    );
     expect(l[0].photoUrl).toBe('https://x.fr/a.jpg');
   });
   test('hors ligne : arrêt au premier échec, rien de perdu', async () => {
-    mockList.push({ id: 'my-1', photoFile: 'menus-photos/a.jpg' }, { id: 'my-2', photoFile: 'menus-photos/b.jpg' });
+    mockList.push(
+      { id: 'my-1', photoFile: 'menus-photos/a.jpg' },
+      { id: 'my-2', photoFile: 'menus-photos/b.jpg' }
+    );
     mockUpload.mockRejectedValue(new Error('net'));
     expect(await flushPendingPhotos()).toBeNull();
     expect(mockUpload).toHaveBeenCalledTimes(1);
@@ -106,7 +121,10 @@ describe('photos', () => {
     expect(mockUpload).not.toHaveBeenCalled();
   });
   test('photo trop lourde ou fichier absent : ignorés, la suivante part', async () => {
-    mockList.push({ id: 'my-1', photoFile: 'menus-photos/a.jpg' }, { id: 'my-2', photoFile: 'menus-photos/b.jpg' });
+    mockList.push(
+      { id: 'my-1', photoFile: 'menus-photos/a.jpg' },
+      { id: 'my-2', photoFile: 'menus-photos/b.jpg' }
+    );
     mockFs.getInfoAsync.mockResolvedValueOnce({ exists: true, size: 6 * 1024 * 1024 });
     mockUpload.mockResolvedValue({ ok: true, status: 200, data: { url: 'https://x.fr/b.jpg' } });
     await flushPendingPhotos();

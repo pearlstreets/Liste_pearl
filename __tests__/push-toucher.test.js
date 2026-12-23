@@ -40,7 +40,7 @@ const mockNotif = {
   getLastNotificationResponseAsync: jest.fn(async () => mockLast),
   clearLastNotificationResponseAsync: jest.fn(async () => null),
 };
-jest.mock('expo-notifications', () => mockNotif, { virtual: true });
+jest.mock('expo-notifications', () => mockNotif);
 
 const toucher = require('../services/pushToucher');
 
@@ -318,7 +318,9 @@ describe('liens profonds', () => {
 
   test('push avec data.url ou data.screen : la bonne page', async () => {
     await mockReponse(
-      reponse({ content: { data: { app: 'liste', notification_id: 'u1', url: 'pearl-list://liste' } } })
+      reponse({
+        content: { data: { app: 'liste', notification_id: 'u1', url: 'pearl-list://liste' } },
+      })
     );
     expect(navRef.navigate).toHaveBeenCalledWith('myList');
     navRef.navigate.mockClear();

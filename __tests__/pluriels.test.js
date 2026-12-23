@@ -1,12 +1,15 @@
 // Pluriels i18next (format v4) : formes justes pour ar, ru, fr, en, avec Intl.PluralRules
 // du moteur et avec les regles de secours de i18n.js (moteur sans Intl.PluralRules).
-jest.mock('react-native', () => ({ I18nManager: {}, DevSettings: { reload: () => {} } }), { virtual: true });
-jest.mock('react-i18next', () => ({ initReactI18next: { type: '3rdParty', init: () => {} } }), { virtual: true });
-jest.mock('expo-localization', () => ({ locale: 'fr-FR', getLocales: () => [{ languageTag: 'fr-FR', languageCode: 'fr' }] }));
+jest.mock('react-native', () => ({ I18nManager: {}, DevSettings: { reload: () => {} } }));
+jest.mock('react-i18next', () => ({ initReactI18next: { type: '3rdParty', init: () => {} } }));
+jest.mock('expo-localization', () => ({
+  locale: 'fr-FR',
+  getLocales: () => [{ languageTag: 'fr-FR', languageCode: 'fr' }],
+}));
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: () => Promise.resolve(null),
   setItem: () => Promise.resolve(),
-}), { virtual: true });
+}));
 jest.mock('../lib/sensEcriture', () => ({ appliquerSensEcriture: () => Promise.resolve() }));
 
 const i18next = require('i18next');
@@ -18,7 +21,13 @@ for (const l of LANGUES) resources[l] = { translation: require(`../locales/${l}.
 
 function instance(lng) {
   const i = i18next.createInstance();
-  i.init({ resources, lng, fallbackLng: false, initAsync: false, interpolation: { escapeValue: false } });
+  i.init({
+    resources,
+    lng,
+    fallbackLng: false,
+    initAsync: false,
+    interpolation: { escapeValue: false },
+  });
   return i;
 }
 
@@ -65,7 +74,8 @@ describe('pluriels', () => {
     entiers.push(1000000, 2000000, 1000001);
     for (const l of LANGUES) {
       const pr = new Intl.PluralRules(l);
-      for (const n of entiers) expect(`${l} ${n} ${categoriePluriel(l, n)}`).toBe(`${l} ${n} ${pr.select(n)}`);
+      for (const n of entiers)
+        expect(`${l} ${n} ${categoriePluriel(l, n)}`).toBe(`${l} ${n} ${pr.select(n)}`);
     }
   });
 
@@ -75,7 +85,14 @@ describe('pluriels', () => {
     expect(installerPluralRulesDeSecours(g)).toBe(true);
     const pr = new g.Intl.PluralRules('ar');
     expect(pr.select(11)).toBe('many');
-    expect(pr.resolvedOptions().pluralCategories).toEqual(['zero', 'one', 'two', 'few', 'many', 'other']);
+    expect(pr.resolvedOptions().pluralCategories).toEqual([
+      'zero',
+      'one',
+      'two',
+      'few',
+      'many',
+      'other',
+    ]);
     expect(installerPluralRulesDeSecours({})).toBe(true);
   });
 
@@ -97,7 +114,10 @@ describe('pluriels', () => {
       for (const cle of Object.keys(resources.fr.translation.counts)) {
         if (/_(zero|one|two|few|many|other)$/.test(cle)) continue;
         expect(typeof c[cle]).toBe('string');
-        for (const cat of cats) expect(`${l} ${cle}_${cat} ${typeof c[`${cle}_${cat}`]}`).toBe(`${l} ${cle}_${cat} string`);
+        for (const cat of cats)
+          expect(`${l} ${cle}_${cat} ${typeof c[`${cle}_${cat}`]}`).toBe(
+            `${l} ${cle}_${cat} string`
+          );
       }
     }
   });
