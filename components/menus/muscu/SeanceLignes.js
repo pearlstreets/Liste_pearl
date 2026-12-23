@@ -43,7 +43,7 @@ const Menu = ({ top, choix, nom, onFermer, fermer }) => (
   </>
 );
 
-/** Props : t, lignes [{ cle, nom, detail, image, modifiable }], plein, lecture, actions par rang dans lignes. */
+/** Props : t, lignes [{ cle, nom, detail, image, absent, modifiable }], plein, lecture, actions par rang dans lignes. */
 export default memo(function SeanceLignes({
   t,
   lignes,
@@ -89,14 +89,14 @@ export default memo(function SeanceLignes({
             activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel={`${x.nom}, ${x.detail}`}
-            style={s.fiche}
+            style={[s.fiche, x.absent && s.absent]}
           >
             {x.image}
             <View style={s.corps}>
               <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={s.nom} lignesMax={2}>
                 {x.nom}
               </TexteEquilibre>
-              <Text maxFontSizeMultiplier={MAX_FONT} style={s.detail} numberOfLines={1}>
+              <Text maxFontSizeMultiplier={MAX_FONT} style={s.detail} numberOfLines={2}>
                 {x.detail}
               </Text>
             </View>
@@ -152,6 +152,7 @@ const s = creerStyles(() => ({
   corps: { flex: 1 },
   nom: { fontSize: 16, lineHeight: 20, fontWeight: '700', color: A.ink },
   detail: { fontSize: 13, fontWeight: '500', color: A.muted, marginTop: 1 },
+  absent: { opacity: 0.5 },
   fiche: { flex: 1, flexDirection: 'row', alignItems: 'center' },
   points: { width: 44, height: 44, alignItems: 'flex-end', justifyContent: 'center' },
   voile: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 },

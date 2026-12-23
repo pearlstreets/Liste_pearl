@@ -4281,7 +4281,8 @@
       "co_aucunJour": "トレーニングを1つ以上追加してください",
       "co_jourVide": "{{jour}}：種目を追加してください",
       "co_undo": "週を保存しました",
-      "co_prev": "自分で組んだ週の前"
+      "co_prev": "自分で組んだ週の前",
+      "pg_pasSemaine": "今週はお休み"
     },
     "courses": {
       "byAisle": "売り場別",

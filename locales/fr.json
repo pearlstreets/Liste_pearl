@@ -4281,7 +4281,8 @@
       "co_aucunJour": "Ajoutez au moins une séance",
       "co_jourVide": "{{jour}} : ajoutez des exercices",
       "co_undo": "Semaine enregistrée",
-      "co_prev": "Avant votre semaine composée"
+      "co_prev": "Avant votre semaine composée",
+      "pg_pasSemaine": "Pas cette semaine"
     },
     "courses": {
       "byAisle": "Par rayon",

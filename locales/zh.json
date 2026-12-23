@@ -4281,7 +4281,8 @@
       "co_aucunJour": "请至少添加一次训练",
       "co_jourVide": "{{jour}}：请添加动作",
       "co_undo": "本周已保存",
-      "co_prev": "编排您的一周之前"
+      "co_prev": "编排您的一周之前",
+      "pg_pasSemaine": "本周不做"
     },
     "courses": {
       "byAisle": "按货架",

@@ -19,6 +19,6 @@ test('Programme : chaque exercice de la séance montre son image', () => {
 
 test('Programme : tous les exercices de la séance sont affichés d’office', () => {
   const src = lire('ProgramPanel.js');
-  expect(src).toContain('day.exercises.map((x, i) => ({');
+  expect(src).toContain('lignes.map((x, i) => ({');
   expect(src).not.toMatch(/day\.exercises\.slice|td_more/);
 });

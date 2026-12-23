@@ -36,11 +36,11 @@ import {
   swapInProgram,
   addToProgram,
   editInProgram,
-  moveInProgram,
   estimateMinutes,
   dateKey,
   cleanProgram,
 } from '../../../lib/menus/muscuTraining';
+import { ordonnerSeance, ordreApres } from '../../../lib/menus/muscuOrdre';
 import {
   renameDay,
   duplicateDay,
@@ -291,12 +291,16 @@ export default function ProgramPanel({ onReinitialiser }) {
   const setRest = (v) => edit && setProgram(setRestInProgram(program, edit.dayId, edit.index, v));
   const setRepsMin = (v) => patch({ repsMin: v, repsMax: Math.max(v, editItem.repsMax) });
   const setRepsMax = (v) => patch({ repsMax: v, repsMin: Math.min(v, editItem.repsMin) });
+  // Monter, descendre : d'un cran dans l'ordre affiché (null = au bout, ou laissé de côté cette semaine).
+  const affiches = editDay ? shownDay(editDay).exercises.map((x, i) => (Number.isInteger(x.src) ? x : { ...x, src: i })) : [];
+  const deplacer = (dir) => (editItem ? ordreApres(affiches, editDay.exercises.length, edit.index, dir) : null);
+  const peutMonter = !!deplacer(-1);
+  const peutDescendre = !!deplacer(1);
   const move = (dir) => {
-    if (!edit) return;
-    const j = edit.index + dir;
-    if (j < 0 || j >= editDay.exercises.length) return;
-    setProgram(moveInProgram(program, edit.dayId, edit.index, dir));
-    setEdit({ ...edit, index: j });
+    const ordre = deplacer(dir);
+    if (!ordre) return;
+    setProgram(ordonnerSeance(program, edit.dayId, ordre));
+    setEdit({ ...edit, index: ordre.indexOf(edit.index) });
   };
   /* ---- exercices de la carte : remplacer, ajouter, retirer, avec « Annuler » dans son en-tête ---- */
   const galerieDay = galerie ? program.days.find((d) => d.id === galerie.dayId) || null : null;
@@ -495,8 +499,14 @@ export default function ProgramPanel({ onReinitialiser }) {
         const day = shownDay(r.day);
         const raw = program.days.find((d) => d.id === r.day.id) || r.day;
         const isToday = r.w === todayIdx;
-        // Place d'un exercice affiché dans le programme enregistré (la semaine peut en laisser de côté).
-        const place = (i) => (day === raw ? i : day.exercises[i].src);
+        // src : place d'un exercice affiché dans le programme enregistré. Ceux que la semaine laisse de côté
+        // (durée, muscle mis de côté) restent en bas de la carte, toujours modifiables.
+        const faits = day.exercises.map((x, i) => (day === raw ? { ...x, src: i } : x));
+        const vus = new Set(faits.map((x) => x.src));
+        const lignes = [
+          ...faits,
+          ...raw.exercises.map((x, src) => ({ ...x, src, absent: true })).filter((x) => !vus.has(x.src)),
+        ];
         return (
           <View key={r.w} style={s.openCard}>
             <View style={s.openHead}>
@@ -553,19 +563,25 @@ export default function ProgramPanel({ onReinitialiser }) {
             </View>
             <SeanceLignes
               t={t}
-              lignes={day.exercises.map((x, i) => ({
+              lignes={lignes.map((x, i) => ({
                 cle: `${x.exId}-${i}`,
                 nom: exName(x.exId),
-                detail: `${x.sets} x ${repsRange(x, exerciseById(x.exId), t)} · ${t('muscu.pg_rest')} ${clock(x.rest)}`,
+                absent: !!x.absent,
+                // Espaces insécables : sur un petit écran, le repos passe entier à la ligne.
+                detail: x.absent
+                  ? t('muscu.pg_pasSemaine')
+                  : [`${x.sets} x ${repsRange(x, exerciseById(x.exId), t)} ·`, `${t('muscu.pg_rest')} ${clock(x.rest)}`]
+                      .map((m) => m.replace(/ /g, '\u00A0'))
+                      .join(' '),
                 image: <Vignette exId={x.exId} style={s.posterSeance} />,
-                modifiable: Number.isInteger(place(i)),
+                modifiable: Number.isInteger(x.src),
               }))}
               plein={raw.exercises.length >= MAX_EXERCICES}
               lecture={lecture}
-              onFiche={(i) => setDetail(day.exercises[i].exId)}
-              onRemplacer={(i) => setGalerie({ dayId: raw.id, index: place(i) })}
-              onRegler={(i) => setEdit({ dayId: raw.id, index: place(i) })}
-              onRetirer={(i) => retirer(raw.id, place(i))}
+              onFiche={(i) => setDetail(lignes[i].exId)}
+              onRemplacer={(i) => setGalerie({ dayId: raw.id, index: lignes[i].src })}
+              onRegler={(i) => setEdit({ dayId: raw.id, index: lignes[i].src })}
+              onRetirer={(i) => retirer(raw.id, lignes[i].src)}
               onAjouter={() => setGalerie({ dayId: raw.id, ajout: true })}
             />
           </View>
@@ -755,20 +771,20 @@ export default function ProgramPanel({ onReinitialiser }) {
             <View style={s.moveRow}>
               <TouchableOpacity
                 onPress={() => move(-1)}
-                disabled={edit.index === 0}
+                disabled={!peutMonter}
                 activeOpacity={0.75}
                 accessibilityRole="button"
-                style={[s.moveBtn, edit.index === 0 && s.off]}
+                style={[s.moveBtn, !peutMonter && s.off]}
               >
                 <Ionicons name="arrow-up" size={16} color={A.ink} />
                 <Text style={s.moveTxt} numberOfLines={1}>{t('muscu.pg_moveUp')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => move(1)}
-                disabled={edit.index >= editDay.exercises.length - 1}
+                disabled={!peutDescendre}
                 activeOpacity={0.75}
                 accessibilityRole="button"
-                style={[s.moveBtn, edit.index >= editDay.exercises.length - 1 && s.off]}
+                style={[s.moveBtn, !peutDescendre && s.off]}
               >
                 <Ionicons name="arrow-down" size={16} color={A.ink} />
                 <Text style={s.moveTxt} numberOfLines={1}>{t('muscu.pg_moveDown')}</Text>

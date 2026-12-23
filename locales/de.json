@@ -4281,7 +4281,8 @@
       "co_aucunJour": "Fügen Sie mindestens ein Training hinzu",
       "co_jourVide": "{{jour}}: Übungen hinzufügen",
       "co_undo": "Woche gespeichert",
-      "co_prev": "Vor Ihrer selbst gestalteten Woche"
+      "co_prev": "Vor Ihrer selbst gestalteten Woche",
+      "pg_pasSemaine": "Nicht diese Woche"
     },
     "courses": {
       "byAisle": "Nach Regal",

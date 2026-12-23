@@ -4281,7 +4281,8 @@
       "co_aucunJour": "Voeg minstens één training toe",
       "co_jourVide": "{{jour}}: voeg oefeningen toe",
       "co_undo": "Week opgeslagen",
-      "co_prev": "Voor uw samengestelde week"
+      "co_prev": "Voor uw samengestelde week",
+      "pg_pasSemaine": "Niet deze week"
     },
     "courses": {
       "byAisle": "Per schap",

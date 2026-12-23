@@ -4283,7 +4283,8 @@
       "co_aucunJour": "Añada al menos una sesión",
       "co_jourVide": "{{jour}}: añada ejercicios",
       "co_undo": "Semana guardada",
-      "co_prev": "Antes de su semana personalizada"
+      "co_prev": "Antes de su semana personalizada",
+      "pg_pasSemaine": "Esta semana no"
     },
     "courses": {
       "byAisle": "Por pasillo",

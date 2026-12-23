@@ -4281,7 +4281,8 @@
       "co_aucunJour": "Add at least one workout",
       "co_jourVide": "{{jour}}: add some exercises",
       "co_undo": "Week saved",
-      "co_prev": "Before your custom week"
+      "co_prev": "Before your custom week",
+      "pg_pasSemaine": "Not this week"
     },
     "courses": {
       "byAisle": "By aisle",

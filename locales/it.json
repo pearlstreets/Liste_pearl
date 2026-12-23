@@ -4283,7 +4283,8 @@
       "co_aucunJour": "Aggiunga almeno una sessione",
       "co_jourVide": "{{jour}}: aggiunga degli esercizi",
       "co_undo": "Settimana salvata",
-      "co_prev": "Prima della sua settimana composta"
+      "co_prev": "Prima della sua settimana composta",
+      "pg_pasSemaine": "Non questa settimana"
     },
     "courses": {
       "byAisle": "Per reparto",

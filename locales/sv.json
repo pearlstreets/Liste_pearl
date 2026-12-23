@@ -4281,7 +4281,8 @@
       "co_aucunJour": "Lägg till minst ett pass",
       "co_jourVide": "{{jour}}: lägg till övningar",
       "co_undo": "Veckan sparad",
-      "co_prev": "Före din egen vecka"
+      "co_prev": "Före din egen vecka",
+      "pg_pasSemaine": "Inte den här veckan"
     },
     "courses": {
       "byAisle": "Per avdelning",
