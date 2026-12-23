@@ -7,6 +7,7 @@ import { Ionicons } from "../../components/ui/IoniconsSens";
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import PucesSuggestions from './PucesSuggestions';
 import { creerStyles } from '../../components/ui/apparence';
+import { BoutonRessort } from '../../components/ui/anim';
 import { demarrerDictee, arreterDictee, annulerDictee } from '../../lib/natif/dictee';
 
 // En-tête de Ma Liste : carte héros sombre.
@@ -211,11 +212,11 @@ export default function EnteteListe({
               <Ionicons name="barcode-outline" size={18} color={THEME.ink} />
             </TouchableOpacity>
           )}
-          <TouchableOpacity onPress={() => ajouter(false)} activeOpacity={0.85} style={[pilule.rond, pilule.ajout]}
+          <BoutonRessort onPress={() => ajouter(false)} style={[pilule.rond, pilule.ajout]}
             hitSlop={{ top: 6, bottom: 6, left: 4, right: 6 }}
             accessibilityRole="button" accessibilityLabel={t('listScreen.inputPlaceholderCourt', 'Ajouter un article (ex : 2 pommes)')}>
             <Ionicons name="add" size={24} color={MARCHE.surAccent} />
-          </TouchableOpacity>
+          </BoutonRessort>
           </View>
         </View>
       )}

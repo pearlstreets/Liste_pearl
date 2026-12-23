@@ -1,5 +1,6 @@
 // Fin de recette : bravo animé, photo du plat (prise sur place ou celle de la recette), durée réelle,
-// élan (repas fait maison n°, semaines d'affilée, prochain palier) et partage. Terminer coche le repas « Mangé ».
+// élan (repas fait maison n°, semaines d'affilée, semaine en cours, prochain palier) et partage. Au cap de 10, 25
+// ou 50 repas (une seule fois) : médaille dorée. Terminer coche le repas « Mangé ».
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import {
   View,
@@ -11,6 +12,7 @@ import {
   Share,
   Platform,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { MARCHE } from '../../ui/marche';
@@ -21,6 +23,17 @@ import TexteEquilibre from '../../ui/TexteEquilibre';
 import { lireSuivi, dateDe } from '../../../lib/menus/suivi';
 import { recipeLink, progressShareText } from '../../../lib/menus/partage';
 import { elanFin } from '../../../lib/menus/cuisineVue';
+import {
+  capRepasAFeter,
+  repasDejaFait,
+  semaineCuisine,
+  segmentsSemaine,
+} from '../../../lib/menus/menusElan';
+import { feedback } from '../../../services/cookAlerts';
+import { jouerSon } from '../../../lib/natif/sons';
+import { succes } from '../../../lib/natif/haptique';
+import { OR } from '../muscu/RubanElan';
+import { useRangeeSens } from '../muscu/kit';
 import { BoutonIcone, Bouton, useBas, toucher, CREME, SECOND, CARTE } from './ui';
 import {
   Celebration,
@@ -28,9 +41,39 @@ import {
   useCompteur,
   RESSORT_REBOND,
   DELAI_LECTURE_MS,
+  DUREES,
+  SORTIE,
 } from '../../ui/anim';
 
 const natif = Platform.OS !== 'web';
+
+/** Mémoire locale du dernier cap de repas fêté (10, 25, 50). */
+export const CLE_CAP_REPAS = 'menus_cap_repas_vu';
+
+// Confettis dans la palette : citron vert, ardoise, blanc.
+const CONFETTIS = [MARCHE.accent, '#3A4048', '#FFFFFF'];
+
+/** Un seul son et une seule vibration pour la fin du plat : la médaille remplace le bravo. */
+function sonnerFin(medaille) {
+  if (!natif) {
+    feedback('bravo');
+    return;
+  }
+  jouerSon(medaille ? 'medaille' : 'bravo');
+  succes();
+}
+
+/** Cap à fêter maintenant (0 sinon) ; mémorisé tout de suite, jamais rejoué. */
+async function prendreCap(total, ajout) {
+  try {
+    const vu = await AsyncStorage.getItem(CLE_CAP_REPAS);
+    const { cap, memoire } = capRepasAFeter({ vu, total, ajout });
+    if (String(memoire) !== vu) await AsyncStorage.setItem(CLE_CAP_REPAS, String(memoire));
+    return cap;
+  } catch {
+    return 0;
+  }
+}
 
 async function prendrePhoto() {
   const options = { mediaTypes: ['images'], allowsEditing: true, aspect: [4, 3], quality: 0.7 };
@@ -58,6 +101,8 @@ export default function Fin({
   titre,
   duree,
   ajout,
+  plan,
+  mealKey,
   note,
   onTerminer,
   onFermer,
@@ -75,9 +120,12 @@ export default function Fin({
   // clé propre à cet affichage : les compteurs rejouent à chaque fin de recette
   const cle = useRef(`cuisine-fin-${Date.now()}`).current;
 
-  useEffect(() => {
-    toucher('bravo');
-  }, []);
+  // Médaille du cap de repas (0 : aucune), décidée une seule fois par affichage. Halo : 1 = invisible.
+  const [cap, setCap] = useState(0);
+  const decide = useRef(false);
+  const capLu = useRef(null);
+  const halo = useRef(new Animated.Value(1)).current;
+  const rangee = useRangeeSens();
 
   // Arrivée : rebond appuyé de la médaille + confettis ; animations réduites : tout s'affiche directement.
   useEffect(() => {
@@ -109,18 +157,55 @@ export default function Fin({
   }, [a, reduit]);
 
   useEffect(() => {
-    if (sansElan) return undefined;
     let vivant = true;
-    Promise.resolve()
-      .then(() => lireSuivi())
-      .then((suivi) => {
-        if (vivant) setElan(elanFin(suivi, dateDe(), !!ajout));
-      })
-      .catch(() => {});
+    const sonner = (medaille) => {
+      if (decide.current) return;
+      decide.current = true;
+      sonnerFin(medaille);
+    };
+    if (sansElan) {
+      sonner(false);
+      return undefined;
+    }
+    (async () => {
+      try {
+        const suivi = await lireSuivi();
+        // repas déjà coché « Mangé » : il est dans le total, on ne le compte pas deux fois
+        const plus = !!ajout && !repasDejaFait(plan, suivi, mealKey);
+        const e = elanFin(suivi, dateDe(), plus);
+        if (!vivant) return;
+        const semaine = semaineCuisine(plan, suivi, dateDe(), ajout ? mealKey : null);
+        if (!decide.current) {
+          // une seule lecture par affichage, même si le plan change entre-temps
+          if (!capLu.current) capLu.current = prendreCap(e.n, plus);
+          const c = await capLu.current;
+          if (!vivant) return;
+          if (c) setCap(c);
+          sonner(!!c);
+        }
+        setElan({ ...e, semaine });
+      } catch {
+        if (vivant) sonner(false);
+      }
+    })();
     return () => {
       vivant = false;
     };
-  }, [ajout, sansElan]);
+  }, [ajout, sansElan, plan, mealKey]);
+
+  // Halo doré de la médaille : s'élargit en s'estompant, une fois (rien si animations réduites).
+  useEffect(() => {
+    if (!cap || reduit !== false) return undefined;
+    halo.setValue(0);
+    const anim = Animated.timing(halo, {
+      toValue: 1,
+      duration: DUREES.long * 2,
+      easing: SORTIE,
+      useNativeDriver: natif,
+    });
+    anim.start();
+    return () => anim.stop();
+  }, [cap, reduit, halo]);
 
   const onPhoto = useCallback(async () => {
     const uri = await prendrePhoto();
@@ -165,13 +250,18 @@ export default function Fin({
     reduit,
   });
 
+  const barre = segmentsSemaine(
+    elan && elan.semaine ? elan.semaine.faits : 0,
+    elan && elan.semaine ? elan.semaine.prevus : 0
+  );
+
   return (
     <View style={{ flex: 1 }}>
       <View style={s.hd}>
         <BoutonIcone icone="close" onPress={onFermer} label={t('cook.quit')} />
       </View>
       <ScrollView contentContainerStyle={s.corps} showsVerticalScrollIndicator={false}>
-        <View style={s.photo}>
+        <View style={[s.photo, cap ? s.photoCap : null]}>
           {photo ? (
             <Image
               source={{ uri: photo }}
@@ -201,9 +291,35 @@ export default function Fin({
             </TouchableOpacity>
           ) : null}
           {/* confettis derrière la médaille (couche décorative, ne bloque pas le toucher) */}
-          <Celebration visible={fete} taille="grande" />
-          <Animated.View style={[s.medaille, { opacity: a, transform: [{ scale: echelle }] }]}>
-            <Ionicons name="checkmark" size={34} color={MARCHE.surAccent} />
+          <Celebration visible={fete} taille="grande" couleurs={CONFETTIS} />
+          {cap ? (
+            <Animated.View
+              pointerEvents="none"
+              style={[
+                s.medaille,
+                s.medailleOr,
+                s.halo,
+                {
+                  opacity: halo.interpolate({ inputRange: [0, 1], outputRange: [0.6, 0] }),
+                  transform: [
+                    { scale: halo.interpolate({ inputRange: [0, 1], outputRange: [1, 1.7] }) },
+                  ],
+                },
+              ]}
+            />
+          ) : null}
+          <Animated.View
+            style={[
+              s.medaille,
+              cap ? s.medailleOr : null,
+              { opacity: a, transform: [{ scale: echelle }] },
+            ]}
+          >
+            <Ionicons
+              name={cap ? 'medal' : 'checkmark'}
+              size={cap ? 44 : 34}
+              color={MARCHE.surAccent}
+            />
           </Animated.View>
         </View>
 
@@ -222,6 +338,14 @@ export default function Fin({
             {titre}
           </Text>
           {duree ? <TexteEquilibre style={s.duree}>{duree}</TexteEquilibre> : null}
+          {cap ? (
+            <TexteEquilibre style={s.cap} accessibilityLiveRegion="polite">
+              {t('cook.v2.end.capAtteint', {
+                count: cap,
+                defaultValue: 'Cap des {{count}} repas atteint',
+              })}
+            </TexteEquilibre>
+          ) : null}
         </Animated.View>
 
         {elan && elan.n > 0 ? (
@@ -242,7 +366,26 @@ export default function Fin({
             ) : null}
           </View>
         ) : null}
-        {elan && elan.prochain ? (
+        {elan && elan.semaine ? (
+          <View style={s.semaine}>
+            <Text style={s.semaineTxt}>
+              {t('cook.v2.end.semaine', {
+                count: elan.semaine.prevus,
+                faits: elan.semaine.faits,
+                defaultValue: 'Cette semaine : {{faits}} repas sur {{count}}',
+              })}
+            </Text>
+            <View style={[s.barre, rangee]}>
+              {Array.from({ length: barre.segments }, (_, i) => (
+                <View
+                  key={i}
+                  style={[s.seg, i < barre.pleins && { backgroundColor: MARCHE.accent }]}
+                />
+              ))}
+            </View>
+          </View>
+        ) : null}
+        {elan && elan.prochain && !cap ? (
           <TexteEquilibre style={s.palier}>
             {t('cook.v2.end.nextMilestone', {
               count: elan.prochain.reste,
@@ -282,6 +425,7 @@ const s = creerStyles(() => ({
   },
   corps: { paddingHorizontal: TAILLES.marge, paddingBottom: 24 },
   photo: { borderRadius: RAYON.carte, overflow: 'visible', marginBottom: 36 },
+  photoCap: { marginBottom: 48 },
   photoImg: { width: '100%', height: 220, borderRadius: RAYON.carte, backgroundColor: CARTE },
   photoBtn: {
     position: 'absolute',
@@ -310,6 +454,17 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  // Or réservé aux médailles.
+  medailleOr: { bottom: -44, width: 88, height: 88, borderRadius: 44, backgroundColor: OR },
+  halo: { borderWidth: 0 },
+  cap: {
+    fontSize: 18,
+    lineHeight: 24,
+    fontWeight: '800',
+    color: OR,
+    textAlign: 'center',
+    marginTop: 12,
+  },
   titre: { fontSize: 30, lineHeight: 36, fontWeight: '800', color: CREME, textAlign: 'center' },
   recette: { fontSize: 16, fontWeight: '600', color: CREME, textAlign: 'center', marginTop: 6 },
   duree: { fontSize: 14, color: SECOND, textAlign: 'center', marginTop: 6 },
@@ -325,6 +480,17 @@ const s = creerStyles(() => ({
   },
   elanN: { fontSize: 28, fontWeight: '800', color: MARCHE.accent, fontVariant: ['tabular-nums'] },
   elanTxt: { fontSize: 13, fontWeight: '600', color: CREME, textAlign: 'center', marginTop: 2 },
+  semaine: {
+    marginTop: 8,
+    backgroundColor: CARTE,
+    borderRadius: RAYON.bouton,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+  },
+  semaineTxt: { fontSize: 14, fontWeight: '600', color: CREME },
+  // même barre en segments que la carte de semaine Muscu
+  barre: { flexDirection: 'row', columnGap: 4, marginTop: 10 },
+  seg: { flex: 1, height: 8, borderRadius: 4, backgroundColor: '#3A4048' },
   palier: { fontSize: 14, color: SECOND, textAlign: 'center', marginTop: 12 },
   pied: {
     paddingHorizontal: TAILLES.marge,

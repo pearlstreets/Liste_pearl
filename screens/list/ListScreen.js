@@ -3,10 +3,15 @@ import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, 
 import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, AppState, InteractionManager } from 'react-native';
-import { leger, selection, succes } from "../../lib/natif/haptique";
+import { leger, selection } from "../../lib/natif/haptique";
 import { jouerCoche } from "../../lib/natif/sonsListe";
+import { jouerSon } from "../../lib/natif/sons";
 // Coche d'un article : tapotement léger ; décoche : retour de sélection.
-const vibrerCoche = (dejaBarre) => (dejaBarre ? selection() : leger());
+// Dernier article : la vibration de réussite (jouerCoche) remplace le tapotement.
+const vibrerCoche = (dejaBarre, son) => {
+  if (dejaBarre) selection();
+  else if (son !== 'liste_terminee') leger();
+};
 import { View, Text, TouchableOpacity, Keyboard, Pressable, Alert, ActivityIndicator, Platform, KeyboardAvoidingView, StyleSheet, Animated } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import Modal from '../../components/DeuxEcrans';
@@ -44,7 +49,13 @@ import { creerStyles } from '../../components/ui/apparence';
 import { useCurrency } from '../../components/commun/devise';
 import { useProduitsBoutiques, useFavorisProduits, useProduitsHabituels } from '../shop/rayons/useRayons';
 import LigneGlissable from './LigneGlissable';
-import { Celebration } from '../../components/ui/anim';
+import { Celebration, useMouvementReduit } from '../../components/ui/anim';
+import Toast from '../../components/ui/Toast';
+import LigneAjoutee from './LigneAjoutee';
+import CarteCoursesFinies from './CarteCoursesFinies';
+import { loadPlan } from '../../lib/menus/storage';
+import { lireSuivi, dateDe } from '../../lib/menus/suivi';
+import { repasDuSoirAVenir } from '../../lib/menus/menusElan';
 import { ecouterReseau } from '../../lib/natif/reseau';
 import { lireFile, mettreOpsEnAttente, marquerSynchroMaListe, rejouerFile } from '../../lib/fileEnvois';
 import ScannerCodeBarres from '../../components/natif/ScannerCodeBarres';
@@ -62,6 +73,7 @@ import {
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
   estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, partageModifiable, MAX_OPS,
   creerRayonSecours, RAYON_ESSENTIELS, indexArticle, renommerArticle, achetesVisibles, texteListe,
+  cleAjout, lotAjouts,
 } from "./logiqueListe";
 
 // Préférence « Ranger par rayon » de Ma Liste.
@@ -70,6 +82,10 @@ const KEY_PAR_RAYON = 'SG_LIST_PAR_RAYON';
 const RAFRAICHISSEMENT_MS = 15000;
 // Section « Achetés » : au-delà, seuls les plus récents sont montrés (« Voir tout »).
 const MAX_ACHETES_VISIBLES = 15;
+// Confettis dans la palette : citron vert, ardoise, blanc.
+const CONFETTIS = [MARCHE.accent, '#3A4048', '#FFFFFF'];
+// Bandeau « Liste terminée » : retiré après son fondu.
+const BANDEAU_MS = 1800;
 // Clé stable d'une ligne (article sans id venu du serveur : son nom).
 const cleArticle = (it) => String(it && it.id != null ? it.id : 'n:' + nomNormalise(it && it.name));
 
@@ -744,7 +760,8 @@ export default function ListScreen() {
     return true;
   };
   // Ajout d'articles { name, qty, unit } : dans ma liste, ou dans la liste reçue modifiable.
-  const ajouterArticles = (ajouts) => {
+  // `fete` : ligne éclairée, un son et une vibration (coupés pour un texte partagé depuis une autre app).
+  const ajouterArticles = (ajouts, fete = true) => {
     if (!ajouts || ajouts.length === 0) return;
     if (partageEditable) {
       envoyerOpsPartage(ajouts.map(a => ({ op: 'add', item: { name: majusculeInitiale(a.name), qty: a.qty || 1, unit: a.unit || 'u' } })));
@@ -755,6 +772,18 @@ export default function ListScreen() {
     const dernier = ajouts[ajouts.length - 1];
     if (dernier && dernier.name) aMontrerRef.current = { nom: nomNormalise(dernier.name), n: 0 };
     noterHistorique(ajouts.map(a => a.name));
+    if (fete) feterAjout(ajouts);
+  };
+  // Ajout fait par la personne : un seul « plop » et une seule vibration, même pour plusieurs articles.
+  // Jamais appelé pour un article reçu par partage ou par synchro.
+  const [ajoutsRecents, setAjoutsRecents] = useState(null);
+  const mouvementReduit = useMouvementReduit();
+  const feterAjout = (ajouts) => {
+    const lot = lotAjouts(ajouts);
+    if (!lot) return;
+    setAjoutsRecents(lot);
+    leger();
+    jouerSon('plop');
   };
 
   // --- Code-barres (expo-camera), dictée (expo-speech-recognition), texte partagé vers l'app ---
@@ -804,7 +833,7 @@ export default function ListScreen() {
       const d = prendrePartage('liste');
       if (!d || !d.texte) return;
       const ajouts = parseMulti(d.texte);
-      if (ajouts.length > 0) ajouterArticlesRef.current(ajouts);
+      if (ajouts.length > 0) ajouterArticlesRef.current(ajouts, false);
     };
     prendre();
     return onPartage((d) => { if (d && d.type === 'liste') prendre(); });
@@ -848,12 +877,17 @@ export default function ListScreen() {
   const ajouterEssentiels = () => {
     if (readOnly) return;
     const ajouts = articlesEssentiels(t);
-    if (ajouts.length > 0) setItems(prev => fusionnerArticles(prev, ajouts));
+    if (ajouts.length === 0) return;
+    setItems(prev => fusionnerArticles(prev, ajouts));
+    feterAjout(ajouts);
   };
   const scanCoches = (scanArticles || []).filter(a => a.on);
   const ajouterScan = () => {
     const ajouts = scanCoches.map(({ name, qty, unit }) => ({ name, qty, unit }));
-    if (ajouts.length > 0) setItems(prev => fusionnerArticles(prev, ajouts));
+    if (ajouts.length > 0) {
+      setItems(prev => fusionnerArticles(prev, ajouts));
+      feterAjout(ajouts);
+    }
     setScanArticles(null);
     fermerFeuille();
   };
@@ -877,11 +911,17 @@ export default function ListScreen() {
   // Décoché : l'article redevient « à acheter » (selected: true, lu par Menus
   // pour préparer l'onglet Produits).
   // `crossedAt` : l'état barré le plus récent gagne lors d'une fusion de conflit (409).
-  // Heure du dernier geste de coche (fête « liste terminée » seulement après un geste, pas au chargement).
+  // Heure du geste qui a coché le DERNIER article (fête « liste terminée » seulement après ce geste, jamais au
+  // chargement, à la synchro ni en annulant une suppression).
   const dernierGesteRef = React.useRef(0);
-  const toggleCrossed  = React.useCallback(id => { dernierGesteRef.current = Date.now(); setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), ...(it.crossed ? { selected: true } : {}) } : it)); }, []);
+  const noterCoche = React.useCallback((estCible) => {
+    const son = jouerCoche(sourceRef.current, estCible);
+    dernierGesteRef.current = son === 'liste_terminee' ? Date.now() : 0;
+    return son;
+  }, []);
+  const toggleCrossed  = React.useCallback(id => { setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), ...(it.crossed ? { selected: true } : {}) } : it)); }, []);
   // Bouton de coche d'une ligne : vibration (natif 1.0.18) puis bascule.
-  const cocherLigne = React.useCallback((id, it) => { vibrerCoche(!!(it && it.crossed)); jouerCoche(sourceRef.current, (x) => x.id === id); toggleCrossed(id); }, [toggleCrossed]);
+  const cocherLigne = React.useCallback((id, it) => { vibrerCoche(!!(it && it.crossed), noterCoche((x) => x.id === id)); toggleCrossed(id); }, [toggleCrossed, noterCoche]);
 
   const toggleSelectAll = () => {
     setSelection(toutCoche ? new Set() : new Set(activeItems.map(it => it.id)));
@@ -1019,7 +1059,7 @@ export default function ListScreen() {
       envoyerOpsPartage([op], liste);
     }, 400));
   };
-  const basculerPartage = (item) => { dernierGesteRef.current = Date.now(); jouerCoche(sourceRef.current, (x) => x.name === item.name); return envoyerOpsPartage([{ op: 'toggle', name: item.name, crossed: !item.crossed }]); };
+  const basculerPartage = (item) => { const son = noterCoche((x) => x.name === item.name); envoyerOpsPartage([{ op: 'toggle', name: item.name, crossed: !item.crossed }]); return son; };
   const supprimerPartage = (item) => {
     const liste = activeShared;
     const shareId = String(liste.share_id);
@@ -1057,16 +1097,37 @@ export default function ListScreen() {
   // États des pastilles calculés sur les articles (et non un état local).
   const toutCoche = !!selection && activeItems.length > 0 && activeItems.every(i => selection.has(i.id));
   const toutBarre = sourceItems.length > 0 && sourceItems.every(i => i && i.crossed);
-  // Dernier article coché à la main : confettis une fois + vibration de réussite.
+  // Dernier article coché à la main : confettis et bandeau une fois, puis la carte « Courses terminées » reste
+  // tant que tout est coché. Son et vibration de réussite : jouerCoche, au moment du geste.
   const [listeFinie, setListeFinie] = useState(false);
   const toutBarreAvant = React.useRef(toutBarre);
   useEffect(() => {
     if (toutBarre && !toutBarreAvant.current && Date.now() - dernierGesteRef.current < 3000) {
       setListeFinie(true);
-      succes();
+      setBandeauFini(true);
     } else if (!toutBarre) setListeFinie(false);
     toutBarreAvant.current = toutBarre;
   }, [toutBarre]);
+  const [bandeauFini, setBandeauFini] = useState(false);
+  useEffect(() => {
+    if (!bandeauFini) return undefined;
+    const tm = setTimeout(() => setBandeauFini(false), BANDEAU_MS);
+    return () => clearTimeout(tm);
+  }, [bandeauFini]);
+  // Autre liste affichée : ni carte ni bandeau de la liste d'avant.
+  useEffect(() => { setListeFinie(false); setBandeauFini(false); setAjoutsRecents(null); dernierGesteRef.current = 0; }, [activeListId, viewingShareId]);
+  // Repas de ce soir (plan des menus, pas encore mangé) : lu seulement quand les courses se terminent.
+  const [ceSoir, setCeSoir] = useState(false);
+  const carteFinie = listeFinie && !readOnly;
+  useEffect(() => {
+    if (!carteFinie) { setCeSoir(false); return undefined; }
+    let vivant = true;
+    Promise.all([loadPlan(), lireSuivi()])
+      .then(([plan, suivi]) => { if (vivant) setCeSoir(!!repasDuSoirAVenir(plan, suivi, dateDe())); })
+      .catch(() => {});
+    return () => { vivant = false; };
+  }, [carteFinie]);
+  const viderAchetes = () => supprimerAvecAnnulation(it => !!(it && it.crossed));
 
   // --- Suggestions : habituels (commandes et favoris), historique des listes, catalogue ---
   // Lecture du catalogue et des commandes différée après les interactions du démarrage :
@@ -1478,20 +1539,23 @@ export default function ListScreen() {
     libelleSupprimer: t('listeAvancee.supprimer'),
   };
   const supprimerLigne = (id) => supprimerAvecAnnulation(it => it.id === id);
-  const renderRow = (item, drag) => {
+  const renderRow = (item, drag) => (
+    <LigneAjoutee lot={ajoutsRecents} cle={cleAjout(item)} reduit={mouvementReduit}>{ligneArticle(item, drag)}</LigneAjoutee>
+  );
+  const ligneArticle = (item, drag) => {
     if (partageEditable) {
       // Liste reçue modifiable : cocher, quantité −/+, glisser pour cocher ou supprimer.
       return (
         <LigneGlissable barre={!!item.crossed} onCocher={() => basculerPartage(item)} onSupprimer={() => supprimerPartage(item)} {...libellesGlisser}>
           <LigneArticle item={item} readOnly={false} modeSelection={false} selectionne={false}
             t={t} tMenus={tMenus} optsPaquet={optsPaquet}
-            onToggleCrossed={(id, it) => { vibrerCoche(!!it.crossed); basculerPartage(it); }} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
+            onToggleCrossed={(id, it) => { vibrerCoche(!!it.crossed, basculerPartage(it)); }} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
         </LigneGlissable>
       );
     }
     return (
       <LigneGlissable enabled={!readOnly && !modeSelection} barre={!!item.crossed}
-        onCocher={() => { jouerCoche(sourceRef.current, (x) => x.id === item.id); toggleCrossed(item.id); }} onSupprimer={() => supprimerLigne(item.id)} {...libellesGlisser}>
+        onCocher={() => { const son = noterCoche((x) => x.id === item.id); toggleCrossed(item.id); return son; }} onSupprimer={() => supprimerLigne(item.id)} {...libellesGlisser}>
         <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
           t={t} tMenus={tMenus} optsPaquet={optsPaquet}
           onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={cocherLigne} onQte={changerQteLigne} />
@@ -1680,6 +1744,10 @@ export default function ListScreen() {
         ListFooterComponent={
           nbAchetes > 0 ? (
             <View>
+              {carteFinie ? (
+                <CarteCoursesFinies t={t} nb={nbAchetes} onVider={viderAchetes}
+                  onCeSoir={ceSoir ? () => allerA(navigation, 'menus', { segment: 'week', n: Date.now() }) : null} />
+              ) : null}
               <TouchableOpacity onPress={() => setHideCrossed(v => !v)} activeOpacity={0.7} style={lstyles.sectionAchetes}
                 accessibilityRole="button" accessibilityState={{ expanded: !hideCrossed }}
                 accessibilityLabel={`${t('listScreen.sectionAchetes', 'Achetés')} (${nbAchetes})`}>
@@ -1697,8 +1765,8 @@ export default function ListScreen() {
                   </Text>
                 </TouchableOpacity>
               ) : null}
-              {!hideCrossed && !readOnly ? (
-                <TouchableOpacity onPress={() => supprimerAvecAnnulation(it => !!(it && it.crossed))} activeOpacity={0.7} style={lstyles.videLien}
+              {!hideCrossed && !readOnly && !carteFinie ? (
+                <TouchableOpacity onPress={viderAchetes} activeOpacity={0.7} style={lstyles.videLien}
                   accessibilityRole="button">
                   <Text style={lstyles.videLienTxt} numberOfLines={1}>{t('listScreen.viderAchetes')}</Text>
                 </TouchableOpacity>
@@ -1710,7 +1778,8 @@ export default function ListScreen() {
       />
 
       {/* Liste terminée : couche décorative, ne bloque jamais le toucher. */}
-      <Celebration visible={listeFinie} taille="grande" />
+      <Celebration visible={listeFinie} taille="grande" couleurs={CONFETTIS} />
+      <Toast visible={bandeauFini} message={t('listScreen.listeTerminee', 'Liste terminée, bien joué !')} />
 
       {/* Bouton du bas permanent : cochés s'il y en a, sinon tous les non barrés. */}
       {barreBasVisible && (
