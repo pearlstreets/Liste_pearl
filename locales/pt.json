@@ -3978,7 +3978,7 @@
       "mp_modeleSub_halteres": "Tudo com um par de halteres",
       "mp_modeles": "Modelos",
       "mp_modelesNote": "O seu programa atual fica guardado: poderá voltar a ele.",
-      "mp_monteeCourt": "Progressão gradual: treinos um pouco mais curtos do que {{n}} min nas primeiras semanas, depois o volume aumenta.",
+      "mp_monteeCourt": "Mais curto no início, depois até {{n}} min",
       "mp_nomSeance": "Nome do treino",
       "mp_prevAide": "O programa atual fica guardado no seu lugar: pode voltar a ele.",
       "mp_prevCommande": "Antes de um pedido rápido",

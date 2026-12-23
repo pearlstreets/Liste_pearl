@@ -3975,7 +3975,7 @@
       "mp_modeleSub_halteres": "Alles met een paar dumbbells",
       "mp_modeles": "Sjablonen",
       "mp_modelesNote": "Uw huidige programma blijft bewaard: u kunt ernaar terug.",
-      "mp_monteeCourt": "Geleidelijke opbouw: de eerste weken iets kortere trainingen dan {{n}} min, daarna neemt het volume toe.",
+      "mp_monteeCourt": "Eerst korter, daarna tot {{n}} min",
       "mp_nomSeance": "Naam van de training",
       "mp_prevAide": "Uw huidige programma wordt op zijn plaats bewaard: u kunt ernaar terug.",
       "mp_prevCommande": "Voor een snelle vraag",

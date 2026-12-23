@@ -3978,7 +3978,7 @@
       "mp_modeleSub_halteres": "Tutto con un paio di manubri",
       "mp_modeles": "Modelli",
       "mp_modelesNote": "Il Suo programma attuale viene conservato: potrà tornarci.",
-      "mp_monteeCourt": "Progressione graduale: sedute un po’ più brevi di {{n}} min nelle prime settimane, poi il volume aumenta.",
+      "mp_monteeCourt": "Più breve all’inizio, poi fino a {{n}} min",
       "mp_nomSeance": "Nome della seduta",
       "mp_prevAide": "Il programma attuale viene conservato al suo posto: può tornarci.",
       "mp_prevCommande": "Prima di una richiesta rapida",

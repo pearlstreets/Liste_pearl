@@ -444,8 +444,7 @@ export default function ProgramPanel({ onReinitialiser }) {
         <TexteEquilibre style={s.hint}>
           {t('muscu.mp_monteeCourt', {
             n: choisi,
-            defaultValue:
-              'Montée progressive : séances un peu plus courtes que {{n}} min les premières semaines, le volume augmente ensuite.',
+            defaultValue: "Plus court au début, puis jusqu'à {{n}} min",
           })}
         </TexteEquilibre>
       ) : null}

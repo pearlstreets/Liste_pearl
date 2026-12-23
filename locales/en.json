@@ -3975,7 +3975,7 @@
       "mp_modeleSub_halteres": "Everything with a pair of dumbbells",
       "mp_modeles": "Templates",
       "mp_modelesNote": "Your current program is kept: you can go back to it.",
-      "mp_monteeCourt": "Progressive ramp-up: workouts a bit shorter than {{n}} min for the first weeks, then the volume increases.",
+      "mp_monteeCourt": "Shorter at first, then up to {{n}} min",
       "mp_nomSeance": "Workout name",
       "mp_prevAide": "Your current program is kept in its place: you can go back to it.",
       "mp_prevCommande": "Before a quick request",

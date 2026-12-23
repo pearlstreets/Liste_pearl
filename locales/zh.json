@@ -3975,7 +3975,7 @@
       "mp_modeleSub_halteres": "一对哑铃搞定全部",
       "mp_modeles": "模板",
       "mp_modelesNote": "当前计划会被保留，您可以随时恢复。",
-      "mp_monteeCourt": "循序渐进：前几周训练比 {{n}} 分钟略短，之后训练量逐步增加。",
+      "mp_monteeCourt": "开始较短，之后最长 {{n}} 分钟",
       "mp_nomSeance": "训练名称",
       "mp_prevAide": "当前计划会保存在原位，您可以随时恢复。",
       "mp_prevCommande": "快速指令之前",
