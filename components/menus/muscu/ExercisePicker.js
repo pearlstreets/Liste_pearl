@@ -83,16 +83,18 @@ export default function ExercisePicker({
   // Change après une création : la liste relit la bibliothèque (exercices personnels compris).
   const [version, setVersion] = useState(0);
 
+  // Remplacement : le muscle de l'exercice est choisi à l'ouverture, et sa puce passe en premier.
+  const muscleDepart = remplace ? (exerciseById(remplace) || {}).muscle || null : null;
   // Chaque ouverture repart d'une recherche vide.
   useEffect(() => {
     if (visible) {
       setQuery('');
-      setMuscle(remplace ? (exerciseById(remplace) || {}).muscle || null : null);
+      setMuscle(muscleDepart);
       setMine(true);
       setCreer(false);
       setFiche(null);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- remplace : lu à l'ouverture seulement
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- muscleDepart : lu à l'ouverture seulement
   }, [visible]);
   useEffect(() => setMontrees(PAQUET), [visible, query, muscle, mine]);
 
@@ -221,7 +223,10 @@ export default function ExercisePicker({
             setMine(false);
           }}
         />
-        {['yoga', ...MUSCLES].map((m) => (
+        {(remplace && muscleDepart
+          ? [muscleDepart, ...['yoga', ...MUSCLES].filter((m) => m !== muscleDepart)]
+          : ['yoga', ...MUSCLES]
+        ).map((m) => (
           <ChipToggle
             key={m}
             label={muscleName(m)}
