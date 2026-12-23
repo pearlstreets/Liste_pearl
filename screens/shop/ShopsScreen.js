@@ -23,6 +23,7 @@ import { MARCHE, RAYON, SERIF, TAILLES, TYPO } from "../../components/ui/marche"
 import { BRAND, THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
 import { KEY_FAV_SHOPS } from "../../lib/constants";
+import { modifierFavoris, onFavorisChange } from "../../lib/favorisCompte";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { sousCategorie } from "../../lib/sousCategorie";
 import { creerStyles } from '../../components/ui/apparence';
@@ -202,6 +203,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     catch (e) { setFavShops([]); }
   }, []);
   React.useEffect(() => { if (visible) loadFavShops(); }, [visible, loadFavShops, favTick]);
+  // Favoris changés par le compte (autre téléphone, reconnexion) : relus.
+  React.useEffect(() => onFavorisChange(loadFavShops), [loadFavShops]);
   // Favoris montrés : seulement les boutiques de la liste en ligne (un favori
   // hors ligne reste enregistré, caché tant qu'elle n'est pas revenue).
   const shopsRef = React.useRef(shops);
@@ -232,13 +235,12 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     const tache = fileFavorisBoutiques.then(async () => {
       try {
         // Relu juste avant l'écriture : un favori posé ailleurs n'est pas écrasé.
-        const raw = await AsyncStorage.getItem(KEY_FAV_SHOPS);
-        const cur = raw ? JSON.parse(raw) : [];
-        const set = new Set(Array.isArray(cur) ? cur : []);
-        if (set.has(name)) set.delete(name); else set.add(name);
-        const out = [...set];
+        const out = await modifierFavoris(KEY_FAV_SHOPS, (cur) => {
+          const set = new Set(cur);
+          if (set.has(name)) set.delete(name); else set.add(name);
+          return [...set];
+        });
         setFavShops(out);
-        await AsyncStorage.setItem(KEY_FAV_SHOPS, JSON.stringify(out));
       } catch (e) {}
     });
     fileFavorisBoutiques = tache;
