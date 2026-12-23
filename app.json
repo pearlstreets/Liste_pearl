@@ -3,7 +3,7 @@
     "name": "Pearl List",
     "slug": "pearl-list",
     "scheme": "pearl-list",
-    "version": "1.0.22",
+    "version": "1.0.23",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
@@ -18,7 +18,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.pearlstreets.list",
-      "buildNumber": "1044",
+      "buildNumber": "1045",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Pearl List utilise l'appareil photo pour photographier votre liste de courses manuscrite ou scanner le code-barres d'un produit, par exemple pour l'ajouter à votre liste ou retrouver ses calories.",
@@ -171,7 +171,7 @@
         "@kingstinct/react-native-healthkit",
         {
           "NSHealthShareUsageDescription": "Pearl List lit dans Apple Santé vos pas, votre sommeil, votre poids, votre masse grasse, votre fréquence cardiaque au repos, vos séances d'entraînement, la distance parcourue à pied, l'eau bue et les calories dépensées par votre montre, pour remplir automatiquement votre suivi du jour et ajuster vos besoins. Ces données restent sur votre téléphone et ne sont jamais partagées.",
-          "NSHealthUpdateUsageDescription": "Pearl List ne modifie jamais vos données Apple Santé. Cette autorisation n'est pas utilisée.",
+          "NSHealthUpdateUsageDescription": "Pearl List ajoute à Apple Santé vos séances de musculation terminées (début, fin, durée), seulement si vous l'activez.",
           "background": false
         }
       ],

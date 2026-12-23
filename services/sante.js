@@ -1,14 +1,18 @@
 // Santé connectée : Apple Santé (iOS, @kingstinct/react-native-healthkit) et Health Connect (Android,
-// react-native-health-connect). Lecture seule : pas, sommeil, poids, calories actives, fréquence cardiaque au
+// react-native-health-connect). Lecture : pas, sommeil, poids, calories actives, fréquence cardiaque au
 // repos, séances de la montre, masse grasse, distance marche et course, eau bue.
+// Écriture : iOS seulement, éteinte par défaut, les séances Muscu terminées et rien d'autre (section « Écriture »).
 // Health Connect ne demande ni les pas ni la fréquence cardiaque au repos : Google Play a refusé la version 30
 // (15/12/2026, règle du minimum de données) faute de les voir dans une fonction de l'app. iOS les garde.
 // Les modules natifs sont chargés par require dans un try/catch : sur un ancien binaire (mise à jour OTA)
 // ou en cas de refus, chaque fonction répond « non disponible » (valeurs nulles) sans jamais lever d'exception.
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { versionAuMoins } from '../lib/pkce';
 
 export const CLE_ACTIF = 'MENUS_SANTE_ACTIF';
 export const CLE_JOURS = 'MENUS_SANTE_JOURS';
+// Choix « enregistrer mes séances » ('1' ou absent) : propre à ce téléphone, hors MENUS_KEYS, jamais synchronisé.
+export const CLE_ECRIRE = 'MENUS_SANTE_ECRIRE';
 export const JOURS_SYNC = 14; // jours relus à chaque synchronisation
 export const JOURS_MAX = 60; // jours gardés sur l'appareil
 export const DELAI_SYNC_MS = 60 * 1000;
@@ -27,7 +31,15 @@ const EAU_MAX_ML = 10000;
 const SEANCE_MAX_MIN = 24 * 60;
 const SEANCES_MAX = 20;
 
-// Types lus (aucune écriture n'est demandée).
+// Séances écrites par Pearl List : reconnues à leur source.
+const SOURCE_APP = 'com.pearlstreets.list';
+// Premier binaire dont la fenêtre d'autorisation annonce l'écriture (NSHealthUpdateUsageDescription, app.json).
+const VERSION_ECRITURE = '1.0.23';
+const HK_AUTORISE = 2; // HKAuthorizationStatus.sharingAuthorized
+const HK_MUSCULATION = 50; // HKWorkoutActivityType.traditionalStrengthTraining
+const DUREE_MIN_ECRITURE_MS = 60 * 1000;
+
+// Types lus. Seul `seances` peut aussi être écrit.
 const HK = {
   pas: 'HKQuantityTypeIdentifierStepCount',
   kcal: 'HKQuantityTypeIdentifierActiveEnergyBurned',
@@ -263,6 +275,9 @@ async function hkDisponible(hk) {
   return fn ? !!(await fn()) : false;
 }
 
+/** Séance écrite par Pearl List (une source absente compte comme une autre app). */
+const estSeanceApp = (w) => w?.sourceRevision?.source?.bundleIdentifier === SOURCE_APP;
+
 async function hkLireJour(hk, b, dateKey) {
   const r = VIDE();
   const filtre = { date: { startDate: b.debut, endDate: b.fin } };
@@ -329,7 +344,9 @@ async function hkLireJour(hk, b, dateKey) {
       const seances = hkFn(hk, 'queryWorkoutSamples');
       if (!seances) return;
       const l = await seances({ filter: filtre, limit: 0 });
-      const lues = (Array.isArray(l) ? l : []).map((w) => {
+      // Nos propres séances sont déjà au journal Muscu : relues, elles passeraient pour celles de la montre.
+      const autres = (Array.isArray(l) ? l : []).filter((w) => !estSeanceApp(w));
+      const lues = autres.map((w) => {
         const debut = ms(w && w.startDate);
         const duree = w && w.duration ? num(w.duration.quantity) : null; // secondes
         const fin = duree !== null && duree > 0 ? debut + duree * 1000 : ms(w && w.endDate);
@@ -617,6 +634,130 @@ export async function dernierPoids(now = new Date()) {
     /* rien */
   }
   return null;
+}
+
+/* ------------------------------------------ Écriture des séances (iOS) ------------------------------------------ */
+
+/**
+ * Vrai quand ce binaire peut écrire les séances : iOS, module présent et version native 1.0.23 ou plus. La
+ * version est celle du binaire, jamais celle de la configuration, qui peut venir d'une mise à jour OTA.
+ */
+export function ecriturePossible() {
+  try {
+    const { hk } = charger();
+    if (!hk || !hkFn(hk, 'saveWorkoutSample')) return false;
+    return versionAuMoins(require('expo-application').nativeApplicationVersion, VERSION_ECRITURE);
+  } catch {
+    return false;
+  }
+}
+
+/** Écriture des séances accordée dans Apple Santé (iOS le dit pour l'écriture, pas pour la lecture). */
+async function ecritureAutorisee() {
+  try {
+    if (!ecriturePossible()) return false;
+    const { hk } = charger();
+    if (!(await hkDisponible(hk))) return false;
+    return Number(await hkFn(hk, 'authorizationStatusFor')(HK.seances)) === HK_AUTORISE;
+  } catch {
+    return false;
+  }
+}
+
+/** { active, refus } ; refus = choix allumé, mais autorisation retirée depuis dans Apple Santé. */
+export async function etatEcriture() {
+  try {
+    if (!ecriturePossible() || (await AsyncStorage.getItem(CLE_ECRIRE)) !== '1')
+      return { active: false, refus: false };
+    const active = await ecritureAutorisee();
+    return { active, refus: !active };
+  } catch {
+    return { active: false, refus: false };
+  }
+}
+
+export const ecritureActive = async () => (await etatEcriture()).active;
+
+/**
+ * Demande l'autorisation puis allume l'écriture. -> { ok, raison } ; raison : null | 'indisponible' | 'refus'.
+ * requestAuthorization répond vrai même après un refus : seul le statut fait foi. La lecture reste un choix séparé.
+ */
+export async function activerEcriture() {
+  try {
+    if (!ecriturePossible()) return { ok: false, raison: 'indisponible' };
+    const { hk } = charger();
+    if (!(await hkDisponible(hk))) return { ok: false, raison: 'indisponible' };
+    // La lecture des séances sert à ne pas doubler celle de la montre.
+    await hkFn(hk, 'requestAuthorization')({ toShare: [HK.seances], toRead: [HK.seances] });
+    if (!(await ecritureAutorisee())) return { ok: false, raison: 'refus' };
+    await AsyncStorage.setItem(CLE_ECRIRE, '1');
+    return { ok: true, raison: null };
+  } catch {
+    return { ok: false, raison: 'refus' };
+  }
+}
+
+/** Éteint l'écriture. Les séances déjà envoyées restent dans Apple Santé. */
+export async function arreterEcriture() {
+  try {
+    await AsyncStorage.removeItem(CLE_ECRIRE);
+  } catch {
+    /* rien */
+  }
+}
+
+/** Une autre source (la montre, par exemple) couvre déjà au moins la moitié de la séance. */
+async function dejaEnregistree(hk, debut, fin) {
+  try {
+    const l = await hkFn(hk, 'queryWorkoutSamples')({
+      filter: { date: { startDate: new Date(debut), endDate: new Date(fin) } },
+      limit: 0,
+    });
+    const communs = (Array.isArray(l) ? l : [])
+      .filter((w) => w && !estSeanceApp(w))
+      .map((w) => [Math.max(debut, ms(w.startDate)), Math.min(fin, ms(w.endDate))]);
+    return dureeUnionHeures(communs) * 3600000 >= (fin - debut) / 2;
+  } catch {
+    return false; // lecture impossible : la séance est écrite quand même
+  }
+}
+
+const idSante = (id) => `pearllist.${id}`;
+
+/**
+ * Ajoute une séance Muscu terminée à Apple Santé : type, début et fin, sans calories (le journal n'en a pas).
+ * `oubliee` : séance laissée ouverte, dont la fin n'est qu'estimée, donc jamais envoyée. Ne lève jamais.
+ * -> true si la séance a été écrite.
+ */
+export async function ecrireSeance(session, { oubliee = false } = {}) {
+  try {
+    if (oubliee || !session || !session.id) return false;
+    const { startedAt: debut, endedAt: fin } = session;
+    if (!Number.isFinite(debut) || !Number.isFinite(fin) || fin - debut < DUREE_MIN_ECRITURE_MS) return false;
+    if (!(await ecritureActive())) return false;
+    const { hk } = charger();
+    if (await dejaEnregistree(hk, debut, fin)) return false;
+    // Clés exactes d'Apple. Ne pas prendre « HKSyncIdentifier » du type généré par la bibliothèque : ce n'est pas la bonne.
+    await hkFn(hk, 'saveWorkoutSample')(HK_MUSCULATION, [], new Date(debut), new Date(fin), undefined, {
+      HKMetadataKeySyncIdentifier: idSante(session.id),
+      HKMetadataKeySyncVersion: 1,
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Retire d'Apple Santé une séance supprimée du journal, même interrupteur éteint. Ne lève jamais. */
+export async function supprimerSeance(id) {
+  try {
+    if (!id || !(await ecritureAutorisee())) return;
+    await hkFn(charger().hk, 'deleteObjects')(HK.seances, {
+      metadata: { withMetadataKey: 'HKMetadataKeySyncIdentifier', value: idSante(id) },
+    });
+  } catch {
+    /* la suppression du journal n'en dépend pas */
+  }
 }
 
 /* ------------------------------------------ valeurs gardées sur l'appareil ------------------------------------------ */

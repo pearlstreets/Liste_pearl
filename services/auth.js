@@ -390,6 +390,9 @@ export async function clearLocalUserData(opts = {}) {
     await require('./sante').deconnecter();
   } catch {}
   try {
+    await require('./sante').arreterEcriture();
+  } catch {}
+  try {
     // Chargé ici : `auth` reste utilisable sans react-native, le module des rappels ne l'est pas.
     await require('./menuReminders').cancelMenuReminders();
   } catch {}

@@ -80,6 +80,7 @@ import { withSnapshot, restoreSnapshot } from '../../../lib/menus/muscuProgramme
 import { buildModele, modeleById } from '../../../lib/menus/muscuModeles';
 import { appliquerCommande } from '../../../lib/menus/muscuCommandes';
 import { DEFAULT_WEEKDAYS } from '../../../lib/menus/muscuSetup';
+import { ecrireSeance, supprimerSeance } from '../../../services/sante';
 
 const Ctx = createContext(null);
 
@@ -879,6 +880,7 @@ export function MuscuProvider({
   const finish = useCallback(async () => {
     const cur = activeRef.current;
     if (!cur || lecRef.current) return null;
+    const oubliee = Date.now() - cur.startedAt > SEANCE_OUBLIEE_MS;
     const session = cleanSession({
       ...cur,
       endedAt: finSeanceBornee(cur, Date.now()),
@@ -895,6 +897,7 @@ export function MuscuProvider({
     if (!r || !r.ok || !Array.isArray(r.value)) return { session, prs, error: true };
     logRef.current = r.value;
     setLog(r.value);
+    if (!pid) ecrireSeance(session, { oubliee });
     // Une séance reprise entre-temps (autre id) n'est pas effacée.
     if (!activeRef.current || activeRef.current.id === cur.id) setActive(null);
     return { session, prs, empty: false };
@@ -930,6 +933,7 @@ export function MuscuProvider({
       if (!r.ok || !Array.isArray(r.value)) return false;
       logRef.current = r.value;
       setLog(r.value);
+      if (!pid) supprimerSeance(id);
       return true;
     },
     [pid]
