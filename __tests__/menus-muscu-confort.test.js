@@ -40,7 +40,6 @@ const {
   MIN_TOUCH,
   rangeeSens,
 } = require('../components/menus/muscu/kit');
-const { keyboardLift, scrollToShow } = require('../components/menus/muscu/Onboarding');
 
 describe('hitSlopFor', () => {
   test('atteint 44 points pour un petit bouton rond', () => {
@@ -73,37 +72,6 @@ describe('a11yLabel', () => {
 
 test('plafond des polices du kit', () => {
   expect(MAX_FONT).toBe(1.3);
-});
-
-describe('keyboardLift', () => {
-  test('hauteur cachée par le clavier, au-dessus de la barre d’onglets', () => {
-    // Écran de 667 points, barre d'onglets de 88 : bas de la vue à 579 ; clavier + barre OK à 667 - 260.
-    expect(keyboardLift(579, 407)).toBe(172);
-  });
-  test('0 sans recouvrement ou sans mesure', () => {
-    expect(keyboardLift(400, 500)).toBe(0);
-    expect(keyboardLift(NaN, 400)).toBe(0);
-    expect(keyboardLift(579, undefined)).toBe(0);
-  });
-});
-
-describe('scrollToShow', () => {
-  test('champ déjà visible : aucun défilement', () => {
-    expect(scrollToShow(100, 220, 0, 400)).toBeNull();
-  });
-  test('champ sous la zone visible : défile pour montrer son bas', () => {
-    expect(scrollToShow(500, 620, 0, 300)).toBe(332);
-  });
-  test('champ au-dessus : défile pour montrer son haut', () => {
-    expect(scrollToShow(100, 220, 300, 300)).toBe(88);
-  });
-  test('champ plus haut que la zone : montré par son haut', () => {
-    expect(scrollToShow(500, 700, 0, 100)).toBe(488);
-  });
-  test('zone non mesurée : rien', () => {
-    expect(scrollToShow(500, 620, 0, 0)).toBeNull();
-    expect(scrollToShow(NaN, 620, 0, 300)).toBeNull();
-  });
 });
 
 describe('rangeeSens (onglets et jours en arabe)', () => {

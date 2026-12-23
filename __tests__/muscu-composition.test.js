@@ -31,14 +31,17 @@ jest.mock('../components/menus/useT', () => () => (k) => k);
 jest.mock('../assets/muscu/hero-green.png', () => 1);
 jest.mock('../assets/muscu/choice-green.png', () => 2);
 jest.mock('../components/menus/muscu/MuscuContext', () => ({ useMuscu: () => ({}) }));
-jest.mock('../components/menus/muscu/ProfileForm', () => ({ NumField: 'NumField' }));
+jest.mock('../components/ui/RepeatButton', () => 'RepeatButton');
 jest.mock('../lib/natif/haptique', () => ({ leger: jest.fn(), succes: jest.fn() }));
 
 const {
   ETAPES,
   BORNES,
   etapePrecedente,
-  mesuresValides,
+  DEPART,
+  mesureAffichee,
+  mesureSuivante,
+  vousAffiche,
   patchComplet,
   vousDepuisFiche,
 } = require('../components/menus/muscu/Onboarding');
@@ -64,23 +67,33 @@ describe('étapes du démarrage', () => {
   });
 });
 
-describe('mesuresValides', () => {
-  test('vrai avec sexe, âge, taille et poids dans les bornes', () => {
-    expect(mesuresValides(VOUS)).toBe(true);
-  });
-  test('faux sans sexe ou avec une mesure manquante', () => {
-    expect(mesuresValides({ ...VOUS, sex: null })).toBe(false);
-    expect(mesuresValides({ ...VOUS, age: null })).toBe(false);
-    expect(mesuresValides({ ...VOUS, heightCm: undefined })).toBe(false);
-    expect(mesuresValides(null)).toBe(false);
-  });
-  test('mêmes bornes que la fiche', () => {
+describe('réglage des mesures avec − et +', () => {
+  test('mêmes bornes que la fiche, valeurs de départ dedans', () => {
     expect(BORNES).toEqual({ age: [14, 100], heightCm: [120, 230], weightKg: [30, 300] });
-    expect(mesuresValides({ ...VOUS, age: 13 })).toBe(false);
-    expect(mesuresValides({ ...VOUS, age: 14 })).toBe(true);
-    expect(mesuresValides({ ...VOUS, heightCm: 231 })).toBe(false);
-    expect(mesuresValides({ ...VOUS, weightKg: 29.9 })).toBe(false);
-    expect(mesuresValides({ ...VOUS, weightKg: NaN })).toBe(false);
+    Object.keys(DEPART).forEach((k) => {
+      expect(DEPART[k]).toBeGreaterThanOrEqual(BORNES[k][0]);
+      expect(DEPART[k]).toBeLessThanOrEqual(BORNES[k][1]);
+    });
+  });
+  test('part de la valeur affichée, un par un', () => {
+    expect(mesureAffichee({ age: null }, 'age')).toBe(30);
+    expect(mesureSuivante({ age: null }, 'age', 1)).toBe(31);
+    expect(mesureSuivante({ age: 41 }, 'age', -1)).toBe(40);
+  });
+  test('un poids à virgule de la fiche passe à l\'entier voisin', () => {
+    expect(mesureSuivante({ weightKg: 62.5 }, 'weightKg', 1)).toBe(63);
+    expect(mesureSuivante({ weightKg: 62.5 }, 'weightKg', -1)).toBe(62);
+  });
+  test('jamais hors bornes', () => {
+    Object.keys(BORNES).forEach((k) => {
+      expect(mesureSuivante({ [k]: BORNES[k][0] }, k, -1)).toBe(BORNES[k][0]);
+      expect(mesureSuivante({ [k]: BORNES[k][1] }, k, 1)).toBe(BORNES[k][1]);
+    });
+  });
+  test('« Composer » enregistre ce qui est affiché, sans inventer le sexe', () => {
+    const v = vousAffiche({ sex: null, age: 41, heightCm: null, weightKg: 62.5, level: 'avance' });
+    expect(v).toEqual({ sex: null, age: 41, heightCm: 175, weightKg: 62.5, level: 'avance' });
+    expect(patchComplet({}, v)).toEqual({ age: 41, heightCm: 175, weightKg: 62.5, level: 'avance' });
   });
 });
 
