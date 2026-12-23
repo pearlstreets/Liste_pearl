@@ -43,6 +43,7 @@ import TexteEquilibre from '../ui/TexteEquilibre';
 // Volets du segment : trois, pour comprendre l'onglet d'un coup d'œil. Nutrition reste un volet (paramètre de
 // route, « Composer ») mais s'ouvre depuis Aujourd'hui, en page avec retour.
 const TABS = ['aujourdhui', 'programme', 'progres'];
+const CLE_ORDRE_VOLETS = 'pearl_list_muscu_ordre_volets';
 const VOLETS = [...TABS, 'nutrition'];
 // Libellés existants (aucun renommé) : « Aujourd'hui » est celui de la semaine type du Programme.
 const LIBELLES = {
@@ -417,7 +418,9 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
               value={tab}
               onChange={openTab}
               style={s.seg}
-              tabs={TABS.map((x) => ({ key: x, label: t(LIBELLES[x]) }))}
+              cle={CLE_ORDRE_VOLETS}
+              onglets={TABS}
+              libelle={(x) => t(LIBELLES[x])}
             />
           )}
         </View>
