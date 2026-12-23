@@ -55,6 +55,7 @@ import { articlesDictes } from '../../lib/dicteeTexte';
 import { peekShops, hydrateShops } from '../../lib/shopsCache';
 import { prendrePartage, onPartage, partageEnAttente } from '../../lib/partageEntrant';
 import { alerteApresFenetre } from '../../lib/natif/alerteApresFenetre';
+import { noterAchetes } from '../../lib/menus/listBridge';
 import {
   articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
@@ -906,6 +907,8 @@ export default function ListScreen() {
     if (readOnly) return;
     const { items: gardes, retires } = retirerArticles(itemsRef.current, doitRetirer);
     if (retires.length === 0) return;
+    // Achetés venus des menus : les courses de la semaine ne les redemandent pas.
+    noterAchetes(activeListIdRef.current, retires.map((r) => r.item)).catch(() => {});
     setItems(gardes);
     setAnnulation({ retires, listId: activeListIdRef.current, n: Date.now() });
   };

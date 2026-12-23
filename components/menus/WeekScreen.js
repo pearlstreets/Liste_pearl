@@ -62,6 +62,7 @@ import { dayTotals, mealSide, needsSide, sideIdOf } from '../../lib/menus/sides'
 import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
 import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_MENUS } from '../../app/onglets';
 import { acheterIngredients, choisirPourAchat, messageAchat } from '../../lib/menus/acheterIngredients';
+import ToastAnnuler from './courses/ToastAnnuler';
 import { SettingsBar, SettingsSheet, ComposingScreen } from './Parcours';
 import { weekShareText, weekLink } from '../../lib/menus/partage';
 import { priceLevel, mainIngredientKeys } from '../../lib/menus/parcours';
@@ -520,7 +521,8 @@ export default function WeekScreen({
           activeId,
           activeLines,
           (l) => texts.ingredientName(l.key),
-          planWeekStart
+          planWeekStart,
+          m.besoinsCourses
         );
         if (!alive) return;
         if (diff.length === 0) setListState({ kind: 'already', count: 0 });
@@ -536,7 +538,7 @@ export default function WeekScreen({
     return () => {
       alive = false;
     };
-  }, [activeLines, added, focused, texts, planWeekStart]);
+  }, [activeLines, added, focused, texts, planWeekStart, m.besoinsCourses, m.retraitCourses]);
   // Repas qui ne conviennent plus au profil (allergie ou régime ajouté après la composition).
   const unsuitable = useMemo(() => m.unsuitable || [], [m.unsuitable]);
   const badKeys = useMemo(() => new Set(unsuitable.map((x) => x.key)), [unsuitable]);
@@ -764,11 +766,12 @@ export default function WeekScreen({
       const r = await acheterIngredients({
         lines: partage.aAcheter, // ce qui est déjà chez vous n'est pas acheté
         shops: pearlShops,
+        suivi: m.suiviCourses((await readMyLists()).activeId),
         envoyerALaListe: (lignes) => m.sendToList(null, lignes),
       });
       if (!r.ok) throw new Error('panier');
       const msg = messageAchat(r);
-      if (r.n > 0 || r.m > 0) allerA(navigation, r.n > 0 ? 'cart' : 'myList');
+      if (r.n > 0 || r.m > 0 || r.deja > 0) allerA(navigation, r.n > 0 || !r.m ? 'cart' : 'myList');
       Alert.alert(t(msg.key, msg.opts));
     } catch {
       Alert.alert(t('added.err.error'));
@@ -1907,6 +1910,12 @@ export default function WeekScreen({
           message={undo.msg}
           actionLabel={t('recettesPlus.undo.action')}
           onUndo={onUndo}
+        />
+      ) : m.retraitCourses && !waiting ? (
+        <ToastAnnuler
+          key={m.retraitCourses.at}
+          message={t('courses.retires', { count: m.retraitCourses.n })}
+          onFin={m.finRetraitCourses}
         />
       ) : null}
       {added ? (

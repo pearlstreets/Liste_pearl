@@ -558,6 +558,7 @@ export default function RecipeScreen({
         lines: all,
         shops: pearlShops,
         out,
+        suivi: await m.suiviRecette(id),
         envoyerALaListe: (lignes) =>
           m.sendRecipeToList(
             id,
@@ -567,9 +568,9 @@ export default function RecipeScreen({
       });
       if (!r.ok) throw new Error('panier');
       const msg = messageAchat(r);
-      if (r.n > 0 || r.m > 0) {
+      if (r.n > 0 || r.m > 0 || r.deja > 0) {
         onClose();
-        allerA(navigation, r.n > 0 ? 'cart' : 'myList');
+        allerA(navigation, r.n > 0 || !r.m ? 'cart' : 'myList');
       }
       Alert.alert(t(msg.key, msg.opts));
     } catch {
