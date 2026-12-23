@@ -182,7 +182,7 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
         const ord = list[i];
         // Débit d'une commande, jamais deux fois : un essai précédent à l'issue
         // inconnue est vérifié sur le serveur au lieu d'être refait.
-        const { issue, erreur } = await debiterCommande(ord, { payment_method_id: pmId, ...corpsCagnotte(parts[i]) }, {
+        const { issue, erreur, cause } = await debiterCommande(ord, { payment_method_id: pmId, ...corpsCagnotte(parts[i]) }, {
           payer: payOrderApi,
           lireDetail: getDetailCommandeServeur,
           finaliser: (data) => finalisePaymentIntent(data, stripe.handleNextAction),
@@ -190,7 +190,9 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
           maintenant: Date.now,
         });
         if (issue === 'doute') {
-          echouer(tr('cart.paiementAVerifier', 'Nous n\'avons pas pu confirmer le paiement. Ouvrez Mes commandes avant de réessayer.'));
+          echouer(cause === 'confirmation' && typeof t === 'function'
+            ? t('refus.paiementEnCours', { boutique: ord.shopName || t('cart.otherShop', 'Boutique') })
+            : tr('cart.paiementAVerifier', 'Nous n\'avons pas pu confirmer le paiement. Ouvrez Mes commandes avant de réessayer.'));
           return;
         }
         if (issue !== 'payee') {
@@ -379,6 +381,7 @@ export default function CardPaymentModal({
   t,
   onSuccess,
   onOrderPaid,
+  onTentative,
   onCancel,
 }) {
   // Saisie ou liste de cartes : capture bloquée (Android). La modale ne
@@ -396,7 +399,7 @@ export default function CardPaymentModal({
         urlScheme="pearl-list"
         merchantIdentifier="merchant.com.pearlstreets.list"
       >
-        <CardPaymentInner orders={orders} totalLabel={totalLabel} montantExact={montantExact} notices={notices} t={t} onSuccess={onSuccess} onOrderPaid={onOrderPaid} onCancel={onCancel} />
+        <CardPaymentInner orders={orders} totalLabel={totalLabel} montantExact={montantExact} notices={notices} t={t} onSuccess={onSuccess} onOrderPaid={onOrderPaid} onTentative={onTentative} onCancel={onCancel} />
       </StripeProvider>
     </Modal>
   );
