@@ -133,7 +133,12 @@
     "achetesVoirTout": "Vedi tutto ({{count}})",
     "achetesVoirMoins": "Vedi meno",
     "viderAchetes": "Rimuovi gli acquistati",
-    "avancementCoches": "{{n}} di {{total}} spuntati"
+    "avancementCoches": "{{n}} di {{total}} spuntati",
+    "voirRepasCeSoir": "Vedere la cena di stasera",
+    "listeTerminee": "Lista completata, ottimo lavoro!",
+    "coursesTerminees_one": "Spesa completata, {{count}} articolo",
+    "coursesTerminees_many": "Spesa completata, {{count}} articoli",
+    "coursesTerminees_other": "Spesa completata, {{count}} articoli"
   },
   "productsScreen": {
     "clickAndCollect": "Ordinare e ritirare",
@@ -1951,7 +1956,13 @@
           "weeks_one": "settimana di fila",
           "weeks_other": "settimane di fila",
           "nextMilestone_one": "Ancora {{count}} pasto per arrivare a {{palier}} pasti.",
-          "nextMilestone_other": "Ancora {{count}} pasti per arrivare a {{palier}} pasti."
+          "nextMilestone_other": "Ancora {{count}} pasti per arrivare a {{palier}} pasti.",
+          "semaine_one": "Questa settimana: {{faits}} pasto su {{count}}",
+          "semaine_many": "Questa settimana: {{faits}} pasti su {{count}}",
+          "semaine_other": "Questa settimana: {{faits}} pasti su {{count}}",
+          "capAtteint_one": "Traguardo di {{count}} pasto raggiunto",
+          "capAtteint_many": "Traguardo di {{count}} pasti raggiunto",
+          "capAtteint_other": "Traguardo di {{count}} pasti raggiunto"
         },
         "quit": {
           "title": "Uscire dalla ricetta?",
@@ -4156,7 +4167,27 @@
       "compo_surtitre": "Prepariamo il tuo programma",
       "surMesure_surtitre": "Allenamento su misura",
       "surMesure_question": "Cosa vuoi allenare?",
-      "surMesure_idees": "Oppure scegli un'idea"
+      "surMesure_idees": "Oppure scegli un'idea",
+      "serie_repos": "Riposo previsto, la serie continua",
+      "serie_repos_zero": "La Sua serie inizierà dal prossimo allenamento",
+      "bilan_objectif": "Obiettivo settimanale raggiunto. Che costanza!",
+      "fete_titre": "Nuova medaglia!",
+      "fete_titre_plusieurs": "Nuove medaglie!",
+      "fete_ok": "Ottimo",
+      "compo_voir": "Vedi il mio programma",
+      "compo_ajouter": "Aggiungi età e peso (facoltativo)",
+      "serie_prochain_one": "Prossimo traguardo: {{count}} settimana",
+      "serie_prochain_other": "Prossimo traguardo: {{count}} settimane",
+      "serie_total_one": "{{count}} allenamento in totale",
+      "serie_total_other": "{{count}} allenamenti in totale",
+      "bilan_seances_one": "{{count}} allenamento questa settimana",
+      "bilan_seances_other": "{{count}} allenamenti questa settimana",
+      "bilan_semaine_one": "{{count}} allenamento su {{goal}} questa settimana",
+      "bilan_semaine_other": "{{count}} allenamenti su {{goal}} questa settimana",
+      "bilan_serie_one": "{{count}} settimana di fila",
+      "bilan_serie_other": "{{count}} settimane di fila",
+      "fete_cap_one": "Traguardo di {{count}} settimana raggiunto",
+      "fete_cap_other": "Traguardo di {{count}} settimane raggiunto"
     },
     "courses": {
       "byAisle": "Per reparto",

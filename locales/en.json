@@ -133,7 +133,12 @@
     "achetesVoirTout": "See all ({{count}})",
     "achetesVoirMoins": "See less",
     "viderAchetes": "Remove bought items",
-    "avancementCoches": "{{n}} of {{total}} checked"
+    "avancementCoches": "{{n}} of {{total}} checked",
+    "voirRepasCeSoir": "See tonight's meal",
+    "listeTerminee": "List complete, well done!",
+    "coursesTerminees_one": "Shopping done, {{count}} item",
+    "coursesTerminees_many": "Shopping done, {{count}} items",
+    "coursesTerminees_other": "Shopping done, {{count}} items"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -1950,7 +1955,13 @@
           "weeks_one": "week in a row",
           "weeks_other": "weeks in a row",
           "nextMilestone_one": "{{count}} more meal to reach {{palier}} meals.",
-          "nextMilestone_other": "{{count}} more meals to reach {{palier}} meals."
+          "nextMilestone_other": "{{count}} more meals to reach {{palier}} meals.",
+          "semaine_one": "This week: {{faits}} of {{count}} meal",
+          "semaine_many": "This week: {{faits}} of {{count}} meals",
+          "semaine_other": "This week: {{faits}} of {{count}} meals",
+          "capAtteint_one": "{{count}} meal milestone reached",
+          "capAtteint_many": "{{count}} meals milestone reached",
+          "capAtteint_other": "{{count}} meals milestone reached"
         },
         "quit": {
           "title": "Leave the recipe?",
@@ -4154,7 +4165,27 @@
       "compo_surtitre": "Preparing your programme",
       "surMesure_surtitre": "Custom workout",
       "surMesure_question": "What do you want to work on?",
-      "surMesure_idees": "Or pick an idea"
+      "surMesure_idees": "Or pick an idea",
+      "serie_repos": "Rest day planned, your streak is safe",
+      "serie_repos_zero": "Your streak will start with your next session",
+      "bilan_objectif": "Weekly goal reached. Great consistency!",
+      "fete_titre": "New medal!",
+      "fete_titre_plusieurs": "New medals!",
+      "fete_ok": "Great",
+      "compo_voir": "See my program",
+      "compo_ajouter": "Add age and weight (optional)",
+      "serie_prochain_one": "Next milestone: {{count}} week",
+      "serie_prochain_other": "Next milestone: {{count}} weeks",
+      "serie_total_one": "{{count}} session in total",
+      "serie_total_other": "{{count}} sessions in total",
+      "bilan_seances_one": "{{count}} session this week",
+      "bilan_seances_other": "{{count}} sessions this week",
+      "bilan_semaine_one": "{{count}} of {{goal}} sessions this week",
+      "bilan_semaine_other": "{{count}} of {{goal}} sessions this week",
+      "bilan_serie_one": "{{count}} week in a row",
+      "bilan_serie_other": "{{count}} weeks in a row",
+      "fete_cap_one": "{{count}} week milestone reached",
+      "fete_cap_other": "{{count}} week milestone reached"
     },
     "courses": {
       "byAisle": "By aisle",

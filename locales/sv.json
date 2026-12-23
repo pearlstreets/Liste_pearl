@@ -133,7 +133,12 @@
     "achetesVoirTout": "Visa alla ({{count}})",
     "achetesVoirMoins": "Visa färre",
     "viderAchetes": "Ta bort köpta",
-    "avancementCoches": "{{n}} av {{total}} avbockade"
+    "avancementCoches": "{{n}} av {{total}} avbockade",
+    "voirRepasCeSoir": "Se kvällens måltid",
+    "listeTerminee": "Listan är klar, bra jobbat!",
+    "coursesTerminees_one": "Inköpen är klara, {{count}} vara",
+    "coursesTerminees_many": "Inköpen är klara, {{count}} varor",
+    "coursesTerminees_other": "Inköpen är klara, {{count}} varor"
   },
   "productsScreen": {
     "clickAndCollect": "Klicka & Hämta",
@@ -1950,7 +1955,13 @@
           "weeks_one": "vecka i rad",
           "weeks_other": "veckor i rad",
           "nextMilestone_one": "{{count}} måltid till för att nå {{palier}} måltider.",
-          "nextMilestone_other": "{{count}} måltider till för att nå {{palier}} måltider."
+          "nextMilestone_other": "{{count}} måltider till för att nå {{palier}} måltider.",
+          "semaine_one": "Den här veckan: {{faits}} av {{count}} måltid",
+          "semaine_many": "Den här veckan: {{faits}} av {{count}} måltider",
+          "semaine_other": "Den här veckan: {{faits}} av {{count}} måltider",
+          "capAtteint_one": "Milstolpen {{count}} måltid är nådd",
+          "capAtteint_many": "Milstolpen {{count}} måltider är nådd",
+          "capAtteint_other": "Milstolpen {{count}} måltider är nådd"
         },
         "quit": {
           "title": "Lämna receptet?",
@@ -4154,7 +4165,27 @@
       "compo_surtitre": "Vi förbereder ditt program",
       "surMesure_surtitre": "Skräddarsytt pass",
       "surMesure_question": "Vad vill du träna?",
-      "surMesure_idees": "Eller välj en idé"
+      "surMesure_idees": "Eller välj en idé",
+      "serie_repos": "Vila planerad, din svit är kvar",
+      "serie_repos_zero": "Din svit börjar med nästa pass",
+      "bilan_objectif": "Veckans mål nått. Fin regelbundenhet!",
+      "fete_titre": "Ny medalj!",
+      "fete_titre_plusieurs": "Nya medaljer!",
+      "fete_ok": "Toppen",
+      "compo_voir": "Visa mitt program",
+      "compo_ajouter": "Lägg till ålder och vikt (valfritt)",
+      "serie_prochain_one": "Nästa milstolpe: {{count}} vecka",
+      "serie_prochain_other": "Nästa milstolpe: {{count}} veckor",
+      "serie_total_one": "{{count}} pass totalt",
+      "serie_total_other": "{{count}} pass totalt",
+      "bilan_seances_one": "{{count}} pass den här veckan",
+      "bilan_seances_other": "{{count}} pass den här veckan",
+      "bilan_semaine_one": "{{count}} av {{goal}} pass den här veckan",
+      "bilan_semaine_other": "{{count}} av {{goal}} pass den här veckan",
+      "bilan_serie_one": "{{count}} vecka i rad",
+      "bilan_serie_other": "{{count}} veckor i rad",
+      "fete_cap_one": "Milstolpen {{count}} vecka är nådd",
+      "fete_cap_other": "Milstolpen {{count}} veckor är nådd"
     },
     "courses": {
       "byAisle": "Per avdelning",

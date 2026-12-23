@@ -133,7 +133,12 @@
     "achetesVoirTout": "Voir tout ({{count}})",
     "achetesVoirMoins": "Voir moins",
     "viderAchetes": "Retirer les achetés",
-    "avancementCoches": "{{n}} cochés sur {{total}}"
+    "avancementCoches": "{{n}} cochés sur {{total}}",
+    "voirRepasCeSoir": "Voir le repas de ce soir",
+    "listeTerminee": "Liste terminée, bien joué !",
+    "coursesTerminees_one": "Courses terminées, {{count}} article",
+    "coursesTerminees_many": "Courses terminées, {{count}} articles",
+    "coursesTerminees_other": "Courses terminées, {{count}} articles"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -1950,7 +1955,13 @@
           "weeks_one": "semaine d'affilée",
           "weeks_other": "semaines d'affilée",
           "nextMilestone_one": "Encore {{count}} repas avant le cap des {{palier}} repas.",
-          "nextMilestone_other": "Encore {{count}} repas avant le cap des {{palier}} repas."
+          "nextMilestone_other": "Encore {{count}} repas avant le cap des {{palier}} repas.",
+          "semaine_one": "Cette semaine : {{faits}} repas sur {{count}}",
+          "semaine_many": "Cette semaine : {{faits}} repas sur {{count}}",
+          "semaine_other": "Cette semaine : {{faits}} repas sur {{count}}",
+          "capAtteint_one": "Cap des {{count}} repas atteint",
+          "capAtteint_many": "Cap des {{count}} repas atteint",
+          "capAtteint_other": "Cap des {{count}} repas atteint"
         },
         "quit": {
           "title": "Quitter la recette ?",
@@ -4154,7 +4165,27 @@
       "compo_surtitre": "On prépare votre programme",
       "surMesure_surtitre": "Séance sur mesure",
       "surMesure_question": "Que voulez-vous travailler ?",
-      "surMesure_idees": "Ou choisissez une idée"
+      "surMesure_idees": "Ou choisissez une idée",
+      "serie_repos": "Repos prévu, série conservée",
+      "serie_repos_zero": "Votre série commencera à la prochaine séance",
+      "bilan_objectif": "Objectif de la semaine atteint. Belle régularité !",
+      "fete_titre": "Nouvelle médaille !",
+      "fete_titre_plusieurs": "Nouvelles médailles !",
+      "fete_ok": "Super",
+      "compo_voir": "Voir mon programme",
+      "compo_ajouter": "Ajouter âge et poids (facultatif)",
+      "serie_prochain_one": "Prochain palier : {{count}} semaine",
+      "serie_prochain_other": "Prochain palier : {{count}} semaines",
+      "serie_total_one": "{{count}} séance au total",
+      "serie_total_other": "{{count}} séances au total",
+      "bilan_seances_one": "{{count}} séance cette semaine",
+      "bilan_seances_other": "{{count}} séances cette semaine",
+      "bilan_semaine_one": "{{count}} séance sur {{goal}} cette semaine",
+      "bilan_semaine_other": "{{count}} séances sur {{goal}} cette semaine",
+      "bilan_serie_one": "{{count}} semaine d'affilée",
+      "bilan_serie_other": "{{count}} semaines d'affilée",
+      "fete_cap_one": "Cap de {{count}} semaine atteint",
+      "fete_cap_other": "Cap des {{count}} semaines atteint"
     },
     "courses": {
       "byAisle": "Par rayon",

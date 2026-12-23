@@ -133,7 +133,12 @@
     "achetesVoirTout": "ดูทั้งหมด ({{count}})",
     "achetesVoirMoins": "ดูน้อยลง",
     "viderAchetes": "ลบรายการที่ซื้อแล้ว",
-    "avancementCoches": "เลือกแล้ว {{n}} จาก {{total}}"
+    "avancementCoches": "เลือกแล้ว {{n}} จาก {{total}}",
+    "voirRepasCeSoir": "ดูมื้อเย็นนี้",
+    "listeTerminee": "ซื้อครบทั้งรายการแล้ว เยี่ยมมาก!",
+    "coursesTerminees_one": "ซื้อของเสร็จแล้ว {{count}} ชิ้น",
+    "coursesTerminees_many": "ซื้อของเสร็จแล้ว {{count}} ชิ้น",
+    "coursesTerminees_other": "ซื้อของเสร็จแล้ว {{count}} ชิ้น"
   },
   "productsScreen": {
     "clickAndCollect": "คลิกและรับสินค้า",
@@ -1950,7 +1955,13 @@
           "weeks_one": "สัปดาห์ติดกัน",
           "weeks_other": "สัปดาห์ติดกัน",
           "nextMilestone_one": "อีก {{count}} มื้อถึง {{palier}} มื้อ",
-          "nextMilestone_other": "อีก {{count}} มื้อถึง {{palier}} มื้อ"
+          "nextMilestone_other": "อีก {{count}} มื้อถึง {{palier}} มื้อ",
+          "semaine_one": "สัปดาห์นี้: {{faits}} จาก {{count}} มื้อ",
+          "semaine_many": "สัปดาห์นี้: {{faits}} จาก {{count}} มื้อ",
+          "semaine_other": "สัปดาห์นี้: {{faits}} จาก {{count}} มื้อ",
+          "capAtteint_one": "ทำอาหารครบ {{count}} มื้อแล้ว",
+          "capAtteint_many": "ทำอาหารครบ {{count}} มื้อแล้ว",
+          "capAtteint_other": "ทำอาหารครบ {{count}} มื้อแล้ว"
         },
         "quit": {
           "title": "ออกจากสูตรอาหาร?",
@@ -4154,7 +4165,27 @@
       "compo_surtitre": "กำลังเตรียมโปรแกรมของคุณ",
       "surMesure_surtitre": "เซสชันตามสั่ง",
       "surMesure_question": "คุณอยากฝึกส่วนไหน?",
-      "surMesure_idees": "หรือเลือกไอเดีย"
+      "surMesure_idees": "หรือเลือกไอเดีย",
+      "serie_repos": "วันนี้เป็นวันพัก สถิติต่อเนื่องของคุณยังอยู่",
+      "serie_repos_zero": "สถิติต่อเนื่องของคุณจะเริ่มในการฝึกครั้งถัดไป",
+      "bilan_objectif": "ทำตามเป้าหมายสัปดาห์นี้ได้แล้ว สม่ำเสมอมาก!",
+      "fete_titre": "เหรียญรางวัลใหม่!",
+      "fete_titre_plusieurs": "เหรียญรางวัลใหม่!",
+      "fete_ok": "เยี่ยม",
+      "compo_voir": "ดูโปรแกรมของฉัน",
+      "compo_ajouter": "เพิ่มอายุและน้ำหนัก (ไม่บังคับ)",
+      "serie_prochain_one": "เป้าหมายถัดไป: {{count}} สัปดาห์",
+      "serie_prochain_other": "เป้าหมายถัดไป: {{count}} สัปดาห์",
+      "serie_total_one": "รวมทั้งหมด {{count}} ครั้ง",
+      "serie_total_other": "รวมทั้งหมด {{count}} ครั้ง",
+      "bilan_seances_one": "{{count}} ครั้งในสัปดาห์นี้",
+      "bilan_seances_other": "{{count}} ครั้งในสัปดาห์นี้",
+      "bilan_semaine_one": "{{count}} จาก {{goal}} ครั้งในสัปดาห์นี้",
+      "bilan_semaine_other": "{{count}} จาก {{goal}} ครั้งในสัปดาห์นี้",
+      "bilan_serie_one": "{{count}} สัปดาห์ติดต่อกัน",
+      "bilan_serie_other": "{{count}} สัปดาห์ติดต่อกัน",
+      "fete_cap_one": "ครบ {{count}} สัปดาห์ติดต่อกันแล้ว",
+      "fete_cap_other": "ครบ {{count}} สัปดาห์ติดต่อกันแล้ว"
     },
     "courses": {
       "byAisle": "ตามแผนก",

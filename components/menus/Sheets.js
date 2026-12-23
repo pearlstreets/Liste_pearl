@@ -43,6 +43,9 @@ import TexteEquilibre from '../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
 import { listeCarnets, CARNETS_MAX, NOM_CARNET_MAX } from '../../lib/menus/carnets';
 import { dureeTexte } from '../../lib/menus/duree';
+import { usePop } from '../ui/anim';
+import { leger } from '../../lib/natif/haptique';
+import { jouerSon } from '../../lib/natif/sons';
 
 export function Sheet({ onClose, children, label, entete }) {
   // Champ touché dans la feuille (budget, foyer, quantités) : la feuille remonte au-dessus du clavier.
@@ -1063,17 +1066,32 @@ export const AddedSheet = memo(function AddedSheet({
   const already = st === 'already';
   const bad = !ok && !already;
   const icon = ok ? 'checkmark' : already ? 'checkmark-done' : 'alert';
+  // Ingrédients ajoutés : la coche rebondit une fois la feuille ouverte, un son et une vibration légère.
+  const [ajoute, setAjoute] = useState(false);
+  const pop = usePop(ajoute);
+  useEffect(() => {
+    if (!ok) return;
+    setAjoute(true);
+    leger();
+    jouerSon('ok');
+  }, [ok]);
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
       <View style={{ alignItems: 'center', paddingTop: 8 }}>
-        <View style={[s.badge, bad && { backgroundColor: T.dangerSoft }]}>
+        <Animated.View
+          style={[
+            s.badge,
+            bad && { backgroundColor: T.dangerSoft },
+            { transform: [{ scale: pop }] },
+          ]}
+        >
           <Ionicons
             name={icon}
             size={34}
             color={bad ? T.danger : MARCHE.surAccent}
             style={bad ? null : undefined}
           />
-        </View>
+        </Animated.View>
         <TexteEquilibre style={[s.title, { textAlign: 'center', marginTop: 16 }]}>
           {ok
             ? t('added.ok', { count: result.count })

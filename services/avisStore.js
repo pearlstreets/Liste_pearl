@@ -16,6 +16,8 @@ async function feteCeJour(now) {
 }
 
 export const CLE_AVIS = 'MENUS_AVIS_STORE';
+/** Jour de la dernière fête (courses terminées) : l'usage installé attend un autre jour pour demander un avis. */
+export const CLE_FETE = 'MENUS_AVIS_FETE';
 
 async function lireEtat() {
   try {
@@ -50,8 +52,26 @@ export function signalerPaiement(source, actif) {
 }
 export const paiementActif = () => paiements.size > 0;
 
+const jourDe = (now) => new Date(now).toDateString();
+let jourFete = null;
+/** Note une fête affichée maintenant : pas de demande d'avis juste après (demanderAvisSiOpportun). */
+export function noterFete(now = Date.now()) {
+  jourFete = jourDe(now);
+  AsyncStorage.setItem(CLE_FETE, jourFete).catch(() => {});
+}
+async function feteDuJour(now) {
+  const jour = jourDe(now);
+  if (jourFete === jour) return true;
+  try {
+    return (await AsyncStorage.getItem(CLE_FETE)) === jour;
+  } catch {
+    return false;
+  }
+}
+
 export function _reinitialiser() {
   lancementNote = false;
+  jourFete = null;
   paiements.clear();
 }
 
@@ -85,7 +105,7 @@ export async function demanderAvisSiOpportun({ now = Date.now(), semaines, seanc
     const e = await lireEtat();
     const u = semaines === undefined || seances === undefined ? await usage() : { semaines, seances };
     if (!doitDemanderAvis({ ...e, ...u, now })) return false;
-    if (await feteCeJour(now)) return false;
+    if ((await feteCeJour(now)) || (await feteDuJour(now))) return false;
     return await ouvrirFenetre(e, now);
   } catch {
     return false;

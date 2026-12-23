@@ -555,3 +555,23 @@ export function achetesVisibles(achetes, max, toutVoir) {
   );
   return { visibles: liste.filter((_, k) => recents.has(k)), caches: liste.length - recents.size };
 }
+
+// ── Articles tout juste ajoutés (ressort et fond citron de la ligne) ──────────
+
+/** Clé de rapprochement d'un ajout avec sa ligne : même règle que fusionnerArticles (nom et unité). */
+export const cleAjout = (it) => (estArticle(it) && it.name ? `${nomComparable(it.name)}|${it.unit || 'u'}` : '');
+
+/** Au-delà, une ligne qui revient à l'écran (défilement) ne s'anime plus. */
+export const AJOUT_RECENT_MS = 1500;
+
+/** Lot d'ajouts faits par la personne : { quand, cles, jouees }, null si rien à éclairer. */
+export function lotAjouts(ajouts, quand = Date.now()) {
+  const cles = new Set((Array.isArray(ajouts) ? ajouts : []).map(cleAjout).filter(Boolean));
+  return cles.size > 0 ? { quand, cles, jouees: new Set() } : null;
+}
+
+/** Vrai si cette ligne vient d'être ajoutée (ou augmentée) et ne s'est pas encore animée. */
+export function ligneAAnimer(lot, cle, maintenant = Date.now()) {
+  if (!lot || !cle || !lot.cles.has(cle) || lot.jouees.has(cle)) return false;
+  return maintenant - lot.quand < AJOUT_RECENT_MS;
+}

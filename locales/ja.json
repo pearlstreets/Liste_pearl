@@ -133,7 +133,12 @@
     "achetesVoirTout": "すべて表示 ({{count}})",
     "achetesVoirMoins": "表示を減らす",
     "viderAchetes": "購入済みを削除",
-    "avancementCoches": "{{total}}件中{{n}}件チェック済み"
+    "avancementCoches": "{{total}}件中{{n}}件チェック済み",
+    "voirRepasCeSoir": "今夜の食事を見る",
+    "listeTerminee": "リスト完了、お疲れさまでした！",
+    "coursesTerminees_one": "買い物完了、{{count}} 点",
+    "coursesTerminees_many": "買い物完了、{{count}} 点",
+    "coursesTerminees_other": "買い物完了、{{count}} 点"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
@@ -1950,7 +1955,13 @@
           "weeks_one": "週連続",
           "weeks_other": "週連続",
           "nextMilestone_one": "{{palier}}食まであと{{count}}食。",
-          "nextMilestone_other": "{{palier}}食まであと{{count}}食。"
+          "nextMilestone_other": "{{palier}}食まであと{{count}}食。",
+          "semaine_one": "今週：{{count}}食中{{faits}}食",
+          "semaine_many": "今週：{{count}}食中{{faits}}食",
+          "semaine_other": "今週：{{count}}食中{{faits}}食",
+          "capAtteint_one": "{{count}}食を達成しました",
+          "capAtteint_many": "{{count}}食を達成しました",
+          "capAtteint_other": "{{count}}食を達成しました"
         },
         "quit": {
           "title": "レシピを終了しますか？",
@@ -4154,7 +4165,27 @@
       "compo_surtitre": "プログラムを準備中",
       "surMesure_surtitre": "オーダーメイドのセッション",
       "surMesure_question": "どこを鍛えたいですか?",
-      "surMesure_idees": "またはアイデアを選ぶ"
+      "surMesure_idees": "またはアイデアを選ぶ",
+      "serie_repos": "今日は休養日、連続記録は続いています",
+      "serie_repos_zero": "次のトレーニングから連続記録が始まります",
+      "bilan_objectif": "今週の目標達成。すばらしい継続です！",
+      "fete_titre": "新しいメダル！",
+      "fete_titre_plusieurs": "新しいメダル！",
+      "fete_ok": "やった！",
+      "compo_voir": "プログラムを見る",
+      "compo_ajouter": "年齢と体重を追加（任意）",
+      "serie_prochain_one": "次の節目：{{count}}週",
+      "serie_prochain_other": "次の節目：{{count}}週",
+      "serie_total_one": "合計{{count}}回",
+      "serie_total_other": "合計{{count}}回",
+      "bilan_seances_one": "今週{{count}}回",
+      "bilan_seances_other": "今週{{count}}回",
+      "bilan_semaine_one": "今週{{goal}}回中{{count}}回",
+      "bilan_semaine_other": "今週{{goal}}回中{{count}}回",
+      "bilan_serie_one": "{{count}}週連続",
+      "bilan_serie_other": "{{count}}週連続",
+      "fete_cap_one": "{{count}}週連続を達成",
+      "fete_cap_other": "{{count}}週連続を達成"
     },
     "courses": {
       "byAisle": "売り場別",

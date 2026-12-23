@@ -2,9 +2,10 @@
 // case de sa carte. Seulement pour un repas du plan avec ce plat, daté d'aujourd'hui ou d'avant ; jamais décoché.
 import { useCallback } from 'react';
 import { useMenus } from './MenusContext';
-import { dateDe, marquerRepasPlan } from '../../lib/menus/suivi';
+import { dateDe, lireSuivi, marquerRepasPlan } from '../../lib/menus/suivi';
 import { repasCuisineFinie } from '../../lib/menus/menusElan';
 import { mealSide } from '../../lib/menus/sides';
+import { memoriserCapRepas } from './cuisine/Fin';
 
 export default function useCuisineFinie(id, mealKey) {
   const m = useMenus();
@@ -16,6 +17,7 @@ export default function useCuisineFinie(id, mealKey) {
       if (!recipe) return;
       const titre = m.texts && m.texts.recipeTitle ? m.texts.recipeTitle(id) : '';
       await marquerRepasPlan(r.date, r.meal, recipe, titre, mealSide(r.meal, m.recipeById));
+      await memoriserCapRepas(await lireSuivi());
     } catch {
       // le suivi n'empêche jamais la fermeture du mode cuisine
     }

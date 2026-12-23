@@ -133,7 +133,12 @@
     "achetesVoirTout": "Alles bekijken ({{count}})",
     "achetesVoirMoins": "Minder bekijken",
     "viderAchetes": "Gekochte verwijderen",
-    "avancementCoches": "{{n}} van {{total}} afgevinkt"
+    "avancementCoches": "{{n}} van {{total}} afgevinkt",
+    "voirRepasCeSoir": "Maaltijd van vanavond bekijken",
+    "listeTerminee": "Lijst klaar, goed gedaan!",
+    "coursesTerminees_one": "Boodschappen klaar, {{count}} artikel",
+    "coursesTerminees_many": "Boodschappen klaar, {{count}} artikelen",
+    "coursesTerminees_other": "Boodschappen klaar, {{count}} artikelen"
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",
@@ -1950,7 +1955,13 @@
           "weeks_one": "week op rij",
           "weeks_other": "weken op rij",
           "nextMilestone_one": "Nog {{count}} maaltijd tot {{palier}} maaltijden.",
-          "nextMilestone_other": "Nog {{count}} maaltijden tot {{palier}} maaltijden."
+          "nextMilestone_other": "Nog {{count}} maaltijden tot {{palier}} maaltijden.",
+          "semaine_one": "Deze week: {{faits}} van {{count}} maaltijd",
+          "semaine_many": "Deze week: {{faits}} van {{count}} maaltijden",
+          "semaine_other": "Deze week: {{faits}} van {{count}} maaltijden",
+          "capAtteint_one": "Mijlpaal van {{count}} maaltijd bereikt",
+          "capAtteint_many": "Mijlpaal van {{count}} maaltijden bereikt",
+          "capAtteint_other": "Mijlpaal van {{count}} maaltijden bereikt"
         },
         "quit": {
           "title": "Recept verlaten?",
@@ -4154,7 +4165,27 @@
       "compo_surtitre": "We maken je programma klaar",
       "surMesure_surtitre": "Training op maat",
       "surMesure_question": "Wat wil je trainen?",
-      "surMesure_idees": "Of kies een idee"
+      "surMesure_idees": "Of kies een idee",
+      "serie_repos": "Rustdag gepland, uw reeks blijft behouden",
+      "serie_repos_zero": "Uw reeks begint bij de volgende training",
+      "bilan_objectif": "Weekdoel gehaald. Mooie regelmaat!",
+      "fete_titre": "Nieuwe medaille!",
+      "fete_titre_plusieurs": "Nieuwe medailles!",
+      "fete_ok": "Top",
+      "compo_voir": "Mijn programma bekijken",
+      "compo_ajouter": "Leeftijd en gewicht toevoegen (optioneel)",
+      "serie_prochain_one": "Volgende mijlpaal: {{count}} week",
+      "serie_prochain_other": "Volgende mijlpaal: {{count}} weken",
+      "serie_total_one": "{{count}} training in totaal",
+      "serie_total_other": "{{count}} trainingen in totaal",
+      "bilan_seances_one": "{{count}} training deze week",
+      "bilan_seances_other": "{{count}} trainingen deze week",
+      "bilan_semaine_one": "{{count}} van {{goal}} trainingen deze week",
+      "bilan_semaine_other": "{{count}} van {{goal}} trainingen deze week",
+      "bilan_serie_one": "{{count}} week op rij",
+      "bilan_serie_other": "{{count}} weken op rij",
+      "fete_cap_one": "Mijlpaal van {{count}} week bereikt",
+      "fete_cap_other": "Mijlpaal van {{count}} weken bereikt"
     },
     "courses": {
       "byAisle": "Per schap",

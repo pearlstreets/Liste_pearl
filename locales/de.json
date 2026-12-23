@@ -133,7 +133,12 @@
     "achetesVoirTout": "Alle anzeigen ({{count}})",
     "achetesVoirMoins": "Weniger anzeigen",
     "viderAchetes": "Gekaufte entfernen",
-    "avancementCoches": "{{n}} von {{total}} abgehakt"
+    "avancementCoches": "{{n}} von {{total}} abgehakt",
+    "voirRepasCeSoir": "Essen für heute Abend ansehen",
+    "listeTerminee": "Liste erledigt, gut gemacht!",
+    "coursesTerminees_one": "Einkauf erledigt, {{count}} Artikel",
+    "coursesTerminees_many": "Einkauf erledigt, {{count}} Artikel",
+    "coursesTerminees_other": "Einkauf erledigt, {{count}} Artikel"
   },
   "productsScreen": {
     "clickAndCollect": "Abholen",
@@ -1950,7 +1955,13 @@
           "weeks_one": "Woche in Folge",
           "weeks_other": "Wochen in Folge",
           "nextMilestone_one": "Noch {{count}} Mahlzeit bis {{palier}} Mahlzeiten.",
-          "nextMilestone_other": "Noch {{count}} Mahlzeiten bis {{palier}} Mahlzeiten."
+          "nextMilestone_other": "Noch {{count}} Mahlzeiten bis {{palier}} Mahlzeiten.",
+          "semaine_one": "Diese Woche: {{faits}} von {{count}} Mahlzeit",
+          "semaine_many": "Diese Woche: {{faits}} von {{count}} Mahlzeiten",
+          "semaine_other": "Diese Woche: {{faits}} von {{count}} Mahlzeiten",
+          "capAtteint_one": "Meilenstein von {{count}} Mahlzeit erreicht",
+          "capAtteint_many": "Meilenstein von {{count}} Mahlzeiten erreicht",
+          "capAtteint_other": "Meilenstein von {{count}} Mahlzeiten erreicht"
         },
         "quit": {
           "title": "Rezept verlassen?",
@@ -4154,7 +4165,27 @@
       "compo_surtitre": "Wir bereiten dein Programm vor",
       "surMesure_surtitre": "Training nach Maß",
       "surMesure_question": "Was möchtest du trainieren?",
-      "surMesure_idees": "Oder wähle eine Idee"
+      "surMesure_idees": "Oder wähle eine Idee",
+      "serie_repos": "Ruhetag geplant, Ihre Serie bleibt erhalten",
+      "serie_repos_zero": "Ihre Serie beginnt mit der nächsten Einheit",
+      "bilan_objectif": "Wochenziel erreicht. Tolle Regelmäßigkeit!",
+      "fete_titre": "Neue Medaille!",
+      "fete_titre_plusieurs": "Neue Medaillen!",
+      "fete_ok": "Super",
+      "compo_voir": "Mein Programm ansehen",
+      "compo_ajouter": "Alter und Gewicht angeben (optional)",
+      "serie_prochain_one": "Nächste Etappe: {{count}} Woche",
+      "serie_prochain_other": "Nächste Etappe: {{count}} Wochen",
+      "serie_total_one": "{{count}} Einheit insgesamt",
+      "serie_total_other": "{{count}} Einheiten insgesamt",
+      "bilan_seances_one": "{{count}} Einheit diese Woche",
+      "bilan_seances_other": "{{count}} Einheiten diese Woche",
+      "bilan_semaine_one": "{{count}} von {{goal}} Einheiten diese Woche",
+      "bilan_semaine_other": "{{count}} von {{goal}} Einheiten diese Woche",
+      "bilan_serie_one": "{{count}} Woche in Folge",
+      "bilan_serie_other": "{{count}} Wochen in Folge",
+      "fete_cap_one": "{{count}} Woche in Folge geschafft",
+      "fete_cap_other": "{{count}} Wochen in Folge geschafft"
     },
     "courses": {
       "byAisle": "Nach Regal",
