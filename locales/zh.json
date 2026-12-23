@@ -1396,10 +1396,18 @@
       "pesee": "晨间称重",
       "peseeTitle": "晨间称重",
       "peseeBody": "几秒钟记录今天的体重。",
-      "manqueeTitle": "昨天的训练错过了",
-      "manqueeBody": "昨天的训练还没完成。今天补上吗？",
+      "manqueeTitle": "您的训练",
+      "manqueeBody": "您的训练已准备好，随时可以开始。",
       "repriseTitle": "重新开始吗？",
-      "repriseBody": "您的训练计划在健身中等着您，循序渐进。"
+      "repriseBody": "您的训练计划在健身中等着您，循序渐进。",
+      "proposeSeance": "需要在训练日提醒您吗？",
+      "proposeSeanceAide": "在您惯常的时间之前提醒",
+      "proposeRepas": "需要提醒您准备餐点吗？",
+      "proposeRepasAide": "如有菜品需要提前准备，前一天晚上 7 点提醒",
+      "proposeOui": "好的",
+      "proposeNon": "不用了，谢谢",
+      "proposeOk": "提醒已开启",
+      "proposeOkAide": "您可以随时在设置中更改"
     },
     "nav": {
       "week": "我的一周",
@@ -4474,7 +4482,7 @@
       "accRepas": "已按计划用餐 {{x}} / {{y}}",
       "acc_eau": "达到饮水目标",
       "acc_pesee": "已称重",
-      "serieAide": "4 项中至少完成 3 项即为达标的一天。",
+      "serieAide": "完成用餐、饮水以及至少另外一项，即为达标的一天。",
       "voirTableau": "查看进度面板",
       "tableau": "进度",
       "retour": "返回",
@@ -4564,7 +4572,13 @@
       "graphe_stable": "保持稳定。",
       "grapheVide": "暂无数据。",
       "repasSur_one": "{{x}} / {{count}} 餐",
-      "repasSur_other": "{{x}} / {{count}} 餐"
+      "repasSur_other": "{{x}} / {{count}} 餐",
+      "fete_eau": "饮水目标已达成，真棒！",
+      "fete_journee": "美好的一天，关键目标都完成了！",
+      "fete_continuer": "继续",
+      "fete_palier_one": "{{count}} 天达标，势头真好！",
+      "fete_palier_many": "{{count}} 天达标，势头真好！",
+      "fete_palier_other": "{{count}} 天达标，势头真好！"
     },
     "demander": {
       "titre": "提问",

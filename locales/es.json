@@ -1396,10 +1396,18 @@
       "pesee": "Pesaje de la mañana",
       "peseeTitle": "Pesaje de la mañana",
       "peseeBody": "Anota tu peso de hoy en unos segundos.",
-      "manqueeTitle": "Sesión perdida ayer",
-      "manqueeBody": "La sesión de ayer no se hizo. ¿La recupera hoy?",
+      "manqueeTitle": "Su entrenamiento",
+      "manqueeBody": "Su entrenamiento está listo cuando usted quiera.",
       "repriseTitle": "¿Retomamos?",
-      "repriseBody": "Su programa le espera en Musculación, con suavidad."
+      "repriseBody": "Su programa le espera en Musculación, con suavidad.",
+      "proposeSeance": "¿Un recordatorio los días de entrenamiento?",
+      "proposeSeanceAide": "Antes de su hora habitual",
+      "proposeRepas": "¿Un recordatorio para preparar la comida?",
+      "proposeRepasAide": "La víspera a las 19:00, si un plato se prepara con antelación",
+      "proposeOui": "Sí",
+      "proposeNon": "No, gracias",
+      "proposeOk": "Recordatorio activado",
+      "proposeOkAide": "Puede cambiarlo cuando quiera en los ajustes"
     },
     "nav": {
       "week": "Mi semana",
@@ -4476,7 +4484,7 @@
       "accRepas": "Comidas seguidas {{x}} de {{y}}",
       "acc_eau": "Objetivo de agua alcanzado",
       "acc_pesee": "Pesaje hecho",
-      "serieAide": "Un día es un éxito con al menos 3 de 4 marcas.",
+      "serieAide": "Un día es un éxito con las comidas, el agua y al menos otra marca.",
       "voirTableau": "Ver el panel de seguimiento",
       "tableau": "Seguimiento",
       "retour": "Volver",
@@ -4566,7 +4574,13 @@
       "graphe_stable": "Estable.",
       "grapheVide": "Todavía no hay datos.",
       "repasSur_one": "{{x}} de {{count}} comida",
-      "repasSur_other": "{{x}} de {{count}} comidas"
+      "repasSur_other": "{{x}} de {{count}} comidas",
+      "fete_eau": "Objetivo de agua alcanzado. ¡Bravo!",
+      "fete_journee": "¡Buen día, lo esencial está cumplido!",
+      "fete_continuer": "Continuar",
+      "fete_palier_one": "{{count}} día logrado. ¡Qué buen ritmo!",
+      "fete_palier_many": "{{count}} días logrados. ¡Qué buen ritmo!",
+      "fete_palier_other": "{{count}} días logrados. ¡Qué buen ritmo!"
     },
     "demander": {
       "titre": "Preguntar",

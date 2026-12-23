@@ -1396,10 +1396,18 @@
       "pesee": "Morgendliches Wiegen",
       "peseeTitle": "Morgendliches Wiegen",
       "peseeBody": "Trag dein heutiges Gewicht in wenigen Sekunden ein.",
-      "manqueeTitle": "Gestern Training verpasst",
-      "manqueeBody": "Ihr gestriges Training wurde nicht gemacht. Holen Sie es heute nach?",
+      "manqueeTitle": "Ihr Training",
+      "manqueeBody": "Ihr Training ist bereit, wann immer Sie möchten.",
       "repriseTitle": "Wieder einsteigen?",
-      "repriseBody": "Ihr Programm wartet in Training auf Sie, ganz sanft."
+      "repriseBody": "Ihr Programm wartet in Training auf Sie, ganz sanft.",
+      "proposeSeance": "Eine Erinnerung an Trainingstagen?",
+      "proposeSeanceAide": "Vor Ihrer üblichen Uhrzeit",
+      "proposeRepas": "Eine Erinnerung zur Essensvorbereitung?",
+      "proposeRepasAide": "Am Vortag um 19 Uhr, wenn ein Gericht Vorbereitung braucht",
+      "proposeOui": "Ja",
+      "proposeNon": "Nein danke",
+      "proposeOk": "Erinnerung aktiviert",
+      "proposeOkAide": "Jederzeit in den Einstellungen änderbar"
     },
     "nav": {
       "week": "Meine Woche",
@@ -4474,7 +4482,7 @@
       "accRepas": "Mahlzeiten eingehalten {{x}} von {{y}}",
       "acc_eau": "Wasserziel erreicht",
       "acc_pesee": "Gewogen",
-      "serieAide": "Ein Tag gilt mit mindestens 3 von 4 Häkchen als geschafft.",
+      "serieAide": "Ein Tag gilt mit Mahlzeiten, Wasser und mindestens einem weiteren Häkchen als geschafft.",
       "voirTableau": "Fortschrittsübersicht ansehen",
       "tableau": "Fortschritt",
       "retour": "Zurück",
@@ -4564,7 +4572,13 @@
       "graphe_stable": "Stabil.",
       "grapheVide": "Noch keine Daten.",
       "repasSur_one": "{{x}} von {{count}} Mahlzeit",
-      "repasSur_other": "{{x}} von {{count}} Mahlzeiten"
+      "repasSur_other": "{{x}} von {{count}} Mahlzeiten",
+      "fete_eau": "Wasserziel erreicht. Bravo!",
+      "fete_journee": "Ein schöner Tag, das Wichtigste ist geschafft!",
+      "fete_continuer": "Weiter",
+      "fete_palier_one": "{{count}} erfolgreicher Tag. Was für ein Schwung!",
+      "fete_palier_many": "{{count}} erfolgreiche Tage. Was für ein Schwung!",
+      "fete_palier_other": "{{count}} erfolgreiche Tage. Was für ein Schwung!"
     },
     "demander": {
       "titre": "Fragen",

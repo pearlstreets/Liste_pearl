@@ -1396,10 +1396,18 @@
       "pesee": "Pesée du matin",
       "peseeTitle": "Pesée du matin",
       "peseeBody": "Notez votre poids du jour en quelques secondes.",
-      "manqueeTitle": "Séance manquée hier",
-      "manqueeBody": "Votre séance d'hier n'a pas été faite. On la rattrape aujourd'hui ?",
+      "manqueeTitle": "Votre séance",
+      "manqueeBody": "Votre séance est prête quand vous voulez.",
       "repriseTitle": "On reprend ?",
-      "repriseBody": "Votre programme vous attend dans Muscu, en douceur."
+      "repriseBody": "Votre programme vous attend dans Muscu, en douceur.",
+      "proposeSeance": "Un rappel les jours de séance ?",
+      "proposeSeanceAide": "Avant votre heure habituelle",
+      "proposeRepas": "Un rappel pour préparer le repas ?",
+      "proposeRepasAide": "La veille à 19 h, si un plat se prépare à l'avance",
+      "proposeOui": "Oui",
+      "proposeNon": "Non merci",
+      "proposeOk": "Rappel activé",
+      "proposeOkAide": "Modifiable à tout moment dans les Réglages"
     },
     "nav": {
       "week": "Ma semaine",
@@ -4474,7 +4482,7 @@
       "accRepas": "Repas suivis {{x}} sur {{y}}",
       "acc_eau": "Objectif d'eau atteint",
       "acc_pesee": "Pesée faite",
-      "serieAide": "Un jour est réussi avec au moins 3 coches sur 4.",
+      "serieAide": "Un jour est réussi avec les repas, l'eau et au moins une autre coche.",
       "voirTableau": "Voir le tableau de suivi",
       "tableau": "Suivi",
       "retour": "Retour",
@@ -4564,7 +4572,13 @@
       "graphe_stable": "Stable.",
       "grapheVide": "Aucune donnée pour l'instant.",
       "repasSur_one": "{{x}} sur {{count}} repas",
-      "repasSur_other": "{{x}} sur {{count}} repas"
+      "repasSur_other": "{{x}} sur {{count}} repas",
+      "fete_eau": "Objectif d'eau atteint. Bravo !",
+      "fete_journee": "Belle journée, vos repères sont là !",
+      "fete_continuer": "Continuer",
+      "fete_palier_one": "{{count}} jour réussi. Quel bel élan !",
+      "fete_palier_many": "{{count}} jours réussis. Quel bel élan !",
+      "fete_palier_other": "{{count}} jours réussis. Quel bel élan !"
     },
     "demander": {
       "titre": "Demander",

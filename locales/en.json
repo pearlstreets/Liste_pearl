@@ -1396,10 +1396,18 @@
       "pesee": "Morning weigh-in",
       "peseeTitle": "Morning weigh-in",
       "peseeBody": "Log today's weight in a few seconds.",
-      "manqueeTitle": "Missed workout yesterday",
-      "manqueeBody": "Yesterday's workout wasn't done. Catch up today?",
+      "manqueeTitle": "Your workout",
+      "manqueeBody": "Your workout is ready whenever you are.",
       "repriseTitle": "Ready to get back to it?",
-      "repriseBody": "Your program is waiting for you in Workouts, nice and easy."
+      "repriseBody": "Your program is waiting for you in Workouts, nice and easy.",
+      "proposeSeance": "A reminder on workout days?",
+      "proposeSeanceAide": "Before your usual time",
+      "proposeRepas": "A reminder to prepare your meal?",
+      "proposeRepasAide": "At 7 pm the day before, if a dish needs preparing ahead",
+      "proposeOui": "Yes",
+      "proposeNon": "No thanks",
+      "proposeOk": "Reminder on",
+      "proposeOkAide": "Change it anytime in Settings"
     },
     "nav": {
       "week": "My week",
@@ -4474,7 +4482,7 @@
       "accRepas": "Meals followed {{x}} of {{y}}",
       "acc_eau": "Water goal reached",
       "acc_pesee": "Weighed in",
-      "serieAide": "A day counts as a success with at least 3 of 4 ticks.",
+      "serieAide": "A day counts as a success with meals, water and at least one other tick.",
       "voirTableau": "See the progress dashboard",
       "tableau": "Progress",
       "retour": "Back",
@@ -4564,7 +4572,13 @@
       "graphe_stable": "Stable.",
       "grapheVide": "No data yet.",
       "repasSur_one": "{{x}} of {{count}} meal",
-      "repasSur_other": "{{x}} of {{count}} meals"
+      "repasSur_other": "{{x}} of {{count}} meals",
+      "fete_eau": "Water goal reached. Well done!",
+      "fete_journee": "Great day, your essentials are done!",
+      "fete_continuer": "Continue",
+      "fete_palier_one": "{{count}} successful day. What great momentum!",
+      "fete_palier_many": "{{count}} successful days. What great momentum!",
+      "fete_palier_other": "{{count}} successful days. What great momentum!"
     },
     "demander": {
       "titre": "Ask",

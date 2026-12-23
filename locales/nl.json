@@ -1396,10 +1396,18 @@
       "pesee": "Ochtendweging",
       "peseeTitle": "Ochtendweging",
       "peseeBody": "Noteer je gewicht van vandaag in een paar seconden.",
-      "manqueeTitle": "Gisteren een training gemist",
-      "manqueeBody": "De training van gisteren is niet gedaan. Haalt u hem vandaag in?",
+      "manqueeTitle": "Uw training",
+      "manqueeBody": "Uw training staat klaar wanneer u wilt.",
       "repriseTitle": "Weer verder?",
-      "repriseBody": "Uw programma wacht op u in Training, rustig aan."
+      "repriseBody": "Uw programma wacht op u in Training, rustig aan.",
+      "proposeSeance": "Een herinnering op trainingsdagen?",
+      "proposeSeanceAide": "Voor uw gebruikelijke tijd",
+      "proposeRepas": "Een herinnering om de maaltijd voor te bereiden?",
+      "proposeRepasAide": "De dag ervoor om 19.00 uur, als een gerecht voorbereiding vraagt",
+      "proposeOui": "Ja",
+      "proposeNon": "Nee, bedankt",
+      "proposeOk": "Herinnering ingeschakeld",
+      "proposeOkAide": "Altijd te wijzigen in de instellingen"
     },
     "nav": {
       "week": "Mijn week",
@@ -4474,7 +4482,7 @@
       "accRepas": "Maaltijden gevolgd {{x}} van {{y}}",
       "acc_eau": "Waterdoel bereikt",
       "acc_pesee": "Gewogen",
-      "serieAide": "Een dag is geslaagd met minstens 3 van de 4 vinkjes.",
+      "serieAide": "Een dag is geslaagd met de maaltijden, het water en minstens één ander vinkje.",
       "voirTableau": "Voortgangsoverzicht bekijken",
       "tableau": "Voortgang",
       "retour": "Terug",
@@ -4564,7 +4572,13 @@
       "graphe_stable": "Stabiel.",
       "grapheVide": "Nog geen gegevens.",
       "repasSur_one": "{{x}} van {{count}} maaltijd",
-      "repasSur_other": "{{x}} van {{count}} maaltijden"
+      "repasSur_other": "{{x}} van {{count}} maaltijden",
+      "fete_eau": "Waterdoel bereikt. Goed gedaan!",
+      "fete_journee": "Mooie dag, het belangrijkste is gelukt!",
+      "fete_continuer": "Doorgaan",
+      "fete_palier_one": "{{count}} geslaagde dag. Wat een mooie vaart!",
+      "fete_palier_many": "{{count}} geslaagde dagen. Wat een mooie vaart!",
+      "fete_palier_other": "{{count}} geslaagde dagen. Wat een mooie vaart!"
     },
     "demander": {
       "titre": "Vragen",

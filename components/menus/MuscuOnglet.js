@@ -117,6 +117,7 @@ function Contenu({ navigation, route }) {
           voletDemande={voletDemande}
           exoAOuvrir={exoAOuvrir}
           onFermerExo={fermerExo}
+          couvert={!!top}
         />
       </View>
       {top ? (

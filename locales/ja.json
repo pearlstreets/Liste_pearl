@@ -1396,10 +1396,18 @@
       "pesee": "朝の体重測定",
       "peseeTitle": "朝の体重測定",
       "peseeBody": "今日の体重を数秒で記録しましょう。",
-      "manqueeTitle": "昨日のトレーニングがまだです",
-      "manqueeBody": "昨日のトレーニングができていません。今日取り戻しませんか？",
+      "manqueeTitle": "トレーニング",
+      "manqueeBody": "トレーニングの準備ができています。お好きなときにどうぞ。",
       "repriseTitle": "再開しませんか？",
-      "repriseBody": "筋トレでプログラムが待っています。無理なくどうぞ。"
+      "repriseBody": "筋トレでプログラムが待っています。無理なくどうぞ。",
+      "proposeSeance": "トレーニングの日にお知らせしますか？",
+      "proposeSeanceAide": "いつもの時間の前にお知らせします",
+      "proposeRepas": "食事の準備をお知らせしますか？",
+      "proposeRepasAide": "事前の準備が必要な料理があるとき、前日の19時にお知らせします",
+      "proposeOui": "はい",
+      "proposeNon": "いいえ",
+      "proposeOk": "リマインダーをオンにしました",
+      "proposeOkAide": "設定からいつでも変更できます"
     },
     "nav": {
       "week": "私の週間",
@@ -4474,7 +4482,7 @@
       "accRepas": "計画どおりの食事 {{x}} / {{y}}",
       "acc_eau": "水分目標を達成",
       "acc_pesee": "体重測定済み",
-      "serieAide": "4項目中3項目以上で達成日になります。",
+      "serieAide": "食事と水分に加えて、ほか1項目以上で達成日になります。",
       "voirTableau": "進捗ボードを見る",
       "tableau": "進捗",
       "retour": "戻る",
@@ -4564,7 +4572,13 @@
       "graphe_stable": "横ばい。",
       "grapheVide": "まだデータがありません。",
       "repasSur_one": "{{x}} / {{count}} 食",
-      "repasSur_other": "{{x}} / {{count}} 食"
+      "repasSur_other": "{{x}} / {{count}} 食",
+      "fete_eau": "水分目標を達成しました。お見事です！",
+      "fete_journee": "すてきな一日、大切な目標を達成しました！",
+      "fete_continuer": "続ける",
+      "fete_palier_one": "{{count}}日達成。すばらしい勢いです！",
+      "fete_palier_many": "{{count}}日達成。すばらしい勢いです！",
+      "fete_palier_other": "{{count}}日達成。すばらしい勢いです！"
     },
     "demander": {
       "titre": "質問する",

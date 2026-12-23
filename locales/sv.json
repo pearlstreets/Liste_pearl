@@ -1396,10 +1396,18 @@
       "pesee": "Morgonvägning",
       "peseeTitle": "Morgonvägning",
       "peseeBody": "Logga dagens vikt på några sekunder.",
-      "manqueeTitle": "Missat pass i går",
-      "manqueeBody": "Gårdagens pass blev inte av. Vill du ta igen det i dag?",
+      "manqueeTitle": "Ditt pass",
+      "manqueeBody": "Ditt pass är redo när du vill.",
       "repriseTitle": "Ska vi köra igen?",
-      "repriseBody": "Ditt program väntar i Träning, i lugn takt."
+      "repriseBody": "Ditt program väntar i Träning, i lugn takt.",
+      "proposeSeance": "En påminnelse på träningsdagar?",
+      "proposeSeanceAide": "Före din vanliga tid",
+      "proposeRepas": "En påminnelse om att förbereda maten?",
+      "proposeRepasAide": "Klockan 19 dagen före, om en rätt behöver förberedas",
+      "proposeOui": "Ja",
+      "proposeNon": "Nej tack",
+      "proposeOk": "Påminnelsen är på",
+      "proposeOkAide": "Ändra när du vill i inställningarna"
     },
     "nav": {
       "week": "Min vecka",
@@ -4474,7 +4482,7 @@
       "accRepas": "Måltider följda {{x}} av {{y}}",
       "acc_eau": "Vattenmålet nått",
       "acc_pesee": "Vägning gjord",
-      "serieAide": "En dag räknas som lyckad med minst 3 av 4 bockar.",
+      "serieAide": "En dag räknas som lyckad med måltiderna, vattnet och minst en bock till.",
       "voirTableau": "Visa uppföljningen",
       "tableau": "Uppföljning",
       "retour": "Tillbaka",
@@ -4564,7 +4572,13 @@
       "graphe_stable": "Stabilt.",
       "grapheVide": "Inga uppgifter ännu.",
       "repasSur_one": "{{x}} av {{count}} måltid",
-      "repasSur_other": "{{x}} av {{count}} måltider"
+      "repasSur_other": "{{x}} av {{count}} måltider",
+      "fete_eau": "Vattenmålet nått. Bra jobbat!",
+      "fete_journee": "Fin dag, det viktigaste är klart!",
+      "fete_continuer": "Fortsätt",
+      "fete_palier_one": "{{count}} lyckad dag. Vilket fint flyt!",
+      "fete_palier_many": "{{count}} lyckade dagar. Vilket fint flyt!",
+      "fete_palier_other": "{{count}} lyckade dagar. Vilket fint flyt!"
     },
     "demander": {
       "titre": "Fråga",
