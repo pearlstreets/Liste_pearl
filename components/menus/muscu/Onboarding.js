@@ -7,7 +7,7 @@
 // 3. CompositionProgramme : animation plein écran du programme qui se compose, puis onFinish(patch) une
 //    seule fois. Muscles prioritaires et matériel de la maison restent ceux de la fiche.
 import React, { useRef, useState } from 'react';
-import { View, Text, ScrollView, Pressable, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, Pressable, TouchableOpacity, useWindowDimensions } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import { A, ScreenTitle, RoundChoice, BlackButton, TextLink, a11yLabel } from './kit';
@@ -72,11 +72,12 @@ export const DEPART = { age: 30, heightCm: 175, weightKg: 70 };
 /** Mesure affichée : celle de la personne, sinon la valeur de départ. */
 export const mesureAffichee = (vous, cle) => (vous && vous[cle] != null ? vous[cle] : DEPART[cle]);
 
-/** Mesure après un appui sur − (sens -1) ou + (sens 1) : nombre entier voisin, jamais hors bornes. */
+/** Mesure après un appui sur − (sens -1) ou + (sens 1) : un de plus ou de moins, jamais hors bornes.
+ *  Les décimales de la fiche restent (62,5 puis 63,5) : + suivi de − rend toujours la valeur de départ. */
 export function mesureSuivante(vous, cle, sens) {
   const n = mesureAffichee(vous, cle);
   const [min, max] = BORNES[cle];
-  return Math.min(max, Math.max(min, sens > 0 ? Math.floor(n) + 1 : Math.ceil(n) - 1));
+  return Math.min(max, Math.max(min, Math.round((n + sens) * 10) / 10));
 }
 
 /** Tout ce qui est à l'écran, valeurs de départ comprises (« Composer mon programme »). */
@@ -177,6 +178,8 @@ export default function Onboarding({ onFinish }) {
     return patch;
   };
 
+  // Petit téléphone (iPhone SE) : lignes plus basses et sans sous-titre, pour que le niveau reste visible.
+  const petit = useWindowDimensions().height < 700;
   const lancer = (v) => {
     setPatchFinal(patchComplet(base(), v));
     setEtape(2);
@@ -318,13 +321,13 @@ export default function Onboarding({ onFinish }) {
           <ScrollView
             style={s.fill}
             contentContainerStyle={s.scroll}
-            showsVerticalScrollIndicator={false}
+            showsVerticalScrollIndicator={petit}
           >
             <ScreenTitle
               small
               style={s.title}
               title={t('muscu.compo_vousTitre')}
-              subtitle={t('muscu.compo_vousSous')}
+              subtitle={petit ? undefined : t('muscu.compo_vousSous')}
             />
 
             <View style={s.sexes} accessibilityRole="radiogroup" accessibilityLabel={t('nutri.sex')}>
@@ -349,8 +352,10 @@ export default function Onboarding({ onFinish }) {
             <View style={s.mesures}>
               {MESURES.map(([cle, label, unite], i) => {
                 const nom = t(label);
+                const valeur = String(mesureAffichee(vous, cle));
+                const lu = { text: `${valeur} ${t(unite)}` };
                 return (
-                  <View key={cle} style={[s.mesure, i > 0 && s.mesureTrait]}>
+                  <View key={cle} style={[s.mesure, petit && s.mesurePetit, i > 0 && s.mesureTrait]}>
                     <Text style={s.mesureNom} numberOfLines={1} maxFontSizeMultiplier={1.3}>
                       {nom}
                     </Text>
@@ -358,6 +363,7 @@ export default function Onboarding({ onFinish }) {
                       onPress={() => regler(cle, -1)}
                       onLongAction={() => regler(cle, -1)}
                       accessibilityLabel={`${nom}, ${t('muscu.sx.less', 'Moins')}`}
+                      accessibilityValue={lu}
                       hitSlop={HIT}
                       style={s.pas}
                     >
@@ -371,13 +377,14 @@ export default function Onboarding({ onFinish }) {
                       maxFontSizeMultiplier={1.2}
                       accessibilityLiveRegion="polite"
                     >
-                      {mesureAffichee(vous, cle)}
+                      {valeur}
                       <Text style={s.unite}> {t(unite)}</Text>
                     </Text>
                     <RepeatButton
                       onPress={() => regler(cle, 1)}
                       onLongAction={() => regler(cle, 1)}
                       accessibilityLabel={`${nom}, ${t('muscu.sx.more', 'Plus')}`}
+                      accessibilityValue={lu}
                       hitSlop={HIT}
                       style={s.pas}
                     >
@@ -406,7 +413,8 @@ export default function Onboarding({ onFinish }) {
                       style={[s.niveauT, on && { color: MARCHE.surAccent }]}
                       numberOfLines={1}
                       adjustsFontSizeToFit
-                      minimumFontScale={0.7}
+                      minimumFontScale={0.6}
+                      maxFontSizeMultiplier={1.2}
                     >
                       {t(`muscu.level_${l}`)}
                     </Text>
@@ -533,6 +541,7 @@ const s = creerStyles(() => ({
     paddingHorizontal: ESPACE.m,
   },
   mesure: { flexDirection: 'row', alignItems: 'center', minHeight: 58 },
+  mesurePetit: { minHeight: 46 },
   mesureTrait: { borderTopWidth: 1, borderTopColor: MARCHE.border },
   mesureNom: { flex: 1, fontSize: 16, fontWeight: '600', color: A.ink, marginRight: ESPACE.s },
   pas: {

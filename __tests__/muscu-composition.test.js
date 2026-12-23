@@ -80,9 +80,10 @@ describe('réglage des mesures avec − et +', () => {
     expect(mesureSuivante({ age: null }, 'age', 1)).toBe(31);
     expect(mesureSuivante({ age: 41 }, 'age', -1)).toBe(40);
   });
-  test('un poids à virgule de la fiche passe à l\'entier voisin', () => {
-    expect(mesureSuivante({ weightKg: 62.5 }, 'weightKg', 1)).toBe(63);
-    expect(mesureSuivante({ weightKg: 62.5 }, 'weightKg', -1)).toBe(62);
+  test('un poids à virgule garde sa décimale : + puis − revient au départ', () => {
+    expect(mesureSuivante({ weightKg: 62.5 }, 'weightKg', 1)).toBe(63.5);
+    expect(mesureSuivante({ weightKg: 72.4 }, 'weightKg', 1)).toBe(73.4);
+    expect(mesureSuivante({ weightKg: 73.4 }, 'weightKg', -1)).toBe(72.4);
   });
   test('jamais hors bornes', () => {
     Object.keys(BORNES).forEach((k) => {
