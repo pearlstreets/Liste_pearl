@@ -6,6 +6,7 @@ import {
   missedSessionDays,
   buildReminderSchedule,
   anyReminderOn,
+  journalAvecSuivi,
 } from '../lib/menus/reminders';
 
 // Lundi, mercredi, vendredi à 18 h.
@@ -120,3 +121,89 @@ describe('calendrier', () => {
     expect(out[0].trigger.type).toBe('date');
   });
 });
+
+// Séances déplacées, passées ou déjà faites (mercredi 16 décembre 2026, 10 h ; séances lundi, mercredi, vendredi).
+describe('séances déplacées ou déjà faites', () => {
+  const program = { days: [{ id: 'j1' }, { id: 'j2' }] };
+  const reminders = {
+    seance: { on: true, avance: 60 },
+    manquee: { on: true, hour: 8, minute: 0 },
+  };
+  const iso = (d) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const calendrier = (o) =>
+    buildReminderSchedule({ reminders, muscu: fiche, program, log: [], t, now, ...o });
+  const seances = (out) => out.filter((x) => x.identifier.startsWith('menus-rappel-seance-'));
+  const dates = (out) => seances(out).map((x) => iso(x.trigger.date));
+  const manquees = (out) =>
+    out
+      .filter((x) => x.identifier.startsWith('menus-rappel-manquee-'))
+      .map((x) => x.identifier.slice('menus-rappel-manquee-'.length));
+  const lundiFait = [{ date: '2026-12-14' }];
+  const deplacee = { ...fiche, moves: { '2026-12-16': 'rest', '2026-12-17': 'j2' } };
+
+  it('déplacée du mercredi au jeudi : rappel jeudi, plus rien mercredi', () => {
+    const out = calendrier({ muscu: deplacee, log: lundiFait });
+    expect(dates(out)).toEqual(['2026-12-17', '2026-12-18']);
+    expect(manquees(out)).toEqual(['2026-12-17', '2026-12-18']);
+    // « On reprend ? » : 3 jours après la première séance prévue, donc après jeudi.
+    const reprise = out.find((x) => x.identifier === 'menus-rappel-reprise');
+    expect(iso(reprise.trigger.date)).toBe('2026-12-20');
+  });
+
+  it('passée : ni rappel ni séance manquée', () => {
+    const out = calendrier({
+      muscu: { ...fiche, moves: { '2026-12-16': 'skip' } },
+      log: lundiFait,
+    });
+    expect(dates(out)).toEqual(['2026-12-18']);
+    expect(manquees(out)).toEqual(['2026-12-18', '2026-12-21']);
+  });
+
+  it('déjà faite aujourd’hui : le rappel du jour se tait', () => {
+    const out = calendrier({ log: [...lundiFait, { date: '2026-12-16' }] });
+    expect(dates(out)).not.toContain('2026-12-16');
+    expect(dates(out)).toContain('2026-12-18');
+  });
+
+  it('notée à la main dans le suivi du jour : comptée comme faite', () => {
+    const suivi = {
+      jours: {
+        '2026-12-16': { repas: [], seance: { faite: true, minutes: 45 } },
+        '2026-12-15': { repas: [], seance: { faite: false, minutes: 0 } },
+      },
+    };
+    const log = journalAvecSuivi(lundiFait, suivi);
+    expect(log.map((x) => x.date)).toEqual(['2026-12-14', '2026-12-16']);
+    expect(dates(calendrier({ log }))).not.toContain('2026-12-16');
+    expect(journalAvecSuivi(null, null)).toEqual([]);
+  });
+
+  it('une seule séance par semaine, passée : l’absence part de la suivante', () => {
+    const out = calendrier({
+      muscu: { ...fiche, trainDays: 1, trainWeekdays: [2], moves: { '2026-12-16': 'skip' } },
+      log: [{ date: '2026-12-09' }],
+    });
+    expect(seances(out)).toEqual([]);
+    const reprise = out.find((x) => x.identifier === 'menus-rappel-reprise');
+    expect(iso(reprise.trigger.date)).toBe('2026-12-26');
+  });
+
+  it('journal vide : hebdomadaire, sauf les jours touchés par un déplacement', () => {
+    const out = seances(calendrier({ muscu: deplacee }));
+    const par = Object.fromEntries(
+      out.map((x) => [x.identifier.slice(-1), x.trigger.type === 'date' ? iso(x.trigger.date) : 'hebdo'])
+    );
+    // Mercredi : seulement à partir de la semaine suivante. Jeudi : une fois, cette semaine.
+    expect(par).toEqual({ 0: 'hebdo', 2: '2026-12-23', 3: '2026-12-17', 4: 'hebdo' });
+  });
+
+  it('déplacement vers une séance disparue du programme : ignoré, comme dans la semaine affichée', () => {
+    const out = calendrier({
+      muscu: { ...fiche, moves: { '2026-12-17': 'inconnue' } },
+      log: lundiFait,
+    });
+    expect(dates(out)).toEqual(['2026-12-16', '2026-12-18']);
+  });
+});
+

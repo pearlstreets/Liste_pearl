@@ -335,6 +335,55 @@ describe('programmation', () => {
     }
   });
 
+  it('reprogramme quand une séance est déplacée ou notée faite dans le suivi', async () => {
+    const S = require('../lib/menus/suivi');
+    // Mercredi 16 décembre 2026, 10 h : séance prévue à 18 h.
+    jest.useFakeTimers({ now: new Date(2026, 11, 16, 10, 0) });
+    const passer = async () => {
+      await jest.advanceTimersByTimeAsync(service.REFRESH_DELAY_MS + 10);
+      await jest.advanceTimersByTimeAsync(0);
+    };
+    const jourDe = (id) => mockCal.get(id) && mockCal.get(id).trigger.date.getDate();
+    try {
+      const fiche = {
+        sex: 'm',
+        age: 30,
+        heightCm: 178,
+        weightKg: 75,
+        trainDays: 3,
+        trainWeekdays: [0, 2, 4],
+        trainHour: 18,
+      };
+      await storage.saveMuscu(fiche);
+      await storage.saveMuscuProgram({
+        days: [{ id: 'j1', name: 'A', exercises: [{ exId: 'pompes', sets: 3, repsMin: 8, repsMax: 12, rest: 90 }] }],
+      });
+      await S.modifierSuivi((s) => S.setSeance(s, '2026-12-14', { faite: true, minutes: 40 }));
+      await storage.saveReminders({ seance: { on: true, avance: 60 } });
+      await service.startMenuReminders(null, i18n);
+      expect(jourDe('menus-rappel-seance-2')).toBe(16);
+
+      await storage.saveMuscu({ ...fiche, moves: { '2026-12-16': 'rest', '2026-12-17': 'j1' } });
+      await passer();
+      expect(mockCal.has('menus-rappel-seance-2')).toBe(false);
+      expect(jourDe('menus-rappel-seance-3')).toBe(17);
+
+      await S.modifierSuivi((s) => S.setSeance(s, '2026-12-17', { faite: true, minutes: 40 }));
+      await passer();
+      expect(mockCal.has('menus-rappel-seance-3')).toBe(false);
+
+      // Un verre d'eau ne reprogramme rien, et la relecture du suivi ne boucle pas.
+      mockNotif.getPermissionsAsync.mockClear();
+      await S.modifierSuivi((s) => S.addEau(s, '2026-12-16', 1));
+      await passer();
+      await passer();
+      expect(mockNotif.getPermissionsAsync).not.toHaveBeenCalled();
+    } finally {
+      jest.useRealTimers();
+      S._reinitialiserSuivi();
+    }
+  });
+
   it('annule tout à la déconnexion, et ne garde pas d écoute active pour rien', async () => {
     mockCal.set('autre-notification', {});
     await storage.saveReminders(actifs());
