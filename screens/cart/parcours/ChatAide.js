@@ -37,7 +37,8 @@ import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 const ATTENTE_MAX_MS = 90 * 1000;
 
-export default function ChatAide({ onFermer, t }) {
+// sujet : celui du ticket ouvert par la première question (par défaut, une question sur la commande).
+export default function ChatAide({ onFermer, t, sujet }) {
   const insets = useSafeAreaInsets();
   // Poignée en haut : la toucher ou glisser la page vers le bas ferme le chat (comme la croix).
   const haut = usePoigneePage(onFermer, 8, true);
@@ -146,7 +147,7 @@ export default function ChatAide({ onFermer, t }) {
     try {
       if (!ticketRef.current) {
         // Première question : elle ouvre le ticket, le bot y répond à l'ouverture du salon.
-        const id = await ouvrirTicket(t('commande.chatSujet'), msg);
+        const id = await ouvrirTicket(sujet || t('commande.chatSujet'), msg);
         if (!vivantRef.current) return;
         ticketRef.current = id;
         setMessages((m) =>

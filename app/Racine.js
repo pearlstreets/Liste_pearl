@@ -3,6 +3,7 @@
 import { brancherNavigation, consommerDestination, oublierDestination, definirConnexion, ouvrirDemandesPartage, ouvrirLien } from "../services/pushToucher";
 import { analyserLien, SCHEMA } from "../screens/accueil/liens";
 import { demanderPermission, enregistrerAppareil } from "../services/pushDirect";
+import { oublierPearlOne } from "../services/pearlOne";
 import React from "react";
 
 // Marketplace API Services
@@ -305,11 +306,12 @@ export default function App() {
   }, []);
 
   // Session expirée (jetons refusés par le serveur, services/api.js) : retour à l'état non connecté
-  // et connexion proposée. Les données locales ne sont pas effacées.
+  // et connexion proposée. Les données locales ne sont pas effacées, seuls les droits Pearl One sont oubliés.
   const sessionExpiree = React.useRef(false);
   React.useEffect(() => {
     const sub = DeviceEventEmitter.addListener('SESSION_EXPIREE', () => {
       sessionExpiree.current = true;
+      oublierPearlOne();
       setIsAuth(false);
       oublierModeAuth();
       setAuthSignup(false);

@@ -483,7 +483,9 @@
     "deleteAccountFinalTitle": "Sista bekräftelsen",
     "deleteAccountFinal": "Ditt Pearl Streets konto raderas här, i Marketplace appen och på webbplatsen. Vill du verkligen fortsätta?",
     "deleteAccountFinalAction": "Ja, radera mitt konto",
-    "olderOrdersOnAccount": "Här visas bara dina senaste {{count}} beställningar. Äldre beställningar finns kvar på ditt konto."
+    "olderOrdersOnAccount": "Här visas bara dina senaste {{count}} beställningar. Äldre beställningar finns kvar på ditt konto.",
+    "unsavedSharedChanges": "Era senaste ändringar i delade listor",
+    "aideSujet": "Pearl List: fråga om hjälp"
   },
   "auth": {
     "login": "Logga in",
@@ -988,7 +990,18 @@
     "keep": "Behåll",
     "done": "Beställningen är avbruten, återbetalning pågår.",
     "tooLate": "Din beställning förbereds redan och kan inte längre avbrytas.",
-    "failed": "Avbrytningen gick inte igenom. Försök igen om en stund."
+    "failed": "Avbrytningen gick inte igenom. Försök igen om en stund.",
+    "delaiPasse": "Avbokningstiden har gått ut, beställningen kan inte längre avbrytas.",
+    "dejaTerminee": "Den här beställningen är redan slutförd eller avbruten.",
+    "dejaPartie": "Din beställning är redan på väg och kan inte längre avbrytas.",
+    "annulee": "Beställningen har avbrutits.",
+    "rembourse": "Beställningen har avbrutits. Återbetalning: {{montant}}.",
+    "sansRemboursement": "Beställningen har avbrutits. Ingen återbetalning görs.",
+    "remboursementEnAttente": "Beställningen har avbrutits. Återbetalningen är inte bekräftad ännu, vårt team kontrollerar den.",
+    "partielle": "En del av beställningen kunde inte avbrytas. Försök igen om en stund.",
+    "confirmMontant": "Du får tillbaka {{montant}}.",
+    "confirmSans": "Ingen återbetalning görs vid den här avbokningen.",
+    "confirmNeutre": "Återbetalningen beror på butikens villkor."
   },
   "tracking": {
     "pickup": "Butik",
@@ -4181,7 +4194,10 @@
       "auPanier": "{{count}} i varukorgen",
       "rienAAcheter": "Det finns inga ingredienser att köpa just nu.",
       "reglages": "Inställningar",
-      "noteCourte": "Uppskattade priser (~), endast vägledande"
+      "noteCourte": "Uppskattade priser (~), endast vägledande",
+      "retires_one": "{{count}} ingrediens borttagen från er lista: menyn har ändrats",
+      "retires_other": "{{count}} ingredienser borttagna från er lista: menyn har ändrats",
+      "retires_many": "{{count}} ingredienser borttagna från er lista: menyn har ändrats"
     },
     "parcours": {
       "diet": {
@@ -4498,7 +4514,9 @@
       "graphe_hausse": "Ökar.",
       "graphe_baisse": "Minskar.",
       "graphe_stable": "Stabilt.",
-      "grapheVide": "Inga uppgifter ännu."
+      "grapheVide": "Inga uppgifter ännu.",
+      "repasSur_one": "{{x}} av {{count}} måltid",
+      "repasSur_other": "{{x}} av {{count}} måltider"
     },
     "demander": {
       "titre": "Fråga",
@@ -5609,5 +5627,23 @@
     "choixTitre": "Lägg till som recept eller som inköpslista?",
     "choixRecette": "Recept",
     "choixListe": "Inköpslista"
+  },
+  "refus": {
+    "boutiqueFermee": "{{boutique}} är stängd för tillfället och tar inte emot beställningar.",
+    "boutiqueIndisponible": "{{boutique}} tar inte emot onlinebeställningar just nu.",
+    "retraitIndisponible": "{{boutique}} erbjuder inte upphämtning i butik för de här varorna.",
+    "retraitArticle": "{{boutique}} erbjuder inte längre upphämtning i butik för {{article}}. Avmarkera varan eller välj leverans.",
+    "minimum": "Minsta ordervärde hos {{boutique}} har inte uppnåtts.",
+    "creneau": "Den här tiden är inte längre tillgänglig hos {{boutique}}. Välj en annan.",
+    "alcool": "{{boutique}} säljer alkohol: din ålder måste verifieras på ditt Pearl Streets-konto innan du beställer.",
+    "categories": "{{boutique}}: de här varorna måste beställas separat, avmarkera dem och försök igen: {{article}}",
+    "ecart": "Beställningen hos {{boutique}} stämmer inte med varorna som visas. Inget har debiterats. Försök igen.",
+    "option": "{{article}}: det valda alternativet är inte tillgängligt hos {{boutique}}. Välj det igen på produktsidan.",
+    "articleIndisponible": "{{article}} är inte längre tillgänglig hos {{boutique}}.",
+    "articleHorsApp": "{{article}} kan inte beställas från appen hos {{boutique}}.",
+    "autre": "Beställningen hos {{boutique}} kunde inte skapas. Inget har debiterats. Försök igen.",
+    "paiementEnCours": "Banken bekräftar just nu din betalning hos {{boutique}}. Inget dras två gånger. Försök igen om några minuter.",
+    "verification": "Vi kunde inte kontrollera din beställning hos {{boutique}}. Inget nytt har dragits. Försök igen om en stund.",
+    "dejaPayee": "Din beställning hos {{boutique}} är redan betald, du hittar den i Mina beställningar. Kontrollera varukorgen innan du beställer igen."
   }
 }

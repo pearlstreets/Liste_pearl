@@ -528,8 +528,8 @@ export default function WeekPanel({
 
   // Eau du jour (verres de 25 cl) vers l'objectif du jour (séance ou repos).
   const waterGoal = waterGoalL(profile, isTrainDay);
-  // Une source pour l'eau : le suivi du jour d'abord (MENUS_SUIVI), sinon la fiche Muscu ; chaque appui écrit
-  // dans les deux (aucune des deux n'est retirée).
+  // Une source pour l'eau : le suivi du jour d'abord (MENUS_SUIVI), sinon la fiche Muscu ; addWaterGlass écrit
+  // dans le suivi du jour, une seule fois par appui.
   const eauSuivi = suiviJour && Number.isFinite(suiviJour.eau) ? suiviJour.eau : null;
   const glasses = eauSuivi !== null ? eauSuivi : waterOf(profile, today);
   // Verre ajouté : le dernier verre plein arrive en ressort et le téléphone vibre légèrement.
@@ -540,7 +540,6 @@ export default function WeekPanel({
   const changerEau = (delta) => {
     if (delta < 0 && glasses <= 0) return;
     addWaterGlass(delta);
-    if (suiviJour && typeof suiviJour.ajouterEau === 'function') suiviJour.ajouterEau(delta, glasses);
     if (delta > 0 && compact) {
       tapoter();
       if (reduit === false) rebondir(verreEchelle, 1.25);

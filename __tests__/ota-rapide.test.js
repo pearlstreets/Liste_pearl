@@ -4,7 +4,7 @@ const mockUpdates = {
   fetchUpdateAsync: jest.fn(),
   reloadAsync: jest.fn(async () => {}),
 };
-jest.mock('expo-updates', () => mockUpdates, { virtual: true });
+jest.mock('expo-updates', () => mockUpdates);
 
 let mockClavier = false;
 jest.mock('react-native', () => ({

@@ -467,7 +467,12 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
 
       <Card style={s.todayCard}>
         <View style={s.todayTop}>
-          <Text style={TYPE.label}>{isToday ? t('muscu.av_st_today') : dayLabel || ''}</Text>
+          {/* Total du plan du jour, rien n'est saisi ici : toujours annoncé « prévu ». */}
+          <Text style={TYPE.label}>
+            {[isToday ? t('muscu.av_st_today') : dayLabel, t('accueilSemaine.etat_prevu')]
+              .filter(Boolean)
+              .join(' · ')}
+          </Text>
           <Text style={s.todayGoal}>{t('muscu.av_st_goal', { n: fmt(dayNeeds.kcal) })}</Text>
         </View>
         <Text style={s.kcalNum}>

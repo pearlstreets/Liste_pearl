@@ -34,7 +34,6 @@ import { SuiviDuJour } from './suivi/AujourdhuiScreen';
 import { useMenus } from './MenusContext';
 import { muscuComplete } from '../../lib/menus/muscu';
 import { muscuResumeAtLaunch, takeMuscuResume, onDemandeRepriseMuscu } from '../../lib/menus/muscuResume';
-import { addEau } from '../../lib/menus/suivi';
 import { creerStyles } from '../ui/apparence';
 import { T, TAILLES } from './theme';
 import { RAYON, ESPACE, MARCHE, rondNav, ICONE_NAV } from '../ui/marche';
@@ -43,6 +42,7 @@ import TexteEquilibre from '../ui/TexteEquilibre';
 // Volets du segment : trois, pour comprendre l'onglet d'un coup d'œil. Nutrition reste un volet (paramètre de
 // route, « Composer ») mais s'ouvre depuis Aujourd'hui, en page avec retour.
 const TABS = ['aujourdhui', 'programme', 'progres'];
+const CLE_ORDRE_VOLETS = 'pearl_list_muscu_ordre_volets';
 const VOLETS = [...TABS, 'nutrition'];
 // Libellés existants (aucun renommé) : « Aujourd'hui » est celui de la semaine type du Programme.
 const LIBELLES = {
@@ -143,14 +143,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
   const modifierSuivi = sv.modifier;
   const jourSuivi = sv.suivi && sv.suivi.jours ? sv.suivi.jours[today] : null;
   const eauSuivi = jourSuivi && Number.isFinite(jourSuivi.eau) ? jourSuivi.eau : undefined;
-  const suiviJour = useMemo(
-    () => ({
-      eau: eauSuivi,
-      ajouterEau: (delta, base) =>
-        Promise.resolve(modifierSuivi((x) => addEau(x, today, delta, base))).catch(() => {}),
-    }),
-    [eauSuivi, modifierSuivi, today]
-  );
+  const suiviJour = useMemo(() => ({ eau: eauSuivi }), [eauSuivi]);
   const suiviPartage = useMemo(
     () => ({ m, suivi: sv.suivi, modifier: modifierSuivi, lecture: !!p.lecture, sante: santeSuivi }),
     [m, sv.suivi, modifierSuivi, p.lecture, santeSuivi]
@@ -417,7 +410,9 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
               value={tab}
               onChange={openTab}
               style={s.seg}
-              tabs={TABS.map((x) => ({ key: x, label: t(LIBELLES[x]) }))}
+              cle={CLE_ORDRE_VOLETS}
+              onglets={TABS}
+              libelle={(x) => t(LIBELLES[x])}
             />
           )}
         </View>

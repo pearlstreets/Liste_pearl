@@ -51,8 +51,11 @@ import {
   saveFridge,
   loadMeta,
   setMeta,
-  markSent,
   pendingLines,
+  envoyerSemaine,
+  envoyerRecette,
+  retirerInutiles,
+  suiviSemaine,
   addToList,
   readMyLists,
   clearAllMenus,
@@ -86,7 +89,8 @@ import { prepareElig, okForSig, recipeConflicts, unsuitableMeals } from '../../l
 import { isMondeId } from '../../lib/menus/catalog';
 import { prefetchPlanSteps } from '../../lib/menus/mondePacks';
 
-import { mondayISO, weekTarget, isPastWeek, toISO } from '../../lib/menus/weeks';
+import { mondayISO, weekTarget, isPastWeek, toISO, depuisAujourdhui } from '../../lib/menus/weeks';
+import { besoinsDuPlan, portionsAuPlan } from '../../lib/menus/envois';
 import {
   sideCandidates,
   setMealSide as planSetSide,
@@ -143,7 +147,7 @@ import {
 } from '../../lib/menus/carnets';
 import { noterRetraitsExclus } from '../../lib/menus/registreExclus';
 import { dateDe, dateDuRepas, ecouterSuivi, lireSuivi, repasMange } from '../../lib/menus/suivi';
-import { clesARecomposer, joursEntre, reporterMarqueursPlan } from '../../lib/menus/reprise';
+import { clesARecomposer, joursEntre, marquerNonCuisines, reporterMarqueursPlan } from '../../lib/menus/reprise';
 import {
   persistPhoto,
   deletePhotoFile,
@@ -513,9 +517,9 @@ export function MenusProvider({ children }) {
   const persist = useCallback(async (input) => {
     if (!input || input === planRef.current) return;
     const prev = planRef.current;
-    // le planificateur ne connaît ni `express` ni `repriseDu` (reprise après une absence) : gardés d'un plan à
+    // le planificateur ne connaît ni `express`, ni `repriseDu`, ni `nonCuisines` : gardés d'un plan à
     // l'autre de la même semaine (lib/menus/reprise.js)
-    const next = reporterMarqueursPlan(prev, input);
+    const next = marquerNonCuisines(prev, reporterMarqueursPlan(prev, input));
     noteEdit();
     planRef.current = next;
     setPlan(next);
@@ -609,10 +613,11 @@ export function MenusProvider({ children }) {
               const avecExpress =
                 same && !opts.fresh && cur.express ? { ...compte, express: cur.express } : compte;
               // reprise après une absence : les jours d'avant restent hors de l'anneau si la semaine est recomposée
-              const next =
+              const compose =
                 same && cur.repriseDu && !avecExpress.repriseDu
                   ? { ...avecExpress, repriseDu: cur.repriseDu }
                   : avecExpress;
+              const next = marquerNonCuisines(cur, compose);
               // Calcul en échec (plan invalide, erreur interne) ou plan vide alors que le menu actuel a des
               // recettes : rien n'est enregistré, le menu existant est gardé et le message d'erreur s'affiche.
               const echec =
@@ -1540,10 +1545,10 @@ export function MenusProvider({ children }) {
         else if (cur.weekStart !== draft.weekStart) return null; // jamais perdre la semaine en cours
       }
       const keys = draftMeals(draft).map((m) => m.key);
-      const next = {
+      const next = marquerNonCuisines(cur, {
         ...draft,
         express: { req: { ...req, understood: undefined, keys }, at: Date.now() },
-      };
+      });
       noteEdit();
       if (!(await savePlan(next))) return null;
       planRef.current = next;
@@ -1563,6 +1568,26 @@ export function MenusProvider({ children }) {
   // Comme unsuitable : rien avant le préchargement (null = pas encore de liste), puis recalculé.
   // Ingrédients remplacés dans les recettes du plan : achetés à la place de l'ingrédient d'origine (Ma semaine
   // « À acheter », budget et Courses lisent tous cette même liste).
+  // D'aujourd'hui à la fin de la semaine : les repas des jours passés ne s'achètent plus.
+  const [jour, setJour] = useState(() => toISO(new Date()));
+  useEffect(() => {
+    const relire = () => setJour(toISO(new Date()));
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') relire();
+    });
+    const n = new Date();
+    const minuit = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 5);
+    const id = setTimeout(relire, minuit.getTime() - n.getTime());
+    return () => {
+      sub.remove();
+      clearTimeout(id);
+    };
+  }, [jour]);
+  const planWeek = (plan && plan.weekStart) || null;
+  const depuisCourses = useMemo(
+    () => (planWeek && jour ? depuisAujourdhui(planWeek) : 0),
+    [planWeek, jour]
+  );
   const shopping = useMemo(() => {
     if (!dataReady || !hasRecipes(plan)) return null;
     try {
@@ -1576,11 +1601,32 @@ export function MenusProvider({ children }) {
         includePantry: pantryOn,
         fitNeeds: true,
         faitMaison,
+        depuis: depuisCourses,
       });
     } catch {
       return null;
     }
-  }, [plan, dataReady, recipeIndex, ingredients, profile, pantryOn, substitutions, faitMaison]);
+  }, [plan, dataReady, recipeIndex, ingredients, profile, pantryOn, substitutions, faitMaison, depuisCourses]);
+
+  // Quantités que le menu demande (lib/menus/envois.js) : comparées à ce qui est déjà parti.
+  const besoinsCourses = useCallback(
+    (garder) => {
+      const p = planRef.current;
+      return besoinsDuPlan({
+        plan: p,
+        recipes: planASubstitutions(p, substitutions)
+          ? indexAvecSubstitutions(recipeIndex, substitutions)
+          : recipeIndex,
+        ingredients,
+        profile: profileRef.current,
+        fitNeeds: true,
+        faitMaison,
+        depuis: p && p.weekStart ? depuisAujourdhui(p.weekStart) : 0,
+        garder,
+      });
+    },
+    [recipeIndex, ingredients, substitutions, faitMaison]
+  );
 
   /**
    * Je le fais (`recetteId` : recette maison) ou je l'achète (`recetteId` vide) pour un ingrédient : enregistré,
@@ -1628,6 +1674,45 @@ export function MenusProvider({ children }) {
     [shopping, removedSet]
   );
 
+  // Plat remplacé ou retiré après l'envoi : ses ingrédients venus des menus quittent la liste. Fait une fois
+  // passé le délai d'« Annuler » de Ma semaine (8 s), ou juste avant un nouvel envoi.
+  const [retraitCourses, setRetraitCourses] = useState(null);
+  const retirerDeLaListe = useCallback(async () => {
+    const week = planRef.current && planRef.current.weekStart;
+    if (!week) return;
+    const { n } = await retirerInutiles(week, besoinsCourses);
+    if (!n) return;
+    try {
+      DeviceEventEmitter.emit('LISTS_UPDATED');
+    } catch {}
+    if (mounted.current) setRetraitCourses({ n, at: Date.now() });
+  }, [besoinsCourses]);
+  const finRetraitCourses = useCallback(() => setRetraitCourses(null), []);
+  // Refait au retour dans l'app : la liste peut arriver du compte après le menu et le registre.
+  const [retours, setRetours] = useState(0);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') setRetours((n) => n + 1);
+    });
+    return () => sub.remove();
+  }, []);
+  useEffect(() => {
+    if (!dataReady || !plan) return undefined;
+    const id = setTimeout(() => retirerDeLaListe().catch(() => {}), 9000);
+    return () => clearTimeout(id);
+  }, [plan, dataReady, retirerDeLaListe, retours]);
+
+  /** Suivi du panier pour « Commander » (acheterIngredients) : ce qui est déjà acheté ou au panier n'est pas repris. */
+  const suiviCourses = useCallback(
+    (listId) =>
+      suiviSemaine(listId, {
+        nameOf: (l) => texts.ingredientName(l.key),
+        week: (planRef.current && planRef.current.weekStart) || null,
+        besoins: besoinsCourses,
+      }),
+    [texts, besoinsCourses]
+  );
+
   /** Ajoute à une liste Pearl (null = liste active) ; ne renvoie que la différence avec ce qui est déjà parti. */
   const sendToList = useCallback(
     async (listId, lines) => {
@@ -1640,21 +1725,20 @@ export function MenusProvider({ children }) {
         const nameOf = (l) => texts.ingredientName(l.key);
         const matchOf = (l) => ingredientQueries(l.key, getTexts('fr').ingredientName(l.key));
         const week = (planRef.current && planRef.current.weekStart) || null;
-        const diff = await pendingLines(id, all, nameOf, week);
-        if (diff.length === 0) return { status: 'already', count: 0, listId: id };
-        const r = await addToList(id, diff, {
+        await retirerDeLaListe();
+        const r = await envoyerSemaine(id, all, {
           nameOf,
           matchOf,
+          week,
+          besoins: besoinsCourses,
+          made: shopping && shopping.made,
           fingerprint: fp,
-          force: true,
         });
+        if (r.status === 'already') return { status: 'already', count: 0, listId: id };
         if (r.status === 'ok') {
           try {
             DeviceEventEmitter.emit('LISTS_UPDATED'); // ListScreen recharge la liste active
           } catch {}
-          const packs = {};
-          for (const l of all) packs[l.key] = l.packs;
-          await markSent(id, packs, week);
           trackMenusUsage('courses_envoyees', langRef.current);
           if (hasRecipes(planRef.current)) {
             try {
@@ -1663,12 +1747,12 @@ export function MenusProvider({ children }) {
             } catch {}
           }
         }
-        return { ...r, count: (r.added || 0) + (r.merged || 0), delta: diff.length < all.length };
+        return { ...r, count: (r.added || 0) + (r.merged || 0), delta: !!r.delta };
       } catch {
         return { status: 'error', count: 0 };
       }
     },
-    [texts]
+    [texts, shopping, besoinsCourses, retirerDeLaListe]
   );
 
   /** Produits qu'une recette enverrait dans la liste, aux portions choisies. */
@@ -1683,6 +1767,36 @@ export function MenusProvider({ children }) {
         faitMaison,
       }).lines,
     [recipeById, recipeIndex, ingredients, faitMaison]
+  );
+
+  // Lignes que le menu prévoit pour une recette, d'aujourd'hui à la fin de la semaine (null : pas au menu).
+  const lignesPrevues = useCallback(
+    (recipeId) => {
+      const p = planRef.current;
+      const n = portionsAuPlan(
+        p,
+        profileRef.current,
+        recipeById.get(recipeId),
+        p && p.weekStart ? depuisAujourdhui(p.weekStart) : 0
+      );
+      return n > 0 ? recipeLinesFor(recipeId, n) : null;
+    },
+    [recipeById, recipeLinesFor]
+  );
+
+  /** Suivi du panier pour une recette du menu ; null hors du menu. */
+  const suiviRecette = useCallback(
+    async (recipeId) => {
+      const prevu = lignesPrevues(recipeId);
+      if (!prevu) return null;
+      return suiviSemaine((await readMyLists()).activeId, {
+        nameOf: (l) => texts.ingredientName(l.key),
+        week: planRef.current.weekStart,
+        besoins: besoinsCourses,
+        prevu,
+      });
+    },
+    [lignesPrevues, texts, besoinsCourses]
   );
 
   /** Ajoute UNE recette, aux portions choisies, à la liste active (fusion sans doublon). `keys` : seulement ces produits. */
@@ -1700,10 +1814,13 @@ export function MenusProvider({ children }) {
           faitMaison,
         });
         if (lines.length === 0) return { status: 'empty', count: 0 };
-        const r = await addToList(null, lines, {
+        const r = await envoyerRecette((await readMyLists()).activeId, lines, {
           nameOf: (l) => texts.ingredientName(l.key),
           matchOf: (l) => ingredientQueries(l.key, getTexts('fr').ingredientName(l.key)),
           fingerprint,
+          week: (planRef.current && planRef.current.weekStart) || weekTarget().start,
+          besoins: besoinsCourses,
+          prevu: lignesPrevues(recipeId),
         });
         if (r.status === 'ok') {
           try {
@@ -1715,7 +1832,7 @@ export function MenusProvider({ children }) {
         return { status: 'error', count: 0 };
       }
     },
-    [recipeById, recipeIndex, ingredients, texts, faitMaison]
+    [recipeById, recipeIndex, ingredients, texts, faitMaison, besoinsCourses, lignesPrevues]
   );
 
   const writeBatch = useCallback(async (next) => {
@@ -1899,6 +2016,12 @@ export function MenusProvider({ children }) {
       setPantryOn,
       sendToList,
       sendRecipeToList,
+      depuisCourses,
+      besoinsCourses,
+      suiviCourses,
+      suiviRecette,
+      retraitCourses,
+      finRetraitCourses,
       recipeLinesFor,
       batch,
       startBatch,
@@ -1992,6 +2115,12 @@ export function MenusProvider({ children }) {
       pantryOn,
       sendToList,
       sendRecipeToList,
+      depuisCourses,
+      besoinsCourses,
+      suiviCourses,
+      suiviRecette,
+      retraitCourses,
+      finRetraitCourses,
       recipeLinesFor,
       batch,
       startBatch,

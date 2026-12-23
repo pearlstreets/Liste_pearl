@@ -483,7 +483,9 @@
     "deleteAccountFinalTitle": "Letzte Bestätigung",
     "deleteAccountFinal": "Ihr Pearl Streets Konto wird hier, in der Marketplace App und auf der Website gelöscht. Möchten Sie wirklich fortfahren?",
     "deleteAccountFinalAction": "Ja, mein Konto löschen",
-    "olderOrdersOnAccount": "Hier werden nur die letzten {{count}} Bestellungen angezeigt. Ältere Bestellungen sind weiterhin in Ihrem Konto verfügbar."
+    "olderOrdersOnAccount": "Hier werden nur die letzten {{count}} Bestellungen angezeigt. Ältere Bestellungen sind weiterhin in Ihrem Konto verfügbar.",
+    "unsavedSharedChanges": "Ihre letzten Änderungen in den geteilten Listen",
+    "aideSujet": "Pearl List: Bitte um Hilfe"
   },
   "auth": {
     "login": "Anmelden",
@@ -988,7 +990,18 @@
     "keep": "Behalten",
     "done": "Bestellung storniert, Erstattung läuft.",
     "tooLate": "Ihre Bestellung wird bereits vorbereitet und kann nicht mehr storniert werden.",
-    "failed": "Die Stornierung hat nicht geklappt. Versuchen Sie es gleich noch einmal."
+    "failed": "Die Stornierung hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
+    "delaiPasse": "Die Stornierungsfrist ist abgelaufen, diese Bestellung kann nicht mehr storniert werden.",
+    "dejaTerminee": "Diese Bestellung ist bereits abgeschlossen oder storniert.",
+    "dejaPartie": "Ihre Bestellung ist bereits unterwegs und kann nicht mehr storniert werden.",
+    "annulee": "Bestellung storniert.",
+    "rembourse": "Bestellung storniert. Erstattung: {{montant}}.",
+    "sansRemboursement": "Bestellung storniert. Es ist keine Erstattung vorgesehen.",
+    "remboursementEnAttente": "Bestellung storniert. Die Erstattung ist noch nicht bestätigt, unser Team prüft sie.",
+    "partielle": "Ein Teil der Bestellung konnte nicht storniert werden. Bitte versuchen Sie es gleich noch einmal.",
+    "confirmMontant": "Ihnen werden {{montant}} erstattet.",
+    "confirmSans": "Für diese Stornierung ist keine Erstattung vorgesehen.",
+    "confirmNeutre": "Die Erstattung hängt von den Bedingungen des Geschäfts ab."
   },
   "tracking": {
     "pickup": "Geschäft",
@@ -4181,7 +4194,10 @@
       "auPanier": "{{count}} im Warenkorb",
       "rienAAcheter": "Im Moment sind keine Zutaten zu kaufen.",
       "reglages": "Einstellungen",
-      "noteCourte": "Geschätzte Preise (~), nur zur Orientierung"
+      "noteCourte": "Geschätzte Preise (~), nur zur Orientierung",
+      "retires_one": "{{count}} Zutat von Ihrer Liste entfernt: Das Menü hat sich geändert",
+      "retires_other": "{{count}} Zutaten von Ihrer Liste entfernt: Das Menü hat sich geändert",
+      "retires_many": "{{count}} Zutaten von Ihrer Liste entfernt: Das Menü hat sich geändert"
     },
     "parcours": {
       "diet": {
@@ -4498,7 +4514,9 @@
       "graphe_hausse": "Steigend.",
       "graphe_baisse": "Fallend.",
       "graphe_stable": "Stabil.",
-      "grapheVide": "Noch keine Daten."
+      "grapheVide": "Noch keine Daten.",
+      "repasSur_one": "{{x}} von {{count}} Mahlzeit",
+      "repasSur_other": "{{x}} von {{count}} Mahlzeiten"
     },
     "demander": {
       "titre": "Fragen",
@@ -5609,5 +5627,23 @@
     "choixTitre": "Als Rezept oder als Einkaufsliste hinzufügen?",
     "choixRecette": "Rezept",
     "choixListe": "Einkaufsliste"
+  },
+  "refus": {
+    "boutiqueFermee": "{{boutique}} ist derzeit geschlossen und nimmt keine Bestellungen an.",
+    "boutiqueIndisponible": "{{boutique}} nimmt derzeit keine Online-Bestellungen an.",
+    "retraitIndisponible": "{{boutique}} bietet für diese Artikel keine Abholung im Geschäft an.",
+    "retraitArticle": "{{boutique}} bietet für {{article}} keine Abholung im Geschäft mehr an. Wählen Sie den Artikel ab oder entscheiden Sie sich für die Lieferung.",
+    "minimum": "Der Mindestbestellwert von {{boutique}} ist nicht erreicht.",
+    "creneau": "Dieses Zeitfenster ist bei {{boutique}} nicht mehr verfügbar. Bitte wählen Sie ein anderes.",
+    "alcool": "{{boutique}} verkauft Alkohol: Ihr Alter muss vor der Bestellung in Ihrem Pearl Streets-Konto bestätigt werden.",
+    "categories": "{{boutique}}: Diese Artikel müssen separat bestellt werden. Wählen Sie sie ab und versuchen Sie es erneut: {{article}}",
+    "ecart": "Die bei {{boutique}} vorbereitete Bestellung stimmt nicht mit den angezeigten Artikeln überein. Es wurde nichts abgebucht. Bitte versuchen Sie es erneut.",
+    "option": "{{article}}: Die gewählte Option ist bei {{boutique}} nicht verfügbar. Bitte wählen Sie sie auf der Produktseite erneut aus.",
+    "articleIndisponible": "{{article}} ist bei {{boutique}} nicht mehr verfügbar.",
+    "articleHorsApp": "{{article}} kann bei {{boutique}} nicht über die App bestellt werden.",
+    "autre": "Die Bestellung bei {{boutique}} konnte nicht erstellt werden. Es wurde nichts abgebucht. Bitte versuchen Sie es erneut.",
+    "paiementEnCours": "Ihre Zahlung bei {{boutique}} wird gerade von der Bank bestätigt. Es wird nichts doppelt abgebucht. Versuchen Sie es in ein paar Minuten erneut.",
+    "verification": "Wir konnten Ihre Bestellung bei {{boutique}} nicht prüfen. Es wurde nichts Neues abgebucht. Versuchen Sie es gleich noch einmal.",
+    "dejaPayee": "Ihre Bestellung bei {{boutique}} ist bereits bezahlt, Sie finden sie unter Meine Bestellungen. Prüfen Sie Ihren Warenkorb, bevor Sie erneut bestellen."
   }
 }

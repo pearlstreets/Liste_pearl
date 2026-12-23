@@ -486,7 +486,9 @@
     "deleteAccountFinalTitle": "التأكيد الأخير",
     "deleteAccountFinal": "سيتم حذف حسابك في Pearl Streets هنا وفي تطبيق Marketplace وعلى الموقع. هل تريد المتابعة فعلاً؟",
     "deleteAccountFinalAction": "نعم، احذف حسابي",
-    "olderOrdersOnAccount": "تظهر هنا آخر {{count}} طلب فقط. تبقى الطلبات الأقدم متاحة في حسابك."
+    "olderOrdersOnAccount": "تظهر هنا آخر {{count}} طلب فقط. تبقى الطلبات الأقدم متاحة في حسابك.",
+    "unsavedSharedChanges": "آخر تغييراتكم في القوائم المشتركة",
+    "aideSujet": "Pearl List: طلب مساعدة"
   },
   "auth": {
     "login": "تسجيل الدخول",
@@ -994,7 +996,18 @@
     "keep": "الاحتفاظ بالطلب",
     "done": "تم إلغاء الطلب، وجارٍ رد المبلغ.",
     "tooLate": "طلبكم قيد التحضير بالفعل، ولم يعد من الممكن إلغاؤه.",
-    "failed": "لم تكتمل عملية الإلغاء. حاولوا مرة أخرى بعد قليل."
+    "failed": "لم تكتمل عملية الإلغاء. حاولوا مرة أخرى بعد قليل.",
+    "delaiPasse": "انتهت مهلة الإلغاء، ولم يعد من الممكن إلغاء هذا الطلب.",
+    "dejaTerminee": "هذا الطلب مكتمل أو ملغى بالفعل.",
+    "dejaPartie": "طلبك في الطريق بالفعل ولم يعد من الممكن إلغاؤه.",
+    "annulee": "تم إلغاء الطلب.",
+    "rembourse": "تم إلغاء الطلب. المبلغ المسترد: {{montant}}.",
+    "sansRemboursement": "تم إلغاء الطلب. لا يوجد مبلغ مسترد.",
+    "remboursementEnAttente": "تم إلغاء الطلب. لم يتأكد استرداد المبلغ بعد، وفريقنا يتحقق من ذلك.",
+    "partielle": "تعذّر إلغاء جزء من الطلب. يُرجى إعادة المحاولة بعد قليل.",
+    "confirmMontant": "سيتم رد مبلغ {{montant}} إليك.",
+    "confirmSans": "لا يوجد مبلغ مسترد عند هذا الإلغاء.",
+    "confirmNeutre": "يعتمد استرداد المبلغ على شروط المتجر."
   },
   "tracking": {
     "pickup": "المتجر",
@@ -4436,8 +4449,8 @@
       "serie_palier_few": "تبقى {{count}} أسابيع",
       "serie_palier_many": "تبقى {{count}} أسبوعًا",
       "serie_palier_other": "تبقى {{count}} أسبوع",
-      "serie_record_valeur": "\u2067{{kg}} × {{n}}\u2069",
-      "serie_record_fois": "\u2067× {{n}}\u2069",
+      "serie_record_valeur": "⁧{{kg}} × {{n}}⁩",
+      "serie_record_fois": "⁧× {{n}}⁩",
       "serie_partage_msg_zero": "{{count}} أسبوع متتالٍ من التمرين مع Pearl List!",
       "serie_partage_msg_one": "أسبوع متتالٍ من التمرين مع Pearl List!",
       "serie_partage_msg_two": "أسبوعان متتاليان من التمرين مع Pearl List!",
@@ -4544,7 +4557,13 @@
       "auPanier": "{{count}} في سلة التسوق",
       "rienAAcheter": "لا توجد مكونات للشراء حاليًا.",
       "reglages": "الإعدادات",
-      "noteCourte": "أسعار تقديرية (~) للاسترشاد فقط"
+      "noteCourte": "أسعار تقديرية (~) للاسترشاد فقط",
+      "retires_zero": "لم يُحذف أي مكوّن من قائمتكم",
+      "retires_one": "حُذف مكوّن واحد من قائمتكم: تغيّرت قائمة الوجبات",
+      "retires_two": "حُذف مكوّنان من قائمتكم: تغيّرت قائمة الوجبات",
+      "retires_few": "حُذفت {{count}} مكوّنات من قائمتكم: تغيّرت قائمة الوجبات",
+      "retires_many": "حُذف {{count}} مكوّنًا من قائمتكم: تغيّرت قائمة الوجبات",
+      "retires_other": "حُذف {{count}} مكوّن من قائمتكم: تغيّرت قائمة الوجبات"
     },
     "parcours": {
       "diet": {
@@ -4889,7 +4908,13 @@
       "graphe_hausse": "في ارتفاع.",
       "graphe_baisse": "في انخفاض.",
       "graphe_stable": "مستقر.",
-      "grapheVide": "لا توجد بيانات بعد."
+      "grapheVide": "لا توجد بيانات بعد.",
+      "repasSur_zero": "{{x}} من أصل {{count}} وجبة",
+      "repasSur_one": "{{x}} من أصل {{count}} وجبة",
+      "repasSur_two": "{{x}} من أصل {{count}} وجبتين",
+      "repasSur_few": "{{x}} من أصل {{count}} وجبات",
+      "repasSur_many": "{{x}} من أصل {{count}} وجبة",
+      "repasSur_other": "{{x}} من أصل {{count}} وجبة"
     },
     "demander": {
       "titre": "اسأل",
@@ -6153,5 +6178,23 @@
     "choixTitre": "هل تريد إضافته كوصفة أم كقائمة تسوق؟",
     "choixRecette": "وصفة",
     "choixListe": "قائمة التسوق"
+  },
+  "refus": {
+    "boutiqueFermee": "متجر {{boutique}} مغلق حاليًا ولا يستقبل الطلبات.",
+    "boutiqueIndisponible": "متجر {{boutique}} لا يستقبل الطلبات عبر الإنترنت حاليًا.",
+    "retraitIndisponible": "لا يوفر متجر {{boutique}} الاستلام من المتجر لهذه المنتجات.",
+    "retraitArticle": "لم يعد متجر {{boutique}} يوفر الاستلام من المتجر للمنتج {{article}}. ألغِ تحديد هذا المنتج أو اختر التوصيل.",
+    "minimum": "لم يتم بلوغ الحد الأدنى للطلب لدى {{boutique}}.",
+    "creneau": "لم يعد هذا الموعد متاحًا لدى {{boutique}}. يُرجى اختيار موعد آخر.",
+    "alcool": "يبيع متجر {{boutique}} الكحول: يجب التحقق من عمرك في حسابك على Pearl Streets قبل الطلب.",
+    "categories": "{{boutique}}: تُطلب هذه المنتجات بشكل منفصل، ألغِ تحديدها ثم أعد المحاولة: {{article}}",
+    "ecart": "الطلب المُعد لدى {{boutique}} لا يطابق المنتجات المعروضة. لم يتم خصم أي مبلغ. يُرجى إعادة المحاولة.",
+    "option": "{{article}}: الخيار المحدد غير متاح لدى {{boutique}}. يُرجى اختياره مجددًا من صفحة المنتج.",
+    "articleIndisponible": "لم يعد {{article}} متاحًا لدى {{boutique}}.",
+    "articleHorsApp": "لا يمكن طلب {{article}} من التطبيق لدى {{boutique}}.",
+    "autre": "تعذّر إنشاء الطلب لدى {{boutique}}. لم يتم خصم أي مبلغ. يُرجى إعادة المحاولة.",
+    "paiementEnCours": "يؤكد البنك حاليًا دفعتك لدى {{boutique}}. لن يُخصم أي مبلغ مرتين. حاول مرة أخرى بعد بضع دقائق.",
+    "verification": "تعذر علينا التحقق من طلبك لدى {{boutique}}. لم يُخصم أي مبلغ جديد. حاول مرة أخرى بعد لحظات.",
+    "dejaPayee": "طلبك لدى {{boutique}} مدفوع بالفعل، وستجده في طلباتي. راجع سلتك قبل الطلب من جديد."
   }
 }

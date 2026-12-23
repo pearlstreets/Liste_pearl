@@ -8,6 +8,7 @@ import { getSecureItem } from './secureStorage';
 import { onMenusRemoteChange, notifierMenusRemoteChange, viderMenusRemoteChange } from './menusRemoteRegistre';
 import { SYNC_KEYS, lireEtatServeur, mergeSync, mergeFirstLogin } from '../lib/menus/sync';
 import { personnesPourCompte } from '../lib/menus/personnes';
+import { reconcilierFavoris, viderFavoris } from '../lib/favorisCompte';
 import {
   applySyncEntries,
   clearAllMenus,
@@ -173,9 +174,12 @@ async function cycle(sess, owner) {
   const debut = await readSyncState();
   if (debut.owner && debut.owner !== owner) {
     // Données d'un autre compte encore sur l'appareil : jamais lues, jamais envoyées.
-    await clearAllMenus();
+    await viderFavoris(clearAllMenus);
     notifyMerge(SYNC_KEYS, []);
   }
+  // Favoris de l'appareil pas encore dans la sauvegarde (première fois après la mise à jour).
+  await reconcilierFavoris();
+  if (!alive()) return;
   const res = await apiJsonWithStatus('GET', SYNC_PATH);
   if (!alive() || !res.ok) return;
   let remote = lireEtatServeur(res.data);
@@ -196,6 +200,8 @@ async function cycle(sess, owner) {
     });
     if (!applied.ok) return;
     notifyMerge(applied.applied, applied.filled);
+    if (!alive()) return;
+    if (applied.applied.includes('favoris')) await reconcilierFavoris();
     if (!alive()) return;
     // Clé saisie pendant la fusion : la version du compte reste à réunir au prochain passage.
     let held = [];

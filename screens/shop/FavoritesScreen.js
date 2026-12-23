@@ -9,6 +9,7 @@ import { Ionicons } from "../../components/ui/IoniconsSens";
 import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
+import { modifierFavoris, onFavorisChange } from "../../lib/favorisCompte";
 import { creerStyles } from '../../components/ui/apparence';
 import { useProduitsBoutiques } from './rayons/useRayons';
 import { lignesFavorisProduits, retirerFavoriProduit, lignesFavorisBoutiques } from './favorisProduits';
@@ -110,7 +111,7 @@ const FavoritesScreen = ({ onClose, onVoirBoutiques, onOuvrirBoutique, onParcour
 
   React.useEffect(() => {
     let vivant = true;
-    AsyncStorage.multiGet([KEY_FAV_SHOPS, KEY_FAV_PRODUCTS])
+    const relire = () => AsyncStorage.multiGet([KEY_FAV_SHOPS, KEY_FAV_PRODUCTS])
       .then((paires) => {
         if (!vivant) return;
         const lu = Object.fromEntries(paires || []);
@@ -118,7 +119,9 @@ const FavoritesScreen = ({ onClose, onVoirBoutiques, onOuvrirBoutique, onParcour
         setFavProduits(lireListe(lu[KEY_FAV_PRODUCTS]));
       })
       .catch(() => { if (vivant) { setFavShops([]); setFavProduits([]); } });
-    return () => { vivant = false; };
+    relire();
+    const off = onFavorisChange(relire); // changés par le compte
+    return () => { vivant = false; off(); };
   }, []);
 
   // Retour Android : une rubrique ouverte revient à la liste (rend true), sinon la fenêtre se ferme.
@@ -134,17 +137,13 @@ const FavoritesScreen = ({ onClose, onVoirBoutiques, onOuvrirBoutique, onParcour
   // Retraits : relus juste avant l'écriture (un favori posé ailleurs n'est pas écrasé).
   const retirerProduit = React.useCallback(async (nom) => {
     try {
-      const suite = retirerFavoriProduit(lireListe(await AsyncStorage.getItem(KEY_FAV_PRODUCTS)), nom);
-      setFavProduits(suite);
-      await AsyncStorage.setItem(KEY_FAV_PRODUCTS, JSON.stringify(suite));
+      setFavProduits(await modifierFavoris(KEY_FAV_PRODUCTS, (l) => retirerFavoriProduit(l, nom)));
     } catch {}
   }, []);
   const retirerBoutique = React.useCallback(async (nom) => {
     try {
       const cible = String(nom || '').trim();
-      const suite = lireListe(await AsyncStorage.getItem(KEY_FAV_SHOPS)).filter((n) => String(n || '').trim() !== cible);
-      setFavShops(suite);
-      await AsyncStorage.setItem(KEY_FAV_SHOPS, JSON.stringify(suite));
+      setFavShops(await modifierFavoris(KEY_FAV_SHOPS, (l) => l.filter((n) => n && String(n).trim() !== cible)));
     } catch {}
   }, []);
 

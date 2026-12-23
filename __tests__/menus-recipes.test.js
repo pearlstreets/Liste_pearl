@@ -1,26 +1,20 @@
 // Chargeur paresseux : données absentes, repli sur le français, mémoïsation.
-jest.mock(
-  '../data/menus/recipes.json',
-  () => [
-    { id: 'a-b', ingredients: [{ key: 'x', qty: 1, unit: 'g' }] },
-    { id: 'sans-ingredients' },
-    null,
-  ],
-  { virtual: true }
-);
+jest.mock('../data/menus/recipes.json', () => [
+  { id: 'a-b', ingredients: [{ key: 'x', qty: 1, unit: 'g' }] },
+  { id: 'sans-ingredients' },
+  null,
+]);
 jest.mock('../data/menus/ingredients.json', () => ({ x: { aisle: 'epicerie' } }), {
   virtual: true,
 });
-jest.mock(
-  '../data/menus/i18n/fr.json',
-  () => ({ recipes: { 'a-b': { title: 'Titre FR', steps: ['un'] } }, ingredients: { x: 'Iks' } }),
-  { virtual: true }
-);
-jest.mock(
-  '../data/menus/i18n/en.json',
-  () => ({ recipes: { 'a-b': { title: 'Title EN' } }, ingredients: {} }),
-  { virtual: true }
-);
+jest.mock('../data/menus/i18n/fr.json', () => ({
+  recipes: { 'a-b': { title: 'Titre FR', steps: ['un'] } },
+  ingredients: { x: 'Iks' },
+}));
+jest.mock('../data/menus/i18n/en.json', () => ({
+  recipes: { 'a-b': { title: 'Title EN' } },
+  ingredients: {},
+}));
 
 import {
   getRecipes,

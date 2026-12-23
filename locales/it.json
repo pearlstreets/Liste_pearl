@@ -483,7 +483,9 @@
     "deleteAccountFinalTitle": "Ultima conferma",
     "deleteAccountFinal": "Il tuo account Pearl Streets verrà eliminato qui, nell'app Marketplace e sul sito. Vuoi davvero continuare?",
     "deleteAccountFinalAction": "Sì, elimina il mio account",
-    "olderOrdersOnAccount": "Qui vengono mostrati solo gli ultimi {{count}} ordini. Quelli più vecchi restano disponibili nel tuo account."
+    "olderOrdersOnAccount": "Qui vengono mostrati solo gli ultimi {{count}} ordini. Quelli più vecchi restano disponibili nel tuo account.",
+    "unsavedSharedChanges": "Le Sue ultime modifiche nelle liste condivise",
+    "aideSujet": "Pearl List: richiesta di aiuto"
   },
   "auth": {
     "login": "Accedere",
@@ -988,7 +990,18 @@
     "keep": "Mantenere",
     "done": "Ordine annullato, rimborso in corso.",
     "tooLate": "Il Suo ordine è già in preparazione, non può più essere annullato.",
-    "failed": "L'annullamento non è andato a buon fine. Riprovi tra un momento."
+    "failed": "L'annullamento non è andato a buon fine. Riprovi tra un momento.",
+    "delaiPasse": "Il termine per l'annullamento è scaduto, questo ordine non può più essere annullato.",
+    "dejaTerminee": "Questo ordine è già concluso o annullato.",
+    "dejaPartie": "Il Suo ordine è già partito e non può più essere annullato.",
+    "annulee": "Ordine annullato.",
+    "rembourse": "Ordine annullato. Rimborso: {{montant}}.",
+    "sansRemboursement": "Ordine annullato. Non è previsto alcun rimborso.",
+    "remboursementEnAttente": "Ordine annullato. Il rimborso non è ancora confermato, il nostro team lo sta verificando.",
+    "partielle": "Una parte dell'ordine non è stata annullata. Riprovi tra un momento.",
+    "confirmMontant": "Le verranno rimborsati {{montant}}.",
+    "confirmSans": "Non è previsto alcun rimborso per questo annullamento.",
+    "confirmNeutre": "Il rimborso dipende dalle condizioni del negozio."
   },
   "tracking": {
     "pickup": "Negozio",
@@ -4183,7 +4196,10 @@
       "auPanier": "{{count}} nel carrello",
       "rienAAcheter": "Al momento non ci sono ingredienti da acquistare.",
       "reglages": "Impostazioni",
-      "noteCourte": "Prezzi stimati (~), solo indicativi"
+      "noteCourte": "Prezzi stimati (~), solo indicativi",
+      "retires_one": "{{count}} ingrediente tolto dalla sua lista: il menù è cambiato",
+      "retires_other": "{{count}} ingredienti tolti dalla sua lista: il menù è cambiato",
+      "retires_many": "{{count}} ingredienti tolti dalla sua lista: il menù è cambiato"
     },
     "parcours": {
       "diet": {
@@ -4500,7 +4516,9 @@
       "graphe_hausse": "In aumento.",
       "graphe_baisse": "In calo.",
       "graphe_stable": "Stabile.",
-      "grapheVide": "Ancora nessun dato."
+      "grapheVide": "Ancora nessun dato.",
+      "repasSur_one": "{{x}} su {{count}} pasto",
+      "repasSur_other": "{{x}} su {{count}} pasti"
     },
     "demander": {
       "titre": "Chiedere",
@@ -5615,5 +5633,23 @@
     "choixTitre": "Aggiungere come ricetta o come lista della spesa?",
     "choixRecette": "Ricetta",
     "choixListe": "Lista della spesa"
+  },
+  "refus": {
+    "boutiqueFermee": "{{boutique}} è chiuso al momento e non accetta ordini.",
+    "boutiqueIndisponible": "{{boutique}} non accetta ordini online al momento.",
+    "retraitIndisponible": "{{boutique}} non offre il ritiro in negozio per questi articoli.",
+    "retraitArticle": "{{boutique}} non offre più il ritiro in negozio per {{article}}. Deselezioni questo articolo o scelga la consegna.",
+    "minimum": "L'ordine minimo di {{boutique}} non è stato raggiunto.",
+    "creneau": "Questa fascia oraria non è più disponibile presso {{boutique}}. Ne scelga un'altra.",
+    "alcool": "{{boutique}} vende alcolici: la Sua età deve essere verificata nel Suo account Pearl Streets prima di ordinare.",
+    "categories": "{{boutique}}: questi articoli vanno ordinati separatamente, li deselezioni e riprovi: {{article}}",
+    "ecart": "L'ordine preparato presso {{boutique}} non corrisponde agli articoli mostrati. Non è stato addebitato nulla. Riprovi.",
+    "option": "{{article}}: l'opzione scelta non è disponibile presso {{boutique}}. La scelga di nuovo nella scheda del prodotto.",
+    "articleIndisponible": "{{article}} non è più disponibile presso {{boutique}}.",
+    "articleHorsApp": "{{article}} non può essere ordinato dall'app presso {{boutique}}.",
+    "autre": "Non è stato possibile creare l'ordine presso {{boutique}}. Non è stato addebitato nulla. Riprovi.",
+    "paiementEnCours": "La banca sta confermando il pagamento presso {{boutique}}. Nulla verrà addebitato due volte. Riprovi tra qualche minuto.",
+    "verification": "Non siamo riusciti a verificare il Suo ordine presso {{boutique}}. Non è stato addebitato nulla di nuovo. Riprovi tra un momento.",
+    "dejaPayee": "Il Suo ordine presso {{boutique}} è già pagato, lo trova in I miei ordini. Controlli il carrello prima di ordinare di nuovo."
   }
 }

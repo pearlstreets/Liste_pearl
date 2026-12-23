@@ -43,7 +43,7 @@ const mockNotif = {
   addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
   getLastNotificationResponseAsync: jest.fn(async () => null),
 };
-jest.mock('expo-notifications', () => mockNotif, { virtual: true });
+jest.mock('expo-notifications', () => mockNotif);
 
 const service = require('../services/menuReminders');
 

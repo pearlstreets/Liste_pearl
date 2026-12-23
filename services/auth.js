@@ -18,11 +18,38 @@ import {
   compterPhotosSuiviPersonnes,
 } from '../lib/menus/storage';
 import { loadListItems, DEFAULT_LIST_ID } from '../lib/listStore';
+import { reconcilierListes } from '../lib/listesCompte';
+import { reconcilierFavoris, viderFavoris } from '../lib/favorisCompte';
+import { lireFile } from '../lib/fileEnvois';
+import { KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from '../lib/constants';
 import { setSecureItem, removeSecureItem, removeSecureItems, SECURE_KEYS } from './secureStorage';
 import { flushMenusSync, resetMenusSyncSession, requestMenusSync } from './menusSync';
 
 const KEY_AUTH = 'KEY_AUTH';
 const KEY_PROFILE = 'KEY_PROFILE';
+
+// Statut Pearl One du compte précédent (ou de l'invité) oublié, puis relu pour ce compte, sans retarder
+// la connexion. Chargé ici : `auth` reste utilisable sans react-native.
+async function relirePearlOne() {
+  try {
+    const { oublierPearlOne, lireDroitsPearlOne } = require('./pearlOne');
+    await oublierPearlOne();
+    lireDroitsPearlOne({ forcer: true }).catch(() => {});
+  } catch {}
+}
+
+// Listes nommées et favoris réunis à la sauvegarde du compte, à faire juste avant le dernier envoi.
+// -> { listes, favoris } : faux si l'un n'a pas pu y être mis. Ne lève jamais.
+async function preparerSauvegarde() {
+  const l = await reconcilierListes();
+  if (l.changed) {
+    try {
+      require('react-native').DeviceEventEmitter.emit('LISTS_UPDATED');
+    } catch {}
+  }
+  const f = await reconcilierFavoris();
+  return { listes: l.ok, favoris: f.ok };
+}
 
 // Register a new user on the Marketplace backend
 export async function registerUser({
@@ -91,6 +118,7 @@ export async function registerUser({
     await setSecureItem(KEY_AUTH, JSON.stringify(authData));
     await setSecureItem(KEY_PROFILE, JSON.stringify(authData));
     requestMenusSync();
+    await relirePearlOne();
     return { success: true, user: authData };
   }
 
@@ -149,6 +177,7 @@ export async function finaliserConnexion(data) {
     await setSecureItem(KEY_AUTH, JSON.stringify(authData));
     await setSecureItem(KEY_PROFILE, JSON.stringify(authData));
     requestMenusSync();
+    await relirePearlOne();
     return { success: true, user: authData };
   }
 
@@ -170,7 +199,10 @@ export async function logoutUser(opts = {}) {
     await require('./pushDirect').retirerAppareil();
   } catch {}
   // Les menus en attente partent tant que les jetons sont valables.
-  if (!(opts && opts.menusFlushed)) await flushMenusSync();
+  if (!(opts && opts.menusFlushed)) {
+    await preparerSauvegarde();
+    await flushMenusSync();
+  }
   try {
     const tokens = await getTokens();
     if (tokens?.refresh) {
@@ -198,6 +230,7 @@ export async function logoutUser(opts = {}) {
 const USER_KEYS_TO_REMOVE = [
   KEY_AUTH,
   'SG_PENDING_PAYMENT',
+  'SG_PAIEMENTS_SUSPENS',
   KEY_PROFILE,
   'KEY_ORDER_HISTORY',
   'MARKETPLACE_TOKENS',
@@ -239,7 +272,8 @@ const PHOTOS_FLUSH_MAX_MS = 5000;
  * Avant une déconnexion : fait partir les menus et les photos en attente, puis rend ce qui serait
  * perdu en effaçant l'appareil (données absentes du compte). Ne lève jamais.
  * -> { menusFlushed: true, perdues: [{ type: 'menus' } | { type: 'photos', nombre }
- *      | { type: 'listes', noms } | { type: 'panier' } | { type: 'muscu' }
+ *      | { type: 'listes', noms } | { type: 'favoris' } | { type: 'maListe' }
+ *      | { type: 'envoisPartages' } | { type: 'panier' } | { type: 'muscu' }
  *      | { type: 'photosSuivi', nombre }] }
  * La fiche, le programme et le journal Muscu (120 dernières séances) et le suivi (sans ses photos) font
  * partie des menus sauvegardés : annoncés seulement si la sauvegarde n'est pas confirmée, ou pour ce
@@ -248,6 +282,7 @@ const PHOTOS_FLUSH_MAX_MS = 5000;
 export async function listerDonneesNonSauvegardees() {
   const perdues = [];
   let menusOk = false;
+  const prets = await preparerSauvegarde();
   try {
     menusOk = await flushMenusSync();
   } catch {
@@ -279,7 +314,27 @@ export async function listerDonneesNonSauvegardees() {
         if (nom && r.ok && r.items.length > 0) noms.push(nom);
       } catch {}
     }
-    if (noms.length) perdues.push({ type: 'listes', noms });
+    // Listes nommées et favoris font partie de la sauvegarde : annoncés seulement si elle n'est pas confirmée.
+    if (noms.length && !(menusOk && prets.listes)) perdues.push({ type: 'listes', noms });
+  } catch {}
+  try {
+    if (!(menusOk && prets.favoris)) {
+      const favoris = [
+        await AsyncStorage.getItem(KEY_FAV_SHOPS),
+        await AsyncStorage.getItem(KEY_FAV_PRODUCTS),
+      ];
+      if (favoris.some((v) => v && v !== '[]')) perdues.push({ type: 'favoris' });
+    }
+  } catch {}
+  try {
+    // Envois restés en attente (hors ligne) : « Ma liste » et changements dans les listes partagées.
+    const attente = await lireFile();
+    if (attente.maListe) {
+      const actif = (await AsyncStorage.getItem('SG_ACTIVE_LIST')) || DEFAULT_LIST_ID;
+      const r = await loadListItems(DEFAULT_LIST_ID, actif);
+      if (!r.ok || r.items.length > 0) perdues.push({ type: 'maListe' });
+    }
+    if (attente.lots.length > 0) perdues.push({ type: 'envoisPartages' });
   } catch {}
   try {
     const panier = JSON.parse((await AsyncStorage.getItem('KEY_CART')) || '[]');
@@ -325,7 +380,10 @@ export async function clearLocalUserData(opts = {}) {
     if (scoped.length) await AsyncStorage.multiRemove(scoped);
   } catch {}
   try {
-    await clearAllMenus();
+    await viderFavoris(clearAllMenus);
+  } catch {}
+  try {
+    await require('./pearlOne').oublierPearlOne();
   } catch {}
   try {
     // Santé du téléphone (choix « connectée » et valeurs gardées) : propre au compte, jamais laissée au suivant.
@@ -508,6 +566,7 @@ export async function registerProfessional({
     await setSecureItem(KEY_AUTH, JSON.stringify(authData));
     await setSecureItem(KEY_PROFILE, JSON.stringify(authData));
     requestMenusSync();
+    await relirePearlOne();
     return { success: true, user: authData };
   }
 

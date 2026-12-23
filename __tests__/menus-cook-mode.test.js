@@ -159,20 +159,12 @@ describe('mode cuisine : alertes', () => {
   beforeEach(() => jest.resetModules());
 
   test('sans module de notifications : rien ne plante', async () => {
-    jest.doMock(
-      'expo-audio',
-      () => {
-        throw new Error('absent');
-      },
-      { virtual: true }
-    );
-    jest.doMock(
-      'expo-notifications',
-      () => {
-        throw new Error('absent');
-      },
-      { virtual: true }
-    );
+    jest.doMock('expo-audio', () => {
+      throw new Error('absent');
+    });
+    jest.doMock('expo-notifications', () => {
+      throw new Error('absent');
+    });
     const a = require('../services/cookAlerts');
     a._resetCookAlertsForTests();
     expect(() => a.feedback('ready')).not.toThrow();
@@ -188,7 +180,7 @@ describe('mode cuisine : alertes', () => {
       createAudioPlayer: jest.fn(() => ({ play, seekTo: jest.fn(async () => {}) })),
       setAudioModeAsync: jest.fn(async () => {}),
     };
-    jest.doMock('expo-audio', () => audio, { virtual: true });
+    jest.doMock('expo-audio', () => audio);
     const a = require('../services/cookAlerts');
     a._resetCookAlertsForTests();
     expect(a.cookScreenPlaysSounds()).toBe(false);
@@ -217,7 +209,7 @@ describe('mode cuisine : alertes', () => {
       getPermissionsAsync: jest.fn(async () => ({ granted: true, status: 'granted' })),
       SchedulableTriggerInputTypes: { TIME_INTERVAL: 'timeInterval' },
     };
-    jest.doMock('expo-notifications', () => nat, { virtual: true });
+    jest.doMock('expo-notifications', () => nat);
     const a = require('../services/cookAlerts');
     a._resetCookAlertsForTests();
     await a.scheduleCookAlarms([

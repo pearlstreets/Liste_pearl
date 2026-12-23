@@ -59,6 +59,7 @@ export function droitsDepuisStatut(data) {
 }
 
 let memoire = null; // { membre: bool, droits, lu: ms }
+let session = 0; // change quand le statut est oublié : une lecture lancée avant n'écrit plus rien
 
 async function lireCache() {
   if (memoire) return memoire;
@@ -91,20 +92,22 @@ async function ecrireCache(droits) {
 
 /** Droits du compte connecté (cache 6 h). Ne lève jamais : hors ligne, derniers droits connus, sinon gratuit. */
 export async function lireDroitsPearlOne({ forcer = false } = {}) {
+  const sess = session;
   const cache = await lireCache();
   if (!forcer && cache && Date.now() - cache.lu < DUREE_CACHE_MS) return cache.droits;
   try {
     const { access } = (await getTokens()) || {};
     if (!access) {
-      await ecrireCache({ ...DROITS_GRATUIT });
-      return memoire.droits;
+      if (sess === session) await ecrireCache({ ...DROITS_GRATUIT });
+      return { ...DROITS_GRATUIT };
     }
     const res = await apiGet('/users/pearl-one/status/');
     const droits = droitsDepuisStatut(res && res.data);
+    if (sess !== session) return { ...DROITS_GRATUIT };
     await ecrireCache(droits);
     return droits;
   } catch {
-    return cache ? cache.droits : { ...DROITS_GRATUIT };
+    return cache && sess === session ? cache.droits : { ...DROITS_GRATUIT };
   }
 }
 
@@ -119,6 +122,7 @@ export async function estPearlOne({ forcer = false } = {}) {
 
 /** Oublie le statut (déconnexion). */
 export async function oublierPearlOne() {
+  session++;
   memoire = null;
   try {
     await AsyncStorage.removeItem(CLE_CACHE);

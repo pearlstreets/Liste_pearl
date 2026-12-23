@@ -279,6 +279,32 @@ describe('refus 409 de stock', () => {
     expect(res.selected).toEqual({ 0: true, 1: false, 2: true });
     expect(res.noms).toEqual(['Bougie', 'Savon']);
   });
+
+  test('article en double dans la liste : la quantité disponible est répartie', () => {
+    const v = { id: 'm', title: 'M' };
+    const manque = (available) => ({ epuise: false, exclus: [], manques: [{ productId: '7', available, variant: v }] });
+    const items = [
+      { productId: 7, name: 'Bougie', qty: 2, variant: v },
+      { productId: 7, name: 'Bougie', qty: 2, variant: { id: 's', title: 'S' } },
+      { productId: 7, name: 'Bougie', qty: 2, variant: v },
+      { productId: 7, name: 'Bougie', qty: 5, variant: v },
+    ];
+    const coches = { 0: true, 1: true, 2: true, 3: false };
+    const res = appliquerRefus(items, coches, manque(3));
+    expect(res.items.map((it) => it.qty)).toEqual([2, 2, 1, 5]);
+    expect(res.selected).toEqual(coches);
+    expect(res.noms).toEqual(['Bougie']);
+    const peu = appliquerRefus(items, coches, manque(1));
+    expect(peu.items.map((it) => it.qty)).toEqual([1, 2, 2, 5]);
+    expect(peu.selected).toEqual({ 0: true, 1: true, 2: false, 3: false });
+  });
+
+  test('article en double épuisé : toutes les lignes comptées dans le refus sont décochées', () => {
+    const items = [{ productId: 7, name: 'Bougie', qty: 1 }, { productId: 7, name: 'Bougie', qty: 2 }];
+    const refus = (requested) => ({ epuise: true, manques: [], exclus: [{ productId: '7', name: 'Bougie', requested, qty: 0, variant: null }] });
+    expect(appliquerRefus(items, { 0: true, 1: true }, refus(3)).selected).toEqual({ 0: false, 1: false });
+    expect(appliquerRefus(items, { 0: true, 1: true }, refus(1)).selected).toEqual({ 0: false, 1: true });
+  });
 });
 
 describe('createDeliveryOrder', () => {

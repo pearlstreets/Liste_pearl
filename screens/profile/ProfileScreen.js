@@ -23,6 +23,8 @@ import { formatSavedAddress } from "../cart/adresses";
 import { profStyles } from "./profStyles";
 import LegalLinks from "./LegalLinks";
 import RowReglage from "./RowReglage";
+import Modal from "../../components/DeuxEcrans";
+import ChatAide from "../cart/parcours/ChatAide";
 import { useDemandesPartage } from "../list/DemandesPartage";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
 import { connexionPearlStreetsDisponible } from "../../services/connexionPearlStreets";
@@ -54,6 +56,9 @@ const LIBELLES_DONNEES = {
   menus: (t) => t('profile.unsavedMenus', 'Vos menus'),
   photos: (t, p) => t('profile.unsavedPhotos', { count: p.nombre, defaultValue: 'Photos de vos recettes ({{count}})' }),
   listes: (t, p) => t('profile.unsavedLists', { names: (p.noms || []).join(', '), defaultValue: 'Vos listes {{names}}' }),
+  favoris: (t) => t('favorites.manageHint', 'Vos boutiques et produits favoris'),
+  maListe: (t) => t('tabs.myList', 'Ma Liste'),
+  envoisPartages: (t) => t('profile.unsavedSharedChanges', 'Vos derniers changements dans les listes partagées'),
   panier: (t) => t('profile.unsavedCart', 'Votre panier'),
   muscu: (t) => t('profile.unsavedMuscu', 'Votre section Muscu'),
   photosSuivi: (t, p) => t('profile.unsavedPhotosSuivi', { count: p.nombre, defaultValue: 'Vos photos avant / après ({{count}})' }),
@@ -101,7 +106,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   });
 
   // --- Une seule fenêtre à la fois (iOS n'empile pas deux Modal) ---
-  // feuille : null | 'edition' | 'adresses' | 'paiement' | 'langue' | 'devise' | 'apparence' | 'livreur' | 'repas'.
+  // feuille : null | 'edition' | 'adresses' | 'paiement' | 'langue' | 'devise' | 'apparence' | 'livreur' | 'repas' | 'aide'.
   // Passer d'une fenêtre ouverte à une autre : la première se ferme, la suivante
   // s'ouvre à son onDismiss (iOS) ; filet si onDismiss ne vient pas.
   const [feuille, setFeuille] = React.useState(null);
@@ -299,6 +304,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const ouvrirLangue = React.useCallback(() => ouvrirFeuille('langue'), [ouvrirFeuille]);
   const ouvrirDevise = React.useCallback(() => ouvrirFeuille('devise'), [ouvrirFeuille]);
   const ouvrirApparence = React.useCallback(() => ouvrirFeuille('apparence'), [ouvrirFeuille]);
+  const ouvrirAide = React.useCallback(() => ouvrirFeuille('aide'), [ouvrirFeuille]);
   const ouvrirLivreur = React.useCallback(() => ouvrirFeuille('livreur'), [ouvrirFeuille]);
   // Réglages des repas et du sport : les Réglages des menus, ouverts ici. Menus pas encore
   // configurés : l'onglet Menus, où se fait la présentation.
@@ -631,10 +637,13 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
           </View>
         </View>
 
-        {/* Plus : Devenir livreur (compte connecté) puis les pages légales */}
-        <LegalLinks titre={isAuth ? t('profile.groupePlus', 'Plus') : undefined} avant={isAuth ? (
-          <RowReglage icone="bicycle" libelle={t('profile.becomeDriver', 'Devenir livreur')} valeur={t('profile.driverSubtitle', 'Livrez et gagnez un complément de revenu')} valeurEquilibree onPress={ouvrirLivreur} separateur />
-        ) : null} />
+        {/* Plus : l'aide (avec ou sans compte), Devenir livreur (compte connecté) puis les pages légales */}
+        <LegalLinks titre={t('profile.groupePlus', 'Plus')} avant={<>
+          <RowReglage icone="help-buoy-outline" libelle={t('commande.besoinAide', "Besoin d'aide ?")} valeur={isAuth ? t('commande.besoinAideChat', 'Notre assistant et notre équipe vous répondent dans le chat.') : t('commande.besoinAideTexte', 'Notre équipe vous répond par e-mail.')} valeurEquilibree onPress={ouvrirAide} separateur />
+          {isAuth ? (
+            <RowReglage icone="bicycle" libelle={t('profile.becomeDriver', 'Devenir livreur')} valeur={t('profile.driverSubtitle', 'Livrez et gagnez un complément de revenu')} valeurEquilibree onPress={ouvrirLivreur} separateur />
+          ) : null}
+        </>} />
 
         {isAuth ? (
           <>
@@ -659,6 +668,11 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
       {/* Fenêtres : une seule ouverte à la fois (feuille) */}
       {isAuth && feuille === 'paiement' ? (
         <PaymentMethodsModal visible t={t} onClose={fermerFeuille} />
+      ) : null}
+      {feuille === 'aide' ? (
+        <Modal visible animationType="slide" onRequestClose={fermerFeuille} onDismiss={passerALaSuivante}>
+          <ChatAide onFermer={fermerFeuille} t={t} sujet={t('profile.aideSujet', "Pearl List : demande d'aide")} />
+        </Modal>
       ) : null}
       <ModaleLivreur visible={feuille === 'livreur'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />
       <ModaleEditionProfil visible={feuille === 'edition'} profile={profile} onClose={fermerFeuille} onDismiss={passerALaSuivante} onEnregistrer={enregistrerProfil} />

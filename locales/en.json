@@ -483,7 +483,9 @@
     "deleteAccountFinalTitle": "Final confirmation",
     "deleteAccountFinal": "Your Pearl Streets account will be deleted here, in the Marketplace app and on the website. Do you really want to continue?",
     "deleteAccountFinalAction": "Yes, delete my account",
-    "olderOrdersOnAccount": "Only your last {{count}} orders are shown here. Older orders are still available on your account."
+    "olderOrdersOnAccount": "Only your last {{count}} orders are shown here. Older orders are still available on your account.",
+    "unsavedSharedChanges": "Your latest changes in shared lists",
+    "aideSujet": "Pearl List: help request"
   },
   "auth": {
     "login": "Login",
@@ -988,7 +990,18 @@
     "keep": "Keep",
     "done": "Order cancelled, refund in progress.",
     "tooLate": "Your order is already being prepared and can no longer be cancelled.",
-    "failed": "The cancellation did not go through. Please try again in a moment."
+    "failed": "The cancellation did not go through. Please try again in a moment.",
+    "delaiPasse": "The cancellation deadline has passed, this order can no longer be cancelled.",
+    "dejaTerminee": "This order is already completed or cancelled.",
+    "dejaPartie": "Your order is already on its way and can no longer be cancelled.",
+    "annulee": "Order cancelled.",
+    "rembourse": "Order cancelled. Refund: {{montant}}.",
+    "sansRemboursement": "Order cancelled. No refund is due.",
+    "remboursementEnAttente": "Order cancelled. The refund isn't confirmed yet, our team is checking it.",
+    "partielle": "Part of the order couldn't be cancelled. Please try again in a moment.",
+    "confirmMontant": "You will be refunded {{montant}}.",
+    "confirmSans": "No refund is due for this cancellation.",
+    "confirmNeutre": "The refund depends on the shop's terms."
   },
   "tracking": {
     "pickup": "Shop",
@@ -4181,7 +4194,10 @@
       "auPanier": "{{count}} added to your cart",
       "rienAAcheter": "There are no ingredients to buy for now.",
       "reglages": "Settings",
-      "noteCourte": "Estimated prices (~), for guidance only"
+      "noteCourte": "Estimated prices (~), for guidance only",
+      "retires_one": "{{count}} ingredient removed from your list: the menu has changed",
+      "retires_other": "{{count}} ingredients removed from your list: the menu has changed",
+      "retires_many": "{{count}} ingredients removed from your list: the menu has changed"
     },
     "parcours": {
       "diet": {
@@ -4498,7 +4514,9 @@
       "graphe_hausse": "Going up.",
       "graphe_baisse": "Going down.",
       "graphe_stable": "Stable.",
-      "grapheVide": "No data yet."
+      "grapheVide": "No data yet.",
+      "repasSur_one": "{{x}} of {{count}} meal",
+      "repasSur_other": "{{x}} of {{count}} meals"
     },
     "demander": {
       "titre": "Ask",
@@ -5609,5 +5627,23 @@
     "choixTitre": "Add this as a recipe or as a shopping list?",
     "choixRecette": "Recipe",
     "choixListe": "Shopping list"
+  },
+  "refus": {
+    "boutiqueFermee": "{{boutique}} is closed for now and isn't taking orders.",
+    "boutiqueIndisponible": "{{boutique}} isn't taking online orders at the moment.",
+    "retraitIndisponible": "{{boutique}} doesn't offer in-store pickup for these items.",
+    "retraitArticle": "{{boutique}} no longer offers in-store pickup for {{article}}. Untick this item or choose delivery.",
+    "minimum": "The minimum order for {{boutique}} has not been reached.",
+    "creneau": "This time slot is no longer available at {{boutique}}. Please choose another one.",
+    "alcool": "{{boutique}} sells alcohol: your age must be verified on your Pearl Streets account before ordering.",
+    "categories": "{{boutique}}: these items must be ordered separately, deselect them and try again: {{article}}",
+    "ecart": "The order prepared at {{boutique}} doesn't match the items shown. You have not been charged. Please try again.",
+    "option": "{{article}}: the chosen option isn't available at {{boutique}}. Please choose it again on the product page.",
+    "articleIndisponible": "{{article}} is no longer available at {{boutique}}.",
+    "articleHorsApp": "{{article}} can't be ordered from the app at {{boutique}}.",
+    "autre": "The order at {{boutique}} couldn't be created. You have not been charged. Please try again.",
+    "paiementEnCours": "Your payment to {{boutique}} is being confirmed by the bank. You won't be charged twice. Try again in a few minutes.",
+    "verification": "We couldn't check your order with {{boutique}}. Nothing new has been charged. Try again in a moment.",
+    "dejaPayee": "Your order with {{boutique}} is already paid, you'll find it in My orders. Check your cart before ordering again."
   }
 }

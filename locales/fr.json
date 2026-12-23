@@ -483,7 +483,9 @@
     "deleteAccountFinalTitle": "Dernière confirmation",
     "deleteAccountFinal": "Votre compte Pearl Streets sera supprimé ici, sur l'app Marketplace et sur le site. Voulez-vous vraiment continuer ?",
     "deleteAccountFinalAction": "Oui, supprimer mon compte",
-    "olderOrdersOnAccount": "Seules les {{count}} dernières commandes sont affichées ici. Les plus anciennes restent disponibles sur votre compte."
+    "olderOrdersOnAccount": "Seules les {{count}} dernières commandes sont affichées ici. Les plus anciennes restent disponibles sur votre compte.",
+    "unsavedSharedChanges": "Vos derniers changements dans les listes partagées",
+    "aideSujet": "Pearl List : demande d'aide"
   },
   "auth": {
     "login": "Connexion",
@@ -988,7 +990,18 @@
     "keep": "Garder",
     "done": "Commande annulée, remboursement en cours.",
     "tooLate": "Votre commande est déjà en préparation, elle ne peut plus être annulée.",
-    "failed": "L'annulation n'a pas abouti. Réessayez dans un instant."
+    "failed": "L'annulation n'a pas abouti. Réessayez dans un instant.",
+    "delaiPasse": "Le délai d'annulation est dépassé, cette commande ne peut plus être annulée.",
+    "dejaTerminee": "Cette commande est déjà terminée ou annulée.",
+    "dejaPartie": "Votre commande est déjà partie, elle ne peut plus être annulée.",
+    "annulee": "Commande annulée.",
+    "rembourse": "Commande annulée. Remboursement : {{montant}}.",
+    "sansRemboursement": "Commande annulée. Aucun remboursement n'est prévu.",
+    "remboursementEnAttente": "Commande annulée. Le remboursement n'est pas encore confirmé, notre équipe le vérifie.",
+    "partielle": "Une partie de la commande n'a pas pu être annulée. Réessayez dans un instant.",
+    "confirmMontant": "Vous serez remboursé de {{montant}}.",
+    "confirmSans": "Aucun remboursement n'est prévu pour cette annulation.",
+    "confirmNeutre": "Le remboursement dépend des conditions de la boutique."
   },
   "tracking": {
     "pickup": "Boutique",
@@ -4181,7 +4194,10 @@
       "auPanier": "{{count}} au panier",
       "rienAAcheter": "Aucun ingrédient à acheter pour le moment.",
       "reglages": "Réglages",
-      "noteCourte": "Prix estimés (~), à titre indicatif"
+      "noteCourte": "Prix estimés (~), à titre indicatif",
+      "retires_one": "{{count}} ingrédient retiré de votre liste : le menu a changé",
+      "retires_other": "{{count}} ingrédients retirés de votre liste : le menu a changé",
+      "retires_many": "{{count}} ingrédients retirés de votre liste : le menu a changé"
     },
     "parcours": {
       "diet": {
@@ -4498,7 +4514,9 @@
       "graphe_hausse": "En hausse.",
       "graphe_baisse": "En baisse.",
       "graphe_stable": "Stable.",
-      "grapheVide": "Aucune donnée pour l'instant."
+      "grapheVide": "Aucune donnée pour l'instant.",
+      "repasSur_one": "{{x}} sur {{count}} repas",
+      "repasSur_other": "{{x}} sur {{count}} repas"
     },
     "demander": {
       "titre": "Demander",
@@ -5609,5 +5627,23 @@
     "choixTitre": "Ajouter ce partage comme recette ou comme liste de courses ?",
     "choixRecette": "Recette",
     "choixListe": "Liste de courses"
+  },
+  "refus": {
+    "boutiqueFermee": "{{boutique}} est fermée pour le moment et ne prend pas de commande.",
+    "boutiqueIndisponible": "{{boutique}} ne prend pas de commande en ligne pour le moment.",
+    "retraitIndisponible": "{{boutique}} ne propose pas le retrait en magasin pour ces articles.",
+    "retraitArticle": "{{boutique}} ne propose plus le retrait en magasin pour {{article}}. Décochez cet article ou choisissez la livraison.",
+    "minimum": "Le minimum de commande de {{boutique}} n'est pas atteint.",
+    "creneau": "Ce créneau n'est plus disponible chez {{boutique}}. Choisissez-en un autre.",
+    "alcool": "{{boutique}} vend de l'alcool : votre âge doit être vérifié sur votre compte Pearl Streets avant de commander.",
+    "categories": "{{boutique}} : ces articles se commandent séparément, décochez-les puis réessayez : {{article}}",
+    "ecart": "La commande préparée chez {{boutique}} ne correspond pas aux articles affichés. Rien n'a été débité. Réessayez.",
+    "option": "{{article}} : l'option choisie n'est pas disponible chez {{boutique}}. Choisissez-la à nouveau sur la fiche du produit.",
+    "articleIndisponible": "{{article}} n'est plus disponible chez {{boutique}}.",
+    "articleHorsApp": "{{article}} ne peut pas être commandé depuis l'application chez {{boutique}}.",
+    "autre": "La commande chez {{boutique}} n'a pas pu être créée. Rien n'a été débité. Réessayez.",
+    "paiementEnCours": "Le paiement chez {{boutique}} est en cours de confirmation par la banque. Rien ne sera débité deux fois. Réessayez dans quelques minutes.",
+    "verification": "Nous n'avons pas pu vérifier votre commande chez {{boutique}}. Rien de nouveau n'a été débité. Réessayez dans un instant.",
+    "dejaPayee": "Votre commande chez {{boutique}} est déjà payée, elle est dans Mes commandes. Vérifiez votre panier avant de commander à nouveau."
   }
 }

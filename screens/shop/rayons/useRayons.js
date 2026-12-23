@@ -8,6 +8,7 @@ import { peekShops, loadShops, hydrateShops, subscribeShops } from '../../../lib
 import { getProductOptions } from '../../../services/products';
 import { getMarketplaceOrdersBrut } from '../../../services/orders';
 import { KEY_CART, KEY_FAV_PRODUCTS, KEY_ORDER_HISTORY } from '../../../lib/constants';
+import { modifierFavoris, onFavorisChange } from '../../../lib/favorisCompte';
 import { ajouterAuPanier } from '../../../lib/panier';
 import { optionDOffice, varianteDeLOption } from '../../../lib/variantes';
 import { sousCategorie } from '../../../lib/sousCategorie';
@@ -86,15 +87,15 @@ export function useProduitsBoutiques(actif = true) {
 export function useFavorisProduits(actif = true) {
   const [favoris, setFavoris] = React.useState([]);
   React.useEffect(() => {
-    if (!actif) return;
-    lireJson(KEY_FAV_PRODUCTS).then(setFavoris);
+    if (!actif) return undefined;
+    const relire = () => { lireJson(KEY_FAV_PRODUCTS).then(setFavoris); };
+    relire();
+    return onFavorisChange(relire); // changés par le compte
   }, [actif]);
   const noms = React.useMemo(() => new Set(favoris.map((f) => f && f.name)), [favoris]);
   const basculer = React.useCallback(async (p) => {
-    const nouveaux = basculerFavori(await lireJson(KEY_FAV_PRODUCTS), p);
-    setFavoris(nouveaux);
     try {
-      await AsyncStorage.setItem(KEY_FAV_PRODUCTS, JSON.stringify(nouveaux));
+      setFavoris(await modifierFavoris(KEY_FAV_PRODUCTS, (l) => basculerFavori(l, p)));
     } catch (_) {}
   }, []);
   return { favoris, estFavori: (p) => !!p && noms.has(p.name), basculer };

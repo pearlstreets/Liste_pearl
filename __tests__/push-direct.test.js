@@ -28,11 +28,9 @@ jest.mock('expo-constants', () => ({
 }));
 
 let mockEnvIos = 'production';
-jest.mock(
-  'expo-application',
-  () => ({ getIosPushNotificationServiceEnvironmentAsync: jest.fn(async () => mockEnvIos) }),
-  { virtual: true }
-);
+jest.mock('expo-application', () => ({
+  getIosPushNotificationServiceEnvironmentAsync: jest.fn(async () => mockEnvIos),
+}));
 
 let mockPerm;
 let mockJeton;
@@ -48,7 +46,7 @@ const mockNotif = {
     return { remove: jest.fn() };
   }),
 };
-jest.mock('expo-notifications', () => mockNotif, { virtual: true });
+jest.mock('expo-notifications', () => mockNotif);
 
 const push = require('../services/pushDirect');
 
@@ -268,11 +266,7 @@ describe('sans module natif', () => {
   });
 
   test('les noms de clés restent hors du ménage de la déconnexion', () => {
-    for (const k of [
-      push.CLE_APPAREIL,
-      push.CLE_REVOCATIONS,
-      push.CLE_PERMISSION_DEMANDEE,
-    ]) {
+    for (const k of [push.CLE_APPAREIL, push.CLE_REVOCATIONS, push.CLE_PERMISSION_DEMANDEE]) {
       expect(
         k.startsWith('SG_ITEMS__') || k.startsWith('USER_') || k.startsWith('__SECURE__')
       ).toBe(false);

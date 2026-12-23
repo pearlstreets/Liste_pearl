@@ -29,6 +29,8 @@ import { ProductThumb } from "../../components/commun/ProductImage";
 import { VignetteProduit } from "./ImageProduit";
 import { Square } from "../../components/commun/Coches";
 import { KEY_ITEMS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED, KEY_CART, KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
+import { modifierFavoris, onFavorisChange } from "../../lib/favorisCompte";
+import { LIEN_PEARL_LIST } from "../list/logiqueListe";
 import { sousCategorie } from "../../lib/sousCategorie";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
@@ -204,7 +206,6 @@ const trouverAuPanier = (noms, lignes) => matchProduct(noms, lignes, { seuil: SE
 // onEtat({ pret, nbAAcheter, nbBoutiques, economie }) : état de « À acheter » (enSection) remonté au Panier, qui
 // en déduit sa disposition (état vide unique, ordre des parties). Appelé seulement quand il change.
 const ANALYSE_VIDE = { meilleurs: {}, economie: 0, compares: 0 };
-const LIEN_APP = 'https://pearlstreets.com/list';
 const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = false, masquerBarreLocale = false, enSection = false, onEtat = null } = {}) => {
   const { t } = useTranslation();
   const estFocus = useIsFocused();
@@ -218,6 +219,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   // position (l'ordre affiché change avec les favoris et la stratégie).
   const [checkedShops, setCheckedShops] = React.useState({});
   const [favProductNames, setFavProductNames] = React.useState(new Set());
+  // Favoris changés par le compte (autre téléphone, reconnexion) : relus.
+  const [favCompte, setFavCompte] = React.useState(0);
+  React.useEffect(() => onFavorisChange(() => setFavCompte((n) => n + 1)), []);
 
   // Load favorite product names
   React.useEffect(() => {
@@ -226,19 +230,16 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       const arr = Array.isArray(lu) ? lu : [];
       setFavProductNames(new Set(arr.filter(Boolean).map(p => p.name)));
     })().catch(() => {});
-  }, [favTick]);
+  }, [favTick, favCompte]);
 
   const toggleProductFav = async (product) => {
     try {
-      const lu = await readJSON(KEY_FAV_PRODUCTS);
-      let arr = (Array.isArray(lu) ? lu : []).filter(Boolean);
-      const exists = arr.findIndex(p => p.name === product.name);
-      if (exists >= 0) {
-        arr = arr.filter(p => p.name !== product.name);
-      } else {
-        arr.push({ name: product.name, detail: product.detail || '', price: product.price || 0, unitPrice: product.unitPrice || '' });
-      }
-      await AsyncStorage.setItem(KEY_FAV_PRODUCTS, JSON.stringify(arr));
+      const arr = await modifierFavoris(KEY_FAV_PRODUCTS, (lu) => {
+        const l = lu.filter(Boolean);
+        return l.some(p => p.name === product.name)
+          ? l.filter(p => p.name !== product.name)
+          : [...l, { name: product.name, detail: product.detail || '', price: product.price || 0, unitPrice: product.unitPrice || '' }];
+      });
       setFavProductNames(new Set(arr.map(p => p.name)));
     } catch (_) {}
   };
@@ -260,17 +261,19 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   const [mode,setMode]=React.useState("collect");
   const [favShops,setFavShops]=React.useState([]);
   const loadFavShops = React.useCallback(async()=>{ try{ const raw=await AsyncStorage.getItem(KEY_FAV_SHOPS); const arr=raw?JSON.parse(raw):[]; setFavShops(Array.isArray(arr)?arr:[]); }catch(e){ setFavShops([]);} },[]);
-  React.useEffect(()=>{ if (visible) loadFavShops(); },[visible, loadFavShops, favTick]);
+  React.useEffect(()=>{ if (visible) loadFavShops(); },[visible, loadFavShops, favTick, favCompte]);
   const isShopFav = (name)=> favShops.includes(String(name||""));
   const toggleShopFav = async (shopObj)=>{
     try{
       const name = String(shopObj?.name||"");
-      const set = new Set(Array.isArray(favShops)?favShops:[]);
-      if(set.has(name)) { set.delete(name); }
-      else { set.add(name); }
-      const out = [...set];
+      // Relu juste avant l'écriture : un favori reçu du compte ou posé ailleurs n'est pas écrasé.
+      const out = await modifierFavoris(KEY_FAV_SHOPS, (cur) => {
+        const set = new Set(cur);
+        if(set.has(name)) { set.delete(name); }
+        else { set.add(name); }
+        return [...set];
+      });
       setFavShops(out);
-      await AsyncStorage.setItem(KEY_FAV_SHOPS, JSON.stringify(out));
     }catch(e){}
   };
   const [strategy,setStrategy]=React.useState("balanced");  // 'eco' | 'fast' | 'balanced'
@@ -1057,7 +1060,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
     const phrase = gainVisible
       ? t('achats.partageEconomie', { montant: fmtPrice(economie), defaultValue: "J'économise jusqu'à {{montant}} sur mes courses en comparant les boutiques près de chez moi avec Pearl List." })
       : t('achats.partageTexte', 'Je compare les prix de mes courses dans les boutiques près de chez moi avec Pearl List.');
-    try { await Share.share({ message: textePartageComparaison(phrase, LIEN_APP) }); } catch {}
+    try { await Share.share({ message: textePartageComparaison(phrase, LIEN_PEARL_LIST) }); } catch {}
   };
   const nbPastille = new Set((Array.isArray(popupSelectedItems) ? popupSelectedItems : []).map(si => si.shop).filter(Boolean)).size;
   const basFeuille = Math.max(24, insets.bottom + 12);

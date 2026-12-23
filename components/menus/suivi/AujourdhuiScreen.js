@@ -34,6 +34,7 @@ import {
   basculerRepas,
   repasDuPlan,
   repasMange,
+  texteKcalSansObjectif,
   lirePoidsSaisi,
   peseeEnAttente,
   toutLePlanMange,
@@ -253,10 +254,12 @@ export function SuiviDuJour({
           <Text style={s.aide} numberOfLines={1}>
             {objectifs.kcal > 0
               ? t('suivi.kcalSur', { mange: tot.kcal, vise: objectifs.kcal })
-              : tot.kcal > 0
-                ? t('suivi.kcalSeul', { mange: tot.kcal, defaultValue: '{{mange}} kcal' })
+              : tot.kcal > 0 || prevus.length
+                ? texteKcalSansObjectif(t, tot.kcal, manges, prevus.length)
                 : t('suivi.sansObjectif', 'Notez vos repas et votre poids')}
-            {prevus.length ? ` · ${t('suivi.accRepas', { x: manges, y: prevus.length })}` : ''}
+            {objectifs.kcal > 0 && prevus.length
+              ? ` · ${t('suivi.accRepas', { x: manges, y: prevus.length })}`
+              : ''}
           </Text>
         </View>
         <Ionicons name={ouvert ? 'chevron-up' : 'chevron-down'} size={20} color={C.muted} />
@@ -450,9 +453,11 @@ export function SuiviDuJour({
 
           <View style={s.sdjBloc}>
             <Etiquette>{t('suivi.energie')}</Etiquette>
-            <View style={{ flexDirection: 'row' }}>
-              <BarreFine valeur={tot.kcal} max={objectifs.kcal} hauteur={6} />
-            </View>
+            {objectifs.kcal > 0 ? (
+              <View style={{ flexDirection: 'row' }}>
+                <BarreFine valeur={tot.kcal} max={objectifs.kcal} hauteur={6} />
+              </View>
+            ) : null}
             {[
               ['proteines', tot.prot, objectifs.prot],
               ['glucides', tot.gluc, objectifs.gluc],
