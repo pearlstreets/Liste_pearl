@@ -20,6 +20,7 @@ import RECIPE_IMAGES from '../../lib/menus/recipeImages';
 import { introRecipeIds } from '../../lib/menus/parcours';
 import { getSecureItem } from '../../services/secureStorage';
 import { KEY_AUTH } from '../../lib/constants';
+import { hauteurPhotoDiapo } from './hauteurPhotoDiapo';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
@@ -37,7 +38,8 @@ async function estConnecte() {
 function Intro({ onStart }) {
   const t = useT();
   const { recipeById } = useMenus();
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale = 1 } = useWindowDimensions();
+  const [zoneH, setZoneH] = useState(0);
   const [page, setPage] = useState(0);
   const [connecte, setConnecte] = useState(true); // masqué tant que l'on ne sait pas
   const veille = useRef(null);
@@ -78,7 +80,7 @@ function Intro({ onStart }) {
       ),
     [recipeById]
   );
-  const photoH = Math.round(Math.min(height * 0.5, width * 1.1));
+  const photoH = hauteurPhotoDiapo({ width, height, fontScale, zoneH });
   return (
     <View style={s.fill}>
       <ScrollView
@@ -88,6 +90,7 @@ function Intro({ onStart }) {
         onMomentumScrollEnd={(e) =>
           setPage(Math.round(e.nativeEvent.contentOffset.x / Math.max(1, width)))
         }
+        onLayout={(e) => setZoneH(e.nativeEvent.layout.height)}
         style={{ flex: 1 }}
       >
         {SLIDES.map((k, i) => (

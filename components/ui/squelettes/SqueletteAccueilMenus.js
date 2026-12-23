@@ -5,40 +5,44 @@
 // - variante « diapos » : diapos d'accueil d'un nouvel utilisateur (components/menus/Onboarding.js) :
 //   photo pleine largeur, titre sur 2 lignes, trait, texte, points, bouton principal, bouton secondaire.
 // `label` (facultatif, accueil seulement) s'affiche discrètement à la place du texte des rayons.
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, ScrollView, useWindowDimensions } from 'react-native';
 import { Squelette, BlocSquelette } from '../Squelette';
 import { MARCHE, TAILLES, RAYON } from '../marche';
 import { creerStyles } from '../apparence';
+import { hauteurPhotoDiapo } from '../../menus/hauteurPhotoDiapo';
 
 const DIAPOS = [0, 1, 2, 3];
 
 function Diapos() {
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
+  const [zoneH, setZoneH] = useState(0);
   // Même hauteur de photo que la vraie diapo.
-  const photoH = Math.round(Math.min(height * 0.5, width * 1.1));
+  const photoH = hauteurPhotoDiapo({ width, height, fontScale, zoneH });
   return (
     <View style={s.diapos}>
-      <Squelette style={s.zoneDiapo}>
-        <BlocSquelette style={{ height: photoH, borderRadius: 0 }} />
-        <View style={s.diapoTexte}>
-          {/* Titre (26 / 32, centré, 2 lignes) */}
-          <View style={s.ligneTitreDiapo}>
-            <BlocSquelette style={{ height: 26, width: '90%', borderRadius: 8 }} />
+      <View style={s.zoneDiapo} onLayout={(e) => setZoneH(e.nativeEvent.layout.height)}>
+        <Squelette>
+          <BlocSquelette style={{ height: photoH, borderRadius: 0 }} />
+          <View style={s.diapoTexte}>
+            {/* Titre (26 / 32, centré, 2 lignes) */}
+            <View style={s.ligneTitreDiapo}>
+              <BlocSquelette style={{ height: 26, width: '90%', borderRadius: 8 }} />
+            </View>
+            <View style={s.ligneTitreDiapo}>
+              <BlocSquelette style={{ height: 26, width: '22%', borderRadius: 8 }} />
+            </View>
+            <BlocSquelette style={s.trait} />
+            {/* Texte (16 / 23, centré) */}
+            <View style={[s.ligneTexteDiapo, { marginTop: 12 }]}>
+              <BlocSquelette style={{ height: 14, width: '92%' }} />
+            </View>
+            <View style={s.ligneTexteDiapo}>
+              <BlocSquelette style={{ height: 14, width: '60%' }} />
+            </View>
           </View>
-          <View style={s.ligneTitreDiapo}>
-            <BlocSquelette style={{ height: 26, width: '22%', borderRadius: 8 }} />
-          </View>
-          <BlocSquelette style={s.trait} />
-          {/* Texte (16 / 23, centré) */}
-          <View style={[s.ligneTexteDiapo, { marginTop: 12 }]}>
-            <BlocSquelette style={{ height: 14, width: '92%' }} />
-          </View>
-          <View style={s.ligneTexteDiapo}>
-            <BlocSquelette style={{ height: 14, width: '60%' }} />
-          </View>
-        </View>
-      </Squelette>
+        </Squelette>
+      </View>
       <Squelette>
         <View style={s.points}>
           {DIAPOS.map((i) => (
@@ -182,9 +186,19 @@ const s = creerStyles(() => ({
   diapos: { flex: 1, backgroundColor: MARCHE.bg },
   zoneDiapo: { flex: 1, overflow: 'hidden' },
   diapoTexte: { paddingHorizontal: TAILLES.marge + 4, paddingTop: 24, alignItems: 'center' },
-  ligneTitreDiapo: { height: 32, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  ligneTitreDiapo: {
+    height: 32,
+    alignSelf: 'stretch',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   trait: { width: 36, height: 3, borderRadius: 2, marginTop: 12 },
-  ligneTexteDiapo: { height: 23, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  ligneTexteDiapo: {
+    height: 23,
+    alignSelf: 'stretch',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   points: { flexDirection: 'row', justifyContent: 'center', paddingVertical: 12 },
   point: { width: 8, height: 8, borderRadius: 4, marginHorizontal: 4 },
   pointActif: { width: 26 },
