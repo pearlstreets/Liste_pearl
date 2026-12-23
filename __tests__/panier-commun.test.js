@@ -449,6 +449,17 @@ describe('commande', () => {
     expect(mockS.lignes.map((l) => [l.product, l.qty])).toEqual([[1, 4]]);
     expect(panier().map((x) => [x.commande, x.qty])).toEqual([[undefined, 4]]);
   });
+  test('même article ajouté pendant l’attente : part au moment du geste et s’additionne à celui du compte', async () => {
+    mockS.lignes = [srv(11, 1, 2)];
+    await synchroniser();
+    await reserverPourCommande([11], 500);
+    mockS.lignes = [srv(20, 1, 1)];
+    await ajouter(art(1, 3));
+    expect(panier().find((x) => x.commande == null)).toMatchObject({ productId: 1, compte: '7' });
+    await synchroniser();
+    expect(mockS.lignes).toMatchObject([{ id: 20, product: 1, qty: 4 }]);
+    expect(panier().filter((x) => x.commande == null).map((x) => [x.cartId, x.qty])).toEqual([[20, 4]]);
+  });
   test('course à reprendre : prix, quantité ou ligne changés, aucun paiement ; stock pris par la course, payable', async () => {
     mockS.lignes = [srv(11, 1, 2)];
     await synchroniser();
