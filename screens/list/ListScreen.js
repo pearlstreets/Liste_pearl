@@ -1697,11 +1697,11 @@ export default function ListScreen() {
       setComparaisonEnCours(false);
     }
   };
-  // Hauteur du bouton du bas (bottomWrap : 12 du bas + 16 × 2 + bouton)
+  // Hauteur du bouton du bas (bottomWrap : 12 × 2 + bouton)
   // et du message « Annuler » : la dernière ligne n'est jamais cachée dessous.
   // Clavier ouvert (saisie d'un article) : le bouton flottant est masqué, il cacherait les lignes.
   const barreBasVisible = itemsToSend.length > 0 && !clavierOuvert;
-  const hauteurBarreBas = barreBasVisible ? 12 + 32 + TAILLES.bouton + 6 + (prixAffiche ? 26 : 0) : 0;
+  const hauteurBarreBas = barreBasVisible ? 24 + TAILLES.bouton + 6 + (prixAffiche ? 26 : 0) : 0;
   const hauteurToast = annulation ? TAILLES.boutonPetit + 8 + 12 : 0;
   const margeBasListe = hauteurBarreBas + hauteurToast + 24;
   const etatSynchroTexte = (!readOnly && isLoggedIn && activeListId === DEFAULT_LIST_ID && etatSynchro)

@@ -48,7 +48,7 @@ export const lstyles = creerStyles(() => ({
   emptyHint: { fontSize: 13, color: THEME.muted, textAlign: 'center', marginTop: 6, lineHeight: 18 },
   // zIndex/elevation : garantit que cette barre reste au-dessus de la liste
   // réordonnable, qui crée son propre plan (gesture-handler).
-  bottomWrap: { position: 'absolute', left: TAILLES.marge, right: TAILLES.marge, bottom: 12, zIndex: 10, elevation: 0, backgroundColor: THEME.card, padding: 16, borderRadius: RAYON.carte, ...THEME.shadow },
+  bottomWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 10, elevation: 0, backgroundColor: THEME.bg, paddingHorizontal: TAILLES.marge, paddingVertical: 12 },
   hideRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   hideRowAvecBouton: { marginBottom: 12 },
   hideTxt: { fontSize: 13, color: THEME.muted, marginLeft: 8, fontWeight: '600' },
