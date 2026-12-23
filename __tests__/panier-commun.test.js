@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 
 const mockStore = {};
-const mockS = { compte: '7', lignes: [], suivant: 100, envois: [], panne: null, apres: null };
+const mockS = { compte: '7', lignes: [], suivant: 100, envois: [], panne: null, refus: null, majeurs: [], pendant: null, commandes: {} };
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn(async (k) => (k in mockStore ? mockStore[k] : null)),
   setItem: jest.fn(async (k, v) => { mockStore[k] = v; }),
@@ -12,6 +12,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 jest.mock('react-native', () => ({ DeviceEventEmitter: { emit: jest.fn() } }));
 jest.mock('../services/api', () => ({ getTokens: jest.fn(async () => (mockS.compte ? { access: 'x' } : null)) }));
 jest.mock('../services/secureStorage', () => ({ getSecureItem: jest.fn(async () => (mockS.compte ? JSON.stringify({ id: mockS.compte }) : null)) }));
+jest.mock('../services/orders', () => ({ getDetailCommandeServeur: jest.fn(async (id) => mockS.commandes[id]) }));
 jest.mock('../services/payment', () => ({
   getMyCartsApi: jest.fn(async () => {
     if (mockS.panne === 'lecture') return { status: false, statusCode: 500 };
@@ -20,13 +21,15 @@ jest.mock('../services/payment', () => ({
       const k = `${l.company}|${l.cat}`;
       (groupes[k] = groupes[k] || { company: { company_id: l.company, store_id: l.company * 10, company_name: `Boutique ${l.company}` }, category_id: l.cat, category_slug: l.cat === 1 ? 'product_purchase' : 'food_drink', order_type_key: l.mode || 2, total_price: 0, items: [] }).items.push({
         id: l.id, quantity: l.qty, supplements_total: l.sup || 0, selected_customizations: l.choix || [], date: null, time_slot: null, epuise: !!l.epuise,
-        product: { id: l.product, product_name: `Produit ${l.product}`, price: l.prix || 2 },
+        stock_max: l.stock, product: { id: l.product, product_name: `Produit ${l.product}`, price: l.prix || 2 },
       });
     });
     return { status: true, data: Object.values(groupes) };
   }),
   addToCartApi: jest.fn(async (c) => {
     mockS.envois.push(c);
+    if (mockS.pendant) { const geste = mockS.pendant; mockS.pendant = null; await geste(); }
+    if (mockS.majeurs.includes(c.product_id)) return { status: false, statusCode: 403, message: 'adults', code: 'adult_only' };
     if (mockS.panne === '401') return { status: false, statusCode: 401, message: 'token' };
     if (mockS.panne === '500') return { status: false, statusCode: 500, reason: 'x' };
     if (mockS.panne === 'reseau') throw new Error('network');
@@ -42,11 +45,11 @@ jest.mock('../services/payment', () => ({
 }));
 
 import {
-  modifierPanier, synchroniser, verifierAvantPaiement, reverifierPrix, reserverPourCommande, libererCommandes, retirerPayees, annoncerCommande,
+  modifierPanier, synchroniser, verifierAvantPaiement, verifierCourse, reverifierPrix, reserverPourCommande, libererCommandes, retirerPayees, annoncerCommande,
 } from '../lib/panierServeur';
-import { grouperPourCommande, blocage, lignesDuCompte, lectureReponse, comparerAvantPaiement } from '../lib/panierCommun';
+import { grouperPourCommande, blocage, lignesDuCompte, lectureReponse, comparerAvantPaiement, lignesVues } from '../lib/panierCommun';
 import { creerCommandes } from '../lib/tunnelRetrait';
-import { ajouterAuPanier, memeArticle, champsCommande } from '../lib/panier';
+import { ajouterAuPanier, separerDoublons, memeArticle, champsCommande } from '../lib/panier';
 import { selectionConservee, changerQuantite, retirerArticle } from '../screens/cart/parcours/logique';
 
 const art = (productId, qty = 1, o = {}) => ({ name: `Produit ${productId}`, shop: 'Boutique 9', productId, companyId: 9, category: 'product_purchase', qty, price: 2, ...o });
@@ -57,7 +60,7 @@ const srv = (id, product, qty, o = {}) => ({ id, company: 9, cat: 1, product, qt
 
 beforeEach(() => {
   Object.keys(mockStore).forEach((k) => delete mockStore[k]);
-  Object.assign(mockS, { compte: '7', lignes: [], suivant: 100, envois: [], panne: null, refus: null });
+  Object.assign(mockS, { compte: '7', lignes: [], suivant: 100, envois: [], panne: null, refus: null, majeurs: [], pendant: null, commandes: {} });
 });
 
 describe('sans compte', () => {
@@ -198,6 +201,103 @@ describe('file hors ligne', () => {
   });
 });
 
+describe('refus définitif, gestes pendant un envoi', () => {
+  const produits = () => mockS.lignes.map((l) => [l.product, l.qty]);
+  const affiches = () => panier().map((x) => [x.productId, x.qty]);
+
+  test('403 qui donne sa raison : refus de l’article ; 403 nu ou de session : panne', () => {
+    expect(lectureReponse({ status: false, statusCode: 403, code: 'adult_only' })).toBe('refus');
+    expect(lectureReponse({ status: false, statusCode: 403, reason: 'invite_table_hors_table' })).toBe('refus');
+    expect(lectureReponse({ status: false, statusCode: 403 })).toBe('panne');
+    expect(lectureReponse({ status: false, statusCode: 403, reason: 'no_shopper_account' })).toBe('panne');
+    expect(lectureReponse({ status: false, statusCode: 401, code: 'token_not_valid' })).toBe('panne');
+    expect(lectureReponse({ status: false, statusCode: 429, code: 'throttled' })).toBe('panne');
+  });
+  test('article réservé aux majeurs : montré indisponible, les suivants partent et se paient', async () => {
+    mockS.majeurs = [1];
+    await ajouter(art(1));
+    await ajouter(art(2));
+    await synchroniser();
+    expect(produits()).toEqual([[2, 1]]);
+    expect(file()).toEqual([]);
+    expect(panier().find((x) => x.productId === 1)).toMatchObject({ bloque: 'indisponible' });
+    expect(await verifierAvantPaiement(panier().filter((x) => !x.bloque))).toMatchObject({ ok: true });
+    await modifierPanier((p) => retirerArticle(p, p.find((x) => x.productId === 1)));
+    await synchroniser();
+    expect(affiches()).toEqual([[2, 1]]);
+  });
+  test('même refus au premier versement : les autres articles sont versés', async () => {
+    mockStore.KEY_CART = JSON.stringify([art(1), art(2), art(3)]);
+    mockS.majeurs = [1];
+    expect(await synchroniser({ reessayer: true })).toMatchObject({ ok: true, complet: true });
+    expect(produits()).toEqual([[2, 1], [3, 1]]);
+    expect(mockS.envois).toHaveLength(3);
+    expect(panier()[0]).toMatchObject({ productId: 1, bloque: 'indisponible', refuse: true });
+  });
+  test('article retiré pendant le versement d’un autre : jamais envoyé', async () => {
+    mockStore.KEY_CART = JSON.stringify([art(1), art(2)]);
+    mockS.pendant = () => modifierPanier((p) => p.filter((x) => x.productId !== 2));
+    await synchroniser();
+    expect(mockS.envois.map((c) => c.product_id)).toEqual([1]);
+    expect(affiches()).toEqual([[1, 1]]);
+  });
+  test('quantité changée pendant le versement d’un autre : la nouvelle part', async () => {
+    mockStore.KEY_CART = JSON.stringify([art(1), art(2)]);
+    mockS.pendant = () => modifierPanier((p) => changerQuantite(p, p[1], 3));
+    await synchroniser();
+    expect(produits()).toEqual([[1, 1], [2, 4]]);
+    expect(affiches()).toEqual([[1, 1], [2, 4]]);
+  });
+  test('article changé ou retiré pendant son propre versement : le geste suit', async () => {
+    mockStore.KEY_CART = JSON.stringify([art(1)]);
+    mockS.pendant = () => modifierPanier((p) => changerQuantite(p, p[0], 2));
+    await synchroniser();
+    await synchroniser();
+    expect(produits()).toEqual([[1, 3]]);
+    mockStore.KEY_CART = JSON.stringify([...panier(), art(2)]);
+    mockS.pendant = () => modifierPanier((p) => p.filter((x) => x.productId !== 2));
+    await synchroniser();
+    await synchroniser();
+    expect(produits()).toEqual([[1, 3]]);
+    expect(affiches()).toEqual([[1, 3]]);
+  });
+  test('versement à la réponse perdue, puis panier vidé : l’article ne revient pas', async () => {
+    mockStore.KEY_CART = JSON.stringify([art(1)]);
+    mockS.panne = 'coupure';
+    expect((await synchroniser()).ok).toBe(false);
+    expect(produits()).toEqual([[1, 1]]);
+    await modifierPanier(() => []);
+    await synchroniser();
+    expect(produits()).toEqual([]);
+    expect(affiches()).toEqual([]);
+    expect(file()).toEqual([]);
+  });
+  test('retrait fait à n’importe quel moment de l’envoi d’un « + 1 » : jamais perdu', async () => {
+    const { getTokens } = require('../services/api');
+    for (let rang = 1; rang <= 8; rang += 1) {
+      Object.keys(mockStore).forEach((k) => delete mockStore[k]);
+      Object.assign(mockS, { lignes: [srv(11, 1, 1)], envois: [], panne: null });
+      await synchroniser();
+      mockS.panne = 'reseau';
+      await modifierPanier((p) => changerQuantite(p, p[0], 1));
+      await synchroniser();
+      mockS.panne = null;
+      let appels = 0;
+      let geste = null;
+      getTokens.mockImplementation(async () => {
+        appels += 1;
+        if (appels === rang) geste = modifierPanier((p) => p.filter((x) => x.productId !== 1));
+        return { access: 'x' };
+      });
+      await synchroniser();
+      getTokens.mockImplementation(async () => (mockS.compte ? { access: 'x' } : null));
+      await geste;
+      if (geste) await synchroniser();
+      expect([rang, produits(), affiches()]).toEqual(geste ? [rang, [], []] : [rang, [[1, 2]], [[1, 2]]]);
+    }
+  });
+});
+
 describe('changement de compte', () => {
   test('rien du compte précédent n’est envoyé au suivant', async () => {
     mockS.lignes = [srv(11, 1, 2)];
@@ -302,6 +402,69 @@ describe('commande', () => {
     expect(verif.articles[0].cartId).toBe(mockS.lignes[0].id);
     expect(mockS.lignes).toHaveLength(1);
   });
+  test('annulée par le serveur : ses articles reviennent dès la relecture, sans toucher « Confirmer »', async () => {
+    mockS.lignes = [srv(11, 1, 2)];
+    await synchroniser();
+    await reserverPourCommande([11], 'A1');
+    mockS.lignes = [];
+    mockS.commandes.A1 = { status: true, data: { raw_status: 'awaiting_payment', is_paid: false } };
+    await synchroniser({ commandes: true });
+    expect(panier()[0].commande).toBe('A1');
+    mockS.commandes.A1 = null; // illisible : rien ne bouge
+    await synchroniser({ commandes: true });
+    expect(panier()[0].commande).toBe('A1');
+    mockS.commandes.A1 = { status: true, data: { raw_status: 'cancelled', is_paid: false } };
+    await synchroniser({ commandes: true });
+    expect(mockS.lignes.map((l) => [l.product, l.qty])).toEqual([[1, 2]]);
+    expect(panier().map((x) => [x.qty, x.commande, x.cartId])).toEqual([[2, undefined, mockS.lignes[0].id]]);
+  });
+  test('disparue du serveur : rendue, sauf si un débit a été tenté', async () => {
+    mockS.lignes = [srv(11, 1, 2)];
+    await synchroniser();
+    await reserverPourCommande([11], 'A1');
+    mockS.lignes = [];
+    mockS.commandes.A1 = { status: false, statusCode: 404 };
+    mockStore.SG_PENDING_PAYMENT = JSON.stringify({ orders: [{ orderId: 'A1', tentative: { le: 1 } }] });
+    await synchroniser({ reessayer: true });
+    expect(panier()[0].commande).toBe('A1');
+    delete mockStore.SG_PENDING_PAYMENT;
+    await synchroniser({ reessayer: true });
+    expect(mockS.lignes.map((l) => [l.product, l.qty])).toEqual([[1, 2]]);
+  });
+  test('même article ajouté pendant l’attente : ligne à part, envoyée ; abandonnée, les quantités se rejoignent', async () => {
+    mockS.lignes = [srv(11, 1, 2)];
+    await synchroniser();
+    await reserverPourCommande([11], 'A1');
+    mockS.lignes = [];
+    expect(separerDoublons(panier(), [art(1)])).toMatchObject({ duplicates: [], newOnly: [{ productId: 1 }] });
+    await ajouter(art(1, 1));
+    expect(panier().map((x) => [x.commande, x.qty])).toEqual([['A1', 2], [undefined, 1]]);
+    // Le « + » de la nouvelle ligne ne touche pas celle de la commande.
+    await modifierPanier((p) => changerQuantite(p, p[1], 1));
+    await synchroniser();
+    expect(panier().map((x) => [x.commande, x.qty])).toEqual([['A1', 2], [undefined, 2]]);
+    expect(mockS.lignes.map((l) => [l.product, l.qty])).toEqual([[1, 2]]);
+    await libererCommandes([]);
+    await synchroniser();
+    expect(mockS.lignes.map((l) => [l.product, l.qty])).toEqual([[1, 4]]);
+    expect(panier().map((x) => [x.commande, x.qty])).toEqual([[undefined, 4]]);
+  });
+  test('course à reprendre : prix, quantité ou ligne changés, aucun paiement ; stock pris par la course, payable', async () => {
+    mockS.lignes = [srv(11, 1, 2)];
+    await synchroniser();
+    const vues = JSON.parse(JSON.stringify(lignesVues(panier())));
+    expect(await verifierCourse(vues)).toEqual({ ok: true });
+    const avec = async (o) => { mockS.lignes = [srv(11, 1, 2, o)]; return verifierCourse(vues); };
+    expect(await avec({ prix: 3 })).toEqual({ ok: false, cause: 'change' });
+    expect(await avec({ qty: 1 })).toEqual({ ok: false, cause: 'change' });
+    expect(await avec({ qty: 3 })).toEqual({ ok: false, cause: 'change' });
+    expect(await avec({ epuise: true })).toEqual({ ok: true });
+    expect(await avec({ qty: 1, stock: 1 })).toEqual({ ok: true });
+    mockS.lignes = [];
+    expect(await verifierCourse(vues)).toEqual({ ok: false, cause: 'change' });
+    mockS.panne = 'lecture';
+    expect(await verifierCourse(vues)).toEqual({ ok: false, cause: 'reseau' });
+  });
   test('payée : les articles réservés quittent l’écran, rien n’est envoyé', async () => {
     mockS.lignes = [srv(11, 1, 2)];
     await synchroniser();
@@ -358,6 +521,14 @@ describe('branchement', () => {
     expect(verif).toBeLessThan(src.indexOf('dres = await createDeliveryOrder('));
     expect(verif).toBeLessThan(src.indexOf('cardRes = await maybeStartCardCheckout('));
     expect(src.indexOf('await retirerPayees(')).toBeLessThan(src.indexOf('dejaRetirees: lignesServeur.length > 0'));
+  });
+  test('course reprise : panier relu avant de rouvrir le paiement', () => {
+    const src = lire('screens/cart/CartScreen.js');
+    const verif = src.indexOf('await verifierCourse(enAttente.lignesVues');
+    expect(verif).toBeGreaterThan(src.indexOf("if (etat === 'payee') { await onCardPaySuccess(); return; }"));
+    expect(verif).toBeLessThan(src.indexOf('Re-tap après annulation'));
+    expect(src).toContain('lignesVues: lignesVues(duCompte)');
+    expect(src).toContain("verif.cause === 'change' && !enAttente.entamee && !enAttente.orders.some((o) => o && o.tentative)");
   });
   test('déconnexion : propriétaire effacé, alerte pour les seuls articles de l’appareil', () => {
     const src = lire('services/auth.js');

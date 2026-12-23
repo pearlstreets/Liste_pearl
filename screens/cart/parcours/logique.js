@@ -2,7 +2,7 @@
 // créneaux, instructions d'adresse, prix au kilo ou au litre, suggestions).
 // Aucune dépendance React : testées dans __tests__/panier-parcours.test.js.
 
-import { memeArticle } from '../../../lib/panier';
+import { memeArticle, positionArticle } from '../../../lib/panier';
 import { plafonner } from '../../../lib/variantes';
 import { sansMotRepete } from '../../../lib/adresse';
 import { driveActifBoutique, vitrinesDrive } from '../../../lib/drive';
@@ -107,7 +107,7 @@ export function selectionConservee(anciens, ancienneSelection, nouveaux) {
 // ne fait jamais retirer l'article voisin. Panier rendu tel quel si absent.
 export function retirerArticle(panier, cible) {
   const base = Array.isArray(panier) ? panier : [];
-  const i = cible ? base.findIndex((it) => memeArticle(it, cible)) : -1;
+  const i = cible ? positionArticle(base, cible) : -1;
   if (i < 0) return base;
   return base.filter((_, k) => k !== i);
 }
@@ -116,7 +116,7 @@ export function retirerArticle(panier, cible) {
 // plus le stock de l'option gardé à l'ajout (maxQty).
 export function changerQuantite(panier, cible, delta) {
   const base = Array.isArray(panier) ? panier : [];
-  const i = cible ? base.findIndex((it) => memeArticle(it, cible)) : -1;
+  const i = cible ? positionArticle(base, cible) : -1;
   if (i < 0) return base;
   const d = Number(delta) || 0;
   return base.map((it, k) => (k === i ? { ...it, qty: plafonner(Math.max(1, (it.qty || 1) + d), it.maxQty) } : it));

@@ -1,8 +1,8 @@
 import React from "react";
 import { resolveCategoryId } from "../../services/products";
-import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier, memeArticle, boutiqueDuGroupe } from "../../lib/panier";
-import { blocage, texteBlocage, grouperPourCommande } from "../../lib/panierCommun";
-import { modifierPanier as ecrirePanier, synchroniser, PANIER_AVIS, compteConnecte, verifierAvantPaiement, reverifierPrix, seulAuServeur, annoncerCommande, reserverPourCommande, libererCommandes, retirerPayees } from "../../lib/panierServeur";
+import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier, memeArticle, positionArticle, boutiqueDuGroupe } from "../../lib/panier";
+import { blocage, texteBlocage, grouperPourCommande, lignesVues } from "../../lib/panierCommun";
+import { modifierPanier as ecrirePanier, synchroniser, PANIER_AVIS, compteConnecte, verifierAvantPaiement, verifierCourse, reverifierPrix, seulAuServeur, annoncerCommande, reserverPourCommande, libererCommandes, retirerPayees } from "../../lib/panierServeur";
 import { hydrateShops, loadShops } from "../../lib/shopsCache";
 import { ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus } from "../../lib/variantes";
 import { getMarketplaceOrderStatuses, getDetailCommandeServeur } from "../../services/orders";
@@ -644,7 +644,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   const focusCommandesRef = React.useRef(0);
   useFocusEffect(React.useCallback(() => {
     loadCart(); loadAddresses();
-    synchroniser(); // panier du compte, commun avec Pearl Streets
+    synchroniser({ commandes: true }); // panier du compte, commun avec Pearl Streets
     focusCommandesRef.current = Date.now();
     loadOrders();
   }, [loadCart, loadAddresses, loadOrders]));
@@ -1357,7 +1357,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     const restantes = (Array.isArray(p.orders) ? p.orders : []).filter((o) => String(o.orderId) !== String(ord.orderId));
     if (p._delivery) {
       // Course : une seule commande locale, finalisée après le dernier paiement.
-      majEnAttente({ ...p, orders: restantes.length ? restantes : p.orders });
+      majEnAttente({ ...p, orders: restantes.length ? restantes : p.orders, entamee: true });
       return;
     }
     // Dernière commande : inscrite par onCardPaySuccess, qui suit aussitôt
@@ -1577,7 +1577,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     };
     await modifierPanier((base) => ajouterAuPanier(base, [ligne]), {
       cocher: (sel, panier) => {
-        const idx = panier.findIndex((it) => memeArticle(it, ligne));
+        const idx = positionArticle(panier, ligne);
         return idx >= 0 ? { ...sel, [idx]: true } : sel;
       },
     }).catch(() => {});
@@ -1629,7 +1629,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     };
     const coche = !!selectedCartRef.current[r.index];
     await modifierPanier((base) => {
-      const i = base.findIndex((it) => memeArticle(it, ancien));
+      const i = positionArticle(base, ancien);
       return i < 0 ? base : base.map((it, k) => (k === i ? ligne : it));
     }, { cocher: (sel, panier) => ({ ...sel, [panier.indexOf(ligne)]: coche }) }).catch(() => {});
   }, [cartItems, modifierPanier]);
@@ -1888,6 +1888,17 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                       const etat = etatCommandesEnAttente(enAttente.orders, statuts);
                       if (etat === 'payee') { await onCardPaySuccess(); return; }
                       if (etat === 'abandonnee') { setPendingPayment(null); enAttente = null; }
+                      // Panier du compte relu avant de rouvrir le paiement. Écart : rien n'est payé, la course est
+                      // refaite au prochain appui, sauf si une part est payée ou si un débit tenté peut aboutir.
+                      else if (await compteConnecte()) {
+                        const verif = await verifierCourse(enAttente.lignesVues || cartItems.filter((_, i) => selectedCart[i]));
+                        if (!verif.ok) {
+                          if (verif.cause === 'change' && !enAttente.entamee && !enAttente.orders.some((o) => o && o.tentative)) majEnAttente(null);
+                          await loadCart();
+                          direPanierAVerifier(verif.cause);
+                          return;
+                        }
+                      }
                     }
                     // LIVRAISON : la course est la source unique. On la pré-crée
                     // (createDeliveryOrder → NewOrders awaiting_payment) puis on
@@ -1951,7 +1962,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                           ecarts: ecartsCourse, notices: lignesStock(lignesCourse),
                           sig: signaturePanier(sel, modeSignature),
                           // Lignes du panier du compte à retirer une fois la course payée, jamais avant.
-                          ...(duCompte ? { lignesServeur: appliquerEcarts(duCompte, ecartsCourse).commandes.map((it) => ({ cartId: it.cartId, productId: it.productId, companyId: it.companyId, qty: Number(it.qty) || 1 })) } : {}),
+                          ...(duCompte ? { lignesVues: lignesVues(duCompte), lignesServeur: appliquerEcarts(duCompte, ecartsCourse).commandes.map((it) => ({ cartId: it.cartId, productId: it.productId, companyId: it.companyId, qty: Number(it.qty) || 1 })) } : {}),
                         });
                         cardRes = 'started';
                         setConfirmVisible(false);
