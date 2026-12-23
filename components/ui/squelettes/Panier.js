@@ -1,5 +1,5 @@
 // Squelettes de l'onglet Panier : copie en gris du panier rempli (carte
-// boutique, ligne d'article, « Ajouter un produit », sous-total, bouton
+// boutique, ligne d'article, « Ajouter un produit », bouton
 // « Ajouter des produits », carte du total avec « Finaliser ») et des cartes
 // de « Mes commandes », aux mêmes boîtes et mesures que les vrais écrans
 // (cartStyles, parcours/styles, profStyles), pour que rien ne bouge à l'arrivée.
@@ -54,10 +54,6 @@ export function SquelettePanier({ nombre = 1, articles = 1 }) {
               </View>
             ))}
             <Bloc style={s.ajouterUn} />
-            <View style={s.sousTotal}>
-              <Ligne police={13} largeur={50} />
-              <Ligne police={15} largeur={64} />
-            </View>
           </View>
         ))}
         {/* « Ajouter des produits » (ListeMagique : marge 20, marginTop 8 + 4). */}
@@ -65,15 +61,18 @@ export function SquelettePanier({ nombre = 1, articles = 1 }) {
           <Bloc style={s.ajouterDes} />
         </View>
       </View>
-      {/* Carte du total en bas (cartStyles.bottomWrap) : articles cochés d'office. */}
+      {/* Carte du total en bas (parcours/BasPanier) : articles cochés d'office. */}
       <View style={s.total}>
-        <View style={s.rangee}>
-          <Ligne police={13} largeur={91} />
-          <Ligne police={13} largeur={8} />
+        <View style={{ flexDirection: 'row', gap: 6 }}>
+          {[0, 1, 2].map((k) => <Bloc key={k} style={s.segment} />)}
         </View>
-        <View style={[s.rangee, { marginTop: 6 }]}>
-          <Ligne police={16} haut={24} largeur={149} />
-          <Ligne police={20} haut={24} largeur={83} />
+        <View style={{ marginTop: 8, paddingHorizontal: 4 }}>
+          {[0, 1].map((k) => (
+            <View key={k} style={s.rangee}>
+              <Ligne police={14} largeur={91} />
+              <Ligne police={14} largeur={64} />
+            </View>
+          ))}
         </View>
         <Bloc style={s.finaliser} />
       </View>
@@ -124,15 +123,15 @@ const s = creerStyles(() => ({
   changer: { width: 84, height: 36, borderRadius: RAYON.puce, marginLeft: 12 },
   cote: { alignItems: 'flex-end', marginLeft: 8 },
   corbeille: { width: 30, height: 30, borderRadius: 15, marginTop: 8 },
-  // cartStyles.addMoreBtn / subtotalRow.
+  // cartStyles.addMoreBtn.
   ajouterUn: { marginTop: 12, height: TAILLES.boutonPetit, borderRadius: RAYON.bouton },
-  sousTotal: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, marginTop: 4, borderTopWidth: 1, borderTopColor: MARCHE.border },
   // parcours/styles.btnBlanc (marginTop 4).
   ajouterDes: { marginTop: 4, height: TAILLES.bouton, borderRadius: RAYON.bouton },
-  // cartStyles.bottomWrap / bottomRow / cta.
-  total: { position: 'absolute', left: 12, right: 12, bottom: 12, backgroundColor: MARCHE.card, paddingHorizontal: TAILLES.marge, paddingVertical: 16, borderRadius: RAYON.carte, borderWidth: 1, borderColor: MARCHE.border },
-  rangee: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  finaliser: { marginTop: 12, height: TAILLES.bouton, borderRadius: RAYON.bouton },
+  // parcours/BasPanier.
+  total: { position: 'absolute', left: 12, right: 12, bottom: 12, backgroundColor: MARCHE.card, padding: 12, borderRadius: RAYON.carte, borderWidth: 1, borderColor: MARCHE.border },
+  segment: { flex: 1, height: 40, borderRadius: RAYON.segment },
+  rangee: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 24 },
+  finaliser: { marginTop: 8, height: TAILLES.bouton, borderRadius: RAYON.bouton },
   // profStyles.orderCard / orderIcon / orderBody / modePill.
   commande: { flexDirection: 'row', alignItems: 'center', backgroundColor: MARCHE.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: MARCHE.border },
   pastilleCommande: { width: 44, height: 44, borderRadius: 16 },

@@ -5329,6 +5329,26 @@
   "notifications": {
     "channelOrders": "Orders and deliveries"
   },
+  "panierCmp": {
+    "titre": "Compare this basket",
+    "intro": "The same items elsewhere, delivery fees not included",
+    "recherche": "Searching other shops…",
+    "echec": "Comparison unavailable. Tap to try again.",
+    "aucune": "No other shop offers these items right now.",
+    "trouves": "{{n}} of {{total}} items",
+    "detail": "See details",
+    "memePrix": "Same price",
+    "moins": "{{montant}} less",
+    "plus": "{{montant}} more",
+    "deja": "Already in this shop",
+    "actuel": "Instead of: {{nom}} ({{prix}})",
+    "absent": "Not found here, stays in your basket",
+    "note": "Products matched by name: check the brand and size. Delivery fees not included.",
+    "ici": "Your basket, same items",
+    "prendre": "Get these items here",
+    "fait": "Items moved to {{boutique}}",
+    "sansDrive": "Drive-through not offered by {{boutique}}"
+  },
   "commande": {
     "finaliser": "Complete order",
     "finaliserTotal": "Complete order · {{total}}",
