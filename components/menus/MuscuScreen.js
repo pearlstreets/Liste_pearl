@@ -438,7 +438,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
               onCreateProgram={() => setOnboarding(true)}
               onOpenProgres={() => openTab('progres')}
               focused={focused}
-              fenetreOuverte={surMesure || couvert}
+              fenetreOuverte={surMesure || couvert || saisieSuivi}
               lienSuivi={
                 onOpenSuivi ? (
                   <TextLink

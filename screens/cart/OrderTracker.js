@@ -225,7 +225,7 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
             </TouchableOpacity>
           ) : null}
           <TouchableOpacity onPress={onClose} activeOpacity={0.9} style={cartStyles.primaryBtn} accessibilityRole="button" accessibilityLabel={t('cart.done')}>
-            <Ionicons name="checkmark-circle" size={20} color={MARCHE.ink} />
+            <Ionicons name="checkmark-circle" size={20} color={MARCHE.surAccent} />
             <Text style={cartStyles.primaryBtnTxt}>{t('cart.done')}</Text>
           </TouchableOpacity>
         </View>

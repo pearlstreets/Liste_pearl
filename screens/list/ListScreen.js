@@ -315,6 +315,10 @@ export default function ListScreen() {
   const activeShared = viewingShareId != null
     ? toutesRecues.find(l => String(l.share_id) === String(viewingShareId))
     : null;
+  // Liste reçue retirée par son propriétaire pendant qu'on la regarde : retour à Ma liste.
+  React.useEffect(() => {
+    if (viewingShareId != null && !activeShared) setViewingShareId(null);
+  }, [viewingShareId, activeShared]);
   const readOnly = !!activeShared;
   // Liste reçue modifiable (serveur récent, partage accepté) : cocher, ajouter, supprimer, quantité.
   const partageEditable = readOnly && partageModifiable(activeShared);

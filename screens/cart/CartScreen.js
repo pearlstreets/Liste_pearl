@@ -40,7 +40,7 @@ import { addToCartApi, updateCartMetaApi, updateCartMetaAvecStatut, createOrderA
 import { driveComplet, corpsDrive, codeErreur, nettoyerDrive, driveActifPourCategorie } from "../../lib/drive";
 import { estRefusSurPlaceSeul } from "../../lib/surPlaceSeul";
 import { articlesDeLaBoutique, separerArticlesPayes, separerCategories, slugsDuGroupe } from "../../lib/commandeRetrait";
-import { creerCommandes, relireEnAttente, inscrireUneFois } from "../../lib/tunnelRetrait";
+import { creerCommandes, relireEnAttente, relireCourse, suiteDeLaCourse, inscrireUneFois } from "../../lib/tunnelRetrait";
 import { messageRefus, stockDuRefus } from "../../lib/refusCommande";
 import { StripeAvailable } from "../../services/stripeNative";
 import CardPaymentModal from "../../components/CardPaymentModal";
@@ -891,9 +891,12 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   }, [cartItems, selectedCart, orderMode, deliveryDays, selectedDateIndex, deliveryAddress, selectedAddressId, selectedAddress, selectedSlot, deliveryTip, fraisLivraison, instructionsCourse, coupon]);
 
   const placeOrder = React.useCallback(async (backendOrderIds = [], opts = {}) => {
-    const selectedItems = cartItems.filter((_, i) => selectedCart[i]);
+    // Course payée alors que le panier a changé depuis : ses propres articles, son adresse et ses frais.
+    const course = opts.course || null;
+    const selectedItems = course ? course.articles : cartItems.filter((_, i) => selectedCart[i]);
     if (selectedItems.length === 0) return null;
-    const deliveryFee = orderMode === 'delivery' ? (fraisLivraison || 0) : 0;
+    const mode = course ? 'delivery' : orderMode;
+    const deliveryFee = course ? course.frais : mode === 'delivery' ? (fraisLivraison || 0) : 0;
     const selectedDay = deliveryDays[selectedDateIndex];
     const deliveryDateLabel = selectedDay ? ((selectedDay.dayName || selectedDay.label) + ' ' + selectedDay.sub) : '';
     const orderId = opts.orderId || Date.now();
@@ -903,7 +906,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     // côté serveur + garde `if created and not neworder_id`). Sa réponse dit ce
     // que la commande contient (quantités ramenées au stock, articles épuisés).
     let ecarts = opts.ecarts || null;
-    if (orderMode === 'delivery') {
+    if (mode === 'delivery' && !course) {
       try {
         ecarts = ecartsDeStock(await createDeliveryOrder(await buildDeliveryOrderArgs(orderId))) || ecarts;
       } catch (e) {
@@ -933,7 +936,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     const shops = [...new Set(commandes.map(i => i.shop).filter(Boolean))];
     // Code promo : remise sur les articles seulement (jamais sur la course), et
     // seulement si la boutique du code est encore dans la commande.
-    const remiseLivraison = orderMode === 'delivery' && coupon && commandes.some((it) => String(it.companyId) === String(coupon.companyId)) ? Math.min(remiseCoupon, subtotal) : 0;
+    const remiseLivraison = course ? Math.min(course.remise, subtotal) : mode === 'delivery' && coupon && commandes.some((it) => String(it.companyId) === String(coupon.companyId)) ? Math.min(remiseCoupon, subtotal) : 0;
     const order = {
       id: orderId,
       date: new Date().toISOString(),
@@ -942,17 +945,17 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       subtotal,
       deliveryFee,
       shops,
-      mode: orderMode,
-      slot: selectedSlot || '',
-      deliveryDate: deliveryDateLabel,
-      address: orderMode === 'delivery' ? deliveryAddress : '',
-      addressId: orderMode === 'delivery' ? selectedAddressId : null,
-      deliveryStatus: orderMode === 'delivery' ? DELIVERY_STATUS.PENDING : null,
+      mode,
+      slot: (course ? course.creneau : selectedSlot) || '',
+      deliveryDate: course ? course.jour : deliveryDateLabel,
+      address: course ? course.adresse : mode === 'delivery' ? deliveryAddress : '',
+      addressId: course ? course.adresseId : mode === 'delivery' ? selectedAddressId : null,
+      deliveryStatus: mode === 'delivery' ? DELIVERY_STATUS.PENDING : null,
       // order_id(s) Marketplace créés par le tunnel carte → permet de relire le
       // VRAI statut backend (dont remboursement) via /users/orders-new/.
       marketplaceOrderIds: Array.isArray(backendOrderIds) ? backendOrderIds : [],
       // Drive : véhicule indiqué (le bouton « Je suis arrivé » du suivi s'en sert).
-      ...(driveActif ? { drive: { ...nettoyerDrive(vehicule), arrive_le: null } } : {}),
+      ...(driveActif && !course ? { drive: { ...nettoyerDrive(vehicule), arrive_le: null } } : {}),
     };
     try {
       await modifierHistorique((history) => [order, ...history]);
@@ -961,7 +964,9 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     // un article épuisé, retiré de la commande, reste dans la liste, décoché.
     const horsCommande = new Set(exclus);
     const commandees = selectedItems.filter((it) => !horsCommande.has(it));
-    await modifierPanier((base) => base.filter((it) => !commandees.some((c) => memeArticle(c, it))), {
+    // Panier changé depuis, quantités payées déjà sorties du compte : le panier est seulement relu.
+    if (course && opts.dejaRetirees === true) await loadCart();
+    else await modifierPanier((base) => base.filter((it) => !commandees.some((c) => memeArticle(c, it))), {
       // Course payée : le retrait est déjà dans la file (onCardPaySuccess).
       silencieux: opts.dejaRetirees === true,
       cocher: (gardee, panier) => {
@@ -972,10 +977,10 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     });
     // Payée seulement : les articles achetés sont cochés dans la liste d'où ils viennent.
     if (opts.paid === true) cocherAchats(commandes);
-    setPlacedOrder({ items: commandes, total: Math.max(0, subtotal - remiseLivraison) + deliveryFee, mode: orderMode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
+    setPlacedOrder({ items: commandes, total: Math.max(0, subtotal - remiseLivraison) + deliveryFee, mode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
     loadOrders();
     return order;
-  }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t, fraisLivraison, driveActif, vehicule, coupon, remiseCoupon, modifierPanier]);
+  }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t, fraisLivraison, driveActif, vehicule, coupon, remiseCoupon, modifierPanier, loadCart]);
 
   // ===== Option A — paiement carte réel (le PRO reçoit la commande payée) =====
   const [cardModalVisible, setCardModalVisible] = React.useState(false);
@@ -1390,9 +1395,11 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       const ecartsCourse = p.ecarts || null;
       // Panier du compte : les quantités payées en sortent, écrit dans la file avant d'oublier la course.
       const lignesServeur = Array.isArray(p.lignesServeur) ? p.lignesServeur : [];
+      const affiches = cartItemsRef.current.filter((_, i) => selectedCartRef.current[i]);
+      const course = p.course && p.sig !== signaturePanier(affiches, modeSignature) ? p.course : null;
       if (lignesServeur.length) { try { await retirerPayees((base) => base, lignesServeur, did, { secours: cartItemsRef.current }); } catch (_) {} }
       majEnAttente(null);
-      const ok = await placeOrder([], { orderId: did, ecarts: ecartsCourse, paid: true, dejaRetirees: lignesServeur.length > 0 });
+      const ok = await placeOrder([], { orderId: did, ecarts: ecartsCourse, paid: true, dejaRetirees: lignesServeur.length > 0, course });
       if (ok) { setConfirmVisible(false); setOrderVisible(true); }
       placingRef.current = false; setPlacing(false);
       return;
@@ -1420,7 +1427,44 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       setConfirmVisible(false); setOrderVisible(true);
     }
     placingRef.current = false; setPlacing(false);
-  }, [placeOrder, majEnAttente, enregistrerCommandePayee]);
+  }, [placeOrder, majEnAttente, enregistrerCommandePayee, modeSignature]);
+
+  // Livraison : une course dont un paiement a commencé est relue AVANT toute nouvelle commande, même si le
+  // panier a changé depuis. Rend false quand une nouvelle commande est permise,
+  // 'paiement' quand la fenêtre de paiement prend le relais.
+  const reprendreCourse = React.useCallback(async () => {
+    const p = pendingPaymentRef.current;
+    if (!p || !p._delivery || !Array.isArray(p.orders) || !p.orders.length) return false;
+    if (!p.entamee) {
+      const choisis = cartItemsRef.current.filter((_, i) => selectedCartRef.current[i]);
+      if (p.sig === signaturePanier(choisis, modeSignature) || !p.orders.some((o) => o && o.tentative)) return false;
+    }
+    const bilan = await relireCourse(p.orders, {
+      lireDetail: getDetailCommandeServeur, payer: payOrderApi, maintenant: Date.now,
+      lireCarte: async () => ((await getSavedCardsApi())[0] || {}).stripe_payment_method_id || null,
+    });
+    const suite = suiteDeLaCourse(bilan, p.entamee, Date.now);
+    if (suite === 'refaire') { majEnAttente(null); return false; }
+    if (suite === 'attendre') {
+      const { ord, cause } = bilan.doutes[0] || { ord: bilan.aPayer[0], cause: 'confirmation' };
+      setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t(cause === 'confirmation' ? 'refus.paiementEnCours' : 'refus.verification', { boutique: ord.shopName || t('cart.otherShop') }) });
+      return true;
+    }
+    if (suite === 'terminer') {
+      majEnAttente({ ...p, orders: bilan.aPayer, entamee: true });
+      setConfirmVisible(false);
+      planifier(() => setCardModalVisible(true), 450);
+      return 'paiement';
+    }
+    // Boutique annulée par le serveur : ses articles ne sont pas dans la commande payée et restent au panier.
+    const perdus = p.course ? p.course.articles.filter((it) => bilan.mortes.some((o) => articlesDeLaBoutique([it], o).length)) : [];
+    if (perdus.length && perdus.length < p.course.articles.length) {
+      const perdu = (l) => perdus.some((it) => String(it.companyId) === String(l.companyId));
+      majEnAttente({ ...p, sig: null, course: { ...p.course, articles: p.course.articles.filter((it) => !perdus.includes(it)) }, ...(p.lignesServeur ? { lignesServeur: p.lignesServeur.filter((l) => !perdu(l)) } : {}) });
+    }
+    await onCardPaySuccess();
+    return true;
+  }, [majEnAttente, modeSignature, onCardPaySuccess, planifier, t]);
 
   // Commandes de retrait en attente, relues sur le serveur AVANT toute création
   // ou tout paiement. Les payées sont inscrites et leurs articles quittent le
@@ -1888,6 +1932,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                     // Commandes déjà créées pour ce même panier : statut serveur relu.
                     // Déjà payées (app tuée après le paiement) : on finalise sans
                     // repayer ; annulées : on en recrée ; sinon on les reprend.
+                    const reprise = await reprendreCourse();
+                    if (reprise) { if (reprise === 'paiement') cardRes = 'started'; setPlacing(false); return; }
                     const gardees = await reprendreEnAttente();
                     if (!gardees) return;
                     let enAttente = enAttenteValable;
@@ -1970,6 +2016,13 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                           totalLabel: fmtPrice(Math.max(0, grand - (coupon && selCommandee.some((it) => String(it.companyId) === String(coupon.companyId)) ? remiseCoupon : 0))), _delivery: true, orderId: did,
                           ecarts: ecartsCourse, notices: lignesStock(lignesCourse),
                           sig: signaturePanier(sel, modeSignature),
+                          // De quoi inscrire cette course si le panier change avant la fin du paiement.
+                          course: {
+                            articles: sel, frais: fraisLivraison || 0, creneau: selectedSlot || '',
+                            remise: coupon && selCommandee.some((it) => String(it.companyId) === String(coupon.companyId)) ? remiseCoupon : 0,
+                            jour: deliveryDays[selectedDateIndex] ? ((deliveryDays[selectedDateIndex].dayName || deliveryDays[selectedDateIndex].label) + ' ' + deliveryDays[selectedDateIndex].sub) : '',
+                            adresse: deliveryAddress, adresseId: selectedAddressId,
+                          },
                           // Lignes du panier du compte à retirer une fois la course payée, jamais avant.
                           ...(duCompte ? { lignesVues: lignesVues(duCompte), lignesServeur: appliquerEcarts(duCompte, ecartsCourse).commandes.map((it) => ({ cartId: it.cartId, productId: it.productId, companyId: it.companyId, qty: Number(it.qty) || 1 })) } : {}),
                         });
