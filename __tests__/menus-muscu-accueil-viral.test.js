@@ -408,7 +408,7 @@ describe('accueil Aujourd’hui v2', () => {
 
   test('ordre des sections : carte de la semaine (série, jours, médaille) toujours en haut, héros, raccourcis, suivi, progression', () => {
     const html = rendre({ log: LOG_2_SEMAINES, plan: { days: [] }, profile: PROFIL_POIDS }, avecEntrees);
-    const pos = ['muscu.serie_a11y', 'muscu.wk_start', ...SECTIONS].map((k) => html.indexOf(k));
+    const pos = ['muscu.serie_a11y', ...SECTIONS.slice(0, 2), 'muscu.wk_start', ...SECTIONS.slice(2)].map((k) => html.indexOf(k));
     pos.forEach((p) => expect(p).toBeGreaterThanOrEqual(0));
     expect([...pos].sort((x, y) => x - y)).toEqual(pos);
     // Ancienne ligne de semaine et ancien titre de la semaine retirés.
