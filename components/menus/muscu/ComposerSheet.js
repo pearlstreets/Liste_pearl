@@ -63,7 +63,11 @@ const Rond = memo(function Rond({ court, long, etat, etatLu, sel, onPress }) {
       accessibilityLabel={`${long}, ${etatLu}`}
       style={s.rondCol}
     >
-      <Text maxFontSizeMultiplier={MAX_FONT} style={[s.rondJour, sel && s.rondJourFort]} numberOfLines={1}>
+      <Text
+        maxFontSizeMultiplier={MAX_FONT}
+        style={[s.rondJour, sel && s.rondJourFort]}
+        numberOfLines={1}
+      >
         {court}
       </Text>
       <Animated.View
@@ -121,7 +125,7 @@ const Ligne = memo(function Ligne({ x, premier, change, onDe, onRetirer }) {
         accessibilityLabel={`${t('muscu.co_autre', 'Autre exercice au hasard')}, ${nom}`}
         style={[s.action, !change && s.inactif]}
       >
-        <Ionicons name="dice-outline" size={22} color={A.greenText} />
+        <Ionicons name="dice-outline" size={22} color={A.ink} />
       </TouchableOpacity>
       <TouchableOpacity
         onPress={onRetirer}
@@ -137,6 +141,9 @@ const Ligne = memo(function Ligne({ x, premier, change, onDe, onRetirer }) {
 });
 
 /** Bouton secondaire : une icône et son mot. */
+// Gris neutre des puces et des boutons secondaires : le citron reste à ce qui est choisi et à l'action principale.
+const NEUTRE = SOMBRE ? '#24262A' : '#EEF0EB';
+
 const Bouton = ({ icon, label, onPress, disabled, style }) => (
   <TouchableOpacity
     onPress={onPress}
@@ -146,7 +153,7 @@ const Bouton = ({ icon, label, onPress, disabled, style }) => (
     accessibilityState={{ disabled: !!disabled }}
     style={[s.bouton, disabled && s.inactif, style]}
   >
-    <Ionicons name={icon} size={18} color={A.greenText} />
+    <Ionicons name={icon} size={18} color={A.ink} />
     <Text maxFontSizeMultiplier={MAX_FONT} style={s.boutonTxt} numberOfLines={1}>
       {label}
     </Text>
@@ -157,7 +164,15 @@ const Bouton = ({ icon, label, onPress, disabled, style }) => (
  * Props : visible, onClose, brouillon (semaine en cours ou null), setBrouillon, jour (index affiché ou null),
  * setJour, onValide (semaine enregistrée).
  */
-export default function ComposerSheet({ visible, onClose, brouillon, setBrouillon, jour, setJour, onValide }) {
+export default function ComposerSheet({
+  visible,
+  onClose,
+  brouillon,
+  setBrouillon,
+  jour,
+  setJour,
+  onValide,
+}) {
   const { t, program, log, weekdays, today, profile, ownedFor, planOf, applyComposition, lecture } =
     useMuscu();
   const sens = useRangeeSens();
@@ -466,7 +481,14 @@ const s = creerStyles(() => ({
     marginTop: ESPACE.xs,
   },
   tete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  jour: { ...TYPE.title, fontSize: 20, lineHeight: 26, fontWeight: '800', color: A.ink, flexShrink: 1 },
+  jour: {
+    ...TYPE.title,
+    fontSize: 20,
+    lineHeight: 26,
+    fontWeight: '800',
+    color: A.ink,
+    flexShrink: 1,
+  },
   duree: { fontSize: 14, fontWeight: '700', color: A.muted, marginLeft: ESPACE.s },
   themes: { marginTop: ESPACE.s, marginHorizontal: -ESPACE.l, flexGrow: 0 },
   themesIn: {
@@ -483,11 +505,17 @@ const s = creerStyles(() => ({
     marginRight: 0,
     marginBottom: 0,
   },
-  puceOff: { backgroundColor: A.rest },
+  puceOff: { backgroundColor: NEUTRE },
   ligne: { minHeight: 52, flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.xs },
   ligneSep: { borderTopWidth: 1, borderTopColor: A.line },
   poster: { marginRight: ESPACE.m },
-  vignette: { width: 64, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  vignette: {
+    width: 64,
+    height: 36,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   ligneTxt: { flex: 1 },
   exNom: { fontSize: 15, lineHeight: 18, fontWeight: '600', color: A.ink },
   exSeries: { fontSize: 13, fontWeight: '600', color: A.muted, marginTop: 1 },
@@ -502,10 +530,10 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: RAYON.bouton,
-    backgroundColor: A.greenSoft,
+    backgroundColor: NEUTRE,
     paddingHorizontal: ESPACE.m,
   },
-  boutonTxt: { ...TYPO.boutonPetit, color: A.greenText, marginLeft: ESPACE.s, flexShrink: 1 },
+  boutonTxt: { ...TYPO.boutonPetit, color: A.ink, marginLeft: ESPACE.s, flexShrink: 1 },
   lienRepos: { minHeight: 44, justifyContent: 'center' },
   repos: { alignItems: 'center', paddingBottom: ESPACE.xl },
   reposIcone: {

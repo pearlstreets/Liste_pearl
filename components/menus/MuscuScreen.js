@@ -358,7 +358,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, exoOuvert }) {
         {
           cle: 'surmesure',
           icone: 'sparkles-outline',
-          titre: t('muscu.hero_customTitle', 'Créer une séance sur mesure'),
+          titre: t('muscu.surMesure_surtitre', 'Séance sur mesure'),
           sous: t('muscu.hero_customSub', 'Dites ce que vous voulez, on prépare la séance'),
           onPress: () => setSurMesure(true),
         },

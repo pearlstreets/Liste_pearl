@@ -48,7 +48,13 @@ const graine = (n) => {
     return a / 4294967296;
   };
 };
-const profil = (p = {}) => ({ level: 'debutant', goal: 'masse', place: 'salle', trainMin: 45, ...p });
+const profil = (p = {}) => ({
+  level: 'debutant',
+  goal: 'masse',
+  place: 'salle',
+  trainMin: 45,
+  ...p,
+});
 const ctx = (p = {}, owned = SALLE, n = 1) => ({
   profile: profil(p),
   today: MER,
@@ -91,10 +97,17 @@ describe('départ', () => {
     const log = [{ date: '2026-11-03', dayId: b }];
     const j = semaineDepart({ program, log, weekdays: [0, 2, 4], today: MER, profile: profil() });
     expect([0, 2, 4].map((w) => j[w].id).sort()).toEqual([a, b, c].sort());
-    expect(programmeDe(j, profil(), 5).days.map((d) => d.id).sort()).toEqual([a, b, c].sort());
+    expect(
+      programmeDe(j, profil(), 5)
+        .days.map((d) => d.id)
+        .sort()
+    ).toEqual([a, b, c].sort());
   });
   test('écran : un tirage au hasard peut être annulé', () => {
-    const src = fs.readFileSync(path.join(__dirname, '../components/menus/muscu/ComposerSheet.js'), 'utf8');
+    const src = fs.readFileSync(
+      path.join(__dirname, '../components/menus/muscu/ComposerSheet.js'),
+      'utf8'
+    );
     for (const f of ['tirerSeance', 'tirerSemaine', 'changerTheme', 'autreExercice'])
       expect(src).toMatch(new RegExp(`modifier\\(\\(c\\) => ${f}\\([^\\n]*\\), true\\)`));
     expect(src).toContain('modifier(() => annulable)');
@@ -109,7 +122,11 @@ describe('tirage', () => {
   const cas = [];
   for (const level of ['debutant', 'intermediaire', 'avance'])
     for (const split of THEMES)
-      for (const [nom, owned] of [['salle', SALLE], ['sans matériel', NU]]) cas.push([level, split, nom, owned]);
+      for (const [nom, owned] of [
+        ['salle', SALLE],
+        ['sans matériel', NU],
+      ])
+        cas.push([level, split, nom, owned]);
   test.each(cas)('%s, %s, %s', (level, split, nom, owned) => {
     for (let n = 1; n <= 12; n++) {
       const c = ctx({ level, trainMin: 90 }, owned, n);
@@ -184,7 +201,9 @@ describe('thème, repos, choix', () => {
     const haut = changerTheme(plein, 0, 'haut', c)[0];
     expect(themeDe(haut.split)).toBe('haut');
     const muscles = haut.exercises.map((x) => ex(x.exId).muscle);
-    ['quadriceps', 'ischios', 'fessiers', 'mollets'].forEach((m) => expect(muscles).not.toContain(m));
+    ['quadriceps', 'ischios', 'fessiers', 'mollets'].forEach((m) =>
+      expect(muscles).not.toContain(m)
+    );
     ids(plein[0])
       .filter((id) => ['pectoraux', 'dos', 'epaules', 'biceps', 'triceps'].includes(ex(id).muscle))
       .forEach((id) => expect(ids(haut)).toContain(id));
@@ -208,12 +227,24 @@ describe('thème, repos, choix', () => {
 
 describe('semaine de montée', () => {
   const montee = (p, pr, owned = SALLE) =>
-    progressiveProgram(p, { log: [], profile: { ...pr, trainDays: p.days.length }, today: MER, ownedFor: () => owned });
+    progressiveProgram(p, {
+      log: [],
+      profile: { ...pr, trainDays: p.days.length },
+      today: MER,
+      ownedFor: () => owned,
+    });
 
   test('les exercices composés restent tous, même au-dessus de la durée', () => {
     const pr = profil({ trainMin: 30 });
     let j = tirerSeance(depart([0]), 0, ctx({ trainMin: 30 }));
-    ['curl-barre', 'souleve-terre', 'developpe-couche', 'squat', 'mollets-debout', 'crunch'].forEach((id) => {
+    [
+      'curl-barre',
+      'souleve-terre',
+      'developpe-couche',
+      'squat',
+      'mollets-debout',
+      'crunch',
+    ].forEach((id) => {
       if (exerciseById(id)) j = ajouterExercice(j, 0, id, pr);
     });
     expect(j[0].exercises.length).toBeGreaterThan(5);
@@ -230,8 +261,17 @@ describe('semaine de montée', () => {
   });
   test('chaque séance est à son jour, séances passées non faites et anciennes séances comprises', () => {
     const vieux = buildProgram({ days: 3 });
-    const log = [{ date: '2026-10-30', dayId: 'j1' }, { date: LUN, dayId: 'j2' }];
-    const j0 = semaineDepart({ program: vieux, log, weekdays: [0, 2, 4], today: MER, profile: profil() });
+    const log = [
+      { date: '2026-10-30', dayId: 'j1' },
+      { date: LUN, dayId: 'j2' },
+    ];
+    const j0 = semaineDepart({
+      program: vieux,
+      log,
+      weekdays: [0, 2, 4],
+      today: MER,
+      profile: profil(),
+    });
     const j = tirerSeance(ajouterSeance(j0, 5, profil()), 5, ctx());
     const p = programmeDe(j, profil(), 7);
     const jours = joursActifs(j);
@@ -242,7 +282,14 @@ describe('semaine de montée', () => {
     // séance de lundi déjà faite : toujours reconnue
     expect(p.days[0].id).toBe('j2');
     // semaine suivante : mêmes jours
-    const suite = weekPlan(p, [...log, { date: MER, dayId: p.days[1].id }], jours, 0, {}, '2026-11-09');
+    const suite = weekPlan(
+      p,
+      [...log, { date: MER, dayId: p.days[1].id }],
+      jours,
+      0,
+      {},
+      '2026-11-09'
+    );
     expect(jours.map((w) => suite[w].id)).toEqual(p.days.map((d) => d.id));
   });
   test('séance faite un autre jour : échangée, jamais perdue ni répétée', () => {
@@ -294,7 +341,10 @@ describe('enregistrement', () => {
     const fiche = cleanMuscu({ ...profil(), trainDays: 3, trainWeekdays: joursActifs(j) });
     expect(trainingWeekdays(fiche)).toEqual([1, 3, 5]);
     expect(fiche.trainDays).toBe(3);
-    const s = withSnapshot(p, vieux, { why: 'compose', profil: { trainDays: 4, trainWeekdays: [0, 1, 3, 4] } });
+    const s = withSnapshot(p, vieux, {
+      why: 'compose',
+      profil: { trainDays: 4, trainWeekdays: [0, 1, 3, 4] },
+    });
     expect(s.fixe).toBe(true);
     expect(cleanSnapshots(s.prev)[0].why).toBe('compose');
     const r = restoreSnapshot(s, 0, { profil: { trainDays: 3, trainWeekdays: [1, 3, 5] } });
@@ -316,7 +366,9 @@ describe('enregistrement', () => {
     expect(Object.keys(plan)).toEqual(['4', '5']);
     // samedi reçoit une séance composée : le déplacement s'efface, mercredi revient
     const k = tirerSeance(ajouterSeance(j, 5, profil()), 5, ctx());
-    expect(deplacementsApres(moves, k, programmeDe(k, profil(), 2), MER)).toEqual({ [LUN]: 'skip' });
+    expect(deplacementsApres(moves, k, programmeDe(k, profil(), 2), MER)).toEqual({
+      [LUN]: 'skip',
+    });
   });
 });
 
@@ -331,7 +383,9 @@ describe('branchements', () => {
     expect(panneau).toMatch(/\[brouillon, setBrouillon\] = useState\(null\)/);
   });
   test('brouillon vidé quand le programme ou les jours changent', () => {
-    expect(panneau).toMatch(/setBrouillon\(null\);\s+setJourCompose\(null\);\s+\}, \[semaineActuelle\]\)/);
+    expect(panneau).toMatch(
+      /setBrouillon\(null\);\s+setJourCompose\(null\);\s+\}, \[semaineActuelle\]\)/
+    );
   });
   test('« Mettre au repos » garde le jour affiché', () => {
     expect(feuille).toMatch(/setJour\(w\);\s+modifier\(\(c\) => mettreAuRepos\(c, w\)\)/);
@@ -342,7 +396,10 @@ describe('branchements', () => {
     expect(feuille).toMatch(/disabled=\{!!attente \|\| lecture\}/);
   });
   test('même chemin que les modèles : lecture seule, Annuler, jours et déplacements rendus', () => {
-    const f = contexte.slice(contexte.indexOf('const applyComposition'), contexte.indexOf('Restaure un programme précédent'));
+    const f = contexte.slice(
+      contexte.indexOf('const applyComposition'),
+      contexte.indexOf('Restaure un programme précédent')
+    );
     expect(f).toMatch(/replaceProgram\(/);
     expect(f).toMatch(/trainDays: actifs\.length/);
     expect(f).toMatch(/trainWeekdays: actifs/);
@@ -352,10 +409,53 @@ describe('branchements', () => {
   test('textes présents dans les 13 langues', () => {
     const cles = [...new Set((feuille + panneau).match(/muscu\.co_\w+/g))].map((k) => k.slice(6));
     expect(cles.length).toBeGreaterThan(10);
-    for (const l of ['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pt', 'ru', 'sv', 'th', 'zh']) {
+    for (const l of [
+      'ar',
+      'de',
+      'en',
+      'es',
+      'fr',
+      'it',
+      'ja',
+      'nl',
+      'pt',
+      'ru',
+      'sv',
+      'th',
+      'zh',
+    ]) {
       const m = JSON.parse(lire(`locales/${l}.json`)).menus.muscu;
       [...cles, 'co_undo', 'co_prev'].forEach((k) => expect(m[k]).toBeTruthy());
       expect(m.co_jourVide).toContain('{{jour}}');
     }
   });
+});
+
+test('sans barres à dips : « Dips » ne devient pas un second « Dips sur banc »', () => {
+  const maison = ownedAt('maison');
+  const program = {
+    days: [
+      {
+        id: 'j1',
+        split: 'haut',
+        exercises: ['dips', 'rowing-inverse', 'pompes-pike', 'pompes', 'dips-banc'].map((exId) => ({
+          exId,
+          sets: 4,
+          reps: [6, 10],
+          rest: 90,
+        })),
+      },
+    ],
+  };
+  for (const level of ['debutant', 'intermediaire', 'avance'])
+    for (const owned of [maison, NU]) {
+      const r = progressiveProgram(program, {
+        log: [],
+        today: MER,
+        profile: profil({ level }),
+        ownedFor: () => owned,
+      });
+      const l = r.program.days[0].exercises.map((x) => x.exId);
+      expect([level, l.length, new Set(l).size]).toEqual([level, 5, 5]);
+    }
 });
