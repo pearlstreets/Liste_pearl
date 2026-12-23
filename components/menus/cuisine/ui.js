@@ -443,7 +443,7 @@ export const st = creerStyles(() => ({
     height: TAILLES.boutonPetit,
     minWidth: TAILLES.boutonPetit,
     paddingHorizontal: 14,
-    borderRadius: RAYON.pilule,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
     borderColor: CONTOUR,
     backgroundColor: CARTE,

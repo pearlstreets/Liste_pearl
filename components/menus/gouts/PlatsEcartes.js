@@ -6,7 +6,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { useMenus } from '../MenusContext';
 import useT from '../useT';
 import { T } from '../theme';
-import { MARCHE } from '../../ui/marche';
+import { MARCHE, RAYON } from '../../ui/marche';
 import { Empty } from '../ui';
 import { creerStyles } from '../../ui/apparence';
 import { refusDefinitifs } from '../../../lib/menus/goutsModele';
@@ -98,7 +98,7 @@ const s = creerStyles(() => ({
   btn: {
     minHeight: 40,
     paddingHorizontal: 14,
-    borderRadius: 20,
+    borderRadius: RAYON.bouton,
     backgroundColor: MARCHE.accent,
     alignItems: 'center',
     justifyContent: 'center',

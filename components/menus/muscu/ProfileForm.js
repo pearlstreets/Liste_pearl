@@ -1322,7 +1322,7 @@ const s = creerStyles(() => ({
   backBtn: {
     width: 52,
     height: 52,
-    borderRadius: 26,
+    borderRadius: RAYON.bouton,
     borderWidth: 1,
     borderColor: T.borderInput,
     backgroundColor: MARCHE.card,

@@ -458,7 +458,7 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     height: 44,
     paddingHorizontal: 14,
-    borderRadius: RAYON.pilule,
+    borderRadius: RAYON.bouton,
     backgroundColor: MARCHE.accent,
     // 80 % : « Opnieuw fotograferen » (nl) tient entier à 320 px
     maxWidth: '80%',

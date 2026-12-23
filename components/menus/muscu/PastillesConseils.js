@@ -6,7 +6,7 @@ import React, { useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useMuscu } from './MuscuContext';
 import { A, TYPE } from './kit';
-import { ESPACE, TYPO } from '../../ui/marche';
+import { ESPACE, RAYON, TYPO } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { stepFor } from '../../../lib/menus/muscuMontee';
@@ -101,7 +101,7 @@ const s = creerStyles(() => ({
   pastille: {
     minHeight: 44,
     paddingHorizontal: ESPACE.m,
-    borderRadius: 22,
+    borderRadius: RAYON.puce,
     borderWidth: 1,
     borderColor: A.line,
     backgroundColor: A.greenPale,
