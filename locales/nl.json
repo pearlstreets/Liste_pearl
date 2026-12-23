@@ -5689,7 +5689,7 @@
     "scannerA11y": "Barcode scannen",
     "scannerTitre": "Barcode scannen",
     "scannerAide": "Houd de barcode binnen het kader",
-    "scannerCode": "QR-code of barcode scannen",
+    "scannerCode": "QR-code of barcode",
     "scannerAideCode": "Houd de code binnen het kader",
     "scannerQrInconnu": "Deze QR-code hoort niet bij een product. Probeer de barcode.",
     "scannerRecherche": "Product zoeken…",

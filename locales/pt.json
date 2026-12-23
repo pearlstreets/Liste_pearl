@@ -5695,7 +5695,7 @@
     "scannerA11y": "Ler um código de barras",
     "scannerTitre": "Ler um código de barras",
     "scannerAide": "Coloque o código de barras dentro da moldura",
-    "scannerCode": "Ler um código QR ou de barras",
+    "scannerCode": "Código QR ou de barras",
     "scannerAideCode": "Coloque o código dentro da moldura",
     "scannerQrInconnu": "Este código QR não é de um produto. Experimente o código de barras.",
     "scannerRecherche": "A procurar o produto…",

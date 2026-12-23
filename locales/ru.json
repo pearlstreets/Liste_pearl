@@ -5939,7 +5939,7 @@
     "scannerA11y": "Сканировать штрихкод",
     "scannerTitre": "Сканировать штрихкод",
     "scannerAide": "Поместите штрихкод в рамку",
-    "scannerCode": "Сканировать QR-код или штрихкод",
+    "scannerCode": "QR-код или штрихкод",
     "scannerAideCode": "Поместите код в рамку",
     "scannerQrInconnu": "Это не QR-код товара. Попробуйте штрихкод.",
     "scannerRecherche": "Ищем товар…",

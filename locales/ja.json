@@ -5689,7 +5689,7 @@
     "scannerA11y": "バーコードをスキャン",
     "scannerTitre": "バーコードをスキャン",
     "scannerAide": "バーコードを枠内に合わせてください",
-    "scannerCode": "QRコードまたはバーコードをスキャン",
+    "scannerCode": "QRコードまたはバーコード",
     "scannerAideCode": "コードを枠内に合わせてください",
     "scannerQrInconnu": "このQRコードは商品のものではありません。バーコードをお試しください。",
     "scannerRecherche": "商品を検索中…",

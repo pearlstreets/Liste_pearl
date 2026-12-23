@@ -5689,7 +5689,7 @@
     "scannerA11y": "Barcode scannen",
     "scannerTitre": "Barcode scannen",
     "scannerAide": "Halte den Barcode in den Rahmen",
-    "scannerCode": "QR-Code oder Barcode scannen",
+    "scannerCode": "QR-Code oder Barcode",
     "scannerAideCode": "Halte den Code in den Rahmen",
     "scannerQrInconnu": "Dieser QR-Code gehört zu keinem Produkt. Versuche es mit dem Barcode.",
     "scannerRecherche": "Produkt wird gesucht…",

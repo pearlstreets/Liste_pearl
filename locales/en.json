@@ -5689,7 +5689,7 @@
     "scannerA11y": "Scan a barcode",
     "scannerTitre": "Scan a barcode",
     "scannerAide": "Place the barcode inside the frame",
-    "scannerCode": "Scan a QR code or barcode",
+    "scannerCode": "QR code or barcode",
     "scannerAideCode": "Place the code inside the frame",
     "scannerQrInconnu": "This QR code isn't for a product. Try the barcode.",
     "scannerRecherche": "Looking up the product…",

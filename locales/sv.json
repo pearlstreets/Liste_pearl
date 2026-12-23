@@ -5689,7 +5689,7 @@
     "scannerA11y": "Skanna en streckkod",
     "scannerTitre": "Skanna en streckkod",
     "scannerAide": "Placera streckkoden i ramen",
-    "scannerCode": "Skanna en QR-kod eller streckkod",
+    "scannerCode": "QR-kod eller streckkod",
     "scannerAideCode": "Placera koden i ramen",
     "scannerQrInconnu": "QR-koden hör inte till en produkt. Prova streckkoden.",
     "scannerRecherche": "Söker efter produkten…",

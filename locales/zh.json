@@ -5689,7 +5689,7 @@
     "scannerA11y": "扫描条形码",
     "scannerTitre": "扫描条形码",
     "scannerAide": "将条形码对准框内",
-    "scannerCode": "扫描二维码或条形码",
+    "scannerCode": "二维码或条形码",
     "scannerAideCode": "将代码对准框内",
     "scannerQrInconnu": "此二维码不是商品码，请尝试条形码。",
     "scannerRecherche": "正在查找商品…",
