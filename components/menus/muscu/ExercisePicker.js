@@ -5,6 +5,7 @@
 // galerie : grandes images sur deux colonnes, plusieurs ajouts sans fermer. choisis = exercices déjà pris (coche
 // verte, un nouvel appui les retire) ; onPick(id) est appelé dans les deux cas ; plein = plus de place ; pied =
 // barre du bas ; ajouterLabel = bouton de la fiche. Un appui sur l'image montre le mouvement en grand.
+// remplace (avec galerie) : exercice à remplacer ; ouvre sur son muscle, un appui choisit le nouveau.
 // « Créer un exercice » : formulaire dans la même feuille ; l'exercice créé est choisi tout de suite.
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
@@ -13,7 +14,7 @@ import { Sheet, MuscleTag, MUSCLE_TINT, ChipToggle, BlackButton, A, keyboardDone
 import { Field } from '../ui';
 import { RAYON, TAILLES, ESPACE } from '../../ui/marche';
 import { useMuscu } from './MuscuContext';
-import { MUSCLES, exercisesFor, allExercises, customExercises } from '../../../lib/menus/muscuExercises';
+import { MUSCLES, exerciseById, exercisesFor, allExercises, customExercises } from '../../../lib/menus/muscuExercises';
 import CreerExercice from './CreerExercice';
 import ExerciseDetail from './ExerciseDetail';
 import ExerciseTile, { GRILLE, COLONNE } from './ExerciseTile';
@@ -70,6 +71,7 @@ export default function ExercisePicker({
   plein,
   pied,
   ajouterLabel,
+  remplace,
 }) {
   const { t, exName, muscleName } = useMuscu();
   const [query, setQuery] = useState('');
@@ -81,15 +83,18 @@ export default function ExercisePicker({
   // Change après une création : la liste relit la bibliothèque (exercices personnels compris).
   const [version, setVersion] = useState(0);
 
+  // Remplacement : le muscle de l'exercice est choisi à l'ouverture, et sa puce passe en premier.
+  const muscleDepart = remplace ? (exerciseById(remplace) || {}).muscle || null : null;
   // Chaque ouverture repart d'une recherche vide.
   useEffect(() => {
     if (visible) {
       setQuery('');
-      setMuscle(null);
+      setMuscle(muscleDepart);
       setMine(true);
       setCreer(false);
       setFiche(null);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- muscleDepart : lu à l'ouverture seulement
   }, [visible]);
   useEffect(() => setMontrees(PAQUET), [visible, query, muscle, mine]);
 
@@ -218,7 +223,10 @@ export default function ExercisePicker({
             setMine(false);
           }}
         />
-        {['yoga', ...MUSCLES].map((m) => (
+        {(remplace && muscleDepart
+          ? [muscleDepart, ...['yoga', ...MUSCLES].filter((m) => m !== muscleDepart)]
+          : ['yoga', ...MUSCLES]
+        ).map((m) => (
           <ChipToggle
             key={m}
             label={muscleName(m)}
@@ -241,8 +249,12 @@ export default function ExercisePicker({
                   onVoir={() => setFiche(x.ex.id)}
                   action={{
                     ton: fait ? 'fait' : 'ajouter',
-                    icon: fait ? 'checkmark' : 'add',
-                    label: fait ? t('muscu.co_retirer', 'Retirer') : t('muscu.add', 'Ajouter'),
+                    icon: fait ? 'checkmark' : remplace ? 'swap-horizontal' : 'add',
+                    label: fait
+                      ? t('muscu.co_retirer', 'Retirer')
+                      : remplace
+                        ? t('muscu.wk_menu_swap')
+                        : t('muscu.add', 'Ajouter'),
                     onPress: () => pick(x.ex.id),
                     disabled: plein && !fait,
                   }}
@@ -279,7 +291,7 @@ export default function ExercisePicker({
           footer={
             <BlackButton
               white={pris.has(fiche)}
-              icon={pris.has(fiche) ? 'close' : 'add'}
+              icon={pris.has(fiche) ? 'close' : remplace ? 'swap-horizontal' : 'add'}
               label={pris.has(fiche) ? t('muscu.co_retirer', 'Retirer') : ajouterLabel}
               disabled={plein && !pris.has(fiche)}
               onPress={() => {
