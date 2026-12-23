@@ -65,6 +65,7 @@ import { acheterIngredients, choisirPourAchat, messageAchat } from '../../lib/me
 import ToastAnnuler from './courses/ToastAnnuler';
 import { SettingsBar, SettingsSheet, ComposingScreen } from './Parcours';
 import { weekShareText, weekLink } from '../../lib/menus/partage';
+import { creerLienSemaine } from '../../services/partageSemaine';
 import { priceLevel, mainIngredientKeys } from '../../lib/menus/parcours';
 import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
@@ -296,6 +297,7 @@ export default function WeekScreen({
   const { t: tn } = useTranslation();
   const calendrierPossible = calendrierDisponible();
   const [calBusy, setCalBusy] = useState(false);
+  const partageEnCours = useRef(false);
   const [swapKey, setSwapKey] = useState(null);
   // « Ce soir » : feuille « Envie d'autre chose ? » ouverte.
   const [ceSoirOpen, setCeSoirOpen] = useState(false);
@@ -1084,9 +1086,11 @@ export default function WeekScreen({
     else setSettingsKind('repas');
   };
 
-  // Partage de la semaine : texte soigné (7 jours, kcal moyennes, prix estimé) ; le lien n'est ajouté
-  // que si le serveur a donné un code de partage (aucun pour l'instant).
+  // Partage de la semaine : les jours et leurs plats, puis le lien si le serveur a donné un code
+  // (sans compte, hors ligne ou en cas de refus : le texte seul). Un second appui pendant l'attente est ignoré.
   const shareWeek = async () => {
+    if (partageEnCours.current) return;
+    partageEnCours.current = true;
     const start = parseISO(plan.weekStart);
     const dayLabel = (d) => {
       const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + d);
@@ -1104,23 +1108,19 @@ export default function WeekScreen({
           meal.free ? t('viral.free') : meal.recipeId ? texts.recipeTitle(meal.recipeId) : ''
         )
         .filter(Boolean);
-    const actifs = totals.filter((x) => x && x.meals > 0 && x.kcal > 0);
-    const kcal = actifs.length
-      ? Math.round(actifs.reduce((a, x) => a + x.kcal, 0) / actifs.length / 10) * 10
-      : 0;
-    const message = weekShareText({
-      title: t('viral.weekTitle'),
-      range: weekLabel(plan.weekStart, lang, t),
-      days: days.map((x) => ({ label: dayLabel(x.day), dishes: dishes(x) })),
-      kcal: kcal ? t('viral.weekKcal', { kcal }) : '',
-      price: b.estimated > 0 ? t('viral.weekPrice', { price: formatEur(b.estimated, lang) }) : '',
-      link: weekLink(plan.shareCode),
-      signature: t('share.signature'),
-    });
     try {
+      const message = weekShareText({
+        title: t('viral.weekTitle'),
+        range: weekLabel(plan.weekStart, lang, t),
+        days: days.map((x) => ({ label: dayLabel(x.day), dishes: dishes(x) })),
+        link: weekLink(await creerLienSemaine(plan.meals, m.recipeById)),
+        signature: t('share.signature'),
+      });
       await Share.share({ message, title: t('viral.weekTitle') });
     } catch {
       Alert.alert(t('added.err.error'));
+    } finally {
+      partageEnCours.current = false;
     }
   };
   shareRef.current = shareWeek;
