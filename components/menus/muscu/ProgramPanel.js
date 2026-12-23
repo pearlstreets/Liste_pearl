@@ -508,12 +508,12 @@ export default function ProgramPanel() {
             <JourSemaine
               key={r.w}
               label={r.label}
-              a11y={`${r.label}, ${r.day ? dayName(r.day) : t('muscu.v2_rest')}`}
+              a11y={`${r.label}, ${r.day ? dayName(r.day) : t('muscu.v2_rest')}${r.missed ? `, ${t('muscu.wk_missed')}` : ''}`}
               selected={sel}
               today={jour}
               enCours={jour && !!active && !r.done}
               coche={!!r.done}
-              state={r.done ? 'done' : r.day ? 'train' : 'rest'}
+              state={r.done ? 'done' : r.missed ? 'missed' : r.day ? 'train' : 'rest'}
               onPress={r.day ? () => setOpenW(r.w) : undefined}
             />
           );

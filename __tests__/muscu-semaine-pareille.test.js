@@ -1,0 +1,13 @@
+// Les 7 jours de Muscu : une séance passée non faite se montre pareil dans Aujourd'hui et dans Programme.
+const fs = require('fs');
+const path = require('path');
+const lire = (f) => fs.readFileSync(path.join(__dirname, '../components/menus/muscu', f), 'utf8');
+
+test("séance manquée : même état dans Aujourd'hui et Programme, jamais « prévue »", () => {
+  expect(lire('WeekPanel.js')).toMatch(/i < todayIdx && planned\[i\]\s*\?\s*'missed'/);
+  expect(lire('ProgramPanel.js')).toMatch(/r\.done \? 'done' : r\.missed \? 'missed' : r\.day \? 'train' : 'rest'/);
+});
+
+test('le rond prévu (haltère) est réservé à « train »', () => {
+  expect(lire('JourSemaine.js')).toMatch(/const seance = enCours \|\| state === 'train';/);
+});
