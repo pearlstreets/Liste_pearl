@@ -638,6 +638,34 @@ describe('panier : quantité réelle et commandes annulées', () => {
     mockStore.set('KEY_ORDER_HISTORY', JSON.stringify(h));
     expect(compte(await enAttente(plan))).toEqual({ poisson: 4 });
   });
+  test('retiré du panier une semaine, repris la suivante : ni doublé, ni racheté après paiement', async () => {
+    const W2 = '2026-12-28';
+    const suivi = (week) =>
+      pont.suiviSemaine(L, { nameOf: nom, week, besoins: besoins({ ...plan, weekStart: week }) });
+    const acheter = (week) =>
+      acheterIngredients({
+        lines: courses(plan).lines,
+        chosen: { poisson: offre(1, 4), oignon: offre(2, 2) },
+        suivi: suivi(week),
+      });
+    const heure = jest.spyOn(Date, 'now');
+    try {
+      heure.mockReturnValue(1000);
+      await acheter(W);
+      mockStore.set('KEY_CART', '[]');
+      heure.mockReturnValue(5000);
+      await acheter(W2);
+      expect(qtes()).toEqual({ 1: 4, 2: 2 });
+      await acheter(W2);
+      expect(qtes()).toEqual({ 1: 4, 2: 2 });
+      payer();
+      await acheter(W2);
+      expect(qtes()).toEqual({});
+      expect(lire('MENUS_ENVOIS').data[`panier@${W2}`].p).toEqual({ poisson: 4, oignon: 2 });
+    } finally {
+      heure.mockRestore();
+    }
+  });
   test('commande sortie de l’historique : reste achetée', async () => {
     await commander();
     payer();
