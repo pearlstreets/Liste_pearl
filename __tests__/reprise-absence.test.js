@@ -384,21 +384,35 @@ describe('rappel « On reprend ? »', () => {
   const muscu = { sex: 'm', age: 30, heightCm: 178, weightKg: 75, trainDays: 3, trainWeekdays: [0, 2, 4], trainHour: 18 };
   const reminders = { seance: { on: true, avance: 60 }, manquee: { on: true, hour: 8, minute: 0 } };
   const log = cleanLog([sess('2026-11-02', [[EX, [[60, 8]]]])]); // lundi
-  test('un seul rappel, 3 jours après la première séance manquée, et plus de rappels en boucle', () => {
+  test('un seul rappel, au jour prévu dès 3 jours après la première séance manquée, sans boucle', () => {
     const now = new Date(2026, 10, 3, 9, 0); // mardi
     const out = buildReminderSchedule({ reminders, t, muscu, log, now });
     const reprise = out.filter((x) => x.identifier === 'menus-rappel-reprise');
     expect(out.some((x) => x.identifier.startsWith('menus-rappel-seance-'))).toBe(true);
     expect(reprise).toHaveLength(1);
     const d = reprise[0].trigger.date;
-    // première séance manquée : mercredi 04/11, rappel le samedi 07/11
-    expect([d.getFullYear(), d.getMonth(), d.getDate()]).toEqual([2026, 10, 7]);
+    // première séance manquée : mercredi 04/11 ; samedi 07/11 sans séance, rappel le lundi 09/11
+    expect([d.getFullYear(), d.getMonth(), d.getDate()]).toEqual([2026, 10, 9]);
     for (const x of out)
       if (x.trigger.type === 'date' && x.identifier !== 'menus-rappel-reprise')
-        expect(x.trigger.date.getTime()).toBeLessThan(d.getTime() + DAY);
+        expect(x.trigger.date.getTime()).toBeLessThan(d.getTime());
     // après la date du rappel : plus rien (ni séance, ni séance manquée, ni nouveau rappel)
-    const tard = buildReminderSchedule({ reminders, t, muscu, log, now: new Date(2026, 10, 9, 9, 0) });
+    const tard = buildReminderSchedule({ reminders, t, muscu, log, now: new Date(2026, 10, 10, 9, 0) });
     expect(tard.filter((x) => /seance|manquee|reprise/.test(x.identifier))).toEqual([]);
+  });
+  test('jamais un jour sans séance prévue, séances passées ou déplacées comprises', () => {
+    const seul = { seance: { on: true } };
+    const lundi = { ...muscu, trainDays: 1, trainWeekdays: [0] };
+    const l = cleanLog([sess('2026-12-21', [[EX, [[60, 8]]]])]);
+    const now = new Date(2026, 11, 21, 20, 0);
+    const program = { days: [{ id: 'j1' }] };
+    const dates = (fiche) =>
+      buildReminderSchedule({ reminders: seul, t, muscu: fiche, program, log: l, now })
+        .filter((x) => x.identifier === 'menus-rappel-reprise')
+        .map((x) => [x.trigger.date.getMonth(), x.trigger.date.getDate()]);
+    expect(dates(lundi)).toEqual([[0, 4]]); // séance manquée le 28/12, jeudi 31/12 sans séance
+    expect(dates({ ...lundi, moves: { '2027-01-04': 'rest' } })).toEqual([[0, 11]]);
+    expect(dates({ ...lundi, moves: { '2027-01-02': 'j1' } })).toEqual([[0, 2]]);
   });
   test('journal vide : rappels de séance hebdomadaires inchangés', () => {
     const out = buildReminderSchedule({ reminders, t, muscu, log: [], now: new Date(2026, 10, 3, 9) });

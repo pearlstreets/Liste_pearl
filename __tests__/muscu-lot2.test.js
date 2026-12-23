@@ -175,7 +175,7 @@ describe('une seule fête par visite', () => {
 describe('écrans', () => {
   test('bilan : semaine sous le trophée, clé réservée, sobre hors plan', () => {
     const src = lire('components/menus/muscu/WorkoutScreen.js');
-    expect(src).toContain('{sobre ? null : <SemaineBilan session={session} reduit={reduit} />}');
+    expect(src).toMatch(/\{sobre \? null : \(\s+<SemaineBilan session=\{session\} reduit=\{reduit\} onDecision=/);
     expect(src).toContain('claimProposal(cleObjectif(lundi, personneId))');
     expect(src).toContain('visible={!sobre && pret && reduit === false}');
     const bloc = src.slice(src.indexOf('function SemaineBilan'), src.indexOf('function Summary'));

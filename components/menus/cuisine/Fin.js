@@ -19,6 +19,7 @@ import { MARCHE } from '../../ui/marche';
 import { TAILLES, RAYON } from '../theme';
 import { creerStyles } from '../../ui/apparence';
 import RecipeVisual from '../RecipeVisual';
+import CarteRappel from '../CarteRappel';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { lireSuivi, dateDe } from '../../../lib/menus/suivi';
 import { recipeLink, progressShareText } from '../../../lib/menus/partage';
@@ -136,6 +137,8 @@ export default function Fin({
   // Médaille du cap de repas (0 : aucune), décidée une seule fois par affichage. Halo : 1 = invisible.
   const [cap, setCap] = useState(0);
   const decide = useRef(false);
+  // Fin sans médaille : le rappel peut être proposé (sinon il attend la fin suivante).
+  const [sansMedaille, setSansMedaille] = useState(false);
   const capLu = useRef(null);
   const halo = useRef(new Animated.Value(1)).current;
   const rangee = useRangeeSens();
@@ -175,6 +178,7 @@ export default function Fin({
       if (decide.current) return;
       decide.current = true;
       sonnerFin(medaille);
+      setSansMedaille(!medaille);
     };
     if (sansElan) {
       sonner(false);
@@ -363,6 +367,9 @@ export default function Fin({
             </TexteEquilibre>
           ) : null}
         </Animated.View>
+
+        {/* Juste sous le titre : visible sans faire défiler, même sur un petit écran. */}
+        <CarteRappel type="repas" actif={sansMedaille} sombre style={{ marginTop: 20 }} />
 
         {elan && elan.n > 0 ? (
           <View style={s.elan}>

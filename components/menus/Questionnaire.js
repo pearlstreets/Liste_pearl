@@ -39,7 +39,6 @@ import {
   toggleObjective,
   questionnaireSteps,
 } from '../../lib/menus/parcours';
-import { askMenuReminderPermissionOnce } from '../../services/menuReminders';
 import { GOALS, ADULT_AGE, memberNeeds } from '../../lib/menus/needs';
 import { defaultProfile, defaultPrefs } from '../../lib/menus/profile';
 import { useMenus } from './MenusContext';
@@ -430,16 +429,12 @@ export default function Questionnaire({ onboarding, onFinish, onClose }) {
   };
   const next = () => setStep(Math.min(steps.length - 1, idx + 1));
 
-  // « Composer ma semaine » (première ouverture) : la génération part d'abord, sans attendre ; la demande
-  // système des notifications (ancien écran « Restez informé ») suit, une seule fois, sans rien bloquer.
-  const notifDemandee = useRef(false);
+  // « Composer ma semaine » (première ouverture) : la génération part tout de suite. Aucune demande de
+  // notifications ici : le rappel est proposé après la première réussite (CarteRappel.js).
   const composer = () => {
     if (busy) return;
     startOnboarding();
     finish(true);
-    if (notifDemandee.current) return;
-    notifDemandee.current = true;
-    askMenuReminderPermissionOnce().catch(() => {});
   };
 
   // Première ouverture : un seul écran, foyer et régime pré-remplis, un appui compose la semaine.
