@@ -2850,7 +2850,19 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     padding: ESPACE.xl,
   },
-  cfBox: { backgroundColor: A.bg, borderRadius: RAYON.grand, padding: 20 },
+  // Pas de voile sombre derrière : un trait fin et une ombre détachent la fenêtre de l'écran.
+  cfBox: {
+    backgroundColor: A.bg,
+    borderRadius: RAYON.grand,
+    padding: 20,
+    borderWidth: StyleSheet.hairlineWidth * 2,
+    borderColor: A.line,
+    shadowColor: '#000',
+    shadowOpacity: 0.16,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 12,
+  },
   // Poignée en haut de la fenêtre centrée : prend la place du haut du rembourrage.
   cfZone: { minHeight: 0, paddingTop: 0, paddingBottom: ESPACE.m, marginTop: -ESPACE.m },
   // Poignée en haut de la séance : à la place des 10 pt au-dessus de l'en-tête (même hauteur au total).
