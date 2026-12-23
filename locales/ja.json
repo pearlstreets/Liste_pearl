@@ -483,7 +483,9 @@
     "deleteAccountFinalTitle": "最終確認",
     "deleteAccountFinal": "Pearl Streets のアカウントは、ここ、Marketplace アプリ、ウェブサイトのすべてで削除されます。本当に続けますか？",
     "deleteAccountFinalAction": "はい、アカウントを削除します",
-    "olderOrdersOnAccount": "ここには最新の{{count}}件の注文のみ表示されます。それ以前の注文はアカウントで確認できます。"
+    "olderOrdersOnAccount": "ここには最新の{{count}}件の注文のみ表示されます。それ以前の注文はアカウントで確認できます。",
+    "unsavedSharedChanges": "共有リストでの最近の変更",
+    "aideSujet": "Pearl List：ヘルプのお問い合わせ"
   },
   "auth": {
     "login": "ログイン",
@@ -4181,7 +4183,10 @@
       "auPanier": "{{count}} 件をカートに追加しました",
       "rienAAcheter": "現在、購入する材料はありません。",
       "reglages": "設定",
-      "noteCourte": "推定価格(~)、目安です"
+      "noteCourte": "推定価格(~)、目安です",
+      "retires_other": "献立が変わったため、{{count}} 件の材料をリストから外しました",
+      "retires_one": "献立が変わったため、{{count}} 件の材料をリストから外しました",
+      "retires_many": "献立が変わったため、{{count}} 件の材料をリストから外しました"
     },
     "parcours": {
       "diet": {
@@ -4498,7 +4503,9 @@
       "graphe_hausse": "上昇傾向。",
       "graphe_baisse": "下降傾向。",
       "graphe_stable": "横ばい。",
-      "grapheVide": "まだデータがありません。"
+      "grapheVide": "まだデータがありません。",
+      "repasSur_one": "{{x}} / {{count}} 食",
+      "repasSur_other": "{{x}} / {{count}} 食"
     },
     "demander": {
       "titre": "質問する",
@@ -5128,7 +5135,7 @@
       "puce_promos": "セール",
       "puce_antigaspi": "早めに使う",
       "etat_fait": "完了",
-      "etat_prevu": "予定あり",
+      "etat_prevu": "予定",
       "etat_aujourdhui": "今日",
       "etat_libre": "空き",
       "med_repas_one": "手料理{{count}}食",

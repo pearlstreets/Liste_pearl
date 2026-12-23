@@ -483,7 +483,9 @@
     "deleteAccountFinalTitle": "Ultima conferma",
     "deleteAccountFinal": "Il tuo account Pearl Streets verrà eliminato qui, nell'app Marketplace e sul sito. Vuoi davvero continuare?",
     "deleteAccountFinalAction": "Sì, elimina il mio account",
-    "olderOrdersOnAccount": "Qui vengono mostrati solo gli ultimi {{count}} ordini. Quelli più vecchi restano disponibili nel tuo account."
+    "olderOrdersOnAccount": "Qui vengono mostrati solo gli ultimi {{count}} ordini. Quelli più vecchi restano disponibili nel tuo account.",
+    "unsavedSharedChanges": "Le Sue ultime modifiche nelle liste condivise",
+    "aideSujet": "Pearl List: richiesta di aiuto"
   },
   "auth": {
     "login": "Accedere",
@@ -4183,7 +4185,10 @@
       "auPanier": "{{count}} nel carrello",
       "rienAAcheter": "Al momento non ci sono ingredienti da acquistare.",
       "reglages": "Impostazioni",
-      "noteCourte": "Prezzi stimati (~), solo indicativi"
+      "noteCourte": "Prezzi stimati (~), solo indicativi",
+      "retires_one": "{{count}} ingrediente tolto dalla sua lista: il menù è cambiato",
+      "retires_other": "{{count}} ingredienti tolti dalla sua lista: il menù è cambiato",
+      "retires_many": "{{count}} ingredienti tolti dalla sua lista: il menù è cambiato"
     },
     "parcours": {
       "diet": {
@@ -4500,7 +4505,9 @@
       "graphe_hausse": "In aumento.",
       "graphe_baisse": "In calo.",
       "graphe_stable": "Stabile.",
-      "grapheVide": "Ancora nessun dato."
+      "grapheVide": "Ancora nessun dato.",
+      "repasSur_one": "{{x}} su {{count}} pasto",
+      "repasSur_other": "{{x}} su {{count}} pasti"
     },
     "demander": {
       "titre": "Chiedere",

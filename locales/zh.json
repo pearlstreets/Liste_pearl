@@ -483,7 +483,9 @@
     "deleteAccountFinalTitle": "最后确认",
     "deleteAccountFinal": "您的 Pearl Streets 账户将在此处、Marketplace 应用和网站上被删除。确定要继续吗？",
     "deleteAccountFinalAction": "是的，删除我的账户",
-    "olderOrdersOnAccount": "这里只显示最近的 {{count}} 个订单。更早的订单仍可在您的账户中查看。"
+    "olderOrdersOnAccount": "这里只显示最近的 {{count}} 个订单。更早的订单仍可在您的账户中查看。",
+    "unsavedSharedChanges": "您在共享清单中的最新更改",
+    "aideSujet": "Pearl List：请求帮助"
   },
   "auth": {
     "login": "登录",
@@ -4181,7 +4183,10 @@
       "auPanier": "已加入购物车：{{count}}",
       "rienAAcheter": "目前没有需要购买的食材。",
       "reglages": "设置",
-      "noteCourte": "估算价格(~),仅供参考"
+      "noteCourte": "估算价格(~),仅供参考",
+      "retires_other": "菜单已更改，已从您的清单中移除 {{count}} 种食材",
+      "retires_one": "菜单已更改，已从您的清单中移除 {{count}} 种食材",
+      "retires_many": "菜单已更改，已从您的清单中移除 {{count}} 种食材"
     },
     "parcours": {
       "diet": {
@@ -4498,7 +4503,9 @@
       "graphe_hausse": "呈上升趋势。",
       "graphe_baisse": "呈下降趋势。",
       "graphe_stable": "保持稳定。",
-      "grapheVide": "暂无数据。"
+      "grapheVide": "暂无数据。",
+      "repasSur_one": "{{x}} / {{count}} 餐",
+      "repasSur_other": "{{x}} / {{count}} 餐"
     },
     "demander": {
       "titre": "提问",

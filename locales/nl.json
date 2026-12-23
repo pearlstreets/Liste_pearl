@@ -483,7 +483,9 @@
     "deleteAccountFinalTitle": "Laatste bevestiging",
     "deleteAccountFinal": "Je Pearl Streets account wordt hier, in de Marketplace app en op de website verwijderd. Wil je echt doorgaan?",
     "deleteAccountFinalAction": "Ja, mijn account verwijderen",
-    "olderOrdersOnAccount": "Hier worden alleen je laatste {{count}} bestellingen getoond. Oudere bestellingen blijven beschikbaar in je account."
+    "olderOrdersOnAccount": "Hier worden alleen je laatste {{count}} bestellingen getoond. Oudere bestellingen blijven beschikbaar in je account.",
+    "unsavedSharedChanges": "Uw laatste wijzigingen in de gedeelde lijsten",
+    "aideSujet": "Pearl List: vraag om hulp"
   },
   "auth": {
     "login": "Inloggen",
@@ -4181,7 +4183,10 @@
       "auPanier": "{{count}} in de winkelmand",
       "rienAAcheter": "Er zijn op dit moment geen ingrediënten om te kopen.",
       "reglages": "Instellingen",
-      "noteCourte": "Geschatte prijzen (~), ter indicatie"
+      "noteCourte": "Geschatte prijzen (~), ter indicatie",
+      "retires_one": "{{count}} ingrediënt van uw lijst gehaald: het menu is gewijzigd",
+      "retires_other": "{{count}} ingrediënten van uw lijst gehaald: het menu is gewijzigd",
+      "retires_many": "{{count}} ingrediënten van uw lijst gehaald: het menu is gewijzigd"
     },
     "parcours": {
       "diet": {
@@ -4498,7 +4503,9 @@
       "graphe_hausse": "Stijgend.",
       "graphe_baisse": "Dalend.",
       "graphe_stable": "Stabiel.",
-      "grapheVide": "Nog geen gegevens."
+      "grapheVide": "Nog geen gegevens.",
+      "repasSur_one": "{{x}} van {{count}} maaltijd",
+      "repasSur_other": "{{x}} van {{count}} maaltijden"
     },
     "demander": {
       "titre": "Vragen",

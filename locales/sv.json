@@ -483,7 +483,9 @@
     "deleteAccountFinalTitle": "Sista bekräftelsen",
     "deleteAccountFinal": "Ditt Pearl Streets konto raderas här, i Marketplace appen och på webbplatsen. Vill du verkligen fortsätta?",
     "deleteAccountFinalAction": "Ja, radera mitt konto",
-    "olderOrdersOnAccount": "Här visas bara dina senaste {{count}} beställningar. Äldre beställningar finns kvar på ditt konto."
+    "olderOrdersOnAccount": "Här visas bara dina senaste {{count}} beställningar. Äldre beställningar finns kvar på ditt konto.",
+    "unsavedSharedChanges": "Era senaste ändringar i delade listor",
+    "aideSujet": "Pearl List: fråga om hjälp"
   },
   "auth": {
     "login": "Logga in",
@@ -4181,7 +4183,10 @@
       "auPanier": "{{count}} i varukorgen",
       "rienAAcheter": "Det finns inga ingredienser att köpa just nu.",
       "reglages": "Inställningar",
-      "noteCourte": "Uppskattade priser (~), endast vägledande"
+      "noteCourte": "Uppskattade priser (~), endast vägledande",
+      "retires_one": "{{count}} ingrediens borttagen från er lista: menyn har ändrats",
+      "retires_other": "{{count}} ingredienser borttagna från er lista: menyn har ändrats",
+      "retires_many": "{{count}} ingredienser borttagna från er lista: menyn har ändrats"
     },
     "parcours": {
       "diet": {
@@ -4498,7 +4503,9 @@
       "graphe_hausse": "Ökar.",
       "graphe_baisse": "Minskar.",
       "graphe_stable": "Stabilt.",
-      "grapheVide": "Inga uppgifter ännu."
+      "grapheVide": "Inga uppgifter ännu.",
+      "repasSur_one": "{{x}} av {{count}} måltid",
+      "repasSur_other": "{{x}} av {{count}} måltider"
     },
     "demander": {
       "titre": "Fråga",
