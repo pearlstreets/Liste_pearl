@@ -6,7 +6,7 @@
 // Puis reprise 3DS via handleNextAction, réconciliation is_paid côté serveur/webhook.
 // Tout Stripe passe par services/stripeNative.js (guarded require) → aucun crash Expo Go.
 import React from 'react';
-import { KeyboardAvoidingView, View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform, Switch, DeviceEventEmitter, Animated } from 'react-native';
+import { KeyboardAvoidingView, View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Switch, DeviceEventEmitter, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
 import { STRIPE_PUBLISHABLE_KEY } from '../services/config';
@@ -239,13 +239,21 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
     );
   };
 
+  // Clavier ouvert sur la carte : la zone rétrécit, le champ (tout en bas) reste visible.
+  const defil = React.useRef(null);
+  const saisieCarte = React.useRef(false);
+  const montrerSaisie = () => { if (saisieCarte.current && defil.current) defil.current.scrollToEnd({ animated: true }); };
+
   return (
-    // Clavier (saisie de carte) : la feuille remonte au lieu d'être cachée (iOS).
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    // Clavier (saisie de carte) : la feuille remonte au lieu d'être cachée (iOS et Android).
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
     <View style={[styles.backdrop, { paddingTop: hautSur(zones) + 8 }]}>
       <Animated.View style={[styles.sheet, { paddingBottom: basSur(zones) }, glisser.style]}>
         <ZoneFermer glisser={glisser} label={tr('common.close', 'Fermer')} poigneeStyle={styles.handle} style={styles.zoneFermer} />
         <TexteEquilibre style={styles.title}>{tr('cart.payByCard', 'Paiement par carte')}</TexteEquilibre>
+        {/* Tout défile sauf l'erreur et les boutons : la carte reste accessible clavier ouvert. */}
+        <ScrollView ref={defil} style={{ flexShrink: 1 }} contentContainerStyle={{ paddingBottom: 2 }} showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled" onLayout={montrerSaisie}>
         {/* Montant exact rendu par le serveur à la création des commandes. */}
         {montantExact ? (
           <TexteEquilibre style={styles.exact}>{typeof t === 'function' ? t('cart.youWillPay', { amount: montantExact }) : montantExact}</TexteEquilibre>
@@ -307,7 +315,6 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
           </View>
         ) : null}
 
-        <ScrollView style={{ maxHeight: 260, flexShrink: 1 }} contentContainerStyle={{ paddingVertical: 2 }} showsVerticalScrollIndicator={false}>
           {cardsLoading ? (
             <ActivityIndicator style={{ marginVertical: 16 }} color={MARCHE.terra} />
           ) : (
@@ -338,6 +345,8 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
                     cardStyle={{ backgroundColor: MARCHE.card, textColor: MARCHE.ink, borderColor: MARCHE.border, borderWidth: 1, borderRadius: RAYON.champ }}
                     style={styles.cardField}
                     onCardChange={(d) => setCardDetails(d)}
+                    onFocus={() => { saisieCarte.current = true; }}
+                    onBlur={() => { saisieCarte.current = false; }}
                   />
                 ) : (
                   <TexteEquilibre style={styles.err}>{tr('cart.paymentUnavailable', 'Paiement par nouvelle carte indisponible dans cette version (build requis).')}</TexteEquilibre>

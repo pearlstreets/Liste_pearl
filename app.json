@@ -151,6 +151,8 @@
       "./plugins/withSecuriteReseau",
       "./plugins/withUIScene",
       "./plugins/withConfigChanges",
+      "./plugins/withOrientationGrandEcran",
+      "./plugins/withMaterielFacultatif",
       "./plugins/withToucherNotification",
       [
         "expo-audio",

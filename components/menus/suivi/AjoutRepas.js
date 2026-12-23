@@ -181,6 +181,7 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
         <Animated.View style={[{ flex: 1 }, glisser.style]}>
           <ZoneFermer glisser={glisser} label={t('suivi.fermer')} style={s.zoneFermer} />
           <KeyboardAvoidingView
+            sansEchelle
             style={{ flex: 1 }}
             // Android aussi : la Modal bord à bord ne se redimensionne pas au clavier (sinon le décalage vaut 0).
             behavior="padding"
