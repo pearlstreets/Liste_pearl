@@ -174,11 +174,16 @@ export default function ComposerSheet({ visible, onClose, brouillon, setBrouillo
   // Dernière semaine connue : deux appuis rapprochés s'enchaînent sans se perdre.
   const joursRef = useRef(jours);
   joursRef.current = jours;
-  const modifier = (fn) => {
-    const next = fn(joursRef.current);
+  // Semaine d'avant le dernier tirage au hasard : « Annuler » la rend, tant que rien d'autre n'a changé.
+  const [avant, setAvant] = useState(null);
+  const modifier = (fn, hasard) => {
+    const prec = joursRef.current;
+    const next = fn(prec);
     joursRef.current = next;
     setBrouillon(next);
+    setAvant(hasard && next !== prec ? { prec, next } : null);
   };
+  const annulable = avant && avant.next === brouillon ? avant.prec : null;
 
   // Séries et durée affichées : celles de la semaine de montée, comme dans le programme ensuite.
   const apercu = useMemo(() => {
@@ -219,11 +224,11 @@ export default function ComposerSheet({ visible, onClose, brouillon, setBrouillo
 
   const auHasard = () => {
     leger();
-    modifier((c) => tirerSeance(c, w, ctx));
+    modifier((c) => tirerSeance(c, w, ctx), true);
   };
   const toutAuHasard = () => {
     leger();
-    modifier((c) => tirerSemaine(c, ctx));
+    modifier((c) => tirerSemaine(c, ctx), true);
   };
   const valider = () => {
     if (!applyComposition(joursRef.current)) return;
@@ -282,13 +287,26 @@ export default function ComposerSheet({ visible, onClose, brouillon, setBrouillo
             );
           })}
         </View>
-        <Bouton
-          icon="dice"
-          label={t('muscu.co_tout', 'Tout au hasard')}
-          onPress={toutAuHasard}
-          disabled={!actifs.length}
-          style={s.tout}
-        />
+        <View style={[s.outils, sens]}>
+          <Bouton
+            icon="dice"
+            label={t('muscu.co_tout', 'Tout au hasard')}
+            onPress={toutAuHasard}
+            disabled={!actifs.length}
+            style={s.tout}
+          />
+          {annulable ? (
+            <Bouton
+              icon="arrow-undo"
+              label={t('muscu.sx.undo', 'Annuler')}
+              onPress={() => {
+                selection();
+                modifier(() => annulable);
+              }}
+              style={s.tout}
+            />
+          ) : null}
+        </View>
 
         {!j.actif ? (
           <Cascade key={`repos-${w}`} style={[s.carte, s.repos]}>
@@ -319,7 +337,14 @@ export default function ComposerSheet({ visible, onClose, brouillon, setBrouillo
               </Text>
               {lignes.length ? (
                 <Text maxFontSizeMultiplier={MAX_FONT} style={s.duree}>
-                  {t('muscu.pg_minutes', { n: estimateMinutes(vu || j) })}
+                  {[
+                    profile.place === 'mixte'
+                      ? t(j.where === 'salle' ? 'muscu.v2_salle' : 'muscu.v2_maison')
+                      : null,
+                    t('muscu.pg_minutes', { n: estimateMinutes(vu || j) }),
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </Text>
               ) : null}
             </View>
@@ -336,7 +361,7 @@ export default function ComposerSheet({ visible, onClose, brouillon, setBrouillo
                   on={themeDe(j.split) === th}
                   onPress={() => {
                     selection();
-                    modifier((c) => changerTheme(c, w, th, ctx));
+                    modifier((c) => changerTheme(c, w, th, ctx), true);
                   }}
                   style={[s.puce, themeDe(j.split) !== th && s.puceOff]}
                 />
@@ -352,7 +377,7 @@ export default function ComposerSheet({ visible, onClose, brouillon, setBrouillo
                     change={remplacants(jours, w, i, ctx, affiches).length > 0}
                     onDe={() => {
                       leger();
-                      modifier((c) => autreExercice(c, w, i, ctx, affiches));
+                      modifier((c) => autreExercice(c, w, i, ctx, affiches), true);
                     }}
                     onRetirer={() => {
                       selection();
@@ -430,7 +455,8 @@ const s = creerStyles(() => ({
   rondSeance: { backgroundColor: MARCHE.accent },
   rondRepos: { backgroundColor: SOMBRE ? 'rgba(255,255,255,0.10)' : '#DADDD6' },
   rondSel: { borderWidth: 3, borderColor: A.ink },
-  tout: { alignSelf: 'center', backgroundColor: 'transparent' },
+  outils: { flexDirection: 'row', justifyContent: 'center' },
+  tout: { backgroundColor: 'transparent' },
   carte: {
     backgroundColor: A.card,
     borderRadius: RAYON.carte,

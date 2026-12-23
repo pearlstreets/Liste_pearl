@@ -85,6 +85,20 @@ describe('départ', () => {
     expect(p.days).toHaveLength(2);
     expect(new Set(p.days.map((d) => d.id)).size).toBe(2);
   });
+  test('séance faite un jour de repos : gardée dans la semaine, aucune en double', () => {
+    const program = buildProgram({ days: 3 });
+    const [a, b, c] = program.days.map((d) => d.id);
+    const log = [{ date: '2026-11-03', dayId: b }];
+    const j = semaineDepart({ program, log, weekdays: [0, 2, 4], today: MER, profile: profil() });
+    expect([0, 2, 4].map((w) => j[w].id).sort()).toEqual([a, b, c].sort());
+    expect(programmeDe(j, profil(), 5).days.map((d) => d.id).sort()).toEqual([a, b, c].sort());
+  });
+  test('écran : un tirage au hasard peut être annulé', () => {
+    const src = fs.readFileSync(path.join(__dirname, '../components/menus/muscu/ComposerSheet.js'), 'utf8');
+    for (const f of ['tirerSeance', 'tirerSemaine', 'changerTheme', 'autreExercice'])
+      expect(src).toMatch(new RegExp(`modifier\\(\\(c\\) => ${f}\\([^\\n]*\\), true\\)`));
+    expect(src).toContain('modifier(() => annulable)');
+  });
   test('mixte : les séances en salle de la fiche sont respectées', () => {
     const j = depart([0, 2, 4], { place: 'mixte', gymDays: 2 });
     expect(joursActifs(j).map((w) => j[w].where)).toEqual(['salle', 'salle', 'maison']);
