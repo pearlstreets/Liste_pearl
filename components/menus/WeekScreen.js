@@ -202,6 +202,9 @@ export function headcountFor(profile, day, slot) {
   return Math.max(1, adults + (cantine ? 0 : children));
 }
 
+// Jours écrits en entier en arabe : plus petits, pour tenir dans le rond.
+const ARABE = /[\u0600-\u06ff]/;
+
 const DayPill = React.memo(function DayPill({
   d,
   selected,
@@ -223,10 +226,8 @@ const DayPill = React.memo(function DayPill({
     >
       <View style={[s.pillRond, selected && s.pillOn]}>
         <Text
-          style={[s.pillTxt, selected && { color: MARCHE.surAccent }]}
+          style={[s.pillTxt, ARABE.test(label) && s.pillTxtArabe, selected && { color: MARCHE.surAccent }]}
           numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.75}
         >
           {label}
         </Text>
@@ -2124,7 +2125,8 @@ const s = creerStyles(() => ({
     borderColor: T.border,
   },
   pillOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
-  pillTxt: { ...TYPO.boutonPetit, color: T.muted, fontVariant: ['tabular-nums'] },
+  pillTxt: { ...TYPO.boutonPetit, alignSelf: 'stretch', textAlign: 'center', color: T.muted },
+  pillTxtArabe: { fontSize: 12 },
   pillDots: { flexDirection: 'row', marginTop: 5 },
   pillDot: {
     width: 5,
