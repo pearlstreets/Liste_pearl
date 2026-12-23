@@ -10,9 +10,13 @@ const stockageMenus = () => require('../lib/menus/storage');
 
 /** Une fête Muscu a eu lieu ce jour-là : la demande d'avis attend un autre jour. */
 async function feteCeJour(now) {
-  const { lireJourFete } = require('./muscuFetes');
-  const { dateKey } = require('../lib/menus/muscuTraining');
-  return (await lireJourFete()) === dateKey(now);
+  try {
+    const { lireJourFete } = require('./muscuFetes');
+    const { dateKey } = require('../lib/menus/muscuTraining');
+    return (await lireJourFete()) === dateKey(now);
+  } catch {
+    return false;
+  }
 }
 
 export const CLE_AVIS = 'MENUS_AVIS_STORE';
