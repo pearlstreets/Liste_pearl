@@ -5,6 +5,7 @@
 import { normaliserTexte, grouperParRayon } from '../../lib/rayons';
 import { matchProduct } from '../../lib/matchProduct';
 import { majusculeInitiale, nomComparable } from '../../lib/fusionListe';
+import { idListeRecue } from '../../lib/provenanceAchat';
 
 const estArticle = (it) => !!it && typeof it === 'object' && !Array.isArray(it);
 
@@ -364,6 +365,46 @@ export function appliquerOps(items, ops, maintenant = Date.now()) {
 /** Vrai si la liste partagée peut être modifiée par moi (champ can_edit du serveur ; absent = non). */
 export const partageModifiable = (l) => !!l && l.can_edit === true;
 
+/**
+ * Listes reçues telles qu'affichées : la « Ma liste » de chaque personne, suivie de ses listes nommées
+ * (named_lists). Une liste nommée a son propre identifiant et n'est jamais modifiable : les modifications
+ * d'un invité vont toutes dans la « Ma liste » de son propriétaire.
+ */
+export function listesRecues(partages) {
+  return (Array.isArray(partages) ? partages : []).filter(estArticle).flatMap((l) => [
+    l,
+    ...(Array.isArray(l.named_lists) ? l.named_lists : [])
+      .filter((n) => estArticle(n) && n.id != null)
+      .map((n) => ({
+        share_id: `${l.share_id}:${n.id}`,
+        nommee: true,
+        can_edit: false,
+        nom: String(n.name || '').trim(),
+        owner: l.owner,
+        items: (Array.isArray(n.items) ? n.items : []).filter(estArticle),
+      })),
+  ]);
+}
+
+/** D'où vient une liste reçue envoyée à la comparaison. Sans propriétaire pour une liste nommée : rien ne s'y coche. */
+export const origineListeRecue = (l) => ({
+  listId: idListeRecue(l.share_id),
+  ...(!l.nommee && l.owner && l.owner.id != null ? { ownerId: l.owner.id } : {}),
+});
+
+/** Articles écrits pour l'onglet Acheter. `origine` : { listId, ownerId? }, la liste où ils seront cochés une fois payés. */
+export function articlesAComparer(articles, origine) {
+  return (Array.isArray(articles) ? articles : []).filter(estArticle).map((it) => ({
+    name: String(it.name || it.title || '').trim(),
+    qty: Number(it.qty || it.quantity || 1) || 1,
+    unit: it.unit || 'u',
+    // Article venu de Menus : noms français équivalents pour la correspondance
+    // (valables tant que le nom n'a pas été modifié).
+    ...((Array.isArray(it.matchNames) && it.matchNames.length && it.matchFor === it.name) ? { matchNames: it.matchNames, matchFor: it.name } : {}),
+    ...origine,
+  })).filter((it) => it.name);
+}
+
 // ── Mode sélection, suppression avec « Annuler », quantité affichée ─────────
 
 
@@ -554,4 +595,24 @@ export function achetesVisibles(achetes, max, toutVoir) {
       .map((x) => x.k)
   );
   return { visibles: liste.filter((_, k) => recents.has(k)), caches: liste.length - recents.size };
+}
+
+// ── Articles tout juste ajoutés (ressort et fond citron de la ligne) ──────────
+
+/** Clé de rapprochement d'un ajout avec sa ligne : même règle que fusionnerArticles (nom et unité). */
+export const cleAjout = (it) => (estArticle(it) && it.name ? `${nomComparable(it.name)}|${it.unit || 'u'}` : '');
+
+/** Au-delà, une ligne qui revient à l'écran (défilement) ne s'anime plus. */
+export const AJOUT_RECENT_MS = 1500;
+
+/** Lot d'ajouts faits par la personne : { quand, cles, jouees }, null si rien à éclairer. */
+export function lotAjouts(ajouts, quand = Date.now()) {
+  const cles = new Set((Array.isArray(ajouts) ? ajouts : []).map(cleAjout).filter(Boolean));
+  return cles.size > 0 ? { quand, cles, jouees: new Set() } : null;
+}
+
+/** Vrai si cette ligne vient d'être ajoutée (ou augmentée) et ne s'est pas encore animée. */
+export function ligneAAnimer(lot, cle, maintenant = Date.now()) {
+  if (!lot || !cle || !lot.cles.has(cle) || lot.jouees.has(cle)) return false;
+  return maintenant - lot.quand < AJOUT_RECENT_MS;
 }

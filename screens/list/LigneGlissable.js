@@ -116,9 +116,10 @@ export default function LigneGlissable({
         if (direction === 'right') {
           if (onCocher) {
             // Coche : tapotement léger ; décoche : retour de sélection.
+            // Dernier article : la vibration de réussite (jouerCoche) remplace le tapotement.
+            const son = onCocher();
             if (barre) selection();
-            else leger();
-            onCocher();
+            else if (son !== 'liste_terminee') leger();
           }
         }
       }}

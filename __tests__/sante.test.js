@@ -5,6 +5,9 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
   setItem: jest.fn(async (k, v) => {
     mockStore.set(k, v);
   }),
+  removeItem: jest.fn(async (k) => {
+    mockStore.delete(k);
+  }),
   multiRemove: jest.fn(async (ks) => ks.forEach((k) => mockStore.delete(k))),
 }));
 
@@ -12,8 +15,9 @@ const NOUVEAUX_VIDES = { fcRepos: null, seances: null, masseGrasse: null, distan
 const VIDE = { pas: null, sommeilH: null, poidsKg: null, kcalActives: null, ...NOUVEAUX_VIDES };
 const D = (y, m, j, h = 0, mi = 0) => new Date(y, m - 1, j, h, mi);
 
-function charger({ os, hk, hc, hkAbsent, hcAbsent, version = 34 }) {
+function charger({ os, hk, hc, hkAbsent, hcAbsent, version = 34, natif = '1.0.23' }) {
   jest.resetModules();
+  jest.doMock('expo-application', () => ({ nativeApplicationVersion: natif }));
   jest.doMock('react-native', () => ({ Platform: { OS: os, Version: version } }));
   if (hkAbsent)
     jest.doMock('@kingstinct/react-native-healthkit', () => {
@@ -423,5 +427,229 @@ describe('utilitaires', () => {
         demain: { pas: 5 },
       })
     ).toEqual({ '2026-12-10': { pas: 1000, sommeilH: 16, poidsKg: null, kcalActives: null, ...NOUVEAUX_VIDES } });
+  });
+});
+
+describe('écriture des séances dans Apple Santé', () => {
+  const DEBUT = D(2026, 12, 10, 18).getTime();
+  const min = 60000;
+  const SEANCE = { id: 's1765389600000', startedAt: DEBUT, endedAt: DEBUT + 60 * min };
+  const seanceDe = (source, de, a) => ({
+    startDate: new Date(DEBUT + de * min),
+    endDate: new Date(DEBUT + a * min),
+    duration: { quantity: (a - de) * 60, unit: 's' },
+    sourceRevision: { source: { name: source, bundleIdentifier: source } },
+  });
+  const hkEcrit = (over = {}) =>
+    hkSimule({
+      authorizationStatusFor: jest.fn(() => 2),
+      saveWorkoutSample: jest.fn(async () => ({})),
+      deleteObjects: jest.fn(async () => 1),
+      queryWorkoutSamples: jest.fn(async () => []),
+      ...over,
+    });
+  const ios = (hk, autres = {}) => charger({ os: 'ios', hk, hcAbsent: true, ...autres });
+
+  test('éteint par défaut : ni autorisation ni écriture', async () => {
+    const hk = hkEcrit();
+    const S = ios(hk);
+    expect(S.ecriturePossible()).toBe(true);
+    expect(await S.etatEcriture()).toEqual({ active: false, refus: false });
+    expect(await S.ecrireSeance(SEANCE)).toBe(false);
+    expect(hk.requestAuthorization).not.toHaveBeenCalled();
+    expect(hk.saveWorkoutSample).not.toHaveBeenCalled();
+  });
+
+  test('activation : seules les séances sont demandées, la lecture reste un choix séparé', async () => {
+    const hk = hkEcrit();
+    const S = ios(hk);
+    expect(await S.activerEcriture()).toEqual({ ok: true, raison: null });
+    expect(hk.requestAuthorization).toHaveBeenCalledWith({
+      toShare: ['HKWorkoutTypeIdentifier'],
+      toRead: ['HKWorkoutTypeIdentifier'],
+    });
+    expect(await S.ecritureActive()).toBe(true);
+    expect(await S.estConnecte()).toBe(false);
+  });
+
+  test.each([0, 1])('statut %s malgré une réponse vraie : rien de mémorisé', async (statut) => {
+    const S = ios(hkEcrit({ authorizationStatusFor: jest.fn(() => statut) }));
+    expect(await S.activerEcriture()).toEqual({ ok: false, raison: 'refus' });
+    expect(mockStore.has('MENUS_SANTE_ECRIRE')).toBe(false);
+  });
+
+  test('Apple Santé absente de l’appareil : indisponible', async () => {
+    const hk = hkEcrit({ isHealthDataAvailableAsync: jest.fn(async () => false) });
+    expect(await ios(hk).activerEcriture()).toEqual({ ok: false, raison: 'indisponible' });
+    expect(hk.requestAuthorization).not.toHaveBeenCalled();
+  });
+
+  test('autorisation retirée ensuite : signalée, plus rien n’est écrit', async () => {
+    const hk = hkEcrit();
+    const S = ios(hk);
+    await S.activerEcriture();
+    hk.authorizationStatusFor.mockReturnValue(1);
+    expect(await S.etatEcriture()).toEqual({ active: false, refus: true });
+    expect(await S.ecrireSeance(SEANCE)).toBe(false);
+    expect(hk.saveWorkoutSample).not.toHaveBeenCalled();
+  });
+
+  test('arguments exacts, sans calories', async () => {
+    const hk = hkEcrit();
+    const S = ios(hk);
+    await S.activerEcriture();
+    expect(await S.ecrireSeance(SEANCE, { oubliee: false })).toBe(true);
+    expect(hk.saveWorkoutSample.mock.calls).toEqual([
+      [
+        50,
+        [],
+        new Date(SEANCE.startedAt),
+        new Date(SEANCE.endedAt),
+        undefined,
+        { HKMetadataKeySyncIdentifier: 'pearllist.s1765389600000', HKMetadataKeySyncVersion: 1 },
+      ],
+    ]);
+  });
+
+  test.each([
+    ['oubliée ouverte', SEANCE, { oubliee: true }],
+    ['moins d’une minute', { ...SEANCE, endedAt: DEBUT + 59999 }, {}],
+    ['sans identifiant', { ...SEANCE, id: undefined }, {}],
+    ['sans fin', { ...SEANCE, endedAt: undefined }, {}],
+    ['absente', null, {}],
+  ])('séance %s : rien n’est écrit', async (_, seance, options) => {
+    const hk = hkEcrit();
+    const S = ios(hk);
+    await S.activerEcriture();
+    expect(await S.ecrireSeance(seance, options)).toBe(false);
+    expect(hk.saveWorkoutSample).not.toHaveBeenCalled();
+  });
+
+  test.each(['1.0.22', '1.0.9', null])('binaire %s : ni interrupteur, ni écriture, ni suppression', async (natif) => {
+    mockStore.set('MENUS_SANTE_ECRIRE', '1');
+    const hk = hkEcrit();
+    const S = ios(hk, { natif });
+    expect(S.ecriturePossible()).toBe(false);
+    expect((await S.activerEcriture()).ok).toBe(false);
+    await S.ecrireSeance(SEANCE);
+    await S.supprimerSeance(SEANCE.id);
+    expect(hk.requestAuthorization).not.toHaveBeenCalled();
+    expect(hk.saveWorkoutSample).not.toHaveBeenCalled();
+    expect(hk.deleteObjects).not.toHaveBeenCalled();
+  });
+
+  test('binaire 1.1.0 : possible ; Android : jamais', async () => {
+    expect(ios(hkEcrit(), { natif: '1.1.0' }).ecriturePossible()).toBe(true);
+    mockStore.set('MENUS_SANTE_ECRIRE', '1');
+    const A = charger({ os: 'android', hc: hcSimule(), hkAbsent: true });
+    expect(A.ecriturePossible()).toBe(false);
+    expect(await A.ecrireSeance(SEANCE)).toBe(false);
+  });
+
+  test.each([
+    ['deux segments de montre couvrant la moitié', [seanceDe('com.apple.health', -10, 15), seanceDe('com.apple.health', 40, 55)], false],
+    ['deux sources sur le même quart', [seanceDe('com.apple.health', 0, 15), seanceDe('com.strava', 0, 15)], true],
+    ['notre propre séance', [seanceDe('com.pearlstreets.list', 0, 60)], true],
+  ])('recouvrement : %s', async (_, lues, ecrite) => {
+    const hk = hkEcrit({ queryWorkoutSamples: jest.fn(async () => lues) });
+    const S = ios(hk);
+    await S.activerEcriture();
+    expect(await S.ecrireSeance(SEANCE)).toBe(ecrite);
+    expect(hk.saveWorkoutSample).toHaveBeenCalledTimes(ecrite ? 1 : 0);
+  });
+
+  test('lecture de la montre impossible : la séance est écrite ; écriture en échec : aucune exception', async () => {
+    const boom = jest.fn(async () => {
+      throw new Error('refusé');
+    });
+    const S = ios(hkEcrit({ queryWorkoutSamples: boom }));
+    await S.activerEcriture();
+    expect(await S.ecrireSeance(SEANCE)).toBe(true);
+    const S2 = ios(hkEcrit({ saveWorkoutSample: boom }));
+    expect(await S2.ecrireSeance(SEANCE)).toBe(false);
+  });
+
+  test('suppression : par identifiant, même interrupteur éteint, jamais sans autorisation', async () => {
+    const hk = hkEcrit();
+    const S = ios(hk);
+    await S.supprimerSeance('s1');
+    expect(hk.deleteObjects).toHaveBeenCalledWith('HKWorkoutTypeIdentifier', {
+      metadata: { withMetadataKey: 'HKMetadataKeySyncIdentifier', value: 'pearllist.s1' },
+    });
+    hk.deleteObjects.mockImplementation(async () => {
+      throw new Error('verrouillé');
+    });
+    await expect(S.supprimerSeance('s1')).resolves.toBeUndefined();
+    const refuse = hkEcrit({ authorizationStatusFor: jest.fn(() => 0) });
+    await ios(refuse).supprimerSeance('s1');
+    expect(refuse.deleteObjects).not.toHaveBeenCalled();
+  });
+
+  test('relecture : nos séances sont ignorées, celles de la montre et sans source restent', async () => {
+    const S = ios(
+      hkEcrit({
+        queryWorkoutSamples: jest.fn(async () => [
+          seanceDe('com.pearlstreets.list', 0, 60),
+          seanceDe('com.apple.health', 90, 110),
+          { ...seanceDe('x', 120, 130), sourceRevision: undefined },
+        ]),
+      })
+    );
+    expect((await S.lireJour('2026-12-10')).seances).toEqual({ nombre: 2, minutes: 30, kcal: 0 });
+  });
+
+  test('« Arrêter la lecture » garde l’écriture, arreterEcriture la coupe', async () => {
+    const S = ios(hkEcrit());
+    await S.activerEcriture();
+    await S.deconnecter();
+    expect(await S.ecritureActive()).toBe(true);
+    await S.arreterEcriture();
+    expect(await S.ecritureActive()).toBe(false);
+  });
+});
+
+describe('écriture des séances : branchements (sources)', () => {
+  const lire = (f) =>
+    require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8').replace(/\r\n/g, '\n');
+
+  test('fin de séance : après l’écriture au journal, personne principale seulement, sans attendre', () => {
+    const src = lire('components/menus/muscu/MuscuContext.js');
+    const fin = src.slice(src.indexOf('const finish ='), src.indexOf('const discard ='));
+    // La durée réelle se mesure avant que la fin soit bornée.
+    expect(fin.indexOf('Date.now() - cur.startedAt > SEANCE_OUBLIEE_MS')).toBeGreaterThan(-1);
+    expect(fin.indexOf('const oubliee')).toBeLessThan(fin.indexOf('cleanSession('));
+    expect(fin).toContain('if (!pid) ecrireSeance(session, { oubliee });');
+    expect(fin.indexOf('error: true')).toBeLessThan(fin.indexOf('ecrireSeance('));
+    expect(fin).not.toMatch(/await ecrireSeance/);
+  });
+
+  test('suppression : après le retrait du journal, personne principale seulement', () => {
+    const src = lire('components/menus/muscu/MuscuContext.js');
+    const sup = src.slice(src.indexOf('const removeSession ='), src.indexOf('const exName ='));
+    expect(sup).toContain('if (!pid) supprimerSeance(id);');
+    expect(sup.indexOf('return false;\n      logRef')).toBeLessThan(sup.indexOf('supprimerSeance('));
+    expect(sup).not.toMatch(/await supprimerSeance/);
+  });
+
+  test('« Annuler » ne supprime rien : seul removeSession retire une séance d’Apple Santé', () => {
+    expect(lire('components/menus/muscu/ProgressPanel.js')).not.toMatch(/supprimerSeance/);
+    expect(lire('components/menus/muscu/progres/ImportCsv.js')).not.toMatch(/ecrireSeance/);
+  });
+
+  test('interrupteur caché sans binaire compatible, autorisation demandée seulement en l’allumant', () => {
+    const src = lire('components/menus/SanteSection.js');
+    expect(src).toContain('{ecriturePossible() ? <EcritureSeances /> : null}');
+    expect(src.match(/activerEcriture\(\)/g)).toHaveLength(1);
+    expect(src.indexOf('activerEcriture()')).toBeGreaterThan(src.indexOf('const changer ='));
+  });
+
+  test('app.json : phrase d’autorisation vraie, version de l’écriture', () => {
+    const { expo } = JSON.parse(lire('app.json'));
+    const [, sante] = expo.plugins.find((p) => Array.isArray(p) && p[0] === '@kingstinct/react-native-healthkit');
+    const S = charger({ os: 'ios', hk: { requestAuthorization: () => {}, saveWorkoutSample: () => {} }, hcAbsent: true, natif: expo.version });
+    // La phrase d'écriture et la version 1.0.23 arrivent ensemble : jamais l'écriture sous l'ancienne phrase.
+    expect(S.ecriturePossible()).toBe(
+      /ajoute à Apple Santé vos séances de musculation/.test(sante.NSHealthUpdateUsageDescription)
+    );
   });
 });

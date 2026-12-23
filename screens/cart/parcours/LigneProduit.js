@@ -1,6 +1,7 @@
 // Ligne d'un article du panier : case, photo, nom, marque ou boutique,
 // format, prix au kilo ou au litre quand il se calcule, quantité, bouton
-// « Changer » (remplacer par un autre produit de la même boutique).
+// « Changer » (remplacer par un autre produit de la même boutique). `motif` :
+// article à commander ailleurs ou indisponible, montré sans case active ni quantité.
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../../components/ui/IoniconsSens';
@@ -13,7 +14,7 @@ import { cartStyles } from '../cartStyles';
 import { prixAuKgL } from './logique';
 import { ps } from './styles';
 
-function LigneProduit({ item, coche, onCocher, onQuantite, onRetirer, onChanger, fmtPrice, t, separateur }) {
+function LigneProduit({ item, coche, onCocher, onQuantite, onRetirer, onChanger, fmtPrice, t, separateur, motif }) {
   const nom = t('productNames.' + (item.name || item.title), { defaultValue: item.name || item.title });
   const marque = item.brand || item.marque || item.shop || '';
   const format = [
@@ -30,10 +31,10 @@ function LigneProduit({ item, coche, onCocher, onQuantite, onRetirer, onChanger,
       : '';
   const qty = Number(item.qty || 1);
   return (
-    <TouchableOpacity activeOpacity={0.9} onPress={onCocher} style={[ps.ligne, separateur && cartStyles.productDivider]}>
-      <TouchableOpacity onPress={onCocher} activeOpacity={0.7} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} style={{ marginTop: 16 }}
-        accessibilityRole="checkbox" accessibilityState={{ checked: !!coche }} accessibilityLabel={nom}>
-        <View style={[cartStyles.check, !!coche && cartStyles.checkOn]}>
+    <TouchableOpacity activeOpacity={0.9} onPress={onCocher} disabled={!!motif} style={[ps.ligne, separateur && cartStyles.productDivider]}>
+      <TouchableOpacity onPress={onCocher} disabled={!!motif} activeOpacity={0.7} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} style={{ marginTop: 16 }}
+        accessibilityRole="checkbox" accessibilityState={{ checked: !!coche, disabled: !!motif }} accessibilityLabel={motif ? `${nom}, ${motif}` : nom}>
+        <View style={[cartStyles.check, !!coche && cartStyles.checkOn, !!motif && ps.caseInactive]}>
           {coche ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
         </View>
       </TouchableOpacity>
@@ -44,6 +45,7 @@ function LigneProduit({ item, coche, onCocher, onQuantite, onRetirer, onChanger,
         <Text style={ps.ligneNom} numberOfLines={2}>{nom}</Text>
         {marque ? <Text style={ps.ligneMarque} numberOfLines={1}>{marque}</Text> : null}
         {format ? <Text style={ps.ligneFormat} numberOfLines={1}>{format}</Text> : null}
+        {motif ? <Text style={ps.ligneMotif}>{motif}</Text> : (
         <View style={ps.ligneBas}>
           <View style={ps.stepper}>
             <RepeatButton onPress={() => onQuantite(-1)} onLongAction={() => onQuantite(-1)} style={ps.stepBtn}
@@ -63,6 +65,7 @@ function LigneProduit({ item, coche, onCocher, onQuantite, onRetirer, onChanger,
             </TouchableOpacity>
           ) : null}
         </View>
+        )}
       </View>
       <View style={ps.ligneCote}>
         <Text style={ps.lignePrix} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{fmtPrice(Number(item.price || 0) * qty)}</Text>
@@ -82,6 +85,6 @@ function LigneProduit({ item, coche, onCocher, onQuantite, onRetirer, onChanger,
 // données affichées comptent pour décider de re-rendre.
 function memeLigne(a, b) {
   return a.item === b.item && a.coche === b.coche && a.fmtPrice === b.fmtPrice
-    && a.t === b.t && a.separateur === b.separateur;
+    && a.t === b.t && a.separateur === b.separateur && a.motif === b.motif;
 }
 export default React.memo(LigneProduit, memeLigne);

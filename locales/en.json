@@ -44,6 +44,7 @@
     "deleteListTitle": "Delete list",
     "deleteListConfirm": "This list and its contents will be deleted.",
     "readOnlyShared": "Shared list · read-only",
+    "readOnlyShort": "read-only",
     "share": "Share",
     "chooseList": "Choose a list",
     "myLists": "My lists",
@@ -133,7 +134,20 @@
     "achetesVoirTout": "See all ({{count}})",
     "achetesVoirMoins": "See less",
     "viderAchetes": "Remove bought items",
-    "avancementCoches": "{{n}} of {{total}} checked"
+    "avancementCoches": "{{n}} of {{total}} checked",
+    "voirRepasCeSoir": "See tonight's meal",
+    "listeTerminee": "List complete, well done!",
+    "coursesTerminees_one": "Shopping done, {{count}} item",
+    "coursesTerminees_many": "Shopping done, {{count}} items",
+    "coursesTerminees_other": "Shopping done, {{count}} items",
+    "inviteVoit": "This person will see:",
+    "inviteRepas": "Your meals for the week",
+    "shareNamedTitle": "Share this list",
+    "shareNamedHint": "Everyone who has access to My List, now and later, will see it but can't change it. Their app must be up to date.",
+    "shareNamedOn": "List shared",
+    "shareNamedStop": "Stop sharing",
+    "shareNamedBtn": "Share",
+    "shareNamedFailed": "Sharing was not changed. Please try again in a moment."
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -1391,10 +1405,18 @@
       "pesee": "Morning weigh-in",
       "peseeTitle": "Morning weigh-in",
       "peseeBody": "Log today's weight in a few seconds.",
-      "manqueeTitle": "Missed workout yesterday",
-      "manqueeBody": "Yesterday's workout wasn't done. Catch up today?",
+      "manqueeTitle": "Your workout",
+      "manqueeBody": "Your workout is ready whenever you are.",
       "repriseTitle": "Ready to get back to it?",
-      "repriseBody": "Your program is waiting for you in Workouts, nice and easy."
+      "repriseBody": "Your program is waiting for you in Workouts, nice and easy.",
+      "proposeSeance": "A reminder on workout days?",
+      "proposeSeanceAide": "Before your usual time",
+      "proposeRepas": "A reminder to prepare your meal?",
+      "proposeRepasAide": "At 7 pm the day before, if a dish needs preparing ahead",
+      "proposeOui": "Yes",
+      "proposeNon": "No thanks",
+      "proposeOk": "Reminder on",
+      "proposeOkAide": "Change it anytime in Settings"
     },
     "nav": {
       "week": "My week",
@@ -1950,7 +1972,13 @@
           "weeks_one": "week in a row",
           "weeks_other": "weeks in a row",
           "nextMilestone_one": "{{count}} more meal to reach {{palier}} meals.",
-          "nextMilestone_other": "{{count}} more meals to reach {{palier}} meals."
+          "nextMilestone_other": "{{count}} more meals to reach {{palier}} meals.",
+          "semaine_one": "This week: {{faits}} of {{count}} meal",
+          "semaine_many": "This week: {{faits}} of {{count}} meals",
+          "semaine_other": "This week: {{faits}} of {{count}} meals",
+          "capAtteint_one": "{{count}} meal milestone reached",
+          "capAtteint_many": "{{count}} meals milestone reached",
+          "capAtteint_other": "{{count}} meals milestone reached"
         },
         "quit": {
           "title": "Leave the recipe?",
@@ -4154,7 +4182,44 @@
       "compo_surtitre": "Preparing your programme",
       "surMesure_surtitre": "Custom workout",
       "surMesure_question": "What do you want to work on?",
-      "surMesure_idees": "Or pick an idea"
+      "surMesure_idees": "Or pick an idea",
+      "serie_repos": "Rest day planned, your streak is safe",
+      "serie_repos_zero": "Your streak will start with your next session",
+      "bilan_objectif": "Weekly goal reached. Great consistency!",
+      "fete_titre": "New medal!",
+      "fete_titre_plusieurs": "New medals!",
+      "fete_ok": "Great",
+      "compo_voir": "See my program",
+      "compo_ajouter": "Add age and weight (optional)",
+      "serie_prochain_one": "Next milestone: {{count}} week",
+      "serie_prochain_other": "Next milestone: {{count}} weeks",
+      "serie_total_one": "{{count}} session in total",
+      "serie_total_other": "{{count}} sessions in total",
+      "bilan_seances_one": "{{count}} session this week",
+      "bilan_seances_other": "{{count}} sessions this week",
+      "bilan_semaine_one": "{{count}} of {{goal}} sessions this week",
+      "bilan_semaine_other": "{{count}} of {{goal}} sessions this week",
+      "bilan_serie_one": "{{count}} week in a row",
+      "bilan_serie_other": "{{count}} weeks in a row",
+      "fete_cap_one": "{{count}} week milestone reached",
+      "fete_cap_other": "{{count}} week milestone reached",
+      "co_titre": "Build my week",
+      "co_tout": "Shuffle everything",
+      "co_full": "Full",
+      "co_haut": "Upper",
+      "co_bas": "Lower",
+      "co_ajouter": "Add a workout",
+      "co_repos": "Make it a rest day",
+      "co_choisir": "Choose",
+      "co_hasard": "Random",
+      "co_vide": "Choose, or leave it to chance",
+      "co_autre": "Another random exercise",
+      "co_retirer": "Remove",
+      "co_utiliser": "Use my week",
+      "co_aucunJour": "Add at least one workout",
+      "co_jourVide": "{{jour}}: add some exercises",
+      "co_undo": "Week saved",
+      "co_prev": "Before your custom week"
     },
     "courses": {
       "byAisle": "By aisle",
@@ -4426,7 +4491,7 @@
       "accRepas": "Meals followed {{x}} of {{y}}",
       "acc_eau": "Water goal reached",
       "acc_pesee": "Weighed in",
-      "serieAide": "A day counts as a success with at least 3 of 4 ticks.",
+      "serieAide": "A day counts as a success with meals, water and at least one other tick.",
       "voirTableau": "See the progress dashboard",
       "tableau": "Progress",
       "retour": "Back",
@@ -4516,7 +4581,13 @@
       "graphe_stable": "Stable.",
       "grapheVide": "No data yet.",
       "repasSur_one": "{{x}} of {{count}} meal",
-      "repasSur_other": "{{x}} of {{count}} meals"
+      "repasSur_other": "{{x}} of {{count}} meals",
+      "fete_eau": "Water goal reached. Well done!",
+      "fete_journee": "Great day, your essentials are done!",
+      "fete_continuer": "Continue",
+      "fete_palier_one": "{{count}} successful day. What great momentum!",
+      "fete_palier_many": "{{count}} successful days. What great momentum!",
+      "fete_palier_other": "{{count}} successful days. What great momentum!"
     },
     "demander": {
       "titre": "Ask",
@@ -5186,6 +5257,16 @@
       "voir": "See my menus",
       "nPers": "{{n}} people",
       "nRepas": "{{n}} meals"
+    },
+    "semaineRecue": {
+      "titre": "Shared week",
+      "chargement": "Loading the week",
+      "catalogue": "Some dishes can't be shown right now.",
+      "expireTitre": "This link is no longer available",
+      "expireTexte": "A new link can be sent to you at any time.",
+      "attenteTitre": "Week unavailable right now",
+      "horsLigne": "Check your connection, then try again.",
+      "occupe": "Try again a little later."
     }
   },
   "counts": {
@@ -5314,7 +5395,25 @@
     "venduParVia": "Sold by {{boutique}} via Pearl Streets",
     "retractationInfo": "14-day right of withdrawal for deliveries, except for legal exceptions (fresh or perishable products, personalised items…).",
     "retractationDetailsCgv": "Details in the Terms of Sale.",
-    "debiteEnEuros": "Converted amounts are for reference only. Payment is charged in euros: {{montant}}"
+    "debiteEnEuros": "Converted amounts are for reference only. Payment is charged in euros: {{montant}}",
+    "aCommanderAilleurs": "Order in Pearl Streets",
+    "livraisonAilleurs": "For delivery, order in Pearl Streets",
+    "aRecomposer": "Customise it again in Pearl Streets",
+    "articleEpuise": "Sold out for now",
+    "boutiqueEnPause": "Shop closed for now",
+    "optionAChoisir": "Choose an option on the product page",
+    "articleIndisponible": "Unavailable for now",
+    "changementRefuse": "This change could not be made. Your cart is up to date.",
+    "quantiteDisponible": "Available quantity: {{qte}}. Your cart is up to date.",
+    "panierAJour": "Your cart has been updated",
+    "panierAJourTexte": "Check your items and the total, then confirm.",
+    "enregistree": "Order saved",
+    "pourboireEnvoye": "Tip sent",
+    "noteEnregistree": "Thank you, your rating has been saved",
+    "prevenirQuestion": "Would you like to know when your order is ready?",
+    "mePrevenir": "Notify me",
+    "drivePourTous": "Drive applies to all your items from {{boutique}}. Select them all, or choose standard pickup.",
+    "autresArticles": "You have other items from {{boutique}} in your cart. Order them together, or finish in Pearl Streets."
   },
   "rayons": {
     "titre": "Aisles",
@@ -5573,7 +5672,10 @@
     "compatibleAndroid": "Works with: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "No data read. Check Settings > Health > Pearl List.",
     "aucuneDonneeAndroid": "No data read. Check the Pearl List permissions in Health Connect.",
-    "ouvrirReglages": "Open settings"
+    "ouvrirReglages": "Open settings",
+    "ecrire": "Save my workouts to Apple Health",
+    "ecrireAide": "Your upcoming strength workouts. If you turn this off, those already sent stay. A workout deleted from the log on this phone is also deleted from Apple Health.",
+    "ecrireRefus": "Allow writing in Settings > Health > Pearl List."
   },
   "suivi": {
     "peseeSante": "Weigh-in imported from your connected health data"
@@ -5644,6 +5746,7 @@
     "autre": "The order at {{boutique}} couldn't be created. You have not been charged. Please try again.",
     "paiementEnCours": "Your payment to {{boutique}} is being confirmed by the bank. You won't be charged twice. Try again in a few minutes.",
     "verification": "We couldn't check your order with {{boutique}}. Nothing new has been charged. Try again in a moment.",
-    "dejaPayee": "Your order with {{boutique}} is already paid, you'll find it in My orders. Check your cart before ordering again."
+    "dejaPayee": "Your order with {{boutique}} is already paid, you'll find it in My orders. Check your cart before ordering again.",
+    "panierChange": "Your cart at {{boutique}} has just been updated. Nothing was charged. Check it, then confirm."
   }
 }

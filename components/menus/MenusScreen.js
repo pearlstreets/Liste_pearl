@@ -63,6 +63,7 @@ const ExpressScreen = paresseux(() => require('./ExpressScreen').default);
 const RecipeEditScreen = paresseux(() => require('./RecipeEditScreen').default);
 const SettingsScreen = paresseux(() => require('./SettingsScreen').default);
 const SharedWeekScreen = paresseux(() => require('./SharedWeekScreen').default);
+const SemaineRecueScreen = paresseux(() => require('./SemaineRecueScreen').default);
 const MonthScreen = paresseux(() => require('./MonthScreen').default);
 
 // Menus = les recettes seulement : Ma semaine (ouverte directement, sans l'ancien Accueil) et Recettes. Muscu a
@@ -253,8 +254,8 @@ function Inner({ navigation, route }) {
   // n'est jamais remplacée sous elle (le brouillon serait perdu sans confirmation).
   const saisieOuverte = stack.length > 0 && stack[stack.length - 1].type === 'recipeEdit';
 
-  // Lien universel (https://pearlstreets.com/list/...) : la recette s'ouvre ; une semaine ou une invitation
-  // ouvre la semaine partagée en famille.
+  // Lien universel (https://pearlstreets.com/list/...) : la recette s'ouvre ; une semaine reçue s'ouvre en
+  // lecture ; une invitation ouvre la semaine partagée en famille.
   useEffect(() => {
     if (!ready || !onboarded || saisieOuverte) return undefined;
     const ouvrir = () => {
@@ -263,6 +264,8 @@ function Inner({ navigation, route }) {
       if (d.type === 'recette') {
         setTab('week');
         setStack(recipeById.has(d.id) ? [{ type: 'recipe', id: d.id }] : []);
+      } else if (d.type === 'semaine') {
+        setStack([{ type: 'receivedWeek', code: d.id }]);
       } else {
         setStack([{ type: 'sharedWeek' }]);
       }
@@ -513,6 +516,9 @@ function Inner({ navigation, route }) {
           {top.type === 'settings' ? <SettingsScreen onClose={pop} /> : null}
           {top.type === 'sharedWeek' ? (
             <SharedWeekScreen weeks={sharedWeeks} onClose={pop} />
+          ) : null}
+          {top.type === 'receivedWeek' ? (
+            <SemaineRecueScreen key={top.code} code={top.code} onClose={pop} onComposer={goWeek} />
           ) : null}
         </View>
       ) : null}

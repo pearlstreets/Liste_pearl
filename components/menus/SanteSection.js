@@ -1,19 +1,100 @@
-// Réglages : connexion à Apple Santé (iOS) ou Health Connect (Android). Lecture seule, sur l'appareil.
+// Réglages : connexion à Apple Santé (iOS) ou Health Connect (Android). Lecture, sur l'appareil,
+// et sur iPhone l'enregistrement des séances Muscu terminées dans Apple Santé (éteint par défaut).
 // Sans le module natif (ancien binaire), la section n'apparaît pas.
 import React, { useCallback, useEffect, useState } from 'react';
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { AppState, Linking, Text, View } from 'react-native';
 import { SectionTitle, PrimaryButton, GhostButton } from './ui';
+import { Ligne } from './RemindersSection';
+import { creerStyles } from '../ui/apparence';
 import useT from './useT';
 import { T } from './theme';
 import {
+  activerEcriture,
+  arreterEcriture,
   connecteSansDonnee,
   deconnecter,
   demanderAcces,
+  ecriturePossible,
   estConnecte,
+  etatEcriture,
   moduleNatifPresent,
   sourceSante,
   synchroniser,
 } from '../../services/sante';
+
+/** Enregistrer ses séances dans Apple Santé : l'autorisation n'est demandée qu'en allumant l'interrupteur. */
+function EcritureSeances() {
+  const t = useT();
+  const [active, setActive] = useState(false);
+  const [occupe, setOccupe] = useState(false);
+  const [raison, setRaison] = useState(null); // null | 'refus' | 'indisponible'
+
+  useEffect(() => {
+    let vivant = true;
+    const relire = () =>
+      etatEcriture().then((e) => {
+        if (!vivant) return;
+        setActive(e.active);
+        setRaison((r) => (e.active ? null : e.refus ? 'refus' : r));
+      });
+    relire();
+    // Retour des réglages du téléphone : l'autorisation a pu changer.
+    const abo = AppState.addEventListener('change', (etat) => etat === 'active' && relire());
+    return () => {
+      vivant = false;
+      abo.remove();
+    };
+  }, []);
+
+  const changer = async (on) => {
+    if (occupe) return;
+    setRaison(null);
+    if (!on) {
+      setActive(false);
+      await arreterEcriture();
+      return;
+    }
+    setOccupe(true);
+    const r = await activerEcriture();
+    setActive(r.ok);
+    setRaison(r.raison);
+    setOccupe(false);
+  };
+
+  return (
+    <View style={s.ecriture}>
+      <Ligne
+        label={t('sante.ecrire', { defaultValue: 'Enregistrer mes séances dans Apple Santé' })}
+        hint={t('sante.ecrireAide', {
+          defaultValue:
+            "Vos prochaines séances de musculation. Si vous arrêtez, celles déjà envoyées restent. Une séance supprimée du journal sur ce téléphone l'est aussi dans Apple Santé.",
+        })}
+        on={active || occupe}
+        onChange={changer}
+      />
+      {raison ? (
+        <View accessibilityLiveRegion="polite">
+          <Text style={s.hint}>
+            {raison === 'refus'
+              ? t('sante.ecrireRefus', {
+                  defaultValue: "Autorisez l'écriture dans Réglages > Santé > Pearl List.",
+                })
+              : t('sante.indisponible', {
+                  defaultValue: "Cette fonction n'est pas disponible sur cet appareil.",
+                })}
+          </Text>
+          {raison === 'refus' ? (
+            <GhostButton
+              icon="settings-outline"
+              label={t('sante.ouvrirReglages', { defaultValue: 'Ouvrir les réglages' })}
+              onPress={() => Linking.openSettings().catch(() => {})}
+            />
+          ) : null}
+        </View>
+      ) : null}
+    </View>
+  );
+}
 
 export default function SanteSection() {
   const t = useT();
@@ -157,13 +238,15 @@ export default function SanteSection() {
               defaultValue: "Activez le partage vers Health Connect dans l'app de votre montre ou balance.",
             })}
       </Text>
+      {ecriturePossible() ? <EcritureSeances /> : null}
     </>
   );
 }
 
-const s = StyleSheet.create({
+const s = creerStyles(() => ({
   bloc: { marginTop: 10 },
   vide: { marginBottom: 6 },
   hint: { fontSize: 13, color: T.muted, lineHeight: 18 },
   ok: { fontSize: 14, color: T.ink, lineHeight: 20, marginBottom: 6 },
-});
+  ecriture: { marginTop: 16, paddingTop: 8, borderTopWidth: 1, borderTopColor: T.border },
+}));

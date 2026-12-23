@@ -2,7 +2,7 @@
 // créneaux, instructions d'adresse, prix au kilo ou au litre, suggestions).
 // Aucune dépendance React : testées dans __tests__/panier-parcours.test.js.
 
-import { memeArticle } from '../../../lib/panier';
+import { memeArticle, positionArticle } from '../../../lib/panier';
 import { plafonner } from '../../../lib/variantes';
 import { sansMotRepete } from '../../../lib/adresse';
 import { driveActifBoutique, vitrinesDrive } from '../../../lib/drive';
@@ -82,8 +82,9 @@ export function modeImpose(restrictions, mode) {
 }
 
 // Sélection du panier après relecture : un article déjà présent garde sa
-// coche (même article au sens de memeArticle), seul un nouvel article est
-// coché d'office. Sélection indexée par position, comme l'écran.
+// coche (même article au sens de memeArticle), seul un nouvel article ajouté
+// ici est coché d'office : une ligne venue de Pearl Streets arrive décochée, une
+// ligne bloquée le reste. Sélection indexée par position, comme l'écran.
 export function selectionConservee(anciens, ancienneSelection, nouveaux) {
   const avant = Array.isArray(anciens) ? anciens : [];
   const sel = ancienneSelection && typeof ancienneSelection === 'object' ? ancienneSelection : {};
@@ -93,9 +94,9 @@ export function selectionConservee(anciens, ancienneSelection, nouveaux) {
     const j = avant.findIndex((a, k) => !pris.has(k) && memeArticle(a, it));
     if (j >= 0) {
       pris.add(j);
-      out[i] = !!sel[j];
+      out[i] = !!sel[j] && !it.bloque;
     } else {
-      out[i] = true;
+      out[i] = !(it && (it.bloque || it.origine === 'serveur'));
     }
   });
   return out;
@@ -106,7 +107,7 @@ export function selectionConservee(anciens, ancienneSelection, nouveaux) {
 // ne fait jamais retirer l'article voisin. Panier rendu tel quel si absent.
 export function retirerArticle(panier, cible) {
   const base = Array.isArray(panier) ? panier : [];
-  const i = cible ? base.findIndex((it) => memeArticle(it, cible)) : -1;
+  const i = cible ? positionArticle(base, cible) : -1;
   if (i < 0) return base;
   return base.filter((_, k) => k !== i);
 }
@@ -115,7 +116,7 @@ export function retirerArticle(panier, cible) {
 // plus le stock de l'option gardé à l'ajout (maxQty).
 export function changerQuantite(panier, cible, delta) {
   const base = Array.isArray(panier) ? panier : [];
-  const i = cible ? base.findIndex((it) => memeArticle(it, cible)) : -1;
+  const i = cible ? positionArticle(base, cible) : -1;
   if (i < 0) return base;
   const d = Number(delta) || 0;
   return base.map((it, k) => (k === i ? { ...it, qty: plafonner(Math.max(1, (it.qty || 1) + d), it.maxQty) } : it));
@@ -131,7 +132,8 @@ export function prixCatalogueAppliques(panier, catalogues) {
   const cats = catalogues && typeof catalogues === 'object' ? catalogues : {};
   const changes = [];
   const out = base.map((it) => {
-    if (!it || it.productId == null || it.companyId == null) return it;
+    // Ligne du compte : son prix vient du panier relu (option, suppléments, mode).
+    if (!it || it.productId == null || it.companyId == null || it.cartId != null || it.commande != null) return it;
     const liste = cats[String(it.companyId)];
     if (!Array.isArray(liste)) return it;
     const p = liste.find((x) => x && x.id != null && String(x.id) === String(it.productId));

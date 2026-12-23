@@ -1,6 +1,7 @@
 import React from "react";
 import { annulationPossible } from "../../../lib/annulation";
 import { ajouterAuPanier, champsCommande } from "../../../lib/panier";
+import { modifierPanier } from "../../../lib/panierServeur";
 import { avecOptions, choisirOption, optionsManquantes, sansOptionConnue } from "../../../lib/recommander";
 import { cleVariante, optionEpuisee } from "../../../lib/variantes";
 import { getProductOptions } from "../../../services/products";
@@ -12,7 +13,6 @@ import { Alert, View, Text, TouchableOpacity, FlatList, ActivityIndicator, Scrol
 import { useGlisserPourFermer, ZoneFermer } from "../../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "./PoigneePage";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
 import { SERIF, TAILLES, MARCHE, RAYON, TYPO } from "../../../components/ui/marche";
 import { lireDriveCommande, arriveePossible } from "../../../lib/drive";
@@ -20,10 +20,10 @@ import { sansMotRepete } from "../../../lib/adresse";
 import { THEME } from "../../../components/commun/theme";
 import { ProductThumb } from "../../../components/commun/ProductImage";
 import { Square } from "../../../components/commun/Coches";
-import { KEY_CART } from "../../../lib/constants";
 import { profStyles } from "../../profile/profStyles";
 import { fmtDate, cleanPickupDate } from "./useCommandes";
 import TexteEquilibre from "../../../components/ui/TexteEquilibre";
+import Toast from "../../../components/ui/Toast";
 import { demanderAvisApresMoment, signalerPaiement } from "../../../services/avisStore";
 import { allerA } from "../../../app/onglets";
 
@@ -35,10 +35,10 @@ const numeroAppel = (n) => String(n || '').replace(/[^\d+]/g, '');
 const ZONE_FERMER = { marginTop: -8, marginBottom: -8 };
 
 export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecommande }) {
-  const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
+  const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, merci, submitPostTip, submitRating, submitReport, annulation, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
   const [optionsEnLecture, setOptionsEnLecture] = React.useState(false);
   // Commande livrée ouverte : avis sur le store proposé après un court instant, au plus une fois tous les
-  // 120 jours (services/avisStore.js), jamais pendant le paiement d'un pourboire.
+  // 120 jours (services/avisStore.js), jamais pendant le paiement d'un pourboire ni après un merci.
   const stDetail = detailOrder ? (deliveryStatuses[detailOrder.id]?.status || detailOrder.deliveryStatus) : null;
   const livree = !!detailOrder && detailOrder.mode === 'delivery'
     && (stDetail === 'delivered' || stDetail === DELIVERY_STATUS.DELIVERED);
@@ -47,10 +47,10 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
     return () => signalerPaiement('pourboire', false);
   }, [tipLoading]);
   React.useEffect(() => {
-    if (!livree || tipLoading) return undefined;
+    if (!livree || tipLoading || merci) return undefined;
     const id = setTimeout(() => { demanderAvisApresMoment({ moment: 'commandeLivree' }).catch(() => {}); }, 3000);
     return () => clearTimeout(id);
-  }, [livree, tipLoading]);
+  }, [livree, tipLoading, merci]);
   // Feuille « Recommander » : toucher le haut ou la glisser vers le bas la ferme (même geste partout).
   const glisserRecommander = useGlisserPourFermer(() => setReorderVisible(false));
   // Page du détail : poignée en haut, la toucher ou glisser la page vers le bas la ferme (comme la flèche).
@@ -401,6 +401,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
           )}
 
         </SafeAreaView>
+        <Toast visible={!!merci && merci.visible} message={merci ? merci.texte : ''} />
         </Animated.View>
       </Modal>
 
@@ -483,9 +484,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   const sansOption = optionsManquantes(reorderItems);
                   if (sansOption.length) { Alert.alert(t('stock.chooseOption', 'Choisissez une option'), sansOption.join('\n')); return; }
                   // Panier existant GARDÉ : les articles recommandés s'y ajoutent.
-                  let existant = [];
-                  try { const rawC = await AsyncStorage.getItem(KEY_CART); const luC = rawC ? JSON.parse(rawC) : []; if (Array.isArray(luC)) existant = luC; } catch (e) {}
-                  await AsyncStorage.setItem(KEY_CART, JSON.stringify(ajouterAuPanier(existant, selected)));
+                  await modifierPanier((existant) => ajouterAuPanier(existant, selected), { secours: [] });
                   DeviceEventEmitter.emit('CART_UPDATED');
                   // Close everything at once and navigate
                   setReorderVisible(false);

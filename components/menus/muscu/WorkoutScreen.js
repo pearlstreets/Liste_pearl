@@ -47,6 +47,7 @@ import {
   ChipToggle,
   ask as askNative,
   RingTimer,
+  useRangeeSens,
 } from './kit';
 import PastillesConseils from './PastillesConseils';
 import PastillesSeries from './PastillesSeries';
@@ -145,6 +146,13 @@ import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises'
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
 import { marquerSeanceAffichee } from '../../../lib/menus/muscuResume';
+import { cleObjectif, objectifAFeter, resumeAccueil } from '../../../lib/menus/muscuAccueil';
+import { mondayISO } from '../../../lib/menus/weeks';
+import { claimProposal } from '../../../services/partageMenus';
+import { noterBilan, noterFete } from '../../../services/muscuFetes';
+import { BarreSemaine } from './CarteSemaine';
+import { couleursFete } from './MedaillesSerie';
+import CarteRappel from '../CarteRappel';
 import { actionFlecheGauche, actionValider, lireEchauffements, noterEchauffements, sonPendantSerie } from './seanceRegles';
 import { creerStyles, selonMode } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -264,20 +272,111 @@ function BadgeRecord({ top, t }) {
   );
 }
 
-function Summary({ result, onClose, insets }) {
-  const { t, exName, fmt, profile, weekdays, lang, log } = useMuscu();
-  // Apparition du bilan : seul son du bilan, avec une vibration de réussite.
+/**
+ * La semaine dans le bilan : barre en segments, séances sur l'objectif, puis semaines d'affilée. Objectif tout juste
+ * atteint : ligne dorée en ressort, une fois par semaine. La clé est réservée ici, la carte « Cette semaine » ne
+ * refait donc pas la fête au retour ; ni son ni vibration de plus que ceux du bilan.
+ * onDecision(fete) : dit au bilan si l'objectif est fêté maintenant.
+ */
+function SemaineBilan({ session, reduit, onDecision }) {
+  const { t, log, profile, personneId } = useMuscu();
+  const rangee = useRangeeSens();
+  const resume = useMemo(
+    () => resumeAccueil(log, profile.trainDays, session.date),
+    [log, profile.trainDays, session.date]
+  );
+  const { seances, objectif, semaines } = resume;
+  const aFeter = objectifAFeter(log, profile.trainDays, session.date);
+  // null : réponse pas encore connue (la place de la ligne est gardée, rien ne saute).
+  const [fete, setFete] = useState(aFeter ? null : false);
   useEffect(() => {
+    if (!aFeter) return undefined;
+    let vivant = true;
+    const lundi = mondayISO(new Date(`${session.date}T12:00:00`));
+    claimProposal(cleObjectif(lundi, personneId)).then((ok) => {
+      if (ok) noterFete(session.date);
+      if (vivant) setFete(ok);
+    });
+    return () => {
+      vivant = false;
+    };
+    // Une seule fois, au montage du bilan.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (fete !== null) onDecision(fete);
+  }, [fete, onDecision]);
+  const echelle = useRef(new Animated.Value(1)).current;
+  useLayoutEffect(() => {
+    if (!fete || reduit !== false) return undefined;
+    echelle.setValue(0.8);
+    const a = Animated.spring(echelle, { toValue: 1, ...RESSORT_REBOND, useNativeDriver: true });
+    a.start();
+    return () => {
+      a.stop();
+      echelle.setValue(1);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fete]);
+  return (
+    <View style={s.semBox}>
+      <BarreSemaine seances={seances} objectif={objectif} atteint={aFeter} style={s.semBarre} />
+      <Text style={s.semTxt} maxFontSizeMultiplier={1.3}>
+        {seances > objectif
+          ? t('muscu.bilan_seances', {
+              count: seances,
+              defaultValue: '{{count}} séances cette semaine',
+            })
+          : t('muscu.bilan_semaine', {
+              count: seances,
+              goal: objectif,
+              defaultValue: '{{count}} séances sur {{goal}} cette semaine',
+            })}
+      </Text>
+      {fete === false ? (
+        semaines > 0 ? (
+          <Text style={s.semSerie} maxFontSizeMultiplier={1.3}>
+            {t('muscu.bilan_serie', {
+              count: semaines,
+              defaultValue: "{{count}} semaines d'affilée",
+            })}
+          </Text>
+        ) : null
+      ) : (
+        <Animated.View
+          style={[s.semOr, rangee, { opacity: fete ? 1 : 0, transform: [{ scale: echelle }] }]}
+          accessibilityElementsHidden={!fete}
+          importantForAccessibility={fete ? 'auto' : 'no-hide-descendants'}
+        >
+          <Ionicons name="ribbon" size={20} color={selonMode('#BA7517', '#FFC83D')} />
+          <Text style={s.semOrTxt} maxFontSizeMultiplier={1.3}>
+            {t('muscu.bilan_objectif', 'Objectif de la semaine atteint. Belle régularité !')}
+          </Text>
+        </Animated.View>
+      )}
+    </View>
+  );
+}
+
+function Summary({ result, onClose, insets }) {
+  const { t, exName, fmt, profile, weekdays, lang, log, personneId } = useMuscu();
+  const { session, prs } = result;
+  // Séance faite « quand même » un jour de repos : bilan sobre, sans fête ni bloc de la semaine.
+  const sobre = session.horsPlan === true;
+  // Apparition du bilan : seul son du bilan, avec une vibration de réussite. Aucune autre fenêtre de fête ensuite.
+  useEffect(() => {
+    noterBilan();
+    if (sobre) return;
     jouerSon('fin_seance');
     succes();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const { session, prs } = result;
   // Petit écran (moins de 700 de haut) : image du bilan moins haute, les chiffres restent visibles.
   const { height: hauteurBilan } = useWindowDimensions();
   const st = sessionStats(session);
   // Animations du bilan : trophée en rebond, confettis, chiffres comptés (format final inchangé).
   const reduit = useMouvementReduit();
-  const trophee = useRebondArrivee(reduit);
+  const trophee = useRebondArrivee(sobre ? true : reduit);
   const pret = useApresMontage();
   const cleBilan = `bilan:${session.id}`;
   const minutesC = useCompteur(st.minutes, { cle: `${cleBilan}:min`, delai: 150, reduit });
@@ -288,6 +387,8 @@ function Summary({ result, onClose, insets }) {
   // Comparaison avec la dernière séance du même jour de programme (rien sans séance précédente).
   const cmp = useMemo(() => compareWithLast(log, session), [log, session]);
   const [detail, setDetail] = useState(null);
+  // null : objectif de la semaine pas encore décidé ; fêté : le rappel attend la fin suivante.
+  const [objectifFete, setObjectifFete] = useState(null);
   const unitTxt = (p, v) =>
     p.unit === 'kg'
       ? `${fmt(v, 2)} kg`
@@ -352,6 +453,11 @@ function Summary({ result, onClose, insets }) {
               : t('muscu.av_wk_no_record_sub')}
           </Text>
         </ImageBackground>
+        {sobre ? null : (
+          <SemaineBilan session={session} reduit={reduit} onDecision={setObjectifFete} />
+        )}
+        {/* Rappel de la personne principale seulement : il suit sa fiche. */}
+        {sobre || personneId ? null : <CarteRappel type="seance" actif={objectifFete === false} />}
         {offerPr ? (
           <ShareLink
             label={t('viral.prShare')}
@@ -450,7 +556,11 @@ function Summary({ result, onClose, insets }) {
         <BlackButton label={t('muscu.wk_close')} onPress={onClose} />
       </View>
       {/* Confettis une fois à l'arrivée du bilan (couche décorative, ne bloque pas le toucher) */}
-      <Celebration visible={pret && reduit === false} taille="grande" />
+      <Celebration
+        visible={!sobre && pret && reduit === false}
+        taille="grande"
+        couleurs={couleursFete()}
+      />
       <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
     </View>
   );
@@ -623,7 +733,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [log, startedAt, exKey]);
-  // Flamme de l'en-tête : séances faites au total (même donnée que la médaille « N séances »).
+  // Séances faites au total (sans flamme : la flamme veut dire « semaines d'affilée »).
   const nbSeances = useMemo(() => trainingStats(log).total, [log]);
   // Records des séances d'avant, lus une fois par séance : record battu en direct (pastille et vibration).
   const prevRecs = useMemo(() => records(log, startedAt || Infinity), [log, startedAt]);
@@ -1964,7 +2074,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   </TouchableOpacity>
                 ) : null}
               </View>
-              {/* Consignes (niveau, repos, effort) et flamme : en bas, pour garder le haut simple (16/12) */}
+              {/* Consignes (niveau, repos, effort) et total des séances : en bas, pour garder le haut simple (16/12) */}
               <View style={s.labelRow}>
                 <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
                   {cx.superset ? (
@@ -1977,12 +2087,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 </View>
                 {nbSeances > 0 ? (
                   <View
-                    style={s.flamme}
+                    style={s.total}
                     accessible
-                    accessibilityLabel={t('muscu.serie_medaille_total', { count: nbSeances, n: nbSeances })}
                   >
-                    <Text style={s.flammeTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                      {`🔥 ${t('muscu.serie_medaille_total', { count: nbSeances, n: nbSeances })}`}
+                    <Text style={s.totalTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                      {t('muscu.serie_total', {
+                        count: nbSeances,
+                        defaultValue: '{{count}} séances au total',
+                      })}
                     </Text>
                   </View>
                 ) : null}
@@ -2487,7 +2599,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
 const s = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: A.bg },
-  flamme: {
+  total: {
     minHeight: 32,
     paddingHorizontal: ESPACE.s,
     marginRight: ESPACE.s,
@@ -2495,7 +2607,7 @@ const s = creerStyles(() => ({
     backgroundColor: A.greenPale,
     justifyContent: 'center',
   },
-  flammeTxt: { ...TYPO.boutonPetit, color: A.ink, fontVariant: ['tabular-nums'] },
+  totalTxt: { ...TYPO.boutonPetit, color: A.ink, fontVariant: ['tabular-nums'] },
   pour: {
     ...TYPO.boutonPetit,
     color: A.muted,
@@ -2749,7 +2861,19 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     padding: ESPACE.xl,
   },
-  cfBox: { backgroundColor: A.bg, borderRadius: RAYON.grand, padding: 20 },
+  // Pas de voile sombre derrière : un trait fin et une ombre détachent la fenêtre de l'écran.
+  cfBox: {
+    backgroundColor: A.bg,
+    borderRadius: RAYON.grand,
+    padding: 20,
+    borderWidth: StyleSheet.hairlineWidth * 2,
+    borderColor: A.line,
+    shadowColor: '#000',
+    shadowOpacity: 0.16,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 12,
+  },
   // Poignée en haut de la fenêtre centrée : prend la place du haut du rembourrage.
   cfZone: { minHeight: 0, paddingTop: 0, paddingBottom: ESPACE.m, marginTop: -ESPACE.m },
   // Poignée en haut de la séance : à la place des 10 pt au-dessus de l'en-tête (même hauteur au total).
@@ -2795,6 +2919,32 @@ const s = creerStyles(() => ({
     marginTop: ESPACE.s,
   },
   sumHeroSub: { fontSize: 14, color: A.greenLight, marginTop: 4, textAlign: 'center' },
+  // La semaine, sous le trophée : même carte que les chiffres.
+  semBox: {
+    marginTop: ESPACE.m,
+    padding: ESPACE.l,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  },
+  semBarre: { marginTop: 0 },
+  semTxt: { fontSize: 16, fontWeight: '700', color: A.ink, marginTop: ESPACE.m },
+  semSerie: { fontSize: 14, fontWeight: '600', color: A.muted, marginTop: 2 },
+  semOr: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    columnGap: ESPACE.s,
+    marginTop: ESPACE.m,
+    paddingVertical: 9,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.petit,
+    backgroundColor: selonMode('#FFE2A8', 'rgba(255,200,61,0.18)'),
+  },
+  semOrTxt: { flex: 1, fontSize: 14, fontWeight: '700', color: selonMode('#633806', '#FFE2A0') },
   sumStats: {
     flexDirection: 'row',
     alignSelf: 'stretch',

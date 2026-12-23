@@ -124,11 +124,65 @@ function EnvoiMessage({ t, texte }) {
   );
 }
 
+// Ce que verra la personne invitée : « Ma liste », les listes nommées partagées, la semaine si elle l'est.
+function CeQuElleVerra({ t, listes, repas }) {
+  const lignes = [
+    { cle: 'maListe', icone: 'list', texte: t('tabs.myList') },
+    ...listes.map((l) => ({ cle: `l-${l.id}`, icone: 'list', texte: l.name })),
+    ...(repas ? [{ cle: 'repas', icone: 'restaurant-outline', texte: t('listScreen.inviteRepas', 'Vos repas de la semaine') }] : []),
+  ];
+  return (
+    <View style={{ marginBottom: 12 }}>
+      <TexteEquilibre style={{ color:THEME.muted, fontWeight:'600' }}>{t('listScreen.inviteVoit', 'La personne verra :')}</TexteEquilibre>
+      {lignes.map((l) => (
+        <View key={l.cle} style={{ flexDirection:'row', alignItems:'center', marginTop:6 }}>
+          <Ionicons name={l.icone} size={16} color={THEME.brandDark} />
+          <Text style={{ flex:1, marginStart:8, fontSize:14, color:THEME.ink }} numberOfLines={2}>{l.texte}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+// Liste nommée : visible ou non par les personnes qui ont accès à « Ma liste ». `actif` null : pas encore lu.
+function PartageListeNommee({ t, partageListe }) {
+  const { actif, occupe, onChanger } = partageListe;
+  return (
+    <View style={{ marginBottom: actif ? 24 : 0 }}>
+      <Text style={[lstyles.sectionTitre, { marginTop: 0 }]}>{t('listScreen.shareNamedTitle', 'Partager cette liste')}</Text>
+      <TexteEquilibre style={{ color:THEME.faint, marginBottom:12 }}>
+        {t('listScreen.shareNamedHint', 'Toutes les personnes qui ont accès à Ma Liste, aujourd\'hui et plus tard, la verront sans pouvoir la modifier. Leur app doit être à jour.')}
+      </TexteEquilibre>
+      {actif === null ? (
+        <ActivityIndicator style={{ height:TAILLES.bouton }} color={THEME.brand} />
+      ) : actif ? (
+        <View style={{ flexDirection:'row', alignItems:'center' }}>
+          <Ionicons name="checkmark-circle" size={20} color={THEME.brandDark} />
+          <Text style={{ flex:1, marginStart:8, fontSize:14, fontWeight:'700', color:THEME.ink }} numberOfLines={2}>{t('listScreen.shareNamedOn', 'Liste partagée')}</Text>
+          <TouchableOpacity onPress={() => onChanger(false)} disabled={occupe} activeOpacity={0.7}
+            style={{ paddingHorizontal:8, minHeight:44, minWidth:44, alignItems:'center', justifyContent:'center' }}
+            accessibilityRole="button" accessibilityState={{ busy: occupe, disabled: occupe }}>
+            {occupe ? <ActivityIndicator size="small" color={THEME.muted} />
+              : <Text style={{ color:THEME.muted, ...TYPO.boutonPetit }} numberOfLines={1}>{t('listScreen.shareNamedStop', 'Ne plus partager')}</Text>}
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <TouchableOpacity onPress={() => onChanger(true)} disabled={occupe} activeOpacity={0.9} style={[lstyles.cta, occupe && { opacity:0.5 }]}
+          accessibilityRole="button" accessibilityState={{ busy: occupe, disabled: occupe }}>
+          {occupe ? <ActivityIndicator size="small" color={MARCHE.surAccent} /> : <Ionicons name="people-outline" size={18} color={MARCHE.surAccent} />}
+          <Text style={lstyles.ctaTxt} numberOfLines={1}>{t('listScreen.shareNamedBtn', 'Partager')}</Text>
+        </TouchableOpacity>
+      )}
+    </View>
+  );
+}
+
 // Feuille unique de partage : Envoyer par message, Inviter, Ont accès, puis Demandes reçues et
-// Utilisateurs bloqués. Seule « Ma liste » (par défaut) est partageable :
-// sur une autre liste, Inviter et Ont accès ne sont pas montrés.
+// Utilisateurs bloqués. Une invitation donne accès à « Ma liste » et aux listes nommées partagées. Sur une
+// liste nommée (`partageListe`), la partager d'abord ; Inviter et Ont accès viennent ensuite.
+// `partageable` : Inviter et Ont accès sont montrés.
 // `mode` : 'partage' | 'profilInvite'.
-export default function FeuillePartage({ t, mode, texteEnvoi, onFermer, onRetour, partageable, isLoggedIn, partage,
+export default function FeuillePartage({ t, mode, texteEnvoi, onFermer, onRetour, partageable, partageListe, listesPartagees = [], repasPartages, isLoggedIn, partage,
   profilPartage, granted, onRetirer, ouvrirProfilPartage, onConnexion, focusInvite,
   shareInputRef, shareInputKey, shareInput, onShareInputChange, submitShareRequest, shareSuggestions, pickShareUser, shareBusy }) {
   const { height } = useWindowDimensions();
@@ -143,10 +197,12 @@ export default function FeuillePartage({ t, mode, texteEnvoi, onFermer, onRetour
       <TeteFeuille t={t} titre={t('profile.listShares', 'Partage de listes')} onFermer={onFermer} />
       <ScrollView style={{ maxHeight: Math.max(320, height * 0.68) }} keyboardShouldPersistTaps="handled">
         {texteEnvoi ? <EnvoiMessage t={t} texte={texteEnvoi} /> : null}
+        {partageListe ? <PartageListeNommee t={t} partageListe={partageListe} /> : null}
         {partageable && (
           <>
-            <Text style={[lstyles.sectionTitre, { marginTop: 0 }]}>{t('listScreen.shareTitle', 'Partager ma liste')}</Text>
+            <Text style={[lstyles.sectionTitre, { marginTop: 0 }]}>{partageListe ? t('listScreen.grantedAdd', 'Ajouter une personne') : t('listScreen.shareTitle', 'Partager ma liste')}</Text>
             <TexteEquilibre style={{ color:THEME.faint, marginBottom:12 }}>{t('listScreen.shareHint', 'Email ou pseudo de la personne. Elle recevra une demande à accepter.')}</TexteEquilibre>
+            <CeQuElleVerra t={t} listes={listesPartagees} repas={repasPartages} />
             {!isLoggedIn && (
               <TouchableOpacity activeOpacity={0.8} accessibilityRole="button" onPress={onConnexion} style={lstyles.noteConnexion}>
                 <Ionicons name="information-circle-outline" size={18} color={THEME.brandDark} style={{ marginRight:8 }} />
@@ -207,7 +263,7 @@ export default function FeuillePartage({ t, mode, texteEnvoi, onFermer, onRetour
           </>
         )}
         {isLoggedIn && (
-          <View style={{ marginTop: partageable ? 24 : 0 }}>
+          <View style={{ marginTop: partageable || partageListe ? 24 : 0 }}>
             <DemandesPartageContenu t={t} partage={partage} styleTitre={lstyles.sectionTitre} />
           </View>
         )}

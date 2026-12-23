@@ -44,6 +44,7 @@
     "deleteListTitle": "Eliminare la lista",
     "deleteListConfirm": "Questa lista e il suo contenuto verranno eliminati.",
     "readOnlyShared": "Lista condivisa · sola lettura",
+    "readOnlyShort": "sola lettura",
     "share": "Condividere",
     "chooseList": "Scegliere una lista",
     "myLists": "Le mie liste",
@@ -133,7 +134,20 @@
     "achetesVoirTout": "Vedi tutto ({{count}})",
     "achetesVoirMoins": "Vedi meno",
     "viderAchetes": "Rimuovi gli acquistati",
-    "avancementCoches": "{{n}} di {{total}} spuntati"
+    "avancementCoches": "{{n}} di {{total}} spuntati",
+    "voirRepasCeSoir": "Vedere la cena di stasera",
+    "listeTerminee": "Lista completata, ottimo lavoro!",
+    "coursesTerminees_one": "Spesa completata, {{count}} articolo",
+    "coursesTerminees_many": "Spesa completata, {{count}} articoli",
+    "coursesTerminees_other": "Spesa completata, {{count}} articoli",
+    "inviteVoit": "La persona vedrà:",
+    "inviteRepas": "I Suoi pasti della settimana",
+    "shareNamedTitle": "Condividere questa lista",
+    "shareNamedHint": "Tutte le persone che hanno accesso a La mia Lista, ora e in futuro, la vedranno senza poterla modificare. La loro app deve essere aggiornata.",
+    "shareNamedOn": "Lista condivisa",
+    "shareNamedStop": "Non condividere più",
+    "shareNamedBtn": "Condividere",
+    "shareNamedFailed": "La condivisione non è stata modificata. Riprovi tra un istante."
   },
   "productsScreen": {
     "clickAndCollect": "Ordinare e ritirare",
@@ -1391,10 +1405,18 @@
       "pesee": "Pesata del mattino",
       "peseeTitle": "Pesata del mattino",
       "peseeBody": "Registra il peso di oggi in pochi secondi.",
-      "manqueeTitle": "Seduta saltata ieri",
-      "manqueeBody": "La seduta di ieri non è stata fatta. La recupera oggi?",
+      "manqueeTitle": "Il Suo allenamento",
+      "manqueeBody": "Il Suo allenamento è pronto quando vuole.",
       "repriseTitle": "Si riprende?",
-      "repriseBody": "Il suo programma la aspetta in Palestra, con calma."
+      "repriseBody": "Il suo programma la aspetta in Palestra, con calma.",
+      "proposeSeance": "Un promemoria nei giorni di allenamento?",
+      "proposeSeanceAide": "Prima del Suo orario abituale",
+      "proposeRepas": "Un promemoria per preparare il pasto?",
+      "proposeRepasAide": "Il giorno prima alle 19:00, se un piatto va preparato in anticipo",
+      "proposeOui": "Sì",
+      "proposeNon": "No, grazie",
+      "proposeOk": "Promemoria attivato",
+      "proposeOkAide": "Modificabile in ogni momento nelle impostazioni"
     },
     "nav": {
       "week": "La mia settimana",
@@ -1951,7 +1973,13 @@
           "weeks_one": "settimana di fila",
           "weeks_other": "settimane di fila",
           "nextMilestone_one": "Ancora {{count}} pasto per arrivare a {{palier}} pasti.",
-          "nextMilestone_other": "Ancora {{count}} pasti per arrivare a {{palier}} pasti."
+          "nextMilestone_other": "Ancora {{count}} pasti per arrivare a {{palier}} pasti.",
+          "semaine_one": "Questa settimana: {{faits}} pasto su {{count}}",
+          "semaine_many": "Questa settimana: {{faits}} pasti su {{count}}",
+          "semaine_other": "Questa settimana: {{faits}} pasti su {{count}}",
+          "capAtteint_one": "Traguardo di {{count}} pasto raggiunto",
+          "capAtteint_many": "Traguardo di {{count}} pasti raggiunto",
+          "capAtteint_other": "Traguardo di {{count}} pasti raggiunto"
         },
         "quit": {
           "title": "Uscire dalla ricetta?",
@@ -4156,7 +4184,44 @@
       "compo_surtitre": "Prepariamo il tuo programma",
       "surMesure_surtitre": "Allenamento su misura",
       "surMesure_question": "Cosa vuoi allenare?",
-      "surMesure_idees": "Oppure scegli un'idea"
+      "surMesure_idees": "Oppure scegli un'idea",
+      "serie_repos": "Riposo previsto, la serie continua",
+      "serie_repos_zero": "La Sua serie inizierà dal prossimo allenamento",
+      "bilan_objectif": "Obiettivo settimanale raggiunto. Che costanza!",
+      "fete_titre": "Nuova medaglia!",
+      "fete_titre_plusieurs": "Nuove medaglie!",
+      "fete_ok": "Ottimo",
+      "compo_voir": "Vedi il mio programma",
+      "compo_ajouter": "Aggiunga età e peso (facoltativo)",
+      "serie_prochain_one": "Prossimo traguardo: {{count}} settimana",
+      "serie_prochain_other": "Prossimo traguardo: {{count}} settimane",
+      "serie_total_one": "{{count}} allenamento in totale",
+      "serie_total_other": "{{count}} allenamenti in totale",
+      "bilan_seances_one": "{{count}} allenamento questa settimana",
+      "bilan_seances_other": "{{count}} allenamenti questa settimana",
+      "bilan_semaine_one": "{{count}} allenamento su {{goal}} questa settimana",
+      "bilan_semaine_other": "{{count}} allenamenti su {{goal}} questa settimana",
+      "bilan_serie_one": "{{count}} settimana di fila",
+      "bilan_serie_other": "{{count}} settimane di fila",
+      "fete_cap_one": "Traguardo di {{count}} settimana raggiunto",
+      "fete_cap_other": "Traguardo di {{count}} settimane raggiunto",
+      "co_titre": "Componi la mia settimana",
+      "co_tout": "Tutto a caso",
+      "co_full": "Tutto",
+      "co_haut": "Alto",
+      "co_bas": "Basso",
+      "co_ajouter": "Aggiungere una sessione",
+      "co_repos": "Mettere a riposo",
+      "co_choisir": "Scegliere",
+      "co_hasard": "A caso",
+      "co_vide": "Scelga, o lasci fare al caso",
+      "co_autre": "Altro esercizio a caso",
+      "co_retirer": "Togliere",
+      "co_utiliser": "Usare la mia settimana",
+      "co_aucunJour": "Aggiunga almeno una sessione",
+      "co_jourVide": "{{jour}}: aggiunga degli esercizi",
+      "co_undo": "Settimana salvata",
+      "co_prev": "Prima della sua settimana composta"
     },
     "courses": {
       "byAisle": "Per reparto",
@@ -4428,7 +4493,7 @@
       "accRepas": "Pasti seguiti {{x}} su {{y}}",
       "acc_eau": "Obiettivo acqua raggiunto",
       "acc_pesee": "Pesata fatta",
-      "serieAide": "Un giorno è riuscito con almeno 3 spunte su 4.",
+      "serieAide": "Un giorno è riuscito con i pasti, l'acqua e almeno un'altra spunta.",
       "voirTableau": "Vedi il pannello dei progressi",
       "tableau": "Progressi",
       "retour": "Indietro",
@@ -4518,7 +4583,13 @@
       "graphe_stable": "Stabile.",
       "grapheVide": "Ancora nessun dato.",
       "repasSur_one": "{{x}} su {{count}} pasto",
-      "repasSur_other": "{{x}} su {{count}} pasti"
+      "repasSur_other": "{{x}} su {{count}} pasti",
+      "fete_eau": "Obiettivo acqua raggiunto. Bravo!",
+      "fete_journee": "Bella giornata, l'essenziale è fatto!",
+      "fete_continuer": "Continua",
+      "fete_palier_one": "{{count}} giorno riuscito. Che bello slancio!",
+      "fete_palier_many": "{{count}} giorni riusciti. Che bello slancio!",
+      "fete_palier_other": "{{count}} giorni riusciti. Che bello slancio!"
     },
     "demander": {
       "titre": "Chiedere",
@@ -5192,6 +5263,16 @@
       "voir": "Vedi i miei menù",
       "nPers": "{{n}} pers.",
       "nRepas": "{{n}} pasti"
+    },
+    "semaineRecue": {
+      "titre": "Settimana condivisa",
+      "chargement": "Caricamento della settimana",
+      "catalogue": "Alcuni piatti non sono visibili al momento.",
+      "expireTitre": "Questo link non è più disponibile",
+      "expireTexte": "Può ricevere un nuovo link in qualsiasi momento.",
+      "attenteTitre": "Settimana non disponibile al momento",
+      "horsLigne": "Controlli la connessione e riprovi.",
+      "occupe": "Riprovi un po' più tardi."
     }
   },
   "counts": {
@@ -5320,7 +5401,25 @@
     "venduParVia": "Venduto da {{boutique}} tramite Pearl Streets",
     "retractationInfo": "Diritto di recesso di 14 giorni per le consegne, salvo eccezioni di legge (prodotti freschi o deperibili, articoli personalizzati…).",
     "retractationDetailsCgv": "Dettagli nelle condizioni di vendita.",
-    "debiteEnEuros": "Importi convertiti a titolo indicativo. Il pagamento viene addebitato in euro: {{montant}}"
+    "debiteEnEuros": "Importi convertiti a titolo indicativo. Il pagamento viene addebitato in euro: {{montant}}",
+    "aCommanderAilleurs": "Da ordinare in Pearl Streets",
+    "livraisonAilleurs": "Con consegna, da ordinare in Pearl Streets",
+    "aRecomposer": "Da comporre di nuovo in Pearl Streets",
+    "articleEpuise": "Esaurito per il momento",
+    "boutiqueEnPause": "Negozio chiuso per il momento",
+    "optionAChoisir": "Scelga un'opzione nella scheda",
+    "articleIndisponible": "Non disponibile per il momento",
+    "changementRefuse": "Non è stato possibile fare questa modifica. Il Suo carrello è aggiornato.",
+    "quantiteDisponible": "Quantità disponibile: {{qte}}. Il Suo carrello è aggiornato.",
+    "panierAJour": "Il Suo carrello è stato aggiornato",
+    "panierAJourTexte": "Controlli gli articoli e il totale, poi confermi.",
+    "enregistree": "Ordine registrato",
+    "pourboireEnvoye": "Mancia inviata",
+    "noteEnregistree": "Grazie, la Sua valutazione è salvata",
+    "prevenirQuestion": "Vuole sapere quando il Suo ordine è pronto?",
+    "mePrevenir": "Avvisami",
+    "drivePourTous": "Il drive vale per tutti i Suoi articoli di {{boutique}}. Li selezioni tutti o scelga il ritiro normale.",
+    "autresArticles": "Ci sono altri articoli di {{boutique}} nel Suo carrello. Li ordini insieme o concluda in Pearl Streets."
   },
   "rayons": {
     "titre": "Reparti",
@@ -5579,7 +5678,10 @@
     "compatibleAndroid": "Compatibile con: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "Nessun dato letto. Controlla Impostazioni > Salute > Pearl List.",
     "aucuneDonneeAndroid": "Nessun dato letto. Controlla le autorizzazioni di Pearl List in Health Connect.",
-    "ouvrirReglages": "Apri impostazioni"
+    "ouvrirReglages": "Apri impostazioni",
+    "ecrire": "Salva i miei allenamenti in Apple Salute",
+    "ecrireAide": "I Suoi prossimi allenamenti di forza. Se disattiva l'opzione, quelli già inviati restano. Un allenamento eliminato dal diario su questo telefono viene eliminato anche da Apple Salute.",
+    "ecrireRefus": "Autorizzi la scrittura in Impostazioni > Salute > Pearl List."
   },
   "suivi": {
     "peseeSante": "Pesata ripresa dalla Sua salute collegata"
@@ -5650,6 +5752,7 @@
     "autre": "Non è stato possibile creare l'ordine presso {{boutique}}. Non è stato addebitato nulla. Riprovi.",
     "paiementEnCours": "La banca sta confermando il pagamento presso {{boutique}}. Nulla verrà addebitato due volte. Riprovi tra qualche minuto.",
     "verification": "Non siamo riusciti a verificare il Suo ordine presso {{boutique}}. Non è stato addebitato nulla di nuovo. Riprovi tra un momento.",
-    "dejaPayee": "Il Suo ordine presso {{boutique}} è già pagato, lo trova in I miei ordini. Controlli il carrello prima di ordinare di nuovo."
+    "dejaPayee": "Il Suo ordine presso {{boutique}} è già pagato, lo trova in I miei ordini. Controlli il carrello prima di ordinare di nuovo.",
+    "panierChange": "Il Suo carrello da {{boutique}} è appena stato aggiornato. Non è stato addebitato nulla. Lo controlli, poi confermi."
   }
 }

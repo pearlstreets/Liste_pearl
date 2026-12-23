@@ -8,7 +8,20 @@ import { avisDisponible, avisPossible, demanderAvisSysteme } from '../lib/natif/
 // Chargé à la demande : le stockage des menus est lourd et ne sert pas au démarrage.
 const stockageMenus = () => require('../lib/menus/storage');
 
+/** Une fête Muscu a eu lieu ce jour-là : la demande d'avis attend un autre jour. */
+async function feteCeJour(now) {
+  try {
+    const { lireJourFete } = require('./muscuFetes');
+    const { dateKey } = require('../lib/menus/muscuTraining');
+    return (await lireJourFete()) === dateKey(now);
+  } catch {
+    return false;
+  }
+}
+
 export const CLE_AVIS = 'MENUS_AVIS_STORE';
+/** Jour de la dernière fête (courses, commande, eau, journée, palier) : toute demande d'avis attend un autre jour. */
+export const CLE_FETE = 'MENUS_AVIS_FETE';
 
 async function lireEtat() {
   try {
@@ -43,8 +56,26 @@ export function signalerPaiement(source, actif) {
 }
 export const paiementActif = () => paiements.size > 0;
 
+const jourDe = (now) => new Date(now).toDateString();
+let jourFete = null;
+/** Note une fête affichée maintenant : pas de demande d'avis ce jour-là. */
+export function noterFete(now = Date.now()) {
+  jourFete = jourDe(now);
+  AsyncStorage.setItem(CLE_FETE, jourFete).catch(() => {});
+}
+async function feteDuJour(now) {
+  const jour = jourDe(now);
+  if (jourFete === jour) return true;
+  try {
+    return (await AsyncStorage.getItem(CLE_FETE)) === jour;
+  } catch {
+    return false;
+  }
+}
+
 export function _reinitialiser() {
   lancementNote = false;
+  jourFete = null;
   paiements.clear();
 }
 
@@ -78,6 +109,7 @@ export async function demanderAvisSiOpportun({ now = Date.now(), semaines, seanc
     const e = await lireEtat();
     const u = semaines === undefined || seances === undefined ? await usage() : { semaines, seances };
     if (!doitDemanderAvis({ ...e, ...u, now })) return false;
+    if ((await feteCeJour(now)) || (await feteDuJour(now))) return false;
     return await ouvrirFenetre(e, now);
   } catch {
     return false;
@@ -93,6 +125,8 @@ export async function demanderAvisApresMoment({ moment, serie = 0, now = Date.no
     if (!avisDisponible() || paiementActif()) return false;
     const e = await lireEtat();
     if (!doitDemanderAvisMoment({ ...e, moment, serie, paiementEnCours: paiementActif(), now })) return false;
+    // Jamais le jour d'une fête (commande confirmée, grand palier, médaille), un autre jour suffit.
+    if ((await feteCeJour(now)) || (await feteDuJour(now))) return false;
     return await ouvrirFenetre(e, now);
   } catch {
     return false;

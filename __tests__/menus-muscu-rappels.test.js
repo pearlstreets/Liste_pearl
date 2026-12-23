@@ -146,9 +146,9 @@ describe('séances déplacées ou déjà faites', () => {
     const out = calendrier({ muscu: deplacee, log: lundiFait });
     expect(dates(out)).toEqual(['2026-12-17', '2026-12-18']);
     expect(manquees(out)).toEqual(['2026-12-17', '2026-12-18']);
-    // « On reprend ? » : 3 jours après la première séance prévue, donc après jeudi.
+    // « On reprend ? » : premier jour prévu dès 3 jours après jeudi, donc lundi.
     const reprise = out.find((x) => x.identifier === 'menus-rappel-reprise');
-    expect(iso(reprise.trigger.date)).toBe('2026-12-20');
+    expect(iso(reprise.trigger.date)).toBe('2026-12-21');
   });
 
   it('passée : ni rappel ni séance manquée', () => {
@@ -157,7 +157,8 @@ describe('séances déplacées ou déjà faites', () => {
       log: lundiFait,
     });
     expect(dates(out)).toEqual(['2026-12-18']);
-    expect(manquees(out)).toEqual(['2026-12-18', '2026-12-21']);
+    // Lundi 21 : jour de « On reprend ? », donc pas de séance manquée en plus.
+    expect(manquees(out)).toEqual(['2026-12-18']);
   });
 
   it('déjà faite aujourd’hui : le rappel du jour se tait', () => {
@@ -186,7 +187,7 @@ describe('séances déplacées ou déjà faites', () => {
     });
     expect(seances(out)).toEqual([]);
     const reprise = out.find((x) => x.identifier === 'menus-rappel-reprise');
-    expect(iso(reprise.trigger.date)).toBe('2026-12-26');
+    expect(iso(reprise.trigger.date)).toBe('2026-12-30');
   });
 
   // Jour de semaine (0 = lundi) → 'hebdo' ou dates programmées, dans l'ordre.
@@ -250,7 +251,7 @@ describe('séances déplacées ou déjà faites', () => {
     const out = calendrier({ log: [{ date: '2026-12-09' }], suivi: suiviFait('2026-12-14') });
     expect(dates(out)).toEqual(['2026-12-16', '2026-12-18']);
     const reprise = out.find((x) => x.identifier === 'menus-rappel-reprise');
-    expect(iso(reprise.trigger.date)).toBe('2026-12-19');
+    expect(iso(reprise.trigger.date)).toBe('2026-12-21');
   });
 
   it('place limitée : les dates les plus lointaines partent en premier, jamais les autres rappels', () => {

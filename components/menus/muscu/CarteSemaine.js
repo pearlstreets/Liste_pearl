@@ -1,7 +1,7 @@
 // Accueil Muscu, carte unique « Cette semaine » sous le héros : remplace le ruban d'élan, la section semaine et le
 // carrousel de médailles. En haut : flamme et série (semaines d'affilée), compteur des séances sur l'objectif ;
 // barre en segments (un par séance de l'objectif) ; les 7 jours en ronds (pills, rendus par WeekPanel) ; un seul
-// message (messageElan) ; bandeau de la prochaine médaille. Touchée (hors jours), elle ouvre Progrès.
+// message (messageElan) ; bandeau du prochain palier (masqué sans série). Touchée (hors jours), elle ouvre Progrès.
 // Objectif atteint : or, rebond, vibration et son une fois par semaine (claimProposal), bouton de partage.
 import React, { memo, useEffect, useRef } from 'react';
 import { Animated, Text, TouchableOpacity, View } from 'react-native';
@@ -14,6 +14,9 @@ import { claimProposal } from '../../../services/partageMenus';
 import { succes } from '../../../lib/natif/haptique';
 import { jouerSon } from '../../../lib/natif/sons';
 import { messageElan, prochainPalier } from '../../../lib/menus/muscuSerie';
+import { cleObjectif } from '../../../lib/menus/muscuAccueil';
+import { seanceEstAffichee } from '../../../lib/menus/muscuResume';
+import { noterFete } from '../../../services/muscuFetes';
 import ShareLink from '../ShareLink';
 import { rebondir } from './useMouvementReduit';
 import { OR, orangeTexte } from './RubanElan';
@@ -21,10 +24,34 @@ import { OR, orangeTexte } from './RubanElan';
 const NUM = { fontVariant: ['tabular-nums'] };
 const FLAMME = '#FF7A1A';
 
+// Repli français des messages du repos (les autres messages sont déjà traduits partout).
+const REPLIS = {
+  'muscu.serie_repos': 'Repos prévu, série conservée',
+  'muscu.serie_repos_zero': 'Votre série commencera à la prochaine séance',
+};
+
+/** Barre de la semaine : un segment par séance de l'objectif (7 au plus), dorée une fois l'objectif atteint. */
+export function BarreSemaine({ seances, objectif, atteint, style }) {
+  const rangee = useRangeeSens();
+  const segments = Math.min(objectif, 7);
+  const pleins = Math.min(segments, Math.round((seances / objectif) * segments));
+  const couleur = atteint ? OR : SOMBRE ? MARCHE.accent : A.green;
+  return (
+    <View style={[s.barre, rangee, style]}>
+      {Array.from({ length: segments }, (_, i) => (
+        <View key={i} style={[s.seg, i < pleins && { backgroundColor: couleur }]} />
+      ))}
+    </View>
+  );
+}
+
 export default memo(function CarteSemaine({
   resume,
   lundi,
   danger,
+  repos = false,
+  aFeter = true,
+  today,
   onPress,
   reduit = true,
   lecture = false,
@@ -33,32 +60,46 @@ export default memo(function CarteSemaine({
   partageLabel,
   partageMessage,
 }) {
-  const { t } = useMuscu();
+  const { t, personneId } = useMuscu();
   const rangee = useRangeeSens();
   const semaines = (resume && resume.semaines) || 0;
   const seances = (resume && resume.seances) || 0;
   const objectif = Math.max(1, (resume && resume.objectif) || 1);
-  const atteint = avecSerie && seances >= objectif;
-  const msg = avecSerie ? messageElan({ semaines, seances, objectif, danger }) : null;
+  // aFeter faux : objectif atteint grâce à une séance faite un jour de repos. Le compteur la montre, mais ni or, ni
+  // message, ni partage, ni fête.
+  const atteint = avecSerie && aFeter && seances >= objectif;
+  const msg = avecSerie ? messageElan({ semaines, seances, objectif, danger, repos, fete: aFeter }) : null;
   const enDanger = !!msg && msg.cle === 'muscu.serie_danger';
   const texteMsg = msg
     ? msg.cle === 'muscu.serie_danger'
       ? t('muscu.serie_danger', { count: semaines })
-      : t(msg.cle, msg.opts)
+      : REPLIS[msg.cle]
+        ? t(msg.cle, REPLIS[msg.cle])
+        : t(msg.cle, msg.opts)
     : avecSerie && !semaines && !seances
       ? t('muscu.serie_accroche_zero')
       : null;
-  const pp = avecSerie ? prochainPalier(semaines) : null;
+  // Palier affiché dès la première semaine seulement : un seul nombre à lire.
+  const pp = avecSerie && semaines > 0 ? prochainPalier(semaines) : null;
+  const textePalier = pp
+    ? t('muscu.serie_prochain', {
+        count: pp.palier,
+        defaultValue: 'Prochain palier : {{count}} semaines',
+      })
+    : null;
 
   // Objectif atteint : rebond et vibration une seule fois par semaine (même clé que l'ancien ruban d'élan).
+  // Pendant une séance et son bilan, la fête appartient au bilan (il réserve la clé) : la carte est déjà dorée au
+  // retour.
   const rebond = useRef(new Animated.Value(1)).current;
   const reduitRef = useRef(reduit);
   reduitRef.current = reduit;
   useEffect(() => {
-    if (!atteint || !lundi) return undefined;
+    if (!atteint || !lundi || seanceEstAffichee()) return undefined;
     let vivant = true;
-    claimProposal(`muscu-objectif:${lundi}`).then((ok) => {
+    claimProposal(cleObjectif(lundi, personneId)).then((ok) => {
       if (!vivant || !ok) return;
+      noterFete(today);
       if (reduitRef.current === false) rebondir(rebond, 1.04);
       try {
         succes();
@@ -68,11 +109,10 @@ export default memo(function CarteSemaine({
     return () => {
       vivant = false;
     };
-  }, [atteint, lundi, rebond]);
+    // today : seulement la date notée, elle ne relance rien.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [atteint, lundi, personneId, rebond]);
 
-  const couleur = atteint ? OR : SOMBRE ? MARCHE.accent : A.green;
-  const segments = Math.min(objectif, 7);
-  const pleins = Math.min(segments, Math.round((seances / objectif) * segments));
   const avecPartage = atteint && semaines >= 1 && !lecture && !!partageMessage;
 
   const ouvrir = onPress
@@ -113,11 +153,7 @@ export default memo(function CarteSemaine({
                 <Text style={s.compteUnite}>{` ${t('muscu.serie_unite_seances')}`}</Text>
               </Text>
             </View>
-            <View style={[s.barre, rangee]}>
-              {Array.from({ length: segments }, (_, i) => (
-                <View key={i} style={[s.seg, i < pleins && { backgroundColor: couleur }]} />
-              ))}
-            </View>
+            <BarreSemaine seances={seances} objectif={objectif} atteint={atteint} />
           </TouchableOpacity>
         ) : null}
         {pills ? (
@@ -135,21 +171,12 @@ export default memo(function CarteSemaine({
         {pp ? (
           <TouchableOpacity
             {...ouvrir}
-            accessibilityLabel={`${t('muscu.section_medailles')}, ${t(
-              'muscu.serie_medaille_semaines',
-              {
-                count: pp.palier,
-                n: pp.palier,
-              }
-            )}, ${t('muscu.serie_palier', { count: pp.reste })}`}
+            accessibilityLabel={`${t('muscu.section_medailles')}, ${textePalier}`}
             style={[s.medaille, rangee]}
           >
             <Ionicons name="medal-outline" size={20} color={SOMBRE ? OR : '#BA7517'} />
             <Text style={s.medailleTxt} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
-              <Text style={s.medailleFort}>
-                {t('muscu.serie_medaille_semaines', { count: pp.palier, n: pp.palier })}
-              </Text>
-              {` · ${t('muscu.serie_palier', { count: pp.reste })}`}
+              {textePalier}
             </Text>
             {onPress ? (
               <Ionicons name="chevron-forward" size={16} color={SOMBRE ? OR : '#633806'} />
@@ -196,6 +223,5 @@ const s = creerStyles(() => ({
     backgroundColor: SOMBRE ? 'rgba(255,200,61,0.18)' : '#FFE2A8',
   },
   medailleTxt: { flex: 1, fontSize: 13, fontWeight: '600', color: SOMBRE ? '#FFE2A0' : '#633806' },
-  medailleFort: { fontWeight: '800' },
   partage: { marginTop: ESPACE.m },
 }));

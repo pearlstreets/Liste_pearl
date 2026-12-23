@@ -44,6 +44,7 @@
     "deleteListTitle": "Lijst verwijderen",
     "deleteListConfirm": "Deze lijst en de inhoud ervan worden verwijderd.",
     "readOnlyShared": "Gedeelde lijst · alleen-lezen",
+    "readOnlyShort": "alleen-lezen",
     "share": "Delen",
     "chooseList": "Kies een lijst",
     "myLists": "Mijn lijsten",
@@ -133,7 +134,20 @@
     "achetesVoirTout": "Alles bekijken ({{count}})",
     "achetesVoirMoins": "Minder bekijken",
     "viderAchetes": "Gekochte verwijderen",
-    "avancementCoches": "{{n}} van {{total}} afgevinkt"
+    "avancementCoches": "{{n}} van {{total}} afgevinkt",
+    "voirRepasCeSoir": "Maaltijd van vanavond bekijken",
+    "listeTerminee": "Lijst klaar, goed gedaan!",
+    "coursesTerminees_one": "Boodschappen klaar, {{count}} artikel",
+    "coursesTerminees_many": "Boodschappen klaar, {{count}} artikelen",
+    "coursesTerminees_other": "Boodschappen klaar, {{count}} artikelen",
+    "inviteVoit": "Deze persoon ziet:",
+    "inviteRepas": "Uw maaltijden van de week",
+    "shareNamedTitle": "Deze lijst delen",
+    "shareNamedHint": "Iedereen met toegang tot Mijn Lijst, nu en later, ziet deze lijst maar kan die niet wijzigen. Hun app moet up-to-date zijn.",
+    "shareNamedOn": "Lijst gedeeld",
+    "shareNamedStop": "Niet meer delen",
+    "shareNamedBtn": "Delen",
+    "shareNamedFailed": "Het delen is niet gewijzigd. Probeer het zo opnieuw."
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",
@@ -1391,10 +1405,18 @@
       "pesee": "Ochtendweging",
       "peseeTitle": "Ochtendweging",
       "peseeBody": "Noteer je gewicht van vandaag in een paar seconden.",
-      "manqueeTitle": "Gisteren een training gemist",
-      "manqueeBody": "De training van gisteren is niet gedaan. Haalt u hem vandaag in?",
+      "manqueeTitle": "Uw training",
+      "manqueeBody": "Uw training staat klaar wanneer u wilt.",
       "repriseTitle": "Weer verder?",
-      "repriseBody": "Uw programma wacht op u in Training, rustig aan."
+      "repriseBody": "Uw programma wacht op u in Training, rustig aan.",
+      "proposeSeance": "Een herinnering op trainingsdagen?",
+      "proposeSeanceAide": "Voor uw gebruikelijke tijd",
+      "proposeRepas": "Een herinnering om de maaltijd voor te bereiden?",
+      "proposeRepasAide": "De dag ervoor om 19.00 uur, als een gerecht voorbereiding vraagt",
+      "proposeOui": "Ja",
+      "proposeNon": "Nee, bedankt",
+      "proposeOk": "Herinnering ingeschakeld",
+      "proposeOkAide": "Altijd te wijzigen in de instellingen"
     },
     "nav": {
       "week": "Mijn week",
@@ -1950,7 +1972,13 @@
           "weeks_one": "week op rij",
           "weeks_other": "weken op rij",
           "nextMilestone_one": "Nog {{count}} maaltijd tot {{palier}} maaltijden.",
-          "nextMilestone_other": "Nog {{count}} maaltijden tot {{palier}} maaltijden."
+          "nextMilestone_other": "Nog {{count}} maaltijden tot {{palier}} maaltijden.",
+          "semaine_one": "Deze week: {{faits}} van {{count}} maaltijd",
+          "semaine_many": "Deze week: {{faits}} van {{count}} maaltijden",
+          "semaine_other": "Deze week: {{faits}} van {{count}} maaltijden",
+          "capAtteint_one": "Mijlpaal van {{count}} maaltijd bereikt",
+          "capAtteint_many": "Mijlpaal van {{count}} maaltijden bereikt",
+          "capAtteint_other": "Mijlpaal van {{count}} maaltijden bereikt"
         },
         "quit": {
           "title": "Recept verlaten?",
@@ -4154,7 +4182,44 @@
       "compo_surtitre": "We maken je programma klaar",
       "surMesure_surtitre": "Training op maat",
       "surMesure_question": "Wat wil je trainen?",
-      "surMesure_idees": "Of kies een idee"
+      "surMesure_idees": "Of kies een idee",
+      "serie_repos": "Rustdag gepland, uw reeks blijft behouden",
+      "serie_repos_zero": "Uw reeks begint bij de volgende training",
+      "bilan_objectif": "Weekdoel gehaald. Mooie regelmaat!",
+      "fete_titre": "Nieuwe medaille!",
+      "fete_titre_plusieurs": "Nieuwe medailles!",
+      "fete_ok": "Top",
+      "compo_voir": "Mijn programma bekijken",
+      "compo_ajouter": "Leeftijd en gewicht toevoegen (optioneel)",
+      "serie_prochain_one": "Volgende mijlpaal: {{count}} week",
+      "serie_prochain_other": "Volgende mijlpaal: {{count}} weken",
+      "serie_total_one": "{{count}} training in totaal",
+      "serie_total_other": "{{count}} trainingen in totaal",
+      "bilan_seances_one": "{{count}} training deze week",
+      "bilan_seances_other": "{{count}} trainingen deze week",
+      "bilan_semaine_one": "{{count}} van {{goal}} trainingen deze week",
+      "bilan_semaine_other": "{{count}} van {{goal}} trainingen deze week",
+      "bilan_serie_one": "{{count}} week op rij",
+      "bilan_serie_other": "{{count}} weken op rij",
+      "fete_cap_one": "Mijlpaal van {{count}} week bereikt",
+      "fete_cap_other": "Mijlpaal van {{count}} weken bereikt",
+      "co_titre": "Mijn week samenstellen",
+      "co_tout": "Alles willekeurig",
+      "co_full": "Alles",
+      "co_haut": "Boven",
+      "co_bas": "Onder",
+      "co_ajouter": "Training toevoegen",
+      "co_repos": "Rustdag van maken",
+      "co_choisir": "Kiezen",
+      "co_hasard": "Willekeurig",
+      "co_vide": "Kies zelf of laat het toeval beslissen",
+      "co_autre": "Andere willekeurige oefening",
+      "co_retirer": "Verwijderen",
+      "co_utiliser": "Mijn week gebruiken",
+      "co_aucunJour": "Voeg minstens één training toe",
+      "co_jourVide": "{{jour}}: voeg oefeningen toe",
+      "co_undo": "Week opgeslagen",
+      "co_prev": "Voor uw samengestelde week"
     },
     "courses": {
       "byAisle": "Per schap",
@@ -4426,7 +4491,7 @@
       "accRepas": "Maaltijden gevolgd {{x}} van {{y}}",
       "acc_eau": "Waterdoel bereikt",
       "acc_pesee": "Gewogen",
-      "serieAide": "Een dag is geslaagd met minstens 3 van de 4 vinkjes.",
+      "serieAide": "Een dag is geslaagd met de maaltijden, het water en minstens één ander vinkje.",
       "voirTableau": "Voortgangsoverzicht bekijken",
       "tableau": "Voortgang",
       "retour": "Terug",
@@ -4516,7 +4581,13 @@
       "graphe_stable": "Stabiel.",
       "grapheVide": "Nog geen gegevens.",
       "repasSur_one": "{{x}} van {{count}} maaltijd",
-      "repasSur_other": "{{x}} van {{count}} maaltijden"
+      "repasSur_other": "{{x}} van {{count}} maaltijden",
+      "fete_eau": "Waterdoel bereikt. Goed gedaan!",
+      "fete_journee": "Mooie dag, het belangrijkste is gelukt!",
+      "fete_continuer": "Doorgaan",
+      "fete_palier_one": "{{count}} geslaagde dag. Wat een mooie vaart!",
+      "fete_palier_many": "{{count}} geslaagde dagen. Wat een mooie vaart!",
+      "fete_palier_other": "{{count}} geslaagde dagen. Wat een mooie vaart!"
     },
     "demander": {
       "titre": "Vragen",
@@ -5186,6 +5257,16 @@
       "voir": "Bekijk mijn menu's",
       "nPers": "{{n}} pers.",
       "nRepas": "{{n}} maaltijden"
+    },
+    "semaineRecue": {
+      "titre": "Gedeelde week",
+      "chargement": "Week wordt geladen",
+      "catalogue": "Sommige gerechten zijn nu niet zichtbaar.",
+      "expireTitre": "Deze link is niet meer beschikbaar",
+      "expireTexte": "U kunt altijd een nieuwe link ontvangen.",
+      "attenteTitre": "Week nu niet beschikbaar",
+      "horsLigne": "Controleer uw verbinding en probeer het opnieuw.",
+      "occupe": "Probeer het later opnieuw."
     }
   },
   "counts": {
@@ -5314,7 +5395,25 @@
     "venduParVia": "Verkocht door {{boutique}} via Pearl Streets",
     "retractationInfo": "Herroepingsrecht van 14 dagen voor leveringen, behalve wettelijke uitzonderingen (verse of bederfelijke producten, gepersonaliseerde artikelen…).",
     "retractationDetailsCgv": "Details in de verkoopvoorwaarden.",
-    "debiteEnEuros": "Omgerekende bedragen zijn indicatief. De betaling wordt in euro afgeschreven: {{montant}}"
+    "debiteEnEuros": "Omgerekende bedragen zijn indicatief. De betaling wordt in euro afgeschreven: {{montant}}",
+    "aCommanderAilleurs": "Te bestellen in Pearl Streets",
+    "livraisonAilleurs": "Met bezorging te bestellen in Pearl Streets",
+    "aRecomposer": "Opnieuw samen te stellen in Pearl Streets",
+    "articleEpuise": "Voorlopig uitverkocht",
+    "boutiqueEnPause": "Winkel voorlopig gesloten",
+    "optionAChoisir": "Kies een optie op de productpagina",
+    "articleIndisponible": "Voorlopig niet beschikbaar",
+    "changementRefuse": "Deze wijziging is niet gelukt. Uw winkelwagen is bijgewerkt.",
+    "quantiteDisponible": "Beschikbaar aantal: {{qte}}. Uw winkelwagen is bijgewerkt.",
+    "panierAJour": "Uw winkelwagen is bijgewerkt",
+    "panierAJourTexte": "Controleer uw artikelen en het totaal en bevestig daarna.",
+    "enregistree": "Bestelling opgeslagen",
+    "pourboireEnvoye": "Fooi verzonden",
+    "noteEnregistree": "Bedankt, uw beoordeling is opgeslagen",
+    "prevenirQuestion": "Wilt u weten wanneer uw bestelling klaar is?",
+    "mePrevenir": "Houd mij op de hoogte",
+    "drivePourTous": "Drive geldt voor al uw artikelen van {{boutique}}. Vink ze allemaal aan of kies gewoon afhalen.",
+    "autresArticles": "Er liggen nog andere artikelen van {{boutique}} in uw winkelwagen. Bestel ze samen of rond af in Pearl Streets."
   },
   "rayons": {
     "titre": "Schappen",
@@ -5573,7 +5672,10 @@
     "compatibleAndroid": "Werkt met: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "Geen gegevens gelezen. Controleer Instellingen > Gezondheid > Pearl List.",
     "aucuneDonneeAndroid": "Geen gegevens gelezen. Controleer de machtigingen van Pearl List in Health Connect.",
-    "ouvrirReglages": "Instellingen openen"
+    "ouvrirReglages": "Instellingen openen",
+    "ecrire": "Mijn trainingen opslaan in Apple Gezondheid",
+    "ecrireAide": "Uw volgende krachttrainingen. Als u dit uitzet, blijven de al verzonden trainingen staan. Een training die u op deze telefoon uit het logboek verwijdert, verdwijnt ook uit Apple Gezondheid.",
+    "ecrireRefus": "Sta schrijven toe via Instellingen > Gezondheid > Pearl List."
   },
   "suivi": {
     "peseeSante": "Weging overgenomen uit uw gekoppelde gezondheidsgegevens"
@@ -5644,6 +5746,7 @@
     "autre": "De bestelling bij {{boutique}} kon niet worden aangemaakt. Er is niets afgeschreven. Probeer het opnieuw.",
     "paiementEnCours": "De bank bevestigt uw betaling bij {{boutique}}. Er wordt niets dubbel afgeschreven. Probeer het over een paar minuten opnieuw.",
     "verification": "We konden uw bestelling bij {{boutique}} niet controleren. Er is niets nieuws afgeschreven. Probeer het zo opnieuw.",
-    "dejaPayee": "Uw bestelling bij {{boutique}} is al betaald, u vindt deze in Mijn bestellingen. Controleer uw winkelwagen voordat u opnieuw bestelt."
+    "dejaPayee": "Uw bestelling bij {{boutique}} is al betaald, u vindt deze in Mijn bestellingen. Controleer uw winkelwagen voordat u opnieuw bestelt.",
+    "panierChange": "Uw winkelwagen bij {{boutique}} is zojuist bijgewerkt. Er is niets afgeschreven. Controleer hem en bevestig daarna."
   }
 }

@@ -44,6 +44,7 @@
     "deleteListTitle": "リストを削除",
     "deleteListConfirm": "このリストとその内容が削除されます。",
     "readOnlyShared": "共有リスト · 閲覧のみ",
+    "readOnlyShort": "閲覧のみ",
     "share": "共有",
     "chooseList": "リストを選択",
     "myLists": "マイリスト",
@@ -133,7 +134,20 @@
     "achetesVoirTout": "すべて表示 ({{count}})",
     "achetesVoirMoins": "表示を減らす",
     "viderAchetes": "購入済みを削除",
-    "avancementCoches": "{{total}}件中{{n}}件チェック済み"
+    "avancementCoches": "{{total}}件中{{n}}件チェック済み",
+    "voirRepasCeSoir": "今夜の食事を見る",
+    "listeTerminee": "リスト完了、お疲れさまでした！",
+    "coursesTerminees_one": "買い物完了、{{count}} 点",
+    "coursesTerminees_many": "買い物完了、{{count}} 点",
+    "coursesTerminees_other": "買い物完了、{{count}} 点",
+    "inviteVoit": "相手に表示される内容：",
+    "inviteRepas": "今週の食事",
+    "shareNamedTitle": "このリストを共有",
+    "shareNamedHint": "「マイリスト」にアクセスできるすべての方が、今後追加される方も含めて、このリストを閲覧できます。編集はできません。相手のアプリは最新版である必要があります。",
+    "shareNamedOn": "共有中のリスト",
+    "shareNamedStop": "共有をやめる",
+    "shareNamedBtn": "共有する",
+    "shareNamedFailed": "共有の設定を変更できませんでした。しばらくしてからもう一度お試しください。"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
@@ -1391,10 +1405,18 @@
       "pesee": "朝の体重測定",
       "peseeTitle": "朝の体重測定",
       "peseeBody": "今日の体重を数秒で記録しましょう。",
-      "manqueeTitle": "昨日のトレーニングがまだです",
-      "manqueeBody": "昨日のトレーニングができていません。今日取り戻しませんか？",
+      "manqueeTitle": "トレーニング",
+      "manqueeBody": "トレーニングの準備ができています。お好きなときにどうぞ。",
       "repriseTitle": "再開しませんか？",
-      "repriseBody": "筋トレでプログラムが待っています。無理なくどうぞ。"
+      "repriseBody": "筋トレでプログラムが待っています。無理なくどうぞ。",
+      "proposeSeance": "トレーニングの日にお知らせしますか？",
+      "proposeSeanceAide": "いつもの時間の前にお知らせします",
+      "proposeRepas": "食事の準備をお知らせしますか？",
+      "proposeRepasAide": "事前の準備が必要な料理があるとき、前日の19時にお知らせします",
+      "proposeOui": "はい",
+      "proposeNon": "いいえ",
+      "proposeOk": "リマインダーをオンにしました",
+      "proposeOkAide": "設定からいつでも変更できます"
     },
     "nav": {
       "week": "私の週間",
@@ -1950,7 +1972,13 @@
           "weeks_one": "週連続",
           "weeks_other": "週連続",
           "nextMilestone_one": "{{palier}}食まであと{{count}}食。",
-          "nextMilestone_other": "{{palier}}食まであと{{count}}食。"
+          "nextMilestone_other": "{{palier}}食まであと{{count}}食。",
+          "semaine_one": "今週：{{count}}食中{{faits}}食",
+          "semaine_many": "今週：{{count}}食中{{faits}}食",
+          "semaine_other": "今週：{{count}}食中{{faits}}食",
+          "capAtteint_one": "{{count}}食を達成しました",
+          "capAtteint_many": "{{count}}食を達成しました",
+          "capAtteint_other": "{{count}}食を達成しました"
         },
         "quit": {
           "title": "レシピを終了しますか？",
@@ -4154,7 +4182,44 @@
       "compo_surtitre": "プログラムを準備中",
       "surMesure_surtitre": "オーダーメイドのセッション",
       "surMesure_question": "どこを鍛えたいですか?",
-      "surMesure_idees": "またはアイデアを選ぶ"
+      "surMesure_idees": "またはアイデアを選ぶ",
+      "serie_repos": "今日は休養日、連続記録は続いています",
+      "serie_repos_zero": "次のトレーニングから連続記録が始まります",
+      "bilan_objectif": "今週の目標達成。すばらしい継続です！",
+      "fete_titre": "新しいメダル！",
+      "fete_titre_plusieurs": "新しいメダル！",
+      "fete_ok": "やった！",
+      "compo_voir": "プログラムを見る",
+      "compo_ajouter": "年齢と体重を追加（任意）",
+      "serie_prochain_one": "次の節目：{{count}}週",
+      "serie_prochain_other": "次の節目：{{count}}週",
+      "serie_total_one": "合計{{count}}回",
+      "serie_total_other": "合計{{count}}回",
+      "bilan_seances_one": "今週{{count}}回",
+      "bilan_seances_other": "今週{{count}}回",
+      "bilan_semaine_one": "今週{{goal}}回中{{count}}回",
+      "bilan_semaine_other": "今週{{goal}}回中{{count}}回",
+      "bilan_serie_one": "{{count}}週連続",
+      "bilan_serie_other": "{{count}}週連続",
+      "fete_cap_one": "{{count}}週連続を達成",
+      "fete_cap_other": "{{count}}週連続を達成",
+      "co_titre": "自分の週を組み立てる",
+      "co_tout": "すべてランダム",
+      "co_full": "全身",
+      "co_haut": "上半身",
+      "co_bas": "下半身",
+      "co_ajouter": "トレーニングを追加",
+      "co_repos": "休養日にする",
+      "co_choisir": "選ぶ",
+      "co_hasard": "ランダム",
+      "co_vide": "自分で選ぶか、ランダムに任せましょう",
+      "co_autre": "別の種目をランダムに選ぶ",
+      "co_retirer": "削除",
+      "co_utiliser": "この週を使う",
+      "co_aucunJour": "トレーニングを1つ以上追加してください",
+      "co_jourVide": "{{jour}}：種目を追加してください",
+      "co_undo": "週を保存しました",
+      "co_prev": "自分で組んだ週の前"
     },
     "courses": {
       "byAisle": "売り場別",
@@ -4426,7 +4491,7 @@
       "accRepas": "計画どおりの食事 {{x}} / {{y}}",
       "acc_eau": "水分目標を達成",
       "acc_pesee": "体重測定済み",
-      "serieAide": "4項目中3項目以上で達成日になります。",
+      "serieAide": "食事と水分に加えて、ほか1項目以上で達成日になります。",
       "voirTableau": "進捗ボードを見る",
       "tableau": "進捗",
       "retour": "戻る",
@@ -4516,7 +4581,13 @@
       "graphe_stable": "横ばい。",
       "grapheVide": "まだデータがありません。",
       "repasSur_one": "{{x}} / {{count}} 食",
-      "repasSur_other": "{{x}} / {{count}} 食"
+      "repasSur_other": "{{x}} / {{count}} 食",
+      "fete_eau": "水分目標を達成しました。お見事です！",
+      "fete_journee": "すてきな一日、大切な目標を達成しました！",
+      "fete_continuer": "続ける",
+      "fete_palier_one": "{{count}}日達成。すばらしい勢いです！",
+      "fete_palier_many": "{{count}}日達成。すばらしい勢いです！",
+      "fete_palier_other": "{{count}}日達成。すばらしい勢いです！"
     },
     "demander": {
       "titre": "質問する",
@@ -5186,6 +5257,16 @@
       "voir": "献立を見る",
       "nPers": "{{n}}人",
       "nRepas": "{{n}}食"
+    },
+    "semaineRecue": {
+      "titre": "共有された1週間",
+      "chargement": "1週間の献立を読み込み中",
+      "catalogue": "現在表示できない料理があります。",
+      "expireTitre": "このリンクは無効になりました",
+      "expireTexte": "新しいリンクはいつでも受け取れます。",
+      "attenteTitre": "現在、献立を表示できません",
+      "horsLigne": "接続を確認して、もう一度お試しください。",
+      "occupe": "しばらくしてからもう一度お試しください。"
     }
   },
   "counts": {
@@ -5314,7 +5395,25 @@
     "venduParVia": "販売元：{{boutique}}（Pearl Streets経由）",
     "retractationInfo": "配送商品は14日間の撤回権があります。ただし法定の例外（生鮮品・傷みやすい商品、オーダーメイド品など）を除きます。",
     "retractationDetailsCgv": "詳細は販売条件をご覧ください。",
-    "debiteEnEuros": "換算額は目安です。お支払いはユーロで請求されます：{{montant}}"
+    "debiteEnEuros": "換算額は目安です。お支払いはユーロで請求されます：{{montant}}",
+    "aCommanderAilleurs": "Pearl Streets でご注文ください",
+    "livraisonAilleurs": "配達は Pearl Streets でご注文ください",
+    "aRecomposer": "Pearl Streets で再度お選びください",
+    "articleEpuise": "現在品切れです",
+    "boutiqueEnPause": "現在お店は閉まっています",
+    "optionAChoisir": "商品ページでオプションをお選びください",
+    "articleIndisponible": "現在ご利用いただけません",
+    "changementRefuse": "この変更はできませんでした。カートは最新の状態です。",
+    "quantiteDisponible": "ご用意できる数：{{qte}}。カートは最新の状態です。",
+    "panierAJour": "カートが更新されました",
+    "panierAJourTexte": "商品と合計をご確認のうえ、確定してください。",
+    "enregistree": "注文を登録しました",
+    "pourboireEnvoye": "チップを送りました",
+    "noteEnregistree": "ありがとうございます。評価を保存しました",
+    "prevenirQuestion": "ご注文の準備ができたらお知らせしますか？",
+    "mePrevenir": "知らせてほしい",
+    "drivePourTous": "ドライブは{{boutique}}のすべての商品が対象です。すべて選択するか、通常の店頭受け取りをお選びください。",
+    "autresArticles": "カートに{{boutique}}の他の商品があります。まとめて注文するか、Pearl Streetsで手続きしてください。"
   },
   "rayons": {
     "titre": "売り場",
@@ -5573,7 +5672,10 @@
     "compatibleAndroid": "対応：Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava。",
     "aucuneDonneeApple": "データを読み取れませんでした。設定 > ヘルスケア > Pearl List を確認してください。",
     "aucuneDonneeAndroid": "データを読み取れませんでした。Health Connect で Pearl List の権限を確認してください。",
-    "ouvrirReglages": "設定を開く"
+    "ouvrirReglages": "設定を開く",
+    "ecrire": "トレーニングを Apple ヘルスケアに保存",
+    "ecrireAide": "今後の筋力トレーニングが対象です。オフにしても、送信済みの記録は残ります。このスマートフォンで記録から削除したトレーニングは、Apple ヘルスケアからも削除されます。",
+    "ecrireRefus": "設定 > ヘルスケア > Pearl List で書き込みを許可してください。"
   },
   "suivi": {
     "peseeSante": "連携したヘルスデータから体重を取り込みました"
@@ -5644,6 +5746,7 @@
     "autre": "{{boutique}}での注文を作成できませんでした。請求は発生していません。もう一度お試しください。",
     "paiementEnCours": "{{boutique}}でのお支払いを銀行が確認しています。二重に請求されることはありません。数分後にもう一度お試しください。",
     "verification": "{{boutique}}でのご注文を確認できませんでした。新たな請求は発生していません。少し待ってからもう一度お試しください。",
-    "dejaPayee": "{{boutique}}でのご注文はお支払い済みです。「注文履歴」でご確認いただけます。もう一度注文する前にカートをご確認ください。"
+    "dejaPayee": "{{boutique}}でのご注文はお支払い済みです。「注文履歴」でご確認いただけます。もう一度注文する前にカートをご確認ください。",
+    "panierChange": "{{boutique}} のカートが更新されました。請求は発生していません。ご確認のうえ、確定してください。"
   }
 }

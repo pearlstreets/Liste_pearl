@@ -44,6 +44,7 @@
     "deleteListTitle": "Supprimer la liste",
     "deleteListConfirm": "Cette liste et son contenu seront supprimés.",
     "readOnlyShared": "Liste partagée · lecture seule",
+    "readOnlyShort": "lecture seule",
     "share": "Partager",
     "chooseList": "Choisir une liste",
     "myLists": "Mes listes",
@@ -133,7 +134,20 @@
     "achetesVoirTout": "Voir tout ({{count}})",
     "achetesVoirMoins": "Voir moins",
     "viderAchetes": "Retirer les achetés",
-    "avancementCoches": "{{n}} cochés sur {{total}}"
+    "avancementCoches": "{{n}} cochés sur {{total}}",
+    "voirRepasCeSoir": "Voir le repas de ce soir",
+    "listeTerminee": "Liste terminée, bien joué !",
+    "coursesTerminees_one": "Courses terminées, {{count}} article",
+    "coursesTerminees_many": "Courses terminées, {{count}} articles",
+    "coursesTerminees_other": "Courses terminées, {{count}} articles",
+    "inviteVoit": "La personne verra :",
+    "inviteRepas": "Vos repas de la semaine",
+    "shareNamedTitle": "Partager cette liste",
+    "shareNamedHint": "Toutes les personnes qui ont accès à Ma Liste, aujourd'hui et plus tard, la verront sans pouvoir la modifier. Leur app doit être à jour.",
+    "shareNamedOn": "Liste partagée",
+    "shareNamedStop": "Ne plus partager",
+    "shareNamedBtn": "Partager",
+    "shareNamedFailed": "Le partage n'a pas été changé. Réessayez dans un instant."
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -1391,10 +1405,18 @@
       "pesee": "Pesée du matin",
       "peseeTitle": "Pesée du matin",
       "peseeBody": "Notez votre poids du jour en quelques secondes.",
-      "manqueeTitle": "Séance manquée hier",
-      "manqueeBody": "Votre séance d'hier n'a pas été faite. On la rattrape aujourd'hui ?",
+      "manqueeTitle": "Votre séance",
+      "manqueeBody": "Votre séance est prête quand vous voulez.",
       "repriseTitle": "On reprend ?",
-      "repriseBody": "Votre programme vous attend dans Muscu, en douceur."
+      "repriseBody": "Votre programme vous attend dans Muscu, en douceur.",
+      "proposeSeance": "Un rappel les jours de séance ?",
+      "proposeSeanceAide": "Avant votre heure habituelle",
+      "proposeRepas": "Un rappel pour préparer le repas ?",
+      "proposeRepasAide": "La veille à 19 h, si un plat se prépare à l'avance",
+      "proposeOui": "Oui",
+      "proposeNon": "Non merci",
+      "proposeOk": "Rappel activé",
+      "proposeOkAide": "Modifiable à tout moment dans les Réglages"
     },
     "nav": {
       "week": "Ma semaine",
@@ -1950,7 +1972,13 @@
           "weeks_one": "semaine d'affilée",
           "weeks_other": "semaines d'affilée",
           "nextMilestone_one": "Encore {{count}} repas avant le cap des {{palier}} repas.",
-          "nextMilestone_other": "Encore {{count}} repas avant le cap des {{palier}} repas."
+          "nextMilestone_other": "Encore {{count}} repas avant le cap des {{palier}} repas.",
+          "semaine_one": "Cette semaine : {{faits}} repas sur {{count}}",
+          "semaine_many": "Cette semaine : {{faits}} repas sur {{count}}",
+          "semaine_other": "Cette semaine : {{faits}} repas sur {{count}}",
+          "capAtteint_one": "Cap des {{count}} repas atteint",
+          "capAtteint_many": "Cap des {{count}} repas atteint",
+          "capAtteint_other": "Cap des {{count}} repas atteint"
         },
         "quit": {
           "title": "Quitter la recette ?",
@@ -4154,7 +4182,44 @@
       "compo_surtitre": "On prépare votre programme",
       "surMesure_surtitre": "Séance sur mesure",
       "surMesure_question": "Que voulez-vous travailler ?",
-      "surMesure_idees": "Ou choisissez une idée"
+      "surMesure_idees": "Ou choisissez une idée",
+      "serie_repos": "Repos prévu, série conservée",
+      "serie_repos_zero": "Votre série commencera à la prochaine séance",
+      "bilan_objectif": "Objectif de la semaine atteint. Belle régularité !",
+      "fete_titre": "Nouvelle médaille !",
+      "fete_titre_plusieurs": "Nouvelles médailles !",
+      "fete_ok": "Super",
+      "compo_voir": "Voir mon programme",
+      "compo_ajouter": "Ajouter âge et poids (facultatif)",
+      "serie_prochain_one": "Prochain palier : {{count}} semaine",
+      "serie_prochain_other": "Prochain palier : {{count}} semaines",
+      "serie_total_one": "{{count}} séance au total",
+      "serie_total_other": "{{count}} séances au total",
+      "bilan_seances_one": "{{count}} séance cette semaine",
+      "bilan_seances_other": "{{count}} séances cette semaine",
+      "bilan_semaine_one": "{{count}} séance sur {{goal}} cette semaine",
+      "bilan_semaine_other": "{{count}} séances sur {{goal}} cette semaine",
+      "bilan_serie_one": "{{count}} semaine d'affilée",
+      "bilan_serie_other": "{{count}} semaines d'affilée",
+      "fete_cap_one": "Cap de {{count}} semaine atteint",
+      "fete_cap_other": "Cap des {{count}} semaines atteint",
+      "co_titre": "Composer ma semaine",
+      "co_tout": "Tout au hasard",
+      "co_full": "Tout",
+      "co_haut": "Haut",
+      "co_bas": "Bas",
+      "co_ajouter": "Ajouter une séance",
+      "co_repos": "Mettre au repos",
+      "co_choisir": "Choisir",
+      "co_hasard": "Au hasard",
+      "co_vide": "Choisissez, ou laissez faire le hasard",
+      "co_autre": "Autre exercice au hasard",
+      "co_retirer": "Retirer",
+      "co_utiliser": "Utiliser ma semaine",
+      "co_aucunJour": "Ajoutez au moins une séance",
+      "co_jourVide": "{{jour}} : ajoutez des exercices",
+      "co_undo": "Semaine enregistrée",
+      "co_prev": "Avant votre semaine composée"
     },
     "courses": {
       "byAisle": "Par rayon",
@@ -4426,7 +4491,7 @@
       "accRepas": "Repas suivis {{x}} sur {{y}}",
       "acc_eau": "Objectif d'eau atteint",
       "acc_pesee": "Pesée faite",
-      "serieAide": "Un jour est réussi avec au moins 3 coches sur 4.",
+      "serieAide": "Un jour est réussi avec les repas, l'eau et au moins une autre coche.",
       "voirTableau": "Voir le tableau de suivi",
       "tableau": "Suivi",
       "retour": "Retour",
@@ -4516,7 +4581,13 @@
       "graphe_stable": "Stable.",
       "grapheVide": "Aucune donnée pour l'instant.",
       "repasSur_one": "{{x}} sur {{count}} repas",
-      "repasSur_other": "{{x}} sur {{count}} repas"
+      "repasSur_other": "{{x}} sur {{count}} repas",
+      "fete_eau": "Objectif d'eau atteint. Bravo !",
+      "fete_journee": "Belle journée, vos repères sont là !",
+      "fete_continuer": "Continuer",
+      "fete_palier_one": "{{count}} jour réussi. Quel bel élan !",
+      "fete_palier_many": "{{count}} jours réussis. Quel bel élan !",
+      "fete_palier_other": "{{count}} jours réussis. Quel bel élan !"
     },
     "demander": {
       "titre": "Demander",
@@ -5186,6 +5257,16 @@
       "voir": "Voir mes menus",
       "nPers": "{{n}} pers.",
       "nRepas": "{{n}} repas"
+    },
+    "semaineRecue": {
+      "titre": "Semaine partagée",
+      "chargement": "Chargement de la semaine",
+      "catalogue": "Certains plats ne s'affichent pas pour le moment.",
+      "expireTitre": "Ce lien n'est plus disponible",
+      "expireTexte": "Un nouveau lien peut vous être envoyé à tout moment.",
+      "attenteTitre": "Semaine indisponible pour le moment",
+      "horsLigne": "Vérifiez votre connexion, puis réessayez.",
+      "occupe": "Réessayez un peu plus tard."
     }
   },
   "counts": {
@@ -5314,7 +5395,25 @@
     "venduParVia": "Vendu par {{boutique}} via Pearl Streets",
     "retractationInfo": "Droit de rétractation de 14 jours pour les livraisons, sauf exceptions légales (produits frais ou périssables, biens personnalisés…).",
     "retractationDetailsCgv": "Détails dans les CGV.",
-    "debiteEnEuros": "Montants convertis à titre indicatif. Le paiement est débité en euros : {{montant}}"
+    "debiteEnEuros": "Montants convertis à titre indicatif. Le paiement est débité en euros : {{montant}}",
+    "aCommanderAilleurs": "À commander dans Pearl Streets",
+    "livraisonAilleurs": "En livraison, à commander dans Pearl Streets",
+    "aRecomposer": "À composer de nouveau dans Pearl Streets",
+    "articleEpuise": "Épuisé pour le moment",
+    "boutiqueEnPause": "Boutique fermée pour le moment",
+    "optionAChoisir": "Option à choisir sur la fiche",
+    "articleIndisponible": "Indisponible pour le moment",
+    "changementRefuse": "Ce changement n'a pas pu être fait. Votre panier est à jour.",
+    "quantiteDisponible": "Quantité disponible : {{qte}}. Votre panier est à jour.",
+    "panierAJour": "Votre panier a été mis à jour",
+    "panierAJourTexte": "Vérifiez vos articles et le total, puis validez.",
+    "enregistree": "Commande enregistrée",
+    "pourboireEnvoye": "Pourboire envoyé",
+    "noteEnregistree": "Merci, votre note est enregistrée",
+    "prevenirQuestion": "Voulez-vous savoir quand votre commande est prête ?",
+    "mePrevenir": "Me prévenir",
+    "drivePourTous": "Le drive vaut pour tous vos articles chez {{boutique}}. Cochez-les tous, ou choisissez le retrait simple.",
+    "autresArticles": "D'autres articles de {{boutique}} sont dans votre panier. Commandez-les ensemble, ou terminez dans Pearl Streets."
   },
   "rayons": {
     "titre": "Rayons",
@@ -5573,7 +5672,10 @@
     "compatibleAndroid": "Compatible avec : Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "Aucune donnée lue. Vérifiez Réglages > Santé > Pearl List.",
     "aucuneDonneeAndroid": "Aucune donnée lue. Vérifiez les autorisations de Pearl List dans Health Connect.",
-    "ouvrirReglages": "Ouvrir les réglages"
+    "ouvrirReglages": "Ouvrir les réglages",
+    "ecrire": "Enregistrer mes séances dans Apple Santé",
+    "ecrireAide": "Vos prochaines séances de musculation. Si vous arrêtez, celles déjà envoyées restent. Une séance supprimée du journal sur ce téléphone l'est aussi dans Apple Santé.",
+    "ecrireRefus": "Autorisez l'écriture dans Réglages > Santé > Pearl List."
   },
   "suivi": {
     "peseeSante": "Pesée reprise de votre santé connectée"
@@ -5644,6 +5746,7 @@
     "autre": "La commande chez {{boutique}} n'a pas pu être créée. Rien n'a été débité. Réessayez.",
     "paiementEnCours": "Le paiement chez {{boutique}} est en cours de confirmation par la banque. Rien ne sera débité deux fois. Réessayez dans quelques minutes.",
     "verification": "Nous n'avons pas pu vérifier votre commande chez {{boutique}}. Rien de nouveau n'a été débité. Réessayez dans un instant.",
-    "dejaPayee": "Votre commande chez {{boutique}} est déjà payée, elle est dans Mes commandes. Vérifiez votre panier avant de commander à nouveau."
+    "dejaPayee": "Votre commande chez {{boutique}} est déjà payée, elle est dans Mes commandes. Vérifiez votre panier avant de commander à nouveau.",
+    "panierChange": "Votre panier chez {{boutique}} vient d'être mis à jour. Rien n'a été débité. Vérifiez-le, puis validez."
   }
 }

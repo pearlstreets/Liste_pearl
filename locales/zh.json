@@ -44,6 +44,7 @@
     "deleteListTitle": "删除清单",
     "deleteListConfirm": "此清单及其内容将被删除。",
     "readOnlyShared": "共享清单 · 只读",
+    "readOnlyShort": "只读",
     "share": "分享",
     "chooseList": "选择清单",
     "myLists": "我的清单",
@@ -133,7 +134,20 @@
     "achetesVoirTout": "查看全部（{{count}}）",
     "achetesVoirMoins": "收起",
     "viderAchetes": "移除已购商品",
-    "avancementCoches": "已勾选 {{n}}/{{total}}"
+    "avancementCoches": "已勾选 {{n}}/{{total}}",
+    "voirRepasCeSoir": "查看今晚的餐食",
+    "listeTerminee": "清单已完成，做得好！",
+    "coursesTerminees_one": "购物完成，共 {{count}} 件",
+    "coursesTerminees_many": "购物完成，共 {{count}} 件",
+    "coursesTerminees_other": "购物完成，共 {{count}} 件",
+    "inviteVoit": "对方将看到：",
+    "inviteRepas": "您本周的餐食",
+    "shareNamedTitle": "分享此清单",
+    "shareNamedHint": "现在和以后能访问“我的清单”的所有人都可以查看此清单，但不能修改。对方的应用需为最新版本。",
+    "shareNamedOn": "清单已分享",
+    "shareNamedStop": "停止分享",
+    "shareNamedBtn": "分享",
+    "shareNamedFailed": "分享设置未更改，请稍后重试。"
   },
   "productsScreen": {
     "clickAndCollect": "点击并收取",
@@ -1391,10 +1405,18 @@
       "pesee": "晨间称重",
       "peseeTitle": "晨间称重",
       "peseeBody": "几秒钟记录今天的体重。",
-      "manqueeTitle": "昨天的训练错过了",
-      "manqueeBody": "昨天的训练还没完成。今天补上吗？",
+      "manqueeTitle": "您的训练",
+      "manqueeBody": "您的训练已准备好，随时可以开始。",
       "repriseTitle": "重新开始吗？",
-      "repriseBody": "您的训练计划在健身中等着您，循序渐进。"
+      "repriseBody": "您的训练计划在健身中等着您，循序渐进。",
+      "proposeSeance": "需要在训练日提醒您吗？",
+      "proposeSeanceAide": "在您惯常的时间之前提醒",
+      "proposeRepas": "需要提醒您准备餐点吗？",
+      "proposeRepasAide": "如有菜品需要提前准备，前一天晚上 7 点提醒",
+      "proposeOui": "好的",
+      "proposeNon": "不用了，谢谢",
+      "proposeOk": "提醒已开启",
+      "proposeOkAide": "您可以随时在设置中更改"
     },
     "nav": {
       "week": "我的一周",
@@ -1950,7 +1972,13 @@
           "weeks_one": "周连续",
           "weeks_other": "周连续",
           "nextMilestone_one": "再做 {{count}} 顿即可达到 {{palier}} 顿。",
-          "nextMilestone_other": "再做 {{count}} 顿即可达到 {{palier}} 顿。"
+          "nextMilestone_other": "再做 {{count}} 顿即可达到 {{palier}} 顿。",
+          "semaine_one": "本周：{{faits}} / {{count}} 餐",
+          "semaine_many": "本周：{{faits}} / {{count}} 餐",
+          "semaine_other": "本周：{{faits}} / {{count}} 餐",
+          "capAtteint_one": "已达成 {{count}} 餐",
+          "capAtteint_many": "已达成 {{count}} 餐",
+          "capAtteint_other": "已达成 {{count}} 餐"
         },
         "quit": {
           "title": "退出食谱？",
@@ -4154,7 +4182,44 @@
       "compo_surtitre": "正在准备你的计划",
       "surMesure_surtitre": "定制训练",
       "surMesure_question": "你想练哪里?",
-      "surMesure_idees": "或选择一个想法"
+      "surMesure_idees": "或选择一个想法",
+      "serie_repos": "今天按计划休息，连续记录保持不变",
+      "serie_repos_zero": "您的连续记录将从下次训练开始",
+      "bilan_objectif": "本周目标已达成，坚持得真好！",
+      "fete_titre": "新奖牌！",
+      "fete_titre_plusieurs": "新奖牌！",
+      "fete_ok": "太棒了",
+      "compo_voir": "查看我的计划",
+      "compo_ajouter": "添加年龄和体重（选填）",
+      "serie_prochain_one": "下一个目标：{{count}}周",
+      "serie_prochain_other": "下一个目标：{{count}}周",
+      "serie_total_one": "共{{count}}次训练",
+      "serie_total_other": "共{{count}}次训练",
+      "bilan_seances_one": "本周{{count}}次训练",
+      "bilan_seances_other": "本周{{count}}次训练",
+      "bilan_semaine_one": "本周{{count}}/{{goal}}次训练",
+      "bilan_semaine_other": "本周{{count}}/{{goal}}次训练",
+      "bilan_serie_one": "连续{{count}}周",
+      "bilan_serie_other": "连续{{count}}周",
+      "fete_cap_one": "已连续坚持{{count}}周",
+      "fete_cap_other": "已连续坚持{{count}}周",
+      "co_titre": "编排我的一周",
+      "co_tout": "全部随机",
+      "co_full": "全身",
+      "co_haut": "上肢",
+      "co_bas": "下肢",
+      "co_ajouter": "添加训练",
+      "co_repos": "设为休息日",
+      "co_choisir": "选择",
+      "co_hasard": "随机",
+      "co_vide": "自己选择，或交给随机",
+      "co_autre": "随机换一个动作",
+      "co_retirer": "移除",
+      "co_utiliser": "使用我的一周",
+      "co_aucunJour": "请至少添加一次训练",
+      "co_jourVide": "{{jour}}：请添加动作",
+      "co_undo": "本周已保存",
+      "co_prev": "编排您的一周之前"
     },
     "courses": {
       "byAisle": "按货架",
@@ -4426,7 +4491,7 @@
       "accRepas": "已按计划用餐 {{x}} / {{y}}",
       "acc_eau": "达到饮水目标",
       "acc_pesee": "已称重",
-      "serieAide": "4 项中至少完成 3 项即为达标的一天。",
+      "serieAide": "完成用餐、饮水以及至少另外一项，即为达标的一天。",
       "voirTableau": "查看进度面板",
       "tableau": "进度",
       "retour": "返回",
@@ -4516,7 +4581,13 @@
       "graphe_stable": "保持稳定。",
       "grapheVide": "暂无数据。",
       "repasSur_one": "{{x}} / {{count}} 餐",
-      "repasSur_other": "{{x}} / {{count}} 餐"
+      "repasSur_other": "{{x}} / {{count}} 餐",
+      "fete_eau": "饮水目标已达成，真棒！",
+      "fete_journee": "美好的一天，关键目标都完成了！",
+      "fete_continuer": "继续",
+      "fete_palier_one": "{{count}} 天达标，势头真好！",
+      "fete_palier_many": "{{count}} 天达标，势头真好！",
+      "fete_palier_other": "{{count}} 天达标，势头真好！"
     },
     "demander": {
       "titre": "提问",
@@ -5186,6 +5257,16 @@
       "voir": "查看我的菜单",
       "nPers": "{{n}} 人",
       "nRepas": "{{n}} 餐"
+    },
+    "semaineRecue": {
+      "titre": "分享的一周",
+      "chargement": "正在加载一周菜单",
+      "catalogue": "部分菜品暂时无法显示。",
+      "expireTitre": "此链接已失效",
+      "expireTexte": "您可以随时获取新的链接。",
+      "attenteTitre": "一周菜单暂时无法显示",
+      "horsLigne": "请检查网络连接，然后重试。",
+      "occupe": "请稍后重试。"
     }
   },
   "counts": {
@@ -5314,7 +5395,25 @@
     "venduParVia": "由 {{boutique}} 通过 Pearl Streets 销售",
     "retractationInfo": "配送商品享有14天撤销权，法定例外除外（新鲜或易腐商品、定制商品等）。",
     "retractationDetailsCgv": "详情见销售条款。",
-    "debiteEnEuros": "换算金额仅供参考。实际以欧元扣款：{{montant}}"
+    "debiteEnEuros": "换算金额仅供参考。实际以欧元扣款：{{montant}}",
+    "aCommanderAilleurs": "请在 Pearl Streets 下单",
+    "livraisonAilleurs": "如需配送，请在 Pearl Streets 下单",
+    "aRecomposer": "请在 Pearl Streets 重新搭配",
+    "articleEpuise": "暂时售罄",
+    "boutiqueEnPause": "店铺暂时休息",
+    "optionAChoisir": "请在商品页选择选项",
+    "articleIndisponible": "暂时无法购买",
+    "changementRefuse": "此更改未能完成。您的购物车已是最新。",
+    "quantiteDisponible": "可购数量：{{qte}}。您的购物车已是最新。",
+    "panierAJour": "您的购物车已更新",
+    "panierAJourTexte": "请核对商品和总价，然后确认。",
+    "enregistree": "订单已登记",
+    "pourboireEnvoye": "小费已送出",
+    "noteEnregistree": "谢谢，您的评分已保存",
+    "prevenirQuestion": "想知道您的订单何时准备好吗？",
+    "mePrevenir": "通知我",
+    "drivePourTous": "免下车取货适用于您在{{boutique}}的所有商品。请全部勾选，或选择普通自取。",
+    "autresArticles": "您的购物车中还有{{boutique}}的其他商品。请一起下单，或在 Pearl Streets 中完成。"
   },
   "rayons": {
     "titre": "货架",
@@ -5573,7 +5672,10 @@
     "compatibleAndroid": "兼容：Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava。",
     "aucuneDonneeApple": "未读取到任何数据。请检查 设置 > 健康 > Pearl List。",
     "aucuneDonneeAndroid": "未读取到任何数据。请在 Health Connect 中检查 Pearl List 的权限。",
-    "ouvrirReglages": "打开设置"
+    "ouvrirReglages": "打开设置",
+    "ecrire": "将我的训练保存到 Apple 健康",
+    "ecrireAide": "适用于您今后的力量训练。关闭后，已发送的训练会保留。在此手机上从记录中删除的训练，也会从 Apple 健康中删除。",
+    "ecrireRefus": "请在 设置 > 健康 > Pearl List 中允许写入。"
   },
   "suivi": {
     "peseeSante": "体重已从连接的健康数据中读取"
@@ -5644,6 +5746,7 @@
     "autre": "无法在 {{boutique}} 创建订单。未扣款，请重试。",
     "paiementEnCours": "银行正在确认您在 {{boutique}} 的付款，不会重复扣款。请几分钟后再试。",
     "verification": "我们无法核实您在 {{boutique}} 的订单，没有产生新的扣款。请稍后再试。",
-    "dejaPayee": "您在 {{boutique}} 的订单已付款，可在“我的订单”中查看。再次下单前请检查购物车。"
+    "dejaPayee": "您在 {{boutique}} 的订单已付款，可在“我的订单”中查看。再次下单前请检查购物车。",
+    "panierChange": "您在 {{boutique}} 的购物车刚刚更新。未扣取任何款项。请核对后确认。"
   }
 }

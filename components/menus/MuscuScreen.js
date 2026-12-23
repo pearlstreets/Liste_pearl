@@ -31,6 +31,7 @@ import SelecteurPersonne from './personnes/SelecteurPersonne';
 import usePersonnes, { PERSONNE_REINIT } from './personnes/usePersonnes';
 import useSuivi from './suivi/useSuivi';
 import { SuiviDuJour } from './suivi/AujourdhuiScreen';
+import FetesSuivi from './suivi/FetesSuivi';
 import { useMenus } from './MenusContext';
 import { muscuComplete } from '../../lib/menus/muscu';
 import { muscuResumeAtLaunch, takeMuscuResume, onDemandeRepriseMuscu } from '../../lib/menus/muscuResume';
@@ -95,7 +96,7 @@ function Squelette() {
   );
 }
 
-function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
+function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
   const { ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe } =
     useMuscu();
   // Section commencée : mesures renseignées (anciennes fiches) ou programme déjà créé (le démarrage ne
@@ -144,6 +145,11 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
   const jourSuivi = sv.suivi && sv.suivi.jours ? sv.suivi.jours[today] : null;
   const eauSuivi = jourSuivi && Number.isFinite(jourSuivi.eau) ? jourSuivi.eau : undefined;
   const suiviJour = useMemo(() => ({ eau: eauSuivi }), [eauSuivi]);
+  // Fêtes du suivi (eau, belle journée, grands paliers) : une saisie ouverte les fait attendre, la carte du
+  // suivi rebondit à chaque belle journée fêtée.
+  const [saisieSuivi, setSaisieSuivi] = useState(false);
+  const [feteJour, setFeteJour] = useState(0);
+  const surJournee = useCallback(() => setFeteJour((n) => n + 1), []);
   const suiviPartage = useMemo(
     () => ({ m, suivi: sv.suivi, modifier: modifierSuivi, lecture: !!p.lecture, sante: santeSuivi }),
     [m, sv.suivi, modifierSuivi, p.lecture, santeSuivi]
@@ -253,9 +259,11 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
           onOpenRecipe={onOpenRecipe}
           onOpenTableau={() => openTab('progres')}
           avisSerie={focused && !p.personneId && !p.lecture}
+          feteJour={feteJour}
+          onFenetre={setSaisieSuivi}
         />
       ) : null,
-    [m, sv.suivi, extMuscu, modifierSuivi, onOpenRecipe, openTab, focused, p.personneId, p.lecture]
+    [m, sv.suivi, extMuscu, modifierSuivi, onOpenRecipe, openTab, focused, p.personneId, p.lecture, feteJour]
   );
 
   const avecRoue = ready && started && !onboarding;
@@ -358,7 +366,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
         {
           cle: 'surmesure',
           icone: 'sparkles-outline',
-          titre: t('muscu.hero_customTitle', 'Créer une séance sur mesure'),
+          titre: t('muscu.surMesure_surtitre', 'Séance sur mesure'),
           sous: t('muscu.hero_customSub', 'Dites ce que vous voulez, on prépare la séance'),
           onPress: () => setSurMesure(true),
         },
@@ -430,6 +438,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
               onCreateProgram={() => setOnboarding(true)}
               onOpenProgres={() => openTab('progres')}
               focused={focused}
+              fenetreOuverte={surMesure || couvert || saisieSuivi}
               lienSuivi={
                 onOpenSuivi ? (
                   <TextLink
@@ -478,6 +487,19 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
       // Le lecteur paysage est monté par WorkoutScreen lui-même. */}
       {/* « Programme recréé · Annuler » (et autres changements réversibles du programme). */}
       {!workout && !surMesure ? <AnnulerToast bottom={tabH || 0} /> : null}
+      {!p.lecture ? (
+        <FetesSuivi
+          suivi={sv.suivi}
+          ext={extMuscu}
+          plan={m ? m.plan : null}
+          today={today}
+          personneId={p.personneId}
+          pret={sv.pret}
+          focused={focused}
+          libre={!workout && !surMesure && !saisieSuivi && !couvert}
+          onJournee={surJournee}
+        />
+      ) : null}
       {workout ? (
         <View style={StyleSheet.absoluteFill}>
           <WorkoutDiffere onClose={() => setWorkout(false)} />
@@ -494,6 +516,8 @@ export default function MuscuScreen({
   settingsTick,
   exoAOuvrir = null,
   onFermerExo,
+  // Écran ouvert par-dessus Muscu (recette) : les fêtes du suivi attendent le retour.
+  couvert = false,
 }) {
   const p = usePersonnes();
   // Données de Menus (plan, recettes) pour le suivi du jour : un seul fournisseur, monté par l'onglet.
@@ -515,7 +539,14 @@ export default function MuscuScreen({
       lecture={p.lecture}
     >
       <KeyboardDoneBar />
-      <Hub p={p} m={m} onOpenSuivi={onOpenSuivi} voletDemande={voletDemande} settingsTick={settingsTick} />
+      <Hub
+        p={p}
+        m={m}
+        onOpenSuivi={onOpenSuivi}
+        voletDemande={voletDemande}
+        settingsTick={settingsTick}
+        couvert={couvert || !!exoAOuvrir}
+      />
       {/* Exercice demandé par la recherche globale : sa fiche s'ouvre par-dessus Muscu. */}
       <ExerciseDetail exId={exoAOuvrir} visible={!!exoAOuvrir} onClose={() => onFermerExo && onFermerExo()} />
       <AskHost />

@@ -61,7 +61,13 @@ describe('Politique de confidentialité du store (85)', () => {
   it('suit la version du dépôt (docs), titre sans tiret cadratin', () => {
     const norm = (s) => s.replace(/Politique de confidentialité (—|:) Pearl List/g, 'TITRE');
     const store = lire('store-submission/privacy-policy.html');
-    expect(norm(store)).toBe(norm(lire('docs/privacy-policy.html')));
+    // Séances ajoutées à Apple Santé (1.0.23) : annoncées d'abord dans la version du store.
+    const sansEcriture = store
+      .replace('Pearl List lit vos pas', 'Pearl List lit, sans jamais rien y écrire, vos pas')
+      .replace(/ Sur iPhone, si vous activez aussi cette option,.*? Les données lues servent/, ' Elles servent')
+      .replace(/ Les séances ajoutées à Apple Santé y restent,.*?(?=<\/li>)/, '');
+    expect(sansEcriture).not.toBe(store);
+    expect(norm(sansEcriture)).toBe(norm(lire('docs/privacy-policy.html')));
     expect(store).not.toMatch(/—/);
     expect(store).toMatch(/contact@pearlstreets\.com/);
     expect(store).toMatch(/OpenAI/);

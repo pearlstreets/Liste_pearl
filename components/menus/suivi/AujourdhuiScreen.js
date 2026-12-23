@@ -14,7 +14,8 @@ import AjoutRepas from './AjoutRepas';
 import RepasPhoto from '../photo/RepasPhoto';
 import { useDroitsPearlOne } from '../../../services/pearlOne';
 import { mealSide } from '../../../lib/menus/sides';
-import { C, Carte, Titre, Etiquette, Bouton, Rond, Coche, BarreFine, Visage } from './kit';
+import { CarteRebond, CocheCascade, RebondVerres } from './AnimationsSuivi';
+import { C, Titre, Etiquette, Bouton, Rond, Coche, BarreFine, Visage } from './kit';
 import { ESPACE } from '../../ui/marche';
 import {
   SOMMEIL_DEFAUT,
@@ -66,6 +67,7 @@ const heures = (h, t) => {
  * saisissent ici. L'état (suivi, ext, modifier) vient du parent (useSuivi), rien n'est relu ici.
  * date : 'AAAA-MM-JJ' (jour choisi dans la semaine, jamais à venir). appui : compteur des pilules touchées
  * (même pilule retouchée = retour à son jour). onOpenTableau : graphiques (volet Progrès).
+ * feteJour : compteur des journées réussies fêtées (la carte rebondit). onFenetre(ouverte) : saisie d'un repas ouverte.
  * avisSerie : écran affiché, personne principale, suivi modifiable (demande d'avis après 7 jours de série).
  */
 export function SuiviDuJour({
@@ -78,6 +80,8 @@ export function SuiviDuJour({
   onOpenRecipe,
   onOpenTableau,
   avisSerie = false,
+  feteJour = 0,
+  onFenetre,
   style,
   titreStyle,
 }) {
@@ -88,6 +92,13 @@ export function SuiviDuJour({
   const [ajout, setAjout] = useState(false);
   const [photo, setPhoto] = useState(false);
   const { iaAutorisee, pret } = useDroitsPearlOne();
+  // Fenêtre de saisie ouverte : une fête attend sa fermeture.
+  const saisieOuverte = ajout || photo;
+  useEffect(() => {
+    if (!saisieOuverte || !onFenetre) return undefined;
+    onFenetre(true);
+    return () => onFenetre(false);
+  }, [saisieOuverte, onFenetre]);
   const menus = m || {};
   const lang = menus.lang;
   // Jour choisi aux flèches ‹ › ; null = le jour donné par le parent (pilule de la semaine). Toute pilule
@@ -239,7 +250,7 @@ export function SuiviDuJour({
   };
 
   return (
-    <Carte style={[s.sdjCarte, style]}>
+    <CarteRebond signal={feteJour} style={[s.sdjCarte, style]}>
       <TouchableOpacity
         onPress={() => setOuvert((v) => !v)}
         activeOpacity={0.75}
@@ -379,9 +390,11 @@ export function SuiviDuJour({
             <View style={[s.ligne, s.sdjBloc]}>
               <View style={{ flex: 1 }}>
                 <Etiquette style={{ marginBottom: 0 }}>{t('suivi.eau')}</Etiquette>
-                <Text style={s.valeurPetite}>
-                  {t('suivi.verres', { count: jour.eau, n: jour.eau })}
-                </Text>
+                <RebondVerres verres={jour.eau} jour={jourVu}>
+                  <Text style={s.valeurPetite}>
+                    {t('suivi.verres', { count: jour.eau, n: jour.eau })}
+                  </Text>
+                </RebondVerres>
                 <TexteEquilibre style={s.aide}>
                   {t('suivi.objectifVerres', { n: objectifs.eauVerres })}
                 </TexteEquilibre>
@@ -628,9 +641,11 @@ export function SuiviDuJour({
 
           <View style={s.sdjBloc}>
             <Etiquette>{t('suivi.accompli')}</Etiquette>
-            {acc.items.map((it) => (
+            {acc.items.map((it, i) => (
               <View key={it.cle} style={s.acc}>
-                <Coche on={it.ok} taille={22} />
+                <CocheCascade signal={feteJour} rang={i}>
+                  <Coche on={it.ok} taille={22} />
+                </CocheCascade>
                 <Text style={[s.accTxt, !it.ok && { color: C.muted }]}>
                   {it.cle === 'repas'
                     ? prevus.length
@@ -686,7 +701,7 @@ export function SuiviDuJour({
         onAjouter={(r) => ecrire((x) => ajouterRepas(x, jourVu, r))}
         onSaisieManuelle={() => setAjout(true)}
       />
-    </Carte>
+    </CarteRebond>
   );
 }
 

@@ -4,7 +4,7 @@
 // déplacée à un autre jour, modèles de programme et bibliothèque d'exercices.
 // Séries, repos et durée affichés : toujours ceux de la semaine (plan du contexte), les mêmes que la séance.
 // Rendu dans le ScrollView du parent : pas de défilement vertical ici.
-import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { Stepper, GhostButton, Field } from '../ui';
@@ -26,6 +26,7 @@ import {
 import ExercisePicker from './ExercisePicker';
 import MaterielManquant, { useSportPrefs } from './MaterielManquant';
 import ModelesSheet from './ModelesSheet';
+import ComposerSheet from './ComposerSheet';
 import { materielManquant } from '../../../lib/menus/sport';
 import ExerciseDetail from './ExerciseDetail';
 import { AnimPoster } from './AnimLoop';
@@ -156,6 +157,7 @@ export default function ProgramPanel() {
     plan,
     editProgram,
     offerUndo,
+    lecture,
   } = useMuscu();
   // Dernier programme, lu par les actions répondues plus tard.
   const progRef = useRef(program);
@@ -169,6 +171,19 @@ export default function ProgramPanel() {
   const [picker, setPicker] = useState(null);
   const [detail, setDetail] = useState(null);
   const [modeles, setModeles] = useState(false);
+  // « Composer ma semaine » : le brouillon reste ici, fermer la feuille ne le perd pas.
+  const [composer, setComposer] = useState(false);
+  const [brouillon, setBrouillon] = useState(null);
+  const [jourCompose, setJourCompose] = useState(null);
+  // Programme ou jours changés ailleurs (modèle, « Recréer », à la main) : le brouillon repart de la nouvelle semaine.
+  const semaineActuelle = useMemo(
+    () => JSON.stringify([program ? program.days : null, weekdays]),
+    [program, weekdays]
+  );
+  useEffect(() => {
+    setBrouillon(null);
+    setJourCompose(null);
+  }, [semaineActuelle]);
   const fromLibrary = useRef(false);
   // Mode modification de la semaine et ligne dépliée (index de jour de semaine, null = automatique).
   const [editing, setEditing] = useState(false);
@@ -259,6 +274,21 @@ export default function ProgramPanel() {
     });
   };
 
+  const feuilleComposer = (
+    <ComposerSheet
+      visible={composer}
+      onClose={() => setComposer(false)}
+      brouillon={brouillon}
+      setBrouillon={setBrouillon}
+      jour={jourCompose}
+      setJour={setJourCompose}
+      onValide={() => {
+        setComposer(false);
+        setOpenW(null);
+      }}
+    />
+  );
+
   if (!program) {
     return (
       <View>
@@ -271,6 +301,15 @@ export default function ProgramPanel() {
             onPress={() => regenerate()}
             style={s.emptyBtn}
           />
+          {!lecture ? (
+            <BlackButton
+              white
+              label={t('muscu.co_titre', 'Composer ma semaine')}
+              icon="calendar"
+              onPress={() => setComposer(true)}
+              style={s.composerVide}
+            />
+          ) : null}
           <TextLink
             label={t('muscu.mp_modeles', 'Modèles')}
             onPress={() => setModeles(true)}
@@ -278,6 +317,7 @@ export default function ProgramPanel() {
           />
         </Card>
         <ModelesSheet visible={modeles} onClose={() => setModeles(false)} />
+        {feuilleComposer}
       </View>
     );
   }
@@ -617,6 +657,15 @@ export default function ProgramPanel() {
         );
       })()}
 
+      {!lecture ? (
+        <BlackButton
+          label={t('muscu.co_titre', 'Composer ma semaine')}
+          icon="calendar"
+          onPress={() => setComposer(true)}
+          style={s.composer}
+        />
+      ) : null}
+
       <View style={s.links}>
         {openIdx === null || openIdx < 0 || !week[openIdx] || !week[openIdx].day ? (
           <TextLink
@@ -651,6 +700,7 @@ export default function ProgramPanel() {
       <Text style={s.hint}>{t('muscu.avertissementSante')}</Text>
 
       <ModelesSheet visible={modeles} onClose={() => setModeles(false)} />
+      {feuilleComposer}
 
       <Sheet
         visible={materielOpen}
@@ -783,7 +833,7 @@ export default function ProgramPanel() {
                 label={t('muscu.pg_rest')}
               />
             </View>
-            {editItem.fixed || editItem.restFixed ? (
+            {editItem.fixed || editItem.restFixed || editItem.choisi === 'main' ? (
               <TextLink
                 label={t('muscu.mp_auto', "Laisser l'app ajuster chaque semaine")}
                 onPress={() => setProgram(autoInProgram(program, edit.dayId, edit.index))}
@@ -1012,6 +1062,8 @@ const s = creerStyles(() => ({
   emptyTitle: { ...TYPE.h2, textAlign: 'center' },
   emptyText: { ...TYPE.small, textAlign: 'center', marginTop: ESPACE.s, marginBottom: ESPACE.xl },
   emptyBtn: { alignSelf: 'stretch' },
+  composerVide: { alignSelf: 'stretch', marginTop: ESPACE.m, borderWidth: 1.5, borderColor: A.line },
+  composer: { marginTop: ESPACE.l },
   tags: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: ESPACE.s },
   setting: {
     minHeight: 56,

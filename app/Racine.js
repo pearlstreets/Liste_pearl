@@ -2,8 +2,9 @@
 // pris au chargement du module (toucher qui lance l'app compris).
 import { brancherNavigation, consommerDestination, oublierDestination, definirConnexion, ouvrirDemandesPartage, ouvrirLien } from "../services/pushToucher";
 import { analyserLien, SCHEMA } from "../screens/accueil/liens";
-import { demanderPermission, enregistrerAppareil } from "../services/pushDirect";
+import { enregistrerAppareil } from "../services/pushDirect";
 import { oublierPearlOne } from "../services/pearlOne";
+import { synchroniser, suivreReseau } from "../lib/panierServeur";
 import React from "react";
 
 // Marketplace API Services
@@ -406,18 +407,18 @@ export default function App() {
     return onMuscuReposOpen(ouvrirMuscuDepuisRepos);
   }, []);
 
-  // Notifications de commande (services/pushDirect.js) : autorisation demandée
-  // une fois au premier passage connecté, puis téléphone enregistré. Une
+  // Notifications de commande (services/pushDirect.js) : téléphone enregistré
+  // s'il est déjà autorisé. L'autorisation se demande plus tard, au toucher de
+  // « Me prévenir » (écran de commande confirmée, OrderTracker.js). Une
   // notification touchée avant la fin du chargement s'ouvre ici. Déconnexion :
   // la destination en attente n'est plus pour ce compte.
   const etaitConnecte = React.useRef(false);
   React.useEffect(() => {
     definirConnexion(isAuth === true);
     if (isAuth === true) {
-      demanderPermission()
-        .then(() => enregistrerAppareil())
-        .catch(() => {});
+      enregistrerAppareil().catch(() => {});
       consommerDestination();
+      synchroniser({ reessayer: true });
     } else if (isAuth === false && etaitConnecte.current) {
       oublierDestination();
     }
@@ -429,11 +430,14 @@ export default function App() {
       if (etat !== 'active') return;
       enregistrerAppareil();
       consommerDestination();
+      synchroniser({ reessayer: true });
     });
+    // Panier commun avec Pearl Streets : gestes faits hors ligne envoyés dès que le réseau revient.
+    const finReseau = suivreReseau();
     // Langue changée : le serveur l'apprend (titres des notifications).
     const surLangue = () => { enregistrerAppareil(); };
     i18nApp.on('languageChanged', surLangue);
-    return () => { sub.remove(); i18nApp.off('languageChanged', surLangue); };
+    return () => { sub.remove(); finReseau(); i18nApp.off('languageChanged', surLangue); };
   }, [isAuth]);
 
   // Mises à jour OTA appliquées dès ce lancement quand c'est rapide (voir services/otaRapide.js),

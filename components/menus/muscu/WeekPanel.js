@@ -41,7 +41,8 @@ import {
 } from '../../../lib/menus/muscuTraining';
 import { carteRepriseMuscu } from '../../../lib/menus/reprise';
 import CarteReprise from '../CarteReprise';
-import { hourLabel, waterGoalL, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
+import { hourLabel, verresEau, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
+import { eauViseeLe } from '../../../lib/menus/suivi';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
 import { stepFor } from '../../../lib/menus/muscuMontee';
 import {
@@ -51,7 +52,7 @@ import {
   movePairAt,
   SKIP,
 } from '../../../lib/menus/muscuMoves';
-import { resumeAccueil, musclesSeance } from '../../../lib/menus/muscuAccueil';
+import { resumeAccueil, objectifAFeter, musclesSeance } from '../../../lib/menus/muscuAccueil';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import ShareLink from '../ShareLink';
@@ -59,6 +60,8 @@ import { progressShareText } from '../../../lib/menus/partage';
 import { leger } from '../../../lib/natif/haptique';
 import { serieEnDanger, totalSeries } from '../../../lib/menus/muscuSerie';
 import CarteSemaine from './CarteSemaine';
+import { FeteMedaille } from './MedaillesSerie';
+import { ecouterFetes, jourDerniereFete } from '../../../services/muscuFetes';
 import SectionAccueil from './SectionAccueil';
 import CoachsPearl from './CoachsPearl';
 import useMouvementReduit, {
@@ -176,6 +179,8 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
   });
   const fait = state === 'done';
   const clair = A.card;
+  // Jour choisi : rond blanc en sombre, le vert fluo ne s'y lit pas.
+  const surChoisi = SOMBRE ? MARCHE.surAccent : MARCHE.accent;
   const rond = selected
     ? [s.dSel, today && s.dJour]
     : fait
@@ -208,14 +213,14 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
       </Text>
       <View style={[s.disque, rond]}>
         {fait ? (
-          <Ionicons name="checkmark" size={20} color={selected ? MARCHE.accent : '#FFFFFF'} />
+          <Ionicons name="checkmark" size={20} color={selected ? surChoisi : '#FFFFFF'} />
         ) : enCours ? (
-          <Ionicons name="hourglass-outline" size={17} color={selected ? MARCHE.accent : A.ink} />
+          <Ionicons name="hourglass-outline" size={17} color={selected ? surChoisi : A.ink} />
         ) : state === 'train' ? (
           <Ionicons
             name="barbell-outline"
             size={16}
-            color={selected ? MARCHE.accent : MARCHE.surAccent}
+            color={selected ? surChoisi : MARCHE.surAccent}
           />
         ) : today ? (
           <Animated.View
@@ -354,6 +359,8 @@ export default function WeekPanel({
   onOpenProgres,
   focused,
   lienSuivi = null,
+  // Fenêtre de l'écran parent ouverte (fiche d'exercice, séance sur mesure) : la fête de médaille attend.
+  fenetreOuverte = false,
 }) {
   const rangee = useRangeeSens();
   // Accueil vivant : animations coupées si « réduire les animations » est actif, boucles arrêtées hors focus.
@@ -373,6 +380,8 @@ export default function WeekPanel({
     program,
     log,
     active,
+    setActive,
+    personneId,
     start,
     dayName,
     exName,
@@ -526,8 +535,8 @@ export default function WeekPanel({
     );
   };
 
-  // Eau du jour (verres de 25 cl) vers l'objectif du jour (séance ou repos).
-  const waterGoal = waterGoalL(profile, isTrainDay);
+  // Eau du jour (verres de 25 cl) vers l'objectif du jour (séance ou repos), même règle que le suivi du jour.
+  const waterGoal = eauViseeLe(profile, log, dates[sel]);
   // Une source pour l'eau : le suivi du jour d'abord (MENUS_SUIVI), sinon la fiche Muscu ; addWaterGlass écrit
   // dans le suivi du jour, une seule fois par appui.
   const eauSuivi = suiviJour && Number.isFinite(suiviJour.eau) ? suiviJour.eau : null;
@@ -576,9 +585,13 @@ export default function WeekPanel({
   // le relaie ou non.
   const suiviRendu =
     compact && typeof renderSuivi === 'function' && sel <= todayIdx ? renderSuivi(dates[sel], appuiJour) : null;
+  // Une fête a eu lieu aujourd'hui : la demande d'avis attend un autre jour.
+  const [jourFete, setJourFete] = useState(jourDerniereFete);
+  useEffect(() => ecouterFetes(setJourFete), []);
   const suiviDuJour = React.isValidElement(suiviRendu)
     ? React.cloneElement(suiviRendu, {
         appui: appuiJour,
+        ...(jourFete === today ? { avisSerie: false } : null),
         ...(compact ? { style: s.suiviAccueil, titreStyle: s.suiviAccueilTitre } : null),
       })
     : suiviRendu;
@@ -587,6 +600,10 @@ export default function WeekPanel({
   // dernier record).
   const resume = useMemo(
     () => (compact ? resumeAccueil(log, profile.trainDays, today) : null),
+    [compact, log, profile.trainDays, today]
+  );
+  const aFeter = useMemo(
+    () => compact && objectifAFeter(log, profile.trainDays, today),
     [compact, log, profile.trainDays, today]
   );
   // Reprise après une absence (lib/menus/reprise.js) : carte « Bon retour » montrée une fois en haut de
@@ -742,7 +759,9 @@ export default function WeekPanel({
   ) : null;
 
   const entrainerQuandMeme = () => {
-    start(nextDay(program, log));
+    // Jour de repos : séance marquée hors plan (bilan sobre, aucune fête).
+    const seance = start(nextDay(program, log));
+    if (seance) setActive({ ...seance, horsPlan: true });
     onOpenWorkout();
   };
   const peutForcer = isToday && !!program && program.days.length > 0;
@@ -911,11 +930,10 @@ export default function WeekPanel({
           ))}
         </View>
         {peutForcer ? (
-          <BlackButton
-            white
+          <TextLink
             label={t('muscu.av_today_trainAnyway')}
             onPress={entrainerQuandMeme}
-            style={[s.btnHero, s.btnSecond]}
+            style={s.anyway}
           />
         ) : null}
       </Card>
@@ -946,7 +964,7 @@ export default function WeekPanel({
       : null;
 
   // Eau du jour : verres de 25 cl (bleus, tous vert fluo à l'objectif), au plus 16 verres puis une barre.
-  const objectifVerres = waterGoal ? Math.max(1, Math.ceil(waterGoal / WATER_GLASS_L - 1e-9)) : 0;
+  const objectifVerres = verresEau(waterGoal);
   const eauAtteinte = objectifVerres > 0 && glasses >= objectifVerres;
   const nbVerres = Math.max(objectifVerres, glasses);
   const bleu = SOMBRE ? '#3E8FB5' : '#7DC4E8';
@@ -1000,7 +1018,7 @@ export default function WeekPanel({
                 s.verres,
                 rangee,
                 verresParLigne > 0 && {
-                  width: verresParLigne * 26 - 6,
+                  width: verresParLigne * (20 + ESPACE.s) - ESPACE.s,
                   alignSelf: rangee ? 'flex-end' : 'flex-start',
                 },
               ]}
@@ -1102,6 +1120,7 @@ export default function WeekPanel({
               label={t('muscu.serie_partager')}
               message={messagePartage}
               style={s.hPartage}
+              couleur={MARCHE.surAccent}
             />
           ) : null}
           {bascule(done.exercises.length)}
@@ -1275,10 +1294,11 @@ export default function WeekPanel({
             ))}
           </View>
           {peutForcer && !lecture ? (
-            <BoutonHeros
-              actif={false}
+            <LienHeros
               label={t('muscu.av_today_trainAnyway')}
               onPress={entrainerQuandMeme}
+              souligne
+              doux
             />
           ) : null}
           {retour}
@@ -1333,6 +1353,9 @@ export default function WeekPanel({
                 resume={resume}
                 lundi={dates[0]}
                 danger={danger}
+                repos={hasProgram && !trainAt(todayIdx) && !doneByDay[todayIdx] && !active}
+                aFeter={aFeter}
+                today={today}
                 onPress={onOpenProgres}
                 reduit={reduitEnfants}
                 lecture={!!lecture}
@@ -1380,6 +1403,17 @@ export default function WeekPanel({
         >
           {corpsOuvert ? <CarteRecup sansTitre /> : null}
         </Sheet>
+        {hasProgram && !lecture ? (
+          <FeteMedaille
+            log={log}
+            today={today}
+            personneId={personneId}
+            focused={focused}
+            libre={
+              !fenetreOuverte && !active && !detail && !corpsOuvert && !reprise && !repriseCalc
+            }
+          />
+        ) : null}
       </View>
     );
   }

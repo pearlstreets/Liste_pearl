@@ -441,8 +441,11 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     }
     setS(next);
     SRef.current = next;
-    feedback(allDone(plan, next) ? 'bravo' : sound);
-    toucher(allDone(plan, next) ? 'bravo' : sound);
+    // plat fini : son et vibration joués une seule fois par l'écran de fin (bravo, ou médaille)
+    if (!allDone(plan, next)) {
+      feedback(sound);
+      toucher(sound);
+    }
     save(next);
     syncAlarms(next);
   };
@@ -674,6 +677,8 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           titre={titre}
           duree={duree}
           ajout={ajout}
+          plan={planSemaine}
+          mealKey={mealKey}
           onTerminer={onFinish}
           onFermer={onClose}
           note={

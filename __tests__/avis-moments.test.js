@@ -7,6 +7,8 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
     mockStore.set(k, v);
   }),
 }));
+// Chargé par services/muscuFetes.js (jour de la dernière fête Muscu), inutile ici.
+jest.mock('../services/partageMenus', () => ({ claimProposal: async () => true }));
 jest.mock('../lib/menus/storage', () => ({
   loadHistory: jest.fn(async () => []),
   loadMuscuLog: jest.fn(async () => []),
@@ -76,6 +78,33 @@ describe('service : demanderAvisApresMoment', () => {
     A.signalerPaiement('pourboire', false);
     expect(await A.demanderAvisApresMoment({ moment: 'commandeLivree' })).toBe(true);
     expect(S.requestReview).toHaveBeenCalledTimes(1);
+  });
+
+  test('jamais le jour d’une fête (courses terminées), même après relance ; un autre jour : oui', async () => {
+    const A = charger();
+    mockStore.set(A.CLE_AVIS, JSON.stringify({ lancements: 4, dernier: 0 }));
+    const now = new Date(2026, 11, 13, 10).getTime();
+    A.noterFete(now);
+    expect(await A.demanderAvisSiOpportun({ semaines: 9, seances: 9, now: now + 5000 })).toBe(false);
+    A._reinitialiser();
+    expect(await A.demanderAvisSiOpportun({ semaines: 9, seances: 9, now: now + 3600000 })).toBe(false);
+    expect(JSON.parse(mockStore.get(A.CLE_AVIS)).dernier).toBe(0);
+    expect(await A.demanderAvisSiOpportun({ semaines: 9, seances: 9, now: now + JOUR })).toBe(true);
+  });
+
+  test('série : jamais le jour d’une fête, un autre jour oui ; commande livrée : même règle', async () => {
+    const A = charger();
+    mockStore.set(A.CLE_AVIS, JSON.stringify({ lancements: 4, dernier: 0 }));
+    const now = new Date(2026, 11, 13, 10).getTime();
+    A.noterFete(now);
+    expect(await A.demanderAvisApresMoment({ moment: 'serie', serie: 7, now: now + 2500 })).toBe(false);
+    expect(await A.demanderAvisApresMoment({ moment: 'serie', serie: 7, now: now + JOUR })).toBe(true);
+    mockStore.set(A.CLE_AVIS, JSON.stringify({ lancements: 4, dernier: 0 }));
+    A.noterFete(now);
+    expect(await A.demanderAvisApresMoment({ moment: 'commandeLivree', now: now + 3000 })).toBe(false);
+    A._reinitialiser();
+    expect(await A.demanderAvisApresMoment({ moment: 'commandeLivree', now: now + 3600000 })).toBe(false);
+    expect(await A.demanderAvisApresMoment({ moment: 'commandeLivree', now: now + JOUR })).toBe(true);
   });
 
   test('module natif absent : false, rien écrit', async () => {

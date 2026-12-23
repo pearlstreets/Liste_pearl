@@ -54,6 +54,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn(() => Promise.resolve(null)),
   setItem: jest.fn(() => Promise.resolve()),
 }));
+jest.mock('../components/ui/anim', () => ({ Celebration: () => null, RESSORT_REBOND: {} }));
 jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: () => null }));
 jest.mock('../components/ui/marche', () => ({
   MARCHE: {
@@ -421,24 +422,24 @@ describe('accueil Aujourd’hui v2', () => {
     expect(html).toContain('muscu.wk_start');
     expect(html).toContain('Bas du corps');
     expect(html).toContain('muscu.hero_showExercises(n=1)');
-    // Série en titre de la carte, bandeau de la prochaine médaille (4 semaines, encore 2) ; objectif pas atteint :
+    // Série en titre de la carte, bandeau de la prochaine médaille (4 semaines, un seul nombre) ; objectif pas atteint :
     // pas de partage. Plus de carrousel sur l'accueil (record et total restent dans Progrès).
     expect(html).toContain('muscu.serie_medaille_semaines(count=2,n=2)');
-    expect(html).toContain('muscu.serie_medaille_semaines(count=4,n=4)');
-    expect(html).toContain('muscu.serie_palier(count=2)');
+    expect(html).toContain('muscu.serie_prochain(count=4)');
+    expect(html).not.toContain('muscu.serie_palier');
     expect(html).not.toContain('muscu.serie_medaille_total');
     expect(html).not.toContain('muscu.av_st_times');
     expect(html).not.toContain('muscu.serie_partager');
   });
 
-  test('série à 0 : lancez votre série, première médaille en but, ni partage ni record', () => {
+  test('série à 0 : lancez votre série, ni palier ni partage ni record', () => {
     const html = rendre({ log: [] });
     expect(html).toContain('muscu.serie_a11y(count=0,n=0,goal=4)');
     expect(html).toContain('muscu.serie_lancez');
     expect(html).toContain('muscu.serie_accroche_zero');
-    // Premier palier montré comme un but dans le bandeau de médaille.
-    expect(html).toContain('muscu.section_medailles');
-    expect(html).toContain('muscu.serie_palier(count=2)');
+    // Aucun palier tant que la série n'a pas commencé : un seul message.
+    expect(html).not.toContain('muscu.section_medailles');
+    expect(html).not.toContain('muscu.serie_prochain');
     expect(html).not.toContain('muscu.serie_medaille_total');
     expect(html).not.toContain('muscu.serie_record_');
     expect(html).not.toContain('muscu.serie_partager');
@@ -492,6 +493,12 @@ describe('accueil Aujourd’hui v2', () => {
     expect(html).toContain('muscu.av_today_restDay');
     expect(html).toContain('muscu.av_today_nextTomorrow');
     expect(html).toContain('muscu.av_today_trainAnyway');
+    // Lien discret, pas de gros bouton ; la série est rassurée.
+    expect(html).toContain('muscu.serie_repos');
+    expect(html).not.toContain('muscu.serie_repos_zero');
+    expect(html).not.toContain('muscu.serie_accroche_reste');
+    const debut = rendre({ today: '2026-12-15', log: [] });
+    expect(debut).toContain('muscu.serie_repos_zero');
   });
 
   test('lecture seule : ni bouton de séance ni partage', () => {

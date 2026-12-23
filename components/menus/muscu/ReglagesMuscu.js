@@ -95,6 +95,7 @@ export function ProgrammesPrecedents() {
       });
     if (sn.why === 'commande') return t('muscu.mp_prevCommande', 'Avant une demande rapide');
     if (sn.why === 'restauration') return t('muscu.mp_prevRestauration', 'Avant une restauration');
+    if (sn.why === 'compose') return t('muscu.co_prev', 'Avant votre semaine composée');
     return t('muscu.mp_prevRecree', 'Avant « Recréer »');
   };
   const quand = (at) => {

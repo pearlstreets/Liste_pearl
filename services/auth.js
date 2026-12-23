@@ -230,6 +230,7 @@ export async function logoutUser(opts = {}) {
 const USER_KEYS_TO_REMOVE = [
   KEY_AUTH,
   'SG_PENDING_PAYMENT',
+  'KEY_CART_OWNER',
   'SG_PAIEMENTS_SUSPENS',
   KEY_PROFILE,
   'KEY_ORDER_HISTORY',
@@ -338,7 +339,8 @@ export async function listerDonneesNonSauvegardees() {
   } catch {}
   try {
     const panier = JSON.parse((await AsyncStorage.getItem('KEY_CART')) || '[]');
-    if (Array.isArray(panier) && panier.length > 0) perdues.push({ type: 'panier' });
+    // Panier du compte : il se retrouve en se reconnectant. Seuls les articles restés sur l'appareil sont perdus.
+    if (Array.isArray(panier) && panier.some((it) => it && it.cartId == null && it.commande == null)) perdues.push({ type: 'panier' });
   } catch {}
   try {
     // Sauvegarde confirmée : seuls la séance en cours, les séances au-delà des 120 envoyées et les
@@ -388,6 +390,9 @@ export async function clearLocalUserData(opts = {}) {
   try {
     // Santé du téléphone (choix « connectée » et valeurs gardées) : propre au compte, jamais laissée au suivant.
     await require('./sante').deconnecter();
+  } catch {}
+  try {
+    await require('./sante').arreterEcriture();
   } catch {}
   try {
     // Chargé ici : `auth` reste utilisable sans react-native, le module des rappels ne l'est pas.

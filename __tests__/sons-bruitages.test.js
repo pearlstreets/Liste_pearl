@@ -490,7 +490,7 @@ describe('sons branchés à leur moment', () => {
     ['components/menus/muscu/MedaillesSerie.js', ["jouerSon('medaille')"]],
     ['components/menus/muscu/CompositionProgramme.js', ["jouerSon('programme_pret')"]],
     ['screens/list/ListScreen.js', ['jouerCoche(']],
-    ['screens/cart/CartScreen.js', ["jouerSon('commande_passee')"]],
+    ['screens/cart/OrderTracker.js', ["jouerSon('commande_passee')"]],
   ])('%s', (f, attendus) => {
     const src = lire(f);
     attendus.forEach((a) => expect(src).toContain(a));

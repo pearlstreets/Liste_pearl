@@ -493,8 +493,7 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
   const terminer = () => {
     if (guided) finish();
     else {
-      // vibration de réussite jouée par l'écran de fin à son apparition
-      feedback('bravo');
+      // son et vibration de réussite joués par l'écran de fin (bravo, ou médaille au cap de repas)
       setPhase('fin');
     }
   };
@@ -546,6 +545,8 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
           recipeId={id}
           titre={titre}
           ajout={ajout}
+          plan={planSemaine}
+          mealKey={mealKey}
           onTerminer={finish}
           onFermer={finish}
         />

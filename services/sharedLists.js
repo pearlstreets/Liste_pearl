@@ -43,6 +43,12 @@ export const getSharedWithMe = () => apiGet('/users/list-share/shared-with-me/')
 export const editSharedList = (ownerId, ops) =>
   apiJsonWithStatus('POST', '/users/list-share/edit/', { owner_id: ownerId, ops });
 
+// Rendre visible (ou non) une de mes listes nommées aux personnes qui ont accès à « Ma liste » (lecture seule).
+// À appeler une fois les listes puis « Ma liste » synchronisées : le serveur la lit sur le compte (404 sinon).
+// -> { status, data: { list_id, shared, shared_lists: [id] } } ; l'état courant est dans getMyList().
+export const partagerListeNommee = (listId, shared) =>
+  apiPost('/users/list-share/lists/', { list_id: String(listId), shared: !!shared });
+
 // Les personnes à qui J'AI donné accès à ma liste (+ demandes en attente).
 // Réponse : { data: { accepted: [{share_id, user}], pending: [...], count } }
 export const getGrantedShares = () => apiGet('/users/list-share/granted/');

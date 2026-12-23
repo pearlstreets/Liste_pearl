@@ -44,6 +44,7 @@
     "deleteListTitle": "Ta bort lista",
     "deleteListConfirm": "Den här listan och dess innehåll tas bort.",
     "readOnlyShared": "Delad lista · skrivskyddad",
+    "readOnlyShort": "skrivskyddad",
     "share": "Dela",
     "chooseList": "Välj en lista",
     "myLists": "Mina listor",
@@ -133,7 +134,20 @@
     "achetesVoirTout": "Visa alla ({{count}})",
     "achetesVoirMoins": "Visa färre",
     "viderAchetes": "Ta bort köpta",
-    "avancementCoches": "{{n}} av {{total}} avbockade"
+    "avancementCoches": "{{n}} av {{total}} avbockade",
+    "voirRepasCeSoir": "Se kvällens måltid",
+    "listeTerminee": "Listan är klar, bra jobbat!",
+    "coursesTerminees_one": "Inköpen är klara, {{count}} vara",
+    "coursesTerminees_many": "Inköpen är klara, {{count}} varor",
+    "coursesTerminees_other": "Inköpen är klara, {{count}} varor",
+    "inviteVoit": "Personen ser:",
+    "inviteRepas": "Era måltider för veckan",
+    "shareNamedTitle": "Dela den här listan",
+    "shareNamedHint": "Alla som har tillgång till Min Lista, nu och senare, ser den men kan inte ändra den. Deras app måste vara uppdaterad.",
+    "shareNamedOn": "Listan är delad",
+    "shareNamedStop": "Sluta dela",
+    "shareNamedBtn": "Dela",
+    "shareNamedFailed": "Delningen ändrades inte. Försök igen om en stund."
   },
   "productsScreen": {
     "clickAndCollect": "Klicka & Hämta",
@@ -1391,10 +1405,18 @@
       "pesee": "Morgonvägning",
       "peseeTitle": "Morgonvägning",
       "peseeBody": "Logga dagens vikt på några sekunder.",
-      "manqueeTitle": "Missat pass i går",
-      "manqueeBody": "Gårdagens pass blev inte av. Vill du ta igen det i dag?",
+      "manqueeTitle": "Ditt pass",
+      "manqueeBody": "Ditt pass är redo när du vill.",
       "repriseTitle": "Ska vi köra igen?",
-      "repriseBody": "Ditt program väntar i Träning, i lugn takt."
+      "repriseBody": "Ditt program väntar i Träning, i lugn takt.",
+      "proposeSeance": "En påminnelse på träningsdagar?",
+      "proposeSeanceAide": "Före din vanliga tid",
+      "proposeRepas": "En påminnelse om att förbereda maten?",
+      "proposeRepasAide": "Klockan 19 dagen före, om en rätt behöver förberedas",
+      "proposeOui": "Ja",
+      "proposeNon": "Nej tack",
+      "proposeOk": "Påminnelsen är på",
+      "proposeOkAide": "Ändra när du vill i inställningarna"
     },
     "nav": {
       "week": "Min vecka",
@@ -1950,7 +1972,13 @@
           "weeks_one": "vecka i rad",
           "weeks_other": "veckor i rad",
           "nextMilestone_one": "{{count}} måltid till för att nå {{palier}} måltider.",
-          "nextMilestone_other": "{{count}} måltider till för att nå {{palier}} måltider."
+          "nextMilestone_other": "{{count}} måltider till för att nå {{palier}} måltider.",
+          "semaine_one": "Den här veckan: {{faits}} av {{count}} måltid",
+          "semaine_many": "Den här veckan: {{faits}} av {{count}} måltider",
+          "semaine_other": "Den här veckan: {{faits}} av {{count}} måltider",
+          "capAtteint_one": "Milstolpen {{count}} måltid är nådd",
+          "capAtteint_many": "Milstolpen {{count}} måltider är nådd",
+          "capAtteint_other": "Milstolpen {{count}} måltider är nådd"
         },
         "quit": {
           "title": "Lämna receptet?",
@@ -4154,7 +4182,44 @@
       "compo_surtitre": "Vi förbereder ditt program",
       "surMesure_surtitre": "Skräddarsytt pass",
       "surMesure_question": "Vad vill du träna?",
-      "surMesure_idees": "Eller välj en idé"
+      "surMesure_idees": "Eller välj en idé",
+      "serie_repos": "Vila planerad, din svit är kvar",
+      "serie_repos_zero": "Din svit börjar med nästa pass",
+      "bilan_objectif": "Veckans mål nått. Fin regelbundenhet!",
+      "fete_titre": "Ny medalj!",
+      "fete_titre_plusieurs": "Nya medaljer!",
+      "fete_ok": "Toppen",
+      "compo_voir": "Visa mitt program",
+      "compo_ajouter": "Lägg till ålder och vikt (valfritt)",
+      "serie_prochain_one": "Nästa milstolpe: {{count}} vecka",
+      "serie_prochain_other": "Nästa milstolpe: {{count}} veckor",
+      "serie_total_one": "{{count}} pass totalt",
+      "serie_total_other": "{{count}} pass totalt",
+      "bilan_seances_one": "{{count}} pass den här veckan",
+      "bilan_seances_other": "{{count}} pass den här veckan",
+      "bilan_semaine_one": "{{count}} av {{goal}} pass den här veckan",
+      "bilan_semaine_other": "{{count}} av {{goal}} pass den här veckan",
+      "bilan_serie_one": "{{count}} vecka i rad",
+      "bilan_serie_other": "{{count}} veckor i rad",
+      "fete_cap_one": "Milstolpen {{count}} vecka är nådd",
+      "fete_cap_other": "Milstolpen {{count}} veckor är nådd",
+      "co_titre": "Sätt ihop min vecka",
+      "co_tout": "Slumpa allt",
+      "co_full": "Hela",
+      "co_haut": "Övre",
+      "co_bas": "Nedre",
+      "co_ajouter": "Lägg till ett pass",
+      "co_repos": "Gör till vilodag",
+      "co_choisir": "Välj",
+      "co_hasard": "Slumpa",
+      "co_vide": "Välj själv eller låt slumpen avgöra",
+      "co_autre": "Annan slumpad övning",
+      "co_retirer": "Ta bort",
+      "co_utiliser": "Använd min vecka",
+      "co_aucunJour": "Lägg till minst ett pass",
+      "co_jourVide": "{{jour}}: lägg till övningar",
+      "co_undo": "Veckan sparad",
+      "co_prev": "Före din egen vecka"
     },
     "courses": {
       "byAisle": "Per avdelning",
@@ -4426,7 +4491,7 @@
       "accRepas": "Måltider följda {{x}} av {{y}}",
       "acc_eau": "Vattenmålet nått",
       "acc_pesee": "Vägning gjord",
-      "serieAide": "En dag räknas som lyckad med minst 3 av 4 bockar.",
+      "serieAide": "En dag räknas som lyckad med måltiderna, vattnet och minst en bock till.",
       "voirTableau": "Visa uppföljningen",
       "tableau": "Uppföljning",
       "retour": "Tillbaka",
@@ -4516,7 +4581,13 @@
       "graphe_stable": "Stabilt.",
       "grapheVide": "Inga uppgifter ännu.",
       "repasSur_one": "{{x}} av {{count}} måltid",
-      "repasSur_other": "{{x}} av {{count}} måltider"
+      "repasSur_other": "{{x}} av {{count}} måltider",
+      "fete_eau": "Vattenmålet nått. Bra jobbat!",
+      "fete_journee": "Fin dag, det viktigaste är klart!",
+      "fete_continuer": "Fortsätt",
+      "fete_palier_one": "{{count}} lyckad dag. Vilket fint flyt!",
+      "fete_palier_many": "{{count}} lyckade dagar. Vilket fint flyt!",
+      "fete_palier_other": "{{count}} lyckade dagar. Vilket fint flyt!"
     },
     "demander": {
       "titre": "Fråga",
@@ -5186,6 +5257,16 @@
       "voir": "Se mina menyer",
       "nPers": "{{n}} pers.",
       "nRepas": "{{n}} måltider"
+    },
+    "semaineRecue": {
+      "titre": "Delad vecka",
+      "chargement": "Veckan läses in",
+      "catalogue": "Vissa rätter kan inte visas just nu.",
+      "expireTitre": "Länken är inte längre tillgänglig",
+      "expireTexte": "Du kan få en ny länk när som helst.",
+      "attenteTitre": "Veckan är inte tillgänglig just nu",
+      "horsLigne": "Kontrollera anslutningen och försök igen.",
+      "occupe": "Försök igen lite senare."
     }
   },
   "counts": {
@@ -5314,7 +5395,25 @@
     "venduParVia": "Säljs av {{boutique}} via Pearl Streets",
     "retractationInfo": "14 dagars ångerrätt för leveranser, med undantag enligt lag (färska eller lättfördärvliga varor, personanpassade varor…).",
     "retractationDetailsCgv": "Detaljer i försäljningsvillkoren.",
-    "debiteEnEuros": "Omräknade belopp är endast vägledande. Betalningen dras i euro: {{montant}}"
+    "debiteEnEuros": "Omräknade belopp är endast vägledande. Betalningen dras i euro: {{montant}}",
+    "aCommanderAilleurs": "Beställs i Pearl Streets",
+    "livraisonAilleurs": "Med leverans, beställs i Pearl Streets",
+    "aRecomposer": "Behöver sättas ihop igen i Pearl Streets",
+    "articleEpuise": "Slut för tillfället",
+    "boutiqueEnPause": "Butiken är stängd för tillfället",
+    "optionAChoisir": "Välj ett alternativ på produktsidan",
+    "articleIndisponible": "Inte tillgänglig för tillfället",
+    "changementRefuse": "Ändringen kunde inte göras. Er varukorg är uppdaterad.",
+    "quantiteDisponible": "Tillgängligt antal: {{qte}}. Er varukorg är uppdaterad.",
+    "panierAJour": "Er varukorg har uppdaterats",
+    "panierAJourTexte": "Kontrollera era varor och summan och bekräfta sedan.",
+    "enregistree": "Beställningen är sparad",
+    "pourboireEnvoye": "Dricksen är skickad",
+    "noteEnregistree": "Tack, ert betyg är sparat",
+    "prevenirQuestion": "Vill ni veta när er beställning är klar?",
+    "mePrevenir": "Meddela mig",
+    "drivePourTous": "Drive gäller alla era varor från {{boutique}}. Markera alla eller välj vanlig avhämtning.",
+    "autresArticles": "Det finns fler varor från {{boutique}} i er varukorg. Beställ dem tillsammans eller slutför i Pearl Streets."
   },
   "rayons": {
     "titre": "Avdelningar",
@@ -5573,7 +5672,10 @@
     "compatibleAndroid": "Fungerar med: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "Inga data lästes. Kontrollera Inställningar > Hälsa > Pearl List.",
     "aucuneDonneeAndroid": "Inga data lästes. Kontrollera behörigheterna för Pearl List i Health Connect.",
-    "ouvrirReglages": "Öppna inställningar"
+    "ouvrirReglages": "Öppna inställningar",
+    "ecrire": "Spara mina träningspass i Apple Hälsa",
+    "ecrireAide": "Dina kommande styrkepass. Om du stänger av finns redan skickade pass kvar. Ett pass som tas bort från loggen på den här telefonen tas också bort från Apple Hälsa.",
+    "ecrireRefus": "Tillåt skrivning i Inställningar > Hälsa > Pearl List."
   },
   "suivi": {
     "peseeSante": "Vägning hämtad från din anslutna hälsodata"
@@ -5644,6 +5746,7 @@
     "autre": "Beställningen hos {{boutique}} kunde inte skapas. Inget har debiterats. Försök igen.",
     "paiementEnCours": "Banken bekräftar just nu din betalning hos {{boutique}}. Inget dras två gånger. Försök igen om några minuter.",
     "verification": "Vi kunde inte kontrollera din beställning hos {{boutique}}. Inget nytt har dragits. Försök igen om en stund.",
-    "dejaPayee": "Din beställning hos {{boutique}} är redan betald, du hittar den i Mina beställningar. Kontrollera varukorgen innan du beställer igen."
+    "dejaPayee": "Din beställning hos {{boutique}} är redan betald, du hittar den i Mina beställningar. Kontrollera varukorgen innan du beställer igen.",
+    "panierChange": "Er varukorg hos {{boutique}} har just uppdaterats. Inget har debiterats. Kontrollera den och bekräfta sedan."
   }
 }
