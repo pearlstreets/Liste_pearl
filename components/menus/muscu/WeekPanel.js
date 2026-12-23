@@ -356,6 +356,8 @@ export default function WeekPanel({
   onOpenProgres,
   focused,
   lienSuivi = null,
+  // Fenêtre de l'écran parent ouverte (fiche d'exercice, séance sur mesure) : la fête de médaille attend.
+  fenetreOuverte = false,
 }) {
   const rangee = useRangeeSens();
   // Accueil vivant : animations coupées si « réduire les animations » est actif, boucles arrêtées hors focus.
@@ -1403,7 +1405,9 @@ export default function WeekPanel({
             today={today}
             personneId={personneId}
             focused={focused}
-            libre={!active && !detail && !corpsOuvert && !reprise && !repriseCalc}
+            libre={
+              !fenetreOuverte && !active && !detail && !corpsOuvert && !reprise && !repriseCalc
+            }
           />
         ) : null}
       </View>

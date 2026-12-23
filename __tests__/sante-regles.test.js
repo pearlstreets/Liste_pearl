@@ -1,5 +1,6 @@
 // Règle des calories actives (50 % au plus), intégration au besoin du jour, règle de la demande d'avis.
 const mockStore = new Map();
+jest.mock('../services/partageMenus', () => ({ claimProposal: jest.fn(async () => true) }));
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn(async (k) => (mockStore.has(k) ? mockStore.get(k) : null)),
   setItem: jest.fn(async (k, v) => {
@@ -185,6 +186,17 @@ describe('service avisStore', () => {
     expect(m.requestReview).toHaveBeenCalledTimes(1);
     expect(await A.demanderAvisSiOpportun({ semaines: 3, seances: 0, now: now + 10 * 86400000 })).toBe(false);
     expect(await A.demanderAvisSiOpportun({ semaines: 3, seances: 0, now: now + 121 * 86400000 })).toBe(true);
+  });
+  test('fête Muscu le même jour : la demande attend un autre jour', async () => {
+    const m = pret();
+    const A = charger(m);
+    const { dateKey } = require('../lib/menus/muscuTraining');
+    const now = Date.now();
+    mockStore.set(A.CLE_AVIS, JSON.stringify({ lancements: 4, dernier: 0 }));
+    mockStore.set('muscu_fetes', JSON.stringify({ jourFete: dateKey(now) }));
+    expect(await A.demanderAvisSiOpportun({ semaines: 3, seances: 0, now })).toBe(false);
+    expect(m.requestReview).not.toHaveBeenCalled();
+    expect(await A.demanderAvisSiOpportun({ semaines: 3, seances: 0, now: now + 86400000 * 2 })).toBe(true);
   });
   test("fenêtre non disponible (TestFlight) : pas d'écriture, pas de demande", async () => {
     const m = { ...pret(), isAvailableAsync: jest.fn(async () => false) };

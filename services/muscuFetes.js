@@ -20,6 +20,9 @@ export function finVisite() {
 
 /** Jour ('AAAA-MM-JJ') de la dernière fête : la demande d'avis attend un autre jour. */
 export const jourDerniereFete = () => jourFete;
+/** Même jour, relu sur l'appareil après un redémarrage de l'app. */
+export const lireJourFete = () =>
+  enFile(async () => jourFete || (await lire()).jourFete || null, jourFete);
 export function ecouterFetes(fn) {
   ecouteurs.add(fn);
   return () => ecouteurs.delete(fn);

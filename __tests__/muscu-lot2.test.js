@@ -19,7 +19,7 @@ jest.mock('../services/partageMenus', () => ({
 const fs = require('fs');
 const path = require('path');
 const { messageElan } = require('../lib/menus/muscuSerie');
-const { objectifAFeter, resumeAccueil, sansHorsPlan } = require('../lib/menus/muscuAccueil');
+const { cleObjectif, objectifAFeter, resumeAccueil, sansHorsPlan } = require('../lib/menus/muscuAccueil');
 const { cleanSession, dateKey } = require('../lib/menus/muscuTraining');
 const { etatsMedailles, medaillesAFeter } = require('../lib/menus/muscuMedailles');
 const F = require('../services/muscuFetes');
@@ -51,6 +51,23 @@ describe('repos calme', () => {
     expect(messageElan({ ...base, semaines: 0, seances: 0 }).cle).toBe('muscu.serie_repos_zero');
     expect(messageElan({ ...base, seances: 4 }).cle).toBe('muscu.serie_accroche_ok');
     expect(messageElan({ ...base, danger: true }).cle).toBe('muscu.serie_danger');
+  });
+  test('objectif atteint grâce à une séance au repos : ni félicitation, ni or, ni partage', () => {
+    const base = { semaines: 3, seances: 2, objectif: 2, fete: false };
+    expect(messageElan(base)).toBeNull();
+    expect(messageElan({ ...base, repos: true }).cle).toBe('muscu.serie_repos');
+    expect(messageElan({ ...base, seances: 1 }).cle).not.toBe('muscu.serie_accroche_ok');
+    const src = lire('components/menus/muscu/CarteSemaine.js');
+    expect(src).toContain('const atteint = avecSerie && aFeter && seances >= objectif;');
+    expect(src).toContain('const avecPartage = atteint &&');
+    expect(lire('components/menus/muscu/WorkoutScreen.js')).toContain('atteint={aFeter}');
+  });
+  test('fête d’objectif : une par personne, clé d’origine pour la personne principale', () => {
+    expect(cleObjectif(TODAY, null)).toBe(`muscu-objectif:${TODAY}`);
+    expect(cleObjectif(TODAY, 'p2')).toBe(`muscu-objectif:${TODAY}:p2`);
+    expect(lire('components/menus/muscu/CarteSemaine.js')).toContain(
+      'claimProposal(cleObjectif(lundi, personneId))'
+    );
   });
   test('séance « quand même » : marquée, gardée au journal, jamais fêtée', () => {
     expect(cleanSession(seance(TODAY, { horsPlan: true })).horsPlan).toBe(true);
@@ -136,6 +153,16 @@ describe('une seule fête par visite', () => {
   test('pas encore initialisé : aucune ancienne médaille rejouée', async () => {
     expect(await prendre({ personneId: 'inconnue', log: semaines(8) })).toEqual([]);
   });
+  test('jour de fête relu après un redémarrage', async () => {
+    expect(await F.lireJourFete()).toBeNull();
+    await F.noterFete(TODAY);
+    F._resetFetesForTests();
+    expect(F.jourDerniereFete()).toBeNull();
+    expect(await F.lireJourFete()).toBe(TODAY);
+  });
+  test('fenêtre de l’écran parent ouverte : la médaille attend', () => {
+    expect(lire('components/menus/muscu/WeekPanel.js')).toMatch(/libre=\{\s*!fenetreOuverte &&/);
+  });
   test('fête notée : les abonnés sont prévenus', async () => {
     const vu = jest.fn();
     const fin = F.ecouterFetes(vu);
@@ -149,7 +176,7 @@ describe('écrans', () => {
   test('bilan : semaine sous le trophée, clé réservée, sobre hors plan', () => {
     const src = lire('components/menus/muscu/WorkoutScreen.js');
     expect(src).toContain('{sobre ? null : <SemaineBilan session={session} reduit={reduit} />}');
-    expect(src).toContain('claimProposal(`muscu-objectif:${lundi}`)');
+    expect(src).toContain('claimProposal(cleObjectif(lundi, personneId))');
     expect(src).toContain('visible={!sobre && pret && reduit === false}');
     const bloc = src.slice(src.indexOf('function SemaineBilan'), src.indexOf('function Summary'));
     expect(bloc).not.toMatch(/jouerSon\(|succes\(|leger\(/);

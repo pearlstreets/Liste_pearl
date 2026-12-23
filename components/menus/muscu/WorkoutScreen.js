@@ -146,7 +146,7 @@ import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises'
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
 import { marquerSeanceAffichee } from '../../../lib/menus/muscuResume';
-import { objectifAFeter, resumeAccueil } from '../../../lib/menus/muscuAccueil';
+import { cleObjectif, objectifAFeter, resumeAccueil } from '../../../lib/menus/muscuAccueil';
 import { mondayISO } from '../../../lib/menus/weeks';
 import { claimProposal } from '../../../services/partageMenus';
 import { noterBilan, noterFete } from '../../../services/muscuFetes';
@@ -277,14 +277,13 @@ function BadgeRecord({ top, t }) {
  * refait donc pas la fête au retour ; ni son ni vibration de plus que ceux du bilan.
  */
 function SemaineBilan({ session, reduit }) {
-  const { t, log, profile } = useMuscu();
+  const { t, log, profile, personneId } = useMuscu();
   const rangee = useRangeeSens();
   const resume = useMemo(
     () => resumeAccueil(log, profile.trainDays, session.date),
     [log, profile.trainDays, session.date]
   );
   const { seances, objectif, semaines } = resume;
-  const atteint = seances >= objectif;
   const aFeter = objectifAFeter(log, profile.trainDays, session.date);
   // null : réponse pas encore connue (la place de la ligne est gardée, rien ne saute).
   const [fete, setFete] = useState(aFeter ? null : false);
@@ -292,7 +291,7 @@ function SemaineBilan({ session, reduit }) {
     if (!aFeter) return undefined;
     let vivant = true;
     const lundi = mondayISO(new Date(`${session.date}T12:00:00`));
-    claimProposal(`muscu-objectif:${lundi}`).then((ok) => {
+    claimProposal(cleObjectif(lundi, personneId)).then((ok) => {
       if (ok) noterFete(session.date);
       if (vivant) setFete(ok);
     });
@@ -316,7 +315,7 @@ function SemaineBilan({ session, reduit }) {
   }, [fete]);
   return (
     <View style={s.semBox}>
-      <BarreSemaine seances={seances} objectif={objectif} atteint={atteint} style={s.semBarre} />
+      <BarreSemaine seances={seances} objectif={objectif} atteint={aFeter} style={s.semBarre} />
       <Text style={s.semTxt} maxFontSizeMultiplier={1.3}>
         {seances > objectif
           ? t('muscu.bilan_seances', {

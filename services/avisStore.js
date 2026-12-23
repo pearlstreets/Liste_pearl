@@ -8,6 +8,13 @@ import { avisDisponible, avisPossible, demanderAvisSysteme } from '../lib/natif/
 // Chargé à la demande : le stockage des menus est lourd et ne sert pas au démarrage.
 const stockageMenus = () => require('../lib/menus/storage');
 
+/** Une fête Muscu a eu lieu ce jour-là : la demande d'avis attend un autre jour. */
+async function feteCeJour(now) {
+  const { lireJourFete } = require('./muscuFetes');
+  const { dateKey } = require('../lib/menus/muscuTraining');
+  return (await lireJourFete()) === dateKey(now);
+}
+
 export const CLE_AVIS = 'MENUS_AVIS_STORE';
 
 async function lireEtat() {
@@ -78,6 +85,7 @@ export async function demanderAvisSiOpportun({ now = Date.now(), semaines, seanc
     const e = await lireEtat();
     const u = semaines === undefined || seances === undefined ? await usage() : { semaines, seances };
     if (!doitDemanderAvis({ ...e, ...u, now })) return false;
+    if (await feteCeJour(now)) return false;
     return await ouvrirFenetre(e, now);
   } catch {
     return false;

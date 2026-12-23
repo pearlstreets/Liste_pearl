@@ -14,6 +14,7 @@ import { claimProposal } from '../../../services/partageMenus';
 import { succes } from '../../../lib/natif/haptique';
 import { jouerSon } from '../../../lib/natif/sons';
 import { messageElan, prochainPalier } from '../../../lib/menus/muscuSerie';
+import { cleObjectif } from '../../../lib/menus/muscuAccueil';
 import { seanceEstAffichee } from '../../../lib/menus/muscuResume';
 import { noterFete } from '../../../services/muscuFetes';
 import ShareLink from '../ShareLink';
@@ -59,13 +60,15 @@ export default memo(function CarteSemaine({
   partageLabel,
   partageMessage,
 }) {
-  const { t } = useMuscu();
+  const { t, personneId } = useMuscu();
   const rangee = useRangeeSens();
   const semaines = (resume && resume.semaines) || 0;
   const seances = (resume && resume.seances) || 0;
   const objectif = Math.max(1, (resume && resume.objectif) || 1);
-  const atteint = avecSerie && seances >= objectif;
-  const msg = avecSerie ? messageElan({ semaines, seances, objectif, danger, repos }) : null;
+  // aFeter faux : objectif atteint grâce à une séance faite un jour de repos. Le compteur la montre, mais ni or, ni
+  // message, ni partage, ni fête.
+  const atteint = avecSerie && aFeter && seances >= objectif;
+  const msg = avecSerie ? messageElan({ semaines, seances, objectif, danger, repos, fete: aFeter }) : null;
   const enDanger = !!msg && msg.cle === 'muscu.serie_danger';
   const texteMsg = msg
     ? msg.cle === 'muscu.serie_danger'
@@ -87,14 +90,14 @@ export default memo(function CarteSemaine({
 
   // Objectif atteint : rebond et vibration une seule fois par semaine (même clé que l'ancien ruban d'élan).
   // Pendant une séance et son bilan, la fête appartient au bilan (il réserve la clé) : la carte est déjà dorée au
-  // retour. aFeter faux : objectif atteint grâce à une séance faite un jour de repos, aucune fête.
+  // retour.
   const rebond = useRef(new Animated.Value(1)).current;
   const reduitRef = useRef(reduit);
   reduitRef.current = reduit;
   useEffect(() => {
-    if (!atteint || !aFeter || !lundi || seanceEstAffichee()) return undefined;
+    if (!atteint || !lundi || seanceEstAffichee()) return undefined;
     let vivant = true;
-    claimProposal(`muscu-objectif:${lundi}`).then((ok) => {
+    claimProposal(cleObjectif(lundi, personneId)).then((ok) => {
       if (!vivant || !ok) return;
       noterFete(today);
       if (reduitRef.current === false) rebondir(rebond, 1.04);
@@ -108,7 +111,7 @@ export default memo(function CarteSemaine({
     };
     // today : seulement la date notée, elle ne relance rien.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [atteint, aFeter, lundi, rebond]);
+  }, [atteint, lundi, personneId, rebond]);
 
   const avecPartage = atteint && semaines >= 1 && !lecture && !!partageMessage;
 
