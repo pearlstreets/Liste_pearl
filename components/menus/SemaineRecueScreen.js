@@ -123,7 +123,7 @@ export default function SemaineRecueScreen({ code, onClose }) {
           text={
             horsLigne
               ? t('semaineRecue.horsLigne', 'Vérifiez votre connexion, puis réessayez.')
-              : t('semaineRecue.occupe', 'Réessayez dans quelques minutes.')
+              : t('semaineRecue.occupe', 'Réessayez un peu plus tard.')
           }
           action={
             <PrimaryButton icon="refresh" label={t('common.retry')} onPress={() => setEssai((n) => n + 1)} />
