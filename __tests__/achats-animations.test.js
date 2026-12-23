@@ -16,6 +16,9 @@ test('pourboire et note : bandeau dans la fenêtre du détail, échecs en alerte
   const bloc = src.slice(src.indexOf('const submitPostTip'), src.indexOf('const submitReport'));
   expect(bloc.match(/remercier\(t\(/g)).toHaveLength(2);
   expect(bloc).not.toMatch(/tipAdded|rating\.saved/);
+  // Détail fermé avant la réponse : la réussite reste dite, en alerte.
+  expect(bloc.match(/'\), orderId\);/g)).toHaveLength(2);
+  expect(src).toContain('if (detailIdRef.current !== orderId) { Alert.alert(texte); return; }');
   expect(bloc.match(/tipFailed/g)).toHaveLength(2);
   expect(bloc.match(/rating\.failed/g)).toHaveLength(2);
   const detail = lire('screens/cart/orders/DetailCommande.js');

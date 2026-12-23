@@ -15,7 +15,7 @@ jest.mock('../services/payment', () => ({
     mockS.lignes.forEach((l) => {
       const k = `${l.company}|${l.cat}|${l.mode}`;
       (groupes[k] = groupes[k] || { company: { company_id: l.company, store_id: l.company * 10, company_name: `Boutique ${l.company}` }, category_id: l.cat, category_slug: l.cat === 1 ? 'product_purchase' : 'food_drink', order_type_key: l.mode, total_price: 0, items: [] }).items.push({
-        id: l.id, quantity: 1, supplements_total: 0, selected_customizations: [], date: null, time_slot: null, product: { id: l.id + 500, product_name: `P${l.id}`, price: 2 },
+        id: l.id, quantity: l.qte || 1, supplements_total: 0, selected_customizations: [], date: null, time_slot: null, product: { id: l.id + 500, product_name: `P${l.id}`, price: 2 },
       });
     });
     return { status: true, data: Object.values(groupes) };
@@ -60,6 +60,16 @@ test('une ligne reste au panier : seule la ligne achetée est écrite, jamais la
   expect(entier).not.toHaveBeenCalled();
   expect(mockS.envois).toHaveLength(1);
   expect(mockS.envois[0]).toMatchObject({ cart_id: 1, quantity: 1, action: 'set', order_type_key: 2, ...META });
+});
+
+test('quantité changée ou ligne partie d’un autre appareil : arrêté avant toute écriture', async () => {
+  const achats = await cocher([L(1), L(2)], [1]);
+  for (const lignes of [[L(1, { qte: 3 }), L(2)], [L(2)], [L(1, { qte: 3 })]]) {
+    mockS.lignes = lignes;
+    expect(await poserRetrait(achats, META, { entier })).toEqual({ ok: false, cause: 'change' });
+  }
+  expect(entier).not.toHaveBeenCalled();
+  expect(mockS.envois).toEqual([]);
 });
 
 test('un plat sur place non acheté n’est jamais touché', async () => {

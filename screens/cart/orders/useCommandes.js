@@ -231,16 +231,19 @@ export function useCommandes(t) {
   // crédite le livreur, puis rafraîchit le suivi (reçu à jour).
   const [tipLoading, setTipLoading] = React.useState(false);
   // Merci après un pourboire ou une note : bandeau dans la fenêtre du détail. Il s'efface seul, `merci` reste
-  // jusqu'à la fermeture (pas de demande d'avis juste après, DetailCommande).
+  // jusqu'à la fermeture (pas de demande d'avis juste après, DetailCommande). Détail quitté entre-temps : alerte.
   const [merci, setMerci] = React.useState(null);
   const minuteurMerci = React.useRef(null);
-  const remercier = React.useCallback((texte) => {
+  const detailId = detailOrder ? detailOrder.id : null;
+  const detailIdRef = React.useRef(detailId);
+  detailIdRef.current = detailId;
+  const remercier = React.useCallback((texte, orderId) => {
     succes();
+    if (detailIdRef.current !== orderId) { Alert.alert(texte); return; }
     setMerci({ texte, visible: true });
     if (minuteurMerci.current) clearTimeout(minuteurMerci.current);
     minuteurMerci.current = setTimeout(() => setMerci((m) => (m ? { ...m, visible: false } : m)), 1800);
   }, []);
-  const detailId = detailOrder ? detailOrder.id : null;
   React.useEffect(() => () => { if (minuteurMerci.current) clearTimeout(minuteurMerci.current); setMerci(null); }, [detailId]);
   // Clé d'idempotence par intention (commande + montant) : créée au premier
   // appui et réutilisée tant que le résultat n'est pas connu (délai, réseau
@@ -258,7 +261,7 @@ export function useCommandes(t) {
       if (res && res.status === 'success') {
         const s = await getDeliveryStatus(orderId);
         if (s && s.status) setDeliveryStatuses(avecStatut(orderId, s));
-        remercier(t('commande.pourboireEnvoye', 'Pourboire envoyé'));
+        remercier(t('commande.pourboireEnvoye', 'Pourboire envoyé'), orderId);
       } else {
         Alert.alert(t('cart.tip', 'Pourboire'), (res && res.message) || t('cart.tipFailed', 'Échec du pourboire.'));
       }
@@ -277,7 +280,7 @@ export function useCommandes(t) {
       if (res && (res.status === 'success' || res.status === true)) {
         const s = await getDeliveryStatus(orderId);
         if (s && s.status) setDeliveryStatuses(avecStatut(orderId, s));
-        remercier(t('commande.noteEnregistree', 'Merci, votre note est enregistrée'));
+        remercier(t('commande.noteEnregistree', 'Merci, votre note est enregistrée'), orderId);
       } else {
         Alert.alert(t('rating.rateDriver', 'Noter votre livreur'), t('rating.failed', "Votre note n'a pas pu être enregistrée. Veuillez réessayer."));
       }
