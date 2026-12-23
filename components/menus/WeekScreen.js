@@ -2118,7 +2118,7 @@ const s = creerStyles(() => ({
     flexShrink: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 4,
+    paddingHorizontal: 1,
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
