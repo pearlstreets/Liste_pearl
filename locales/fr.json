@@ -1028,7 +1028,17 @@
     "eta": "Arrivée estimée",
     "onTheWay": "En route vers vous"
   },
+  "erreursServeur": {
+    "personneInconnue": "Aucun compte trouvé avec cet e-mail ou ce pseudo.",
+    "demandeEnAttente": "Une demande est déjà en attente.",
+    "codeInconnu": "Ce code n'existe pas.",
+    "codeExpire": "Ce code a expiré.",
+    "tropEssais": "Trop d'essais. Réessayez dans quelques minutes.",
+    "codeMinArticles": "Ce code s'applique à partir de {{n}} articles.",
+    "codeMinPanier": "Ce code s'applique à partir de {{montant}} d'achat."
+  },
   "countries": {
+    "CI": "Côte d'Ivoire",
     "FR": "France",
     "BE": "Belgique",
     "CH": "Suisse",

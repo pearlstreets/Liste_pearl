@@ -44,7 +44,7 @@ export default memo(function BandeSemaine({ items, style }) {
             </View>
             <Text
               style={s.label}
-              numberOfLines={1}
+              numberOfLines={2}
               adjustsFontSizeToFit
               minimumFontScale={0.75}
               maxFontSizeMultiplier={MAX_FONT}

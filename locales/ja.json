@@ -1028,7 +1028,17 @@
     "eta": "到着予定",
     "onTheWay": "お客様のもとへ向かっています"
   },
+  "erreursServeur": {
+    "personneInconnue": "このメールアドレスまたはユーザー名のアカウントが見つかりません。",
+    "demandeEnAttente": "すでに承認待ちのリクエストがあります。",
+    "codeInconnu": "このコードは存在しません。",
+    "codeExpire": "このコードは有効期限が切れています。",
+    "tropEssais": "試行回数が多すぎます。数分後にもう一度お試しください。",
+    "codeMinArticles": "このコードは{{n}}点以上で使えます。",
+    "codeMinPanier": "このコードは{{montant}}以上のお買い上げで使えます。"
+  },
   "countries": {
+    "CI": "コートジボワール",
     "FR": "フランス",
     "BE": "ベルギー",
     "CH": "スイス",

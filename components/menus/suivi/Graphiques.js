@@ -1,6 +1,6 @@
 // Petits graphiques sobres faits en View (aucune dépendance) : barres avec trait d'objectif, courbe simple.
 import React, { memo, useState } from 'react';
-import { View, Text } from 'react-native';
+import { I18nManager, View, Text } from 'react-native';
 import { C } from './kit';
 import { creerStyles } from '../../ui/apparence';
 import useT from '../useT';
@@ -148,7 +148,8 @@ export const Courbe = memo(function Courbe({ points, secondaire, hauteur = 110, 
       left: (a.x + b.x) / 2 - len / 2,
       top: (a.y + b.y) / 2 - 1,
       width: len,
-      angle: `${Math.atan2(dy, dx)}rad`,
+      // En arabe, `left` est mis en miroir par React Native, pas l'angle.
+      angle: `${Math.atan2(dy, dx) * (I18nManager.isRTL ? -1 : 1)}rad`,
     });
   }
   return (

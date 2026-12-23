@@ -1028,7 +1028,17 @@
     "eta": "Geschatte aankomst",
     "onTheWay": "Onderweg naar u"
   },
+  "erreursServeur": {
+    "personneInconnue": "Geen account gevonden met dit e-mailadres of deze gebruikersnaam.",
+    "demandeEnAttente": "Er staat al een verzoek open.",
+    "codeInconnu": "Deze code bestaat niet.",
+    "codeExpire": "Deze code is verlopen.",
+    "tropEssais": "Te veel pogingen. Probeer het over enkele minuten opnieuw.",
+    "codeMinArticles": "Deze code geldt vanaf {{n}} artikelen.",
+    "codeMinPanier": "Deze code geldt vanaf een aankoop van {{montant}}."
+  },
   "countries": {
+    "CI": "Ivoorkust",
     "FR": "Frankrijk",
     "BE": "België",
     "CH": "Zwitserland",

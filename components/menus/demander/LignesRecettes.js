@@ -27,7 +27,9 @@ export default function LignesRecettes({ actions, meta, fait, marquerFait, onVoi
   const repas = useMemo(() => repasDuPlan(plan), [plan]);
   const libelleRepas = (r) => {
     const jour = t(`days.long.${r.day}`);
-    const moment = String(t(`slot.${r.slot}`)).toLocaleLowerCase(lang || undefined);
+    const nomRepas = String(t(`slot.${r.slot}`));
+    // Allemand : nom commun, la majuscule reste.
+    const moment = String(lang).startsWith('de') ? nomRepas : nomRepas.toLocaleLowerCase(lang || undefined);
     return `${jour} ${moment}`;
   };
   const titreRepas = (r) => {

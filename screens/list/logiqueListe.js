@@ -35,7 +35,7 @@ export function decouperSaisie(texte) {
   let i = -1;
   for (let k = brut.length - 1; k >= 0; k -= 1) {
     const c = brut[k];
-    if (c === ';' || (c === ',' && !(/\d/.test(brut[k - 1] || '') && /\d/.test(brut[k + 1] || '')))) {
+    if (';，、；،؛'.includes(c) || (c === ',' && !(/\d/.test(brut[k - 1] || '') && /\d/.test(brut[k + 1] || '')))) {
       i = k;
       break;
     }

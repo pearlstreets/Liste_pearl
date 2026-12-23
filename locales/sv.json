@@ -1028,7 +1028,17 @@
     "eta": "Beräknad ankomst",
     "onTheWay": "På väg till dig"
   },
+  "erreursServeur": {
+    "personneInconnue": "Inget konto hittades med den e-postadressen eller det användarnamnet.",
+    "demandeEnAttente": "En förfrågan väntar redan.",
+    "codeInconnu": "Koden finns inte.",
+    "codeExpire": "Koden har gått ut.",
+    "tropEssais": "För många försök. Försök igen om några minuter.",
+    "codeMinArticles": "Koden gäller från {{n}} varor.",
+    "codeMinPanier": "Koden gäller vid köp från {{montant}}."
+  },
   "countries": {
+    "CI": "Elfenbenskusten",
     "FR": "Frankrike",
     "BE": "Belgien",
     "CH": "Schweiz",

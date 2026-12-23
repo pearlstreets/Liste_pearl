@@ -533,7 +533,9 @@ export function SuiviDuJour({
                 <View style={{ flex: 1, marginStart: 12 }}>
                   <Text style={s.repasCreneau}>{t('suivi.ajoute')}</Text>
                   <Text style={s.repasTitre} numberOfLines={2}>
-                    {r.titre || t('suivi.repasLibre')}
+                    {(r.recetteId && menus.texts && recetteDe(r.recetteId) && menus.texts.recipeTitle(r.recetteId)) ||
+                      r.titre ||
+                      t('suivi.repasLibre')}
                   </Text>
                 </View>
                 <Text style={s.repasKcal} numberOfLines={1}>

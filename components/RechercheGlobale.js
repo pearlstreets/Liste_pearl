@@ -171,7 +171,7 @@ export default function RechercheGlobale({ visible, onClose }) {
     if (!produits.length) {
       // Correcteur existant de la liste (fautes de frappe) : seulement si rien n'est trouvé tel quel.
       try {
-        const corrige = autocorrectName(dq);
+        const corrige = String(lang || 'fr').startsWith('fr') ? autocorrectName(dq) : dq;
         if (corrige && corrige !== dq) produits = chercherArticles(boutiques, corrige);
       } catch {}
     }

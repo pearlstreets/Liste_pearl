@@ -1028,7 +1028,17 @@
     "eta": "Llegada estimada",
     "onTheWay": "En camino hacia usted"
   },
+  "erreursServeur": {
+    "personneInconnue": "No se ha encontrado ninguna cuenta con este correo o nombre de usuario.",
+    "demandeEnAttente": "Ya hay una solicitud pendiente.",
+    "codeInconnu": "Este código no existe.",
+    "codeExpire": "Este código ha caducado.",
+    "tropEssais": "Demasiados intentos. Inténtelo de nuevo en unos minutos.",
+    "codeMinArticles": "Este código se aplica a partir de {{n}} artículos.",
+    "codeMinPanier": "Este código se aplica a partir de {{montant}} de compra."
+  },
   "countries": {
+    "CI": "Costa de Marfil",
     "FR": "Francia",
     "BE": "Bélgica",
     "CH": "Suiza",

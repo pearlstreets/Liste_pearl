@@ -1028,7 +1028,17 @@
     "eta": "Arrivo stimato",
     "onTheWay": "In arrivo da Lei"
   },
+  "erreursServeur": {
+    "personneInconnue": "Nessun account trovato con questa e-mail o questo nome utente.",
+    "demandeEnAttente": "Una richiesta è già in attesa.",
+    "codeInconnu": "Questo codice non esiste.",
+    "codeExpire": "Questo codice è scaduto.",
+    "tropEssais": "Troppi tentativi. Riprovi tra qualche minuto.",
+    "codeMinArticles": "Questo codice è valido da {{n}} articoli.",
+    "codeMinPanier": "Questo codice è valido da {{montant}} di acquisto."
+  },
   "countries": {
+    "CI": "Costa d'Avorio",
     "FR": "Francia",
     "BE": "Belgio",
     "CH": "Svizzera",

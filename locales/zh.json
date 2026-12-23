@@ -1028,7 +1028,17 @@
     "eta": "预计到达",
     "onTheWay": "正在前往您处"
   },
+  "erreursServeur": {
+    "personneInconnue": "未找到使用此邮箱或用户名的账户。",
+    "demandeEnAttente": "已有一个待处理的请求。",
+    "codeInconnu": "此优惠码不存在。",
+    "codeExpire": "此优惠码已过期。",
+    "tropEssais": "尝试次数过多，请几分钟后重试。",
+    "codeMinArticles": "此优惠码需购买至少 {{n}} 件商品。",
+    "codeMinPanier": "此优惠码需消费满 {{montant}}。"
+  },
   "countries": {
+    "CI": "科特迪瓦",
     "FR": "法国",
     "BE": "比利时",
     "CH": "瑞士",

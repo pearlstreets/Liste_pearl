@@ -1028,7 +1028,17 @@
     "eta": "Chegada prevista",
     "onTheWay": "A caminho até você"
   },
+  "erreursServeur": {
+    "personneInconnue": "Nenhuma conta encontrada com este e-mail ou nome de utilizador.",
+    "demandeEnAttente": "Já existe um pedido pendente.",
+    "codeInconnu": "Este código não existe.",
+    "codeExpire": "Este código expirou.",
+    "tropEssais": "Demasiadas tentativas. Tente novamente dentro de alguns minutos.",
+    "codeMinArticles": "Este código aplica-se a partir de {{n}} artigos.",
+    "codeMinPanier": "Este código aplica-se a partir de {{montant}} de compra."
+  },
   "countries": {
+    "CI": "Costa do Marfim",
     "FR": "França",
     "BE": "Bélgica",
     "CH": "Suíça",

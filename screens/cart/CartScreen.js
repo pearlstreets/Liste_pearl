@@ -45,6 +45,7 @@ import { messageRefus, stockDuRefus } from "../../lib/refusCommande";
 import { StripeAvailable } from "../../services/stripeNative";
 import CardPaymentModal from "../../components/CardPaymentModal";
 import { useTranslation } from "react-i18next";
+import { messageRefusCode } from "../../lib/messageServeur";
 import { DeviceEventEmitter } from "react-native";
 import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
@@ -243,11 +244,12 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
         date: d,
         label: i === 0 ? t('cart.today') : i === 1 ? t('cart.tomorrow') : joursSemaine[d.getDay()],
         dayName: joursSemaine[d.getDay()],
-        sub: d.getDate() + ' ' + mois[d.getMonth()],
+        // Chinois, japonais : « 12月23日 », le mois avant le jour.
+        sub: /^(zh|ja)/.test(i18n.language || '') ? mois[d.getMonth()] + d.getDate() + '日' : d.getDate() + ' ' + mois[d.getMonth()],
       });
     }
     return days;
-  }, [t]);
+  }, [t, i18n.language]);
 
   // Générer créneaux de 30 min (de 8h à 22h, en partant de maintenant+2h si aujourd'hui)
   const deliverySlots = React.useMemo(() => {
@@ -569,12 +571,12 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
           setCoupon({ code: d.couponCode || code, companyId: g.companyId, remise: Number(d.discount_amount) || 0 });
           return;
         }
-        if (!message && r && r.message) message = String(r.message);
+        if (!message && r && r.message) message = messageRefusCode(r, i18n.language, t, fmtPrice, t('commande.codeRefuse'));
       }
       // Aucun refus reçu et un appel sans réponse : le code n'a pas été jugé.
       setCouponErreur(message || t(echecReseau ? 'cart.echecReseau' : 'commande.codeRefuse'));
     } finally { setCouponVerif(false); }
-  }, [groupesCoches, t]);
+  }, [groupesCoches, t, i18n.language, fmtPrice]);
   const voirCodes = React.useCallback(async () => {
     setChargementCodes(true);
     const vus = new Set(); const out = [];

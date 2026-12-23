@@ -428,7 +428,7 @@ export default function SearchPopup({
   // boutique dans Comparer n'est pas encore le panier.
   libelleValider,
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const formatPrice = useMemo(() => fmtPriceProp || ((v) => fmtEuro(v) + ' €'), [fmtPriceProp]);
   const [query, setQuery] = useState(initialQuery || '');
   const [results, setResults] = useState([]);
@@ -468,7 +468,8 @@ export default function SearchPopup({
     if (!visible) return;
     // En mode boutique réelle : NE PAS « corriger » la requête. Le correcteur
     // (dictionnaire épicerie) peut remonter un produit sans rapport. Texte brut.
-    const q = realMode ? (query || '') : autocorrectName(query || '');
+    // Il ne connaît que le français.
+    const q = realMode || !String(i18n.language || 'fr').startsWith('fr') ? (query || '') : autocorrectName(query || '');
     const qn = norm(q);
     if (!qn) {
       // Recherche vide : en mode boutique réelle → tous les produits de la

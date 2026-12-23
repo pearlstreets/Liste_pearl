@@ -43,6 +43,7 @@ import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import EnteteListe from "./EnteteListe";
 import LigneArticle from "./LigneArticle";
 import { nomAffiche, nomEssentiel, reprendreNoms } from "../../lib/nomArticle";
+import { messageServeur } from '../../lib/messageServeur';
 import FeuilleListes from "./FeuilleListes";
 import FeuillePartage from "./FeuillePartage";
 import FeuilleEdition from "./FeuilleEdition";
@@ -803,7 +804,7 @@ export default function ListScreen() {
 
   // Ajout depuis le champ de l'en-tête : vrai si quelque chose a été ajouté.
   const addFromInput = (texte, garderClavier) => {
-    const parsed = parseMulti(texte);
+    const parsed = parseMulti(texte, langueListe);
     if (parsed.length === 0) return false;
     ajouterArticles(parsed);
     if (!garderClavier) Keyboard.dismiss();
@@ -885,12 +886,12 @@ export default function ListScreen() {
       }
       const d = prendrePartage('liste');
       if (!d || !d.texte) return;
-      const ajouts = parseMulti(d.texte);
+      const ajouts = parseMulti(d.texte, langueListe);
       if (ajouts.length > 0) ajouterArticlesRef.current(ajouts, false);
     };
     prendre();
     return onPartage((d) => { if (d && d.type === 'liste') prendre(); });
-  }, [listeLue, peutAjouterPartage]);
+  }, [listeLue, peutAjouterPartage, langueListe]);
   // Puce de suggestion : ajoutée avec la quantité tapée devant (« 3 poi » -> 3 × la puce),
   // les articles déjà tapés avant la virgule restent dans le champ (texte rendu à l'en-tête).
   const choisirPuce = (p, texte) => {
@@ -1253,7 +1254,11 @@ export default function ListScreen() {
   const peutAjouter = !readOnly || partageEditable;
   const nomsHabituels = useMemo(() => habituels.map(p => p.name), [habituels]);
   // Noms montrés dans la langue de l'app (historique et articles présents).
-  const historiqueLangue = useMemo(() => historique.map(n => nomEssentiel(n, langueListe)), [historique, langueListe]);
+  // Un nom porté par un article de la liste (ingrédient de Menus, essentiel) suit l'affichage de cet article.
+  const historiqueLangue = useMemo(() => {
+    const parNom = new Map((sourceItems || []).filter(it => it && it.name).map(it => [it.name, nomAffiche(it, langueListe)]));
+    return historique.map(n => parNom.get(n) || nomEssentiel(n, langueListe));
+  }, [historique, sourceItems, langueListe]);
   const dejaLangue = useMemo(() => activeItems.map(it => ({ ...it, name: nomAffiche(it, langueListe) })), [activeItems, langueListe]);
   // Puces calculées par l'en-tête à partir de son texte local (la saisie ne re-rend pas la liste).
   const listeVide = sourceItems.length === 0;
@@ -1375,10 +1380,12 @@ export default function ListScreen() {
     closeEdit();
   };
   const saveEdit = () => {
-    // Nom laissé tel qu'affiché : rien à renommer (le nom enregistré peut être dans une autre langue).
-    if (!editText.trim() || (editItem && editText.trim() === nomAffiche(editItem, langueListe))) { closeEdit(); return; }
+    if (!editText.trim()) { closeEdit(); return; }
+    // Nom laissé tel qu'affiché : le nom enregistré (peut-être dans une autre langue) est gardé.
+    const inchange = editItem && editText.trim() === nomAffiche(editItem, langueListe);
+    const nom = inchange ? editItem.name : editText;
     // Comme la saisie rapide : majuscule initiale, et un doublon (même nom, même unité) est fusionné.
-    setItems(prev => renommerArticle(prev, editId, editText));
+    setItems(prev => renommerArticle(prev, editId, nom));
     closeEdit();
   };
   // « Supprimer cet article » depuis « Modifier l'article » : immédiat, avec Annuler.
@@ -1581,7 +1588,7 @@ export default function ListScreen() {
   const retirerAcces = async (username) => {
     try {
       const r = await revokeShare(username);
-      if (!r || r.status === false) Alert.alert(t('listScreen.shareFailedTitle'), (r && r.message) || t('listScreen.shareActionFailed'));
+      if (!r || r.status === false) Alert.alert(t('listScreen.shareFailedTitle'), messageServeur(r && r.message, langueListe, t, t('listScreen.shareActionFailed')));
     } catch {
       Alert.alert(t('listScreen.shareFailedTitle'), t('auth.errorNetwork'));
     }
@@ -1627,7 +1634,9 @@ export default function ListScreen() {
       }
       Alert.alert(
         ok ? t('listScreen.shareSentTitle', 'Demande envoyée') : t('listScreen.shareFailedTitle', 'Échec'),
-        (res && res.message) || (ok ? t('listScreen.shareSentMsg', 'La personne recevra votre demande de partage à accepter.') : t('listScreen.shareFailedMsg', "Impossible d'envoyer la demande."))
+        ok
+          ? t('listScreen.shareSentMsg', 'La personne recevra votre demande de partage à accepter.')
+          : messageServeur(res && res.message, langueListe, t, t('listScreen.shareFailedMsg', "Impossible d'envoyer la demande."))
       );
     } catch (e) {
       Alert.alert(t('listScreen.shareFailedTitle', 'Échec'), t('auth.errorNetwork', 'Connexion au serveur impossible.'));

@@ -114,7 +114,7 @@ export default memo(function HerosCeSoir({
             ) : null}
             <Text
               style={[s.nom, kicker && s.nomSousKicker]}
-              numberOfLines={2}
+              numberOfLines={3}
               maxFontSizeMultiplier={MAX_FONT}
             >
               {titre}

@@ -1028,7 +1028,17 @@
     "eta": "Estimated arrival",
     "onTheWay": "On the way to you"
   },
+  "erreursServeur": {
+    "personneInconnue": "No account found with this email or username.",
+    "demandeEnAttente": "A request is already pending.",
+    "codeInconnu": "This code does not exist.",
+    "codeExpire": "This code has expired.",
+    "tropEssais": "Too many attempts. Try again in a few minutes.",
+    "codeMinArticles": "This code applies from {{n}} items.",
+    "codeMinPanier": "This code applies from a {{montant}} purchase."
+  },
   "countries": {
+    "CI": "Ivory Coast",
     "FR": "France",
     "BE": "Belgium",
     "CH": "Switzerland",
