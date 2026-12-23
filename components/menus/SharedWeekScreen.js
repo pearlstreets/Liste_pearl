@@ -21,7 +21,7 @@ function titleOf(meal, known, texts, t) {
 }
 
 // Ce qui ne convient pas au foyer, en clair : allergènes et ingrédients écartés, puis régimes non respectés.
-function conflictText(c, t) {
+export function conflictText(c, t) {
   const parts = [];
   const liste = warningList(c, t);
   if (liste) parts.push(liste);
@@ -30,7 +30,7 @@ function conflictText(c, t) {
 }
 
 /** Accord explicite avant de reprendre un repas qui ne convient pas aux allergies ou régimes du foyer. */
-function confirmConflict(c, t, onOk) {
+export function confirmConflict(c, t, onOk) {
   if (!c) {
     onOk();
     return;

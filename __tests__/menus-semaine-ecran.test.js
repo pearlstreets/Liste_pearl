@@ -22,6 +22,7 @@ jest.mock('../components/menus/MenusContext', () => ({ useMenus: () => null }));
 jest.mock('../components/menus/usePearl', () => ({}));
 jest.mock('../components/menus/useT', () => () => (k) => k);
 jest.mock('../lib/menus/listBridge', () => ({}));
+jest.mock('../services/partageSemaine', () => ({ creerLienSemaine: async () => '' }));
 jest.mock('../lib/menus/pearl', () => ({ nearbyShops: () => [] }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 // Accueil (héros, élan, ronds, médailles) : composants visuels, sans objet pour ces fonctions pures.
