@@ -57,7 +57,8 @@ describe("objectif d'eau : une seule règle", () => {
   test('la carte Eau de Muscu lit la même fonction', () => {
     const w = lire('components/menus/muscu/WeekPanel.js');
     expect(w).toContain('eauViseeLe(profile, log, dates[sel])');
-    expect(w).toContain('verresEau(waterGoal)');
+    expect(w).toContain('objectif={waterGoal}');
+    expect(lire('components/menus/muscu/CarteEau.js')).toContain('verresEau(objectif)');
     expect(w).not.toContain('waterGoalL');
   });
 });

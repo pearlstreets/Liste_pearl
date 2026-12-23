@@ -46,7 +46,10 @@ jest.mock('react-native', () => {
     Easing: { out: ease, inOut: ease, bezier: ease, cubic: 0, quad: 0 },
     View: hote('div'),
     Text: hote('span'),
-    TouchableOpacity: hote('div'),
+    TouchableOpacity: (p) => {
+      if (p.accessibilityLabel) mockAppuis[p.accessibilityLabel] = p.onPress;
+      return hote('div')(p);
+    },
     ScrollView: hote('div'),
   };
 });
@@ -97,7 +100,10 @@ jest.mock('../components/menus/muscu/kit', () => {
     RingTimer: boite,
     Sheet: () => null,
     BlackButton: bouton,
-    TextLink: bouton,
+    TextLink: ({ label, onPress }) => {
+      mockAppuis[label] = onPress;
+      return R.createElement('button', null, label);
+    },
     MuscleTag: ({ label }) => R.createElement('i', null, label),
     Bar: () => R.createElement('hr'),
     IconBtn: ({ label, onPress }) => {
@@ -411,15 +417,23 @@ describe('accueil Aujourd’hui v2', () => {
   });
 
   test('jours : sablier seulement si la séance est commencée, plus jamais de rond en pointillés', () => {
-    const src = require('fs').readFileSync(
-      require('path').join(__dirname, '../components/menus/muscu/WeekPanel.js'),
-      'utf8'
-    );
-    const jour = src.slice(src.indexOf('const DayDisque'), src.indexOf('/** Compteur du héros'));
+    const lire = (f) =>
+      require('fs').readFileSync(
+        require('path').join(__dirname, '../components/menus/muscu', f),
+        'utf8'
+      );
+    const src = lire('WeekPanel.js');
+    const jour = lire('JourSemaine.js');
     expect(jour).toContain("name={enCours ? 'hourglass-outline' : 'barbell-outline'}");
     expect(src).toContain('enCours={i === todayIdx && !!active && !doneByDay[i]}');
-    expect(jour).toContain('today ? s.jourAuj : selected && s.jourChoisi');
-    expect(src).not.toContain('dManque');
+    expect(jour).toContain('style={[s.jour, today && s.jourAuj]}');
+    expect(jour).not.toContain('dashed');
+    // Onglet Programme : mêmes jours, même composant.
+    expect(lire('ProgramPanel.js')).toContain('enCours={jour && !!active && !r.done}');
+    // Sablier et lune sur rond blanc ; haltère toujours sur rond vert fluo.
+    expect(jour).toContain(
+      "fait ? s.dFait : state === 'train' && !enCours ? s.dPrevu : today && s.dAuj"
+    );
   });
 
   test('séance du jour : compteurs, bouton, médailles, palier', () => {
@@ -531,7 +545,7 @@ describe('accueil Aujourd’hui v2', () => {
   });
 });
 
-describe("eau : un appui = un verre", () => {
+describe("eau : un verre ou une bouteille de 1 L", () => {
   const S = require('../lib/menus/suivi');
   const AsyncStorage = require('@react-native-async-storage/async-storage');
   const stock = new Map();
@@ -579,11 +593,27 @@ describe("eau : un appui = un verre", () => {
     AsyncStorage.setItem.mockImplementation(() => Promise.resolve());
   });
 
-  test('+ ajoute un verre, - en retire un, jamais négatif', async () => {
-    expect(await appuyer('muscu.planning_waterMore')).toBe(1);
-    expect(await appuyer('muscu.planning_waterMore')).toBe(2);
-    expect(await appuyer('muscu.planning_waterLess')).toBe(1);
-    expect(await appuyer('muscu.planning_waterLess')).toBe(0);
-    expect(await appuyer('muscu.planning_waterLess')).toBe(0);
+  test('+ 1 verre = 25 cl, + 1 bouteille = 1 L, retirer jamais sous zéro, 40 verres au plus', async () => {
+    const verre = 'muscu.eau_verre, muscu.eau_verreTaille';
+    const bouteille = 'muscu.eau_bouteille, muscu.eau_bouteilleTaille';
+    const retirer = 'muscu.planning_waterLess';
+    expect(await appuyer(verre)).toBe(1);
+    expect(await appuyer(bouteille)).toBe(5);
+    expect(await appuyer(retirer)).toBe(4);
+    for (let i = 0; i < 4; i += 1) await appuyer(retirer);
+    // Plus rien à retirer : le lien disparaît, l'ancien appui n'enlève rien.
+    expect(await appuyer(retirer)).toBe(0);
+    for (let i = 0; i < 12; i += 1) await appuyer(bouteille);
+    expect(await appuyer(verre)).toBe(40);
+  });
+
+  test('bouteille de 1 L écrite dans les 13 langues', () => {
+    for (const l of ['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pt', 'ru', 'sv', 'th', 'zh']) {
+      const m = require(`../locales/${l}.json`);
+      const textes = JSON.stringify(m);
+      for (const k of ['eau_verre', 'eau_verreTaille', 'eau_bouteille', 'eau_annuler'])
+        expect(textes).toContain(`"${k}":`);
+      expect(textes).toMatch(/"eau_bouteilleTaille":"1 /);
+    }
   });
 });

@@ -23,6 +23,7 @@ import {
   MUSCLE_TINT,
   keyboardDone,
 } from './kit';
+import JourSemaine from './JourSemaine';
 import ExercisePicker from './ExercisePicker';
 import MaterielManquant, { useSportPrefs } from './MaterielManquant';
 import ModelesSheet from './ModelesSheet';
@@ -158,6 +159,7 @@ export default function ProgramPanel() {
     editProgram,
     offerUndo,
     lecture,
+    active,
   } = useMuscu();
   // Dernier programme, lu par les actions répondues plus tard.
   const progRef = useRef(program);
@@ -502,35 +504,18 @@ export default function ProgramPanel() {
         {week.map((r) => {
           const sel = !!r.day && r.w === openIdx;
           const jour = r.w === todayIdx;
-          const Rond = r.day ? TouchableOpacity : View;
           return (
-            <Rond
+            <JourSemaine
               key={r.w}
-              activeOpacity={0.75}
+              label={r.label}
+              a11y={`${r.label}, ${r.day ? dayName(r.day) : t('muscu.v2_rest')}`}
+              selected={sel}
+              today={jour}
+              enCours={jour && !!active && !r.done}
+              coche={!!r.done}
+              state={r.done ? 'done' : r.day ? 'train' : 'rest'}
               onPress={r.day ? () => setOpenW(r.w) : undefined}
-              accessibilityRole={r.day ? 'button' : undefined}
-              accessibilityState={r.day ? { selected: sel, checked: !!r.done } : undefined}
-              accessibilityLabel={`${r.label}, ${r.day ? dayName(r.day) : t('muscu.v2_rest')}`}
-              style={s.rondCol}
-            >
-              <Text style={[s.rondJour, (jour || sel) && s.rondJourFort]} numberOfLines={1}>
-                {r.label}
-              </Text>
-              <View
-                style={[
-                  s.rond,
-                  r.done ? s.rondFait : r.day ? s.rondPrevu : s.rondRepos,
-                  sel && s.rondSel,
-                  jour && (sel ? s.rondJourSel : s.rondJourJ),
-                ]}
-              >
-                {r.done ? (
-                  <Ionicons name="checkmark" size={16} color={MARCHE.accent} />
-                ) : r.day ? (
-                  <Ionicons name="barbell" size={15} color={sel ? MARCHE.accent : MARCHE.surAccent} />
-                ) : null}
-              </View>
-            </Rond>
+            />
           );
         })}
       </View>
@@ -993,30 +978,7 @@ const s = creerStyles(() => ({
     paddingVertical: 4,
   },
   tagTxt: { fontSize: 12, fontWeight: '800', color: MARCHE.surAccent },
-  // Ronds des jours : taille verrouillée, jamais d'ovale.
   ronds: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.m, marginBottom: ESPACE.s },
-  rondCol: { flex: 1, alignItems: 'center', minHeight: 56 },
-  rondJour: { fontSize: 11, fontWeight: '600', color: A.muted, marginBottom: 4 },
-  rondJourFort: { color: A.ink, fontWeight: '800' },
-  rond: {
-    width: 34,
-    height: 34,
-    minWidth: 34,
-    minHeight: 34,
-    maxWidth: 34,
-    maxHeight: 34,
-    borderRadius: 17,
-    flexShrink: 0,
-    flexGrow: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  rondFait: { backgroundColor: FONCE() }, // gris ardoise + coche fluo, comme Aujourd'hui (16/12)
-  rondPrevu: { backgroundColor: MARCHE.accent },
-  rondRepos: { backgroundColor: SOMBRE ? 'rgba(255,255,255,0.10)' : '#DADDD6' },
-  rondSel: { backgroundColor: FONCE() },
-  rondJourJ: { borderWidth: 3, borderColor: SOMBRE ? MARCHE.accent : A.ink },
-  rondJourSel: { borderWidth: 3, borderColor: MARCHE.accent },
   num: {
     width: 30,
     height: 30,
