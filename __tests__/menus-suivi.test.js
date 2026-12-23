@@ -295,6 +295,15 @@ describe('agrégations', () => {
     expect(S.datesAvantApres(s)).toEqual(['2026-11-01', '2026-12-01']);
   });
 
+  test('avant / après : jamais la même date des deux côtés', () => {
+    const [a, b, c] = ['2026-11-01', '2026-12-01', '2026-12-23'];
+    expect(S.choisirAvantApres([c], null, c)).toEqual({ avant: c, apres: null });
+    expect(S.choisirAvantApres([a, b, c], null, null)).toEqual({ avant: a, apres: c });
+    expect(S.choisirAvantApres([a, b, c], b, b)).toEqual({ avant: b, apres: c });
+    expect(S.choisirAvantApres([a, b, c], c, a)).toEqual({ avant: a, apres: c });
+    expect(S.choisirAvantApres([a, b, c], a, b)).toEqual({ avant: a, apres: b });
+  });
+
   test('date du repas d’un plan', () => {
     expect(S.dateDuRepas('2026-12-07', 3)).toBe('2026-12-10');
     expect(S.dateDuRepas(null, 3)).toBeNull();

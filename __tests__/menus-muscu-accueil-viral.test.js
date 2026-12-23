@@ -411,15 +411,19 @@ describe('accueil Aujourd’hui v2', () => {
   });
 
   test('jours : sablier seulement si la séance est commencée, plus jamais de rond en pointillés', () => {
-    const src = require('fs').readFileSync(
-      require('path').join(__dirname, '../components/menus/muscu/WeekPanel.js'),
-      'utf8'
-    );
-    const jour = src.slice(src.indexOf('const DayDisque'), src.indexOf('/** Compteur du héros'));
+    const lire = (f) =>
+      require('fs').readFileSync(
+        require('path').join(__dirname, '../components/menus/muscu', f),
+        'utf8'
+      );
+    const src = lire('WeekPanel.js');
+    const jour = lire('JourSemaine.js');
     expect(jour).toContain("name={enCours ? 'hourglass-outline' : 'barbell-outline'}");
     expect(src).toContain('enCours={i === todayIdx && !!active && !doneByDay[i]}');
     expect(jour).toContain('today ? s.jourAuj : selected && s.jourChoisi');
-    expect(src).not.toContain('dManque');
+    expect(jour).not.toContain('dashed');
+    // Onglet Programme : mêmes jours, même composant.
+    expect(lire('ProgramPanel.js')).toContain('enCours={jour && !!active && !r.done}');
     // Sablier et lune sur rond blanc ; haltère toujours sur rond vert fluo.
     expect(jour).toContain(
       "fait ? s.dFait : state === 'train' && !enCours ? s.dPrevu : today && s.dAuj"

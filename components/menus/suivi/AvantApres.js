@@ -21,6 +21,7 @@ import {
   VUES,
   dateDe,
   datesAvantApres,
+  choisirAvantApres,
   mesureVers,
   dernierPoids,
   comparer,
@@ -79,15 +80,14 @@ export default function AvantApres({ suivi, ext, modifier, lang, lecture = false
   const [vue, setVue] = useState('face');
   const [saisie, setSaisie] = useState(null); // { champ: texte } pendant la saisie des mesures
 
-  const dAvant = avant && dates.includes(avant) ? avant : dates[0];
-  const dApres = apres && dates.includes(apres) ? apres : dates[dates.length - 1];
+  const { avant: dAvant, apres: dApres } = choisirAvantApres(dates, avant, apres);
 
   const ligne = (d) => {
     const mes = mesureVers(suivi, d);
     const exacte = mes && mes.date === d ? mes : null;
     return { ...(exacte || {}), poids: dernierPoids(suivi, d, ext) };
   };
-  const cmp = comparer(ligne(dAvant), ligne(dApres));
+  const cmp = comparer(ligne(dAvant), dApres ? ligne(dApres) : null);
   const photo = (d) => suivi.photos.find((p) => p.date === d && p.vue === vue);
 
   const ajouter = async (source) => {
@@ -160,9 +160,23 @@ export default function AvantApres({ suivi, ext, modifier, lang, lecture = false
       <Carte>
         <Titre>{t('suivi.avantApres')}</Titre>
         <Etiquette>{t('suivi.avant')}</Etiquette>
-        <ChoixDate dates={dates} valeur={dAvant} onChange={setAvant} lang={lang} />
+        <ChoixDate
+          dates={dApres ? dates.slice(0, -1) : dates}
+          valeur={dAvant}
+          onChange={setAvant}
+          lang={lang}
+        />
         <Etiquette style={{ marginTop: 12 }}>{t('suivi.apres')}</Etiquette>
-        <ChoixDate dates={dates} valeur={dApres} onChange={setApres} lang={lang} />
+        {dApres ? (
+          <ChoixDate
+            dates={dates.filter((d) => d > dAvant)}
+            valeur={dApres}
+            onChange={setApres}
+            lang={lang}
+          />
+        ) : (
+          <TexteEquilibre style={s.note}>{t('suivi.apresPlusTard')}</TexteEquilibre>
+        )}
 
         <Segments
           style={{ marginTop: 16 }}

@@ -8,6 +8,7 @@ import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Animated, Easing, View, Text, TouchableOpacity } from 'react-native';
 import { MARCHE, RAYON, TYPO, ESPACE, TAILLES } from '../../ui/marche';
 import { Ionicons } from '../../ui/IoniconsSens';
+import JourSemaine from './JourSemaine';
 import { useMuscu } from './MuscuContext';
 import AvisLecture from '../suivi/AvisLecture';
 import NutritionPanel from './NutritionPanel';
@@ -164,53 +165,6 @@ function Entree({ index, jouer, children }) {
     </Animated.View>
   );
 }
-
-/**
- * Jour de la semaine de l'accueil (« capsule », demande du user du 23/12). Aujourd'hui = capsule vert clair autour du
- * nom et du rond ; autre jour touché = capsule grise. Prévu = rond vert fluo et haltère ; séance commencée mais pas
- * finie = rond blanc et sablier ; fait = rond vert et coche ; repos ou jour passé sans séance = petit point, et une
- * lune sur rond blanc quand le repos est aujourd'hui.
- */
-const DayDisque = memo(function DayDisque({ label, selected, today, state, onPress, a11y, enCours }) {
-  const fait = state === 'done';
-  const seance = enCours || state === 'train';
-  return (
-    <TouchableOpacity
-      activeOpacity={0.85}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={a11y}
-      accessibilityState={{ selected }}
-      hitSlop={{ top: 6, bottom: 6, left: 2, right: 2 }}
-      style={[s.jour, today ? s.jourAuj : selected && s.jourChoisi]}
-    >
-      <Text
-        style={[s.jourTxt, (selected || today) && s.jourTxtOn]}
-        numberOfLines={1}
-        adjustsFontSizeToFit
-        minimumFontScale={0.8}
-        maxFontSizeMultiplier={MAX_FONT}
-      >
-        {label}
-      </Text>
-      <View style={[s.disque, fait ? s.dFait : state === 'train' && !enCours ? s.dPrevu : today && s.dAuj]}>
-        {fait ? (
-          <Ionicons name="checkmark" size={20} color={SOMBRE ? MARCHE.surAccent : '#FFFFFF'} />
-        ) : seance ? (
-          <Ionicons
-            name={enCours ? 'hourglass-outline' : 'barbell-outline'}
-            size={enCours ? 17 : 16}
-            color={enCours ? A.ink : MARCHE.surAccent}
-          />
-        ) : today ? (
-          <Ionicons name="moon-outline" size={16} color={A.ink} />
-        ) : (
-          <View style={s.pointJour} />
-        )}
-      </View>
-    </TouchableOpacity>
-  );
-});
 
 /** Compteur du héros : chiffre compté de 0 à valeur (une fois par jour si cle) et son unité. */
 const Compteur = memo(function Compteur({ valeur, lbl, cle, delai, reduit }) {
@@ -535,7 +489,7 @@ export default function WeekPanel({
     }
   };
 
-  const Pilule = compact ? DayDisque : DayPill;
+  const Pilule = compact ? JourSemaine : DayPill;
   const pills = Array.from({ length: 7 }, (_, i) => (
     <Pilule
       key={i}
@@ -1585,37 +1539,6 @@ const s = creerStyles(() => ({
   apresHeros: { marginTop: ESPACE.m },
   // Accueil : semaine en 7 ronds.
   semaine: { flexDirection: 'row', justifyContent: 'space-between' },
-  jour: {
-    flex: 1,
-    minWidth: 0,
-    alignItems: 'center',
-    paddingHorizontal: 2,
-    paddingVertical: 6,
-    borderRadius: 14,
-  },
-  jourAuj: { backgroundColor: SOMBRE ? 'rgba(215,242,92,0.18)' : '#EEF8C4' },
-  jourChoisi: { backgroundColor: MARCHE.subtle },
-  jourTxt: { fontSize: 12, fontWeight: '600', color: A.muted, marginBottom: 6 },
-  jourTxtOn: { color: A.ink, fontWeight: '800' },
-  // Rond verrouillé : largeur = hauteur, jamais rétréci ni étiré par la rangée.
-  disque: {
-    width: 34,
-    height: 34,
-    minWidth: 34,
-    minHeight: 34,
-    maxWidth: 34,
-    maxHeight: 34,
-    flexShrink: 0,
-    flexGrow: 0,
-    alignSelf: 'center',
-    borderRadius: 17,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dFait: { backgroundColor: A.green },
-  dPrevu: { backgroundColor: MARCHE.accent },
-  dAuj: { backgroundColor: A.card },
-  pointJour: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: A.ring },
   // Accueil : eau du jour en verres.
   eauAccueil: { paddingVertical: ESPACE.m, paddingHorizontal: ESPACE.l, borderRadius: 20, borderWidth: 0 },
   eauTitre: { fontSize: 12, fontWeight: '600', color: A.muted },
