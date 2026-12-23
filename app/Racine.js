@@ -4,6 +4,7 @@ import { brancherNavigation, consommerDestination, oublierDestination, definirCo
 import { analyserLien, SCHEMA } from "../screens/accueil/liens";
 import { demanderPermission, enregistrerAppareil } from "../services/pushDirect";
 import { oublierPearlOne } from "../services/pearlOne";
+import { synchroniser, suivreReseau } from "../lib/panierServeur";
 import React from "react";
 
 // Marketplace API Services
@@ -418,6 +419,7 @@ export default function App() {
         .then(() => enregistrerAppareil())
         .catch(() => {});
       consommerDestination();
+      synchroniser({ reessayer: true });
     } else if (isAuth === false && etaitConnecte.current) {
       oublierDestination();
     }
@@ -429,11 +431,14 @@ export default function App() {
       if (etat !== 'active') return;
       enregistrerAppareil();
       consommerDestination();
+      synchroniser({ reessayer: true });
     });
+    // Panier commun avec Pearl Streets : gestes faits hors ligne envoyés dès que le réseau revient.
+    const finReseau = suivreReseau();
     // Langue changée : le serveur l'apprend (titres des notifications).
     const surLangue = () => { enregistrerAppareil(); };
     i18nApp.on('languageChanged', surLangue);
-    return () => { sub.remove(); i18nApp.off('languageChanged', surLangue); };
+    return () => { sub.remove(); finReseau(); i18nApp.off('languageChanged', surLangue); };
   }, [isAuth]);
 
   // Mises à jour OTA appliquées dès ce lancement quand c'est rapide (voir services/otaRapide.js),

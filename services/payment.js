@@ -34,6 +34,11 @@ export function addToCartApi(body) {
   return apiPost('/users/cart/add/', body);
 }
 
+// Panier du compte, commun à Pearl Streets (site et app) : groupes par boutique, catégorie et mode.
+export function getMyCartsApi() {
+  return apiGet('/users/cart/my-carts/');
+}
+
 // 2) (Delivery) fige order_type + adresse avant le checkout.
 //    orderType = CLÉ STRING d'URL (ORDER_TYPE_MAP) : '3'=Delivery, '2'=Click and Collect.
 //    (Attention : mapping distinct de cart/add.)

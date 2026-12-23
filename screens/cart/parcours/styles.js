@@ -26,6 +26,8 @@ export const ps = creerStyles(() => ({
   ligneNom: { fontSize: 15, fontWeight: '700', color: THEME.ink, lineHeight: 20 },
   ligneMarque: { fontSize: 12.5, color: THEME.muted, marginTop: 2 },
   ligneFormat: { fontSize: 12.5, color: THEME.faint, marginTop: 1 },
+  ligneMotif: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: THEME.muted, marginTop: 6 },
+  caseInactive: { opacity: 0.35 },
   ligneBas: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   // Vignette ronde (style Muscu) : la photo est rognée en cercle.
   vignetteRonde: { width: 60, height: 60, minWidth: 60, borderRadius: 30, flexShrink: 0, overflow: 'hidden' },
