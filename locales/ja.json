@@ -138,7 +138,15 @@
     "listeTerminee": "リスト完了、お疲れさまでした！",
     "coursesTerminees_one": "買い物完了、{{count}} 点",
     "coursesTerminees_many": "買い物完了、{{count}} 点",
-    "coursesTerminees_other": "買い物完了、{{count}} 点"
+    "coursesTerminees_other": "買い物完了、{{count}} 点",
+    "inviteVoit": "相手に表示される内容：",
+    "inviteRepas": "今週の食事",
+    "shareNamedTitle": "このリストを共有",
+    "shareNamedHint": "「マイリスト」にアクセスできるすべての方が、今後追加される方も含めて、このリストを閲覧できます。編集はできません。相手のアプリは最新版である必要があります。",
+    "shareNamedOn": "共有中のリスト",
+    "shareNamedStop": "共有をやめる",
+    "shareNamedBtn": "共有する",
+    "shareNamedFailed": "共有の設定を変更できませんでした。しばらくしてからもう一度お試しください。"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
@@ -5397,7 +5405,14 @@
     "changementRefuse": "この変更はできませんでした。カートは最新の状態です。",
     "quantiteDisponible": "ご用意できる数：{{qte}}。カートは最新の状態です。",
     "panierAJour": "カートが更新されました",
-    "panierAJourTexte": "商品と合計をご確認のうえ、確定してください。"
+    "panierAJourTexte": "商品と合計をご確認のうえ、確定してください。",
+    "enregistree": "注文を登録しました",
+    "pourboireEnvoye": "チップを送りました",
+    "noteEnregistree": "ありがとうございます。評価を保存しました",
+    "prevenirQuestion": "ご注文の準備ができたらお知らせしますか？",
+    "mePrevenir": "知らせてほしい",
+    "drivePourTous": "ドライブは{{boutique}}のすべての商品が対象です。すべて選択するか、通常の店頭受け取りをお選びください。",
+    "autresArticles": "カートに{{boutique}}の他の商品があります。まとめて注文するか、Pearl Streetsで手続きしてください。"
   },
   "rayons": {
     "titre": "売り場",

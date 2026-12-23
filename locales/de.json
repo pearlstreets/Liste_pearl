@@ -138,7 +138,15 @@
     "listeTerminee": "Liste erledigt, gut gemacht!",
     "coursesTerminees_one": "Einkauf erledigt, {{count}} Artikel",
     "coursesTerminees_many": "Einkauf erledigt, {{count}} Artikel",
-    "coursesTerminees_other": "Einkauf erledigt, {{count}} Artikel"
+    "coursesTerminees_other": "Einkauf erledigt, {{count}} Artikel",
+    "inviteVoit": "Diese Person sieht:",
+    "inviteRepas": "Ihre Mahlzeiten der Woche",
+    "shareNamedTitle": "Diese Liste teilen",
+    "shareNamedHint": "Alle Personen mit Zugriff auf Meine Liste, jetzt und später, sehen sie, können sie aber nicht ändern. Ihre App muss aktuell sein.",
+    "shareNamedOn": "Liste geteilt",
+    "shareNamedStop": "Nicht mehr teilen",
+    "shareNamedBtn": "Teilen",
+    "shareNamedFailed": "Die Freigabe wurde nicht geändert. Bitte versuchen Sie es gleich noch einmal."
   },
   "productsScreen": {
     "clickAndCollect": "Abholen",
@@ -5397,7 +5405,14 @@
     "changementRefuse": "Diese Änderung war nicht möglich. Ihr Warenkorb ist aktuell.",
     "quantiteDisponible": "Verfügbare Menge: {{qte}}. Ihr Warenkorb ist aktuell.",
     "panierAJour": "Ihr Warenkorb wurde aktualisiert",
-    "panierAJourTexte": "Prüfen Sie Ihre Artikel und die Summe und bestätigen Sie dann."
+    "panierAJourTexte": "Prüfen Sie Ihre Artikel und die Summe und bestätigen Sie dann.",
+    "enregistree": "Bestellung gespeichert",
+    "pourboireEnvoye": "Trinkgeld gesendet",
+    "noteEnregistree": "Danke, Ihre Bewertung ist gespeichert",
+    "prevenirQuestion": "Möchten Sie erfahren, wann Ihre Bestellung bereit ist?",
+    "mePrevenir": "Benachrichtigen",
+    "drivePourTous": "Drive gilt für alle Ihre Artikel bei {{boutique}}. Wählen Sie alle aus oder nehmen Sie die normale Abholung.",
+    "autresArticles": "Weitere Artikel von {{boutique}} liegen in Ihrem Warenkorb. Bestellen Sie sie zusammen oder schließen Sie in Pearl Streets ab."
   },
   "rayons": {
     "titre": "Regale",

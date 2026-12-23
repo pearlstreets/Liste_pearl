@@ -138,7 +138,15 @@
     "listeTerminee": "清单已完成，做得好！",
     "coursesTerminees_one": "购物完成，共 {{count}} 件",
     "coursesTerminees_many": "购物完成，共 {{count}} 件",
-    "coursesTerminees_other": "购物完成，共 {{count}} 件"
+    "coursesTerminees_other": "购物完成，共 {{count}} 件",
+    "inviteVoit": "对方将看到：",
+    "inviteRepas": "您本周的餐食",
+    "shareNamedTitle": "分享此清单",
+    "shareNamedHint": "现在和以后能访问“我的清单”的所有人都可以查看此清单，但不能修改。对方的应用需为最新版本。",
+    "shareNamedOn": "清单已分享",
+    "shareNamedStop": "停止分享",
+    "shareNamedBtn": "分享",
+    "shareNamedFailed": "分享设置未更改，请稍后重试。"
   },
   "productsScreen": {
     "clickAndCollect": "点击并收取",
@@ -5397,7 +5405,14 @@
     "changementRefuse": "此更改未能完成。您的购物车已是最新。",
     "quantiteDisponible": "可购数量：{{qte}}。您的购物车已是最新。",
     "panierAJour": "您的购物车已更新",
-    "panierAJourTexte": "请核对商品和总价，然后确认。"
+    "panierAJourTexte": "请核对商品和总价，然后确认。",
+    "enregistree": "订单已登记",
+    "pourboireEnvoye": "小费已送出",
+    "noteEnregistree": "谢谢，您的评分已保存",
+    "prevenirQuestion": "想知道您的订单何时准备好吗？",
+    "mePrevenir": "通知我",
+    "drivePourTous": "免下车取货适用于您在{{boutique}}的所有商品。请全部勾选，或选择普通自取。",
+    "autresArticles": "您的购物车中还有{{boutique}}的其他商品。请一起下单，或在 Pearl Streets 中完成。"
   },
   "rayons": {
     "titre": "货架",

@@ -144,7 +144,15 @@
     "coursesTerminees_two": "اكتمل التسوق، منتجان",
     "coursesTerminees_few": "اكتمل التسوق، {{count}} منتجات",
     "coursesTerminees_many": "اكتمل التسوق، {{count}} منتجًا",
-    "coursesTerminees_other": "اكتمل التسوق، {{count}} منتج"
+    "coursesTerminees_other": "اكتمل التسوق، {{count}} منتج",
+    "inviteVoit": "سيرى هذا الشخص:",
+    "inviteRepas": "وجباتكم لهذا الأسبوع",
+    "shareNamedTitle": "مشاركة هذه القائمة",
+    "shareNamedHint": "كل من يمكنه الوصول إلى «قائمتي»، الآن ولاحقًا، سيراها دون إمكانية تعديلها. يجب أن يكون تطبيقهم محدّثًا.",
+    "shareNamedOn": "القائمة مشتركة",
+    "shareNamedStop": "إيقاف المشاركة",
+    "shareNamedBtn": "مشاركة",
+    "shareNamedFailed": "لم تتغيّر المشاركة. يُرجى المحاولة مجددًا بعد لحظات."
   },
   "productsScreen": {
     "clickAndCollect": "اطلبوا واستلموا",
@@ -5981,7 +5989,14 @@
     "changementRefuse": "تعذّر إجراء هذا التغيير. سلتكم محدّثة.",
     "quantiteDisponible": "الكمية المتوفرة: {{qte}}. سلتكم محدّثة.",
     "panierAJour": "تم تحديث سلتكم",
-    "panierAJourTexte": "تحققوا من المنتجات والإجمالي، ثم أكّدوا."
+    "panierAJourTexte": "تحققوا من المنتجات والإجمالي، ثم أكّدوا.",
+    "enregistree": "تم تسجيل الطلب",
+    "pourboireEnvoye": "تم إرسال الإكرامية",
+    "noteEnregistree": "شكرًا لكم، تم حفظ تقييمكم",
+    "prevenirQuestion": "هل تودون معرفة متى يصبح طلبكم جاهزًا؟",
+    "mePrevenir": "أعلموني",
+    "drivePourTous": "تشمل خدمة الدرايف جميع منتجاتكم من {{boutique}}. حدّدوها كلها أو اختاروا الاستلام العادي.",
+    "autresArticles": "توجد منتجات أخرى من {{boutique}} في سلتكم. اطلبوها معًا أو أكملوا الطلب في Pearl Streets."
   },
   "rayons": {
     "titre": "الأقسام",

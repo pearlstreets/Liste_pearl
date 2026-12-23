@@ -138,7 +138,15 @@
     "listeTerminee": "Lijst klaar, goed gedaan!",
     "coursesTerminees_one": "Boodschappen klaar, {{count}} artikel",
     "coursesTerminees_many": "Boodschappen klaar, {{count}} artikelen",
-    "coursesTerminees_other": "Boodschappen klaar, {{count}} artikelen"
+    "coursesTerminees_other": "Boodschappen klaar, {{count}} artikelen",
+    "inviteVoit": "Deze persoon ziet:",
+    "inviteRepas": "Uw maaltijden van de week",
+    "shareNamedTitle": "Deze lijst delen",
+    "shareNamedHint": "Iedereen met toegang tot Mijn Lijst, nu en later, ziet deze lijst maar kan die niet wijzigen. Hun app moet up-to-date zijn.",
+    "shareNamedOn": "Lijst gedeeld",
+    "shareNamedStop": "Niet meer delen",
+    "shareNamedBtn": "Delen",
+    "shareNamedFailed": "Het delen is niet gewijzigd. Probeer het zo opnieuw."
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",
@@ -5397,7 +5405,14 @@
     "changementRefuse": "Deze wijziging is niet gelukt. Uw winkelwagen is bijgewerkt.",
     "quantiteDisponible": "Beschikbaar aantal: {{qte}}. Uw winkelwagen is bijgewerkt.",
     "panierAJour": "Uw winkelwagen is bijgewerkt",
-    "panierAJourTexte": "Controleer uw artikelen en het totaal en bevestig daarna."
+    "panierAJourTexte": "Controleer uw artikelen en het totaal en bevestig daarna.",
+    "enregistree": "Bestelling opgeslagen",
+    "pourboireEnvoye": "Fooi verzonden",
+    "noteEnregistree": "Bedankt, uw beoordeling is opgeslagen",
+    "prevenirQuestion": "Wilt u weten wanneer uw bestelling klaar is?",
+    "mePrevenir": "Houd mij op de hoogte",
+    "drivePourTous": "Drive geldt voor al uw artikelen van {{boutique}}. Vink ze allemaal aan of kies gewoon afhalen.",
+    "autresArticles": "Er liggen nog andere artikelen van {{boutique}} in uw winkelwagen. Bestel ze samen of rond af in Pearl Streets."
   },
   "rayons": {
     "titre": "Schappen",

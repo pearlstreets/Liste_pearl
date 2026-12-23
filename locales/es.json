@@ -138,7 +138,15 @@
     "listeTerminee": "¡Lista completada, bien hecho!",
     "coursesTerminees_one": "Compra terminada, {{count}} artículo",
     "coursesTerminees_many": "Compra terminada, {{count}} artículos",
-    "coursesTerminees_other": "Compra terminada, {{count}} artículos"
+    "coursesTerminees_other": "Compra terminada, {{count}} artículos",
+    "inviteVoit": "La persona verá:",
+    "inviteRepas": "Sus comidas de la semana",
+    "shareNamedTitle": "Compartir esta lista",
+    "shareNamedHint": "Todas las personas con acceso a Mi Lista, ahora y más adelante, la verán sin poder modificarla. Su app debe estar actualizada.",
+    "shareNamedOn": "Lista compartida",
+    "shareNamedStop": "Dejar de compartir",
+    "shareNamedBtn": "Compartir",
+    "shareNamedFailed": "No se ha cambiado el uso compartido. Inténtelo de nuevo en un momento."
   },
   "productsScreen": {
     "clickAndCollect": "Compra y Recoge",
@@ -5403,7 +5411,14 @@
     "changementRefuse": "No se ha podido hacer este cambio. Su cesta está al día.",
     "quantiteDisponible": "Cantidad disponible: {{qte}}. Su cesta está al día.",
     "panierAJour": "Su cesta se ha actualizado",
-    "panierAJourTexte": "Revise sus artículos y el total, y confirme."
+    "panierAJourTexte": "Revise sus artículos y el total, y confirme.",
+    "enregistree": "Pedido registrado",
+    "pourboireEnvoye": "Propina enviada",
+    "noteEnregistree": "Gracias, su valoración se ha guardado",
+    "prevenirQuestion": "¿Desea saber cuándo está listo su pedido?",
+    "mePrevenir": "Avisarme",
+    "drivePourTous": "El drive se aplica a todos sus artículos de {{boutique}}. Márquelos todos o elija la recogida normal.",
+    "autresArticles": "Hay otros artículos de {{boutique}} en su cesta. Pídalos juntos o termine en Pearl Streets."
   },
   "rayons": {
     "titre": "Secciones",

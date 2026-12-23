@@ -138,7 +138,15 @@
     "listeTerminee": "List complete, well done!",
     "coursesTerminees_one": "Shopping done, {{count}} item",
     "coursesTerminees_many": "Shopping done, {{count}} items",
-    "coursesTerminees_other": "Shopping done, {{count}} items"
+    "coursesTerminees_other": "Shopping done, {{count}} items",
+    "inviteVoit": "This person will see:",
+    "inviteRepas": "Your meals for the week",
+    "shareNamedTitle": "Share this list",
+    "shareNamedHint": "Everyone who has access to My List, now and later, will see it but can't change it. Their app must be up to date.",
+    "shareNamedOn": "List shared",
+    "shareNamedStop": "Stop sharing",
+    "shareNamedBtn": "Share",
+    "shareNamedFailed": "Sharing was not changed. Please try again in a moment."
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -5397,7 +5405,14 @@
     "changementRefuse": "This change could not be made. Your cart is up to date.",
     "quantiteDisponible": "Available quantity: {{qte}}. Your cart is up to date.",
     "panierAJour": "Your cart has been updated",
-    "panierAJourTexte": "Check your items and the total, then confirm."
+    "panierAJourTexte": "Check your items and the total, then confirm.",
+    "enregistree": "Order saved",
+    "pourboireEnvoye": "Tip sent",
+    "noteEnregistree": "Thank you, your rating has been saved",
+    "prevenirQuestion": "Would you like to know when your order is ready?",
+    "mePrevenir": "Notify me",
+    "drivePourTous": "Drive applies to all your items from {{boutique}}. Select them all, or choose standard pickup.",
+    "autresArticles": "You have other items from {{boutique}} in your cart. Order them together, or finish in Pearl Streets."
   },
   "rayons": {
     "titre": "Aisles",

@@ -138,7 +138,15 @@
     "listeTerminee": "Liste terminée, bien joué !",
     "coursesTerminees_one": "Courses terminées, {{count}} article",
     "coursesTerminees_many": "Courses terminées, {{count}} articles",
-    "coursesTerminees_other": "Courses terminées, {{count}} articles"
+    "coursesTerminees_other": "Courses terminées, {{count}} articles",
+    "inviteVoit": "La personne verra :",
+    "inviteRepas": "Vos repas de la semaine",
+    "shareNamedTitle": "Partager cette liste",
+    "shareNamedHint": "Toutes les personnes qui ont accès à Ma Liste, aujourd'hui et plus tard, la verront sans pouvoir la modifier. Leur app doit être à jour.",
+    "shareNamedOn": "Liste partagée",
+    "shareNamedStop": "Ne plus partager",
+    "shareNamedBtn": "Partager",
+    "shareNamedFailed": "Le partage n'a pas été changé. Réessayez dans un instant."
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",
@@ -5397,7 +5405,14 @@
     "changementRefuse": "Ce changement n'a pas pu être fait. Votre panier est à jour.",
     "quantiteDisponible": "Quantité disponible : {{qte}}. Votre panier est à jour.",
     "panierAJour": "Votre panier a été mis à jour",
-    "panierAJourTexte": "Vérifiez vos articles et le total, puis validez."
+    "panierAJourTexte": "Vérifiez vos articles et le total, puis validez.",
+    "enregistree": "Commande enregistrée",
+    "pourboireEnvoye": "Pourboire envoyé",
+    "noteEnregistree": "Merci, votre note est enregistrée",
+    "prevenirQuestion": "Voulez-vous savoir quand votre commande est prête ?",
+    "mePrevenir": "Me prévenir",
+    "drivePourTous": "Le drive vaut pour tous vos articles chez {{boutique}}. Cochez-les tous, ou choisissez le retrait simple.",
+    "autresArticles": "D'autres articles de {{boutique}} sont dans votre panier. Commandez-les ensemble, ou terminez dans Pearl Streets."
   },
   "rayons": {
     "titre": "Rayons",

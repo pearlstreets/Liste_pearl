@@ -138,7 +138,15 @@
     "listeTerminee": "Listan är klar, bra jobbat!",
     "coursesTerminees_one": "Inköpen är klara, {{count}} vara",
     "coursesTerminees_many": "Inköpen är klara, {{count}} varor",
-    "coursesTerminees_other": "Inköpen är klara, {{count}} varor"
+    "coursesTerminees_other": "Inköpen är klara, {{count}} varor",
+    "inviteVoit": "Personen ser:",
+    "inviteRepas": "Era måltider för veckan",
+    "shareNamedTitle": "Dela den här listan",
+    "shareNamedHint": "Alla som har tillgång till Min Lista, nu och senare, ser den men kan inte ändra den. Deras app måste vara uppdaterad.",
+    "shareNamedOn": "Listan är delad",
+    "shareNamedStop": "Sluta dela",
+    "shareNamedBtn": "Dela",
+    "shareNamedFailed": "Delningen ändrades inte. Försök igen om en stund."
   },
   "productsScreen": {
     "clickAndCollect": "Klicka & Hämta",
@@ -5397,7 +5405,14 @@
     "changementRefuse": "Ändringen kunde inte göras. Er varukorg är uppdaterad.",
     "quantiteDisponible": "Tillgängligt antal: {{qte}}. Er varukorg är uppdaterad.",
     "panierAJour": "Er varukorg har uppdaterats",
-    "panierAJourTexte": "Kontrollera era varor och summan och bekräfta sedan."
+    "panierAJourTexte": "Kontrollera era varor och summan och bekräfta sedan.",
+    "enregistree": "Beställningen är sparad",
+    "pourboireEnvoye": "Dricksen är skickad",
+    "noteEnregistree": "Tack, ert betyg är sparat",
+    "prevenirQuestion": "Vill ni veta när er beställning är klar?",
+    "mePrevenir": "Meddela mig",
+    "drivePourTous": "Drive gäller alla era varor från {{boutique}}. Markera alla eller välj vanlig avhämtning.",
+    "autresArticles": "Det finns fler varor från {{boutique}} i er varukorg. Beställ dem tillsammans eller slutför i Pearl Streets."
   },
   "rayons": {
     "titre": "Avdelningar",

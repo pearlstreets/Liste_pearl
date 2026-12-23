@@ -140,7 +140,15 @@
     "coursesTerminees_one": "Покупки завершены, {{count}} товар",
     "coursesTerminees_few": "Покупки завершены, {{count}} товара",
     "coursesTerminees_many": "Покупки завершены, {{count}} товаров",
-    "coursesTerminees_other": "Покупки завершены, {{count}} товара"
+    "coursesTerminees_other": "Покупки завершены, {{count}} товара",
+    "inviteVoit": "Этот человек увидит:",
+    "inviteRepas": "Ваши блюда на неделю",
+    "shareNamedTitle": "Поделиться этим списком",
+    "shareNamedHint": "Все, у кого есть доступ к разделу «Мой список», сейчас и в будущем, увидят его, но не смогут изменить. Их приложение должно быть обновлено.",
+    "shareNamedOn": "Список доступен",
+    "shareNamedStop": "Закрыть доступ",
+    "shareNamedBtn": "Поделиться",
+    "shareNamedFailed": "Доступ не изменён. Повторите попытку чуть позже."
   },
   "productsScreen": {
     "clickAndCollect": "Заказать и забрать",
@@ -5646,7 +5654,14 @@
     "changementRefuse": "Не удалось внести это изменение. Ваша корзина обновлена.",
     "quantiteDisponible": "Доступное количество: {{qte}}. Ваша корзина обновлена.",
     "panierAJour": "Ваша корзина обновлена",
-    "panierAJourTexte": "Проверьте товары и сумму, затем подтвердите."
+    "panierAJourTexte": "Проверьте товары и сумму, затем подтвердите.",
+    "enregistree": "Заказ сохранён",
+    "pourboireEnvoye": "Чаевые отправлены",
+    "noteEnregistree": "Спасибо, ваша оценка сохранена",
+    "prevenirQuestion": "Хотите узнать, когда ваш заказ будет готов?",
+    "mePrevenir": "Сообщить мне",
+    "drivePourTous": "Выдача у машины действует для всех ваших товаров из {{boutique}}. Отметьте их все или выберите обычный самовывоз.",
+    "autresArticles": "В вашей корзине есть другие товары из {{boutique}}. Закажите их вместе или завершите заказ в Pearl Streets."
   },
   "rayons": {
     "titre": "Отделы",

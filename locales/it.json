@@ -138,7 +138,15 @@
     "listeTerminee": "Lista completata, ottimo lavoro!",
     "coursesTerminees_one": "Spesa completata, {{count}} articolo",
     "coursesTerminees_many": "Spesa completata, {{count}} articoli",
-    "coursesTerminees_other": "Spesa completata, {{count}} articoli"
+    "coursesTerminees_other": "Spesa completata, {{count}} articoli",
+    "inviteVoit": "La persona vedrà:",
+    "inviteRepas": "I Suoi pasti della settimana",
+    "shareNamedTitle": "Condividere questa lista",
+    "shareNamedHint": "Tutte le persone che hanno accesso a La mia Lista, ora e in futuro, la vedranno senza poterla modificare. La loro app deve essere aggiornata.",
+    "shareNamedOn": "Lista condivisa",
+    "shareNamedStop": "Non condividere più",
+    "shareNamedBtn": "Condividere",
+    "shareNamedFailed": "La condivisione non è stata modificata. Riprovi tra un istante."
   },
   "productsScreen": {
     "clickAndCollect": "Ordinare e ritirare",
@@ -5403,7 +5411,14 @@
     "changementRefuse": "Non è stato possibile fare questa modifica. Il Suo carrello è aggiornato.",
     "quantiteDisponible": "Quantità disponibile: {{qte}}. Il Suo carrello è aggiornato.",
     "panierAJour": "Il Suo carrello è stato aggiornato",
-    "panierAJourTexte": "Controlli gli articoli e il totale, poi confermi."
+    "panierAJourTexte": "Controlli gli articoli e il totale, poi confermi.",
+    "enregistree": "Ordine registrato",
+    "pourboireEnvoye": "Mancia inviata",
+    "noteEnregistree": "Grazie, la Sua valutazione è salvata",
+    "prevenirQuestion": "Vuole sapere quando il Suo ordine è pronto?",
+    "mePrevenir": "Avvisami",
+    "drivePourTous": "Il drive vale per tutti i Suoi articoli di {{boutique}}. Li selezioni tutti o scelga il ritiro normale.",
+    "autresArticles": "Ci sono altri articoli di {{boutique}} nel Suo carrello. Li ordini insieme o concluda in Pearl Streets."
   },
   "rayons": {
     "titre": "Reparti",
