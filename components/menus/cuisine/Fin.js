@@ -368,6 +368,9 @@ export default function Fin({
           ) : null}
         </Animated.View>
 
+        {/* Juste sous le titre : visible sans faire défiler, même sur un petit écran. */}
+        <CarteRappel type="repas" actif={sansMedaille} sombre style={{ marginTop: 20 }} />
+
         {elan && elan.n > 0 ? (
           <View style={s.elan}>
             <View style={s.elanCase}>
@@ -413,8 +416,6 @@ export default function Fin({
             })}
           </TexteEquilibre>
         ) : null}
-
-        <CarteRappel type="repas" actif={sansMedaille} sombre style={{ marginTop: 20 }} />
 
         <Bouton
           contour

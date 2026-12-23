@@ -118,4 +118,10 @@ describe('sources', () => {
     expect(fin).toMatch(/sonnerFin\(medaille\);\s+setSansMedaille\(!medaille\);/);
     expect(fin).toMatch(/<CarteRappel type="repas" actif=\{sansMedaille\} sombre/);
   });
+  test('fin de cuisine : la carte est juste sous le titre, avant les chiffres', () => {
+    const fin = lire('components/menus/cuisine/Fin.js');
+    const place = fin.indexOf('<CarteRappel');
+    expect(place).toBeGreaterThan(fin.indexOf("t('cook.k.bonAppetit')"));
+    expect(place).toBeLessThan(fin.indexOf('style={s.elan}'));
+  });
 });
