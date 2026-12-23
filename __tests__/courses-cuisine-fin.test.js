@@ -111,9 +111,30 @@ describe('sources', () => {
     }
   });
 
+  test('fête une seule fois par geste, notée pour la demande d’avis', () => {
+    expect(ecran).toMatch(/dernierGesteRef\.current = 0;\s+setListeFinie\(true\);\s+setBandeauFini\(true\);\s+noterFete\(\);/);
+  });
+
+  test('liste reçue modifiable : carte seule, sans lien pour vider ni repas du soir', () => {
+    expect(ecran).toMatch(/carteFinie = listeFinie && \(!readOnly \|\| partageEditable\)/);
+    expect(ecran).toMatch(/if \(!carteFinie \|\| readOnly\) \{ setCeSoir\(false\)/);
+    expect(lire('screens/list/CarteCoursesFinies.js')).toMatch(/\{onVider \? \(/);
+  });
+
+  test('cap de repas mémorisé avec le repas, pas à l’affichage', () => {
+    expect(fin).toMatch(/cap && ajout \? capRepasAFeter\(\{ vu, total: total - 1 \}\)\.memoire : memoire/);
+    expect(lire('components/menus/useCuisineFinie.js')).toMatch(
+      /await marquerRepasPlan\([\s\S]*?\);\s+await memoriserCapRepas\(await lireSuivi\(\)\);/
+    );
+    // dixième repas fermé sans enregistrer : seul le cap d'avant est mémorisé, la médaille revient
+    const { memoire } = capRepasAFeter({ vu: null, total: 9 });
+    expect(memoire).toBe(0);
+    expect(capRepasAFeter({ vu: String(memoire), total: 10, ajout: true })).toEqual({ cap: 10, memoire: 10 });
+  });
+
   test('« Vider les achetés » réutilise la suppression annulable', () => {
     expect(ecran).toMatch(/const viderAchetes = \(\) => supprimerAvecAnnulation\(/);
-    expect(ecran).toMatch(/onVider=\{viderAchetes\}/);
+    expect(ecran).toMatch(/onVider=\{readOnly \? null : viderAchetes\}/);
   });
 
   test('ajout : un son et une vibration, coupés pour un texte partagé vers l’app', () => {

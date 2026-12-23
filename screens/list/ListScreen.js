@@ -56,6 +56,7 @@ import CarteCoursesFinies from './CarteCoursesFinies';
 import { loadPlan } from '../../lib/menus/storage';
 import { lireSuivi, dateDe } from '../../lib/menus/suivi';
 import { repasDuSoirAVenir } from '../../lib/menus/menusElan';
+import { noterFete } from '../../services/avisStore';
 import { ecouterReseau } from '../../lib/natif/reseau';
 import { lireFile, mettreOpsEnAttente, marquerSynchroMaListe, rejouerFile } from '../../lib/fileEnvois';
 import ScannerCodeBarres from '../../components/natif/ScannerCodeBarres';
@@ -1103,8 +1104,11 @@ export default function ListScreen() {
   const toutBarreAvant = React.useRef(toutBarre);
   useEffect(() => {
     if (toutBarre && !toutBarreAvant.current && Date.now() - dernierGesteRef.current < 3000) {
+      // Geste fêté une seule fois : « Annuler » après « Retirer les achetés » ne rejoue rien.
+      dernierGesteRef.current = 0;
       setListeFinie(true);
       setBandeauFini(true);
+      noterFete();
     } else if (!toutBarre) setListeFinie(false);
     toutBarreAvant.current = toutBarre;
   }, [toutBarre]);
@@ -1118,15 +1122,16 @@ export default function ListScreen() {
   useEffect(() => { setListeFinie(false); setBandeauFini(false); setAjoutsRecents(null); dernierGesteRef.current = 0; }, [activeListId, viewingShareId]);
   // Repas de ce soir (plan des menus, pas encore mangé) : lu seulement quand les courses se terminent.
   const [ceSoir, setCeSoir] = useState(false);
-  const carteFinie = listeFinie && !readOnly;
+  // Liste reçue modifiable : la carte seule, sans repas du soir ni lien pour vider.
+  const carteFinie = listeFinie && (!readOnly || partageEditable);
   useEffect(() => {
-    if (!carteFinie) { setCeSoir(false); return undefined; }
+    if (!carteFinie || readOnly) { setCeSoir(false); return undefined; }
     let vivant = true;
     Promise.all([loadPlan(), lireSuivi()])
       .then(([plan, suivi]) => { if (vivant) setCeSoir(!!repasDuSoirAVenir(plan, suivi, dateDe())); })
       .catch(() => {});
     return () => { vivant = false; };
-  }, [carteFinie]);
+  }, [carteFinie, readOnly]);
   const viderAchetes = () => supprimerAvecAnnulation(it => !!(it && it.crossed));
 
   // --- Suggestions : habituels (commandes et favoris), historique des listes, catalogue ---
@@ -1745,7 +1750,7 @@ export default function ListScreen() {
           nbAchetes > 0 ? (
             <View>
               {carteFinie ? (
-                <CarteCoursesFinies t={t} nb={nbAchetes} onVider={viderAchetes}
+                <CarteCoursesFinies t={t} nb={nbAchetes} onVider={readOnly ? null : viderAchetes}
                   onCeSoir={ceSoir ? () => allerA(navigation, 'menus', { segment: 'week', n: Date.now() }) : null} />
               ) : null}
               <TouchableOpacity onPress={() => setHideCrossed(v => !v)} activeOpacity={0.7} style={lstyles.sectionAchetes}

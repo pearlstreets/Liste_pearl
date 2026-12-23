@@ -78,6 +78,18 @@ describe('service : demanderAvisApresMoment', () => {
     expect(S.requestReview).toHaveBeenCalledTimes(1);
   });
 
+  test('jamais le jour d’une fête (courses terminées), même après relance ; un autre jour : oui', async () => {
+    const A = charger();
+    mockStore.set(A.CLE_AVIS, JSON.stringify({ lancements: 4, dernier: 0 }));
+    const now = new Date(2026, 11, 13, 10).getTime();
+    A.noterFete(now);
+    expect(await A.demanderAvisSiOpportun({ semaines: 9, seances: 9, now: now + 5000 })).toBe(false);
+    A._reinitialiser();
+    expect(await A.demanderAvisSiOpportun({ semaines: 9, seances: 9, now: now + 3600000 })).toBe(false);
+    expect(JSON.parse(mockStore.get(A.CLE_AVIS)).dernier).toBe(0);
+    expect(await A.demanderAvisSiOpportun({ semaines: 9, seances: 9, now: now + JOUR })).toBe(true);
+  });
+
   test('module natif absent : false, rien écrit', async () => {
     const A = charger(false);
     mockStore.set(A.CLE_AVIS, JSON.stringify({ lancements: 4, dernier: 0 }));

@@ -1,5 +1,5 @@
 // Courses terminées : petite carte en tête des achetés, avec le repas de ce soir (s'il y en a un) et le lien
-// pour vider les achetés (« Annuler » pendant 5 s, dans Ma Liste).
+// pour vider les achetés (« Annuler » pendant 5 s, dans Ma Liste). Liste reçue : ni l'un ni l'autre.
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../components/ui/IoniconsSens';
@@ -12,7 +12,7 @@ import TexteEquilibre from '../../components/ui/TexteEquilibre';
 
 export default function CarteCoursesFinies({ t, nb, onCeSoir, onVider }) {
   return (
-    <View style={s.carte}>
+    <View style={[s.carte, onVider ? null : s.carteSeule]}>
       <View style={s.ligne}>
         <View style={s.rond}>
           <Ionicons name="checkmark" size={22} color={MARCHE.surAccent} />
@@ -33,9 +33,11 @@ export default function CarteCoursesFinies({ t, nb, onCeSoir, onVider }) {
           </TexteEquilibre>
         </BoutonRessort>
       ) : null}
-      <TouchableOpacity onPress={onVider} activeOpacity={0.7} style={s.lien} accessibilityRole="button">
-        <Text style={lstyles.videLienTxt} numberOfLines={1}>{t('listScreen.viderAchetes')}</Text>
-      </TouchableOpacity>
+      {onVider ? (
+        <TouchableOpacity onPress={onVider} activeOpacity={0.7} style={s.lien} accessibilityRole="button">
+          <Text style={lstyles.videLienTxt} numberOfLines={1}>{t('listScreen.viderAchetes')}</Text>
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 }
@@ -52,6 +54,7 @@ const s = creerStyles(() => ({
     borderColor: THEME.border,
     backgroundColor: THEME.card,
   },
+  carteSeule: { paddingBottom: 16 },
   ligne: { flexDirection: 'row', alignItems: 'center' },
   rond: {
     width: 40,

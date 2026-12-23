@@ -28,6 +28,7 @@ import {
   repasDejaFait,
   semaineCuisine,
   segmentsSemaine,
+  totalFaitsMaison,
 } from '../../../lib/menus/menusElan';
 import { feedback } from '../../../services/cookAlerts';
 import { jouerSon } from '../../../lib/natif/sons';
@@ -63,16 +64,27 @@ function sonnerFin(medaille) {
   succes();
 }
 
-/** Cap à fêter maintenant (0 sinon) ; mémorisé tout de suite, jamais rejoué. */
+/**
+ * Cap à fêter maintenant (0 sinon). Repas pas encore enregistré (`ajout`) : seuls les caps d'avant sont mémorisés,
+ * le sien l'est avec le repas (memoriserCapRepas) ; fermer sans enregistrer ne fait donc pas perdre la médaille.
+ */
 async function prendreCap(total, ajout) {
   try {
     const vu = await AsyncStorage.getItem(CLE_CAP_REPAS);
     const { cap, memoire } = capRepasAFeter({ vu, total, ajout });
-    if (String(memoire) !== vu) await AsyncStorage.setItem(CLE_CAP_REPAS, String(memoire));
+    const aEcrire = cap && ajout ? capRepasAFeter({ vu, total: total - 1 }).memoire : memoire;
+    if (String(aEcrire) !== vu) await AsyncStorage.setItem(CLE_CAP_REPAS, String(aEcrire));
     return cap;
   } catch {
     return 0;
   }
+}
+
+/** Repas enregistré : son cap est mémorisé, jamais rejoué. `suivi` : relu après l'enregistrement. */
+export async function memoriserCapRepas(suivi) {
+  const vu = await AsyncStorage.getItem(CLE_CAP_REPAS);
+  const { memoire } = capRepasAFeter({ vu, total: totalFaitsMaison(suivi), ajout: true });
+  if (String(memoire) !== vu) await AsyncStorage.setItem(CLE_CAP_REPAS, String(memoire));
 }
 
 async function prendrePhoto() {
