@@ -420,6 +420,10 @@ describe('accueil Aujourd’hui v2', () => {
     expect(src).toContain('enCours={i === todayIdx && !!active && !doneByDay[i]}');
     expect(jour).toContain('today ? s.jourAuj : selected && s.jourChoisi');
     expect(src).not.toContain('dManque');
+    // Sablier et lune sur rond blanc ; haltère toujours sur rond vert fluo.
+    expect(jour).toContain(
+      "fait ? s.dFait : state === 'train' && !enCours ? s.dPrevu : today && s.dAuj"
+    );
   });
 
   test('séance du jour : compteurs, bouton, médailles, palier', () => {

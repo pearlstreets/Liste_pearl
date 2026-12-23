@@ -168,8 +168,8 @@ function Entree({ index, jouer, children }) {
 /**
  * Jour de la semaine de l'accueil (« capsule », demande du user du 23/12). Aujourd'hui = capsule vert clair autour du
  * nom et du rond ; autre jour touché = capsule grise. Prévu = rond vert fluo et haltère ; séance commencée mais pas
- * finie = rond vert fluo et sablier ; fait = rond vert et coche ; repos ou jour passé sans séance = petit point,
- * et une lune quand le repos est aujourd'hui.
+ * finie = rond blanc et sablier ; fait = rond vert et coche ; repos ou jour passé sans séance = petit point, et une
+ * lune sur rond blanc quand le repos est aujourd'hui.
  */
 const DayDisque = memo(function DayDisque({ label, selected, today, state, onPress, a11y, enCours }) {
   const fait = state === 'done';
@@ -193,14 +193,14 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
       >
         {label}
       </Text>
-      <View style={[s.disque, fait ? s.dFait : seance ? s.dPrevu : today && s.dReposAuj]}>
+      <View style={[s.disque, fait ? s.dFait : state === 'train' && !enCours ? s.dPrevu : today && s.dAuj]}>
         {fait ? (
           <Ionicons name="checkmark" size={20} color={SOMBRE ? MARCHE.surAccent : '#FFFFFF'} />
         ) : seance ? (
           <Ionicons
             name={enCours ? 'hourglass-outline' : 'barbell-outline'}
             size={enCours ? 17 : 16}
-            color={MARCHE.surAccent}
+            color={enCours ? A.ink : MARCHE.surAccent}
           />
         ) : today ? (
           <Ionicons name="moon-outline" size={16} color={A.ink} />
@@ -1614,7 +1614,7 @@ const s = creerStyles(() => ({
   },
   dFait: { backgroundColor: A.green },
   dPrevu: { backgroundColor: MARCHE.accent },
-  dReposAuj: { backgroundColor: A.card },
+  dAuj: { backgroundColor: A.card },
   pointJour: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: A.ring },
   // Accueil : eau du jour en verres.
   eauAccueil: { paddingVertical: ESPACE.m, paddingHorizontal: ESPACE.l, borderRadius: 20, borderWidth: 0 },
