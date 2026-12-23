@@ -183,7 +183,7 @@ describe('branchements', () => {
     const s = lire('screens/shop/ProductsScreen.js');
     expect(s).not.toMatch(/rayerDansLaListe|nomsDeListe|crossed: true/);
     expect(s).toMatch(/\}, si\.achat\);/);
-    expect(s).toMatch(/picked\[deja\] = avecProvenance\(picked\[deja\], achat\)/);
+    expect(s).toMatch(/if \(picked\.some\(x => x\.shopKey === shopKey && x\.name === real\.name\)\) return;/);
   });
   test('Panier : coche seulement une fois payé, historique sans provenance, « Changer » la garde', () => {
     const s = lire('screens/cart/CartScreen.js');

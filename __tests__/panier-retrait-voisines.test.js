@@ -30,7 +30,7 @@ jest.mock('../services/payment', () => ({
 
 import { poserRetrait } from '../lib/panierServeur';
 import { lignesDuCompte, poseDuRetrait } from '../lib/panierCommun';
-import { getMyCartsApi } from '../services/payment';
+import { addToCartApi, getMyCartsApi } from '../services/payment';
 
 const L = (id, o = {}) => ({ id, company: 9, cat: 1, mode: 2, ...o });
 const META = { date: '2026-12-26', time_slots: '10h00 - 10h30', time: '10:00:00' };
@@ -102,7 +102,15 @@ test('panne ou refus : jamais « ok », donc aucune commande créée', async () 
   }
   mockS.panne = null;
   mockS.refus = 'order_type_conflict';
+  // Aucune voisine dans un autre mode : c'est le retrait de l'article qui a fermé.
+  expect(await poserRetrait(achats, META, { entier })).toMatchObject({ ok: false, cause: 'retrait' });
+  // Une voisine passée en livraison entre-temps : ce sont bien les autres articles.
+  addToCartApi.mockImplementationOnce(async () => {
+    mockS.lignes = [L(1), L(2, { mode: 3 })];
+    return { status: false, statusCode: 200, reason: 'order_type_conflict' };
+  });
   expect(await poserRetrait(achats, META, { entier })).toMatchObject({ ok: false, cause: 'autres' });
+  mockS.lignes = [L(1), L(2)];
   mockS.refus = 'ligne_panier_introuvable';
   expect(await poserRetrait(achats, META, { entier })).toMatchObject({ ok: false, cause: 'retrait' });
   mockS.refus = 'epuise';

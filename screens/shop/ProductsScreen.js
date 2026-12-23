@@ -761,9 +761,9 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
           const real = shop ? findReal(shop.products, p) : null;
           if (!real) return;
           const achat = provenanceArticle(items.find(x => x && x.name === p.title));
-          // Deux articles de liste pour le même produit : un seul choix, les deux seront cochés.
-          const deja = picked.findIndex(x => x.shopKey === shopKey && x.name === real.name);
-          if (deja >= 0) { picked[deja] = avecProvenance(picked[deja], achat); return; }
+          // Deux articles de liste pour le même produit : un seul choix, à la quantité du premier. Le second
+          // n'est pas acheté, il reste donc à acheter dans la liste.
+          if (picked.some(x => x.shopKey === shopKey && x.name === real.name)) return;
           picked.push({ id: __idc++, name: real.name, detail: sousCategorie(real) || '', price: Number(real.price) || 0, image: real.image || '', qty: p.qty || 1, shop: g.name, shopKey, checked: true,
             // Vraie fiche : le paiement et la course en ont besoin (productId + companyId).
             productId: real.id, companyId: shop.id, shopId: shop.id, category: shop.category || 'product_purchase',
