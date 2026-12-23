@@ -373,6 +373,7 @@ export function Sheet({ visible, onClose, title, children, footer, full, cache, 
           correction à la fois : la liste dessous ne s'ajuste plus elle-même, sinon ses champs défilaient
           hors de vue et la feuille paraissait disparaître. */}
       <KeyboardAvoidingView
+        sansEchelle
         style={[k.sheetWrap, { paddingTop: insets.top + 8 }, cache && k.sheetCache]}
         behavior="padding"
         pointerEvents={cache ? 'none' : 'auto'}

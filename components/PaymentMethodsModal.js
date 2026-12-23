@@ -4,7 +4,7 @@
 // natif) → n'est actif qu'en build natif ; en Expo Go on l'indique proprement.
 // Tout Stripe passe par services/stripeNative.js (guarded require) → aucun crash.
 import React from 'react';
-import { KeyboardAvoidingView, View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Alert, Platform, Animated } from 'react-native';
+import { KeyboardAvoidingView, View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Alert, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, SERIF, TAILLES, RAYON, TYPO, rondNav, ICONE_NAV } from './ui/marche';
 import { STRIPE_PUBLISHABLE_KEY } from '../services/config';
@@ -104,9 +104,14 @@ function PaymentMethodsInner({ t, onClose }) {
     );
   };
 
+  // Clavier ouvert sur la carte : la zone rétrécit, le champ (tout en bas) reste visible.
+  const defil = React.useRef(null);
+  const saisieCarte = React.useRef(false);
+  const montrerSaisie = () => { if (saisieCarte.current && defil.current) defil.current.scrollToEnd({ animated: true }); };
+
   return (
-    // Clavier (saisie de carte) : la feuille remonte au lieu d'être cachée (iOS).
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    // Clavier (saisie de carte) : la feuille remonte au lieu d'être cachée (iOS et Android).
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
     <View style={[styles.backdrop, { paddingTop: hautSur(zones) + 8 }]}>
       <Animated.View style={[styles.sheet, { paddingBottom: basSur(zones) }, glisser.style]}>
         <ZoneFermer glisser={glisser} label={tr('common.close', 'Fermer')} poigneeStyle={styles.handle} style={styles.zoneFermer} />
@@ -117,7 +122,8 @@ function PaymentMethodsInner({ t, onClose }) {
           </TouchableOpacity>
         </View>
 
-        <ScrollView contentContainerStyle={{ paddingBottom: 8 }} showsVerticalScrollIndicator={false}>
+        <ScrollView ref={defil} style={{ flexShrink: 1 }} contentContainerStyle={{ paddingBottom: 8 }} showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled" onLayout={montrerSaisie}>
           {loading ? (
             <ActivityIndicator style={{ marginVertical: 24 }} color={MARCHE.terra} />
           ) : cards.length === 0 ? (
@@ -154,6 +160,8 @@ function PaymentMethodsInner({ t, onClose }) {
                   cardStyle={{ backgroundColor: MARCHE.card, textColor: MARCHE.ink, borderColor: MARCHE.border, borderWidth: 1, borderRadius: RAYON.champ }}
                   style={styles.cardField}
                   onCardChange={(d) => setCardDetails(d)}
+                  onFocus={() => { saisieCarte.current = true; }}
+                  onBlur={() => { saisieCarte.current = false; }}
                 />
               ) : (
                 <TexteEquilibre style={styles.info}>{tr('cart.addCardNeedsBuild', "L'ajout de carte nécessite la version complète de l'app.")}</TexteEquilibre>
