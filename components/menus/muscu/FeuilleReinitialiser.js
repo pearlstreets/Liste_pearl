@@ -8,6 +8,7 @@ import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { A, BlackButton, MAX_FONT, Sheet } from './kit';
 import { Segments } from '../suivi/kit';
+import { tailleQuiTient } from '../../../lib/menus/tailleTexte';
 import { PORTEES, bornes, datesPeriode, pertes } from '../../../lib/menus/reinitPeriode';
 
 const ICONES = {
@@ -135,6 +136,7 @@ export default function FeuilleReinitialiser({
   const vueP = lignes.find((x) => x.portee === periode);
   const vide = !vueP || !vueP.pertes.length;
   const compte = (x) => (x.cle === 'seances' ? String(x.n) : t('muscu.rz_jours', { count: x.n }));
+  const dates = vueP ? majuscule(datesPeriode(periode, vueP.bornes, lang), lang) : '';
 
   return (
     <Sheet
@@ -213,12 +215,18 @@ export default function FeuilleReinitialiser({
             onChange={setPeriode}
             options={PORTEES.map((p) => ({ cle: p, label: t(VUES[p]) }))}
           />
-          <Text style={s.dates} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={MAX_FONT}>
-            {vueP ? majuscule(datesPeriode(periode, vueP.bornes, lang), lang) : ''}
+          <Text
+            style={[s.dates, { fontSize: tailleQuiTient(dates, 325, 22) }]}
+            numberOfLines={1}
+            maxFontSizeMultiplier={MAX_FONT}
+          >
+            {dates}
           </Text>
           <View style={s.grille}>
             {TUILES.map((cle) => {
               const x = vueP && vueP.pertes.find((p) => p.cle === cle);
+              const nombre = x ? compte(x) : '0';
+              const nom = cle === 'kcal' ? t('muscu.rz_repas') : nomPerte(t, cle);
               return (
                 <View
                   key={cle}
@@ -228,22 +236,18 @@ export default function FeuilleReinitialiser({
                 >
                   <Ionicons name={ICONES[cle]} size={20} color={x ? MARCHE.terra : A.faint} />
                   <Text
-                    style={[s.tuileN, !x && s.tuileVide]}
+                    style={[s.tuileN, !x && s.tuileVide, { fontSize: tailleQuiTient(nombre, 80, 20) }]}
                     numberOfLines={1}
-                    adjustsFontSizeToFit
-                    minimumFontScale={0.7}
                     maxFontSizeMultiplier={MAX_FONT}
                   >
-                    {x ? compte(x) : '0'}
+                    {nombre}
                   </Text>
                   <Text
-                    style={s.tuileNom}
+                    style={[s.tuileNom, { fontSize: tailleQuiTient(nom, 80, 13, 0.8) }]}
                     numberOfLines={1}
-                    adjustsFontSizeToFit
-                    minimumFontScale={0.7}
                     maxFontSizeMultiplier={MAX_FONT}
                   >
-                    {cle === 'kcal' ? t('muscu.rz_repas') : nomPerte(t, cle)}
+                    {nom}
                   </Text>
                 </View>
               );

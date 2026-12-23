@@ -21,6 +21,7 @@ import {
   totauxJour,
 } from '../../../lib/menus/suivi';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
+import { tailleQuiTient } from '../../../lib/menus/tailleTexte';
 import { WATER_GLASS_L } from '../../../lib/menus/muscu';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
@@ -61,10 +62,8 @@ function Pastille({ cle }) {
 function Tuile({ cle, nom, valeur, detail, part, noter, onPress, large }) {
   const valeurVue = valeur ? (
     <Text
-      style={[s.tuileValeur, large && s.valeurLarge]}
+      style={[s.tuileValeur, large && s.valeurLarge, { fontSize: tailleQuiTient(valeur, large ? 245 : 122, 24, 0.6) }]}
       numberOfLines={1}
-      adjustsFontSizeToFit
-      minimumFontScale={0.6}
     >
       {valeur}
     </Text>
@@ -119,7 +118,7 @@ function Bloc({ cle, titre, valeur, children }) {
             {titre}
           </Text>
           {valeur ? (
-            <Text style={s.blocValeur} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+            <Text style={[s.blocValeur, { fontSize: tailleQuiTient(valeur, 245, 20, 0.7) }]} numberOfLines={1}>
               {valeur}
             </Text>
           ) : null}
