@@ -43,6 +43,8 @@ import TexteEquilibre from '../ui/TexteEquilibre';
 
 // Volets du segment : trois, pour comprendre l'onglet d'un coup d'œil. Nutrition reste un volet (paramètre de
 // route, « Composer ») mais s'ouvre depuis Aujourd'hui, en page avec retour.
+// Réponses du questionnaire qui décident du programme (rendues par « Annuler »).
+const REPONSES = ['goal', 'goalChosen', 'place', 'trainDays', 'trainWeekdays', 'gymDays', 'level'];
 const TABS = ['aujourdhui', 'programme', 'progres'];
 const CLE_ORDRE_VOLETS = 'pearl_list_muscu_ordre_volets';
 const VOLETS = [...TABS, 'nutrition'];
@@ -204,10 +206,12 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
         if (!repriseFaite.current) return 'attente';
         const { active: a, started: st } = etat.current;
         if (!a || !st) return false;
+        // Questionnaire ouvert par « Réinitialiser » : refermé sans rien changer, la séance passe devant.
+        quitterDemarrage();
         setWorkout(true);
         return 'ouverte';
       }),
-    [p.personneId]
+    [p.personneId, quitterDemarrage]
   );
 
   const openTab = useCallback((x) => {
@@ -245,18 +249,23 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
   // Programme déjà là (exercices changés, ajoutés, réordonnés) : on demande avant de le remplacer, sauf après
   // « Réinitialiser », déjà un choix (l'ancien reste dans « Annuler » et « Programmes précédents »).
   const finishOnboarding = useCallback(
-    (patch) => {
+    (patch, rendreLieu) => {
+      // Réponses d'avant, pour que « Annuler » rende l'ancien programme avec ses jours, son lieu, son objectif.
+      const avant = {};
+      REPONSES.forEach((k) => {
+        avant[k] = profile[k];
+      });
       const fiche = patchProfile(patch) || patch || {};
       if (program && !reprise) {
         ask(t('muscu.hub_updateTitle'), t('muscu.av_hub_updateText'), [
           { text: t('muscu.hub_keep'), style: 'cancel' },
           { text: t('muscu.hub_update'), onPress: () => regenerate(fiche) },
         ]);
-      } else regenerate(fiche);
+      } else regenerate(fiche, program ? avant : null, rendreLieu);
       quitterDemarrage();
       setTab('aujourdhui');
     },
-    [patchProfile, program, regenerate, t, reprise, quitterDemarrage]
+    [patchProfile, profile, program, regenerate, t, reprise, quitterDemarrage]
   );
 
   const renderSuivi = useCallback(
@@ -352,6 +361,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
           bottomPad={bottomPad}
           reprise={reprise}
           onRetour={quitterDemarrage}
+          focused={focused}
         />
       </View>
     );

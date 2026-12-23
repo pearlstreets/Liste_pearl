@@ -6,8 +6,16 @@
 //    « Composer mon programme » enregistre ce qui est affiché, « Passer » seulement ce qui a été touché.
 // 3. CompositionProgramme : animation plein écran du programme qui se compose, puis onFinish(patch) une
 //    seule fois. Muscles prioritaires et matériel de la maison restent ceux de la fiche.
-import React, { useRef, useState } from 'react';
-import { View, Text, ScrollView, Pressable, TouchableOpacity, useWindowDimensions } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  Pressable,
+  TouchableOpacity,
+  BackHandler,
+  useWindowDimensions,
+} from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import { A, ScreenTitle, RoundChoice, BlackButton, TextLink, a11yLabel } from './kit';
@@ -157,7 +165,7 @@ function BarresNiveau({ rang, selected }) {
 
 // `reprise` : « Réinitialiser » (programme déjà là). Les deux écrans sont posés l'un après l'autre et la flèche
 // du premier (`onRetour`) referme sans rien changer.
-export default function Onboarding({ onFinish, reprise = false, onRetour }) {
+export default function Onboarding({ onFinish, reprise = false, onRetour, focused = true }) {
   const mu = useMuscu();
   const { profile, t } = mu;
   const [etape, setEtape] = useState(0);
@@ -173,9 +181,21 @@ export default function Onboarding({ onFinish, reprise = false, onRetour }) {
   // Patch figé au lancement de la composition (l'animation le rend tel quel à la fin).
   const [patchFinal, setPatchFinal] = useState(null);
   const fini = useRef(false);
+  // Retour Android sur le second écran : le premier, comme la flèche (réponses gardées).
+  useEffect(() => {
+    if (!focused || ETAPES[etape] !== 'vous') return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setEtape(0);
+      return true;
+    });
+    return () => sub.remove();
+  }, [focused, etape]);
 
   const base = () => {
-    const patch = { goal, goalChosen: true, place, trainDays: days, trainWeekdays: null };
+    // « Réinitialiser » avec autant de séances : les jours déjà choisis restent (aucune question ne les change).
+    const jours = Array.isArray(profile.trainWeekdays) ? profile.trainWeekdays : null;
+    const trainWeekdays = reprise && jours && jours.length === days ? jours : null;
+    const patch = { goal, goalChosen: true, place, trainDays: days, trainWeekdays };
     if (place === 'mixte') patch.gymDays = Math.max(1, Math.min(profile.gymDays || 2, days));
     return patch;
   };
@@ -196,6 +216,7 @@ export default function Onboarding({ onFinish, reprise = false, onRetour }) {
   const terminer = () => {
     if (fini.current || !patchFinal) return;
     fini.current = true;
+    const lieuAvant = sport.lieu;
     patchSport({ lieu: choisirLieu(lieu).lieu });
     const pesees = Array.isArray(profile.weights) ? profile.weights : [];
     const avant = vousDepuisFiche(profile).weightKg;
@@ -207,7 +228,7 @@ export default function Onboarding({ onFinish, reprise = false, onRetour }) {
     ) {
       mu.addWeighIn(patchFinal.weightKg);
     }
-    onFinish(patchFinal);
+    onFinish(patchFinal, () => patchSport({ lieu: lieuAvant }));
   };
 
   if (ETAPES[etape] === 'compo' && patchFinal) {

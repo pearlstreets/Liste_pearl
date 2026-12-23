@@ -77,7 +77,7 @@ describe('getShopsInfos / loadInfosBoutiques', () => {
     const a = await loadInfosBoutiques();
     const b = await loadInfosBoutiques();
     expect(a.get('10').isOpenNow).toBe(true);
-    expect(b).toBe(a);
+    expect(b).toEqual(a); // copie remise à l’heure actuelle, sans nouvel appel
     expect(apiGet).toHaveBeenCalledTimes(1);
   });
 });
@@ -214,6 +214,26 @@ describe('horaires de la semaine calculés sur le téléphone', () => {
     const plusTard = [...peekInfosBoutiques(new Date('2026-12-21T07:00:00Z')).values()];
     expect(plusTard[0]).toMatchObject({ isOpenNow: false, opensAt: '09:00' });
     expect(plusTard[1]).toMatchObject({ isOpenNow: true, closesAt: '19:00' });
+  });
+  test('réponse en mémoire rendue à l’heure actuelle, jamais l’état reçu avant la fermeture', async () => {
+    jest.useFakeTimers({ now: new Date('2026-12-21T17:58:00Z') });
+    try {
+      apiGet.mockResolvedValueOnce({ status: true, data: [{ id: 1, is_open_now: true, closes_at: '19:00', semaine, decalage_min: 60 }] });
+      expect([...(await loadInfosBoutiques()).values()][0].isOpenNow).toBe(true);
+      jest.setSystemTime(new Date('2026-12-21T18:01:00Z'));
+      expect([...(await loadInfosBoutiques()).values()][0]).toMatchObject({ isOpenNow: false, opensAt: '20:00' });
+      expect(apiGet).toHaveBeenCalledTimes(1);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+  test('changement d’heure depuis l’enregistrement : plages écartées', async () => {
+    const AS = require('@react-native-async-storage/async-storage');
+    const quand = new Date('2027-03-29T16:30:00Z');
+    AS.getItem.mockResolvedValueOnce(JSON.stringify({ jour: '2027-03-27', utc: quand.getTimezoneOffset() + 60, liste: [{ id: 1, isOpenNow: true, closesAt: '18:00', semaine, decalageMin: 60 }] }));
+    const [v] = [...(await hydrateInfosBoutiques(quand)).values()];
+    expect(v.isOpenNow).toBeNull();
+    expect(v.semaine).toBeUndefined();
   });
   test('gardés d’un autre jour : horaires affichés quand même, sans réseau', async () => {
     const AS = require('@react-native-async-storage/async-storage');
