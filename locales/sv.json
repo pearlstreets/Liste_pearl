@@ -500,7 +500,8 @@
     "deleteAccountFinalAction": "Ja, radera mitt konto",
     "olderOrdersOnAccount": "Här visas bara dina senaste {{count}} beställningar. Äldre beställningar finns kvar på ditt konto.",
     "unsavedSharedChanges": "Era senaste ändringar i delade listor",
-    "aideSujet": "Pearl List: fråga om hjälp"
+    "aideSujet": "Pearl List: fråga om hjälp",
+    "emailDoubleSecurite": "Kontot skyddas av en säkerhetskod. Byt e-postadress i Pearl Streets-appen eller på webbplatsen."
   },
   "auth": {
     "login": "Logga in",
@@ -822,7 +823,8 @@
     "paiementAVerifier": "Vi kunde inte bekräfta betalningen. Öppna Mina beställningar innan du försöker igen.",
     "paiementDejaPaye": "Redan betalt: {{boutiques}}.",
     "paiementResteAPayer": "Kvar att betala: {{boutiques}}. Tryck på Betala nu för att försöka igen.",
-    "cartesIndisponibles": "Dina sparade kort kunde inte laddas. Kontrollera anslutningen."
+    "cartesIndisponibles": "Dina sparade kort kunde inte laddas. Kontrollera anslutningen.",
+    "articleRetire": "Varan har tagits bort"
   },
   "orderStatus": {
     "confirmed": "Beställning bekräftad",
@@ -3864,7 +3866,9 @@
         "col_a_suivre": "Härnäst",
         "col_serie_n": "Set {{n}}/{{total}}",
         "col_encore_une": "1 set kvar",
-        "col_encore_n": "{{n}} set kvar"
+        "col_encore_n": "{{n}} set kvar",
+        "redo_set": "Gör om detta set",
+        "redo_set_n": "Gör om set {{n}}"
       },
       "mp_annuler": "Ångra",
       "mp_auto": "Låt appen justera varje vecka",
@@ -4987,7 +4991,9 @@
         "monFrigo": "Mitt kylskåp och skafferi ({{count}})",
         "noteFrigo": "{{nom}} noterad i Mitt kylskåp (den här veckan)",
         "dejaLa_many": "{{count}} redan hemma, köps inte",
-        "monFrigo_many": "Mitt kylskåp och skafferi ({{count}})"
+        "monFrigo_many": "Mitt kylskåp och skafferi ({{count}})",
+        "encoreLa": "Fortfarande hemma den här veckan?",
+        "garder": "Behåll"
       },
       "filtres": {
         "coutMax": "≤ {{montant}} / portion",
@@ -5535,7 +5541,7 @@
     "noteSur10": "{{n}} av 10",
     "permission": "Pearl List har inte åtkomst till kameran eller dina foton. Du kan tillåta det i telefonens inställningar.",
     "qualite": "Måltidens kvalitet",
-    "quota": "Du har nått dagens gräns på 20 foton. Du kan skicka fler i morgon, och manuell inmatning fungerar fortfarande.",
+    "quota": "Du har nått dagens gräns för foton. Du kan skicka fler i morgon, och manuell inmatning fungerar fortfarande.",
     "reessayer": "Försök igen",
     "refaire": "Nytt foto",
     "refusFrigo": "Det här fotot verkar inte visa ett kylskåp eller ingredienser.",
@@ -5559,7 +5565,8 @@
     "accordTexte": "För att känna igen livsmedlen skickas ditt foto till vår AI-analystjänst (OpenAI). Det sparas inte efter analysen.",
     "accordAnnuler": "Avbryt",
     "accordAccepter": "Godkänn",
-    "confidentialiteAnalyse": "Det här fotot skickas till vår AI-analystjänst (OpenAI) och sparas inte efteråt. Endast dina före/efter-foton från uppföljningen sparas, och bara på den här telefonen."
+    "confidentialiteAnalyse": "Det här fotot skickas till vår AI-analystjänst (OpenAI) och sparas inte efteråt. Endast dina före/efter-foton från uppföljningen sparas, och bara på den här telefonen.",
+    "budget": "Fotoanalysen har nått sin gräns för den här månaden. Den är tillbaka nästa månad, och manuell inmatning fungerar fortfarande."
   },
   "rechercheGlobale": {
     "placeholder": "Vara, butik, recept, övning",

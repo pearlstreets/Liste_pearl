@@ -500,7 +500,8 @@
     "deleteAccountFinalAction": "Ja, mein Konto löschen",
     "olderOrdersOnAccount": "Hier werden nur die letzten {{count}} Bestellungen angezeigt. Ältere Bestellungen sind weiterhin in Ihrem Konto verfügbar.",
     "unsavedSharedChanges": "Ihre letzten Änderungen in den geteilten Listen",
-    "aideSujet": "Pearl List: Bitte um Hilfe"
+    "aideSujet": "Pearl List: Bitte um Hilfe",
+    "emailDoubleSecurite": "Dieses Konto ist durch einen Sicherheitscode geschützt. Ändern Sie die E-Mail-Adresse in der Pearl Streets App oder auf der Website."
   },
   "auth": {
     "login": "Anmelden",
@@ -822,7 +823,8 @@
     "paiementAVerifier": "Wir konnten die Zahlung nicht bestätigen. Öffnen Sie Meine Bestellungen, bevor Sie es erneut versuchen.",
     "paiementDejaPaye": "Bereits bezahlt: {{boutiques}}.",
     "paiementResteAPayer": "Noch zu zahlen: {{boutiques}}. Tippen Sie auf Jetzt bezahlen, um es erneut zu versuchen.",
-    "cartesIndisponibles": "Ihre gespeicherten Karten konnten nicht geladen werden. Prüfen Sie Ihre Verbindung."
+    "cartesIndisponibles": "Ihre gespeicherten Karten konnten nicht geladen werden. Prüfen Sie Ihre Verbindung.",
+    "articleRetire": "Artikel entfernt"
   },
   "orderStatus": {
     "confirmed": "Bestellung bestätigt",
@@ -3864,7 +3866,9 @@
         "col_a_suivre": "Als Nächstes",
         "col_serie_n": "Satz {{n}}/{{total}}",
         "col_encore_une": "noch 1 Satz",
-        "col_encore_n": "noch {{n}} Sätze"
+        "col_encore_n": "noch {{n}} Sätze",
+        "redo_set": "Diesen Satz wiederholen",
+        "redo_set_n": "Satz {{n}} wiederholen"
       },
       "mp_annuler": "Rückgängig",
       "mp_auto": "Die App jede Woche anpassen lassen",
@@ -4987,7 +4991,9 @@
         "monFrigo": "Mein Kühlschrank und Vorrat ({{count}})",
         "noteFrigo": "{{nom}} in Mein Kühlschrank vermerkt (diese Woche)",
         "dejaLa_many": "{{count}} schon zu Hause, nicht gekauft",
-        "monFrigo_many": "Mein Kühlschrank und Vorrat ({{count}})"
+        "monFrigo_many": "Mein Kühlschrank und Vorrat ({{count}})",
+        "encoreLa": "Diese Woche noch im Haus?",
+        "garder": "Behalten"
       },
       "filtres": {
         "coutMax": "≤ {{montant}} / Portion",
@@ -5535,7 +5541,7 @@
     "noteSur10": "{{n}} von 10",
     "permission": "Pearl List hat keinen Zugriff auf die Kamera oder Ihre Fotos. Sie können dies in den Einstellungen Ihres Telefons erlauben.",
     "qualite": "Qualität der Mahlzeit",
-    "quota": "Sie haben das Tageslimit von 20 Fotos erreicht. Morgen können Sie weitere senden, und die manuelle Eingabe bleibt möglich.",
+    "quota": "Sie haben das Fotolimit für heute erreicht. Morgen können Sie weitere senden, und die manuelle Eingabe bleibt möglich.",
     "reessayer": "Erneut versuchen",
     "refaire": "Neues Foto",
     "refusFrigo": "Dieses Foto scheint keinen Kühlschrank und keine Zutaten zu zeigen.",
@@ -5559,7 +5565,8 @@
     "accordTexte": "Um die Lebensmittel zu erkennen, wird Ihr Foto an unseren KI-Analysedienst (OpenAI) gesendet. Es wird nach der Analyse nicht gespeichert.",
     "accordAnnuler": "Abbrechen",
     "accordAccepter": "Akzeptieren",
-    "confidentialiteAnalyse": "Dieses Foto wird an unseren KI-Analysedienst (OpenAI) gesendet und danach nicht gespeichert. Nur Ihre Vorher-Nachher-Fotos des Verlaufs bleiben gespeichert, ausschließlich auf diesem Telefon."
+    "confidentialiteAnalyse": "Dieses Foto wird an unseren KI-Analysedienst (OpenAI) gesendet und danach nicht gespeichert. Nur Ihre Vorher-Nachher-Fotos des Verlaufs bleiben gespeichert, ausschließlich auf diesem Telefon.",
+    "budget": "Die Fotoanalyse hat ihr Limit für diesen Monat erreicht. Nächsten Monat ist sie wieder da, und die manuelle Eingabe bleibt möglich."
   },
   "rechercheGlobale": {
     "placeholder": "Artikel, Geschäft, Rezept, Übung",

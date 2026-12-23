@@ -57,6 +57,7 @@ import { remoteRecipePhotoUri } from '../../lib/menus/photoManifest';
 import FeuilleFiltres, { TEMPS } from './FeuilleFiltres';
 import { DejaChezVousCarte, DejaChezVousFeuille } from './DejaChezVous';
 import { clesChezVous } from '../../lib/menus/dejaChezVous';
+import { lireStock } from '../../lib/menus/goutsModele';
 import { calculerPrixCatalogue, prixCatalogueEnMemoire } from '../../lib/menus/prixCatalogue';
 import RecipeVisual from './RecipeVisual';
 import { useMenus, conflictList } from './MenusContext';
@@ -380,9 +381,13 @@ export default function DiscoverScreen({
     setFrigoOuvert(false);
   }, [focused]);
   const activeLinesMenus = m.activeLines;
-  // Carte du garde-manger : tout ce qui est chez vous (« Cette semaine » et « Toujours »), comme Ma semaine.
+  // Carte du garde-manger : tout ce qui est chez vous (« Cette semaine » et « Toujours »), sans les aliments
+  // « Cette semaine » dont la date est passée (même règle que m.chezVous).
   const pantryProfil = profile && Array.isArray(profile.pantry) ? profile.pantry : null;
-  const toutChezVous = useMemo(() => clesChezVous(fridge, pantryProfil), [fridge, pantryProfil]);
+  const toutChezVous = useMemo(
+    () => clesChezVous(lireStock(fridge, m.fridgeDetails).cles, pantryProfil),
+    [fridge, m.fridgeDetails, pantryProfil]
+  );
   const menuKeysFrigo = useMemo(
     () => (Array.isArray(activeLinesMenus) ? activeLinesMenus.map((l) => l.key) : []),
     [activeLinesMenus]

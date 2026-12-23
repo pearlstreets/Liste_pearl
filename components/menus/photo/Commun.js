@@ -82,6 +82,7 @@ export function Analyse() {
 
 const CLES_ERREUR = {
   quota: 'photo.quota',
+  budget: 'photo.budget',
   indisponible: 'photo.indisponible',
   image_invalide: 'photo.imageInvalide',
   trop_lourde: 'photo.tropLourde',
@@ -99,7 +100,7 @@ export function MessageErreur({ raison, onReessayer, onSaisie }) {
       <View style={s.ligne}>
         {raison === 'permission' ? (
           <Bouton icon="settings-outline" label={t('photo.reglages')} onPress={ouvrirReglages} />
-        ) : raison !== 'quota' && raison !== 'non_connecte' ? (
+        ) : raison !== 'quota' && raison !== 'budget' && raison !== 'non_connecte' ? (
           <Bouton label={t('photo.reessayer')} onPress={onReessayer} />
         ) : null}
         {onSaisie ? (

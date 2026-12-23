@@ -20,6 +20,7 @@ import { useCurrency } from "../../components/commun/devise";
 import { nomLangue, drapeauLangue } from "../../components/commun/SelecteurLangue";
 import { KEY_PROFILE, KEY_AUTH, KEY_ORDER_HISTORY } from "../../lib/constants";
 import { formatSavedAddress } from "../cart/adresses";
+import { cleRefusProfil } from "../auth/validation";
 import { profStyles } from "./profStyles";
 import LegalLinks from "./LegalLinks";
 import RowReglage from "./RowReglage";
@@ -322,7 +323,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
       // Refus du serveur (compte connecté) : on le dit et on garde la fenêtre
       // ouverte, sans enregistrer localement ce qui n'a pas été accepté.
       if (isAuth && res && res.success === false && res.message) {
-        Alert.alert(t('profile.editProfile'), res.message);
+        Alert.alert(t('profile.editProfile'), t(...cleRefusProfil(res)));
         return;
       }
     } catch (e) {
@@ -371,7 +372,14 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
       if (vivant.current) setProfile(updated);
       try { await setSecureItem(KEY_PROFILE, JSON.stringify(updated)); } catch (e) {}
       // Photo envoyée sur le compte Marketplace.
-      try { await uploadProfilePhoto(uri); } catch (e) {
+      let envoyee = false;
+      try {
+        const res = await uploadProfilePhoto(uri);
+        // Un refus du serveur en JSON ne lève pas : même critère de succès que
+        // updateProfile. Visiteur sans compte : rien à envoyer, donc aucune alerte.
+        envoyee = !isAuth || !!(res && (res.status || res.id));
+      } catch (e) {}
+      if (!envoyee) {
         Alert.alert(t('profile.editProfile'), t('profile.photoEnvoiErreur', "La photo est gardée sur ce téléphone mais n'a pas pu être envoyée sur votre compte. Réessayez plus tard."));
       }
     } catch (e) {}

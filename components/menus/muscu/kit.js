@@ -829,20 +829,22 @@ export const RingTimer = ({
     return () => a.stop();
   }, [anime, lisse, p]);
   const Moitie = anime ? Animated.View : View;
+  // En droite à gauche, React Native inverse gauche et droite mais pas les rotations : angles opposés.
+  const angleSens = (a) => (I18nManager.isRTL ? `${-parseFloat(a)}deg` : a);
   const tourDroite = anime
     ? lisse.interpolate({
         inputRange: [0, 0.5, 1],
-        outputRange: ['-135deg', '45deg', '45deg'],
+        outputRange: ['-135deg', '45deg', '45deg'].map(angleSens),
         extrapolate: 'clamp',
       })
-    : `${-135 + Math.min(deg, 180)}deg`;
+    : angleSens(`${-135 + Math.min(deg, 180)}deg`);
   const tourGauche = anime
     ? lisse.interpolate({
         inputRange: [0, 0.5, 1],
-        outputRange: ['-135deg', '-135deg', '45deg'],
+        outputRange: ['-135deg', '-135deg', '45deg'].map(angleSens),
         extrapolate: 'clamp',
       })
-    : `${-135 + Math.max(deg - 180, 0)}deg`;
+    : angleSens(`${-135 + Math.max(deg - 180, 0)}deg`);
   const half = size / 2;
   const base = {
     position: 'absolute',

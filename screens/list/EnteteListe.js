@@ -8,12 +8,13 @@ import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import PucesSuggestions from './PucesSuggestions';
 import { creerStyles } from '../../components/ui/apparence';
 import { BoutonRessort } from '../../components/ui/anim';
+import { RingTimer } from '../../components/menus/muscu/kit';
 import { demarrerDictee, arreterDictee, annulerDictee } from '../../lib/natif/dictee';
 
 // En-tête de Ma Liste : carte héros sombre.
 // Haut : surtitre « MA LISTE » ; Scanner, Partage (pastille des demandes reçues) et ⋯ dans des ronds.
 // Bas : sélecteur de liste (nom, « cochés sur total », « N articles » et l'état de synchro)
-// à gauche ; anneau vert fluo « cochés/total » à droite.
+// à gauche ; anneau « cochés/total » à droite, rempli en vert fluo au fil des coches.
 // Ligne 2 : champ « Ajouter un article ». Le texte du champ est local : la
 // saisie ne re-rend pas toute la liste.
 // Mode sélection (ouvert seulement par « Sélectionner » du menu ⋯) : l'en-tête
@@ -141,7 +142,7 @@ export default function EnteteListe({
             </View>
             {totalAvancement > 0 ? (
               <Text style={heros.avancement} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-                {t('listScreen.avancementCoches', { n: cochesAvancement, total: totalAvancement, defaultValue: '{{n}} cochés sur {{total}}' })}
+                {t('listScreen.avancementCoches', { n: cochesAvancement, total: totalAvancement, defaultValue: '{{n}} sur {{total}} cochés' })}
               </Text>
             ) : null}
             <View style={lstyles.etatLigne}>
@@ -156,11 +157,16 @@ export default function EnteteListe({
             </View>
           </Pressable>
           {totalAvancement > 0 ? (
-            <View style={heros.anneau} accessible
-              accessibilityLabel={t('listScreen.avancementCoches', { n: cochesAvancement, total: totalAvancement, defaultValue: '{{n}} cochés sur {{total}}' })}>
-              <Text style={heros.anneauTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-                {cochesAvancement}/{totalAvancement}
-              </Text>
+            <View style={{ flexShrink: 0 }} accessible
+              accessibilityLabel={t('listScreen.avancementCoches', { n: cochesAvancement, total: totalAvancement, defaultValue: '{{n}} sur {{total}} cochés' })}>
+              <RingTimer progress={cochesAvancement / totalAvancement} size={ROND_ANNEAU} thickness={TRAIT_ANNEAU + 1}
+                color={MARCHE.accent} trackColor="rgba(255,255,255,0.22)">
+                <View style={heros.anneau}>
+                  <Text style={heros.anneauTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    {cochesAvancement}/{totalAvancement}
+                  </Text>
+                </View>
+              </RingTimer>
             </View>
           ) : null}
         </View>
@@ -236,6 +242,9 @@ export default function EnteteListe({
 // Carte héros sombre (style Muscu) : surtitre vert fluo, nom de la liste, avancement
 // « cochés sur total » et anneau vert fluo ; icônes du haut dans des ronds translucides.
 const ROND_ANNEAU = 64;
+const TRAIT_ANNEAU = 3;
+// Disque du centre, posé 1 px sur l'anneau : il cache le fond clair de RingTimer.
+const CENTRE_ANNEAU = ROND_ANNEAU - TRAIT_ANNEAU * 2;
 const heros = creerStyles(() => ({
   carte: { backgroundColor: '#3A4048', borderRadius: 20, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16 },
   ligneHaut: { flexDirection: 'row', alignItems: 'center' },
@@ -245,7 +254,7 @@ const heros = creerStyles(() => ({
   nom: { fontSize: 26, fontWeight: '800', color: '#FFFFFF', letterSpacing: -0.5, lineHeight: 32, flexShrink: 1 },
   avancement: { marginTop: 2, fontSize: 14, fontWeight: '600', color: '#FFFFFF', fontVariant: ['tabular-nums'] },
   etat: { ...TYPO.detail, color: 'rgba(255,255,255,0.7)', flexShrink: 1 },
-  anneau: { width: ROND_ANNEAU, height: ROND_ANNEAU, minWidth: ROND_ANNEAU, borderRadius: ROND_ANNEAU / 2, flexShrink: 0, borderWidth: 3, borderColor: MARCHE.accent, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
+  anneau: { width: CENTRE_ANNEAU, height: CENTRE_ANNEAU, minWidth: CENTRE_ANNEAU, borderRadius: CENTRE_ANNEAU / 2, flexShrink: 0, backgroundColor: '#4E535A', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   anneauTxt: { color: MARCHE.accent, fontSize: 16, fontWeight: '800', fontVariant: ['tabular-nums'] },
 }));
 

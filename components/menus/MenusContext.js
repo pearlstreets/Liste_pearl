@@ -101,7 +101,9 @@ import { setMealGuests as planSetGuests, carryGuests, slotIdeas } from '../../li
 import { expressProfile, dropDraftMeal, draftMeals } from '../../lib/menus/express';
 import { echangerRepas } from '../../lib/menus/ceSoir';
 import { arr } from '../../lib/menus/util';
-import { prefererFrigo, clesChezVous } from '../../lib/menus/dejaChezVous';
+import { prefererFrigo, clesChezVous, datesAOublier, frigoAReconfirmer } from '../../lib/menus/dejaChezVous';
+import { lireStock, cleanDetailStock } from '../../lib/menus/goutsModele';
+import { lirePeremptions, definirPeremption } from './gouts/stockage';
 import { indexAvecSubstitutions, planASubstitutions } from '../../lib/menus/coursesFoyer';
 import { choisirSubstitution } from '../../lib/menus/substitutions';
 import { choisirFaitMaison } from '../../lib/menus/faitMaison';
@@ -119,6 +121,8 @@ import {
   loadCarnets,
   updateCarnets,
   loadFridgeDetails,
+  loadFridgeWeek,
+  saveFridgeWeek,
   setFridgeDetail as storeFridgeDetail,
   loadSubstitutions,
   updateSubstitutions as storeUpdateSubstitutions,
@@ -221,6 +225,8 @@ export function MenusProvider({ children }) {
   const [fridge, setFridgeState] = useState([]);
   // Quantités et dates des aliments du frigo { <clé>: { qty?, unit?, expires? } } (MENUS_FRIDGE_DETAILS).
   const [fridgeDetails, setFridgeDetailsState] = useState({});
+  // Lundi de la dernière confirmation du frigo « Cette semaine » (MENUS_FRIDGE_SEMAINE).
+  const [fridgeWeek, setFridgeWeek] = useState(null);
   // Ingrédients remplacés par recette (« Remplacer » de la fiche) : appliqués aux courses de la semaine.
   const [substitutions, setSubstitutions] = useState({});
   // « Je le fais » : { <clé d'ingrédient>: <recette maison> } (lib/menus/faitMaison.js), sur l'appareil.
@@ -290,7 +296,7 @@ export function MenusProvider({ children }) {
     // goûts relus aussi (compte changé, retour d'arrière-plan) : jamais bloquant
     chargerGouts({ force: true }).catch(() => null);
     try {
-      const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs, ca, fd, su, fm] = await Promise.all([
+      const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs, ca, fd, su, fm, fw] = await Promise.all([
         // Fiche « Moi » : sexe et âge encore vides préremplis depuis le compte.
         lireMoiDuCompte().then((compte) => loadProfile({ compte })),
         loadPlan(),
@@ -309,6 +315,7 @@ export function MenusProvider({ children }) {
         loadFridgeDetails().catch(() => null),
         loadSubstitutions().catch(() => null),
         loadFaitMaison().catch(() => null),
+        loadFridgeWeek().catch(() => null),
       ]);
       if (opts.remote && seq !== editSeq.current) return false;
       let plan0 = pl || null;
@@ -333,6 +340,7 @@ export function MenusProvider({ children }) {
       setCooked(co || {});
       setFridgeState(Array.isArray(fr) ? fr : []);
       if (fd) setFridgeDetailsState(fd);
+      setFridgeWeek(fw || null);
       if (su && typeof su === 'object') setSubstitutions(su);
       if (fm && typeof fm === 'object') setFaitMaison(fm);
       setMyRecipes(Array.isArray(my) ? my : []);
@@ -1211,13 +1219,42 @@ export function MenusProvider({ children }) {
     setCooked(await loadCooked());
   }, []);
   // Frigo : liste de clés, ou d'objets { key, qty?, unit?, expires? } (quantité et date gardées à part).
-  const setFridge = useCallback(async (keys) => {
+  // opts.rajoutes : clés que l'utilisateur vient de déclarer chez lui ; une ancienne date dépassée est oubliée
+  // (sinon l'aliment resterait compté comme périmé, impossible à cocher).
+  const setFridge = useCallback(async (keys, opts) => {
     noteEdit();
-    const liste = arr(keys);
+    const rajoutes = arr(opts && opts.rajoutes);
+    const perime = (k, table) => !lireStock([k], table).cles.length;
+    const liste = arr(keys).map((x) =>
+      rajoutes.includes(x) && perime(x, fridgeDetailsRef.current) ? { key: x } : x
+    );
     const cle = (x) => (typeof x === 'string' ? x : x && typeof x.key === 'string' ? x.key : null);
     const cles = liste.map(cle).filter((k, i, a) => k && a.indexOf(k) === i);
+    // Aliment retiré, ou rajouté en simple clé : sa date de l'ancien stockage anti-gaspi est oubliée, sinon
+    // Ma semaine la recopierait dans les détails au lancement suivant.
+    for (const k of datesAOublier(fridgeRef.current, keys)) definirPeremption(k, null).catch(() => {});
+    fridgeRef.current = cles;
     setFridgeState(cles);
+    const objets = liste.filter((x) => x && typeof x === 'object' && cle(x));
+    if (objets.length)
+      setFridgeDetailsState((cur) => {
+        const n = { ...cur };
+        for (const x of objets) {
+          const d = cleanDetailStock(x);
+          if (d) n[cle(x)] = d;
+          else delete n[cle(x)];
+        }
+        return n;
+      });
     await saveFridge(liste);
+    // Même date dépassée dans l'ancien stockage anti-gaspi : Ma semaine la recopierait dans les détails.
+    if (rajoutes.length)
+      lirePeremptions()
+        .then((p) => {
+          for (const k of rajoutes)
+            if (p[k] && perime(k, { [k]: { expires: p[k] } })) definirPeremption(k, null).catch(() => {});
+        })
+        .catch(() => {});
     try {
       const d = await loadFridgeDetails();
       if (mounted.current && d) setFridgeDetailsState(d);
@@ -1399,6 +1436,7 @@ export function MenusProvider({ children }) {
     setCooked({});
     setFridgeState([]);
     setFridgeDetailsState({});
+    setFridgeWeek(null);
     setSubstitutions({});
     setFaitMaison({});
     oublierGouts();
@@ -1661,7 +1699,27 @@ export function MenusProvider({ children }) {
   // Tout ce qui est déjà chez vous (« Cette semaine » du frigo et « Toujours » du foyer) : une seule source
   // pour Ma semaine, Courses, la fiche recette et le budget.
   const pantryList = profile && profile.pantry;
-  const chezVous = useMemo(() => clesChezVous(fridge, pantryList), [fridge, pantryList]);
+  // Un aliment « Cette semaine » dont la date est passée ne compte plus (même règle que le générateur) : il est
+  // racheté. « Toujours » n'est jamais écarté. `jourCourant` : recalcul quand le jour change.
+  const jourCourant = new Date().toDateString();
+  const chezVous = useMemo(
+    () => clesChezVous(lireStock(fridge, fridgeDetails).cles, pantryList),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [fridge, fridgeDetails, pantryList, jourCourant]
+  );
+
+  // « Toujours chez vous ? » à la nouvelle semaine : une question, jamais de retrait automatique.
+  const lundiCourant = mondayISO();
+  const frigoAConfirmer = ready && frigoAReconfirmer(fridge, pantryList, fridgeWeek, lundiCourant);
+  const confirmerFrigo = useCallback(() => {
+    const lundi = mondayISO();
+    setFridgeWeek(lundi);
+    saveFridgeWeek(lundi).catch(() => null);
+  }, []);
+  // Première fois, ou rien à confirmer : la semaine en cours devient le point de départ.
+  useEffect(() => {
+    if (ready && fridgeWeek !== lundiCourant && !frigoAConfirmer) confirmerFrigo();
+  }, [ready, fridgeWeek, lundiCourant, frigoAConfirmer, confirmerFrigo]);
 
   const removedSet = useMemo(() => new Set(removed), [removed]);
   const toggleHave = useCallback(
@@ -2008,6 +2066,8 @@ export function MenusProvider({ children }) {
       faitMaison,
       updateFaitMaison,
       chezVous,
+      frigoAConfirmer,
+      confirmerFrigo,
       shopping,
       activeLines,
       removedSet,
@@ -2108,6 +2168,8 @@ export function MenusProvider({ children }) {
       faitMaison,
       updateFaitMaison,
       chezVous,
+      frigoAConfirmer,
+      confirmerFrigo,
       shopping,
       activeLines,
       removedSet,

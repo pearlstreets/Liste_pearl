@@ -74,7 +74,14 @@ export async function updateProfile(profileData) {
     return { success: true, profile: updated };
   }
 
-  return { success: false, message: data.message || 'Update failed' };
+  // Détail du refus gardé : l'écran le traduit (cleRefusProfil), le message brut
+  // du serveur n'est jamais affiché.
+  return {
+    success: false,
+    message: data.message || 'Update failed',
+    errors: data.errors,
+    code: data.error_code || data.reason || (data.code_required ? 'code_required' : undefined),
+  };
 }
 
 // Save the user's delivery address to the Marketplace backend,

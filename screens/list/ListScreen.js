@@ -62,6 +62,7 @@ import { repasDuSoirAVenir } from '../../lib/menus/menusElan';
 import { noterFete } from '../../services/avisStore';
 import { ecouterReseau } from '../../lib/natif/reseau';
 import { lireFile, mettreOpsEnAttente, marquerSynchroMaListe, rejouerFile } from '../../lib/fileEnvois';
+import { lireListesRecues, garderListesRecues, effacerListesRecues } from '../../lib/listesRecuesCache';
 import ScannerCodeBarres from '../../components/natif/ScannerCodeBarres';
 import { cameraDisponible } from '../../lib/natif/camera';
 import { dicteeDisponible } from '../../lib/natif/dictee';
@@ -78,6 +79,7 @@ import {
   estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, partageModifiable, MAX_OPS,
   creerRayonSecours, RAYON_ESSENTIELS, indexArticle, renommerArticle, achetesVisibles, texteListe,
   cleAjout, lotAjouts, listesRecues, origineListeRecue, articlesAComparer,
+  opsAjout, reappliquerFile,
 } from "./logiqueListe";
 
 // Préférence « Ranger par rayon » de Ma Liste.
@@ -329,6 +331,24 @@ export default function ListScreen() {
   const sourceRef = React.useRef(sourceItems);
   sourceRef.current = sourceItems;
 
+  // Dernières listes reçues du serveur, sans les opérations en file (null : rien reçu depuis l'ouverture).
+  // Gardées sur l'appareil : les listes des proches restent là hors connexion, app relancée.
+  const recuesRef = React.useRef(null);
+  const garderRecues = React.useCallback((lists) => {
+    recuesRef.current = lists;
+    garderListesRecues(lists);
+  }, []);
+  // Copie de l'appareil affichée avant la réponse du serveur, avec les opérations pas encore parties.
+  const reprendreRecues = React.useCallback(async () => {
+    const gardees = await lireListesRecues();
+    if (!gardees || recuesRef.current !== null) return;
+    const { lots } = await lireFile();
+    if (recuesRef.current !== null) return; // le serveur a répondu entre-temps
+    recuesRef.current = gardees;
+    opsEnAttenteRef.current = lots.length > 0;
+    setSharedLists(reappliquerFile(gardees, lots));
+  }, []);
+
   // Charge les listes partagées avec moi (si connecté), au focus de l'écran.
   useFocusEffect(React.useCallback(() => {
     let alive = true;
@@ -336,12 +356,13 @@ export default function ListScreen() {
       try {
         const tok = await getTokens();
         if (alive) setIsLoggedIn(!!tok);
-        if (!tok) { if (alive) { setSharedLists([]); setViewingShareId(null); } return; }
+        if (!tok) { recuesRef.current = null; effacerListesRecues(); if (alive) { setSharedLists([]); setViewingShareId(null); } return; }
         // Connexion faite depuis un autre écran : « Ma liste » du serveur est lue
         // avant tout envoi (reprendreMaListe).
         if (alive && hydrated.current && !serveurLuRef.current) reprendreMaListe();
+        if (recuesRef.current === null) await reprendreRecues();
         const res = await getSharedWithMe();
-        if (alive && res && res.status) setSharedLists(res.data?.lists || []);
+        if (alive && res && res.status) { garderRecues(res.data?.lists || []); setSharedLists(res.data?.lists || []); }
         const g = await getGrantedShares();
         if (alive && g && g.status && g.data) {
           setGranted({ accepted: g.data.accepted || [], pending: g.data.pending || [], count: g.data.count || 0 });
@@ -369,10 +390,11 @@ export default function ListScreen() {
       if (opsPartageEnCoursRef.current > 0 || opsEnAttenteRef.current) return;
       if (res && res.status) {
         const lists = res.data?.lists || [];
+        garderRecues(lists);
         setSharedLists(prev => (JSON.stringify(prev) === JSON.stringify(lists) ? prev : lists));
       }
     } catch {}
-  }, []);
+  }, [garderRecues]);
   useEffect(() => {
     if (!ecranVisible || !isLoggedIn) return undefined;
     let etat = AppState.currentState;
@@ -404,7 +426,7 @@ export default function ListScreen() {
     (async () => {
       try {
         const res = await getSharedWithMe();
-        if (alive && res && res.status) setSharedLists(res.data?.lists || []);
+        if (alive && res && res.status) { garderRecues(res.data?.lists || []); setSharedLists(res.data?.lists || []); }
       } catch {}
     })();
     return () => { alive = false; };
@@ -791,7 +813,9 @@ export default function ListScreen() {
   const ajouterArticles = (ajouts, fete = true) => {
     if (!ajouts || ajouts.length === 0) return;
     if (partageEditable) {
-      envoyerOpsPartage(ajouts.map(a => ({ op: 'add', item: { name: majusculeInitiale(a.name), qty: a.qty || 1, unit: a.unit || 'u' } })));
+      const ops = opsAjout(sourceRef.current, ajouts);
+      ops.forEach(o => oublierQtePartage(activeShared.share_id, o.item.name));
+      envoyerOpsPartage(ops);
     } else if (!readOnly) {
       setItems(prev => fusionnerArticles(prev, ajouts));
     } else return;
@@ -882,20 +906,21 @@ export default function ListScreen() {
     else if (r.statut !== 'annule') Alert.alert(t('listScreen.scan'), t('listScreen.scanImage'));
     return null;
   };
+  const demanderConnexionScan = () => Alert.alert(t('listScreen.scanLoginTitle'), t('listScreen.scanLoginMsg'), [
+    { text: t('listScreen.cancel'), style: 'cancel' },
+    { text: t('auth.loginBtn'), onPress: () => DeviceEventEmitter.emit('OPEN_AUTH') },
+  ]);
   const lancerScan = async (source) => {
     if (readOnly || scanBusy) return;
+    // La lecture demande un compte : dit avant la photo, pas après.
+    const tok = await getTokens();
+    if (!tok?.access) { demanderConnexionScan(); return; }
     const uri = source === 'galerie' ? await photoDeGalerie() : await openCamera();
     if (!uri) return;
     setScanBusy(true);
     const res = await scanListPhoto(uri, langueListe);
     setScanBusy(false);
-    if (res.error === 'login') {
-      Alert.alert(t('listScreen.scanLoginTitle'), t('listScreen.scanLoginMsg'), [
-        { text: t('listScreen.cancel'), style: 'cancel' },
-        { text: t('auth.loginBtn'), onPress: () => DeviceEventEmitter.emit('OPEN_AUTH') },
-      ]);
-      return;
-    }
+    if (res.error === 'login') { demanderConnexionScan(); return; }
     if (res.error) {
       const cle = { limit: 'scanLimit', image: 'scanImage', unavailable: 'scanUnavailable' }[res.error] || 'scanNetwork';
       Alert.alert(t('listScreen.scan'), t('listScreen.' + cle));
@@ -1041,7 +1066,9 @@ export default function ListScreen() {
       const d = r && r.data && r.data.data;
       if (r && r.ok && d && Array.isArray(d.items)) {
         ok = true;
-        majListe(x => ({ ...x, items: d.items, version: typeof d.version === 'number' ? d.version : x.version }));
+        const aJour = (x) => ({ ...x, items: d.items, version: typeof d.version === 'number' ? d.version : x.version });
+        majListe(aJour);
+        if (recuesRef.current) garderRecues(recuesRef.current.map(x => (String(x.share_id) === shareId ? aJour(x) : x)));
       } else if (r && r.status === 403) refus = true;
     } catch {
       // Pas de réponse (hors connexion) : l'opération est gardée et renvoyée au retour du réseau.
@@ -1077,6 +1104,15 @@ export default function ListScreen() {
   }, []);
   // Quantité d'une liste reçue : affichée tout de suite, envoyée 400 ms après le dernier appui.
   const qtePartageRef = React.useRef(new Map());
+  // Ajout du même article : son envoi de quantité en attente est abandonné, il écraserait le nouveau total.
+  const oublierQtePartage = (shareId, nom) => {
+    const cle = String(shareId) + '|' + nomNormalise(nom);
+    const enCours = qtePartageRef.current.get(cle);
+    if (!enCours) return;
+    clearTimeout(enCours);
+    qtePartageRef.current.delete(cle);
+    opsPartageEnCoursRef.current -= 1;
+  };
   const changerQtePartage = (item, qty) => {
     const liste = activeShared;
     if (!partageModifiable(liste)) return;

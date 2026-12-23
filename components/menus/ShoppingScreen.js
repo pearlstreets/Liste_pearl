@@ -46,7 +46,6 @@ import {
   cleBase,
   poserEtat,
   gardeManger,
-  clesChezVous,
   ETAT_SEMAINE,
 } from '../../lib/menus/dejaChezVous';
 import { DejaChezVousFeuille } from './DejaChezVous';
@@ -276,10 +275,8 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const frigo = m.fridge;
   const toujours = m.profile && Array.isArray(m.profile.pantry) ? m.profile.pantry : null;
   const nomIng = useCallback((k) => texts.ingredientName(k), [texts]);
-  const fridgeTest = useMemo(
-    () => testeurFrigo(clesChezVous(frigo, toujours), nomIng),
-    [frigo, toujours, nomIng]
-  );
+  // m.chezVous : aliments périmés déjà écartés, ils sont rachetés.
+  const fridgeTest = useMemo(() => testeurFrigo(m.chezVous, nomIng), [m.chezVous, nomIng]);
   const activeLines = useMemo(
     () =>
       shopping
@@ -300,9 +297,9 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const toujoursRef = useRef(toujours);
   toujoursRef.current = toujours;
   const ecrireFrigo = useCallback(
-    (next) => {
+    (next, opts) => {
       try {
-        const p = m.setFridge(next);
+        const p = m.setFridge(next, opts);
         if (p && p.catch) p.catch(() => {});
       } catch {
         /* écriture refusée : la ligne reste telle quelle */
@@ -310,14 +307,39 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     },
     [m]
   );
+  // Frigo d'avant avec ses quantités et dates : « Annuler » remet tout à l'identique.
+  const frigoComplet = useCallback(() => {
+    const d = m.fridgeDetails || {};
+    return (Array.isArray(frigoRef.current) ? frigoRef.current : []).map((k) =>
+      d[k] ? { ...d[k], key: k } : k
+    );
+  }, [m.fridgeDetails]);
   const mettreAuFrigo = useCallback(
     (key) => {
-      const avant = Array.isArray(frigoRef.current) ? frigoRef.current : [];
-      ecrireFrigo(poserEtat(avant, [], cleBase(key), ETAT_SEMAINE).frigo);
-      setAnnulFrigo({ avant, nom: nomIng(cleBase(key)), at: Date.now() });
+      const k = cleBase(key);
+      const avant = frigoComplet();
+      ecrireFrigo(poserEtat(frigoRef.current, [], k, ETAT_SEMAINE).frigo, { rajoutes: [k] });
+      setAnnulFrigo({
+        avant,
+        msg: t('nReglages.courses.noteFrigo', {
+          nom: nomIng(k),
+          defaultValue: '{{nom}} noté dans Mon frigo (cette semaine)',
+        }),
+        at: Date.now(),
+      });
     },
-    [ecrireFrigo, nomIng]
+    [ecrireFrigo, frigoComplet, nomIng, t]
   );
+  // « Toujours chez vous ? » > Tout retirer : seulement « Cette semaine », avec « Annuler ».
+  const viderFrigo = useCallback(() => {
+    const avant = frigoComplet();
+    ecrireFrigo([]);
+    setAnnulFrigo({
+      avant,
+      msg: t('nReglages.frigo.vide', { count: avant.length, defaultValue: '{{count}} aliments retirés' }),
+      at: Date.now(),
+    });
+  }, [ecrireFrigo, frigoComplet, t]);
   const retirerDuFrigo = useCallback(
     (key) => {
       const avant = Array.isArray(frigoRef.current) ? frigoRef.current : [];
@@ -860,6 +882,23 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           </Text>
           <Ionicons name="chevron-forward" size={18} color={T.muted} style={{ marginLeft: 8 }} />
         </TouchableOpacity>
+        {m.frigoAConfirmer ? (
+          <View style={s.noteLigne}>
+            <Text style={[s.chezTxt, { marginLeft: 0 }]} numberOfLines={2}>
+              {t('nReglages.courses.encoreLa', 'Toujours chez vous cette semaine ?')}
+            </Text>
+            <TouchableOpacity onPress={m.confirmerFrigo} accessibilityRole="button" style={s.chezLien}>
+              <Text style={s.chezLienTxt} numberOfLines={1}>
+                {t('nReglages.courses.garder', 'Garder')}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={viderFrigo} accessibilityRole="button" style={s.chezLien}>
+              <Text style={s.chezLienTxt} numberOfLines={1}>
+                {t('nReglages.frigo.vider', 'Tout retirer')}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : null}
         {(Array.isArray(shopping.made) ? shopping.made : []).map((x) => (
           // Fait maison (« Je le fais ») : pas acheté, ses ingrédients sont dans la liste ; touché = changer d'avis.
           <TouchableOpacity
@@ -1029,10 +1068,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
         {annulFrigo ? (
           <ToastAnnuler
             key={annulFrigo.at}
-            message={t('nReglages.courses.noteFrigo', {
-              nom: annulFrigo.nom,
-              defaultValue: '{{nom}} noté dans Mon frigo (cette semaine)',
-            })}
+            message={annulFrigo.msg}
             actionLabel={t('recettesPlus.undo.action', 'Annuler')}
             onAnnuler={() => ecrireFrigo(annulFrigo.avant)}
             onFin={() => setAnnulFrigo(null)}

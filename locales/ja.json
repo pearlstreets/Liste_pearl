@@ -500,7 +500,8 @@
     "deleteAccountFinalAction": "はい、アカウントを削除します",
     "olderOrdersOnAccount": "ここには最新の{{count}}件の注文のみ表示されます。それ以前の注文はアカウントで確認できます。",
     "unsavedSharedChanges": "共有リストでの最近の変更",
-    "aideSujet": "Pearl List：ヘルプのお問い合わせ"
+    "aideSujet": "Pearl List：ヘルプのお問い合わせ",
+    "emailDoubleSecurite": "このアカウントはセキュリティコードで保護されています。メールアドレスの変更は、Pearl Streetsのアプリまたはサイトで行ってください。"
   },
   "auth": {
     "login": "ログイン",
@@ -822,7 +823,8 @@
     "paiementAVerifier": "支払いを確認できませんでした。もう一度お試しになる前に注文履歴をご確認ください。",
     "paiementDejaPaye": "支払い済み：{{boutiques}}。",
     "paiementResteAPayer": "未払い：{{boutiques}}。今すぐ支払うをタップしてもう一度お試しください。",
-    "cartesIndisponibles": "保存したカードを読み込めませんでした。接続を確認してください。"
+    "cartesIndisponibles": "保存したカードを読み込めませんでした。接続を確認してください。",
+    "articleRetire": "商品を削除しました"
   },
   "orderStatus": {
     "confirmed": "注文確認済み",
@@ -3864,7 +3866,9 @@
         "col_a_suivre": "この後",
         "col_serie_n": "セット {{n}}/{{total}}",
         "col_encore_une": "あと1セット",
-        "col_encore_n": "あと{{n}}セット"
+        "col_encore_n": "あと{{n}}セット",
+        "redo_set": "このセットをやり直す",
+        "redo_set_n": "セット{{n}}をやり直す"
       },
       "mp_annuler": "元に戻す",
       "mp_auto": "毎週アプリに調整を任せる",
@@ -4987,7 +4991,9 @@
         "monFrigo": "冷蔵庫と食品棚（{{count}}）",
         "noteFrigo": "{{nom}}を冷蔵庫に記録しました（今週）",
         "dejaLa_many": "{{count}}品は家にあるので買いません",
-        "monFrigo_many": "冷蔵庫と食品棚（{{count}}）"
+        "monFrigo_many": "冷蔵庫と食品棚（{{count}}）",
+        "encoreLa": "今週もまだ家にありますか？",
+        "garder": "残す"
       },
       "filtres": {
         "coutMax": "1人前 {{montant}} 以下",
@@ -5535,7 +5541,7 @@
     "noteSur10": "10点中{{n}}点",
     "permission": "Pearl Listはカメラまたは写真にアクセスできません。スマートフォンの設定で許可してください。",
     "qualite": "食事の質",
-    "quota": "本日の上限である20枚に達しました。明日また送信できます。手入力は引き続きご利用いただけます。",
+    "quota": "本日の写真の上限に達しました。明日また送信できます。手入力は引き続きご利用いただけます。",
     "reessayer": "再試行",
     "refaire": "新しい写真",
     "refusFrigo": "この写真には冷蔵庫や食材が写っていないようです。",
@@ -5559,7 +5565,8 @@
     "accordTexte": "食品を認識するため、写真はAI分析サービス（OpenAI）に送信されます。分析後は保存されません。",
     "accordAnnuler": "キャンセル",
     "accordAccepter": "同意する",
-    "confidentialiteAnalyse": "この写真はAI分析サービス（OpenAI）に送信され、その後は保存されません。保存されるのは記録用のビフォー・アフター写真のみで、このスマートフォン内だけです。"
+    "confidentialiteAnalyse": "この写真はAI分析サービス（OpenAI）に送信され、その後は保存されません。保存されるのは記録用のビフォー・アフター写真のみで、このスマートフォン内だけです。",
+    "budget": "写真解析は今月の上限に達しました。来月また使えるようになります。手入力は引き続きご利用いただけます。"
   },
   "rechercheGlobale": {
     "placeholder": "商品、ショップ、レシピ、エクササイズ",

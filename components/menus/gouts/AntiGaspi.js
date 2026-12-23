@@ -72,6 +72,18 @@ export function useAntiGaspi(fridge, texts, opts = {}) {
       vivant = false;
     };
   }, []);
+  // Aliment retiré du frigo : sa date gardée en mémoire est oubliée aussi, sinon elle reviendrait s'il est rajouté.
+  // Comparé au frigo d'avant : un frigo pas encore chargé n'efface rien.
+  const frigoAvant = useRef(fridge);
+  useEffect(() => {
+    const chez = new Set(Array.isArray(fridge) ? fridge : []);
+    const partis = (Array.isArray(frigoAvant.current) ? frigoAvant.current : []).filter((k) => !chez.has(k));
+    frigoAvant.current = fridge;
+    if (!partis.length) return;
+    setPeremptions((cur) =>
+      partis.some((k) => k in cur) ? Object.fromEntries(Object.entries(cur).filter(([k]) => !partis.includes(k))) : cur
+    );
+  }, [fridge]);
   // nouveau jour (écran resté ouvert) : la liste et le bandeau fermé suivent
   useEffect(() => {
     const id = setInterval(() => {

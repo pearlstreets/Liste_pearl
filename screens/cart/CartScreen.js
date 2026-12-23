@@ -1,13 +1,13 @@
 import React from "react";
 import { resolveCategoryId } from "../../services/products";
-import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier, memeArticle, positionArticle, boutiqueDuGroupe } from "../../lib/panier";
+import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier, memeArticle, positionArticle, boutiqueDuGroupe, empreinteReception, receptionARefaire, ligneARemettre, annulerEcartees, courseEcartee } from "../../lib/panier";
 import { avecProvenance, sansProvenance } from "../../lib/provenanceAchat";
 import { cocherAchats } from "../../lib/cocherAchats";
 import { blocage, texteBlocage, grouperPourCommande, lignesVues } from "../../lib/panierCommun";
 import { modifierPanier as ecrirePanier, synchroniser, PANIER_AVIS, compteConnecte, verifierAvantPaiement, verifierCourse, reverifierPrix, poserRetrait, seulAuServeur, annoncerCommande, reserverPourCommande, libererCommandes, retirerPayees } from "../../lib/panierServeur";
 import { hydrateShops, loadShops } from "../../lib/shopsCache";
 import { ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus } from "../../lib/variantes";
-import { getMarketplaceOrderStatuses, getDetailCommandeServeur } from "../../services/orders";
+import { getMarketplaceOrderStatuses, getDetailCommandeServeur, annulerCommandeRetrait } from "../../services/orders";
 import { fetchAddresses, createAddress } from "../../services/addresses";
 import { getProfile } from "../../services/profile";
 import { lireCagnotte, CAGNOTTE_CHANGE } from "../../services/cagnotte";
@@ -34,13 +34,13 @@ const decouperTelephone = (raw, pays) => {
   return { phone_code: parDefaut, phone_number: brut };
 };
 import { getSecureItem } from "../../services/secureStorage";
-import { createDeliveryOrder, DELIVERY_STATUS } from "../../services/delivery";
+import { createDeliveryOrder, cancelDelivery, DELIVERY_STATUS } from "../../services/delivery";
 // Paiement carte réel (Option A) : tunnel commande Marketplace + SDK Stripe natif.
 import { addToCartApi, updateCartMetaApi, updateCartMetaAvecStatut, createOrderApi, payOrderApi, getSavedCardsApi } from "../../services/payment";
 import { driveComplet, corpsDrive, codeErreur, nettoyerDrive, driveActifPourCategorie } from "../../lib/drive";
 import { estRefusSurPlaceSeul } from "../../lib/surPlaceSeul";
 import { articlesDeLaBoutique, separerArticlesPayes, separerCategories, slugsDuGroupe } from "../../lib/commandeRetrait";
-import { creerCommandes, relireEnAttente, relireCourse, suiteDeLaCourse, articlesNonPayes, courseDepuisServeur, inscrireUneFois } from "../../lib/tunnelRetrait";
+import { creerCommandes, etatCommande, relireEnAttente, relireCourse, suiteDeLaCourse, articlesNonPayes, courseDepuisServeur, inscrireUneFois } from "../../lib/tunnelRetrait";
 import { messageRefus, stockDuRefus } from "../../lib/refusCommande";
 import { StripeAvailable } from "../../services/stripeNative";
 import CardPaymentModal from "../../components/CardPaymentModal";
@@ -107,6 +107,13 @@ const CGV_VERSION = '1';
 function RayonsScreen(props) {
   const Ecran = require('../shop/rayons/RayonsScreen').default;
   return <Ecran {...props} />;
+}
+
+// Bandeau « Annuler » de l'écran de séance, chargé au premier article retiré.
+function BandeauAnnuler({ toast, onHide, bottom, t }) {
+  if (!toast) return null;
+  const { UndoToast } = require('../../components/menus/muscu/SeanceParts');
+  return <UndoToast toast={toast} onHide={onHide} bottom={bottom} t={(_cle, defaut) => t('cart.cancel', defaut)} />;
 }
 
 // integre : affiché dans l'onglet Acheter (sous son segment, sans marge du haut).
@@ -545,11 +552,12 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   const appliquerCode = React.useCallback(async (code) => {
     setCouponVerif(true); setCouponErreur('');
     let message = '';
+    let echecReseau = false;
     try {
       for (const g of groupesCoches) {
         if (g.companyId == null) continue;
         let r = null;
-        try { r = await validateCouponApi({ couponCode: code, companyId: g.companyId, subtotal: Number(g.sousTotal.toFixed(2)), quantity: g.quantite }); } catch (_) {}
+        try { r = await validateCouponApi({ couponCode: code, companyId: g.companyId, subtotal: Number(g.sousTotal.toFixed(2)), quantity: g.quantite }); } catch (_) { echecReseau = true; }
         const d = r && r.data;
         if (r && r.status && d && d.valid !== false) {
           setCoupon({ code: d.couponCode || code, companyId: g.companyId, remise: Number(d.discount_amount) || 0 });
@@ -557,7 +565,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
         }
         if (!message && r && r.message) message = String(r.message);
       }
-      setCouponErreur(message || t('commande.codeRefuse'));
+      // Aucun refus reçu et un appel sans réponse : le code n'a pas été jugé.
+      setCouponErreur(message || t(echecReseau ? 'cart.echecReseau' : 'commande.codeRefuse'));
     } finally { setCouponVerif(false); }
   }, [groupesCoches, t]);
   const voirCodes = React.useCallback(async () => {
@@ -627,8 +636,6 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       // Sélection conservée par article (même produit et même option) : seuls
       // les nouveaux articles sont cochés d'office.
       const sel = selectionConservee(cartItemsRef.current, selectedCartRef.current, items);
-      // Panier du compte relu, même contenu : le pourboire choisi est gardé.
-      if (signaturePanier(cartItemsRef.current, '') === signaturePanier(items, '')) keepTipRef.current = true;
       cartItemsRef.current = items;
       selectedCartRef.current = sel;
       setCartItems(items);
@@ -749,12 +756,30 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     return () => sub.remove();
   }, [t]);
 
+  // Article retiré par la corbeille : bandeau « Annuler » pendant 5 s.
+  const [articleRetire, setArticleRetire] = React.useState(null);
+  const fermerArticleRetire = React.useCallback(() => setArticleRetire(null), []);
+
   // L'article est repéré par son identifiant (fiche + option), jamais par sa position.
   const removeFromCart = async (index) => {
     const cible = cartItems[index];
     if (!cible) return;
-    await modifierPanier((base) => retirerArticle(base, cible));
+    const coche = !!selectedCart[index];
+    let retire = null;
+    await modifierPanier((base) => {
+      retire = base[positionArticle(base, cible)] || null;
+      return retirerArticle(base, cible);
+    });
+    const ligne = ligneARemettre(retire);
+    setArticleRetire(ligne ? { msg: t('cart.articleRetire', 'Article retiré'), ms: 5000, onUndo: () => remettreArticle(ligne, coche) } : null);
   };
+  // « Annuler » : la ligne revient comme un nouvel ajout, avec sa quantité, son option et sa coche.
+  const remettreArticle = (ligne, coche) => modifierPanier((base) => ajouterAuPanier(base, [ligne]), {
+    cocher: (sel, panier) => {
+      const i = positionArticle(panier, ligne);
+      return i < 0 ? sel : { ...sel, [i]: coche };
+    },
+  });
 
   // Plafond = stock de l'option gardé à l'ajout (maxQty), sans message.
   const updateQty = async (index, delta) => {
@@ -802,6 +827,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
         { text: t('cart.clearCartBtn'), style: "destructive", onPress: async () => {
           // Les articles à commander dans Pearl Streets restent dans le panier du compte.
           await modifierPanier((base) => base.filter((it) => it && it.cartId != null && blocage(it, orderMode)));
+          setDeliveryTip(0);
         }}
       ]
     );
@@ -811,16 +837,11 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   // Conséquences : le suivi devient purement informatif, fermer la croix n'annule
   // plus rien silencieusement, on ne commande QUE les articles sélectionnés, et
   // les articles NON sélectionnés restent dans le panier (aucune perte).
-  // Pourboire livreur choisi au checkout (0 par défaut). Réinitialisé quand le
-  // panier change (évite de reporter un pourboire d'une commande à l'autre).
+  // Pourboire livreur choisi au checkout (0 par défaut). Gardé quand le panier change ;
+  // remis à 0 après une commande inscrite et quand le panier se vide, jamais reporté sur la suivante.
   const [deliveryTip, setDeliveryTip] = React.useState(0);
-  // keepTipRef : liste relue après un refus de stock = même commande, le
-  // pourboire choisi est gardé.
-  const keepTipRef = React.useRef(false);
-  React.useEffect(() => {
-    if (keepTipRef.current) { keepTipRef.current = false; return; }
-    setDeliveryTip(0);
-  }, [cartItems]);
+  const panierVide = cartItems.length === 0;
+  React.useEffect(() => { if (panierVide) setDeliveryTip(0); }, [panierVide]);
 
   // Lignes neutres des écarts de stock (« Quantité ajustée au stock : 2 au lieu
   // de 3 », « Épuisé, retiré de la commande »).
@@ -844,7 +865,6 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     setSelectedCart(selected);
     const ajustes = items.filter((it, i) => it !== avant[i]);
     if (ajustes.length) {
-      keepTipRef.current = true;
       try {
         await modifierPanier((base) => base.map((it) => {
           const a = ajustes.find((x) => memeArticle(x, it));
@@ -977,6 +997,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     });
     // Payée seulement : les articles achetés sont cochés dans la liste d'où ils viennent.
     if (opts.paid === true) cocherAchats(commandes);
+    setDeliveryTip(0);
     setPlacedOrder({ items: commandes, total: Math.max(0, subtotal - remiseLivraison) + deliveryFee, mode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
     loadOrders();
     return order;
@@ -1054,6 +1075,13 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     () => signaturePanier(cartItems.filter((_, i) => selectedCart[i]), modeSignature),
     [cartItems, selectedCart, modeSignature]
   );
+  // Réception choisie (jour, créneau, et en livraison adresse, pourboire, instructions), gardée à part de la
+  // signature avec les commandes en attente : comparée seulement au tap « Payer » (receptionARefaire).
+  const jourReception = deliveryDays[selectedDateIndex];
+  const reception = empreinteReception({
+    livraison: orderMode === 'delivery', jour: jourReception ? dateIso(jourReception.date) : '', creneau: selectedSlot,
+    adresseId: selectedAddressId, adresse: deliveryAddress, pourboire: deliveryTip, instructions: instructionsCourse,
+  });
   const enAttenteLuRef = React.useRef(false);
   React.useEffect(() => {
     let vivant = true;
@@ -1243,7 +1271,10 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       ajouter: addToCartApi, preparer, creer: createOrderApi, lireDetail: getDetailCommandeServeur,
     });
     if (duCompte && erreur) synchroniser();
-    const orders = [...gardees, ...creees];
+    // Réception de chaque commande : le créneau payé reste celui inscrit, et un changement après « Annuler » se voit.
+    const jourRetrait = deliveryDays[selectedDateIndex];
+    const retrait = { creneau: selectedSlot || '', jour: jourRetrait ? ((jourRetrait.dayName || jourRetrait.label) + ' ' + jourRetrait.sub) : '' };
+    const orders = [...gardees, ...creees.map((o) => ({ ...o, reception, retrait }))];
     // Total INDICATIF : sous-total des prix catalogue réels (pas de frais inventés).
     // Le montant final (frais boutique/taxes) est calculé et débité côté serveur.
     const remise = coupon && eligible.some((it) => String(it.companyId) === String(coupon.companyId)) ? remiseCoupon : 0;
@@ -1293,7 +1324,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     // iOS n'empile pas deux Modals (le modal de paiement resterait invisible/bloqué).
     // L'appelant ferme la feuille PUIS ouvre le modal après un court délai.
     return 'started';
-  }, [orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot, driveActif, vehicule, fraisLivraison, deliveryTip, signalerRefusDeStock, majEnAttente, direPanierAVerifier]);
+  }, [orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot, driveActif, vehicule, fraisLivraison, deliveryTip, reception, signalerRefusDeStock, majEnAttente, direPanierAVerifier]);
 
   // Commandes de retrait payées pendant ce paiement (suivi affiché à la fin).
   const lotPayeRef = React.useRef(null); // { items, total, ids:Set, commande }
@@ -1337,8 +1368,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     const order = {
       id, date: new Date().toISOString(), items: commandes.map(sansProvenance), total, subtotal, deliveryFee: 0,
       shops: [...new Set(commandes.map((i2) => i2.shop).filter(Boolean))],
-      mode: 'collect', slot: selectedSlot || '',
-      deliveryDate: jour ? ((jour.dayName || jour.label) + ' ' + jour.sub) : '',
+      mode: 'collect', slot: ord.retrait ? ord.retrait.creneau : selectedSlot || '',
+      deliveryDate: ord.retrait ? ord.retrait.jour : jour ? ((jour.dayName || jour.label) + ' ' + jour.sub) : '',
       address: '', addressId: null, deliveryStatus: null,
       marketplaceOrderIds: ord.orderId != null ? [ord.orderId] : [],
     };
@@ -1423,6 +1454,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     const lot = lotPayeRef.current;
     lotPayeRef.current = null;
     if (lot && lot.items.length) {
+      setDeliveryTip(0);
       setPlacedOrder({ items: lot.items, total: lot.total, mode: 'collect', orderNo: '#' + String(lot.commande.id).slice(-4), notices: [], paid: true, commande: lot.commande });
       setConfirmVisible(false); setOrderVisible(true);
     }
@@ -1437,13 +1469,20 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     if (!p || !p._delivery || !Array.isArray(p.orders) || !p.orders.length) return false;
     const choisis = cartItemsRef.current.filter((_, i) => selectedCartRef.current[i]);
     const change = p.sig !== signaturePanier(choisis, modeSignature);
-    if (!p.entamee && (!change || !p.orders.some((o) => o && o.tentative))) return false;
+    // Panier, adresse ou créneau changé : la course est relue aussi sans débit tenté d'ici, elle a pu être payée ailleurs (site).
+    const autreReception = receptionARefaire(p, reception);
+    if (!p.entamee && !change && !autreReception) return false;
     const bilan = await relireCourse(p.orders, {
       lireDetail: getDetailCommandeServeur, payer: payOrderApi, maintenant: Date.now,
       lireCarte: async () => ((await getSavedCardsApi())[0] || {}).stripe_payment_method_id || null,
     });
-    const suite = suiteDeLaCourse(bilan, p.entamee, Date.now, change);
-    if (suite === 'refaire') { majEnAttente(null); return false; }
+    const suite = suiteDeLaCourse(bilan, p.entamee, Date.now, change || autreReception);
+    // Rien n'a été débité : la course écartée est annulée avant qu'une autre soit créée (stock et code promo rendus).
+    if (suite === 'refaire') {
+      if (bilan.aPayer.length && !(await courseEcartee(p.orderId, cancelDelivery))) { direPanierAVerifier('reseau'); return true; }
+      majEnAttente(null);
+      return false;
+    }
     if (suite === 'attendre') {
       const { ord, cause } = bilan.doutes[0] || { ord: bilan.aPayer.find((o) => o.tentative), cause: 'confirmation' };
       setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t(cause === 'confirmation' ? 'refus.paiementEnCours' : 'refus.verification', { boutique: ord.shopName || t('cart.otherShop') }) });
@@ -1479,6 +1518,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     // Rien à inscrire ici : la commande payée est dans « Mes commandes », lue sur le serveur.
     if (!articles.length) {
       majEnAttente(null);
+      setDeliveryTip(0);
       loadOrders();
       setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t('refus.dejaPayee', { boutique: (bilan.payees[0] && bilan.payees[0].shopName) || t('cart.otherShop') }) });
       return true;
@@ -1486,7 +1526,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     majEnAttente(reste);
     await onCardPaySuccess();
     return true;
-  }, [majEnAttente, modeSignature, onCardPaySuccess, planifier, t, fraisLivraison, selectedSlot, deliveryAddress, selectedAddressId, loadOrders]);
+  }, [majEnAttente, modeSignature, onCardPaySuccess, planifier, t, fraisLivraison, selectedSlot, deliveryAddress, selectedAddressId, loadOrders, reception, direPanierAVerifier]);
 
   // Commandes de retrait en attente, relues sur le serveur AVANT toute création
   // ou tout paiement. Les payées sont inscrites et leurs articles quittent le
@@ -1500,12 +1540,17 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     if (!enCours.length && !deCote.length) return [];
     const choisis = () => cartItemsRef.current.filter((_, i) => selectedCartRef.current[i]);
     const memePanier = enCours.length > 0 && p.sig === signaturePanier(choisis(), modeSignature);
-    const { payees, gardees, doutes } = await relireEnAttente([...enCours, ...deCote], choisis(), {
+    const { payees, gardees, aAnnuler, doutes } = await relireEnAttente([...enCours, ...deCote], choisis(), {
       lireDetail: getDetailCommandeServeur, payer: payOrderApi, maintenant: Date.now,
       lireCarte: async () => ((await getSavedCardsApi())[0] || {}).stripe_payment_method_id || null,
-      // Mise de côté : reprise seulement dans le même mode de retrait.
-      reprendre: (o) => (enCours.includes(o) ? memePanier : orderMode !== 'delivery' && o.mode === modeSignature),
+      // Mise de côté : reprise seulement dans le même mode de retrait. Jour ou créneau changé après « Annuler » : commande
+      // refaite, comme pour un panier changé. Un débit tenté est relu d'abord : tant qu'il peut aboutir, le tap s'arrête.
+      // `aAnnuler` : déjà écartée, annulation pas encore confirmée ; jamais reprise.
+      reprendre: (o) => !o.aAnnuler && !receptionARefaire({ ...o, tentative: undefined }, reception)
+        && (enCours.includes(o) ? memePanier : orderMode !== 'delivery' && o.mode === modeSignature),
     });
+    const ecartees = aAnnuler.map((o) => ({ ...o, aAnnuler: true }));
+    const memeCommande = (a) => (b) => String(a.orderId) === String(b.orderId);
     let dejaPayee = null;
     for (const { ord, conforme, lignes } of payees) {
       // Inscrite une seule fois d'après le serveur ; ses articles quittent le
@@ -1518,7 +1563,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     // d'autres boutiques, qui restent achetables à l'appui suivant.
     const incertaines = doutes.map((d) => (enCours.includes(d.ord) ? { ...d.ord, mode: memePanier ? modeSignature : null } : d.ord));
     // Écrites ici avant de quitter l'autre liste : une app tuée n'en perd aucune.
-    await majSuspens([...incertaines, ...deCote.filter((o) => gardees.some((g) => String(g.orderId) === String(o.orderId)))]);
+    await majSuspens([...incertaines, ...deCote.filter((o) => [...gardees, ...ecartees].some(memeCommande(o)))]);
     const enDoute = (it) => incertaines.some((o) => articlesDeLaBoutique([it], o).length > 0);
     const bloquant = doutes.find((d) => articlesDeLaBoutique(choisis(), d.ord).length > 0) || null;
     if (bloquant && choisis().some((it) => !enDoute(it))) {
@@ -1527,12 +1572,16 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       selectedCartRef.current = sel;
       setSelectedCart(sel);
     }
-    if (!p || !p._delivery || gardees.length) {
-      const suite = gardees.length ? { ...(p && !p._delivery ? p : {}), orders: gardees, sig: signaturePanier(choisis(), modeSignature) } : null;
+    const garderEnAttente = async (orders) => {
+      // Une course en attente n'est jamais remplacée : les commandes de retrait restent alors de côté.
+      if (p && p._delivery) { await majSuspens([...incertaines, ...orders]); return; }
+      const suite = orders.length ? { ...(p || {}), orders, sig: signaturePanier(choisis(), modeSignature) } : null;
       majEnAttente(suite);
       try { await (suite ? AsyncStorage.setItem(KEY_PENDING_PAYMENT, JSON.stringify(suite)) : AsyncStorage.removeItem(KEY_PENDING_PAYMENT)); } catch (_) {}
-    }
-    await majSuspens(incertaines);
+    };
+    // Les écartées restent en attente tant que leur annulation n'est pas confirmée.
+    await garderEnAttente([...gardees, ...ecartees]);
+    if (!p || !p._delivery) await majSuspens(incertaines);
     if (payees.length) loadOrders();
     const arreter = (cle, ord) => {
       lotPayeRef.current = null;
@@ -1540,11 +1589,17 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       return null;
     };
     if (bloquant) return arreter(bloquant.cause === 'confirmation' ? 'refus.paiementEnCours' : 'refus.verification', bloquant.ord);
+    // Écartées annulées sur le serveur avant toute nouvelle commande : elles garderaient le stock et le code promo.
+    if (ecartees.length) {
+      const restantes = await annulerEcartees(ecartees, { annuler: annulerCommandeRetrait, lireDetail: getDetailCommandeServeur, etat: etatCommande });
+      await garderEnAttente([...gardees, ...restantes]);
+      if (restantes.length) { lotPayeRef.current = null; direPanierAVerifier('reseau'); return null; }
+    }
     // Plus rien à commander : l'écran de la commande payée informe.
     if (payees.length && !choisis().length && lotPayeRef.current && !(p && p._delivery)) { await onCardPaySuccess(); return null; }
     if (dejaPayee) return arreter('refus.dejaPayee', dejaPayee);
     return gardees;
-  }, [enregistrerCommandePayee, majEnAttente, modeSignature, onCardPaySuccess, orderMode, loadOrders, lireSuspens, majSuspens, t]);
+  }, [enregistrerCommandePayee, majEnAttente, modeSignature, onCardPaySuccess, orderMode, loadOrders, lireSuspens, majSuspens, reception, direPanierAVerifier, t]);
 
   const onCardPayCancel = React.useCallback(() => {
     setCardModalVisible(false);
@@ -1889,12 +1944,18 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
               ListHeaderComponent={enTeteVide}
               ListFooterComponent={panierLu ? piedListe : null}
             />
+            {/* Dernier article retiré : le panier est vide, « Annuler » reste proposé. */}
+            <BandeauAnnuler toast={articleRetire} onHide={fermerArticleRetire} bottom={16} t={t} />
           </View>
         </SafeAreaView>
         {modalesCommandes}
       </View>
     );
   }
+
+  // « Tout sélectionner » : seulement les articles qui peuvent être commandés ici.
+  const unArticleCochable = cartItems.some((it) => !blocage(it, orderMode));
+  const toutSelectionner = () => setSelectedCart(Object.fromEntries(cartItems.map((it, i) => [i, !blocage(it, orderMode)])));
 
   // Total de la commande : articles, course et pourboire (livraison), moins
   // le code promo.
@@ -1958,7 +2019,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                     if (reprise) { if (reprise === 'paiement') cardRes = 'started'; setPlacing(false); return; }
                     const gardees = await reprendreEnAttente();
                     if (!gardees) return;
-                    let enAttente = enAttenteValable;
+                    // Relue juste avant : une course écartée ou annulée n'est plus en attente, même si l'écran ne l'a pas encore su.
+                    let enAttente = pendingPaymentRef.current ? enAttenteValable : null;
                     if (enAttente && enAttente._delivery) {
                       let statuts = null;
                       try { statuts = await getMarketplaceOrderStatuses(); } catch (e) {}
@@ -2037,7 +2099,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                           orders: payable.map(o => ({ orderId: o.order_id, shopName: o.shop || '', ...(o.amount != null && o.amount !== '' && Number.isFinite(Number(o.amount)) ? { montant: Number(o.amount) } : {}) })),
                           totalLabel: fmtPrice(Math.max(0, grand - (coupon && selCommandee.some((it) => String(it.companyId) === String(coupon.companyId)) ? remiseCoupon : 0))), _delivery: true, orderId: did,
                           ecarts: ecartsCourse, notices: lignesStock(lignesCourse),
-                          sig: signaturePanier(sel, modeSignature),
+                          sig: signaturePanier(sel, modeSignature), reception,
                           // De quoi inscrire cette course si le panier change avant la fin du paiement.
                           course: {
                             articles: sel, frais: fraisLivraison || 0, creneau: selectedSlot || '',
@@ -2234,7 +2296,16 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
           </View>
         </TouchableOpacity>
       </View>
+      ) : unArticleCochable ? (
+      <View style={cartStyles.bottomWrap}>
+        {/* Rien de coché (articles venus de Pearl Streets, ou tout décoché) : le même bouton coche tout. */}
+        <TouchableOpacity activeOpacity={0.9} onPress={toutSelectionner} style={[cartStyles.cta, hs.cta, { marginTop: 0 }]} accessibilityRole="button">
+          <Text style={[cartStyles.ctaTxt, hs.ctaTxt]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('listScreen.selectAll')}</Text>
+        </TouchableOpacity>
+      </View>
       ) : null}
+      <BandeauAnnuler toast={articleRetire} onHide={fermerArticleRetire} t={t}
+        bottom={Object.values(selectedCart).some(v => v) ? 144 : unArticleCochable ? 112 : 16} />
       </View>
 
       {/* « Et avec ceci ? » avant la feuille de commande */}
@@ -2389,12 +2460,10 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                                 const remaining = Object.keys(newSelected).filter(k => newSelected[k]).length;
                                 if (remaining === 0) setConfirmVisible(false);
                               } else {
-                                keepTipRef.current = true;
                                 updateQty(it._origIdx, -1);
                               }
                             }}
                             onLongAction={() => {
-                              keepTipRef.current = true;
                               updateQty(it._origIdx, -1);
                             }}
                             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -2405,11 +2474,9 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                           <Text style={cartStyles.miniStepQty}>{it.qty || 1}</Text>
                           <RepeatButton
                             onPress={() => {
-                              keepTipRef.current = true;
                               updateQty(it._origIdx, 1);
                             }}
                             onLongAction={() => {
-                              keepTipRef.current = true;
                               updateQty(it._origIdx, 1);
                             }}
                             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -2424,6 +2491,12 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                     <TouchableOpacity
                       activeOpacity={0.85}
                       onPress={() => {
+                        // Vraie fiche de la boutique, une fois la feuille fermée (iOS n'empile pas deux Modals).
+                        if (typeof onOuvrirBoutique === 'function' && shop !== '__other__') {
+                          setConfirmVisible(false);
+                          planifier(() => ouvrirFicheBoutique({ shop, items }), 450);
+                          return;
+                        }
                         setAddProductSearch('');
                         setCartItems(prev => prev.map(it => ({...it, _addQty: 0})));
                         setAddProductShop(shop);

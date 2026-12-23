@@ -500,7 +500,8 @@
     "deleteAccountFinalAction": "Sim, eliminar a minha conta",
     "olderOrdersOnAccount": "Aqui só são mostradas as últimas {{count}} encomendas. As mais antigas continuam disponíveis na sua conta.",
     "unsavedSharedChanges": "As suas últimas alterações nas listas partilhadas",
-    "aideSujet": "Pearl List: pedido de ajuda"
+    "aideSujet": "Pearl List: pedido de ajuda",
+    "emailDoubleSecurite": "Esta conta está protegida por um código de segurança. Para mudar o e-mail, use a app ou o site Pearl Streets."
   },
   "auth": {
     "login": "Entrar",
@@ -822,7 +823,8 @@
     "paiementAVerifier": "Não conseguimos confirmar o pagamento. Abra As minhas encomendas antes de tentar novamente.",
     "paiementDejaPaye": "Já pago: {{boutiques}}.",
     "paiementResteAPayer": "Falta pagar: {{boutiques}}. Toque em Pagar agora para tentar novamente.",
-    "cartesIndisponibles": "Não foi possível carregar os seus cartões guardados. Verifique a sua ligação."
+    "cartesIndisponibles": "Não foi possível carregar os seus cartões guardados. Verifique a sua ligação.",
+    "articleRetire": "Artigo retirado"
   },
   "orderStatus": {
     "confirmed": "Pedido confirmado",
@@ -3866,7 +3868,9 @@
         "col_a_suivre": "A seguir",
         "col_serie_n": "Série {{n}}/{{total}}",
         "col_encore_une": "mais 1 série",
-        "col_encore_n": "mais {{n}} séries"
+        "col_encore_n": "mais {{n}} séries",
+        "redo_set": "Refazer esta série",
+        "redo_set_n": "Refazer a série {{n}}"
       },
       "mp_annuler": "Desfazer",
       "mp_auto": "Deixar a app ajustar todas as semanas",
@@ -4993,7 +4997,9 @@
         "monFrigo_other": "O meu frigorífico e despensa ({{count}})",
         "monFrigo_many": "O meu frigorífico e despensa ({{count}})",
         "monFrigo": "O meu frigorífico e despensa ({{count}})",
-        "noteFrigo": "{{nom}} anotado no Meu frigorífico (esta semana)"
+        "noteFrigo": "{{nom}} anotado no Meu frigorífico (esta semana)",
+        "encoreLa": "Ainda em casa esta semana?",
+        "garder": "Manter"
       },
       "filtres": {
         "coutMax": "≤ {{montant}} / porção",
@@ -5541,7 +5547,7 @@
     "noteSur10": "{{n}} em 10",
     "permission": "O Pearl List não tem acesso à câmara nem às suas fotos. Pode permitir o acesso nas definições do telemóvel.",
     "qualite": "Qualidade da refeição",
-    "quota": "Atingiu o limite de 20 fotos para hoje. Poderá enviar mais amanhã, e a introdução manual continua disponível.",
+    "quota": "Atingiu o limite de fotos para hoje. Poderá enviar mais amanhã, e a introdução manual continua disponível.",
     "reessayer": "Tentar novamente",
     "refaire": "Nova foto",
     "refusFrigo": "Esta foto não parece mostrar um frigorífico ou ingredientes.",
@@ -5565,7 +5571,8 @@
     "accordTexte": "Para reconhecer os alimentos, sua foto é enviada ao nosso serviço de análise por inteligência artificial (OpenAI). Ela não é guardada após a análise.",
     "accordAnnuler": "Cancelar",
     "accordAccepter": "Aceitar",
-    "confidentialiteAnalyse": "Esta foto é enviada ao nosso serviço de análise por inteligência artificial (OpenAI) e depois não é guardada. Apenas suas fotos de antes/depois do acompanhamento ficam salvas, somente neste telefone."
+    "confidentialiteAnalyse": "Esta foto é enviada ao nosso serviço de análise por inteligência artificial (OpenAI) e depois não é guardada. Apenas suas fotos de antes/depois do acompanhamento ficam salvas, somente neste telefone.",
+    "budget": "A análise de fotos atingiu o limite deste mês. Volta no próximo mês, e a introdução manual continua disponível."
   },
   "rechercheGlobale": {
     "placeholder": "Artigo, loja, receita, exercício",

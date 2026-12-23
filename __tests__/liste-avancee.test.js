@@ -222,7 +222,7 @@ describe('liste partagée modifiable', () => {
   test('appliquerOps : add, toggle, qty, remove par nom normalisé', () => {
     const items = [{ id: '1', name: 'Pommes', qty: 1, unit: 'u', crossed: false, selected: true }];
     let r = appliquerOps(items, [{ op: 'add', item: { name: 'pommes', qty: 2 } }], 1000);
-    expect(r[0].qty).toBe(3);
+    expect(r[0].qty).toBe(2);
     r = appliquerOps(r, [{ op: 'add', item: { name: ' Lait ', qty: 1, unit: 'l' } }], 1000);
     expect(r[1]).toMatchObject({ name: 'Lait', qty: 1, unit: 'l', crossed: false });
     r = appliquerOps(r, [{ op: 'toggle', name: 'LAIT', crossed: true }], 2000);

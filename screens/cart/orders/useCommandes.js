@@ -4,6 +4,7 @@ import { etatDetail, idsAAnnuler, annulationRetraitPossible, lireAnnulationRetra
 import { formatEuros } from "../../../lib/rates";
 import { succes } from "../../../lib/natif/haptique";
 import { getMarketplaceOrdersCompte, driveArrive, getDetailCommandeServeur, annulerCommandeRetrait, apercuAnnulation } from "../../../services/orders";
+import { compteConnecte } from "../../../lib/panierServeur";
 import { fusionnerHistorique } from "../../../lib/historiqueServeur";
 import { lireDriveCommande, idInterneCommande, driveDetailCommande } from "../../../lib/drive";
 import { cancelDelivery, getDeliveryStatus, addDeliveryTip, reportDeliveryProblem, rateDelivery, DELIVERY_STATUS, getDeliveryStatusInfo } from "../../../services/delivery";
@@ -104,6 +105,8 @@ export function useCommandes(t) {
   // relecture serveur est finie : avant, « Mes commandes » montre un squelette
   // au lieu de « Aucune commande ».
   const [commandesChargees, setCommandesChargees] = React.useState(false);
+  // Compte connecté mais commandes illisibles (réseau, serveur) : « Mes commandes » ne dit pas « Aucune commande ».
+  const [lectureEchouee, setLectureEchouee] = React.useState(false);
   const loadOrders = React.useCallback(async () => {
     try {
       const raw = await AsyncStorage.getItem(KEY_ORDER_HISTORY);
@@ -120,6 +123,7 @@ export function useCommandes(t) {
     // un autre téléphone). Silencieux si KO : l'historique local reste.
     try {
       const srv = await getMarketplaceOrdersCompte();
+      setLectureEchouee(!srv && !!(await compteConnecte()));
       if (srv) {
         setMarketplaceStatuses((prev) => (memeContenu(prev, srv.statuts) ? prev : srv.statuts));
         const fusion = await modifierHistorique((hist) => {
@@ -530,5 +534,5 @@ export function useCommandes(t) {
     if (minutes < 45) return { step: 3, label: isCollect ? t('orderStatus.waitingPickup') : t('orderStatus.almostThere'), color: C_PROCHE(), icon: isCollect ? 'walk' : 'location' };
     return { step: 4, label: isCollect ? t('orderStatus.collected') : t('orderStatus.delivered'), color: C_OK(), icon: 'checkmark-done' };
   };
-  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, commandesChargees, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, merci, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, arrivee, signalerArrivee };
+  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, commandesChargees, lectureEchouee, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, merci, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, arrivee, signalerArrivee };
 }

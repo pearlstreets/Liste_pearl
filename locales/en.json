@@ -500,7 +500,8 @@
     "deleteAccountFinalAction": "Yes, delete my account",
     "olderOrdersOnAccount": "Only your last {{count}} orders are shown here. Older orders are still available on your account.",
     "unsavedSharedChanges": "Your latest changes in shared lists",
-    "aideSujet": "Pearl List: help request"
+    "aideSujet": "Pearl List: help request",
+    "emailDoubleSecurite": "This account is protected by a security code. To change its email, use the Pearl Streets app or website."
   },
   "auth": {
     "login": "Login",
@@ -822,7 +823,8 @@
     "paiementAVerifier": "We could not confirm the payment. Open My orders before trying again.",
     "paiementDejaPaye": "Already paid: {{boutiques}}.",
     "paiementResteAPayer": "Still to pay: {{boutiques}}. Tap Pay now to try again.",
-    "cartesIndisponibles": "Your saved cards could not be loaded. Check your connection."
+    "cartesIndisponibles": "Your saved cards could not be loaded. Check your connection.",
+    "articleRetire": "Item removed"
   },
   "orderStatus": {
     "confirmed": "Order confirmed",
@@ -3864,7 +3866,9 @@
         "col_a_suivre": "Up next",
         "col_serie_n": "Set {{n}}/{{total}}",
         "col_encore_une": "1 more set",
-        "col_encore_n": "{{n}} more sets"
+        "col_encore_n": "{{n}} more sets",
+        "redo_set": "Redo this set",
+        "redo_set_n": "Redo set {{n}}"
       },
       "mp_annuler": "Undo",
       "mp_auto": "Let the app adjust every week",
@@ -4987,7 +4991,9 @@
         "monFrigo": "My fridge and cupboards ({{count}})",
         "noteFrigo": "{{nom}} added to My fridge (this week)",
         "dejaLa_many": "{{count}} already at home, not bought",
-        "monFrigo_many": "My fridge and cupboards ({{count}})"
+        "monFrigo_many": "My fridge and cupboards ({{count}})",
+        "encoreLa": "Still at home this week?",
+        "garder": "Keep"
       },
       "filtres": {
         "coutMax": "≤ {{montant}} / serving",
@@ -5535,7 +5541,7 @@
     "noteSur10": "{{n}} out of 10",
     "permission": "Pearl List does not have access to the camera or your photos. You can allow it in your phone settings.",
     "qualite": "Meal quality",
-    "quota": "You have reached today's limit of 20 photos. You can send more tomorrow, and manual entry is still available.",
+    "quota": "You have reached today's photo limit. You can send more tomorrow, and manual entry is still available.",
     "reessayer": "Try again",
     "refaire": "New photo",
     "refusFrigo": "This photo does not seem to show a fridge or ingredients.",
@@ -5559,7 +5565,8 @@
     "accordTexte": "To recognize the food, your photo is sent to our artificial intelligence analysis service (OpenAI). It is not kept after the analysis.",
     "accordAnnuler": "Cancel",
     "accordAccepter": "Accept",
-    "confidentialiteAnalyse": "This photo is sent to our artificial intelligence analysis service (OpenAI) and is not kept afterwards. Only your before/after progress photos are saved, and only on this phone."
+    "confidentialiteAnalyse": "This photo is sent to our artificial intelligence analysis service (OpenAI) and is not kept afterwards. Only your before/after progress photos are saved, and only on this phone.",
+    "budget": "Photo analysis has reached its limit for this month. It will be back next month, and manual entry is still available."
   },
   "rechercheGlobale": {
     "placeholder": "Item, shop, recipe, exercise",

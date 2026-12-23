@@ -64,3 +64,24 @@ export function cleMessageServeur(message) {
   const k = String(message || '').trim().toLowerCase();
   return MESSAGES_SERVEUR[k] || null;
 }
+
+// Refus de « Modifier le profil » (services/profile.js updateProfile) -> [clé i18n, repli].
+// Le serveur répond « Invalid data » et met la vraie raison dans `errors`, en
+// anglais ou en français selon le champ.
+export function cleRefusProfil(res) {
+  const { message, errors, code } = res || {};
+  const texte = (champ) => [].concat((errors && errors[champ]) || []).join(' ').toLowerCase();
+  const dejaPris = /already|exist|déjà/;
+  const pseudo = texte('username');
+  const email = texte('email');
+  if (/at least 4/.test(pseudo)) return ['auth.errorUsernameMin', 'Le pseudo doit contenir au moins 4 caractères'];
+  if (dejaPris.test(pseudo)) return MESSAGES_SERVEUR['username already exists!'];
+  if (dejaPris.test(email)) return MESSAGES_SERVEUR['email already registered!'];
+  if (/valid/.test(email)) return ['auth.errorInvalidEmail', 'Adresse e-mail invalide'];
+  // Double sécurité : le serveur demande une preuve que cet écran ne sait pas saisir.
+  if (['code_required', 'email_change_requires_code'].includes(code)) return ['profile.emailDoubleSecurite', "Ce compte est protégé par un code de sécurité. Pour changer son e-mail, passez par l'app ou le site Pearl Streets."];
+  // Trois changements par jour au plus, ou trop d'essais : réessayer tout de suite ne sert à rien.
+  if (/_quota$|too_many/.test(String(code || ''))) return ['auth.forgotTooMany', 'Trop de demandes. Veuillez réessayer plus tard.'];
+  return cleMessageServeur(message)
+    || ['profile.enregistrementErreurServeur', "Le serveur n'a pas pu enregistrer votre profil. Vos saisies sont conservées, réessayez dans un instant."];
+}

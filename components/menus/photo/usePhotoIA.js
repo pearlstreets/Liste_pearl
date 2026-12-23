@@ -1,6 +1,6 @@
 // Déroulé d'une photo Pearl One : accord (une fois), choix (appareil ou galerie), envoi, résultat. Ne lève jamais.
 // etat : { phase:'repos' } | { phase:'envoi' } | { phase:'ok', donnees } | { phase:'refus', reponse } (image ni repas ni frigo) | { phase:'erreur', raison }
-// raison : permission | trop_lourde | non_connecte | pearl_one_requis | quota | indisponible | image_invalide | reseau | erreur
+// raison : permission | trop_lourde | non_connecte | pearl_one_requis | quota | budget | indisponible | image_invalide | reseau | erreur
 // Après une erreur réseau ou serveur, la photo est gardée : reessayer() la renvoie sans la reprendre.
 // Elle est effacée au succès, au refus, à reinitialiser() et au démontage.
 import { useCallback, useEffect, useRef, useState } from 'react';
