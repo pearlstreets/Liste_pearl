@@ -506,7 +506,7 @@ export default function App() {
       </NavigationContainer>
       </FiletErreur>
       </MargesCotes>
-      <Modal visible={authVisible} animationType="slide" onRequestClose={() => {
+      <Modal figer visible={authVisible} animationType="slide" onRequestClose={() => {
         if (authRetour.current && authRetour.current()) return;
         oublierModeAuth(); setAuthVisible(false);
       }}>

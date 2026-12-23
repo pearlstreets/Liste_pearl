@@ -6,19 +6,20 @@
 //   photo pleine largeur, titre sur 2 lignes, trait, texte, points, bouton principal, bouton secondaire.
 // `label` (facultatif, accueil seulement) s'affiche discrètement à la place du texte des rayons.
 import React from 'react';
-import { View, Text, ScrollView, useWindowDimensions } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import { Squelette, BlocSquelette } from '../Squelette';
 import { MARCHE, TAILLES, RAYON } from '../marche';
 import { creerStyles } from '../apparence';
+import useTailleZone from '../useTailleZone';
 
 const DIAPOS = [0, 1, 2, 3];
 
 function Diapos() {
-  const { width, height } = useWindowDimensions();
+  const { width, height, onLayout } = useTailleZone();
   // Même hauteur de photo que la vraie diapo.
   const photoH = Math.round(Math.min(height * 0.5, width * 1.1));
   return (
-    <View style={s.diapos}>
+    <View style={s.diapos} onLayout={onLayout}>
       <Squelette style={s.zoneDiapo}>
         <BlocSquelette style={{ height: photoH, borderRadius: 0 }} />
         <View style={s.diapoTexte}>

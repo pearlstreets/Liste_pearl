@@ -50,7 +50,7 @@ export default function ModaleReglagesRepas({ visible, onClose, onDismiss, onPas
   const zones = useSafeAreaInsets();
   const haut = Math.max((zones && zones.top) || 0, Platform.OS === 'ios' ? 20 : 6);
   return (
-    <Modal onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
+    <Modal figer onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
       <Animated.View style={[profStyles.modalGlisser, glisser.style]}>
         <View style={[profStyles.modalScreen, { paddingTop: haut, paddingBottom: (zones && zones.bottom) || 0 }]}>
           <ZoneFermer glisser={glisser} label={t('common.close', 'Fermer')} style={profStyles.modalPoigneeZone} />

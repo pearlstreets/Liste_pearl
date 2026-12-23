@@ -384,7 +384,7 @@ export default function ModaleAdresses({
   const zones = useSafeAreaInsets();
 
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={retour} onDismiss={onDismiss}>
+    <Modal figer visible={visible} animationType="slide" onRequestClose={retour} onDismiss={onDismiss}>
       <Animated.View style={[profStyles.modalGlisser, glisser.style]}>
         <SafeAreaView style={profStyles.modalScreen} edges={[]}>
           <EnTeteModale titre={titre} onRetour={retour} glisser={glisser} />

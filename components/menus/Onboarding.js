@@ -5,7 +5,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   View,
   ScrollView,
-  useWindowDimensions,
   DeviceEventEmitter,
 } from 'react-native';
 import Questionnaire from './Questionnaire';
@@ -22,6 +21,7 @@ import { getSecureItem } from '../../services/secureStorage';
 import { KEY_AUTH } from '../../lib/constants';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import useTailleZone from '../ui/useTailleZone';
 
 const SLIDES = ['s1', 's2', 's3', 's4'];
 
@@ -37,7 +37,7 @@ async function estConnecte() {
 function Intro({ onStart }) {
   const t = useT();
   const { recipeById } = useMenus();
-  const { width, height } = useWindowDimensions();
+  const { width, height, onLayout } = useTailleZone();
   const [page, setPage] = useState(0);
   const [connecte, setConnecte] = useState(true); // masqué tant que l'on ne sait pas
   const veille = useRef(null);
@@ -80,7 +80,7 @@ function Intro({ onStart }) {
   );
   const photoH = Math.round(Math.min(height * 0.5, width * 1.1));
   return (
-    <View style={s.fill}>
+    <View style={s.fill} onLayout={onLayout}>
       <ScrollView
         horizontal
         pagingEnabled
