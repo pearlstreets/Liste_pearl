@@ -4143,7 +4143,21 @@
       "compo_surtitre": "Vi förbereder ditt program",
       "surMesure_surtitre": "Skräddarsytt pass",
       "surMesure_question": "Vad vill du träna?",
-      "surMesure_idees": "Eller välj en idé"
+      "surMesure_idees": "Eller välj en idé",
+      "co_titre": "Sätt ihop min vecka",
+      "co_tout": "Slumpa allt",
+      "co_ajouter": "Lägg till ett pass",
+      "co_repos": "Gör till vilodag",
+      "co_choisir": "Välj",
+      "co_hasard": "Slumpa",
+      "co_vide": "Välj själv eller låt slumpen avgöra",
+      "co_autre": "Annan slumpad övning",
+      "co_retirer": "Ta bort",
+      "co_utiliser": "Använd min vecka",
+      "co_aucunJour": "Lägg till minst ett pass",
+      "co_jourVide": "{{jour}}: lägg till övningar",
+      "co_undo": "Veckan sparad",
+      "co_prev": "Före din egen vecka"
     },
     "courses": {
       "byAisle": "Per avdelning",

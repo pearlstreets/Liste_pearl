@@ -4503,7 +4503,21 @@
       "compo_surtitre": "نحضّر برنامجك",
       "surMesure_surtitre": "حصة مخصصة",
       "surMesure_question": "ما الذي تريد تمرينه؟",
-      "surMesure_idees": "أو اختاروا فكرة"
+      "surMesure_idees": "أو اختاروا فكرة",
+      "co_titre": "تكوين أسبوعي",
+      "co_tout": "الكل عشوائيًا",
+      "co_ajouter": "إضافة حصة",
+      "co_repos": "تحويله إلى يوم راحة",
+      "co_choisir": "اختيار",
+      "co_hasard": "عشوائيًا",
+      "co_vide": "اختاروا، أو اتركوا الأمر للصدفة",
+      "co_autre": "تمرين عشوائي آخر",
+      "co_retirer": "إزالة",
+      "co_utiliser": "استخدام أسبوعي",
+      "co_aucunJour": "أضيفوا حصة واحدة على الأقل",
+      "co_jourVide": "{{jour}}: أضيفوا تمارين",
+      "co_undo": "حُفظ الأسبوع",
+      "co_prev": "قبل أسبوعكم المكوَّن"
     },
     "courses": {
       "byAisle": "حسب القسم",

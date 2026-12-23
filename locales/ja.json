@@ -4143,7 +4143,21 @@
       "compo_surtitre": "プログラムを準備中",
       "surMesure_surtitre": "オーダーメイドのセッション",
       "surMesure_question": "どこを鍛えたいですか?",
-      "surMesure_idees": "またはアイデアを選ぶ"
+      "surMesure_idees": "またはアイデアを選ぶ",
+      "co_titre": "自分の週を組み立てる",
+      "co_tout": "すべてランダム",
+      "co_ajouter": "トレーニングを追加",
+      "co_repos": "休養日にする",
+      "co_choisir": "選ぶ",
+      "co_hasard": "ランダム",
+      "co_vide": "自分で選ぶか、ランダムに任せましょう",
+      "co_autre": "別の種目をランダムに選ぶ",
+      "co_retirer": "削除",
+      "co_utiliser": "この週を使う",
+      "co_aucunJour": "トレーニングを1つ以上追加してください",
+      "co_jourVide": "{{jour}}：種目を追加してください",
+      "co_undo": "週を保存しました",
+      "co_prev": "自分で組んだ週の前"
     },
     "courses": {
       "byAisle": "売り場別",

@@ -4145,7 +4145,21 @@
       "compo_surtitre": "Preparamos tu programa",
       "surMesure_surtitre": "Sesión a medida",
       "surMesure_question": "¿Qué quieres trabajar?",
-      "surMesure_idees": "O elige una idea"
+      "surMesure_idees": "O elige una idea",
+      "co_titre": "Crear mi semana",
+      "co_tout": "Todo al azar",
+      "co_ajouter": "Añadir una sesión",
+      "co_repos": "Poner descanso",
+      "co_choisir": "Elegir",
+      "co_hasard": "Al azar",
+      "co_vide": "Elija, o déjelo al azar",
+      "co_autre": "Otro ejercicio al azar",
+      "co_retirer": "Quitar",
+      "co_utiliser": "Usar mi semana",
+      "co_aucunJour": "Añada al menos una sesión",
+      "co_jourVide": "{{jour}}: añada ejercicios",
+      "co_undo": "Semana guardada",
+      "co_prev": "Antes de su semana personalizada"
     },
     "courses": {
       "byAisle": "Por pasillo",

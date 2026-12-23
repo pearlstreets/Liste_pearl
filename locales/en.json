@@ -4143,7 +4143,21 @@
       "compo_surtitre": "Preparing your programme",
       "surMesure_surtitre": "Custom workout",
       "surMesure_question": "What do you want to work on?",
-      "surMesure_idees": "Or pick an idea"
+      "surMesure_idees": "Or pick an idea",
+      "co_titre": "Build my week",
+      "co_tout": "Shuffle everything",
+      "co_ajouter": "Add a workout",
+      "co_repos": "Make it a rest day",
+      "co_choisir": "Choose",
+      "co_hasard": "Random",
+      "co_vide": "Choose, or leave it to chance",
+      "co_autre": "Another random exercise",
+      "co_retirer": "Remove",
+      "co_utiliser": "Use my week",
+      "co_aucunJour": "Add at least one workout",
+      "co_jourVide": "{{jour}}: add some exercises",
+      "co_undo": "Week saved",
+      "co_prev": "Before your custom week"
     },
     "courses": {
       "byAisle": "By aisle",

@@ -4145,7 +4145,21 @@
       "compo_surtitre": "Prepariamo il tuo programma",
       "surMesure_surtitre": "Allenamento su misura",
       "surMesure_question": "Cosa vuoi allenare?",
-      "surMesure_idees": "Oppure scegli un'idea"
+      "surMesure_idees": "Oppure scegli un'idea",
+      "co_titre": "Componi la mia settimana",
+      "co_tout": "Tutto a caso",
+      "co_ajouter": "Aggiungere una sessione",
+      "co_repos": "Mettere a riposo",
+      "co_choisir": "Scegliere",
+      "co_hasard": "A caso",
+      "co_vide": "Scelga, o lasci fare al caso",
+      "co_autre": "Altro esercizio a caso",
+      "co_retirer": "Togliere",
+      "co_utiliser": "Usare la mia settimana",
+      "co_aucunJour": "Aggiunga almeno una sessione",
+      "co_jourVide": "{{jour}}: aggiunga degli esercizi",
+      "co_undo": "Settimana salvata",
+      "co_prev": "Prima della sua settimana composta"
     },
     "courses": {
       "byAisle": "Per reparto",

@@ -4145,7 +4145,21 @@
       "compo_surtitre": "Preparando seu programa",
       "surMesure_surtitre": "Treino sob medida",
       "surMesure_question": "O que você quer treinar?",
-      "surMesure_idees": "Ou escolha uma ideia"
+      "surMesure_idees": "Ou escolha uma ideia",
+      "co_titre": "Criar a minha semana",
+      "co_tout": "Tudo ao acaso",
+      "co_ajouter": "Adicionar um treino",
+      "co_repos": "Pôr em descanso",
+      "co_choisir": "Escolher",
+      "co_hasard": "Ao acaso",
+      "co_vide": "Escolha, ou deixe ao acaso",
+      "co_autre": "Outro exercício ao acaso",
+      "co_retirer": "Retirar",
+      "co_utiliser": "Usar a minha semana",
+      "co_aucunJour": "Adicione pelo menos um treino",
+      "co_jourVide": "{{jour}}: adicione exercícios",
+      "co_undo": "Semana guardada",
+      "co_prev": "Antes da sua semana personalizada"
     },
     "courses": {
       "byAisle": "Por corredor",

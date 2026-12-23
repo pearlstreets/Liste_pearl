@@ -4143,7 +4143,21 @@
       "compo_surtitre": "We maken je programma klaar",
       "surMesure_surtitre": "Training op maat",
       "surMesure_question": "Wat wil je trainen?",
-      "surMesure_idees": "Of kies een idee"
+      "surMesure_idees": "Of kies een idee",
+      "co_titre": "Mijn week samenstellen",
+      "co_tout": "Alles willekeurig",
+      "co_ajouter": "Training toevoegen",
+      "co_repos": "Rustdag van maken",
+      "co_choisir": "Kiezen",
+      "co_hasard": "Willekeurig",
+      "co_vide": "Kies zelf of laat het toeval beslissen",
+      "co_autre": "Andere willekeurige oefening",
+      "co_retirer": "Verwijderen",
+      "co_utiliser": "Mijn week gebruiken",
+      "co_aucunJour": "Voeg minstens één training toe",
+      "co_jourVide": "{{jour}}: voeg oefeningen toe",
+      "co_undo": "Week opgeslagen",
+      "co_prev": "Voor uw samengestelde week"
     },
     "courses": {
       "byAisle": "Per schap",

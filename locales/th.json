@@ -4143,7 +4143,21 @@
       "compo_surtitre": "กำลังเตรียมโปรแกรมของคุณ",
       "surMesure_surtitre": "เซสชันตามสั่ง",
       "surMesure_question": "คุณอยากฝึกส่วนไหน?",
-      "surMesure_idees": "หรือเลือกไอเดีย"
+      "surMesure_idees": "หรือเลือกไอเดีย",
+      "co_titre": "จัดสัปดาห์ของฉัน",
+      "co_tout": "สุ่มทั้งหมด",
+      "co_ajouter": "เพิ่มการฝึก",
+      "co_repos": "ตั้งเป็นวันพัก",
+      "co_choisir": "เลือก",
+      "co_hasard": "สุ่ม",
+      "co_vide": "เลือกเอง หรือปล่อยให้สุ่ม",
+      "co_autre": "สุ่มท่าอื่น",
+      "co_retirer": "นำออก",
+      "co_utiliser": "ใช้สัปดาห์ของฉัน",
+      "co_aucunJour": "เพิ่มการฝึกอย่างน้อยหนึ่งครั้ง",
+      "co_jourVide": "{{jour}}: เพิ่มท่า",
+      "co_undo": "บันทึกสัปดาห์แล้ว",
+      "co_prev": "ก่อนสัปดาห์ที่คุณจัดเอง"
     },
     "courses": {
       "byAisle": "ตามแผนก",

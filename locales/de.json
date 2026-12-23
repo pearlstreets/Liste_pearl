@@ -4143,7 +4143,21 @@
       "compo_surtitre": "Wir bereiten dein Programm vor",
       "surMesure_surtitre": "Training nach Maß",
       "surMesure_question": "Was möchtest du trainieren?",
-      "surMesure_idees": "Oder wähle eine Idee"
+      "surMesure_idees": "Oder wähle eine Idee",
+      "co_titre": "Meine Woche gestalten",
+      "co_tout": "Alles zufällig",
+      "co_ajouter": "Training hinzufügen",
+      "co_repos": "Als Ruhetag festlegen",
+      "co_choisir": "Auswählen",
+      "co_hasard": "Zufällig",
+      "co_vide": "Wählen Sie aus oder lassen Sie den Zufall entscheiden",
+      "co_autre": "Andere zufällige Übung",
+      "co_retirer": "Entfernen",
+      "co_utiliser": "Meine Woche verwenden",
+      "co_aucunJour": "Fügen Sie mindestens ein Training hinzu",
+      "co_jourVide": "{{jour}}: Übungen hinzufügen",
+      "co_undo": "Woche gespeichert",
+      "co_prev": "Vor Ihrer selbst gestalteten Woche"
     },
     "courses": {
       "byAisle": "Nach Regal",

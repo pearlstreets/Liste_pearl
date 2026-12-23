@@ -4143,7 +4143,21 @@
       "compo_surtitre": "On prépare votre programme",
       "surMesure_surtitre": "Séance sur mesure",
       "surMesure_question": "Que voulez-vous travailler ?",
-      "surMesure_idees": "Ou choisissez une idée"
+      "surMesure_idees": "Ou choisissez une idée",
+      "co_titre": "Composer ma semaine",
+      "co_tout": "Tout au hasard",
+      "co_ajouter": "Ajouter une séance",
+      "co_repos": "Mettre au repos",
+      "co_choisir": "Choisir",
+      "co_hasard": "Au hasard",
+      "co_vide": "Choisissez, ou laissez faire le hasard",
+      "co_autre": "Autre exercice au hasard",
+      "co_retirer": "Retirer",
+      "co_utiliser": "Utiliser ma semaine",
+      "co_aucunJour": "Ajoutez au moins une séance",
+      "co_jourVide": "{{jour}} : ajoutez des exercices",
+      "co_undo": "Semaine enregistrée",
+      "co_prev": "Avant votre semaine composée"
     },
     "courses": {
       "byAisle": "Par rayon",
