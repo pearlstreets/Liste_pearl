@@ -291,7 +291,6 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
                       ? t('ceSoir.newIdea')
                       : t('ceSoir.planned', {
                         day: t(`days.long.${meal.day}`),
-                        // Allemand : nom commun, la majuscule reste.
                         slot: String(lang).startsWith('de') ? t(`slot.${meal.slot}`) : t(`slot.${meal.slot}`).toLowerCase(),
                       })}
                   </Text>
