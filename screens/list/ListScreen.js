@@ -22,7 +22,7 @@ import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/nativ
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { loadListItems, loadSyncBase, saveSyncBase, creerPersistanceDifferee, persistActiveItems, loadHistorique, saveHistorique } from "../../lib/listStore";
 import { openCamera } from "../../utils/openCamera";
-import { MARCHE, TAILLES, TYPO } from "../../components/ui/marche";
+import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
 import { fusionnerArticles, fusionnerSynchro, majusculeInitiale } from "../../lib/fusionListe";
@@ -1697,11 +1697,11 @@ export default function ListScreen() {
       setComparaisonEnCours(false);
     }
   };
-  // Hauteur du bouton du bas (bottomWrap : 12 du bas + 16 × 2 + bordures + bouton)
+  // Hauteur du bouton du bas (bottomWrap : 12 du bas + 16 × 2 + bouton)
   // et du message « Annuler » : la dernière ligne n'est jamais cachée dessous.
   // Clavier ouvert (saisie d'un article) : le bouton flottant est masqué, il cacherait les lignes.
   const barreBasVisible = itemsToSend.length > 0 && !clavierOuvert;
-  const hauteurBarreBas = barreBasVisible ? 12 + 32 + 2 + TAILLES.bouton + 6 + (prixAffiche ? 26 : 0) : 0;
+  const hauteurBarreBas = barreBasVisible ? 12 + 32 + TAILLES.bouton + 6 + (prixAffiche ? 26 : 0) : 0;
   const hauteurToast = annulation ? TAILLES.boutonPetit + 8 + 12 : 0;
   const margeBasListe = hauteurBarreBas + hauteurToast + 24;
   const etatSynchroTexte = (!readOnly && isLoggedIn && activeListId === DEFAULT_LIST_ID && etatSynchro)
@@ -1940,7 +1940,7 @@ export default function ListScreen() {
 const rayonStyles = creerStyles(() => ({
   titre: { ...TYPO.boutonPetit, fontSize: 13, color: THEME.muted, letterSpacing: 0.4, textTransform: 'uppercase', marginTop: 20, marginBottom: 0, marginHorizontal: TAILLES.marge },
   // Gros bouton vert fluo du bas (style Muscu).
-  ctaGros: { height: TAILLES.bouton + 6, borderRadius: (TAILLES.bouton + 6) / 2 },
+  ctaGros: { height: TAILLES.bouton + 6, borderRadius: RAYON.bouton },
   ctaGrosTxt: { fontSize: 17, fontWeight: '800' },
   prix: { marginTop: 8, textAlign: 'center', fontSize: 13, fontWeight: '600', color: THEME.muted, fontVariant: ['tabular-nums'] },
 }));

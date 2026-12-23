@@ -316,7 +316,7 @@ const st = creerStyles(() => ({
     width: TAILLES.bouton,
     height: TAILLES.bouton,
     flexShrink: 0,
-    borderRadius: TAILLES.bouton / 2,
+    borderRadius: RAYON.bouton,
     backgroundColor: THEME.card,
     borderWidth: 1,
     borderColor: THEME.border,

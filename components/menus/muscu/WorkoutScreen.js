@@ -2639,7 +2639,7 @@ const s = creerStyles(() => ({
   basRond: {
     width: TAILLES.bouton,
     height: TAILLES.bouton,
-    borderRadius: TAILLES.bouton / 2,
+    borderRadius: RAYON.bouton,
     backgroundColor: A.rest,
     alignItems: 'center',
     justifyContent: 'center',

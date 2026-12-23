@@ -5,7 +5,7 @@ import React, { memo, useEffect, useState } from 'react';
 import { Animated, Text, TouchableOpacity, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { MARCHE, ESPACE, TAILLES } from '../../ui/marche';
+import { MARCHE, ESPACE, RAYON, TAILLES } from '../../ui/marche';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import RecipeVisual from '../RecipeVisual';
 import { MAX_FONT, useRangeeSens } from '../muscu/kit';
@@ -218,7 +218,7 @@ const s = creerStyles(() => ({
   boutonBloc: { marginTop: ESPACE.m },
   bouton: {
     height: TAILLES.bouton,
-    borderRadius: TAILLES.bouton / 2,
+    borderRadius: RAYON.bouton,
     backgroundColor: MARCHE.accent,
     flexDirection: 'row',
     alignItems: 'center',

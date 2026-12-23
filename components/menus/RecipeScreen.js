@@ -1722,12 +1722,12 @@ const s = creerStyles(() => ({
     paddingVertical: 4,
   },
   barGap: { width: 10 },
-  // Liste de courses : rond sombre verrouillé (jamais ovale), à côté du gros bouton.
+  // Liste de courses : carré sombre aux coins arrondis, verrouillé, à côté du gros bouton.
   barPanier: {
     width: TAILLES.bouton,
     height: TAILLES.bouton,
     minWidth: TAILLES.bouton,
-    borderRadius: TAILLES.bouton / 2,
+    borderRadius: RAYON.bouton,
     flexShrink: 0,
     alignSelf: 'center',
     backgroundColor: '#14211A',

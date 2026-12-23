@@ -36,7 +36,7 @@ export const ps = creerStyles(() => ({
   stepBtn: { width: 32, height: 32, minWidth: 32, borderRadius: 16, flexShrink: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.subtle },
   stepBtnPlus: { backgroundColor: '#14211A' },
   stepQty: { minWidth: 26, textAlign: 'center', fontSize: 15, fontWeight: '800', color: THEME.ink },
-  changer: { marginLeft: 12, paddingHorizontal: 12, height: 34, borderRadius: RAYON.pilule, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center', backgroundColor: MARCHE.second },
+  changer: { marginLeft: 12, paddingHorizontal: 12, height: 34, borderRadius: RAYON.puce, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center', backgroundColor: MARCHE.second },
   changerTxt: { ...TYPO.boutonPetit, color: THEME.ink },
   ligneCote: { alignItems: 'flex-end', marginLeft: 8 },
   lignePrix: { fontSize: 16, fontWeight: '800', color: THEME.ink },
@@ -44,7 +44,7 @@ export const ps = creerStyles(() => ({
   corbeille: { marginTop: 8, width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.dangerSoft },
 
   // Boutons
-  btnNoir: { height: TAILLES.bouton, borderRadius: RAYON.pilule, backgroundColor: MARCHE.noir, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  btnNoir: { height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: MARCHE.noir, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
   btnNoirTxt: { color: MARCHE.blanc, ...TYPO.bouton, flexShrink: 1 },
   btnBlanc: { height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: MARCHE.second, borderWidth: 1, borderColor: THEME.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
   btnBlancTxt: { color: THEME.ink, ...TYPO.bouton },
@@ -54,7 +54,7 @@ export const ps = creerStyles(() => ({
   // Mode de livraison : choix en pastilles (style Muscu), fond gris clair, actif vert fluo.
   modes: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8, gap: 8 },
   mode: { alignItems: 'center', flex: 1, minWidth: 0 },
-  modePastille: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: RAYON.pilule, backgroundColor: THEME.subtle, paddingHorizontal: 10 },
+  modePastille: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, backgroundColor: THEME.subtle, paddingHorizontal: 10 },
   modePastilleOn: { backgroundColor: MARCHE.accent },
   modeTxt: { marginLeft: 6, fontSize: 14, fontWeight: '700', color: THEME.ink, textAlign: 'center', flexShrink: 1 },
   modeTxtOn: { color: MARCHE.surAccent },
@@ -65,14 +65,14 @@ export const ps = creerStyles(() => ({
 
   // Créneaux
   // Jours et créneaux en pastilles (style Muscu) : fond gris clair, actif vert fluo.
-  jour: { paddingHorizontal: 16, height: TAILLES.boutonPetit, borderRadius: RAYON.pilule, marginRight: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.subtle },
+  jour: { paddingHorizontal: 16, height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, marginRight: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.subtle },
   jourOn: { backgroundColor: MARCHE.accent },
   jourTxt: { ...TYPO.boutonPetit, color: THEME.ink },
   jourTxtOn: { color: MARCHE.surAccent },
   creneau: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 12, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.border, backgroundColor: MARCHE.second, marginTop: 8 },
   creneauOn: { borderColor: MARCHE.terra, borderWidth: 1.5 },
   // Créneau horaire de Creneaux.js : pastille (ListeRetrait et Recapitulatif gardent creneau).
-  creneauPastille: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16, borderRadius: RAYON.pilule, backgroundColor: THEME.subtle, marginTop: 8 },
+  creneauPastille: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16, borderRadius: RAYON.bouton, backgroundColor: THEME.subtle, marginTop: 8 },
   creneauPastilleOn: { backgroundColor: MARCHE.accent },
   creneauTxt: { flex: 1, fontSize: 14.5, fontWeight: '600', color: THEME.ink, marginLeft: 8 },
   creneauTxtOn: { color: MARCHE.surAccent, fontWeight: '700' },
