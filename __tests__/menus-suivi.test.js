@@ -209,6 +209,10 @@ describe('jour effectif et objectifs', () => {
     const b = S.accomplissements(jour, obj, { prevus: 2, entrainement: false });
     expect(b.n).toBe(4);
     expect(b.reussi).toBe(true);
+    // Séance faite un jour de repos : la coche dit « Séance faite », pas « Jour de repos respecté ».
+    const libre = { ...jour, seance: { faite: true } };
+    expect(b.items[0]).toMatchObject({ ok: true, repos: true });
+    expect(S.accomplissements(libre, obj).items[0]).toMatchObject({ ok: true, repos: false });
     // Trois coches sans les repas ou sans l'eau (repos, pesée) : pas un jour réussi.
     expect(S.accomplissements({ ...jour, repas: [] }, obj, { entrainement: false })).toMatchObject({
       n: 3,

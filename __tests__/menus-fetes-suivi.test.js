@@ -50,7 +50,9 @@ describe("objectif d'eau : une seule règle", () => {
     expect(verresEau(2.5)).toBe(10);
     expect(verresEau(2.6)).toBe(11);
     expect(verresEau(null)).toBe(0);
-    expect(S.eauViseeLe({}, [], JOUR)).toBeNull();
+    // Sans poids : 2 L, la carte Eau reste visible (sinon la journée ne pourrait jamais être réussie).
+    expect(S.eauViseeLe({}, [], JOUR)).toBe(2);
+    expect(S.eauViseeLe(null, [], JOUR)).toBeNull();
   });
   test('la carte Eau de Muscu lit la même fonction', () => {
     const w = lire('components/menus/muscu/WeekPanel.js');
@@ -122,13 +124,14 @@ describe('deciderFete', () => {
       memoire: { paliers: [7, 30, 100] },
     });
   });
-  test("sans poids connu : la coche d'eau reste, sans fête d'eau", () => {
+  test("sans poids connu : 2 L, coche et fête d'eau ; sans fiche : la coche seule", () => {
     const s = { ...S.defaultSuivi(), jours: { [JOUR]: { eau: 16 } } };
     const eau = (fiche) => {
       const ctx = S.contexteJour(s, JOUR, { muscu: fiche, log: [] });
       return [ctx.acc.items.find((x) => x.cle === 'eau').ok, F.etatFetes(ctx, JOUR).eau];
     };
-    expect(eau({ sex: 'f', trainDays: 3 })).toEqual([true, false]);
+    expect(eau({ sex: 'f', trainDays: 3 })).toEqual([true, true]);
+    expect(eau(null)).toEqual([true, false]);
     expect(eau({ sex: 'f', age: 30, heightCm: 165, weightKg: 60, trainDays: 3 })).toEqual([true, true]);
   });
   test('première lecture : anciens paliers notés sans fête, même série rompue', () => {
