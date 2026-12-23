@@ -168,7 +168,7 @@ describe('jour effectif et objectifs', () => {
     expect(S.dernierPoids(S.defaultSuivi(), '2026-01-01', {}, 70)).toBe(70);
   });
 
-  test('objectifs : besoins Muscu (jour de séance) ou repli sur le plan', () => {
+  test('objectifs : besoins Muscu (jour de séance), sans besoins aucun objectif de calories', () => {
     const besoins = {
       kcal: 2500,
       waterL: 2.8,
@@ -183,8 +183,8 @@ describe('jour effectif et objectifs', () => {
       eauVerres: 13,
     });
     expect(S.objectifsJour(besoins, false).kcal).toBe(2400);
-    expect(S.objectifsJour(null, false, 1800, 70)).toEqual({
-      kcal: 1800,
+    expect(S.objectifsJour(null, false, 70)).toEqual({
+      kcal: 0,
       prot: 0,
       gluc: 0,
       lip: 0,
@@ -374,7 +374,27 @@ describe('contexte d’une journée', () => {
       plan,
       recetteDe: (id) => R[id],
     });
-    expect(sansFiche.objectifs.kcal).toBe(1300);
+    // Le menu prévu (1300 kcal) n'est pas un objectif personnel.
+    expect(sansFiche.objectifs.kcal).toBe(0);
+    expect(sansFiche.prevus).toHaveLength(2);
+  });
+
+  test('sans besoins personnels : kcal mangées et repas prévus, aucun objectif', () => {
+    const t = (k, o) => `${k}(${Object.entries(o || {}).filter(([c]) => c !== 'defaultValue').map(([c, v]) => `${c}=${v}`)})`;
+    const prevus = [
+      { key: '3-midi', recipeId: 'a' },
+      { key: '3-soir', recipeId: 'b' },
+    ];
+    const D10 = '2026-12-10';
+    const vide = S.defaultSuivi();
+    expect(S.repasPrevusManges(vide, D10, prevus)).toBe(0);
+    expect(S.texteKcalSansObjectif(t, 0, 0, 2)).toBe(
+      'suivi.kcalSeul(mange=0) · suivi.repasSur(x=0,count=2)'
+    );
+    const un = S.basculerRepas(vide, D10, S.repasDuPlan(prevus[0], { id: 'a', kcal: 600 }, 'A'));
+    expect(S.repasPrevusManges(un, D10, prevus)).toBe(1);
+    // Aucun repas prévu : les kcal seules.
+    expect(S.texteKcalSansObjectif(t, 450, 0, 0)).toBe('suivi.kcalSeul(mange=450)');
   });
 });
 
