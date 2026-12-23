@@ -2,8 +2,8 @@ import React from "react";
 import { resolveCategoryId } from "../../services/products";
 import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier, memeArticle, boutiqueDuGroupe } from "../../lib/panier";
 import { hydrateShops, loadShops } from "../../lib/shopsCache";
-import { ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus, champsVariantePanier } from "../../lib/variantes";
-import { clearCart, placeOrder, getMarketplaceOrderStatuses } from "../../services/orders";
+import { ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus } from "../../lib/variantes";
+import { clearCart, placeOrder, getMarketplaceOrderStatuses, getDetailCommandeServeur } from "../../services/orders";
 import { fetchAddresses, createAddress } from "../../services/addresses";
 import { getProfile } from "../../services/profile";
 import { lireCagnotte, CAGNOTTE_CHANGE } from "../../services/cagnotte";
@@ -37,6 +37,8 @@ import { createDeliveryOrder, DELIVERY_STATUS } from "../../services/delivery";
 import { addToCartApi, updateCartMetaApi, updateCartMetaAvecStatut, createOrderApi } from "../../services/payment";
 import { driveComplet, corpsDrive, codeErreur, nettoyerDrive, driveActifPourCategorie } from "../../lib/drive";
 import { estRefusSurPlaceSeul } from "../../lib/surPlaceSeul";
+import { regrouperArticles, corpsAjout, controlerAjout, corpsCommande, controlerCommande, articlesDeLaBoutique, separerCategories, slugsDuGroupe } from "../../lib/commandeRetrait";
+import { messageRefus, stockDuRefus } from "../../lib/refusCommande";
 import { StripeAvailable } from "../../services/stripeNative";
 import CardPaymentModal from "../../components/CardPaymentModal";
 import { useTranslation } from "react-i18next";
@@ -1058,8 +1060,24 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     // recréer (évite les commandes awaiting_payment fantômes). `enAttente` =
     // commandes encore valables pour ce panier (vérifiées par l'appelant).
     if (enAttente && Array.isArray(enAttente.orders) && enAttente.orders.length) {
-      setCardModalVisible(true);
-      return 'started';
+      // Commandes d'avant ce contrôle (sans `verifiee`) : relues, abandonnées si
+      // elles portent des articles non affichés. Lecture impossible ou déjà
+      // payée : reprise comme avant.
+      const choisis = cartItems.filter((_, i) => selectedCart[i]);
+      const relues = await Promise.all(enAttente.orders.map(async (o) => {
+        if (!o || o.verifiee || o.companyId == null) return o;
+        let det = null;
+        try { det = await getDetailCommandeServeur(o.orderId); } catch (_) {}
+        const c = controlerCommande(det, articlesDeLaBoutique(choisis, o));
+        if (!c.lue || c.payee) return o;
+        return c.conforme ? { ...o, verifiee: true, ...(c.montant !== null ? { montant: c.montant } : {}) } : null;
+      }));
+      if (relues.every(Boolean)) {
+        if (relues.some((o, i) => o !== enAttente.orders[i])) setPendingPayment({ ...enAttente, orders: relues });
+        setCardModalVisible(true);
+        return 'started';
+      }
+      setPendingPayment(null);
     }
     const selectedItems = cartItems.filter((_, i) => selectedCart[i]);
     if (selectedItems.length === 0) return 'local';
@@ -1076,7 +1094,16 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     // dans la même commande groupée). Tout est résolu avant le moindre ajout au panier.
     const categoryOf = {};
     for (const k of Object.keys(byCompany)) {
-      const cid = await resolveCategoryId(byCompany[k][0].category || 'product_purchase');
+      const ids = {};
+      for (const slug of slugsDuGroupe(byCompany[k])) if (!(slug in ids)) ids[slug] = await resolveCategoryId(slug);
+      const { categoryId: cid, aSeparer } = separerCategories(byCompany[k], ids);
+      // Articles de catégories différentes dans une même boutique : le serveur
+      // n'en commanderait qu'une partie, donc rien n'est créé.
+      if (aSeparer) {
+        const { cle, params } = messageRefus({ reason: 'categories_differentes' }, { boutique: byCompany[k][0].shop, noms: aSeparer });
+        setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t(cle, params) });
+        return 'error';
+      }
       // Vraies fiches mais catégorie introuvable : jamais de commande locale non payée.
       if (cid == null) {
         setPopup({ tone: 'error', title: t('cart.confirmOrder'), message: t('cart.orderCreateFailed', 'Impossible de créer la commande. Réessayez.') });
@@ -1089,13 +1116,20 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     const orders = [];
     try {
       for (const k of Object.keys(byCompany)) {
-        const group = byCompany[k];
+        const group = regrouperArticles(byCompany[k]);
         const companyId = group[0].companyId;
+        const boutique = group[0].shop || '';
+        const cartIds = [];
         for (const it of group) {
           // Option choisie (fiche à plusieurs options) : `selected_variant`, sinon
           // le serveur refuse la ligne (variant_required).
-          const r = await addToCartApi({ product_id: it.productId, company_id: companyId, quantity: it.qty || 1, order_type_key: otKeyInt, ...champsVariantePanier(it.variant) });
-          if (!r || r.status === false) throw Object.assign(new Error((r && r.message) || 'cart/add'), { refus: r });
+          const r = await addToCartApi(corpsAjout(it, otKeyInt));
+          if (!r || r.status === false) throw Object.assign(new Error((r && r.message) || 'cart/add'), { refus: r, ctx: { boutique, article: it } });
+          // Ligne du panier serveur à la quantité affichée, sinon rien n'est commandé.
+          const ligne = controlerAjout(r, it, otKeyInt);
+          if (ligne.disponible !== undefined) throw Object.assign(new Error('stock'), { refus: { reason: 'out_of_stock', quantite_retenue: ligne.disponible }, ctx: { boutique, article: it } });
+          if (ligne.introuvable) throw Object.assign(new Error('ligne'), { refus: { reason: 'commande_differente' }, ctx: { boutique } });
+          cartIds.push(ligne.id);
         }
         if (orderMode === 'delivery' && selectedAddressId) {
           try { await updateCartMetaApi(companyId, otKeyStr, { new_order_type: otKeyStr, address_id: selectedAddressId }); } catch (_) {}
@@ -1130,24 +1164,39 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
         const body = {};
         if (orderMode === 'delivery' && selectedAddressId) body.address_id = selectedAddressId;
         if (coupon && String(coupon.companyId) === k) body.coupon_code = coupon.code;
-        const oc = await createOrderApi(companyId, categoryOf[k], body);
+        const oc = await createOrderApi(companyId, categoryOf[k], corpsCommande(cartIds, body, otKeyInt));
         const orderId = (oc && (oc.order_id || (oc.data && oc.data.order_id))) || null;
-        if (!oc || oc.status === false || !orderId) throw Object.assign(new Error((oc && oc.message) || 'order/create'), { refus: oc });
+        if (!oc || oc.status === false || !orderId) throw Object.assign(new Error((oc && oc.message) || 'order/create'), { refus: oc, ctx: { boutique, articles: group } });
+        // Commande relue avant tout paiement : mêmes articles, mêmes quantités,
+        // et montant exact que l'étape de paiement débitera.
+        let det = null;
+        try { det = await getDetailCommandeServeur(orderId); } catch (_) {}
+        const controle = controlerCommande(det, group);
+        if (controle.lue && !controle.conforme) throw Object.assign(new Error('ecart'), { refus: { reason: 'commande_differente' }, ctx: { boutique } });
         // Montant exact rendu par le serveur (si présent) : affiché avant le paiement.
-        const montantBrut = [oc.total, oc.data && oc.data.total, oc.data && oc.data.total_price, oc.data && oc.data.grand_total]
+        const montantBrut = [controle.montant, oc.total, oc.data && oc.data.total, oc.data && oc.data.total_price, oc.data && oc.data.grand_total]
           .find((v) => v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v)));
         // Sous-total indicatif de la boutique (coupon déduit) : sert à répartir
         // la cagnotte quand le serveur ne rend pas le montant exact.
         const sousTotal = Math.max(0, group.reduce((s2, it) => s2 + Number(it.price || 0) * Number(it.qty || 1), 0) - (coupon && String(coupon.companyId) === k ? remiseCoupon : 0));
-        orders.push({ orderId, shopName: group[0].shop || '', companyId, sousTotal, ...(montantBrut !== undefined ? { montant: Number(montantBrut) } : {}) });
+        orders.push({ orderId, shopName: group[0].shop || '', companyId, sousTotal, ...(controle.lue ? { verifiee: true } : {}), ...(montantBrut !== undefined ? { montant: Number(montantBrut) } : {}) });
       }
     } catch (e) {
       if (e && e.driveIndispo) {
         // La boutique ne propose plus le drive : retour au retrait ordinaire.
         setDriveOn(false);
         setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t('drive.indisponible') });
-      } else if (estRefusSurPlaceSeul(e)) setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t('cart.onsiteOnly') });
-      else setPopup({ tone: 'error', title: t('cart.confirmOrder'), message: t('cart.orderCreateFailed', 'Impossible de créer la commande côté Marketplace. Réessayez.') });
+      } else {
+        // Vraie raison du refus : stock (panier mis à jour), sinon message qui
+        // nomme l'article et la boutique.
+        const refus = e && e.refus;
+        const stock = stockDuRefus(refus, e && e.ctx);
+        if (stock) await signalerRefusDeStock(stock);
+        else {
+          const { cle, params } = messageRefus(refus, e && e.ctx);
+          setPopup({ tone: refus && refus.reason ? 'info' : 'error', title: t('cart.confirmOrder'), message: t(cle, params) });
+        }
+      }
       setPendingPayment(null);
       return 'error';
     }
@@ -1170,7 +1219,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     // iOS n'empile pas deux Modals (le modal de paiement resterait invisible/bloqué).
     // L'appelant ferme la feuille PUIS ouvre le modal après un court délai.
     return 'started';
-  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot, driveActif, vehicule, fraisLivraison, deliveryTip]);
+  }, [cartItems, selectedCart, orderMode, selectedAddressId, fmtPrice, t, coupon, remiseCoupon, modeSignature, deliveryDays, selectedDateIndex, selectedSlot, driveActif, vehicule, fraisLivraison, deliveryTip, signalerRefusDeStock]);
 
   // Commandes en attente lues sans attendre un rendu (paiements enchaînés).
   const pendingPaymentRef = React.useRef(pendingPayment);
