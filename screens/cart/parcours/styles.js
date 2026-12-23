@@ -4,6 +4,12 @@ import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from '../../../components/ui/marc
 import { THEME } from '../../../components/commun/theme';
 import { creerStyles } from '../../../components/ui/apparence';
 
+// Carte produit des listes à faire glisser : la photo tient exactement dans la carte
+// (largeur moins les deux marges et le trait de 1 de chaque côté), donc toujours centrée.
+const LARGEUR_CARTE = 164;
+const MARGE_CARTE = 8;
+export const IMAGE_CARTE = LARGEUR_CARTE - 2 * MARGE_CARTE - 2;
+
 export const ps = creerStyles(() => ({
   // Sections du récapitulatif et de la livraison
   section: { backgroundColor: THEME.card, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border, padding: 16, marginTop: 12 },
@@ -108,10 +114,16 @@ export const ps = creerStyles(() => ({
   feuilleHead: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 8 },
   feuilleTitre: { flex: 1, fontWeight: '700', fontSize: 21, color: THEME.ink },
   fermer: { width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center' },
-  carteProduit: { width: 136, marginRight: 12, borderRadius: RAYON.carte, borderWidth: 1, borderColor: THEME.border, backgroundColor: MARCHE.second, padding: 16 },
+  // Carte produit : la photo remplit la largeur, à la même marge des trois côtés (IMAGE_CARTE).
+  carteProduit: { width: LARGEUR_CARTE, marginRight: 12, borderRadius: RAYON.carte, borderWidth: 1, borderColor: THEME.border, backgroundColor: MARCHE.second, padding: MARGE_CARTE },
+  carteTextes: { paddingHorizontal: 4, paddingBottom: 4 },
+  // Dernière carte d'une liste : « Voir plus ».
+  carteVoirPlus: { alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.subtle },
+  voirPlusRond: { width: 48, height: 48, borderRadius: 24, backgroundColor: MARCHE.accent, alignItems: 'center', justifyContent: 'center' },
+  voirPlusTxt: { ...TYPO.boutonPetit, color: THEME.ink, textAlign: 'center', marginTop: 12 },
   carteNom: { fontSize: 13.5, fontWeight: '700', color: THEME.ink, marginTop: 8, minHeight: 36 },
   cartePrix: { fontSize: 14, fontWeight: '800', color: THEME.ink, marginTop: 4 },
-  plus: { position: 'absolute', right: 8, top: 8, width: 32, height: 32, borderRadius: 16, backgroundColor: MARCHE.noir, alignItems: 'center', justifyContent: 'center' },
+  plus: { position: 'absolute', right: 14, top: 14, width: 32, height: 32, borderRadius: 16, backgroundColor: MARCHE.noir, alignItems: 'center', justifyContent: 'center' },
   plusOn: { backgroundColor: MARCHE.terra },
 
   // Panier flottant

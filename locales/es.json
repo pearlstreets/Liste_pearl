@@ -9,7 +9,7 @@
     "menus": "Menús",
     "acheter": "Comprar",
     "accueil": "Inicio",
-    "muscu": "Fitness"
+    "muscu": "Deporte"
   },
   "acheter": {
     "comparer": "Comparar"
@@ -467,7 +467,7 @@
     "unsavedPhotos": "Fotos de sus recetas ({{count}})",
     "unsavedLists": "Sus listas {{names}}",
     "unsavedCart": "Su carrito",
-    "unsavedMuscu": "Su sección Fitness",
+    "unsavedMuscu": "Su sección Deporte",
     "unsavedPhotosSuivi_one": "Su foto de antes / después ({{count}})",
     "unsavedPhotosSuivi_other": "Sus fotos de antes / después ({{count}})",
     "apparence": "Apariencia",
@@ -1404,14 +1404,14 @@
       "seance": "Entrenamiento del día",
       "seanceHint": "Los días de entrenamiento, a las {{heure}}, una hora antes de tu sesión habitual.",
       "seanceTitle": "Tu entrenamiento de hoy",
-      "seanceBody": "Sesión prevista a las {{heure}}. Tu programa te espera en Fitness.",
+      "seanceBody": "Sesión prevista a las {{heure}}. Tu programa te espera en Deporte.",
       "pesee": "Pesaje de la mañana",
       "peseeTitle": "Pesaje de la mañana",
       "peseeBody": "Anota tu peso de hoy en unos segundos.",
       "manqueeTitle": "Su entrenamiento",
       "manqueeBody": "Su entrenamiento está listo cuando usted quiera.",
       "repriseTitle": "¿Retomamos?",
-      "repriseBody": "Su programa le espera en Musculación, con suavidad.",
+      "repriseBody": "Su programa le espera en Deporte, con suavidad.",
       "proposeSeance": "¿Un recordatorio los días de entrenamiento?",
       "proposeSeanceAide": "Antes de su hora habitual",
       "proposeRepas": "¿Un recordatorio para preparar la comida?",
@@ -1425,14 +1425,14 @@
       "week": "Mi semana",
       "shop": "Compras",
       "discover": "Recetas",
-      "muscu": "Fitness",
+      "muscu": "Deporte",
       "today": "Hoy"
     },
     "navCourt": {
       "week": "Semana",
       "shop": "Compras",
       "discover": "Recetas",
-      "muscu": "Fitness",
+      "muscu": "Deporte",
       "today": "Hoy"
     },
     "common": {
@@ -2457,7 +2457,7 @@
       "error": "Se ha producido un error, inténtelo de nuevo."
     },
     "muscu": {
-      "title": "Musculación y nutrición",
+      "title": "Deporte y nutrición",
       "subtitle": "Su peso ideal, sus necesidades del día y qué comer, a qué hora y en qué cantidad para alcanzar su objetivo.",
       "formTitle": "Su perfil deportivo",
       "formHint": "Estos datos se quedan en su teléfono. Cuanto más precisos sean, más acertado será el programa.",
@@ -2986,6 +2986,54 @@
         "mollets-une-jambe": {
           "name": "Elevaciones de gemelos a una pierna",
           "tip": "Agárrate a un soporte, sube sobre la punta de un pie y haz una pausa arriba. No rebotes."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Perro boca abajo",
+          "tip": "Manos y pies en el suelo, empuje las caderas hacia arriba. Doble un poco las rodillas si la espalda se redondea."
+        },
+        "yoga-cobra": {
+          "name": "Cobra",
+          "tip": "Boca abajo, manos bajo los hombros, levante el pecho con suavidad. La cadera sigue en el suelo, los hombros lejos de las orejas."
+        },
+        "yoga-chat-vache": {
+          "name": "Gato y vaca",
+          "tip": "A cuatro patas, arquee la espalda al inspirar y redondéela al espirar. Siga su respiración."
+        },
+        "yoga-enfant": {
+          "name": "Postura del niño",
+          "tip": "Sentado sobre los talones, apoye la frente en el suelo y estire los brazos hacia delante. Relaje la espalda."
+        },
+        "yoga-guerrier": {
+          "name": "Guerrero",
+          "tip": "Zancada larga, rodilla delantera sobre el tobillo, brazos en horizontal. Cambie de lado."
+        },
+        "yoga-arbre": {
+          "name": "Árbol",
+          "tip": "Un pie contra el muslo o la pantorrilla, nunca contra la rodilla. Mire un punto fijo. Cambie de lado."
+        },
+        "yoga-triangle": {
+          "name": "Triángulo",
+          "tip": "Piernas separadas y rectas, baje una mano hacia el tobillo y la otra hacia el cielo. Cambie de lado."
+        },
+        "yoga-chaise": {
+          "name": "Silla",
+          "tip": "Doble las rodillas como para sentarse, brazos arriba. Mantenga el peso en los talones."
+        },
+        "yoga-fente-basse": {
+          "name": "Zancada baja",
+          "tip": "Rodilla trasera en el suelo, rodilla delantera sobre el tobillo, torso recto. Cambie de lado."
+        },
+        "yoga-bateau": {
+          "name": "Barco",
+          "tip": "En equilibrio sobre los glúteos, espalda recta, levante las piernas. Doble las rodillas si es demasiado difícil."
+        },
+        "yoga-pince-assise": {
+          "name": "Pinza sentada",
+          "tip": "Piernas al frente, inclínese desde la cadera con la espalda larga. No fuerce para tocar los pies."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Tumbado boca arriba, brazos relajados, palmas hacia arriba. Cierre los ojos y respire con calma."
         }
       },
       "muscle_pectoraux": "Pecho",
@@ -3005,14 +3053,14 @@
       "equip_poids-corps": "Peso corporal",
       "kind_poly": "Multiarticular",
       "kind_iso": "Aislamiento",
-      "hub_title": "Fitness",
+      "hub_title": "Deporte",
       "hub_tab_seance": "Sesión",
       "hub_tab_programme": "Programa",
       "hub_tab_progres": "Progreso",
       "hub_tab_nutrition": "Nutrición",
       "hub_perWeek_one": "{{count}} sesión por semana",
       "hub_perWeek_other": "{{count}} sesiones por semana",
-      "hub_welcome": "Su entrenador de musculación",
+      "hub_welcome": "Su entrenador deportivo",
       "hub_welcomeText": "Responda a unas preguntas y prepararemos su programa de entrenamiento y su alimentación.",
       "hub_f1": "Un programa a medida, según su material y su nivel",
       "hub_f2": "Sesiones guiadas, con temporizador de descanso y cargas recomendadas",
@@ -3040,6 +3088,7 @@
       "split_bas": "Tren inferior",
       "split_push": "Empuje",
       "split_pull": "Tirón",
+      "split_yoga": "Yoga",
       "split_jambes": "Piernas",
       "freeSession": "Sesión libre",
       "td_inProgress": "Sesión en curso",
@@ -3242,6 +3291,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Cardio",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Banda(s) elástica(s)",
       "equip_sac": "Saco de boxeo",
@@ -4225,6 +4275,9 @@
       "co_vide": "Elija, o déjelo al azar",
       "co_autre": "Otro ejercicio al azar",
       "co_retirer": "Quitar",
+      "co_ajouterA": "Añadir al {{jour}}",
+      "co_voirJour": "Ver el {{jour}}",
+      "nu_repas": "Sus comidas",
       "co_utiliser": "Usar mi semana",
       "co_aucunJour": "Añada al menos una sesión",
       "co_jourVide": "{{jour}}: añada ejercicios",
@@ -4440,7 +4493,7 @@
       "moins": "Menos",
       "plus": "Más",
       "peseeFaite": "Peso guardado",
-      "peseeMuscu": "Peso tomado de Musculación",
+      "peseeMuscu": "Peso tomado de Deporte",
       "enregistrerPoids": "Guardar este peso",
       "eau": "Agua",
       "objectifVerres": "Objetivo {{n}} vasos",
@@ -4494,7 +4547,7 @@
       "repos": "Día de descanso, ninguna sesión prevista.",
       "marquerSeance": "Marcar como hecha",
       "annulerSeance": "Anular la sesión",
-      "ouvrirSeance": "Abrir Musculación",
+      "ouvrirSeance": "Abrir Deporte",
       "accompli": "Lo que se ha logrado",
       "acc_seance": "Sesión hecha",
       "accRepos": "Día de descanso respetado",
@@ -4705,7 +4758,7 @@
       "suivie": "Persona en seguimiento",
       "ajouter": "Añadir una persona",
       "ajouterTitre": "¿A quién desea seguir?",
-      "ajouterAide": "Elija a alguien de su hogar o añada a una persona nueva. Su seguimiento y su ficha de Muscu estarán separados de los suyos.",
+      "ajouterAide": "Elija a alguien de su hogar o añada a una persona nueva. Su seguimiento y su ficha de Deporte estarán separados de los suyos.",
       "nouvelle": "Persona nueva",
       "sansPrenom": "Persona sin nombre",
       "prenom": "Nombre",
@@ -4718,17 +4771,17 @@
       "erreurAjout": "No se pudo añadir a esta persona. Inténtelo de nuevo.",
       "erreurLimite": "Ya sigue al número de personas incluido en su suscripción.",
       "pearlOneTitre": "Siga a una 2.ª persona con Pearl One",
-      "pearlOneTexte": "Con Pearl One, sigue a una segunda persona de su hogar, con su propio seguimiento y su propia ficha de Muscu.",
+      "pearlOneTexte": "Con Pearl One, sigue a una segunda persona de su hogar, con su propio seguimiento y su propia ficha de Deporte.",
       "pearlOneBouton": "Descubrir Pearl One",
       "lectureTitre": "Seguimiento de {{prenom}} en solo lectura",
       "lectureTexte": "Los datos de {{prenom}} se conservan. Para modificarlos se necesita Pearl One.",
       "poidsDe": "Peso de {{prenom}}",
       "seanceDe": "Sesión de {{prenom}}",
       "reinitTitre": "Seguimiento por persona",
-      "reinitAide": "Borra el seguimiento, la ficha de Muscu, el programa y las sesiones de una sola persona.",
+      "reinitAide": "Borra el seguimiento, la ficha de Deporte, el programa y las sesiones de una sola persona.",
       "reinitBouton": "Restablecer el seguimiento de {{prenom}}",
       "reinitConfirmTitre": "¿Restablecer el seguimiento de {{prenom}}?",
-      "reinitConfirmTexte": "Se borrarán el seguimiento, la ficha de Muscu, el programa y las sesiones de {{prenom}}. Las demás personas y su hogar no cambian. Esta acción es definitiva.",
+      "reinitConfirmTexte": "Se borrarán el seguimiento, la ficha de Deporte, el programa y las sesiones de {{prenom}}. Las demás personas y su hogar no cambian. Esta acción es definitiva.",
       "reinitOk": "Restablecer",
       "reinitErreur": "No se pudo restablecer. Inténtelo de nuevo.",
       "reinitNote": "Una persona adicional restablecida deja de seguirse; podrá añadirla de nuevo.",

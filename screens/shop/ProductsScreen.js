@@ -109,7 +109,7 @@ const prodStyles = creerStyles(() => ({
   grandLabel: { fontSize: 15, fontWeight: '600', color: THEME.ink },
   grandValue: { fontSize: 15, fontWeight: '600', color: THEME.brand },
 
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 48 },
+  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 48, paddingVertical: 24 },
   emptyTitle: { fontSize: 18, fontWeight: '700', color: THEME.ink, textAlign: 'center' },
   emptyHint: { fontSize: 13, color: THEME.muted, textAlign: 'center', marginTop: 8, lineHeight: 19 },
 

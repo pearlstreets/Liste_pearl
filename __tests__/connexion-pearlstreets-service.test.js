@@ -91,6 +91,51 @@ test('code invalide et délai dépassé', async () => {
   expect(recus.filter((r) => r.erreur)).toEqual([{ erreur: 'code_invalide' }, { erreur: 'timeout' }]);
 });
 
+describe('réseau coupé au retour dans l app', () => {
+  const coupure = () => Object.assign(new Error('réseau'), { name: 'TypeError', code: 'RESEAU' });
+  beforeEach(() => { jest.useFakeTimers(); apiJsonWithStatus.mockReset(); });
+  afterEach(() => { jest.useRealTimers(); apiJsonWithStatus.mockReset(); });
+
+  async function revenir(svc, state) {
+    const recus = [];
+    svc.ecouterConnexionPearlStreets((r) => recus.push(r));
+    const p = svc.traiterLienPearlStreets(`https://pearlstreets.com/list-connexion/retour?code=R&state=${state}`);
+    await jest.advanceTimersByTimeAsync(10000);
+    await p;
+    return recus;
+  }
+
+  test('premier essai coupé : le même code est renvoyé et la personne est connectée', async () => {
+    const svc = charger();
+    const { state } = await demarrer(svc);
+    apiJsonWithStatus.mockRejectedValueOnce(coupure())
+      .mockResolvedValueOnce({ ok: true, status: 200, data: { status: true, access_token: 'a' } });
+    const recus = await revenir(svc, state);
+    expect(apiJsonWithStatus).toHaveBeenCalledTimes(2);
+    expect(apiJsonWithStatus.mock.calls[1]).toEqual(apiJsonWithStatus.mock.calls[0]);
+    expect(recus).toContainEqual({ ok: true });
+    expect(recus.filter((r) => r.erreur)).toEqual([]);
+  });
+
+  test('toujours coupé : quatre essais puis échec annoncé', async () => {
+    const svc = charger();
+    const { state } = await demarrer(svc);
+    apiJsonWithStatus.mockImplementation(async () => { throw coupure(); });
+    const recus = await revenir(svc, state);
+    expect(apiJsonWithStatus).toHaveBeenCalledTimes(4);
+    expect(recus.filter((r) => r.erreur)).toEqual([{ erreur: 'echec' }]);
+  });
+
+  test('délai dépassé ou code refusé : aucun nouvel essai', async () => {
+    const svc = charger();
+    const { state } = await demarrer(svc);
+    apiJsonWithStatus.mockRejectedValueOnce(Object.assign(new Error('délai'), { name: 'AbortError', code: 'TIMEOUT' }));
+    const recus = await revenir(svc, state);
+    expect(apiJsonWithStatus).toHaveBeenCalledTimes(1);
+    expect(recus.filter((r) => r.erreur)).toEqual([{ erreur: 'timeout' }]);
+  });
+});
+
 test('aucune demande en cours : lien ignoré sans message', async () => {
   const svc = charger();
   const recus = [];

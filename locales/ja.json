@@ -9,7 +9,7 @@
     "menus": "メニュー",
     "acheter": "購入",
     "accueil": "ホーム",
-    "muscu": "筋トレ"
+    "muscu": "スポーツ"
   },
   "acheter": {
     "comparer": "比較"
@@ -467,7 +467,7 @@
     "unsavedPhotos": "レシピの写真（{{count}}）",
     "unsavedLists": "リスト {{names}}",
     "unsavedCart": "カート",
-    "unsavedMuscu": "筋トレセクション",
+    "unsavedMuscu": "スポーツセクション",
     "unsavedPhotosSuivi_one": "ビフォー・アフター写真（{{count}}）",
     "unsavedPhotosSuivi_other": "ビフォー・アフター写真（{{count}}）",
     "apparence": "外観",
@@ -1404,14 +1404,14 @@
       "seance": "今日のトレーニング",
       "seanceHint": "トレーニング日の {{heure}}、いつものトレーニングの1時間前にお知らせします。",
       "seanceTitle": "今日のトレーニング",
-      "seanceBody": "{{heure}} にトレーニング予定です。筋トレでプログラムが待っています。",
+      "seanceBody": "{{heure}} にトレーニング予定です。スポーツでプログラムが待っています。",
       "pesee": "朝の体重測定",
       "peseeTitle": "朝の体重測定",
       "peseeBody": "今日の体重を数秒で記録しましょう。",
       "manqueeTitle": "トレーニング",
       "manqueeBody": "トレーニングの準備ができています。お好きなときにどうぞ。",
       "repriseTitle": "再開しませんか？",
-      "repriseBody": "筋トレでプログラムが待っています。無理なくどうぞ。",
+      "repriseBody": "スポーツでプログラムが待っています。無理なくどうぞ。",
       "proposeSeance": "トレーニングの日にお知らせしますか？",
       "proposeSeanceAide": "いつもの時間の前にお知らせします",
       "proposeRepas": "食事の準備をお知らせしますか？",
@@ -1425,14 +1425,14 @@
       "week": "私の週間",
       "shop": "買い物",
       "discover": "レシピ",
-      "muscu": "筋トレ",
+      "muscu": "スポーツ",
       "today": "今日"
     },
     "navCourt": {
       "week": "週間",
       "shop": "買い物",
       "discover": "レシピ",
-      "muscu": "筋トレ",
+      "muscu": "スポーツ",
       "today": "今日"
     },
     "common": {
@@ -2455,7 +2455,7 @@
       "error": "エラーが発生しました。もう一度お試しください。"
     },
     "muscu": {
-      "title": "筋トレと栄養",
+      "title": "スポーツと栄養",
       "subtitle": "理想体重、1日に必要な量、目標達成のために何をいつどれだけ食べるかをご案内します。",
       "formTitle": "あなたのスポーツプロフィール",
       "formHint": "この情報はお使いのスマートフォンにのみ保存されます。正確なほど、プログラムも適切になります。",
@@ -2984,6 +2984,54 @@
         "mollets-une-jambe": {
           "name": "片脚カーフレイズ",
           "tip": "支えにつかまり、片足のつま先で立ち上がり、上で少し止めます。反動を使わないでください。"
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "下を向いた犬のポーズ",
+          "tip": "手と足を床につけ、お尻を高く押し上げます。背中が丸まるときはひざを少し曲げましょう。"
+        },
+        "yoga-cobra": {
+          "name": "コブラのポーズ",
+          "tip": "うつ伏せで肩の下に手を置き、胸をゆっくり起こします。骨盤は床につけ、肩は耳から離します。"
+        },
+        "yoga-chat-vache": {
+          "name": "猫と牛のポーズ",
+          "tip": "四つんばいで、息を吸いながら背中を反らし、吐きながら丸めます。呼吸に合わせましょう。"
+        },
+        "yoga-enfant": {
+          "name": "子どものポーズ",
+          "tip": "かかとの上に座り、額を床につけて腕を前に伸ばします。背中の力を抜きましょう。"
+        },
+        "yoga-guerrier": {
+          "name": "戦士のポーズ",
+          "tip": "大きく踏み出し、前のひざを足首の真上に、腕は水平に伸ばします。反対側も行います。"
+        },
+        "yoga-arbre": {
+          "name": "木のポーズ",
+          "tip": "足の裏を太ももかふくらはぎに当てます。ひざには当てません。一点を見つめ、反対側も行います。"
+        },
+        "yoga-triangle": {
+          "name": "三角のポーズ",
+          "tip": "脚を大きく開いて伸ばし、片手を足首へ、もう片方を空へ。反対側も行います。"
+        },
+        "yoga-chaise": {
+          "name": "椅子のポーズ",
+          "tip": "椅子に座るようにひざを曲げ、腕を上げます。体重はかかとに乗せましょう。"
+        },
+        "yoga-fente-basse": {
+          "name": "ローランジ",
+          "tip": "後ろのひざを床につけ、前のひざは足首の真上に、上体はまっすぐ。反対側も行います。"
+        },
+        "yoga-bateau": {
+          "name": "舟のポーズ",
+          "tip": "お尻でバランスをとり、背中を伸ばして脚を上げます。きついときはひざを曲げたままで大丈夫です。"
+        },
+        "yoga-pince-assise": {
+          "name": "座った前屈",
+          "tip": "脚を前に伸ばし、背中を長く保って股関節から倒します。無理に足に触れなくてかまいません。"
+        },
+        "yoga-savasana": {
+          "name": "シャバーサナ",
+          "tip": "仰向けになり、腕の力を抜いて手のひらを上に。目を閉じて静かに呼吸します。"
         }
       },
       "muscle_pectoraux": "胸",
@@ -3003,14 +3051,14 @@
       "equip_poids-corps": "自重",
       "kind_poly": "多関節",
       "kind_iso": "単関節",
-      "hub_title": "筋トレ",
+      "hub_title": "スポーツ",
       "hub_tab_seance": "セッション",
       "hub_tab_programme": "プログラム",
       "hub_tab_progres": "成長",
       "hub_tab_nutrition": "栄養",
       "hub_perWeek_other": "週{{count}}回のセッション",
       "hub_perWeek_one": "週{{count}}回のセッション",
-      "hub_welcome": "あなたの筋トレコーチ",
+      "hub_welcome": "あなたのスポーツコーチ",
       "hub_welcomeText": "いくつかの質問にお答えいただくと、トレーニングプログラムと食事をご用意します。",
       "hub_f1": "器具とレベルに合わせたオーダーメイドのプログラム",
       "hub_f2": "休憩タイマーとおすすめ重量付きのガイド付きセッション",
@@ -3038,6 +3086,7 @@
       "split_bas": "下半身",
       "split_push": "プッシュ",
       "split_pull": "プル",
+      "split_yoga": "ヨガ",
       "split_jambes": "脚",
       "freeSession": "フリーセッション",
       "td_inProgress": "セッション中",
@@ -3240,6 +3289,7 @@
       "ed_setSec": "{{s}}秒",
       "ed_setSecKg": "{{s}}秒、{{kg}} kg",
       "muscle_cardio": "有酸素",
+      "muscle_yoga": "ヨガ",
       "equip_kettlebell": "ケトルベル",
       "equip_elastique": "チューブ",
       "equip_sac": "サンドバッグ",
@@ -4223,6 +4273,9 @@
       "co_vide": "自分で選ぶか、ランダムに任せましょう",
       "co_autre": "別の種目をランダムに選ぶ",
       "co_retirer": "削除",
+      "co_ajouterA": "{{jour}}に追加",
+      "co_voirJour": "{{jour}}を見る",
+      "nu_repas": "食事",
       "co_utiliser": "この週を使う",
       "co_aucunJour": "トレーニングを1つ以上追加してください",
       "co_jourVide": "{{jour}}：種目を追加してください",
@@ -4438,7 +4491,7 @@
       "moins": "減らす",
       "plus": "増やす",
       "peseeFaite": "体重を記録しました",
-      "peseeMuscu": "筋トレの体重を使用",
+      "peseeMuscu": "スポーツの体重を使用",
       "enregistrerPoids": "この体重を保存",
       "eau": "水分",
       "objectifVerres": "目標 {{n}} 杯",
@@ -4492,7 +4545,7 @@
       "repos": "休息日、トレーニングの予定はありません。",
       "marquerSeance": "完了にする",
       "annulerSeance": "記録を取り消す",
-      "ouvrirSeance": "筋トレを開く",
+      "ouvrirSeance": "スポーツを開く",
       "accompli": "達成したこと",
       "acc_seance": "トレーニング完了",
       "accRepos": "休息日",
@@ -4703,7 +4756,7 @@
       "suivie": "記録する人",
       "ajouter": "人を追加",
       "ajouterTitre": "どなたを記録しますか。",
-      "ajouterAide": "世帯の中から選ぶか、新しい人を追加してください。その人の記録とMuscuプロフィールは、あなたのものとは別に管理されます。",
+      "ajouterAide": "世帯の中から選ぶか、新しい人を追加してください。その人の記録とスポーツプロフィールは、あなたのものとは別に管理されます。",
       "nouvelle": "新しい人",
       "sansPrenom": "名前のない人",
       "prenom": "名前",
@@ -4716,17 +4769,17 @@
       "erreurAjout": "この人を追加できませんでした。もう一度お試しください。",
       "erreurLimite": "ご契約に含まれる人数をすでに記録しています。",
       "pearlOneTitre": "Pearl Oneで2人目も記録",
-      "pearlOneTexte": "Pearl Oneなら、世帯のもう1人を、専用の記録とMuscuプロフィールで管理できます。",
+      "pearlOneTexte": "Pearl Oneなら、世帯のもう1人を、専用の記録とスポーツプロフィールで管理できます。",
       "pearlOneBouton": "Pearl Oneを見る",
       "lectureTitre": "{{prenom}}さんの記録は閲覧のみ",
       "lectureTexte": "{{prenom}}さんのデータは保存されています。編集するにはPearl Oneが必要です。",
       "poidsDe": "{{prenom}}さんの体重",
       "seanceDe": "{{prenom}}さんのセッション",
       "reinitTitre": "人ごとの記録",
-      "reinitAide": "1人分の記録、Muscuプロフィール、プログラム、セッションだけを消去します。",
+      "reinitAide": "1人分の記録、スポーツプロフィール、プログラム、セッションだけを消去します。",
       "reinitBouton": "{{prenom}}さんの記録をリセット",
       "reinitConfirmTitre": "{{prenom}}さんの記録をリセットしますか。",
-      "reinitConfirmTexte": "{{prenom}}さんの記録、Muscuプロフィール、プログラム、セッションが消去されます。他の人や世帯は変わりません。この操作は元に戻せません。",
+      "reinitConfirmTexte": "{{prenom}}さんの記録、スポーツプロフィール、プログラム、セッションが消去されます。他の人や世帯は変わりません。この操作は元に戻せません。",
       "reinitOk": "リセット",
       "reinitErreur": "リセットできませんでした。もう一度お試しください。",
       "reinitNote": "リセットした追加の人は記録の対象から外れます。再び追加できます。",

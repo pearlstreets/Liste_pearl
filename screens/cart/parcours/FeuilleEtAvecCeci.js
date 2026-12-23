@@ -10,7 +10,7 @@ import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import { VignetteProduit } from '../../shop/ImageProduit';
 import { useGlisserPourFermer, ZoneFermer } from '../../../components/ui/GlisserPourFermer';
-import { ps } from './styles';
+import { ps, IMAGE_CARTE } from './styles';
 
 export default function FeuilleEtAvecCeci({ visible, suggestions, onAjouter, onFinaliser, onFermer, totalLabel, fmtPrice, t }) {
   const insets = useSafeAreaInsets();
@@ -40,7 +40,7 @@ export default function FeuilleEtAvecCeci({ visible, suggestions, onAjouter, onF
               const fait = !!ajoutes[String(p.id)];
               return (
                 <View key={String(p.id)} style={ps.carteProduit}>
-                  <VignetteProduit uri={p.image} name={p.name} size={114} />
+                  <VignetteProduit uri={p.image} name={p.name} size={IMAGE_CARTE} />
                   <TouchableOpacity
                     onPress={() => { if (fait) return; setAjoutes((a) => ({ ...a, [String(p.id)]: true })); onAjouter(p); }}
                     activeOpacity={0.85}
@@ -50,8 +50,10 @@ export default function FeuilleEtAvecCeci({ visible, suggestions, onAjouter, onF
                     accessibilityLabel={fait ? t('cart.inCart', 'Dans le panier') : t('commande.ajouterProduit', { produit: p.name })}>
                     <Ionicons name={fait ? 'checkmark' : 'add'} size={20} color={MARCHE.blanc} />
                   </TouchableOpacity>
-                  <Text style={ps.carteNom} numberOfLines={2}>{p.name}</Text>
-                  <Text style={ps.cartePrix}>{fmtPrice(Number(p.price) || 0)}</Text>
+                  <View style={ps.carteTextes}>
+                    <Text style={ps.carteNom} numberOfLines={2}>{p.name}</Text>
+                    <Text style={ps.cartePrix}>{fmtPrice(Number(p.price) || 0)}</Text>
+                  </View>
                 </View>
               );
             })}

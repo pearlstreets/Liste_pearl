@@ -19,8 +19,8 @@ export const cartStyles = creerStyles(() => ({
   // Acheter : « Mes commandes » en petite ligne tout en bas du Panier, après le contenu.
   lienCommandesBas: { flexDirection: 'row', alignItems: 'center', minHeight: 48, marginHorizontal: TAILLES.marge, marginTop: 16, paddingVertical: 8, borderTopWidth: 1, borderTopColor: THEME.border, gap: 10 },
   lienCommandesBasTxt: { ...TYPO.corps, color: THEME.muted, flex: 1 },
-  // Panier vide (Acheter) : la cagnotte seule, si elle n'est pas vide.
-  ligneEtat: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
+  // Panier vide (Acheter) : la cagnotte seule, si elle n'est pas vide, centrée comme les puces dessous.
+  ligneEtat: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 4 },
   // Panier garni (Acheter) : « Dans le panier (n) · total ».
   titrePanierBloc: { alignSelf: 'stretch', alignItems: 'flex-start', paddingRight: 8 },
   titrePanier: { ...TYPO.titreSection, color: THEME.ink },

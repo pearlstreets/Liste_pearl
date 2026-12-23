@@ -1,7 +1,7 @@
 import React from "react";
 import { getProductOptions, prefetchShopOptions, getShopCatalogue } from "../../services/products";
 import { optionDOffice } from "../../lib/variantes";
-import { loadShops, peekShops, hydrateShops, enrichirBoutiques, hydrateInfosBoutiques, loadInfosBoutiques, ajouterInfos, trierBoutiques, distanceKm } from "../../lib/shopsCache";
+import { loadShops, peekShops, hydrateShops, enrichirBoutiques, hydrateInfosBoutiques, loadInfosBoutiques, peekInfosBoutiques, ajouterInfos, trierBoutiques, distanceKm } from "../../lib/shopsCache";
 import { fetchAddresses } from "../../services/addresses";
 import * as Location from "expo-location";
 import InfosCarteBoutique, { LigneOuverture, libelleDistance } from "./InfosCarteBoutique";
@@ -94,7 +94,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   React.useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); }, []);
   // Horaires / position / rayon des boutiques (serveur récent), position de l'utilisateur
   // (GPS déjà autorisé, sinon adresse par défaut), tri par distance et filtre « Ouvert maintenant ».
-  const [infos, setInfos] = React.useState(null);
+  const [infos, setInfos] = React.useState(() => peekInfosBoutiques());
   const [position, setPosition] = React.useState(null); // { latitude, longitude, source: 'gps' | 'adresse' }
   const [triProche, setTriProche] = React.useState(true);
   // « Près de moi » touché : position GPS en cours de lecture (puce montrée active).

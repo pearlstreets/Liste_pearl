@@ -138,7 +138,7 @@ const EditLine = memo(function EditLine({ x, sets, first, onOpen, onSets }) {
   );
 });
 
-export default function ProgramPanel() {
+export default function ProgramPanel({ onReinitialiser }) {
   const {
     t,
     program,
@@ -206,13 +206,6 @@ export default function ProgramPanel() {
       return 0;
     }
   }, [profile, sport]);
-
-  // Recréer : tout de suite, l'ancien programme est gardé (« Annuler » et « Programmes précédents »).
-  const recreer = useCallback(() => {
-    setEdit(null);
-    setDayEdit(null);
-    regenerate();
-  }, [regenerate]);
 
   // Semaine type : même répartition que « Ma semaine » (weekPlan) ; un jour déjà fait montre la séance faite.
   // Aujourd'hui suit minuit et le retour dans l'app (today vient du contexte).
@@ -678,7 +671,9 @@ export default function ProgramPanel() {
             onPress={() => setMaterielOpen(true)}
           />
         ) : null}
-        <GhostButton label={t('muscu.pg_regenerate')} icon="refresh" onPress={recreer} />
+        {!lecture && onReinitialiser ? (
+          <GhostButton label={t('muscu.pr_enCoursReset')} icon="refresh" onPress={onReinitialiser} />
+        ) : null}
       </View>
 
       {/* Mention santé courte, non bloquante, sous le programme (même texte que l'onboarding). */}

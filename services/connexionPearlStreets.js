@@ -22,6 +22,10 @@ import { purgerSessionSiNonConservee } from '../screens/auth/session';
 const CLE_ATTENTE = 'PEARL_STREETS_CONNEXION';
 const CHEMIN_ECHANGE = '/user/list-link/redeem/';
 const DELAI_ECHANGE_MS = 15000;
+// Retour au premier plan : iOS coupe les connexions restées ouvertes, la première
+// requête échoue aussitôt (« connexion perdue ») sans atteindre le serveur. Pauses
+// avant chaque nouvel essai de l'échange, sur erreur réseau seulement.
+const PAUSES_ECHANGE_MS = [400, 1200, 2500];
 
 // Android : le lien part à l'activité de l'app Pearl Streets NOMMÉE (paquet
 // + classe), jamais au premier venu qui déclare le schéma pearlstreets:// ;
@@ -174,6 +178,21 @@ export function erreurEchange(reponse) {
   return 'echec';
 }
 
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Échange du code, repris si le réseau a coupé (code 'RESEAU'). Délai dépassé : pas
+// de reprise, le serveur a pu consommer le code.
+async function echangerCode(corps) {
+  for (let essai = 0; ; essai += 1) {
+    try {
+      return await apiJsonWithStatus('POST', CHEMIN_ECHANGE, corps, { timeoutMs: DELAI_ECHANGE_MS });
+    } catch (e) {
+      if (!e || e.code !== 'RESEAU' || essai >= PAUSES_ECHANGE_MS.length) throw e;
+      await attendre(PAUSES_ECHANGE_MS[essai]);
+    }
+  }
+}
+
 // Lien de retour reçu (pearl-list:// ou lien universel https, démarrage à froid ou app ouverte).
 export async function traiterLienPearlStreets(url) {
   const retour = lireRetour(url);
@@ -198,7 +217,7 @@ export async function traiterLienPearlStreets(url) {
   try {
     // « Rester connecté » décoché : la purge du démarrage passe AVANT les jetons neufs.
     await purgerSessionSiNonConservee();
-    const rep = await apiJsonWithStatus('POST', CHEMIN_ECHANGE, { code: retour.code, verifier: attente.verifier }, { timeoutMs: DELAI_ECHANGE_MS });
+    const rep = await echangerCode({ code: retour.code, verifier: attente.verifier });
     const err = erreurEchange(rep);
     if (err) resultat = { erreur: err };
     else {

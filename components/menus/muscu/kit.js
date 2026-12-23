@@ -150,6 +150,7 @@ const MUSCLE_TINT_CLAIR = {
   mollets: ['#EEF2F5', '#55697A'],
   abdos: ['#FFF8D6', '#A88400'],
   cardio: ['#FFEDE5', '#E0592A'],
+  yoga: ['#E6F5F1', '#1F8A70'],
 };
 const MUSCLE_TINT_SOMBRE = {
   pectoraux: ['#24262A', '#D9534F'],
@@ -163,6 +164,7 @@ const MUSCLE_TINT_SOMBRE = {
   mollets: ['#24262A', '#55697A'],
   abdos: ['#24262A', '#A88400'],
   cardio: ['#24262A', '#E0592A'],
+  yoga: ['#24262A', '#1F8A70'],
 };
 export const MUSCLE_TINT = { ...(SOMBRE ? MUSCLE_TINT_SOMBRE : MUSCLE_TINT_CLAIR) };
 export const muscleColor = (m) => (MUSCLE_TINT[m] || [SOMBRE ? '#24262A' : '#F1F4F0', T.muted])[1];
@@ -355,7 +357,8 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
 /** Feuille qui monte du bas, avec poignée, titre et bouton fermer. */
 // cache : feuille gardée ouverte (rien n'est perdu) mais invisible, quand une autre feuille la remplace
 // (résultats d'une demande) : un seul voile à l'écran.
-export function Sheet({ visible, onClose, title, children, footer, full, cache, sombre, surtitre }) {
+// defilement : réglages de la liste (onScroll...), pour une longue galerie affichée au fur et à mesure.
+export function Sheet({ visible, onClose, title, children, footer, full, cache, sombre, surtitre, defilement }) {
   const insets = useSafeAreaInsets();
   const t = useT();
   const closeLabel = t('common.close');
@@ -436,6 +439,7 @@ export function Sheet({ visible, onClose, title, children, footer, full, cache, 
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="none"
             showsVerticalScrollIndicator={false}
+            {...defilement}
           >
             {children}
           </ScrollView>

@@ -141,12 +141,16 @@ describe('tirage', () => {
         expect(ex(id).variantOnly).toBeFalsy();
         expect(ex(id).custom).toBeFalsy();
       });
-      // polyarticulaires avant isolations, trois exercices au plus par muscle
+      // polyarticulaires avant isolations, trois exercices au plus par muscle (yoga : postures seulement)
       const types = l.map((id) => ex(id).kind);
       expect(types).toEqual([...types].sort((a, b) => (a === b ? 0 : a === 'poly' ? -1 : 1)));
       const par = {};
       l.forEach((id) => (par[ex(id).muscle] = (par[ex(id).muscle] || 0) + 1));
-      expect(Math.max(...Object.values(par))).toBeLessThanOrEqual(3);
+      if (split === 'yoga') expect(Object.keys(par)).toEqual(['yoga']);
+      else {
+        expect(par.yoga).toBeUndefined();
+        expect(Math.max(...Object.values(par))).toBeLessThanOrEqual(3);
+      }
     }
   });
   test('un nouveau tirage change vraiment la séance', () => {
@@ -324,6 +328,29 @@ describe('semaine de montée', () => {
             ['dips', 'dips-banc', 'pompes'].forEach((id) => (j = ajouterExercice(j, 0, id, pr)));
             sansDoublon();
           }
+  });
+  test('yoga : la semaine de montée garde les postures, sans musculation ajoutée', () => {
+    for (const level of ['debutant', 'avance']) {
+      const pr = profil({ level });
+      const c = { ...ctx({}, SALLE, 4), profile: pr };
+      let j = tirerSemaine(changerTheme(depart([0, 2, 4]), 2, 'yoga', c), c);
+      const attendu = ids(j[2]);
+      const jour = montee(programmeDe(j, pr, 1), pr, SALLE).program.days[1];
+      expect(jour.split).toBe('yoga');
+      expect(ids(jour)).toEqual(attendu);
+      jour.exercises.forEach((x) => expect(x).toMatchObject({ sets: 2, repsMin: 30, rest: 15 }));
+      // De retour sur « Tout » : les postures laissent la place à la musculation.
+      j = changerTheme(j, 2, 'full', c);
+      expect(ids(j[2]).some((id) => ex(id).muscle === 'yoga')).toBe(false);
+      expect(j[2].exercises.length).toBeGreaterThan(0);
+    }
+  });
+  test('yoga : jamais dans un programme créé tout seul', () => {
+    for (const place of ['salle', 'maison', 'poids-corps'])
+      for (let days = 1; days <= 6; days++)
+        buildProgram({ days, place, goal: 'recompo' }).days.forEach((d) =>
+          expect(ids(d).some((id) => ex(id).muscle === 'yoga')).toBe(false)
+        );
   });
   test('sans `fixe`, la rotation ne change pas', () => {
     const p = buildProgram({ days: 3 });

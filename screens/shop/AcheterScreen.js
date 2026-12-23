@@ -379,7 +379,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
 
 const styles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 8, paddingBottom: 4 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 8 },
   segment: { flex: 1, flexDirection: 'row', backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, borderRadius: RAYON.segment, padding: 4 },
   segBtn: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit - 4, borderRadius: RAYON.segmentInterieur, paddingHorizontal: 8 },
   segBtnOn: { backgroundColor: MARCHE.accent },
@@ -391,7 +391,7 @@ const styles = creerStyles(() => ({
   // « À acheter » : titre et choix de la source (Ma liste ou Menus) sur une ligne, à la marge des pages.
   ligneSources: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', paddingHorizontal: TAILLES.marge, marginTop: 20, marginBottom: 12, columnGap: 8, rowGap: 8 },
   // Panier vide : les puces seules, centrées juste sous le segment.
-  ligneSourcesEnTete: { marginTop: 8, justifyContent: 'center' },
+  ligneSourcesEnTete: { marginTop: 16, marginBottom: 16, justifyContent: 'center' },
   titreSection: { ...TYPO.titreSection, color: THEME.ink, flexShrink: 1, marginRight: 'auto' },
   // État vide unique du Panier : centré, cercle vert fluo, deux boutons (plein puis contour).
   accueil: { minHeight: 380, alignItems: 'center', justifyContent: 'center', paddingHorizontal: TAILLES.marge + 8, paddingVertical: 24 },

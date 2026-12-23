@@ -70,6 +70,17 @@ export function champsOuverture(u, company) {
   };
 }
 
+/** Plages de la semaine (minutes, lundi d'abord) et décalage de l'heure du lieu ; {} si illisible. */
+function semaineOuverture(l) {
+  const s = l.semaine;
+  const decalage = nombre(l.decalage_min);
+  if (!Array.isArray(s) || s.length !== 7 || decalage === null) return {};
+  const semaine = s.map((jour) =>
+    (Array.isArray(jour) ? jour : []).filter((p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && p[1] > p[0])
+  );
+  return semaine.some((j) => j.length) ? { semaine, decalageMin: decalage } : {};
+}
+
 /**
  * Horaires et positions de toutes les boutiques : [{ id, isOpenNow, opensAt, closesAt, latitude,
  * longitude, deliveryRadiusKm }], seulement celles qui portent au moins un champ connu. Route
@@ -92,7 +103,7 @@ export async function getShopsInfos() {
     const ch = champsOuverture(l, null);
     if (Object.values(ch).every((v) => v === null)) return;
     vus.add(String(l.id));
-    out.push({ id: l.id, ...ch });
+    out.push({ id: l.id, ...ch, ...semaineOuverture(l) });
   });
   return out;
 }

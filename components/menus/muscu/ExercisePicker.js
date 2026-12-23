@@ -2,16 +2,21 @@
 // Utilisé par la séance en cours, l'éditeur de programme et la bibliothèque d'exercices.
 // exclude : exercices déjà là (séance ou journée), retirés de la liste pour ne pas les ajouter deux fois.
 // browse : bibliothèque, un appui ouvre la fiche (flèche au lieu du « + »).
+// galerie : grandes images sur deux colonnes, plusieurs ajouts sans fermer. choisis = exercices déjà pris (coche
+// verte, un nouvel appui les retire) ; onPick(id) est appelé dans les deux cas ; plein = plus de place ; pied =
+// barre du bas ; ajouterLabel = bouton de la fiche. Un appui sur l'image montre le mouvement en grand.
 // « Créer un exercice » : formulaire dans la même feuille ; l'exercice créé est choisi tout de suite.
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { Sheet, MuscleTag, MUSCLE_TINT, ChipToggle, A, keyboardDone, a11yLabel } from './kit';
+import { Sheet, MuscleTag, MUSCLE_TINT, ChipToggle, BlackButton, A, keyboardDone, a11yLabel } from './kit';
 import { Field } from '../ui';
 import { RAYON, TAILLES, ESPACE } from '../../ui/marche';
 import { useMuscu } from './MuscuContext';
 import { MUSCLES, exercisesFor, allExercises, customExercises } from '../../../lib/menus/muscuExercises';
 import CreerExercice from './CreerExercice';
+import ExerciseDetail from './ExerciseDetail';
+import ExerciseTile, { GRILLE, COLONNE } from './ExerciseTile';
 import { norm } from '../../../lib/menus/util';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -49,6 +54,9 @@ const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress, browse }) 
   );
 });
 
+// Galerie : tuiles affichées d'abord, puis ajoutées à chaque approche du bas (images légères en mémoire).
+const PAQUET = 16;
+
 export default function ExercisePicker({
   visible,
   onClose,
@@ -57,12 +65,19 @@ export default function ExercisePicker({
   title,
   exclude,
   browse,
+  galerie,
+  choisis,
+  plein,
+  pied,
+  ajouterLabel,
 }) {
   const { t, exName, muscleName } = useMuscu();
   const [query, setQuery] = useState('');
   const [muscle, setMuscle] = useState(null);
   const [mine, setMine] = useState(true);
   const [creer, setCreer] = useState(false);
+  const [fiche, setFiche] = useState(null);
+  const [montrees, setMontrees] = useState(PAQUET);
   // Change après une création : la liste relit la bibliothèque (exercices personnels compris).
   const [version, setVersion] = useState(0);
 
@@ -73,8 +88,10 @@ export default function ExercisePicker({
       setMuscle(null);
       setMine(true);
       setCreer(false);
+      setFiche(null);
     }
   }, [visible]);
+  useEffect(() => setMontrees(PAQUET), [visible, query, muscle, mine]);
 
   const named = useMemo(
     () =>
@@ -103,7 +120,7 @@ export default function ExercisePicker({
 
   const pick = (id) => {
     onPick(id);
-    onClose();
+    if (!galerie) onClose();
   };
 
   // Exercice créé : choisi tout de suite (bibliothèque : de retour à la liste, où il apparaît).
@@ -156,8 +173,22 @@ export default function ExercisePicker({
     </TouchableOpacity>
   );
 
+  const pris = new Set(choisis || []);
+  const onScroll = (e) => {
+    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+    if (contentOffset.y + layoutMeasurement.height * 2 > contentSize.height)
+      setMontrees((n) => (n < list.length ? n + PAQUET : n));
+  };
+
   return (
-    <Sheet visible={visible} onClose={onClose} title={title || t('muscu.wk_pick_title')} full>
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      title={title || t('muscu.wk_pick_title')}
+      full
+      footer={galerie ? pied : null}
+      defilement={galerie ? { onScroll, scrollEventThrottle: 100 } : null}
+    >
       <View style={s.search}>
         <Ionicons name="search" size={18} color={A.faint} style={s.searchIcon} />
         <Field
@@ -187,7 +218,7 @@ export default function ExercisePicker({
             setMine(false);
           }}
         />
-        {MUSCLES.map((m) => (
+        {['yoga', ...MUSCLES].map((m) => (
           <ChipToggle
             key={m}
             label={muscleName(m)}
@@ -196,8 +227,31 @@ export default function ExercisePicker({
           />
         ))}
       </ScrollView>
-      {creerRow}
-      {list.length ? (
+      {galerie ? null : creerRow}
+      {list.length && galerie ? (
+        <View style={GRILLE}>
+          {list.slice(0, montrees).map((x) => {
+            const fait = pris.has(x.ex.id);
+            return (
+              <View key={x.ex.id} style={COLONNE}>
+                <ExerciseTile
+                  exId={x.ex.id}
+                  nom={x.name}
+                  detail={t(`muscu.equip_${x.ex.equip}`)}
+                  onVoir={() => setFiche(x.ex.id)}
+                  action={{
+                    ton: fait ? 'fait' : 'ajouter',
+                    icon: fait ? 'checkmark' : 'add',
+                    label: fait ? t('muscu.co_retirer', 'Retirer') : t('muscu.add', 'Ajouter'),
+                    onPress: () => pick(x.ex.id),
+                    disabled: plein && !fait,
+                  }}
+                />
+              </View>
+            );
+          })}
+        </View>
+      ) : list.length ? (
         list.map((x) => (
           <ExRow
             key={x.ex.id}
@@ -215,7 +269,29 @@ export default function ExercisePicker({
           <TexteEquilibre style={s.emptyTxt}>{t('muscu.wk_pick_none')}</TexteEquilibre>
         </View>
       )}
+      {galerie && montrees >= list.length ? creerRow : null}
       <View style={{ height: 12 }} />
+      {galerie ? (
+        <ExerciseDetail
+          exId={fiche}
+          visible={!!fiche}
+          onClose={() => setFiche(null)}
+          footer={
+            <BlackButton
+              white={pris.has(fiche)}
+              icon={pris.has(fiche) ? 'close' : 'add'}
+              label={pris.has(fiche) ? t('muscu.co_retirer', 'Retirer') : ajouterLabel}
+              disabled={plein && !pris.has(fiche)}
+              onPress={() => {
+                pick(fiche);
+                setFiche(null);
+              }}
+              height={54}
+              style={{ marginTop: ESPACE.m }}
+            />
+          }
+        />
+      ) : null}
     </Sheet>
   );
 }

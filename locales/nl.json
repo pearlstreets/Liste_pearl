@@ -9,7 +9,7 @@
     "menus": "Menu's",
     "acheter": "Kopen",
     "accueil": "Start",
-    "muscu": "Fitness"
+    "muscu": "Sport"
   },
   "acheter": {
     "comparer": "Vergelijken"
@@ -467,7 +467,7 @@
     "unsavedPhotos": "Foto's van uw recepten ({{count}})",
     "unsavedLists": "Uw lijsten {{names}}",
     "unsavedCart": "Uw winkelwagen",
-    "unsavedMuscu": "Uw sectie Fitness",
+    "unsavedMuscu": "Uw sectie Sport",
     "unsavedPhotosSuivi_one": "Uw voor-en-na-foto ({{count}})",
     "unsavedPhotosSuivi_other": "Uw voor-en-na-foto's ({{count}})",
     "apparence": "Weergave",
@@ -1404,14 +1404,14 @@
       "seance": "Training van vandaag",
       "seanceHint": "Op trainingsdagen om {{heure}}, een uur voor je gebruikelijke training.",
       "seanceTitle": "Je training van vandaag",
-      "seanceBody": "Training gepland om {{heure}}. Je programma wacht in Fitness.",
+      "seanceBody": "Training gepland om {{heure}}. Je programma wacht in Sport.",
       "pesee": "Ochtendweging",
       "peseeTitle": "Ochtendweging",
       "peseeBody": "Noteer je gewicht van vandaag in een paar seconden.",
       "manqueeTitle": "Uw training",
       "manqueeBody": "Uw training staat klaar wanneer u wilt.",
       "repriseTitle": "Weer verder?",
-      "repriseBody": "Uw programma wacht op u in Training, rustig aan.",
+      "repriseBody": "Uw programma wacht op u in Sport, rustig aan.",
       "proposeSeance": "Een herinnering op trainingsdagen?",
       "proposeSeanceAide": "Voor uw gebruikelijke tijd",
       "proposeRepas": "Een herinnering om de maaltijd voor te bereiden?",
@@ -1425,14 +1425,14 @@
       "week": "Mijn week",
       "shop": "Boodschappen",
       "discover": "Recepten",
-      "muscu": "Fitness",
+      "muscu": "Sport",
       "today": "Vandaag"
     },
     "navCourt": {
       "week": "Week",
       "shop": "Inkopen",
       "discover": "Recepten",
-      "muscu": "Fitness",
+      "muscu": "Sport",
       "today": "Vandaag"
     },
     "common": {
@@ -2455,7 +2455,7 @@
       "error": "Er is een fout opgetreden, probeer het opnieuw."
     },
     "muscu": {
-      "title": "Spieropbouw en voeding",
+      "title": "Sport en voeding",
       "subtitle": "Uw ideale gewicht, uw behoeften van de dag en wat u wanneer en in welke hoeveelheid moet eten om uw doel te bereiken.",
       "formTitle": "Uw sportprofiel",
       "formHint": "Deze gegevens blijven op uw telefoon. Hoe nauwkeuriger ze zijn, hoe beter het programma past.",
@@ -2984,6 +2984,54 @@
         "mollets-une-jambe": {
           "name": "Kuitheffen op één been",
           "tip": "Houd je vast aan een steun, kom op de tenen van één voet omhoog en pauzeer bovenaan. Veer niet."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Neerwaartse hond",
+          "tip": "Handen en voeten op de grond, duw uw heupen omhoog. Buig uw knieën licht als uw rug bol wordt."
+        },
+        "yoga-cobra": {
+          "name": "Cobra",
+          "tip": "Op uw buik, handen onder de schouders, til uw borst rustig op. Het bekken blijft op de grond, schouders weg van de oren."
+        },
+        "yoga-chat-vache": {
+          "name": "Kat en koe",
+          "tip": "Op handen en knieën, maak uw rug hol bij het inademen en bol bij het uitademen. Volg uw adem."
+        },
+        "yoga-enfant": {
+          "name": "Kindhouding",
+          "tip": "Zit op uw hielen, leg uw voorhoofd op de grond en strek uw armen naar voren. Ontspan uw rug."
+        },
+        "yoga-guerrier": {
+          "name": "Krijger",
+          "tip": "Grote uitvalspas, voorste knie boven de enkel, armen horizontaal gestrekt. Wissel van kant."
+        },
+        "yoga-arbre": {
+          "name": "Boom",
+          "tip": "Een voet tegen de dij of de kuit, nooit tegen de knie. Kijk naar een vast punt. Wissel van kant."
+        },
+        "yoga-triangle": {
+          "name": "Driehoek",
+          "tip": "Benen wijd en gestrekt, één hand naar de enkel, de andere naar de lucht. Wissel van kant."
+        },
+        "yoga-chaise": {
+          "name": "Stoel",
+          "tip": "Buig uw knieën alsof u gaat zitten, armen omhoog. Houd uw gewicht op de hielen."
+        },
+        "yoga-fente-basse": {
+          "name": "Lage uitvalspas",
+          "tip": "Achterste knie op de grond, voorste knie boven de enkel, bovenlichaam recht. Wissel van kant."
+        },
+        "yoga-bateau": {
+          "name": "Boot",
+          "tip": "Balanceer op uw billen met een rechte rug en til uw benen op. Houd uw knieën gebogen als het te zwaar is."
+        },
+        "yoga-pince-assise": {
+          "name": "Zittende vooroverbuiging",
+          "tip": "Benen naar voren, buig vanuit de heupen met een lange rug. Forceer niet om uw voeten te raken."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Lig op uw rug, armen ontspannen, handpalmen omhoog. Sluit uw ogen en adem rustig."
         }
       },
       "muscle_pectoraux": "Borst",
@@ -3003,14 +3051,14 @@
       "equip_poids-corps": "Lichaamsgewicht",
       "kind_poly": "Compound",
       "kind_iso": "Isolatie",
-      "hub_title": "Fitness",
+      "hub_title": "Sport",
       "hub_tab_seance": "Training",
       "hub_tab_programme": "Programma",
       "hub_tab_progres": "Voortgang",
       "hub_tab_nutrition": "Voeding",
       "hub_perWeek_one": "{{count}} training per week",
       "hub_perWeek_other": "{{count}} trainingen per week",
-      "hub_welcome": "Uw krachtcoach",
+      "hub_welcome": "Uw sportcoach",
       "hub_welcomeText": "Beantwoord een paar vragen en wij stellen uw trainingsprogramma en uw voeding samen.",
       "hub_f1": "Een programma op maat, afgestemd op uw materiaal en uw niveau",
       "hub_f2": "Begeleide trainingen, met rusttimer en aanbevolen gewichten",
@@ -3038,6 +3086,7 @@
       "split_bas": "Onderlichaam",
       "split_push": "Duwen",
       "split_pull": "Trekken",
+      "split_yoga": "Yoga",
       "split_jambes": "Benen",
       "freeSession": "Vrije training",
       "td_inProgress": "Training bezig",
@@ -3240,6 +3289,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Cardio",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Weerstandsband(en)",
       "equip_sac": "Bokszak",
@@ -4223,6 +4273,9 @@
       "co_vide": "Kies zelf of laat het toeval beslissen",
       "co_autre": "Andere willekeurige oefening",
       "co_retirer": "Verwijderen",
+      "co_ajouterA": "Toevoegen aan {{jour}}",
+      "co_voirJour": "Bekijk {{jour}}",
+      "nu_repas": "Uw maaltijden",
       "co_utiliser": "Mijn week gebruiken",
       "co_aucunJour": "Voeg minstens één training toe",
       "co_jourVide": "{{jour}}: voeg oefeningen toe",
@@ -4438,7 +4491,7 @@
       "moins": "Minder",
       "plus": "Meer",
       "peseeFaite": "Gewicht opgeslagen",
-      "peseeMuscu": "Gewicht overgenomen uit Training",
+      "peseeMuscu": "Gewicht overgenomen uit Sport",
       "enregistrerPoids": "Dit gewicht opslaan",
       "eau": "Water",
       "objectifVerres": "Doel {{n}} glazen",
@@ -4492,7 +4545,7 @@
       "repos": "Rustdag, geen training gepland.",
       "marquerSeance": "Markeren als gedaan",
       "annulerSeance": "Training ongedaan maken",
-      "ouvrirSeance": "Training openen",
+      "ouvrirSeance": "Sport openen",
       "accompli": "Wat er bereikt is",
       "acc_seance": "Training gedaan",
       "accRepos": "Rustdag gerespecteerd",
@@ -4703,7 +4756,7 @@
       "suivie": "Gevolgde persoon",
       "ajouter": "Persoon toevoegen",
       "ajouterTitre": "Wie wilt u volgen?",
-      "ajouterAide": "Kies iemand uit uw huishouden of voeg een nieuwe persoon toe. Hun tracking en Muscu-profiel staan los van de uwe.",
+      "ajouterAide": "Kies iemand uit uw huishouden of voeg een nieuwe persoon toe. Hun tracking en Sport-profiel staan los van de uwe.",
       "nouvelle": "Nieuwe persoon",
       "sansPrenom": "Persoon zonder voornaam",
       "prenom": "Voornaam",
@@ -4716,17 +4769,17 @@
       "erreurAjout": "Deze persoon kon niet worden toegevoegd. Probeer het opnieuw.",
       "erreurLimite": "U volgt al het aantal personen dat in uw abonnement is inbegrepen.",
       "pearlOneTitre": "Volg een 2e persoon met Pearl One",
-      "pearlOneTexte": "Met Pearl One volgt u een tweede persoon uit uw huishouden, met eigen tracking en een eigen Muscu-profiel.",
+      "pearlOneTexte": "Met Pearl One volgt u een tweede persoon uit uw huishouden, met eigen tracking en een eigen Sport-profiel.",
       "pearlOneBouton": "Ontdek Pearl One",
       "lectureTitre": "Tracking van {{prenom}} is alleen-lezen",
       "lectureTexte": "De gegevens van {{prenom}} blijven bewaard. Om ze te wijzigen is Pearl One nodig.",
       "poidsDe": "Gewicht van {{prenom}}",
       "seanceDe": "Training van {{prenom}}",
       "reinitTitre": "Tracking per persoon",
-      "reinitAide": "Wist de tracking, het Muscu-profiel, het programma en de trainingen van slechts één persoon.",
+      "reinitAide": "Wist de tracking, het Sport-profiel, het programma en de trainingen van slechts één persoon.",
       "reinitBouton": "Tracking van {{prenom}} resetten",
       "reinitConfirmTitre": "Tracking van {{prenom}} resetten?",
-      "reinitConfirmTexte": "De tracking, het Muscu-profiel, het programma en de trainingen van {{prenom}} worden gewist. De andere personen en uw huishouden blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.",
+      "reinitConfirmTexte": "De tracking, het Sport-profiel, het programma en de trainingen van {{prenom}} worden gewist. De andere personen en uw huishouden blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.",
       "reinitOk": "Resetten",
       "reinitErreur": "Het resetten is niet gelukt. Probeer het opnieuw.",
       "reinitNote": "Een andere persoon die is gereset, wordt niet meer gevolgd; u kunt die opnieuw toevoegen.",

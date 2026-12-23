@@ -9,7 +9,7 @@
     "menus": "Menus",
     "acheter": "Shop",
     "accueil": "Home",
-    "muscu": "Fitness"
+    "muscu": "Sports"
   },
   "acheter": {
     "comparer": "Compare"
@@ -467,7 +467,7 @@
     "unsavedPhotos": "Photos of your recipes ({{count}})",
     "unsavedLists": "Your lists {{names}}",
     "unsavedCart": "Your cart",
-    "unsavedMuscu": "Your Fitness section",
+    "unsavedMuscu": "Your Sports section",
     "unsavedPhotosSuivi_one": "Your before / after photo ({{count}})",
     "unsavedPhotosSuivi_other": "Your before / after photos ({{count}})",
     "apparence": "Appearance",
@@ -1404,14 +1404,14 @@
       "seance": "Today's workout",
       "seanceHint": "On training days, at {{heure}}, one hour before your usual workout.",
       "seanceTitle": "Your workout today",
-      "seanceBody": "Workout planned at {{heure}}. Your program is waiting in Fitness.",
+      "seanceBody": "Workout planned at {{heure}}. Your program is waiting in Sports.",
       "pesee": "Morning weigh-in",
       "peseeTitle": "Morning weigh-in",
       "peseeBody": "Log today's weight in a few seconds.",
       "manqueeTitle": "Your workout",
       "manqueeBody": "Your workout is ready whenever you are.",
       "repriseTitle": "Ready to get back to it?",
-      "repriseBody": "Your program is waiting for you in Workouts, nice and easy.",
+      "repriseBody": "Your program is waiting for you in Sports, nice and easy.",
       "proposeSeance": "A reminder on workout days?",
       "proposeSeanceAide": "Before your usual time",
       "proposeRepas": "A reminder to prepare your meal?",
@@ -1425,14 +1425,14 @@
       "week": "My week",
       "shop": "Shopping",
       "discover": "Recipes",
-      "muscu": "Fitness",
+      "muscu": "Sports",
       "today": "Today"
     },
     "navCourt": {
       "week": "Week",
       "shop": "Shopping",
       "discover": "Recipes",
-      "muscu": "Fitness",
+      "muscu": "Sports",
       "today": "Today"
     },
     "common": {
@@ -2455,7 +2455,7 @@
       "error": "Something went wrong, please try again."
     },
     "muscu": {
-      "title": "Bodybuilding and nutrition",
+      "title": "Sports and nutrition",
       "subtitle": "Your ideal weight, your daily needs, and what to eat, when and how much to reach your goal.",
       "formTitle": "Your fitness profile",
       "formHint": "This information stays on your phone. The more accurate it is, the better your plan.",
@@ -2984,6 +2984,54 @@
         "mollets-une-jambe": {
           "name": "Single-leg calf raises",
           "tip": "Hold a support, rise onto the toes of one foot and pause at the top. Do not bounce."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Downward dog",
+          "tip": "Hands and feet on the floor, push your hips up. Bend your knees slightly if your back rounds."
+        },
+        "yoga-cobra": {
+          "name": "Cobra",
+          "tip": "Lie face down, hands under your shoulders, and gently lift your chest. Hips stay down, shoulders away from your ears."
+        },
+        "yoga-chat-vache": {
+          "name": "Cat-cow",
+          "tip": "On all fours, arch your back as you breathe in, round it as you breathe out. Follow your breath."
+        },
+        "yoga-enfant": {
+          "name": "Child's pose",
+          "tip": "Sit on your heels, rest your forehead on the floor and stretch your arms forward. Relax your back."
+        },
+        "yoga-guerrier": {
+          "name": "Warrior",
+          "tip": "Take a long lunge, front knee above the ankle, arms stretched out level. Switch sides."
+        },
+        "yoga-arbre": {
+          "name": "Tree",
+          "tip": "One foot against the thigh or calf, never against the knee. Look at a fixed point. Switch sides."
+        },
+        "yoga-triangle": {
+          "name": "Triangle",
+          "tip": "Legs wide and straight, lower one hand towards the ankle and reach the other to the sky. Switch sides."
+        },
+        "yoga-chaise": {
+          "name": "Chair",
+          "tip": "Bend your knees as if sitting down, arms up. Keep your weight in your heels."
+        },
+        "yoga-fente-basse": {
+          "name": "Low lunge",
+          "tip": "Back knee on the floor, front knee above the ankle, chest upright. Switch sides."
+        },
+        "yoga-bateau": {
+          "name": "Boat",
+          "tip": "Balance on your glutes with a straight back and lift your legs. Keep your knees bent if it is too hard."
+        },
+        "yoga-pince-assise": {
+          "name": "Seated forward fold",
+          "tip": "Legs in front of you, fold from the hips with a long back. Do not force to reach your feet."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Lie on your back, arms relaxed, palms up. Close your eyes and breathe calmly."
         }
       },
       "muscle_pectoraux": "Chest",
@@ -3003,14 +3051,14 @@
       "equip_poids-corps": "Bodyweight",
       "kind_poly": "Compound",
       "kind_iso": "Isolation",
-      "hub_title": "Fitness",
+      "hub_title": "Sports",
       "hub_tab_seance": "Session",
       "hub_tab_programme": "Program",
       "hub_tab_progres": "Progress",
       "hub_tab_nutrition": "Nutrition",
       "hub_perWeek_one": "{{count}} session per week",
       "hub_perWeek_other": "{{count}} sessions per week",
-      "hub_welcome": "Your bodybuilding coach",
+      "hub_welcome": "Your sports coach",
       "hub_welcomeText": "Answer a few questions and we will prepare your training program and your nutrition.",
       "hub_f1": "A tailor-made program, based on your equipment and your level",
       "hub_f2": "Guided sessions, with a rest timer and recommended weights",
@@ -3038,6 +3086,7 @@
       "split_bas": "Lower body",
       "split_push": "Push",
       "split_pull": "Pull",
+      "split_yoga": "Yoga",
       "split_jambes": "Legs",
       "freeSession": "Free session",
       "td_inProgress": "Session in progress",
@@ -3240,6 +3289,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Cardio",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Resistance band(s)",
       "equip_sac": "Punching bag",
@@ -4223,6 +4273,9 @@
       "co_vide": "Choose, or leave it to chance",
       "co_autre": "Another random exercise",
       "co_retirer": "Remove",
+      "co_ajouterA": "Add to {{jour}}",
+      "co_voirJour": "See {{jour}}",
+      "nu_repas": "Your meals",
       "co_utiliser": "Use my week",
       "co_aucunJour": "Add at least one workout",
       "co_jourVide": "{{jour}}: add some exercises",
@@ -4438,7 +4491,7 @@
       "moins": "Less",
       "plus": "More",
       "peseeFaite": "Weight saved",
-      "peseeMuscu": "Weight taken from Workout",
+      "peseeMuscu": "Weight taken from Sports",
       "enregistrerPoids": "Save this weight",
       "eau": "Water",
       "objectifVerres": "Goal {{n}} glasses",
@@ -4492,7 +4545,7 @@
       "repos": "Rest day, no workout planned.",
       "marquerSeance": "Mark as done",
       "annulerSeance": "Undo workout",
-      "ouvrirSeance": "Open Workout",
+      "ouvrirSeance": "Open Sports",
       "accompli": "What you achieved",
       "acc_seance": "Workout done",
       "accRepos": "Rest day",
@@ -4703,7 +4756,7 @@
       "suivie": "Tracked person",
       "ajouter": "Add a person",
       "ajouterTitre": "Who would you like to track?",
-      "ajouterAide": "Choose someone from your household or add a new person. Their tracking and Muscu profile will be kept separate from yours.",
+      "ajouterAide": "Choose someone from your household or add a new person. Their tracking and Sports profile will be kept separate from yours.",
       "nouvelle": "New person",
       "sansPrenom": "Person without a name",
       "prenom": "First name",
@@ -4716,17 +4769,17 @@
       "erreurAjout": "This person could not be added. Please try again.",
       "erreurLimite": "You are already tracking the number of people included in your plan.",
       "pearlOneTitre": "Track a 2nd person with Pearl One",
-      "pearlOneTexte": "With Pearl One, you can track a second person in your household, with their own tracking and their own Muscu profile.",
+      "pearlOneTexte": "With Pearl One, you can track a second person in your household, with their own tracking and their own Sports profile.",
       "pearlOneBouton": "Discover Pearl One",
       "lectureTitre": "{{prenom}}'s tracking is read-only",
       "lectureTexte": "{{prenom}}'s data is kept safe. Pearl One is needed to edit it.",
       "poidsDe": "{{prenom}}'s weight",
       "seanceDe": "{{prenom}}'s session",
       "reinitTitre": "Tracking by person",
-      "reinitAide": "Erases the tracking, Muscu profile, program and sessions of one person only.",
+      "reinitAide": "Erases the tracking, Sports profile, program and sessions of one person only.",
       "reinitBouton": "Reset {{prenom}}'s tracking",
       "reinitConfirmTitre": "Reset {{prenom}}'s tracking?",
-      "reinitConfirmTexte": "The tracking, Muscu profile, program and sessions of {{prenom}} will be erased. The other people and your household are not affected. This cannot be undone.",
+      "reinitConfirmTexte": "The tracking, Sports profile, program and sessions of {{prenom}} will be erased. The other people and your household are not affected. This cannot be undone.",
       "reinitOk": "Reset",
       "reinitErreur": "The reset could not be completed. Please try again.",
       "reinitNote": "Once reset, another person is no longer tracked; you can add them again.",

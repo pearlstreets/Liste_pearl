@@ -91,6 +91,7 @@ describe('exercices personnels dans la bibliothèque', () => {
 
   test('saisie assainie : nom vide refusé, valeurs inconnues ramenées au défaut', () => {
     expect(cleanCustomExercise({ id: 'perso-x', name: '   ' })).toBeNull();
+    expect(cleanCustomExercise({ id: 'perso-y', name: 'Ma posture', muscle: 'yoga' }).muscle).toBe('yoga');
     expect(cleanCustomExercise({ id: 'autre', name: 'X' })).toBeNull();
     expect(cleanCustomExercise({ id: 'perso-x1', name: ' Gainage  latéral ', muscle: '??', equip: '??', unit: '??' })).toEqual({
       id: 'perso-x1',

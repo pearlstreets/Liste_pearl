@@ -530,13 +530,16 @@ export function MuscuProvider({
 
   /**
    * Remplace le programme : l'ancien rejoint les programmes précédents (3 gardés) et « Annuler » le rend tel
-   * quel (programme et jours). info : { why, label, profil } ; joursPatch : jours de la fiche à écrire.
+   * quel (programme et jours). info : { why, label, profil } ; joursPatch : jours de la fiche à écrire ;
+   * ficheAvant : réponses d'avant une fiche déjà réécrite (« Réinitialiser »), rendues elles aussi.
    */
   const replaceProgram = useCallback(
-    (next, info = {}, joursPatch = null, cle = 'mp_undoRecree') => {
+    (next, info = {}, joursPatch = null, cle = 'mp_undoRecree', ficheAvant = null, rendreLieu = null) => {
       if (lecRef.current || !next) return null;
       const before = programRef.current;
-      const jours = profilJours();
+      const jours = ficheAvant
+        ? { trainDays: ficheAvant.trainDays, trainWeekdays: ficheAvant.trainWeekdays }
+        : profilJours();
       const avant =
         joursPatch && joursPatch.moves ? { ...jours, moves: profileRef.current.moves } : jours;
       const out = setProgram(before ? withSnapshot(next, before, { ...info, profil: jours }) : next);
@@ -544,7 +547,10 @@ export function MuscuProvider({
       if (before)
         offerUndo(cle, () => {
           setProgram(before);
-          if (joursPatch) patchProfile(avant);
+          if (ficheAvant) {
+            patchProfile(ficheAvant);
+            if (rendreLieu) rendreLieu();
+          } else if (joursPatch) patchProfile(avant);
         });
       return out;
     },
@@ -595,7 +601,7 @@ export function MuscuProvider({
 
   /** Nouveau programme d'après la fiche (séances, lieu, matériel, niveau, objectif, muscles prioritaires). */
   const regenerate = useCallback(
-    (over = {}) => {
+    (over = {}, ficheAvant = null, rendreLieu = null) => {
       const p = { ...profile, ...over };
       // Matériel de la maison changé dans `over` (fiche tout juste envoyée) : inventaire recalculé ici, celui
       // du rendu précédent serait périmé.
@@ -614,7 +620,11 @@ export function MuscuProvider({
           trainMin: p.trainMin,
           owned: ow,
         }),
-        { why: 'regen' }
+        { why: 'regen' },
+        null,
+        'mp_undoRecree',
+        ficheAvant,
+        rendreLieu
       );
     },
     [profile, replaceProgram, owned]

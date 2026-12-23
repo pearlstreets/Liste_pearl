@@ -9,7 +9,7 @@
     "menus": "菜单",
     "acheter": "购买",
     "accueil": "首页",
-    "muscu": "健身"
+    "muscu": "运动"
   },
   "acheter": {
     "comparer": "比较"
@@ -467,7 +467,7 @@
     "unsavedPhotos": "您的食谱照片（{{count}}）",
     "unsavedLists": "您的清单 {{names}}",
     "unsavedCart": "您的购物车",
-    "unsavedMuscu": "您的健身板块",
+    "unsavedMuscu": "您的运动板块",
     "unsavedPhotosSuivi_one": "您的前后对比照片（{{count}}）",
     "unsavedPhotosSuivi_other": "您的前后对比照片（{{count}}）",
     "apparence": "外观",
@@ -1404,14 +1404,14 @@
       "seance": "今日训练",
       "seanceHint": "训练日 {{heure}}，在平常训练前一小时提醒。",
       "seanceTitle": "今天的训练",
-      "seanceBody": "训练安排在 {{heure}}。你的计划在健身中等着你。",
+      "seanceBody": "训练安排在 {{heure}}。你的计划在运动中等着你。",
       "pesee": "晨间称重",
       "peseeTitle": "晨间称重",
       "peseeBody": "几秒钟记录今天的体重。",
       "manqueeTitle": "您的训练",
       "manqueeBody": "您的训练已准备好，随时可以开始。",
       "repriseTitle": "重新开始吗？",
-      "repriseBody": "您的训练计划在健身中等着您，循序渐进。",
+      "repriseBody": "您的训练计划在运动中等着您，循序渐进。",
       "proposeSeance": "需要在训练日提醒您吗？",
       "proposeSeanceAide": "在您惯常的时间之前提醒",
       "proposeRepas": "需要提醒您准备餐点吗？",
@@ -1425,14 +1425,14 @@
       "week": "我的一周",
       "shop": "购物清单",
       "discover": "食谱",
-      "muscu": "健身",
+      "muscu": "运动",
       "today": "今天"
     },
     "navCourt": {
       "week": "本周",
       "shop": "购物清单",
       "discover": "食谱",
-      "muscu": "健身",
+      "muscu": "运动",
       "today": "今天"
     },
     "common": {
@@ -2455,7 +2455,7 @@
       "error": "出现错误,请重试。"
     },
     "muscu": {
-      "title": "健身与营养",
+      "title": "运动与营养",
       "subtitle": "您的理想体重、每日所需，以及为达成目标应在什么时间吃什么、吃多少。",
       "formTitle": "您的运动档案",
       "formHint": "这些信息只保存在您的手机上。越准确，计划就越合适。",
@@ -2984,6 +2984,54 @@
         "mollets-une-jambe": {
           "name": "单腿提踵",
           "tip": "扶住支撑物，单脚踮起脚尖，在顶端停顿一下。不要弹跳。"
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "下犬式",
+          "tip": "双手双脚着地，将臀部向上推。背部拱起时可稍微弯曲膝盖。"
+        },
+        "yoga-cobra": {
+          "name": "眼镜蛇式",
+          "tip": "俯卧，双手放在肩下，轻轻抬起胸部。骨盆贴地，肩膀远离耳朵。"
+        },
+        "yoga-chat-vache": {
+          "name": "猫牛式",
+          "tip": "四足跪姿，吸气时塌腰，呼气时拱背。跟随呼吸。"
+        },
+        "yoga-enfant": {
+          "name": "婴儿式",
+          "tip": "坐在脚跟上，额头触地，双臂向前伸展。放松背部。"
+        },
+        "yoga-guerrier": {
+          "name": "战士式",
+          "tip": "大步弓步，前膝在脚踝正上方，双臂水平伸展。换边。"
+        },
+        "yoga-arbre": {
+          "name": "树式",
+          "tip": "一只脚贴在大腿或小腿上，不要贴在膝盖上。注视一个固定点。换边。"
+        },
+        "yoga-triangle": {
+          "name": "三角式",
+          "tip": "双腿分开伸直，一只手伸向脚踝，另一只手伸向天空。换边。"
+        },
+        "yoga-chaise": {
+          "name": "椅子式",
+          "tip": "像要坐下一样弯曲膝盖，双臂向上。重心放在脚跟。"
+        },
+        "yoga-fente-basse": {
+          "name": "低弓步",
+          "tip": "后膝着地，前膝在脚踝正上方，上身挺直。换边。"
+        },
+        "yoga-bateau": {
+          "name": "船式",
+          "tip": "以臀部保持平衡，背部挺直，抬起双腿。太难时可保持屈膝。"
+        },
+        "yoga-pince-assise": {
+          "name": "坐姿前屈",
+          "tip": "双腿向前伸，从髋部前倾，背部拉长。不要勉强去碰脚。"
+        },
+        "yoga-savasana": {
+          "name": "摊尸式",
+          "tip": "仰卧，双臂放松，掌心向上。闭上眼睛，平静呼吸。"
         }
       },
       "muscle_pectoraux": "胸部",
@@ -3003,14 +3051,14 @@
       "equip_poids-corps": "自重",
       "kind_poly": "复合动作",
       "kind_iso": "孤立动作",
-      "hub_title": "健身",
+      "hub_title": "运动",
       "hub_tab_seance": "训练",
       "hub_tab_programme": "计划",
       "hub_tab_progres": "进步",
       "hub_tab_nutrition": "饮食",
       "hub_perWeek_other": "每周 {{count}} 次训练",
       "hub_perWeek_one": "每周 {{count}} 次训练",
-      "hub_welcome": "您的健身教练",
+      "hub_welcome": "您的运动教练",
       "hub_welcomeText": "回答几个问题，我们将为您准备训练计划和饮食方案。",
       "hub_f1": "根据您的器械和水平量身定制的计划",
       "hub_f2": "带休息计时器和推荐重量的引导式训练",
@@ -3038,6 +3086,7 @@
       "split_bas": "下肢",
       "split_push": "推",
       "split_pull": "拉",
+      "split_yoga": "瑜伽",
       "split_jambes": "腿",
       "freeSession": "自由训练",
       "td_inProgress": "训练进行中",
@@ -3240,6 +3289,7 @@
       "ed_setSec": "{{s}} 秒",
       "ed_setSecKg": "{{s}} 秒，{{kg}} kg",
       "muscle_cardio": "有氧",
+      "muscle_yoga": "瑜伽",
       "equip_kettlebell": "壶铃",
       "equip_elastique": "弹力带",
       "equip_sac": "沙袋",
@@ -4223,6 +4273,9 @@
       "co_vide": "自己选择，或交给随机",
       "co_autre": "随机换一个动作",
       "co_retirer": "移除",
+      "co_ajouterA": "添加到{{jour}}",
+      "co_voirJour": "查看{{jour}}",
+      "nu_repas": "您的餐食",
       "co_utiliser": "使用我的一周",
       "co_aucunJour": "请至少添加一次训练",
       "co_jourVide": "{{jour}}：请添加动作",
@@ -4438,7 +4491,7 @@
       "moins": "减少",
       "plus": "增加",
       "peseeFaite": "体重已记录",
-      "peseeMuscu": "体重来自健身",
+      "peseeMuscu": "体重来自运动",
       "enregistrerPoids": "保存此体重",
       "eau": "饮水",
       "objectifVerres": "目标 {{n}} 杯",
@@ -4492,7 +4545,7 @@
       "repos": "休息日，没有安排训练。",
       "marquerSeance": "标记为完成",
       "annulerSeance": "取消训练记录",
-      "ouvrirSeance": "打开健身",
+      "ouvrirSeance": "打开运动",
       "accompli": "已完成",
       "acc_seance": "完成训练",
       "accRepos": "休息日",
@@ -4703,7 +4756,7 @@
       "suivie": "被跟踪的人",
       "ajouter": "添加一个人",
       "ajouterTitre": "您想跟踪哪位？",
-      "ajouterAide": "请从您的家庭成员中选择，或添加一位新成员。其记录和 Muscu 档案将与您的分开保存。",
+      "ajouterAide": "请从您的家庭成员中选择，或添加一位新成员。其记录和运动档案将与您的分开保存。",
       "nouvelle": "新成员",
       "sansPrenom": "未命名的人",
       "prenom": "名字",
@@ -4716,17 +4769,17 @@
       "erreurAjout": "无法添加此人，请重试。",
       "erreurLimite": "您已跟踪了订阅所包含的人数上限。",
       "pearlOneTitre": "用 Pearl One 跟踪第 2 位成员",
-      "pearlOneTexte": "使用 Pearl One，您可以跟踪家庭中的第二位成员，并拥有其独立的记录和 Muscu 档案。",
+      "pearlOneTexte": "使用 Pearl One，您可以跟踪家庭中的第二位成员，并拥有其独立的记录和运动档案。",
       "pearlOneBouton": "了解 Pearl One",
       "lectureTitre": "{{prenom}} 的记录为只读",
       "lectureTexte": "{{prenom}} 的数据已保留。如需修改，需要 Pearl One。",
       "poidsDe": "{{prenom}} 的体重",
       "seanceDe": "{{prenom}} 的训练",
       "reinitTitre": "按成员记录",
-      "reinitAide": "仅清除一位成员的记录、Muscu 档案、计划和训练。",
+      "reinitAide": "仅清除一位成员的记录、运动档案、计划和训练。",
       "reinitBouton": "重置 {{prenom}} 的记录",
       "reinitConfirmTitre": "要重置 {{prenom}} 的记录吗？",
-      "reinitConfirmTexte": "将清除 {{prenom}} 的记录、Muscu 档案、计划和训练。其他成员和您的家庭不受影响。此操作无法撤销。",
+      "reinitConfirmTexte": "将清除 {{prenom}} 的记录、运动档案、计划和训练。其他成员和您的家庭不受影响。此操作无法撤销。",
       "reinitOk": "重置",
       "reinitErreur": "无法完成重置，请重试。",
       "reinitNote": "重置后的其他成员将不再被跟踪，您可以再次添加。",

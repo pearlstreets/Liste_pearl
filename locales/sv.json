@@ -9,7 +9,7 @@
     "menus": "Meny",
     "acheter": "Handla",
     "accueil": "Hem",
-    "muscu": "Fitness"
+    "muscu": "Sport"
   },
   "acheter": {
     "comparer": "Jämför"
@@ -467,7 +467,7 @@
     "unsavedPhotos": "Foton av era recept ({{count}})",
     "unsavedLists": "Era listor {{names}}",
     "unsavedCart": "Er varukorg",
-    "unsavedMuscu": "Er sektion Fitness",
+    "unsavedMuscu": "Er sektion Sport",
     "unsavedPhotosSuivi_one": "Ert före och efter-foto ({{count}})",
     "unsavedPhotosSuivi_other": "Era före och efter-foton ({{count}})",
     "apparence": "Utseende",
@@ -1404,14 +1404,14 @@
       "seance": "Dagens träning",
       "seanceHint": "På träningsdagar klockan {{heure}}, en timme före ditt vanliga pass.",
       "seanceTitle": "Ditt pass i dag",
-      "seanceBody": "Passet är planerat klockan {{heure}}. Ditt program väntar i Fitness.",
+      "seanceBody": "Passet är planerat klockan {{heure}}. Ditt program väntar i Sport.",
       "pesee": "Morgonvägning",
       "peseeTitle": "Morgonvägning",
       "peseeBody": "Logga dagens vikt på några sekunder.",
       "manqueeTitle": "Ditt pass",
       "manqueeBody": "Ditt pass är redo när du vill.",
       "repriseTitle": "Ska vi köra igen?",
-      "repriseBody": "Ditt program väntar i Träning, i lugn takt.",
+      "repriseBody": "Ditt program väntar i Sport, i lugn takt.",
       "proposeSeance": "En påminnelse på träningsdagar?",
       "proposeSeanceAide": "Före din vanliga tid",
       "proposeRepas": "En påminnelse om att förbereda maten?",
@@ -1425,14 +1425,14 @@
       "week": "Min vecka",
       "shop": "Inköp",
       "discover": "Recept",
-      "muscu": "Fitness",
+      "muscu": "Sport",
       "today": "Idag"
     },
     "navCourt": {
       "week": "Vecka",
       "shop": "Inköp",
       "discover": "Recept",
-      "muscu": "Fitness",
+      "muscu": "Sport",
       "today": "Idag"
     },
     "common": {
@@ -2455,7 +2455,7 @@
       "error": "Något gick fel, försök igen."
     },
     "muscu": {
-      "title": "Styrketräning och nutrition",
+      "title": "Sport och nutrition",
       "subtitle": "Din idealvikt, dina behov för dagen och vad du ska äta, när och hur mycket för att nå ditt mål.",
       "formTitle": "Din träningsprofil",
       "formHint": "Den här informationen stannar på din telefon. Ju mer exakt den är, desto bättre blir programmet.",
@@ -2984,6 +2984,54 @@
         "mollets-une-jambe": {
           "name": "Vadpress på ett ben",
           "tip": "Håll i ett stöd, res dig på tå på ett ben och håll kort i toppen. Studsa inte."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Nedåtgående hund",
+          "tip": "Händer och fötter i golvet, tryck höften uppåt. Böj knäna lite om ryggen blir rund."
+        },
+        "yoga-cobra": {
+          "name": "Kobra",
+          "tip": "Ligg på mage med händerna under axlarna och lyft bröstet mjukt. Höften stannar i golvet, axlarna bort från öronen."
+        },
+        "yoga-chat-vache": {
+          "name": "Katt och ko",
+          "tip": "På alla fyra, svanka när du andas in och runda ryggen när du andas ut. Följ andningen."
+        },
+        "yoga-enfant": {
+          "name": "Barnets position",
+          "tip": "Sitt på hälarna, vila pannan mot golvet och sträck armarna framåt. Slappna av i ryggen."
+        },
+        "yoga-guerrier": {
+          "name": "Krigaren",
+          "tip": "Stort utfallssteg, främre knät över fotleden, armarna vågrätt utsträckta. Byt sida."
+        },
+        "yoga-arbre": {
+          "name": "Trädet",
+          "tip": "En fot mot låret eller vaden, aldrig mot knät. Titta på en fast punkt. Byt sida."
+        },
+        "yoga-triangle": {
+          "name": "Triangeln",
+          "tip": "Benen brett isär och raka, en hand mot fotleden, den andra mot himlen. Byt sida."
+        },
+        "yoga-chaise": {
+          "name": "Stolen",
+          "tip": "Böj knäna som om du ska sätta dig, armarna uppåt. Håll tyngden i hälarna."
+        },
+        "yoga-fente-basse": {
+          "name": "Lågt utfall",
+          "tip": "Bakre knät i golvet, främre knät över fotleden, överkroppen rak. Byt sida."
+        },
+        "yoga-bateau": {
+          "name": "Båten",
+          "tip": "Balansera på sätet med rak rygg och lyft benen. Håll knäna böjda om det är för tungt."
+        },
+        "yoga-pince-assise": {
+          "name": "Sittande framåtfällning",
+          "tip": "Benen framåt, fäll från höften med lång rygg. Tvinga dig inte att nå fötterna."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Ligg på rygg med avslappnade armar och handflatorna uppåt. Blunda och andas lugnt."
         }
       },
       "muscle_pectoraux": "Bröst",
@@ -3003,14 +3051,14 @@
       "equip_poids-corps": "Kroppsvikt",
       "kind_poly": "Basövning",
       "kind_iso": "Isolering",
-      "hub_title": "Fitness",
+      "hub_title": "Sport",
       "hub_tab_seance": "Pass",
       "hub_tab_programme": "Program",
       "hub_tab_progres": "Framsteg",
       "hub_tab_nutrition": "Kost",
       "hub_perWeek_one": "{{count}} pass per vecka",
       "hub_perWeek_other": "{{count}} pass per vecka",
-      "hub_welcome": "Din styrketränare",
+      "hub_welcome": "Din sportcoach",
       "hub_welcomeText": "Svara på några frågor så tar vi fram ditt träningsprogram och din kost.",
       "hub_f1": "Ett skräddarsytt program efter din utrustning och din nivå",
       "hub_f2": "Guidade pass med vilotimer och rekommenderade vikter",
@@ -3038,6 +3086,7 @@
       "split_bas": "Underkropp",
       "split_push": "Press",
       "split_pull": "Drag",
+      "split_yoga": "Yoga",
       "split_jambes": "Ben",
       "freeSession": "Fritt pass",
       "td_inProgress": "Pågående pass",
@@ -3240,6 +3289,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Kondition",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Gummiband",
       "equip_sac": "Boxningssäck",
@@ -4223,6 +4273,9 @@
       "co_vide": "Välj själv eller låt slumpen avgöra",
       "co_autre": "Annan slumpad övning",
       "co_retirer": "Ta bort",
+      "co_ajouterA": "Lägg till på {{jour}}",
+      "co_voirJour": "Visa {{jour}}",
+      "nu_repas": "Dina måltider",
       "co_utiliser": "Använd min vecka",
       "co_aucunJour": "Lägg till minst ett pass",
       "co_jourVide": "{{jour}}: lägg till övningar",
@@ -4438,7 +4491,7 @@
       "moins": "Mindre",
       "plus": "Mer",
       "peseeFaite": "Vikt sparad",
-      "peseeMuscu": "Vikt hämtad från Träning",
+      "peseeMuscu": "Vikt hämtad från Sport",
       "enregistrerPoids": "Spara vikten",
       "eau": "Vatten",
       "objectifVerres": "Mål {{n}} glas",
@@ -4492,7 +4545,7 @@
       "repos": "Vilodag, inget pass planerat.",
       "marquerSeance": "Markera som klart",
       "annulerSeance": "Ångra passet",
-      "ouvrirSeance": "Öppna Träning",
+      "ouvrirSeance": "Öppna Sport",
       "accompli": "Det du har klarat",
       "acc_seance": "Passet klart",
       "accRepos": "Vilodag",
@@ -4703,7 +4756,7 @@
       "suivie": "Person som följs",
       "ajouter": "Lägg till en person",
       "ajouterTitre": "Vem vill du följa?",
-      "ajouterAide": "Välj en person i ditt hushåll eller lägg till en ny. Personens uppföljning och Muscu-profil hålls åtskilda från dina.",
+      "ajouterAide": "Välj en person i ditt hushåll eller lägg till en ny. Personens uppföljning och Sport-profil hålls åtskilda från dina.",
       "nouvelle": "Ny person",
       "sansPrenom": "Person utan förnamn",
       "prenom": "Förnamn",
@@ -4716,17 +4769,17 @@
       "erreurAjout": "Personen kunde inte läggas till. Försök igen.",
       "erreurLimite": "Du följer redan det antal personer som ingår i ditt abonnemang.",
       "pearlOneTitre": "Följ en andra person med Pearl One",
-      "pearlOneTexte": "Med Pearl One följer du en andra person i ditt hushåll, med egen uppföljning och egen Muscu-profil.",
+      "pearlOneTexte": "Med Pearl One följer du en andra person i ditt hushåll, med egen uppföljning och egen Sport-profil.",
       "pearlOneBouton": "Upptäck Pearl One",
       "lectureTitre": "{{prenom}}s uppföljning är skrivskyddad",
       "lectureTexte": "{{prenom}}s data finns kvar. För att ändra dem krävs Pearl One.",
       "poidsDe": "{{prenom}}s vikt",
       "seanceDe": "{{prenom}}s pass",
       "reinitTitre": "Uppföljning per person",
-      "reinitAide": "Raderar uppföljning, Muscu-profil, program och pass för endast en person.",
+      "reinitAide": "Raderar uppföljning, Sport-profil, program och pass för endast en person.",
       "reinitBouton": "Återställ {{prenom}}s uppföljning",
       "reinitConfirmTitre": "Återställa {{prenom}}s uppföljning?",
-      "reinitConfirmTexte": "Uppföljning, Muscu-profil, program och pass för {{prenom}} raderas. Övriga personer och ditt hushåll påverkas inte. Det går inte att ångra.",
+      "reinitConfirmTexte": "Uppföljning, Sport-profil, program och pass för {{prenom}} raderas. Övriga personer och ditt hushåll påverkas inte. Det går inte att ångra.",
       "reinitOk": "Återställ",
       "reinitErreur": "Återställningen kunde inte genomföras. Försök igen.",
       "reinitNote": "En annan person som återställs följs inte längre; du kan lägga till personen igen.",
