@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, TouchableOpacity, Pressable, Animated } from "react-native";
 import { listItemPack } from "../../lib/menus/shopping";
+import { nomAffiche } from "../../lib/nomArticle";
 import { MARCHE } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
@@ -29,9 +30,11 @@ const COCHE_RECENTE_MS = 800;
 // `drag` n'est fourni que pour les articles actifs de la liste déplaçable.
 // `onQte(item, sens)` absent = pas de −/+ ; `onOpenEdit` absent = nom non modifiable
 // (liste partagée modifiable : cocher, quantité, glisser seulement).
-function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, t, tMenus, optsPaquet, onToggleSelected, onOpenEdit, onToggleCrossed, onQte }) {
+function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, langue, t, tMenus, optsPaquet, onToggleSelected, onOpenEdit, onToggleCrossed, onQte }) {
   const isCrossed = !!item.crossed;
-  const paquet = listItemPack(item, tMenus, optsPaquet);
+  // Nom dans la langue de l'app (essentiels, ingrédients de Menus) ; le nom enregistré ne change pas.
+  const nomLangue = nomAffiche(item, langue);
+  const paquet = listItemPack(nomLangue === item.name ? item : { ...item, name: nomLangue, menusPackFor: item.menusPackFor === item.name ? nomLangue : null }, tMenus, optsPaquet);
   const qteVisible = quantiteVisible(item);
   const qteTexte = libelleQuantite(item);
   const choix = modeSelection && !isCrossed;

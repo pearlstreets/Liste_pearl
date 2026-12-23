@@ -6,7 +6,7 @@
 // Analyses (components/menus/muscu/progres) : séries de la semaine par muscle, plateaux, score de force et
 // records, carte de récupération du corps, calendrier, historique complet, partage et import Strong / Hevy.
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { I18nManager, View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { GhostButton, Field } from '../ui';
 import ShareLink from '../ShareLink';
@@ -731,7 +731,8 @@ function LineChart({ pts }) {
         ? xy.slice(1).map((b, i) => {
             const a = xy[i];
             const len = Math.hypot(b.x - a.x, b.y - a.y);
-            const ang = Math.atan2(b.y - a.y, b.x - a.x);
+            // En arabe, `left` est mis en miroir par React Native, pas l'angle.
+            const ang = Math.atan2(b.y - a.y, b.x - a.x) * (I18nManager.isRTL ? -1 : 1);
             return (
               <View
                 key={i}

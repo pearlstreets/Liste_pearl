@@ -14,11 +14,14 @@ const profStylesChargees = () => {
   if (!moduleProfStyles) moduleProfStyles = require("../profile/profStyles");
   return moduleProfStyles.profStyles;
 };
+import { useTranslation } from 'react-i18next';
+import { messageServeur } from '../../lib/messageServeur';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 
 // Partage de listes : demandes reçues + utilisateurs bloqués
 // `chargerAuMontage: false` : l'écran appelant recharge déjà (focus, chargement global).
 export function useDemandesPartage(t, { chargerAuMontage = true } = {}) {
+  const { i18n } = useTranslation();
   const [shareRequests, setShareRequests] = React.useState([]);
   const [blockedUsers, setBlockedUsers] = React.useState([]);
   const [shareRequestsVisible, setShareRequestsVisible] = React.useState(false);
@@ -38,7 +41,7 @@ export function useDemandesPartage(t, { chargerAuMontage = true } = {}) {
     try {
       const res = await fn();
       if (res && res.status === false) {
-        Alert.alert(t('listScreen.shareFailedTitle', 'Échec'), (res && res.message) || t('listScreen.shareActionFailed', "L'action n'a pas pu être effectuée."));
+        Alert.alert(t('listScreen.shareFailedTitle', 'Échec'), messageServeur(res.message, i18n.language, t, t('listScreen.shareActionFailed', "L'action n'a pas pu être effectuée.")));
       }
     } catch {
       Alert.alert(t('listScreen.shareFailedTitle', 'Échec'), t('auth.errorNetwork', 'Connexion au serveur impossible.'));

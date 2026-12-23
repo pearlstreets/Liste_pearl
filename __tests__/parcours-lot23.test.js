@@ -153,7 +153,8 @@ describe('Essentiels de Ma Liste', () => {
     const t = (k) => ({ 'listScreen.essentiels.lait': 'Lait', 'listScreen.essentiels.riz': '' }[k] ?? k.split('.').pop());
     const a = articlesEssentiels(t);
     expect(a).toHaveLength(7);
-    expect(a[0]).toEqual({ name: 'Lait', qty: 1, unit: 'u' });
+    // `essentiel` et le nom français : affichage dans une autre langue et recherche des produits (lib/nomArticle.js).
+    expect(a[0]).toEqual({ name: 'Lait', qty: 1, unit: 'u', essentiel: 'lait', matchNames: ['Lait'], matchFor: 'Lait' });
   });
 });
 

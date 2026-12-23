@@ -89,7 +89,7 @@ function ScoreForce({ onOuvrir, journal }) {
           </View>
           {top.map((m) => (
             <View key={m.muscle} style={s.ligne}>
-              <Text style={s.nom} numberOfLines={1}>
+              <Text style={s.nom} numberOfLines={2}>
                 {muscleName(m.muscle)}
               </Text>
               <View style={{ flex: 1, marginHorizontal: ESPACE.s }}>
@@ -120,7 +120,7 @@ function ScoreForce({ onOuvrir, journal }) {
         </TexteEquilibre>
         {score.parMuscle.map((m) => (
           <View key={m.muscle} style={s.ligneG}>
-            <Text style={s.nomG} numberOfLines={1}>
+            <Text style={s.nomG} numberOfLines={2}>
               {muscleName(m.muscle)}
             </Text>
             <View style={{ flex: 1, marginHorizontal: ESPACE.s }}>
@@ -198,7 +198,7 @@ const s = creerStyles(() => ({
   score: { fontSize: 34, lineHeight: 38, fontWeight: '800', letterSpacing: -1, color: A.ink },
   niveau: { fontSize: 15, fontWeight: '700', color: A.ink },
   tend: { fontSize: 13, fontWeight: '700', marginTop: 2 },
-  ligne: { flexDirection: 'row', alignItems: 'center', height: 26 },
+  ligne: { flexDirection: 'row', alignItems: 'center', minHeight: 26 },
   nom: { width: 92, fontSize: 13, fontWeight: '600', color: A.ink },
   val: { width: 30, textAlign: 'right', fontSize: 13, fontWeight: '700', color: A.ink },
   note: { fontSize: 12, color: A.muted, marginTop: ESPACE.s },

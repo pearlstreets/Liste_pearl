@@ -3,11 +3,12 @@
 // santé connectée en donne). L'ancien écran plein écran « Tableau de suivi » est retiré
 // (doublon du volet Progrès, qui monte aussi « Avant / après »). Calculs purs : lib/menus/suivi.js.
 import React, { useCallback, useMemo, useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { Ionicons } from '../../ui/IoniconsSens';
 import useT from '../useT';
 import { Barres, Courbe } from './Graphiques';
-import { C, Carte, Etiquette, Segments, Bouton } from './kit';
-import { ESPACE } from '../../ui/marche';
+import { BarreFine, C, Carte, Segments, Bouton } from './kit';
+import { ESPACE, RAYON } from '../../ui/marche';
 import {
   dateDe,
   defaultSuivi,
@@ -19,7 +20,9 @@ import {
   texteKcalSansObjectif,
   totauxJour,
 } from '../../../lib/menus/suivi';
-import { creerStyles } from '../../ui/apparence';
+import { SOMBRE, creerStyles } from '../../ui/apparence';
+import { tailleQuiTient } from '../../../lib/menus/tailleTexte';
+import { WATER_GLASS_L } from '../../../lib/menus/muscu';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const VUES = ['jour', 'semaine', 'mois', 'annee'];
@@ -28,18 +31,100 @@ const fmt = (n, lang, d = 1) =>
     ? '-'
     : Number(n).toLocaleString(lang || 'fr', { maximumFractionDigits: d });
 
-function Bloc({ titre, valeur, children }) {
+// Une icône et une couleur par mesure, les mêmes dans la vue Jour et dans les graphiques.
+const ICONES = {
+  poids: 'scale-outline',
+  kcal: 'restaurant-outline',
+  seances: 'barbell-outline',
+  eau: 'water-outline',
+  sommeil: 'moon-outline',
+  fcRepos: 'heart-outline',
+  seancesMontre: 'watch-outline',
+  masseGrasse: 'body-outline',
+  distance: 'walk-outline',
+};
+// Lue au rendu : suit le mode clair ou sombre. Bleu de la carte Eau.
+const couleurDe = (cle) => {
+  if (cle === 'eau') return SOMBRE ? '#3E8FB5' : '#7DC4E8';
+  if (cle === 'sommeil') return SOMBRE ? '#7E78C8' : '#A9A4E6';
+  return C.accent;
+};
+
+function Pastille({ cle }) {
+  return (
+    <View style={s.pastille}>
+      <Ionicons name={ICONES[cle]} size={18} color={C.ink} />
+    </View>
+  );
+}
+
+/** Tuile de la vue Jour : icône et nom, grande valeur, puis barre vers l'objectif, détail ou « Noter ». */
+function Tuile({ cle, nom, valeur, detail, part, noter, onPress, large }) {
+  const valeurVue = valeur ? (
+    <Text
+      style={[s.tuileValeur, large && s.valeurLarge, { fontSize: tailleQuiTient(valeur, large ? 245 : 122, 24, 0.6) }]}
+      numberOfLines={1}
+    >
+      {valeur}
+    </Text>
+  ) : null;
+  // « Noter » : quand rien n'est encore noté et que la saisie est possible.
+  const action = noter && onPress ? noter : null;
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      disabled={!onPress}
+      activeOpacity={0.8}
+      accessibilityRole={onPress ? 'button' : 'text'}
+      accessibilityLabel={[nom, valeur, detail, action].filter(Boolean).join(', ')}
+      style={[s.tuile, large && s.tuileLarge]}
+    >
+      <View style={s.tuileTete}>
+        <Pastille cle={cle} />
+        <View style={s.tuileTextes}>
+          <Text style={s.tuileNom} numberOfLines={2}>
+            {nom}
+          </Text>
+          {large ? valeurVue : null}
+        </View>
+      </View>
+      {large ? null : valeurVue}
+      {part ? (
+        <View style={s.tuileBarre}>
+          <BarreFine valeur={part[0]} max={part[1]} hauteur={10} couleur={couleurDe(cle)} />
+        </View>
+      ) : null}
+      {detail || (!valeur && !action) ? (
+        <Text style={s.tuileDetail} numberOfLines={2}>
+          {detail || '-'}
+        </Text>
+      ) : null}
+      {action ? (
+        <Text style={s.tuileNoter} numberOfLines={2}>
+          {action}
+        </Text>
+      ) : null}
+    </TouchableOpacity>
+  );
+}
+
+function Bloc({ cle, titre, valeur, children }) {
   return (
     <Carte>
       <View style={s.blocTete}>
-        <Etiquette style={{ marginBottom: 0, flex: 1 }}>{titre}</Etiquette>
-        {valeur ? (
-          <Text style={s.blocValeur} numberOfLines={1}>
-            {valeur}
+        <Pastille cle={cle} />
+        <View style={s.blocTextes}>
+          <Text style={s.blocNom} numberOfLines={1}>
+            {titre}
           </Text>
-        ) : null}
+          {valeur ? (
+            <Text style={[s.blocValeur, { fontSize: tailleQuiTient(valeur, 245, 20, 0.7) }]} numberOfLines={1}>
+              {valeur}
+            </Text>
+          ) : null}
+        </View>
       </View>
-      <View style={{ marginTop: 12 }}>{children}</View>
+      <View style={s.blocCorps}>{children}</View>
     </Carte>
   );
 }
@@ -135,6 +220,11 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
   const minutesMontre = serie.reduce((n, x) => n + (x.minutesMontre || 0), 0);
   const derniereGraisse = [...serie].reverse().map((x) => x.masseGrasse).find((v) => Number.isFinite(v));
   const jourMontre = ctxJour.jour.seancesMontre;
+  const vise = ctxJour.objectifs.kcal;
+  // Dernière pesée connue, avec sa date quand elle n'est pas du jour.
+  const pesee = useMemo(() => pointsPoids(sv, ex).filter((x) => x.date <= today).pop(), [sv, ex, today]);
+  // Tranche en cours (jour ou mois d'aujourd'hui) : toujours la dernière, sauf dans la semaine civile.
+  const actif = serie.reduce((n, x, i) => (x.debut <= today ? i : n), -1);
 
   return (
     <View style={style}>
@@ -149,71 +239,122 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
       />
 
       {vue === 'jour' ? (
-        <Carte>
-          {[
-            [
-              'poids',
-              ctxJour.jour.poids !== undefined
-                ? t('suivi.kg', { n: fmt(ctxJour.jour.poids, lang) })
-                : '-',
-            ],
-            [
-              'kcal',
-              ctxJour.objectifs.kcal > 0
-                ? t('suivi.kcalSur', { mange: totJour.kcal, vise: ctxJour.objectifs.kcal })
+        <View style={s.tuiles}>
+          <Tuile
+            large
+            cle="kcal"
+            nom={t('suivi.g_kcal')}
+            valeur={
+              vise > 0
+                ? t('suivi.kcalSur', { mange: totJour.kcal, vise })
                 : texteKcalSansObjectif(
                     t,
                     totJour.kcal,
                     repasPrevusManges(sv, today, ctxJour.prevus),
                     ctxJour.prevus.length
-                  ),
-            ],
-            [
-              'seances',
+                  )
+            }
+            part={vise > 0 ? [totJour.kcal, vise] : null}
+            noter={totJour.kcal > 0 ? null : t('suivi.noterRepas', 'Noter un repas')}
+            onPress={onAjouter}
+          />
+          <Tuile
+            cle="eau"
+            nom={t('suivi.g_eau')}
+            valeur={
+              ctxJour.jour.eau > 0
+                ? t('suivi.verres', { count: ctxJour.jour.eau, n: ctxJour.jour.eau })
+                : null
+            }
+            part={[ctxJour.jour.eau, ctxJour.objectifs.eauVerres]}
+            detail={t('muscu.planning_waterOf', {
+              n: fmt(ctxJour.jour.eau * WATER_GLASS_L, lang, 2),
+              goal: fmt(ctxJour.eauVisee || ctxJour.objectifs.eauVerres * WATER_GLASS_L, lang, 2),
+            })}
+            noter={ctxJour.jour.eau > 0 ? null : t('suivi.noterEau', 'Noter un verre')}
+            onPress={onAjouter}
+          />
+          <Tuile
+            cle="seances"
+            nom={t('suivi.g_seances')}
+            valeur={
               ctxJour.jour.seance.faite
                 ? ctxJour.jour.seance.minutes
-                  ? t('suivi.seanceFaiteMin', { n: ctxJour.jour.seance.minutes })
+                  ? t('suivi.minN', { n: ctxJour.jour.seance.minutes })
                   : t('suivi.seanceFaite')
-                : t('suivi.seanceNon'),
-            ],
-            ['eau', t('suivi.verres', { count: ctxJour.jour.eau, n: ctxJour.jour.eau })],
-            [
-              'sommeil',
+                : null
+            }
+            detail={
+              !ctxJour.jour.seance.faite
+                ? t('suivi.seanceNon')
+                : ctxJour.jour.seance.minutes
+                  ? t('suivi.seanceFaite')
+                  : null
+            }
+            onPress={onAjouter}
+          />
+          <Tuile
+            cle="poids"
+            nom={t('suivi.g_poids')}
+            valeur={pesee ? t('suivi.kg', { n: fmt(pesee.kg, lang) }) : null}
+            detail={
+              pesee
+                ? pesee.date === today
+                  ? t('muscu.v2_today')
+                  : new Date(`${pesee.date}T12:00:00`).toLocaleDateString(lang || 'fr', {
+                      day: 'numeric',
+                      month: 'long',
+                    })
+                : null
+            }
+            noter={pesee ? null : t('suivi.noterPoids')}
+            onPress={onAjouter}
+          />
+          <Tuile
+            cle="sommeil"
+            nom={t('suivi.g_sommeil')}
+            valeur={
               ctxJour.jour.sommeilH !== undefined
                 ? t('suivi.heuresN', { n: fmt(ctxJour.jour.sommeilH, lang) })
-                : '-',
-            ],
-            ...[
-              ctxJour.jour.fcRepos !== undefined
-                ? ['fcRepos', t('suivi.bpm', { n: ctxJour.jour.fcRepos })]
-                : null,
-              jourMontre
-                ? [
-                    'seancesMontre',
-                    `${t('suivi.seancesN', { count: jourMontre.nombre, n: jourMontre.nombre })}, ${t('suivi.minN', { n: jourMontre.minutes })}`,
-                  ]
-                : null,
-              ctxJour.jour.masseGrasse !== undefined
-                ? ['masseGrasse', t('suivi.pourcent', { n: fmt(ctxJour.jour.masseGrasse, lang) })]
-                : null,
-              ctxJour.jour.distanceKm !== undefined
-                ? ['distance', t('suivi.km', { n: fmt(ctxJour.jour.distanceKm, lang) })]
-                : null,
-            ].filter(Boolean),
-          ].map(([k, v]) => (
-            <View key={k} style={s.ligneJour}>
-              <Text style={s.ligneNom} numberOfLines={1}>
-                {t(`suivi.g_${k}`)}
-              </Text>
-              <Text style={s.ligneVal} numberOfLines={1}>
-                {v}
-              </Text>
-            </View>
-          ))}
-        </Carte>
+                : null
+            }
+            noter={ctxJour.jour.sommeilH !== undefined ? null : t('suivi.noterNuit', 'Noter ma nuit')}
+            onPress={onAjouter}
+          />
+          {ctxJour.jour.fcRepos !== undefined ? (
+            <Tuile
+              cle="fcRepos"
+              nom={t('suivi.g_fcRepos')}
+              valeur={t('suivi.bpm', { n: ctxJour.jour.fcRepos })}
+            />
+          ) : null}
+          {jourMontre ? (
+            <Tuile
+              cle="seancesMontre"
+              nom={t('suivi.g_seancesMontre')}
+              valeur={t('suivi.minN', { n: jourMontre.minutes })}
+              detail={t('suivi.seancesN', { count: jourMontre.nombre, n: jourMontre.nombre })}
+            />
+          ) : null}
+          {ctxJour.jour.masseGrasse !== undefined ? (
+            <Tuile
+              cle="masseGrasse"
+              nom={t('suivi.g_masseGrasse')}
+              valeur={t('suivi.pourcent', { n: fmt(ctxJour.jour.masseGrasse, lang) })}
+            />
+          ) : null}
+          {ctxJour.jour.distanceKm !== undefined ? (
+            <Tuile
+              cle="distance"
+              nom={t('suivi.g_distance')}
+              valeur={t('suivi.km', { n: fmt(ctxJour.jour.distanceKm, lang) })}
+            />
+          ) : null}
+        </View>
       ) : (
         <>
           <Bloc
+            cle="poids"
             titre={t('suivi.g_poids')}
             valeur={
               Number.isFinite(dernierPoidsVu)
@@ -224,13 +365,18 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
             {poids.courbe.some((v) => Number.isFinite(v)) ? (
               <Courbe points={poids.courbe} secondaire={poids.brut} />
             ) : (
-              <TexteEquilibre style={s.vide}>{t('suivi.pasDePesee')}</TexteEquilibre>
+              <VideGraphique
+                texte={t('suivi.pasDePesee')}
+                action={t('suivi.noterPoids')}
+                onPress={onAjouter}
+              />
             )}
-            {vue !== 'annee' ? (
+            {vue !== 'annee' && poids.courbe.some((v) => Number.isFinite(v)) ? (
               <TexteEquilibre style={s.note}>{t('suivi.tendanceAide')}</TexteEquilibre>
             ) : null}
           </Bloc>
           <Bloc
+            cle="kcal"
             titre={t('suivi.g_kcal')}
             valeur={
               moyenne('kcal') !== null
@@ -243,6 +389,7 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
                 <Barres
                   valeurs={serie.map((x) => ({ cle: x.cle, v: x.kcal, objectif: x.kcalObjectif }))}
                   etiquettes={etiquettes}
+                  actif={actif}
                 />
                 {serie.some((x) => x.kcalObjectif > 0) ? (
                   <TexteEquilibre style={s.note}>{t('suivi.objectifTrait')}</TexteEquilibre>
@@ -257,16 +404,19 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
             )}
           </Bloc>
           <Bloc
+            cle="seances"
             titre={t('suivi.g_seances')}
             valeur={t('suivi.seancesN', { count: seances, n: seances })}
           >
             <Barres
               valeurs={serie.map((x) => ({ cle: x.cle, v: x.seances }))}
               etiquettes={etiquettes}
+              actif={actif}
               hauteur={60}
             />
           </Bloc>
           <Bloc
+            cle="eau"
             titre={t('suivi.g_eau')}
             valeur={
               moyenne('eau') !== null
@@ -278,8 +428,9 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
               <Barres
                 valeurs={serie.map((x) => ({ cle: x.cle, v: x.eau }))}
                 etiquettes={etiquettes}
+                actif={actif}
                 hauteur={70}
-                couleur={C.muted}
+                couleur={couleurDe('eau')}
               />
             ) : (
               <VideGraphique
@@ -290,6 +441,7 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
             )}
           </Bloc>
           <Bloc
+            cle="sommeil"
             titre={t('suivi.g_sommeil')}
             valeur={
               moyenne('sommeil') !== null
@@ -301,8 +453,9 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
               <Barres
                 valeurs={serie.map((x) => ({ cle: x.cle, v: x.sommeil }))}
                 etiquettes={etiquettes}
+                actif={actif}
                 hauteur={70}
-                couleur={C.muted}
+                couleur={couleurDe('sommeil')}
               />
             ) : (
               <VideGraphique
@@ -314,28 +467,32 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
           </Bloc>
           {aDes('fcRepos') ? (
             <Bloc
+              cle="fcRepos"
               titre={t('suivi.g_fcRepos')}
               valeur={t('suivi.moyenneBpm', { n: fmt(moyenne('fcRepos'), lang, 0) })}
             >
               <Barres
                 valeurs={serie.map((x) => ({ cle: x.cle, v: x.fcRepos }))}
                 etiquettes={etiquettes}
+                actif={actif}
                 hauteur={70}
-                couleur={C.muted}
+                couleur={C.accent}
               />
             </Bloc>
           ) : null}
           {minutesMontre > 0 ? (
-            <Bloc titre={t('suivi.g_seancesMontre')} valeur={t('suivi.minN', { n: minutesMontre })}>
+            <Bloc cle="seancesMontre" titre={t('suivi.g_seancesMontre')} valeur={t('suivi.minN', { n: minutesMontre })}>
               <Barres
                 valeurs={serie.map((x) => ({ cle: x.cle, v: x.minutesMontre }))}
                 etiquettes={etiquettes}
+                actif={actif}
                 hauteur={60}
               />
             </Bloc>
           ) : null}
           {aDes('masseGrasse') ? (
             <Bloc
+              cle="masseGrasse"
               titre={t('suivi.g_masseGrasse')}
               valeur={
                 Number.isFinite(derniereGraisse)
@@ -348,14 +505,16 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
           ) : null}
           {aDes('distance') ? (
             <Bloc
+              cle="distance"
               titre={t('suivi.g_distance')}
               valeur={t('suivi.moyenneKm', { n: fmt(moyenne('distance'), lang) })}
             >
               <Barres
                 valeurs={serie.map((x) => ({ cle: x.cle, v: x.distance }))}
                 etiquettes={etiquettes}
+                actif={actif}
                 hauteur={70}
-                couleur={C.muted}
+                couleur={C.accent}
               />
             </Bloc>
           ) : null}
@@ -369,32 +528,56 @@ const SUIVI_VIDE = defaultSuivi();
 const EXT_VIDE = { muscu: null, log: [], sante: {} };
 
 const s = creerStyles(() => ({
-  blocTete: { flexDirection: 'row', alignItems: 'baseline' },
+  pastille: {
+    width: 36,
+    height: 36,
+    borderRadius: RAYON.puce,
+    backgroundColor: C.terraSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  tuiles: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACE.m, marginBottom: ESPACE.m },
+  // Deux tuiles par ligne ; la dernière, seule, prend toute la largeur.
+  tuile: {
+    flexGrow: 1,
+    flexBasis: '46%',
+    minWidth: 0,
+    padding: ESPACE.l,
+    borderRadius: RAYON.carte,
+    borderWidth: 1,
+    borderColor: C.border,
+    backgroundColor: C.card,
+  },
+  tuileLarge: { flexBasis: '100%' },
+  tuileTete: { flexDirection: 'row', alignItems: 'center' },
+  tuileTextes: { flex: 1, minWidth: 0, marginLeft: ESPACE.m },
+  tuileNom: { fontSize: 15, lineHeight: 19, fontWeight: '600', color: C.muted },
+  valeurLarge: { marginTop: 2 },
+  tuileValeur: {
+    marginTop: ESPACE.m,
+    fontSize: 24,
+    lineHeight: 30,
+    fontWeight: '800',
+    color: C.ink,
+    fontVariant: ['tabular-nums'],
+  },
+  tuileNoter: { marginTop: ESPACE.m, fontSize: 15, lineHeight: 20, fontWeight: '700', color: C.terra },
+  tuileBarre: { flexDirection: 'row', marginTop: ESPACE.m },
+  tuileDetail: { marginTop: ESPACE.s, fontSize: 14, lineHeight: 19, color: C.muted },
+  blocTete: { flexDirection: 'row', alignItems: 'center' },
+  blocTextes: { flex: 1, minWidth: 0, marginLeft: ESPACE.m },
+  blocNom: { fontSize: 14, fontWeight: '600', color: C.muted },
   blocValeur: {
-    fontWeight: '700',
-    fontSize: 18,
+    fontWeight: '800',
+    fontSize: 20,
+    lineHeight: 26,
     color: C.ink,
-    flexShrink: 0,
     fontVariant: ['tabular-nums'],
   },
-  note: { fontSize: 12, color: C.muted, marginTop: 8 },
-  vide: { fontSize: 13, color: C.muted, paddingVertical: 20, textAlign: 'center' },
-  videBloc: { alignItems: 'center', justifyContent: 'center', paddingVertical: ESPACE.l, gap: ESPACE.m },
-  videTxt: { fontSize: 13, color: C.muted, textAlign: 'center' },
+  blocCorps: { marginTop: ESPACE.l },
+  note: { fontSize: 13, lineHeight: 18, color: C.muted, marginTop: ESPACE.s, textAlign: 'center' },
+  videBloc: { alignItems: 'center', justifyContent: 'center', gap: ESPACE.m },
+  videTxt: { fontSize: 14, lineHeight: 19, color: C.muted, textAlign: 'center' },
   videBtn: { alignSelf: 'center' },
-  ligneJour: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: ESPACE.m,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: C.border,
-  },
-  ligneNom: { fontSize: 15, color: C.muted },
-  ligneVal: {
-    fontSize: 15,
-    color: C.ink,
-    fontWeight: '500',
-    flexShrink: 0,
-    fontVariant: ['tabular-nums'],
-  },
 }));

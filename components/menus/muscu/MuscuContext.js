@@ -22,6 +22,7 @@ import {
   loadMuscuLog,
   addMuscuSession,
   removeMuscuSession,
+  removeMuscuSessionsPeriode,
   loadMuscuActive,
   saveMuscuActive,
   accorderFicheMoi,
@@ -42,6 +43,7 @@ import { skipDay, unskipDay, moveDay, unmoveDay } from '../../../lib/menus/muscu
 import {
   addEau,
   setPoids,
+  effacerJours,
   ecouterSuivi,
   lireSuivi,
   modifierSuivi,
@@ -949,6 +951,31 @@ export function MuscuProvider({
     [pid]
   );
 
+  /**
+   * « Réinitialiser » une période { debut, fin, annee? } : séances (celle en cours comprise si elle est de la
+   * période), pesées, eau, sommeil, humeur et repas cochés. Programme, réglages, photos et mesures gardés.
+   * Rend false si les séances n'ont pas pu être retirées (rien d'autre n'est alors effacé).
+   */
+  const effacerPeriode = useCallback(
+    async ({ debut, fin, annee }) => {
+      if (lecRef.current) return false;
+      const r = await removeMuscuSessionsPeriode(debut, fin, pid, annee);
+      if (!r.ok || !Array.isArray(r.value)) return false;
+      logRef.current = r.value;
+      setLog(r.value);
+      if (!pid) r.ids.forEach((id) => supprimerSeance(id));
+      const dans = (d) => d >= debut && d <= fin;
+      const fiche = profileRef.current;
+      const water = Object.fromEntries(Object.entries(fiche.water || {}).filter(([d]) => !dans(d)));
+      patchProfile({ weights: (fiche.weights || []).filter((x) => !dans(x.date)), water });
+      if (activeRef.current && dans(activeRef.current.date || dateKey(activeRef.current.startedAt)))
+        setActive(null);
+      await modifierSuivi((x) => effacerJours(x, debut, fin), pid);
+      return true;
+    },
+    [pid, patchProfile, setActive]
+  );
+
   // Exercice personnel : son nom tel que saisi, sans conseil traduit.
   const exName = useCallback(
     (id) => {
@@ -1001,6 +1028,7 @@ export function MuscuProvider({
       discard,
       reloadLog,
       removeSession,
+      effacerPeriode,
       exName,
       exTip,
       muscleName,
@@ -1065,6 +1093,7 @@ export function MuscuProvider({
       discard,
       reloadLog,
       removeSession,
+      effacerPeriode,
       exName,
       exTip,
       muscleName,

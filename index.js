@@ -3,9 +3,11 @@ import { registerRootComponent } from 'expo';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import App from './App';
 import { poserCoupureTexte } from './components/ui/coupureTexte';
+import { poserAlignementArabe } from './components/ui/alignementArabe';
 import { poserAlertesMaison, HoteAlerte } from './components/ui/AlerteMaison';
 
 poserCoupureTexte();
+poserAlignementArabe();
 poserAlertesMaison();
 
 // Filet racine : une erreur d'affichage hors des filets des écrans (démarrage, choix de la langue,

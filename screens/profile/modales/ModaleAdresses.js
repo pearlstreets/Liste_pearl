@@ -290,7 +290,7 @@ export default function ModaleAdresses({
       <ScrollView contentContainerStyle={[profStyles.modalContenuForm, { paddingBottom: 20 + basSur(zones, 0) }]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <TouchableOpacity activeOpacity={0.85} onPress={geolocaliser} disabled={geoEnCours} style={[profStyles.geoBtn, geoEnCours && { backgroundColor: THEME.subtle }]}>
           {geoEnCours ? <ActivityIndicator color={THEME.brand} /> : <Ionicons name="navigate" size={18} color={THEME.brandDark} />}
-          <Text numberOfLines={1} style={profStyles.geoBtnTxt}>{geoEnCours ? t('profile.locating') : t('profile.useMyLocation')}</Text>
+          <Text numberOfLines={2} style={[profStyles.geoBtnTxt, { flexShrink: 1, textAlign: 'center' }]}>{geoEnCours ? t('profile.locating') : t('profile.useMyLocation')}</Text>
         </TouchableOpacity>
 
         <View style={profStyles.fieldGroup}>

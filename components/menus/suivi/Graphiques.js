@@ -1,6 +1,6 @@
 // Petits graphiques sobres faits en View (aucune dépendance) : barres avec trait d'objectif, courbe simple.
 import React, { memo, useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { I18nManager, View, Text } from 'react-native';
 import { C } from './kit';
 import { creerStyles } from '../../ui/apparence';
 import useT from '../useT';
@@ -48,7 +48,8 @@ export function libelleSerie(t, valeurs, description) {
 
 /**
  * Barres verticales. valeurs : [{ cle, v (nombre ou null), objectif? }], etiquettes : textes sous les barres
- * (vides si trop nombreuses). Le trait fin marque l'objectif de chaque tranche.
+ * (vides si trop nombreuses). Le trait fin marque l'objectif de chaque tranche. Chaque barre remplit une piste
+ * claire ; `actif` : rang de la tranche en cours, son étiquette est en gras.
  */
 export const Barres = memo(function Barres({
   valeurs,
@@ -56,6 +57,7 @@ export const Barres = memo(function Barres({
   etiquettes,
   couleur,
   description,
+  actif = -1,
 }) {
   const t = useT();
   const max = Math.max(
@@ -80,16 +82,17 @@ export const Barres = memo(function Barres({
           const o = x.objectif ? (Number(x.objectif) / max) * hauteur : null;
           return (
             <View key={x.cle} style={[s.col, { marginHorizontal: fines ? 1 : 3 }]}>
+              <View style={[s.piste, { borderRadius: fines ? 3 : 8 }]}>
+                <View
+                  style={{
+                    height: h,
+                    borderRadius: fines ? 3 : 8,
+                    backgroundColor:
+                      x.v && x.objectif && x.v > x.objectif * 1.1 ? C.muted : couleur || C.accent,
+                  }}
+                />
+              </View>
               {o !== null ? <View style={[s.objectif, { bottom: o }]} /> : null}
-              <View
-                style={{
-                  height: h,
-                  borderTopLeftRadius: fines ? 1 : 3,
-                  borderTopRightRadius: fines ? 1 : 3,
-                  backgroundColor:
-                    x.v && x.objectif && x.v > x.objectif * 1.1 ? C.muted : couleur || C.ink,
-                }}
-              />
             </View>
           );
         })}
@@ -97,7 +100,7 @@ export const Barres = memo(function Barres({
       {etiquettes ? (
         <View style={s.etiquettes}>
           {etiquettes.map((e, i) => (
-            <Text key={`${i}-${e}`} style={s.etiquette} numberOfLines={1}>
+            <Text key={`${i}-${e}`} style={[s.etiquette, i === actif && s.etiquetteActive]} numberOfLines={1}>
               {e}
             </Text>
           ))}
@@ -145,7 +148,8 @@ export const Courbe = memo(function Courbe({ points, secondaire, hauteur = 110, 
       left: (a.x + b.x) / 2 - len / 2,
       top: (a.y + b.y) / 2 - 1,
       width: len,
-      angle: `${Math.atan2(dy, dx)}rad`,
+      // En arabe, `left` est mis en miroir par React Native, pas l'angle.
+      angle: `${Math.atan2(dy, dx) * (I18nManager.isRTL ? -1 : 1)}rad`,
     });
   }
   return (
@@ -188,14 +192,14 @@ const s = creerStyles(() => ({
   zone: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: C.borderInput,
   },
   col: { flex: 1, justifyContent: 'flex-end', height: '100%' },
-  objectif: { position: 'absolute', left: -2, right: -2, height: 1, backgroundColor: C.faint },
+  piste: { flex: 1, justifyContent: 'flex-end', overflow: 'hidden', backgroundColor: C.subtle },
+  objectif: { position: 'absolute', left: -2, right: -2, height: 2, borderRadius: 1, backgroundColor: C.ink },
   etiquettes: { flexDirection: 'row', marginTop: 6 },
-  etiquette: { flex: 1, fontSize: 11, color: C.muted, textAlign: 'center' },
-  segment: { position: 'absolute', height: 2, backgroundColor: C.ink, borderRadius: 1 },
+  etiquetteActive: { color: C.ink, fontWeight: '800' },
+  etiquette: { flex: 1, fontSize: 12, color: C.muted, textAlign: 'center' },
+  segment: { position: 'absolute', height: 3, backgroundColor: C.vert, borderRadius: 2 },
   point: { position: 'absolute', width: 7, height: 7, borderRadius: 4, backgroundColor: C.ink },
   pointClair: {
     position: 'absolute',

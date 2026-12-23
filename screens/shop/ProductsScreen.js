@@ -33,6 +33,7 @@ import { KEY_SELECTED, KEY_CART, KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../l
 import { modifierFavoris, onFavorisChange } from "../../lib/favorisCompte";
 import { LIEN_PEARL_LIST } from "../list/logiqueListe";
 import { sousCategorie } from "../../lib/sousCategorie";
+import { nomAffiche } from "../../lib/nomArticle";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { BoutonRessort, usePop } from '../../components/ui/anim';
@@ -208,7 +209,7 @@ const trouverAuPanier = (noms, lignes) => matchProduct(noms, lignes, { seuil: SE
 // en déduit sa disposition (état vide unique, ordre des parties). Appelé seulement quand il change.
 const ANALYSE_VIDE = { meilleurs: {}, economie: 0, compares: 0 };
 const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = false, masquerBarreLocale = false, enSection = false, onEtat = null } = {}) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const estFocus = useIsFocused();
   const visible = estFocus && actif !== false;
   const { fmtPrice } = useCurrency();
@@ -735,7 +736,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       const {groups,summary,unmatched,inv}=buildProposal(items);
       setGroups(groups); setSummary(summary);
       setComparaison(enSection ? analyseComparaison(inv) : ANALYSE_VIDE);
-      setUnmatchedNames(Array.isArray(unmatched) ? unmatched : []);
+      setUnmatchedNames((Array.isArray(unmatched) ? unmatched : []).map(n => nomAffiche(items.find(x => x && x.name === n) || { name: n }, i18n.language)));
       // Par DÉFAUT : on résout chaque article trouvé vers le VRAI produit le plus
       // proche de la boutique (nom, prix, image réels) et on l'affiche pré-coché.
       // L'utilisateur peut le changer via « Chercher ». Le matching est le MÊME

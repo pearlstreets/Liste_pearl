@@ -36,7 +36,7 @@ import { startMenuReminders, onMenuReminderOpen, hasPendingMenuReminder, onMuscu
 import { muscuResumeAtLaunch, demanderRepriseMuscu } from "../lib/menus/muscuResume";
 
 import { CURRENCIES } from "../data/currencies";
-import { RATES_CACHE_MS, fetchLiveRates, getCurrencyWithLiveRate, getCachedLiveRates } from "../lib/rates";
+import { RATES_CACHE_MS, fetchLiveRates, getCurrencyWithLiveRate, getCachedLiveRates, virguleDecimale } from "../lib/rates";
 import { SOMBRE, abonnerTheme, versionTheme } from "../components/ui/apparence";
 import { CurrencyContext } from "../components/commun/devise";
 import { KEY_AUTH } from "../lib/constants";
@@ -393,8 +393,8 @@ export default function App() {
     const n = Number(eurAmount || 0) * currency.rate;
     const dec = currency.decimals !== undefined ? currency.decimals : 2;
     let formatted = n.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    // Francais : virgule decimale (12,50 EUR).
-    if ((i18nApp.language || '').startsWith('fr')) formatted = formatted.replace('.', ',');
+    // Virgule decimale (12,50 EUR) dans les langues qui l'utilisent.
+    if (virguleDecimale(i18nApp.language)) formatted = formatted.replace('.', ',');
     return `${formatted} ${currency.symbol}`;
   }, [currency, i18nApp.language]);
 

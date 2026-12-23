@@ -35,7 +35,7 @@ function RowReglage({
         <Ionicons name={icone} size={19} color={MARCHE.ink} />
       </View>
       <View style={profStyles.settingBody}>
-        <Text numberOfLines={1} style={profStyles.settingLabel}>{libelle}</Text>
+        <Text numberOfLines={2} style={profStyles.settingLabel}>{libelle}</Text>
         {valeur ? (
           valeurEquilibree
             ? <TexteEquilibre style={profStyles.settingValue}>{valeur}</TexteEquilibre>

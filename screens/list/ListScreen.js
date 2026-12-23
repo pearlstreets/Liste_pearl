@@ -42,6 +42,8 @@ import SqueletteListe from "../../components/ui/squelettes/SqueletteListe";
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import EnteteListe from "./EnteteListe";
 import LigneArticle from "./LigneArticle";
+import { nomAffiche, nomEssentiel, reprendreNoms } from "../../lib/nomArticle";
+import { messageServeur } from '../../lib/messageServeur';
 import FeuilleListes from "./FeuilleListes";
 import FeuillePartage from "./FeuillePartage";
 import FeuilleEdition from "./FeuilleEdition";
@@ -802,7 +804,7 @@ export default function ListScreen() {
 
   // Ajout depuis le champ de l'en-tête : vrai si quelque chose a été ajouté.
   const addFromInput = (texte, garderClavier) => {
-    const parsed = parseMulti(texte);
+    const parsed = parseMulti(texte, langueListe);
     if (parsed.length === 0) return false;
     ajouterArticles(parsed);
     if (!garderClavier) Keyboard.dismiss();
@@ -810,8 +812,9 @@ export default function ListScreen() {
   };
   // Ajout d'articles { name, qty, unit } : dans ma liste, ou dans la liste reçue modifiable.
   // `fete` : ligne éclairée, un son et une vibration (coupés pour un texte partagé depuis une autre app).
-  const ajouterArticles = (ajouts, fete = true) => {
-    if (!ajouts || ajouts.length === 0) return;
+  const ajouterArticles = (recus, fete = true) => {
+    if (!recus || recus.length === 0) return;
+    const ajouts = reprendreNoms(recus, partageEditable ? sourceRef.current : itemsRef.current, langueListe);
     if (partageEditable) {
       const ops = opsAjout(sourceRef.current, ajouts);
       ops.forEach(o => oublierQtePartage(activeShared.share_id, o.item.name));
@@ -883,12 +886,12 @@ export default function ListScreen() {
       }
       const d = prendrePartage('liste');
       if (!d || !d.texte) return;
-      const ajouts = parseMulti(d.texte);
+      const ajouts = parseMulti(d.texte, langueListe);
       if (ajouts.length > 0) ajouterArticlesRef.current(ajouts, false);
     };
     prendre();
     return onPartage((d) => { if (d && d.type === 'liste') prendre(); });
-  }, [listeLue, peutAjouterPartage]);
+  }, [listeLue, peutAjouterPartage, langueListe]);
   // Puce de suggestion : ajoutée avec la quantité tapée devant (« 3 poi » -> 3 × la puce),
   // les articles déjà tapés avant la virgule restent dans le champ (texte rendu à l'en-tête).
   const choisirPuce = (p, texte) => {
@@ -1136,7 +1139,7 @@ export default function ListScreen() {
     const shareId = String(liste.share_id);
     envoyerOpsPartage([{ op: 'remove', name: item.name }], liste);
     setAnnulation({
-      message: t('listeAvancee.articleSupprime', { nom: item.name }),
+      message: t('listeAvancee.articleSupprime', { nom: nomAffiche(item, langueListe) }),
       n: Date.now(),
       restaurer: () => {
         if (String(viewingShareIdRef.current) !== shareId) return;
@@ -1250,14 +1253,21 @@ export default function ListScreen() {
   };
   const peutAjouter = !readOnly || partageEditable;
   const nomsHabituels = useMemo(() => habituels.map(p => p.name), [habituels]);
+  // Noms montrés dans la langue de l'app (historique et articles présents).
+  // Un nom porté par un article de la liste (ingrédient de Menus, essentiel) suit l'affichage de cet article.
+  const historiqueLangue = useMemo(() => {
+    const parNom = new Map((sourceItems || []).filter(it => it && it.name).map(it => [it.name, nomAffiche(it, langueListe)]));
+    return historique.map(n => parNom.get(n) || nomEssentiel(n, langueListe));
+  }, [historique, sourceItems, langueListe]);
+  const dejaLangue = useMemo(() => activeItems.map(it => ({ ...it, name: nomAffiche(it, langueListe) })), [activeItems, langueListe]);
   // Puces calculées par l'en-tête à partir de son texte local (la saisie ne re-rend pas la liste).
   const listeVide = sourceItems.length === 0;
   const suggestionsPour = React.useCallback((texte) => {
     if (!peutAjouter) return [];
-    if (String(texte || '').trim()) return suggestionsSaisie({ texte, habituels: nomsHabituels, historique, catalogue: produits, dejaDansListe: activeItems });
+    if (String(texte || '').trim()) return suggestionsSaisie({ texte, habituels: nomsHabituels, historique: historiqueLangue, catalogue: produits, dejaDansListe: dejaLangue });
     if (listeVide) return [];
-    return pucesHabituels({ habituels: nomsHabituels, historique, dejaDansListe: activeItems });
-  }, [peutAjouter, nomsHabituels, historique, produits, activeItems, listeVide]);
+    return pucesHabituels({ habituels: nomsHabituels, historique: historiqueLangue, dejaDansListe: dejaLangue });
+  }, [peutAjouter, nomsHabituels, historiqueLangue, produits, dejaLangue, listeVide]);
 
   // --- Ranger par rayon (préférence mémorisée, menu ⋯) : en-têtes de rayon, glisser-déposer coupé ---
   const [parRayon, setParRayon] = useState(false);
@@ -1356,8 +1366,8 @@ export default function ListScreen() {
   const openEdit = React.useCallback((it, focusQte) => {
     if (!it) return;
     editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit };
-    setEditId(it.id); setEditText(it.name || ''); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
-  }, []);
+    setEditId(it.id); setEditText(nomAffiche(it, langueListe)); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
+  }, [langueListe]);
   const closeEdit = () => { setFeuilleActive(null); setEditText(""); };
   const editItem = editId != null ? items.find(it => it && it.id === editId) : null;
   // Article disparu pendant l'édition (synchro, autre appareil) : feuille fermée.
@@ -1371,8 +1381,11 @@ export default function ListScreen() {
   };
   const saveEdit = () => {
     if (!editText.trim()) { closeEdit(); return; }
+    // Nom laissé tel qu'affiché : le nom enregistré (peut-être dans une autre langue) est gardé.
+    const inchange = editItem && editText.trim() === nomAffiche(editItem, langueListe);
+    const nom = inchange ? editItem.name : editText;
     // Comme la saisie rapide : majuscule initiale, et un doublon (même nom, même unité) est fusionné.
-    setItems(prev => renommerArticle(prev, editId, editText));
+    setItems(prev => renommerArticle(prev, editId, nom));
     closeEdit();
   };
   // « Supprimer cet article » depuis « Modifier l'article » : immédiat, avec Annuler.
@@ -1575,7 +1588,7 @@ export default function ListScreen() {
   const retirerAcces = async (username) => {
     try {
       const r = await revokeShare(username);
-      if (!r || r.status === false) Alert.alert(t('listScreen.shareFailedTitle'), (r && r.message) || t('listScreen.shareActionFailed'));
+      if (!r || r.status === false) Alert.alert(t('listScreen.shareFailedTitle'), messageServeur(r && r.message, langueListe, t, t('listScreen.shareActionFailed')));
     } catch {
       Alert.alert(t('listScreen.shareFailedTitle'), t('auth.errorNetwork'));
     }
@@ -1621,7 +1634,9 @@ export default function ListScreen() {
       }
       Alert.alert(
         ok ? t('listScreen.shareSentTitle', 'Demande envoyée') : t('listScreen.shareFailedTitle', 'Échec'),
-        (res && res.message) || (ok ? t('listScreen.shareSentMsg', 'La personne recevra votre demande de partage à accepter.') : t('listScreen.shareFailedMsg', "Impossible d'envoyer la demande."))
+        ok
+          ? t('listScreen.shareSentMsg', 'La personne recevra votre demande de partage à accepter.')
+          : messageServeur(res && res.message, langueListe, t, t('listScreen.shareFailedMsg', "Impossible d'envoyer la demande."))
       );
     } catch (e) {
       Alert.alert(t('listScreen.shareFailedTitle', 'Échec'), t('auth.errorNetwork', 'Connexion au serveur impossible.'));
@@ -1650,7 +1665,7 @@ export default function ListScreen() {
       return (
         <LigneGlissable barre={!!item.crossed} onCocher={() => basculerPartage(item)} onSupprimer={() => supprimerPartage(item)} {...libellesGlisser}>
           <LigneArticle item={item} readOnly={false} modeSelection={false} selectionne={false}
-            t={t} tMenus={tMenus} optsPaquet={optsPaquet}
+            t={t} langue={langueListe} tMenus={tMenus} optsPaquet={optsPaquet}
             onToggleCrossed={(id, it) => { vibrerCoche(!!it.crossed, basculerPartage(it)); }} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
         </LigneGlissable>
       );
@@ -1659,7 +1674,7 @@ export default function ListScreen() {
       <LigneGlissable enabled={!readOnly && !modeSelection} barre={!!item.crossed}
         onCocher={() => { const son = noterCoche((x) => x.id === item.id); toggleCrossed(item.id); return son; }} onSupprimer={() => supprimerLigne(item.id)} {...libellesGlisser}>
         <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
-          t={t} tMenus={tMenus} optsPaquet={optsPaquet}
+          t={t} langue={langueListe} tMenus={tMenus} optsPaquet={optsPaquet}
           onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={cocherLigne} onQte={changerQteLigne} />
       </LigneGlissable>
     );
@@ -1810,7 +1825,7 @@ export default function ListScreen() {
     }
     if (f === 'partage' || f === 'profilInvite') {
       return (
-        <FeuillePartage t={t} mode={f} texteEnvoi={readOnly ? '' : texteListe(activeItems, { titre: activeListName })} onFermer={fermerFeuille} onRetour={() => setFeuilleActive('partage')}
+        <FeuillePartage t={t} mode={f} texteEnvoi={readOnly ? '' : texteListe(activeItems, { langue: langueListe, titre: activeListName })} onFermer={fermerFeuille} onRetour={() => setFeuilleActive('partage')}
           partageable={!readOnly && (activeListId === DEFAULT_LIST_ID || (isLoggedIn && listeActivePartagee === true))}
           partageListe={!readOnly && isLoggedIn && activeListId !== DEFAULT_LIST_ID
             ? { actif: listeActivePartagee, occupe: partageListeOccupe, onChanger: changerPartageListe } : null}

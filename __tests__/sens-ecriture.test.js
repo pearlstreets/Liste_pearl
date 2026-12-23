@@ -103,3 +103,16 @@ describe('appliquerSensEcriture', () => {
     expect(storage.setItem).not.toHaveBeenCalled();
   });
 });
+
+describe('alignement des textes en arabe', () => {
+  const { styleDebut } = require('../lib/sensEcriture');
+  const aplati = (x) => Object.assign({}, ...[x].flat(Infinity).filter(Boolean));
+
+  test('un texte sans alignement reçoit celui du début', () => {
+    expect(aplati(styleDebut(undefined, 'left')).textAlign).toBe('left');
+    expect(aplati(styleDebut({ fontSize: 14 }, 'left'))).toEqual({ textAlign: 'left', fontSize: 14 });
+  });
+  test('un texte centré le reste, même dans un tableau de styles', () => {
+    expect(aplati(styleDebut([{ fontSize: 14 }, [null, { textAlign: 'center' }]], 'left')).textAlign).toBe('center');
+  });
+});

@@ -5,6 +5,7 @@
 import { normaliserTexte, grouperParRayon } from '../../lib/rayons';
 import { matchProduct } from '../../lib/matchProduct';
 import { majusculeInitiale, nomComparable } from '../../lib/fusionListe';
+import { champsCorrespondance, nomAffiche } from '../../lib/nomArticle';
 import { idListeRecue } from '../../lib/provenanceAchat';
 
 const estArticle = (it) => !!it && typeof it === 'object' && !Array.isArray(it);
@@ -18,10 +19,7 @@ export const nomNormalise = (s) =>
 // Noms à rapprocher du catalogue : noms français venus de Menus s'ils valent encore pour ce nom.
 export function nomsDeCorrespondance(it) {
   if (!estArticle(it)) return [];
-  const noms =
-    Array.isArray(it.matchNames) && it.matchNames.length && it.matchFor === it.name
-      ? it.matchNames
-      : [];
+  const noms = champsCorrespondance(it).matchNames || [];
   return [String(it.name || ''), ...noms].filter(Boolean);
 }
 
@@ -37,7 +35,7 @@ export function decouperSaisie(texte) {
   let i = -1;
   for (let k = brut.length - 1; k >= 0; k -= 1) {
     const c = brut[k];
-    if (c === ';' || (c === ',' && !(/\d/.test(brut[k - 1] || '') && /\d/.test(brut[k + 1] || '')))) {
+    if (';，、；،؛'.includes(c) || (c === ',' && !(/\d/.test(brut[k - 1] || '') && /\d/.test(brut[k + 1] || '')))) {
       i = k;
       break;
     }
@@ -444,7 +442,7 @@ export function articlesAComparer(articles, origine) {
     unit: it.unit || 'u',
     // Article venu de Menus : noms français équivalents pour la correspondance
     // (valables tant que le nom n'a pas été modifié).
-    ...((Array.isArray(it.matchNames) && it.matchNames.length && it.matchFor === it.name) ? { matchNames: it.matchNames, matchFor: it.name } : {}),
+    ...champsCorrespondance({ ...it, name: String(it.name || it.title || '').trim() }),
     ...origine,
   })).filter((it) => it.name);
 }
@@ -538,11 +536,11 @@ export function quantiteVisible(item) {
 // Page de Pearl List sur le site (liens App Store et Google Play).
 export const LIEN_PEARL_LIST = 'https://pearlstreets.com/liste';
 
-/** Liste à envoyer par message : titre, un article à acheter par ligne, puis le lien. '' si rien à acheter. */
-export function texteListe(items, { titre = '', lien = LIEN_PEARL_LIST } = {}) {
+/** Liste à envoyer par message : titre, un article à acheter par ligne (dans `langue`), puis le lien. '' si rien à acheter. */
+export function texteListe(items, { titre = '', lien = LIEN_PEARL_LIST, langue } = {}) {
   const lignes = (Array.isArray(items) ? items : [])
     .filter((it) => estArticle(it) && !it.crossed && String(it.name || '').trim())
-    .map((it) => ['•', quantiteVisible(it), String(it.name).trim()].filter(Boolean).join(' '));
+    .map((it) => ['•', quantiteVisible(it), nomAffiche(it, langue).trim()].filter(Boolean).join(' '));
   if (!lignes.length) return '';
   return [String(titre || '').trim(), lignes.join('\n'), lien ? `Pearl List : ${lien}` : '']
     .filter(Boolean)
