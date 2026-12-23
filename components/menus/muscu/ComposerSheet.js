@@ -116,17 +116,20 @@ const Ligne = memo(function Ligne({ x, premier, change, onDe, onRetirer }) {
           {`${x.sets} x ${reps}`}
         </Text>
       </View>
-      <TouchableOpacity
-        onPress={onDe}
-        disabled={!change}
-        activeOpacity={0.6}
-        accessibilityRole="button"
-        accessibilityState={{ disabled: !change }}
-        accessibilityLabel={`${t('muscu.co_autre', 'Autre exercice au hasard')}, ${nom}`}
-        style={[s.action, !change && s.inactif]}
-      >
-        <Ionicons name="dice-outline" size={22} color={A.ink} />
-      </TouchableOpacity>
+      {/* Aucun autre exercice possible avec ce matériel : pas de dé, la place reste vide. */}
+      {change ? (
+        <TouchableOpacity
+          onPress={onDe}
+          activeOpacity={0.6}
+          accessibilityRole="button"
+          accessibilityLabel={`${t('muscu.co_autre', 'Autre exercice au hasard')}, ${nom}`}
+          style={s.action}
+        >
+          <Ionicons name="dice-outline" size={22} color={A.ink} />
+        </TouchableOpacity>
+      ) : (
+        <View style={s.action} />
+      )}
       <TouchableOpacity
         onPress={onRetirer}
         activeOpacity={0.6}
@@ -542,7 +545,7 @@ const s = creerStyles(() => ({
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: A.rest,
+    backgroundColor: NEUTRE,
     marginTop: ESPACE.xl,
   },
   reposTxt: { fontSize: 16, fontWeight: '600', color: A.muted, marginTop: ESPACE.s },
