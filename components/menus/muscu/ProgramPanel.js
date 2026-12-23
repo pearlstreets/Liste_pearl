@@ -69,21 +69,21 @@ const repsRange = (x, ex, t) => {
 /** Image de l'exercice, ou une icône sobre (exercice personnel, sans animation). */
 const EX_VUS = 3;
 
-const Vignette = memo(function Vignette({ exId }) {
+const Vignette = memo(function Vignette({ exId, style }) {
   const anim = animFor(exId);
-  if (anim && anim.poster) return <AnimPoster anim={anim} style={s.poster} />;
+  if (anim && anim.poster) return <AnimPoster anim={anim} style={[s.poster, style]} />;
   const ex = exerciseById(exId);
   return (
     <View
-      style={[s.poster, s.vignette, { backgroundColor: (ex && MUSCLE_TINT[ex.muscle]) ? MUSCLE_TINT[ex.muscle][0] : A.rest }]}
+      style={[s.poster, s.vignette, { backgroundColor: (ex && MUSCLE_TINT[ex.muscle]) ? MUSCLE_TINT[ex.muscle][0] : A.rest }, style]}
     >
       <Ionicons name="barbell-outline" size={18} color={ex ? muscleColor(ex.muscle) : A.muted} />
     </View>
   );
 });
 
-/** Ligne d'un exercice dans la carte du jour : nom à gauche, « 3 x 8-12 » en gras à droite. */
-const ExerciseLine = memo(function ExerciseLine({ x, n, onPress, first }) {
+/** Ligne d'un exercice dans la carte du jour : image du mouvement, nom, « 3 x 8-12 » en gras à droite. */
+const ExerciseLine = memo(function ExerciseLine({ x, onPress, first }) {
   const { exName, t } = useMuscu();
   const ex = exerciseById(x.exId);
   return (
@@ -93,9 +93,7 @@ const ExerciseLine = memo(function ExerciseLine({ x, n, onPress, first }) {
       accessibilityRole="button"
       style={[s.exLine, !first && s.exLineSep]}
     >
-      <View style={s.num}>
-        <Text style={s.numTxt}>{n}</Text>
-      </View>
+      <Vignette exId={x.exId} style={s.posterSeance} />
       <Text style={s.exName} numberOfLines={2}>
         {exName(x.exId)}
       </Text>
@@ -588,7 +586,6 @@ export default function ProgramPanel({ onReinitialiser }) {
                   <ExerciseLine
                     key={`${x.exId}-${i}`}
                     x={x}
-                    n={i + 1}
                     first={i === 0}
                     onPress={() => setDetail(x.exId)}
                   />
@@ -911,7 +908,7 @@ const FONCE = () => (SOMBRE ? 'rgba(255,255,255,0.08)' : '#3A4048');
 
 const s = creerStyles(() => ({
   title: { ...TYPE.h1, fontSize: 26, lineHeight: 28, letterSpacing: -0.8, marginTop: 2 },
-  modify: { alignSelf: 'flex-end', paddingTop: 8 },
+  modify: { alignSelf: 'center', paddingTop: 12 },
   modifyTxt: {
     fontSize: 13,
     fontWeight: '500',
@@ -974,25 +971,11 @@ const s = creerStyles(() => ({
   },
   tagTxt: { fontSize: 12, fontWeight: '800', color: MARCHE.surAccent },
   ronds: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.m, marginBottom: ESPACE.s },
-  num: {
-    width: 30,
-    height: 30,
-    minWidth: 30,
-    minHeight: 30,
-    maxWidth: 30,
-    maxHeight: 30,
-    borderRadius: 15,
-    flexShrink: 0,
-    backgroundColor: MARCHE.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  numTxt: { fontSize: 13, fontWeight: '800', color: MARCHE.surAccent },
   plusEx: { alignSelf: 'center', marginTop: ESPACE.xs },
   exLine: { minHeight: 44, flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.s },
   exLineSep: { borderTopWidth: 1, borderTopColor: A.line },
   poster: { marginRight: 12 },
+  posterSeance: { width: 80, height: 45 },
   exName: { flex: 1, fontSize: 15, fontWeight: '500', color: A.ink, marginRight: ESPACE.s },
   exSets: { fontSize: 14, fontWeight: '700', color: A.ink },
   emptyDay: { ...TYPE.small, paddingVertical: 12 },

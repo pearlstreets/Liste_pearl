@@ -40,10 +40,10 @@ export const cartStyles = creerStyles(() => ({
   // Bordure 1.5 dans les deux états : la sélection change la couleur seulement,
   // la mise en page ne bouge pas.
   card: { backgroundColor: THEME.card, borderRadius: TAILLES.rayonCarte, padding: 16, marginHorizontal: TAILLES.marge, marginTop: 12, borderWidth: 1.5, borderColor: THEME.border, ...THEME.shadowSm },
-  cardOn: { borderColor: MARCHE.vert },
   shopHead: { flexDirection: 'row', alignItems: 'center', paddingBottom: 12, marginBottom: 2, borderBottomWidth: 1, borderBottomColor: THEME.border },
   shopIcon: { width: 38, height: 38, borderRadius: 16, backgroundColor: THEME.brandSoft, alignItems: 'center', justifyContent: 'center', marginLeft: 12, marginRight: 12 },
-  shopName: { fontSize: 15, fontWeight: '700', color: THEME.ink },
+  shopName: { fontSize: 17, fontWeight: '800', color: THEME.ink },
+  shopTotal: { fontSize: 16, fontWeight: '800', color: THEME.ink, marginLeft: 12, flexShrink: 0 },
   shopMeta: { fontSize: 13, color: THEME.muted, marginTop: 2, fontWeight: '600' },
 
   check: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: THEME.borderInput, alignItems: 'center', justifyContent: 'center' },
@@ -63,7 +63,7 @@ export const cartStyles = creerStyles(() => ({
   stepBtn: { width: 30, height: 30, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   stepQty: { fontSize: 15, fontWeight: '700', color: THEME.ink, marginHorizontal: 8, minWidth: 18, textAlign: 'center' },
 
-  addMoreBtn: { marginTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.borderInput, borderStyle: 'dashed', backgroundColor: THEME.card },
+  addMoreBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: 48, marginBottom: -8, borderTopWidth: 1, borderTopColor: THEME.border },
   addMoreTxt: { color: MARCHE.ink, ...TYPO.boutonPetit, marginLeft: 8 },
 
 

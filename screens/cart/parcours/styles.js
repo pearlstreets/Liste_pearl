@@ -27,27 +27,26 @@ export const ps = creerStyles(() => ({
   jaugePleine: { height: 4, borderRadius: 2, backgroundColor: MARCHE.terra },
 
   // Ligne produit
-  ligne: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 12 },
-  ligneCorps: { flex: 1, marginLeft: 12 },
-  ligneNom: { fontSize: 15, fontWeight: '700', color: THEME.ink, lineHeight: 20 },
+  ligne: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 16 },
+  ligneCase: { height: 76, justifyContent: 'center' },
+  lignePhoto: { marginLeft: 12, borderRadius: 12, overflow: 'hidden' },
+  ligneHaut: { flexDirection: 'row', alignItems: 'flex-start' },
+  ligneCorps: { flex: 1, minWidth: 0, minHeight: 76, marginLeft: 12, justifyContent: 'space-between' },
+  ligneNom: { flex: 1, fontSize: 16, fontWeight: '700', color: THEME.ink, lineHeight: 21 },
   ligneMarque: { fontSize: 12.5, color: THEME.muted, marginTop: 2 },
-  ligneFormat: { fontSize: 12.5, color: THEME.faint, marginTop: 1 },
-  ligneMotif: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: THEME.muted, marginTop: 6 },
+  ligneFormat: { fontSize: 13, lineHeight: 18, color: THEME.muted, marginTop: 2 },
+  ligneMotif: { flex: 1, fontSize: 13, lineHeight: 18, fontWeight: '600', color: THEME.muted, marginRight: 8 },
   caseInactive: { opacity: 0.35 },
-  ligneBas: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+  ligneBas: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 },
   // Vignette ronde (style Muscu) : la photo est rognée en cercle.
   vignetteRonde: { width: 60, height: 60, minWidth: 60, borderRadius: 30, flexShrink: 0, overflow: 'hidden' },
-  // −/+ ronds verrouillés ; le + en rond sombre à symbole vert fluo.
-  stepper: { flexDirection: 'row', alignItems: 'center', height: 34 },
-  stepBtn: { width: 32, height: 32, minWidth: 32, borderRadius: 16, flexShrink: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.subtle },
-  stepBtnPlus: { backgroundColor: '#14211A' },
-  stepQty: { minWidth: 26, textAlign: 'center', fontSize: 15, fontWeight: '800', color: THEME.ink },
-  changer: { marginLeft: 12, paddingHorizontal: 12, height: 34, borderRadius: RAYON.puce, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center', backgroundColor: MARCHE.second },
-  changerTxt: { ...TYPO.boutonPetit, color: THEME.ink },
-  ligneCote: { alignItems: 'flex-end', marginLeft: 8 },
-  lignePrix: { fontSize: 16, fontWeight: '800', color: THEME.ink },
-  ligneUnite: { fontSize: 11.5, color: THEME.faint, marginTop: 2 },
-  corbeille: { marginTop: 8, width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: THEME.dangerSoft },
+  // Quantité : un seul bloc gris, moins (ou corbeille), nombre, plus.
+  stepper: { flexDirection: 'row', alignItems: 'center', height: 36, borderRadius: RAYON.puce, backgroundColor: THEME.subtle, flexShrink: 0 },
+  stepBtn: { width: 36, height: 36, minWidth: 36, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
+  stepQty: { minWidth: 24, textAlign: 'center', fontSize: 15, fontWeight: '800', color: THEME.ink },
+  changer: { flexDirection: 'row', alignItems: 'center', height: 36, marginLeft: 8, flexShrink: 1 },
+  changerTxt: { ...TYPO.boutonPetit, color: THEME.ink, marginLeft: 6, flexShrink: 1 },
+  lignePrix: { fontSize: 16, lineHeight: 21, fontWeight: '800', color: THEME.ink, marginLeft: 12, flexShrink: 0 },
 
   // Boutons
   btnNoir: { height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: MARCHE.noir, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },

@@ -11,3 +11,9 @@ test("séance manquée : même état dans Aujourd'hui et Programme, jamais « pr
 test('le rond prévu (haltère) est réservé à « train »', () => {
   expect(lire('JourSemaine.js')).toMatch(/const seance = enCours \|\| state === 'train';/);
 });
+
+test('Programme : chaque exercice de la séance montre son image, « Modifier » est centré', () => {
+  const src = lire('ProgramPanel.js');
+  expect(src).toMatch(/<Vignette exId=\{x\.exId\} style=\{s\.posterSeance\} \/>/);
+  expect(src).toMatch(/modify: \{ alignSelf: 'center'/);
+});

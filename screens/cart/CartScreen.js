@@ -2231,7 +2231,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
           // En-tête : ce qui est coché dans cette boutique (tout, si rien n'est coché).
           const comptes = someSelected ? group.items.filter(it => selectedCart[it._originalIndex]) : group.items;
           return (
-          <View style={[cartStyles.card, someSelected && cartStyles.cardOn]}>
+          <View style={cartStyles.card}>
             {/* Shop header - shown once */}
             <TouchableOpacity activeOpacity={0.7} onPress={() => toggleShopSelection(group)}
               style={cartStyles.shopHead}>
@@ -2244,11 +2244,15 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                 <Ionicons name="storefront" size={18} color={THEME.brand} />
               </View>
               <View style={{flex:1}}>
-                <Text style={cartStyles.shopName}>{group.shop}</Text>
+                <Text style={cartStyles.shopName} numberOfLines={2}>{group.shop}</Text>
                 <Text style={cartStyles.shopMeta}>
-                  {t('counts.items', { count: comptes.reduce((s, it) => s + Number(it.qty || 1), 0) })} • {fmtPrice(comptes.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0))}
+                  {t('counts.items', { count: comptes.reduce((s, it) => s + Number(it.qty || 1), 0) })}
                 </Text>
               </View>
+              {/* Total de la boutique, aligné sur les prix ; un seul article : son prix suffit. */}
+              {group.items.length > 1 ? (
+                <Text style={cartStyles.shopTotal} numberOfLines={1}>{fmtPrice(comptes.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0))}</Text>
+              ) : null}
             </TouchableOpacity>
 
             {/* Products in this shop */}
@@ -2280,7 +2284,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
             >
               {boutiqueEnOuverture === group.shop
                 ? <ActivityIndicator size="small" color={THEME.brandDark} />
-                : <Ionicons name="add-circle-outline" size={16} color={THEME.brandDark} />}
+                : <Ionicons name="add" size={20} color={THEME.brandDark} />}
               <Text style={cartStyles.addMoreTxt} numberOfLines={1}>{t('productsScreen.addProduct', 'Ajouter un produit')}</Text>
             </TouchableOpacity>}
 

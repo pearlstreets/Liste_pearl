@@ -305,7 +305,14 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
             </View>
           </View>
         ) : null}
-        {disposition.lienMenus ? <View style={styles.lienMenusSeul}>{lienCoursesMenus}</View> : null}
+        {/* Sous le panier garni : une carte alignée sur celles du panier. */}
+        {disposition.lienMenus ? (
+          <TouchableOpacity activeOpacity={0.8} onPress={voirCoursesMenus} style={styles.carteMenus} accessibilityRole="button">
+            <Ionicons name="restaurant-outline" size={18} color={THEME.ink} />
+            <Text style={styles.carteMenusTxt} numberOfLines={2}>{t('achats.coursesMenus', 'Comparer les courses de mes menus')}</Text>
+            <Ionicons name="chevron-forward" size={16} color={THEME.faint} />
+          </TouchableOpacity>
+        ) : null}
         {/* Ma liste reste montée même cachée : elle remonte son état (onEtat). */}
         {montes[`aacheter:${SOURCE_LISTE}`] ? (
           <View style={source !== SOURCE_LISTE && styles.cache}>
@@ -405,7 +412,8 @@ const styles = creerStyles(() => ({
   btnContourTxt: { ...TYPO.bouton, color: THEME.ink, flexShrink: 1 },
   btnIcone: { marginRight: 8 },
   lienMenus: { flexDirection: 'row', alignItems: 'center', marginTop: 16, paddingVertical: 4, gap: 6 },
-  lienMenusSeul: { alignItems: 'flex-start', paddingHorizontal: TAILLES.marge, paddingTop: 4 },
+  carteMenus: { flexDirection: 'row', alignItems: 'center', minHeight: 56, marginHorizontal: TAILLES.marge, marginTop: 4, paddingHorizontal: 16, paddingVertical: 12, gap: 12, borderRadius: TAILLES.rayonCarte, borderWidth: 1.5, borderColor: THEME.border, backgroundColor: THEME.card },
+  carteMenusTxt: { ...TYPO.boutonPetit, color: THEME.ink, flex: 1 },
   lienMenusTxt: { ...TYPO.boutonPetit, color: MARCHE.terra, flexShrink: 1 },
   // Les puces portent leur marge droite et basse : annulées ici pour tomber pile sur la marge de la page.
   sources: { flexDirection: 'row', alignItems: 'center', marginRight: -8, marginBottom: -8 },
