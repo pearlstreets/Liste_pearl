@@ -2,6 +2,7 @@ import React from "react";
 import { refusAnnulation } from "../../../lib/annulation";
 import { etatDetail, idsAAnnuler, annulationRetraitPossible, lireAnnulationRetrait, bilanAnnulation, lireApercu } from "../../../lib/annulationRetrait";
 import { formatEuros } from "../../../lib/rates";
+import { succes } from "../../../lib/natif/haptique";
 import { getMarketplaceOrdersCompte, driveArrive, getDetailCommandeServeur, annulerCommandeRetrait, apercuAnnulation } from "../../../services/orders";
 import { fusionnerHistorique } from "../../../lib/historiqueServeur";
 import { lireDriveCommande, idInterneCommande, driveDetailCommande } from "../../../lib/drive";
@@ -229,6 +230,18 @@ export function useCommandes(t) {
   // Pourboire APRÈS livraison (type Uber Eats) : débite la carte enregistrée et
   // crédite le livreur, puis rafraîchit le suivi (reçu à jour).
   const [tipLoading, setTipLoading] = React.useState(false);
+  // Merci après un pourboire ou une note : bandeau dans la fenêtre du détail. Il s'efface seul, `merci` reste
+  // jusqu'à la fermeture (pas de demande d'avis juste après, DetailCommande).
+  const [merci, setMerci] = React.useState(null);
+  const minuteurMerci = React.useRef(null);
+  const remercier = React.useCallback((texte) => {
+    succes();
+    setMerci({ texte, visible: true });
+    if (minuteurMerci.current) clearTimeout(minuteurMerci.current);
+    minuteurMerci.current = setTimeout(() => setMerci((m) => (m ? { ...m, visible: false } : m)), 1800);
+  }, []);
+  const detailId = detailOrder ? detailOrder.id : null;
+  React.useEffect(() => () => { if (minuteurMerci.current) clearTimeout(minuteurMerci.current); setMerci(null); }, [detailId]);
   // Clé d'idempotence par intention (commande + montant) : créée au premier
   // appui et réutilisée tant que le résultat n'est pas connu (délai, réseau
   // coupé), donc un nouvel appui ne peut pas débiter deux fois. Oubliée
@@ -245,7 +258,7 @@ export function useCommandes(t) {
       if (res && res.status === 'success') {
         const s = await getDeliveryStatus(orderId);
         if (s && s.status) setDeliveryStatuses(avecStatut(orderId, s));
-        Alert.alert(t('cart.tipThanks', 'Merci !'), t('cart.tipAdded', 'Pourboire ajouté.'));
+        remercier(t('commande.pourboireEnvoye', 'Pourboire envoyé'));
       } else {
         Alert.alert(t('cart.tip', 'Pourboire'), (res && res.message) || t('cart.tipFailed', 'Échec du pourboire.'));
       }
@@ -255,7 +268,7 @@ export function useCommandes(t) {
       if (e && e.status >= 400 && e.status < 500) delete clesPourboire.current[intention];
       Alert.alert(t('cart.tip', 'Pourboire'), t('cart.tipFailed', 'Échec du pourboire.'));
     } finally { setTipLoading(false); }
-  }, [t]);
+  }, [t, remercier]);
 
   // Notation du livreur (post-livraison) + signalement de problème (type Uber Eats).
   const submitRating = React.useCallback(async (orderId, stars) => {
@@ -264,14 +277,14 @@ export function useCommandes(t) {
       if (res && (res.status === 'success' || res.status === true)) {
         const s = await getDeliveryStatus(orderId);
         if (s && s.status) setDeliveryStatuses(avecStatut(orderId, s));
-        Alert.alert(t('rating.thanks', 'Merci !'), t('rating.saved', 'Votre note a été enregistrée.'));
+        remercier(t('commande.noteEnregistree', 'Merci, votre note est enregistrée'));
       } else {
         Alert.alert(t('rating.rateDriver', 'Noter votre livreur'), t('rating.failed', "Votre note n'a pas pu être enregistrée. Veuillez réessayer."));
       }
     } catch (e) {
       Alert.alert(t('rating.rateDriver', 'Noter votre livreur'), t('rating.failed', "Votre note n'a pas pu être enregistrée. Veuillez réessayer."));
     }
-  }, [t]);
+  }, [t, remercier]);
   const submitReport = React.useCallback((orderId) => {
     const cats = [
       { key: 'not_received', label: t('report.notReceived', 'Commande non reçue') },
@@ -441,7 +454,6 @@ export function useCommandes(t) {
 
   // Drive : à l'ouverture du détail, arrivée relue sur le serveur (gardée
   // après un redémarrage ou un signalement depuis un autre appareil).
-  const detailId = detailOrder ? detailOrder.id : null;
   React.useEffect(() => {
     const order = detailOrder;
     const d = lireDriveCommande(order);
@@ -515,5 +527,5 @@ export function useCommandes(t) {
     if (minutes < 45) return { step: 3, label: isCollect ? t('orderStatus.waitingPickup') : t('orderStatus.almostThere'), color: C_PROCHE(), icon: isCollect ? 'walk' : 'location' };
     return { step: 4, label: isCollect ? t('orderStatus.collected') : t('orderStatus.delivered'), color: C_OK(), icon: 'checkmark-done' };
   };
-  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, commandesChargees, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, arrivee, signalerArrivee };
+  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, commandesChargees, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, merci, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, arrivee, signalerArrivee };
 }

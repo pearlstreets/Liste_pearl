@@ -23,6 +23,7 @@ import { Square } from "../../../components/commun/Coches";
 import { profStyles } from "../../profile/profStyles";
 import { fmtDate, cleanPickupDate } from "./useCommandes";
 import TexteEquilibre from "../../../components/ui/TexteEquilibre";
+import Toast from "../../../components/ui/Toast";
 import { demanderAvisApresMoment, signalerPaiement } from "../../../services/avisStore";
 import { allerA } from "../../../app/onglets";
 
@@ -34,10 +35,10 @@ const numeroAppel = (n) => String(n || '').replace(/[^\d+]/g, '');
 const ZONE_FERMER = { marginTop: -8, marginBottom: -8 };
 
 export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecommande }) {
-  const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, submitPostTip, submitRating, submitReport, annulation, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
+  const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, merci, submitPostTip, submitRating, submitReport, annulation, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
   const [optionsEnLecture, setOptionsEnLecture] = React.useState(false);
   // Commande livrée ouverte : avis sur le store proposé après un court instant, au plus une fois tous les
-  // 120 jours (services/avisStore.js), jamais pendant le paiement d'un pourboire.
+  // 120 jours (services/avisStore.js), jamais pendant le paiement d'un pourboire ni après un merci.
   const stDetail = detailOrder ? (deliveryStatuses[detailOrder.id]?.status || detailOrder.deliveryStatus) : null;
   const livree = !!detailOrder && detailOrder.mode === 'delivery'
     && (stDetail === 'delivered' || stDetail === DELIVERY_STATUS.DELIVERED);
@@ -46,10 +47,10 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
     return () => signalerPaiement('pourboire', false);
   }, [tipLoading]);
   React.useEffect(() => {
-    if (!livree || tipLoading) return undefined;
+    if (!livree || tipLoading || merci) return undefined;
     const id = setTimeout(() => { demanderAvisApresMoment({ moment: 'commandeLivree' }).catch(() => {}); }, 3000);
     return () => clearTimeout(id);
-  }, [livree, tipLoading]);
+  }, [livree, tipLoading, merci]);
   // Feuille « Recommander » : toucher le haut ou la glisser vers le bas la ferme (même geste partout).
   const glisserRecommander = useGlisserPourFermer(() => setReorderVisible(false));
   // Page du détail : poignée en haut, la toucher ou glisser la page vers le bas la ferme (comme la flèche).
@@ -400,6 +401,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
           )}
 
         </SafeAreaView>
+        <Toast visible={!!merci && merci.visible} message={merci ? merci.texte : ''} />
         </Animated.View>
       </Modal>
 

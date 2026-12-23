@@ -31,6 +31,9 @@ export const CLE_APPAREIL = 'pushDirect.cleAppareil';
 export const CLE_REVOCATIONS = 'pushDirect.revocationsEnAttente';
 // Autorisation déjà demandée une fois sur ce téléphone : jamais redemandée.
 export const CLE_PERMISSION_DEMANDEE = 'pushDirect.permissionDemandee';
+// Commandes après lesquelles « Me prévenir » a été proposé (2 au plus).
+export const CLE_PROPOSITIONS = 'pushDirect.propositions';
+const PROPOSITIONS_MAX = 2;
 
 // La base de l'API contient déjà /api/v1 (services/config.js).
 const ROUTE_ENREGISTRER = '/notifications/device-tokens/direct/';
@@ -109,7 +112,31 @@ async function preparerCanal(nat) {
 }
 
 /**
- * Demande l'autorisation une seule fois (premier passage connecté), avec
+ * « Me prévenir » peut-il être proposé après la commande `cle` ? Oui pour la
+ * première commande payée, puis pour la suivante si la carte a été ignorée,
+ * jamais quand la réponse est déjà donnée. Ne demande rien au système, note la
+ * proposition, ne lève jamais. Mémoire illisible : pas de proposition.
+ */
+export async function proposerPermission(cle) {
+  const nat = native();
+  if (!nat || !cle || _dejaDemande) return false;
+  try {
+    // Android 13 répond « denied » tant que rien n'a été demandé : seul canAskAgain dit un vrai refus.
+    const actuel = await nat.getPermissionsAsync();
+    if (!actuel || autorise(actuel) || actuel.canAskAgain === false) return false;
+    if (await AsyncStorage.getItem(CLE_PERMISSION_DEMANDEE)) return false;
+    const vues = JSON.parse((await AsyncStorage.getItem(CLE_PROPOSITIONS)) || '[]');
+    if (vues.includes(cle)) return true;
+    if (vues.length >= PROPOSITIONS_MAX) return false;
+    await AsyncStorage.setItem(CLE_PROPOSITIONS, JSON.stringify([...vues, cle]));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Demande l'autorisation une seule fois (toucher de « Me prévenir »), avec
  * exactement les options iOS des rappels. Refusée : jamais redemandée ici
  * (les rappels gardent leur propre demande). Renvoie true si permise. Ne
  * lève jamais.

@@ -2,7 +2,7 @@ import React from "react";
 import { resolveCategoryId } from "../../services/products";
 import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier, memeArticle, positionArticle, boutiqueDuGroupe } from "../../lib/panier";
 import { blocage, texteBlocage, grouperPourCommande, lignesVues } from "../../lib/panierCommun";
-import { modifierPanier as ecrirePanier, synchroniser, PANIER_AVIS, compteConnecte, verifierAvantPaiement, verifierCourse, reverifierPrix, seulAuServeur, annoncerCommande, reserverPourCommande, libererCommandes, retirerPayees } from "../../lib/panierServeur";
+import { modifierPanier as ecrirePanier, synchroniser, PANIER_AVIS, compteConnecte, verifierAvantPaiement, verifierCourse, reverifierPrix, poserRetrait, seulAuServeur, annoncerCommande, reserverPourCommande, libererCommandes, retirerPayees } from "../../lib/panierServeur";
 import { hydrateShops, loadShops } from "../../lib/shopsCache";
 import { ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus } from "../../lib/variantes";
 import { getMarketplaceOrderStatuses, getDetailCommandeServeur } from "../../services/orders";
@@ -10,8 +10,6 @@ import { fetchAddresses, createAddress } from "../../services/addresses";
 import { getProfile } from "../../services/profile";
 import { lireCagnotte, CAGNOTTE_CHANGE } from "../../services/cagnotte";
 import { fetchPhotonSuggestions } from "../../lib/photon";
-import { succes } from "../../lib/natif/haptique";
-import { jouerSon } from "../../lib/natif/sons";
 import { signalerPaiement } from "../../services/avisStore";
 import { COUNTRIES } from "../../lib/countries";
 
@@ -971,9 +969,6 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       },
     });
     setPlacedOrder({ items: commandes, total: Math.max(0, subtotal - remiseLivraison) + deliveryFee, mode: orderMode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
-    succes();
-    // commande passée
-    jouerSon('commande_passee');
     loadOrders();
     return order;
   }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t, fraisLivraison, driveActif, vehicule, coupon, remiseCoupon, modifierPanier]);
@@ -1190,6 +1185,13 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
         return { ...g, sousTotal: Math.max(0, g.sousTotal - (duCoupon ? remiseCoupon : 0)), corps: duCoupon ? { coupon_code: coupon.code } : {} };
       });
     };
+    // Jour et créneau de retrait choisis, au format du serveur.
+    const jourEtCreneau = () => {
+      const jour = deliveryDays[selectedDateIndex];
+      const heure = selectedSlot ? heureDebutComplete(selectedSlot) : '';
+      return { ...(jour ? { date: dateIso(jour.date) } : {}), ...(selectedSlot ? { time_slots: selectedSlot } : {}), ...(heure ? { time: heure } : {}) };
+    };
+    // Écrit sur toutes les lignes de la boutique : panier du compte, seulement si elles sont toutes achetées (poserRetrait).
     const preparer = async (companyId, storeId) => {
       if (orderMode === 'delivery' && selectedAddressId) {
         try { await updateCartMetaApi(companyId, otKeyStr, { new_order_type: otKeyStr, address_id: selectedAddressId }); } catch (_) {}
@@ -1199,14 +1201,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       // Click and Collect, `date` AAAA-MM-JJ, `time_slots` libellé et `time`
       // HH:MM:SS).
       if (orderMode === 'collect') {
-        const jour = deliveryDays[selectedDateIndex];
-        const meta = { new_order_type: otKeyStr, ...(storeId != null ? { store_id: storeId } : {}) };
-        if (jour) meta.date = dateIso(jour.date);
-        if (selectedSlot) {
-          meta.time_slots = selectedSlot;
-          const heure = heureDebutComplete(selectedSlot);
-          if (heure) meta.time = heure;
-        }
+        const meta = { new_order_type: otKeyStr, ...(storeId != null ? { store_id: storeId } : {}), ...jourEtCreneau() };
         if (driveActif) {
           // Drive : véhicule transmis avec le retrait. Refusé (400
           // `drive_indisponible`) ou en échec : la commande n'est pas créée,
@@ -1226,7 +1221,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     // compte pendant ce temps. Le moindre écart arrête tout, sans nouvel essai.
     const commanderDuCompte = () => seulAuServeur(async () => {
       try {
-        for (const g of groupesDuCompte(duCompte).filter((x, i, l) => l.findIndex((y) => String(y.companyId) === String(x.companyId) && String(y.storeId) === String(x.storeId)) === i)) await preparer(g.companyId, g.storeId);
+        const pose = await poserRetrait(duCompte, jourEtCreneau(), { drive: driveActif, entier: preparer });
+        if (!pose.ok) return { orders: [], erreur: pose };
         const relu = await reverifierPrix(duCompte);
         if (!relu.ok) return { orders: [], erreur: relu };
         return await creerCommandes({ groupes: groupesDuCompte(relu.articles), cle: otKeyInt }, {
@@ -1250,6 +1246,12 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
         setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t('drive.indisponible') });
       } else if (erreur.cause === 'reseau' || erreur.cause === 'change') {
         direPanierAVerifier(erreur.cause);
+      } else if (erreur.cause === 'autres' || erreur.cause === 'drive') {
+        // D'autres articles de la boutique restent au panier et changeraient avec ceux-ci : rien n'est commandé.
+        const boutique = erreur.article.shop || t('cart.otherShop');
+        setPopup({ tone: 'info', icon: 'cart-outline', title: t('cart.confirmOrder'), message: erreur.cause === 'drive'
+          ? t('commande.drivePourTous', 'Le drive vaut pour tous vos articles chez {{boutique}}. Cochez-les tous, ou choisissez le retrait simple.', { boutique })
+          : t('commande.autresArticles', 'D\'autres articles de {{boutique}} sont dans votre panier. Commandez-les ensemble, ou terminez dans Pearl Streets.', { boutique }) });
       } else {
         // Vraie raison du refus : stock (panier mis à jour), sinon message qui
         // nomme l'article et la boutique.
@@ -1713,6 +1715,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
         orderNo={placedOrder?.orderNo}
         notices={placedOrder?.notices}
         paid={!!placedOrder?.paid}
+        connecte={!!isAuth}
         onTrack={placedOrder && placedOrder.commande ? suivreCommande : undefined}
         onCancel={() => { setOrderVisible(false); if (placedOrder?.commande) setVue('commandes'); setPlacedOrder(null); }}
         onClose={() => { setOrderVisible(false); if (placedOrder?.commande) setVue('commandes'); setPlacedOrder(null); }}

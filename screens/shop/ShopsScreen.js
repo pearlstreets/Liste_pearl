@@ -22,6 +22,8 @@ import { Ionicons } from "../../components/ui/IoniconsSens";
 import { MARCHE, RAYON, SERIF, TAILLES, TYPO } from "../../components/ui/marche";
 import { BRAND, THEME } from "../../components/commun/theme";
 import { useCurrency } from "../../components/commun/devise";
+import { BoutonRessort, usePop } from "../../components/ui/anim";
+import { leger } from "../../lib/natif/haptique";
 import { KEY_FAV_SHOPS } from "../../lib/constants";
 import { modifierFavoris, onFavorisChange } from "../../lib/favorisCompte";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -37,6 +39,8 @@ import { enregistrerDansPanier } from "./rayons/useRayons";
 import { favorisVisibles } from "../../lib/boutiquesEnLigne";
 import { ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "../cart/orders/PoigneePage";
+
+const ToucheAnimee = Animated.createAnimatedComponent(TouchableOpacity);
 
 // File des écritures de KEY_FAV_SHOPS depuis cet écran (lecture, modification, écriture l'une après l'autre).
 let fileFavorisBoutiques = Promise.resolve();
@@ -69,6 +73,9 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   const [error, setError] = React.useState(false);
   const [selectedShop, setSelectedShop] = React.useState(null);
   const [toast, setToast] = React.useState('');
+  // Rebond du bandeau à chaque ajout, même quand il est déjà affiché (faux puis vrai à l'image suivante).
+  const [rebond, setRebond] = React.useState(false);
+  const popToast = usePop(rebond);
   // Détail produit (ouvert au tap d'une carte produit) + barres de recherche
   // boutiques / produits. Demande user.
   const [selectedProduct, setSelectedProduct] = React.useState(null);
@@ -351,7 +358,10 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     try {
       // Panier illisible : rien n'est écrit (jamais un panier écrasé).
       if (!(await enregistrerDansPanier(shop, product, { qty, option, note }))) return;
+      leger();
       setToast(`${product.name} : ${t('shops.added', 'ajouté au panier')}`);
+      setRebond(false);
+      requestAnimationFrame(() => setRebond(true));
       if (toastTimer.current) clearTimeout(toastTimer.current);
       toastTimer.current = setTimeout(() => { toastTimer.current = null; setToast(''); }, 1600);
     } catch (e) {}
@@ -443,10 +453,10 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
       </TouchableOpacity>
       {/* Restaurant au seul sur place, produit sans prix : pas d'ajout au panier. */}
       {item.surPlaceSeul || prixSurDemande(item) ? null : (
-      <TouchableOpacity style={shopStyles.addBtn} onPress={() => ajoutRapide(item)} disabled={busyAdd != null}
+      <BoutonRessort vibrer={false} style={shopStyles.addBtn} onPress={() => ajoutRapide(item)} disabled={busyAdd != null}
         accessibilityRole="button" accessibilityLabel={`${t('cart.add', 'Ajouter')} ${item.name}`} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
         {busyAdd === item.id ? <ActivityIndicator color={MARCHE.ink} size="small" /> : <Ionicons name="add" size={22} color={MARCHE.ink} />}
-      </TouchableOpacity>
+      </BoutonRessort>
       )}
     </View>
   );
@@ -681,11 +691,11 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
             <BoutonPanierFlottant onPress={() => { setSelectedShop(null); allerA(navigation, 'cart'); }} />
           ) : null}
           {toast ? (
-            <TouchableOpacity activeOpacity={0.8} style={[shopStyles.toast, { bottom: 24 + insets.bottom }]}
+            <ToucheAnimee activeOpacity={0.8} style={[shopStyles.toast, { bottom: 24 + insets.bottom, transform: [{ scale: popToast }] }]}
               onPress={() => { setSelectedShop(null); allerA(navigation, 'cart'); }}
               accessibilityRole="button" accessibilityLabel={`${toast} · ${t('cart.viewCart')}`}>
               <Ionicons name="checkmark-circle" size={18} color={MARCHE.ink} /><TexteEquilibre style={shopStyles.toastTxt}>{toast} · {t('cart.viewCart')}</TexteEquilibre>
-            </TouchableOpacity>
+            </ToucheAnimee>
           ) : null}
 
           {/* Détail produit — page plein écran façon AppUser (calque absolu
@@ -703,7 +713,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
       </Modal>
 
       {toast ? (
-        <View style={shopStyles.toast}><Ionicons name="checkmark-circle" size={18} color={MARCHE.ink} /><TexteEquilibre style={shopStyles.toastTxt}>{toast}</TexteEquilibre></View>
+        <Animated.View style={[shopStyles.toast, { transform: [{ scale: popToast }] }]}><Ionicons name="checkmark-circle" size={18} color={MARCHE.ink} /><TexteEquilibre style={shopStyles.toastTxt}>{toast}</TexteEquilibre></Animated.View>
       ) : null}
     </SafeAreaView>
   );
