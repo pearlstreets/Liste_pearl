@@ -5392,7 +5392,18 @@
     "venduParVia": "Venduto da {{boutique}} tramite Pearl Streets",
     "retractationInfo": "Diritto di recesso di 14 giorni per le consegne, salvo eccezioni di legge (prodotti freschi o deperibili, articoli personalizzati…).",
     "retractationDetailsCgv": "Dettagli nelle condizioni di vendita.",
-    "debiteEnEuros": "Importi convertiti a titolo indicativo. Il pagamento viene addebitato in euro: {{montant}}"
+    "debiteEnEuros": "Importi convertiti a titolo indicativo. Il pagamento viene addebitato in euro: {{montant}}",
+    "aCommanderAilleurs": "Da ordinare in Pearl Streets",
+    "livraisonAilleurs": "Con consegna, da ordinare in Pearl Streets",
+    "aRecomposer": "Da comporre di nuovo in Pearl Streets",
+    "articleEpuise": "Esaurito per il momento",
+    "boutiqueEnPause": "Negozio chiuso per il momento",
+    "optionAChoisir": "Scelga un'opzione nella scheda",
+    "articleIndisponible": "Non disponibile per il momento",
+    "changementRefuse": "Non è stato possibile fare questa modifica. Il Suo carrello è aggiornato.",
+    "quantiteDisponible": "Quantità disponibile: {{qte}}. Il Suo carrello è aggiornato.",
+    "panierAJour": "Il Suo carrello è stato aggiornato",
+    "panierAJourTexte": "Controlli gli articoli e il totale, poi confermi."
   },
   "rayons": {
     "titre": "Reparti",
@@ -5725,6 +5736,7 @@
     "autre": "Non è stato possibile creare l'ordine presso {{boutique}}. Non è stato addebitato nulla. Riprovi.",
     "paiementEnCours": "La banca sta confermando il pagamento presso {{boutique}}. Nulla verrà addebitato due volte. Riprovi tra qualche minuto.",
     "verification": "Non siamo riusciti a verificare il Suo ordine presso {{boutique}}. Non è stato addebitato nulla di nuovo. Riprovi tra un momento.",
-    "dejaPayee": "Il Suo ordine presso {{boutique}} è già pagato, lo trova in I miei ordini. Controlli il carrello prima di ordinare di nuovo."
+    "dejaPayee": "Il Suo ordine presso {{boutique}} è già pagato, lo trova in I miei ordini. Controlli il carrello prima di ordinare di nuovo.",
+    "panierChange": "Il Suo carrello da {{boutique}} è appena stato aggiornato. Non è stato addebitato nulla. Lo controlli, poi confermi."
   }
 }

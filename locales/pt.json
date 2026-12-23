@@ -5392,7 +5392,18 @@
     "venduParVia": "Vendido por {{boutique}} via Pearl Streets",
     "retractationInfo": "Direito de livre resolução de 14 dias para entregas, salvo exceções legais (produtos frescos ou perecíveis, artigos personalizados…).",
     "retractationDetailsCgv": "Detalhes nas condições de venda.",
-    "debiteEnEuros": "Valores convertidos a título indicativo. O pagamento é cobrado em euros: {{montant}}"
+    "debiteEnEuros": "Valores convertidos a título indicativo. O pagamento é cobrado em euros: {{montant}}",
+    "aCommanderAilleurs": "Para encomendar na Pearl Streets",
+    "livraisonAilleurs": "Com entrega, para encomendar na Pearl Streets",
+    "aRecomposer": "Para compor de novo na Pearl Streets",
+    "articleEpuise": "Esgotado de momento",
+    "boutiqueEnPause": "Loja fechada de momento",
+    "optionAChoisir": "Escolha uma opção na ficha",
+    "articleIndisponible": "Indisponível de momento",
+    "changementRefuse": "Não foi possível fazer esta alteração. O seu carrinho está atualizado.",
+    "quantiteDisponible": "Quantidade disponível: {{qte}}. O seu carrinho está atualizado.",
+    "panierAJour": "O seu carrinho foi atualizado",
+    "panierAJourTexte": "Verifique os seus artigos e o total e depois confirme."
   },
   "rayons": {
     "titre": "Secções",
@@ -5725,6 +5736,7 @@
     "autre": "Não foi possível criar a encomenda em {{boutique}}. Nada foi cobrado. Tente novamente.",
     "paiementEnCours": "O banco está a confirmar o seu pagamento em {{boutique}}. Nada será cobrado duas vezes. Tente novamente dentro de alguns minutos.",
     "verification": "Não conseguimos verificar a sua encomenda em {{boutique}}. Nada de novo foi cobrado. Tente novamente dentro de momentos.",
-    "dejaPayee": "A sua encomenda em {{boutique}} já está paga, encontra-a em As minhas encomendas. Verifique o carrinho antes de encomendar de novo."
+    "dejaPayee": "A sua encomenda em {{boutique}} já está paga, encontra-a em As minhas encomendas. Verifique o carrinho antes de encomendar de novo.",
+    "panierChange": "O seu carrinho em {{boutique}} acabou de ser atualizado. Nada foi cobrado. Verifique-o e depois confirme."
   }
 }

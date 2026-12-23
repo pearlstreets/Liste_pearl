@@ -5386,7 +5386,18 @@
     "venduParVia": "Verkauft von {{boutique}} über Pearl Streets",
     "retractationInfo": "14-tägiges Widerrufsrecht bei Lieferungen, außer in gesetzlichen Ausnahmefällen (frische oder verderbliche Waren, personalisierte Artikel…).",
     "retractationDetailsCgv": "Details in den AGB.",
-    "debiteEnEuros": "Umgerechnete Beträge nur zur Orientierung. Die Zahlung wird in Euro abgebucht: {{montant}}"
+    "debiteEnEuros": "Umgerechnete Beträge nur zur Orientierung. Die Zahlung wird in Euro abgebucht: {{montant}}",
+    "aCommanderAilleurs": "In Pearl Streets bestellen",
+    "livraisonAilleurs": "Mit Lieferung in Pearl Streets bestellen",
+    "aRecomposer": "In Pearl Streets neu zusammenstellen",
+    "articleEpuise": "Zurzeit ausverkauft",
+    "boutiqueEnPause": "Geschäft zurzeit geschlossen",
+    "optionAChoisir": "Option auf der Produktseite wählen",
+    "articleIndisponible": "Zurzeit nicht verfügbar",
+    "changementRefuse": "Diese Änderung war nicht möglich. Ihr Warenkorb ist aktuell.",
+    "quantiteDisponible": "Verfügbare Menge: {{qte}}. Ihr Warenkorb ist aktuell.",
+    "panierAJour": "Ihr Warenkorb wurde aktualisiert",
+    "panierAJourTexte": "Prüfen Sie Ihre Artikel und die Summe und bestätigen Sie dann."
   },
   "rayons": {
     "titre": "Regale",
@@ -5719,6 +5730,7 @@
     "autre": "Die Bestellung bei {{boutique}} konnte nicht erstellt werden. Es wurde nichts abgebucht. Bitte versuchen Sie es erneut.",
     "paiementEnCours": "Ihre Zahlung bei {{boutique}} wird gerade von der Bank bestätigt. Es wird nichts doppelt abgebucht. Versuchen Sie es in ein paar Minuten erneut.",
     "verification": "Wir konnten Ihre Bestellung bei {{boutique}} nicht prüfen. Es wurde nichts Neues abgebucht. Versuchen Sie es gleich noch einmal.",
-    "dejaPayee": "Ihre Bestellung bei {{boutique}} ist bereits bezahlt, Sie finden sie unter Meine Bestellungen. Prüfen Sie Ihren Warenkorb, bevor Sie erneut bestellen."
+    "dejaPayee": "Ihre Bestellung bei {{boutique}} ist bereits bezahlt, Sie finden sie unter Meine Bestellungen. Prüfen Sie Ihren Warenkorb, bevor Sie erneut bestellen.",
+    "panierChange": "Ihr Warenkorb bei {{boutique}} wurde gerade aktualisiert. Es wurde nichts abgebucht. Prüfen Sie ihn und bestätigen Sie dann."
   }
 }

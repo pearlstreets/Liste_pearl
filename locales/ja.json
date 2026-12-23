@@ -5386,7 +5386,18 @@
     "venduParVia": "販売元：{{boutique}}（Pearl Streets経由）",
     "retractationInfo": "配送商品は14日間の撤回権があります。ただし法定の例外（生鮮品・傷みやすい商品、オーダーメイド品など）を除きます。",
     "retractationDetailsCgv": "詳細は販売条件をご覧ください。",
-    "debiteEnEuros": "換算額は目安です。お支払いはユーロで請求されます：{{montant}}"
+    "debiteEnEuros": "換算額は目安です。お支払いはユーロで請求されます：{{montant}}",
+    "aCommanderAilleurs": "Pearl Streets でご注文ください",
+    "livraisonAilleurs": "配達は Pearl Streets でご注文ください",
+    "aRecomposer": "Pearl Streets で再度お選びください",
+    "articleEpuise": "現在品切れです",
+    "boutiqueEnPause": "現在お店は閉まっています",
+    "optionAChoisir": "商品ページでオプションをお選びください",
+    "articleIndisponible": "現在ご利用いただけません",
+    "changementRefuse": "この変更はできませんでした。カートは最新の状態です。",
+    "quantiteDisponible": "ご用意できる数：{{qte}}。カートは最新の状態です。",
+    "panierAJour": "カートが更新されました",
+    "panierAJourTexte": "商品と合計をご確認のうえ、確定してください。"
   },
   "rayons": {
     "titre": "売り場",
@@ -5719,6 +5730,7 @@
     "autre": "{{boutique}}での注文を作成できませんでした。請求は発生していません。もう一度お試しください。",
     "paiementEnCours": "{{boutique}}でのお支払いを銀行が確認しています。二重に請求されることはありません。数分後にもう一度お試しください。",
     "verification": "{{boutique}}でのご注文を確認できませんでした。新たな請求は発生していません。少し待ってからもう一度お試しください。",
-    "dejaPayee": "{{boutique}}でのご注文はお支払い済みです。「注文履歴」でご確認いただけます。もう一度注文する前にカートをご確認ください。"
+    "dejaPayee": "{{boutique}}でのご注文はお支払い済みです。「注文履歴」でご確認いただけます。もう一度注文する前にカートをご確認ください。",
+    "panierChange": "{{boutique}} のカートが更新されました。請求は発生していません。ご確認のうえ、確定してください。"
   }
 }

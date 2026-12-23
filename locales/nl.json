@@ -5386,7 +5386,18 @@
     "venduParVia": "Verkocht door {{boutique}} via Pearl Streets",
     "retractationInfo": "Herroepingsrecht van 14 dagen voor leveringen, behalve wettelijke uitzonderingen (verse of bederfelijke producten, gepersonaliseerde artikelen…).",
     "retractationDetailsCgv": "Details in de verkoopvoorwaarden.",
-    "debiteEnEuros": "Omgerekende bedragen zijn indicatief. De betaling wordt in euro afgeschreven: {{montant}}"
+    "debiteEnEuros": "Omgerekende bedragen zijn indicatief. De betaling wordt in euro afgeschreven: {{montant}}",
+    "aCommanderAilleurs": "Te bestellen in Pearl Streets",
+    "livraisonAilleurs": "Met bezorging te bestellen in Pearl Streets",
+    "aRecomposer": "Opnieuw samen te stellen in Pearl Streets",
+    "articleEpuise": "Voorlopig uitverkocht",
+    "boutiqueEnPause": "Winkel voorlopig gesloten",
+    "optionAChoisir": "Kies een optie op de productpagina",
+    "articleIndisponible": "Voorlopig niet beschikbaar",
+    "changementRefuse": "Deze wijziging is niet gelukt. Uw winkelwagen is bijgewerkt.",
+    "quantiteDisponible": "Beschikbaar aantal: {{qte}}. Uw winkelwagen is bijgewerkt.",
+    "panierAJour": "Uw winkelwagen is bijgewerkt",
+    "panierAJourTexte": "Controleer uw artikelen en het totaal en bevestig daarna."
   },
   "rayons": {
     "titre": "Schappen",
@@ -5719,6 +5730,7 @@
     "autre": "De bestelling bij {{boutique}} kon niet worden aangemaakt. Er is niets afgeschreven. Probeer het opnieuw.",
     "paiementEnCours": "De bank bevestigt uw betaling bij {{boutique}}. Er wordt niets dubbel afgeschreven. Probeer het over een paar minuten opnieuw.",
     "verification": "We konden uw bestelling bij {{boutique}} niet controleren. Er is niets nieuws afgeschreven. Probeer het zo opnieuw.",
-    "dejaPayee": "Uw bestelling bij {{boutique}} is al betaald, u vindt deze in Mijn bestellingen. Controleer uw winkelwagen voordat u opnieuw bestelt."
+    "dejaPayee": "Uw bestelling bij {{boutique}} is al betaald, u vindt deze in Mijn bestellingen. Controleer uw winkelwagen voordat u opnieuw bestelt.",
+    "panierChange": "Uw winkelwagen bij {{boutique}} is zojuist bijgewerkt. Er is niets afgeschreven. Controleer hem en bevestig daarna."
   }
 }

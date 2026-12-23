@@ -5386,7 +5386,18 @@
     "venduParVia": "Säljs av {{boutique}} via Pearl Streets",
     "retractationInfo": "14 dagars ångerrätt för leveranser, med undantag enligt lag (färska eller lättfördärvliga varor, personanpassade varor…).",
     "retractationDetailsCgv": "Detaljer i försäljningsvillkoren.",
-    "debiteEnEuros": "Omräknade belopp är endast vägledande. Betalningen dras i euro: {{montant}}"
+    "debiteEnEuros": "Omräknade belopp är endast vägledande. Betalningen dras i euro: {{montant}}",
+    "aCommanderAilleurs": "Beställs i Pearl Streets",
+    "livraisonAilleurs": "Med leverans, beställs i Pearl Streets",
+    "aRecomposer": "Behöver sättas ihop igen i Pearl Streets",
+    "articleEpuise": "Slut för tillfället",
+    "boutiqueEnPause": "Butiken är stängd för tillfället",
+    "optionAChoisir": "Välj ett alternativ på produktsidan",
+    "articleIndisponible": "Inte tillgänglig för tillfället",
+    "changementRefuse": "Ändringen kunde inte göras. Er varukorg är uppdaterad.",
+    "quantiteDisponible": "Tillgängligt antal: {{qte}}. Er varukorg är uppdaterad.",
+    "panierAJour": "Er varukorg har uppdaterats",
+    "panierAJourTexte": "Kontrollera era varor och summan och bekräfta sedan."
   },
   "rayons": {
     "titre": "Avdelningar",
@@ -5719,6 +5730,7 @@
     "autre": "Beställningen hos {{boutique}} kunde inte skapas. Inget har debiterats. Försök igen.",
     "paiementEnCours": "Banken bekräftar just nu din betalning hos {{boutique}}. Inget dras två gånger. Försök igen om några minuter.",
     "verification": "Vi kunde inte kontrollera din beställning hos {{boutique}}. Inget nytt har dragits. Försök igen om en stund.",
-    "dejaPayee": "Din beställning hos {{boutique}} är redan betald, du hittar den i Mina beställningar. Kontrollera varukorgen innan du beställer igen."
+    "dejaPayee": "Din beställning hos {{boutique}} är redan betald, du hittar den i Mina beställningar. Kontrollera varukorgen innan du beställer igen.",
+    "panierChange": "Er varukorg hos {{boutique}} har just uppdaterats. Inget har debiterats. Kontrollera den och bekräfta sedan."
   }
 }

@@ -5386,7 +5386,18 @@
     "venduParVia": "Vendu par {{boutique}} via Pearl Streets",
     "retractationInfo": "Droit de rétractation de 14 jours pour les livraisons, sauf exceptions légales (produits frais ou périssables, biens personnalisés…).",
     "retractationDetailsCgv": "Détails dans les CGV.",
-    "debiteEnEuros": "Montants convertis à titre indicatif. Le paiement est débité en euros : {{montant}}"
+    "debiteEnEuros": "Montants convertis à titre indicatif. Le paiement est débité en euros : {{montant}}",
+    "aCommanderAilleurs": "À commander dans Pearl Streets",
+    "livraisonAilleurs": "En livraison, à commander dans Pearl Streets",
+    "aRecomposer": "À composer de nouveau dans Pearl Streets",
+    "articleEpuise": "Épuisé pour le moment",
+    "boutiqueEnPause": "Boutique fermée pour le moment",
+    "optionAChoisir": "Option à choisir sur la fiche",
+    "articleIndisponible": "Indisponible pour le moment",
+    "changementRefuse": "Ce changement n'a pas pu être fait. Votre panier est à jour.",
+    "quantiteDisponible": "Quantité disponible : {{qte}}. Votre panier est à jour.",
+    "panierAJour": "Votre panier a été mis à jour",
+    "panierAJourTexte": "Vérifiez vos articles et le total, puis validez."
   },
   "rayons": {
     "titre": "Rayons",
@@ -5719,6 +5730,7 @@
     "autre": "La commande chez {{boutique}} n'a pas pu être créée. Rien n'a été débité. Réessayez.",
     "paiementEnCours": "Le paiement chez {{boutique}} est en cours de confirmation par la banque. Rien ne sera débité deux fois. Réessayez dans quelques minutes.",
     "verification": "Nous n'avons pas pu vérifier votre commande chez {{boutique}}. Rien de nouveau n'a été débité. Réessayez dans un instant.",
-    "dejaPayee": "Votre commande chez {{boutique}} est déjà payée, elle est dans Mes commandes. Vérifiez votre panier avant de commander à nouveau."
+    "dejaPayee": "Votre commande chez {{boutique}} est déjà payée, elle est dans Mes commandes. Vérifiez votre panier avant de commander à nouveau.",
+    "panierChange": "Votre panier chez {{boutique}} vient d'être mis à jour. Rien n'a été débité. Vérifiez-le, puis validez."
   }
 }

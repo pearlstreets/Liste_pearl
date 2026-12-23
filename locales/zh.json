@@ -5386,7 +5386,18 @@
     "venduParVia": "由 {{boutique}} 通过 Pearl Streets 销售",
     "retractationInfo": "配送商品享有14天撤销权，法定例外除外（新鲜或易腐商品、定制商品等）。",
     "retractationDetailsCgv": "详情见销售条款。",
-    "debiteEnEuros": "换算金额仅供参考。实际以欧元扣款：{{montant}}"
+    "debiteEnEuros": "换算金额仅供参考。实际以欧元扣款：{{montant}}",
+    "aCommanderAilleurs": "请在 Pearl Streets 下单",
+    "livraisonAilleurs": "如需配送，请在 Pearl Streets 下单",
+    "aRecomposer": "请在 Pearl Streets 重新搭配",
+    "articleEpuise": "暂时售罄",
+    "boutiqueEnPause": "店铺暂时休息",
+    "optionAChoisir": "请在商品页选择选项",
+    "articleIndisponible": "暂时无法购买",
+    "changementRefuse": "此更改未能完成。您的购物车已是最新。",
+    "quantiteDisponible": "可购数量：{{qte}}。您的购物车已是最新。",
+    "panierAJour": "您的购物车已更新",
+    "panierAJourTexte": "请核对商品和总价，然后确认。"
   },
   "rayons": {
     "titre": "货架",
@@ -5719,6 +5730,7 @@
     "autre": "无法在 {{boutique}} 创建订单。未扣款，请重试。",
     "paiementEnCours": "银行正在确认您在 {{boutique}} 的付款，不会重复扣款。请几分钟后再试。",
     "verification": "我们无法核实您在 {{boutique}} 的订单，没有产生新的扣款。请稍后再试。",
-    "dejaPayee": "您在 {{boutique}} 的订单已付款，可在“我的订单”中查看。再次下单前请检查购物车。"
+    "dejaPayee": "您在 {{boutique}} 的订单已付款，可在“我的订单”中查看。再次下单前请检查购物车。",
+    "panierChange": "您在 {{boutique}} 的购物车刚刚更新。未扣取任何款项。请核对后确认。"
   }
 }

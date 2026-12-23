@@ -5392,7 +5392,18 @@
     "venduParVia": "Vendido por {{boutique}} a través de Pearl Streets",
     "retractationInfo": "Derecho de desistimiento de 14 días para las entregas, salvo excepciones legales (productos frescos o perecederos, artículos personalizados…).",
     "retractationDetailsCgv": "Detalles en las condiciones de venta.",
-    "debiteEnEuros": "Importes convertidos a título orientativo. El pago se cobra en euros: {{montant}}"
+    "debiteEnEuros": "Importes convertidos a título orientativo. El pago se cobra en euros: {{montant}}",
+    "aCommanderAilleurs": "Se pide en Pearl Streets",
+    "livraisonAilleurs": "A domicilio, se pide en Pearl Streets",
+    "aRecomposer": "Prepárelo de nuevo en Pearl Streets",
+    "articleEpuise": "Agotado por el momento",
+    "boutiqueEnPause": "Tienda cerrada por el momento",
+    "optionAChoisir": "Elija una opción en la ficha",
+    "articleIndisponible": "No disponible por el momento",
+    "changementRefuse": "No se ha podido hacer este cambio. Su cesta está al día.",
+    "quantiteDisponible": "Cantidad disponible: {{qte}}. Su cesta está al día.",
+    "panierAJour": "Su cesta se ha actualizado",
+    "panierAJourTexte": "Revise sus artículos y el total, y confirme."
   },
   "rayons": {
     "titre": "Secciones",
@@ -5725,6 +5736,7 @@
     "autre": "No se ha podido crear el pedido en {{boutique}}. No se ha cobrado nada. Inténtelo de nuevo.",
     "paiementEnCours": "El banco está confirmando su pago en {{boutique}}. No se le cobrará dos veces. Inténtelo de nuevo en unos minutos.",
     "verification": "No hemos podido comprobar su pedido en {{boutique}}. No se ha cobrado nada nuevo. Inténtelo de nuevo en un momento.",
-    "dejaPayee": "Su pedido en {{boutique}} ya está pagado, lo encontrará en Mis pedidos. Revise su carrito antes de volver a pedir."
+    "dejaPayee": "Su pedido en {{boutique}} ya está pagado, lo encontrará en Mis pedidos. Revise su carrito antes de volver a pedir.",
+    "panierChange": "Su cesta en {{boutique}} se acaba de actualizar. No se ha cobrado nada. Revísela y confirme."
   }
 }
