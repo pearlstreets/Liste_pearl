@@ -249,7 +249,10 @@ describe('plugin réseau withSecuriteReseau', () => {
     expect(app.runtimeVersion).toEqual({ policy: 'appVersion' });
     // Règle Google Play photos et vidéos : sélecteur système, aucune permission média.
     expect(app.android.blockedPermissions).toEqual(
-      expect.arrayContaining(['android.permission.READ_MEDIA_IMAGES', 'android.permission.READ_MEDIA_VIDEO'])
+      expect.arrayContaining([
+        'android.permission.READ_MEDIA_IMAGES',
+        'android.permission.READ_MEDIA_VIDEO',
+      ])
     );
   });
 });
@@ -290,11 +293,10 @@ describe('useSecureScreen', () => {
   test('pose puis lève la protection, la modale attend qu elle soit posée', async () => {
     const prevent = jest.fn(async () => {});
     const allow = jest.fn(async () => {});
-    jest.doMock(
-      'expo-screen-capture',
-      () => ({ preventScreenCaptureAsync: prevent, allowScreenCaptureAsync: allow }),
-      { virtual: true }
-    );
+    jest.doMock('expo-screen-capture', () => ({
+      preventScreenCaptureAsync: prevent,
+      allowScreenCaptureAsync: allow,
+    }));
     const useSecureScreen = require('../lib/useSecureScreen').default;
 
     expect(monter(useSecureScreen, 'paiement-carte', true)).toBe(false);
@@ -311,11 +313,10 @@ describe('useSecureScreen', () => {
 
   test('désactivé : aucune protection demandée', () => {
     const prevent = jest.fn(async () => {});
-    jest.doMock(
-      'expo-screen-capture',
-      () => ({ preventScreenCaptureAsync: prevent, allowScreenCaptureAsync: jest.fn() }),
-      { virtual: true }
-    );
+    jest.doMock('expo-screen-capture', () => ({
+      preventScreenCaptureAsync: prevent,
+      allowScreenCaptureAsync: jest.fn(),
+    }));
     const useSecureScreen = require('../lib/useSecureScreen').default;
     monter(useSecureScreen, 'moyens-de-paiement', false);
     expect(effets[0]()).toBeUndefined();
@@ -323,31 +324,23 @@ describe('useSecureScreen', () => {
   });
 
   test('module natif absent : inerte, l écran s affiche', () => {
-    jest.doMock(
-      'expo-screen-capture',
-      () => {
-        throw new Error('absent');
-      },
-      { virtual: true }
-    );
+    jest.doMock('expo-screen-capture', () => {
+      throw new Error('absent');
+    });
     const useSecureScreen = require('../lib/useSecureScreen').default;
     expect(monter(useSecureScreen, 'paiement-carte', true)).toBe(true);
     expect(effets[0]()).toBeUndefined();
   });
 
   test('échec de l API native : l écran s affiche quand même', async () => {
-    jest.doMock(
-      'expo-screen-capture',
-      () => ({
-        preventScreenCaptureAsync: jest.fn(async () => {
-          throw new Error('refus');
-        }),
-        allowScreenCaptureAsync: jest.fn(async () => {
-          throw new Error('refus');
-        }),
+    jest.doMock('expo-screen-capture', () => ({
+      preventScreenCaptureAsync: jest.fn(async () => {
+        throw new Error('refus');
       }),
-      { virtual: true }
-    );
+      allowScreenCaptureAsync: jest.fn(async () => {
+        throw new Error('refus');
+      }),
+    }));
     const useSecureScreen = require('../lib/useSecureScreen').default;
     monter(useSecureScreen, 'paiement-carte', true);
     const nettoyer = effets[0]();

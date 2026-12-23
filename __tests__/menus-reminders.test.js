@@ -52,7 +52,7 @@ const mockNotif = {
   }),
   getLastNotificationResponseAsync: jest.fn(async () => mockLast),
 };
-jest.mock('expo-notifications', () => mockNotif, { virtual: true });
+jest.mock('expo-notifications', () => mockNotif);
 
 const {
   buildReminderSchedule,
@@ -356,7 +356,13 @@ describe('programmation', () => {
       };
       await storage.saveMuscu(fiche);
       await storage.saveMuscuProgram({
-        days: [{ id: 'j1', name: 'A', exercises: [{ exId: 'pompes', sets: 3, repsMin: 8, repsMax: 12, rest: 90 }] }],
+        days: [
+          {
+            id: 'j1',
+            name: 'A',
+            exercises: [{ exId: 'pompes', sets: 3, repsMin: 8, repsMax: 12, rest: 90 }],
+          },
+        ],
       });
       const lundi = new Date(2026, 11, 14, 18, 0).getTime();
       await storage.addMuscuSession({
@@ -467,7 +473,9 @@ describe('programmation', () => {
     mockPerm = { status: 'granted', granted: true };
     await expect(service.askMenuReminderPermissionOnce()).resolves.toMatchObject({ granted: true });
     mockPerm = { status: 'denied', granted: false, canAskAgain: false };
-    await expect(service.askMenuReminderPermissionOnce()).resolves.toMatchObject({ granted: false });
+    await expect(service.askMenuReminderPermissionOnce()).resolves.toMatchObject({
+      granted: false,
+    });
     expect(mockNotif.requestPermissionsAsync).not.toHaveBeenCalled();
     mockPerm = { status: 'undetermined', granted: false, canAskAgain: true };
     await expect(service.askMenuReminderPermissionOnce()).resolves.toMatchObject({ granted: true });
@@ -545,13 +553,9 @@ describe('fin du repos Muscu', () => {
 describe('module natif absent', () => {
   it('rend tout sans effet, sans jamais lever', async () => {
     jest.resetModules();
-    jest.doMock(
-      'expo-notifications',
-      () => {
-        throw new Error('Cannot find native module');
-      },
-      { virtual: true }
-    );
+    jest.doMock('expo-notifications', () => {
+      throw new Error('Cannot find native module');
+    });
     const s = require('../services/menuReminders');
     await expect(s.startMenuReminders(null, { t: (k) => k })).resolves.toBeUndefined();
     await expect(s.refreshMenuReminders()).resolves.toBeUndefined();

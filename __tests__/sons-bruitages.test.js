@@ -24,13 +24,20 @@ function monterAudio() {
   const lecteurs = [];
   const audio = {
     createAudioPlayer: jest.fn((src) => {
-      const p = { src, play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(async () => {}), loop: false, volume: 1 };
+      const p = {
+        src,
+        play: jest.fn(),
+        pause: jest.fn(),
+        seekTo: jest.fn(async () => {}),
+        loop: false,
+        volume: 1,
+      };
       lecteurs.push(p);
       return p;
     }),
     setAudioModeAsync: jest.fn(async () => {}),
   };
-  jest.doMock('expo-audio', () => audio, { virtual: true });
+  jest.doMock('expo-audio', () => audio);
   return { audio, lecteurs };
 }
 
@@ -49,7 +56,9 @@ describe('service des sons', () => {
     const fs = require('fs');
     const path = require('path');
     const src = fs.readFileSync(path.join(__dirname, '../lib/natif/sons.js'), 'utf8');
-    const fichiers = [...src.matchAll(/require\('(\.\.\/\.\.\/assets\/sounds\/[^']+)'\)/g)].map((m) => m[1]);
+    const fichiers = [...src.matchAll(/require\('(\.\.\/\.\.\/assets\/sounds\/[^']+)'\)/g)].map(
+      (m) => m[1]
+    );
     expect(fichiers.length).toBe(31);
     fichiers.forEach((f) => {
       expect(fs.existsSync(path.join(__dirname, '../lib/natif', f))).toBe(true);
@@ -108,7 +117,9 @@ describe('service des sons', () => {
     expect(lecteurs[0].play).toHaveBeenCalledTimes(2);
     expect(s.jouerSon('inconnu')).toBe(false);
     // mode normal : respecte le mode silencieux
-    expect(audio.setAudioModeAsync).toHaveBeenCalledWith(expect.objectContaining({ playsInSilentMode: false }));
+    expect(audio.setAudioModeAsync).toHaveBeenCalledWith(
+      expect.objectContaining({ playsInSilentMode: false })
+    );
   });
 
   test('réglage « Sons » coupé : aucun bruitage, mais l’alarme de fin de minuteur sonne (même en silencieux)', async () => {
@@ -120,7 +131,9 @@ describe('service des sons', () => {
     expect(s.demarrerBoucle('tictac')).toBe(false);
     expect(audio.createAudioPlayer).not.toHaveBeenCalled();
     expect(s.jouerAlarme('timer')).toBe(true);
-    expect(audio.setAudioModeAsync).toHaveBeenCalledWith(expect.objectContaining({ playsInSilentMode: true }));
+    expect(audio.setAudioModeAsync).toHaveBeenCalledWith(
+      expect.objectContaining({ playsInSilentMode: true })
+    );
     await new Promise((r) => setTimeout(r, 0));
     expect(lecteurs[0].play).toHaveBeenCalledTimes(1);
   });
@@ -158,7 +171,10 @@ describe('service des sons', () => {
   });
 
   test('web et binaire sans expo-audio : rien, sans erreur', () => {
-    jest.doMock('react-native', () => ({ Platform: { OS: 'web' }, Vibration: { vibrate: jest.fn() } }));
+    jest.doMock('react-native', () => ({
+      Platform: { OS: 'web' },
+      Vibration: { vibrate: jest.fn() },
+    }));
     const { audio } = monterAudio();
     const s = require('../lib/natif/sons');
     expect(s.sonsDisponibles()).toBe(false);
@@ -166,14 +182,13 @@ describe('service des sons', () => {
     expect(s.jouerAlarme()).toBe(false);
     expect(audio.createAudioPlayer).not.toHaveBeenCalled();
     jest.resetModules();
-    jest.doMock('react-native', () => ({ Platform: { OS: 'android' }, Vibration: { vibrate: jest.fn() } }));
-    jest.doMock(
-      'expo-audio',
-      () => {
-        throw new Error('absent');
-      },
-      { virtual: true }
-    );
+    jest.doMock('react-native', () => ({
+      Platform: { OS: 'android' },
+      Vibration: { vibrate: jest.fn() },
+    }));
+    jest.doMock('expo-audio', () => {
+      throw new Error('absent');
+    });
     const s2 = require('../lib/natif/sons');
     expect(() => s2.jouerSon('go')).not.toThrow();
     expect(s2.jouerSon('go')).toBe(false);
@@ -210,7 +225,10 @@ describe('cuisine : feedback()', () => {
   });
 
   test('mise en pause : son « pause » et vibration ; reprise : la vibration seule, comme avant', async () => {
-    jest.doMock('react-native', () => ({ Platform: { OS: 'android' }, Vibration: { vibrate: jest.fn() } }));
+    jest.doMock('react-native', () => ({
+      Platform: { OS: 'android' },
+      Vibration: { vibrate: jest.fn() },
+    }));
     const { audio, lecteurs } = monterAudio();
     const { Vibration } = require('react-native');
     const s = require('../lib/natif/sons');
@@ -232,12 +250,18 @@ describe('cuisine : feedback()', () => {
     jest.doMock('react-native', () => ({
       Platform: { OS: 'ios' },
       Vibration: { vibrate: jest.fn() },
-      AppState: { currentState: 'active', addEventListener: jest.fn(() => ({ remove: jest.fn() })) },
+      AppState: {
+        currentState: 'active',
+        addEventListener: jest.fn(() => ({ remove: jest.fn() })),
+      },
     }));
   });
 
   test('web : petit son de pause fabriqué, rien à la reprise ni réglage coupé', async () => {
-    jest.doMock('react-native', () => ({ Platform: { OS: 'web' }, Vibration: { vibrate: jest.fn() } }));
+    jest.doMock('react-native', () => ({
+      Platform: { OS: 'web' },
+      Vibration: { vibrate: jest.fn() },
+    }));
     const osc = [];
     const param = () => ({ setValueAtTime: jest.fn(), exponentialRampToValueAtTime: jest.fn() });
     global.window = {
@@ -246,7 +270,13 @@ describe('cuisine : feedback()', () => {
         this.state = 'running';
         this.destination = {};
         this.createOscillator = () => {
-          const o = { type: '', frequency: param(), connect: jest.fn(), start: jest.fn(), stop: jest.fn() };
+          const o = {
+            type: '',
+            frequency: param(),
+            connect: jest.fn(),
+            start: jest.fn(),
+            stop: jest.fn(),
+          };
           osc.push(o);
           return o;
         };
@@ -267,10 +297,13 @@ describe('cuisine : feedback()', () => {
       delete global.window;
       // les tests suivants retrouvent le téléphone iOS du haut du fichier
       jest.doMock('react-native', () => ({
-      Platform: { OS: 'ios' },
-      Vibration: { vibrate: jest.fn() },
-      AppState: { currentState: 'active', addEventListener: jest.fn(() => ({ remove: jest.fn() })) },
-    }));
+        Platform: { OS: 'ios' },
+        Vibration: { vibrate: jest.fn() },
+        AppState: {
+          currentState: 'active',
+          addEventListener: jest.fn(() => ({ remove: jest.fn() })),
+        },
+      }));
     }
   });
 });
@@ -360,15 +393,23 @@ describe('liste : article coché', () => {
     expect(sonDeCoche(items, (x) => x.id === 1)).toBe('coche_article');
     expect(sonDeCoche(items, (x) => x.id === 3)).toBe(null);
     expect(sonDeCoche(items, (x) => x.id === 9)).toBe(null);
-    expect(sonDeCoche([{ id: 1, crossed: true }, { id: 2, crossed: false }], (x) => x.id === 2)).toBe(
-      'liste_terminee'
-    );
+    expect(
+      sonDeCoche(
+        [
+          { id: 1, crossed: true },
+          { id: 2, crossed: false },
+        ],
+        (x) => x.id === 2
+      )
+    ).toBe('liste_terminee');
   });
 
   test('liste terminée : vibration de réussite en plus', () => {
     monterAudio();
     const { jouerCoche } = require('../lib/natif/sonsListe');
-    expect(jouerCoche([{ id: 1, crossed: false }, { id: 2 }], (x) => x.id === 1)).toBe('coche_article');
+    expect(jouerCoche([{ id: 1, crossed: false }, { id: 2 }], (x) => x.id === 1)).toBe(
+      'coche_article'
+    );
     expect(haptique.succes).not.toHaveBeenCalled();
     expect(jouerCoche([{ id: 1, crossed: false }], (x) => x.id === 1)).toBe('liste_terminee');
     expect(haptique.succes).toHaveBeenCalledTimes(1);
@@ -380,15 +421,69 @@ describe('sons branchés à leur moment', () => {
   const path = require('path');
   const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
   test.each([
-    ['components/menus/CookMode.js', ["jouerSon('swoosh')", "jouerSon('cancel')", "jouerSon('go')", 'sonLancement(', 'useSonsMinuteurs(', "if (cur.endAt) jouerSon('pause')"]],
-    ['components/menus/KitchenMode.js', ["feedback('swoosh')", "jouerSon('go')", 'sonLancement(', 'useSonsMinuteurs(', "enPause ? 'pause' : 'reprise'", "SRef.current.pz ? 'reprise' : 'pause'"]],
-    ['components/menus/MinuteursLibres.js', ['sonLancement(null)', "jouerSon('cancel')", 'useSonsMinuteurs(', "if (m.endAt) jouerSon('pause')"]],
-    ['components/menus/gouts/MinuteurEtape.js', ['sonLancement(null)', "jouerSon('cancel')", 'useSonsMinuteurs(', "m.endAt)) jouerSon('pause')"]],
+    [
+      'components/menus/CookMode.js',
+      [
+        "jouerSon('swoosh')",
+        "jouerSon('cancel')",
+        "jouerSon('go')",
+        'sonLancement(',
+        'useSonsMinuteurs(',
+        "if (cur.endAt) jouerSon('pause')",
+      ],
+    ],
+    [
+      'components/menus/KitchenMode.js',
+      [
+        "feedback('swoosh')",
+        "jouerSon('go')",
+        'sonLancement(',
+        'useSonsMinuteurs(',
+        "enPause ? 'pause' : 'reprise'",
+        "SRef.current.pz ? 'reprise' : 'pause'",
+      ],
+    ],
+    [
+      'components/menus/MinuteursLibres.js',
+      [
+        'sonLancement(null)',
+        "jouerSon('cancel')",
+        'useSonsMinuteurs(',
+        "if (m.endAt) jouerSon('pause')",
+      ],
+    ],
+    [
+      'components/menus/gouts/MinuteurEtape.js',
+      [
+        'sonLancement(null)',
+        "jouerSon('cancel')",
+        'useSonsMinuteurs(',
+        "m.endAt)) jouerSon('pause')",
+      ],
+    ],
     ['components/menus/cuisine/Prep.js', ["jouerSon('plop')"]],
     ['components/menus/RecipeScreen.js', ["jouerSon('plop')"]],
     ['components/menus/muscu/SeanceParts.js', ["jouerSon('fin_repos')"]],
-    ['components/menus/muscu/WorkoutScreen.js', ["jouerSon('record')", "'serie_derniere' : 'serie_validee'", "jouerSon('echauffement_fini')", "jouerSon('fin_seance')", "jouerSon('debut_seance')", "jouerSon('debut_repos')"]],
-    ['components/menus/muscu/PlayerLandscape.js', ["jouerSon('record')", "'serie_derniere' : 'serie_validee'", "jouerSon('fin_repos')", "jouerSon('debut_repos')"]],
+    [
+      'components/menus/muscu/WorkoutScreen.js',
+      [
+        "jouerSon('record')",
+        "'serie_derniere' : 'serie_validee'",
+        "jouerSon('echauffement_fini')",
+        "jouerSon('fin_seance')",
+        "jouerSon('debut_seance')",
+        "jouerSon('debut_repos')",
+      ],
+    ],
+    [
+      'components/menus/muscu/PlayerLandscape.js',
+      [
+        "jouerSon('record')",
+        "'serie_derniere' : 'serie_validee'",
+        "jouerSon('fin_repos')",
+        "jouerSon('debut_repos')",
+      ],
+    ],
     ['components/menus/suivi/AujourdhuiScreen.js', ["jouerSon('repas_mange')"]],
     ['components/menus/suivi/CaseMange.js', ["jouerSon('repas_mange')"]],
     ['components/menus/muscu/RubanElan.js', ["jouerSon('objectif_semaine')"]],
@@ -416,7 +511,9 @@ describe('sons branchés à leur moment', () => {
     expect(src).toContain('(apres ? dureeSon(apres) : 0) + 80');
     expect(src).toContain("if (r && r.at === at && r.gel == null) jouerSon('debut_repos')");
     expect(src).toContain('useEffect(() => () => clearTimeout(sonReposRef.current), [])');
-    expect(src).toContain('sonDebutRepos(startRest(restAfter(ref.current, i, j, nxt), i, false), sonSerie)');
+    expect(src).toContain(
+      'sonDebutRepos(startRest(restAfter(ref.current, i, j, nxt), i, false), sonSerie)'
+    );
     // séance finie (pas de repos) : doFinish avant, aucun son de début de repos
     const v = src.slice(src.indexOf('const validate = '), src.indexOf('const onDonePress'));
     expect(v.indexOf('doFinish();')).toBeGreaterThan(-1);
@@ -425,7 +522,10 @@ describe('sons branchés à leur moment', () => {
 
   test('début du repos (paysage) : après le son de série, voix « repos » après lui seulement sons actifs', () => {
     const src = lire('components/menus/muscu/PlayerLandscape.js');
-    const c = src.slice(src.indexOf('const complete = useCallback'), src.indexOf('// Horloge des répétitions'));
+    const c = src.slice(
+      src.indexOf('const complete = useCallback'),
+      src.indexOf('// Horloge des répétitions')
+    );
     expect(c).toContain('const apresSerie = dureeSon(sonSerie) + 80;');
     expect(c).toContain("if (phaseRef.current === 'rest') jouerSon('debut_repos');");
     expect(c).toContain("say('repos', apresSerie + dureeSon('debut_repos') + 150);");
@@ -442,7 +542,9 @@ describe('sons branchés à leur moment', () => {
     const auj = lire('components/menus/suivi/AujourdhuiScreen.js');
     expect(auj).toMatch(/\)\) selection\(\);\s*else \{\s*leger\(\);\s*jouerSon\('repas_mange'\);/);
     const cm = lire('components/menus/suivi/CaseMange.js');
-    expect(cm).toMatch(/if \(!on\) \{[\s\S]*?jouerSon\('repas_mange'\)[\s\S]*?\}\s*basculerRepasPlan/);
+    expect(cm).toMatch(
+      /if \(!on\) \{[\s\S]*?jouerSon\('repas_mange'\)[\s\S]*?\}\s*basculerRepasPlan/
+    );
     expect(lire('components/menus/useCuisineFinie.js')).not.toContain('repas_mange');
   });
 });

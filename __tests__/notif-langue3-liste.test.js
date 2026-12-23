@@ -41,28 +41,52 @@ describe('mode cuisine, langue de l app', () => {
 
   test('le canal est renommé quand la langue change, pas recréé sinon', async () => {
     const { nat } = fauxNatif();
-    jest.doMock('expo-notifications', () => nat, { virtual: true });
+    jest.doMock('expo-notifications', () => nat);
     const a = require('../services/cookAlerts');
     a._resetCookAlertsForTests();
-    await a.scheduleCookAlarms([{ id: 'eau', inSec: 60, title: 'L’eau bout', body: 'b' }], 'Cuisine', 'g');
-    await a.scheduleCookAlarms([{ id: 'eau', inSec: 120, title: 'L’eau bout', body: 'b' }], 'Cuisine', 'g');
+    await a.scheduleCookAlarms(
+      [{ id: 'eau', inSec: 60, title: 'L’eau bout', body: 'b' }],
+      'Cuisine',
+      'g'
+    );
+    await a.scheduleCookAlarms(
+      [{ id: 'eau', inSec: 120, title: 'L’eau bout', body: 'b' }],
+      'Cuisine',
+      'g'
+    );
     expect(nat.setNotificationChannelAsync).toHaveBeenCalledTimes(1);
-    await a.scheduleCookAlarms([{ id: 'eau', inSec: 120, title: 'Water boils', body: 'b' }], 'Cooking', 'g');
+    await a.scheduleCookAlarms(
+      [{ id: 'eau', inSec: 120, title: 'Water boils', body: 'b' }],
+      'Cooking',
+      'g'
+    );
     expect(nat.setNotificationChannelAsync).toHaveBeenCalledTimes(2);
     expect(nat.setNotificationChannelAsync.mock.calls[1][1].name).toBe('Cooking');
   });
 
   test('mêmes alarmes dans une autre langue : reprogrammées avec les nouveaux textes', async () => {
     const { nat, sched } = fauxNatif();
-    jest.doMock('expo-notifications', () => nat, { virtual: true });
+    jest.doMock('expo-notifications', () => nat);
     const a = require('../services/cookAlerts');
     a._resetCookAlertsForTests();
-    await a.scheduleCookAlarms([{ id: 'eau', inSec: 300, title: 'Minuteur terminé', body: 'Pâtes' }], 'Cuisine', 'g');
+    await a.scheduleCookAlarms(
+      [{ id: 'eau', inSec: 300, title: 'Minuteur terminé', body: 'Pâtes' }],
+      'Cuisine',
+      'g'
+    );
     expect(nat.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
     // Même appel, même langue : rien n'est refait.
-    await a.scheduleCookAlarms([{ id: 'eau', inSec: 300, title: 'Minuteur terminé', body: 'Pâtes' }], 'Cuisine', 'g');
+    await a.scheduleCookAlarms(
+      [{ id: 'eau', inSec: 300, title: 'Minuteur terminé', body: 'Pâtes' }],
+      'Cuisine',
+      'g'
+    );
     expect(nat.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
-    await a.scheduleCookAlarms([{ id: 'eau', inSec: 300, title: 'Timer done', body: 'Pasta' }], 'Cooking', 'g');
+    await a.scheduleCookAlarms(
+      [{ id: 'eau', inSec: 300, title: 'Timer done', body: 'Pasta' }],
+      'Cooking',
+      'g'
+    );
     expect(nat.scheduleNotificationAsync).toHaveBeenCalledTimes(2);
     expect(nat.scheduleNotificationAsync.mock.calls[1][0].content.title).toBe('Timer done');
     expect(sched).toEqual(['cuisine-g:eau']);
