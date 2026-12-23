@@ -145,7 +145,7 @@ const Ligne = memo(function Ligne({ x, premier, change, onDe, onRetirer }) {
 
 /** Bouton secondaire : une icône et son mot. */
 // Gris neutre des puces et des boutons secondaires : le citron reste à ce qui est choisi et à l'action principale.
-const NEUTRE = SOMBRE ? '#24262A' : '#EEF0EB';
+const neutre = () => (SOMBRE ? '#24262A' : '#EEF0EB');
 
 const Bouton = ({ icon, label, onPress, disabled, style }) => (
   <TouchableOpacity
@@ -508,7 +508,7 @@ const s = creerStyles(() => ({
     marginRight: 0,
     marginBottom: 0,
   },
-  puceOff: { backgroundColor: NEUTRE },
+  puceOff: { backgroundColor: neutre() },
   ligne: { minHeight: 52, flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.xs },
   ligneSep: { borderTopWidth: 1, borderTopColor: A.line },
   poster: { marginRight: ESPACE.m },
@@ -533,7 +533,7 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: RAYON.bouton,
-    backgroundColor: NEUTRE,
+    backgroundColor: neutre(),
     paddingHorizontal: ESPACE.m,
   },
   boutonTxt: { ...TYPO.boutonPetit, color: A.ink, marginLeft: ESPACE.s, flexShrink: 1 },
@@ -545,7 +545,7 @@ const s = creerStyles(() => ({
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: NEUTRE,
+    backgroundColor: neutre(),
     marginTop: ESPACE.xl,
   },
   reposTxt: { fontSize: 16, fontWeight: '600', color: A.muted, marginTop: ESPACE.s },
