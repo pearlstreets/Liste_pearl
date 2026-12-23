@@ -1,7 +1,7 @@
 // Livraison : une course dont le paiement a commencé n'est jamais refaite, même si le panier a changé depuis.
 import fs from 'fs';
 import path from 'path';
-import { relireCourse, suiteDeLaCourse, DELAI_CONFIRMATION_MS } from '../lib/tunnelRetrait';
+import { relireCourse, suiteDeLaCourse, articlesNonPayes, courseDepuisServeur, DELAI_CONFIRMATION_MS } from '../lib/tunnelRetrait';
 
 const T = 1800000000000;
 const maintenant = () => T;
@@ -53,4 +53,30 @@ test('écran : la course est relue avant toute création, avec ses propres artic
   expect(relue).toBeLessThan(src.indexOf('dres = await createDeliveryOrder('));
   expect(src).toContain("if (mode === 'delivery' && !course)");
   expect(src).toContain('articles: sel, frais: fraisLivraison || 0');
+});
+test('panier changé, reste impayé : la part payée est soldée au lieu de bloquer', async () => {
+  const bilan = await relireCourse([{ orderId: 'B' }], services({ B: detail() }));
+  expect(suiteDeLaCourse(bilan, true, maintenant, true)).toBe('solder');
+  const essaye = { ...bilan, aPayer: [{ orderId: 'B', tentative: essai() }] };
+  expect(suiteDeLaCourse(essaye, true, maintenant, true)).toBe('attendre');
+});
+test('articles d’une boutique annulée reconnus par le serveur, même si son nom diffère', async () => {
+  const a = { productId: 1, shop: 'A' };
+  const b = { productId: 2, shop: 'Chez B' };
+  const { mortes, lignes } = await relireCourse([{ orderId: 'B', shopName: 'B SARL' }], services({ B: detail({ status: 'cancelled', items: [{ product_id: 2 }] }) }));
+  expect(articlesNonPayes([a, b], mortes, lignes)).toEqual([b]);
+  expect(articlesNonPayes([a, b], [{ orderId: 'A', shopName: 'A' }], {})).toEqual([a]);
+});
+test('course d’une ancienne version : seuls les articles payés sont inscrits', async () => {
+  const lu = detail({ is_paid: true, items: [{ product_id: 1, name: 'Pain', quantity: 2, unit_price: '3.00' }] });
+  const bilan = await relireCourse([{ orderId: 'A', shopName: 'A', montant: 10.9 }], services({ A: lu }));
+  const course = courseDepuisServeur(bilan, [{ productId: 1, variant: 'v', qty: 5 }, { productId: 9 }]);
+  expect(course.articles).toEqual([{ name: 'Pain', shop: 'A', productId: 1, variant: 'v', qty: 2, price: 3 }]);
+  expect(course.frais).toBe(4.9);
+});
+test('écran : ancienne version, un article peut-être déjà payé est décoché et aucune boutique impayée n’est dite payée', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../screens/cart/CartScreen.js'), 'utf8');
+  expect(src).toContain('if (!p.course && p.entamee && change) {');
+  expect(src).toContain("(bilan.payees[0] && bilan.payees[0].shopName) || t('cart.otherShop')");
+  expect(src).not.toContain('course-reduite');
 });

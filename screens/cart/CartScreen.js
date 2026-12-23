@@ -40,7 +40,7 @@ import { addToCartApi, updateCartMetaApi, updateCartMetaAvecStatut, createOrderA
 import { driveComplet, corpsDrive, codeErreur, nettoyerDrive, driveActifPourCategorie } from "../../lib/drive";
 import { estRefusSurPlaceSeul } from "../../lib/surPlaceSeul";
 import { articlesDeLaBoutique, separerArticlesPayes, separerCategories, slugsDuGroupe } from "../../lib/commandeRetrait";
-import { creerCommandes, relireEnAttente, relireCourse, suiteDeLaCourse, inscrireUneFois } from "../../lib/tunnelRetrait";
+import { creerCommandes, relireEnAttente, relireCourse, suiteDeLaCourse, articlesNonPayes, courseDepuisServeur, inscrireUneFois } from "../../lib/tunnelRetrait";
 import { messageRefus, stockDuRefus } from "../../lib/refusCommande";
 import { StripeAvailable } from "../../services/stripeNative";
 import CardPaymentModal from "../../components/CardPaymentModal";
@@ -1396,7 +1396,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       // Panier du compte : les quantités payées en sortent, écrit dans la file avant d'oublier la course.
       const lignesServeur = Array.isArray(p.lignesServeur) ? p.lignesServeur : [];
       const affiches = cartItemsRef.current.filter((_, i) => selectedCartRef.current[i]);
-      const course = p.course && p.sig !== signaturePanier(affiches, modeSignature) ? p.course : null;
+      const course = p.course && (p.reduite || p.sig !== signaturePanier(affiches, modeSignature)) ? p.course : null;
       if (lignesServeur.length) { try { await retirerPayees((base) => base, lignesServeur, did, { secours: cartItemsRef.current }); } catch (_) {} }
       majEnAttente(null);
       const ok = await placeOrder([], { orderId: did, ecarts: ecartsCourse, paid: true, dejaRetirees: lignesServeur.length > 0, course });
@@ -1435,36 +1435,58 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   const reprendreCourse = React.useCallback(async () => {
     const p = pendingPaymentRef.current;
     if (!p || !p._delivery || !Array.isArray(p.orders) || !p.orders.length) return false;
-    if (!p.entamee) {
-      const choisis = cartItemsRef.current.filter((_, i) => selectedCartRef.current[i]);
-      if (p.sig === signaturePanier(choisis, modeSignature) || !p.orders.some((o) => o && o.tentative)) return false;
-    }
+    const choisis = cartItemsRef.current.filter((_, i) => selectedCartRef.current[i]);
+    const change = p.sig !== signaturePanier(choisis, modeSignature);
+    if (!p.entamee && (!change || !p.orders.some((o) => o && o.tentative))) return false;
     const bilan = await relireCourse(p.orders, {
       lireDetail: getDetailCommandeServeur, payer: payOrderApi, maintenant: Date.now,
       lireCarte: async () => ((await getSavedCardsApi())[0] || {}).stripe_payment_method_id || null,
     });
-    const suite = suiteDeLaCourse(bilan, p.entamee, Date.now);
+    const suite = suiteDeLaCourse(bilan, p.entamee, Date.now, change);
     if (suite === 'refaire') { majEnAttente(null); return false; }
     if (suite === 'attendre') {
-      const { ord, cause } = bilan.doutes[0] || { ord: bilan.aPayer[0], cause: 'confirmation' };
+      const { ord, cause } = bilan.doutes[0] || { ord: bilan.aPayer.find((o) => o.tentative), cause: 'confirmation' };
       setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t(cause === 'confirmation' ? 'refus.paiementEnCours' : 'refus.verification', { boutique: ord.shopName || t('cart.otherShop') }) });
       return true;
     }
+    // Articles d'une boutique annulée, ou laissée impayée : hors de la commande inscrite, ils restent au panier.
+    const connue = p.course || (change ? courseDepuisServeur(bilan, cartItemsRef.current) : { articles: choisis, frais: fraisLivraison || 0, creneau: selectedSlot || '', remise: 0, jour: '', adresse: deliveryAddress, adresseId: selectedAddressId });
+    const perdus = articlesNonPayes(connue.articles, suite === 'solder' ? [...bilan.mortes, ...bilan.aPayer] : bilan.mortes, bilan.lignes);
+    const perdu = (l) => perdus.some((it) => String(it.productId) === String(l.productId));
+    const articles = connue.articles.filter((it) => !perdus.includes(it));
+    // Remise d'un code : seulement si sa boutique est encore dans la course.
+    const remise = connue.remiseDe == null || articles.some((it) => String(it.companyId) === String(connue.remiseDe)) ? connue.remise : 0;
+    const reste = {
+      ...p, entamee: true, course: { ...connue, articles, remise },
+      // `reduite` : la course est inscrite avec ses propres articles, même si le panier n'a pas changé.
+      ...(perdus.length ? { reduite: true, ...(p.lignesServeur ? { lignesServeur: p.lignesServeur.filter((l) => !perdu(l)) } : {}) } : {}),
+    };
     if (suite === 'terminer') {
-      majEnAttente({ ...p, orders: bilan.aPayer, entamee: true });
+      majEnAttente({ ...reste, orders: bilan.aPayer });
       setConfirmVisible(false);
       planifier(() => setCardModalVisible(true), 450);
       return 'paiement';
     }
-    // Boutique annulée par le serveur : ses articles ne sont pas dans la commande payée et restent au panier.
-    const perdus = p.course ? p.course.articles.filter((it) => bilan.mortes.some((o) => articlesDeLaBoutique([it], o).length)) : [];
-    if (perdus.length && perdus.length < p.course.articles.length) {
-      const perdu = (l) => perdus.some((it) => String(it.companyId) === String(l.companyId));
-      majEnAttente({ ...p, sig: null, course: { ...p.course, articles: p.course.articles.filter((it) => !perdus.includes(it)) }, ...(p.lignesServeur ? { lignesServeur: p.lignesServeur.filter((l) => !perdu(l)) } : {}) });
+    // Ancienne version : les boutiques payées avant celles-ci ne sont plus connues ici. Les articles
+    // qui peuvent en venir sont décochés, jamais recommandés sans que la personne les recoche.
+    if (!p.course && p.entamee && change) {
+      const connus = new Set(articlesNonPayes(cartItemsRef.current, p.orders, bilan.lignes));
+      const sel = {};
+      cartItemsRef.current.forEach((it, i) => { if (selectedCartRef.current[i] && connus.has(it)) sel[i] = true; });
+      selectedCartRef.current = sel;
+      setSelectedCart(sel);
     }
+    // Rien à inscrire ici : la commande payée est dans « Mes commandes », lue sur le serveur.
+    if (!articles.length) {
+      majEnAttente(null);
+      loadOrders();
+      setPopup({ tone: 'info', title: t('cart.confirmOrder'), message: t('refus.dejaPayee', { boutique: (bilan.payees[0] && bilan.payees[0].shopName) || t('cart.otherShop') }) });
+      return true;
+    }
+    majEnAttente(reste);
     await onCardPaySuccess();
     return true;
-  }, [majEnAttente, modeSignature, onCardPaySuccess, planifier, t]);
+  }, [majEnAttente, modeSignature, onCardPaySuccess, planifier, t, fraisLivraison, selectedSlot, deliveryAddress, selectedAddressId, loadOrders]);
 
   // Commandes de retrait en attente, relues sur le serveur AVANT toute création
   // ou tout paiement. Les payées sont inscrites et leurs articles quittent le
@@ -2020,6 +2042,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
                           course: {
                             articles: sel, frais: fraisLivraison || 0, creneau: selectedSlot || '',
                             remise: coupon && selCommandee.some((it) => String(it.companyId) === String(coupon.companyId)) ? remiseCoupon : 0,
+                            remiseDe: coupon ? coupon.companyId : null,
                             jour: deliveryDays[selectedDateIndex] ? ((deliveryDays[selectedDateIndex].dayName || deliveryDays[selectedDateIndex].label) + ' ' + deliveryDays[selectedDateIndex].sub) : '',
                             adresse: deliveryAddress, adresseId: selectedAddressId,
                           },
