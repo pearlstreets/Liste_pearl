@@ -122,3 +122,34 @@ test('options inconnues ou vente fermée : jamais proposé', () => {
 test('boutique ni livrable ni à retirer : écartée', () => {
   expect(classer([{ id: 1, trouves: 1, ecart: 0, modes: { delivery: false, collect: false } }], 'delivery')).toEqual([]);
 });
+
+describe('option unique', () => {
+  const unique = (title, stock = null) => ({ options: { options: [{ id: '1', title, stock }] } });
+  const plateau = { ...huile, name: 'Plateau rond doré', detail: 'Décoration', price: 42, productId: 30, variant: { id: '1', title: 'Modèle unique' }, maxQty: 10 };
+  const chezC = (...produits) => ({ id: 3, name: 'C', products: produits.map((p, i) => ({ id: 31 + i, name: 'Plateau rond doré', description: '', price: 40, ...p })) });
+  const offre = (panier, boutique) => { const a = articlesAComparer(panier, tous(panier)); return chiffrer(chercherDansBoutique(boutique, a), a, occupes(panier, tous(panier))); };
+
+  test('« Modèle unique » comparé, option et stock gardés, puis annulé', () => {
+    const base = [{ ...plateau, qty: 2 }];
+    const { panier, journal } = prendreOffre(base, offre(base, chezC(unique('Modèle unique', 5))));
+    expect(panier).toHaveLength(1);
+    expect(panier[0]).toMatchObject({ companyId: 3, productId: 31, qty: 2, price: 40, maxQty: 5, variant: { id: '1', title: 'Modèle unique' } });
+    expect(annulerOffre(panier, journal)).toMatchObject([{ productId: 30, qty: 2, variant: { id: '1' }, maxQty: 10 }]);
+  });
+
+  test('stock insuffisant ou épuisé : pas d\'offre', () => {
+    expect(offre([{ ...plateau, qty: 2 }], chezC(unique('Modèle unique', 1)))).toBeNull();
+    expect(offre([plateau], chezC(unique('Modèle unique', 0)))).toBeNull();
+  });
+
+  test('taille ou couleur jamais échangée', () => {
+    expect(comparable({ ...plateau, variant: { id: '1', title: '38' } })).toBe(false);
+    expect(offre([plateau], chezC(unique('Noir')))).toBeNull();
+  });
+
+  test('contenance de l\'option comparée comme un format', () => {
+    const vin = [{ ...plateau, variant: { id: '1', title: 'Bouteille 75 cl' } }];
+    expect(offre(vin, chezC(unique('Magnum 150 cl')))).toBeNull();
+    expect(offre(vin, chezC(unique('Bouteille 75 cl')))).toMatchObject({ trouves: 1, labas: 40 });
+  });
+});

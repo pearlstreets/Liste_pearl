@@ -51,7 +51,7 @@ export default function BasPanier({ mode, onMode, boutiques, driveDispo, nbArtic
       </View>
       <TouchableOpacity activeOpacity={0.9} onPress={onFinaliser} style={s.cta} accessibilityRole="button"
         accessibilityLabel={complet ? `${t('commande.finaliser')} · ${fmtPrice(total)}` : t('commande.finaliser')}>
-        <Text style={s.ctaTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('commande.finaliser')}</Text>
+        <Text style={[s.ctaTxt, !complet && s.ctaTxtSeul]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('commande.finaliser')}</Text>
         {complet ? (
           <View style={s.ctaTotal}>
             <Text style={s.ctaTotalTxt} numberOfLines={1}>{fmtPrice(total)}</Text>
@@ -78,6 +78,7 @@ const s = creerStyles(() => ({
   valeurDiscrete: { fontWeight: '500', color: THEME.muted },
   cta: { marginTop: 8, height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: MARCHE.accent, flexDirection: 'row', alignItems: 'center', paddingLeft: 16, paddingRight: 8 },
   ctaTxt: { flex: 1, fontSize: 16, fontWeight: '700', color: MARCHE.surAccent, marginRight: 8 },
+  ctaTxtSeul: { textAlign: 'center', marginLeft: -8, marginRight: 0 },
   ctaTotal: { flexShrink: 0, height: 36, borderRadius: RAYON.segmentInterieur, paddingHorizontal: 12, backgroundColor: '#14211A', alignItems: 'center', justifyContent: 'center' },
   ctaTotalTxt: { fontSize: 15, fontWeight: '800', color: MARCHE.accent },
 }));

@@ -2,7 +2,7 @@
 // À articles égaux seulement : le total d'une boutique n'est comparé qu'aux mêmes articles du panier.
 // Jamais de prix, de frais ni de mode inventé.
 import { matchProductsScored, SEUIL_SUR } from '../../../lib/matchProduct';
-import { cleVariante } from '../../../lib/variantes';
+import { cleVariante, optionDOffice, varianteDeLOption } from '../../../lib/variantes';
 import { ajouterAuPanier, positionArticle, ligneARemettre } from '../../../lib/panier';
 import { avecProvenance } from '../../../lib/provenanceAchat';
 import { distanceKm, horsZone } from '../../../lib/shopsCache';
@@ -18,10 +18,20 @@ const texte = (v) => (typeof v === 'string' ? v : '');
 
 export const cleArticle = (it) => [it.companyId, it.productId, cleVariante(it.variant)].join('|');
 
+// Option qui ne change pas l'article : libellé neutre (« Modèle unique ») ou contenance (« Bouteille 75 cl »),
+// comparée comme un format. Une taille ou une couleur (« 38 », « Noir ») n'est jamais échangée.
+const NEUTRES = ['modele unique', 'taille unique', 'exemplaire', 'default title'];
+const titreOption = (o) => texte(o && o.title).trim();
+const optionSansChoix = (o) => {
+  const titre = titreOption(o);
+  return NEUTRES.includes(titre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()) || !!lireContenance(titre);
+};
+const varianteSimple = (v) => !cleVariante(v) || optionSansChoix(v);
+
 /** Ligne qui peut changer de boutique : vraie fiche simple de vente de produits, hors commande en cours. */
 export const comparable = (it) => !!it && it.productId != null && it.companyId != null && !!texte(it.name).trim()
   && (it.category || 'product_purchase') === 'product_purchase' && Number(it.price) > 0
-  && it.commande == null && !it.enCommande && !it.composition && !it.bloque && !cleVariante(it.variant);
+  && it.commande == null && !it.enCommande && !it.composition && !it.bloque && varianteSimple(it.variant);
 
 /** Articles cochés à comparer : [{ cle, ligne, noms, contenance, simple }]. */
 export function articlesAComparer(panier, selection) {
@@ -31,7 +41,7 @@ export function articlesAComparer(panier, selection) {
     simple: comparable(it),
     // Nom de la fiche, puis nom écrit dans la liste de courses quand l'article en vient.
     noms: [...new Set([texte(it.name), ...(Array.isArray(it.achat) ? it.achat : []).map((a) => texte(a && a.nom))].filter((n) => n.trim()))],
-    contenance: lireContenance(it.name, it.detail),
+    contenance: lireContenance(titreOption(it.variant), it.name, it.detail),
   }));
 }
 
@@ -41,15 +51,17 @@ export function formatsProches(a, b) {
   return a.unite === b.unite && Math.abs(a.quantite - b.quantite) <= Math.max(a.quantite, b.quantite) * ECART_FORMAT;
 }
 
-// Achetable tel quel : options lues (absentes = inconnues, la boutique pourrait refuser l'article) et aucune à choisir.
+// Option prise d'office (la seule de la fiche, non épuisée), null pour un produit simple.
+const optionSeule = (p) => optionDOffice(p.options && p.options.options);
+// Achetable tel quel : options lues (absentes = inconnues, la boutique pourrait refuser l'article) et rien à choisir.
 const achetable = (p) => !!p && p.id != null && !!p.name && Number(p.price) > 0 && !p.surPlaceSeul && !p.venteFermee
-  && !!p.options && Array.isArray(p.options.options) && !p.options.options.length;
+  && !!p.options && Array.isArray(p.options.options) && (!p.options.options.length || optionSansChoix(optionSeule(p)));
 
 /** Meilleur équivalent d'un article dans une boutique (score, puis prix le plus bas), ou null. */
 export function equivalent(article, produits) {
   if (!article || !article.simple) return null;
   const proches = matchProductsScored(article.noms, produits, SEUIL_SUR)
-    .filter(({ product: p }) => achetable(p) && formatsProches(article.contenance, lireContenance(p.name, p.description)));
+    .filter(({ product: p }) => achetable(p) && formatsProches(article.contenance, lireContenance(titreOption(optionSeule(p)), p.name, p.description)));
   let choix = null;
   proches.forEach((x) => {
     if (!choix || x.score > choix.score || (x.score === choix.score && Number(x.product.price) < Number(choix.product.price))) choix = x;
@@ -70,7 +82,10 @@ export function chercherDansBoutique(boutique, articles) {
 }
 
 const position = (panier, companyId, productId) => panier.findIndex((it) => it && it.commande == null
-  && String(it.companyId) === String(companyId) && String(it.productId) === String(productId) && !cleVariante(it.variant));
+  && String(it.companyId) === String(companyId) && String(it.productId) === String(productId) && varianteSimple(it.variant));
+
+/** Stock de l'option prise d'office : null = non suivi. */
+const stockDe = (p) => { const o = optionSeule(p); return o && o.stock != null ? o.stock : null; };
 
 /** La ligne déjà au panier peut-elle recevoir `qty` de plus ? Jamais au-delà du stock, ni sur un article refusé. */
 const recoit = (ligne, qty) => !ligne.bloque && !ligne.enCommande && (ligne.maxQty == null || quantite(ligne) + qty <= Number(ligne.maxQty));
@@ -97,7 +112,7 @@ export function chiffrer(resultat, articles, occupe = () => false) {
   const lignes = articles.map((a) => {
     const deja = String(a.ligne.companyId) === String(resultat.id);
     const vu = deja || !a.simple ? null : resultat.trouves[a.cle] || null;
-    const produit = vu && !occupe(resultat.id, vu.id, quantite(a.ligne)) ? vu : null;
+    const produit = vu && (stockDe(vu) === null || stockDe(vu) >= quantite(a.ligne)) && !occupe(resultat.id, vu.id, quantite(a.ligne)) ? vu : null;
     const prixIci = (Number(a.ligne.price) || 0) * quantite(a.ligne);
     const prixLabas = deja ? prixIci : produit ? Number(produit.price) * quantite(a.ligne) : null;
     if (prixLabas !== null) {
@@ -140,9 +155,12 @@ export function classer(offres, mode) {
 }
 
 function ligneChez(offre, ancien, produit) {
+  const variant = varianteDeLOption(optionSeule(produit));
+  const stock = stockDe(produit);
   return avecProvenance({
     name: produit.name, detail: produit.description || '', unitPrice: '', qty: quantite(ancien), price: Number(produit.price),
     shop: offre.nom, image: produit.image || '', productId: produit.id, companyId: offre.id, shopId: offre.id, category: 'product_purchase',
+    ...(variant ? { variant } : {}), ...(stock !== null ? { maxQty: stock } : {}),
   }, ancien.achat);
 }
 
