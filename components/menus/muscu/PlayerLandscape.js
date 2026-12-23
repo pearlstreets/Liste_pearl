@@ -117,6 +117,10 @@ export default function PlayerLandscape({
   onRepos,
 }) {
   const { width: W, height: H } = useWindowDimensions();
+  // Écran déjà en paysage (tablette, fenêtre large) : le lecteur n'est pas couché.
+  const couche = H >= W;
+  const long = Math.max(W, H);
+  const court = Math.min(W, H);
   const insets = useSafeAreaInsets();
   const { active, setActive, exName, t, fmt, log, prenom } = useMuscu();
   const activeRef = useRef(active);
@@ -591,11 +595,11 @@ export default function PlayerLandscape({
   // Colonne des étapes « comme la vidéo » (environ 27 % de la largeur couchée). Vignettes bornées à la hauteur
   // libre : la carte en cours commence au niveau de l'animation (hautTitre, mesuré), et il reste de la place
   // pour la liste « À suivre » (iPhone SE couché compris).
-  const colW = Math.round(Math.min(240, Math.max(170, H * 0.27)));
-  const libreCol = Math.max(0, W - 32 - hautTitre - (prenom ? 20 : 0) - 200);
+  const colW = Math.round(Math.min(240, Math.max(170, long * 0.27)));
+  const libreCol = Math.max(0, court - 32 - hautTitre - (prenom ? 20 : 0) - 200);
   const hautVignette = Math.round(Math.max(44, Math.min(colW * 0.56, libreCol * 0.6)));
   const hautSuivant = Math.round(Math.max(36, Math.min(colW * 0.44, libreCol * 0.4)));
-  const chronoGrand = Math.round(Math.max(90, Math.min(200, W - 200)));
+  const chronoGrand = Math.round(Math.max(90, Math.min(200, court - 200)));
   // Plein écran : toutes les étapes suivantes jusqu'à la fin de la séance (demande du 16/12) : la prochaine en
   // carte grise, le reste dans « À suivre » (séries d'un même exercice regroupées, repos en petite ligne). En
   // série : repos qui suit, suite de l'exercice, exercice suivant… ; pendant le repos : la série qui vient.
@@ -619,14 +623,28 @@ export default function PlayerLandscape({
   return (
     <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onBack}>
       <View style={s.root}>
-        <View style={[s.rotated, { width: H, height: W, left: (W - H) / 2, top: (H - W) / 2 }]}>
+        <View
+          style={[
+            s.rotated,
+            couche
+              ? { width: H, height: W, left: (W - H) / 2, top: (H - W) / 2 }
+              : { width: W, height: H, left: 0, top: 0, transform: [] },
+          ]}
+        >
           <View
             style={[
               s.body,
               {
-                paddingLeft: Math.max(20, insets.top + 6),
-                paddingRight: Math.max(20, insets.bottom + 6),
+                paddingLeft: Math.max(20, (couche ? insets.top : insets.left) + 6),
+                paddingRight: Math.max(20, (couche ? insets.bottom : insets.right) + 6),
               },
+              // Pas couché : la barre d'état et la barre du bas sont en haut et en bas du lecteur.
+              couche
+                ? null
+                : {
+                    paddingTop: Math.max(16, insets.top + 6),
+                    paddingBottom: Math.max(16, insets.bottom + 6),
+                  },
             ]}
           >
             <View style={s.workRow}>

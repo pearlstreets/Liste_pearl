@@ -678,7 +678,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
         <PaymentMethodsModal visible t={t} onClose={fermerFeuille} />
       ) : null}
       {feuille === 'aide' ? (
-        <Modal visible animationType="slide" onRequestClose={fermerFeuille} onDismiss={passerALaSuivante}>
+        <Modal figer visible animationType="slide" onRequestClose={fermerFeuille} onDismiss={passerALaSuivante}>
           <ChatAide onFermer={fermerFeuille} t={t} sujet={t('profile.aideSujet', "Pearl List : demande d'aide")} />
         </Modal>
       ) : null}

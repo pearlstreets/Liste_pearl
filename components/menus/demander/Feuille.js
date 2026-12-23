@@ -108,6 +108,7 @@ export default function Feuille({ visible, onClose, titre, children, pied, clavi
         />
         {clavier ? (
           <KeyboardAvoidingView
+            sansEchelle
             behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             style={s.clavier}
           >

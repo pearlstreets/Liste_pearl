@@ -11,16 +11,18 @@ import { Squelette, BlocSquelette } from '../Squelette';
 import { MARCHE, TAILLES, RAYON } from '../marche';
 import { creerStyles } from '../apparence';
 import { hauteurPhotoDiapo } from '../../menus/hauteurPhotoDiapo';
+import useTailleZone from '../useTailleZone';
 
 const DIAPOS = [0, 1, 2, 3];
 
 function Diapos() {
-  const { width, height, fontScale } = useWindowDimensions();
+  const { width, height, onLayout } = useTailleZone();
+  const { fontScale } = useWindowDimensions();
   const [zoneH, setZoneH] = useState(0);
   // Même hauteur de photo que la vraie diapo.
   const photoH = hauteurPhotoDiapo({ width, height, fontScale, zoneH });
   return (
-    <View style={s.diapos}>
+    <View style={s.diapos} onLayout={onLayout}>
       <View style={s.zoneDiapo} onLayout={(e) => setZoneH(e.nativeEvent.layout.height)}>
         <Squelette>
           <BlocSquelette style={{ height: photoH, borderRadius: 0 }} />

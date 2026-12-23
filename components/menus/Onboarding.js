@@ -23,6 +23,7 @@ import { KEY_AUTH } from '../../lib/constants';
 import { hauteurPhotoDiapo } from './hauteurPhotoDiapo';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import useTailleZone from '../ui/useTailleZone';
 
 const SLIDES = ['s1', 's2', 's3', 's4'];
 
@@ -38,7 +39,8 @@ async function estConnecte() {
 function Intro({ onStart }) {
   const t = useT();
   const { recipeById } = useMenus();
-  const { width, height, fontScale = 1 } = useWindowDimensions();
+  const { width, height, onLayout } = useTailleZone();
+  const { fontScale = 1 } = useWindowDimensions();
   const [zoneH, setZoneH] = useState(0);
   const [page, setPage] = useState(0);
   const [connecte, setConnecte] = useState(true); // masqué tant que l'on ne sait pas
@@ -82,7 +84,7 @@ function Intro({ onStart }) {
   );
   const photoH = hauteurPhotoDiapo({ width, height, fontScale, zoneH });
   return (
-    <View style={s.fill}>
+    <View style={s.fill} onLayout={onLayout}>
       <ScrollView
         horizontal
         pagingEnabled
