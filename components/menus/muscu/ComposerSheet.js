@@ -1,11 +1,11 @@
 // « Composer ma semaine » (Muscu > Programme) : un seul jour affiché à la fois. Les 7 ronds choisissent le jour,
-// la carte montre sa séance (thème, exercices, choisir ou tirer au hasard). Rien n'est écrit avant « Utiliser ma
+// la grille montre sa séance en grandes images (croix pour retirer, « Ajouter » pour ouvrir la galerie). Rien n'est écrit avant « Utiliser ma
 // semaine » ; l'ancien programme est gardé (« Annuler », « Programmes précédents »).
 // Le brouillon vit dans le panneau Programme : fermer la feuille ne le perd pas.
-import React, { memo, useMemo, useRef, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Animated } from 'react-native';
+import React, { useMemo, useRef, useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { Cascade, usePop } from '../../ui/anim';
+import { Cascade } from '../../ui/anim';
 import { useMuscu } from './MuscuContext';
 import {
   Sheet,
@@ -15,13 +15,12 @@ import {
   A,
   TYPE,
   MAX_FONT,
-  MUSCLE_TINT,
-  muscleColor,
   useRangeeSens,
 } from './kit';
 import ExercisePicker from './ExercisePicker';
-import { AnimPoster } from './AnimLoop';
-import { animFor } from '../../../lib/menus/muscuAnim';
+import ExerciseDetail from './ExerciseDetail';
+import ExerciseTile, { TuileAjouter, GRILLE, COLONNE } from './ExerciseTile';
+import JourSemaine from './JourSemaine';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 import { estimateMinutes } from '../../../lib/menus/muscuTraining';
 import {
@@ -51,97 +50,15 @@ const JOURS = [0, 1, 2, 3, 4, 5, 6];
 /** Exercices d'une séance, au plus (même limite que le programme). */
 const MAX_EXERCICES = 15;
 
-/** Un jour : rempli = séance, vide = repos, entouré = jour affiché. */
-const Rond = memo(function Rond({ court, long, etat, etatLu, sel, onPress }) {
-  const echelle = usePop(sel);
-  return (
-    <TouchableOpacity
-      activeOpacity={0.75}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ selected: sel }}
-      accessibilityLabel={`${long}, ${etatLu}`}
-      style={s.rondCol}
-    >
-      <Text
-        maxFontSizeMultiplier={MAX_FONT}
-        style={[s.rondJour, sel && s.rondJourFort]}
-        numberOfLines={1}
-      >
-        {court}
-      </Text>
-      <Animated.View
-        style={[
-          s.rond,
-          etat === 'repos' ? s.rondRepos : s.rondSeance,
-          sel && s.rondSel,
-          { transform: [{ scale: echelle }] },
-        ]}
-      >
-        {etat === 'repos' ? null : (
-          <Ionicons name={etat === 'vide' ? 'add' : 'barbell'} size={16} color={MARCHE.surAccent} />
-        )}
-      </Animated.View>
-    </TouchableOpacity>
-  );
-});
-
-const Vignette = memo(function Vignette({ exId }) {
-  const anim = animFor(exId);
-  if (anim && anim.poster) return <AnimPoster anim={anim} style={s.poster} />;
-  const ex = exerciseById(exId);
-  const fond = ex && MUSCLE_TINT[ex.muscle] ? MUSCLE_TINT[ex.muscle][0] : A.rest;
-  return (
-    <View style={[s.poster, s.vignette, { backgroundColor: fond }]}>
-      <Ionicons name="barbell-outline" size={18} color={ex ? muscleColor(ex.muscle) : A.muted} />
-    </View>
-  );
-});
-
-/** Un exercice : image, nom, « 3 x 8-12 », puis un dé (autre exercice du même muscle) et une croix. */
-const Ligne = memo(function Ligne({ x, premier, change, onDe, onRetirer }) {
-  const { t, exName } = useMuscu();
+/** « 3 x 8-12 » (ou secondes). */
+const seriesDe = (x, t) => {
   const ex = exerciseById(x.exId);
-  const nom = exName(x.exId);
   const plage = x.repsMin === x.repsMax ? `${x.repsMin}` : `${x.repsMin}-${x.repsMax}`;
-  const reps = ex && ex.unit === 'sec' ? t('muscu.pg_seconds', { n: plage }) : plage;
-  return (
-    <View style={[s.ligne, !premier && s.ligneSep]}>
-      <Vignette exId={x.exId} />
-      <View style={s.ligneTxt}>
-        <Text maxFontSizeMultiplier={MAX_FONT} style={s.exNom} numberOfLines={2}>
-          {nom}
-        </Text>
-        <Text maxFontSizeMultiplier={MAX_FONT} style={s.exSeries} numberOfLines={1}>
-          {`${x.sets} x ${reps}`}
-        </Text>
-      </View>
-      {/* Aucun autre exercice possible avec ce matériel : pas de dé, la place reste vide. */}
-      {change ? (
-        <TouchableOpacity
-          onPress={onDe}
-          activeOpacity={0.6}
-          accessibilityRole="button"
-          accessibilityLabel={`${t('muscu.co_autre', 'Autre exercice au hasard')}, ${nom}`}
-          style={s.action}
-        >
-          <Ionicons name="dice-outline" size={22} color={A.ink} />
-        </TouchableOpacity>
-      ) : (
-        <View style={s.action} />
-      )}
-      <TouchableOpacity
-        onPress={onRetirer}
-        activeOpacity={0.6}
-        accessibilityRole="button"
-        accessibilityLabel={`${t('muscu.co_retirer', 'Retirer')}, ${nom}`}
-        style={s.action}
-      >
-        <Ionicons name="close" size={20} color={A.muted} />
-      </TouchableOpacity>
-    </View>
-  );
-});
+  return `${x.sets} x ${ex && ex.unit === 'sec' ? t('muscu.pg_seconds', { n: plage }) : plage}`;
+};
+
+// Langues où le nom d'un jour garde sa majuscule dans une phrase.
+const JOUR_MAJUSCULE = ['de', 'en'];
 
 /** Bouton secondaire : une icône et son mot. */
 // Gris neutre des puces et des boutons secondaires : le citron reste à ce qui est choisi et à l'action principale.
@@ -176,10 +93,12 @@ export default function ComposerSheet({
   setJour,
   onValide,
 }) {
-  const { t, program, log, weekdays, today, profile, ownedFor, planOf, applyComposition, lecture } =
+  const { t, lang, exName, program, log, weekdays, today, profile, ownedFor, planOf, applyComposition, lecture } =
     useMuscu();
   const sens = useRangeeSens();
   const [choisir, setChoisir] = useState(false);
+  // Exercice ouvert en grand (place dans la séance).
+  const [fiche, setFiche] = useState(null);
 
   const depart = useMemo(
     () => (visible ? semaineDepart({ program, log, weekdays, today, profile }) : null),
@@ -240,6 +159,23 @@ export default function ComposerSheet({
     return `${id}-${j.exercises.slice(0, i).filter((x) => x.exId === id).length}`;
   };
 
+  const minutes = t('muscu.pg_minutes', { n: estimateMinutes(vu || j) });
+  const plein = lignes.length >= MAX_EXERCICES;
+  const ouvert = fiche === null ? null : lignes[fiche];
+  const jourPhrase = JOUR_MAJUSCULE.includes(lang) ? long(w) : long(w).toLocaleLowerCase(lang);
+  const ajouterA = t('muscu.co_ajouterA', { jour: jourPhrase, defaultValue: 'Ajouter à {{jour}}' });
+  // Galerie : un appui ajoute, un second retire. Une variante d'un exercice déjà pris (autre niveau du même
+  // mouvement) prend sa place : la séance ne garde qu'une seule version de chaque mouvement.
+  const basculer = (exId) => {
+    leger();
+    const pris = j.exercises.findIndex((x, i) => x.exId === exId || affiches[i] === exId);
+    if (pris >= 0) return modifier((c) => retirerExercice(c, w, pris));
+    const proche = j.exercises.findIndex((x) => avecVariantes([x.exId]).has(exId));
+    return modifier((c) =>
+      ajouterExercice(proche >= 0 ? retirerExercice(c, w, proche) : c, w, exId, profile)
+    );
+  };
+
   const auHasard = () => {
     leger();
     modifier((c) => tirerSeance(c, w, ctx), true);
@@ -288,15 +224,16 @@ export default function ComposerSheet({
         <View style={[s.ronds, sens]}>
           {JOURS.map((i) => {
             const d = jours[i];
-            const etat = !d.actif ? 'repos' : d.exercises.length ? 'seance' : 'vide';
             return (
-              <Rond
+              <JourSemaine
                 key={i}
-                court={t(`days.short.${i}`)}
-                long={long(i)}
-                etat={etat}
-                etatLu={d.actif ? t(`muscu.split_${themeDe(d.split)}`) : t('muscu.v2_rest')}
-                sel={i === w}
+                label={t(`days.short.${i}`)}
+                a11y={`${long(i)}, ${d.actif ? t(`muscu.split_${themeDe(d.split)}`) : t('muscu.v2_rest')}`}
+                state={d.actif ? 'train' : 'rest'}
+                vide={!d.exercises.length}
+                today={i === auj}
+                selected={i === w}
+                cercle={i === w}
                 onPress={() => {
                   selection();
                   setJour(i);
@@ -348,23 +285,27 @@ export default function ComposerSheet({
             />
           </Cascade>
         ) : (
-          <Cascade key={`seance-${w}`} style={s.carte}>
+          <Cascade key={`seance-${w}`} style={s.seance}>
             <View style={s.tete}>
-              <Text maxFontSizeMultiplier={MAX_FONT} style={s.jour} numberOfLines={1}>
-                {long(w)}
-              </Text>
-              {lignes.length ? (
-                <Text maxFontSizeMultiplier={MAX_FONT} style={s.duree}>
-                  {[
-                    profile.place === 'mixte'
-                      ? t(j.where === 'salle' ? 'muscu.v2_salle' : 'muscu.v2_maison')
-                      : null,
-                    t('muscu.pg_minutes', { n: estimateMinutes(vu || j) }),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
+              <View style={{ flex: 1 }}>
+                <Text maxFontSizeMultiplier={MAX_FONT} style={s.jour} numberOfLines={1}>
+                  {long(w)}
                 </Text>
-              ) : null}
+                {lignes.length ? (
+                  <Text maxFontSizeMultiplier={MAX_FONT} style={s.duree} numberOfLines={1}>
+                    {[
+                      puces[themeDe(j.split)],
+                      profile.place === 'mixte'
+                        ? t(j.where === 'salle' ? 'muscu.v2_salle' : 'muscu.v2_maison')
+                        : null,
+                      minutes,
+                    ]
+                      .filter(Boolean)
+                      .join(', ')}
+                  </Text>
+                ) : null}
+              </View>
+              <Bouton icon="dice" label={t('muscu.co_hasard', 'Au hasard')} onPress={auHasard} />
             </View>
             <ScrollView
               horizontal
@@ -386,44 +327,36 @@ export default function ComposerSheet({
               ))}
             </ScrollView>
 
-            {lignes.length ? (
-              lignes.map((x, i) => (
-                <Cascade key={cle(i)} rang={i}>
-                  <Ligne
-                    x={x}
-                    premier={i === 0}
-                    change={remplacants(jours, w, i, ctx, affiches).length > 0}
-                    onDe={() => {
-                      leger();
-                      modifier((c) => autreExercice(c, w, i, ctx, affiches), true);
-                    }}
-                    onRetirer={() => {
-                      selection();
-                      modifier((c) => retirerExercice(c, w, i));
-                    }}
-                  />
-                </Cascade>
-              ))
-            ) : (
+            {lignes.length ? null : (
               <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={s.vide}>
                 {t('muscu.co_vide', 'Choisissez, ou laissez faire le hasard')}
               </TexteEquilibre>
             )}
-
-            <View style={s.boutons}>
-              <Bouton
-                icon="search"
-                label={t('muscu.co_choisir', 'Choisir')}
-                onPress={() => setChoisir(true)}
-                disabled={lignes.length >= MAX_EXERCICES}
-                style={s.moitie}
-              />
-              <Bouton
-                icon="dice"
-                label={t('muscu.co_hasard', 'Au hasard')}
-                onPress={auHasard}
-                style={s.moitie}
-              />
+            <View style={[s.grille, sens]}>
+              {lignes.map((x, i) => (
+                <Cascade key={cle(i)} rang={i} style={COLONNE}>
+                  <ExerciseTile
+                    exId={x.exId}
+                    nom={exName(x.exId)}
+                    detail={seriesDe(x, t)}
+                    onVoir={() => setFiche(i)}
+                    action={{
+                      ton: 'retirer',
+                      icon: 'close',
+                      label: t('muscu.co_retirer', 'Retirer'),
+                      onPress: () => {
+                        selection();
+                        modifier((c) => retirerExercice(c, w, i));
+                      },
+                    }}
+                  />
+                </Cascade>
+              ))}
+              {plein ? null : (
+                <View style={COLONNE}>
+                  <TuileAjouter label={t('muscu.add', 'Ajouter')} onPress={() => setChoisir(true)} />
+                </View>
+              )}
             </View>
             <TextLink
               label={t('muscu.co_repos', 'Mettre au repos')}
@@ -440,15 +373,53 @@ export default function ComposerSheet({
       </View>
 
       <ExercisePicker
+        galerie
         visible={choisir}
         onClose={() => setChoisir(false)}
-        onPick={(exId) => {
-          leger();
-          modifier((c) => ajouterExercice(c, w, exId, profile));
-        }}
+        onPick={basculer}
+        choisis={[...j.exercises.map((x) => x.exId), ...affiches]}
+        plein={plein}
         place={ownedFor(j)}
-        title={t('muscu.pg_addExercise')}
-        exclude={[...avecVariantes([...j.exercises.map((x) => x.exId), ...affiches])]}
+        title={ajouterA}
+        ajouterLabel={ajouterA}
+        pied={
+          <View style={s.piedGalerie}>
+            <View style={{ flex: 1 }}>
+              <Text maxFontSizeMultiplier={MAX_FONT} style={s.piedTitre} numberOfLines={1}>
+                {t('muscu.pg_exercises', { count: lignes.length })}
+              </Text>
+              <Text maxFontSizeMultiplier={MAX_FONT} style={s.piedSous} numberOfLines={1}>
+                {[long(w), lignes.length ? minutes : null].filter(Boolean).join(', ')}
+              </Text>
+            </View>
+            <BlackButton
+              label={t('muscu.co_voirJour', { jour: jourPhrase, defaultValue: 'Voir {{jour}}' })}
+              onPress={() => setChoisir(false)}
+              height={50}
+              style={s.piedBouton}
+            />
+          </View>
+        }
+      />
+      <ExerciseDetail
+        exId={ouvert ? ouvert.exId : null}
+        visible={!!ouvert}
+        onClose={() => setFiche(null)}
+        footer={
+          ouvert && remplacants(jours, w, fiche, ctx, affiches).length ? (
+            <BlackButton
+              white
+              icon="dice"
+              label={t('muscu.co_autre', 'Autre exercice au hasard')}
+              onPress={() => {
+                leger();
+                modifier((c) => autreExercice(c, w, fiche, ctx, affiches), true);
+              }}
+              height={54}
+              style={{ marginTop: ESPACE.m }}
+            />
+          ) : null
+        }
       />
     </Sheet>
   );
@@ -457,22 +428,6 @@ export default function ComposerSheet({
 const s = creerStyles(() => ({
   pad: { paddingBottom: ESPACE.l },
   ronds: { flexDirection: 'row', justifyContent: 'space-between' },
-  rondCol: { flex: 1, alignItems: 'center', minHeight: 60 },
-  rondJour: { fontSize: 12, fontWeight: '600', color: A.muted, marginBottom: ESPACE.xs },
-  rondJourFort: { color: A.ink, fontWeight: '800' },
-  // Taille verrouillée : toujours des ronds, jamais d'ovale.
-  rond: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    flexShrink: 0,
-    flexGrow: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  rondSeance: { backgroundColor: MARCHE.accent },
-  rondRepos: { backgroundColor: SOMBRE ? 'rgba(255,255,255,0.10)' : '#DADDD6' },
-  rondSel: { borderWidth: 3, borderColor: A.ink },
   outils: { flexDirection: 'row', justifyContent: 'center' },
   tout: { backgroundColor: 'transparent' },
   carte: {
@@ -483,6 +438,8 @@ const s = creerStyles(() => ({
     paddingBottom: ESPACE.s,
     marginTop: ESPACE.xs,
   },
+  seance: { marginTop: ESPACE.xs },
+  grille: { ...GRILLE, marginTop: ESPACE.m },
   tete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   jour: {
     ...TYPE.title,
@@ -492,14 +449,13 @@ const s = creerStyles(() => ({
     color: A.ink,
     flexShrink: 1,
   },
-  duree: { fontSize: 14, fontWeight: '700', color: A.muted, marginLeft: ESPACE.s },
-  themes: { marginTop: ESPACE.s, marginHorizontal: -ESPACE.l, flexGrow: 0 },
+  duree: { fontSize: 14, fontWeight: '700', color: A.muted, marginTop: 1 },
+  themes: { marginTop: ESPACE.m, flexGrow: 0 },
   themesIn: {
     flexDirection: 'row',
     flexGrow: 1,
     justifyContent: 'space-between',
     gap: ESPACE.xs,
-    paddingHorizontal: ESPACE.l,
   },
   puce: {
     height: TAILLES.boutonPetit,
@@ -509,24 +465,8 @@ const s = creerStyles(() => ({
     marginBottom: 0,
   },
   puceOff: { backgroundColor: neutre() },
-  ligne: { minHeight: 52, flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.xs },
-  ligneSep: { borderTopWidth: 1, borderTopColor: A.line },
-  poster: { marginRight: ESPACE.m },
-  vignette: {
-    width: 64,
-    height: 36,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  ligneTxt: { flex: 1 },
-  exNom: { fontSize: 15, lineHeight: 18, fontWeight: '600', color: A.ink },
-  exSeries: { fontSize: 13, fontWeight: '600', color: A.muted, marginTop: 1 },
-  action: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   inactif: { opacity: 0.35 },
-  vide: { ...TYPE.small, textAlign: 'center', paddingVertical: ESPACE.xl },
-  boutons: { flexDirection: 'row', gap: ESPACE.s, marginTop: ESPACE.s },
-  moitie: { flex: 1 },
+  vide: { ...TYPE.small, textAlign: 'center', paddingTop: ESPACE.l },
   bouton: {
     minHeight: TAILLES.boutonPetit,
     flexDirection: 'row',
@@ -551,5 +491,9 @@ const s = creerStyles(() => ({
   reposTxt: { fontSize: 16, fontWeight: '600', color: A.muted, marginTop: ESPACE.s },
   reposBouton: { alignSelf: 'stretch', marginTop: ESPACE.xl },
   pied: { paddingTop: ESPACE.m },
+  piedGalerie: { flexDirection: 'row', alignItems: 'center', paddingTop: ESPACE.m },
+  piedTitre: { fontSize: 16, lineHeight: 21, fontWeight: '800', color: A.ink },
+  piedSous: { fontSize: 13, fontWeight: '500', color: A.muted, marginTop: 1 },
+  piedBouton: { paddingHorizontal: ESPACE.l, marginLeft: ESPACE.m, maxWidth: '55%' },
   attente: { ...TYPE.small, textAlign: 'center', marginBottom: ESPACE.s },
 }));

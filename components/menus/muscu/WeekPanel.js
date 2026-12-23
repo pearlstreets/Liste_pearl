@@ -81,33 +81,6 @@ function weekBase(today) {
   return { todayIdx, monday: monday.getTime() };
 }
 
-const DayPill = memo(function DayPill({ label, selected, today, state, onPress, a11y }) {
-  return (
-    <TouchableOpacity
-      activeOpacity={0.85}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={a11y}
-      accessibilityState={{ selected }}
-      style={[s.pill, selected && s.pillOn]}
-    >
-      <Text style={[s.pillTxt, selected && { color: MARCHE.surAccent }]} numberOfLines={1}>
-        {label}
-      </Text>
-      <View style={s.pillIcon}>
-        {state === 'done' ? (
-          <Ionicons name="checkmark-circle" size={16} color={selected ? MARCHE.surAccent : A.green} />
-        ) : state === 'train' ? (
-          <Ionicons name="barbell-outline" size={16} color={selected ? MARCHE.surAccent : MARCHE.terra} />
-        ) : (
-          <View style={[s.restDot, selected && { backgroundColor: MARCHE.surAccent, opacity: 0.5 }]} />
-        )}
-      </View>
-      {today && !selected ? <View style={s.todayMark} /> : null}
-    </TouchableOpacity>
-  );
-});
-
 /** Vibration légère sans jamais bloquer l'action (module absent, réglage coupé). */
 const tapoter = () => {
   try {
@@ -481,9 +454,8 @@ export default function WeekPanel({
     if (delta > 0 && compact) tapoter();
   };
 
-  const Pilule = compact ? JourSemaine : DayPill;
   const pills = Array.from({ length: 7 }, (_, i) => (
-    <Pilule
+    <JourSemaine
       key={i}
       label={t(`days.short.${i}`)}
       a11y={t(`days.long.${i}`)}
@@ -493,7 +465,7 @@ export default function WeekPanel({
       state={
         doneByDay[i]
           ? 'done'
-          : compact && i < todayIdx && planned[i]
+          : i < todayIdx && planned[i]
             ? 'missed'
             : trainAt(i)
               ? 'train'
@@ -1295,26 +1267,6 @@ export default function WeekPanel({
 
 const s = creerStyles(() => ({
   pills: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.s },
-  pill: {
-    flex: 1,
-    marginHorizontal: ESPACE.xs,
-    paddingVertical: ESPACE.s,
-    borderRadius: RAYON.bouton,
-    backgroundColor: MARCHE.card,
-    alignItems: 'center',
-  },
-  pillOn: { backgroundColor: A.black },
-  pillTxt: { ...TYPO.boutonPetit, color: A.ink },
-  pillIcon: { height: 18, marginTop: 2, alignItems: 'center', justifyContent: 'center' },
-  restDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: A.line },
-  todayMark: {
-    position: 'absolute',
-    bottom: 4,
-    width: 16,
-    height: 3,
-    borderRadius: 2,
-    backgroundColor: MARCHE.accent,
-  },
   dayTitle: { ...TYPE.title, fontSize: 26, lineHeight: 31, marginTop: ESPACE.l },
   daySub: { fontSize: 14, color: A.muted, marginTop: 2, marginBottom: ESPACE.s },
   card: { paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },

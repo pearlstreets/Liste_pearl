@@ -21,7 +21,7 @@ import { useMuscu } from './MuscuContext';
 import { nextDay, estimateMinutes } from '../../../lib/menus/muscuTraining';
 import { OUVRIR_SEGMENT } from '../../../lib/menus/suivi';
 import { allerA } from '../../../app/onglets';
-import { A, TYPE, Card, Bar, ChipToggle, TextLink, BlackButton, MARCHE, Sheet } from './kit';
+import { A, TYPE, Card, ChipToggle, TextLink, BlackButton, MARCHE, Sheet } from './kit';
 import { Fields, useFmt } from './ProfileForm';
 import {
   muscuComplete,
@@ -38,7 +38,7 @@ import {
   clockLabel,
   currentWeight,
 } from '../../../lib/menus/muscu';
-import { creerStyles } from '../../ui/apparence';
+import { SOMBRE, creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
 const Tile = memo(function Tile({ label, value, hint, strong }) {
@@ -62,6 +62,9 @@ const Tile = memo(function Tile({ label, value, hint, strong }) {
     </View>
   );
 });
+
+// « objectif 2 080 » devient « Objectif 2 080 », seul dans sa pastille.
+const majuscule = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 
 /* ------------------------------------------ journée ------------------------------------------ */
 
@@ -170,44 +173,93 @@ const DAY_ICON = {
 };
 const MEALS = ['petitdej', 'collation', 'dejeuner', 'pre', 'post', 'diner', 'coucher'];
 
-const DayList = memo(function DayList({ items, t, fmt, nameOf }) {
+/** Aliments d'un repas, en une phrase : « 3 œufs, 135 g de fromage blanc ». */
+const phraseAliments = (foods, t, fmt, nameOf) =>
+  foods
+    .map((f) =>
+      f.pieces
+        ? t('muscu.pieces', { n: f.pieces, name: nameOf(f.key) })
+        : t('muscu.grams', { g: fmt(f.grams), name: nameOf(f.key) })
+    )
+    .join(', ');
+
+/** Un moment de la journée : icône et heure, nom et calories, aliments ; un appui montre le conseil. */
+const MomentCarte = memo(function MomentCarte({ x, t, fmt, nameOf }) {
+  const [ouvert, setOuvert] = useState(false);
+  const seance = x.kind === 'seance';
+  const aliments = x.foods && x.foods.length ? phraseAliments(x.foods, t, fmt, nameOf) : null;
+  const Zone = aliments ? TouchableOpacity : View;
   return (
-    <View style={s.dayList}>
-      {items.map((x) => {
-        const on = x.kind === 'seance';
-        return (
-          <View key={x.key} style={[s.dayRow, on && s.dayRowOn]}>
-            <Text style={[s.dayTime, on && { color: MARCHE.surAccent }]}>{x.time}</Text>
-            <View style={[s.dayIcon, on && s.dayIconOn]}>
-              <Ionicons
-                name={DAY_ICON[x.icon] || 'ellipse-outline'}
-                size={17}
-                color={MARCHE.terra}
-              />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={[s.dayTitle, on && { color: MARCHE.surAccent }]}>{x.title}</Text>
-              {x.foods && x.foods.length ? (
-                <Text style={[s.daySub, on && s.daySubOn]}>
-                  {x.foods
-                    .map((f) =>
-                      f.pieces
-                        ? t('muscu.pieces', { n: f.pieces, name: nameOf(f.key) })
-                        : t('muscu.grams', { g: fmt(f.grams), name: nameOf(f.key) })
-                    )
-                    .join(', ')}
-                </Text>
-              ) : null}
-              {x.sub ? <Text style={[s.daySub, on && s.daySubOn]}>{x.sub}</Text> : null}
-              {x.kcal ? (
-                <Text style={[s.dayKcal, on && s.daySubOn]}>
-                  {t('muscu.av_day_kcal', { kcal: fmt(x.kcal), p: x.protein })}
-                </Text>
-              ) : null}
-            </View>
-          </View>
-        );
-      })}
+    <Zone
+      {...(aliments
+        ? {
+            activeOpacity: 0.85,
+            onPress: () => setOuvert((o) => !o),
+            accessibilityRole: 'button',
+            accessibilityState: { expanded: ouvert },
+          }
+        : null)}
+      style={[s.repas, seance && s.repasSeance]}
+    >
+      <View style={s.repasGauche}>
+        <View style={[s.repasIcone, seance && s.repasIconeSeance]}>
+          <Ionicons name={DAY_ICON[x.icon] || 'ellipse-outline'} size={20} color={A.ink} />
+        </View>
+        <Text style={[s.repasHeure, seance && s.surAccent]} numberOfLines={1}>
+          {x.time}
+        </Text>
+      </View>
+      <View style={{ flex: 1 }}>
+        <View style={s.repasTete}>
+          <Text style={[s.repasNom, seance && s.surAccent]}>{x.title}</Text>
+          {x.kcal ? (
+            <Text style={s.repasKcal}>
+              {fmt(x.kcal)}
+              <Text style={s.repasKcalUnite}>{` ${t('muscu.kcal', { n: '' }).trim()}`}</Text>
+            </Text>
+          ) : null}
+        </View>
+        {aliments ? <Text style={s.repasSous}>{aliments}</Text> : null}
+        {x.sub && (ouvert || !aliments) ? (
+          <Text style={[s.repasSous, seance && s.surAccent]}>{x.sub}</Text>
+        ) : null}
+        {ouvert && x.kcal ? (
+          <Text style={s.repasProt}>
+            {t('muscu.av_day_kcal', { kcal: fmt(x.kcal), p: x.protein })}
+          </Text>
+        ) : null}
+      </View>
+    </Zone>
+  );
+});
+
+/** Les repas et la séance en cartes ; le reste de la journée (réveil, étirements, coucher) replié dessous. */
+const Journee = memo(function Journee({ items, t, fmt, nameOf }) {
+  const [ouvert, setOuvert] = useState(false);
+  const principal = items.filter((x) => MEALS.includes(x.icon) || x.kind === 'seance');
+  const reste = items.filter((x) => !principal.includes(x));
+  return (
+    <View style={s.liste}>
+      {principal.map((x) => (
+        <MomentCarte key={x.key} x={x} t={t} fmt={fmt} nameOf={nameOf} />
+      ))}
+      {reste.length ? (
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={() => setOuvert((o) => !o)}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: ouvert }}
+          style={s.reste}
+        >
+          <Text style={s.resteTxt} numberOfLines={2}>
+            {reste.map((x) => x.title).join(', ')}
+          </Text>
+          <Ionicons name={ouvert ? 'chevron-up' : 'chevron-down'} size={18} color={A.muted} />
+        </TouchableOpacity>
+      ) : null}
+      {ouvert
+        ? reste.map((x) => <MomentCarte key={x.key} x={x} t={t} fmt={fmt} nameOf={nameOf} />)
+        : null}
     </View>
   );
 });
@@ -465,44 +517,52 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
         </View>
       ) : null}
 
-      <Card style={s.todayCard}>
-        <View style={s.todayTop}>
-          {/* Total du plan du jour, rien n'est saisi ici : toujours annoncé « prévu ». */}
-          <Text style={TYPE.label}>
-            {[isToday ? t('muscu.av_st_today') : dayLabel, t('accueilSemaine.etat_prevu')]
-              .filter(Boolean)
-              .join(' · ')}
-          </Text>
-          <Text style={s.todayGoal}>{t('muscu.av_st_goal', { n: fmt(dayNeeds.kcal) })}</Text>
-        </View>
-        <Text style={s.kcalNum}>
-          {fmt(eaten)}
-          <Text style={s.kcalUnit}>{` ${t('muscu.kcal', { n: '' }).trim()}`}</Text>
-        </Text>
-        <View style={s.progWrap}>
-          <Bar value={eaten} max={dayNeeds.kcal} color={A.green} height={4} />
+      <View style={s.bilan}>
+        <View style={s.bilanTete}>
+          <View style={{ flex: 1 }}>
+            {/* Total du plan du jour, rien n'est saisi ici : toujours annoncé « prévu ». */}
+            <Text style={s.bilanLabel}>
+              {[isToday ? t('muscu.av_st_today') : dayLabel, t('accueilSemaine.etat_prevu')]
+                .filter(Boolean)
+                .join(' · ')}
+            </Text>
+            <Text style={s.bilanKcal} numberOfLines={1} adjustsFontSizeToFit>
+              {fmt(eaten)}
+              <Text style={s.bilanUnite}>{` ${t('muscu.kcal', { n: '' }).trim()}`}</Text>
+            </Text>
+          </View>
+          <View style={s.objectif}>
+            <Text style={s.objectifTxt} numberOfLines={1}>
+              {majuscule(t('muscu.av_st_goal', { n: fmt(dayNeeds.kcal) }))}
+            </Text>
+          </View>
         </View>
         <View style={s.macros}>
           {[
-            ['protein', eatenAll.protein, A.greenDark],
-            ['carbs', eatenAll.carbs, A.green],
-            ['lipids', eatenAll.fat, A.greenDot],
-          ].map(([key, g, color]) => (
+            ['protein', eatenAll.protein, dayNeeds.protein, MARCHE.accent],
+            ['carbs', eatenAll.carbs, dayNeeds.carbs, '#7DC4E8'],
+            ['lipids', eatenAll.fat, dayNeeds.fat, '#FFC83D'],
+          ].map(([key, g, vise, color]) => (
             <View key={key} style={s.macro}>
-              <Text style={s.macroG}>
-                {fmt(Math.round(g))}
-                <Text style={s.macroUnit}>{` ${t('muscu.g', { n: '' }).trim()}`}</Text>
+              <Text style={s.macroLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {t(`muscu.${key}`)}
               </Text>
-              <View style={s.macroLabelRow}>
-                <View style={[s.macroDot, { backgroundColor: color }]} />
-                <Text style={s.macroLabel}>{t(`muscu.${key}`)}</Text>
+              <Text style={s.macroG}>{t('muscu.g', { n: fmt(Math.round(g)) })}</Text>
+              <View style={s.macroBarre}>
+                <View
+                  style={[
+                    s.macroPlein,
+                    { backgroundColor: color, width: `${Math.min(100, vise > 0 ? (g / vise) * 100 : 0)}%` },
+                  ]}
+                />
               </View>
             </View>
           ))}
         </View>
+      </View>
         {/* Ajustement conseillé par les pesées : visible ici, sans ouvrir le détail. */}
         {isToday && applicable && !undoable && trend && trend.confidence ? (
-          <View style={{ marginTop: 12 }}>
+          <Card style={s.ajustement}>
             <TexteEquilibre style={s.trendAdvice}>{adviceText}</TexteEquilibre>
             <TextLink
               label={t('muscu.planning_kcalApply', {
@@ -511,11 +571,11 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
               onPress={applyKcal}
               style={{ marginTop: 6, alignSelf: 'flex-start' }}
             />
-          </View>
+          </Card>
         ) : null}
         {/* Ajustement appliqué aujourd'hui : confirmation et « Annuler » sur place (comme dans le détail). */}
         {isToday && undoable && v.kcalOffsetDate === today ? (
-          <View style={{ marginTop: 12 }}>
+          <Card style={s.ajustement}>
             <TexteEquilibre style={s.trendAdvice}>
               {t('muscu.planning_kcalApplied', {
                 n: (v.kcalOffset > 0 ? '+' : '') + fmt(v.kcalOffset),
@@ -526,22 +586,11 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
               onPress={undoKcal}
               style={{ marginTop: 6, alignSelf: 'flex-start' }}
             />
-          </View>
+          </Card>
         ) : null}
-      </Card>
-
-      <BlackButton
-        white
-        icon="restaurant-outline"
-        label={m.busy ? t('suivi.composition') : t('suivi.composerSemaineSportive')}
-        onPress={composerSemaine}
-        disabled={m.busy}
-        height={TAILLES.bouton || 50}
-        style={s.composer}
-      />
 
       <Text style={s.dayHead}>
-        {controlled ? t('muscu.wk_hours', { day: dayLabel || '' }) : t('muscu.av_day_title')}
+        {t('muscu.nu_repas', 'Vos repas')}
       </Text>
       {controlled ? null : (
         <TexteEquilibre style={s.dayHeadSub}>
@@ -553,7 +602,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
         </TexteEquilibre>
       )}
       {controlled ? <View style={{ height: ESPACE.m }} /> : null}
-      <DayList items={dayItems} t={t} fmt={fmt} nameOf={nameOf} />
+      <Journee items={dayItems} t={t} fmt={fmt} nameOf={nameOf} />
 
       {suggestion ? (
         <TouchableOpacity
@@ -576,6 +625,16 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
           <Ionicons name="chevron-forward" size={18} color={A.muted} />
         </TouchableOpacity>
       ) : null}
+
+      <BlackButton
+        white
+        icon="restaurant-outline"
+        label={m.busy ? t('suivi.composition') : t('suivi.composerSemaineSportive')}
+        onPress={composerSemaine}
+        disabled={m.busy}
+        height={TAILLES.bouton || 50}
+        style={s.composer}
+      />
 
       <TextLink
         label={detailOpen ? t('muscu.av_st_detailHide') : t('muscu.av_st_detailShow')}
@@ -771,7 +830,7 @@ export default function NutritionPanel({ dayTraining, isToday = true, dayLabel, 
 }
 
 const s = creerStyles(() => ({
-  composer: { marginTop: ESPACE.m },
+  composer: { marginTop: ESPACE.l },
   invite: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -780,20 +839,33 @@ const s = creerStyles(() => ({
   },
   inviteSub: { ...TYPE.small, marginTop: 3 },
   toggles: { flexDirection: 'row', gap: 8, marginBottom: 12 },
-  todayCard: { paddingVertical: ESPACE.l, paddingHorizontal: ESPACE.l },
-  todayTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  todayGoal: { fontSize: 13, fontWeight: '600', color: A.muted },
-  kcalNum: { ...TYPE.number, marginTop: 6 },
-  kcalUnit: { fontSize: 16, fontWeight: '600', color: A.muted, letterSpacing: 0 },
-  progWrap: { marginTop: 12 },
-  macros: { flexDirection: 'row', marginTop: 16 },
-  macro: { flex: 1, paddingRight: 6 },
-  macroG: { fontSize: 22, fontWeight: '700', letterSpacing: -0.6, color: A.ink },
-  macroUnit: { fontSize: 13, fontWeight: '500', color: A.muted, letterSpacing: 0 },
-  macroLabelRow: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
-  macroDot: { width: 8, height: 8, borderRadius: 4, marginRight: 6 },
-  // Libellé long (« Kohlenhydrate ») : passe à la ligne au lieu de déborder sur la colonne voisine.
-  macroLabel: { fontSize: 13, color: A.muted, flexShrink: 1 },
+  // Bilan du jour : carte ardoise, comme les autres cartes principales de l'app.
+  bilan: { backgroundColor: '#3A4048', borderRadius: 20, padding: ESPACE.l },
+  bilanTete: { flexDirection: 'row', alignItems: 'center' },
+  bilanLabel: { fontSize: 13, fontWeight: '600', color: 'rgba(255,255,255,0.72)' },
+  bilanKcal: { fontSize: 34, lineHeight: 40, fontWeight: '800', letterSpacing: -1, color: '#FFFFFF', marginTop: 2 },
+  bilanUnite: { fontSize: 16, fontWeight: '600', letterSpacing: 0, color: 'rgba(255,255,255,0.72)' },
+  objectif: {
+    backgroundColor: MARCHE.accent,
+    borderRadius: 10,
+    paddingHorizontal: ESPACE.m,
+    paddingVertical: 6,
+    marginLeft: ESPACE.s,
+  },
+  objectifTxt: { fontSize: 13, fontWeight: '800', color: MARCHE.surAccent },
+  macros: { flexDirection: 'row', marginTop: ESPACE.l, gap: ESPACE.l },
+  macro: { flex: 1, minWidth: 0 },
+  macroLabel: { fontSize: 13, fontWeight: '600', color: 'rgba(255,255,255,0.72)' },
+  macroG: { fontSize: 19, lineHeight: 24, fontWeight: '800', color: '#FFFFFF' },
+  macroBarre: {
+    height: 5,
+    borderRadius: 3,
+    marginTop: 6,
+    overflow: 'hidden',
+    backgroundColor: 'rgba(255,255,255,0.16)',
+  },
+  macroPlein: { height: 5, borderRadius: 3 },
+  ajustement: { marginTop: ESPACE.m, paddingVertical: ESPACE.m, paddingHorizontal: ESPACE.l },
   dayHead: {
     fontSize: 22,
     lineHeight: 27,
@@ -803,37 +875,41 @@ const s = creerStyles(() => ({
     marginTop: ESPACE.xl,
   },
   dayHeadSub: { fontSize: 14, lineHeight: 20, color: A.muted, marginTop: ESPACE.xs, marginBottom: ESPACE.m },
-  dayList: { gap: 8 },
-  dayRow: {
+  liste: { gap: ESPACE.s },
+  repas: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     backgroundColor: MARCHE.card,
     borderRadius: RAYON.carte,
-    paddingVertical: ESPACE.m,
-    paddingHorizontal: ESPACE.l,
+    padding: ESPACE.m,
   },
-  dayRowOn: { backgroundColor: MARCHE.accent },
-  dayTime: { width: 50, fontSize: 14, fontWeight: '700', color: A.ink, marginTop: 8 },
-  dayIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: A.greenSoft,
+  repasSeance: { backgroundColor: MARCHE.accent },
+  repasGauche: { width: 48, alignItems: 'center', marginRight: ESPACE.m },
+  repasIcone: {
+    width: 42,
+    height: 42,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 12,
+    backgroundColor: SOMBRE ? 'rgba(215,242,92,0.18)' : '#EEF8C4',
   },
-  dayIconOn: { backgroundColor: MARCHE.card },
-  dayTitle: { fontSize: 15, lineHeight: 21, fontWeight: '700', color: A.ink, marginTop: 6 },
-  daySub: { fontSize: 13, lineHeight: 19, color: A.muted, marginTop: 2 },
-  daySubOn: { color: MARCHE.surAccent, opacity: 0.75 },
-  dayKcal: {
-    fontSize: 13,
-    lineHeight: 17,
-    fontWeight: '600',
-    color: A.greenText || A.greenDark,
-    marginTop: 4,
+  repasIconeSeance: { backgroundColor: MARCHE.card },
+  repasHeure: { fontSize: 12, fontWeight: '700', color: A.muted, marginTop: 4 },
+  repasTete: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
+  repasNom: { flex: 1, fontSize: 16, lineHeight: 21, fontWeight: '700', color: A.ink, marginRight: ESPACE.s },
+  repasKcal: { fontSize: 16, lineHeight: 21, fontWeight: '800', color: A.ink },
+  repasKcalUnite: { fontSize: 13, fontWeight: '600', color: A.muted },
+  repasSous: { fontSize: 14, lineHeight: 19, color: A.muted, marginTop: 2 },
+  repasProt: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: A.greenText || A.greenDark, marginTop: 4 },
+  surAccent: { color: MARCHE.surAccent },
+  reste: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: ESPACE.m,
+    paddingVertical: ESPACE.s,
   },
+  resteTxt: { flex: 1, fontSize: 14, lineHeight: 19, fontWeight: '600', color: A.muted, marginRight: ESPACE.s },
   sectionLabel: {
     fontSize: 12,
     lineHeight: 16,

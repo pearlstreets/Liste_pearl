@@ -10,9 +10,10 @@ import { A, MAX_FONT } from './kit';
  * Aujourd'hui = capsule vert clair autour du nom et du rond ; autre jour touché = nom en gras, sans bande. Prévu = rond vert
  * fluo et haltère ; séance commencée mais pas finie = rond blanc et sablier ; fait = rond vert et coche ; repos ou
  * jour passé sans séance = petit point, et une lune sur rond blanc quand le repos est aujourd'hui.
+ * cercle : anneau autour du jour affiché (Composer ma semaine) ; vide : séance encore sans exercice (« + »).
  * Sans onPress (repos dans Programme) : simple affichage, pas un bouton.
  */
-const JourSemaine = memo(function JourSemaine({ label, selected, today, state, onPress, a11y, enCours, coche }) {
+const JourSemaine = memo(function JourSemaine({ label, selected, today, state, onPress, a11y, enCours, coche, cercle, vide }) {
   const fait = state === 'done';
   const seance = enCours || state === 'train';
   const Zone = onPress ? TouchableOpacity : View;
@@ -40,7 +41,7 @@ const JourSemaine = memo(function JourSemaine({ label, selected, today, state, o
           <Ionicons name="checkmark" size={20} color={SOMBRE ? MARCHE.surAccent : '#FFFFFF'} />
         ) : seance ? (
           <Ionicons
-            name={enCours ? 'hourglass-outline' : 'barbell-outline'}
+            name={enCours ? 'hourglass-outline' : vide ? 'add' : 'barbell-outline'}
             size={enCours ? 17 : 16}
             color={enCours ? A.ink : MARCHE.surAccent}
           />
@@ -49,6 +50,7 @@ const JourSemaine = memo(function JourSemaine({ label, selected, today, state, o
         ) : (
           <View style={s.pointJour} />
         )}
+        {cercle ? <View pointerEvents="none" style={s.cercle} /> : null}
       </View>
     </Zone>
   );
@@ -86,5 +88,15 @@ const s = creerStyles(() => ({
   dFait: { backgroundColor: A.green },
   dPrevu: { backgroundColor: MARCHE.accent },
   dAuj: { backgroundColor: A.card },
+  cercle: {
+    position: 'absolute',
+    top: -4,
+    left: -4,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    borderWidth: 2,
+    borderColor: A.ink,
+  },
   pointJour: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: A.ring },
 }));

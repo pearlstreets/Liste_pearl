@@ -355,7 +355,8 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
 /** Feuille qui monte du bas, avec poignée, titre et bouton fermer. */
 // cache : feuille gardée ouverte (rien n'est perdu) mais invisible, quand une autre feuille la remplace
 // (résultats d'une demande) : un seul voile à l'écran.
-export function Sheet({ visible, onClose, title, children, footer, full, cache, sombre, surtitre }) {
+// defilement : réglages de la liste (onScroll...), pour une longue galerie affichée au fur et à mesure.
+export function Sheet({ visible, onClose, title, children, footer, full, cache, sombre, surtitre, defilement }) {
   const insets = useSafeAreaInsets();
   const t = useT();
   const closeLabel = t('common.close');
@@ -436,6 +437,7 @@ export function Sheet({ visible, onClose, title, children, footer, full, cache, 
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="none"
             showsVerticalScrollIndicator={false}
+            {...defilement}
           >
             {children}
           </ScrollView>

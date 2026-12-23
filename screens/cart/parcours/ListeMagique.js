@@ -2,8 +2,9 @@
 // magique » et « Produits du rayon ») : par rayon, un carrousel des produits
 // habituels de l'utilisateur, tirés de ses commandes réelles et de ses favoris ;
 // sans historique, les produits des rayons (l'API ne donne aucun chiffre de
-// ventes, donc jamais de « meilleures ventes »). « Voir plus » ouvre ses
-// produits préférés, « Parcourir les rayons » l'écran Rayons.
+// ventes, donc jamais de « meilleures ventes »). « Voir plus » en haut ouvre ses
+// produits préférés, la carte « Voir plus » en fin de liste ouvre ce rayon,
+// « Parcourir les rayons » l'écran Rayons.
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -23,7 +24,7 @@ import {
 } from '../../shop/rayons/useRayons';
 import { rayonsDuPanier, panierNonVide } from './rayonsPanier';
 import { prixSurDemande } from '../../shop/logiqueAcheter';
-import { ps } from './styles';
+import { ps, IMAGE_CARTE } from './styles';
 
 const MAX_RAYONS = 3;
 const MAX_CARTES = 8;
@@ -104,7 +105,7 @@ export default function ListeMagique({ onOuvrirRayons, style }) {
                   const qte = qtes[`${p.shopId}:${p.id}`] || 0;
                   return (
                     <View key={p.cle} style={ps.carteProduit}>
-                      <VignetteProduit uri={p.image} name={p.name} size={114} />
+                      <VignetteProduit uri={p.image} name={p.name} size={IMAGE_CARTE} />
                       <TouchableOpacity
                         onPress={() => ajouter(p)}
                         activeOpacity={0.85}
@@ -121,18 +122,33 @@ export default function ListeMagique({ onOuvrirRayons, style }) {
                           <Ionicons name="add" size={20} color={MARCHE.blanc} />
                         )}
                       </TouchableOpacity>
-                      <Text style={ps.carteNom} numberOfLines={2}>
-                        {p.name}
-                      </Text>
-                      {p.shopName ? (
-                        <Text style={ps.ligneMarque} numberOfLines={1}>
-                          {p.shopName}
+                      <View style={ps.carteTextes}>
+                        <Text style={ps.carteNom} numberOfLines={2}>
+                          {p.name}
                         </Text>
-                      ) : null}
-                      <Text style={ps.cartePrix}>{fmtPrice(Number(p.price) || 0)}</Text>
+                        {p.shopName ? (
+                          <Text style={ps.ligneMarque} numberOfLines={1}>
+                            {p.shopName}
+                          </Text>
+                        ) : null}
+                        <Text style={ps.cartePrix}>{fmtPrice(Number(p.price) || 0)}</Text>
+                      </View>
                     </View>
                   );
                 })}
+                {/* Fin de la liste : la suite de ce rayon. */}
+                <TouchableOpacity
+                  onPress={() => onOuvrirRayons({ puce: g.cle })}
+                  activeOpacity={0.85}
+                  style={[ps.carteProduit, ps.carteVoirPlus]}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t('rayons.voirPlus')} · ${nomRayon(g)}`}
+                >
+                  <View style={ps.voirPlusRond}>
+                    <Ionicons name="arrow-forward" size={24} color={MARCHE.surAccent} />
+                  </View>
+                  <Text style={ps.voirPlusTxt} numberOfLines={2}>{t('rayons.voirPlus')}</Text>
+                </TouchableOpacity>
               </ScrollView>
             </View>
           ))

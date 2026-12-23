@@ -21,7 +21,8 @@ export const shortDate = (key, lang, numeric) => {
     : d.toLocaleDateString(lang, { day: 'numeric', month: numeric ? 'numeric' : 'short' });
 };
 
-export default function ExerciseDetail({ exId, visible, onClose }) {
+/** footer : action facultative en bas de la fiche (ajouter à un jour, changer d'exercice). */
+export default function ExerciseDetail({ exId, visible, onClose, footer }) {
   const { t, log, exName, exTip, muscleName, fmt, lang } = useMuscu();
   const ex = exId ? exerciseById(exId) : null;
   const isSec = ex && ex.unit === 'sec';
@@ -46,7 +47,7 @@ export default function ExerciseDetail({ exId, visible, onClose }) {
   const tip = ex ? exTip(ex.id) : '';
 
   return (
-    <Sheet visible={visible && !!ex} onClose={onClose} title={ex ? exName(ex.id) : ''} full>
+    <Sheet visible={visible && !!ex} onClose={onClose} title={ex ? exName(ex.id) : ''} full footer={footer}>
       {ex ? (
         <View style={{ paddingBottom: 16 }}>
           {anim ? (
