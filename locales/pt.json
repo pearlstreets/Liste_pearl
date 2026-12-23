@@ -3225,6 +3225,7 @@
       "pg_kindPoly": "Multiarticular",
       "pg_kindIso": "Isolamento",
       "pg_remove": "Retirar do treino",
+      "pg_regler": "Ajustar",
       "pr_emptyTitle": "O seu progresso começa aqui",
       "pr_emptyText": "Conclua o seu primeiro treino para ver os seus recordes, as suas séries por músculo e a sua regularidade semana após semana.",
       "pr_enCoursTitle": "Sessão não terminada",

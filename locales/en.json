@@ -3223,6 +3223,7 @@
       "pg_kindPoly": "Compound",
       "pg_kindIso": "Isolation",
       "pg_remove": "Remove from session",
+      "pg_regler": "Adjust",
       "pr_emptyTitle": "Your progress starts here",
       "pr_emptyText": "Finish your first session to see your records, your sets per muscle and your consistency week after week.",
       "pr_enCoursTitle": "Unfinished session",

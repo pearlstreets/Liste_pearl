@@ -39,7 +39,11 @@ describe('page', () => {
     expect(panneau).not.toMatch(/setEditing|EditLine/);
   });
   test('chaque exercice : remplacer, régler, retirer', () => {
-    for (const a of ['onRemplacer(i)', 'onRegler(i)', 'onRetirer(i)']) expect(page).toContain(a);
+    for (const a of ['onRemplacer', 'onRegler', 'onRetirer']) expect(page).toContain(`${a}(ouvert.i)`);
+  });
+  test('le menu « ••• » reste dans la page : la galerie peut s’ouvrir juste après', () => {
+    expect(page).not.toMatch(/\bModal\b/);
+    expect(page.indexOf('<Menu')).toBeLessThan(page.indexOf('{children}'));
   });
   test('galerie et réglages restent dans la page (fenêtres imbriquées)', () => {
     const dedans = panneau.slice(panneau.indexOf('<SeanceSheet'), panneau.indexOf('</SeanceSheet>'));

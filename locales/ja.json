@@ -3223,6 +3223,7 @@
       "pg_kindPoly": "多関節種目",
       "pg_kindIso": "単関節種目",
       "pg_remove": "セッションから削除",
+      "pg_regler": "調整",
       "pr_emptyTitle": "ここからあなたの成長が始まります",
       "pr_emptyText": "最初のセッションを終えると、記録、筋肉ごとのセット数、週ごとの継続状況が表示されます。",
       "pr_enCoursTitle": "未完了のトレーニング",

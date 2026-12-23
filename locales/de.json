@@ -3223,6 +3223,7 @@
       "pg_kindPoly": "Mehrgelenkig",
       "pg_kindIso": "Isolation",
       "pg_remove": "Aus dem Training entfernen",
+      "pg_regler": "Einstellen",
       "pr_emptyTitle": "Hier beginnt Ihr Fortschritt",
       "pr_emptyText": "Beenden Sie Ihr erstes Training, um Ihre Rekorde, Ihre Sätze pro Muskel und Ihre Regelmäßigkeit Woche für Woche zu sehen.",
       "pr_enCoursTitle": "Nicht beendete Einheit",
