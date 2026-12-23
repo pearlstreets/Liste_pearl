@@ -1,7 +1,7 @@
 // « Comparer ce panier » : les articles cochés, cherchés dans les autres boutiques. Fonctions pures.
 // À articles égaux seulement : le total d'une boutique n'est comparé qu'aux mêmes articles du panier.
 // Jamais de prix, de frais ni de mode inventé.
-import { matchProductsScored, SEUIL_SUR } from '../../../lib/matchProduct';
+import { matchProductsScored, norm, SEUIL_SUR } from '../../../lib/matchProduct';
 import { cleVariante, optionDOffice, varianteDeLOption } from '../../../lib/variantes';
 import { ajouterAuPanier, positionArticle, ligneARemettre } from '../../../lib/panier';
 import { avecProvenance } from '../../../lib/provenanceAchat';
@@ -57,10 +57,16 @@ const optionSeule = (p) => optionDOffice(p.options && p.options.options);
 const achetable = (p) => !!p && p.id != null && !!p.name && Number(p.price) > 0 && !p.surPlaceSeul && !p.venteFermee
   && !!p.options && Array.isArray(p.options.options) && (!p.options.options.length || optionSansChoix(optionSeule(p)));
 
+// Même titre, à la casse, aux accents et à la ponctuation près : c'est le même article, même si le moteur (fait pour
+// les noms courts d'une liste) ne reconnaît pas une marque en capitales en tête.
+const cleTitre = (n) => norm(n).replace(/[\s.,;:'’"()\-–/]+/g, '');
+
 /** Meilleur équivalent d'un article dans une boutique (score, puis prix le plus bas), ou null. */
 export function equivalent(article, produits) {
   if (!article || !article.simple) return null;
-  const proches = matchProductsScored(article.noms, produits, SEUIL_SUR)
+  const titres = new Set(article.noms.map(cleTitre).filter(Boolean));
+  const memes = (Array.isArray(produits) ? produits : []).filter((p) => p && titres.has(cleTitre(p.name)));
+  const proches = [...memes.map((product) => ({ product, score: 100 })), ...matchProductsScored(article.noms, produits, SEUIL_SUR)]
     .filter(({ product: p }) => achetable(p) && formatsProches(article.contenance, lireContenance(titreOption(optionSeule(p)), p.name, p.description)));
   let choix = null;
   proches.forEach((x) => {

@@ -153,3 +153,11 @@ describe('option unique', () => {
     expect(offre(vin, chezC(unique('Bouteille 75 cl')))).toMatchObject({ trouves: 1, labas: 40 });
   });
 });
+
+test('même titre : reconnu malgré une marque en capitales, format toujours exigé', () => {
+  const [a] = articlesAComparer([{ ...huile, name: 'OHSATO Natto Umaigaichiban 151,2 g', detail: '' }], { 0: true });
+  const p = (id, name) => ({ id, name, price: 4.2, options: { options: [] } });
+  expect(equivalent(a, [p(1, 'Ohsato natto umaigaichiban 151,2g')]).id).toBe(1);
+  expect(equivalent(a, [p(2, 'OHSATO Natto Umaigaichiban 300 g')])).toBe(null);
+  expect(equivalent(a, [p(3, 'OHSATO Tofu 151,2 g'), null])).toBe(null);
+});
