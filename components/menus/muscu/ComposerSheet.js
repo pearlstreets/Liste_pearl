@@ -139,13 +139,14 @@ export default function ComposerSheet({
   const j = jours[w];
   const ctx = { profile, today, ownedFor };
   const long = (i) => t(`days.long.${i}`);
-  // Mots courts : les 5 thèmes tiennent sur une rangée d'iPhone.
+  // Mots courts : les thèmes tiennent sur une rangée qui défile.
   const puces = {
     full: t('muscu.co_full', 'Tout'),
     haut: t('muscu.co_haut', 'Haut'),
     bas: t('muscu.co_bas', 'Bas'),
     push: t('muscu.split_push'),
     pull: t('muscu.split_pull'),
+    yoga: t('muscu.split_yoga'),
   };
 
   const vu = j.actif && apercu ? apercu.days[actifs.indexOf(w)] : null;

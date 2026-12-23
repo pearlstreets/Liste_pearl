@@ -2986,6 +2986,54 @@
         "mollets-une-jambe": {
           "name": "Elevaciones de gemelos a una pierna",
           "tip": "Agárrate a un soporte, sube sobre la punta de un pie y haz una pausa arriba. No rebotes."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Perro boca abajo",
+          "tip": "Manos y pies en el suelo, empuje las caderas hacia arriba. Doble un poco las rodillas si la espalda se redondea."
+        },
+        "yoga-cobra": {
+          "name": "Cobra",
+          "tip": "Boca abajo, manos bajo los hombros, levante el pecho con suavidad. La cadera sigue en el suelo, los hombros lejos de las orejas."
+        },
+        "yoga-chat-vache": {
+          "name": "Gato y vaca",
+          "tip": "A cuatro patas, arquee la espalda al inspirar y redondéela al espirar. Siga su respiración."
+        },
+        "yoga-enfant": {
+          "name": "Postura del niño",
+          "tip": "Sentado sobre los talones, apoye la frente en el suelo y estire los brazos hacia delante. Relaje la espalda."
+        },
+        "yoga-guerrier": {
+          "name": "Guerrero",
+          "tip": "Zancada larga, rodilla delantera sobre el tobillo, brazos en horizontal. Cambie de lado."
+        },
+        "yoga-arbre": {
+          "name": "Árbol",
+          "tip": "Un pie contra el muslo o la pantorrilla, nunca contra la rodilla. Mire un punto fijo. Cambie de lado."
+        },
+        "yoga-triangle": {
+          "name": "Triángulo",
+          "tip": "Piernas separadas y rectas, baje una mano hacia el tobillo y la otra hacia el cielo. Cambie de lado."
+        },
+        "yoga-chaise": {
+          "name": "Silla",
+          "tip": "Doble las rodillas como para sentarse, brazos arriba. Mantenga el peso en los talones."
+        },
+        "yoga-fente-basse": {
+          "name": "Zancada baja",
+          "tip": "Rodilla trasera en el suelo, rodilla delantera sobre el tobillo, torso recto. Cambie de lado."
+        },
+        "yoga-bateau": {
+          "name": "Barco",
+          "tip": "En equilibrio sobre los glúteos, espalda recta, levante las piernas. Doble las rodillas si es demasiado difícil."
+        },
+        "yoga-pince-assise": {
+          "name": "Pinza sentada",
+          "tip": "Piernas al frente, inclínese desde la cadera con la espalda larga. No fuerce para tocar los pies."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Tumbado boca arriba, brazos relajados, palmas hacia arriba. Cierre los ojos y respire con calma."
         }
       },
       "muscle_pectoraux": "Pecho",
@@ -3040,6 +3088,7 @@
       "split_bas": "Tren inferior",
       "split_push": "Empuje",
       "split_pull": "Tirón",
+      "split_yoga": "Yoga",
       "split_jambes": "Piernas",
       "freeSession": "Sesión libre",
       "td_inProgress": "Sesión en curso",
@@ -3242,6 +3291,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Cardio",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Banda(s) elástica(s)",
       "equip_sac": "Saco de boxeo",

@@ -2984,6 +2984,54 @@
         "mollets-une-jambe": {
           "name": "Vadpress på ett ben",
           "tip": "Håll i ett stöd, res dig på tå på ett ben och håll kort i toppen. Studsa inte."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Nedåtgående hund",
+          "tip": "Händer och fötter i golvet, tryck höften uppåt. Böj knäna lite om ryggen blir rund."
+        },
+        "yoga-cobra": {
+          "name": "Kobra",
+          "tip": "Ligg på mage med händerna under axlarna och lyft bröstet mjukt. Höften stannar i golvet, axlarna bort från öronen."
+        },
+        "yoga-chat-vache": {
+          "name": "Katt och ko",
+          "tip": "På alla fyra, svanka när du andas in och runda ryggen när du andas ut. Följ andningen."
+        },
+        "yoga-enfant": {
+          "name": "Barnets position",
+          "tip": "Sitt på hälarna, vila pannan mot golvet och sträck armarna framåt. Slappna av i ryggen."
+        },
+        "yoga-guerrier": {
+          "name": "Krigaren",
+          "tip": "Stort utfallssteg, främre knät över fotleden, armarna vågrätt utsträckta. Byt sida."
+        },
+        "yoga-arbre": {
+          "name": "Trädet",
+          "tip": "En fot mot låret eller vaden, aldrig mot knät. Titta på en fast punkt. Byt sida."
+        },
+        "yoga-triangle": {
+          "name": "Triangeln",
+          "tip": "Benen brett isär och raka, en hand mot fotleden, den andra mot himlen. Byt sida."
+        },
+        "yoga-chaise": {
+          "name": "Stolen",
+          "tip": "Böj knäna som om du ska sätta dig, armarna uppåt. Håll tyngden i hälarna."
+        },
+        "yoga-fente-basse": {
+          "name": "Lågt utfall",
+          "tip": "Bakre knät i golvet, främre knät över fotleden, överkroppen rak. Byt sida."
+        },
+        "yoga-bateau": {
+          "name": "Båten",
+          "tip": "Balansera på sätet med rak rygg och lyft benen. Håll knäna böjda om det är för tungt."
+        },
+        "yoga-pince-assise": {
+          "name": "Sittande framåtfällning",
+          "tip": "Benen framåt, fäll från höften med lång rygg. Tvinga dig inte att nå fötterna."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Ligg på rygg med avslappnade armar och handflatorna uppåt. Blunda och andas lugnt."
         }
       },
       "muscle_pectoraux": "Bröst",
@@ -3038,6 +3086,7 @@
       "split_bas": "Underkropp",
       "split_push": "Press",
       "split_pull": "Drag",
+      "split_yoga": "Yoga",
       "split_jambes": "Ben",
       "freeSession": "Fritt pass",
       "td_inProgress": "Pågående pass",
@@ -3240,6 +3289,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Kondition",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Gummiband",
       "equip_sac": "Boxningssäck",

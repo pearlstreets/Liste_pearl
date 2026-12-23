@@ -2986,6 +2986,54 @@
         "mollets-une-jambe": {
           "name": "Calf raise su una gamba",
           "tip": "Tenersi a un sostegno, salire sulla punta di un piede e fare una pausa in alto. Non rimbalzare."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Cane a testa in giù",
+          "tip": "Mani e piedi a terra, spingete i fianchi verso l'alto. Piegate un po' le ginocchia se la schiena si incurva."
+        },
+        "yoga-cobra": {
+          "name": "Cobra",
+          "tip": "A pancia in giù, mani sotto le spalle, sollevate piano il petto. Il bacino resta a terra, le spalle lontane dalle orecchie."
+        },
+        "yoga-chat-vache": {
+          "name": "Gatto e mucca",
+          "tip": "A quattro zampe, inarcate la schiena inspirando e arrotondatela espirando. Seguite il respiro."
+        },
+        "yoga-enfant": {
+          "name": "Posizione del bambino",
+          "tip": "Seduti sui talloni, appoggiate la fronte a terra e allungate le braccia in avanti. Rilassate la schiena."
+        },
+        "yoga-guerrier": {
+          "name": "Guerriero",
+          "tip": "Affondo ampio, ginocchio davanti sopra la caviglia, braccia tese in orizzontale. Cambiate lato."
+        },
+        "yoga-arbre": {
+          "name": "Albero",
+          "tip": "Un piede contro la coscia o il polpaccio, mai contro il ginocchio. Fissate un punto. Cambiate lato."
+        },
+        "yoga-triangle": {
+          "name": "Triangolo",
+          "tip": "Gambe larghe e tese, una mano verso la caviglia, l'altra verso il cielo. Cambiate lato."
+        },
+        "yoga-chaise": {
+          "name": "Sedia",
+          "tip": "Piegate le ginocchia come per sedervi, braccia in alto. Tenete il peso sui talloni."
+        },
+        "yoga-fente-basse": {
+          "name": "Affondo basso",
+          "tip": "Ginocchio dietro a terra, ginocchio davanti sopra la caviglia, busto dritto. Cambiate lato."
+        },
+        "yoga-bateau": {
+          "name": "Barca",
+          "tip": "In equilibrio sui glutei, schiena dritta, sollevate le gambe. Tenete le ginocchia piegate se è troppo difficile."
+        },
+        "yoga-pince-assise": {
+          "name": "Piegamento da seduti",
+          "tip": "Gambe in avanti, piegatevi dai fianchi con la schiena lunga. Non forzate per toccare i piedi."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Sdraiati sulla schiena, braccia rilassate, palmi verso l'alto. Chiudete gli occhi e respirate con calma."
         }
       },
       "muscle_pectoraux": "Pettorali",
@@ -3040,6 +3088,7 @@
       "split_bas": "Parte inferiore",
       "split_push": "Spinta",
       "split_pull": "Trazione",
+      "split_yoga": "Yoga",
       "split_jambes": "Gambe",
       "freeSession": "Sessione libera",
       "td_inProgress": "Sessione in corso",
@@ -3242,6 +3291,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Cardio",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Elastico/i",
       "equip_sac": "Sacco da boxe",
@@ -4225,7 +4275,7 @@
       "co_vide": "Scelga, o lasci fare al caso",
       "co_autre": "Altro esercizio a caso",
       "co_retirer": "Togliere",
-      "co_ajouterA": "Aggiungi a {{jour}}",
+      "co_ajouterA": "Aggiungere a {{jour}}",
       "co_voirJour": "Vedi {{jour}}",
       "nu_repas": "I tuoi pasti",
       "co_utiliser": "Usare la mia settimana",

@@ -2986,6 +2986,54 @@
         "mollets-une-jambe": {
           "name": "Elevação de gémeos numa perna",
           "tip": "Segure-se a um apoio, suba na ponta de um pé e faça uma pausa no topo. Não faça ressalto."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Cão olhando para baixo",
+          "tip": "Mãos e pés no chão, empurre o quadril para cima. Dobre um pouco os joelhos se as costas arredondarem."
+        },
+        "yoga-cobra": {
+          "name": "Cobra",
+          "tip": "De bruços, mãos sob os ombros, levante o peito com calma. O quadril fica no chão, os ombros longe das orelhas."
+        },
+        "yoga-chat-vache": {
+          "name": "Gato e vaca",
+          "tip": "De quatro, arqueie as costas ao inspirar e arredonde ao expirar. Siga a respiração."
+        },
+        "yoga-enfant": {
+          "name": "Postura da criança",
+          "tip": "Sentado sobre os calcanhares, apoie a testa no chão e estique os braços à frente. Relaxe as costas."
+        },
+        "yoga-guerrier": {
+          "name": "Guerreiro",
+          "tip": "Passada longa, joelho da frente sobre o tornozelo, braços na horizontal. Troque de lado."
+        },
+        "yoga-arbre": {
+          "name": "Árvore",
+          "tip": "Um pé contra a coxa ou a panturrilha, nunca contra o joelho. Olhe para um ponto fixo. Troque de lado."
+        },
+        "yoga-triangle": {
+          "name": "Triângulo",
+          "tip": "Pernas afastadas e esticadas, uma mão para o tornozelo, a outra para o céu. Troque de lado."
+        },
+        "yoga-chaise": {
+          "name": "Cadeira",
+          "tip": "Dobre os joelhos como se fosse sentar, braços para cima. Mantenha o peso nos calcanhares."
+        },
+        "yoga-fente-basse": {
+          "name": "Avanço baixo",
+          "tip": "Joelho de trás no chão, joelho da frente sobre o tornozelo, tronco reto. Troque de lado."
+        },
+        "yoga-bateau": {
+          "name": "Barco",
+          "tip": "Em equilíbrio sobre os glúteos, costas retas, levante as pernas. Mantenha os joelhos dobrados se for difícil demais."
+        },
+        "yoga-pince-assise": {
+          "name": "Pinça sentada",
+          "tip": "Pernas à frente, incline-se a partir do quadril com as costas longas. Não force para tocar os pés."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Deitado de costas, braços relaxados, palmas para cima. Feche os olhos e respire com calma."
         }
       },
       "muscle_pectoraux": "Peitoral",
@@ -3040,6 +3088,7 @@
       "split_bas": "Parte inferior",
       "split_push": "Empurrar",
       "split_pull": "Puxar",
+      "split_yoga": "Yoga",
       "split_jambes": "Pernas",
       "freeSession": "Treino livre",
       "td_inProgress": "Treino em curso",
@@ -3242,6 +3291,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Cardio",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Elástico(s)",
       "equip_sac": "Saco de pancada",

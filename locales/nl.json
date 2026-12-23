@@ -2984,6 +2984,54 @@
         "mollets-une-jambe": {
           "name": "Kuitheffen op één been",
           "tip": "Houd je vast aan een steun, kom op de tenen van één voet omhoog en pauzeer bovenaan. Veer niet."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Neerwaartse hond",
+          "tip": "Handen en voeten op de grond, duw uw heupen omhoog. Buig uw knieën licht als uw rug bol wordt."
+        },
+        "yoga-cobra": {
+          "name": "Cobra",
+          "tip": "Op uw buik, handen onder de schouders, til uw borst rustig op. Het bekken blijft op de grond, schouders weg van de oren."
+        },
+        "yoga-chat-vache": {
+          "name": "Kat en koe",
+          "tip": "Op handen en knieën, maak uw rug hol bij het inademen en bol bij het uitademen. Volg uw adem."
+        },
+        "yoga-enfant": {
+          "name": "Kindhouding",
+          "tip": "Zit op uw hielen, leg uw voorhoofd op de grond en strek uw armen naar voren. Ontspan uw rug."
+        },
+        "yoga-guerrier": {
+          "name": "Krijger",
+          "tip": "Grote uitvalspas, voorste knie boven de enkel, armen horizontaal gestrekt. Wissel van kant."
+        },
+        "yoga-arbre": {
+          "name": "Boom",
+          "tip": "Een voet tegen de dij of de kuit, nooit tegen de knie. Kijk naar een vast punt. Wissel van kant."
+        },
+        "yoga-triangle": {
+          "name": "Driehoek",
+          "tip": "Benen wijd en gestrekt, één hand naar de enkel, de andere naar de lucht. Wissel van kant."
+        },
+        "yoga-chaise": {
+          "name": "Stoel",
+          "tip": "Buig uw knieën alsof u gaat zitten, armen omhoog. Houd uw gewicht op de hielen."
+        },
+        "yoga-fente-basse": {
+          "name": "Lage uitvalspas",
+          "tip": "Achterste knie op de grond, voorste knie boven de enkel, bovenlichaam recht. Wissel van kant."
+        },
+        "yoga-bateau": {
+          "name": "Boot",
+          "tip": "Balanceer op uw billen met een rechte rug en til uw benen op. Houd uw knieën gebogen als het te zwaar is."
+        },
+        "yoga-pince-assise": {
+          "name": "Zittende vooroverbuiging",
+          "tip": "Benen naar voren, buig vanuit de heupen met een lange rug. Forceer niet om uw voeten te raken."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Lig op uw rug, armen ontspannen, handpalmen omhoog. Sluit uw ogen en adem rustig."
         }
       },
       "muscle_pectoraux": "Borst",
@@ -3038,6 +3086,7 @@
       "split_bas": "Onderlichaam",
       "split_push": "Duwen",
       "split_pull": "Trekken",
+      "split_yoga": "Yoga",
       "split_jambes": "Benen",
       "freeSession": "Vrije training",
       "td_inProgress": "Training bezig",
@@ -3240,6 +3289,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Cardio",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Weerstandsband(en)",
       "equip_sac": "Bokszak",

@@ -2984,6 +2984,54 @@
         "mollets-une-jambe": {
           "name": "Single-leg calf raises",
           "tip": "Hold a support, rise onto the toes of one foot and pause at the top. Do not bounce."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Downward dog",
+          "tip": "Hands and feet on the floor, push your hips up. Bend your knees slightly if your back rounds."
+        },
+        "yoga-cobra": {
+          "name": "Cobra",
+          "tip": "Lie face down, hands under your shoulders, and gently lift your chest. Hips stay down, shoulders away from your ears."
+        },
+        "yoga-chat-vache": {
+          "name": "Cat-cow",
+          "tip": "On all fours, arch your back as you breathe in, round it as you breathe out. Follow your breath."
+        },
+        "yoga-enfant": {
+          "name": "Child's pose",
+          "tip": "Sit on your heels, rest your forehead on the floor and stretch your arms forward. Relax your back."
+        },
+        "yoga-guerrier": {
+          "name": "Warrior",
+          "tip": "Take a long lunge, front knee above the ankle, arms stretched out level. Switch sides."
+        },
+        "yoga-arbre": {
+          "name": "Tree",
+          "tip": "One foot against the thigh or calf, never against the knee. Look at a fixed point. Switch sides."
+        },
+        "yoga-triangle": {
+          "name": "Triangle",
+          "tip": "Legs wide and straight, lower one hand towards the ankle and reach the other to the sky. Switch sides."
+        },
+        "yoga-chaise": {
+          "name": "Chair",
+          "tip": "Bend your knees as if sitting down, arms up. Keep your weight in your heels."
+        },
+        "yoga-fente-basse": {
+          "name": "Low lunge",
+          "tip": "Back knee on the floor, front knee above the ankle, chest upright. Switch sides."
+        },
+        "yoga-bateau": {
+          "name": "Boat",
+          "tip": "Balance on your glutes with a straight back and lift your legs. Keep your knees bent if it is too hard."
+        },
+        "yoga-pince-assise": {
+          "name": "Seated forward fold",
+          "tip": "Legs in front of you, fold from the hips with a long back. Do not force to reach your feet."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Lie on your back, arms relaxed, palms up. Close your eyes and breathe calmly."
         }
       },
       "muscle_pectoraux": "Chest",
@@ -3038,6 +3086,7 @@
       "split_bas": "Lower body",
       "split_push": "Push",
       "split_pull": "Pull",
+      "split_yoga": "Yoga",
       "split_jambes": "Legs",
       "freeSession": "Free session",
       "td_inProgress": "Session in progress",
@@ -3240,6 +3289,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Cardio",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Resistance band(s)",
       "equip_sac": "Punching bag",

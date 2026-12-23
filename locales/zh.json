@@ -2984,6 +2984,54 @@
         "mollets-une-jambe": {
           "name": "单腿提踵",
           "tip": "扶住支撑物，单脚踮起脚尖，在顶端停顿一下。不要弹跳。"
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "下犬式",
+          "tip": "双手双脚着地，将臀部向上推。背部拱起时可稍微弯曲膝盖。"
+        },
+        "yoga-cobra": {
+          "name": "眼镜蛇式",
+          "tip": "俯卧，双手放在肩下，轻轻抬起胸部。骨盆贴地，肩膀远离耳朵。"
+        },
+        "yoga-chat-vache": {
+          "name": "猫牛式",
+          "tip": "四足跪姿，吸气时塌腰，呼气时拱背。跟随呼吸。"
+        },
+        "yoga-enfant": {
+          "name": "婴儿式",
+          "tip": "坐在脚跟上，额头触地，双臂向前伸展。放松背部。"
+        },
+        "yoga-guerrier": {
+          "name": "战士式",
+          "tip": "大步弓步，前膝在脚踝正上方，双臂水平伸展。换边。"
+        },
+        "yoga-arbre": {
+          "name": "树式",
+          "tip": "一只脚贴在大腿或小腿上，不要贴在膝盖上。注视一个固定点。换边。"
+        },
+        "yoga-triangle": {
+          "name": "三角式",
+          "tip": "双腿分开伸直，一只手伸向脚踝，另一只手伸向天空。换边。"
+        },
+        "yoga-chaise": {
+          "name": "椅子式",
+          "tip": "像要坐下一样弯曲膝盖，双臂向上。重心放在脚跟。"
+        },
+        "yoga-fente-basse": {
+          "name": "低弓步",
+          "tip": "后膝着地，前膝在脚踝正上方，上身挺直。换边。"
+        },
+        "yoga-bateau": {
+          "name": "船式",
+          "tip": "以臀部保持平衡，背部挺直，抬起双腿。太难时可保持屈膝。"
+        },
+        "yoga-pince-assise": {
+          "name": "坐姿前屈",
+          "tip": "双腿向前伸，从髋部前倾，背部拉长。不要勉强去碰脚。"
+        },
+        "yoga-savasana": {
+          "name": "摊尸式",
+          "tip": "仰卧，双臂放松，掌心向上。闭上眼睛，平静呼吸。"
         }
       },
       "muscle_pectoraux": "胸部",
@@ -3038,6 +3086,7 @@
       "split_bas": "下肢",
       "split_push": "推",
       "split_pull": "拉",
+      "split_yoga": "瑜伽",
       "split_jambes": "腿",
       "freeSession": "自由训练",
       "td_inProgress": "训练进行中",
@@ -3240,6 +3289,7 @@
       "ed_setSec": "{{s}} 秒",
       "ed_setSecKg": "{{s}} 秒，{{kg}} kg",
       "muscle_cardio": "有氧",
+      "muscle_yoga": "瑜伽",
       "equip_kettlebell": "壶铃",
       "equip_elastique": "弹力带",
       "equip_sac": "沙袋",

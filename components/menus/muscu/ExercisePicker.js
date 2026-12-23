@@ -218,7 +218,7 @@ export default function ExercisePicker({
             setMine(false);
           }}
         />
-        {MUSCLES.map((m) => (
+        {['yoga', ...MUSCLES].map((m) => (
           <ChipToggle
             key={m}
             label={muscleName(m)}

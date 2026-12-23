@@ -2984,6 +2984,54 @@
         "mollets-une-jambe": {
           "name": "Einbeiniges Wadenheben",
           "tip": "An einer Stütze festhalten, auf die Zehenspitzen eines Fußes steigen und oben kurz halten. Nicht federn."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Herabschauender Hund",
+          "tip": "Hände und Füße am Boden, Hüfte nach oben schieben. Knie leicht beugen, wenn der Rücken rund wird."
+        },
+        "yoga-cobra": {
+          "name": "Kobra",
+          "tip": "Auf dem Bauch, Hände unter den Schultern, Brust sanft anheben. Das Becken bleibt am Boden, Schultern weg von den Ohren."
+        },
+        "yoga-chat-vache": {
+          "name": "Katze und Kuh",
+          "tip": "Im Vierfüßlerstand beim Einatmen ins Hohlkreuz, beim Ausatmen den Rücken runden. Folgen Sie Ihrem Atem."
+        },
+        "yoga-enfant": {
+          "name": "Kindhaltung",
+          "tip": "Auf den Fersen sitzen, Stirn auf den Boden, Arme nach vorn strecken. Den Rücken entspannen."
+        },
+        "yoga-guerrier": {
+          "name": "Krieger",
+          "tip": "Großer Ausfallschritt, vorderes Knie über dem Knöchel, Arme waagerecht gestreckt. Seite wechseln."
+        },
+        "yoga-arbre": {
+          "name": "Baum",
+          "tip": "Einen Fuß an Oberschenkel oder Wade, nie ans Knie. Einen festen Punkt ansehen. Seite wechseln."
+        },
+        "yoga-triangle": {
+          "name": "Dreieck",
+          "tip": "Beine weit und gestreckt, eine Hand zum Knöchel, die andere zum Himmel. Seite wechseln."
+        },
+        "yoga-chaise": {
+          "name": "Stuhl",
+          "tip": "Knie beugen, als würden Sie sich setzen, Arme nach oben. Das Gewicht bleibt auf den Fersen."
+        },
+        "yoga-fente-basse": {
+          "name": "Tiefer Ausfallschritt",
+          "tip": "Hinteres Knie am Boden, vorderes Knie über dem Knöchel, Oberkörper aufrecht. Seite wechseln."
+        },
+        "yoga-bateau": {
+          "name": "Boot",
+          "tip": "Auf dem Gesäß balancieren, Rücken gerade, Beine anheben. Knie gebeugt lassen, wenn es zu schwer ist."
+        },
+        "yoga-pince-assise": {
+          "name": "Sitzende Vorbeuge",
+          "tip": "Beine nach vorn, aus der Hüfte mit langem Rücken vorbeugen. Nichts erzwingen, um die Füße zu erreichen."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Auf dem Rücken liegen, Arme locker, Handflächen nach oben. Augen schließen und ruhig atmen."
         }
       },
       "muscle_pectoraux": "Brust",
@@ -3038,6 +3086,7 @@
       "split_bas": "Unterkörper",
       "split_push": "Drücken",
       "split_pull": "Ziehen",
+      "split_yoga": "Yoga",
       "split_jambes": "Beine",
       "freeSession": "Freies Training",
       "td_inProgress": "Training läuft",
@@ -3240,6 +3289,7 @@
       "ed_setSec": "{{s}} s",
       "ed_setSecKg": "{{s}} s, {{kg}} kg",
       "muscle_cardio": "Cardio",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Widerstandsband/-bänder",
       "equip_sac": "Boxsack",

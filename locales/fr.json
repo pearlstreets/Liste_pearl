@@ -2603,6 +2603,7 @@
       "split_bas": "Bas du corps",
       "split_push": "Poussée",
       "split_pull": "Tirage",
+      "split_yoga": "Yoga",
       "split_jambes": "Jambes",
       "freeSession": "Séance libre",
       "td_inProgress": "Séance en cours",
@@ -3220,6 +3221,54 @@
         "mollets-une-jambe": {
           "name": "Mollets sur une jambe",
           "tip": "Tenez-vous à un support, montez sur la pointe d'un pied et marquez une pause en haut. Ne rebondissez pas."
+        },
+        "yoga-chien-tete-en-bas": {
+          "name": "Chien tête en bas",
+          "tip": "Mains et pieds au sol, poussez les hanches vers le haut. Pliez un peu les genoux si le dos s'arrondit."
+        },
+        "yoga-cobra": {
+          "name": "Cobra",
+          "tip": "À plat ventre, mains sous les épaules, relevez doucement le buste. Le bassin reste au sol, les épaules loin des oreilles."
+        },
+        "yoga-chat-vache": {
+          "name": "Chat et vache",
+          "tip": "À quatre pattes, creusez le dos en inspirant, arrondissez-le en expirant. Suivez votre souffle."
+        },
+        "yoga-enfant": {
+          "name": "Posture de l'enfant",
+          "tip": "Assis sur les talons, posez le front au sol et allongez les bras devant. Relâchez le dos."
+        },
+        "yoga-guerrier": {
+          "name": "Guerrier",
+          "tip": "Grande fente, genou avant au-dessus de la cheville, bras tendus à l'horizontale. Changez de côté."
+        },
+        "yoga-arbre": {
+          "name": "Arbre",
+          "tip": "Un pied contre la cuisse ou le mollet, jamais contre le genou. Fixez un point devant vous. Changez de côté."
+        },
+        "yoga-triangle": {
+          "name": "Triangle",
+          "tip": "Jambes écartées et tendues, descendez une main vers la cheville, l'autre vers le ciel. Changez de côté."
+        },
+        "yoga-chaise": {
+          "name": "Chaise",
+          "tip": "Pliez les genoux comme pour vous asseoir, bras vers le haut. Gardez le poids dans les talons."
+        },
+        "yoga-fente-basse": {
+          "name": "Fente basse",
+          "tip": "Genou arrière au sol, genou avant au-dessus de la cheville, buste droit. Changez de côté."
+        },
+        "yoga-bateau": {
+          "name": "Bateau",
+          "tip": "En équilibre sur les fessiers, dos droit, levez les jambes. Gardez les genoux pliés si c'est trop dur."
+        },
+        "yoga-pince-assise": {
+          "name": "Pince assise",
+          "tip": "Jambes devant vous, penchez-vous depuis les hanches, le dos long. Ne forcez pas pour toucher les pieds."
+        },
+        "yoga-savasana": {
+          "name": "Savasana",
+          "tip": "Allongé sur le dos, bras relâchés, paumes vers le haut. Fermez les yeux et respirez calmement."
         }
       },
       "muscle_pectoraux": "Pectoraux",
@@ -3240,6 +3289,7 @@
       "kind_poly": "Polyarticulaire",
       "kind_iso": "Isolation",
       "muscle_cardio": "Cardio",
+      "muscle_yoga": "Yoga",
       "equip_kettlebell": "Kettlebell",
       "equip_elastique": "Élastique(s)",
       "equip_sac": "Sac de frappe",
