@@ -3976,7 +3976,7 @@
       "mp_modeleSub_halteres": "Tout avec une paire d'haltères",
       "mp_modeles": "Modèles",
       "mp_modelesNote": "Votre programme actuel est gardé : vous pourrez y revenir.",
-      "mp_monteeCourt": "Montée progressive : séances un peu plus courtes que {{n}} min les premières semaines, le volume augmente ensuite.",
+      "mp_monteeCourt": "Plus court au début, puis jusqu'à {{n}} min",
       "mp_nomSeance": "Nom de la séance",
       "mp_prevAide": "Le programme actuel est gardé à sa place : vous pouvez y revenir.",
       "mp_prevCommande": "Avant une demande rapide",

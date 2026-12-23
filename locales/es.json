@@ -3978,7 +3978,7 @@
       "mp_modeleSub_halteres": "Todo con un par de mancuernas",
       "mp_modeles": "Plantillas",
       "mp_modelesNote": "Su programa actual se guarda: podrá volver a él.",
-      "mp_monteeCourt": "Progresión gradual: sesiones algo más cortas que {{n}} min las primeras semanas, luego el volumen aumenta.",
+      "mp_monteeCourt": "Más corto al principio, luego hasta {{n}} min",
       "mp_nomSeance": "Nombre de la sesión",
       "mp_prevAide": "Su programa actual se guarda en su lugar: puede volver a él.",
       "mp_prevCommande": "Antes de una petición rápida",

@@ -3975,7 +3975,7 @@
       "mp_modeleSub_halteres": "Allt med ett par hantlar",
       "mp_modeles": "Mallar",
       "mp_modelesNote": "Ditt nuvarande program sparas: du kan gå tillbaka till det.",
-      "mp_monteeCourt": "Gradvis upptrappning: något kortare pass än {{n}} min de första veckorna, sedan ökar volymen.",
+      "mp_monteeCourt": "Kortare i början, sedan upp till {{n}} min",
       "mp_nomSeance": "Passets namn",
       "mp_prevAide": "Ditt nuvarande program sparas på sin plats: du kan gå tillbaka till det.",
       "mp_prevCommande": "Före en snabbförfrågan",

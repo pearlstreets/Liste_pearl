@@ -3975,7 +3975,7 @@
       "mp_modeleSub_halteres": "Alles mit einem Paar Kurzhanteln",
       "mp_modeles": "Vorlagen",
       "mp_modelesNote": "Ihr aktuelles Programm bleibt erhalten: Sie können dorthin zurückkehren.",
-      "mp_monteeCourt": "Schrittweiser Aufbau: In den ersten Wochen etwas kürzere Trainings als {{n}} Min., danach steigt das Volumen.",
+      "mp_monteeCourt": "Anfangs kürzer, dann bis zu {{n}} Min.",
       "mp_nomSeance": "Name des Trainings",
       "mp_prevAide": "Ihr aktuelles Programm wird an seiner Stelle gespeichert: Sie können dorthin zurückkehren.",
       "mp_prevCommande": "Vor einer Schnellanfrage",
