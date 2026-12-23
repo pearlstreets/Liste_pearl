@@ -107,6 +107,7 @@ import {
   progressOf,
   removeExercise,
   removeSet,
+  reopenSet,
   replaceExercise,
   setEffort,
   setKgAt,
@@ -114,6 +115,7 @@ import {
   skipTarget,
   stepKg,
   stepReps,
+  suspendreRepos,
   targetOf,
   undoRemoveExercise,
   undoRemoveSet,
@@ -607,6 +609,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // change le temps (même identifiant), annulée quand le repos est passé, en pause ou la séance terminée.
   const restEnd = rest && rest.gel == null ? rest.end : 0;
   useEffect(() => {
+    // Plein écran ouvert : c'est lui qui tient la notification (sinon on annulerait la sienne).
+    if (player) return;
     try {
       if (restEnd)
         programmerFinRepos(restEnd, {
@@ -626,6 +630,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [confirm, setConfirm] = useState(null);
   // Feuille du bas « Faire une pause ? » (croix, poignée, retour avec des séries notées).
   const [quitter, setQuitter] = useState(false);
+  const [alerte, setAlerte] = useState(false); // alerte native de ask() à l'écran
   // Poignée du haut : la toucher ou glisser l'écran vers le bas fait comme la croix (onQuit : rien de noté =
   // fermée sans trace, séries notées = feuille « Faire une pause ? »). Bilan affiché : fermer. Même geste sur la
   // fenêtre de confirmation du web (vaut « fermer », comme le retour).
@@ -637,7 +642,21 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const glisserConfirm = useGlisserPourFermer(() => setConfirm(null));
   /** Confirmation : fenêtre maison sur le web (Alert y est muet, window.confirm peut être bloqué). */
   const ask = (title, text, buttons = []) => {
-    if (Platform.OS !== 'web') return askNative(title, text, buttons);
+    if (Platform.OS !== 'web') {
+      // Alerte native ouverte : la séance attend la réponse (voir « suspendu »).
+      setAlerte(true);
+      return askNative(
+        title,
+        text,
+        buttons.map((b) => ({
+          ...b,
+          onPress: () => {
+            setAlerte(false);
+            if (b.onPress) b.onPress();
+          },
+        }))
+      );
+    }
     setConfirm({ title, text, buttons });
     return undefined;
   };
@@ -889,6 +908,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
   pausedRef.current = paused;
+  // Feuille, choix d'exercice ou confirmation ouverte : rien n'avance derrière (ni série, ni repos). Distinct de
+  // « paused » pour ne pas écraser la pause voulue par l'utilisateur.
+  const feuilleVisible = !!sheet && (sheet.i === undefined || !!(active && active.exercises[sheet.i]));
+  const suspendu = !!(quitter || feuilleVisible || picker || confirm || alerte);
+  const suspenduRef = useRef(false);
+  suspenduRef.current = suspendu;
+  useEffect(() => {
+    setRest((r) => suspendreRepos(r, suspendu, Date.now()));
+  }, [suspendu]);
   // Séance lancée avec « Commencer » sur la vidéo (demande du 16/12) : gardé d'une série et d'un exercice à
   // l'autre, tout s'enchaîne seul jusqu'à la fin (doitLancerSeule). Jamais rien tout seul avant.
   const [enchainement, setEnchainement] = useState(false);
@@ -950,7 +978,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const lancee = !!cursor && serieLancee === repKey;
   const clockOn =
     (lancee || (reg.autoReps && !inWarm && !cSec)) && !!cursor && !rest && !ended && repTarget > 0;
-  const repRunning = clockOn && !paused && !player && repCount < repTarget;
+  const repRunning = clockOn && !paused && !suspendu && !player && repCount < repTarget;
   const [fi, setFi] = useState(0);
   const clockRef = useRef({ start: 0, frac: 0, key: null });
   const repCountRef = useRef(0);
@@ -1036,7 +1064,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     const at = Date.now();
     // Séance lancée et en pause (série finie à la main) : le repos part figé, il repart avec « Reprendre ».
     const r = { end: at + sec * 1000, total: sec, fromI, at, warm: !!warm };
-    setRest(gelerRepos(r, enchainementRef.current && pausedRef.current, at));
+    const fige = gelerRepos(r, enchainementRef.current && pausedRef.current, at);
+    setRest(suspenduRef.current ? suspendreRepos(fige, true, at) : fige);
     return at;
   };
   // Début du repos après une série validée : « debut_repos » part une fois le son de série (ou la fanfare
@@ -1178,7 +1207,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // à faire part seule (avec la voix), jamais en pause ni lecteur plein écran ouvert.
   const lanceSeule = doitLancerSeule({
     enchainement,
-    paused,
+    paused: paused || suspendu,
     rest,
     ended,
     hasCursor: !!cursor && repTarget > 0,
@@ -1291,6 +1320,23 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     showToast(t('muscu.sx.set_removed', 'Série retirée'), () =>
       update((c) => undoRemoveSet(c, r.undo))
     );
+  };
+  /** « Refaire la série » : une série faite redevient à faire ; en pause, elle attend « Reprendre » ou « Commencer ». */
+  const refaireSerie = (i, j) => {
+    update((c) => reopenSet(c, i, j));
+    setRest(null);
+    setSerieLancee(null);
+    // Compte de la première fois oublié (même clé de série) : elle repart de zéro.
+    clockRef.current.key = null;
+    setReps({ key: null, n: 0 });
+    setFi(0);
+    // En pause seulement si la suite partirait seule : sinon rien ne proposerait « Reprendre » et la musique resterait coupée.
+    if (enchainementRef.current || reg.autoReps) {
+      pausedRef.current = true;
+      setPaused(true);
+    }
+    jumpTo(i);
+    tapSet();
   };
   /** « Retirer une série » du menu : la dernière à faire (sinon la dernière). */
   const removeLastSet = (i) => {
@@ -1459,10 +1505,25 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   };
   quitRef.current = onQuit;
 
+  // Repos passé au plein écran puis rendu au retour : un seul écran le tient à la fois (une seule minuterie, un
+  // seul son, une seule notification de fin).
+  const reposPlein = useRef(null);
+  const noterReposPlein = useCallback((r) => {
+    reposPlein.current = r;
+  }, []);
   const openPlayer = () => {
+    reposPlein.current = rest;
     setRest(null);
     if (onOpenPlayer) onOpenPlayer();
     else setPlayer(true);
+  };
+  const fermerPlayer = () => {
+    const r = reposPlein.current;
+    // Repos d'une série validée en plein écran : « Ressenti ? » porte sur elle, pas sur la dernière du portrait.
+    const x = r && r.fromJ !== undefined && ref.current ? ref.current.exercises[r.fromI] : null;
+    if (x) setLastDone({ i: r.fromI, j: r.fromJ, exId: x.exId });
+    setRest(r);
+    setPlayer(false);
   };
   const playerCursor = useCallback((a) => findCursor(a, focusRef.current), []);
 
@@ -1688,6 +1749,19 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             label={t('muscu.sx.effort', 'Ressenti')}
           />
         ) : null}
+        {st.done ? (
+          <TouchableOpacity
+            onPress={() => refaireSerie(i, j)}
+            accessibilityRole="button"
+            hitSlop={6}
+            style={[s.smallBtn, s.refaireBtn]}
+          >
+            <Ionicons name="refresh" size={18} color={A.ink} />
+            <Text style={s.smallBtnTxt} numberOfLines={1}>
+              {t('muscu.sx.redo_set', 'Refaire la série')}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
         <View style={s.rowEditBtns}>
           {x.sets.length > 1 ? (
             <TouchableOpacity
@@ -1819,17 +1893,20 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     </View>
                   ) : null}
                 </Fondu>
-                {/* Plein écran : petit rond dans le coin de l'image (rangement clair, 16/12) */}
-                <TouchableOpacity
-                  onPress={openPlayer}
-                  activeOpacity={0.8}
-                  accessibilityRole="button"
-                  accessibilityLabel={t('muscu.av_wk_fullscreen')}
-                  hitSlop={8}
-                  style={s.pleinEcran}
-                >
-                  <Ionicons name="expand-outline" size={18} color={A.ink} />
-                </TouchableOpacity>
+                {/* Plein écran : petit rond dans le coin de l'image (rangement clair, 16/12). Pas pendant
+                    l'échauffement : le lecteur ne le connaît pas et noterait la série à pleine charge. */}
+                {inWarm ? null : (
+                  <TouchableOpacity
+                    onPress={openPlayer}
+                    activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('muscu.av_wk_fullscreen')}
+                    hitSlop={8}
+                    style={s.pleinEcran}
+                  >
+                    <Ionicons name="expand-outline" size={18} color={A.ink} />
+                  </TouchableOpacity>
+                )}
                 {/* Son : en bas à droite de l'image (demande du 16/12) */}
                 <BoutonSon t={t} size={34} style={s.sonEcran} />
               </View>
@@ -2338,6 +2415,21 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         onPress={() => skipEx(sheet.i)}
                       />
                     ) : null}
+                    {/* Exercice qui n'est plus à l'écran : ses ronds ne sont pas touchables, ses séries faites
+                        se refont d'ici. */}
+                    {isCur
+                      ? null
+                      : sheetX.sets.map((st, j) =>
+                          st.done ? (
+                            <Row
+                              key={`refaire-${j}`}
+                              icon="refresh"
+                              title={t('muscu.sx.redo_set_n', { defaultValue: 'Refaire la série {{n}}', n: j + 1 })}
+                              subtitle={rowText(sheetX, j)}
+                              onPress={() => refaireSerie(sheet.i, j)}
+                            />
+                          ) : null
+                        )}
                     <Row icon="bulb-outline" title={t('muscu.wk_menu_tip')} onPress={() => setSheet({ ...sheet, mode: 'tip' })} />
                     {p.total < MAX_SETS ? (
                       <Row
@@ -2579,13 +2671,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             onPause={setPaused}
             compteDepart={clockOn ? { key: repKey, n: repCount } : null}
             onCompte={reprendreCompte}
+            reposDepart={reposPlein.current}
+            onRepos={noterReposPlein}
             animationSource={cursor ? animFor(active.exercises[cursor.i].exId) : null}
             setInfo={setInfo}
             prevRecords={prevRecs}
             cursorOf={playerCursor}
             onPrev={() => prevEx >= 0 && jumpTo(prevEx)}
             prevOff={prevEx < 0}
-            onClose={() => setPlayer(false)}
+            onClose={fermerPlayer}
             onFinish={() => {
               setPlayer(false);
               doFinish();
@@ -2744,6 +2838,7 @@ const s = creerStyles(() => ({
     borderColor: A.line,
     marginRight: ESPACE.s,
   },
+  refaireBtn: { alignSelf: 'flex-start', marginTop: ESPACE.m },
   smallBtnOk: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent, marginRight: 0, minWidth: 64, justifyContent: 'center' },
   smallBtnTxt: { marginLeft: 6, ...TYPO.boutonPetit, fontSize: 13, color: A.ink },
   noteInput: {

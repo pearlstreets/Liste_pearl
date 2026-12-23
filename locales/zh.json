@@ -500,7 +500,8 @@
     "deleteAccountFinalAction": "是的，删除我的账户",
     "olderOrdersOnAccount": "这里只显示最近的 {{count}} 个订单。更早的订单仍可在您的账户中查看。",
     "unsavedSharedChanges": "您在共享清单中的最新更改",
-    "aideSujet": "Pearl List：请求帮助"
+    "aideSujet": "Pearl List：请求帮助",
+    "emailDoubleSecurite": "此账户受安全码保护。如需更改邮箱，请使用 Pearl Streets 应用或网站。"
   },
   "auth": {
     "login": "登录",
@@ -822,7 +823,8 @@
     "paiementAVerifier": "无法确认付款。请先打开我的订单再重试。",
     "paiementDejaPaye": "已付款：{{boutiques}}。",
     "paiementResteAPayer": "待付款：{{boutiques}}。点击立即支付重试。",
-    "cartesIndisponibles": "无法加载已保存的卡。请检查网络连接。"
+    "cartesIndisponibles": "无法加载已保存的卡。请检查网络连接。",
+    "articleRetire": "商品已移除"
   },
   "orderStatus": {
     "confirmed": "订单已确认",
@@ -3864,7 +3866,9 @@
         "col_a_suivre": "接下来",
         "col_serie_n": "第 {{n}}/{{total}} 组",
         "col_encore_une": "还有 1 组",
-        "col_encore_n": "还有 {{n}} 组"
+        "col_encore_n": "还有 {{n}} 组",
+        "redo_set": "重做这一组",
+        "redo_set_n": "重做第 {{n}} 组"
       },
       "mp_annuler": "撤销",
       "mp_auto": "让应用每周自动调整",
@@ -4101,7 +4105,7 @@
       "compo_continuer": "继续",
       "compo_etape": "第 {{n}} 步，共 {{total}} 步",
       "compo_vousTitre": "介绍一下您自己",
-      "compo_vousSous": "用于精准调整您的训练、负重和热量。",
+      "compo_vousSous": "用于调整您的训练和热量。",
       "compo_age": "年龄",
       "compo_taille": "身高",
       "compo_poids": "体重",
@@ -4987,7 +4991,9 @@
         "monFrigo": "我的冰箱和橱柜（{{count}}）",
         "noteFrigo": "已将{{nom}}记入我的冰箱（本周）",
         "dejaLa_many": "{{count}}样家里已有，不买",
-        "monFrigo_many": "我的冰箱和橱柜（{{count}}）"
+        "monFrigo_many": "我的冰箱和橱柜（{{count}}）",
+        "encoreLa": "这周家里还有吗？",
+        "garder": "保留"
       },
       "filtres": {
         "coutMax": "每份 ≤ {{montant}}",
@@ -5535,7 +5541,7 @@
     "noteSur10": "{{n}} 分（满分 10 分）",
     "permission": "Pearl List 无法访问相机或您的照片。您可以在手机设置中允许访问。",
     "qualite": "餐食质量",
-    "quota": "您今天的 20 张照片额度已用完。明天可继续发送，仍可手动输入。",
+    "quota": "您今天的照片额度已用完。明天可继续发送，仍可手动输入。",
     "reessayer": "重试",
     "refaire": "重新拍照",
     "refusFrigo": "这张照片似乎没有拍到冰箱或食材。",
@@ -5559,7 +5565,8 @@
     "accordTexte": "为识别食物，您的照片会发送到我们的人工智能分析服务（OpenAI）。分析后不会保存。",
     "accordAnnuler": "取消",
     "accordAccepter": "接受",
-    "confidentialiteAnalyse": "此照片会发送到我们的人工智能分析服务（OpenAI），之后不会保存。只有您的前后对比跟踪照片会被保存，且仅保存在这部手机上。"
+    "confidentialiteAnalyse": "此照片会发送到我们的人工智能分析服务（OpenAI），之后不会保存。只有您的前后对比跟踪照片会被保存，且仅保存在这部手机上。",
+    "budget": "本月的照片分析额度已用完，下个月即可恢复使用，仍可手动输入。"
   },
   "rechercheGlobale": {
     "placeholder": "商品、商店、食谱、训练动作",

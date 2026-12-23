@@ -77,6 +77,7 @@ import { heuresDesCreneaux, evenementsSemaine } from '../../lib/menus/calendrier
 import { calendrierDisponible, ajouterSemaineAuCalendrier } from '../../lib/natif/calendrier';
 import { DejaChezVousFeuille, AAcheterFeuille } from './DejaChezVous';
 import { testeurFrigo, resumeCourses, alimentsUtilises, clesChezVous } from '../../lib/menus/dejaChezVous';
+import { lireStock } from '../../lib/menus/goutsModele';
 import DuelCarte from './gouts/DuelCarte';
 import { useAntiGaspi, AntiGaspiFeuille } from './gouts/AntiGaspi';
 import { raisonsRepas, refuserRecette, effacerRefus } from './gouts/api';
@@ -423,10 +424,11 @@ export default function WeekScreen({
   // « Ce que j'ai déjà » (frigo du foyer) : reconnu même écrit autrement (pluriel, accents, ingrédient libre).
   const [chezVousOpen, setChezVousOpen] = useState(false);
   const [aAcheterOpen, setAAcheterOpen] = useState(false);
-  // Cartes repas : aliments du frigo seulement (les basiques « Toujours », sel ou huile, ne sont pas signalés).
+  // Cartes repas : aliments du frigo seulement (les basiques « Toujours », sel ou huile, ne sont pas signalés),
+  // sans ceux dont la date est passée (même règle que m.chezVous).
   const fridgeTest = useMemo(
-    () => testeurFrigo(m.fridge, (k) => texts.ingredientName(k)),
-    [m.fridge, texts]
+    () => testeurFrigo(lireStock(m.fridge, m.fridgeDetails).cles, (k) => texts.ingredientName(k)),
+    [m.fridge, m.fridgeDetails, texts]
   );
   // Courses : même source que l'écran Courses, frigo « Cette semaine » et « Toujours » du foyer (m.chezVous).
   const chezVousCles = Array.isArray(m.chezVous) ? m.chezVous : m.fridge;

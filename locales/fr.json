@@ -135,7 +135,7 @@
     "achetesVoirTout": "Voir tout ({{count}})",
     "achetesVoirMoins": "Voir moins",
     "viderAchetes": "Retirer les achetés",
-    "avancementCoches": "{{n}} cochés sur {{total}}",
+    "avancementCoches": "{{n}} sur {{total}} cochés",
     "voirRepasCeSoir": "Voir le repas de ce soir",
     "listeTerminee": "Liste terminée, bien joué !",
     "coursesTerminees_one": "Courses terminées, {{count}} article",
@@ -500,7 +500,8 @@
     "deleteAccountFinalAction": "Oui, supprimer mon compte",
     "olderOrdersOnAccount": "Seules les {{count}} dernières commandes sont affichées ici. Les plus anciennes restent disponibles sur votre compte.",
     "unsavedSharedChanges": "Vos derniers changements dans les listes partagées",
-    "aideSujet": "Pearl List : demande d'aide"
+    "aideSujet": "Pearl List : demande d'aide",
+    "emailDoubleSecurite": "Ce compte est protégé par un code de sécurité. Pour changer son e-mail, passez par l'app ou le site Pearl Streets."
   },
   "auth": {
     "login": "Connexion",
@@ -822,7 +823,8 @@
     "paiementAVerifier": "Nous n'avons pas pu confirmer le paiement. Ouvrez Mes commandes avant de réessayer.",
     "paiementDejaPaye": "Déjà payé : {{boutiques}}.",
     "paiementResteAPayer": "Reste à payer : {{boutiques}}. Appuyez sur Payer maintenant pour réessayer.",
-    "cartesIndisponibles": "Vos cartes enregistrées n'ont pas pu être chargées. Vérifiez votre connexion."
+    "cartesIndisponibles": "Vos cartes enregistrées n'ont pas pu être chargées. Vérifiez votre connexion.",
+    "articleRetire": "Article retiré"
   },
   "orderStatus": {
     "confirmed": "Commande confirmée",
@@ -3864,7 +3866,9 @@
         "col_a_suivre": "À suivre",
         "col_serie_n": "Série {{n}}/{{total}}",
         "col_encore_une": "encore 1 série",
-        "col_encore_n": "encore {{n}} séries"
+        "col_encore_n": "encore {{n}} séries",
+        "redo_set": "Refaire la série",
+        "redo_set_n": "Refaire la série {{n}}"
       },
       "mp_annuler": "Annuler",
       "mp_auto": "Laisser l'app ajuster chaque semaine",
@@ -4101,7 +4105,7 @@
       "compo_continuer": "Continuer",
       "compo_etape": "Étape {{n}} sur {{total}}",
       "compo_vousTitre": "Parlons de vous",
-      "compo_vousSous": "Pour ajuster vos séances, vos charges et vos calories au plus juste.",
+      "compo_vousSous": "Pour ajuster vos séances et vos calories.",
       "compo_age": "Âge",
       "compo_taille": "Taille",
       "compo_poids": "Poids",
@@ -4987,7 +4991,9 @@
         "monFrigo_other": "Mon frigo et placards ({{count}})",
         "monFrigo_many": "Mon frigo et placards ({{count}})",
         "monFrigo": "Mon frigo et placards ({{count}})",
-        "noteFrigo": "{{nom}} noté dans Mon frigo (cette semaine)"
+        "noteFrigo": "{{nom}} noté dans Mon frigo (cette semaine)",
+        "encoreLa": "Toujours chez vous cette semaine ?",
+        "garder": "Garder"
       },
       "filtres": {
         "coutMax": "≤ {{montant}} / portion",
@@ -5535,7 +5541,7 @@
     "noteSur10": "{{n}} sur 10",
     "permission": "Pearl List n'a pas accès à l'appareil photo ou à vos photos. Vous pouvez l'autoriser dans les réglages de votre téléphone.",
     "qualite": "Qualité du repas",
-    "quota": "Vous avez atteint la limite de 20 photos pour aujourd'hui. Vous pourrez en envoyer de nouvelles demain, et la saisie manuelle reste possible.",
+    "quota": "Vous avez atteint la limite de photos pour aujourd'hui. Vous pourrez en envoyer de nouvelles demain, et la saisie manuelle reste possible.",
     "reessayer": "Réessayer",
     "refaire": "Nouvelle photo",
     "refusFrigo": "Cette photo ne semble pas montrer un frigo ou des ingrédients.",
@@ -5559,7 +5565,8 @@
     "accordTexte": "Pour reconnaître les aliments, votre photo est envoyée à notre service d'analyse par intelligence artificielle (OpenAI). Elle n'est pas conservée après l'analyse.",
     "accordAnnuler": "Annuler",
     "accordAccepter": "Accepter",
-    "confidentialiteAnalyse": "Cette photo est envoyée à notre service d'analyse par intelligence artificielle (OpenAI), puis n'est pas conservée. Seules vos photos avant/après du suivi restent enregistrées, uniquement sur ce téléphone."
+    "confidentialiteAnalyse": "Cette photo est envoyée à notre service d'analyse par intelligence artificielle (OpenAI), puis n'est pas conservée. Seules vos photos avant/après du suivi restent enregistrées, uniquement sur ce téléphone.",
+    "budget": "L'analyse de photos a atteint sa limite pour ce mois-ci. Elle revient le mois prochain, et la saisie manuelle reste possible."
   },
   "rechercheGlobale": {
     "placeholder": "Article, boutique, recette, exercice",

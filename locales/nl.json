@@ -500,7 +500,8 @@
     "deleteAccountFinalAction": "Ja, mijn account verwijderen",
     "olderOrdersOnAccount": "Hier worden alleen je laatste {{count}} bestellingen getoond. Oudere bestellingen blijven beschikbaar in je account.",
     "unsavedSharedChanges": "Uw laatste wijzigingen in de gedeelde lijsten",
-    "aideSujet": "Pearl List: vraag om hulp"
+    "aideSujet": "Pearl List: vraag om hulp",
+    "emailDoubleSecurite": "Dit account is beveiligd met een beveiligingscode. Wijzig het e-mailadres in de app of op de website van Pearl Streets."
   },
   "auth": {
     "login": "Inloggen",
@@ -822,7 +823,8 @@
     "paiementAVerifier": "We konden de betaling niet bevestigen. Open Mijn bestellingen voordat je het opnieuw probeert.",
     "paiementDejaPaye": "Al betaald: {{boutiques}}.",
     "paiementResteAPayer": "Nog te betalen: {{boutiques}}. Tik op Nu betalen om het opnieuw te proberen.",
-    "cartesIndisponibles": "Je opgeslagen kaarten konden niet worden geladen. Controleer je verbinding."
+    "cartesIndisponibles": "Je opgeslagen kaarten konden niet worden geladen. Controleer je verbinding.",
+    "articleRetire": "Artikel verwijderd"
   },
   "orderStatus": {
     "confirmed": "Bestelling bevestigd",
@@ -3864,7 +3866,9 @@
         "col_a_suivre": "Hierna",
         "col_serie_n": "Set {{n}}/{{total}}",
         "col_encore_une": "nog 1 set",
-        "col_encore_n": "nog {{n}} sets"
+        "col_encore_n": "nog {{n}} sets",
+        "redo_set": "Deze set opnieuw doen",
+        "redo_set_n": "Set {{n}} opnieuw doen"
       },
       "mp_annuler": "Ongedaan maken",
       "mp_auto": "De app elke week laten aanpassen",
@@ -4101,7 +4105,7 @@
       "compo_continuer": "Doorgaan",
       "compo_etape": "Stap {{n}} van {{total}}",
       "compo_vousTitre": "Vertel ons over uzelf",
-      "compo_vousSous": "Zo stemmen we uw trainingen, gewichten en calorieën precies af.",
+      "compo_vousSous": "Om uw trainingen en calorieën af te stemmen.",
       "compo_age": "Leeftijd",
       "compo_taille": "Lengte",
       "compo_poids": "Gewicht",
@@ -4987,7 +4991,9 @@
         "monFrigo": "Mijn koelkast en voorraad ({{count}})",
         "noteFrigo": "{{nom}} genoteerd in Mijn koelkast (deze week)",
         "dejaLa_many": "{{count}} al in huis, niet gekocht",
-        "monFrigo_many": "Mijn koelkast en voorraad ({{count}})"
+        "monFrigo_many": "Mijn koelkast en voorraad ({{count}})",
+        "encoreLa": "Deze week nog in huis?",
+        "garder": "Bewaren"
       },
       "filtres": {
         "coutMax": "≤ {{montant}} / portie",
@@ -5535,7 +5541,7 @@
     "noteSur10": "{{n}} op 10",
     "permission": "Pearl List heeft geen toegang tot de camera of uw foto's. U kunt dit toestaan in de instellingen van uw telefoon.",
     "qualite": "Kwaliteit van de maaltijd",
-    "quota": "U heeft de limiet van 20 foto's voor vandaag bereikt. Morgen kunt u er weer sturen en handmatig invoeren blijft mogelijk.",
+    "quota": "U heeft de fotolimiet voor vandaag bereikt. Morgen kunt u er weer sturen en handmatig invoeren blijft mogelijk.",
     "reessayer": "Opnieuw proberen",
     "refaire": "Nieuwe foto",
     "refusFrigo": "Deze foto lijkt geen koelkast of ingrediënten te tonen.",
@@ -5559,7 +5565,8 @@
     "accordTexte": "Om de voedingsmiddelen te herkennen, wordt je foto naar onze AI-analysedienst (OpenAI) gestuurd. Hij wordt na de analyse niet bewaard.",
     "accordAnnuler": "Annuleren",
     "accordAccepter": "Accepteren",
-    "confidentialiteAnalyse": "Deze foto wordt naar onze AI-analysedienst (OpenAI) gestuurd en daarna niet bewaard. Alleen je voor-en-na-foto's van je voortgang blijven bewaard, uitsluitend op deze telefoon."
+    "confidentialiteAnalyse": "Deze foto wordt naar onze AI-analysedienst (OpenAI) gestuurd en daarna niet bewaard. Alleen je voor-en-na-foto's van je voortgang blijven bewaard, uitsluitend op deze telefoon.",
+    "budget": "De foto-analyse heeft de limiet voor deze maand bereikt. Volgende maand is ze er weer en handmatig invoeren blijft mogelijk."
   },
   "rechercheGlobale": {
     "placeholder": "Artikel, winkel, recept, oefening",

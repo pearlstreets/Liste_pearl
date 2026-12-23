@@ -102,7 +102,7 @@ describe('relireEnAttente', () => {
     payer: jest.fn(async () => { throw new Error('aucun débit attendu'); }),
     maintenant: () => MAINTENANT, ...o,
   });
-  const vide = { payees: [], gardees: [], aRefaire: [], doutes: [] };
+  const vide = { payees: [], gardees: [], aRefaire: [], aAnnuler: [], doutes: [] };
 
   test('en partie payée : la payée est à enregistrer, l autre gardée avec son montant', async () => {
     expect(await relire([A, B], { C9: detail([pain], { is_paid: true, raw_status: 'new order' }), C3: detail([livre]) }))

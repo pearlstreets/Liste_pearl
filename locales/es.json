@@ -500,7 +500,8 @@
     "deleteAccountFinalAction": "Sí, eliminar mi cuenta",
     "olderOrdersOnAccount": "Aquí solo se muestran los últimos {{count}} pedidos. Los más antiguos siguen disponibles en tu cuenta.",
     "unsavedSharedChanges": "Sus últimos cambios en las listas compartidas",
-    "aideSujet": "Pearl List: solicitud de ayuda"
+    "aideSujet": "Pearl List: solicitud de ayuda",
+    "emailDoubleSecurite": "Esta cuenta está protegida por un código de seguridad. Para cambiar su correo, usa la app o la web de Pearl Streets."
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -822,7 +823,8 @@
     "paiementAVerifier": "No hemos podido confirmar el pago. Abre Mis pedidos antes de volver a intentarlo.",
     "paiementDejaPaye": "Ya pagado: {{boutiques}}.",
     "paiementResteAPayer": "Pendiente de pago: {{boutiques}}. Pulsa Pagar ahora para volver a intentarlo.",
-    "cartesIndisponibles": "No se han podido cargar tus tarjetas guardadas. Revisa tu conexión."
+    "cartesIndisponibles": "No se han podido cargar tus tarjetas guardadas. Revisa tu conexión.",
+    "articleRetire": "Artículo retirado"
   },
   "orderStatus": {
     "confirmed": "Pedido confirmado",
@@ -3866,7 +3868,9 @@
         "col_a_suivre": "A continuación",
         "col_serie_n": "Serie {{n}}/{{total}}",
         "col_encore_une": "1 serie más",
-        "col_encore_n": "{{n}} series más"
+        "col_encore_n": "{{n}} series más",
+        "redo_set": "Repetir esta serie",
+        "redo_set_n": "Repetir la serie {{n}}"
       },
       "mp_annuler": "Deshacer",
       "mp_auto": "Dejar que la app ajuste cada semana",
@@ -4103,7 +4107,7 @@
       "compo_continuer": "Continuar",
       "compo_etape": "Paso {{n}} de {{total}}",
       "compo_vousTitre": "Hablemos de usted",
-      "compo_vousSous": "Para ajustar al máximo sus sesiones, cargas y calorías.",
+      "compo_vousSous": "Para ajustar sus sesiones y calorías.",
       "compo_age": "Edad",
       "compo_taille": "Altura",
       "compo_poids": "Peso",
@@ -4993,7 +4997,9 @@
         "monFrigo_other": "Mi nevera y despensa ({{count}})",
         "monFrigo_many": "Mi nevera y despensa ({{count}})",
         "monFrigo": "Mi nevera y despensa ({{count}})",
-        "noteFrigo": "{{nom}} anotado en Mi nevera (esta semana)"
+        "noteFrigo": "{{nom}} anotado en Mi nevera (esta semana)",
+        "encoreLa": "¿Sigue en casa esta semana?",
+        "garder": "Conservar"
       },
       "filtres": {
         "coutMax": "≤ {{montant}} / ración",
@@ -5541,7 +5547,7 @@
     "noteSur10": "{{n}} sobre 10",
     "permission": "Pearl List no tiene acceso a la cámara ni a sus fotos. Puede permitirlo en los ajustes de su teléfono.",
     "qualite": "Calidad de la comida",
-    "quota": "Ha alcanzado el límite de 20 fotos de hoy. Podrá enviar más mañana, y la entrada manual sigue disponible.",
+    "quota": "Ha alcanzado el límite de fotos de hoy. Podrá enviar más mañana, y la entrada manual sigue disponible.",
     "reessayer": "Reintentar",
     "refaire": "Nueva foto",
     "refusFrigo": "Esta foto no parece mostrar una nevera ni ingredientes.",
@@ -5565,7 +5571,8 @@
     "accordTexte": "Para reconocer los alimentos, tu foto se envía a nuestro servicio de análisis por inteligencia artificial (OpenAI). No se conserva después del análisis.",
     "accordAnnuler": "Cancelar",
     "accordAccepter": "Aceptar",
-    "confidentialiteAnalyse": "Esta foto se envía a nuestro servicio de análisis por inteligencia artificial (OpenAI) y después no se conserva. Solo tus fotos de antes/después del seguimiento quedan guardadas, únicamente en este teléfono."
+    "confidentialiteAnalyse": "Esta foto se envía a nuestro servicio de análisis por inteligencia artificial (OpenAI) y después no se conserva. Solo tus fotos de antes/después del seguimiento quedan guardadas, únicamente en este teléfono.",
+    "budget": "El análisis de fotos ha alcanzado su límite de este mes. Volverá el mes que viene, y la entrada manual sigue disponible."
   },
   "rechercheGlobale": {
     "placeholder": "Artículo, tienda, receta, ejercicio",

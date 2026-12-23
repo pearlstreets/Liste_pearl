@@ -1,17 +1,17 @@
 // Démarrage de la section Muscu en un seul écran, plus un second facultatif.
 // 1. Objectif, lieu et séances par semaine, déjà pré-choisis (ceux de la fiche, sinon Prendre du muscle, En
 //    salle, 4 séances) : « Voir mon programme » compose tout de suite, un lien ouvre l'écran facultatif.
-// 2. Facultatif, « Vous » : sexe, âge, taille, poids et niveau, pré-remplis depuis la fiche (mêmes bornes que
-//    ProfileForm).
-//    « Composer mon programme » s'active quand les quatre mesures sont valides, « Passer » garde la fiche.
+// 2. Facultatif, « Vous », tout sur un écran et sans clavier : sexe, âge, taille et poids avec − et + (rester
+//    appuyé pour avancer vite), niveau. Pré-rempli depuis la fiche, sinon par des valeurs de départ.
+//    « Composer mon programme » enregistre ce qui est affiché, « Passer » seulement ce qui a été touché.
 // 3. CompositionProgramme : animation plein écran du programme qui se compose, puis onFinish(patch) une
 //    seule fois. Muscles prioritaires et matériel de la maison restent ceux de la fiche.
-import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, Pressable, Keyboard, Platform, TouchableOpacity } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { View, Text, ScrollView, Pressable, TouchableOpacity, useWindowDimensions } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
-import { A, ScreenTitle, RoundChoice, BlackButton, TextLink, ProgressSegments, a11yLabel } from './kit';
-import { NumField } from './ProfileForm';
+import { A, ScreenTitle, RoundChoice, BlackButton, TextLink, a11yLabel } from './kit';
+import RepeatButton from '../../ui/RepeatButton';
 import CompositionProgramme from './CompositionProgramme';
 import { SEXES, LEVELS, currentWeight } from '../../../lib/menus/muscu';
 import { LIEUX, COUT_LIEU, lieuAffiche, choisirLieu } from '../../../lib/menus/sport';
@@ -31,16 +31,6 @@ export const etapePrecedente = (i) => Math.max(0, (Number(i) || 0) - 1);
 /** Bornes des mesures, les mêmes que la fiche (ProfileForm). */
 export const BORNES = { age: [14, 100], heightCm: [120, 230], weightKg: [30, 300] };
 const dansBornes = (n, [min, max]) => typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max;
-
-/** Les quatre mesures (sexe, âge, taille, poids) sont-elles valides ? Même règle que la fiche (stepOk 'you'). */
-export function mesuresValides(v) {
-  if (!v || !SEXES.includes(v.sex)) return false;
-  return (
-    dansBornes(v.age, BORNES.age) &&
-    dansBornes(v.heightCm, BORNES.heightCm) &&
-    dansBornes(v.weightKg, BORNES.weightKg)
-  );
-}
 
 /**
  * Fiche à créer : celle de la première étape, plus le niveau et chaque mesure valide de l'étape « Vous »
@@ -76,45 +66,49 @@ export function vousDepuisFiche(profile) {
   };
 }
 
-// Exemples dans les champs vides (des nombres, pas de texte).
-const EXEMPLE = { age: '30', heightCm: '175', weightKg: '70' };
+/** Valeurs affichées tant que la personne n'a rien réglé (elles sont enregistrées si elle compose ainsi). */
+export const DEPART = { age: 30, heightCm: 175, weightKg: 70 };
 
-/**
- * Hauteur dont le bas de l'écran de démarrage est caché par le clavier (0 sans recouvrement).
- * viewBottom et keyboardTop sont en points dans la fenêtre.
- */
-export function keyboardLift(viewBottom, keyboardTop) {
-  if (!Number.isFinite(viewBottom) || !Number.isFinite(keyboardTop)) return 0;
-  return Math.max(0, Math.round(viewBottom - keyboardTop));
+/** Mesure affichée : celle de la personne, sinon la valeur de départ. */
+export const mesureAffichee = (vous, cle) => (vous && vous[cle] != null ? vous[cle] : DEPART[cle]);
+
+/** Mesure après un appui sur − (sens -1) ou + (sens 1) : un de plus ou de moins, jamais hors bornes.
+ *  Les décimales de la fiche restent (62,5 puis 63,5) : + suivi de − rend toujours la valeur de départ. */
+export function mesureSuivante(vous, cle, sens) {
+  const n = mesureAffichee(vous, cle);
+  const [min, max] = BORNES[cle];
+  return Math.min(max, Math.max(min, Math.round((n + sens) * 10) / 10));
 }
 
-/**
- * Défilement à faire pour voir en entier le champ [top, bottom] (positions dans le contenu) dans une zone
- * visible de viewH points défilée de offset : null s'il est déjà visible. Un champ plus haut que la zone
- * est montré par son haut.
- */
-export function scrollToShow(top, bottom, offset, viewH, margin = 12) {
-  if (![top, bottom, offset, viewH].every(Number.isFinite) || viewH <= 0) return null;
-  if (top - margin < offset) return Math.max(0, top - margin);
-  if (bottom + margin > offset + viewH)
-    return Math.max(0, Math.min(top - margin, bottom + margin - viewH));
-  return null;
+/** Tout ce qui est à l'écran, valeurs de départ comprises (« Composer mon programme »). */
+export function vousAffiche(vous) {
+  const v = { ...(vous || {}) };
+  Object.keys(DEPART).forEach((k) => {
+    v[k] = mesureAffichee(v, k);
+  });
+  return v;
 }
+
+const MESURES = [
+  ['age', 'muscu.compo_age', 'muscu.compo_unitAns'],
+  ['heightCm', 'muscu.compo_taille', 'muscu.compo_unitCm'],
+  ['weightKg', 'muscu.compo_poids', 'muscu.compo_unitKg'],
+];
 
 /**
  * Carte de choix compacte (deux par ligne) : titre, sous-titre et, pour le lieu, son coût. Fond vert quand
  * elle est choisie.
  */
-function OnbChoice({ title, subtitle, tag, selected, onPress, wide }) {
+function OnbChoice({ title, subtitle, tag, selected, onPress }) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityState={{ selected: !!selected }}
-      style={({ pressed }) => [s.choice, wide && s.choiceWide, s.choiceShadow, pressed && s.choiceAppui]}
+      style={({ pressed }) => [s.choice, s.choiceShadow, pressed && s.choiceAppui]}
     >
       <View style={[s.choiceClip, selected ? s.choiceClipOn : s.choiceClipOff]}>
-        <View style={[s.choiceIn, s.choiceInBord, wide && s.choiceInWide]}>
+        <View style={[s.choiceIn, s.choiceInBord]}>
           <View style={s.choiceTop}>
             <Text
               style={[s.choiceT, selected && { color: MARCHE.surAccent }]}
@@ -142,6 +136,25 @@ function OnbChoice({ title, subtitle, tag, selected, onPress, wide }) {
   );
 }
 
+/** Trois barres qui montent : autant de barres pleines que le rang du niveau. */
+function BarresNiveau({ rang, selected }) {
+  return (
+    <View style={s.barres}>
+      {[10, 18, 26].map((h, i) => (
+        <View
+          key={h}
+          style={[
+            s.barreNiveau,
+            { height: h },
+            selected && { backgroundColor: MARCHE.surAccent },
+            i >= rang && { opacity: 0.2 },
+          ]}
+        />
+      ))}
+    </View>
+  );
+}
+
 export default function Onboarding({ onFinish }) {
   const mu = useMuscu();
   const { profile, t } = mu;
@@ -159,58 +172,22 @@ export default function Onboarding({ onFinish }) {
   const [patchFinal, setPatchFinal] = useState(null);
   const fini = useRef(false);
 
-  // Clavier (étape « Vous ») : le bas de l'écran remonte au-dessus du clavier et la rangée des mesures défile
-  // pour rester visible.
-  const racine = useRef(null);
-  const defil = useRef(null);
-  const [lift, setLift] = useState(0);
-  const liftRef = useRef(0);
-  const offset = useRef(0);
-  const hauteurPleine = useRef(0);
-  const rangee = useRef(null);
-  const minuteur = useRef(null);
-  liftRef.current = lift;
-
-  useEffect(() => {
-    if (ETAPES[etape] !== 'vous') return undefined;
-    const ios = Platform.OS === 'ios';
-    const montre = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', (e) => {
-      const haut = e && e.endCoordinates ? e.endCoordinates.screenY : NaN;
-      const node = racine.current;
-      if (!node || typeof node.measureInWindow !== 'function') return;
-      node.measureInWindow((x, y, w, h) => {
-        const l = keyboardLift(y + h, haut);
-        setLift(l);
-        const r = rangee.current;
-        if (!r) return;
-        const vers = scrollToShow(r.top, r.bottom, offset.current, hauteurPleine.current - l);
-        if (vers == null) return;
-        clearTimeout(minuteur.current);
-        minuteur.current = setTimeout(() => {
-          if (defil.current) defil.current.scrollTo({ y: vers, animated: true });
-        }, 60);
-      });
-    });
-    const cache = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () => setLift(0));
-    return () => {
-      montre.remove();
-      cache.remove();
-      clearTimeout(minuteur.current);
-      setLift(0);
-    };
-  }, [etape]);
-
   const base = () => {
     const patch = { goal, goalChosen: true, place, trainDays: days, trainWeekdays: null };
     if (place === 'mixte') patch.gymDays = Math.max(1, Math.min(profile.gymDays || 2, days));
     return patch;
   };
 
-  const composer = () => {
-    Keyboard.dismiss();
-    setPatchFinal(patchComplet(base(), vous));
+  // Petit téléphone (iPhone SE) : lignes plus basses et sans sous-titre, pour que le niveau reste visible.
+  const petit = useWindowDimensions().height < 700;
+  const lancer = (v) => {
+    setPatchFinal(patchComplet(base(), v));
     setEtape(2);
   };
+  // Premier écran et « Passer » : seulement ce que la personne a réglé. Écran « Vous » : tout ce qu'il montre.
+  const composer = () => lancer(vous);
+  const composerAffiche = () => lancer(vousAffiche(vous));
+  const regler = (cle, sens) => setVous((v) => ({ ...v, [cle]: mesureSuivante(v, cle, sens) }));
 
   // Fin de l'animation : une seule fois. Poids changé alors que des pesées existent : il devient la pesée du
   // jour, comme dans la fiche, pour que toute l'app suive la valeur saisie.
@@ -243,10 +220,8 @@ export default function Onboarding({ onFinish }) {
     );
   }
 
-  const valide = mesuresValides(vous);
-
   return (
-    <View ref={racine} style={[s.fill, lift ? { paddingBottom: lift } : null]}>
+    <View style={s.fill}>
       {/* Un seul écran suffit : ni barre d'étapes ni retour sur le premier. */}
       {etape > 0 ? (
         <View style={s.haut}>
@@ -267,8 +242,9 @@ export default function Onboarding({ onFinish }) {
             accessibilityRole="progressbar"
             accessibilityLabel={t('muscu.compo_etape', { n: etape + 1, total: 2 })}
           >
-            <ProgressSegments total={2} current={etape + 1} />
+            <View style={[s.barrePleine, { width: `${((etape + 1) / 2) * 100}%` }]} />
           </View>
+          <TextLink label={t('muscu.compo_passer')} onPress={composer} style={s.passerHaut} />
         </View>
       ) : null}
 
@@ -343,96 +319,114 @@ export default function Onboarding({ onFinish }) {
       ) : (
         <>
           <ScrollView
-            ref={defil}
             style={s.fill}
             contentContainerStyle={s.scroll}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            scrollEventThrottle={32}
-            onScroll={(e) => {
-              offset.current = e.nativeEvent.contentOffset.y;
-            }}
-            onLayout={(e) => {
-              hauteurPleine.current = e.nativeEvent.layout.height + liftRef.current;
-            }}
+            showsVerticalScrollIndicator={petit}
           >
             <ScreenTitle
               small
               style={s.title}
               title={t('muscu.compo_vousTitre')}
-              subtitle={t('muscu.compo_vousSous')}
+              subtitle={petit ? undefined : t('muscu.compo_vousSous')}
             />
 
-            <Text style={[s.lbl, { marginTop: ESPACE.l }]}>{t('nutri.sex')}</Text>
-            <View style={s.grid}>
-              {SEXES.map((x) => (
-                <OnbChoice
-                  key={x}
-                  title={t(x === 'f' ? 'nutri.female' : 'nutri.male')}
-                  selected={vous.sex === x}
-                  onPress={() => patchVous({ sex: x })}
-                />
-              ))}
+            <View style={s.sexes} accessibilityRole="radiogroup" accessibilityLabel={t('nutri.sex')}>
+              {SEXES.map((x) => {
+                const on = vous.sex === x;
+                return (
+                  <Pressable
+                    key={x}
+                    onPress={() => patchVous({ sex: x })}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: on }}
+                    style={[s.sexe, on && s.sexeOn]}
+                  >
+                    <Text style={[s.sexeT, on && { color: MARCHE.surAccent }]} numberOfLines={1}>
+                      {t(x === 'f' ? 'nutri.female' : 'nutri.male')}
+                    </Text>
+                  </Pressable>
+                );
+              })}
             </View>
 
-            <View
-              style={s.mesures}
-              onLayout={(e) => {
-                const { y, height } = e.nativeEvent.layout;
-                rangee.current = { top: y, bottom: y + height };
-              }}
-            >
-              {[
-                ['age', 'muscu.compo_age', 'muscu.compo_unitAns', false],
-                ['heightCm', 'muscu.compo_taille', 'muscu.compo_unitCm', false],
-                ['weightKg', 'muscu.compo_poids', 'muscu.compo_unitKg', true],
-              ].map(([cle, label, unite, decimales]) => (
-                <View key={cle} style={s.mesure}>
-                  {/* Unité à droite du libellé : le champ reste net, le nombre centré. */}
-                  <View style={s.lblLigne}>
-                    <Text style={s.lblPetit} numberOfLines={1}>
-                      {t(label)}
+            <View style={s.mesures}>
+              {MESURES.map(([cle, label, unite], i) => {
+                const nom = t(label);
+                const valeur = String(mesureAffichee(vous, cle));
+                const lu = { text: `${valeur} ${t(unite)}` };
+                return (
+                  <View key={cle} style={[s.mesure, petit && s.mesurePetit, i > 0 && s.mesureTrait]}>
+                    <Text style={s.mesureNom} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+                      {nom}
                     </Text>
-                    <Text style={s.unite} numberOfLines={1}>
-                      {t(unite)}
+                    <RepeatButton
+                      onPress={() => regler(cle, -1)}
+                      onLongAction={() => regler(cle, -1)}
+                      accessibilityLabel={`${nom}, ${t('muscu.sx.less', 'Moins')}`}
+                      accessibilityValue={lu}
+                      hitSlop={HIT}
+                      style={s.pas}
+                    >
+                      <Ionicons name="remove" size={20} color={A.ink} />
+                    </RepeatButton>
+                    <Text
+                      style={s.valeur}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.7}
+                      maxFontSizeMultiplier={1.2}
+                      accessibilityLiveRegion="polite"
+                    >
+                      {valeur}
+                      <Text style={s.unite}> {t(unite)}</Text>
                     </Text>
+                    <RepeatButton
+                      onPress={() => regler(cle, 1)}
+                      onLongAction={() => regler(cle, 1)}
+                      accessibilityLabel={`${nom}, ${t('muscu.sx.more', 'Plus')}`}
+                      accessibilityValue={lu}
+                      hitSlop={HIT}
+                      style={s.pas}
+                    >
+                      <Ionicons name="add" size={20} color={A.ink} />
+                    </RepeatButton>
                   </View>
-                  <NumField
-                    value={vous[cle]}
-                    min={BORNES[cle][0]}
-                    max={BORNES[cle][1]}
-                    decimals={decimales}
-                    required
-                    placeholder={EXEMPLE[cle]}
-                    onCommit={(n) => patchVous({ [cle]: n })}
-                  />
-                </View>
-              ))}
+                );
+              })}
             </View>
 
-            <Text style={[s.lbl, { marginTop: ESPACE.l }]}>{t('muscu.level')}</Text>
-            <View style={s.grid}>
-              {LEVELS.map((l) => (
-                <OnbChoice
-                  key={l}
-                  wide
-                  title={t(`muscu.level_${l}`)}
-                  subtitle={t(`muscu.levelHint_${l}`)}
-                  selected={vous.level === l}
-                  onPress={() => patchVous({ level: l })}
-                />
-              ))}
+            <Text style={[s.lbl, { marginTop: ESPACE.m }]}>{t('muscu.level')}</Text>
+            <View style={s.niveaux} accessibilityRole="radiogroup">
+              {LEVELS.map((l, i) => {
+                const on = vous.level === l;
+                return (
+                  <Pressable
+                    key={l}
+                    onPress={() => patchVous({ level: l })}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: on }}
+                    accessibilityLabel={`${t(`muscu.level_${l}`)}. ${t(`muscu.levelHint_${l}`)}`}
+                    style={[s.niveau, on && s.niveauOn]}
+                  >
+                    <BarresNiveau rang={i + 1} selected={on} />
+                    <Text
+                      style={[s.niveauT, on && { color: MARCHE.surAccent }]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.6}
+                      maxFontSizeMultiplier={1.2}
+                    >
+                      {t(`muscu.level_${l}`)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
             </View>
+            <Text style={s.niveauAide}>{t(`muscu.levelHint_${vous.level}`)}</Text>
           </ScrollView>
 
           <View style={s.foot}>
-            <BlackButton
-              label={t('muscu.compo_composer')}
-              icon="sparkles"
-              disabled={!valide}
-              onPress={composer}
-            />
-            <TextLink label={t('muscu.compo_passer')} onPress={composer} style={s.passer} />
+            <BlackButton label={t('muscu.compo_composer')} icon="sparkles" onPress={composerAffiche} />
           </View>
         </>
       )}
@@ -442,6 +436,9 @@ export default function Onboarding({ onFinish }) {
 
 // Espace sous le bouton du bas (la barre d'onglets est en dessous, hors de l'écran Muscu).
 const FOOT_PAD = 12;
+
+// Zone de toucher des boutons − et + : 44 points sans déborder sur la ligne voisine.
+const HIT = { top: 6, bottom: 6, left: 6, right: 6 };
 
 const s = creerStyles(() => ({
   fill: { flex: 1 },
@@ -456,7 +453,15 @@ const s = creerStyles(() => ({
     minHeight: 44,
   },
   retour: { marginRight: ESPACE.m },
-  barre: { flex: 1 },
+  barre: {
+    flex: 1,
+    height: 8,
+    borderRadius: 4,
+    overflow: 'hidden',
+    backgroundColor: MARCHE.subtle,
+  },
+  barrePleine: { height: 8, borderRadius: 4, backgroundColor: MARCHE.accent },
+  passerHaut: { marginLeft: ESPACE.m },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -485,9 +490,6 @@ const s = creerStyles(() => ({
   // Choisie : fond vert citron (contour de la même couleur, même taille).
   choiceClipOn: { backgroundColor: MARCHE.accent, borderWidth: 1, borderColor: MARCHE.accent },
   choiceAppui: { transform: [{ scale: 0.98 }] },
-  // Carte sur toute la largeur (niveau : titre et explication sur deux lignes).
-  choiceWide: { width: '100%' },
-  choiceInWide: { minHeight: 64 - 2 },
   choiceIn: { minHeight: 78 },
   choiceInBord: { minHeight: 78 - 2, paddingHorizontal: ESPACE.m - 1, paddingVertical: ESPACE.m - 1 },
   choiceTop: { flexDirection: 'row', alignItems: 'center' },
@@ -512,12 +514,77 @@ const s = creerStyles(() => ({
   // Choisi (14/12) : rond plein noir, coche vert citron (lisible sur le fond vert citron, clair et sombre).
   dotOn: { backgroundColor: '#141610', borderColor: '#141610' },
   lbl: { fontSize: 16, fontWeight: '600', letterSpacing: -0.2, color: A.ink },
-  lblLigne: { flexDirection: 'row', alignItems: 'baseline', marginBottom: ESPACE.xs },
-  lblPetit: { flexShrink: 1, fontSize: 14, fontWeight: '600', color: A.ink },
-  unite: { marginLeft: ESPACE.xs, fontSize: 13, fontWeight: '500', color: selonMode('#5C6058', MARCHE.muted) },
-  // Âge, taille, poids : trois champs côte à côte (environ 100 pt chacun sur un iPhone SE).
-  mesures: { flexDirection: 'row', marginTop: ESPACE.l, marginHorizontal: -ESPACE.xs },
-  mesure: { flex: 1, paddingHorizontal: ESPACE.xs },
+  // Sexe : une seule barre à deux choix.
+  sexes: {
+    flexDirection: 'row',
+    backgroundColor: MARCHE.subtle,
+    borderRadius: RAYON.bouton,
+    padding: 4,
+    marginTop: ESPACE.m,
+  },
+  sexe: {
+    flex: 1,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: RAYON.bouton - 3,
+  },
+  sexeOn: { backgroundColor: MARCHE.accent },
+  sexeT: { fontSize: 16, fontWeight: '600', color: A.ink },
+  // Âge, taille, poids : une carte, une ligne chacun, − valeur +.
+  mesures: {
+    marginTop: ESPACE.m,
+    borderWidth: 1,
+    borderColor: MARCHE.border,
+    borderRadius: RAYON.carte,
+    backgroundColor: MARCHE.card,
+    paddingHorizontal: ESPACE.m,
+  },
+  mesure: { flexDirection: 'row', alignItems: 'center', minHeight: 58 },
+  mesurePetit: { minHeight: 46 },
+  mesureTrait: { borderTopWidth: 1, borderTopColor: MARCHE.border },
+  mesureNom: { flex: 1, fontSize: 16, fontWeight: '600', color: A.ink, marginRight: ESPACE.s },
+  pas: {
+    width: 40,
+    height: 40,
+    borderRadius: RAYON.bouton,
+    backgroundColor: MARCHE.subtle,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  valeur: {
+    width: 92,
+    textAlign: 'center',
+    fontSize: 20,
+    fontWeight: '700',
+    color: A.ink,
+    fontVariant: ['tabular-nums'],
+  },
+  unite: { fontSize: 14, fontWeight: '500', color: selonMode('#5C6058', MARCHE.muted) },
+  // Niveau : trois cartes côte à côte, l'explication du niveau choisi en dessous.
+  niveaux: { flexDirection: 'row', marginTop: ESPACE.s, marginHorizontal: -4 },
+  niveau: {
+    flex: 1,
+    marginHorizontal: 4,
+    paddingVertical: ESPACE.m - 4,
+    paddingHorizontal: 6,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: MARCHE.border,
+    borderRadius: RAYON.carte,
+    backgroundColor: MARCHE.card,
+  },
+  niveauOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  niveauT: { fontSize: 14, fontWeight: '600', color: A.ink, marginTop: 6 },
+  barres: { flexDirection: 'row', alignItems: 'flex-end', height: 26 },
+  barreNiveau: { width: 8, borderRadius: 2, marginHorizontal: 1.5, backgroundColor: A.ink },
+  niveauAide: {
+    fontSize: 14,
+    lineHeight: 19,
+    minHeight: 38,
+    marginTop: ESPACE.s,
+    color: selonMode('#5C6058', MARCHE.muted),
+  },
   passer: { marginTop: ESPACE.xs },
   nums: { flexDirection: 'row', justifyContent: 'space-between', marginTop: ESPACE.m },
   avert: {

@@ -108,7 +108,7 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
   vueDepart,
 }) {
   const t = useT();
-  const { fridge, setFridge, profile, updateProfile, ingredients, texts } = useMenus();
+  const { fridge, fridgeDetails, setFridge, profile, updateProfile, ingredients, texts } = useMenus();
   const basiquesProfil = profile && Array.isArray(profile.pantry) ? profile.pantry : [];
   // Miroir local (réponse immédiate) des deux stockages ; écrit à chaque geste.
   const [etat, setEtat] = useState(() => poserEtat(fridge, basiquesProfil, null, null));
@@ -123,14 +123,15 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
   const ings = useMemo(() => (ingredients && typeof ingredients === 'object' ? ingredients : {}), [ingredients]);
 
   const ecrire = useCallback(
-    (next, avant) => {
+    (next, avant, details) => {
       etatRef.current = next;
       setEtat(next);
       setChange(true);
       const memes = (x, y) => x.length === y.length && x.every((k, i) => k === y[i]);
       try {
         if (!memes(next.frigo, avant.frigo)) {
-          const p = setFridge(next.frigo);
+          // « Annuler » : quantités et dates reviennent avec les aliments.
+          const p = setFridge(details ? next.frigo.map((k) => (details[k] ? { ...details[k], key: k } : k)) : next.frigo);
           if (p && p.catch) p.catch(() => {});
         }
         if (!memes(next.basiques, avant.basiques)) {
@@ -164,10 +165,11 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
 
   const retirerAvecAnnuler = useCallback(
     (k) => {
+      const details = fridgeDetails || {};
       const avant = poser(k, null);
-      setAnnul({ avant, msg: t('nReglages.frigo.retire', { nom: nomSur(texts, k), defaultValue: '{{nom}} retiré' }), at: Date.now() });
+      setAnnul({ avant, details, msg: t('nReglages.frigo.retire', { nom: nomSur(texts, k), defaultValue: '{{nom}} retiré' }), at: Date.now() });
     },
-    [poser, t, texts]
+    [poser, t, texts, fridgeDetails]
   );
 
   const viderSemaine = useCallback(() => {
@@ -176,15 +178,16 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
     ecrire({ frigo: [], basiques: avant.basiques }, avant);
     setAnnul({
       avant,
+      details: fridgeDetails || {},
       msg: t('nReglages.frigo.vide', { count: avant.frigo.length, defaultValue: '{{count}} aliments retirés' }),
       at: Date.now(),
     });
-  }, [ecrire, t]);
+  }, [ecrire, t, fridgeDetails]);
 
   const annuler = useCallback(() => {
     const a = annul;
     setAnnul(null);
-    if (a && a.avant) ecrire(a.avant, etatRef.current);
+    if (a && a.avant) ecrire(a.avant, etatRef.current, a.details);
   }, [annul, ecrire]);
 
   // Noms normalisés calculés une fois à l'ouverture : la recherche ne relit que ce tableau.

@@ -500,7 +500,8 @@
     "deleteAccountFinalAction": "Sì, elimina il mio account",
     "olderOrdersOnAccount": "Qui vengono mostrati solo gli ultimi {{count}} ordini. Quelli più vecchi restano disponibili nel tuo account.",
     "unsavedSharedChanges": "Le Sue ultime modifiche nelle liste condivise",
-    "aideSujet": "Pearl List: richiesta di aiuto"
+    "aideSujet": "Pearl List: richiesta di aiuto",
+    "emailDoubleSecurite": "Questo account è protetto da un codice di sicurezza. Per cambiare l'e-mail, usa l'app o il sito Pearl Streets."
   },
   "auth": {
     "login": "Accedere",
@@ -822,7 +823,8 @@
     "paiementAVerifier": "Non siamo riusciti a confermare il pagamento. Apri I miei ordini prima di riprovare.",
     "paiementDejaPaye": "Già pagato: {{boutiques}}.",
     "paiementResteAPayer": "Da pagare: {{boutiques}}. Tocca Pagare ora per riprovare.",
-    "cartesIndisponibles": "Non è stato possibile caricare le carte salvate. Controlla la connessione."
+    "cartesIndisponibles": "Non è stato possibile caricare le carte salvate. Controlla la connessione.",
+    "articleRetire": "Articolo rimosso"
   },
   "orderStatus": {
     "confirmed": "Ordine confermato",
@@ -3866,7 +3868,9 @@
         "col_a_suivre": "A seguire",
         "col_serie_n": "Serie {{n}}/{{total}}",
         "col_encore_une": "ancora 1 serie",
-        "col_encore_n": "ancora {{n}} serie"
+        "col_encore_n": "ancora {{n}} serie",
+        "redo_set": "Ripeta questa serie",
+        "redo_set_n": "Ripeta la serie {{n}}"
       },
       "mp_annuler": "Annulla",
       "mp_auto": "Lasci che l'app regoli ogni settimana",
@@ -4103,7 +4107,7 @@
       "compo_continuer": "Continua",
       "compo_etape": "Passaggio {{n}} di {{total}}",
       "compo_vousTitre": "Parliamo di lei",
-      "compo_vousSous": "Per adattare al meglio sedute, carichi e calorie.",
+      "compo_vousSous": "Per adattare sedute e calorie.",
       "compo_age": "Età",
       "compo_taille": "Altezza",
       "compo_poids": "Peso",
@@ -4993,7 +4997,9 @@
         "monFrigo_other": "Il mio frigo e la dispensa ({{count}})",
         "monFrigo_many": "Il mio frigo e la dispensa ({{count}})",
         "monFrigo": "Il mio frigo e la dispensa ({{count}})",
-        "noteFrigo": "{{nom}} segnato nel Mio frigo (questa settimana)"
+        "noteFrigo": "{{nom}} segnato nel Mio frigo (questa settimana)",
+        "encoreLa": "Ancora in casa questa settimana?",
+        "garder": "Mantenere"
       },
       "filtres": {
         "coutMax": "≤ {{montant}} / porzione",
@@ -5541,7 +5547,7 @@
     "noteSur10": "{{n}} su 10",
     "permission": "Pearl List non ha accesso alla fotocamera o alle sue foto. Può consentirlo nelle impostazioni del telefono.",
     "qualite": "Qualità del pasto",
-    "quota": "Ha raggiunto il limite di 20 foto per oggi. Potrà inviarne altre domani, e l'inserimento manuale resta possibile.",
+    "quota": "Ha raggiunto il limite di foto per oggi. Potrà inviarne altre domani, e l'inserimento manuale resta possibile.",
     "reessayer": "Riprova",
     "refaire": "Nuova foto",
     "refusFrigo": "Questa foto non sembra mostrare un frigorifero o degli ingredienti.",
@@ -5565,7 +5571,8 @@
     "accordTexte": "Per riconoscere gli alimenti, la tua foto viene inviata al nostro servizio di analisi con intelligenza artificiale (OpenAI). Non viene conservata dopo l'analisi.",
     "accordAnnuler": "Annulla",
     "accordAccepter": "Accetta",
-    "confidentialiteAnalyse": "Questa foto viene inviata al nostro servizio di analisi con intelligenza artificiale (OpenAI) e poi non viene conservata. Solo le tue foto prima/dopo del percorso restano salvate, unicamente su questo telefono."
+    "confidentialiteAnalyse": "Questa foto viene inviata al nostro servizio di analisi con intelligenza artificiale (OpenAI) e poi non viene conservata. Solo le tue foto prima/dopo del percorso restano salvate, unicamente su questo telefono.",
+    "budget": "L'analisi delle foto ha raggiunto il limite di questo mese. Tornerà il mese prossimo, e l'inserimento manuale resta possibile."
   },
   "rechercheGlobale": {
     "placeholder": "Articolo, negozio, ricetta, esercizio",

@@ -156,7 +156,7 @@ export default function MotDePasseOublie({ styles, t, emailInitial = '', etape, 
             <Text style={styles.fieldLabel}>{t('profile.newPassword', 'Nouveau mot de passe')}</Text>
             <View style={styles.pwdRow}>
               <TextInput value={mdp} onChangeText={(v) => { setMdp(v); setErreur(''); }} placeholder={t('auth.passwordPlaceholder')} placeholderTextColor={THEME.faint} secureTextEntry={!voirMdp} textContentType="newPassword" autoComplete="password-new" style={styles.pwdInput} />
-              <TouchableOpacity onPress={() => setVoirMdp(!voirMdp)} style={styles.pwdEye} activeOpacity={0.7}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={voirMdp ? t('auth.hidePassword', 'Masquer le mot de passe') : t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setVoirMdp(!voirMdp)} style={styles.pwdEye} activeOpacity={0.7}>
                 <Ionicons name={voirMdp ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
               </TouchableOpacity>
             </View>

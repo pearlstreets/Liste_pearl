@@ -12,6 +12,8 @@ import useT from '../useT';
 import usePhotoIA from './usePhotoIA';
 import { Mention, CarteAbonnement, ChoixPhoto, Analyse, MessageErreur, MessageRefus } from './Commun';
 import { clesDepuisNoms, recettesAvecIngredients } from '../../../lib/menus/demanderRecettes';
+import { freeKeyOf } from '../../../lib/menus/myRecipes';
+import { norm } from '../../../lib/menus/util';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
@@ -35,7 +37,7 @@ function Resultat({ donnees, lexique, noms, contexte, fridge, setFridge, onVoir,
       { lexique, ingredients: noms() }
     );
     setInconnus(r.inconnus.length);
-    return r.cles;
+    return r;
   };
   const maj = (id, nom) => {
     setRecettes(null);
@@ -51,7 +53,7 @@ function Resultat({ donnees, lexique, noms, contexte, fridge, setFridge, onVoir,
   const plus = () => lignes.length < MAX_LIGNES && setLignes((l) => [...l, nouvelle('')]);
 
   const chercher = () => {
-    const cles = resoudre();
+    const { cles } = resoudre();
     setFait({});
     try {
       if (!cles.length) throw new Error('aucun');
@@ -62,7 +64,9 @@ function Resultat({ donnees, lexique, noms, contexte, fridge, setFridge, onVoir,
   };
   const ajouterFrigo = async () => {
     if (ajoute) return;
-    const cles = resoudre();
+    const r = resoudre();
+    // Noms hors catalogue : gardés au frigo comme aliments libres (ignorés seulement pour la recherche).
+    const cles = [...r.cles, ...r.inconnus.filter((n) => norm(n)).map(freeKeyOf)];
     if (!cles.length) {
       setRecettes({ cle: 'rep.frigoRien', params: {}, actions: [], meta: {}, vide: true });
       return;
@@ -70,7 +74,7 @@ function Resultat({ donnees, lexique, noms, contexte, fridge, setFridge, onVoir,
     setAjoute(true);
     try {
       const actuel = Array.isArray(fridge) ? fridge : [];
-      await setFridge([...new Set([...actuel, ...cles])]);
+      await setFridge([...new Set([...actuel, ...cles])], { rajoutes: cles });
     } catch {
       setAjoute(false);
     }

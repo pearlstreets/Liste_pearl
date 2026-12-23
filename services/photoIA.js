@@ -48,6 +48,8 @@ export function raisonPhoto(status, data) {
   const code = data && data.data && typeof data.data.code === 'string' ? data.data.code : '';
   if (status === 401) return 'non_connecte';
   if (status === 402) return 'pearl_one_requis';
+  // Budget IA du mois atteint (429 aussi) : revenir demain n'y changerait rien.
+  if (code === 'budget') return 'budget';
   if (status === 429) return 'quota';
   if (status === 503) return 'indisponible';
   if (code === 'pearl_one_requis' || code === 'quota' || code === 'indisponible') return code;

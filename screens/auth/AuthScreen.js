@@ -574,7 +574,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                   <Text style={authStyles.fieldLabel}>{t('auth.confirmPassword', 'Confirmer le mot de passe')}</Text>
                   <View style={[authStyles.pwdRow, fieldErr.confirmPwd && authStyles.fieldInvalid]}>
                     <TextInput ref={inscConfirmRef} returnKeyType="go" onSubmitEditing={goToStep2} value={confirmPwd} onChangeText={(v) => { setConfirmPwd(v); clearFE('confirmPwd'); }} placeholder={t('auth.confirmPasswordPlaceholder', 'Retapez votre mot de passe')} placeholderTextColor={THEME.faint} secureTextEntry={!showConfirmPwd} style={authStyles.pwdInput} />
-                    <TouchableOpacity onPress={() => setShowConfirmPwd(!showConfirmPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={showConfirmPwd ? t('auth.hidePassword', 'Masquer le mot de passe') : t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowConfirmPwd(!showConfirmPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
                       <Ionicons name={showConfirmPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
                     </TouchableOpacity>
                   </View>
@@ -600,7 +600,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                       { key: 'female', label: t('auth.genderFemale', 'Femme') },
                       { key: 'other', label: t('auth.genderOther', 'Autre') },
                     ].map(g => (
-                      <TouchableOpacity key={g.key} onPress={() => { setGender(g.key); clearFE('gender'); }} activeOpacity={0.8} style={[authStyles.genderChip, gender === g.key && authStyles.genderChipActive]}>
+                      <TouchableOpacity key={g.key} accessibilityRole="radio" accessibilityState={{ checked: gender === g.key }} onPress={() => { setGender(g.key); clearFE('gender'); }} activeOpacity={0.8} style={[authStyles.genderChip, gender === g.key && authStyles.genderChipActive]}>
                         <Text numberOfLines={1} style={[authStyles.genderChipTxt, gender === g.key && authStyles.genderChipTxtActive]}>{g.label}</Text>
                       </TouchableOpacity>
                     ))}

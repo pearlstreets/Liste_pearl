@@ -88,6 +88,8 @@ export function coinsImage169({ w, h }) {
  *  - pauseDepart, onPause(p) : pause partagée avec l'écran portrait ; onLancer : « Commencer » touché ici ;
  *  - compteDepart { key, n } : répétitions déjà comptées sur l'écran portrait pour la série en cours (le compte
  *    continue au lieu de repartir de zéro) ; onCompte(key, n) : le compte rendu à l'écran portrait ;
+ *  - reposDepart : repos en cours sur l'écran portrait ({ end, total, gel… } ou null), continué ici ;
+ *    onRepos(repos ou null) : le repos en cours ici, que l'écran portrait reprend à la fermeture ;
  *  - animationSource : animation 3D de l'exercice en cours (lib/menus/muscuAnim.js), { count, fps } : une
  *    boucle d'images = une répétition, calée sur le compteur. Sans source, une silhouette simple est dessinée.
  * Une seule horloge par répétition (rythme réglable) pilote le compteur, l'image de l'animation et la voix ;
@@ -111,6 +113,8 @@ export default function PlayerLandscape({
   onPause,
   compteDepart,
   onCompte,
+  reposDepart,
+  onRepos,
 }) {
   const { width: W, height: H } = useWindowDimensions();
   // Écran déjà en paysage (tablette, fenêtre large) : le lecteur n'est pas couché.
@@ -146,7 +150,7 @@ export default function PlayerLandscape({
     return () => keepScreenAwake(false, 'muscu-player');
   }, []);
 
-  const [phase, setPhase] = useState('work'); // 'work' | 'rest'
+  const [phase, setPhase] = useState(reposDepart ? 'rest' : 'work'); // 'work' | 'rest'
   // Séance lancée (« Commencer ») : tout s'enchaîne seul ; pause partagée avec l'écran portrait.
   const [lance, setLance] = useState(lanceDepart === undefined ? true : !!lanceDepart);
   const [paused, setPaused] = useState(!!pauseDepart);
@@ -167,7 +171,13 @@ export default function PlayerLandscape({
     return c0 && `${c0.i}-${c0.j}` === compteDepart.key ? compteDepart : null;
   });
   const [count, setCount] = useState(depart ? depart.n : 0);
-  const [rest, setRest] = useState({ end: 0, total: 1 }); // gel : ms restantes figées pendant la pause
+  const [rest, setRest] = useState(reposDepart || { end: 0, total: 1 }); // gel : ms restantes figées pendant la pause
+  // Repos rendu à l'écran portrait : en revenant, il continue au lieu de lancer la série suivante.
+  const onReposRef = useRef(onRepos);
+  onReposRef.current = onRepos;
+  useEffect(() => {
+    if (onReposRef.current) onReposRef.current(phase === 'rest' ? rest : null);
+  }, [phase, rest]);
   // Son de début du repos en attente (après le son de série) : annulé si le repos est passé ou l'écran fermé.
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
@@ -296,7 +306,9 @@ export default function PlayerLandscape({
     const total = restAfter(next, c.i, c.j, nc);
     // « Suivant » en pause : le repos part figé, il repart avec « Reprendre ».
     const t1 = Date.now();
-    setRest(gelerRepos({ end: t1 + total * 1000, total }, lancee && enPause, t1));
+    // fromI, fromJ : la série qui vient d'être faite, pour l'écran portrait.
+    const repos = { end: t1 + total * 1000, total, fromI: c.i, fromJ: c.j, at: t1 };
+    setRest(gelerRepos(repos, lancee && enPause, t1));
     setNow(Date.now());
     setPhase('rest');
     phaseRef.current = 'rest';
@@ -525,7 +537,7 @@ export default function PlayerLandscape({
     setRest((r) => {
       if (r.gel != null) return { ...r, gel: r.gel + 15000, total: Math.max(r.total, (r.gel + 15000) / 1000) };
       const end = r.end + 15000;
-      return { end, total: Math.max(r.total, (end - Date.now()) / 1000) };
+      return { ...r, end, total: Math.max(r.total, (end - Date.now()) / 1000) };
     });
 
   /** « Commencer » (bouton de la vidéo) : la séance part et s'enchaîne seule jusqu'à la fin. */

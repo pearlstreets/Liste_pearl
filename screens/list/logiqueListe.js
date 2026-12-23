@@ -331,14 +331,21 @@ export function appliquerOps(items, ops, maintenant = Date.now()) {
     if (!o || typeof o !== 'object') continue;
     if (o.op === 'add' && o.item && nomNormalise(o.item.name)) {
       const qty = Math.max(1, Number(o.item.qty) || 1);
-      const i = trouver(o.item.name);
-      if (i >= 0) out[i] = { ...out[i], qty: (Number(out[i].qty) || 1) + qty };
+      const nom = nomNormalise(o.item.name);
+      const unit = o.item.unit || 'u';
+      // Déjà dans la liste : quantité et unité remplacées (jamais ajoutées), remis à acheter, comme le serveur.
+      if (trouver(o.item.name) >= 0)
+        out = out.map((it) => {
+          if (nomNormalise(it.name) !== nom) return it;
+          const maj = { ...it, qty, unit, crossed: false };
+          return it.crossed ? { ...maj, selected: true, crossedAt: maintenant } : maj;
+        });
       else
         out.push({
           id: 'p_' + maintenant.toString(36) + Math.random().toString(36).slice(2, 6),
           name: String(o.item.name).trim(),
           qty,
-          unit: o.item.unit || 'u',
+          unit,
           crossed: false,
           selected: true,
         });
@@ -360,6 +367,43 @@ export function appliquerOps(items, ops, maintenant = Date.now()) {
     }
   }
   return out;
+}
+
+/**
+ * Opérations pour ajouter des articles { name, qty, unit } à une liste reçue. Toujours « add » : le serveur
+ * remplace la quantité et remet l'article à acheter, alors que « qty » est ignorée si l'article a été retiré
+ * et le laisse coché s'il a été acheté entre-temps. Article déjà à acheter dans la même unité : quantité
+ * totale envoyée (rejouable sans doubler) ; sinon la quantité ajoutée.
+ */
+export function opsAjout(items, ajouts) {
+  let etat = Array.isArray(items) ? items : [];
+  return (Array.isArray(ajouts) ? ajouts : []).map((a) => {
+    const nom = nomNormalise(a.name);
+    const qty = a.qty || 1;
+    const unit = a.unit || 'u';
+    const la = etat.find(
+      (it) => estArticle(it) && nomNormalise(it.name) === nom && !it.crossed && (it.unit || 'u') === unit
+    );
+    const op = {
+      op: 'add',
+      item: {
+        name: la ? la.name : majusculeInitiale(a.name),
+        qty: la ? (Number(la.qty) || 1) + qty : qty,
+        unit,
+      },
+    };
+    etat = appliquerOps(etat, [op]); // le même article deux fois dans un ajout : quantités cumulées
+    return op;
+  });
+}
+
+/** Listes reçues gardées sur l'appareil, avec les opérations encore en file (lots de lib/fileEnvois.js). */
+export function reappliquerFile(listes, lots) {
+  return (Array.isArray(listes) ? listes : []).map((l) =>
+    (Array.isArray(lots) ? lots : [])
+      .filter((x) => l.owner && l.owner.id != null && String(x.ownerId) === String(l.owner.id))
+      .reduce((acc, x) => ({ ...acc, items: appliquerOps(acc.items, x.ops) }), l)
+  );
 }
 
 /** Vrai si la liste partagée peut être modifiée par moi (champ can_edit du serveur ; absent = non). */

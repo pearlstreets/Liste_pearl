@@ -64,7 +64,7 @@ export function CarteCommande({ order, status, t, fmtPrice, onPress }) {
 // « Mes commandes » de l'onglet Panier : tout l'historique, dans l'écran
 // (pas de fenêtre), le détail s'ouvre au toucher.
 export function ListeCommandes({ commandes, t, fmtPrice }) {
-  const { orders, setDetailOrder, getOrderStatus, loadOrders, commandesChargees } = commandes;
+  const { orders, setDetailOrder, getOrderStatus, loadOrders, commandesChargees, lectureEchouee } = commandes;
   // Tirer pour rafraîchir (geste seul, aucun élément visuel ajouté).
   const [refreshing, setRefreshing] = React.useState(false);
   const onRefresh = React.useCallback(async () => {
@@ -80,7 +80,7 @@ export function ListeCommandes({ commandes, t, fmtPrice }) {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
       {orders.length === 0 ? (
         <View style={{ alignItems: 'center', paddingHorizontal: 24 }}>
-          <TexteEquilibre style={profStyles.emptyTitle}>{t('profile.noOrders')}</TexteEquilibre>
+          <TexteEquilibre style={profStyles.emptyTitle}>{t(lectureEchouee ? 'cart.echecReseau' : 'profile.noOrders')}</TexteEquilibre>
         </View>
       ) : orders.map((order) => (
         <CarteCommande key={order.id} order={order} status={getOrderStatus(order)} t={t} fmtPrice={fmtPrice} onPress={() => setDetailOrder(order)} />
