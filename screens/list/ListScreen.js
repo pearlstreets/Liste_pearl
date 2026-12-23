@@ -42,6 +42,7 @@ import SqueletteListe from "../../components/ui/squelettes/SqueletteListe";
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import EnteteListe from "./EnteteListe";
 import LigneArticle from "./LigneArticle";
+import { nomAffiche, nomEssentiel, reprendreNoms } from "../../lib/nomArticle";
 import FeuilleListes from "./FeuilleListes";
 import FeuillePartage from "./FeuillePartage";
 import FeuilleEdition from "./FeuilleEdition";
@@ -810,8 +811,9 @@ export default function ListScreen() {
   };
   // Ajout d'articles { name, qty, unit } : dans ma liste, ou dans la liste reçue modifiable.
   // `fete` : ligne éclairée, un son et une vibration (coupés pour un texte partagé depuis une autre app).
-  const ajouterArticles = (ajouts, fete = true) => {
-    if (!ajouts || ajouts.length === 0) return;
+  const ajouterArticles = (recus, fete = true) => {
+    if (!recus || recus.length === 0) return;
+    const ajouts = reprendreNoms(recus, partageEditable ? sourceRef.current : itemsRef.current, langueListe);
     if (partageEditable) {
       const ops = opsAjout(sourceRef.current, ajouts);
       ops.forEach(o => oublierQtePartage(activeShared.share_id, o.item.name));
@@ -1136,7 +1138,7 @@ export default function ListScreen() {
     const shareId = String(liste.share_id);
     envoyerOpsPartage([{ op: 'remove', name: item.name }], liste);
     setAnnulation({
-      message: t('listeAvancee.articleSupprime', { nom: item.name }),
+      message: t('listeAvancee.articleSupprime', { nom: nomAffiche(item, langueListe) }),
       n: Date.now(),
       restaurer: () => {
         if (String(viewingShareIdRef.current) !== shareId) return;
@@ -1250,14 +1252,17 @@ export default function ListScreen() {
   };
   const peutAjouter = !readOnly || partageEditable;
   const nomsHabituels = useMemo(() => habituels.map(p => p.name), [habituels]);
+  // Noms montrés dans la langue de l'app (historique et articles présents).
+  const historiqueLangue = useMemo(() => historique.map(n => nomEssentiel(n, langueListe)), [historique, langueListe]);
+  const dejaLangue = useMemo(() => activeItems.map(it => ({ ...it, name: nomAffiche(it, langueListe) })), [activeItems, langueListe]);
   // Puces calculées par l'en-tête à partir de son texte local (la saisie ne re-rend pas la liste).
   const listeVide = sourceItems.length === 0;
   const suggestionsPour = React.useCallback((texte) => {
     if (!peutAjouter) return [];
-    if (String(texte || '').trim()) return suggestionsSaisie({ texte, habituels: nomsHabituels, historique, catalogue: produits, dejaDansListe: activeItems });
+    if (String(texte || '').trim()) return suggestionsSaisie({ texte, habituels: nomsHabituels, historique: historiqueLangue, catalogue: produits, dejaDansListe: dejaLangue });
     if (listeVide) return [];
-    return pucesHabituels({ habituels: nomsHabituels, historique, dejaDansListe: activeItems });
-  }, [peutAjouter, nomsHabituels, historique, produits, activeItems, listeVide]);
+    return pucesHabituels({ habituels: nomsHabituels, historique: historiqueLangue, dejaDansListe: dejaLangue });
+  }, [peutAjouter, nomsHabituels, historiqueLangue, produits, dejaLangue, listeVide]);
 
   // --- Ranger par rayon (préférence mémorisée, menu ⋯) : en-têtes de rayon, glisser-déposer coupé ---
   const [parRayon, setParRayon] = useState(false);
@@ -1356,8 +1361,8 @@ export default function ListScreen() {
   const openEdit = React.useCallback((it, focusQte) => {
     if (!it) return;
     editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit };
-    setEditId(it.id); setEditText(it.name || ''); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
-  }, []);
+    setEditId(it.id); setEditText(nomAffiche(it, langueListe)); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
+  }, [langueListe]);
   const closeEdit = () => { setFeuilleActive(null); setEditText(""); };
   const editItem = editId != null ? items.find(it => it && it.id === editId) : null;
   // Article disparu pendant l'édition (synchro, autre appareil) : feuille fermée.
@@ -1370,7 +1375,8 @@ export default function ListScreen() {
     closeEdit();
   };
   const saveEdit = () => {
-    if (!editText.trim()) { closeEdit(); return; }
+    // Nom laissé tel qu'affiché : rien à renommer (le nom enregistré peut être dans une autre langue).
+    if (!editText.trim() || (editItem && editText.trim() === nomAffiche(editItem, langueListe))) { closeEdit(); return; }
     // Comme la saisie rapide : majuscule initiale, et un doublon (même nom, même unité) est fusionné.
     setItems(prev => renommerArticle(prev, editId, editText));
     closeEdit();
@@ -1650,7 +1656,7 @@ export default function ListScreen() {
       return (
         <LigneGlissable barre={!!item.crossed} onCocher={() => basculerPartage(item)} onSupprimer={() => supprimerPartage(item)} {...libellesGlisser}>
           <LigneArticle item={item} readOnly={false} modeSelection={false} selectionne={false}
-            t={t} tMenus={tMenus} optsPaquet={optsPaquet}
+            t={t} langue={langueListe} tMenus={tMenus} optsPaquet={optsPaquet}
             onToggleCrossed={(id, it) => { vibrerCoche(!!it.crossed, basculerPartage(it)); }} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
         </LigneGlissable>
       );
@@ -1659,7 +1665,7 @@ export default function ListScreen() {
       <LigneGlissable enabled={!readOnly && !modeSelection} barre={!!item.crossed}
         onCocher={() => { const son = noterCoche((x) => x.id === item.id); toggleCrossed(item.id); return son; }} onSupprimer={() => supprimerLigne(item.id)} {...libellesGlisser}>
         <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
-          t={t} tMenus={tMenus} optsPaquet={optsPaquet}
+          t={t} langue={langueListe} tMenus={tMenus} optsPaquet={optsPaquet}
           onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={cocherLigne} onQte={changerQteLigne} />
       </LigneGlissable>
     );
@@ -1810,7 +1816,7 @@ export default function ListScreen() {
     }
     if (f === 'partage' || f === 'profilInvite') {
       return (
-        <FeuillePartage t={t} mode={f} texteEnvoi={readOnly ? '' : texteListe(activeItems, { titre: activeListName })} onFermer={fermerFeuille} onRetour={() => setFeuilleActive('partage')}
+        <FeuillePartage t={t} mode={f} texteEnvoi={readOnly ? '' : texteListe(activeItems, { langue: langueListe, titre: activeListName })} onFermer={fermerFeuille} onRetour={() => setFeuilleActive('partage')}
           partageable={!readOnly && (activeListId === DEFAULT_LIST_ID || (isLoggedIn && listeActivePartagee === true))}
           partageListe={!readOnly && isLoggedIn && activeListId !== DEFAULT_LIST_ID
             ? { actif: listeActivePartagee, occupe: partageListeOccupe, onChanger: changerPartageListe } : null}

@@ -25,6 +25,7 @@ import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
 import WeekPanel from './muscu/WeekPanel';
+import FeuilleReinitialiser from './muscu/FeuilleReinitialiser';
 import AnnulerToast from './muscu/AnnulerToast';
 import ExerciseDetail from './muscu/ExerciseDetail';
 import BarreDemander from './demander/BarreDemander';
@@ -34,6 +35,8 @@ import useSuivi from './suivi/useSuivi';
 import { SuiviDuJour } from './suivi/AujourdhuiScreen';
 import FetesSuivi from './suivi/FetesSuivi';
 import { useMenus } from './MenusContext';
+import { reinitialiserPersonne } from '../../lib/menus/storage';
+import { lireSuivi } from '../../lib/menus/suivi';
 import { muscuComplete } from '../../lib/menus/muscu';
 import { muscuResumeAtLaunch, takeMuscuResume, onDemandeRepriseMuscu } from '../../lib/menus/muscuResume';
 import { creerStyles } from '../ui/apparence';
@@ -100,7 +103,7 @@ function Squelette() {
 }
 
 function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
-  const { ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe } =
+  const { ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe, effacerPeriode } =
     useMuscu();
   // Section commencée : mesures renseignées (anciennes fiches) ou programme déjà créé (le démarrage ne
   // demande plus sexe, âge, taille ni poids).
@@ -109,9 +112,12 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
   const [settings, setSettings] = useState(false);
   // Démarrage : ouvert au premier lancement (section pas commencée) et gardé jusqu'à « C'est parti ».
   const [onboarding, setOnboarding] = useState(false);
-  // « Réinitialiser » : toutes les questions reposées ; rien n'est changé avant la fin.
+  // « Réinitialiser » : la fenêtre demande quoi effacer (jour, semaine, mois, année, tout ou programme seulement).
+  const [choixReinit, setChoixReinit] = useState(false);
+  const reinitialiser = useCallback(() => setChoixReinit(true), []);
+  // « Mon programme seulement » : toutes les questions reposées ; rien n'est changé avant la fin.
   const [reprise, setReprise] = useState(false);
-  const reinitialiser = useCallback(() => {
+  const reposerQuestions = useCallback(() => {
     setReprise(true);
     setOnboarding(true);
   }, []);
@@ -155,6 +161,19 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
   const santeSuivi = sv.ext ? sv.ext.sante : undefined;
   const extMuscu = useMemo(() => ({ muscu: profile, log, sante: santeSuivi }), [profile, log, santeSuivi]);
   const modifierSuivi = sv.modifier;
+  const donneesReinit = useMemo(
+    () => ({ suivi: sv.suivi, log, fiche: profile, active }),
+    [sv.suivi, log, profile, active]
+  );
+  // « Tout » : programme, réglages, séances et suivi de la personne affichée, puis la section repart de zéro.
+  const { personneId, recharger } = p;
+  const toutReinitialiser = useCallback(async () => {
+    if (!(await reinitialiserPersonne(personneId))) return false;
+    await lireSuivi(personneId).catch(() => {});
+    DeviceEventEmitter.emit(PERSONNE_REINIT, { id: personneId });
+    recharger();
+    return true;
+  }, [personneId, recharger]);
   const jourSuivi = sv.suivi && sv.suivi.jours ? sv.suivi.jours[today] : null;
   const eauSuivi = jourSuivi && Number.isFinite(jourSuivi.eau) ? jourSuivi.eau : undefined;
   const suiviJour = useMemo(() => ({ eau: eauSuivi }), [eauSuivi]);
@@ -515,6 +534,20 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
             rien appliquer, sinon elle se ferme avec eux. */}
         <BarreDemander domaine="muscu" sombre style={s.demander} onOuvert={surResultats} />
       </Sheet>
+      {!p.lecture ? (
+        <FeuilleReinitialiser
+          visible={choixReinit}
+          onClose={() => setChoixReinit(false)}
+          t={t}
+          today={today}
+          donnees={donneesReinit}
+          santeLue={!!santeSuivi && Object.keys(santeSuivi).length > 0}
+          autrePersonne={!!p.personneId}
+          onPeriode={effacerPeriode}
+          onTout={toutReinitialiser}
+          onProgramme={reposerQuestions}
+        />
+      ) : null}
       {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose.
       // Le lecteur paysage est monté par WorkoutScreen lui-même. */}
       {/* « Programme recréé · Annuler » (et autres changements réversibles du programme). */}
