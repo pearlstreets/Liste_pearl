@@ -20,6 +20,8 @@ const ICONES = {
   programme: 'calendar-outline',
   photos: 'images-outline',
 };
+// Tuiles toujours dans le même ordre : rien ne bouge quand on change de période.
+const TUILES = ['seances', 'poids', 'eau', 'sommeil', 'kcal', 'humeur'];
 const TITRES = {
   jour: 'muscu.v2_today',
   semaine: 'muscu.td_week',
@@ -35,6 +37,8 @@ const nomPerte = (t, cle) => {
   if (cle === 'photos') return t('muscu.rz_photosMesures');
   return t(`suivi.g_${cle}`);
 };
+
+const majuscule = (x, lang) => (x ? x.charAt(0).toLocaleUpperCase(lang || undefined) + x.slice(1) : '');
 
 const VUES = { jour: 'suivi.vueJour', semaine: 'suivi.vueSemaine', mois: 'suivi.vueMois', annee: 'suivi.vueAnnee' };
 
@@ -136,7 +140,7 @@ export default function FeuilleReinitialiser({
     <Sheet
       visible={visible}
       onClose={fermer}
-      title={vu ? t(TITRES[vu.portee]) : t('muscu.rz_titre')}
+      title={vu ? t(TITRES[vu.portee]) : t('muscu.pr_enCoursReset')}
       footer={
         vu ? (
           <View>
@@ -203,46 +207,61 @@ export default function FeuilleReinitialiser({
         </View>
       ) : (
         <View>
-          <View style={[s.carte, s.periode]}>
-            <Segments
-              valeur={periode}
-              onChange={setPeriode}
-              options={PORTEES.map((p) => ({ cle: p, label: t(VUES[p]) }))}
-            />
-            <Text style={s.dates} maxFontSizeMultiplier={MAX_FONT}>
-              {vueP ? datesPeriode(periode, vueP.bornes, lang) : ''}
-            </Text>
-            <View style={s.contenu}>
-              {vide ? (
-                <Text style={s.rien} maxFontSizeMultiplier={MAX_FONT}>
-                  {t('muscu.rz_rien')}
-                </Text>
-              ) : (
-                vueP.pertes.map((x) => (
-                  <View key={x.cle} style={s.puce}>
-                    <Ionicons name={ICONES[x.cle]} size={16} color={A.ink} />
-                    <Text style={s.puceTxt} maxFontSizeMultiplier={MAX_FONT}>
-                      {`${nomPerte(t, x.cle)} · ${compte(x)}`}
-                    </Text>
-                  </View>
-                ))
-              )}
-            </View>
-            <TouchableOpacity
-              onPress={() => setChoisi(periode)}
-              disabled={vide}
-              activeOpacity={0.85}
-              accessibilityRole="button"
-              accessibilityState={{ disabled: vide }}
-              style={[s.effacer, vide && s.inactif]}
-            >
-              <Text style={s.effacerTxt} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
-                {t('common.clear')}
-              </Text>
-            </TouchableOpacity>
+          <Segments
+            valeur={periode}
+            onChange={setPeriode}
+            options={PORTEES.map((p) => ({ cle: p, label: t(VUES[p]) }))}
+          />
+          <Text style={s.dates} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={MAX_FONT}>
+            {vueP ? majuscule(datesPeriode(periode, vueP.bornes, lang), lang) : ''}
+          </Text>
+          <View style={s.grille}>
+            {TUILES.map((cle) => {
+              const x = vueP && vueP.pertes.find((p) => p.cle === cle);
+              return (
+                <View
+                  key={cle}
+                  style={[s.tuile, x && s.tuilePleine]}
+                  accessible
+                  accessibilityLabel={`${nomPerte(t, cle)}, ${x ? compte(x) : 0}`}
+                >
+                  <Ionicons name={ICONES[cle]} size={20} color={x ? MARCHE.terra : A.faint} />
+                  <Text
+                    style={[s.tuileN, !x && s.tuileVide]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.7}
+                    maxFontSizeMultiplier={MAX_FONT}
+                  >
+                    {x ? compte(x) : '0'}
+                  </Text>
+                  <Text
+                    style={s.tuileNom}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.7}
+                    maxFontSizeMultiplier={MAX_FONT}
+                  >
+                    {cle === 'kcal' ? t('muscu.rz_repas') : nomPerte(t, cle)}
+                  </Text>
+                </View>
+              );
+            })}
           </View>
+          <TouchableOpacity
+            onPress={() => setChoisi(periode)}
+            disabled={vide}
+            activeOpacity={0.85}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: vide }}
+            style={[s.effacer, vide && s.effacerVide]}
+          >
+            <Text style={[s.effacerTxt, vide && s.effacerTxtVide]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+              {vide ? t('muscu.rz_rien') : t('common.clear')}
+            </Text>
+          </TouchableOpacity>
 
-          <View style={s.carte}>
+          <View style={s.autres}>
             <Choix
               icone="refresh-outline"
               titre={t('muscu.rz_programme')}
@@ -278,39 +297,34 @@ const s = creerStyles(() => ({
   },
   filet: { borderTopWidth: 1, borderTopColor: MARCHE.border },
   choix: { flexDirection: 'row', alignItems: 'center', minHeight: 64, paddingVertical: ESPACE.m },
-  inactif: { opacity: 0.45 },
-  periode: { paddingVertical: ESPACE.l, marginBottom: ESPACE.m },
-  dates: { fontSize: 20, lineHeight: 26, fontWeight: '800', color: A.ink, marginTop: ESPACE.l },
-  // Hauteur de deux rangées : la fenêtre ne saute pas quand on change de période.
-  contenu: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignContent: 'flex-start',
-    gap: ESPACE.s,
-    minHeight: 80,
-    marginTop: ESPACE.s,
-  },
-  rien: { fontSize: 15, lineHeight: 20, color: A.muted },
-  puce: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    minHeight: 36,
+  dates: { fontSize: 22, lineHeight: 28, fontWeight: '800', color: A.ink, marginTop: ESPACE.xl, marginBottom: ESPACE.m },
+  grille: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: ESPACE.s },
+  tuile: {
+    width: '31.8%',
+    minHeight: 96,
+    justifyContent: 'center',
     paddingHorizontal: ESPACE.m,
-    borderRadius: RAYON.puce,
+    paddingVertical: ESPACE.m,
+    borderRadius: RAYON.bouton,
     backgroundColor: MARCHE.subtle,
   },
-  puceTxt: { flexShrink: 1, marginLeft: ESPACE.s, fontSize: 15, lineHeight: 20, fontWeight: '600', color: A.ink },
+  tuilePleine: { backgroundColor: MARCHE.terraSoft },
+  tuileN: { fontSize: 20, lineHeight: 26, fontWeight: '800', color: A.ink, marginTop: ESPACE.s, fontVariant: ['tabular-nums'] },
+  tuileVide: { color: A.faint },
+  tuileNom: { fontSize: 13, lineHeight: 18, color: A.muted },
   effacer: {
     height: TAILLES.bouton,
     borderRadius: RAYON.bouton,
-    borderWidth: 1.5,
-    borderColor: MARCHE.danger,
+    backgroundColor: MARCHE.danger,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: ESPACE.l,
     marginTop: ESPACE.l,
   },
-  effacerTxt: { ...TYPO.bouton, color: MARCHE.danger },
+  effacerVide: { backgroundColor: MARCHE.subtle },
+  effacerTxt: { ...TYPO.bouton, color: '#FFFFFF' },
+  effacerTxtVide: { color: A.muted },
+  autres: { marginTop: ESPACE.xl, borderTopWidth: 1, borderTopColor: MARCHE.border },
   pastille: {
     width: 40,
     height: 40,
@@ -320,7 +334,7 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     flexShrink: 0,
   },
-  pastilleDanger: { backgroundColor: MARCHE.subtle },
+  pastilleDanger: { backgroundColor: 'rgba(217,45,32,0.10)' },
   choixTextes: { flex: 1, minWidth: 0, marginHorizontal: ESPACE.m },
   choixTitre: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: A.ink },
   choixSous: { fontSize: 14, lineHeight: 19, color: A.muted, marginTop: 2 },

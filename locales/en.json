@@ -3244,7 +3244,7 @@
       "pr_enCoursReset": "Reset",
       "pr_enCoursResetTitle": "Reset this session?",
       "pr_enCoursResetText": "The sets logged in this session will be erased.",
-      "rz_titre": "What do you want to reset?",
+      "rz_repas": "Meals",
       "rz_mois": "This month",
       "rz_annee": "This year",
       "rz_tout": "Erase everything",
