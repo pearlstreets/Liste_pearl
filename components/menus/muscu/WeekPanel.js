@@ -41,7 +41,8 @@ import {
 } from '../../../lib/menus/muscuTraining';
 import { carteRepriseMuscu } from '../../../lib/menus/reprise';
 import CarteReprise from '../CarteReprise';
-import { hourLabel, waterGoalL, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
+import { hourLabel, verresEau, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
+import { eauViseeLe } from '../../../lib/menus/suivi';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
 import { stepFor } from '../../../lib/menus/muscuMontee';
 import {
@@ -532,8 +533,8 @@ export default function WeekPanel({
     );
   };
 
-  // Eau du jour (verres de 25 cl) vers l'objectif du jour (séance ou repos).
-  const waterGoal = waterGoalL(profile, isTrainDay);
+  // Eau du jour (verres de 25 cl) vers l'objectif du jour (séance ou repos), même règle que le suivi du jour.
+  const waterGoal = eauViseeLe(profile, log, dates[sel]);
   // Une source pour l'eau : le suivi du jour d'abord (MENUS_SUIVI), sinon la fiche Muscu ; addWaterGlass écrit
   // dans le suivi du jour, une seule fois par appui.
   const eauSuivi = suiviJour && Number.isFinite(suiviJour.eau) ? suiviJour.eau : null;
@@ -961,7 +962,7 @@ export default function WeekPanel({
       : null;
 
   // Eau du jour : verres de 25 cl (bleus, tous vert fluo à l'objectif), au plus 16 verres puis une barre.
-  const objectifVerres = waterGoal ? Math.max(1, Math.ceil(waterGoal / WATER_GLASS_L - 1e-9)) : 0;
+  const objectifVerres = verresEau(waterGoal);
   const eauAtteinte = objectifVerres > 0 && glasses >= objectifVerres;
   const nbVerres = Math.max(objectifVerres, glasses);
   const bleu = SOMBRE ? '#3E8FB5' : '#7DC4E8';

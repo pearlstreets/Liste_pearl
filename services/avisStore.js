@@ -16,7 +16,7 @@ async function feteCeJour(now) {
 }
 
 export const CLE_AVIS = 'MENUS_AVIS_STORE';
-/** Jour de la dernière fête (courses terminées) : l'usage installé attend un autre jour pour demander un avis. */
+/** Jour de la dernière fête (courses, eau, journée, palier) : usage installé et série attendent un autre jour. */
 export const CLE_FETE = 'MENUS_AVIS_FETE';
 
 async function lireEtat() {
@@ -54,7 +54,7 @@ export const paiementActif = () => paiements.size > 0;
 
 const jourDe = (now) => new Date(now).toDateString();
 let jourFete = null;
-/** Note une fête affichée maintenant : pas de demande d'avis juste après (demanderAvisSiOpportun). */
+/** Note une fête affichée maintenant : pas de demande d'avis juste après (demanderAvisSiOpportun, série). */
 export function noterFete(now = Date.now()) {
   jourFete = jourDe(now);
   AsyncStorage.setItem(CLE_FETE, jourFete).catch(() => {});
@@ -121,6 +121,8 @@ export async function demanderAvisApresMoment({ moment, serie = 0, now = Date.no
     if (!avisDisponible() || paiementActif()) return false;
     const e = await lireEtat();
     if (!doitDemanderAvisMoment({ ...e, moment, serie, paiementEnCours: paiementActif(), now })) return false;
+    // Série : jamais le jour d'une fête (grand palier, belle journée, médaille), un autre jour suffit.
+    if (moment === 'serie' && ((await feteCeJour(now)) || (await feteDuJour(now)))) return false;
     return await ouvrirFenetre(e, now);
   } catch {
     return false;

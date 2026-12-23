@@ -71,6 +71,11 @@ jest.mock('../components/menus/suivi/kit', () => {
     BarreFine: ({ valeur, max }) => R.createElement('hr', { title: `barre ${valeur}/${max}` }),
   };
 });
+jest.mock('../components/menus/suivi/AnimationsSuivi', () => {
+  const R = require('react');
+  const boite = ({ children }) => R.createElement('div', null, children);
+  return { CarteRebond: boite, CocheCascade: boite, RebondVerres: boite };
+});
 jest.mock('../components/menus/suivi/Graphiques', () => {
   const R = require('react');
   return {

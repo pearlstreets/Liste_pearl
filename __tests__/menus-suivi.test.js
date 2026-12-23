@@ -175,12 +175,12 @@ describe('jour effectif et objectifs', () => {
       train: { kcal: 2700, protein: 150, carbs: 300, fat: 80 },
       rest: { kcal: 2400, protein: 150, carbs: 250, fat: 80 },
     };
-    expect(S.objectifsJour(besoins, true)).toEqual({
+    expect(S.objectifsJour(besoins, true, 80, 0, 3.3)).toEqual({
       kcal: 2700,
       prot: 150,
       gluc: 300,
       lip: 80,
-      eauVerres: 13,
+      eauVerres: 14,
     });
     expect(S.objectifsJour(besoins, false).kcal).toBe(2400);
     expect(S.objectifsJour(null, false, 70)).toEqual({
@@ -209,6 +209,15 @@ describe('jour effectif et objectifs', () => {
     const b = S.accomplissements(jour, obj, { prevus: 2, entrainement: false });
     expect(b.n).toBe(4);
     expect(b.reussi).toBe(true);
+    // Trois coches sans les repas ou sans l'eau (repos, pesée) : pas un jour réussi.
+    expect(S.accomplissements({ ...jour, repas: [] }, obj, { entrainement: false })).toMatchObject({
+      n: 3,
+      reussi: false,
+    });
+    expect(S.accomplissements({ ...jour, eau: 7 }, obj, { prevus: 2 })).toMatchObject({
+      n: 3,
+      reussi: false,
+    });
   });
 });
 
