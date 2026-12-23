@@ -25,7 +25,7 @@ jest.mock('../services/api', () => ({
   apiJsonWithStatus: jest.fn(async () => ({ ok: false, status: 0 })),
 }));
 
-import { bornes, pertes } from '../lib/menus/reinitPeriode';
+import { bornes, datesPeriode, pertes } from '../lib/menus/reinitPeriode';
 import { cleanSuivi, effacerJours } from '../lib/menus/suivi';
 import { EXERCISES } from '../lib/menus/muscuExercises';
 import { mergeSync } from '../lib/menus/sync';
@@ -52,6 +52,17 @@ test('périodes : du premier jour à aujourd’hui', () => {
   expect(bornes('semaine', T)).toEqual({ debut: '2026-12-21', fin: T });
   expect(bornes('mois', T)).toEqual({ debut: '2026-12-01', fin: T });
   expect(bornes('annee', T)).toEqual({ debut: '2026-01-01', fin: T, annee: '2026' });
+});
+
+test('dates en clair de chaque période, dans la langue de l’app', () => {
+  const d = (p, l) => datesPeriode(p, bornes(p, T), l);
+  expect(d('jour', 'fr')).toBe('mercredi 23 décembre');
+  expect(d('semaine', 'fr')).toBe('21 décembre - 23 décembre');
+  expect(d('mois', 'fr')).toBe('décembre 2026');
+  expect(d('annee', 'fr')).toBe('2026');
+  expect(d('mois', 'de')).toBe('Dezember 2026');
+  // Lundi : la semaine n'a qu'un jour.
+  expect(datesPeriode('semaine', bornes('semaine', '2026-12-21'), 'fr')).toBe('lundi 21 décembre');
 });
 
 test('ce qui sera perdu : seulement ce qui existe, compté', () => {

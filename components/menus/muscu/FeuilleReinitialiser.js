@@ -1,5 +1,5 @@
-// Fenêtre « Réinitialiser » (demande du user du 23/12) : on choisit d'abord quoi (aujourd'hui, cette semaine, ce
-// mois, cette année, tout, ou le programme seulement), puis on voit exactement ce qui sera perdu et on confirme.
+// Fenêtre « Réinitialiser » (demande du user du 23/12). Une période (jour, semaine, mois, année) avec ses dates et ce
+// qu'elle contient, puis à part le programme seul et « tout ». Chaque effacement montre les pertes et se confirme.
 import React, { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -7,7 +7,8 @@ import { MARCHE, RAYON, ESPACE, TAILLES, TYPO } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { A, BlackButton, MAX_FONT, Sheet } from './kit';
-import { PORTEES, bornes, pertes } from '../../../lib/menus/reinitPeriode';
+import { Segments } from '../suivi/kit';
+import { PORTEES, bornes, datesPeriode, pertes } from '../../../lib/menus/reinitPeriode';
 
 const ICONES = {
   seances: 'barbell-outline',
@@ -35,17 +36,20 @@ const nomPerte = (t, cle) => {
   return t(`suivi.g_${cle}`);
 };
 
-function Choix({ titre, sous, danger, inactif, onPress }) {
+const VUES = { jour: 'suivi.vueJour', semaine: 'suivi.vueSemaine', mois: 'suivi.vueMois', annee: 'suivi.vueAnnee' };
+
+function Choix({ icone, titre, sous, danger, onPress }) {
   return (
     <TouchableOpacity
       onPress={onPress}
-      disabled={inactif}
       activeOpacity={0.8}
       accessibilityRole="button"
       accessibilityLabel={`${titre}, ${sous}`}
-      accessibilityState={{ disabled: !!inactif }}
-      style={[s.choix, inactif && s.inactif]}
+      style={s.choix}
     >
+      <View style={[s.pastille, danger && s.pastilleDanger]}>
+        <Ionicons name={icone} size={20} color={danger ? MARCHE.danger : A.ink} />
+      </View>
       <View style={s.choixTextes}>
         <Text style={[s.choixTitre, danger && s.danger]} maxFontSizeMultiplier={MAX_FONT}>
           {titre}
@@ -54,7 +58,7 @@ function Choix({ titre, sous, danger, inactif, onPress }) {
           {sous}
         </Text>
       </View>
-      {inactif ? null : <Ionicons name="chevron-forward" size={18} color={A.faint} />}
+      <Ionicons name="chevron-forward" size={18} color={A.faint} />
     </TouchableOpacity>
   );
 }
@@ -68,6 +72,7 @@ export default function FeuilleReinitialiser({
   visible,
   onClose,
   t,
+  lang,
   today,
   donnees,
   santeLue,
@@ -76,6 +81,7 @@ export default function FeuilleReinitialiser({
   onTout,
   onProgramme,
 }) {
+  const [periode, setPeriode] = useState('jour');
   const [choisi, setChoisi] = useState(null);
   const [enCours, setEnCours] = useState(false);
 
@@ -122,14 +128,9 @@ export default function FeuilleReinitialiser({
     onClose();
   };
 
-  const resume = (l) =>
-    l.length
-      ? l
-          .map((x) =>
-            x.cle === 'seances' ? t('suivi.seancesN', { count: x.n, n: x.n }) : nomPerte(t, x.cle)
-          )
-          .join(' · ')
-      : t('muscu.rz_rien');
+  const vueP = lignes.find((x) => x.portee === periode);
+  const vide = !vueP || !vueP.pertes.length;
+  const compte = (x) => (x.cle === 'seances' ? String(x.n) : t('muscu.rz_jours', { count: x.n }));
 
   return (
     <Sheet
@@ -184,7 +185,7 @@ export default function FeuilleReinitialiser({
                 </Text>
                 {x.n ? (
                   <Text style={s.perteN} maxFontSizeMultiplier={MAX_FONT}>
-                    {x.cle === 'seances' ? x.n : t('muscu.rz_jours', { count: x.n })}
+                    {compte(x)}
                   </Text>
                 ) : null}
               </View>
@@ -201,19 +202,49 @@ export default function FeuilleReinitialiser({
           ) : null}
         </View>
       ) : (
-        <View style={s.carte}>
-          {lignes.map((x, i) => (
-            <View key={x.portee} style={i > 0 && s.filet}>
-              <Choix
-                titre={t(TITRES[x.portee])}
-                sous={resume(x.pertes)}
-                inactif={!x.pertes.length}
-                onPress={() => setChoisi(x.portee)}
-              />
+        <View>
+          <View style={[s.carte, s.periode]}>
+            <Segments
+              valeur={periode}
+              onChange={setPeriode}
+              options={PORTEES.map((p) => ({ cle: p, label: t(VUES[p]) }))}
+            />
+            <Text style={s.dates} maxFontSizeMultiplier={MAX_FONT}>
+              {vueP ? datesPeriode(periode, vueP.bornes, lang) : ''}
+            </Text>
+            <View style={s.contenu}>
+              {vide ? (
+                <Text style={s.rien} maxFontSizeMultiplier={MAX_FONT}>
+                  {t('muscu.rz_rien')}
+                </Text>
+              ) : (
+                vueP.pertes.map((x) => (
+                  <View key={x.cle} style={s.puce}>
+                    <Ionicons name={ICONES[x.cle]} size={16} color={A.ink} />
+                    <Text style={s.puceTxt} maxFontSizeMultiplier={MAX_FONT}>
+                      {`${nomPerte(t, x.cle)} · ${compte(x)}`}
+                    </Text>
+                  </View>
+                ))
+              )}
             </View>
-          ))}
-          <View style={s.filet}>
+            <TouchableOpacity
+              onPress={() => setChoisi(periode)}
+              disabled={vide}
+              activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: vide }}
+              style={[s.effacer, vide && s.inactif]}
+            >
+              <Text style={s.effacerTxt} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+                {t('common.clear')}
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={s.carte}>
             <Choix
+              icone="refresh-outline"
               titre={t('muscu.rz_programme')}
               sous={t('muscu.rz_programmeSous')}
               onPress={() => {
@@ -221,14 +252,15 @@ export default function FeuilleReinitialiser({
                 onProgramme();
               }}
             />
-          </View>
-          <View style={s.filet}>
-            <Choix
-              danger
-              titre={t('muscu.rz_tout')}
-              sous={t('muscu.rz_toutSous')}
-              onPress={() => setChoisi('tout')}
-            />
+            <View style={s.filet}>
+              <Choix
+                danger
+                icone="trash-outline"
+                titre={t('muscu.rz_tout')}
+                sous={t('muscu.rz_toutSous')}
+                onPress={() => setChoisi('tout')}
+              />
+            </View>
           </View>
         </View>
       )}
@@ -247,7 +279,49 @@ const s = creerStyles(() => ({
   filet: { borderTopWidth: 1, borderTopColor: MARCHE.border },
   choix: { flexDirection: 'row', alignItems: 'center', minHeight: 64, paddingVertical: ESPACE.m },
   inactif: { opacity: 0.45 },
-  choixTextes: { flex: 1, minWidth: 0, marginRight: ESPACE.s },
+  periode: { paddingVertical: ESPACE.l, marginBottom: ESPACE.m },
+  dates: { fontSize: 20, lineHeight: 26, fontWeight: '800', color: A.ink, marginTop: ESPACE.l },
+  // Hauteur de deux rangées : la fenêtre ne saute pas quand on change de période.
+  contenu: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignContent: 'flex-start',
+    gap: ESPACE.s,
+    minHeight: 80,
+    marginTop: ESPACE.s,
+  },
+  rien: { fontSize: 15, lineHeight: 20, color: A.muted },
+  puce: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 36,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.puce,
+    backgroundColor: MARCHE.subtle,
+  },
+  puceTxt: { flexShrink: 1, marginLeft: ESPACE.s, fontSize: 15, lineHeight: 20, fontWeight: '600', color: A.ink },
+  effacer: {
+    height: TAILLES.bouton,
+    borderRadius: RAYON.bouton,
+    borderWidth: 1.5,
+    borderColor: MARCHE.danger,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: ESPACE.l,
+    marginTop: ESPACE.l,
+  },
+  effacerTxt: { ...TYPO.bouton, color: MARCHE.danger },
+  pastille: {
+    width: 40,
+    height: 40,
+    borderRadius: RAYON.puce,
+    backgroundColor: MARCHE.terraSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  pastilleDanger: { backgroundColor: MARCHE.subtle },
+  choixTextes: { flex: 1, minWidth: 0, marginHorizontal: ESPACE.m },
   choixTitre: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: A.ink },
   choixSous: { fontSize: 14, lineHeight: 19, color: A.muted, marginTop: 2 },
   danger: { color: MARCHE.danger },

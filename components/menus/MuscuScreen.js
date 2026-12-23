@@ -103,7 +103,7 @@ function Squelette() {
 }
 
 function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
-  const { ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe, effacerPeriode } =
+  const { lang, ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe, effacerPeriode } =
     useMuscu();
   // Section commencée : mesures renseignées (anciennes fiches) ou programme déjà créé (le démarrage ne
   // demande plus sexe, âge, taille ni poids).
@@ -539,6 +539,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
           visible={choixReinit}
           onClose={() => setChoixReinit(false)}
           t={t}
+          lang={lang}
           today={today}
           donnees={donneesReinit}
           santeLue={!!santeSuivi && Object.keys(santeSuivi).length > 0}
