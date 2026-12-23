@@ -19,7 +19,9 @@
 // (comme une pile). Le bouton retour d'Android ferme la derniere ouverte.
 // `figer` (paiement) : la fenetre garde, tant qu'elle reste ouverte, le mode
 // de son ouverture. Pliage ou depliage en cours de route : elle n'est jamais
-// remontee (saisie de carte gardee, aucun paiement relance).
+// remontee (saisie de carte gardee, aucun paiement relance). Pareil pour la
+// connexion et les formulaires. Une page figee ouverte deplie reste affichee
+// par-dessus l'ecran une fois plie.
 //
 // Chaque moitie garde le design du telephone : App.js ne lit aucune taille
 // d'ecran (tout est en flex et en tailles fixes), une moitie de ~420 dp se
@@ -84,11 +86,15 @@ let echelleCourante = 1;
 // KeyboardAvoidingView compare sa place (en points de l'app, donc agrandis)
 // a la position du clavier (en points de l'ecran) : sur un ecran agrandi, la
 // position du clavier est ramenee en points de l'app, sinon le champ saisi
-// reste sous le clavier.
+// reste sous le clavier. `sansEchelle` : champ dans une Modal de react-native
+// (fenetre a part, jamais agrandie), la position du clavier est deja la bonne.
 const hauteurClavierOrigine = KeyboardAvoidingView?.prototype?._relativeKeyboardHeight;
 if (hauteurClavierOrigine) {
   KeyboardAvoidingView.prototype._relativeKeyboardHeight = function (clavier) {
-    if (echelleCourante === 1 || !clavier) return hauteurClavierOrigine.call(this, clavier);
+    // Android, clavier ferme : React Native annonce un clavier de hauteur 0
+    // au-dessus des barres du systeme, et laissait une marge vide en bas.
+    if (Platform.OS === 'android' && clavier && !clavier.height) return 0;
+    if (echelleCourante === 1 || !clavier || this.props.sansEchelle) return hauteurClavierOrigine.call(this, clavier);
     return hauteurClavierOrigine.call(this, {
       ...clavier,
       screenX: clavier.screenX / echelleCourante,
@@ -100,17 +106,24 @@ if (hauteurClavierOrigine) {
 }
 
 // Contenu dessine `echelle` fois plus gros, sur tout l'ecran : il est mis en
-// page sur l'ecran divise par `echelle`, puis agrandi.
+// page sur l'ecran divise par `echelle`, puis agrandi. Toujours les deux View,
+// meme sans agrandissement : changer d'echelle (fenetre redimensionnee) ne
+// remonte pas l'app.
 function Agrandi({ echelle, width, height, children }) {
-  if (echelle === 1) return children;
+  const normal = echelle === 1;
   return (
-    <View style={styles.agrandi}>
+    <View collapsable={false} style={normal ? styles.plein : styles.agrandi}>
       <View
-        style={{
-          width: width / echelle,
-          height: height / echelle,
-          transform: [{ scale: echelle }],
-        }}
+        collapsable={false}
+        style={
+          normal
+            ? styles.plein
+            : {
+                width: width / echelle,
+                height: height / echelle,
+                transform: [{ scale: echelle }],
+              }
+        }
       >
         {children}
       </View>
@@ -172,7 +185,8 @@ export function DeuxEcrans({ children }) {
   const echelle = echelleDe(Platform.OS, width, height);
   echelleCourante = echelle;
   const moitie = Math.floor(width / echelle / 2);
-  const pages = horsModale ? ouverts.filter((e) => e.page) : [];
+  // Plie : seules les pages figees (ouvertes deplie) restent affichees.
+  const pages = ouverts.filter((e) => e.page && (horsModale || e.fige));
   const pageVisible = pages[pages.length - 1];
   const rendrePages = () =>
     pages.map((p) => (
@@ -192,36 +206,27 @@ export function DeuxEcrans({ children }) {
         </View>
       ));
 
-  // L'app reste au meme endroit de l'arbre plie ou deplie : rien n'est
-  // remonte au pliage.
-  if (colonne) {
-    // Portrait : les pages s'empilent par-dessus l'ecran.
-    return (
-      <HoteContext.Provider value={valeur}>
-        <Agrandi echelle={echelle} width={width} height={height}>
-          <View style={styles.racine}>
-            <View style={[styles.cote, styles.plein]}>
-              {children}
-              {fenetres(null)}
-              {rendrePages()}
-            </View>
-          </View>
-        </Agrandi>
-      </HoteContext.Provider>
-    );
-  }
-
+  // L'app et les pages restent au meme endroit de l'arbre plie, deplie ou en
+  // colonne : rien n'est remonte au pliage ni a la rotation. Hors deplie, les
+  // pages s'empilent par-dessus l'ecran ; telephone sans page : rien de plus.
+  const avecPages = horsModale || pages.length > 0;
+  let styleGauche = styles.plein;
+  if (deplie) styleGauche = [styles.cote, { width: moitie }];
+  else if (avecPages) styleGauche = [styles.cote, styles.plein];
   return (
     <HoteContext.Provider value={valeur}>
       <Agrandi echelle={echelle} width={width} height={height}>
         <View style={styles.racine}>
-          <View style={deplie ? [styles.cote, { width: moitie }] : styles.plein}>
+          <View style={styleGauche}>
             {children}
             {fenetres(null)}
           </View>
-          {deplie ? (
-            <View style={[styles.cote, styles.droite]}>
-              {!pageVisible ? (
+          {avecPages ? (
+            <View
+              pointerEvents="box-none"
+              style={[styles.cote, deplie ? styles.droite : StyleSheet.absoluteFill]}
+            >
+              {deplie && !pageVisible ? (
                 <View style={[StyleSheet.absoluteFill, styles.repos]}>
                   <Image
                     source={require('../assets/logo-repos.png')}
@@ -262,6 +267,10 @@ export default function Modal({ page, figer, ...props }) {
   else if (modeFige.current === null) modeFige.current = enMoitieMaintenant;
   const enMoitie = modeFige.current === null ? enMoitieMaintenant : modeFige.current;
   const estPage = !!page || !props.transparent;
+  // Figee en Modal native : les fenetres ouvertes depuis son contenu restent
+  // natives aussi, sinon elles s'ouvriraient dessous, dans l'arbre de l'app.
+  const natifFige = useRef(false);
+  if (visible) natifFige.current = modeFige.current === false;
 
   // A chaque rendu : le contenu suit l'etat de l'ecran qui l'a ouvert.
   useLayoutEffect(() => {
@@ -273,6 +282,7 @@ export default function Modal({ page, figer, ...props }) {
     hote.poser({
       id: id.current,
       page: estPage,
+      fige: !!figer,
       parent: estPage ? null : parent,
       onRequestClose: props.onRequestClose,
       // Rendu ailleurs dans l'arbre : la navigation de l'ecran d'origine suit.
@@ -301,7 +311,14 @@ export default function Modal({ page, figer, ...props }) {
   }, [enMoitie, visible]);
 
   if (enMoitie) return null;
-  return <ModalNative {...props} />;
+  if (!figer) return <ModalNative {...props} />;
+  return (
+    <ModalNative {...props}>
+      <HoteContext.Provider value={natifFige.current ? null : hote}>
+        {props.children}
+      </HoteContext.Provider>
+    </ModalNative>
+  );
 }
 
 // Ecran d'avant l'app (choix de la langue) : une colonne au milieu deplie,

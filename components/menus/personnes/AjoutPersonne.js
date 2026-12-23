@@ -150,6 +150,7 @@ export default function AjoutPersonne({ p, onClose }) {
       {/* Fenêtre sous la barre d'état (statusBarTranslucent) : la feuille ne monte jamais sous l'heure ou l'encoche. */}
       <View ref={racine} style={{ flex: 1, paddingBottom: leveeClavier }}>
         <KeyboardAvoidingView
+          sansEchelle
           style={[s.fond, { paddingTop: insets.top + 8 }]}
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >

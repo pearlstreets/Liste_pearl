@@ -47,7 +47,7 @@ export default function ModaleEditionProfil({ visible, profile, onClose, onDismi
   const zones = useSafeAreaInsets();
 
   return (
-    <Modal onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
+    <Modal figer onRequestClose={onClose} onDismiss={onDismiss} visible={visible} animationType="slide">
       <Animated.View style={[profStyles.modalGlisser, glisser.style]}>
         <SafeAreaView style={profStyles.modalScreen} edges={[]}>
           <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
