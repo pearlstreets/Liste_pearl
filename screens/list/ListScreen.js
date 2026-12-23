@@ -29,7 +29,7 @@ import { fusionnerArticles, fusionnerSynchro, majusculeInitiale } from "../../li
 import { reconcilierListes } from "../../lib/listesCompte";
 import { onMenusRemoteChange } from "../../services/menusRemoteRegistre";
 import { flushMenusSync } from "../../services/menusSync";
-import { scanListPhoto } from "../../services/listScan";
+import { scanListPhoto, SCAN_TAILLE_MAX } from "../../services/listScan";
 import { choisirPhoto } from "../../services/photoIA";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
@@ -876,7 +876,7 @@ export default function ListScreen() {
   // --- Scan : photo lue par le serveur, articles proposés dans une feuille ---
   const ouvrirScan = () => { if (!readOnly && !scanBusy) setFeuilleActive('choixScan'); };
   const photoDeGalerie = async () => {
-    const r = await choisirPhoto('galerie');
+    const r = await choisirPhoto('galerie', SCAN_TAILLE_MAX);
     if (r.statut === 'ok') return r.uri;
     if (r.statut === 'refuse') Alert.alert(t('listScreen.scan'), t('photo.permission'));
     else if (r.statut !== 'annule') Alert.alert(t('listScreen.scan'), t('listScreen.scanImage'));
