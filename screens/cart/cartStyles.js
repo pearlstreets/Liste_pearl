@@ -237,7 +237,7 @@ export const cartStyles = creerStyles(() => ({
   stepLabel: { fontSize: 15 },
   stepLabelOn: { fontWeight: '700', color: THEME.ink },
   stepLabelOff: { fontWeight: '600', color: THEME.faint },
-  trackerSummaryScroll: { marginTop: 16, marginHorizontal: TAILLES.marge, maxHeight: 240 },
+  trackerSummary: { marginTop: 16, marginHorizontal: TAILLES.marge },
   trackerSummaryCard: { padding: 16, backgroundColor: THEME.subtle, borderRadius: 16 },
   trackerSummaryTitle: { fontSize: 13, fontWeight: '600', color: THEME.muted, marginBottom: 12 },
   trackerShopRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 4 },
@@ -248,5 +248,9 @@ export const cartStyles = creerStyles(() => ({
   trackerTotalRow: { borderTopWidth: 1, borderTopColor: THEME.border, marginTop: 8, paddingTop: 12, flexDirection: 'row', justifyContent: 'space-between' },
   trackerTotalLabel: { fontSize: 15, fontWeight: '600', color: THEME.ink },
   trackerTotalValue: { fontSize: 15, fontWeight: '600', color: THEME.brand },
+  prevenirCarte: { marginTop: 12, marginHorizontal: TAILLES.marge, padding: 16, backgroundColor: THEME.card, borderRadius: TAILLES.rayonCarte, borderWidth: 1, borderColor: THEME.border },
+  prevenirTxt: { fontSize: 15, fontWeight: '600', color: THEME.ink, textAlign: 'center' },
+  prevenirBtn: { marginTop: 12, minHeight: 44, paddingVertical: 8, paddingHorizontal: 16, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.border, backgroundColor: THEME.subtle, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  prevenirBtnTxt: { color: THEME.ink, ...TYPO.bouton, marginStart: 8, flexShrink: 1 },
   trackerFooter: { paddingHorizontal: TAILLES.marge, paddingTop: 16, paddingBottom: Platform.OS === 'ios' ? 34 : 16 },
 }));

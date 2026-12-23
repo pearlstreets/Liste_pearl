@@ -192,6 +192,43 @@ describe('autorisation', () => {
   });
 });
 
+describe('proposition « Me prévenir »', () => {
+  const jamais = { status: 'undetermined', granted: false, canAskAgain: true };
+
+  test('première commande, puis la suivante, jamais une troisième ; le système n’est pas sollicité', async () => {
+    mockPerm = jamais;
+    expect(await push.proposerPermission('#1')).toBe(true);
+    expect(await push.proposerPermission('#1')).toBe(true); // écran remonté : même commande
+    expect(await push.proposerPermission('#2')).toBe(true);
+    expect(await push.proposerPermission('#3')).toBe(false);
+    expect(mockNotif.requestPermissionsAsync).not.toHaveBeenCalled();
+  });
+
+  test('Android 13 jamais demandé (« denied », encore demandable) : proposé', async () => {
+    mockPerm = { status: 'denied', granted: false, canAskAgain: true };
+    expect(await push.proposerPermission('#1')).toBe(true);
+  });
+
+  test('réponse déjà donnée : jamais proposé', async () => {
+    expect(await push.proposerPermission('#1')).toBe(false); // accordée
+    mockPerm = { status: 'denied', granted: false, canAskAgain: false };
+    expect(await push.proposerPermission('#1')).toBe(false);
+    mockPerm = jamais;
+    mockNotif.requestPermissionsAsync.mockResolvedValueOnce({ status: 'denied', granted: false });
+    await push.demanderPermission();
+    expect(await push.proposerPermission('#1')).toBe(false);
+    push._resetPushDirectForTests();
+    expect(await push.proposerPermission('#1')).toBe(false);
+  });
+
+  test('mémoire illisible ou commande sans numéro : pas de proposition', async () => {
+    mockPerm = jamais;
+    mockStore.set(push.CLE_PROPOSITIONS, '{');
+    expect(await push.proposerPermission('#1')).toBe(false);
+    expect(await push.proposerPermission(undefined)).toBe(false);
+  });
+});
+
 describe('retrait', () => {
   const avecCle = async () => {
     await push.enregistrerAppareil();
