@@ -66,7 +66,7 @@ import { getTexts } from '../../lib/menus/recipes';
 import { usePearlShops, openShopFromMenus } from './usePearl';
 import { IngredientThumb } from './RecipeVisual';
 import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_LISTE } from '../../app/onglets';
-import { acheterIngredients, optionsDeChoix } from '../../lib/menus/acheterIngredients';
+import { acheterIngredients, choixRestant, optionsDeChoix } from '../../lib/menus/acheterIngredients';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import {
@@ -382,7 +382,14 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     () => chooseProducts(activeLines, pearl.byKey, tri, picks, optionsDeChoix(tri)),
     [activeLines, pearl, tri, picks]
   );
-  const basket = useMemo(() => basketTotals(chosen), [chosen]);
+  // Déjà acheté ou au panier : hors du total à commander, le bouton ouvre alors le panier.
+  const [restes, setRestes] = useState(() => new Map());
+  const [panierVu, setPanierVu] = useState(0);
+  const basket = useMemo(() => basketTotals(choixRestant(chosen, restes)), [chosen, restes]);
+  const nAuPanier = useMemo(
+    () => activeLines.filter((l) => restes.has(l.key) && restes.get(l.key).auPanier).length,
+    [activeLines, restes]
+  );
 
   // Les listes peuvent changer pendant que l'on est ailleurs : on relit à chaque retour sur l'onglet.
   useEffect(() => {
@@ -401,6 +408,24 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     return (l && l.name) || t('shop.defaultList');
   }, [lists, listId, t]);
 
+  const { suiviCourses, besoinsCourses, retraitCourses } = m;
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener('CART_UPDATED', () => setPanierVu((n) => n + 1));
+    return () => sub.remove();
+  }, []);
+  useEffect(() => {
+    if (!activeLines.length || !suiviCourses) return undefined;
+    let alive = true;
+    suiviCourses(listId)
+      .reste(activeLines)
+      .then(
+        (l) => alive && setRestes(new Map(l.map((r) => [r.key, r]))),
+        () => {}
+      );
+    return () => {
+      alive = false;
+    };
+  }, [activeLines, listId, added, focused, ordering, panierVu, suiviCourses, retraitCourses]);
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -410,7 +435,8 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           listId,
           activeLines,
           (l) => texts.ingredientName(l.key),
-          (m.plan && m.plan.weekStart) || null
+          (m.plan && m.plan.weekStart) || null,
+          besoinsCourses
         );
         if (diff.length === 0) return alive && setState({ kind: 'already', count: 0 });
         const some = diff.length < activeLines.length;
@@ -426,7 +452,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     return () => {
       alive = false;
     };
-  }, [activeLines, listId, added, focused, texts, m.plan]);
+  }, [activeLines, listId, added, focused, texts, m.plan, ordering, panierVu, besoinsCourses, retraitCourses]);
 
   const doSend = useCallback(
     async (lines) => {
@@ -511,6 +537,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           lines: activeLines,
           chosen,
           out,
+          suivi: m.suiviCourses(listId),
           envoyerALaListe: (lignes) => m.sendToList(listId, lignes),
         });
         if (!r.ok) throw new Error('panier');
@@ -577,7 +604,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
     if (vue === 'recette') {
       // Recettes maison (« Je le fais ») après celles du plan : leurs ingrédients sous leur nom.
       // Une recette déjà au plan garde sa place et ses couverts (pas d'étiquette « fait maison »).
-      const auPlan = planRecipes(m.plan, m.profile);
+      const auPlan = planRecipes(m.plan, m.profile, { depuis: m.depuisCourses });
       const ids = new Set(auPlan.map((r) => r.recipeId));
       const maison = Array.isArray(shopping.made)
         ? shopping.made.map((x) => x.recipeId).filter((id) => !ids.has(id))
@@ -590,7 +617,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
       }));
     }
     return shopping.byAisle.map((g) => ({ aisle: g.aisle, total: g.totalEur, data: g.lines }));
-  }, [shopping, vue, m.plan, m.profile]);
+  }, [shopping, vue, m.plan, m.profile, m.depuisCourses]);
 
   const qtyLabels = useMemo(
     () => ({
@@ -1011,14 +1038,25 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
             onFin={() => setAnnulFrigo(null)}
             style={s.toastBarre}
           />
+        ) : m.retraitCourses ? (
+          <ToastAnnuler
+            key={m.retraitCourses.at}
+            message={t('courses.retires', { count: m.retraitCourses.n })}
+            onFin={m.finRetraitCourses}
+            style={s.toastBarre}
+          />
         ) : null}
-        {vue === 'recette' && basket.count > 0 ? (
+        {vue === 'recette' && (basket.count > 0 || nAuPanier > 0) ? (
           <>
             <BoutonNoir
               icon="bag-handle-outline"
-              label={t('courses.order', { total: formatEur(basket.total, lang) })}
+              label={
+                basket.count > 0
+                  ? t('courses.order', { total: formatEur(basket.total, lang) })
+                  : t('courses.auPanier', { count: nAuPanier })
+              }
               disabled={ordering}
-              onPress={() => askBasics('cart')}
+              onPress={() => (basket.count > 0 ? askBasics('cart') : allerA(navigation, 'cart'))}
             />
             <TouchableOpacity
               activeOpacity={0.7}

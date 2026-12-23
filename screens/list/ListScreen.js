@@ -55,6 +55,8 @@ import { articlesDictes } from '../../lib/dicteeTexte';
 import { peekShops, hydrateShops } from '../../lib/shopsCache';
 import { prendrePartage, onPartage, partageEnAttente } from '../../lib/partageEntrant';
 import { alerteApresFenetre } from '../../lib/natif/alerteApresFenetre';
+import { noterAchetes } from '../../lib/menus/listBridge';
+import { creerAchetesEffaces, sansAchetes } from './achetesEffaces';
 import {
   articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
@@ -135,6 +137,7 @@ export default function ListScreen() {
   const [selection, setSelection] = useState(null);
   // Suppression d'articles : immédiate, « Annuler » pendant 5 s.
   const [annulation, setAnnulation] = useState(null); // { retires, listId, n }
+  const [achetesEffaces] = useState(() => creerAchetesEffaces(noterAchetes));
   // État de la synchro de « Ma liste » avec le compte : null | 'envoi' | 'ok' | 'erreur'.
   const [etatSynchro, setEtatSynchro] = useState(null);
   const enteteInputRef = React.useRef(null);
@@ -700,6 +703,8 @@ export default function ListScreen() {
   useEffect(() => {
     const sub = AppState.addEventListener('change', (etat) => {
       if (etat !== 'active') persistanceRef.current.vider();
+      // App quittée : « Annuler » se ferme, les achats effacés sont notés tout de suite.
+      if (etat === 'background') { achetesEffaces.confirmer(); setAnnulation(sansAchetes); }
     });
     return () => { sub.remove(); persistanceRef.current.vider(); };
   }, []);
@@ -721,8 +726,9 @@ export default function ListScreen() {
     // valeur stockée a changé ailleurs (ajout au panier qui raye, onglet Menus).
     rechargerSiChangeRef.current();
     // Écran quitté : l'écriture en attente part tout de suite (panier, Menus la relisent).
-    return () => { persistanceRef.current.vider(); };
-  }, []));
+    // « Annuler » se ferme aussi : Menus doit voir les achats effacés.
+    return () => { persistanceRef.current.vider(); achetesEffaces.confirmer(); setAnnulation(sansAchetes); };
+  }, [achetesEffaces]));
   // Ajout au panier (articles rayés) ou écriture venue d'ailleurs : recharge explicite.
   useEffect(() => {
     const sub = DeviceEventEmitter.addListener('CART_UPDATED', () => { rechargerSiChangeRef.current(); });
@@ -906,14 +912,19 @@ export default function ListScreen() {
     if (readOnly) return;
     const { items: gardes, retires } = retirerArticles(itemsRef.current, doitRetirer);
     if (retires.length === 0) return;
+    // Achetés venus des menus : les courses de la semaine ne les redemandent pas (noté une fois « Annuler » passé).
+    achetesEffaces.effacer(activeListIdRef.current, retires.map((r) => r.item));
     setItems(gardes);
     setAnnulation({ retires, listId: activeListIdRef.current, n: Date.now() });
   };
   useEffect(() => {
+    // « Annuler » n'est plus proposé pour une suppression : les achats effacés sont notés.
+    if (!annulation || !annulation.retires) achetesEffaces.confirmer();
     if (!annulation) return undefined;
     const tm = setTimeout(() => setAnnulation(null), 5000);
     return () => clearTimeout(tm);
-  }, [annulation]);
+  }, [annulation, achetesEffaces]);
+  useEffect(() => () => achetesEffaces.confirmer(), [achetesEffaces]);
   const annulerSuppression = () => {
     const a = annulation;
     setAnnulation(null);
@@ -921,6 +932,7 @@ export default function ListScreen() {
     // Liste partagée modifiable : l'annulation renvoie l'article au serveur.
     if (a.restaurer) { a.restaurer(); return; }
     if (a.listId !== activeListIdRef.current || viewingShareIdRef.current != null) return;
+    achetesEffaces.annuler();
     setItems(prev => restaurerArticles(prev, a.retires));
   };
   // Autre liste affichée : plus d'annulation possible ni de mode sélection.
