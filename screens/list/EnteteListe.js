@@ -202,7 +202,7 @@ export default function EnteteListe({
               accessibilityLabel={ecoute ? t('natif.dicteeArreter') : t('natif.dicter')}
               accessibilityState={{ selected: ecoute }}
               hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-              <Ionicons name={ecoute ? 'mic' : 'mic-outline'} size={18} color={ecoute ? MARCHE.surAccent : MARCHE.accent} />
+              <Ionicons name={ecoute ? 'mic' : 'mic-outline'} size={18} color={ecoute ? MARCHE.surAccent : THEME.ink} />
             </TouchableOpacity>
           )}
           {onScanCode && (
@@ -249,14 +249,14 @@ const heros = creerStyles(() => ({
   anneauTxt: { color: MARCHE.accent, fontSize: 16, fontWeight: '800', fontVariant: ['tabular-nums'] },
 }));
 
-// Champ d'ajout en pilule : micro dans un rond sombre, code-barres dans un rond gris,
+// Champ d'ajout en pilule : micro dans un rond blanc, code-barres dans un rond gris,
 // « + » dans un rond vert fluo.
 const ROND_CHAMP = 36;
 const pilule = creerStyles(() => ({
   champ: { flex: 1, height: TAILLES.champ + 4, flexDirection: 'row', alignItems: 'center', backgroundColor: THEME.card, borderRadius: (TAILLES.champ + 4) / 2, borderWidth: 1, borderColor: THEME.borderInput, paddingStart: 18, paddingEnd: 6 },
   saisie: { flex: 1, height: '100%', fontSize: 15, color: THEME.ink, paddingVertical: 0 },
   rond: { width: ROND_CHAMP, height: ROND_CHAMP, minWidth: ROND_CHAMP, borderRadius: ROND_CHAMP / 2, flexShrink: 0, alignItems: 'center', justifyContent: 'center', marginStart: 6 },
-  micro: { backgroundColor: '#14211A' },
+  micro: { backgroundColor: THEME.card },
   microOn: { backgroundColor: MARCHE.accent },
   gris: { backgroundColor: THEME.subtle },
   ajout: { backgroundColor: MARCHE.accent },

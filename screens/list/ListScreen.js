@@ -29,7 +29,8 @@ import { fusionnerArticles, fusionnerSynchro, majusculeInitiale } from "../../li
 import { reconcilierListes } from "../../lib/listesCompte";
 import { onMenusRemoteChange } from "../../services/menusRemoteRegistre";
 import { flushMenusSync } from "../../services/menusSync";
-import { scanListPhoto } from "../../services/listScan";
+import { scanListPhoto, SCAN_TAILLE_MAX } from "../../services/listScan";
+import { choisirPhoto } from "../../services/photoIA";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { DragWrap } from "../../components/commun/DragWrap";
@@ -45,6 +46,7 @@ import FeuilleListes from "./FeuilleListes";
 import FeuillePartage from "./FeuillePartage";
 import FeuilleEdition from "./FeuilleEdition";
 import FeuilleScan from "./FeuilleScan";
+import FeuilleChoixScan from "./FeuilleChoixScan";
 import MenuListe from "./MenuListe";
 import { creerStyles } from '../../components/ui/apparence';
 import { useCurrency } from '../../components/commun/devise';
@@ -872,9 +874,17 @@ export default function ListScreen() {
   };
 
   // --- Scan : photo lue par le serveur, articles proposés dans une feuille ---
-  const lancerScan = async () => {
+  const ouvrirScan = () => { if (!readOnly && !scanBusy) setFeuilleActive('choixScan'); };
+  const photoDeGalerie = async () => {
+    const r = await choisirPhoto('galerie', SCAN_TAILLE_MAX);
+    if (r.statut === 'ok') return r.uri;
+    if (r.statut === 'refuse') Alert.alert(t('listScreen.scan'), t('photo.permission'));
+    else if (r.statut !== 'annule') Alert.alert(t('listScreen.scan'), t('listScreen.scanImage'));
+    return null;
+  };
+  const lancerScan = async (source) => {
     if (readOnly || scanBusy) return;
-    const uri = await openCamera();
+    const uri = source === 'galerie' ? await photoDeGalerie() : await openCamera();
     if (!uri) return;
     setScanBusy(true);
     const res = await scanListPhoto(uri, langueListe);
@@ -1713,7 +1723,7 @@ export default function ListScreen() {
       nomListe={readOnly ? (activeShared.nom || activeShared.owner?.name || t('tabs.myList')) : activeListName}
       nbArticles={sourceItems.filter(Boolean).length} nbAchetes={nbAchetes} etatSynchro={etatSynchroTexte} nbAcces={granted.accepted.length}
       nbDemandes={isLoggedIn ? shareRequests.length : 0}
-      onOuvrirListes={() => setFeuilleActive('listes')} onScanner={lancerScan} scanBusy={scanBusy}
+      onOuvrirListes={() => setFeuilleActive('listes')} onScanner={ouvrirScan} scanBusy={scanBusy}
       onPartage={(activeListId === DEFAULT_LIST_ID || isLoggedIn || activeItems.length > 0) ? () => ouvrirPartage(activeListId === DEFAULT_LIST_ID && isLoggedIn && shareRequests.length === 0) : null}
       onMenu={() => setFeuilleActive('menu')} onAjouter={addFromInput} inputRef={enteteInputRef}
       dicteePossible={dicteePossible} langue={langueListe} onDicteeFinie={surDicteeFinie}
@@ -1784,6 +1794,14 @@ export default function ListScreen() {
           dicteePossible={dicteePossible} langue={langueListe} />
       );
     }
+    if (f === 'choixScan') {
+      return (
+        <FeuilleChoixScan t={t} onFermer={fermerFeuille}
+          onCode={scanCodePossible ? () => fermerPuis(() => setScanCodeOuvert(true)) : undefined}
+          onPhoto={() => fermerPuis(() => lancerScan('camera'))}
+          onGalerie={() => fermerPuis(() => lancerScan('galerie'))} />
+      );
+    }
     if (f === 'scan') {
       return (
         <FeuilleScan t={t} scanArticles={scanArticles} setScanArticles={setScanArticles} scanCoches={scanCoches} ajouterScan={ajouterScan}
@@ -1827,7 +1845,7 @@ export default function ListScreen() {
                   <Ionicons name="basket-outline" size={18} color={MARCHE.surAccent} />
                   <Text style={lstyles.ctaTxt} numberOfLines={1}>{t('listScreen.videEssentiels')}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={lancerScan} disabled={scanBusy} activeOpacity={0.7} style={[lstyles.videLien, { marginTop: 16 }]}
+                <TouchableOpacity onPress={ouvrirScan} disabled={scanBusy} activeOpacity={0.7} style={[lstyles.videLien, { marginTop: 16 }]}
                   accessibilityRole="button" accessibilityState={{ busy: scanBusy }}>
                   {scanBusy ? <ActivityIndicator size="small" color={THEME.terraDark} /> : <Ionicons name="scan-outline" size={18} color={THEME.terraDark} />}
                   <Text style={lstyles.videLienTxt} numberOfLines={1}>{t('listScreen.videScanner')}</Text>
@@ -1914,7 +1932,7 @@ export default function ListScreen() {
       )}
 
       {scanCodePossible && (scanCodeOuvert || scanDejaOuvert) && (
-        <ScannerCodeBarres visible={scanCodeOuvert} onClose={() => setScanCodeOuvert(false)} onCode={surCodeBarres} />
+        <ScannerCodeBarres visible={scanCodeOuvert} onClose={() => setScanCodeOuvert(false)} onCode={surCodeBarres} avecQr />
       )}
 
       {/* Fenêtre unique de Ma Liste : une feuille à la fois. */}

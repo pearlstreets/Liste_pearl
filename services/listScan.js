@@ -6,6 +6,7 @@ import { apiUploadWithStatus, getTokens } from './api';
 
 const SCAN_PATH = '/users/list-scan/';
 const SCAN_TIMEOUT = 40000; // lecture de l'image par le serveur : plus long qu'un appel ordinaire
+export const SCAN_TAILLE_MAX = 10 * 1024 * 1024; // limite du serveur pour cette photo
 const LANGUES = ['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pt', 'ru', 'sv', 'th', 'zh'];
 // Unités renvoyées par le serveur, ramenées à celles de la liste (lib/parseMulti).
 const UNITES = { u: 'u', g: 'g', kg: 'kg', ml: 'mL', cl: 'cL', l: 'L' };

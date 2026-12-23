@@ -117,10 +117,10 @@ export function convertirFrigo(data) {
 /* ------------------------------------------------- envoi ------------------------------------------------- */
 
 /**
- * Photographie ou choisit une image. source 'camera' | 'galerie'.
+ * Photographie ou choisit une image. source 'camera' | 'galerie'. tailleMax : limite du serveur visé, en octets.
  * -> { statut:'ok', uri, type, nom } | { statut:'annule' | 'refuse' | 'trop_lourde' | 'erreur' }
  */
-export async function choisirPhoto(source) {
+export async function choisirPhoto(source, tailleMax = TAILLE_MAX_OCTETS) {
   try {
     if (source === 'camera') {
       const perm = await ImagePicker.requestCameraPermissionsAsync();
@@ -139,7 +139,7 @@ export async function choisirPhoto(source) {
     if (!a || !a.uri) return { statut: 'annule' };
     try {
       const info = await FileSystem.getInfoAsync(a.uri);
-      if (info && info.exists && Number(info.size) > TAILLE_MAX_OCTETS)
+      if (info && info.exists && Number(info.size) > tailleMax)
         return { statut: 'trop_lourde' };
     } catch {
       // taille inconnue : le serveur tranchera (400 image_invalide)
