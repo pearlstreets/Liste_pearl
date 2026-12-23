@@ -1018,7 +1018,7 @@ export default function WeekPanel({
                 s.verres,
                 rangee,
                 verresParLigne > 0 && {
-                  width: verresParLigne * 26 - 6,
+                  width: verresParLigne * (20 + ESPACE.s) - ESPACE.s,
                   alignSelf: rangee ? 'flex-end' : 'flex-start',
                 },
               ]}
