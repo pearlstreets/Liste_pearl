@@ -178,6 +178,8 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
   });
   const fait = state === 'done';
   const clair = A.card;
+  // Jour choisi : rond blanc en sombre, le vert fluo ne s'y lit pas.
+  const surChoisi = SOMBRE ? MARCHE.surAccent : MARCHE.accent;
   const rond = selected
     ? [s.dSel, today && s.dJour]
     : fait
@@ -210,14 +212,14 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
       </Text>
       <View style={[s.disque, rond]}>
         {fait ? (
-          <Ionicons name="checkmark" size={20} color={selected ? MARCHE.accent : '#FFFFFF'} />
+          <Ionicons name="checkmark" size={20} color={selected ? surChoisi : '#FFFFFF'} />
         ) : enCours ? (
-          <Ionicons name="hourglass-outline" size={17} color={selected ? MARCHE.accent : A.ink} />
+          <Ionicons name="hourglass-outline" size={17} color={selected ? surChoisi : A.ink} />
         ) : state === 'train' ? (
           <Ionicons
             name="barbell-outline"
             size={16}
-            color={selected ? MARCHE.accent : MARCHE.surAccent}
+            color={selected ? surChoisi : MARCHE.surAccent}
           />
         ) : today ? (
           <Animated.View
@@ -1117,6 +1119,7 @@ export default function WeekPanel({
               label={t('muscu.serie_partager')}
               message={messagePartage}
               style={s.hPartage}
+              couleur={MARCHE.surAccent}
             />
           ) : null}
           {bascule(done.exercises.length)}
