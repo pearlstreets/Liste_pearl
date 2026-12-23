@@ -34,7 +34,6 @@ import { SuiviDuJour } from './suivi/AujourdhuiScreen';
 import { useMenus } from './MenusContext';
 import { muscuComplete } from '../../lib/menus/muscu';
 import { muscuResumeAtLaunch, takeMuscuResume, onDemandeRepriseMuscu } from '../../lib/menus/muscuResume';
-import { addEau } from '../../lib/menus/suivi';
 import { creerStyles } from '../ui/apparence';
 import { T, TAILLES } from './theme';
 import { RAYON, ESPACE, MARCHE, rondNav, ICONE_NAV } from '../ui/marche';
@@ -143,14 +142,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
   const modifierSuivi = sv.modifier;
   const jourSuivi = sv.suivi && sv.suivi.jours ? sv.suivi.jours[today] : null;
   const eauSuivi = jourSuivi && Number.isFinite(jourSuivi.eau) ? jourSuivi.eau : undefined;
-  const suiviJour = useMemo(
-    () => ({
-      eau: eauSuivi,
-      ajouterEau: (delta, base) =>
-        Promise.resolve(modifierSuivi((x) => addEau(x, today, delta, base))).catch(() => {}),
-    }),
-    [eauSuivi, modifierSuivi, today]
-  );
+  const suiviJour = useMemo(() => ({ eau: eauSuivi }), [eauSuivi]);
   const suiviPartage = useMemo(
     () => ({ m, suivi: sv.suivi, modifier: modifierSuivi, lecture: !!p.lecture, sante: santeSuivi }),
     [m, sv.suivi, modifierSuivi, p.lecture, santeSuivi]
