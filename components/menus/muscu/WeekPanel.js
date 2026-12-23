@@ -1,8 +1,8 @@
 // Volet « Ma semaine » de la section Muscu : les 7 jours comme la semaine des recettes, et pour le jour choisi
 // tout ce qu'il y a à faire, dans l'ordre : la séance (exercices, séries, répétitions, charge) ou le repos, puis
 // la journée heure par heure (réveil, repas en grammes, séance, coucher). Rendu dans le ScrollView de MuscuScreen.
-// vue : 'semaine' (tout, comme avant), 'aujourdhui' (accueil, dans l'ordre : héros sombre du jour avec une seule
-// action principale, ruban d'élan, CETTE SEMAINE, MÉDAILLES, RACCOURCIS (entrees), SUIVI DU JOUR (eau et suivi),
+// vue : 'semaine' (tout, comme avant), 'aujourdhui' (accueil, dans l'ordre : carte de la semaine (série, jours),
+// héros sombre du jour avec une seule action principale, MÉDAILLES, RACCOURCIS (entrees), SUIVI DU JOUR (eau et suivi),
 // MA PROGRESSION (montée), entrée en cascade une fois par jour) ou 'nutrition' (les 7 jours et la nutrition du jour).
 import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, View, Text, TouchableOpacity } from 'react-native';
@@ -446,8 +446,6 @@ export default function WeekPanel({
   // dans le suivi du jour, une seule fois par appui.
   const eauSuivi = suiviJour && Number.isFinite(suiviJour.eau) ? suiviJour.eau : null;
   const glasses = eauSuivi !== null ? eauSuivi : waterOf(profile, today);
-  // Plus grande hauteur du héros vue (page stable).
-  const [hautHeros, setHautHeros] = useState(0);
   const changerEau = (delta) => {
     if (delta < 0 && glasses <= 0) return;
     addWaterGlass(delta);
@@ -873,7 +871,7 @@ export default function WeekPanel({
       />
     ) : null;
 
-  // Accueil : héros sombre du jour (une seule action principale), ruban d'élan, puis les sections.
+  // Accueil : carte de la semaine toujours en haut, héros sombre du jour (une seule action principale), puis les sections.
   if (compact) {
     const retour = !isToday ? (
       <LienHeros
@@ -1117,13 +1115,7 @@ export default function WeekPanel({
     }
     const heros = (
       <View>
-        <View
-          style={[s.heros, hautHeros > 0 && { minHeight: hautHeros }]}
-          onLayout={(e) => {
-            const h = Math.ceil(e.nativeEvent.layout.height);
-            if (h > hautHeros) setHautHeros(h);
-          }}
-        >
+        <View style={s.heros}>
           <View pointerEvents="none" style={[s.halo, rangee ? { left: -70 } : { end: -70 }]} />
           {lbl ? (
             <Text
@@ -1152,31 +1144,29 @@ export default function WeekPanel({
     return (
       <View>
         <AvisLecture p={personnes} />
-        {carteReprise}
-        <Entree index={0} jouer={entree}>
-          {heros}
-        </Entree>
         {vitrineSerie || hasProgram ? (
-          <Entree index={1} jouer={entree}>
-            <View style={s.apresHeros}>
-              <CarteSemaine
-                resume={resume}
-                lundi={dates[0]}
-                danger={danger}
-                repos={hasProgram && !trainAt(todayIdx) && !doneByDay[todayIdx] && !active}
-                aFeter={aFeter}
-                today={today}
-                onPress={onOpenProgres}
-                reduit={reduitEnfants}
-                lecture={!!lecture}
-                avecSerie={vitrineSerie}
-                pills={hasProgram ? pills : null}
-                partageLabel={t('muscu.serie_partager')}
-                partageMessage={messagePartage}
-              />
-            </View>
+          <Entree index={0} jouer={entree}>
+            <CarteSemaine
+              resume={resume}
+              lundi={dates[0]}
+              danger={danger}
+              repos={hasProgram && !trainAt(todayIdx) && !doneByDay[todayIdx] && !active}
+              aFeter={aFeter}
+              today={today}
+              onPress={onOpenProgres}
+              reduit={reduitEnfants}
+              lecture={!!lecture}
+              avecSerie={vitrineSerie}
+              pills={hasProgram ? pills : null}
+              partageLabel={t('muscu.serie_partager')}
+              partageMessage={messagePartage}
+            />
           </Entree>
         ) : null}
+        {carteReprise ? <View style={vitrineSerie || hasProgram ? s.apresHeros : null}>{carteReprise}</View> : null}
+        <Entree index={1} jouer={entree}>
+          <View style={(vitrineSerie || hasProgram) && !carteReprise ? s.apresHeros : null}>{heros}</View>
+        </Entree>
         {entrees ? (
           <Entree index={2} jouer={entree}>
             <View style={s.apresHeros}>{entrees}</View>
@@ -1359,6 +1349,7 @@ const s = creerStyles(() => ({
     alignSelf: 'center',
     minHeight: 44,
     marginTop: ESPACE.s,
+    marginBottom: -ESPACE.s,
     columnGap: 4,
   },
   hLienTxt: { fontSize: 15, fontWeight: '700', color: BLANC },
