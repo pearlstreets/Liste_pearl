@@ -5,7 +5,7 @@
 import { normaliserTexte, grouperParRayon } from '../../lib/rayons';
 import { matchProduct } from '../../lib/matchProduct';
 import { majusculeInitiale, nomComparable } from '../../lib/fusionListe';
-import { champsCorrespondance } from '../../lib/nomArticle';
+import { champsCorrespondance, nomAffiche } from '../../lib/nomArticle';
 import { idListeRecue } from '../../lib/provenanceAchat';
 
 const estArticle = (it) => !!it && typeof it === 'object' && !Array.isArray(it);

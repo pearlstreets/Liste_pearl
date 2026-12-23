@@ -27,7 +27,8 @@ jest.mock('../services/api', () => ({
 
 import { bornes, pertes } from '../lib/menus/reinitPeriode';
 import { cleanSuivi, effacerJours } from '../lib/menus/suivi';
-import { unirSuivi } from '../lib/menus/sync';
+import { EXERCISES } from '../lib/menus/muscuExercises';
+import { mergeSync } from '../lib/menus/sync';
 import { addMuscuSession, loadMuscuLog, removeMuscuSessionsPeriode } from '../lib/menus/storage';
 
 const fs = require('fs');
@@ -41,6 +42,10 @@ const suivi = () =>
     v: 1,
     jours: { '2026-12-20': { eau: 3 }, '2026-12-21': { eau: 4, poids: 75 }, [T]: { eau: 5, sommeilH: 7 } },
   });
+
+// Fusion avec le compte, comme au premier échange ou après deux modifications en parallèle.
+const unirSuivi = (a, b) =>
+  mergeSync({ suivi: { v: a, u: 1000 } }, { suivi: { v: b, u: 2000 } }, { dirty: { suivi: true } }).data.suivi.v;
 
 test('périodes : du premier jour à aujourd’hui', () => {
   expect(bornes('jour', T)).toEqual({ debut: T, fin: T });
@@ -79,8 +84,10 @@ test('jours effacés : partis, et l’ancienne copie du compte ne les ramène pa
 
 test('séances de la période retirées du journal, les autres gardées', async () => {
   const seance = (id, date) => ({
-    id, date, dayId: 'd', name: 'Séance', durationSec: 600,
-    exercises: [{ id: 'squat', sets: [{ reps: 8, kg: 20, done: true }] }],
+    id, date, dayId: 'd', name: 'Séance',
+    startedAt: new Date(`${date}T10:00:00`).getTime(),
+    endedAt: new Date(`${date}T10:30:00`).getTime(),
+    exercises: [{ exId: EXERCISES[0].id, sets: [{ reps: 8, kg: 20, done: true }] }],
   });
   await addMuscuSession(seance('a', '2026-11-02'));
   await addMuscuSession(seance('b', T));

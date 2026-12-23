@@ -39,9 +39,10 @@ test('anciens articles sans marque : traduits par leur nom, sauf les mots ambigu
 
 test('ingrédient de Menus : nom de la langue de l’app, sauf s’il a été renommé', () => {
   const { getTexts } = require('../lib/menus/recipes');
-  const k = Object.keys(require('../lib/menus/ingredients').INGREDIENTS || {})[0] || 'tomate';
+  const k = 'ail';
   const pt = getTexts('pt').ingredientName(k);
   const fr = getTexts('fr').ingredientName(k);
+  expect(pt).not.toBe(fr);
   expect(nomAffiche({ name: pt, menusKey: k, matchFor: pt }, 'fr')).toBe(fr);
   expect(nomAffiche({ name: 'Autre chose', menusKey: k, matchFor: pt }, 'fr')).toBe('Autre chose');
 });
