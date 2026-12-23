@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../ui/IoniconsSens';
 import { vueCamera, autoriserCamera } from '../../lib/natif/camera';
 import { alerteApresFenetre } from '../../lib/natif/alerteApresFenetre';
-import { TYPES_CODES, estCodeProduit, normaliserCode } from '../../lib/codeBarres';
+import { TYPES_CODES, estCodeProduit, normaliserCode, codeDepuisQR } from '../../lib/codeBarres';
 import { TAILLES, RAYON, TYPO } from '../ui/marche';
 
 // Le scan reste sur fond noir en clair comme en sombre (comme l'appareil photo du téléphone).
@@ -24,11 +24,17 @@ const BLANC = '#FFFFFF';
 const NOIR = '#000000';
 const VOILE = 'rgba(0,0,0,0.55)';
 
-/** visible, onClose(), onCode(code) : promesse, la fenêtre attend sa fin (recherche du produit). */
-export default function ScannerCodeBarres({ visible, onClose, onCode }) {
+const TYPES_AVEC_QR = [...TYPES_CODES, 'qr'];
+
+/**
+ * visible, onClose(), onCode(code) : promesse, la fenêtre attend sa fin (recherche du produit).
+ * avecQr : lit aussi les QR codes ; un QR qui n'est pas celui d'un produit affiche une aide et le scan continue.
+ */
+export default function ScannerCodeBarres({ visible, onClose, onCode, avecQr = false }) {
   const { t } = useTranslation();
   const [autorise, setAutorise] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [qrInconnu, setQrInconnu] = useState(false);
   const verrou = useRef(false);
   const CameraView = vueCamera();
 
@@ -36,6 +42,7 @@ export default function ScannerCodeBarres({ visible, onClose, onCode }) {
     if (!visible) {
       setAutorise(false);
       setBusy(false);
+      setQrInconnu(false);
       verrou.current = false;
       return undefined;
     }
@@ -61,8 +68,13 @@ export default function ScannerCodeBarres({ visible, onClose, onCode }) {
   }, [visible]);
 
   const surScan = async (e) => {
-    const code = normaliserCode(e && e.data);
-    if (verrou.current || !estCodeProduit(code)) return;
+    if (verrou.current) return;
+    const qr = !!e && /qr/i.test(String(e.type || ''));
+    const code = qr ? codeDepuisQR(e.data) : normaliserCode(e && e.data);
+    if (!estCodeProduit(code)) {
+      if (qr) setQrInconnu(true);
+      return;
+    }
     verrou.current = true;
     setBusy(true);
     try {
@@ -86,14 +98,14 @@ export default function ScannerCodeBarres({ visible, onClose, onCode }) {
           <CameraView
             style={StyleSheet.absoluteFill}
             facing="back"
-            barcodeScannerSettings={{ barcodeTypes: TYPES_CODES }}
+            barcodeScannerSettings={{ barcodeTypes: avecQr ? TYPES_AVEC_QR : TYPES_CODES }}
             onBarcodeScanned={busy ? undefined : surScan}
           />
         ) : null}
         <SafeAreaView style={st.calque} edges={['top', 'bottom']}>
           <View style={st.tete}>
             <Text style={st.titre} numberOfLines={1}>
-              {t('natif.scannerTitre')}
+              {t(avecQr ? 'natif.scannerCode' : 'natif.scannerTitre')}
             </Text>
             <TouchableOpacity
               onPress={onClose}
@@ -118,7 +130,7 @@ export default function ScannerCodeBarres({ visible, onClose, onCode }) {
               </View>
             ) : (
               <Text style={st.aide} numberOfLines={2}>
-                {t('natif.scannerAide')}
+                {t(qrInconnu ? 'natif.scannerQrInconnu' : avecQr ? 'natif.scannerAideCode' : 'natif.scannerAide')}
               </Text>
             )}
           </View>
