@@ -7,7 +7,7 @@ const m = (reason, ctx = {}) => messageRefus({ status: false, reason }, { boutiq
 test.each([
   ['shop_on_vacation', 'refus.boutiqueFermee'], ['shop_suspended', 'refus.boutiqueIndisponible'], ['shop_not_claimed', 'refus.boutiqueIndisponible'],
   ['product_sales_closed', 'refus.boutiqueIndisponible'], ['shop_payments_not_ready', 'refus.boutiqueIndisponible'],
-  ['click_collect_unavailable', 'refus.retraitIndisponible'], ['variant_required', 'refus.option'], ['variant_unavailable', 'refus.option'],
+  ['click_collect_unavailable', 'refus.retraitArticle'], ['variant_required', 'refus.option'], ['variant_unavailable', 'refus.option'],
   ['product_unavailable', 'refus.articleIndisponible'], ['on_quote_only', 'refus.articleHorsApp'], ['customization_incomplete', 'refus.articleHorsApp'],
   ['order_minimum_not_reached', 'refus.minimum'], ['alcool_verification_age_requise', 'refus.alcool'], ['slot_unavailable', 'refus.creneau'],
   ['promo_code_refused', 'commande.codeRefuse'], ['onsite_only_no_purchase', 'cart.onsiteOnly'],
@@ -19,6 +19,9 @@ test.each([
 test('sans article connu : message de la boutique, jamais un nom vide', () => {
   expect(m('product_unavailable', { article: null }).cle).toBe('refus.autre');
   expect(m('variant_required', { article: null, articles: [it1] }).params.article).toBe('Robe (S)');
+});
+test('retrait fermé sans article précis : message de la boutique', () => {
+  expect(m('click_collect_unavailable', { article: null, articles: [it1, { name: 'Sac' }] }).cle).toBe('refus.retraitIndisponible');
 });
 test('motif inconnu ou absent', () => {
   expect(m('nouveau_motif').cle).toBe('refus.autre');

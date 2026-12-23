@@ -24,9 +24,10 @@ import { basSur, hautSur } from './ui/zonesSures';
 import { useCurrency } from './commun/devise';
 import { repartirCagnotte, corpsCagnotte } from '../lib/cagnotte';
 import { lireCagnotte, rafraichirCagnotte, CAGNOTTE_CHANGE } from '../services/cagnotte';
-import { getMarketplaceOrdersCompte } from '../services/orders';
+import { getDetailCommandeServeur } from '../services/orders';
+import { debiterCommande } from '../lib/tunnelRetrait';
 import { formatEuros, prixConvertis } from '../lib/rates';
-import { cleEchecPaiement, erreurReseau, commandePayeeSurServeur, listeBoutiquesPaiement } from '../screens/cart/parcours/logique';
+import { cleEchecPaiement, erreurReseau, listeBoutiquesPaiement } from '../screens/cart/parcours/logique';
 import i18n from '../i18n';
 
 const NEW_CARD = '__new__';
@@ -53,7 +54,7 @@ async function finalisePaymentIntent(data, handleNextAction) {
 }
 
 // DESCENDANT de <StripeProvider> → useStripe() garanti initialisé.
-function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSuccess, onOrderPaid, onCancel }) {
+function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSuccess, onOrderPaid, onTentative, onCancel }) {
   const tr = (k, fb) => (typeof t === 'function' ? t(k, fb) : fb);
   const stripe = useStripe() || {};
   const [savedCards, setSavedCards] = React.useState([]);
@@ -179,42 +180,20 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
       };
       for (let i = 0; i < list.length; i += 1) {
         const ord = list[i];
-        let res;
-        let ok;
-        let erreur = null;
-        try {
-          res = await payOrderApi({ orderId: ord.orderId, paymentMode: 'card', payment_method_id: pmId, ...corpsCagnotte(parts[i]) });
-        } catch (e) {
-          if (!erreurReseau(e)) {
-            const cle = cleEchecPaiement(e) || 'cart.paymentFailed';
-            echouer(cle === 'cart.paymentFailed' ? (e?.message || tr(cle, 'Le paiement a échoué.')) : tr(cle, 'Le paiement a échoué.'));
-            return;
-          }
-          // Réponse perdue (délai, réseau) : le serveur a peut-être débité.
-          // On relit la commande avant de dire quoi que ce soit.
-          const srv = await getMarketplaceOrdersCompte();
-          if (!(srv && commandePayeeSurServeur(srv.commandes, ord.orderId))) {
-            echouer(tr('cart.paiementAVerifier', 'Nous n\'avons pas pu confirmer le paiement. Ouvrez Mes commandes avant de réessayer.'));
-            return;
-          }
-          res = null;
-          ok = true;
+        // Débit d'une commande, jamais deux fois : un essai précédent à l'issue
+        // inconnue est vérifié sur le serveur au lieu d'être refait.
+        const { issue, erreur } = await debiterCommande(ord, { payment_method_id: pmId, ...corpsCagnotte(parts[i]) }, {
+          payer: payOrderApi,
+          lireDetail: getDetailCommandeServeur,
+          finaliser: (data) => finalisePaymentIntent(data, stripe.handleNextAction),
+          marquer: async (o, tentative) => { if (typeof onTentative === 'function') await onTentative(o, tentative); },
+          maintenant: Date.now,
+        });
+        if (issue === 'doute') {
+          echouer(tr('cart.paiementAVerifier', 'Nous n\'avons pas pu confirmer le paiement. Ouvrez Mes commandes avant de réessayer.'));
+          return;
         }
-        if (ok === undefined) {
-          let r;
-          if (!res || res.status === false) {
-            if (res?.data?.requires_action && res?.data?.client_secret) {
-              r = await finalisePaymentIntent(res.data, stripe.handleNextAction);
-            } else {
-              r = { ok: false, erreur: res || null };
-            }
-          } else {
-            r = await finalisePaymentIntent(res.data, stripe.handleNextAction);
-          }
-          ok = r.ok;
-          erreur = r.erreur;
-        }
-        if (!ok) {
+        if (issue !== 'payee') {
           const cle = erreur ? cleEchecPaiement(erreur) : 'cart.paymentFailed';
           // Validation bancaire annulée par l'utilisateur : pas de message d'erreur,
           // sauf en multi-boutiques où il faut dire ce qui est déjà payé.
@@ -222,7 +201,7 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
             if (payees.length) echouer('');
             return;
           }
-          echouer(tr(cle, 'Le paiement a échoué.'));
+          echouer((cle === 'cart.paymentFailed' && erreur instanceof Error && erreur.message) || tr(cle, 'Le paiement a échoué.'));
           return;
         }
         payees.push(ord);

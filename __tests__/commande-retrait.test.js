@@ -1,12 +1,9 @@
 // Retrait : seules les lignes affichées partent dans la commande, à la quantité
 // affichée ; le montant montré avant le paiement est celui que la carte débitera.
-import fs from 'fs';
-import path from 'path';
 import {
   regrouperArticles, corpsAjout, controlerAjout, corpsCommande, controlerCommande, articlesDeLaBoutique, separerCategories,
 } from '../lib/commandeRetrait';
 
-const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const pain = { name: 'Pain', productId: 5, companyId: 9, qty: 2, price: 1.5 };
 const ligne = (o) => ({ id: 1, product_id: 5, company_id: 9, order_type: 'Click and Collect', quantity: 2, selected_customizations: [], ...o });
 
@@ -34,6 +31,13 @@ describe('controlerAjout', () => {
   test('quantité réduite au stock : signalée, jamais commandée en silence', () => {
     expect(controlerAjout({ cart_items: [ligne({ quantity: 1 })] }, pain)).toEqual({ disponible: 1 });
     expect(controlerAjout({ ajustee: true, quantite_retenue: 1, cart_items: [] }, pain)).toEqual({ disponible: 1 });
+  });
+  test('retrait fermé : la ligne passée en livraison par le serveur est reconnue', () => {
+    const fermee = ligne({ id: 50, order_type: 'Delivery' });
+    expect(controlerAjout({ status: true, cart_items: [fermee] }, pain)).toEqual({ retraitFerme: true });
+    expect(controlerAjout({ status: true, ajustee: true, quantite_retenue: 1, cart_items: [{ ...fermee, quantity: 1 }] }, pain)).toEqual({ retraitFerme: true });
+    expect(controlerAjout({ status: true, cart_items: [{ ...fermee, product_id: 77 }] }, pain)).toEqual({ introuvable: true });
+    expect(controlerAjout({ status: true, cart_items: [fermee] }, pain, 3)).toEqual({ id: 50 });
   });
   test('quantité plus grande que l affichée ou réponse illisible : introuvable', () => {
     expect(controlerAjout({ cart_items: [ligne({ quantity: 5 })] }, pain)).toEqual({ introuvable: true });
@@ -71,6 +75,8 @@ describe('controlerCommande', () => {
 
 test('articlesDeLaBoutique : les articles cochés de la commande en attente', () => {
   expect(articlesDeLaBoutique([pain, { ...pain, companyId: 2 }], { companyId: '9' })).toEqual([pain]);
+  expect(articlesDeLaBoutique([{ ...pain, shop: 'A' }, { ...pain, shop: 'B' }], { shopName: 'B' })).toEqual([{ ...pain, shop: 'B' }]);
+  expect(articlesDeLaBoutique([pain], {})).toEqual([]);
 });
 
 describe('separerCategories', () => {
@@ -85,12 +91,4 @@ describe('separerCategories', () => {
   test('catégorie inconnue', () => {
     expect(separerCategories([{ name: 'a', category: 'zzz' }], ids)).toEqual({ categoryId: null });
   });
-});
-
-test('le panier envoie cart_ids, contrôle la commande et relit les commandes en attente anciennes', () => {
-  const src = lire('screens/cart/CartScreen.js');
-  expect(src).toContain('corpsCommande(cartIds, body, otKeyInt)');
-  expect(src).toContain('controlerAjout(r, it, otKeyInt)');
-  expect(src).toContain('controlerCommande(');
-  expect(src).not.toContain("byCompany[k][0].category || 'product_purchase'");
 });

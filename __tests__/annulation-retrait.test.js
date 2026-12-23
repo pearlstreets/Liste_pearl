@@ -7,7 +7,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 jest.mock('../services/config', () => ({ CONFIG: { API_URL: 'https://api.test/api/v1' } }));
 
 const cmd = { id: 1, mode: 'collect', marketplaceOrderIds: ['ABC'] };
-const s = (status, o = {}) => ({ ABC: { status, payee: true, ...o } });
+const s = (status, o = {}) => ({ ABC: { status, payee: true, mode: 'click_collect', ...o } });
 
 describe('annulationRetraitPossible', () => {
   test('commande payée pas encore préparée', () => {
@@ -25,10 +25,22 @@ describe('annulationRetraitPossible', () => {
     expect(annulationRetraitPossible({ ...cmd, marketplaceOrderIds: [] }, s('pending'))).toBe(false);
     expect(annulationRetraitPossible(null, null)).toBe(false);
   });
+  test('seulement si le détail du serveur confirme un retrait ou un drive', () => {
+    const lu = (delivery_method, plus) => ({ ABC: etatDetail({ status: true, data: { raw_status: 'new order', is_paid: true, delivery_method, ...plus } }) });
+    expect(annulationRetraitPossible(cmd, lu('click_collect'))).toBe(true);
+    expect(annulationRetraitPossible(cmd, lu('click_collect', { drive: { plaque: 'AB' } }))).toBe(true);
+    ['onsite', 'download', 'delivery_pearl', 'delivery_self', '', null, undefined].forEach((m) =>
+      expect(annulationRetraitPossible(cmd, lu(m))).toBe(false));
+  });
+  test('deux boutiques : chacune doit être un retrait', () => {
+    const deux = { ...cmd, marketplaceOrderIds: ['ABC', 'DEF'] };
+    expect(annulationRetraitPossible(deux, { ...s('pending'), DEF: { status: 'pending', payee: true, mode: 'click_collect' } })).toBe(true);
+    expect(annulationRetraitPossible(deux, { ...s('pending'), DEF: { status: 'pending', payee: true, mode: 'onsite' } })).toBe(false);
+  });
 });
 
 test('etatDetail : statut réel lu dans le détail serveur', () => {
-  expect(etatDetail({ status: true, data: { status: 'Pending', is_paid: true, is_refunded: false } })).toEqual({ status: 'pending', payee: true, remboursee: false });
+  expect(etatDetail({ status: true, data: { status: 'Pending', is_paid: true, is_refunded: false, delivery_method: 'Click_Collect' } })).toEqual({ status: 'pending', payee: true, remboursee: false, mode: 'click_collect' });
   expect(etatDetail({ status: false })).toBeNull();
 });
 
