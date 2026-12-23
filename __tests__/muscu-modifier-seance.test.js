@@ -1,4 +1,4 @@
-// « Modifier » une séance : une page pour remplacer, régler, retirer et ajouter des exercices.
+// Séance modifiable dans sa carte : remplacer, régler, retirer et ajouter des exercices, sans page à ouvrir.
 import fs from 'fs';
 import path from 'path';
 import { swapInProgram } from '../lib/menus/muscuTraining';
@@ -31,24 +31,24 @@ describe('remplacer un exercice', () => {
   });
 });
 
-describe('page', () => {
+describe('carte de la séance', () => {
   const panneau = lire('ProgramPanel.js');
-  const page = lire('SeanceSheet.js');
-  test('« Modifier » ouvre la page, plus de modification dans la carte', () => {
-    expect(panneau).toContain('onPress={() => ouvrirSeance(raw, r.w)}');
-    expect(panneau).not.toMatch(/setEditing|EditLine/);
+  const lignes = lire('SeanceLignes.js');
+  test('tout se fait dans la carte : plus de page ni de lien « Modifier »', () => {
+    expect(panneau).toContain('<SeanceLignes');
+    expect(panneau).not.toMatch(/SeanceSheet|av_pg_modify|setPage/);
+    expect(lignes).not.toMatch(/\bSheet\b|\bModal\b/);
   });
   test('chaque exercice : remplacer, régler, retirer', () => {
-    for (const a of ['onRemplacer', 'onRegler', 'onRetirer']) expect(page).toContain(`${a}(ouvert.i)`);
+    for (const a of ['onRemplacer', 'onRegler', 'onRetirer']) expect(lignes).toContain(`${a}(ouvert.i)`);
   });
-  test('le menu « ••• » reste dans la page : la galerie peut s’ouvrir juste après', () => {
-    expect(page).not.toMatch(/\bModal\b/);
-    expect(page.indexOf('<Menu')).toBeLessThan(page.indexOf('{children}'));
+  test('la modification vise la place dans le programme enregistré, pas le rang affiché', () => {
+    expect(panneau).toContain('day === raw ? i : day.exercises[i].src');
+    for (const a of ['setGalerie({ dayId: raw.id, index: place(i) })', 'setEdit({ dayId: raw.id, index: place(i) })', 'retirer(raw.id, place(i))'])
+      expect(panneau).toContain(a);
   });
-  test('galerie et réglages restent dans la page (fenêtres imbriquées)', () => {
-    const dedans = panneau.slice(panneau.indexOf('<SeanceSheet'), panneau.indexOf('</SeanceSheet>'));
-    expect(dedans).toContain('remplace={aRemplacer}');
-    expect(dedans).toContain('visible={!!editItem}');
-    expect(dedans).toContain('visible={!!dayOfEdit}');
+  test('compte en lecture seule : ni « ••• » ni « Ajouter un exercice »', () => {
+    expect(lignes).toContain('lecture || !x.modifiable ? null');
+    expect(lignes).toContain('plein || lecture ? null');
   });
 });
