@@ -140,6 +140,7 @@ export default function FeuilleReinitialiser({
     <Sheet
       visible={visible}
       onClose={fermer}
+      entiere
       title={vu ? t(TITRES[vu.portee]) : t('muscu.pr_enCoursReset')}
       footer={
         vu ? (
