@@ -23,37 +23,37 @@ export function SquelettePanier({ nombre = 1, articles = 1 }) {
       <View style={{ paddingTop: 4 }}>
         {Array.from({ length: nombre }).map((_, i) => (
           <View key={i} style={s.carte}>
-            {/* En-tête boutique : case, pastille, nom, « n articles • prix ». */}
+            {/* En-tête boutique : case, pastille, nom, « n articles ». */}
             <View style={s.tete}>
               <Bloc style={s.case} />
               <Bloc style={s.pastille} />
               <View style={{ flex: 1 }}>
-                <Ligne police={15} largeur="60%" />
-                <Ligne police={13} largeur="50%" style={{ marginTop: 2 }} />
+                <Ligne police={17} largeur="60%" />
+                <Ligne police={13} largeur="30%" style={{ marginTop: 2 }} />
               </View>
             </View>
-            {/* Articles : case, photo 60, nom sur deux lignes, marque, format, quantité + Changer, prix + corbeille. */}
+            {/* Articles : case, photo 76, nom et prix sur une ligne, détail, quantité et « Changer ». */}
             {Array.from({ length: articles }).map((__, j) => (
               <View key={j} style={[s.ligne, j < articles - 1 && s.separateur]}>
-                <Bloc style={[s.case, { marginTop: 16 }]} />
+                <View style={s.caseLigne}>
+                  <Bloc style={s.case} />
+                </View>
                 <Bloc style={s.photo} />
                 <View style={s.corps}>
-                  <Ligne police={15} haut={20} largeur="90%" />
-                  <Ligne police={15} haut={20} largeur="60%" />
-                  <Ligne police={12.5} haut={15} largeur="80%" style={{ marginTop: 2 }} />
-                  <Ligne police={12.5} haut={15} largeur="90%" style={{ marginTop: 1 }} />
+                  <View style={s.haut}>
+                    <Ligne police={16} haut={21} largeur="55%" style={{ flex: 1 }} />
+                    <Ligne police={16} haut={21} largeur={60} />
+                  </View>
                   <View style={s.bas}>
                     <Bloc style={s.quantite} />
                     <Bloc style={s.changer} />
                   </View>
                 </View>
-                <View style={s.cote}>
-                  <Ligne police={15} largeur={68} />
-                  <Bloc style={s.corbeille} />
-                </View>
               </View>
             ))}
-            <Bloc style={s.ajouterUn} />
+            <View style={s.ajouterUn}>
+              <Bloc style={{ width: 150, height: 15 }} />
+            </View>
           </View>
         ))}
         {/* « Ajouter des produits » (ListeMagique : marge 20, marginTop 8 + 4). */}
@@ -113,18 +113,18 @@ const s = creerStyles(() => ({
   tete: { flexDirection: 'row', alignItems: 'center', paddingBottom: 12, marginBottom: 2, borderBottomWidth: 1, borderBottomColor: MARCHE.border },
   case: { width: 24, height: 24, borderRadius: 12 },
   pastille: { width: 38, height: 38, borderRadius: 16, marginLeft: 12, marginRight: 12 },
-  // parcours/styles : ligne, ligneCorps, ligneBas, stepper, changer, ligneCote, corbeille.
-  ligne: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 12 },
+  // parcours/styles : ligne, ligneCorps, ligneCase, ligneHaut, ligneBas, stepper, changer.
+  ligne: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 16 },
+  caseLigne: { height: 76, justifyContent: 'center' },
   separateur: { borderBottomWidth: 1, borderBottomColor: MARCHE.border },
-  photo: { width: 60, height: 60, borderRadius: 12, marginLeft: 12 },
-  corps: { flex: 1, marginLeft: 12 },
-  bas: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  quantite: { width: 92, height: 36, borderRadius: RAYON.puce },
-  changer: { width: 84, height: 36, borderRadius: RAYON.puce, marginLeft: 12 },
-  cote: { alignItems: 'flex-end', marginLeft: 8 },
-  corbeille: { width: 30, height: 30, borderRadius: 15, marginTop: 8 },
+  photo: { width: 76, height: 76, borderRadius: 12, marginLeft: 12 },
+  corps: { flex: 1, minHeight: 76, marginLeft: 12, justifyContent: 'space-between' },
+  haut: { flexDirection: 'row' },
+  bas: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 },
+  quantite: { width: 96, height: 36, borderRadius: RAYON.puce },
+  changer: { width: 78, height: 15 },
   // cartStyles.addMoreBtn.
-  ajouterUn: { marginTop: 12, height: TAILLES.boutonPetit, borderRadius: RAYON.bouton },
+  ajouterUn: { height: 48, marginBottom: -8, alignItems: 'center', justifyContent: 'center', borderTopWidth: 1, borderTopColor: MARCHE.border },
   // parcours/styles.btnBlanc (marginTop 4).
   ajouterDes: { marginTop: 4, height: TAILLES.bouton, borderRadius: RAYON.bouton },
   // parcours/BasPanier.
