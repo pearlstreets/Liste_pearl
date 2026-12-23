@@ -102,6 +102,35 @@ describe('deciderFete', () => {
     expect(r.fetes).toEqual([]);
     expect(jouer(r.memoire, [b], { ouverture: true }).fetes).toEqual([{ type: 'palier', palier: 7 }]);
   });
+  test('après un bilan : un verre ou un repas ajouté ensuite est fêté, sans page de palier', () => {
+    const a = etat({ verres: 9, seance: true });
+    const b = { ...a, verres: 10, eau: true };
+    expect(jouer(vide, [a, b, a, b], { dejaFete: true }).fetes).toEqual([{ type: 'eau' }]);
+    const r = jouer(vide, [b, { ...b, repas: 3, journee: true, serie: 7 }], { dejaFete: true });
+    expect(r.fetes).toEqual([{ type: 'journee' }]);
+    expect(r.memoire.paliers).toEqual([]);
+  });
+  test('palier déjà dépassé (suivi reçu en retard) : noté sans fête', () => {
+    const m = F.memoireInitiale(etat(), 0);
+    const tard = etat({ verres: 10, repas: 3, eau: true, journee: true, serie: 110 });
+    const r = jouer(m, [tard], { ouverture: true });
+    expect(r.fetes).toEqual([]);
+    expect(r.memoire.paliers).toEqual([7, 30, 100]);
+    // Franchi aujourd'hui : fêté, les plus petits notés avec lui.
+    expect(jouer(m, [{ ...tard, serie: 100 }], { ouverture: true })).toMatchObject({
+      fetes: [{ type: 'palier', palier: 100 }],
+      memoire: { paliers: [7, 30, 100] },
+    });
+  });
+  test("sans poids connu : la coche d'eau reste, sans fête d'eau", () => {
+    const s = { ...S.defaultSuivi(), jours: { [JOUR]: { eau: 16 } } };
+    const eau = (fiche) => {
+      const ctx = S.contexteJour(s, JOUR, { muscu: fiche, log: [] });
+      return [ctx.acc.items.find((x) => x.cle === 'eau').ok, F.etatFetes(ctx, JOUR).eau];
+    };
+    expect(eau({ sex: 'f', trainDays: 3 })).toEqual([true, false]);
+    expect(eau({ sex: 'f', age: 30, heightCm: 165, weightKg: 60, trainDays: 3 })).toEqual([true, true]);
+  });
   test('première lecture : anciens paliers notés sans fête, même série rompue', () => {
     const ok = new Set();
     for (let i = 20; i < 28; i++) ok.add(S.decaler(JOUR, -i));
@@ -133,6 +162,10 @@ describe('écran', () => {
     expect(f).toContain('backgroundColor: MARCHE.bg');
     expect(f).not.toMatch(/rgba\(|voile:/);
     expect(f).toContain('useGlisserPourFermer');
+  });
+  test("retour sur l'onglet ou dans l'app : l'état d'avant est oublié, sauf saisie en cours", () => {
+    expect(f).toMatch(/avant\.current = null;\s+ouverture\.current = true;/);
+    expect(f).toMatch(/if \(libreRef\.current\) avant\.current = null;\s+ouverture\.current = true;/);
   });
   test('confettis pour l’eau et les paliers seulement, aux couleurs de la fête', () => {
     expect(f).toContain("visible={bandeau === 'eau'}");

@@ -57,6 +57,8 @@ export default function FetesSuivi({
   const avant = useRef(null);
   const ouverture = useRef(true);
   const attendre = useRef(true);
+  const libreRef = useRef(libre);
+  libreRef.current = libre;
 
   useEffect(() => {
     let vivant = true;
@@ -70,12 +72,14 @@ export default function FetesSuivi({
     };
   }, [personneId]);
 
-  // Nouvelle visite : retour sur l'onglet ou dans l'app.
+  // Nouvelle visite : retour sur l'onglet ou dans l'app. Ce qui a changé entre-temps (autre écran, synchro, santé)
+  // est noté sans fête : l'état d'avant est oublié.
   useEffect(() => {
     if (!focused) {
       finVisite();
       return;
     }
+    avant.current = null;
     ouverture.current = true;
     attendre.current = true;
   }, [focused]);
@@ -84,6 +88,8 @@ export default function FetesSuivi({
       if (x === 'background') {
         if (!seanceEstAffichee()) finVisite();
       } else if (x === 'active') {
+        // Fenêtre de saisie ouverte (photo, autorisation) : le geste en cours garde son état d'avant.
+        if (libreRef.current) avant.current = null;
         ouverture.current = true;
         attendre.current = true;
         setRetour((n) => n + 1);
