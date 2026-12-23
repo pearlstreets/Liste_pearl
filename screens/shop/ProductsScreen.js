@@ -1,5 +1,6 @@
 import React from "react";
-import { separerDoublons, cumulerQuantite, ajouterAuPanier, champsCommande } from "../../lib/panier";
+import { separerDoublons, ajouterAuPanier, champsCommande } from "../../lib/panier";
+import { modifierPanier } from "../../lib/panierServeur";
 import { matchProduct, nameMatches, termesDeRecherche, SEUIL_SUR } from "../../lib/matchProduct";
 import { paquetsPourBesoin } from "../../lib/paquetsPourBesoin";
 import { allerA } from "../../app/onglets";
@@ -982,8 +983,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         setFeuille('doublons');
         return;
       }
-      const newCart = ajouterAuPanier(existing, actifs.map(versArticlePanier));
-      await AsyncStorage.setItem(KEY_CART, JSON.stringify(newCart));
+      await modifierPanier((panier) => ajouterAuPanier(panier, actifs.map(versArticlePanier)));
       DeviceEventEmitter.emit('CART_UPDATED');
       leger();
       await viderApresAjout(actifs);
@@ -998,19 +998,13 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
     if (enAjout.current) return;
     enAjout.current = true;
     try {
-      const finalMerged = [...dupMerged];
-      dupItems.forEach(d => {
-        if (d.add && finalMerged[d.existingIndex]) {
-          // Quantité cumulée plafonnée au stock connu de l'option.
-          finalMerged[d.existingIndex] = cumulerQuantite(finalMerged[d.existingIndex], d.newItem.qty || 1);
-        }
-      });
       const added = dupItems.filter(d => d.add).length + dupNewOnly;
       // Tout est doublon ignoré : rien n'est écrit, la comparaison reste.
       if (added === 0) { setFeuille(null); return; }
       // Articles réellement mis au panier : les nouveaux + les doublons ajoutés.
       const pousses = [...(dupNewOnly > 0 ? dupMerged.slice(-dupNewOnly) : []), ...dupItems.filter(d => d.add).map(d => d.newItem)];
-      await AsyncStorage.setItem(KEY_CART, JSON.stringify(finalMerged.map(({ listName: _ln, ...it }) => it)));
+      // Quantité cumulée plafonnée au stock connu de l'option (ajouterAuPanier).
+      await modifierPanier((panier) => ajouterAuPanier(panier, pousses.map(({ listName: _ln, ...it }) => it)));
       DeviceEventEmitter.emit('CART_UPDATED');
       leger();
       await viderApresAjout(pousses);

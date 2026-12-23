@@ -1,6 +1,7 @@
 import React from "react";
 import { annulationPossible } from "../../../lib/annulation";
 import { ajouterAuPanier, champsCommande } from "../../../lib/panier";
+import { modifierPanier } from "../../../lib/panierServeur";
 import { avecOptions, choisirOption, optionsManquantes, sansOptionConnue } from "../../../lib/recommander";
 import { cleVariante, optionEpuisee } from "../../../lib/variantes";
 import { getProductOptions } from "../../../services/products";
@@ -12,7 +13,6 @@ import { Alert, View, Text, TouchableOpacity, FlatList, ActivityIndicator, Scrol
 import { useGlisserPourFermer, ZoneFermer } from "../../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "./PoigneePage";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "../../../components/ui/IoniconsSens";
 import { SERIF, TAILLES, MARCHE, RAYON, TYPO } from "../../../components/ui/marche";
 import { lireDriveCommande, arriveePossible } from "../../../lib/drive";
@@ -20,7 +20,6 @@ import { sansMotRepete } from "../../../lib/adresse";
 import { THEME } from "../../../components/commun/theme";
 import { ProductThumb } from "../../../components/commun/ProductImage";
 import { Square } from "../../../components/commun/Coches";
-import { KEY_CART } from "../../../lib/constants";
 import { profStyles } from "../../profile/profStyles";
 import { fmtDate, cleanPickupDate } from "./useCommandes";
 import TexteEquilibre from "../../../components/ui/TexteEquilibre";
@@ -483,9 +482,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   const sansOption = optionsManquantes(reorderItems);
                   if (sansOption.length) { Alert.alert(t('stock.chooseOption', 'Choisissez une option'), sansOption.join('\n')); return; }
                   // Panier existant GARDÉ : les articles recommandés s'y ajoutent.
-                  let existant = [];
-                  try { const rawC = await AsyncStorage.getItem(KEY_CART); const luC = rawC ? JSON.parse(rawC) : []; if (Array.isArray(luC)) existant = luC; } catch (e) {}
-                  await AsyncStorage.setItem(KEY_CART, JSON.stringify(ajouterAuPanier(existant, selected)));
+                  await modifierPanier((existant) => ajouterAuPanier(existant, selected), { secours: [] });
                   DeviceEventEmitter.emit('CART_UPDATED');
                   // Close everything at once and navigate
                   setReorderVisible(false);

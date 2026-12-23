@@ -10,6 +10,7 @@ import { getMarketplaceOrdersBrut } from '../../../services/orders';
 import { KEY_CART, KEY_FAV_PRODUCTS, KEY_ORDER_HISTORY } from '../../../lib/constants';
 import { modifierFavoris, onFavorisChange } from '../../../lib/favorisCompte';
 import { ajouterAuPanier } from '../../../lib/panier';
+import { modifierPanier } from '../../../lib/panierServeur';
 import { optionDOffice, varianteDeLOption } from '../../../lib/variantes';
 import { sousCategorie } from '../../../lib/sousCategorie';
 import {
@@ -172,10 +173,7 @@ export async function ajouterProduit(p, option) {
     detail: sousCategorie(p) || p.description || '',
   });
   // Panier illisible : l'erreur remonte, rien n'est écrit (jamais un panier écrasé).
-  const raw = await AsyncStorage.getItem(KEY_CART);
-  const lu = raw ? JSON.parse(raw) : [];
-  const panier = Array.isArray(lu) ? lu : [];
-  await AsyncStorage.setItem(KEY_CART, JSON.stringify(ajouterAuPanier(panier, [article])));
+  await modifierPanier((panier) => ajouterAuPanier(panier, [article]));
   DeviceEventEmitter.emit('CART_UPDATED');
   return { ajoute: true };
 }
@@ -185,16 +183,17 @@ export async function ajouterProduit(p, option) {
 // été écrit ; false sans rien écrire (produit sans prix, panier illisible).
 export async function enregistrerDansPanier(shop, product, { qty = 1, option = null, note = '' } = {}) {
   if (prixSurDemande(product)) return false;
-  const raw = await AsyncStorage.getItem(KEY_CART);
-  const lu = raw ? JSON.parse(raw) : [];
-  const suite = panierAvecProduit(lu, shop, product, {
-    qty,
-    option,
-    note,
-    detail: sousCategorie(product) || product.description || '',
+  let suite = null;
+  await modifierPanier((panier) => {
+    suite = panierAvecProduit(panier, shop, product, {
+      qty,
+      option,
+      note,
+      detail: sousCategorie(product) || product.description || '',
+    });
+    return suite || panier;
   });
   if (!suite) return false;
-  await AsyncStorage.setItem(KEY_CART, JSON.stringify(suite));
   DeviceEventEmitter.emit('CART_UPDATED');
   return true;
 }
