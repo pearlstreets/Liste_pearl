@@ -410,6 +410,18 @@ describe('accueil Aujourd’hui v2', () => {
     expect(html).not.toContain('muscu.pr_thisWeek');
   });
 
+  test('jours : sablier seulement si la séance est commencée, plus jamais de rond en pointillés', () => {
+    const src = require('fs').readFileSync(
+      require('path').join(__dirname, '../components/menus/muscu/WeekPanel.js'),
+      'utf8'
+    );
+    const jour = src.slice(src.indexOf('const DayDisque'), src.indexOf('/** Compteur du héros'));
+    expect(jour).toContain("name={enCours ? 'hourglass-outline' : 'barbell-outline'}");
+    expect(src).toContain('enCours={i === todayIdx && !!active && !doneByDay[i]}');
+    expect(jour).toContain('today ? s.jourAuj : selected && s.jourChoisi');
+    expect(src).not.toContain('dManque');
+  });
+
   test('séance du jour : compteurs, bouton, médailles, palier', () => {
     const html = rendre({ log: LOG_2_SEMAINES });
     // Ruban : 2 semaines d'affilée, 0 séance sur 4 cette semaine, message des séances qui restent.

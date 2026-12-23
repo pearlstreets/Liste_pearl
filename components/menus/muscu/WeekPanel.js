@@ -166,32 +166,14 @@ function Entree({ index, jouer, children }) {
 }
 
 /**
- * Jour de la semaine de l'accueil : rond verrouillé de 34 px. Fait = plein vert et coche blanche ; aujourd'hui =
- * anneau encre de 3 px (haltère si séance, sinon point) ; prévu = rond vert fluo plein et haltère encre ; manqué =
- * contour en pointillés ; repos = rond gris ; choisi = rond plein encre, icône vert fluo. Séance du jour commencée
- * mais pas finie = sablier (16/12), finie = coche.
+ * Jour de la semaine de l'accueil (« capsule », demande du user du 23/12). Aujourd'hui = capsule vert clair autour du
+ * nom et du rond ; autre jour touché = capsule grise. Prévu = rond vert fluo et haltère ; séance commencée mais pas
+ * finie = rond vert fluo et sablier ; fait = rond vert et coche ; repos ou jour passé sans séance = petit point,
+ * et une lune quand le repos est aujourd'hui.
  */
-const DayDisque = memo(function DayDisque({ label, selected, today, state, onPress, a11y, anime, enCours }) {
-  const point = usePulsation(anime && today && !selected && state !== 'done' && !enCours, {
-    bas: 1,
-    haut: 0.4,
-    periode: 1400,
-  });
+const DayDisque = memo(function DayDisque({ label, selected, today, state, onPress, a11y, enCours }) {
   const fait = state === 'done';
-  const clair = A.card;
-  // Jour choisi : rond blanc en sombre, le vert fluo ne s'y lit pas.
-  const surChoisi = SOMBRE ? MARCHE.surAccent : MARCHE.accent;
-  const rond = selected
-    ? [s.dSel, today && s.dJour]
-    : fait
-      ? [s.dFait, today && s.dJourFait]
-      : today
-        ? s.dJour
-        : state === 'train'
-          ? s.dPrevu
-          : state === 'missed'
-            ? s.dManque
-            : s.dRepos;
+  const seance = enCours || state === 'train';
   return (
     <TouchableOpacity
       activeOpacity={0.85}
@@ -200,7 +182,7 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
       accessibilityLabel={a11y}
       accessibilityState={{ selected }}
       hitSlop={{ top: 6, bottom: 6, left: 2, right: 2 }}
-      style={s.jour}
+      style={[s.jour, today ? s.jourAuj : selected && s.jourChoisi]}
     >
       <Text
         style={[s.jourTxt, (selected || today) && s.jourTxtOn]}
@@ -211,22 +193,20 @@ const DayDisque = memo(function DayDisque({ label, selected, today, state, onPre
       >
         {label}
       </Text>
-      <View style={[s.disque, rond]}>
+      <View style={[s.disque, fait ? s.dFait : seance ? s.dPrevu : today && s.dReposAuj]}>
         {fait ? (
-          <Ionicons name="checkmark" size={20} color={selected ? surChoisi : '#FFFFFF'} />
-        ) : enCours ? (
-          <Ionicons name="hourglass-outline" size={17} color={selected ? surChoisi : A.ink} />
-        ) : state === 'train' ? (
+          <Ionicons name="checkmark" size={20} color={SOMBRE ? MARCHE.surAccent : '#FFFFFF'} />
+        ) : seance ? (
           <Ionicons
-            name="barbell-outline"
-            size={16}
-            color={selected ? surChoisi : MARCHE.surAccent}
+            name={enCours ? 'hourglass-outline' : 'barbell-outline'}
+            size={enCours ? 17 : 16}
+            color={MARCHE.surAccent}
           />
         ) : today ? (
-          <Animated.View
-            style={[s.pointJour, selected && { backgroundColor: clair }, { opacity: point }]}
-          />
-        ) : null}
+          <Ionicons name="moon-outline" size={16} color={A.ink} />
+        ) : (
+          <View style={s.pointJour} />
+        )}
       </View>
     </TouchableOpacity>
   );
@@ -559,7 +539,6 @@ export default function WeekPanel({
   const pills = Array.from({ length: 7 }, (_, i) => (
     <Pilule
       key={i}
-      anime={anime}
       label={t(`days.short.${i}`)}
       a11y={t(`days.long.${i}`)}
       selected={i === sel}
@@ -1606,7 +1585,16 @@ const s = creerStyles(() => ({
   apresHeros: { marginTop: ESPACE.m },
   // Accueil : semaine en 7 ronds.
   semaine: { flexDirection: 'row', justifyContent: 'space-between' },
-  jour: { flex: 1, minWidth: 0, alignItems: 'center', paddingHorizontal: 2 },
+  jour: {
+    flex: 1,
+    minWidth: 0,
+    alignItems: 'center',
+    paddingHorizontal: 2,
+    paddingVertical: 6,
+    borderRadius: 14,
+  },
+  jourAuj: { backgroundColor: SOMBRE ? 'rgba(215,242,92,0.18)' : '#EEF8C4' },
+  jourChoisi: { backgroundColor: MARCHE.subtle },
   jourTxt: { fontSize: 12, fontWeight: '600', color: A.muted, marginBottom: 6 },
   jourTxtOn: { color: A.ink, fontWeight: '800' },
   // Rond verrouillé : largeur = hauteur, jamais rétréci ni étiré par la rangée.
@@ -1624,14 +1612,10 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dSel: { backgroundColor: SOMBRE ? A.ink : '#3A4048' },
   dFait: { backgroundColor: A.green },
-  dJour: { borderWidth: 3, borderColor: SOMBRE ? MARCHE.accent : A.ink },
-  dJourFait: { borderWidth: 3, borderColor: A.ink },
   dPrevu: { backgroundColor: MARCHE.accent },
-  dRepos: { backgroundColor: SOMBRE ? 'rgba(255,255,255,0.10)' : '#DADDD6' },
-  dManque: { borderWidth: 1.5, borderColor: A.muted, borderStyle: 'dashed' },
-  pointJour: { width: 5, height: 5, borderRadius: 2.5, backgroundColor: A.ink },
+  dReposAuj: { backgroundColor: A.card },
+  pointJour: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: A.ring },
   // Accueil : eau du jour en verres.
   eauAccueil: { paddingVertical: ESPACE.m, paddingHorizontal: ESPACE.l, borderRadius: 20, borderWidth: 0 },
   eauTitre: { fontSize: 12, fontWeight: '600', color: A.muted },
