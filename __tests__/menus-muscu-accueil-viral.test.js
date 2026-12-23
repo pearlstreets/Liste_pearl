@@ -426,7 +426,7 @@ describe('accueil Aujourd’hui v2', () => {
     const jour = lire('JourSemaine.js');
     expect(jour).toContain("name={enCours ? 'hourglass-outline' : 'barbell-outline'}");
     expect(src).toContain('enCours={i === todayIdx && !!active && !doneByDay[i]}');
-    expect(jour).toContain('today ? s.jourAuj : selected && s.jourChoisi');
+    expect(jour).toContain('style={[s.jour, today && s.jourAuj]}');
     expect(jour).not.toContain('dashed');
     // Onglet Programme : mêmes jours, même composant.
     expect(lire('ProgramPanel.js')).toContain('enCours={jour && !!active && !r.done}');

@@ -7,7 +7,7 @@ import { A, MAX_FONT } from './kit';
 
 /**
  * Jour de la semaine de Muscu (« capsule », demande du user du 23/12), onglets Aujourd'hui et Programme.
- * Aujourd'hui = capsule vert clair autour du nom et du rond ; autre jour touché = capsule grise. Prévu = rond vert
+ * Aujourd'hui = capsule vert clair autour du nom et du rond ; autre jour touché = nom en gras, sans bande. Prévu = rond vert
  * fluo et haltère ; séance commencée mais pas finie = rond blanc et sablier ; fait = rond vert et coche ; repos ou
  * jour passé sans séance = petit point, et une lune sur rond blanc quand le repos est aujourd'hui.
  * Sans onPress (repos dans Programme) : simple affichage, pas un bouton.
@@ -24,7 +24,7 @@ const JourSemaine = memo(function JourSemaine({ label, selected, today, state, o
       accessibilityLabel={a11y}
       accessibilityState={onPress ? { selected, checked: coche } : undefined}
       hitSlop={{ top: 6, bottom: 6, left: 2, right: 2 }}
-      style={[s.jour, today ? s.jourAuj : selected && s.jourChoisi]}
+      style={[s.jour, today && s.jourAuj]}
     >
       <Text
         style={[s.jourTxt, (selected || today) && s.jourTxtOn]}
@@ -66,7 +66,6 @@ const s = creerStyles(() => ({
     borderRadius: 14,
   },
   jourAuj: { backgroundColor: SOMBRE ? 'rgba(215,242,92,0.18)' : '#EEF8C4' },
-  jourChoisi: { backgroundColor: MARCHE.subtle },
   jourTxt: { fontSize: 12, fontWeight: '600', color: A.muted, marginBottom: 6 },
   jourTxtOn: { color: A.ink, fontWeight: '800' },
   // Rond verrouillé : largeur = hauteur, jamais rétréci ni étiré par la rangée.
