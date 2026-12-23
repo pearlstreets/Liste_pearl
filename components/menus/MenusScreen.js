@@ -2,6 +2,7 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import {
   View,
+  Animated,
   Text,
   TouchableOpacity,
   BackHandler,
@@ -17,6 +18,7 @@ import { ErrorBox } from './ui';
 import { useMenus } from './MenusContext';
 import { AvecMenus } from './MenusPartage';
 import useT from './useT';
+import useOngletsDeplacables from '../ui/useOngletsDeplacables';
 import WeekScreen from './WeekScreen';
 import useSharedWeeks from './useSharedWeeks';
 import { onMenuReminderOpen, takePendingMenuReminder } from '../../services/menuReminders';
@@ -74,6 +76,7 @@ const SEGMENT_SUIVI = 'today';
 const SEGMENT_MUSCU = 'muscu';
 // Marge latérale de la barre d'onglets (le contenu garde TAILLES.marge).
 const MARGE_BARRE = 10;
+const CLE_ORDRE_ONGLETS = 'pearl_list_menus_ordre_onglets';
 
 function Inner({ navigation, route }) {
   const t = useT();
@@ -83,7 +86,8 @@ function Inner({ navigation, route }) {
   // Groupe demandé (bannière « Sélection » de Recettes) : Recettes s'ouvre filtré sur ce groupe.
   const [discoverGroup, setDiscoverGroup] = useState(null);
   const [stack, setStack] = useState([]); // {type:'recipe',id,mealKey} | {type:'cook',id,persons} | {type:'settings'}
-  const tabs = TABS;
+  // Onglets rangés au doigt (appui long puis glisser) ; l'écran s'ouvre toujours sur Ma semaine.
+  const rangement = useOngletsDeplacables(CLE_ORDRE_ONGLETS, TABS);
   const home = TABS[0];
   // Focus lu par l'écouteur d'événement (un ancien segment 'today' ne bascule vers Muscu que si Menus est affiché).
   const focusedRef = useRef(focused);
@@ -374,27 +378,33 @@ function Inner({ navigation, route }) {
   // Ne dépend pas des données, affiché tel quel au-dessus du squelette.
   const entete = (
     <View style={s.header}>
-      <View style={s.seg}>
+      <View style={s.seg} {...rangement.barre}>
         {/* Sans défilement : chaque onglet selon son libellé, 8 pt de chaque côté du texte (pastille active
             aérée, 16 pt entre deux libellés) ; le texte rétrécit un peu si besoin, jamais sous 12 pt. */}
-        {tabs.map((x) => (
-          <TouchableOpacity
+        {rangement.ordre.map((x) => (
+          <Animated.View
             key={x}
-            onPress={() => pickTab(x)}
-            style={[s.segBtn, tab === x && s.segOn]}
-            accessibilityRole="button"
-            accessibilityLabel={t(`nav.${x}`)}
-            accessibilityState={{ selected: tab === x }}
+            onLayout={rangement.place(x).onLayout}
+            style={[s.segPlace, rangement.place(x).style]}
           >
-            <Text
-              style={[s.segTxt, tab === x && s.segTxtOn]}
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.86}
+            <TouchableOpacity
+              {...rangement.bouton(x)}
+              onPress={() => pickTab(x)}
+              style={[s.segBtn, rangement.tenu === x && s.segTenu, tab === x && s.segOn]}
+              accessibilityRole="button"
+              accessibilityLabel={t(`nav.${x}`)}
+              accessibilityState={{ selected: tab === x }}
             >
-              {t(`navCourt.${x}`)}
-            </Text>
-          </TouchableOpacity>
+              <Text
+                style={[s.segTxt, tab === x && s.segTxtOn]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.86}
+              >
+                {t(`navCourt.${x}`)}
+              </Text>
+            </TouchableOpacity>
+          </Animated.View>
         ))}
       </View>
     </View>
@@ -541,24 +551,23 @@ const s = creerStyles(() => ({
     backgroundColor: T.card,
     borderWidth: 1,
     borderColor: T.border,
-    borderRadius: RAYON.pilule,
+    borderRadius: RAYON.segment,
     padding: 3,
     overflow: 'hidden',
   },
+  // Largeur selon le libellé.
+  segPlace: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0 },
   segBtn: {
-    // Largeur selon le libellé (« Semaine » plus large que « Muscu »), les 5 tiennent dans la barre.
     flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 'auto',
-    minWidth: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: RAYON.pilule,
+    borderRadius: RAYON.segmentInterieur,
     paddingHorizontal: 8,
     // Web : adjustsFontSizeToFit n'existe pas, le libellé serait coupé ; 4 pt de chaque côté à la place de 8.
     ...Platform.select({ web: { paddingHorizontal: 4 }, default: {} }),
   },
-  // Segments en pastilles (style Muscu) : actif plein vert fluo, texte encre.
+  segTenu: { backgroundColor: T.subtle },
+  // Mêmes arrondis que la barre de Muscu ; actif plein vert fluo, texte encre.
   segOn: { backgroundColor: MARCHE.accent },
   segTxtOn: { color: '#14160A', fontWeight: '800' },
   segTxt: {

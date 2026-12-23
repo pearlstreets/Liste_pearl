@@ -26,6 +26,7 @@ import { SOMBRE, surChangementTheme, creerStyles, selonMode } from '../../ui/app
 import useT from '../useT';
 import { langueEstRTL } from '../../../lib/sensEcriture';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import useOngletsDeplacables from '../../ui/useOngletsDeplacables';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 
 export { T, TAILLES, SERIF, MARCHE };
@@ -486,36 +487,43 @@ export function useRangeeSens() {
 }
 
 /**
- * Navigation de la section Muscu : capsule blanche, onglet actif noir.
- * Props : tabs = [{ key, label }], value (clé active), onChange(key), style.
+ * Navigation de la section Muscu : capsule blanche, onglet actif noir. Les onglets se rangent au doigt.
+ * Props : cle (mémoire de l'ordre), onglets (clés, tableau constant), libelle(clé), value (clé active),
+ * onChange(clé), style.
  */
-export const SegmentTabs = ({ tabs, value, onChange, style }) => (
-  <View style={[k.seg, useRangeeSens(), style]}>
-    {tabs.map((tab) => {
-      const on = tab.key === value;
-      return (
-        <TouchableOpacity
-          key={tab.key}
-          onPress={() => onChange && onChange(tab.key)}
-          activeOpacity={0.8}
-          accessibilityRole="tab"
-          accessibilityState={{ selected: on }}
-          style={[k.segItem, on && k.segItemOn]}
-        >
-          <Text
-            maxFontSizeMultiplier={MAX_FONT}
-            style={[k.segTxt, on && { color: MARCHE.surAccent }]}
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={0.85}
-          >
-            {tab.label}
-          </Text>
-        </TouchableOpacity>
-      );
-    })}
-  </View>
-);
+export const SegmentTabs = ({ cle, onglets, libelle, value, onChange, style }) => {
+  const rangement = useOngletsDeplacables(cle, onglets);
+  return (
+    <View style={[k.seg, useRangeeSens(), style]} {...rangement.barre}>
+      {rangement.ordre.map((x) => {
+        const on = x === value;
+        const place = rangement.place(x);
+        return (
+          <Animated.View key={x} onLayout={place.onLayout} style={[k.segPlace, place.style]}>
+            <TouchableOpacity
+              {...rangement.bouton(x)}
+              onPress={() => onChange && onChange(x)}
+              activeOpacity={0.8}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: on }}
+              style={[k.segItem, rangement.tenu === x && k.segItemTenu, on && k.segItemOn]}
+            >
+              <Text
+                maxFontSizeMultiplier={MAX_FONT}
+                style={[k.segTxt, on && { color: MARCHE.surAccent }]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.85}
+              >
+                {libelle(x)}
+              </Text>
+            </TouchableOpacity>
+          </Animated.View>
+        );
+      })}
+    </View>
+  );
+};
 
 /**
  * Bouton principal de 52 px aux coins arrondis 14, noir (ou blanc sur fond sombre avec white).
@@ -1220,6 +1228,7 @@ export const k = creerStyles(() => ({
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
+  segPlace: { flex: 1, minWidth: 0 },
   segItem: {
     flex: 1,
     minWidth: 0,
@@ -1228,6 +1237,7 @@ export const k = creerStyles(() => ({
     justifyContent: 'center',
     borderRadius: RAYON.segmentInterieur,
   },
+  segItemTenu: { backgroundColor: MARCHE.second },
   segItemOn: { backgroundColor: A.black },
   segTxt: { ...TYPO.boutonPetit, letterSpacing: -0.2, color: A.muted },
   btn: {
