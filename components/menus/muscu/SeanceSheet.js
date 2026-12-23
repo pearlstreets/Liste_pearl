@@ -138,9 +138,9 @@ export default memo(function SeanceSheet({
           >
             {x.image}
             <View style={s.corps}>
-              <Text maxFontSizeMultiplier={MAX_FONT} style={s.nom} numberOfLines={2}>
+              <TexteEquilibre maxFontSizeMultiplier={MAX_FONT} style={s.nom} numberOfLines={2}>
                 {x.nom}
-              </Text>
+              </TexteEquilibre>
               <Text maxFontSizeMultiplier={MAX_FONT} style={s.detail} numberOfLines={1}>
                 {x.detail}
               </Text>
