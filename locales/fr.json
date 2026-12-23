@@ -5329,6 +5329,26 @@
   "notifications": {
     "channelOrders": "Commandes et livraisons"
   },
+  "panierCmp": {
+    "titre": "Comparer ce panier",
+    "intro": "Les mêmes articles ailleurs, hors frais de livraison",
+    "recherche": "Recherche dans les autres boutiques…",
+    "echec": "Comparaison indisponible. Toucher pour réessayer.",
+    "aucune": "Aucune autre boutique ne propose ces articles pour le moment.",
+    "trouves": "{{n}} sur {{total}} articles",
+    "detail": "Voir le détail",
+    "memePrix": "Même prix",
+    "moins": "{{montant}} de moins",
+    "plus": "{{montant}} de plus",
+    "deja": "Déjà dans cette boutique",
+    "actuel": "À la place de : {{nom}} ({{prix}})",
+    "absent": "Pas trouvé ici, reste dans votre panier",
+    "note": "Produits trouvés par leur nom : vérifiez la marque et le format. Frais de livraison non compris.",
+    "ici": "Votre panier, mêmes articles",
+    "prendre": "Prendre ces articles ici",
+    "fait": "Articles pris chez {{boutique}}",
+    "sansDrive": "Drive non proposé par {{boutique}}"
+  },
   "commande": {
     "finaliser": "Finaliser la commande",
     "finaliserTotal": "Finaliser la commande · {{total}}",

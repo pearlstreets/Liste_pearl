@@ -5329,6 +5329,26 @@
   "notifications": {
     "channelOrders": "Beställningar och leveranser"
   },
+  "panierCmp": {
+    "titre": "Jämför varukorgen",
+    "intro": "Samma varor hos andra butiker, utan leveransavgift",
+    "recherche": "Söker i andra butiker…",
+    "echec": "Jämförelsen är inte tillgänglig. Tryck för att försöka igen.",
+    "aucune": "Ingen annan butik erbjuder dessa varor just nu.",
+    "trouves": "{{n}} av {{total}} varor",
+    "detail": "Visa detaljer",
+    "memePrix": "Samma pris",
+    "moins": "{{montant}} mindre",
+    "plus": "{{montant}} mer",
+    "deja": "Redan i den här butiken",
+    "actuel": "I stället för: {{nom}} ({{prix}})",
+    "absent": "Hittades inte här, stannar i varukorgen",
+    "note": "Produkter hittade efter namn: kontrollera märke och storlek. Leveransavgift ingår inte.",
+    "ici": "Din varukorg, samma varor",
+    "prendre": "Välj varorna här",
+    "fait": "Varorna tas nu hos {{boutique}}",
+    "sansDrive": "Drive erbjuds inte av {{boutique}}"
+  },
   "commande": {
     "finaliser": "Slutför beställningen",
     "finaliserTotal": "Slutför beställningen · {{total}}",

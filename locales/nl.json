@@ -5329,6 +5329,26 @@
   "notifications": {
     "channelOrders": "Bestellingen en leveringen"
   },
+  "panierCmp": {
+    "titre": "Dit mandje vergelijken",
+    "intro": "Dezelfde artikelen elders, zonder bezorgkosten",
+    "recherche": "Zoeken in andere winkels…",
+    "echec": "Vergelijking niet beschikbaar. Tik om opnieuw te proberen.",
+    "aucune": "Geen andere winkel biedt deze artikelen nu aan.",
+    "trouves": "{{n}} van {{total}} artikelen",
+    "detail": "Details bekijken",
+    "memePrix": "Zelfde prijs",
+    "moins": "{{montant}} minder",
+    "plus": "{{montant}} meer",
+    "deja": "Al in deze winkel",
+    "actuel": "In plaats van: {{nom}} ({{prix}})",
+    "absent": "Hier niet gevonden, blijft in uw mandje",
+    "note": "Producten op naam gevonden: controleer merk en formaat. Zonder bezorgkosten.",
+    "ici": "Uw mandje, zelfde artikelen",
+    "prendre": "Deze artikelen hier nemen",
+    "fait": "Artikelen nu bij {{boutique}}",
+    "sansDrive": "Drive niet beschikbaar bij {{boutique}}"
+  },
   "commande": {
     "finaliser": "Bestelling afronden",
     "finaliserTotal": "Bestelling afronden · {{total}}",

@@ -5329,6 +5329,26 @@
   "notifications": {
     "channelOrders": "注文と配達"
   },
+  "panierCmp": {
+    "titre": "このカゴを比較",
+    "intro": "同じ商品を他の店舗で比較(配送料別)",
+    "recherche": "他の店舗を検索中…",
+    "echec": "比較できません。タップして再試行。",
+    "aucune": "現在、これらの商品を扱う他の店舗はありません。",
+    "trouves": "{{total}}点中{{n}}点",
+    "detail": "詳細を見る",
+    "memePrix": "同じ価格",
+    "moins": "{{montant}}安い",
+    "plus": "{{montant}}高い",
+    "deja": "すでにこの店舗の商品です",
+    "actuel": "変更前:{{nom}}({{prix}})",
+    "absent": "この店舗にはないため、カゴに残ります",
+    "note": "商品名で検索した結果です。ブランドと容量をご確認ください。配送料は含まれません。",
+    "ici": "現在のカゴ(同じ商品)",
+    "prendre": "この店舗で購入する",
+    "fait": "{{boutique}}の商品に変更しました",
+    "sansDrive": "{{boutique}}はドライブ受取に対応していません"
+  },
   "commande": {
     "finaliser": "注文を確定する",
     "finaliserTotal": "注文を確定する · {{total}}",

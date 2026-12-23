@@ -5335,6 +5335,26 @@
   "notifications": {
     "channelOrders": "Pedidos y entregas"
   },
+  "panierCmp": {
+    "titre": "Comparar esta cesta",
+    "intro": "Los mismos artículos en otras tiendas, sin gastos de envío",
+    "recherche": "Buscando en otras tiendas…",
+    "echec": "Comparación no disponible. Toque para reintentar.",
+    "aucune": "Ninguna otra tienda ofrece estos artículos por ahora.",
+    "trouves": "{{n}} de {{total}} artículos",
+    "detail": "Ver el detalle",
+    "memePrix": "Mismo precio",
+    "moins": "{{montant}} menos",
+    "plus": "{{montant}} más",
+    "deja": "Ya en esta tienda",
+    "actuel": "En lugar de: {{nom}} ({{prix}})",
+    "absent": "No encontrado aquí, sigue en su cesta",
+    "note": "Productos encontrados por su nombre: compruebe la marca y el formato. Gastos de envío no incluidos.",
+    "ici": "Su cesta, mismos artículos",
+    "prendre": "Elegir estos artículos aquí",
+    "fait": "Artículos elegidos en {{boutique}}",
+    "sansDrive": "Drive no disponible en {{boutique}}"
+  },
   "commande": {
     "finaliser": "Finalizar el pedido",
     "finaliserTotal": "Finalizar el pedido · {{total}}",

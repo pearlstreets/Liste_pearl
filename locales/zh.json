@@ -5329,6 +5329,26 @@
   "notifications": {
     "channelOrders": "订单和配送"
   },
+  "panierCmp": {
+    "titre": "比较此购物车",
+    "intro": "其他店铺的相同商品,不含配送费",
+    "recherche": "正在搜索其他店铺…",
+    "echec": "暂时无法比较,点按重试。",
+    "aucune": "目前没有其他店铺提供这些商品。",
+    "trouves": "{{total}} 件中的 {{n}} 件",
+    "detail": "查看详情",
+    "memePrix": "价格相同",
+    "moins": "便宜 {{montant}}",
+    "plus": "贵 {{montant}}",
+    "deja": "已在此店铺",
+    "actuel": "替换:{{nom}}({{prix}})",
+    "absent": "此处未找到,保留在购物车中",
+    "note": "商品按名称匹配:请核对品牌和规格。不含配送费。",
+    "ici": "您的购物车,相同商品",
+    "prendre": "在此店铺购买这些商品",
+    "fait": "商品已改为从 {{boutique}} 购买",
+    "sansDrive": "{{boutique}} 不提供免下车取货"
+  },
   "commande": {
     "finaliser": "完成订单",
     "finaliserTotal": "完成订单 · {{total}}",

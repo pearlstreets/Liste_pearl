@@ -169,6 +169,8 @@ export async function getShopsByCategory(slug = 'product_purchase', { pages = 3,
         // Plat d'un restaurant au seul sur place : pas d'achat en ligne
         // (champ absent des anciens serveurs = achetable, comme avant).
         surPlaceSeul: p.sur_place_seul === true,
+        // Pas achetable en l'état : vente fermée, sur devis ou épuisé.
+        venteFermee: p.vente_fermee === true || p.on_quote === true || p.epuise === true,
         // Code-barres (EAN/UPC) quand la boutique l'a saisi : retrouvé par le scan de Ma Liste.
         gtin: typeof p.gtin === 'string' || typeof p.gtin === 'number' ? String(p.gtin) : '',
       });

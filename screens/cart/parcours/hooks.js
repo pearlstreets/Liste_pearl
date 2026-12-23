@@ -151,7 +151,7 @@ export async function prochainJourAvecCreneaux(jours, companyIds) {
 // première boutique dont la position est connue. null si inactive ;
 // { frais: null, minutes: null, chargement: true } tant que la réponse n'est
 // pas revenue ; frais null si inconnus (appel échoué).
-export function useEstimationLivraison({ actif, addressId, boutiques }) {
+export function useEstimationLivraison({ actif, addressId, boutiques, relire }) {
   const b = (boutiques || []).find((x) => x && x.lat != null && x.lng != null) || null;
   const noms = (boutiques || []).map((x) => (x && x.nom) || '').filter(Boolean);
   const cle = actif && addressId != null ? [addressId, b ? `${b.lat},${b.lng}` : '', noms.join('|')].join('#') : '';
@@ -193,9 +193,10 @@ export function useEstimationLivraison({ actif, addressId, boutiques }) {
     return () => {
       vivant = false;
     };
-    // b et noms sont lus par la clé.
+    // b et noms sont lus par la clé ; `relire` change à l'ouverture de « Confirmer » : un échec ou des frais de plus
+    // de 5 minutes sont redemandés.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cle, essai]);
+  }, [cle, essai, relire]);
   // Réponse d'une autre adresse (rendu avant l'effet) : encore en calcul,
   // jamais les frais de l'adresse précédente.
   if (cle && (!estimation || estimation.cle !== cle)) return { frais: null, minutes: null, chargement: true, recalculer };

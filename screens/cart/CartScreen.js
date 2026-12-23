@@ -78,6 +78,11 @@ import BandeauMinimum from "./parcours/BandeauMinimum";
 import LigneProduit from "./parcours/LigneProduit";
 import FeuilleEtAvecCeci from "./parcours/FeuilleEtAvecCeci";
 import ModeLivraison from "./parcours/ModeLivraison";
+import BasPanier from "./parcours/BasPanier";
+import CarteComparaison from "./parcours/CarteComparaison";
+import FeuilleComparaison from "./parcours/FeuilleComparaison";
+import { useComparaisonPanier } from "./parcours/useComparaisonPanier";
+import { prendreOffre, annulerOffre } from "./parcours/comparaison";
 import FormulaireDrive from "./parcours/FormulaireDrive";
 import Creneaux from "./parcours/Creneaux";
 import { KEY_DERNIERE_RECEPTION, lireDerniereReception, valeurDerniereReception, adresseEncoreValide, creneauPreselectionne } from "./parcours/memoireCommande";
@@ -441,6 +446,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       minimum: info ? info.minimum : null, preparationRetrait: info ? info.preparationRetrait : null,
       adresse: info ? info.adresse : '', lat: info ? info.lat : null, lng: info ? info.lng : null,
       livraisonPossible: info ? info.livraisonPossible : null, retraitPossible: info ? info.retraitPossible : null,
+      connu: !!info,
       // Vitrine de la catégorie des articles, sinon n'importe quelle vitrine de la société.
       driveActif: driveActifPourCategorie(info, g.category),
     };
@@ -458,7 +464,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   // Frais et délai de la course estimés par l'API (même barème que la
   // création de la course). Jamais de frais inventés : null tant qu'ils sont
   // inconnus (« Calcul en cours », puis « Frais calculés à l'étape suivante »).
-  const estimation = useEstimationLivraison({ actif: confirmVisible && orderMode === 'delivery', addressId: selectedAddressId, boutiques: boutiquesCommande });
+  const estimation = useEstimationLivraison({ actif: orderMode === 'delivery' && (confirmVisible || (vue === 'panier' && groupesCoches.length > 0)), addressId: selectedAddressId, boutiques: boutiquesCommande, relire: confirmVisible });
   const fraisLivraison = estimation && estimation.frais != null ? estimation.frais : null;
   const estimationEnCours = orderMode === 'delivery' && !!(estimation && estimation.chargement);
   const fraisInconnus = orderMode === 'delivery' && fraisLivraison == null;
@@ -780,6 +786,41 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       return i < 0 ? sel : { ...sel, [i]: coche };
     },
   });
+
+  // « Comparer ce panier » : les articles cochés dans les autres boutiques, distance depuis l'adresse choisie.
+  const positionClient = React.useMemo(() => {
+    const latitude = parseFloat(selectedAddress && selectedAddress.lat);
+    const longitude = parseFloat(selectedAddress && (selectedAddress.lang ?? selectedAddress.lng));
+    return Number.isFinite(latitude) && Number.isFinite(longitude) && (latitude !== 0 || longitude !== 0) ? { latitude, longitude } : null;
+  }, [selectedAddress]);
+  const modeAffiche = orderMode === 'delivery' ? 'delivery' : driveActif ? 'drive' : 'collect';
+  const comparaison = useComparaisonPanier({
+    actif: vue === 'panier' && panierLu && !confirmVisible, panier: cartItems, selection: selectedCart, mode: modeAffiche, position: positionClient,
+  });
+  const [offreOuverte, setOffreOuverte] = React.useState(null);
+  const ouvrirOffre = React.useCallback((id) => setOffreOuverte(id), []);
+  const offreAffichee = offreOuverte == null ? null : comparaison.offres.find((o) => String(o.id) === String(offreOuverte)) || null;
+  const [hauteurBas, setHauteurBas] = React.useState(180);
+  const cocherLignes = (lignes) => (sel, panier) => {
+    const next = { ...sel };
+    lignes.forEach((l) => { const i = positionArticle(panier, l); if (i >= 0) next[i] = true; });
+    return next;
+  };
+  // Les articles trouvés passent dans la boutique choisie, en une seule écriture ; « Annuler » remet tout.
+  const choisirOffre = async (offre) => {
+    setOffreOuverte(null);
+    let journal = [];
+    await modifierPanier((base) => {
+      const r = prendreOffre(base, offre);
+      journal = r.journal;
+      return r.panier;
+    }, { cocher: (sel, panier) => cocherLignes(journal.map((j) => j.neuf))(sel, panier) }).catch(() => { journal = []; });
+    if (!journal.length) return;
+    setArticleRetire({
+      msg: t('panierCmp.fait', { boutique: offre.nom }), ms: 8000,
+      onUndo: () => modifierPanier((base) => annulerOffre(base, journal), { cocher: cocherLignes(journal.map((j) => j.ancien)) }).catch(() => {}),
+    });
+  };
 
   // Plafond = stock de l'option gardé à l'ajout (maxQty), sans message.
   const updateQty = async (index, delta) => {
@@ -1816,18 +1857,9 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   // Titre du panier garni (Acheter) : « Dans le panier (n) · total ».
   const nbArticlesPanier = cartItems.reduce((s, it) => s + (Number(it && it.qty) > 0 ? Number(it.qty) : 1), 0);
   const totalTousArticles = cartItems.reduce((s, it) => s + (Number(it && it.price) || 0) * (Number(it && it.qty) > 0 ? Number(it.qty) : 1), 0);
-  // Carte héros (Acheter) : anneau seulement si une boutique cochée a un minimum de commande
-  // (la plus loin de son minimum), sinon un rond avec le nombre d'articles.
-  const minimumHeros = groupesCoches.reduce((pire, g) => {
-    const info = g.companyId != null ? infosBoutiques[String(g.companyId)] : null;
-    const etat = info && g.sousTotal > 0 ? etatMinimum(info.minimum, g.sousTotal) : null;
-    if (!etat) return pire;
-    const part = Math.max(0, Math.min(1, (etat.minimum - etat.manque) / etat.minimum));
-    return !pire || part < pire.part ? { ...etat, part } : pire;
-  }, null);
-  // Créneau déjà choisi (mémoire de la dernière commande) : affiché sous le total.
-  const jourHeros = selectedSlot && joursLongs[selectedDateIndex] ? joursLongs[selectedDateIndex].long : '';
-  const sousTexteHeros = [t('counts.items', { count: nbArticlesPanier }), selectedSlot ? [jourHeros, selectedSlot].filter(Boolean).join(' ') : ''].filter(Boolean).join(' · ');
+  // Créneau déjà choisi (mémoire de la dernière commande) : affiché dans la ligne du haut.
+  const jourChoisiTexte = selectedSlot && joursLongs[selectedDateIndex] ? joursLongs[selectedDateIndex].long : '';
+  const sousTitrePanier = [t('counts.items', { count: nbArticlesPanier }), fmtPrice(totalTousArticles), selectedSlot ? [jourChoisiTexte, selectedSlot].filter(Boolean).join(' ') : ''].filter(Boolean).join(' · ');
   const listeCommandes = <ListeCommandes commandes={mesCommandes} t={t} fmtPrice={fmtPrice} />;
   // Suivi après commande et détail d'une commande : montés dans les deux
   // rendus (panier vide ou non), au même endroit, pour ne pas les démonter
@@ -1866,6 +1898,9 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   ) : null;
   const piedListe = (
     <View>
+      {cartItems.length ? (
+        <CarteComparaison etat={comparaison.etat} offres={comparaison.offres} mode={modeAffiche} onOuvrir={ouvrirOffre} onRelancer={comparaison.relancer} fmtPrice={fmtPrice} />
+      ) : null}
       {pied ? <View ref={blocPiedRef} collapsable={false} style={cartItems.length ? { marginTop: 8 } : null}>{pied}</View> : null}
       <ListeMagique onOuvrirRayons={(o) => setRayons(o || {})} style={cartItems.length || pied ? { marginTop: 8 } : null} />
       {lienCommandesBas}
@@ -1953,6 +1988,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     );
   }
 
+  const unCoche = lignesCochees.length > 0;
   // « Tout sélectionner » : seulement les articles qui peuvent être commandés ici.
   const unArticleCochable = cartItems.some((it) => !blocage(it, orderMode));
   const toutSelectionner = () => setSelectedCart(Object.fromEntries(cartItems.map((it, i) => [i, !blocage(it, orderMode)])));
@@ -2149,33 +2185,18 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     <SafeAreaView style={cartStyles.screen} edges={integre ? [] : ['top']}>
       {/* Header avec titre + poubelle */}
       <View style={cartStyles.header}>
-        {/* Dans Acheter : carte héros sombre « VOTRE PANIER », total, articles (et créneau), cagnotte, poubelle (Mes commandes : en bas). */}
+        {/* Dans Acheter : une ligne « Votre panier », articles, total (et créneau), cagnotte, poubelle (Mes commandes : en bas). */}
         {integre && vue === 'panier' ? (
-          <View style={hs.heros}>
-            <View style={hs.herosCorps}>
-              <View style={hs.herosHaut}>
-                <Text style={hs.herosSurtitre} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{String(t('profile.unsavedCart', 'Votre panier')).toUpperCase()}</Text>
-                <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={hs.herosPoubelle} accessibilityRole="button" accessibilityLabel={t('cart.clearCart')}
-                  hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-                  <Ionicons name="trash-outline" size={16} color="#FFFFFF" />
-                </TouchableOpacity>
-              </View>
-              <Text style={hs.herosTotal} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}
-                accessibilityLabel={`${t('achats.dansLePanier', 'Dans le panier')} (${nbArticlesPanier}) · ${fmtPrice(totalTousArticles)}`}>{fmtPrice(totalTousArticles)}</Text>
-              <Text style={hs.herosSous} numberOfLines={2}>{sousTexteHeros}</Text>
-              {puceCagnotte ? <View style={hs.herosCagnotte}>{puceCagnotte}</View> : null}
+          <View style={hs.haut}>
+            <View style={hs.hautCorps}>
+              <Text style={hs.hautTitre} numberOfLines={1} accessibilityRole="header">{t('profile.unsavedCart', 'Votre panier')}</Text>
+              <Text style={hs.hautSous} numberOfLines={1}
+                accessibilityLabel={`${t('achats.dansLePanier', 'Dans le panier')} (${nbArticlesPanier}) · ${sousTitrePanier}`}>{sousTitrePanier}</Text>
             </View>
-            {minimumHeros ? (
-              <View style={[hs.herosRond, hs.herosAnneau]} accessible
-                accessibilityLabel={minimumHeros.atteint ? t('commande.minimumCourt', { montant: fmtPrice(minimumHeros.minimum) }) : t('commande.minimumManque', { manque: fmtPrice(minimumHeros.manque), minimum: fmtPrice(minimumHeros.minimum) })}>
-                <Text style={hs.herosRondVal} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{`${Math.round(minimumHeros.part * 100)}%`}</Text>
-                <Text style={hs.herosRondLab} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{fmtPrice(minimumHeros.minimum)}</Text>
-              </View>
-            ) : (
-              <View style={[hs.herosRond, hs.herosRondAccent]} accessible accessibilityLabel={t('counts.items', { count: nbArticlesPanier })}>
-                <Text style={hs.herosRondNb} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{nbArticlesPanier}</Text>
-              </View>
-            )}
+            {puceCagnotte ? <View>{puceCagnotte}</View> : null}
+            <TouchableOpacity onPress={clearCart} activeOpacity={0.8} style={hs.hautPoubelle} accessibilityRole="button" accessibilityLabel={t('cart.clearCart')}>
+              <Ionicons name="trash-outline" size={19} color={THEME.muted} />
+            </TouchableOpacity>
           </View>
         ) : (
         <View style={cartStyles.headerRow}>
@@ -2202,11 +2223,13 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
         windowSize={5}
         keyExtractor={(item, i) => item.shop + i}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingTop: 4, paddingBottom: 200 }}
+        contentContainerStyle={{ paddingTop: 4, paddingBottom: unCoche ? hauteurBas + 32 : unArticleCochable ? 128 : 32 }}
         ListFooterComponent={piedListe}
         renderItem={({ item: group }) => {
           const allSelected = group.items.every(it => selectedCart[it._originalIndex]);
           const someSelected = group.items.some(it => selectedCart[it._originalIndex]);
+          // En-tête : ce qui est coché dans cette boutique (tout, si rien n'est coché).
+          const comptes = someSelected ? group.items.filter(it => selectedCart[it._originalIndex]) : group.items;
           return (
           <View style={[cartStyles.card, someSelected && cartStyles.cardOn]}>
             {/* Shop header - shown once */}
@@ -2223,7 +2246,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
               <View style={{flex:1}}>
                 <Text style={cartStyles.shopName}>{group.shop}</Text>
                 <Text style={cartStyles.shopMeta}>
-                  {t('counts.items', { count: group.items.reduce((s, it) => s + Number(it.qty || 1), 0) })} • {fmtPrice(group.items.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0))}
+                  {t('counts.items', { count: comptes.reduce((s, it) => s + Number(it.qty || 1), 0) })} • {fmtPrice(comptes.reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0))}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -2261,11 +2284,6 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
               <Text style={cartStyles.addMoreTxt} numberOfLines={1}>{t('productsScreen.addProduct', 'Ajouter un produit')}</Text>
             </TouchableOpacity>}
 
-            {/* Shop subtotal */}
-            <View style={cartStyles.subtotalRow}>
-              <Text style={cartStyles.subtotalLabel}>{t('counts.items', { count: group.items.filter(it => selectedCart[it._originalIndex]).reduce((s, it) => s + Number(it.qty || 1), 0) })}</Text>
-              <Text style={cartStyles.subtotalValue}>{fmtPrice(group.items.filter(it => selectedCart[it._originalIndex]).reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0))}</Text>
-            </View>
             {(() => {
               // Minimum de commande de la boutique (si elle en a un).
               const fiche = group.items.find(it => it.companyId != null);
@@ -2277,25 +2295,11 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
           );
         }}
       />
-      {Object.values(selectedCart).some(v => v) ? (
-      <View style={cartStyles.bottomWrap}>
-        {/* Une seule ligne : sous-total et nombre d'articles cochés à gauche, montant à droite. */}
-        <View style={cartStyles.bottomRow}>
-          <Text style={cartStyles.bottomTotalLabel} numberOfLines={1}>
-            {t('cart.subtotal')}
-            <Text style={cartStyles.bottomCount}>{` · ${t('counts.items', { count: cartItems.filter((_, i) => selectedCart[i]).reduce((s, it) => s + Number(it.qty || 1), 0) })}`}</Text>
-          </Text>
-        </View>
-        {/* Gros bouton vert fluo : libellé et total des articles cochés dans une pastille sombre. */}
-        <TouchableOpacity activeOpacity={0.9} onPress={finaliserCommande} style={[cartStyles.cta, hs.cta]} accessibilityRole="button"
-          accessibilityLabel={`${t('commande.finaliser')} · ${fmtPrice(totalPrice)}`}>
-          <View style={hs.ctaIcone}><Ionicons name="bicycle" size={16} color={MARCHE.accent} /></View>
-          <Text style={[cartStyles.ctaTxt, hs.ctaTxt]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('commande.finaliser')}</Text>
-          <View style={hs.ctaTotal}>
-            <Text style={hs.ctaTotalTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{fmtPrice(totalPrice)}</Text>
-          </View>
-        </TouchableOpacity>
-      </View>
+      {unCoche ? (
+        <BasPanier mode={modeAffiche} onMode={changerMode} boutiques={boutiquesCommande} driveDispo={driveDispo}
+          nbArticles={lignesCochees.reduce((s, it) => s + Number(it.qty || 1), 0)} sousTotal={totalPrice}
+          frais={fraisLivraison} libelleFrais={libelleFraisInconnus} pourboire={deliveryTip} remise={remiseCoupon}
+          total={totalGeneral} onFinaliser={finaliserCommande} onHauteur={setHauteurBas} fmtPrice={fmtPrice} />
       ) : unArticleCochable ? (
       <View style={cartStyles.bottomWrap}>
         {/* Rien de coché (articles venus de Pearl Streets, ou tout décoché) : le même bouton coche tout. */}
@@ -2305,8 +2309,10 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       </View>
       ) : null}
       <BandeauAnnuler toast={articleRetire} onHide={fermerArticleRetire} t={t}
-        bottom={Object.values(selectedCart).some(v => v) ? 144 : unArticleCochable ? 112 : 16} />
+        bottom={unCoche ? hauteurBas + 20 : unArticleCochable ? 112 : 16} />
       </View>
+
+      <FeuilleComparaison offre={offreAffichee} mode={modeAffiche} onFermer={() => setOffreOuverte(null)} onPrendre={choisirOffre} fmtPrice={fmtPrice} />
 
       {/* « Et avec ceci ? » avant la feuille de commande */}
       <FeuilleEtAvecCeci
@@ -2979,27 +2985,15 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   );
 };
 
-// Style Muscu du panier dans Acheter : carte héros sombre fixe, ronds verrouillés, bouton vert fluo.
+// Haut du panier dans Acheter (une ligne) et bouton vert fluo du bas.
 const hs = creerStyles(() => ({
-  heros: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#3A4048', borderRadius: 20, paddingVertical: 16, paddingHorizontal: 16 },
-  herosCorps: { flex: 1, minWidth: 0, marginRight: 12 },
-  herosHaut: { flexDirection: 'row', alignItems: 'center' },
-  herosSurtitre: { flex: 1, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, color: MARCHE.accent },
-  herosPoubelle: { width: 30, height: 30, minWidth: 30, borderRadius: 15, flexShrink: 0, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
-  herosTotal: { fontSize: 34, lineHeight: 40, fontWeight: '800', color: '#FFFFFF', marginTop: 4 },
-  herosSous: { fontSize: 13, color: 'rgba(255,255,255,0.75)', marginTop: 2 },
-  herosCagnotte: { marginTop: 8 },
-  herosRond: { width: 68, height: 68, minWidth: 68, minHeight: 68, borderRadius: 34, flexShrink: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6, backgroundColor: 'rgba(255,255,255,0.10)' },
-  herosAnneau: { backgroundColor: 'transparent', borderWidth: 3, borderColor: MARCHE.accent },
-  herosRondAccent: { width: 44, height: 44, minWidth: 44, minHeight: 44, borderRadius: 22, backgroundColor: MARCHE.accent },
-  herosRondVal: { fontSize: 16, fontWeight: '800', color: '#FFFFFF', textAlign: 'center' },
-  herosRondLab: { fontSize: 10, color: 'rgba(255,255,255,0.75)', textAlign: 'center', marginTop: 1 },
-  herosRondNb: { fontSize: 17, fontWeight: '800', color: '#14160A', textAlign: 'center' },
+  haut: { flexDirection: 'row', alignItems: 'center', minHeight: 48 },
+  hautCorps: { flex: 1, minWidth: 0, marginRight: 12 },
+  hautTitre: { fontSize: 20, fontWeight: '800', color: THEME.ink },
+  hautSous: { fontSize: 13, color: THEME.muted, marginTop: 1 },
+  hautPoubelle: { width: 44, height: 44, marginRight: -10, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   cta: { borderRadius: RAYON.bouton, borderWidth: 0, backgroundColor: MARCHE.accent, paddingLeft: 8, paddingRight: 8, justifyContent: 'space-between' },
-  ctaIcone: { width: 36, height: 36, minWidth: 36, borderRadius: RAYON.segmentInterieur, flexShrink: 0, backgroundColor: '#14211A', alignItems: 'center', justifyContent: 'center' },
   ctaTxt: { flex: 1, color: MARCHE.surAccent, textAlign: 'center', marginLeft: 8, marginRight: 8 },
-  ctaTotal: { flexShrink: 0, height: 36, borderRadius: RAYON.segmentInterieur, paddingHorizontal: 12, backgroundColor: '#14211A', alignItems: 'center', justifyContent: 'center' },
-  ctaTotalTxt: { fontSize: 15, fontWeight: '800', color: MARCHE.accent },
 }));
 
 export default CartScreen;

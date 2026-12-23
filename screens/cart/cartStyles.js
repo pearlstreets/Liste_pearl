@@ -66,15 +66,8 @@ export const cartStyles = creerStyles(() => ({
   addMoreBtn: { marginTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: THEME.borderInput, borderStyle: 'dashed', backgroundColor: THEME.card },
   addMoreTxt: { color: MARCHE.ink, ...TYPO.boutonPetit, marginLeft: 8 },
 
-  subtotalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, marginTop: 4, borderTopWidth: 1, borderTopColor: THEME.border },
-  subtotalLabel: { fontSize: 13, color: THEME.muted, fontWeight: '600' },
-  subtotalValue: { fontSize: 15, fontWeight: '600', color: THEME.brand },
 
   bottomWrap: { position: 'absolute', left: 12, right: 12, bottom: 12, backgroundColor: THEME.card, paddingHorizontal: TAILLES.marge, paddingVertical: 16, borderRadius: RAYON.carte, borderWidth: 1, borderColor: THEME.border, ...THEME.shadow },
-  bottomRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  bottomCount: { fontSize: 13, fontWeight: '700', color: THEME.muted },
-  bottomCountVal: { fontSize: 13, fontWeight: '700', color: THEME.ink },
-  bottomTotalLabel: { fontSize: 16, fontWeight: '600', color: THEME.ink, flexShrink: 1, marginRight: 12 },
   bottomTotalVal: { fontSize: 20, fontWeight: '600', color: THEME.brand },
   cta: { marginTop: 12, height: TAILLES.bouton, borderRadius: RAYON.bouton, borderWidth: 1, borderColor: MARCHE.noir, backgroundColor: MARCHE.noir, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', ...THEME.shadow },
   ctaTxt: { color: MARCHE.blanc, ...TYPO.bouton, marginLeft: 8 },

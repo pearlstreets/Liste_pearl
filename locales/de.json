@@ -5329,6 +5329,26 @@
   "notifications": {
     "channelOrders": "Bestellungen und Lieferungen"
   },
+  "panierCmp": {
+    "titre": "Warenkorb vergleichen",
+    "intro": "Dieselben Artikel anderswo, ohne Liefergebühren",
+    "recherche": "Suche in anderen Geschäften…",
+    "echec": "Vergleich nicht verfügbar. Zum Wiederholen tippen.",
+    "aucune": "Zurzeit bietet kein anderes Geschäft diese Artikel an.",
+    "trouves": "{{n}} von {{total}} Artikeln",
+    "detail": "Details ansehen",
+    "memePrix": "Gleicher Preis",
+    "moins": "{{montant}} weniger",
+    "plus": "{{montant}} mehr",
+    "deja": "Bereits in diesem Geschäft",
+    "actuel": "Statt: {{nom}} ({{prix}})",
+    "absent": "Hier nicht gefunden, bleibt im Warenkorb",
+    "note": "Produkte nach Namen gefunden: Marke und Größe prüfen. Ohne Liefergebühren.",
+    "ici": "Ihr Warenkorb, gleiche Artikel",
+    "prendre": "Diese Artikel hier nehmen",
+    "fait": "Artikel jetzt bei {{boutique}}",
+    "sansDrive": "Drive nicht verfügbar bei {{boutique}}"
+  },
   "commande": {
     "finaliser": "Bestellung abschließen",
     "finaliserTotal": "Bestellung abschließen · {{total}}",
