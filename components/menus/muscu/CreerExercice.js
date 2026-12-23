@@ -70,7 +70,7 @@ export default function CreerExercice({ nom = '', muscle = null, onCreated, onCa
         style={s.field}
       />
       <Text style={s.label}>{t('muscu.mp_crMuscle', 'Muscle travaillé')}</Text>
-      <Choix items={MUSCLES} value={mu} onChange={setMu} label={muscleName} />
+      <Choix items={[...MUSCLES, 'yoga']} value={mu} onChange={setMu} label={muscleName} />
       <Text style={s.label}>{t('muscu.mp_crMateriel', 'Matériel')}</Text>
       <Choix items={EQUIPS} value={equip} onChange={setEquip} label={(x) => t(`muscu.equip_${x}`)} />
       <Text style={s.label}>{t('muscu.mp_crUnite', 'On note')}</Text>

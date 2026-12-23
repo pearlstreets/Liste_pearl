@@ -19,6 +19,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { MuscuProvider, useMuscu } from './muscu/MuscuContext';
 import { A, AskHost, KeyboardDoneBar, SegmentTabs, Sheet, TextLink, ask } from './muscu/kit';
+import { GhostButton } from './ui';
 import Raccourcis from './muscu/Raccourcis';
 import Onboarding from './muscu/Onboarding';
 import SettingsPanel from './muscu/SettingsPanel';
@@ -106,6 +107,16 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
   const [settings, setSettings] = useState(false);
   // Démarrage : ouvert au premier lancement (section pas commencée) et gardé jusqu'à « C'est parti ».
   const [onboarding, setOnboarding] = useState(false);
+  // « Réinitialiser » : toutes les questions reposées ; rien n'est changé avant la fin.
+  const [reprise, setReprise] = useState(false);
+  const reinitialiser = useCallback(() => {
+    setReprise(true);
+    setOnboarding(true);
+  }, []);
+  const quitterDemarrage = useCallback(() => {
+    setReprise(false);
+    setOnboarding(false);
+  }, []);
   const [workout, setWorkout] = useState(false);
   // Séance sur mesure (barre « Demander ») : feuille ouverte seulement quand on la demande.
   const [surMesure, setSurMesure] = useState(false);
@@ -219,32 +230,33 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
     if (!focused || !pageOuverte || workout) return undefined;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (settings) setSettings(false);
-      else if (onboarding) setOnboarding(false);
+      else if (onboarding) quitterDemarrage();
       else openTab('aujourdhui');
       return true;
     });
     return () => sub.remove();
-  }, [focused, pageOuverte, workout, settings, onboarding, openTab]);
+  }, [focused, pageOuverte, workout, settings, onboarding, openTab, quitterDemarrage]);
 
   const scrollTop = useCallback(() => {
     if (scroll.current) scroll.current.scrollTo({ y: 0, animated: true });
   }, []);
 
   // Fiche envoyée : enregistrée, puis le programme est créé d'après la fiche à jour (rendue par patchProfile).
-  // Programme déjà là (exercices changés, ajoutés, réordonnés) : on demande avant de le remplacer.
+  // Programme déjà là (exercices changés, ajoutés, réordonnés) : on demande avant de le remplacer, sauf après
+  // « Réinitialiser », déjà un choix (l'ancien reste dans « Annuler » et « Programmes précédents »).
   const finishOnboarding = useCallback(
     (patch) => {
       const fiche = patchProfile(patch) || patch || {};
-      if (program) {
+      if (program && !reprise) {
         ask(t('muscu.hub_updateTitle'), t('muscu.av_hub_updateText'), [
           { text: t('muscu.hub_keep'), style: 'cancel' },
           { text: t('muscu.hub_update'), onPress: () => regenerate(fiche) },
         ]);
       } else regenerate(fiche);
-      setOnboarding(false);
+      quitterDemarrage();
       setTab('aujourdhui');
     },
-    [patchProfile, program, regenerate, t]
+    [patchProfile, program, regenerate, t, reprise, quitterDemarrage]
   );
 
   const renderSuivi = useCallback(
@@ -321,9 +333,9 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
       <View style={s.fill}>
         {entete}
         {/* Démarrage relancé depuis Aujourd'hui (pas encore de programme) : on peut revenir sans rien changer. */}
-        {started ? (
+        {started && !reprise ? (
           <TouchableOpacity
-            onPress={() => setOnboarding(false)}
+            onPress={quitterDemarrage}
             style={s.retour}
             hitSlop={8}
             accessibilityRole="button"
@@ -335,7 +347,12 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
             <Text style={s.retourTxt}>{t('muscu.av_hub_back')}</Text>
           </TouchableOpacity>
         ) : null}
-        <Onboarding onFinish={finishOnboarding} bottomPad={bottomPad} />
+        <Onboarding
+          onFinish={finishOnboarding}
+          bottomPad={bottomPad}
+          reprise={reprise}
+          onRetour={quitterDemarrage}
+        />
       </View>
     );
   }
@@ -450,7 +467,12 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
               }
             />
           ) : null}
-          {tab === 'programme' ? <ProgramPanel /> : null}
+          {tab === 'aujourdhui' && program && !p.lecture ? (
+            <View style={s.reinit}>
+              <GhostButton label={t('muscu.pr_enCoursReset')} icon="refresh" onPress={reinitialiser} />
+            </View>
+          ) : null}
+          {tab === 'programme' ? <ProgramPanel onReinitialiser={reinitialiser} /> : null}
           {/* Nutrition montée seulement quand son volet est affiché. */}
           {tab === 'nutrition' ? (
             <WeekPanel
@@ -607,6 +629,7 @@ const s = creerStyles(() => ({
   },
   bannerTxt: { flex: 1, fontSize: 13, color: A.ink, lineHeight: 18 },
   bannerBtn: { marginLeft: 12 },
+  reinit: { marginTop: ESPACE.l },
   toutSuivi: { alignSelf: 'center', marginTop: ESPACE.m },
   demander: { paddingBottom: ESPACE.m },
   retour: {

@@ -155,7 +155,9 @@ function BarresNiveau({ rang, selected }) {
   );
 }
 
-export default function Onboarding({ onFinish }) {
+// `reprise` : « Réinitialiser » (programme déjà là). Les deux écrans sont posés l'un après l'autre et la flèche
+// du premier (`onRetour`) referme sans rien changer.
+export default function Onboarding({ onFinish, reprise = false, onRetour }) {
   const mu = useMuscu();
   const { profile, t } = mu;
   const [etape, setEtape] = useState(0);
@@ -223,10 +225,10 @@ export default function Onboarding({ onFinish }) {
   return (
     <View style={s.fill}>
       {/* Un seul écran suffit : ni barre d'étapes ni retour sur le premier. */}
-      {etape > 0 ? (
+      {etape > 0 || reprise ? (
         <View style={s.haut}>
           <TouchableOpacity
-            onPress={() => setEtape(etapePrecedente(etape))}
+            onPress={() => (etape > 0 ? setEtape(etapePrecedente(etape)) : onRetour && onRetour())}
             hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel={a11yLabel(t('muscu.av_hub_back'))}
@@ -244,7 +246,9 @@ export default function Onboarding({ onFinish }) {
           >
             <View style={[s.barrePleine, { width: `${((etape + 1) / 2) * 100}%` }]} />
           </View>
-          <TextLink label={t('muscu.compo_passer')} onPress={composer} style={s.passerHaut} />
+          {etape > 0 ? (
+            <TextLink label={t('muscu.compo_passer')} onPress={composer} style={s.passerHaut} />
+          ) : null}
         </View>
       ) : null}
 
@@ -304,16 +308,22 @@ export default function Onboarding({ onFinish }) {
           </ScrollView>
 
           <View style={s.foot}>
-            <BlackButton
-              label={t('muscu.compo_voir', 'Voir mon programme')}
-              icon="sparkles"
-              onPress={composer}
-            />
-            <TextLink
-              label={t('muscu.compo_ajouter', 'Ajouter âge et poids (facultatif)')}
-              onPress={() => setEtape(1)}
-              style={s.passer}
-            />
+            {reprise ? (
+              <BlackButton label={t('muscu.av_hub_continue')} onPress={() => setEtape(1)} />
+            ) : (
+              <>
+                <BlackButton
+                  label={t('muscu.compo_voir', 'Voir mon programme')}
+                  icon="sparkles"
+                  onPress={composer}
+                />
+                <TextLink
+                  label={t('muscu.compo_ajouter', 'Ajouter âge et poids (facultatif)')}
+                  onPress={() => setEtape(1)}
+                  style={s.passer}
+                />
+              </>
+            )}
           </View>
         </>
       ) : (

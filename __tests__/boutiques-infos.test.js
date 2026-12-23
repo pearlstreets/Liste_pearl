@@ -10,6 +10,9 @@ const { apiGet } = require('../services/api');
 const { champsOuverture, getShopsInfos } = require('../services/shops');
 const {
   loadInfosBoutiques,
+  hydrateInfosBoutiques,
+  peekInfosBoutiques,
+  etatDeLaSemaine,
   ajouterInfos,
   distanceKm,
   formatDistance,
@@ -175,5 +178,52 @@ describe('trierBoutiques', () => {
   });
   test('ouvert maintenant : seulement isOpenNow === true', () => {
     expect(trierBoutiques(shops, { ouvertSeul: true }).map((l) => l.boutique.id)).toEqual(['loin', 'fav']);
+  });
+});
+
+describe('horaires de la semaine calculés sur le téléphone', () => {
+  // Lundi 9 h à 19 h, mardi 20 h à 2 h (nuit), samedi 10 h à 12 h puis 14 h à 18 h ; Paris l'hiver (UTC+1).
+  const semaine = [[[540, 1140]], [[1200, 1560]], [], [], [], [[600, 720], [840, 1080]], []];
+  const x = { semaine, decalageMin: 60 };
+  const a = (iso) => etatDeLaSemaine(x, new Date(iso));
+
+  test('ouvert, fermé, pause, plage de nuit et prochaine ouverture', () => {
+    expect(a('2026-12-21T09:00:00Z')).toEqual({ isOpenNow: true, opensAt: null, closesAt: '19:00' });
+    expect(a('2026-12-21T07:00:00Z')).toEqual({ isOpenNow: false, opensAt: '09:00', closesAt: null });
+    expect(a('2026-12-21T18:00:00Z')).toEqual({ isOpenNow: false, opensAt: '20:00', closesAt: null });
+    expect(a('2026-12-23T00:30:00Z')).toEqual({ isOpenNow: true, opensAt: null, closesAt: '02:00' });
+    expect(a('2026-12-23T01:00:00Z')).toEqual({ isOpenNow: false, opensAt: '10:00', closesAt: null });
+    expect(a('2026-12-26T12:00:00Z')).toEqual({ isOpenNow: false, opensAt: '14:00', closesAt: null });
+    expect(a('2026-12-27T12:00:00Z')).toEqual({ isOpenNow: false, opensAt: '09:00', closesAt: null });
+  });
+  test('sans plages : null', () => {
+    expect(etatDeLaSemaine({}, new Date())).toBeNull();
+    expect(etatDeLaSemaine({ semaine, decalageMin: null }, new Date())).toBeNull();
+  });
+  test('serveur : plages lues, illisibles écartées ; mémoire remise à l’heure', async () => {
+    apiGet.mockResolvedValueOnce({
+      status: true,
+      data: [
+        { id: 1, is_open_now: true, closes_at: '19:00', semaine, decalage_min: 60 },
+        { id: 2, is_open_now: true, closes_at: '19:00', semaine: [[1]], decalage_min: 60 },
+      ],
+    });
+    expect(peekInfosBoutiques()).toBeNull();
+    const map = await loadInfosBoutiques();
+    expect([...map.values()].map((v) => !!v.semaine)).toEqual([true, false]);
+    const plusTard = [...peekInfosBoutiques(new Date('2026-12-21T07:00:00Z')).values()];
+    expect(plusTard[0]).toMatchObject({ isOpenNow: false, opensAt: '09:00' });
+    expect(plusTard[1]).toMatchObject({ isOpenNow: true, closesAt: '19:00' });
+  });
+  test('gardés d’un autre jour : horaires affichés quand même, sans réseau', async () => {
+    const AS = require('@react-native-async-storage/async-storage');
+    apiGet.mockResolvedValueOnce({ status: true, data: [{ id: 1, is_open_now: true, closes_at: '19:00', semaine, decalage_min: 60 }] });
+    await loadInfosBoutiques();
+    const ecrit = AS.setItem.mock.calls[AS.setItem.mock.calls.length - 1][1];
+    resetShopsCache();
+    AS.getItem.mockResolvedValueOnce(ecrit);
+    const map = await hydrateInfosBoutiques(new Date('2027-01-02T12:30:00Z'));
+    expect([...map.values()][0]).toMatchObject({ isOpenNow: false, opensAt: '14:00' });
+    expect(peekInfosBoutiques()).not.toBeNull();
   });
 });

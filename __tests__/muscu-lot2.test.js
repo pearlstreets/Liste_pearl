@@ -197,4 +197,13 @@ describe('écrans', () => {
     expect(premier).toContain('onPress={composer}');
     expect(src).not.toContain('muscu.compo_continuer');
   });
+  test('« Réinitialiser » repose toutes les questions, sur Aujourd’hui et Programme', () => {
+    const hub = lire('components/menus/MuscuScreen.js');
+    expect(hub).toContain("tab === 'aujourdhui' && program && !p.lecture");
+    expect(hub).toContain('<ProgramPanel onReinitialiser={reinitialiser} />');
+    expect(hub).toContain('reprise={reprise}');
+    const src = lire('components/menus/muscu/Onboarding.js');
+    expect(src).toContain("label={t('muscu.av_hub_continue')} onPress={() => setEtape(1)}");
+    expect(lire('components/menus/muscu/ProgramPanel.js')).not.toContain('pg_regenerate');
+  });
 });

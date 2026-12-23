@@ -386,6 +386,10 @@ describe('yoga', () => {
     expect(r.actions.length).toBeGreaterThan(3);
     r.actions.forEach((a) => expect(muscle(a.exerciceId)).toBe('yoga'));
   });
+  test('« séance de yoga pour le dos » reste une séance de yoga', () => {
+    const [a] = repondreMuscu(M('séance de yoga pour le dos'), {}).actions;
+    a.exercices.forEach((x) => expect(muscle(x.exerciceId)).toBe('yoga'));
+  });
   test('une séance de yoga ne mélange rien et ne change pas la durée de la fiche', () => {
     const [a] = repondreMuscu(M('séance de yoga de 20 min'), {}).actions;
     expect(a.type).toBe('seance');

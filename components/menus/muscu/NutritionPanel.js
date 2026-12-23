@@ -205,7 +205,7 @@ const MomentCarte = memo(function MomentCarte({ x, t, fmt, nameOf }) {
         <View style={[s.repasIcone, seance && s.repasIconeSeance]}>
           <Ionicons name={DAY_ICON[x.icon] || 'ellipse-outline'} size={20} color={A.ink} />
         </View>
-        <Text style={[s.repasHeure, seance && s.surAccent]} numberOfLines={1}>
+        <Text style={[s.repasHeure, seance && s.surAccent]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
           {x.time}
         </Text>
       </View>
@@ -881,10 +881,12 @@ const s = creerStyles(() => ({
     alignItems: 'flex-start',
     backgroundColor: MARCHE.card,
     borderRadius: RAYON.carte,
+    borderWidth: 1,
+    borderColor: A.line,
     padding: ESPACE.m,
   },
-  repasSeance: { backgroundColor: MARCHE.accent },
-  repasGauche: { width: 48, alignItems: 'center', marginRight: ESPACE.m },
+  repasSeance: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  repasGauche: { width: 60, alignItems: 'center', marginRight: ESPACE.m },
   repasIcone: {
     width: 42,
     height: 42,
