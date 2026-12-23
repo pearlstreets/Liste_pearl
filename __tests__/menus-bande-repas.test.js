@@ -1,25 +1,32 @@
-// Bande « Mes repas » : plat montré dans le rond du jour, jour entièrement fait, apports du jour choisi.
+// Bande « Mes repas » : rangées de cartes, jour entièrement fait, apports du jour choisi.
 jest.mock('react-native', () => ({ View: 'View', Text: 'Text' }));
 jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: 'Ionicons' }));
 jest.mock('../components/ui/marche', () => ({ MARCHE: {}, RAYON: {} }));
 jest.mock('../components/ui/apparence', () => ({ creerStyles: (f) => f() }));
 jest.mock('../components/menus/muscu/kit', () => ({ A: {}, MAX_FONT: 1.3, useRangeeSens: () => null }));
-const { repasDuJour, platDuJour, repasTousFaits } = require('../lib/menus/bandeRepas');
+const { repasDuJour, rangeesRepas, repasTousFaits } = require('../lib/menus/bandeRepas');
 const { apportsDuJour } = require('../components/menus/semaine/ApportsJour');
 
 const midi = { key: '3-midi', recipeId: 'a' };
 const soir = { key: '3-soir', recipeId: 'b' };
 const libre = { key: '3-soir', free: true };
-const idx = new Map([['a', { id: 'a' }], ['b', { id: 'b' }]]);
 const suivi = (...ids) => ({ jours: { '2026-12-24': { repas: ids.map((id) => ({ id, mange: true })) } } });
 
-test('rond du jour : plat du soir, sinon du midi ; repas libre seul ou recette disparue : pas de photo', () => {
+test('repas prévus d un jour : recette ou repas libre seulement', () => {
   expect(repasDuJour(null)).toEqual([]);
   expect(repasDuJour({ midi, soir: { key: 'x' } })).toEqual([midi]);
-  expect(platDuJour([midi, soir], idx).id).toBe('b');
-  expect(platDuJour([midi, libre], idx).id).toBe('a');
-  expect(platDuJour([libre], idx)).toBeNull();
-  expect(platDuJour([soir], new Map())).toBeNull();
+  expect(repasDuJour({ midi, soir: libre })).toHaveLength(2);
+});
+
+test('rangées : midi et soir côte à côte, repas libre en pleine largeur, aucun repas perdu', () => {
+  const plat = (m) => !m.free;
+  const matin = { key: '3-matin', recipeId: 'c' };
+  expect(rangeesRepas([null, midi, soir], plat)).toEqual([[midi, soir]]);
+  expect(rangeesRepas([matin, midi, soir], plat)).toEqual([[matin], [midi, soir]]);
+  expect(rangeesRepas([matin, midi, libre], plat)).toEqual([[matin, midi], [libre]]);
+  expect(rangeesRepas([undefined, midi, libre], plat)).toEqual([[midi], [libre]]);
+  expect(rangeesRepas([matin, midi, soir], () => false)).toEqual([[matin], [midi], [soir]]);
+  expect(rangeesRepas([undefined, null, null], plat)).toEqual([]);
 });
 
 test('coche : seulement quand tous les repas cuisinés du jour sont faits', () => {

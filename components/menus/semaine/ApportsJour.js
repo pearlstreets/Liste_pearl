@@ -33,68 +33,14 @@ export function apportsDuJour(jour) {
   };
 }
 
-const Repere = memo(function Repere({ icone, valeur, nom, cible }) {
+// Un chiffre du jour : icône et valeur, avec l'objectif en gris quand il est connu (« 880 / 1200 kcal »).
+const Repere = memo(function Repere({ icone, valeur, a11y }) {
   const rangee = useRangeeSens();
   return (
-    <View style={[s.repere, rangee]} accessible accessibilityLabel={[nom, valeur, cible].filter(Boolean).join(', ')}>
-      <View style={s.icone}>
-        <Ionicons name={icone} size={17} color={A.ink} />
-      </View>
-      <View style={s.textes}>
-        <Text style={s.valeur} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
-          {valeur}
-        </Text>
-        <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
-          {cible || nom}
-        </Text>
-      </View>
-    </View>
-  );
-});
-
-export default memo(function ApportsJour({ jour, t }) {
-  const rangee = useRangeeSens();
-  const a = apportsDuJour(jour);
-  if (!a) return null;
-  const kcal = (n) => `${n} ${t('kcal')}`;
-  const gram = (n) => t('fiche.nutri.gram', { n });
-  if (a.lignes)
-    return (
-      <View style={s.liste}>
-        {a.lignes.map((p, i) => (
-          <View key={p.id || i} style={[s.ligne, rangee, i > 0 && s.trait]}>
-            <Text style={s.personne} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
-              {(p.name || '').trim() || t('nutri.person', { n: p.n })}
-            </Text>
-            <Mesure valeur={kcal(p.kcal)} cible={p.targetKcal ? t('muscu.av_st_goal', { n: p.targetKcal }) : ''} />
-            <Mesure
-              valeur={t('muscu.td_protein', { n: p.protein })}
-              cible={p.targetProtein ? t('muscu.av_st_goal', { n: gram(p.targetProtein) }) : ''}
-            />
-          </View>
-        ))}
-      </View>
-    );
-  return (
-    <View>
-      <View style={[s.reperes, rangee]}>
-        <Repere
-          icone="flame-outline"
-          valeur={kcal(a.kcal)}
-          nom={t('muscu.export_kcal')}
-          cible={a.cibleKcal ? t('muscu.av_st_goal', { n: a.cibleKcal }) : ''}
-        />
-        <Repere
-          icone="barbell-outline"
-          valeur={gram(a.protein)}
-          nom={t('suivi.proteines')}
-          cible={
-            a.cibleProtein ? `${t('suivi.proteines')}, ${t('muscu.av_st_goal', { n: gram(a.cibleProtein) })}` : ''
-          }
-        />
-      </View>
-      <Text style={s.note} maxFontSizeMultiplier={MAX_FONT}>
-        {a.foyer ? t('parcours.bar.foyer') : t('recipe.nutrition')}
+    <View style={[s.repere, rangee]} accessible accessibilityLabel={a11y}>
+      <Ionicons name={icone} size={16} color={A.ink} />
+      <Text style={s.valeur} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+        {valeur}
       </Text>
     </View>
   );
@@ -103,11 +49,11 @@ export default memo(function ApportsJour({ jour, t }) {
 const Mesure = memo(function Mesure({ valeur, cible }) {
   return (
     <View style={s.mesure}>
-      <Text style={s.mesureTxt} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+      <Text style={s.valeur} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
         {valeur}
       </Text>
       {cible ? (
-        <Text style={s.nom} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+        <Text style={s.cible} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
           {cible}
         </Text>
       ) : null}
@@ -115,35 +61,73 @@ const Mesure = memo(function Mesure({ valeur, cible }) {
   );
 });
 
+/** Ligne du jour choisi : son nom, puis calories et protéines. */
+export default memo(function ApportsJour({ titre, jour, t }) {
+  const rangee = useRangeeSens();
+  const a = apportsDuJour(jour);
+  const kcal = (n) => `${n} ${t('kcal')}`;
+  const gram = (n) => t('fiche.nutri.gram', { n });
+  const sur = (n, cible, unite) => (cible ? `${n} / ${unite(cible)}` : unite(n));
+  const nom = a && a.foyer ? t('parcours.bar.foyer') : t('recipe.nutrition');
+  return (
+    <View style={s.bloc}>
+      <View style={[s.tete, rangee]}>
+        <Text style={s.titre} numberOfLines={1} accessibilityRole="header">
+          {titre}
+        </Text>
+        {a && !a.lignes ? (
+          <View style={[s.reperes, rangee]}>
+            <Repere
+              icone="flame-outline"
+              valeur={sur(a.kcal, a.cibleKcal, kcal)}
+              a11y={`${nom} : ${sur(a.kcal, a.cibleKcal, kcal)}`}
+            />
+            <Repere
+              icone="barbell-outline"
+              valeur={sur(a.protein, a.cibleProtein, gram)}
+              a11y={`${t('suivi.proteines')} : ${sur(a.protein, a.cibleProtein, gram)}`}
+            />
+          </View>
+        ) : null}
+      </View>
+      {a && a.lignes ? (
+        <View style={s.liste}>
+          {a.lignes.map((p, i) => (
+            <View key={p.id || i} style={[s.ligne, rangee, i > 0 && s.trait]}>
+              <Text style={s.personne} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+                {(p.name || '').trim() || t('nutri.person', { n: p.n })}
+              </Text>
+              <Mesure valeur={kcal(p.kcal)} cible={p.targetKcal ? t('muscu.av_st_goal', { n: p.targetKcal }) : ''} />
+              <Mesure
+                valeur={t('muscu.td_protein', { n: p.protein })}
+                cible={p.targetProtein ? t('muscu.av_st_goal', { n: gram(p.targetProtein) }) : ''}
+              />
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </View>
+  );
+});
+
 const s = creerStyles(() => ({
-  reperes: { flexDirection: 'row', gap: 8 },
-  repere: {
-    flex: 1,
-    minWidth: 0,
+  bloc: { marginTop: 16, marginBottom: 10 },
+  tete: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
-    gap: 10,
-    padding: 10,
-    borderRadius: RAYON.carte,
-    backgroundColor: MARCHE.subtle,
+    justifyContent: 'space-between',
+    columnGap: 12,
+    rowGap: 2,
   },
-  icone: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: A.card,
-  },
-  textes: { flex: 1, minWidth: 0 },
-  valeur: { fontSize: 16, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
-  nom: { fontSize: 12, fontWeight: '600', color: A.muted, marginTop: 1 },
-  note: { fontSize: 12, color: A.muted, marginTop: 6 },
-  liste: { borderRadius: RAYON.carte, backgroundColor: MARCHE.subtle, paddingHorizontal: 12 },
+  titre: { flexShrink: 1, fontSize: 20, fontWeight: '800', letterSpacing: -0.2, lineHeight: 28, color: A.ink },
+  reperes: { flexDirection: 'row', alignItems: 'center', columnGap: 14 },
+  repere: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  valeur: { fontSize: 13, fontWeight: '700', color: A.ink, fontVariant: ['tabular-nums'] },
+  cible: { fontSize: 12, fontWeight: '500', color: A.muted, marginTop: 1 },
+  liste: { borderRadius: RAYON.petit, backgroundColor: MARCHE.subtle, paddingHorizontal: 12, marginTop: 8 },
   ligne: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 9 },
   trait: { borderTopWidth: 1, borderTopColor: A.line },
   personne: { flex: 1, minWidth: 0, fontSize: 14, fontWeight: '700', color: A.ink },
   mesure: { flex: 1.2, minWidth: 0 },
-  mesureTxt: { fontSize: 13, fontWeight: '700', color: A.ink, fontVariant: ['tabular-nums'] },
 }));

@@ -1,6 +1,8 @@
 // Carte d'un repas de la semaine : photo ronde, titre, temps, calories, prix par personne, ingrédients
 // principaux, badges. Toucher = fiche ; « Remplacer » visible ; « ⋯ » (onMore) ouvre la feuille des autres gestes
 // (convives, garder, accompagnement, retirer). Sans onMore : anciens boutons ronds (garder, retirer).
+// photoHaute : carte de « Mes repas » (design B, 24/12), grande photo en haut avec le créneau et « ⋯ » dessus ;
+// deux cartes tiennent côte à côte, boutons alignés en bas.
 import React, { memo } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -109,6 +111,7 @@ function MealCard({
   chezVousText,
   reasonText,
   onMore,
+  photoHaute,
   style,
 }) {
   const t = useT();
@@ -173,8 +176,70 @@ function MealCard({
   const kcalShown = (Number(recipe.kcal) || 0) + (side ? Number(side.kcal) || 0 : 0);
   const nPeople = people > 0 ? people : Math.max(1, Math.round(Number(meal.persons) || 1));
   return (
-    <View style={[s.card, style]}>
-      {/* Ligne principale (ouvre la recette) : s'enfonce légèrement à l'appui. */}
+    <View style={[s.card, photoHaute && s.tuile, style]}>
+      {photoHaute ? (
+        <>
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={onOpen}
+            accessibilityRole="button"
+            accessibilityLabel={`${slotLabel}. ${title}`}
+          >
+            <RecipeVisual recipe={recipe} ingredients={ingredients} height={photoHaute} />
+            <View style={s.tuileCorps}>
+              <Text style={s.tuileTitre} numberOfLines={3}>
+                {title}
+              </Text>
+              <View style={s.metaRow}>
+                <View style={s.meta}>
+                  <Ionicons name="time-outline" size={14} color={T.muted} />
+                  <Text style={s.metaTxt} numberOfLines={1}>{dureeTexte(t, recipe.timeMin)}</Text>
+                </View>
+                {!recipe.custom ? (
+                  <View style={s.meta}>
+                    <Ionicons name="flame-outline" size={14} color={T.muted} />
+                    <Text style={s.metaTxt} numberOfLines={1}>
+                      {kcalShown} {t('kcal')}
+                    </Text>
+                  </View>
+                ) : null}
+                <View style={s.meta} accessible accessibilityLabel={t('week.persons', { count: nPeople })}>
+                  <Ionicons name="people-outline" size={14} color={T.muted} />
+                  <Text style={s.metaTxt} numberOfLines={1}>{nPeople}</Text>
+                </View>
+              </View>
+              {!recipe.custom || left ? (
+                <Text style={s.priceLine} numberOfLines={2}>
+                  {left ? t('week.alreadyCooked') : isolerPrix(priceText, i18n && i18n.language)}
+                </Text>
+              ) : null}
+              {chezVousText ? (
+                <View style={s.chezVous}>
+                  <Ionicons name="checkmark-circle" size={13} color={T.brandDark} />
+                  <Text style={s.chezVousTxt} numberOfLines={2}>
+                    {chezVousText}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+          </TouchableOpacity>
+          <View style={s.tuileCreneau} pointerEvents="none">
+            <Text style={s.tuileCreneauTxt} numberOfLines={1}>{slotLabel}</Text>
+          </View>
+          {onMore ? (
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={onMore}
+              style={s.tuilePlus}
+              accessibilityRole="button"
+              accessibilityLabel={t('week.mealMore', 'Autres actions du repas')}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <Ionicons name="ellipsis-horizontal" size={17} color={T.ink} />
+            </TouchableOpacity>
+          ) : null}
+        </>
+      ) : (
       <BoutonRessort
         onPress={onOpen}
         accessibilityRole="button"
@@ -240,8 +305,13 @@ function MealCard({
         </View>
         <Ionicons name="chevron-forward" size={18} color={T.muted} style={s.chevron} />
       </BoutonRessort>
+      )}
+      {/* Deux cartes côte à côte : l'espace libre va ici, la case et le bouton restent alignés en bas. */}
+      {photoHaute ? <View style={{ flexGrow: 1 }} /> : null}
       {/* Case « Mangé » (jour même et jours passés) : écrite dans le suivi du jour. */}
-      <CaseMange meal={meal} recipe={recipe} title={title} side={side} />
+      <View style={photoHaute ? s.tuileMange : null}>
+        <CaseMange meal={meal} recipe={recipe} title={title} side={side} />
+      </View>
       {left || meal.batchOf || meal.locked || (meal.cookPersons > meal.persons + 0.01 && !meal.free) ? (
         <View style={s.badges}>
           {left ? <Badge icon="repeat" label={t('week.leftover')} tone="info" /> : null}
@@ -258,7 +328,7 @@ function MealCard({
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={onOpenSide}
-          style={s.sideLine}
+          style={[s.sideLine, photoHaute && s.tuileLigne]}
           accessibilityRole="button"
         >
           <Ionicons
@@ -271,9 +341,9 @@ function MealCard({
           </Text>
         </TouchableOpacity>
       ) : sideIdea ? (
-        <View style={s.sideLine}>
+        <View style={[s.sideLine, photoHaute && s.tuileLigne]}>
           <Ionicons name="leaf-outline" size={15} color={T.muted} />
-          <Text style={[s.sideLineTxt, { color: T.muted }]} numberOfLines={2}>
+          <Text style={[s.sideLineTxt, photoHaute && s.tuileIdee, { color: T.muted }]} numberOfLines={2}>
             {t('sides.idea', { title: sideIdeaTitle })}
           </Text>
           <TouchableOpacity
@@ -292,7 +362,7 @@ function MealCard({
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={onGuests}
-          style={s.sideLine}
+          style={[s.sideLine, photoHaute && s.tuileLigne]}
           accessibilityRole="button"
         >
           <Ionicons name="people-outline" size={15} color={guestsText ? T.brandDark : T.muted} />
@@ -305,14 +375,14 @@ function MealCard({
         </TouchableOpacity>
       ) : null}
       {/* Remplacer visible ; les autres gestes dans la feuille « ⋯ » (onMore). Sans onMore : boutons ronds. */}
-      <View style={[s.actions, s.actionsCarte]}>
+      <View style={[s.actions, s.actionsCarte, photoHaute && s.tuileActions]}>
         <Action
           icon="shuffle"
           label={t('parcours.replace')}
           onPress={onChange}
           style={s.actionReplace}
         />
-        {onMore ? (
+        {photoHaute && onMore ? null : onMore ? (
           <TouchableOpacity
             activeOpacity={0.8}
             onPress={onMore}
@@ -368,6 +438,36 @@ const s = creerStyles(() => ({
     borderColor: T.border,
     ...T.shadow,
   },
+  // Carte à grande photo (« Mes repas ») : coins de la photo coupés par la carte.
+  tuile: { overflow: 'hidden', backgroundColor: MARCHE.card },
+  tuileCorps: { paddingHorizontal: 12, paddingTop: 10 },
+  tuileTitre: { fontSize: 15, lineHeight: 19, fontWeight: '700', color: T.ink },
+  tuileCreneau: {
+    position: 'absolute',
+    top: 8,
+    start: 8,
+    height: 28,
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    backgroundColor: MARCHE.card,
+  },
+  tuileCreneauTxt: { fontSize: 12, fontWeight: '800', color: T.ink },
+  tuilePlus: {
+    position: 'absolute',
+    top: 8,
+    end: 8,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: MARCHE.card,
+  },
+  tuileMange: { paddingHorizontal: 10, marginBottom: 6 },
+  tuileLigne: { marginHorizontal: 12, flexWrap: 'wrap', rowGap: 6 },
+  tuileIdee: { flexBasis: '75%' },
+  tuileActions: { paddingHorizontal: 6, paddingBottom: 10, paddingTop: 4 },
   free: { padding: 16, backgroundColor: T.card, borderStyle: 'dashed', borderColor: T.brand },
   freeRow: { flexDirection: 'row', alignItems: 'center' },
   freeIcon: {
