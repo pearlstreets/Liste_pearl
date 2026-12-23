@@ -7,7 +7,6 @@ import {
   Text,
   TouchableOpacity,
   ActivityIndicator,
-  AppState,
   DeviceEventEmitter,
   Linking,
 } from 'react-native';
@@ -32,6 +31,7 @@ import {
   tableauComparaison,
   formuleRecommandee,
 } from './formulesLogique';
+import { useRelectureAuRetour } from './useRelectureAuRetour';
 import { MARCHE, RAYON, TYPO } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -297,30 +297,14 @@ export function PopupFormules({ visible, raison, onClose }) {
 /** À monter une fois dans l'onglet Menus : ouvre le pop-up sur ouvrirPopupFormules(raison). */
 export function PopupFormulesHost() {
   const [etat, setEtat] = useState({ visible: false, raison: null });
-  const parti = useRef(false); // la page d'abonnement a été ouverte : au retour, on relit le statut
   useEffect(() => {
     const sub = DeviceEventEmitter.addListener(OUVRIR_POPUP_FORMULES, (e) => {
-      parti.current = false;
       setEtat({ visible: true, raison: (e && e.raison) || null });
     });
-    const app = AppState.addEventListener('change', (st) => {
-      if (st === 'background' || st === 'inactive') {
-        if (etat.visible) parti.current = true;
-        return;
-      }
-      if (st === 'active' && parti.current) {
-        parti.current = false;
-        lireDroitsPearlOne({ forcer: true })
-          .then((d) => d && d.membre && setEtat((x) => ({ ...x, visible: false })))
-          .catch(() => null);
-      }
-    });
-    return () => {
-      sub.remove();
-      app.remove();
-    };
-  }, [etat.visible]);
+    return () => sub.remove();
+  }, []);
   const fermer = useCallback(() => setEtat((x) => ({ ...x, visible: false })), []);
+  useRelectureAuRetour(etat.visible, fermer);
   if (!etat.visible) return null;
   return <PopupFormules visible raison={etat.raison} onClose={fermer} />;
 }
