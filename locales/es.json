@@ -3225,6 +3225,7 @@
       "pg_kindPoly": "Multiarticular",
       "pg_kindIso": "Aislamiento",
       "pg_remove": "Quitar de la sesión",
+      "pg_regler": "Ajustar",
       "pr_emptyTitle": "Su progreso empieza aquí",
       "pr_emptyText": "Termine su primera sesión para ver sus récords, sus series por músculo y su constancia semana tras semana.",
       "pr_enCoursTitle": "Sesión sin terminar",

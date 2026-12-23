@@ -3223,6 +3223,7 @@
       "pg_kindPoly": "Flerledsövning",
       "pg_kindIso": "Isolering",
       "pg_remove": "Ta bort från passet",
+      "pg_regler": "Ställ in",
       "pr_emptyTitle": "Dina framsteg börjar här",
       "pr_emptyText": "Avsluta ditt första pass för att se dina rekord, dina set per muskel och din regelbundenhet vecka för vecka.",
       "pr_enCoursTitle": "Oavslutat pass",

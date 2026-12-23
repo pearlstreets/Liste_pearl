@@ -3223,6 +3223,7 @@
       "pg_kindPoly": "复合动作",
       "pg_kindIso": "孤立动作",
       "pg_remove": "从训练中移除",
+      "pg_regler": "调整",
       "pr_emptyTitle": "您的进步从这里开始",
       "pr_emptyText": "完成第一次训练后，即可查看您的纪录、各肌肉的训练组数以及逐周的坚持情况。",
       "pr_enCoursTitle": "未完成的训练",

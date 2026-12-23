@@ -2740,6 +2740,7 @@
       "pg_kindPoly": "Polyarticulaire",
       "pg_kindIso": "Isolation",
       "pg_remove": "Retirer de la séance",
+      "pg_regler": "Régler",
       "pr_emptyTitle": "Votre progression commence ici",
       "pr_emptyText": "Terminez votre première séance pour voir vos records, vos séries par muscle et votre régularité semaine après semaine.",
       "pr_enCoursTitle": "Séance non terminée",
