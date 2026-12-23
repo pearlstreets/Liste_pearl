@@ -133,7 +133,9 @@ test('déconnexion et effacement : copies chiffrées retirées', async () => {
 test('changement de compte : la santé connectée du compte précédent est effacée', async () => {
   mockStore.set('MENUS_SANTE_ACTIF', '1');
   mockStore.set('MENUS_SANTE_JOURS', JSON.stringify({ '2026-12-10': { poidsKg: 80 } }));
+  mockStore.set('MENUS_SANTE_ECRIRE', '1');
   await auth.clearLocalUserData();
+  expect(mockStore.has('MENUS_SANTE_ECRIRE')).toBe(false);
   expect(mockStore.has('MENUS_SANTE_ACTIF')).toBe(false);
   expect(mockStore.has('MENUS_SANTE_JOURS')).toBe(false);
 });
