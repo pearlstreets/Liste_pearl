@@ -17,3 +17,9 @@ test('Programme : chaque exercice de la séance montre son image, « Modifier »
   expect(src).toMatch(/<Vignette exId=\{x\.exId\} style=\{s\.posterSeance\} \/>/);
   expect(src).toMatch(/modify: \{ alignSelf: 'center'/);
 });
+
+test('Programme : tous les exercices de la séance sont affichés d’office', () => {
+  const src = lire('ProgramPanel.js');
+  expect(src).toContain('day.exercises.map((x, i) => (');
+  expect(src).not.toMatch(/day\.exercises\.slice|td_more/);
+});
