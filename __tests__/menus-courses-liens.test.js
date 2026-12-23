@@ -15,10 +15,20 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 import * as pont from '../lib/menus/listBridge';
 import * as envois from '../lib/menus/envois';
 import { acheterIngredients } from '../lib/menus/acheterIngredients';
-import { buildShoppingList, cookingMeals, planRecipes } from '../lib/menus/shopping';
+import { buildShoppingList, cookingMeals, planRecipes, toListItems } from '../lib/menus/shopping';
+import { ingredientQueries } from '../lib/menus/pearl';
+import { getTexts } from '../lib/menus/recipes';
+import donnees from '../data/menus/ingredients.json';
+import { fusionnerHistorique } from '../lib/historiqueServeur';
+import { retirerArticles, restaurerArticles } from '../screens/list/logiqueListe';
+import { creerAchetesEffaces } from '../screens/list/achetesEffaces';
 import { depuisAujourdhui } from '../lib/menus/weeks';
 import { marquerNonCuisines, reporterMarqueursPlan } from '../lib/menus/reprise';
 import { SYNC_KEYS, mergeFirstLogin } from '../lib/menus/sync';
+
+const catalogue = Array.isArray(donnees.ingredients || donnees)
+  ? donnees.ingredients || donnees
+  : Object.entries(donnees.ingredients || donnees).map(([key, v]) => ({ key, ...v }));
 
 const W = '2026-12-21'; // lundi
 const L = 'default';
@@ -369,5 +379,359 @@ describe('jours passés : les courses vont d’aujourd’hui à la fin de la sem
     await envoyer(p, 2);
     expect(article('poisson').qty).toBe(2);
     expect(await enAttente(p, 2)).toEqual([]);
+  });
+});
+
+describe('un article saisi à la main n’est jamais supprimé ni diminué', () => {
+  const pese = (g, usedIn = ['A']) => ({
+    key: 'farine',
+    free: true,
+    unit: 'g',
+    qty: g,
+    packs: 1,
+    usedIn,
+    priceKnown: false,
+  });
+  const b = (voulu, plats) => () => ({ voulu, plats, complet: true });
+  const envoi = (g, plats = { '0-soir': ['A', ''] }, usedIn = ['A']) =>
+    pont.envoyerSemaine(L, [pese(g, usedIn)], {
+      nameOf: nom,
+      week: W,
+      besoins: b({ farine: g }, plats),
+      made: [],
+    });
+  const main = (qty, extra = {}) => ({ id: 'm', name: 'farine', qty, unit: 'u', crossed: false, ...extra });
+
+  test.each([1, 3])('ligne pesée fusionnée avec %i à la main, puis plat retiré', async (qty) => {
+    ecrire([main(qty)]);
+    await envoi(200);
+    expect(liste()[0].qty).toBe(qty + 1);
+    expect((await pont.retirerInutiles(W, b({}, {}))).n).toBe(1);
+    expect(liste()).toHaveLength(1);
+    expect(liste()[0]).toMatchObject({ name: 'farine', qty });
+  });
+  test('plusieurs envois pesés sur le même article', async () => {
+    ecrire([main(2)]);
+    await envoi(200);
+    await envoi(300);
+    await pont.retirerInutiles(W, b({}, {}));
+    expect(liste()[0].qty).toBe(2);
+  });
+  test('ajouté à la main après l’envoi pesé', async () => {
+    await envoi(200);
+    ecrire(liste().map((x) => ({ ...x, qty: x.qty + 1 })));
+    await pont.retirerInutiles(W, b({}, {}));
+    expect(liste()[0].qty).toBe(1);
+  });
+  test('saisi à la main, acheté, puis redemandé par le menu : l’article reste', async () => {
+    ecrire([main(3, { crossed: true })]);
+    await envoi(200);
+    await pont.retirerInutiles(W, b({}, {}));
+    expect(liste()).toHaveLength(1);
+
+    mockStore.clear();
+    ecrire([{ id: 'm', name: 'poisson', qty: 3, unit: 'u', crossed: true }]);
+    await envoyer(planDe(repas(0, 'A')));
+    await retirer(planDe(repas(0, 'C')));
+    expect(article('poisson')).toMatchObject({ id: 'm', qty: 2 });
+  });
+});
+
+describe('registre, plan et liste reçus dans n’importe quel ordre', () => {
+  const plan = planDe(repas(0, 'A'), repas(1, 'B'));
+  const change = planDe(repas(0, 'C'), repas(1, 'B'));
+  const cle = `${L}@${W}`;
+  const registre = () => lire('MENUS_ENVOIS').data;
+  const poser = (v) => mockStore.set('MENUS_ENVOIS', JSON.stringify({ v: 1, data: v }));
+
+  test('liste reçue après le plan et le registre : le plat remplacé part quand même', async () => {
+    await envoyer(plan);
+    const recue = liste();
+    ecrire([]);
+    expect((await retirer(change)).n).toBe(0);
+    ecrire(recue);
+    expect((await retirer(change)).n).toBe(2);
+    expect(article('poisson')).toBeUndefined();
+    expect(article('oignon').qty).toBe(1);
+    expect((await retirer(change)).n).toBe(0);
+  });
+  test('envoi du nouveau menu avant l’arrivée de la liste : toujours retiré ensuite', async () => {
+    await envoyer(plan);
+    const recue = liste();
+    ecrire([]);
+    await retirer(change);
+    await envoyer(change);
+    ecrire([...recue.filter((x) => x.menusKey === 'poisson'), ...liste()]);
+    await retirer(change);
+    expect(article('poisson')).toBeUndefined();
+    expect(article('riz').qty).toBe(1);
+    expect(article('oignon').qty).toBe(1);
+  });
+  test('l’autre téléphone reçoit ce registre : il retire à son tour, une seule fois', async () => {
+    await envoyer(plan);
+    const avant = registre();
+    const recue = liste();
+    ecrire([]);
+    await retirer(change);
+    const apres = registre();
+    ecrire(recue);
+    poser(envois.unirEnvois(avant, apres));
+    expect((await retirer(change)).n).toBe(2);
+    const x = { ...registre()[cle].x };
+    poser(envois.unirEnvois(registre(), apres));
+    await retirer(change);
+    expect(registre()[cle].x).toEqual(x);
+    expect(article('oignon').qty).toBe(1);
+  });
+  test('coché par erreur pendant le passage, puis décoché', async () => {
+    await envoyer(plan);
+    ecrire(liste().map((x) => (x.menusKey === 'poisson' ? { ...x, crossed: true } : x)));
+    await retirer(change);
+    expect(article('poisson')).toBeTruthy();
+    ecrire(liste().map((x) => ({ ...x, crossed: false })));
+    await retirer(change);
+    expect(article('poisson')).toBeUndefined();
+  });
+  test('article diminué puis remonté à la main après le retrait du plat : plus touché', async () => {
+    await envoyer(plan);
+    const avant = registre();
+    const mettre = (qty) =>
+      ecrire(liste().map((x) => (x.menusKey === 'poisson' ? { ...x, qty } : x)));
+    mettre(1);
+    await retirer(change);
+    mettre(4);
+    poser(envois.unirEnvois(avant, registre()));
+    await retirer(change);
+    expect(article('poisson').qty).toBe(4);
+  });
+  test('deux envois en même temps : les plats absents du menu gardé partent', async () => {
+    await envoyer(plan);
+    const a = registre();
+    const recue = liste();
+    mockStore.clear();
+    await envoyer(change);
+    const b = registre();
+    b[cle].plats.u = a[cle].plats.u + 5;
+    expect(envois.unirEnvois(a, b)).toEqual(envois.unirEnvois(b, a));
+    poser(envois.unirEnvois(a, b));
+    ecrire([...recue.filter((x) => x.menusKey === 'poisson'), ...liste()]);
+    await retirer(change);
+    expect(article('poisson')).toBeUndefined();
+    expect(article('riz').qty).toBe(1);
+  });
+  test('recette envoyée seule puis reprise par la semaine : un ancien registre ne la fait pas revenir', async () => {
+    await pont.envoyerRecette(L, courses(planDe(repas(0, 'A'))).lines, {
+      nameOf: nom,
+      week: W,
+      besoins: besoins(planDe()),
+      prevu: null,
+      fingerprint: 'r',
+    });
+    const vieux = registre();
+    const double = planDe(repas(0, 'A', { persons: 4 }));
+    await envoyer(double);
+    expect(article('poisson').qty).toBe(4);
+    poser(envois.unirEnvois(vieux, registre()));
+    const triple = planDe(repas(0, 'A', { persons: 6 }));
+    expect(compte(await enAttente(triple))).toEqual({ poisson: 2, oignon: 1 });
+  });
+  test('ancien registre repris : une fusion ne le compte pas une seconde fois', () => {
+    const vieux = { [cle]: { a: { oignon: 2 } } };
+    const l = { key: 'oignon', packs: 4, usedIn: ['A'] };
+    const e = envois.noterEnvoi(envois.entreeDe(vieux, L, W), {
+      parts: [{ l, deja: 2, ajout: 2 }],
+      maintenant: 1,
+    });
+    const u = envois.unirEnvois(vieux, { [cle]: e })[cle];
+    expect(envois.dejaEnListe(u, l, {}, W)).toBe(4);
+  });
+  test('recette hors du menu effacée de la liste puis renvoyée : comptée une fois', async () => {
+    const seule = () =>
+      pont.envoyerRecette(L, courses(planDe(repas(0, 'C'))).lines, {
+        nameOf: nom,
+        week: W,
+        besoins: besoins(planDe()),
+        prevu: null,
+        fingerprint: 'c',
+      });
+    await seule();
+    ecrire([]);
+    await seule();
+    expect(compte(await enAttente(planDe(repas(0, 'C', { persons: 4 }))))).toEqual({ riz: 1 });
+  });
+});
+
+describe('panier : quantité réelle et commandes annulées', () => {
+  const plan = planDe(repas(0, 'A', { persons: 4 })); // 4 poissons, 2 oignons
+  const offre = (id, qty) => ({
+    offer: { shop: { id: 9, name: 'Boutique' }, product: { id, name: `P${id}` }, price: 2 },
+    qty,
+  });
+  const commander = (idOignon = 2) =>
+    acheterIngredients({
+      lines: courses(plan).lines,
+      chosen: { poisson: offre(1, 4), oignon: offre(idOignon, 2) },
+      suivi: pont.suiviSemaine(L, { nameOf: nom, week: W, besoins: besoins(plan) }),
+    });
+  const quantite = (id, qty) =>
+    mockStore.set(
+      'KEY_CART',
+      JSON.stringify(lire('KEY_CART').map((x) => (x.productId === id ? { ...x, qty } : x)))
+    );
+  const qtes = () => Object.fromEntries((lire('KEY_CART') || []).map((x) => [x.productId, x.qty]));
+  const payer = (extra = {}) => {
+    const items = lire('KEY_CART');
+    mockStore.set('KEY_CART', '[]');
+    const h = lire('KEY_ORDER_HISTORY') || [];
+    const date = new Date(Date.now() + 1000).toISOString();
+    mockStore.set('KEY_ORDER_HISTORY', JSON.stringify([{ id: `o${h.length}`, date, items, ...extra }, ...h]));
+  };
+
+  test('quantité baissée dans le panier : le reste est de nouveau proposé', async () => {
+    await commander();
+    quantite(1, 1);
+    expect(compte(await enAttente(plan))).toEqual({ poisson: 3 });
+    await commander();
+    expect(qtes()).toEqual({ 1: 4, 2: 2 });
+    expect(await enAttente(plan)).toEqual([]);
+  });
+  test('payé en partie : seule la quantité payée est achetée', async () => {
+    await commander();
+    quantite(1, 1);
+    payer();
+    expect(compte(await enAttente(plan))).toEqual({ poisson: 3 });
+    expect(lire('MENUS_ENVOIS').data[`panier@${W}`].p).toEqual({ poisson: 1, oignon: 2 });
+    await commander();
+    payer();
+    expect(await enAttente(plan)).toEqual([]);
+    expect(await enAttente(plan)).toEqual([]);
+  });
+  test('même produit pour deux ingrédients : sa quantité n’est comptée qu’une fois', async () => {
+    await commander(1);
+    expect(qtes()).toEqual({ 1: 6 });
+    quantite(1, 4);
+    const r = compte(await enAttente(plan));
+    expect((r.poisson || 0) + (r.oignon || 0)).toBe(2);
+  });
+  test('commande annulée après avoir été comptée : de nouveau à prendre, une seule fois', async () => {
+    await commander();
+    payer({ mode: 'delivery', deliveryStatus: 'pending' });
+    expect(await enAttente(plan)).toEqual([]);
+    mockStore.set(
+      'KEY_ORDER_HISTORY',
+      JSON.stringify(lire('KEY_ORDER_HISTORY').map((o) => ({ ...o, deliveryStatus: 'cancelled' })))
+    );
+    expect(compte(await enAttente(plan))).toEqual({ poisson: 4, oignon: 2 });
+    expect(compte(await enAttente(plan))).toEqual({ poisson: 4, oignon: 2 });
+    await commander();
+    payer();
+    expect(await enAttente(plan)).toEqual([]);
+  });
+  test('remboursée au serveur : seuls les articles de cette commande', async () => {
+    await commander();
+    payer({ marketplaceOrderIds: ['X1', 'X2'] });
+    expect(await enAttente(plan)).toEqual([]);
+    const { liste: h } = fusionnerHistorique(lire('KEY_ORDER_HISTORY'), [
+      { order_id: 'X1', status: 'completed', products: [{ product_id: 2, product_name: 'P2' }] },
+      { order_id: 'X2', is_refunded: true, products: [{ product_id: 1, product_name: 'P1' }] },
+    ]);
+    mockStore.set('KEY_ORDER_HISTORY', JSON.stringify(h));
+    expect(compte(await enAttente(plan))).toEqual({ poisson: 4 });
+  });
+  test('commande sortie de l’historique : reste achetée', async () => {
+    await commander();
+    payer();
+    await enAttente(plan);
+    mockStore.set('KEY_ORDER_HISTORY', '[]');
+    expect(await enAttente(plan)).toEqual([]);
+  });
+});
+
+describe('« Vider les achetés » puis « Annuler »', () => {
+  const plan = planDe(repas(0, 'A'));
+  const tour = () => new Promise((r) => setTimeout(r, 20));
+  const vider = async (effaces) => {
+    const r = retirerArticles(liste(), (x) => x.crossed);
+    effaces.effacer(L, r.retires.map((y) => y.item));
+    ecrire(r.items);
+    await tour();
+    return r;
+  };
+  beforeEach(async () => {
+    await envoyer(plan);
+    ecrire(liste().map((x) => (x.menusKey === 'poisson' ? { ...x, crossed: true } : x)));
+  });
+
+  test('annulé : liste et registre exactement comme avant ; décoché puis supprimé, reproposé', async () => {
+    const avant = new Map(mockStore);
+    const effaces = creerAchetesEffaces(pont.noterAchetes);
+    const { retires } = await vider(effaces);
+    effaces.annuler();
+    ecrire(restaurerArticles(liste(), retires));
+    effaces.confirmer();
+    await tour();
+    expect(new Map(mockStore)).toEqual(avant);
+    ecrire(liste().filter((x) => x.menusKey !== 'poisson'));
+    expect(compte(await enAttente(plan))).toEqual({ poisson: 2 });
+  });
+  test('délai passé, ou nouvelle suppression : l’achat est noté', async () => {
+    const effaces = creerAchetesEffaces(pont.noterAchetes);
+    await vider(effaces);
+    effaces.effacer(L, []);
+    await tour();
+    expect(await enAttente(plan)).toEqual([]);
+  });
+});
+
+describe('plafond du serveur : 50 valeurs par article de liste', () => {
+  // Même compte que _article_trop_gros (views_shared_lists.py) : chaque clé, valeur et objet.
+  const valeurs = (v) => {
+    if (Array.isArray(v)) return v.reduce((a, x) => a + valeurs(x), 1);
+    if (v && typeof v === 'object')
+      return Object.values(v).reduce((a, x) => a + 1 + valeurs(x), 1);
+    return 1;
+  };
+  const fr = getTexts('fr');
+  const max = (lignes, existants = () => []) =>
+    Math.max(
+      ...lignes.map((l) => {
+        const nameOf = (x) => (x.free ? x.key : fr.ingredientName(x.key));
+        let items = existants(nameOf(l));
+        for (let i = 0; i < 2; i++)
+          items = toListItems([l], nameOf, items, {
+            force: true,
+            matchOf: (x) => ingredientQueries(x.key, nameOf(x)),
+            suivi: { week: W, deja: {} },
+          }).items;
+        expect(items).toHaveLength(1);
+        return valeurs({ ...items[0], crossedAt: 1 });
+      })
+    );
+  const lignes = catalogue.map((g) => ({
+    key: g.key,
+    qty: 2,
+    unit: 'u',
+    packs: 2,
+    packQty: (g.pack && g.pack.qty) || 1,
+    packUnit: (g.pack && g.pack.unit) || 'u',
+    packLabel: (g.pack && g.pack.label) || '',
+  }));
+  const aLaMain = (name) => [{ id: 'm', name, qty: 1, unit: 'u', crossed: false, selected: true }];
+
+  test('tout le catalogue, nouveaux articles et articles déjà saisis à la main', () => {
+    expect(lignes.length).toBeGreaterThan(500);
+    expect(max(lignes)).toBeLessThanOrEqual(50);
+    expect(max(lignes, aLaMain)).toBeLessThanOrEqual(50);
+  });
+  test('lignes libres pesées (ingrédients hors catalogue, clés libre:…)', () => {
+    const libres = ['viande', 'farine de chataigne bio', 'poudre'].map((n) => ({
+      key: `libre:${n}`,
+      free: true,
+      unit: 'g',
+      qty: 200,
+      packs: 1,
+    }));
+    expect(max(libres)).toBeLessThanOrEqual(50);
+    expect(max(libres, aLaMain)).toBeLessThanOrEqual(50);
   });
 });

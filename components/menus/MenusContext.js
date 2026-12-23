@@ -1688,11 +1688,19 @@ export function MenusProvider({ children }) {
     if (mounted.current) setRetraitCourses({ n, at: Date.now() });
   }, [besoinsCourses]);
   const finRetraitCourses = useCallback(() => setRetraitCourses(null), []);
+  // Refait au retour dans l'app : la liste peut arriver du compte après le menu et le registre.
+  const [retours, setRetours] = useState(0);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') setRetours((n) => n + 1);
+    });
+    return () => sub.remove();
+  }, []);
   useEffect(() => {
     if (!dataReady || !plan) return undefined;
     const id = setTimeout(() => retirerDeLaListe().catch(() => {}), 9000);
     return () => clearTimeout(id);
-  }, [plan, dataReady, retirerDeLaListe]);
+  }, [plan, dataReady, retirerDeLaListe, retours]);
 
   /** Suivi du panier pour « Commander » (acheterIngredients) : ce qui est déjà acheté ou au panier n'est pas repris. */
   const suiviCourses = useCallback(
