@@ -57,6 +57,9 @@ jest.mock('react-native', () => ({
 import * as auth from '../services/auth';
 import { requestMenusSync, _resetMenusSyncForTests } from '../services/menusSync';
 import * as pearlOne from '../services/pearlOne';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { modifierFavoris, reconcilierFavoris } from '../lib/favorisCompte';
+import { MENUS_KEY, applySyncEntries, loadFavoris, readSyncState } from '../lib/menus/storage';
 
 const connecter = async (id) => {
   await auth.finaliserConnexion({ status: true, access_token: `jeton-${id}`, user: { id } });
@@ -147,6 +150,40 @@ describe('favoris gardés avec le compte', () => {
     await requestMenusSync();
     expect(boutiques()).toEqual(['De A', 'De B', 'Nouvelle A']);
     expect(produits()).toEqual(['Lait']);
+  });
+
+  test('favoris de l autre téléphone reçus pendant la fusion : ajout et retrait gardés', async () => {
+    poser(['Commune', 'De A']);
+    await connecter(7);
+    const { owner, stamps } = await readSyncState();
+    const avant = await loadFavoris();
+    const { Commune, ...reste } = avant.boutiques;
+    const recu = {
+      ...avant,
+      boutiques: { ...reste, 'De B': { u: Date.now() } },
+      retraits: { ...avant.retraits, boutiques: { Commune: Commune.u + 1 } },
+    };
+    // La réponse du compte arrive juste après la lecture du compte par la fusion, avant son écriture.
+    const lireVrai = AsyncStorage.getItem.getMockImplementation();
+    let compteLu = false;
+    let reception = null;
+    AsyncStorage.getItem.mockImplementation(async (k) => {
+      if (k === MENUS_KEY.favoris) compteLu = true;
+      else if (k === MENUS_KEY.sync && compteLu && !reception)
+        reception = applySyncEntries({ owner, entries: { favoris: { v: recu, u: Date.now() } }, stamps, dirty: [] });
+      return lireVrai(k);
+    });
+    try {
+      await modifierFavoris('KEY_FAV_SHOPS', (l) => [...l, 'Nouvelle A']);
+      await reconcilierFavoris();
+    } finally {
+      AsyncStorage.getItem.mockImplementation(lireVrai);
+    }
+    expect((await reception).applied).toEqual(['favoris']);
+    const compte = await loadFavoris();
+    expect(Object.keys(compte.boutiques).sort()).toEqual(['De A', 'De B', 'Nouvelle A']);
+    expect(compte.retraits.boutiques.Commune).toBeGreaterThan(0);
+    expect(boutiques()).toEqual(['De A', 'De B', 'Nouvelle A']);
   });
 });
 

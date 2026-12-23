@@ -639,7 +639,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
 
         {/* Plus : l'aide (avec ou sans compte), Devenir livreur (compte connecté) puis les pages légales */}
         <LegalLinks titre={t('profile.groupePlus', 'Plus')} avant={<>
-          <RowReglage icone="help-buoy-outline" libelle={t('commande.besoinAide', "Besoin d'aide ?")} valeur={t('commande.besoinAideChat', 'Notre assistant et notre équipe vous répondent dans le chat.')} valeurEquilibree onPress={ouvrirAide} separateur />
+          <RowReglage icone="help-buoy-outline" libelle={t('commande.besoinAide', "Besoin d'aide ?")} valeur={isAuth ? t('commande.besoinAideChat', 'Notre assistant et notre équipe vous répondent dans le chat.') : t('commande.besoinAideTexte', 'Notre équipe vous répond par e-mail.')} valeurEquilibree onPress={ouvrirAide} separateur />
           {isAuth ? (
             <RowReglage icone="bicycle" libelle={t('profile.becomeDriver', 'Devenir livreur')} valeur={t('profile.driverSubtitle', 'Livrez et gagnez un complément de revenu')} valeurEquilibree onPress={ouvrirLivreur} separateur />
           ) : null}
@@ -671,7 +671,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
       ) : null}
       {feuille === 'aide' ? (
         <Modal visible animationType="slide" onRequestClose={fermerFeuille} onDismiss={passerALaSuivante}>
-          <ChatAide onFermer={fermerFeuille} t={t} />
+          <ChatAide onFermer={fermerFeuille} t={t} sujet={t('profile.aideSujet', "Pearl List : demande d'aide")} />
         </Modal>
       ) : null}
       <ModaleLivreur visible={feuille === 'livreur'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />

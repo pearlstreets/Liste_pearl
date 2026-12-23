@@ -1,4 +1,5 @@
-// Lien partagé depuis la comparaison des prix et aide joignable depuis le Profil (lecture des sources).
+// Lien partagé depuis la comparaison des prix et libellés de la déconnexion (lecture des sources).
+// Ligne d'aide du Profil : synchro-aide-session.test.js.
 const fs = require('fs');
 const path = require('path');
 const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
@@ -8,14 +9,6 @@ test('comparaison partagée : la page Pearl List du site (/liste), jamais /list'
   expect(src).not.toMatch(/pearlstreets\.com\/list['"`]/);
   expect(src).toContain('textePartageComparaison(phrase, LIEN_PEARL_LIST)');
   expect(require('../screens/list/logiqueListe').LIEN_PEARL_LIST).toBe('https://pearlstreets.com/liste');
-});
-
-test('Profil : ligne d aide avec ou sans compte, ouvrant le chat d aide', () => {
-  const src = lire('screens/profile/ProfileScreen.js');
-  const ligne = src.split('\n').find((l) => l.includes("t('commande.besoinAide'"));
-  expect(ligne).toContain('RowReglage');
-  expect(ligne).not.toContain('isAuth');
-  expect(src).toContain('<ChatAide');
 });
 
 test('Profil : un libellé pour chaque donnée annoncée à la déconnexion', () => {
