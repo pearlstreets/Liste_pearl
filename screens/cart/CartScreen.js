@@ -1,6 +1,7 @@
 import React from "react";
 import { resolveCategoryId } from "../../services/products";
-import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier, memeArticle } from "../../lib/panier";
+import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier, memeArticle, boutiqueDuGroupe } from "../../lib/panier";
+import { hydrateShops, loadShops } from "../../lib/shopsCache";
 import { ecartsDeStock, appliquerEcarts, refusDeStock, appliquerRefus, champsVariantePanier } from "../../lib/variantes";
 import { clearCart, placeOrder, getMarketplaceOrderStatuses } from "../../services/orders";
 import { fetchAddresses, createAddress } from "../../services/addresses";
@@ -36,7 +37,6 @@ import { createDeliveryOrder, DELIVERY_STATUS } from "../../services/delivery";
 import { addToCartApi, updateCartMetaApi, updateCartMetaAvecStatut, createOrderApi } from "../../services/payment";
 import { driveComplet, corpsDrive, codeErreur, nettoyerDrive, driveActifPourCategorie } from "../../lib/drive";
 import { estRefusSurPlaceSeul } from "../../lib/surPlaceSeul";
-import { libelleDetail } from "../../lib/libelleDetail";
 import { StripeAvailable } from "../../services/stripeNative";
 import CardPaymentModal from "../../components/CardPaymentModal";
 import { useTranslation } from "react-i18next";
@@ -97,7 +97,6 @@ const KEY_INSTRUCTIONS_ADRESSE = 'PL_INSTRUCTIONS_ADRESSE';
 const KEY_CGV_ACCEPTEES = 'PL_CGV_ACCEPTEES';
 const CGV_VERSION = '1';
 
-const SEARCH_MAP = require('../../data/search-map.json');
 
 // Rayons chargé à la première ouverture (wrapper d'identité stable, module en cache ensuite).
 function RayonsScreen(props) {
@@ -111,7 +110,7 @@ function RayonsScreen(props) {
 // écran vide). defilerVersPied : compteur, chaque hausse fait défiler jusqu'à elle.
 const LISTE_VIDE = [];
 const CACHE_VUE = { display: 'none' };
-const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 }) => {
+const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0, onOuvrirBoutique }) => {
   const { t, i18n } = useTranslation();
   const { fmtPrice, currency } = useCurrency();
   const navigation = useNavigation();
@@ -146,43 +145,30 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   const [vehicule, setVehicule] = React.useState({ plaque: '', vehicule: '', place: '' });
   const [cartSearchVisible, setCartSearchVisible] = React.useState(false);
   const [cartSearchShop, setCartSearchShop] = React.useState('');
-  const [shopProductsVisible, setShopProductsVisible] = React.useState(false);
-  const [shopProductsList, setShopProductsList] = React.useState([]);
-  const [shopProductsSearch, setShopProductsSearch] = React.useState('');
-  const [shopProductsName, setShopProductsName] = React.useState('');
 
-  const openShopProducts = (shopName) => {
-    // Build full product list from search-map
-    const allProducts = [];
-    const seen = new Set();
-    const skipCategories = new Set(['fruits','legumes','viande','poisson','surgeles','boisson','petit dejeuner','hygiene','menage']);
-    const keys = Object.keys(SEARCH_MAP).sort((a, b) => a.length - b.length);
-    keys.forEach(key => {
-      if (skipCategories.has(key)) return;
-      const items = SEARCH_MAP[key];
-      if (!items || !items.length) return;
-      const p = items[0];
-      if (seen.has(p.name)) return;
-      seen.add(p.name);
-      const inCart = cartItems.some(ci => ci.shop === shopName && String(ci.name||'').toLowerCase() === String(p.name||'').toLowerCase());
-      allProducts.push({ ...p, inCart, qty: 1 });
-    });
-    // Also add other variants (2nd, 3rd products per key)
-    Object.keys(SEARCH_MAP).forEach(key => {
-      if (skipCategories.has(key)) return;
-      const items = SEARCH_MAP[key];
-      if (!items || items.length <= 1) return;
-      items.slice(1).forEach(p => {
-        if (seen.has(p.name)) return;
-        seen.add(p.name);
-        const inCart = cartItems.some(ci => ci.shop === shopName && String(ci.name||'').toLowerCase() === String(p.name||'').toLowerCase());
-        allProducts.push({ ...p, inCart, qty: 1 });
-      });
-    });
-    setShopProductsList(allProducts);
-    setShopProductsName(shopName);
-    setShopProductsSearch('');
-    setShopProductsVisible(true);
+  // « Ajouter un produit » sous une boutique : ouvre sa vraie fiche (onglet Boutiques), avec ses
+  // produits, options, stocks et prix réels. `onOuvrirBoutique` est fourni par AcheterScreen.
+  const ouvertureBoutiqueRef = React.useRef(false);
+  const [boutiqueEnOuverture, setBoutiqueEnOuverture] = React.useState(null);
+  const ouvrirFicheBoutique = async (group) => {
+    if (ouvertureBoutiqueRef.current || typeof onOuvrirBoutique !== 'function') return;
+    ouvertureBoutiqueRef.current = true;
+    try {
+      let shop = boutiqueDuGroupe(group, await hydrateShops('product_purchase'));
+      let recues = null;
+      if (!shop) {
+        setBoutiqueEnOuverture(group.shop);
+        recues = await loadShops('product_purchase', { timeoutMs: 8000 }).catch(() => null);
+        shop = boutiqueDuGroupe(group, recues);
+      }
+      if (shop) onOuvrirBoutique(shop);
+      // Aucune boutique reçue : c'est le réseau, pas la boutique.
+      else if (!recues || !recues.length) Alert.alert(group.shop, t('cart.echecReseau'));
+      else Alert.alert(group.shop, t('cart.noShopProductFound', 'Aucun produit trouvé pour cette boutique.'));
+    } finally {
+      ouvertureBoutiqueRef.current = false;
+      setBoutiqueEnOuverture(null);
+    }
   };
   const [addresses, setAddresses] = React.useState([]);
   const [addressesLoading, setAddressesLoading] = React.useState(false);
@@ -1328,7 +1314,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   // d'abord, le détail suit 300 ms plus tard. Paiement en cours : jamais
   // interrompu, la commande s'ouvre dès que la fenêtre de paiement se ferme.
   const autreModaleOuverte = React.useRef(false);
-  autreModaleOuverte.current = orderVisible || confirmVisible || etAvecCeciVisible || shopProductsVisible || addressPickerVisible || addrFormVisible
+  autreModaleOuverte.current = orderVisible || confirmVisible || etAvecCeciVisible || addressPickerVisible || addrFormVisible
     || cartSearchVisible || mesCommandes.reorderVisible || mesCommandes.allOrdersVisible;
   const paiementEnCoursRef = React.useRef(false);
   paiementEnCoursRef.current = cardModalVisible;
@@ -1337,7 +1323,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     setVue('commandes');
     if (autreModaleOuverte.current) {
       setOrderVisible(false); setPlacedOrder(null);
-      setConfirmVisible(false); setShopProductsVisible(false); setEtAvecCeciVisible(false);
+      setConfirmVisible(false); setEtAvecCeciVisible(false);
       setAddressPickerVisible(false); setAddrFormVisible(false); setCartSearchVisible(false);
       mesCommandes.setReorderVisible(false); mesCommandes.setAllOrdersVisible(false);
       planifier(() => setDetailOrder(order), 300);
@@ -1437,10 +1423,11 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   const changerArticle = React.useCallback(async (index) => {
     const item = cartItems[index];
     if (!item) return;
-    let data;
+    let data = [];
     if (item.companyId != null) {
       const catalogue = await lireCatalogue(item.category, item.companyId);
-      data = (Array.isArray(catalogue) ? catalogue : []).filter((p) => p && p.id != null
+      if (!Array.isArray(catalogue)) { Alert.alert(item.shop || item.name, t('cart.echecReseau')); return; }
+      data = catalogue.filter((p) => p && p.id != null
         && String(p.id) !== String(item.productId) && !p.surPlaceSeul
         && !(p.options && Array.isArray(p.options.options) && p.options.options.length > 0));
     }
@@ -1449,7 +1436,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
     setRemplacement(r);
     setCartSearchShop(item.shop || '');
     setCartSearchVisible(true);
-  }, [cartItems]);
+  }, [cartItems, t]);
   // Actions des lignes lues via une ref : les rangées mémoïsées gardent des
   // callbacks qui appellent toujours la version à jour (jamais un état périmé).
   const actionsLignesRef = React.useRef({});
@@ -1587,7 +1574,6 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
   // Feuilles du bas : toucher le haut ou glisser vers le bas ferme (même geste partout).
   const glisserConfirm = useGlisserPourFermer(() => setConfirmVisible(false));
   const glisserAjoutProduits = useGlisserPourFermer(() => setAddProductShop(null));
-  const glisserProduitsBoutique = useGlisserPourFermer(() => setShopProductsVisible(false));
   const glisserFormAdresse = useGlisserPourFermer(() => setAddrFormVisible(false));
   const glisserChoixAdresse = useGlisserPourFermer(() => setAddressPickerVisible(false));
   // Bas des feuilles : au-dessus de la barre d'accueil iPhone et de la barre à 3 boutons Android
@@ -1900,7 +1886,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
                   onCocher={() => setSelectedCart(prev => ({...prev, [idx]: !prev[idx]}))}
                   onQuantite={(d) => actionsLignesRef.current.updateQty(idx, d)}
                   onRetirer={() => actionsLignesRef.current.removeFromCart(idx)}
-                  onChanger={() => actionsLignesRef.current.changerArticle(idx)}
+                  onChanger={item.companyId != null ? () => actionsLignesRef.current.changerArticle(idx) : undefined}
                   fmtPrice={fmtPrice}
                   t={t}
                   separateur={pi < group.items.length - 1}
@@ -1909,14 +1895,16 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
             })}
 
             {/* Bouton ajouter produit */}
-            <TouchableOpacity
-              onPress={() => openShopProducts(group.shop)}
+            {group.shop !== '__other__' && <TouchableOpacity
+              onPress={() => ouvrirFicheBoutique(group)}
               activeOpacity={0.85}
               style={cartStyles.addMoreBtn}
             >
-              <Ionicons name="add-circle-outline" size={16} color={THEME.brandDark} />
+              {boutiqueEnOuverture === group.shop
+                ? <ActivityIndicator size="small" color={THEME.brandDark} />
+                : <Ionicons name="add-circle-outline" size={16} color={THEME.brandDark} />}
               <Text style={cartStyles.addMoreTxt} numberOfLines={1}>{t('productsScreen.addProduct', 'Ajouter un produit')}</Text>
-            </TouchableOpacity>
+            </TouchableOpacity>}
 
             {/* Shop subtotal */}
             <View style={cartStyles.subtotalRow}>
@@ -2445,117 +2433,6 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
         />
       ) : null}
 
-      {/* Modal liste produits du shop */}
-      <Modal onRequestClose={() => setShopProductsVisible(false)} visible={shopProductsVisible} animationType="none" transparent={true} page>
-        <View style={cartStyles.sheetBackdrop}>
-          <Animated.View style={[cartStyles.sheet, { maxHeight: '88%', paddingBottom: basFeuille(36) }, glisserProduitsBoutique.style]}>
-            <ZoneFermer glisser={glisserProduitsBoutique} label={t('profile.close', 'Fermer')} poigneeStyle={cartStyles.sheetGrabber} style={cartStyles.sheetZoneFermer} />
-            <View style={cartStyles.sheetHeader}>
-              <View style={{flex:1}}>
-                <Text style={[cartStyles.sheetTitle, { fontSize: 18 }]} numberOfLines={1}>{shopProductsName}</Text>
-                <Text style={cartStyles.subtitle}>{t('counts.products', { count: shopProductsList.length })}</Text>
-              </View>
-              <TouchableOpacity onPress={() => setShopProductsVisible(false)} activeOpacity={0.8} style={cartStyles.closeBtn}>
-                <Ionicons name="close" size={20} color={THEME.muted} />
-              </TouchableOpacity>
-            </View>
-
-            {/* Barre de recherche */}
-            <View style={{paddingHorizontal:20, paddingBottom:12}}>
-              <View style={cartStyles.searchWrap}>
-                <Ionicons name="search-outline" size={18} color={THEME.faint} />
-                <TextInput
-                  value={shopProductsSearch}
-                  onChangeText={setShopProductsSearch}
-                  placeholder={t('favorites.searchProductPlaceholder', 'Rechercher un produit...')}
-                  placeholderTextColor={THEME.faint}
-                  style={cartStyles.searchInput}
-                />
-                {shopProductsSearch.length > 0 && (
-                  <TouchableOpacity onPress={() => setShopProductsSearch('')}>
-                    <Ionicons name="close-circle" size={18} color={THEME.faint} />
-                  </TouchableOpacity>
-                )}
-              </View>
-            </View>
-
-            <FlatList
-              data={shopProductsSearch.trim()
-                ? shopProductsList.filter(p => (p.name||'').toLowerCase().includes(shopProductsSearch.toLowerCase().trim()))
-                : shopProductsList
-              }
-              keyExtractor={(item, i) => item.name + i}
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={{paddingHorizontal:20, paddingBottom:16}}
-              // Rien à montrer (catalogue vide ou recherche sans résultat) :
-              // message et repli sur la recherche dans tous les produits.
-              ListEmptyComponent={(
-                <View style={cartStyles.pickerEmpty}>
-                  <Ionicons name="search-outline" size={30} color={THEME.faint} />
-                  <TexteEquilibre style={[cartStyles.pickerEmptyTxt, { marginTop: 8 }]}>{t('cart.noShopProductFound', 'Aucun produit trouvé pour cette boutique.')}</TexteEquilibre>
-                  <TouchableOpacity
-                    onPress={() => {
-                      setShopProductsVisible(false);
-                      setCartSearchShop(shopProductsName);
-                      planifier(() => setCartSearchVisible(true), 350);
-                    }}
-                    activeOpacity={0.9}
-                    accessibilityRole="button"
-                    style={[cartStyles.ghostBtn, { paddingHorizontal: 24, marginTop: 16, alignSelf: 'center' }]}
-                  >
-                    <Text style={cartStyles.ghostBtnTxt} numberOfLines={1}>{t('cart.searchAllProducts', 'Rechercher dans tous les produits')}</Text>
-                  </TouchableOpacity>
-                </View>
-              )}
-              renderItem={({item: product}) => (
-                <View style={cartStyles.pickerRow}>
-                  <ProductThumb name={product.name} size={40} />
-                  <View style={cartStyles.pickerBody}>
-                    <Text style={cartStyles.pickerName}>{product.name}</Text>
-                    {product.detail ? <Text style={cartStyles.pickerDetail}>{libelleDetail(product.detail, t)}</Text> : null}
-                    <View style={cartStyles.pickerPriceRow}>
-                      <Text style={cartStyles.pickerPrice}>{fmtPrice(product.price||0)}</Text>
-                      {product.unitPrice ? <Text style={cartStyles.pickerUnit}>{product.unitPrice}</Text> : null}
-                    </View>
-                  </View>
-                  {product.inCart ? (
-                    <View style={cartStyles.pickerInCart}>
-                      <Ionicons name="checkmark-circle" size={14} color={THEME.muted} />
-                      <Text style={cartStyles.pickerInCartTxt}>{t('cart.inCart', 'Dans le panier')}</Text>
-                    </View>
-                  ) : (
-                    <TouchableOpacity
-                      activeOpacity={0.85}
-                      onPress={async () => {
-                        const newItem = {
-                          name: product.name, detail: product.detail || '',
-                          unitPrice: product.unitPrice || '', qty: 1,
-                          price: product.price || 0, shop: shopProductsName,
-                          ...champsCommande(product),
-                        };
-                        const updated = [...cartItems, newItem];
-                        setCartItems(updated);
-                        // Sélection existante gardée, seul l'ajout est coché.
-                        setSelectedCart(prev => ({ ...prev, [updated.length - 1]: true }));
-                        await AsyncStorage.setItem(KEY_CART, JSON.stringify(updated));
-                        DeviceEventEmitter.emit('CART_COUNT_CHANGED');
-                        // Mark as in cart
-                        setShopProductsList(prev => prev.map(p => p.name === product.name ? {...p, inCart: true} : p));
-                      }}
-                      style={cartStyles.pickerAddPill}
-                    >
-                      <Ionicons name="add" size={16} color={MARCHE.ink} />
-                      <Text style={cartStyles.pickerAddPillTxt} numberOfLines={1}>{t('cart.add', 'Ajouter')}</Text>
-                    </TouchableOpacity>
-                  )}
-                </View>
-              )}
-            />
-          </Animated.View>
-        </View>
-      </Modal>
-
       {/* Formulaire « Continuer » : compléter l'adresse de livraison manquante */}
       <Modal visible={addrFormVisible} animationType="none" transparent={true} onRequestClose={() => setAddrFormVisible(false)}>
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
@@ -2716,40 +2593,21 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0 
         </View>
       </Modal>
 
-      {/* SearchPopup pour ajouter produit dans le panier */}
+      {/* « Changer » : recherche dans les vrais produits de la boutique, jamais un catalogue de démonstration */}
       <SearchPopup
         visible={cartSearchVisible}
         initialQuery=""
         shopName={cartSearchShop}
-        // « Changer » : vrais produits de la boutique de l'article remplacé.
         data={remplacement && remplacement.data ? remplacement.data : undefined}
-        realShopMode={!!(remplacement && remplacement.data)}
+        realShopMode
         fmtPrice={remplacement ? fmtPrice : undefined}
         onClose={() => { setCartSearchVisible(false); setRemplacement(null); remplacementRef.current = null; }}
         onSelect={async (product) => {
-          // Premier produit choisi après « Changer » : il remplace l'article.
-          if (remplacementRef.current) {
-            const r = remplacementRef.current;
-            remplacementRef.current = null;
-            await remplacerArticle(r, product);
-            return;
-          }
-          const newItem = {
-            name: product.name,
-            detail: product.detail || product.subtitle || '',
-            unitPrice: product.unitPrice || product.pricePerKg || '',
-            qty: product.qty || 1,
-            price: product.price || 0,
-            shop: cartSearchShop,
-            ...champsCommande(product),
-          };
-          const updated = [...cartItems, newItem];
-          setCartItems(updated);
-          // Sélection existante gardée, seul l'ajout est coché.
-          setSelectedCart(prev => ({ ...prev, [updated.length - 1]: true }));
-          await AsyncStorage.setItem(KEY_CART, JSON.stringify(updated));
-          DeviceEventEmitter.emit('CART_COUNT_CHANGED');
-          setCartSearchVisible(false);
+          // Premier produit choisi : il remplace l'article.
+          const r = remplacementRef.current;
+          if (!r) return;
+          remplacementRef.current = null;
+          await remplacerArticle(r, product);
         }}
       />
     </SafeAreaView>

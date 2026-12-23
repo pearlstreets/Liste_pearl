@@ -8,6 +8,7 @@ import {
   TextInput,
   TouchableOpacity,
   FlatList,
+  ScrollView,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
@@ -25,11 +26,12 @@ import { useTranslation } from 'react-i18next';
 import ScannerCodeBarres from '../../natif/ScannerCodeBarres';
 import { cameraDisponible } from '../../../lib/natif/camera';
 import { alerteApresFenetre } from '../../../lib/natif/alerteApresFenetre';
-import { produitDepuisCode } from '../../../lib/codeBarres';
+import { produitDepuisCode, pourQuantite } from '../../../lib/codeBarres';
 import { peekShops } from '../../../lib/shopsCache';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 
 const LIMITE = 30;
+const QUANTITES = [100, 150, 200]; // raccourcis en grammes après un scan
 
 /** Recettes qui répondent à la recherche (catalogue complet si disponible, sinon recettes écrites à la main). */
 function chercher(m, q) {
@@ -79,6 +81,9 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
   const { t: tn, i18n } = useTranslation();
   const [scanOuvert, setScanOuvert] = useState(false);
   const [noteScan, setNoteScan] = useState(null);
+  // Produit scanné : valeurs pour 100 g, ramenées à la quantité mangée (`grammes`).
+  const [scan, setScan] = useState(null);
+  const [grammes, setGrammes] = useState('');
   const champTitre = useRef(null);
   const scanPossible = cameraDisponible();
 
@@ -90,6 +95,8 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
     setKcal('');
     setProt('');
     setNoteScan(null);
+    setScan(null);
+    setGrammes('');
     onClose();
   };
   // Toucher la poignée du haut ou glisser la fenêtre vers le bas la ferme (même geste partout).
@@ -115,9 +122,21 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
       return;
     }
     setTitre(r.nom);
-    setKcal(r.kcal100 ? String(r.kcal100) : '');
-    setProt(r.prot100 !== null && r.prot100 !== undefined ? String(r.prot100).replace('.', ',') : '');
-    setNoteScan(r.kcal100 ? tn('natif.scanRepasPour100') : tn('natif.scanRepasSansKcal'));
+    // 100 g au départ, puis calories et protéines suivent la quantité choisie.
+    const produit = r.kcal100 ? { kcal100: r.kcal100, prot100: r.prot100 } : null;
+    setScan(produit);
+    changerGrammes(String(QUANTITES[0]), produit || { kcal100: null, prot100: r.prot100 });
+    setNoteScan(r.kcal100 ? tn('natif.scanRepasPour100', { kcal: r.kcal100 }) : tn('natif.scanRepasSansKcal'));
+  };
+
+  // Quantité mangée changée : calories et protéines recalculées.
+  const changerGrammes = (v, produit = scan) => {
+    setGrammes(v);
+    if (!produit) return;
+    const kc = pourQuantite(produit.kcal100, v);
+    const pr = pourQuantite(produit.prot100, v, 1);
+    setKcal(kc === null ? '' : String(kc));
+    setProt(pr === null ? '' : String(pr).replace('.', ','));
   };
 
   const choisir = (r) => {
@@ -238,7 +257,11 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
                 />
               </View>
             ) : (
-              <View style={{ paddingHorizontal: TAILLES.marge }}>
+              <ScrollView
+                style={{ flexShrink: 1 }}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{ paddingHorizontal: TAILLES.marge, paddingBottom: ESPACE.m }}
+              >
                 {scanPossible ? (
                   <Bouton
                     blanc
@@ -259,6 +282,38 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
                   placeholderTextColor={C.faint}
                   style={s.champ}
                 />
+                {scan ? (
+                  <>
+                    <Text style={s.label}>{tn('natif.scanRepasQuantite')}</Text>
+                    <View style={s.quantite}>
+                      <TextInput
+                        value={grammes}
+                        onChangeText={changerGrammes}
+                        keyboardType="decimal-pad"
+                        maxLength={5}
+                        accessibilityLabel={tn('natif.scanRepasQuantite')}
+                        style={[s.champ, s.champQuantite]}
+                      />
+                      {QUANTITES.map((g) => {
+                        const on = grammes === String(g);
+                        return (
+                          <TouchableOpacity
+                            key={g}
+                            onPress={() => changerGrammes(String(g))}
+                            activeOpacity={0.7}
+                            accessibilityRole="button"
+                            accessibilityState={{ selected: on }}
+                            style={[s.puce, on && s.puceOn]}
+                          >
+                            <Text style={[s.puceTxt, on && s.puceTxtOn]} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                              {tn('natif.scanRepasGrammes', { n: g })}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+                  </>
+                ) : null}
                 <View style={{ flexDirection: 'row' }}>
                   <View style={{ flex: 1, marginRight: ESPACE.m }}>
                     <Text style={s.label}>{t('suivi.kcal')}</Text>
@@ -289,7 +344,7 @@ export default function AjoutRepas({ visible, onClose, onAjouter, m }) {
                   disabled={k <= 0}
                   style={{ marginTop: ESPACE.m }}
                 />
-              </View>
+              </ScrollView>
             )}
           </KeyboardAvoidingView>
         </Animated.View>
@@ -346,6 +401,21 @@ const s = creerStyles(() => ({
   ligneSous: { fontSize: 13, color: C.muted, marginTop: 3 },
   label: { fontSize: 13, color: C.muted, marginBottom: ESPACE.s, marginTop: ESPACE.s },
   note: { fontSize: 13, color: C.muted, marginTop: ESPACE.xs },
+  quantite: { flexDirection: 'row', alignItems: 'center', columnGap: ESPACE.s },
+  champQuantite: { flex: 1, minWidth: 0, marginBottom: 0 },
+  puce: {
+    height: 40,
+    paddingHorizontal: ESPACE.m,
+    borderRadius: RAYON.puce,
+    borderWidth: 1,
+    borderColor: C.borderInput,
+    backgroundColor: C.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  puceOn: { backgroundColor: C.ink, borderColor: C.ink },
+  puceTxt: { fontSize: 14, fontWeight: '600', color: C.ink },
+  puceTxtOn: { color: C.card },
   champ: {
     height: TAILLES.champ,
     backgroundColor: C.card,

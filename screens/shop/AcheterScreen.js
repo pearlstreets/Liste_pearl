@@ -184,6 +184,11 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
     fermerFavoris();
     setSegment(SEGMENT_BOUTIQUES);
   };
+  // Panier, « Ajouter un produit » : fiche de la boutique (requestOpenShop attend le montage de Boutiques).
+  const panierVersBoutique = React.useCallback((shop) => {
+    setSegment(SEGMENT_BOUTIQUES);
+    requestOpenShop(shop);
+  }, []);
   const favorisVersBoutique = (shop) => {
     fermerFavoris();
     setSegment(SEGMENT_BOUTIQUES);
@@ -334,7 +339,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
         <View style={[styles.pane, !surPanier && styles.cache]}>
           <FiletErreur>
             <FocusDuSegment actif={surPanier}>
-              <CartScreen integre isAuth={isAuth} pied={aAcheter} defilerVersPied={versAAcheter} />
+              <CartScreen integre isAuth={isAuth} pied={aAcheter} defilerVersPied={versAAcheter} onOuvrirBoutique={panierVersBoutique} />
             </FocusDuSegment>
           </FiletErreur>
           <RejouerMesCommandes />

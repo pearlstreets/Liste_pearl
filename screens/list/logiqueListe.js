@@ -450,6 +450,20 @@ export function quantiteVisible(item) {
   return qte > 1 ? String(qte) : '';
 }
 
+// Page de Pearl List sur le site (liens App Store et Google Play).
+export const LIEN_PEARL_LIST = 'https://pearlstreets.com/liste';
+
+/** Liste à envoyer par message : titre, un article à acheter par ligne, puis le lien. '' si rien à acheter. */
+export function texteListe(items, { titre = '', lien = LIEN_PEARL_LIST } = {}) {
+  const lignes = (Array.isArray(items) ? items : [])
+    .filter((it) => estArticle(it) && !it.crossed && String(it.name || '').trim())
+    .map((it) => ['•', quantiteVisible(it), String(it.name).trim()].filter(Boolean).join(' '));
+  if (!lignes.length) return '';
+  return [String(titre || '').trim(), lignes.join('\n'), lien ? `Pearl List : ${lien}` : '']
+    .filter(Boolean)
+    .join('\n\n');
+}
+
 // ── Quantité modifiable sur la ligne (mini −/+) ─────────────────────────────
 
 // Unités au poids ou au volume « fines » : pas de 1, 10 ou 100 selon la valeur.

@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, Linking, useWindowDimensions, Alert } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, Linking, useWindowDimensions, Alert, Share } from "react-native";
 import ImageCache from "../../components/ui/ImageCache";
 import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
@@ -108,11 +108,27 @@ function LigneAcces({ t, g, enAttente, onProfil, onRetirer }) {
   );
 }
 
-// Feuille unique de partage : Inviter, Ont accès, puis Demandes reçues et
+// Envoi de la liste en texte (WhatsApp, SMS, e-mail…) par la feuille de partage du téléphone, sans compte.
+function EnvoiMessage({ t, texte }) {
+  const envoyer = () => { Promise.resolve().then(() => Share.share({ message: texte })).catch(() => {}); };
+  return (
+    <View style={{ marginBottom: 24 }}>
+      <Text style={[lstyles.sectionTitre, { marginTop: 0 }]}>{t('listScreen.sendListTitle')}</Text>
+      <TexteEquilibre style={{ color:THEME.faint, marginBottom:12 }}>{t('listScreen.sendListHint')}</TexteEquilibre>
+      <TouchableOpacity onPress={envoyer} activeOpacity={0.8} accessibilityRole="button"
+        style={{ height:TAILLES.bouton, borderRadius:RAYON.bouton, backgroundColor:THEME.card, borderWidth:1, borderColor:THEME.borderInput, flexDirection:'row', alignItems:'center', justifyContent:'center', paddingHorizontal:16 }}>
+        <Ionicons name="share-outline" size={18} color={THEME.ink} />
+        <Text style={{ color:THEME.ink, ...TYPO.bouton, marginLeft:8, flexShrink:1 }} numberOfLines={1}>{t('listScreen.sendList')}</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+// Feuille unique de partage : Envoyer par message, Inviter, Ont accès, puis Demandes reçues et
 // Utilisateurs bloqués. Seule « Ma liste » (par défaut) est partageable :
 // sur une autre liste, Inviter et Ont accès ne sont pas montrés.
 // `mode` : 'partage' | 'profilInvite'.
-export default function FeuillePartage({ t, mode, onFermer, onRetour, partageable, isLoggedIn, partage,
+export default function FeuillePartage({ t, mode, texteEnvoi, onFermer, onRetour, partageable, isLoggedIn, partage,
   profilPartage, granted, onRetirer, ouvrirProfilPartage, onConnexion, focusInvite,
   shareInputRef, shareInputKey, shareInput, onShareInputChange, submitShareRequest, shareSuggestions, pickShareUser, shareBusy }) {
   const { height } = useWindowDimensions();
@@ -126,6 +142,7 @@ export default function FeuillePartage({ t, mode, onFermer, onRetour, partageabl
     <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
       <TeteFeuille t={t} titre={t('profile.listShares', 'Partage de listes')} onFermer={onFermer} />
       <ScrollView style={{ maxHeight: Math.max(320, height * 0.68) }} keyboardShouldPersistTaps="handled">
+        {texteEnvoi ? <EnvoiMessage t={t} texte={texteEnvoi} /> : null}
         {partageable && (
           <>
             <Text style={[lstyles.sectionTitre, { marginTop: 0 }]}>{t('listScreen.shareTitle', 'Partager ma liste')}</Text>

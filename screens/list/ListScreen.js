@@ -59,7 +59,7 @@ import {
   articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
   estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, partageModifiable, MAX_OPS,
-  creerRayonSecours, RAYON_ESSENTIELS, indexArticle, renommerArticle, achetesVisibles,
+  creerRayonSecours, RAYON_ESSENTIELS, indexArticle, renommerArticle, achetesVisibles, texteListe,
 } from "./logiqueListe";
 
 // Préférence « Ranger par rayon » de Ma Liste.
@@ -1543,7 +1543,7 @@ export default function ListScreen() {
       nbArticles={sourceItems.filter(Boolean).length} nbAchetes={nbAchetes} etatSynchro={etatSynchroTexte} nbAcces={granted.accepted.length}
       nbDemandes={isLoggedIn ? shareRequests.length : 0}
       onOuvrirListes={() => setFeuilleActive('listes')} onScanner={lancerScan} scanBusy={scanBusy}
-      onPartage={(activeListId === DEFAULT_LIST_ID || isLoggedIn) ? () => ouvrirPartage(activeListId === DEFAULT_LIST_ID && isLoggedIn && shareRequests.length === 0) : null}
+      onPartage={(activeListId === DEFAULT_LIST_ID || isLoggedIn || activeItems.length > 0) ? () => ouvrirPartage(activeListId === DEFAULT_LIST_ID && isLoggedIn && shareRequests.length === 0) : null}
       onMenu={() => setFeuilleActive('menu')} onAjouter={addFromInput} inputRef={enteteInputRef}
       dicteePossible={dicteePossible} langue={langueListe} onDicteeFinie={surDicteeFinie}
       onScanCode={scanCodePossible ? () => setScanCodeOuvert(true) : undefined}
@@ -1589,7 +1589,7 @@ export default function ListScreen() {
     }
     if (f === 'partage' || f === 'profilInvite') {
       return (
-        <FeuillePartage t={t} mode={f} onFermer={fermerFeuille} onRetour={() => setFeuilleActive('partage')}
+        <FeuillePartage t={t} mode={f} texteEnvoi={readOnly ? '' : texteListe(activeItems, { titre: activeListName })} onFermer={fermerFeuille} onRetour={() => setFeuilleActive('partage')}
           partageable={!readOnly && activeListId === DEFAULT_LIST_ID} isLoggedIn={isLoggedIn} partage={partage}
           profilPartage={profilPartage} granted={granted} onRetirer={retirerAcces} ouvrirProfilPartage={ouvrirProfilPartage}
           onConnexion={() => fermerPuis(() => DeviceEventEmitter.emit('OPEN_AUTH'))} focusInvite={focusInvite}

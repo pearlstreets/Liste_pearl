@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { profStyles } from './profStyles';
 import RowReglage from './RowReglage';
 import { PopupFormules } from '../../components/menus/pearlOne/PopupFormules';
+import { useRelectureAuRetour } from '../../components/menus/pearlOne/useRelectureAuRetour';
 import { formaterPrix, prixDepart } from '../../components/menus/pearlOne/formulesLogique';
 import { chargerFormules, lireDroitsPearlOne, PEARL_ONE_CHANGE } from '../../services/pearlOne';
 import { lireCagnotte, CAGNOTTE_CHANGE } from '../../services/cagnotte';
@@ -23,6 +24,8 @@ export default function CartePearlOne({ integre = false, connecte = false, separ
   const [ouvert, setOuvert] = useState(false);
   const [solde, setSolde] = useState(0);
   const { fmtPrice } = useCurrency();
+  // Abonnement payé sur le site : au retour, statut relu et pop-up fermé.
+  useRelectureAuRetour(ouvert, () => setOuvert(false));
 
   useEffect(() => {
     let vivant = true;
