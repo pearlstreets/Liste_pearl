@@ -40,7 +40,7 @@ import PastillesSemaine from './semaine/PastillesSemaine';
 import Entree from './semaine/Entree';
 import JourRepas from './semaine/JourRepas';
 import ApportsJour from './semaine/ApportsJour';
-import { repasDuJour, rangeesRepas, repasTousFaits } from '../../lib/menus/bandeRepas';
+import { repasDesCreneaux, rangeesRepas, repasTousFaits } from '../../lib/menus/bandeRepas';
 import { useRangeeSens } from './muscu/kit';
 import useElanMenus from './semaine/useElanMenus';
 import CarteReprise from './CarteReprise';
@@ -1552,7 +1552,7 @@ export default function WeekScreen({
             ) : null}
             <View style={[s.pills, rangee]}>
               {days.map((dd) => {
-                const repas = repasDuJour(dd);
+                const repas = repasDesCreneaux(dd);
                 const date = dateDuRepas(plan.weekStart, dd.day);
                 return (
                   <JourRepas

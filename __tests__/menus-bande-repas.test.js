@@ -4,7 +4,7 @@ jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: 'Ionicons' }));
 jest.mock('../components/ui/marche', () => ({ MARCHE: {}, RAYON: {} }));
 jest.mock('../components/ui/apparence', () => ({ creerStyles: (f) => f() }));
 jest.mock('../components/menus/muscu/kit', () => ({ A: {}, MAX_FONT: 1.3, useRangeeSens: () => null }));
-const { repasDuJour, rangeesRepas, repasTousFaits } = require('../lib/menus/bandeRepas');
+const { repasDesCreneaux, rangeesRepas, repasTousFaits } = require('../lib/menus/bandeRepas');
 const { apportsDuJour } = require('../components/menus/semaine/ApportsJour');
 
 const midi = { key: '3-midi', recipeId: 'a' };
@@ -13,9 +13,9 @@ const libre = { key: '3-soir', free: true };
 const suivi = (...ids) => ({ jours: { '2026-12-24': { repas: ids.map((id) => ({ id, mange: true })) } } });
 
 test('repas prévus d un jour : recette ou repas libre seulement', () => {
-  expect(repasDuJour(null)).toEqual([]);
-  expect(repasDuJour({ midi, soir: { key: 'x' } })).toEqual([midi]);
-  expect(repasDuJour({ midi, soir: libre })).toHaveLength(2);
+  expect(repasDesCreneaux(null)).toEqual([]);
+  expect(repasDesCreneaux({ midi, soir: { key: 'x' } })).toEqual([midi]);
+  expect(repasDesCreneaux({ midi, soir: libre })).toHaveLength(2);
 });
 
 test('rangées : midi et soir côte à côte, repas libre en pleine largeur, aucun repas perdu', () => {
@@ -50,4 +50,13 @@ test('apports : par personne, avec objectif, une ligne chacun jusqu a 4, total d
   expect(apportsDuJour({ ...jour, members: [p(1), p(2)] }).lignes).toHaveLength(2);
   const household = { kcal: 4000, protein: 250, targetKcal: 4500, targetProtein: 300 };
   expect(apportsDuJour({ ...jour, members: [1, 2, 3, 4, 5].map(p), household })).toMatchObject({ kcal: 4000, foyer: true });
+});
+
+test('Ma semaine : aucun nom importé n est redéclaré dans l écran (sinon plantage à l ouverture)', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../components/menus/WeekScreen.js'), 'utf8');
+  const noms = [...src.matchAll(/^import\s+([\s\S]*?)\s+from\s/gm)].flatMap((m) =>
+    m[1].replace(/[{}*]/g, ',').split(',').map((x) => x.trim().split(/\s+as\s+/).pop().trim()).filter((x) => /^\w+$/.test(x))
+  );
+  expect(noms).toContain('repasDesCreneaux');
+  expect(noms.filter((n) => new RegExp(`\\b(?:const|let|var|function)\\s+${n}\\b`).test(src))).toEqual([]);
 });
