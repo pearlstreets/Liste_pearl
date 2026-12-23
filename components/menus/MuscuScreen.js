@@ -95,7 +95,7 @@ function Squelette() {
   );
 }
 
-function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
+function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, exoOuvert }) {
   const { ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe } =
     useMuscu();
   // Section commencée : mesures renseignées (anciennes fiches) ou programme déjà créé (le démarrage ne
@@ -430,6 +430,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick }) {
               onCreateProgram={() => setOnboarding(true)}
               onOpenProgres={() => openTab('progres')}
               focused={focused}
+              fenetreOuverte={surMesure || exoOuvert}
               lienSuivi={
                 onOpenSuivi ? (
                   <TextLink
@@ -515,7 +516,14 @@ export default function MuscuScreen({
       lecture={p.lecture}
     >
       <KeyboardDoneBar />
-      <Hub p={p} m={m} onOpenSuivi={onOpenSuivi} voletDemande={voletDemande} settingsTick={settingsTick} />
+      <Hub
+        p={p}
+        m={m}
+        onOpenSuivi={onOpenSuivi}
+        voletDemande={voletDemande}
+        settingsTick={settingsTick}
+        exoOuvert={!!exoAOuvrir}
+      />
       {/* Exercice demandé par la recherche globale : sa fiche s'ouvre par-dessus Muscu. */}
       <ExerciseDetail exId={exoAOuvrir} visible={!!exoAOuvrir} onClose={() => onFermerExo && onFermerExo()} />
       <AskHost />

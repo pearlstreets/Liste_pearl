@@ -67,6 +67,7 @@ import {
   startSession,
   nextDay,
 } from '../../../lib/menus/muscuTraining';
+import { deplacementsApres, joursActifs, manque, programmeDe } from '../../../lib/menus/muscuComposer';
 import {
   exerciseById,
   setCustomExercises,
@@ -534,8 +535,10 @@ export function MuscuProvider({
     (next, info = {}, joursPatch = null, cle = 'mp_undoRecree') => {
       if (lecRef.current || !next) return null;
       const before = programRef.current;
-      const avant = profilJours();
-      const out = setProgram(before ? withSnapshot(next, before, { ...info, profil: avant }) : next);
+      const jours = profilJours();
+      const avant =
+        joursPatch && joursPatch.moves ? { ...jours, moves: profileRef.current.moves } : jours;
+      const out = setProgram(before ? withSnapshot(next, before, { ...info, profil: jours }) : next);
       if (joursPatch) patchProfile(joursPatch);
       if (before)
         offerUndo(cle, () => {
@@ -656,6 +659,25 @@ export function MuscuProvider({
       return replaceProgram(next, { why: 'modele', label: id }, jours, 'mp_undoModele');
     },
     [modeleProgram, replaceProgram]
+  );
+  /** « Utiliser ma semaine » (composition) : programme et jours suivent, « Annuler » rend tout comme avant. */
+  const applyComposition = useCallback(
+    (jours) => {
+      if (manque(jours)) return null;
+      const next = programmeDe(jours, profileRef.current);
+      const actifs = joursActifs(jours);
+      return replaceProgram(
+        next,
+        { why: 'compose' },
+        {
+          trainDays: actifs.length,
+          trainWeekdays: actifs,
+          moves: deplacementsApres(profileRef.current.moves, jours, next, dateKey(Date.now())),
+        },
+        'co_undo'
+      );
+    },
+    [replaceProgram]
   );
   /** Restaure un programme précédent (n° dans la liste) ; le programme actuel est gardé à sa place. */
   const restoreProgram = useCallback(
@@ -1001,6 +1023,7 @@ export function MuscuProvider({
       replaceProgram,
       modeleProgram,
       applyModele,
+      applyComposition,
       restoreProgram,
       editProgram,
       createExercise,
@@ -1063,6 +1086,7 @@ export function MuscuProvider({
       replaceProgram,
       modeleProgram,
       applyModele,
+      applyComposition,
       restoreProgram,
       editProgram,
       createExercise,
