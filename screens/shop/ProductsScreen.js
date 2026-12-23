@@ -21,7 +21,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SqueletteComparer } from "../../components/ui/Squelette";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { loadListItems } from "../../lib/listStore";
+import { avecProvenance, provenanceArticle } from "../../lib/provenanceAchat";
 import RepeatButton from "../../components/ui/RepeatButton";
 import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
@@ -29,7 +29,7 @@ import { useCurrency } from "../../components/commun/devise";
 import { ProductThumb } from "../../components/commun/ProductImage";
 import { VignetteProduit } from "./ImageProduit";
 import { Square } from "../../components/commun/Coches";
-import { KEY_ITEMS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED, KEY_CART, KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
+import { KEY_SELECTED, KEY_CART, KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
 import { modifierFavoris, onFavorisChange } from "../../lib/favorisCompte";
 import { LIEN_PEARL_LIST } from "../list/logiqueListe";
 import { sousCategorie } from "../../lib/sousCategorie";
@@ -540,47 +540,14 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
 
   // Article du panier construit depuis un produit de la comparaison : garde la
   // vraie fiche (productId, companyId, catégorie) pour le paiement et la course.
-  const versArticlePanier = (si) => ({
+  // La liste d'où vient l'article (achat) suit : il n'y est coché qu'une fois payé (lib/cocherAchats.js).
+  const versArticlePanier = (si) => avecProvenance({
     name: si.name, detail: si.detail||si.subtitle||'',
     unitPrice: si.unitPrice||si.pricePerKg||'',
     qty: si.qty||1, price: si.price||0, shop: si.shop,
     image: si.image||'', shopId: si.shopId,
     ...champsCommande(si),
-  });
-
-  // Raye dans Ma Liste les articles réellement mis au panier : égalité du nom
-  // normalisé (jamais une inclusion : « chorizo » ne raye pas « riz »), dans la
-  // liste d'où ils ont été envoyés (KEY_SELECTED), sinon dans la liste active.
-  // Le miroir KEY_ITEMS n'est écrit que si cette liste est encore l'active.
-  const rayerDansLaListe = async (noms) => {
-    const cibles = new Set((noms || []).map(n => norm(n)).filter(Boolean));
-    if (!cibles.size) return;
-    let origine = null;
-    try {
-      const sel = JSON.parse((await AsyncStorage.getItem(KEY_SELECTED)) || 'null');
-      const avecListe = Array.isArray(sel) ? sel.find(x => x && x.listId) : null;
-      if (avecListe) origine = String(avecListe.listId);
-    } catch {}
-    const act = (await AsyncStorage.getItem(KEY_ACTIVE_LIST)) || DEFAULT_LIST_ID;
-    const listId = origine || act;
-    const cur = await loadListItems(listId, act);
-    if (!cur.ok || !cur.items.length) return;
-    let change = false;
-    const updated = cur.items.map(it => {
-      if (it && !it.crossed && cibles.has(norm(it.name || it.title || ''))) { change = true; return { ...it, crossed: true, selected: false }; }
-      return it;
-    });
-    if (!change) return;
-    const payload = JSON.stringify(updated);
-    await AsyncStorage.setItem(listItemsKey(listId), payload);
-    if (listId === act) await AsyncStorage.setItem(KEY_ITEMS, payload);
-  };
-  // Noms à rayer : l'article de liste d'origine et le nom du produit.
-  const nomsDeListe = (items) => {
-    const out = [];
-    (items || []).forEach(it => { if (!it) return; if (it.listName) out.push(it.listName); out.push(it.name); });
-    return out;
-  };
+  }, si.achat);
 
   const buildProposal=(items)=>{
     const inv=buildInventory(items);
@@ -793,11 +760,14 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         (g.products || []).forEach(p => {
           const real = shop ? findReal(shop.products, p) : null;
           if (!real) return;
-          if (picked.some(x => x.shopKey === shopKey && x.name === real.name)) return;
+          const achat = provenanceArticle(items.find(x => x && x.name === p.title));
+          // Deux articles de liste pour le même produit : un seul choix, les deux seront cochés.
+          const deja = picked.findIndex(x => x.shopKey === shopKey && x.name === real.name);
+          if (deja >= 0) { picked[deja] = avecProvenance(picked[deja], achat); return; }
           picked.push({ id: __idc++, name: real.name, detail: sousCategorie(real) || '', price: Number(real.price) || 0, image: real.image || '', qty: p.qty || 1, shop: g.name, shopKey, checked: true,
             // Vraie fiche : le paiement et la course en ont besoin (productId + companyId).
             productId: real.id, companyId: shop.id, shopId: shop.id, category: shop.category || 'product_purchase',
-            listName: p.title });
+            listName: p.title, achat });
           csAuto[shopKey] = true;
         });
       });
@@ -945,9 +915,8 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   // Rebond de la confirmation à chaque apparition (rien si animations réduites).
   const popToast = usePop(ajoutToast && !panneauVisible);
 
-  // Après un ajout : articles rayés dans Ma liste, comparaison vidée.
-  const viderApresAjout = async (pousses) => {
-    try { await rayerDansLaListe(nomsDeListe(pousses)); } catch {}
+  // Après un ajout : comparaison vidée (la liste, elle, n'est cochée qu'après le paiement).
+  const viderApresAjout = async () => {
     try { await AsyncStorage.setItem(KEY_SELECTED, JSON.stringify([])); } catch {}
     setGroups([]); setSummary({price:0,time:0,shops:0});
     setNbAAcheter(0); setComparaison(ANALYSE_VIDE);
@@ -966,8 +935,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
     if (!actifs.length) return;
     enAjout.current = true;
     try {
-      // listName : article de liste d'origine (rayage), retiré avant l'écriture du panier.
-      const cartItems = actifs.map(si => ({ ...versArticlePanier(si), ...(si.listName ? { listName: si.listName } : {}) }));
+      const cartItems = actifs.map(versArticlePanier);
       // Panier illisible : rien n'est écrit (jamais un panier écrasé).
       const raw = await AsyncStorage.getItem(KEY_CART);
       const lu = raw ? JSON.parse(raw) : [];
@@ -986,7 +954,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       await modifierPanier((panier) => ajouterAuPanier(panier, actifs.map(versArticlePanier)));
       DeviceEventEmitter.emit('CART_UPDATED');
       leger();
-      await viderApresAjout(actifs);
+      await viderApresAjout();
     } catch {
       // Rien n'est ajouté, la sélection reste.
     } finally {
@@ -1004,10 +972,10 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       // Articles réellement mis au panier : les nouveaux + les doublons ajoutés.
       const pousses = [...(dupNewOnly > 0 ? dupMerged.slice(-dupNewOnly) : []), ...dupItems.filter(d => d.add).map(d => d.newItem)];
       // Quantité cumulée plafonnée au stock connu de l'option (ajouterAuPanier).
-      await modifierPanier((panier) => ajouterAuPanier(panier, pousses.map(({ listName: _ln, ...it }) => it)));
+      await modifierPanier((panier) => ajouterAuPanier(panier, pousses));
       DeviceEventEmitter.emit('CART_UPDATED');
       leger();
-      await viderApresAjout(pousses);
+      await viderApresAjout();
     } catch {
       // Rien n'est ajouté, la feuille reste ouverte.
     } finally {

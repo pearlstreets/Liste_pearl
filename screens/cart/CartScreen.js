@@ -1,6 +1,8 @@
 import React from "react";
 import { resolveCategoryId } from "../../services/products";
 import { champsCommande, articleSansFiche, signaturePanier, etatCommandesEnAttente, ajouterAuPanier, memeArticle, positionArticle, boutiqueDuGroupe } from "../../lib/panier";
+import { avecProvenance, sansProvenance } from "../../lib/provenanceAchat";
+import { cocherAchats } from "../../lib/cocherAchats";
 import { blocage, texteBlocage, grouperPourCommande, lignesVues } from "../../lib/panierCommun";
 import { modifierPanier as ecrirePanier, synchroniser, PANIER_AVIS, compteConnecte, verifierAvantPaiement, verifierCourse, reverifierPrix, poserRetrait, seulAuServeur, annoncerCommande, reserverPourCommande, libererCommandes, retirerPayees } from "../../lib/panierServeur";
 import { hydrateShops, loadShops } from "../../lib/shopsCache";
@@ -935,7 +937,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     const order = {
       id: orderId,
       date: new Date().toISOString(),
-      items: commandes,
+      items: commandes.map(sansProvenance),
       total: Math.max(0, subtotal - remiseLivraison) + deliveryFee,
       subtotal,
       deliveryFee,
@@ -968,6 +970,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
         return sel;
       },
     });
+    // Payée seulement : les articles achetés sont cochés dans la liste d'où ils viennent.
+    if (opts.paid === true) cocherAchats(commandes);
     setPlacedOrder({ items: commandes, total: Math.max(0, subtotal - remiseLivraison) + deliveryFee, mode: orderMode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
     loadOrders();
     return order;
@@ -1326,7 +1330,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     if (id <= dernierIdLocalRef.current) id = dernierIdLocalRef.current + 1;
     dernierIdLocalRef.current = id;
     const order = {
-      id, date: new Date().toISOString(), items: commandes, total, subtotal, deliveryFee: 0,
+      id, date: new Date().toISOString(), items: commandes.map(sansProvenance), total, subtotal, deliveryFee: 0,
       shops: [...new Set(commandes.map((i2) => i2.shop).filter(Boolean))],
       mode: 'collect', slot: selectedSlot || '',
       deliveryDate: jour ? ((jour.dayName || jour.label) + ' ' + jour.sub) : '',
@@ -1343,6 +1347,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
         return tri.restants;
       }, { cocher: () => coches });
     } catch (_) {}
+    cocherAchats(commandes);
     lot.items = [...lot.items, ...commandes];
     lot.total += total;
     lot.commande = lot.commande || order;
@@ -1617,7 +1622,8 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     const ancien = cartItems[r.index];
     if (!ancien || !product) return;
     const vraieFiche = ancien.companyId != null && r.data && product.id != null;
-    const ligne = {
+    // Autre produit pour le même article de liste : les listes d'où il vient suivent.
+    const ligne = avecProvenance({
       name: product.name,
       detail: product.detail || product.subtitle || '',
       unitPrice: product.unitPrice || product.pricePerKg || '',
@@ -1628,7 +1634,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       ...(vraieFiche
         ? { productId: product.id, companyId: ancien.companyId, shopId: ancien.shopId != null ? ancien.shopId : ancien.companyId, category: ancien.category || 'product_purchase' }
         : champsCommande(product)),
-    };
+    }, ancien.achat);
     const coche = !!selectedCartRef.current[r.index];
     await modifierPanier((base) => {
       const i = positionArticle(base, ancien);

@@ -116,11 +116,14 @@ export default function FeuilleListes({ t, mode, onFermer, myLists, readOnly, ac
         {sharedLists.length > 0 && (
           <>
             <Text style={lstyles.sectionTitre}>{t('listScreen.sharedWithMe', 'Partagées avec moi')}</Text>
+            {/* Listes nommées d'une personne : en retrait sous son nom. */}
             {sharedLists.map((l) => (
               <TouchableOpacity key={String(l.share_id)} onPress={() => onVoirPartagee(l.share_id)} activeOpacity={0.8}
-                style={[lstyles.ligneBtn, { flex: 0, borderBottomWidth:1, borderBottomColor:THEME.border }]}>
-                <Ionicons name="people-outline" size={20} color={THEME.brandDark} />
-                <Text style={lstyles.ligneTxt} numberOfLines={1}>{l.owner?.name || '-'}</Text>
+                accessibilityRole="button" accessibilityState={{ selected: String(viewingShareId) === String(l.share_id) }}
+                accessibilityLabel={l.nommee ? `${l.nom || '-'}, ${l.owner?.name || ''}` : (l.owner?.name || '-')}
+                style={[lstyles.ligneBtn, { flex: 0, borderBottomWidth:1, borderBottomColor:THEME.border }, l.nommee && { marginStart: 32 }]}>
+                <Ionicons name={l.nommee ? 'list' : 'people-outline'} size={20} color={THEME.brandDark} />
+                <Text style={lstyles.ligneTxt} numberOfLines={1}>{(l.nommee ? l.nom : l.owner?.name) || '-'}</Text>
                 {String(viewingShareId) === String(l.share_id) && <Ionicons name="checkmark" size={18} color={THEME.terra} />}
               </TouchableOpacity>
             ))}
