@@ -5248,6 +5248,16 @@
       "voir": "Voir mes menus",
       "nPers": "{{n}} pers.",
       "nRepas": "{{n}} repas"
+    },
+    "semaineRecue": {
+      "titre": "Semaine partagée",
+      "chargement": "Chargement de la semaine",
+      "catalogue": "Certains plats ne s'affichent pas pour le moment.",
+      "expireTitre": "Ce lien n'est plus disponible",
+      "expireTexte": "Un nouveau lien peut vous être envoyé à tout moment.",
+      "attenteTitre": "Semaine indisponible pour le moment",
+      "horsLigne": "Vérifiez votre connexion, puis réessayez.",
+      "occupe": "Réessayez un peu plus tard."
     }
   },
   "counts": {
@@ -5635,7 +5645,10 @@
     "compatibleAndroid": "Compatible avec : Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "Aucune donnée lue. Vérifiez Réglages > Santé > Pearl List.",
     "aucuneDonneeAndroid": "Aucune donnée lue. Vérifiez les autorisations de Pearl List dans Health Connect.",
-    "ouvrirReglages": "Ouvrir les réglages"
+    "ouvrirReglages": "Ouvrir les réglages",
+    "ecrire": "Enregistrer mes séances dans Apple Santé",
+    "ecrireAide": "Vos prochaines séances de musculation. Si vous arrêtez, celles déjà envoyées restent. Une séance supprimée du journal sur ce téléphone l'est aussi dans Apple Santé.",
+    "ecrireRefus": "Autorisez l'écriture dans Réglages > Santé > Pearl List."
   },
   "suivi": {
     "peseeSante": "Pesée reprise de votre santé connectée"

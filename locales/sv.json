@@ -5248,6 +5248,16 @@
       "voir": "Se mina menyer",
       "nPers": "{{n}} pers.",
       "nRepas": "{{n}} måltider"
+    },
+    "semaineRecue": {
+      "titre": "Delad vecka",
+      "chargement": "Veckan läses in",
+      "catalogue": "Vissa rätter kan inte visas just nu.",
+      "expireTitre": "Länken är inte längre tillgänglig",
+      "expireTexte": "Du kan få en ny länk när som helst.",
+      "attenteTitre": "Veckan är inte tillgänglig just nu",
+      "horsLigne": "Kontrollera anslutningen och försök igen.",
+      "occupe": "Försök igen lite senare."
     }
   },
   "counts": {
@@ -5635,7 +5645,10 @@
     "compatibleAndroid": "Fungerar med: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "Inga data lästes. Kontrollera Inställningar > Hälsa > Pearl List.",
     "aucuneDonneeAndroid": "Inga data lästes. Kontrollera behörigheterna för Pearl List i Health Connect.",
-    "ouvrirReglages": "Öppna inställningar"
+    "ouvrirReglages": "Öppna inställningar",
+    "ecrire": "Spara mina träningspass i Apple Hälsa",
+    "ecrireAide": "Dina kommande styrkepass. Om du stänger av finns redan skickade pass kvar. Ett pass som tas bort från loggen på den här telefonen tas också bort från Apple Hälsa.",
+    "ecrireRefus": "Tillåt skrivning i Inställningar > Hälsa > Pearl List."
   },
   "suivi": {
     "peseeSante": "Vägning hämtad från din anslutna hälsodata"

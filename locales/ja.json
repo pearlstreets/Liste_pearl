@@ -5248,6 +5248,16 @@
       "voir": "献立を見る",
       "nPers": "{{n}}人",
       "nRepas": "{{n}}食"
+    },
+    "semaineRecue": {
+      "titre": "共有された1週間",
+      "chargement": "1週間の献立を読み込み中",
+      "catalogue": "現在表示できない料理があります。",
+      "expireTitre": "このリンクは無効になりました",
+      "expireTexte": "新しいリンクはいつでも受け取れます。",
+      "attenteTitre": "現在、献立を表示できません",
+      "horsLigne": "接続を確認して、もう一度お試しください。",
+      "occupe": "しばらくしてからもう一度お試しください。"
     }
   },
   "counts": {
@@ -5635,7 +5645,10 @@
     "compatibleAndroid": "対応：Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava。",
     "aucuneDonneeApple": "データを読み取れませんでした。設定 > ヘルスケア > Pearl List を確認してください。",
     "aucuneDonneeAndroid": "データを読み取れませんでした。Health Connect で Pearl List の権限を確認してください。",
-    "ouvrirReglages": "設定を開く"
+    "ouvrirReglages": "設定を開く",
+    "ecrire": "トレーニングを Apple ヘルスケアに保存",
+    "ecrireAide": "今後の筋力トレーニングが対象です。オフにしても、送信済みの記録は残ります。このスマートフォンで記録から削除したトレーニングは、Apple ヘルスケアからも削除されます。",
+    "ecrireRefus": "設定 > ヘルスケア > Pearl List で書き込みを許可してください。"
   },
   "suivi": {
     "peseeSante": "連携したヘルスデータから体重を取り込みました"

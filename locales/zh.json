@@ -5248,6 +5248,16 @@
       "voir": "查看我的菜单",
       "nPers": "{{n}} 人",
       "nRepas": "{{n}} 餐"
+    },
+    "semaineRecue": {
+      "titre": "分享的一周",
+      "chargement": "正在加载一周菜单",
+      "catalogue": "部分菜品暂时无法显示。",
+      "expireTitre": "此链接已失效",
+      "expireTexte": "您可以随时获取新的链接。",
+      "attenteTitre": "一周菜单暂时无法显示",
+      "horsLigne": "请检查网络连接，然后重试。",
+      "occupe": "请稍后重试。"
     }
   },
   "counts": {
@@ -5635,7 +5645,10 @@
     "compatibleAndroid": "兼容：Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava。",
     "aucuneDonneeApple": "未读取到任何数据。请检查 设置 > 健康 > Pearl List。",
     "aucuneDonneeAndroid": "未读取到任何数据。请在 Health Connect 中检查 Pearl List 的权限。",
-    "ouvrirReglages": "打开设置"
+    "ouvrirReglages": "打开设置",
+    "ecrire": "将我的训练保存到 Apple 健康",
+    "ecrireAide": "适用于您今后的力量训练。关闭后，已发送的训练会保留。在此手机上从记录中删除的训练，也会从 Apple 健康中删除。",
+    "ecrireRefus": "请在 设置 > 健康 > Pearl List 中允许写入。"
   },
   "suivi": {
     "peseeSante": "体重已从连接的健康数据中读取"

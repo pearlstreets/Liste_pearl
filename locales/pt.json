@@ -5254,6 +5254,16 @@
       "voir": "Ver meus menus",
       "nPers": "{{n}} pess.",
       "nRepas": "{{n}} refeições"
+    },
+    "semaineRecue": {
+      "titre": "Semana partilhada",
+      "chargement": "A carregar a semana",
+      "catalogue": "Alguns pratos não podem ser mostrados de momento.",
+      "expireTitre": "Este link já não está disponível",
+      "expireTexte": "Pode receber um novo link a qualquer momento.",
+      "attenteTitre": "Semana indisponível de momento",
+      "horsLigne": "Verifique a sua ligação e tente novamente.",
+      "occupe": "Tente novamente um pouco mais tarde."
     }
   },
   "counts": {
@@ -5641,7 +5651,10 @@
     "compatibleAndroid": "Compatível com: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "Nenhum dado lido. Verifique Ajustes > Saúde > Pearl List.",
     "aucuneDonneeAndroid": "Nenhum dado lido. Verifique as permissões do Pearl List no Health Connect.",
-    "ouvrirReglages": "Abrir ajustes"
+    "ouvrirReglages": "Abrir ajustes",
+    "ecrire": "Guardar os meus treinos no Apple Saúde",
+    "ecrireAide": "Os seus próximos treinos de musculação. Se desativar, os já enviados permanecem. Um treino eliminado do diário neste telemóvel também é eliminado do Apple Saúde.",
+    "ecrireRefus": "Autorize a escrita em Ajustes > Saúde > Pearl List."
   },
   "suivi": {
     "peseeSante": "Pesagem importada da sua saúde conectada"

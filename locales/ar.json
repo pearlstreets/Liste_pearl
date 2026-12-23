@@ -5799,6 +5799,16 @@
       "voir": "عرض قوائمي",
       "nPers": "{{n}} أشخاص",
       "nRepas": "{{n}} وجبات"
+    },
+    "semaineRecue": {
+      "titre": "أسبوع تمت مشاركته",
+      "chargement": "جارٍ تحميل الأسبوع",
+      "catalogue": "لا يمكن عرض بعض الأطباق حاليًا.",
+      "expireTitre": "لم يعد هذا الرابط متاحًا",
+      "expireTexte": "يمكن إرسال رابط جديد إليكم في أي وقت.",
+      "attenteTitre": "الأسبوع غير متاح حاليًا",
+      "horsLigne": "تحققوا من الاتصال ثم أعيدوا المحاولة.",
+      "occupe": "أعيدوا المحاولة لاحقًا."
     }
   },
   "counts": {
@@ -6222,7 +6232,10 @@
     "compatibleAndroid": "متوافق مع: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "لم تتم قراءة أي بيانات. تحقق من الإعدادات > صحتي > Pearl List.",
     "aucuneDonneeAndroid": "لم تتم قراءة أي بيانات. تحقق من أذونات Pearl List في Health Connect.",
-    "ouvrirReglages": "فتح الإعدادات"
+    "ouvrirReglages": "فتح الإعدادات",
+    "ecrire": "حفظ تماريني في Apple صحة",
+    "ecrireAide": "تمارين القوة القادمة. إذا أوقفتم الحفظ، تبقى التمارين المرسلة سابقًا. والتمرين الذي تحذفونه من السجل على هذا الهاتف يُحذف أيضًا من Apple صحة.",
+    "ecrireRefus": "اسمحوا بالكتابة من الإعدادات > صحتي > Pearl List."
   },
   "suivi": {
     "peseeSante": "تم أخذ الوزن من بياناتكم الصحية المتصلة"

@@ -5248,6 +5248,16 @@
       "voir": "See my menus",
       "nPers": "{{n}} people",
       "nRepas": "{{n}} meals"
+    },
+    "semaineRecue": {
+      "titre": "Shared week",
+      "chargement": "Loading the week",
+      "catalogue": "Some dishes can't be shown right now.",
+      "expireTitre": "This link is no longer available",
+      "expireTexte": "A new link can be sent to you at any time.",
+      "attenteTitre": "Week unavailable right now",
+      "horsLigne": "Check your connection, then try again.",
+      "occupe": "Try again a little later."
     }
   },
   "counts": {
@@ -5635,7 +5645,10 @@
     "compatibleAndroid": "Works with: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "No data read. Check Settings > Health > Pearl List.",
     "aucuneDonneeAndroid": "No data read. Check the Pearl List permissions in Health Connect.",
-    "ouvrirReglages": "Open settings"
+    "ouvrirReglages": "Open settings",
+    "ecrire": "Save my workouts to Apple Health",
+    "ecrireAide": "Your upcoming strength workouts. If you turn this off, those already sent stay. A workout deleted from the log on this phone is also deleted from Apple Health.",
+    "ecrireRefus": "Allow writing in Settings > Health > Pearl List."
   },
   "suivi": {
     "peseeSante": "Weigh-in imported from your connected health data"

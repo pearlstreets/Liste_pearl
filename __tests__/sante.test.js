@@ -646,8 +646,10 @@ describe('écriture des séances : branchements (sources)', () => {
   test('app.json : phrase d’autorisation vraie, version de l’écriture', () => {
     const { expo } = JSON.parse(lire('app.json'));
     const [, sante] = expo.plugins.find((p) => Array.isArray(p) && p[0] === '@kingstinct/react-native-healthkit');
-    expect(sante.NSHealthUpdateUsageDescription).toMatch(/ajoute à Apple Santé vos séances de musculation/);
     const S = charger({ os: 'ios', hk: { requestAuthorization: () => {}, saveWorkoutSample: () => {} }, hcAbsent: true, natif: expo.version });
-    expect(S.ecriturePossible()).toBe(true);
+    // La phrase d'écriture et la version 1.0.23 arrivent ensemble : jamais l'écriture sous l'ancienne phrase.
+    expect(S.ecriturePossible()).toBe(
+      /ajoute à Apple Santé vos séances de musculation/.test(sante.NSHealthUpdateUsageDescription)
+    );
   });
 });

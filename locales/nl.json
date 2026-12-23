@@ -5248,6 +5248,16 @@
       "voir": "Bekijk mijn menu's",
       "nPers": "{{n}} pers.",
       "nRepas": "{{n}} maaltijden"
+    },
+    "semaineRecue": {
+      "titre": "Gedeelde week",
+      "chargement": "Week wordt geladen",
+      "catalogue": "Sommige gerechten zijn nu niet zichtbaar.",
+      "expireTitre": "Deze link is niet meer beschikbaar",
+      "expireTexte": "U kunt altijd een nieuwe link ontvangen.",
+      "attenteTitre": "Week nu niet beschikbaar",
+      "horsLigne": "Controleer uw verbinding en probeer het opnieuw.",
+      "occupe": "Probeer het later opnieuw."
     }
   },
   "counts": {
@@ -5635,7 +5645,10 @@
     "compatibleAndroid": "Werkt met: Samsung Galaxy Watch, Google Pixel Watch, Fitbit, Garmin, Withings, Oura, Polar, Xiaomi, Renpho, Eufy, Strava.",
     "aucuneDonneeApple": "Geen gegevens gelezen. Controleer Instellingen > Gezondheid > Pearl List.",
     "aucuneDonneeAndroid": "Geen gegevens gelezen. Controleer de machtigingen van Pearl List in Health Connect.",
-    "ouvrirReglages": "Instellingen openen"
+    "ouvrirReglages": "Instellingen openen",
+    "ecrire": "Mijn trainingen opslaan in Apple Gezondheid",
+    "ecrireAide": "Uw volgende krachttrainingen. Als u dit uitzet, blijven de al verzonden trainingen staan. Een training die u op deze telefoon uit het logboek verwijdert, verdwijnt ook uit Apple Gezondheid.",
+    "ecrireRefus": "Sta schrijven toe via Instellingen > Gezondheid > Pearl List."
   },
   "suivi": {
     "peseeSante": "Weging overgenomen uit uw gekoppelde gezondheidsgegevens"
