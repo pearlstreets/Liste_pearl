@@ -23,8 +23,6 @@ import {
   BlackButton,
   TextLink,
   MuscleTag,
-  Bar,
-  IconBtn,
   ask,
   useRangeeSens,
   Sheet,
@@ -42,7 +40,7 @@ import {
 } from '../../../lib/menus/muscuTraining';
 import { carteRepriseMuscu } from '../../../lib/menus/reprise';
 import CarteReprise from '../CarteReprise';
-import { hourLabel, verresEau, waterOf, WATER_GLASS_L } from '../../../lib/menus/muscu';
+import { hourLabel, waterOf } from '../../../lib/menus/muscu';
 import { eauViseeLe } from '../../../lib/menus/suivi';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
 import { stepFor } from '../../../lib/menus/muscuMontee';
@@ -60,6 +58,7 @@ import ShareLink from '../ShareLink';
 import { progressShareText } from '../../../lib/menus/partage';
 import { leger } from '../../../lib/natif/haptique';
 import { serieEnDanger, totalSeries } from '../../../lib/menus/muscuSerie';
+import CarteEau from './CarteEau';
 import CarteSemaine from './CarteSemaine';
 import { FeteMedaille } from './MedaillesSerie';
 import { ecouterFetes, jourDerniereFete } from '../../../services/muscuFetes';
@@ -68,7 +67,6 @@ import CoachsPearl from './CoachsPearl';
 import useMouvementReduit, {
   useCompteur,
   usePulsation,
-  rebondir,
   useJouerUneFois,
 } from './useMouvementReduit';
 
@@ -475,18 +473,12 @@ export default function WeekPanel({
   // dans le suivi du jour, une seule fois par appui.
   const eauSuivi = suiviJour && Number.isFinite(suiviJour.eau) ? suiviJour.eau : null;
   const glasses = eauSuivi !== null ? eauSuivi : waterOf(profile, today);
-  // Verre ajouté : le dernier verre plein arrive en ressort et le téléphone vibre légèrement.
-  const verreEchelle = useRef(new Animated.Value(1)).current;
-  // Largeur de la rangée de verres (lignes égales) et plus grande hauteur du héros vue (page stable).
-  const [largeurVerres, setLargeurVerres] = useState(0);
+  // Plus grande hauteur du héros vue (page stable).
   const [hautHeros, setHautHeros] = useState(0);
   const changerEau = (delta) => {
     if (delta < 0 && glasses <= 0) return;
     addWaterGlass(delta);
-    if (delta > 0 && compact) {
-      tapoter();
-      if (reduit === false) rebondir(verreEchelle, 1.25);
-    }
+    if (delta > 0 && compact) tapoter();
   };
 
   const Pilule = compact ? JourSemaine : DayPill;
@@ -896,104 +888,17 @@ export default function WeekPanel({
         })
       : null;
 
-  // Eau du jour : verres de 25 cl (bleus, tous vert fluo à l'objectif), au plus 16 verres puis une barre.
-  const objectifVerres = verresEau(waterGoal);
-  const eauAtteinte = objectifVerres > 0 && glasses >= objectifVerres;
-  const nbVerres = Math.max(objectifVerres, glasses);
-  const bleu = SOMBRE ? '#3E8FB5' : '#7DC4E8';
-  // Verres en lignes égales : autant de lignes que nécessaire, verres répartis au plus juste (13 = 7 + 6).
-  const verresMax = largeurVerres > 0 ? Math.max(1, Math.floor((largeurVerres + 8) / 28)) : 0;
-  const verresParLigne =
-    verresMax > 0 && nbVerres > 0 ? Math.ceil(nbVerres / Math.ceil(nbVerres / verresMax)) : 0;
-  // Chiffre de l'eau en grand à taille fixe, le reste de la phrase plus petit (plus de saut de taille).
-  const MARQUE_EAU = '@@N@@';
-  const eauParts = t('muscu.planning_waterOf', { n: MARQUE_EAU, goal: fmt(waterGoal) }).split(
-    MARQUE_EAU
-  );
   const eauCarte =
     avecSeance && isToday && waterGoal ? (
-      <Card style={[s.card, compact ? s.eauAccueil : s.waterCard]}>
-        <View style={[s.row, rangee]}>
-          <View style={{ flex: 1 }}>
-            <Text style={s.eauTitre} maxFontSizeMultiplier={MAX_FONT}>
-              {t('muscu.planning_water')}
-            </Text>
-            <Text style={[s.eauVal, NUM]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
-              {eauParts[0] ? <Text style={s.eauReste}>{eauParts[0]}</Text> : null}
-              {fmt(glasses * WATER_GLASS_L, 2)}
-              {eauParts[1] ? <Text style={s.eauReste}>{eauParts[1]}</Text> : null}
-            </Text>
-          </View>
-          <View
-            style={glasses <= 0 ? s.inactif : null}
-            pointerEvents={glasses <= 0 ? 'none' : 'auto'}
-          >
-            <IconBtn
-              name="remove"
-              size={44}
-              label={t('muscu.planning_waterLess')}
-              onPress={() => changerEau(-1)}
-            />
-          </View>
-          <View style={{ width: 10 }} />
-          <IconBtn
-            name="add"
-            size={44}
-            dark
-            label={t('muscu.planning_waterMore')}
-            onPress={() => changerEau(1)}
-          />
-        </View>
-        {nbVerres <= 16 ? (
-          <View onLayout={(e) => setLargeurVerres(Math.round(e.nativeEvent.layout.width))}>
-            <View
-              style={[
-                s.verres,
-                rangee,
-                verresParLigne > 0 && {
-                  width: verresParLigne * (20 + ESPACE.s) - ESPACE.s,
-                  alignSelf: rangee ? 'flex-end' : 'flex-start',
-                },
-              ]}
-            >
-              {Array.from({ length: nbVerres }, (_, i) => {
-                const plein = i < glasses;
-                const verre = (
-                  <View
-                    style={[
-                      s.verre,
-                      plein
-                        ? {
-                            backgroundColor: eauAtteinte ? MARCHE.accent : bleu,
-                            borderColor: 'transparent',
-                          }
-                        : null,
-                    ]}
-                  />
-                );
-                return i === glasses - 1 ? (
-                  <Animated.View key={i} style={{ transform: [{ scale: verreEchelle }] }}>
-                    {verre}
-                  </Animated.View>
-                ) : (
-                  <View key={i}>{verre}</View>
-                );
-              })}
-            </View>
-          </View>
-        ) : (
-          <View style={{ marginTop: 12 }}>
-            <Bar
-              value={glasses * WATER_GLASS_L}
-              max={waterGoal}
-              color={eauAtteinte ? MARCHE.accent : bleu}
-            />
-          </View>
-        )}
-        <Text style={s.eauLegende} maxFontSizeMultiplier={MAX_FONT}>
-          {t('muscu.planning_glasses', { n: glasses })}
-        </Text>
-      </Card>
+      <CarteEau
+        key={`${personneId || ''}-${today}`}
+        verres={glasses}
+        objectif={waterGoal}
+        changer={changerEau}
+        fmt={fmt}
+        t={t}
+        style={[s.card, compact ? s.eauAccueil : s.waterCard]}
+      />
     ) : null;
 
   // Accueil : héros sombre du jour (une seule action principale), ruban d'élan, puis les sections.
@@ -1539,24 +1444,8 @@ const s = creerStyles(() => ({
   apresHeros: { marginTop: ESPACE.m },
   // Accueil : semaine en 7 ronds.
   semaine: { flexDirection: 'row', justifyContent: 'space-between' },
-  // Accueil : eau du jour en verres.
+  // Accueil : eau du jour.
   eauAccueil: { paddingVertical: ESPACE.m, paddingHorizontal: ESPACE.l, borderRadius: 20, borderWidth: 0 },
-  eauTitre: { fontSize: 12, fontWeight: '600', color: A.muted },
-  eauVal: { fontSize: 28, lineHeight: 34, fontWeight: '800', color: A.ink, marginTop: 2 },
-  eauReste: { fontSize: 15, fontWeight: '700' },
-  verres: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACE.s, marginTop: ESPACE.m },
-  verre: {
-    width: 20,
-    height: 26,
-    borderTopLeftRadius: 3,
-    borderTopRightRadius: 3,
-    borderBottomLeftRadius: 7,
-    borderBottomRightRadius: 7,
-    borderWidth: 1.5,
-    borderColor: A.line,
-  },
-  eauLegende: { fontSize: 12, fontWeight: '600', color: A.muted, marginTop: ESPACE.s },
-  inactif: { opacity: 0.4 },
   ecart: { marginTop: ESPACE.m },
   // Carte « Mon suivi du jour » de l'accueil : même famille que les autres cartes (sans contour, ombre douce).
   suiviAccueil: {
