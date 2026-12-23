@@ -1,30 +1,41 @@
-// Accueil Muscu, section MÉDAILLES : carrousel horizontal bord à bord (cartes de hauteur 160 au moins) (palier le plus proche avec son
-// anneau, palier suivant verrouillé, dernier palier atteint, record, séances au total). Touchées, elles ouvrent
-// Progrès. Palier tout juste franchi (comparé à la valeur mémorisée) : rebond et vibration légère une seule fois.
-// Section entière masquée quand il n'y a rien à montrer ; jamais de zéro affiché comme résultat.
+// Médailles Muscu (semaines d'affilée : 2, 4, 8, 12, 26). MedaillesSerie : carrousel de Progrès (obtenues, suivante
+// avec son anneau, à venir). FeteMedaille : petite fenêtre de l'accueil quand un palier vient d'être franchi.
 // CarrouselMedailles (titre, compteur, cartes déjà traduites) sert aussi à l'accueil Menus.
-import React, { memo, useEffect, useRef, useState } from 'react';
-import { Animated, Easing, ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  Animated,
+  AppState,
+  Easing,
+  Modal,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
-import { A, MARCHE, MAX_FONT, RingTimer, useRangeeSens } from './kit';
-import { ESPACE } from '../../ui/marche';
-import { creerStyles } from '../../ui/apparence';
+import { A, BlackButton, MARCHE, MAX_FONT, RingTimer, useRangeeSens } from './kit';
+import { ESPACE, RAYON } from '../../ui/marche';
+import { creerStyles, selonMode } from '../../ui/apparence';
+import { Celebration, RESSORT_REBOND } from '../../ui/anim';
 import { leger } from '../../../lib/natif/haptique';
 import { jouerSon } from '../../../lib/natif/sons';
-import { PALIERS, palierAtteint, prochainPalier } from '../../../lib/menus/muscuSerie';
-import { rebondir } from './useMouvementReduit';
+import { PALIERS } from '../../../lib/menus/muscuSerie';
+import { etatsMedailles } from '../../../lib/menus/muscuMedailles';
+import { progressShareText } from '../../../lib/menus/partage';
+import { finVisite, initierFetes, prendreMedailles } from '../../../services/muscuFetes';
+import { seanceEstAffichee } from '../../../lib/menus/muscuResume';
+import ShareLink from '../ShareLink';
+import useMouvementReduit from './useMouvementReduit';
+import { OR } from './RubanElan';
 import SectionAccueil from './SectionAccueil';
-
-/** Mémoire locale du dernier palier de série vu sur l'accueil. */
-export const CLE_PALIER = 'muscu_serie_palier_vu';
 
 const LARGEUR = 120;
 const ECART = 12;
 // Marge latérale de l'écran Muscu (TAILLES.marge).
 const MARGE = 20;
 const ICONE = 64;
+const MEDAILLE = 88;
 const NUM = { fontVariant: ['tabular-nums'] };
 
 /** Paliers obtenus (compteur du titre de section). */
@@ -39,16 +50,12 @@ const Medaille = memo(function Medaille({
   lbl,
   verrou,
   onPress,
-  echelle,
   anneau,
   largeur,
-  halo,
 }) {
   const Conteneur = onPress ? TouchableOpacity : View;
   return (
-    <Animated.View
-      style={[{ width: largeur }, echelle ? { transform: [{ scale: echelle }] } : null]}
-    >
+    <View style={{ width: largeur }}>
       <Conteneur
         onPress={onPress}
         activeOpacity={0.85}
@@ -57,19 +64,6 @@ const Medaille = memo(function Medaille({
         style={s.medaille}
       >
         <View style={s.zoneIcone}>
-          {halo ? (
-            // Halo décoratif du palier débloqué : s'élargit en s'estompant, une fois.
-            <Animated.View
-              pointerEvents="none"
-              style={[
-                s.halo,
-                {
-                  opacity: halo.interpolate({ inputRange: [0, 1], outputRange: [0.6, 0] }),
-                  transform: [{ scale: halo.interpolate({ inputRange: [0, 1], outputRange: [1, 1.4] }) }],
-                },
-              ]}
-            />
-          ) : null}
           {anneau ? (
             <RingTimer
               progress={anneau.p}
@@ -107,122 +101,209 @@ const Medaille = memo(function Medaille({
           </Text>
         ) : null}
       </Conteneur>
-    </Animated.View>
+    </View>
   );
 });
 
-export default memo(function MedaillesSerie({ resume, total, onPress, reduit = true }) {
-  const { t, fmt, exName } = useMuscu();
-  const semaines = (resume && resume.semaines) || 0;
-  const rec = resume && resume.record;
-  const proche = prochainPalier(semaines);
-  const atteint = palierAtteint(semaines);
-
-  // Palier tout juste franchi : comparé à la valeur mémorisée (première lecture : mémorisé sans fête).
-  const echelle = useRef(new Animated.Value(1)).current;
-  // Halo : 1 = fini, invisible (seule la fête le fait partir de 0).
-  const halo = useRef(new Animated.Value(1)).current;
-  const animHalo = useRef(null);
-  useEffect(
-    () => () => {
-      if (animHalo.current) animHalo.current.stop();
-    },
-    []
-  );
-  // Réglage lu via une ref : sa réponse asynchrone ne relance pas l'effet (sinon la mémoire, déjà écrite, perdrait la fête).
-  const reduitRef = useRef(reduit);
-  reduitRef.current = reduit;
-  useEffect(() => {
-    let vivant = true;
-    (async () => {
-      try {
-        const brut = await AsyncStorage.getItem(CLE_PALIER);
-        const vu = brut === null ? null : Number(brut);
-        if (!vivant || vu === atteint) return;
-        await AsyncStorage.setItem(CLE_PALIER, String(atteint));
-        if (vu !== null && Number.isFinite(vu) && atteint > vu && vivant) {
-          if (reduitRef.current === false) {
-            rebondir(echelle, 1.12);
-            halo.setValue(0);
-            animHalo.current = Animated.timing(halo, {
-              toValue: 1,
-              duration: 450,
-              easing: Easing.out(Easing.cubic),
-              useNativeDriver: true,
-            });
-            animHalo.current.start();
-          }
-          try {
-            leger();
-          } catch {}
-          // nouvelle médaille de série
-          jouerSon('medaille');
-        }
-      } catch {}
-    })();
-    return () => {
-      vivant = false;
+/** Cartes du carrousel : obtenues, suivante (anneau de la série en cours), puis à venir. */
+export function cartesMedailles({ semaines, record }, t) {
+  return etatsMedailles({ semaines, record }).map(({ palier, etat, progres, reste }) => {
+    const carte = {
+      cle: String(palier),
+      valeur: t('muscu.serie_medaille_semaines', { count: palier, n: palier }),
     };
-  }, [atteint, echelle, halo]);
+    if (etat === 'atteint') return { ...carte, icone: 'trophy', lbl: t('accueilSemaine.med_obtenue') };
+    if (etat === 'verrou') return { ...carte, verrou: true, lbl: t('muscu.serie_medaille_verrou') };
+    return {
+      ...carte,
+      anneau: { p: progres, centre: String(palier) },
+      lbl: t('muscu.serie_palier', { count: reste }),
+    };
+  });
+}
 
-  const medailles = [];
-  // Nouveau venu (0 semaine) : le premier palier est montré comme un but, anneau vide.
-  if (proche)
-    medailles.push({
-      cle: 'proche',
-      anneau: { p: semaines / proche.palier, centre: String(proche.palier) },
-      valeur: t('muscu.serie_medaille_semaines', { count: proche.palier, n: proche.palier }),
-      lbl: t('muscu.serie_palier', { count: proche.reste }),
-    });
-  const suivant = proche ? PALIERS.find((p) => p > proche.palier) : null;
-  if (suivant)
-    medailles.push({
-      cle: 'verrou',
-      verrou: true,
-      valeur: t('muscu.serie_medaille_semaines', { count: suivant, n: suivant }),
-      lbl: t('muscu.serie_medaille_verrou'),
-    });
-  if (atteint > 0)
-    medailles.push({
-      cle: 'atteint',
-      icone: 'trophy',
-      valeur: t('muscu.serie_medaille_semaines', { count: atteint, n: atteint }),
-      lbl: t('muscu.av_st_regularity'),
-      echelle,
-      halo,
-    });
-  if (rec)
-    medailles.push({
-      cle: 'record',
-      icone: 'ribbon',
-      valeur:
-        rec.kg > 0
-          ? t('muscu.serie_record_valeur', { kg: t('muscu.kg', { n: fmt(rec.kg) }), n: rec.reps })
-          : t('muscu.serie_record_fois', { n: rec.reps }),
-      lbl: exName(rec.exId),
-    });
-  if (total > 0)
-    medailles.push({
-      cle: 'total',
-      icone: 'barbell',
-      valeur: t('muscu.serie_medaille_total', { count: total, n: total }),
-    });
-  if (!medailles.length) return null;
-
-  const obtenues = medaillesObtenues(semaines);
+/** Progrès : médailles calculées sur la meilleure série, donc jamais retirées. */
+export default memo(function MedaillesSerie({ semaines, record }) {
+  const { t } = useMuscu();
+  const obtenues = medaillesObtenues(Math.max(semaines || 0, record || 0));
   return (
     <CarrouselMedailles
       titre={t('muscu.section_medailles')}
       compteur={obtenues > 0 ? `${obtenues}/${PALIERS.length}` : null}
-      medailles={medailles}
-      onPress={onPress}
+      medailles={cartesMedailles({ semaines, record }, t)}
     />
   );
 });
 
+/** Confettis des fêtes Muscu : citron vert, ardoise et blanc. */
+export const couleursFete = () => [MARCHE.accent, selonMode('#3A4048', '#8B9097'), '#FFFFFF'];
+
+// Attente après l'arrivée sur l'accueil (il finit de s'afficher), et délai au-delà duquel la personne a commencé
+// autre chose : la fête attend alors la visite suivante.
+const ATTENTE_MS = 700;
+const ARRIVEE_MS = 8000;
+
+/**
+ * Nouvelle médaille : petite fenêtre sans voile, une seule fois par palier, à l'arrivée sur l'accueil Muscu et
+ * jamais dans la visite qui vient de montrer un bilan ou une autre fête. libre : aucune séance ni fenêtre ouverte.
+ */
+export const FeteMedaille = memo(function FeteMedaille({ log, today, personneId, focused, libre }) {
+  const [paliers, setPaliers] = useState(null);
+  const [visite, setVisite] = useState(0);
+  const arrivee = useRef(Date.now());
+  const libreRef = useRef(libre);
+  libreRef.current = libre && focused !== false;
+
+  // Médailles déjà obtenues : mémorisées dès la première lecture, jamais rejouées.
+  useEffect(() => {
+    initierFetes({ personneId, log, today });
+    // Une fois par personne : la suite est comparée à cette valeur.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [personneId]);
+
+  useEffect(() => {
+    const abo = AppState.addEventListener('change', (etat) => {
+      // Séance ou bilan à l'écran : la visite continue, la fête attend toujours la suivante.
+      if (etat === 'background') {
+        if (!seanceEstAffichee()) finVisite();
+      } else if (etat === 'active') {
+        arrivee.current = Date.now();
+        setVisite((v) => v + 1);
+      }
+    });
+    return () => abo.remove();
+  }, []);
+  useEffect(() => {
+    if (focused === false) finVisite();
+    else arrivee.current = Date.now();
+  }, [focused]);
+
+  useEffect(() => {
+    if (!libre || focused === false) return undefined;
+    let vivant = true;
+    const id = setTimeout(() => {
+      if (Date.now() - arrivee.current > ARRIVEE_MS) return;
+      prendreMedailles({
+        personneId,
+        log,
+        today,
+        libre: () =>
+          vivant && libreRef.current && !seanceEstAffichee() && AppState.currentState !== 'background',
+      }).then((pris) => {
+        if (pris.length) setPaliers(pris);
+      });
+    }, ATTENTE_MS);
+    return () => {
+      vivant = false;
+      clearTimeout(id);
+    };
+  }, [libre, focused, visite, personneId, log, today]);
+
+  if (!paliers) return null;
+  return <FenetreMedaille paliers={paliers} onClose={() => setPaliers(null)} />;
+});
+
+/** La fenêtre : médaille dorée en rebond, halo citron, petits confettis, un son et une vibration légère. */
+function FenetreMedaille({ paliers, onClose }) {
+  const { t } = useMuscu();
+  const rangee = useRangeeSens();
+  const reduit = useMouvementReduit();
+  const [pret, setPret] = useState(false);
+  const echelle = useRef(new Animated.Value(1)).current;
+  // Halo : 1 = fini, invisible.
+  const halo = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    leger();
+    jouerSon('medaille');
+    setPret(true);
+  }, []);
+  useLayoutEffect(() => {
+    if (reduit !== false) return undefined;
+    echelle.setValue(0.4);
+    halo.setValue(0);
+    const a = Animated.parallel([
+      Animated.spring(echelle, { toValue: 1, ...RESSORT_REBOND, useNativeDriver: true }),
+      Animated.timing(halo, {
+        toValue: 1,
+        duration: 900,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    ]);
+    a.start();
+    return () => {
+      a.stop();
+      echelle.setValue(1);
+      halo.setValue(1);
+    };
+  }, [reduit, echelle, halo]);
+  const plusHaut = paliers[paliers.length - 1];
+  return (
+    <Modal visible transparent statusBarTranslucent animationType="fade" onRequestClose={onClose}>
+      <View style={s.feteFond}>
+        <View style={s.fete} accessibilityViewIsModal>
+          <View style={[s.feteRangee, rangee]}>
+            {paliers.map((p) => (
+              <View key={p} style={s.feteUne}>
+                <View style={s.feteZone}>
+                  <Animated.View
+                    pointerEvents="none"
+                    style={[
+                      s.feteHalo,
+                      {
+                        opacity: halo.interpolate({ inputRange: [0, 1], outputRange: [0.8, 0] }),
+                        transform: [
+                          { scale: halo.interpolate({ inputRange: [0, 1], outputRange: [1, 1.5] }) },
+                        ],
+                      },
+                    ]}
+                  />
+                  <Animated.View style={[s.feteOr, { transform: [{ scale: echelle }] }]}>
+                    <Ionicons name="medal" size={46} color="#633806" />
+                  </Animated.View>
+                </View>
+                {paliers.length > 1 ? (
+                  <Text style={s.valeur} maxFontSizeMultiplier={MAX_FONT}>
+                    {t('muscu.serie_medaille_semaines', { count: p, n: p })}
+                  </Text>
+                ) : null}
+              </View>
+            ))}
+          </View>
+          <Text style={s.feteTitre} accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT}>
+            {paliers.length > 1
+              ? t('muscu.fete_titre_plusieurs', 'Nouvelles médailles !')
+              : t('muscu.fete_titre', 'Nouvelle médaille !')}
+          </Text>
+          <Text style={s.feteTexte} maxFontSizeMultiplier={MAX_FONT}>
+            {t('muscu.fete_cap', {
+              count: plusHaut,
+              defaultValue: 'Cap des {{count}} semaines atteint',
+            })}
+          </Text>
+          <BlackButton label={t('muscu.fete_ok', 'Super')} onPress={onClose} style={s.feteBtn} />
+          <ShareLink
+            label={t('muscu.serie_partager')}
+            message={progressShareText({
+              message: t('muscu.serie_partage_msg', { count: plusHaut }),
+              signature: t('share.signature'),
+            })}
+            style={s.fetePartage}
+          />
+          <Celebration
+            visible={pret && reduit === false}
+            taille="mini"
+            couleurs={couleursFete()}
+          />
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
 /**
  * Section de médailles en carrousel bord à bord : cartes alignées (zone d'icône fixe 64 × 64, titres sur la même
- * ligne). medailles = [{ cle, icone, valeur, lbl, verrou, anneau: { p, centre }, echelle }], textes traduits.
+ * ligne). medailles = [{ cle, icone, valeur, lbl, verrou, anneau: { p, centre } }], textes traduits.
  * Arabe sans RTL natif : cartes de droite à gauche, ouverture au bout droit.
  */
 export const CarrouselMedailles = memo(function CarrouselMedailles({
@@ -298,16 +379,60 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
   },
   rondVerrou: { backgroundColor: A.line },
-  halo: {
+  // Fenêtre « Nouvelle médaille » : carte à ombre douce, sans voile derrière.
+  feteFond: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: ESPACE.xl },
+  fete: {
+    width: '100%',
+    maxWidth: 340,
+    padding: ESPACE.xl,
+    borderRadius: RAYON.grand,
+    backgroundColor: A.card,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.16,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 12,
+  },
+  feteRangee: { flexDirection: 'row', justifyContent: 'center', columnGap: ESPACE.l },
+  feteUne: { alignItems: 'center' },
+  feteZone: { width: MEDAILLE, height: MEDAILLE, alignItems: 'center', justifyContent: 'center' },
+  feteOr: {
+    width: MEDAILLE,
+    height: MEDAILLE,
+    borderRadius: MEDAILLE / 2,
+    backgroundColor: OR,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  feteHalo: {
     position: 'absolute',
     top: 0,
     left: 0,
-    width: ICONE,
-    height: ICONE,
-    borderRadius: ICONE / 2,
-    borderWidth: 3,
+    width: MEDAILLE,
+    height: MEDAILLE,
+    borderRadius: MEDAILLE / 2,
+    borderWidth: 6,
     borderColor: MARCHE.accent,
   },
+  feteTitre: {
+    fontSize: 22,
+    lineHeight: 28,
+    fontWeight: '800',
+    color: A.ink,
+    textAlign: 'center',
+    marginTop: ESPACE.l,
+  },
+  feteTexte: {
+    fontSize: 15,
+    lineHeight: 21,
+    fontWeight: '600',
+    color: A.muted,
+    textAlign: 'center',
+    marginTop: ESPACE.xs,
+  },
+  feteBtn: { alignSelf: 'stretch', marginTop: ESPACE.l },
+  fetePartage: { marginTop: ESPACE.l },
   centre: { fontSize: 18, fontWeight: '800', color: A.ink },
   valeur: {
     fontSize: 15,

@@ -1,7 +1,8 @@
-// Démarrage de la section Muscu en trois étapes, avec une petite barre de progression et un retour.
+// Démarrage de la section Muscu en un seul écran, plus un second facultatif.
 // 1. Objectif, lieu et séances par semaine, déjà pré-choisis (ceux de la fiche, sinon Prendre du muscle, En
-//    salle, 4 séances), bouton « Continuer ».
-// 2. « Vous » : sexe, âge, taille, poids et niveau, pré-remplis depuis la fiche (mêmes bornes que ProfileForm).
+//    salle, 4 séances) : « Voir mon programme » compose tout de suite, un lien ouvre l'écran facultatif.
+// 2. Facultatif, « Vous » : sexe, âge, taille, poids et niveau, pré-remplis depuis la fiche (mêmes bornes que
+//    ProfileForm).
 //    « Composer mon programme » s'active quand les quatre mesures sont valides, « Passer » garde la fiche.
 // 3. CompositionProgramme : animation plein écran du programme qui se compose, puis onFinish(patch) une
 //    seule fois. Muscles prioritaires et matériel de la maison restent ceux de la fiche.
@@ -246,8 +247,9 @@ export default function Onboarding({ onFinish }) {
 
   return (
     <View ref={racine} style={[s.fill, lift ? { paddingBottom: lift } : null]}>
-      <View style={s.haut}>
-        {etape > 0 ? (
+      {/* Un seul écran suffit : ni barre d'étapes ni retour sur le premier. */}
+      {etape > 0 ? (
+        <View style={s.haut}>
           <TouchableOpacity
             onPress={() => setEtape(etapePrecedente(etape))}
             hitSlop={8}
@@ -259,16 +261,16 @@ export default function Onboarding({ onFinish }) {
               <Ionicons name="chevron-back" size={ICONE_NAV} color={MARCHE.ink} />
             </View>
           </TouchableOpacity>
-        ) : null}
-        <View
-          style={s.barre}
-          accessible
-          accessibilityRole="progressbar"
-          accessibilityLabel={t('muscu.compo_etape', { n: etape + 1, total: 2 })}
-        >
-          <ProgressSegments total={2} current={etape + 1} />
+          <View
+            style={s.barre}
+            accessible
+            accessibilityRole="progressbar"
+            accessibilityLabel={t('muscu.compo_etape', { n: etape + 1, total: 2 })}
+          >
+            <ProgressSegments total={2} current={etape + 1} />
+          </View>
         </View>
-      </View>
+      ) : null}
 
       {etape === 0 ? (
         <>
@@ -326,7 +328,16 @@ export default function Onboarding({ onFinish }) {
           </ScrollView>
 
           <View style={s.foot}>
-            <BlackButton label={t('muscu.compo_continuer')} onPress={() => setEtape(1)} />
+            <BlackButton
+              label={t('muscu.compo_voir', 'Voir mon programme')}
+              icon="sparkles"
+              onPress={composer}
+            />
+            <TextLink
+              label={t('muscu.compo_ajouter', 'Ajouter âge et poids (facultatif)')}
+              onPress={() => setEtape(1)}
+              style={s.passer}
+            />
           </View>
         </>
       ) : (

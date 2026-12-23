@@ -40,6 +40,7 @@ import TexteEquilibre from '../../ui/TexteEquilibre';
 import { effortSeance, volumeExercice, texteSeance } from '../../../lib/menus/muscuStats';
 import VolumeSemaine from './progres/VolumeSemaine';
 import CarteRecup from './progres/CarteRecup';
+import MedaillesSerie from './MedaillesSerie';
 import Plateaux from './progres/Plateaux';
 import ScoreForce from './progres/ScoreForce';
 import CalendrierSeances from './progres/CalendrierSeances';
@@ -354,6 +355,7 @@ export default function ProgressPanel({ suivi: sp, onOuvrirAujourdhui, onReprend
         </Card>
       )}
 
+      {hasLog ? <MedaillesSerie semaines={stats.streakWeeks} record={stats.recordWeeks} /> : null}
 
       <WeightCard profile={profile} all={pesees} onAdd={() => setWeightOpen(true)} />
 
