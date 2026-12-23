@@ -1,7 +1,6 @@
 // Recherche des articles cochés dans les autres boutiques (« Comparer ce panier »). Une seule recherche par
 // contenu : changer une quantité ou un mode ne fait que recalculer. Rien n'interrompt le panier en cas d'échec.
 import React from 'react';
-import { InteractionManager } from 'react-native';
 import { loadShops, enrichirBoutiques, filtrerEnLigne, loadInfosBoutiques } from '../../../lib/shopsCache';
 import { termesDeRecherche } from '../../../lib/matchProduct';
 import { driveActifPourCategorie } from '../../../lib/drive';
@@ -61,20 +60,18 @@ export function useComparaisonPanier({ actif, panier, selection, mode, position 
     if (garde && Date.now() - garde.at < TTL_MS) { setRes({ cle, ...garde }); return undefined; }
     setRes((r) => (r && r.echec ? null : r));
     let vivant = true;
-    let tache = null;
+    // Pas d'InteractionManager : une animation en boucle peut le retenir indéfiniment.
     const id = setTimeout(() => {
-      tache = InteractionManager.runAfterInteractions(() => {
-        rechercher(articlesRef.current, () => vivant).then((r) => {
-          if (!vivant || !r) return;
-          if (!r.coupee) { // recherche incomplète : montrée, jamais gardée
-            if (memoire.size >= MAX_MEMOIRE) memoire.delete(memoire.keys().next().value);
-            memoire.set(cle, r);
-          }
-          setRes({ cle, ...r });
-        }).catch(() => { if (vivant) setRes({ cle, echec: true }); });
-      });
+      rechercher(articlesRef.current, () => vivant).then((r) => {
+        if (!vivant || !r) return;
+        if (!r.coupee) { // recherche incomplète : montrée, jamais gardée
+          if (memoire.size >= MAX_MEMOIRE) memoire.delete(memoire.keys().next().value);
+          memoire.set(cle, r);
+        }
+        setRes({ cle, ...r });
+      }).catch(() => { if (vivant) setRes({ cle, echec: true }); });
     }, DELAI_MS);
-    return () => { vivant = false; clearTimeout(id); if (tache && tache.cancel) tache.cancel(); };
+    return () => { vivant = false; clearTimeout(id); };
   }, [cle, essai]);
 
   const aJour = !!cle && !!res && res.cle === cle;
