@@ -46,6 +46,32 @@ export default function TexteEquilibre({ style, children, onTextLayout, lignesMa
     borne.current = null;
   }, [cle]);
 
+  // Une étape de la recherche : la largeur essayée est trop serrée, ou convient.
+  const juger = React.useCallback((b, essai, tropSerre) => {
+    b.vue = essai;
+    b.tropSerre = tropSerre;
+    if (tropSerre) b.bas = essai;
+    else b.haut = essai;
+    b.etape += 1;
+    if (b.etape >= 6 || b.haut - b.bas <= 4) {
+      b.etape = -1; // fini : on garde la plus petite largeur qui marche
+      if (essai !== b.haut) setLargeur(b.haut);
+      return;
+    }
+    setLargeur(Math.ceil((b.bas + b.haut) / 2));
+  }, []);
+
+  // Largeur changée sans que les lignes bougent : le téléphone ne prévient pas (onTextLayout muet) et la
+  // recherche resterait sur une largeur trop serrée. Mêmes lignes = même verdict que l'essai d'avant.
+  React.useEffect(() => {
+    if (largeur === null) return undefined;
+    const attente = setTimeout(() => {
+      const b = borne.current;
+      if (b && b.etape >= 0 && b.vue !== largeur) juger(b, largeur, !!b.tropSerre);
+    }, 120);
+    return () => clearTimeout(attente);
+  }, [largeur, juger]);
+
   const surMiseEnPage = React.useCallback(
     (e) => {
       if (onTextLayout) onTextLayout(e);
@@ -68,17 +94,9 @@ export default function TexteEquilibre({ style, children, onTextLayout, lignesMa
       }
       if (!b || b.etape < 0) return;
       const tropSerre = lignes.length > b.lignes || texteDesLignes(lignes) !== b.texte;
-      if (tropSerre) b.bas = largeur;
-      else b.haut = largeur;
-      b.etape += 1;
-      if (b.etape >= 6 || b.haut - b.bas <= 4) {
-        b.etape = -1; // fini : on garde la plus petite largeur qui marche
-        if (largeur !== b.haut) setLargeur(b.haut);
-        return;
-      }
-      setLargeur(Math.ceil((b.bas + b.haut) / 2));
+      juger(b, largeur, tropSerre);
     },
-    [largeur, onTextLayout, lignesMax, echelle]
+    [largeur, onTextLayout, lignesMax, echelle, juger]
   );
 
   const aplati = StyleSheet.flatten(style) || {};

@@ -4283,7 +4283,8 @@
       "co_aucunJour": "Adicione pelo menos um treino",
       "co_jourVide": "{{jour}}: adicione exercícios",
       "co_undo": "Semana guardada",
-      "co_prev": "Antes da sua semana personalizada"
+      "co_prev": "Antes da sua semana personalizada",
+      "pg_pasSemaine": "Esta semana não"
     },
     "courses": {
       "byAisle": "Por corredor",

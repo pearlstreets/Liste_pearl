@@ -1,4 +1,4 @@
-// « Modifier » une séance : une page pour remplacer, régler, retirer et ajouter des exercices.
+// Séance modifiable dans sa carte : remplacer, régler, retirer et ajouter des exercices, sans page à ouvrir.
 import fs from 'fs';
 import path from 'path';
 import { swapInProgram } from '../lib/menus/muscuTraining';
@@ -31,24 +31,54 @@ describe('remplacer un exercice', () => {
   });
 });
 
-describe('page', () => {
+describe('carte de la séance', () => {
   const panneau = lire('ProgramPanel.js');
-  const page = lire('SeanceSheet.js');
-  test('« Modifier » ouvre la page, plus de modification dans la carte', () => {
-    expect(panneau).toContain('onPress={() => ouvrirSeance(raw, r.w)}');
-    expect(panneau).not.toMatch(/setEditing|EditLine/);
+  const lignes = lire('SeanceLignes.js');
+  test('tout se fait dans la carte : plus de page ni de lien « Modifier »', () => {
+    expect(panneau).toContain('<SeanceLignes');
+    expect(panneau).not.toMatch(/SeanceSheet|av_pg_modify|setPage/);
+    expect(lignes).not.toMatch(/\bSheet\b|\bModal\b/);
   });
   test('chaque exercice : remplacer, régler, retirer', () => {
-    for (const a of ['onRemplacer', 'onRegler', 'onRetirer']) expect(page).toContain(`${a}(ouvert.i)`);
+    for (const a of ['onRemplacer', 'onRegler', 'onRetirer']) expect(lignes).toContain(`${a}(ouvert.i)`);
   });
-  test('le menu « ••• » reste dans la page : la galerie peut s’ouvrir juste après', () => {
-    expect(page).not.toMatch(/\bModal\b/);
-    expect(page.indexOf('<Menu')).toBeLessThan(page.indexOf('{children}'));
+  test('la modification vise la place dans le programme enregistré, pas le rang affiché', () => {
+    expect(panneau).toContain('day === raw ? { ...x, src: i } : x');
+    for (const a of ['setGalerie({ dayId: raw.id, index: lignes[i].src })', 'setEdit({ dayId: raw.id, index: lignes[i].src })', 'retirer(raw.id, lignes[i].src)'])
+      expect(panneau).toContain(a);
   });
-  test('galerie et réglages restent dans la page (fenêtres imbriquées)', () => {
-    const dedans = panneau.slice(panneau.indexOf('<SeanceSheet'), panneau.indexOf('</SeanceSheet>'));
-    expect(dedans).toContain('remplace={aRemplacer}');
-    expect(dedans).toContain('visible={!!editItem}');
-    expect(dedans).toContain('visible={!!dayOfEdit}');
+  test('compte en lecture seule : ni « ••• » ni « Ajouter un exercice »', () => {
+    expect(lignes).toContain('lecture || !x.modifiable ? null');
+    expect(lignes).toContain('plein || lecture ? null');
+  });
+});
+
+describe('ordre affiché', () => {
+  const { ordreApres, ordonnerSeance } = require('../lib/menus/muscuOrdre');
+  // Enregistré : 0 squat, 1 curl, 2 développé, 3 triceps. Affiché : le superset curl + triceps est rapproché.
+  const vu = [{ src: 0 }, { src: 1, superset: 'A' }, { src: 3, superset: 'A' }, { src: 2 }];
+  test('un superset se déplace ensemble, ses deux exercices peuvent s\'échanger', () => {
+    expect(ordreApres(vu, 4, 3, 1)).toEqual([0, 2, 1, 3]);
+    expect(ordreApres(vu, 4, 3, -1)).toEqual([0, 3, 1, 2]);
+    expect(ordreApres(vu, 4, 2, -1)).toEqual([0, 2, 1, 3]);
+  });
+  test('aux deux bouts, rien à déplacer', () => {
+    expect(ordreApres(vu, 4, 0, -1)).toBeNull();
+    expect(ordreApres(vu, 4, 2, 1)).toBeNull();
+  });
+  test('un exercice laissé de côté garde sa place et ne se déplace pas', () => {
+    const sans1 = [{ src: 0 }, { src: 2 }, { src: 3 }];
+    expect(ordreApres(sans1, 4, 0, 1)).toEqual([2, 1, 0, 3]);
+    expect(ordreApres(sans1, 4, 1, 1)).toBeNull();
+  });
+  test('le programme enregistré suit, sans perdre d\'exercice', () => {
+    const { buildProgram } = require('../lib/menus/muscuTraining');
+    const p = buildProgram({ level: 'intermediaire', days: 3, trainDays: 3 });
+    const d = p.days[0];
+    const ids = d.exercises.map((x) => x.exId);
+    const ordre = ids.map((_, i) => i).reverse();
+    const apres = ordonnerSeance(p, d.id, ordre).days[0].exercises.map((x) => x.exId);
+    expect(apres).toEqual([...ids].reverse());
+    expect(ordonnerSeance(p, d.id, [0]).days[0].exercises.map((x) => x.exId)).toEqual(ids);
   });
 });
