@@ -13,6 +13,7 @@ import {
 } from '../lib/menus/demander';
 import { exerciseById, EXERCISES } from '../lib/menus/muscuExercises';
 import { cleanProgram, swapInProgram } from '../lib/menus/muscuTraining';
+import { lireCommande } from '../lib/menus/muscuCommandes';
 
 const lire = (k) =>
   k.split('.').reduce((o, p) => (o && typeof o === 'object' ? o[p] : undefined), fr.menus);
@@ -374,5 +375,52 @@ describe('muscu : réponses', () => {
   test('swapInProgram reste utilisable avec la sortie', () => {
     const p = swapInProgram(programme, 'j1', 0, 'pont-fessier');
     expect(p.days[0].exercises[0].exId).toBe('pont-fessier');
+  });
+});
+
+describe('yoga', () => {
+  const muscle = (id) => exerciseById(id).muscle;
+  const yogas = EXERCISES.filter((e) => e.muscle === 'yoga').map((e) => e.id);
+  test('« yoga » liste seulement des postures', () => {
+    const r = repondreMuscu(M('yoga'), {});
+    expect(r.actions.length).toBeGreaterThan(3);
+    r.actions.forEach((a) => expect(muscle(a.exerciceId)).toBe('yoga'));
+  });
+  test('une séance de yoga ne mélange rien et ne change pas la durée de la fiche', () => {
+    const [a] = repondreMuscu(M('séance de yoga de 20 min'), {}).actions;
+    expect(a.type).toBe('seance');
+    expect(a.exercices.length).toBeGreaterThan(3);
+    a.exercices.forEach((x) => {
+      expect(muscle(x.exerciceId)).toBe('yoga');
+      expect(x).toMatchObject({ series: 2, reps: 30 });
+    });
+    expect(lireCommande('séance de yoga de 20 min')).toBeNull();
+    expect(lireCommande('séance de 45 min')).toEqual({ type: 'duree', min: 45 });
+  });
+  test('jamais proposé sans être demandé', () => {
+    for (const p of ['sans matériel', 'séance de 30 min', 'fentes', 'exercices à la maison', 'abdos']) {
+      const i = M(p);
+      const ids = [
+        ...exercicesPour(i, { limite: 200 }).map((x) => x.id),
+        ...seanceCourte(i).map((x) => x.exerciceId),
+      ];
+      expect(ids.filter((id) => yogas.includes(id))).toEqual([]);
+    }
+  });
+  test('« dips sur une chaise » vise les dips, « posture du guerrier » la posture', () => {
+    expect(M('dips sur une chaise').cibles).not.toContain('yoga-chaise');
+    expect(M('posture du guerrier').cibles).toEqual(['yoga-guerrier']);
+  });
+  test('une posture se remplace par une posture, un exercice jamais', () => {
+    const r = remplacantsDe('yoga-cobra');
+    expect(r).toHaveLength(yogas.length - 1);
+    r.forEach((x) => expect(x.muscle).toBe('yoga'));
+    remplacantsDe('squat').forEach((x) => expect(x.muscle).not.toBe('yoga'));
+  });
+  test('douleur : les postures qui appuient sur la zone sont écartées', () => {
+    const i = M('yoga mal au poignet');
+    const ids = exercicesPour(i, { evite: aEviter(i.zone), limite: 20 }).map((x) => x.id);
+    expect(ids).toContain('yoga-arbre');
+    expect(ids).not.toContain('yoga-cobra');
   });
 });
