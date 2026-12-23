@@ -1,13 +1,23 @@
-import { frameUri, animFor, hasAnim, ANIM_IDS, VERSION, ANIM_ROOT } from '../lib/menus/muscuAnim';
+import { AUDIO, frameUri, animFor, hasAnim, ANIM_IDS, VERSION, ANIM_ROOT } from '../lib/menus/muscuAnim';
 import { prefetchAll, isReady } from '../lib/menus/muscuPrefetch';
 
 describe('muscuAnim', () => {
-  test('registre : 78 exercices, poster, 24 images à 10 i/s', () => {
-    expect(ANIM_IDS.length).toBe(78);
+  test('registre : 90 exercices, poster, 24 images à 10 i/s', () => {
+    expect(ANIM_IDS.length).toBe(90);
     const a = animFor('goblet-squat');
     expect(a).toMatchObject({ id: 'goblet-squat', count: 24, fps: 10 });
     expect(a.poster).toBeTruthy();
     expect(a.frames).toBeUndefined();
+  });
+
+  test('yoga : les 12 postures ont leur image, au rythme lent de 6 i/s', () => {
+    const yoga = ANIM_IDS.filter((id) => id.startsWith('yoga-'));
+    expect(yoga).toHaveLength(12);
+    yoga.forEach((id) => expect(animFor(id)).toMatchObject({ id, count: 24, fps: 6 }));
+  });
+
+  test('bips de rythme toujours présents après régénération', () => {
+    ['tic', 'tac', 'fin'].forEach((k) => expect(AUDIO.beat[k]).toBeTruthy());
   });
 
   test('VERSION courte et ANIM_ROOT sur CloudFront', () => {
