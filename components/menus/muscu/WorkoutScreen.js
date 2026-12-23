@@ -152,6 +152,7 @@ import { claimProposal } from '../../../services/partageMenus';
 import { noterBilan, noterFete } from '../../../services/muscuFetes';
 import { BarreSemaine } from './CarteSemaine';
 import { couleursFete } from './MedaillesSerie';
+import CarteRappel from '../CarteRappel';
 import { actionFlecheGauche, actionValider, lireEchauffements, noterEchauffements, sonPendantSerie } from './seanceRegles';
 import { creerStyles, selonMode } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -275,8 +276,9 @@ function BadgeRecord({ top, t }) {
  * La semaine dans le bilan : barre en segments, séances sur l'objectif, puis semaines d'affilée. Objectif tout juste
  * atteint : ligne dorée en ressort, une fois par semaine. La clé est réservée ici, la carte « Cette semaine » ne
  * refait donc pas la fête au retour ; ni son ni vibration de plus que ceux du bilan.
+ * onDecision(fete) : dit au bilan si l'objectif est fêté maintenant.
  */
-function SemaineBilan({ session, reduit }) {
+function SemaineBilan({ session, reduit, onDecision }) {
   const { t, log, profile, personneId } = useMuscu();
   const rangee = useRangeeSens();
   const resume = useMemo(
@@ -301,6 +303,9 @@ function SemaineBilan({ session, reduit }) {
     // Une seule fois, au montage du bilan.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => {
+    if (fete !== null) onDecision(fete);
+  }, [fete, onDecision]);
   const echelle = useRef(new Animated.Value(1)).current;
   useLayoutEffect(() => {
     if (!fete || reduit !== false) return undefined;
@@ -354,7 +359,7 @@ function SemaineBilan({ session, reduit }) {
 }
 
 function Summary({ result, onClose, insets }) {
-  const { t, exName, fmt, profile, weekdays, lang, log } = useMuscu();
+  const { t, exName, fmt, profile, weekdays, lang, log, personneId } = useMuscu();
   const { session, prs } = result;
   // Séance faite « quand même » un jour de repos : bilan sobre, sans fête ni bloc de la semaine.
   const sobre = session.horsPlan === true;
@@ -382,6 +387,8 @@ function Summary({ result, onClose, insets }) {
   // Comparaison avec la dernière séance du même jour de programme (rien sans séance précédente).
   const cmp = useMemo(() => compareWithLast(log, session), [log, session]);
   const [detail, setDetail] = useState(null);
+  // null : objectif de la semaine pas encore décidé ; fêté : le rappel attend la fin suivante.
+  const [objectifFete, setObjectifFete] = useState(null);
   const unitTxt = (p, v) =>
     p.unit === 'kg'
       ? `${fmt(v, 2)} kg`
@@ -446,7 +453,11 @@ function Summary({ result, onClose, insets }) {
               : t('muscu.av_wk_no_record_sub')}
           </Text>
         </ImageBackground>
-        {sobre ? null : <SemaineBilan session={session} reduit={reduit} />}
+        {sobre ? null : (
+          <SemaineBilan session={session} reduit={reduit} onDecision={setObjectifFete} />
+        )}
+        {/* Rappel de la personne principale seulement : il suit sa fiche. */}
+        {sobre || personneId ? null : <CarteRappel type="seance" actif={objectifFete === false} />}
         {offerPr ? (
           <ShareLink
             label={t('viral.prShare')}
