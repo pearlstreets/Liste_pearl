@@ -73,6 +73,8 @@ jest.mock('../components/ui/TexteEquilibre', () => {
   const R = require('react');
   return ({ children }) => R.createElement('span', null, children);
 });
+// Boutons ronds rendus : libellé -> onPress, pour simuler un appui.
+const mockAppuis = {};
 jest.mock('../components/menus/muscu/kit', () => {
   const R = require('react');
   const boite = ({ children }) => R.createElement('div', null, children);
@@ -97,7 +99,10 @@ jest.mock('../components/menus/muscu/kit', () => {
     TextLink: bouton,
     MuscleTag: ({ label }) => R.createElement('i', null, label),
     Bar: () => R.createElement('hr'),
-    IconBtn: () => null,
+    IconBtn: ({ label, onPress }) => {
+      mockAppuis[label] = onPress;
+      return null;
+    },
     ask: jest.fn(),
     useRangeeSens: () => null,
   };
@@ -124,6 +129,12 @@ jest.mock('../components/menus/muscu/CoachsPearl', () => () => null);
 jest.mock('../components/menus/muscu/AnimLoop', () => ({ AnimPoster: () => null }));
 jest.mock('../components/menus/muscu/progres/AlerteFatigue', () => () => null);
 jest.mock('../components/menus/muscu/progres/CarteRecup', () => () => null);
+// Pour le vrai MuscuContext du test de l'eau.
+jest.mock('../components/menus/MenusContext', () => ({ useMenus: () => ({}) }));
+jest.mock('../services/menusSync', () => ({
+  onMenusRemoteChange: () => () => {},
+  lireMoiDuCompte: async () => null,
+}));
 jest.mock('../lib/menus/muscuAnim', () => ({ animFor: () => null }));
 
 let mockCtx = {};
@@ -498,5 +509,62 @@ describe('accueil Aujourd’hui v2', () => {
     // Dimanche 20/12 (dernier jour prévu), une séance la semaine précédente.
     const html = rendre({ today: '2026-12-20', log: [seance('a', '2026-12-10', 12)] });
     expect(html).toContain('muscu.serie_danger(count=1)');
+  });
+});
+
+describe("eau : un appui = un verre", () => {
+  const S = require('../lib/menus/suivi');
+  const AsyncStorage = require('@react-native-async-storage/async-storage');
+  const stock = new Map();
+
+  // addWaterGlass du vrai contexte Muscu (écrit dans MENUS_SUIVI), pas un mock.
+  const vraiContexte = () => {
+    const { MuscuProvider, useMuscu } = jest.requireActual('../components/menus/muscu/MuscuContext');
+    let v = null;
+    const Lire = () => {
+      v = useMuscu();
+      return null;
+    };
+    renderToStaticMarkup(React.createElement(MuscuProvider, null, React.createElement(Lire)));
+    return v;
+  };
+  const appuyer = async (cle) => {
+    const suivi = await S.lireSuivi();
+    const jour = suivi.jours[TODAY];
+    rendre(
+      { addWaterGlass: vraiContexte().addWaterGlass, profile: PROFIL_POIDS },
+      {
+        suiviJour: {
+          eau: jour ? jour.eau : undefined,
+          ajouterEau: (delta, base) => S.modifierSuivi((x) => S.addEau(x, TODAY, delta, base)),
+        },
+      }
+    );
+    mockAppuis[cle]();
+    return ((await S.lireSuivi()).jours[TODAY] || {}).eau || 0;
+  };
+
+  beforeEach(() => {
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    jest.setSystemTime(new Date(`${TODAY}T10:00:00`));
+    stock.clear();
+    S._reinitialiserSuivi();
+    AsyncStorage.getItem.mockImplementation(async (k) => (stock.has(k) ? stock.get(k) : null));
+    AsyncStorage.setItem.mockImplementation(async (k, v) => {
+      stock.set(k, v);
+    });
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+    AsyncStorage.getItem.mockImplementation(() => Promise.resolve(null));
+    AsyncStorage.setItem.mockImplementation(() => Promise.resolve());
+  });
+
+  test('+ ajoute un verre, - en retire un, jamais négatif', async () => {
+    expect(await appuyer('muscu.planning_waterMore')).toBe(1);
+    expect(await appuyer('muscu.planning_waterMore')).toBe(2);
+    expect(await appuyer('muscu.planning_waterLess')).toBe(1);
+    expect(await appuyer('muscu.planning_waterLess')).toBe(0);
+    expect(await appuyer('muscu.planning_waterLess')).toBe(0);
   });
 });

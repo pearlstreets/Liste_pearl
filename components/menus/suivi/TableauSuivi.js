@@ -14,7 +14,9 @@ import {
   contexteJour,
   serieVue,
   pointsPoids,
+  repasPrevusManges,
   tendancePoids,
+  texteKcalSansObjectif,
   totauxJour,
 } from '../../../lib/menus/suivi';
 import { creerStyles } from '../../ui/apparence';
@@ -155,7 +157,17 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
                 ? t('suivi.kg', { n: fmt(ctxJour.jour.poids, lang) })
                 : '-',
             ],
-            ['kcal', t('suivi.kcalSur', { mange: totJour.kcal, vise: ctxJour.objectifs.kcal })],
+            [
+              'kcal',
+              ctxJour.objectifs.kcal > 0
+                ? t('suivi.kcalSur', { mange: totJour.kcal, vise: ctxJour.objectifs.kcal })
+                : texteKcalSansObjectif(
+                    t,
+                    totJour.kcal,
+                    repasPrevusManges(sv, today, ctxJour.prevus),
+                    ctxJour.prevus.length
+                  ),
+            ],
             [
               'seances',
               ctxJour.jour.seance.faite
@@ -232,7 +244,9 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
                   valeurs={serie.map((x) => ({ cle: x.cle, v: x.kcal, objectif: x.kcalObjectif }))}
                   etiquettes={etiquettes}
                 />
-                <TexteEquilibre style={s.note}>{t('suivi.objectifTrait')}</TexteEquilibre>
+                {serie.some((x) => x.kcalObjectif > 0) ? (
+                  <TexteEquilibre style={s.note}>{t('suivi.objectifTrait')}</TexteEquilibre>
+                ) : null}
               </>
             ) : (
               <VideGraphique

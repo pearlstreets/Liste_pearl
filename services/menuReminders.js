@@ -12,9 +12,12 @@ import { getIngredients, getRecipeIndex, getTexts, normalizeLang } from '../lib/
 import { withMyTexts } from '../lib/menus/myRecipes';
 // Chargé à la demande : le stockage des menus est lourd.
 const stockageMenus = () => require('../lib/menus/storage');
+const suiviMenus = () => require('../lib/menus/suivi');
 import {
   anyReminderOn,
   buildReminderSchedule,
+  placeRappels,
+  seancesDuSuivi,
   reminderTarget,
   REMINDER_ID_PREFIX,
 } from '../lib/menus/reminders';
@@ -22,8 +25,8 @@ import { onMenusRemoteChange } from './menusRemoteRegistre';
 
 export const REMINDER_CHANNEL_ID = 'menus-rappels';
 export const REFRESH_DELAY_MS = 800;
-// muscuLog : une séance notée retire son rappel « Séance manquée ».
-const CLES_UTILES = ['plan', 'reminders', 'myRecipes', 'muscu', 'muscuLog'];
+// muscuLog : une séance notée retire ses rappels ; muscu : les séances déplacées ou passées (`moves`).
+const CLES_UTILES = ['plan', 'reminders', 'myRecipes', 'muscu', 'muscuLog', 'muscuProgram'];
 // Fin du repos d'une séance Muscu : une seule notification à la fois (même identifiant = remplacement).
 export const REPOS_NOTIF_ID = 'muscu-fin-repos';
 
@@ -39,6 +42,7 @@ const ouvertures = new Set();
 let reposEnAttente = false; // fin du repos touchée, séance pas encore rouverte
 const ouverturesRepos = new Set();
 const arrets = [];
+let seancesVues = null; // séances notées à la main dans le suivi, à la dernière lecture
 
 function native() {
   if (notifications !== undefined) return notifications;
@@ -129,16 +133,17 @@ async function creerCanal(nat) {
   } catch {}
 }
 
-async function nosRappels(nat) {
+async function programmees(nat) {
   try {
     const tout = await nat.getAllScheduledNotificationsAsync();
-    return (Array.isArray(tout) ? tout : [])
-      .map((x) => x && x.identifier)
-      .filter((id) => typeof id === 'string' && id.startsWith(REMINDER_ID_PREFIX));
+    return (Array.isArray(tout) ? tout : []).map((x) => x && x.identifier);
   } catch {
     return [];
   }
 }
+
+const estRappel = (id) => typeof id === 'string' && id.startsWith(REMINDER_ID_PREFIX);
+const nosRappels = async (nat) => (await programmees(nat)).filter(estRappel);
 
 async function annuler(nat, ids) {
   for (const id of ids) {
@@ -149,14 +154,16 @@ async function annuler(nat, ids) {
 }
 
 // Calendrier voulu : vide si aucun rappel n'est actif ou si la permission manque sur cet appareil.
-async function calendrierVoulu(permission) {
+async function calendrierVoulu(permission, place) {
   const reminders = await stockageMenus().loadReminders();
   if (!permission.granted || !anyReminderOn(reminders)) return [];
-  const [plan, myRecipes, muscu, log] = await Promise.all([
+  const [plan, myRecipes, muscu, log, program, suivi] = await Promise.all([
     stockageMenus().loadPlan(),
     stockageMenus().loadMyRecipes(),
     stockageMenus().loadMuscu().catch(() => null),
     stockageMenus().loadMuscuLog().catch(() => []),
+    stockageMenus().loadMuscuProgram().catch(() => null),
+    suiviMenus().lireSuivi().catch(() => null),
   ]);
   const recipeById = getRecipeIndex({ extra: myRecipes });
   const lang = normalizeLang(i18nRef && i18nRef.language);
@@ -168,7 +175,10 @@ async function calendrierVoulu(permission) {
     texts: withMyTexts(getTexts(lang), myRecipes),
     t: traduire,
     muscu,
+    program,
     log,
+    suivi,
+    place,
   });
 }
 
@@ -192,10 +202,11 @@ async function appliquer() {
   const gen = generation;
   try {
     const permission = await getMenuReminderPermission();
-    const voulu = await calendrierVoulu(permission);
+    const toutes = await programmees(nat);
+    const anciens = toutes.filter(estRappel);
+    const voulu = await calendrierVoulu(permission, placeRappels(toutes.length - anciens.length));
     if (gen !== generation) return;
     const ids = new Set(voulu.map((x) => x.identifier));
-    const anciens = await nosRappels(nat);
     await annuler(
       nat,
       anciens.filter((id) => !ids.has(id))
@@ -234,6 +245,15 @@ function refreshDiffere() {
     refreshMenuReminders();
   }, REFRESH_DELAY_MS);
   if (timer && typeof timer.unref === 'function') timer.unref();
+}
+
+// Suivi du jour lu ou modifié : calendrier refait seulement si une séance y est notée faite ou retirée.
+function surSuivi(suivi) {
+  const vues = seancesDuSuivi(suivi).join();
+  if (vues === seancesVues) return;
+  const premiere = seancesVues === null;
+  seancesVues = vues;
+  if (!premiere) refreshDiffere();
 }
 
 /** Déconnexion : plus aucun rappel sur l'appareil. Ne lève jamais. */
@@ -456,6 +476,7 @@ export function startMenuReminders(AppState, i18n) {
       .then(surReponse)
       .catch(() => {});
   } catch {}
+  arrets.push(suiviMenus().ecouterSuivi(surSuivi));
   arrets.push(
     stockageMenus().onMenusLocalWrite((noms) => {
       if (noms.some((n) => CLES_UTILES.includes(n))) refreshDiffere();

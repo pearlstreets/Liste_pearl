@@ -37,15 +37,15 @@ describe('calories actives', () => {
     expect(kcalAvecActives(0, 600)).toBe(0);
     expect(kcalAvecActives(2000, 600)).toBe(2300);
   });
-  test('objectifsJour : Muscu, repli plan, sans calories actives', () => {
+  test('objectifsJour : Muscu, sans besoins, sans calories actives', () => {
     const besoins = { rest: { kcal: 2000, protein: 100, carbs: 250, fat: 70 }, train: { kcal: 2300 } };
-    expect(objectifsJour(besoins, false, 0, 70, 400).kcal).toBe(2200);
+    expect(objectifsJour(besoins, false, 70, 400).kcal).toBe(2200);
     // jour de séance : le surplus Muscu (300) est déjà dans la base, seul l'excédent de 200 - 300 < 0 => rien
-    expect(objectifsJour(besoins, true, 0, 70, 400).kcal).toBe(2300);
-    expect(objectifsJour(besoins, true, 0, 70, 1000).kcal).toBe(2500);
-    expect(objectifsJour(null, false, 1800, 70, 200).kcal).toBe(1900);
-    expect(objectifsJour(besoins, false, 0, 70).kcal).toBe(2000);
-    expect(objectifsJour(null, false, 0, 70, 500).kcal).toBe(0);
+    expect(objectifsJour(besoins, true, 70, 400).kcal).toBe(2300);
+    expect(objectifsJour(besoins, true, 70, 1000).kcal).toBe(2500);
+    expect(objectifsJour(null, false, 70, 200).kcal).toBe(0);
+    expect(objectifsJour(besoins, false, 70).kcal).toBe(2000);
+    expect(objectifsJour(null, false, 70, 500).kcal).toBe(0);
   });
 });
 

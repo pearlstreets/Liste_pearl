@@ -335,6 +335,114 @@ describe('programmation', () => {
     }
   });
 
+  it('reprogramme quand une séance est déplacée ou notée faite dans le suivi', async () => {
+    const S = require('../lib/menus/suivi');
+    // Mercredi 16 décembre 2026, 10 h : séance prévue à 18 h.
+    jest.useFakeTimers({ now: new Date(2026, 11, 16, 10, 0) });
+    const passer = async () => {
+      await jest.advanceTimersByTimeAsync(service.REFRESH_DELAY_MS + 10);
+      await jest.advanceTimersByTimeAsync(0);
+    };
+    const jourDe = (id) => mockCal.get(id) && mockCal.get(id).trigger.date.getDate();
+    try {
+      const fiche = {
+        sex: 'm',
+        age: 30,
+        heightCm: 178,
+        weightKg: 75,
+        trainDays: 3,
+        trainWeekdays: [0, 2, 4],
+        trainHour: 18,
+      };
+      await storage.saveMuscu(fiche);
+      await storage.saveMuscuProgram({
+        days: [{ id: 'j1', name: 'A', exercises: [{ exId: 'pompes', sets: 3, repsMin: 8, repsMax: 12, rest: 90 }] }],
+      });
+      const lundi = new Date(2026, 11, 14, 18, 0).getTime();
+      await storage.addMuscuSession({
+        id: 's1',
+        date: '2026-12-14',
+        startedAt: lundi,
+        endedAt: lundi + 40 * 60000,
+        dayId: 'j1',
+        exercises: [{ exId: 'pompes', sets: [{ reps: 10, kg: 0, done: true }] }],
+      });
+      expect(await storage.loadMuscuLog()).toHaveLength(1);
+      await storage.saveReminders({ seance: { on: true, avance: 60 } });
+      await service.startMenuReminders(null, i18n);
+      expect(jourDe('menus-rappel-seance-2')).toBe(16);
+
+      await storage.saveMuscu({ ...fiche, moves: { '2026-12-16': 'rest', '2026-12-17': 'j1' } });
+      await passer();
+      expect(mockCal.has('menus-rappel-seance-2')).toBe(false);
+      expect(jourDe('menus-rappel-seance-3')).toBe(17);
+
+      await S.modifierSuivi((s) => S.setSeance(s, '2026-12-17', { faite: true, minutes: 40 }));
+      await passer();
+      expect(mockCal.has('menus-rappel-seance-3')).toBe(false);
+
+      // Un verre d'eau ne reprogramme rien, et la relecture du suivi ne boucle pas.
+      mockNotif.getPermissionsAsync.mockClear();
+      await S.modifierSuivi((s) => S.addEau(s, '2026-12-16', 1));
+      await passer();
+      await passer();
+      expect(mockNotif.getPermissionsAsync).not.toHaveBeenCalled();
+    } finally {
+      jest.useRealTimers();
+      S._reinitialiserSuivi();
+    }
+  });
+
+  it('journal Muscu vide : une coche garde les rappels, sous la limite de 64 notifications', async () => {
+    const S = require('../lib/menus/suivi');
+    jest.useFakeTimers({ now: new Date(2026, 11, 16, 10, 0) });
+    const seances = () =>
+      [...mockCal.keys()].filter((id) => id.startsWith('menus-rappel-seance-')).sort();
+    try {
+      await storage.saveMuscu({
+        sex: 'm',
+        age: 30,
+        heightCm: 178,
+        weightKg: 75,
+        trainDays: 3,
+        trainWeekdays: [0, 2, 4],
+        trainHour: 18,
+      });
+      // Coche ancienne, puis séance d'aujourd'hui cochée.
+      await S.modifierSuivi((s) => S.setSeance(s, '2026-11-30', { faite: true, minutes: 40 }));
+      await storage.saveReminders({ seance: { on: true, avance: 60 } });
+      await service.startMenuReminders(null, i18n);
+      const hebdo = ['menus-rappel-seance-0', 'menus-rappel-seance-2', 'menus-rappel-seance-4'];
+      expect(seances()).toEqual(hebdo);
+      for (const id of hebdo) expect(mockCal.get(id).trigger.type).toBe('weekly');
+
+      await S.modifierSuivi((s) => S.setSeance(s, '2026-12-16', { faite: true, minutes: 40 }));
+      await service.refreshMenuReminders();
+      expect(seances()).toHaveLength(6);
+      expect(mockCal.get('menus-rappel-seance-2').trigger.date.getDate()).toBe(23);
+
+      // 60 autres notifications de l'app : 4 places, les dates les plus lointaines sont retirées.
+      for (let i = 0; i < 60; i++) mockCal.set(`cuisine-${i}`, {});
+      await service.refreshMenuReminders();
+      expect(mockCal.size).toBe(64);
+      expect(seances()).toEqual([
+        'menus-rappel-seance-0',
+        'menus-rappel-seance-2',
+        'menus-rappel-seance-2-2026-12-30',
+        'menus-rappel-seance-4',
+      ]);
+
+      // App rouverte le lendemain : l'hebdomadaire revient, sans doublon.
+      jest.setSystemTime(new Date(2026, 11, 17, 10, 0));
+      await service.refreshMenuReminders();
+      expect(seances()).toEqual(hebdo);
+      expect(mockCal.get('menus-rappel-seance-2').trigger.type).toBe('weekly');
+    } finally {
+      jest.useRealTimers();
+      S._reinitialiserSuivi();
+    }
+  });
+
   it('annule tout à la déconnexion, et ne garde pas d écoute active pour rien', async () => {
     mockCal.set('autre-notification', {});
     await storage.saveReminders(actifs());
