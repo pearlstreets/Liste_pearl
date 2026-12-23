@@ -295,6 +295,10 @@ export default function DiscoverScreen({
   onAddRecipe,
   onOpenBatch,
   initialGroup,
+  // Barre Semaine / Recettes : elle défile avec la page.
+  entete = null,
+  // Faux pendant qu'un onglet est déplacé au doigt.
+  defilable = true,
 }) {
   const t = useT();
   const m = useMenus();
@@ -415,15 +419,17 @@ export default function DiscoverScreen({
   );
   // Repères santé du catalogue prêts : la rangée « Équilibré » attend ce calcul (jamais fait d'un bloc au rendu).
   const [healthReady, setHealthReady] = useState(false);
-  // Recherche ou filtre changé : la liste repart tout en haut, sur les premiers résultats.
+  // Recherche ou filtre changé : la liste repart sur les premiers résultats.
   // Deja en haut : pas de defilement force (un defilement a chaque recherche, espace de plus d'une demi-seconde,
   // fait croire a la liste qu'elle est lente a se mettre a jour).
   const listRef = useRef(null);
   const offsetRef = useRef(0);
+  const hautRef = useRef(0); // hauteur du haut de page, qui défile avec la liste
   useEffect(() => {
-    if (listRef.current && offsetRef.current > 0) {
-      listRef.current.scrollToOffset({ offset: 0, animated: false });
-      offsetRef.current = 0;
+    // Seulement au-delà du haut (onglets, recherche, modes) : les filtres touchés restent sous le doigt.
+    if (listRef.current && offsetRef.current > hautRef.current) {
+      listRef.current.scrollToOffset({ offset: hautRef.current, animated: false });
+      offsetRef.current = hautRef.current;
     }
   }, [mode, dq, group, tags, balanced, maxTime, easy, plentyVeg, cuisine, maxCost, maxKcal, minProtein, tri]);
   const onScrollEnd = useCallback((e) => {
@@ -1349,17 +1355,30 @@ export default function DiscoverScreen({
     </View>
   );
 
+  // Tout le haut (onglets, recherche, modes) est en tête de liste : la page entière défile.
+  const haut = (
+    <View style={s.haut} onLayout={(e) => { hautRef.current = e.nativeEvent.layout.height; }}>
+      {entete}
+      {barre}
+      {modeBar}
+    </View>
+  );
+
   if (mode === 'history') {
     return (
       <View style={{ flex: 1 }}>
-        {barre}
-        {modeBar}
         <FlatList
           data={historyList}
           keyExtractor={(p, i) => `${p.weekStart || ''}-${p.fingerprint || ''}-${i}`}
           contentContainerStyle={s.listContent}
           keyboardShouldPersistTaps="handled"
-          ListHeaderComponent={<TexteEquilibre style={s.modeNote}>{t('history.intro')}</TexteEquilibre>}
+          scrollEnabled={defilable}
+          ListHeaderComponent={
+            <View>
+              {haut}
+              <TexteEquilibre style={s.modeNote}>{t('history.intro')}</TexteEquilibre>
+            </View>
+          }
           ListEmptyComponent={
             historyAll.length && dq ? (
               <Empty
@@ -1383,8 +1402,6 @@ export default function DiscoverScreen({
 
   return (
     <View style={{ flex: 1 }}>
-      {barre}
-      {modeBar}
       <FlatList
         ref={listRef}
         data={data}
@@ -1392,7 +1409,13 @@ export default function DiscoverScreen({
         renderItem={renderRecipe}
         onEndReached={mode === 'fridge' ? undefined : onEnd}
         onEndReachedThreshold={0.6}
-        ListHeaderComponent={header}
+        scrollEnabled={defilable}
+        ListHeaderComponent={
+          <View>
+            {haut}
+            {header}
+          </View>
+        }
         ListEmptyComponent={empty}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={s.listContent}
@@ -1432,6 +1455,8 @@ export default function DiscoverScreen({
 }
 
 const s = creerStyles(() => ({
+  // La marge de la liste est annulée : le haut garde sa largeur.
+  haut: { marginHorizontal: -TAILLES.marge },
   head: { paddingHorizontal: TAILLES.marge, paddingTop: 8 },
   // Carte héros sombre (style Muscu) : couleurs fixes, lisibles en thème clair comme sombre.
   hero: { backgroundColor: '#3A4048', borderRadius: 20, padding: 16 },

@@ -266,6 +266,10 @@ export default function WeekScreen({
   onCook,
   // Écran caché sous une autre page (recette, mode cuisine) ou un autre onglet : boucles arrêtées, reprise relue.
   recouvert = false,
+  // Barre Semaine / Recettes : elle défile avec la page.
+  entete = null,
+  // Faux pendant qu'un onglet est déplacé au doigt.
+  defilable = true,
 }) {
   const t = useT();
   // Petit écran : en-tête et pied resserrés, le premier repas reste visible sans défiler.
@@ -921,7 +925,17 @@ export default function WeekScreen({
     <FeuilleActions grille titre={t('week.title')} actions={menuActions} onClose={() => setMenuOpen(false)} />
   ) : null;
 
-  if (busy && !plan) return <ComposingScreen profile={m.profile} />;
+  const barreOnglets = entete ? <View style={s.barreOnglets}>{entete}</View> : null;
+
+  if (busy && !plan)
+    return (
+      <View style={{ flex: 1 }}>
+        {entete}
+        <View style={{ flex: 1 }}>
+          <ComposingScreen profile={m.profile} />
+        </View>
+      </View>
+    );
 
   if (!plan) {
     if (directe) {
@@ -930,7 +944,12 @@ export default function WeekScreen({
       const n = Math.max(1, Math.min(Math.max(1, max), nChoisi == null ? max || 1 : nChoisi));
       return (
         <View style={{ flex: 1 }}>
-          <ScrollView contentContainerStyle={[s.scroll, s.vide]} showsVerticalScrollIndicator={false}>
+          <ScrollView
+            contentContainerStyle={[s.scroll, s.vide]}
+            showsVerticalScrollIndicator={false}
+            scrollEnabled={defilable}
+          >
+            {barreOnglets}
             <EnTete
               titre={t('week.title')}
               sousTitre={weekLabel(target0.start, lang, t)}
@@ -1009,6 +1028,7 @@ export default function WeekScreen({
     }
     return (
       <View style={{ flex: 1 }}>
+        {entete}
         <Empty
           icon="restaurant-outline"
           title={t('week.emptyTitle')}
@@ -1486,7 +1506,9 @@ export default function WeekScreen({
         ref={defilement}
         contentContainerStyle={s.scroll}
         showsVerticalScrollIndicator={false}
+        scrollEnabled={defilable}
       >
+        {barreOnglets}
         <EnTete
           titre={t('week.title')}
           sousTitre={weekLabel(plan.weekStart, lang, t)}
@@ -1984,13 +2006,16 @@ const s = creerStyles(() => ({
   scroll: { paddingHorizontal: TAILLES.marge, paddingBottom: 16 },
   // En-tête « Ma semaine » : 12 avant le premier bloc (carte de reprise ou CE SOIR).
   enTete: { marginBottom: 8 },
+  // La barre d'onglets garde sa largeur : la marge de la page est annulée.
+  barreOnglets: { marginHorizontal: -TAILLES.marge },
   // Carte de reprise de Ma semaine : la section CE SOIR qui suit porte l'écart de 24 (comme entre sections).
   repriseCarte: { marginBottom: 0 },
   // Héros CE SOIR (son surtitre est dans la carte) : 24 sous la carte de reprise, comme entre sections.
   herosApresReprise: { marginTop: 24 },
   // État vide (ouverture directe) : en-tête en haut, contenu centré verticalement dans la hauteur libre.
   vide: { flexGrow: 1 },
-  videCentre: { flexGrow: 1, justifyContent: 'center', paddingVertical: 16 },
+  // Collé sous le titre, comme la semaine remplie (centré, il laissait un grand vide au-dessus de Ce soir).
+  videCentre: { paddingBottom: 16 },
   // Cartes de l'accueil : rayon 20, sans bordure, ombre douce (mêmes cartes que l'accueil Muscu).
   videCarte: {
     backgroundColor: MARCHE.card,

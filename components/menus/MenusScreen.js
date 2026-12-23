@@ -443,8 +443,6 @@ function Inner({ navigation, route }) {
 
   return (
     <View style={s.fill}>
-      {entete}
-
       <View style={s.fill}>
         <View style={[s.fill, tab !== 'week' && s.hidden]}>
           <WeekScreen
@@ -460,6 +458,8 @@ function Inner({ navigation, route }) {
             onOpenSettings={() => push({ type: 'settings' })}
             onCook={openCook}
             recouvert={!!top || tab !== 'week'}
+            entete={tab === 'week' ? entete : null}
+            defilable={!rangement.tenu}
           />
         </View>
         {tab === 'discover' ? (
@@ -469,6 +469,8 @@ function Inner({ navigation, route }) {
             onOpenWeek={goWeek}
             onAddRecipe={openEdit}
             onOpenBatch={openBatch}
+            entete={entete}
+            defilable={!rangement.tenu}
           />
         ) : null}
       </View>
