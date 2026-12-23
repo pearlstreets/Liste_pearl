@@ -51,7 +51,7 @@ import {
   movePairAt,
   SKIP,
 } from '../../../lib/menus/muscuMoves';
-import { resumeAccueil, musclesSeance } from '../../../lib/menus/muscuAccueil';
+import { resumeAccueil, objectifAFeter, musclesSeance } from '../../../lib/menus/muscuAccueil';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import ShareLink from '../ShareLink';
@@ -59,6 +59,8 @@ import { progressShareText } from '../../../lib/menus/partage';
 import { leger } from '../../../lib/natif/haptique';
 import { serieEnDanger, totalSeries } from '../../../lib/menus/muscuSerie';
 import CarteSemaine from './CarteSemaine';
+import { FeteMedaille } from './MedaillesSerie';
+import { ecouterFetes, jourDerniereFete } from '../../../services/muscuFetes';
 import SectionAccueil from './SectionAccueil';
 import CoachsPearl from './CoachsPearl';
 import useMouvementReduit, {
@@ -373,6 +375,8 @@ export default function WeekPanel({
     program,
     log,
     active,
+    setActive,
+    personneId,
     start,
     dayName,
     exName,
@@ -576,9 +580,13 @@ export default function WeekPanel({
   // le relaie ou non.
   const suiviRendu =
     compact && typeof renderSuivi === 'function' && sel <= todayIdx ? renderSuivi(dates[sel], appuiJour) : null;
+  // Une fête a eu lieu aujourd'hui : la demande d'avis attend un autre jour.
+  const [jourFete, setJourFete] = useState(jourDerniereFete);
+  useEffect(() => ecouterFetes(setJourFete), []);
   const suiviDuJour = React.isValidElement(suiviRendu)
     ? React.cloneElement(suiviRendu, {
         appui: appuiJour,
+        ...(jourFete === today ? { avisSerie: false } : null),
         ...(compact ? { style: s.suiviAccueil, titreStyle: s.suiviAccueilTitre } : null),
       })
     : suiviRendu;
@@ -587,6 +595,10 @@ export default function WeekPanel({
   // dernier record).
   const resume = useMemo(
     () => (compact ? resumeAccueil(log, profile.trainDays, today) : null),
+    [compact, log, profile.trainDays, today]
+  );
+  const aFeter = useMemo(
+    () => compact && objectifAFeter(log, profile.trainDays, today),
     [compact, log, profile.trainDays, today]
   );
   // Reprise après une absence (lib/menus/reprise.js) : carte « Bon retour » montrée une fois en haut de
@@ -742,7 +754,9 @@ export default function WeekPanel({
   ) : null;
 
   const entrainerQuandMeme = () => {
-    start(nextDay(program, log));
+    // Jour de repos : séance marquée hors plan (bilan sobre, aucune fête).
+    const seance = start(nextDay(program, log));
+    if (seance) setActive({ ...seance, horsPlan: true });
     onOpenWorkout();
   };
   const peutForcer = isToday && !!program && program.days.length > 0;
@@ -911,11 +925,10 @@ export default function WeekPanel({
           ))}
         </View>
         {peutForcer ? (
-          <BlackButton
-            white
+          <TextLink
             label={t('muscu.av_today_trainAnyway')}
             onPress={entrainerQuandMeme}
-            style={[s.btnHero, s.btnSecond]}
+            style={s.anyway}
           />
         ) : null}
       </Card>
@@ -1275,10 +1288,11 @@ export default function WeekPanel({
             ))}
           </View>
           {peutForcer && !lecture ? (
-            <BoutonHeros
-              actif={false}
+            <LienHeros
               label={t('muscu.av_today_trainAnyway')}
               onPress={entrainerQuandMeme}
+              souligne
+              doux
             />
           ) : null}
           {retour}
@@ -1333,6 +1347,9 @@ export default function WeekPanel({
                 resume={resume}
                 lundi={dates[0]}
                 danger={danger}
+                repos={hasProgram && !trainAt(todayIdx) && !doneByDay[todayIdx] && !active}
+                aFeter={aFeter}
+                today={today}
                 onPress={onOpenProgres}
                 reduit={reduitEnfants}
                 lecture={!!lecture}
@@ -1380,6 +1397,15 @@ export default function WeekPanel({
         >
           {corpsOuvert ? <CarteRecup sansTitre /> : null}
         </Sheet>
+        {hasProgram && !lecture ? (
+          <FeteMedaille
+            log={log}
+            today={today}
+            personneId={personneId}
+            focused={focused}
+            libre={!active && !detail && !corpsOuvert && !reprise && !repriseCalc}
+          />
+        ) : null}
       </View>
     );
   }

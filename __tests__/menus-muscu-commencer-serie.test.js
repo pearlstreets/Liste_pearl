@@ -312,7 +312,9 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('<PastillesSeries');
     expect(src).toContain('<PastillesConseils ex={cx}');
     expect(src).toContain('<BoutonSon t={t} size={34} style={s.sonEcran} />');
-    expect(src).toContain("t('muscu.serie_medaille_total', { count: nbSeances, n: nbSeances })");
+    expect(src).toContain("t('muscu.serie_total', {");
+    // Total des séances sans flamme : elle veut dire « semaines d'affilée » (lot 2, 23/12)
+    expect(src).not.toContain('🔥 ${t(\'muscu.serie');
     expect(src).toContain('<CarteExerciceFini');
   });
   test('carte à partager : mécanisme de partage Muscu existant et lien de l’app', () => {
