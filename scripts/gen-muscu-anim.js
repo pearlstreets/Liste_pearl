@@ -24,6 +24,8 @@ const DEST_AUDIO = path.join(ROOT, 'assets/muscu/audio');
 const OUT = path.join(ROOT, 'lib/menus/muscuAnim.js');
 const ANIM_ROOT = 'https://d24hrna6wu3lb7.cloudfront.net/uploads/list-muscu/anim';
 const FPS = 10;
+// Yoga : posture tenue, boucle de 4 s au rythme d'une respiration calme.
+const FPS_YOGA = 6;
 // Réglages webp : images de la boucle nettes (640 x 360), poster ramené à 640 x 360 et plus compressé.
 const Q_FRAME = 90;
 const Q_POSTER = 80;
@@ -173,8 +175,10 @@ async function main() {
   if (fs.existsSync(audioSrc)) {
     const files = fs.readdirSync(audioSrc).filter((f) => f.endsWith('.m4a'));
     copyDir(audioSrc, DEST_AUDIO, files);
-    if (fs.existsSync(path.join(audioSrc, 'LICENCES.txt')))
-      fs.copyFileSync(path.join(audioSrc, 'LICENCES.txt'), path.join(DEST_AUDIO, 'LICENCES.txt'));
+    // Licences complétées à la main dans le dépôt : jamais écrasées.
+    const licSrc = path.join(audioSrc, 'LICENCES.txt');
+    const licDest = path.join(DEST_AUDIO, 'LICENCES.txt');
+    if (fs.existsSync(licSrc) && !fs.existsSync(licDest)) fs.copyFileSync(licSrc, licDest);
     for (const f of files) {
       const base = f.replace(/\.m4a$/, '');
       if (/^\d+$/.test(base)) counts.push(Number(base));
@@ -202,7 +206,7 @@ async function main() {
     lines.push(`    id: ${q(id)},`);
     lines.push(`    poster: require('../../assets/muscu/anim/${id}/poster.webp'),`);
     lines.push(`    count: ${count},`);
-    lines.push(`    fps: ${FPS},`);
+    lines.push(`    fps: ${id.startsWith('yoga-') ? FPS_YOGA : FPS},`);
     lines.push('  },');
   }
   lines.push('};', '');
@@ -243,6 +247,17 @@ async function main() {
   for (const p of phrases) lines.push(`    ${p}: require('../../assets/muscu/audio/${p}.m4a'),`);
   lines.push('  },');
   lines.push(`  music: ${music ? "require('../../assets/muscu/audio/music-loop.m4a')" : 'null'},`);
+  // Bips de rythme (scripts/gen-bips-muscu.py) : hors du dossier source, toujours réécrits ici.
+  lines.push(
+    '  // Repères rythmiques en bips « sport » (demande du 16/12, mêmes dans toutes les langues) : bip aigu au départ',
+    "  // de l'aller (début de répétition, « tac »), bip grave au départ du retour (mi-répétition, « tic »), triple bip",
+    '  // aigu à la fin de la dernière répétition (« fin »). Fabriqués par scripts/gen-bips-muscu.py.',
+    '  beat: {',
+    "    tic: require('../../assets/sounds/muscu/bip_descente.m4a'),",
+    "    tac: require('../../assets/sounds/muscu/bip_montee.m4a'),",
+    "    fin: require('../../assets/sounds/muscu/bip_fin.m4a'),",
+    '  },'
+  );
   lines.push('};', '');
 
   fs.writeFileSync(OUT, lines.join('\n'));
