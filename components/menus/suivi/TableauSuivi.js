@@ -59,38 +59,50 @@ function Pastille({ cle }) {
 
 /** Tuile de la vue Jour : icône et nom, grande valeur, puis barre vers l'objectif, détail ou « Noter ». */
 function Tuile({ cle, nom, valeur, detail, part, noter, onPress, large }) {
+  const valeurVue = valeur ? (
+    <Text
+      style={[s.tuileValeur, large && s.valeurLarge]}
+      numberOfLines={1}
+      adjustsFontSizeToFit
+      minimumFontScale={0.6}
+    >
+      {valeur}
+    </Text>
+  ) : null;
+  // « Noter » : quand rien n'est encore noté et que la saisie est possible.
+  const action = noter && onPress ? noter : null;
   return (
     <TouchableOpacity
       onPress={onPress}
       disabled={!onPress}
       activeOpacity={0.8}
       accessibilityRole={onPress ? 'button' : 'text'}
-      accessibilityLabel={[nom, valeur, detail, onPress && !valeur ? noter : null].filter(Boolean).join(', ')}
+      accessibilityLabel={[nom, valeur, detail, action].filter(Boolean).join(', ')}
       style={[s.tuile, large && s.tuileLarge]}
     >
       <View style={s.tuileTete}>
         <Pastille cle={cle} />
-        <Text style={s.tuileNom} numberOfLines={2}>
-          {nom}
-        </Text>
+        <View style={s.tuileTextes}>
+          <Text style={s.tuileNom} numberOfLines={2}>
+            {nom}
+          </Text>
+          {large ? valeurVue : null}
+        </View>
       </View>
-      {valeur ? (
-        <Text style={s.tuileValeur} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
-          {valeur}
-        </Text>
-      ) : (
-        <Text style={onPress ? s.tuileNoter : s.tuileDetail} numberOfLines={2}>
-          {onPress ? noter : '-'}
-        </Text>
-      )}
+      {large ? null : valeurVue}
       {part ? (
         <View style={s.tuileBarre}>
           <BarreFine valeur={part[0]} max={part[1]} hauteur={10} couleur={couleurDe(cle)} />
         </View>
       ) : null}
-      {detail ? (
+      {detail || (!valeur && !action) ? (
         <Text style={s.tuileDetail} numberOfLines={2}>
-          {detail}
+          {detail || '-'}
+        </Text>
+      ) : null}
+      {action ? (
+        <Text style={s.tuileNoter} numberOfLines={2}>
+          {action}
         </Text>
       ) : null}
     </TouchableOpacity>
@@ -244,30 +256,28 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
                   )
             }
             part={vise > 0 ? [totJour.kcal, vise] : null}
-            detail={!totJour.n && onAjouter ? t('suivi.noterRepas', 'Noter un repas') : null}
+            noter={totJour.kcal > 0 ? null : t('suivi.noterRepas', 'Noter un repas')}
             onPress={onAjouter}
           />
           <Tuile
-            large
             cle="eau"
             nom={t('suivi.g_eau')}
-            valeur={t('muscu.planning_waterOf', {
+            valeur={
+              ctxJour.jour.eau > 0
+                ? t('suivi.verres', { count: ctxJour.jour.eau, n: ctxJour.jour.eau })
+                : null
+            }
+            part={[ctxJour.jour.eau, ctxJour.objectifs.eauVerres]}
+            detail={t('muscu.planning_waterOf', {
               n: fmt(ctxJour.jour.eau * WATER_GLASS_L, lang, 2),
               goal: fmt(ctxJour.eauVisee || ctxJour.objectifs.eauVerres * WATER_GLASS_L, lang, 2),
             })}
-            part={[ctxJour.jour.eau, ctxJour.objectifs.eauVerres]}
-            detail={
-              ctxJour.jour.eau > 0
-                ? t('suivi.verres', { count: ctxJour.jour.eau, n: ctxJour.jour.eau })
-                : onAjouter
-                  ? t('suivi.noterEau', 'Noter un verre')
-                  : null
-            }
+            noter={ctxJour.jour.eau > 0 ? null : t('suivi.noterEau', 'Noter un verre')}
             onPress={onAjouter}
           />
           <Tuile
             cle="seances"
-            nom={t('suivi.seanceDuJour')}
+            nom={t('suivi.g_seances')}
             valeur={
               ctxJour.jour.seance.faite
                 ? ctxJour.jour.seance.minutes
@@ -276,9 +286,12 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
                 : null
             }
             detail={
-              ctxJour.jour.seance.faite && ctxJour.jour.seance.minutes ? t('suivi.seanceFaite') : null
+              !ctxJour.jour.seance.faite
+                ? t('suivi.seanceNon')
+                : ctxJour.jour.seance.minutes
+                  ? t('suivi.seanceFaite')
+                  : null
             }
-            noter={ctxJour.entrainement ? t('suivi.seancePrevue') : t('suivi.seanceNon')}
             onPress={onAjouter}
           />
           <Tuile
@@ -295,7 +308,7 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
                     })
                 : null
             }
-            noter={t('suivi.noterPoids')}
+            noter={pesee ? null : t('suivi.noterPoids')}
             onPress={onAjouter}
           />
           <Tuile
@@ -306,7 +319,7 @@ export function GraphiquesSuivi({ m, suivi, ext, style, onAjouter }) {
                 ? t('suivi.heuresN', { n: fmt(ctxJour.jour.sommeilH, lang) })
                 : null
             }
-            noter={t('suivi.noterNuit', 'Noter ma nuit')}
+            noter={ctxJour.jour.sommeilH !== undefined ? null : t('suivi.noterNuit', 'Noter ma nuit')}
             onPress={onAjouter}
           />
           {ctxJour.jour.fcRepos !== undefined ? (
@@ -539,7 +552,9 @@ const s = creerStyles(() => ({
   },
   tuileLarge: { flexBasis: '100%' },
   tuileTete: { flexDirection: 'row', alignItems: 'center' },
-  tuileNom: { flex: 1, minWidth: 0, marginLeft: ESPACE.s, fontSize: 15, fontWeight: '600', color: C.muted },
+  tuileTextes: { flex: 1, minWidth: 0, marginLeft: ESPACE.m },
+  tuileNom: { fontSize: 15, lineHeight: 19, fontWeight: '600', color: C.muted },
+  valeurLarge: { marginTop: 2 },
   tuileValeur: {
     marginTop: ESPACE.m,
     fontSize: 24,
