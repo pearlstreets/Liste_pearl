@@ -44,6 +44,7 @@
     "deleteListTitle": "Lijst verwijderen",
     "deleteListConfirm": "Deze lijst en de inhoud ervan worden verwijderd.",
     "readOnlyShared": "Gedeelde lijst · alleen-lezen",
+    "readOnlyShort": "alleen-lezen",
     "share": "Delen",
     "chooseList": "Kies een lijst",
     "myLists": "Mijn lijsten",

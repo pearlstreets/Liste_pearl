@@ -1715,7 +1715,7 @@ export default function ListScreen() {
       dicteePossible={dicteePossible} langue={langueListe} onDicteeFinie={surDicteeFinie}
       onScanCode={scanCodePossible ? () => setScanCodeOuvert(true) : undefined}
       peutAjouter={peutAjouter} libellePartage={partageEditable ? t('listeAvancee.partageModifiable')
-        : readOnly && activeShared.nommee && activeShared.owner?.name ? `${activeShared.owner.name} · ${t('listScreen.readOnlyShared', 'Liste partagée · lecture seule')}` : null}
+        : readOnly && activeShared.nommee && activeShared.owner?.name ? `${activeShared.owner.name} · ${t('listScreen.readOnlyShort', 'lecture seule')}` : null}
       suggestionsPour={suggestionsPour} onChoisirPuce={choisirPuce} titreHabituels={t('listeAvancee.habituels')}
       libelleAjouterNom={(nom) => t('listeAvancee.ajouterNom', { nom })}
       modeSelection={modeSelection} toutCoche={toutCoche} nbCoches={nbCoches}

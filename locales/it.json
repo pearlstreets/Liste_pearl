@@ -44,6 +44,7 @@
     "deleteListTitle": "Eliminare la lista",
     "deleteListConfirm": "Questa lista e il suo contenuto verranno eliminati.",
     "readOnlyShared": "Lista condivisa · sola lettura",
+    "readOnlyShort": "sola lettura",
     "share": "Condividere",
     "chooseList": "Scegliere una lista",
     "myLists": "Le mie liste",

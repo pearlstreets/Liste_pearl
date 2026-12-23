@@ -44,6 +44,7 @@
     "deleteListTitle": "Ta bort lista",
     "deleteListConfirm": "Den här listan och dess innehåll tas bort.",
     "readOnlyShared": "Delad lista · skrivskyddad",
+    "readOnlyShort": "skrivskyddad",
     "share": "Dela",
     "chooseList": "Välj en lista",
     "myLists": "Mina listor",

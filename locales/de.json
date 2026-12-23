@@ -44,6 +44,7 @@
     "deleteListTitle": "Liste löschen",
     "deleteListConfirm": "Diese Liste und ihr Inhalt werden gelöscht.",
     "readOnlyShared": "Geteilte Liste · schreibgeschützt",
+    "readOnlyShort": "schreibgeschützt",
     "share": "Teilen",
     "chooseList": "Liste auswählen",
     "myLists": "Meine Listen",

@@ -44,6 +44,7 @@
     "deleteListTitle": "ลบรายการ",
     "deleteListConfirm": "รายการนี้และเนื้อหาทั้งหมดจะถูกลบ",
     "readOnlyShared": "รายการที่แชร์ · อ่านอย่างเดียว",
+    "readOnlyShort": "อ่านอย่างเดียว",
     "share": "แชร์",
     "chooseList": "เลือกรายการ",
     "myLists": "รายการของฉัน",

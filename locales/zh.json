@@ -44,6 +44,7 @@
     "deleteListTitle": "删除清单",
     "deleteListConfirm": "此清单及其内容将被删除。",
     "readOnlyShared": "共享清单 · 只读",
+    "readOnlyShort": "只读",
     "share": "分享",
     "chooseList": "选择清单",
     "myLists": "我的清单",

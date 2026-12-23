@@ -45,6 +45,7 @@
     "deleteListTitle": "Удалить список",
     "deleteListConfirm": "Этот список и его содержимое будут удалены.",
     "readOnlyShared": "Общий список · только чтение",
+    "readOnlyShort": "только чтение",
     "share": "Поделиться",
     "chooseList": "Выбрать список",
     "myLists": "Мои списки",

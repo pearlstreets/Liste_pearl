@@ -44,6 +44,7 @@
     "deleteListTitle": "Delete list",
     "deleteListConfirm": "This list and its contents will be deleted.",
     "readOnlyShared": "Shared list · read-only",
+    "readOnlyShort": "read-only",
     "share": "Share",
     "chooseList": "Choose a list",
     "myLists": "My lists",

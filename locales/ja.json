@@ -44,6 +44,7 @@
     "deleteListTitle": "リストを削除",
     "deleteListConfirm": "このリストとその内容が削除されます。",
     "readOnlyShared": "共有リスト · 閲覧のみ",
+    "readOnlyShort": "閲覧のみ",
     "share": "共有",
     "chooseList": "リストを選択",
     "myLists": "マイリスト",
