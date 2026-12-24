@@ -3044,6 +3044,2426 @@
         "yoga-savasana": {
           "name": "Savasana",
           "tip": "Sdraiati sulla schiena, braccia rilassate, palmi verso l'alto. Chiudete gli occhi e respirate con calma."
+        },
+        "developpe-decline-barre": {
+          "name": "Panca declinata con bilanciere",
+          "tip": "Piedi ben bloccati, scendere con il bilanciere sulla parte bassa del petto. Non lasciarlo scivolare verso il collo."
+        },
+        "developpe-decline-halteres": {
+          "name": "Panca declinata con manubri",
+          "tip": "Spingere i manubri sopra la parte bassa del petto e scendere con controllo. Non lasciarli cadere a fine serie."
+        },
+        "developpe-couche-prise-neutre": {
+          "name": "Panca con manubri in presa neutra",
+          "tip": "Palmi che si guardano e gomiti vicini al corpo, spingere in verticale. Non allargare i gomiti in discesa."
+        },
+        "developpe-couche-unilateral": {
+          "name": "Panca con manubrio a un braccio",
+          "tip": "Addome contratto, spingere con un braccio senza ruotare il bacino, poi cambiare lato. Iniziare con poco peso."
+        },
+        "developpe-sol-barre": {
+          "name": "Floor press con bilanciere",
+          "tip": "Distesi a terra, scendere fino ad appoggiare piano i gomiti, poi spingere. Non farli sbattere sul pavimento."
+        },
+        "developpe-sol-halteres": {
+          "name": "Floor press con manubri",
+          "tip": "Ginocchia piegate e gomiti a circa 45 gradi dal busto, breve pausa a terra. Non rimbalzare sul pavimento."
+        },
+        "developpe-serre-halteres": {
+          "name": "Squeeze press con manubri",
+          "tip": "Schiacciare i manubri uno contro l'altro in salita e in discesa. Non allentare mai la pressione."
+        },
+        "developpe-couche-pause": {
+          "name": "Panca piana con fermo al petto",
+          "tip": "Appoggiare il bilanciere al petto, fermarsi uno o due secondi restando contratti, poi spingere. Non rilassarsi in basso."
+        },
+        "developpe-couche-prise-inversee": {
+          "name": "Panca piana con presa inversa",
+          "tip": "Palmi verso di sé e pollici attorno al bilanciere; farsi aiutare a staccarlo. Non iniziare con carichi pesanti."
+        },
+        "developpe-couche-smith": {
+          "name": "Panca piana al multipower",
+          "tip": "Posizionare la panca perché la sbarra arrivi a metà petto e regolare i fermi. Tenere i polsi dritti."
+        },
+        "developpe-incline-smith": {
+          "name": "Panca inclinata al multipower",
+          "tip": "Schienale a circa 30 gradi, sbarra verso la parte alta del petto. Se troppo inclinato, lavorano le spalle."
+        },
+        "developpe-incline-machine": {
+          "name": "Chest press inclinata convergente",
+          "tip": "Impugnature all'altezza della parte alta del petto, schiena allo schienale. Non bloccare di scatto i gomiti."
+        },
+        "developpe-decline-machine": {
+          "name": "Chest press declinata alla macchina",
+          "tip": "Impugnature davanti alla parte bassa del petto, spalle indietro, spingere in avanti e in basso. Non staccare la schiena."
+        },
+        "developpe-poulie": {
+          "name": "Chest press in piedi ai cavi",
+          "tip": "Un piede avanti e busto saldo, spingere le maniglie e avvicinarle davanti a sé. Non inarcare la schiena."
+        },
+        "developpe-couche-kettlebell": {
+          "name": "Panca piana con kettlebell",
+          "tip": "Polsi dritti, la palla appoggiata all'avambraccio, gomiti a 45 gradi. Prendere e posare i pesi con cautela."
+        },
+        "ecarte-incline-halteres": {
+          "name": "Croci su panca inclinata",
+          "tip": "Gomiti leggermente flessi, aprire le braccia ad arco fino a sentire l'allungamento. Non scendere sotto le spalle."
+        },
+        "ecarte-decline-halteres": {
+          "name": "Croci su panca declinata",
+          "tip": "Piedi bloccati, aprire le braccia ad arco e richiuderle sopra la parte bassa del petto. Carico leggero per le spalle."
+        },
+        "ecarte-sol-halteres": {
+          "name": "Croci a terra con manubri",
+          "tip": "Distesi a terra, aprire le braccia fino a sfiorare il pavimento con i gomiti e richiudere. Non lasciarle cadere."
+        },
+        "ecarte-poulie-basse": {
+          "name": "Croci ai cavi bassi",
+          "tip": "Partire con le mani in basso e salire ad arco fino al petto. Non alzare le spalle né piegare di più le braccia."
+        },
+        "ecarte-poulie-haute": {
+          "name": "Croci ai cavi alti",
+          "tip": "Busto un po' inclinato, portare le mani in basso davanti al bacino. Mantenere l'angolo dei gomiti, senza slancio."
+        },
+        "ecarte-poulie-couche": {
+          "name": "Croci ai cavi su panca",
+          "tip": "Panca al centro tra i cavi bassi, chiudere le braccia sopra il petto. Frenare bene il ritorno."
+        },
+        "ecarte-elastique": {
+          "name": "Croci con elastico",
+          "tip": "Elastico ancorato dietro, chiudere le braccia quasi tese davanti al petto. Non farsi tirare indietro."
+        },
+        "ecarte-anneaux": {
+          "name": "Croci agli anelli",
+          "tip": "Corpo rigido, aprire le braccia con gomiti morbidi e richiudere. Impegnativo per le spalle: iniziare quasi in piedi."
+        },
+        "presse-svend": {
+          "name": "Svend press",
+          "tip": "Schiacciare il peso tra i palmi e distendere le braccia dal petto. Spalle basse, senza allentare la pressione."
+        },
+        "pompes-larges": {
+          "name": "Piegamenti a presa larga",
+          "tip": "Mani molto più larghe delle spalle, corpo allineato. Non aprire i gomiti a croce e non lasciar cedere il bacino."
+        },
+        "pompes-inclinees": {
+          "name": "Piegamenti inclinati",
+          "tip": "Mani su una panca stabile, portare il petto verso il bordo con il corpo dritto. Non piegarsi sulle anche."
+        },
+        "pompes-mur": {
+          "name": "Piegamenti al muro",
+          "tip": "Mani al muro all'altezza delle spalle e piedi indietro, avvicinare il petto in blocco. Non spingere avanti la testa."
+        },
+        "pompes-lestees": {
+          "name": "Piegamenti zavorrati",
+          "tip": "Gilet o zaino ben fissato in alto sulla schiena, addome contratto. Fermarsi se la zona lombare cede."
+        },
+        "pompes-elastique": {
+          "name": "Piegamenti con elastico",
+          "tip": "Elastico sulla parte alta della schiena, fermato sotto i palmi. Spingere fino in cima ed evitare che salga sul collo."
+        },
+        "pompes-poignees": {
+          "name": "Piegamenti sulle maniglie",
+          "tip": "Maniglie stabili e polsi dritti, scendere con il petto tra di esse. Non forzare la profondità se la spalla tira."
+        },
+        "pompes-anneaux": {
+          "name": "Piegamenti agli anelli",
+          "tip": "Corpo in plank e anelli vicini alle costole, ruotarli un po' in fuori in alto. Non andare di fretta: controllare il tremolio."
+        },
+        "pompes-claquees": {
+          "name": "Piegamenti con battito di mani",
+          "tip": "Spingere forte, battere le mani e atterrare a gomiti flessi. Prima padroneggiare quelli classici: i polsi subiscono l'urto."
+        },
+        "pompes-spiderman": {
+          "name": "Piegamenti Spiderman",
+          "tip": "Scendendo, portare un ginocchio verso il gomito dello stesso lato, poi cambiare lato. Non far cedere il bacino."
+        },
+        "pompes-rotation": {
+          "name": "Piegamenti a T",
+          "tip": "In alto ruotare e stendere un braccio al soffitto, poi cambiare lato. Tenere la spalla d'appoggio sopra la mano."
+        },
+        "pompes-decalees": {
+          "name": "Piegamenti a mani sfalsate",
+          "tip": "Una mano avanti e una indietro, spingere con il bacino allineato, poi invertire le mani. Non torcere il busto."
+        },
+        "pompes-hindoues": {
+          "name": "Piegamenti indù",
+          "tip": "Partire con il bacino alto, passare col petto vicino a terra e sollevare il busto. Lentamente, senza forzare i lombari."
+        },
+        "pompes-une-main": {
+          "name": "Piegamenti a un braccio",
+          "tip": "Piedi larghi, mano sotto la spalla, core ben saldo, poi cambiare lato. È avanzato: progredire prima in inclinato."
+        },
+        "pompes-pseudo-planche": {
+          "name": "Pseudo planche push-up",
+          "tip": "Mani all'altezza della vita, dita in fuori, spalle oltre le mani. Avanzare gradualmente per tutelare polsi e spalle."
+        },
+        "pompes-lentes": {
+          "name": "Piegamenti con discesa lenta",
+          "tip": "Scendere in tre-cinque secondi fin quasi a terra, poi risalire con decisione. Non lasciar cedere il bacino."
+        },
+        "pompes-tenues": {
+          "name": "Tenuta bassa del piegamento",
+          "tip": "Tenere il petto a pochi centimetri da terra, gomiti vicini e addome contratto. Non trattenere il respiro."
+        },
+        "dips-lestes": {
+          "name": "Dip zavorrati",
+          "tip": "Cintura con peso ben fissata, busto un po' avanti, scendere fino all'angolo retto. Più in basso le spalle soffrono."
+        },
+        "dips-machine": {
+          "name": "Dip assistiti alla macchina",
+          "tip": "Più contrappeso significa più aiuto. Ginocchia sul supporto e spalle basse, controllare salita e discesa."
+        },
+        "dips-anneaux": {
+          "name": "Dip agli anelli",
+          "tip": "Stabilizzarsi a braccia tese con anelli vicini, poi scendere. Molto duro per le spalle: prima padroneggiare le parallele."
+        },
+        "tractions-larges": {
+          "name": "Trazioni a presa larga",
+          "tip": "Mani più larghe delle spalle, portare i gomiti verso le costole. Non tirare dietro la nuca e non oscillare."
+        },
+        "tractions-neutres": {
+          "name": "Trazioni a presa neutra",
+          "tip": "Palmi che si guardano, partire a braccia tese e portare il mento sopra le mani. Non alzare le spalle alle orecchie."
+        },
+        "tractions-lestees": {
+          "name": "Trazioni zavorrate",
+          "tip": "Zavorra alla cintura, core saldo, salire senza oscillare e scendere piano. Aumentare solo con ripetizioni pulite."
+        },
+        "tractions-commando": {
+          "name": "Trazioni commando",
+          "tip": "Di fianco sotto la sbarra, una mano davanti all'altra, portare la testa ai lati alternati. Cambiare anche la mano avanti."
+        },
+        "tractions-archer": {
+          "name": "Trazioni archer",
+          "tip": "Presa larga, salire verso una mano tenendo l'altro braccio quasi teso, poi cambiare lato. Avanzato: attenzione ai gomiti."
+        },
+        "tractions-equerre": {
+          "name": "Trazioni in squadra",
+          "tip": "Gambe tese in orizzontale, salire senza lasciarle scendere. Piegare le ginocchia se anche o zona lombare faticano troppo."
+        },
+        "tractions-serviette": {
+          "name": "Trazioni con asciugamano",
+          "tip": "Asciugamani robusti sulla sbarra, stringere forte e tirare i gomiti in basso. Controllare il tessuto e scendere prima di scivolare."
+        },
+        "tractions-poitrine": {
+          "name": "Trazioni petto alla sbarra",
+          "tip": "Tirare forte aprendo il petto, gomiti indietro, fino a toccare la sbarra. Niente slanci né mento proteso."
+        },
+        "tractions-tenues": {
+          "name": "Tenuta con mento sopra la sbarra",
+          "tip": "Salire con un appoggio e tenere il mento sopra, spalle basse e addome saldo. Scendere piano, senza mollare di colpo."
+        },
+        "tractions-anneaux": {
+          "name": "Trazioni agli anelli",
+          "tip": "Lasciare ruotare liberi gli anelli salendo, gomiti verso le costole. Restare contratti per non oscillare."
+        },
+        "tractions-machine-assistees": {
+          "name": "Trazioni assistite alla macchina",
+          "tip": "Scegliere l'aiuto che consente ripetizioni complete, petto verso la sbarra. Non lasciarsi cadere in basso."
+        },
+        "muscle-up": {
+          "name": "Muscle-up alla sbarra",
+          "tip": "Tirare la sbarra verso il bacino e ribaltare il petto oltre. Molto avanzato: prima trazioni e dip solidi, per le spalle."
+        },
+        "montee-corde": {
+          "name": "Salita alla fune",
+          "tip": "Bloccare la fune con i piedi, spingere con le gambe e tirare. Conservare forza per scendere, senza scivolare."
+        },
+        "tirage-vertical-serre": {
+          "name": "Lat machine presa stretta",
+          "tip": "Portare la maniglia stretta alla parte alta del petto, gomiti lungo i fianchi. Non buttarsi indietro."
+        },
+        "tirage-vertical-neutre": {
+          "name": "Lat machine presa neutra",
+          "tip": "Palmi che si guardano, abbassare prima le scapole poi tirare con i gomiti. Risalire senza strappi."
+        },
+        "tirage-vertical-supination": {
+          "name": "Lat machine presa inversa",
+          "tip": "Palmi verso di sé alla larghezza delle spalle, barra alla parte alta del petto. Non piegare i polsi."
+        },
+        "tirage-vertical-unilateral": {
+          "name": "Lat machine a un braccio",
+          "tip": "Portare il gomito verso il fianco senza inclinare il busto, controllare il ritorno e cambiare lato."
+        },
+        "tirage-vertical-machine": {
+          "name": "Lat machine convergente",
+          "tip": "Cosce bloccate, tirare le impugnature in basso verso il corpo stringendo la schiena. Non staccarsi dal sedile."
+        },
+        "tirage-horizontal-large": {
+          "name": "Pulley basso presa larga",
+          "tip": "Portare la barra alla base del petto, gomiti larghi e scapole strette. Non dondolare il busto indietro."
+        },
+        "tirage-horizontal-unilateral": {
+          "name": "Pulley basso a un braccio",
+          "tip": "Tirare la maniglia verso la vita senza ruotare il busto, allungarsi nel ritorno e cambiare lato."
+        },
+        "tirage-vertical-elastique": {
+          "name": "Lat pulldown con elastico",
+          "tip": "Elastico fissato saldamente in alto, in ginocchio, tirare i gomiti verso le costole. Non far salire le spalle."
+        },
+        "pullover-machine": {
+          "name": "Pullover alla macchina",
+          "tip": "Allineare il perno alle spalle e spingere ad arco con i gomiti. Tornare solo fin dove le spalle stanno comode."
+        },
+        "pullover-barre": {
+          "name": "Pullover con bilanciere",
+          "tip": "Distesi su panca, portare il bilanciere dietro la testa a gomiti morbidi. Carico leggero, senza forzare le spalle."
+        },
+        "pullover-elastique": {
+          "name": "Pullover con elastico",
+          "tip": "In piedi davanti all'elastico alto, abbassare le braccia tese fino alle cosce. Non piegare i gomiti né inarcarsi."
+        },
+        "rowing-pendlay": {
+          "name": "Rematore Pendlay",
+          "tip": "Schiena piatta quasi parallela a terra, tirare con decisione alle costole e riappoggiare. Non curvare la zona lombare."
+        },
+        "rowing-barre-supination": {
+          "name": "Rematore Yates",
+          "tip": "Busto a circa 45 gradi e presa supina, portare il bilanciere all'ombelico. Schiena salda, senza tirare di soli bicipiti."
+        },
+        "rowing-t-bar": {
+          "name": "Rematore T-bar",
+          "tip": "A cavallo della barra, bacino indietro e schiena piatta, tirare verso il petto. Ridurre il carico se i lombari cedono."
+        },
+        "rowing-t-bar-appui": {
+          "name": "T-bar row con appoggio al petto",
+          "tip": "Petto sul cuscino, portare i gomiti indietro e stringere le scapole. Non staccare il busto per barare."
+        },
+        "developpe-haltere-un-bras": {
+          "name": "Distensioni in piedi con un manubrio",
+          "tip": "Contrarre l'addome e spingere il manubrio sopra la spalla. Non inclinare il busto di lato. Cambiare lato."
+        },
+        "developpe-arnold": {
+          "name": "Arnold press",
+          "tip": "Partire con i palmi rivolti verso di sé e ruotarli salendo. Muoversi in modo fluido senza inarcare la zona lombare."
+        },
+        "developpe-epaules-machine": {
+          "name": "Shoulder press alla macchina",
+          "tip": "Regolare il sedile con le impugnature all'altezza delle spalle. Spingere senza staccare la schiena dallo schienale."
+        },
+        "developpe-epaules-smith": {
+          "name": "Lento avanti seduto al multipower",
+          "tip": "Abbassare il bilanciere al mento con i gomiti sotto i polsi. Non scendere oltre se le spalle tirano."
+        },
+        "developpe-epaules-poulie": {
+          "name": "Shoulder press al cavo basso",
+          "tip": "Partire con le maniglie alle spalle e spingere in alto senza sollevare le spalle. Tenere le costole abbassate."
+        },
+        "developpe-epaules-elastique": {
+          "name": "Shoulder press con elastico",
+          "tip": "In piedi sull'elastico, spingere le mani sopra la testa. Controllare la discesa senza farsi tirare dall'elastico."
+        },
+        "developpe-landmine": {
+          "name": "Landmine press",
+          "tip": "Spingere l'estremità del bilanciere in alto e in avanti con l'addome contratto. Non inarcare la schiena. Cambiare lato."
+        },
+        "developpe-assis-sol": {
+          "name": "Z press",
+          "tip": "Seduti a terra a gambe tese, spingere restando dritti. Esercizio avanzato: iniziare leggeri per non sovraccaricare la zona lombare."
+        },
+        "developpe-kettlebell-inversee": {
+          "name": "Press bottoms-up con kettlebell",
+          "tip": "Tenere la kettlebell capovolta, presa forte, polso dritto, e spingere lentamente. Usare un carico leggero: può ribaltarsi."
+        },
+        "rotation-cubaine": {
+          "name": "Cuban press",
+          "tip": "Portare i gomiti all'altezza delle spalle, ruotare gli avambracci in alto e spingere. Carico molto leggero per le spalle."
+        },
+        "elevations-laterales-machine": {
+          "name": "Alzate laterali alla macchina",
+          "tip": "Spingere i cuscinetti con i gomiti fino all'altezza delle spalle. Non sollevare le spalle verso le orecchie."
+        },
+        "elevations-laterales-assis": {
+          "name": "Alzate laterali da seduti",
+          "tip": "Seduti e dritti, sollevare i manubri ai lati con i gomiti leggermente flessi. Non slanciarsi con il busto."
+        },
+        "elevations-laterales-inclinees": {
+          "name": "Alzata laterale inclinata con appoggio",
+          "tip": "Reggersi a un sostegno, inclinarsi e alzare il braccio libero all'altezza della spalla. Senza slancio. Cambiare lato."
+        },
+        "elevations-laterales-allonge": {
+          "name": "Alzata laterale sdraiati sul fianco",
+          "tip": "Sdraiati sul fianco, alzare il braccio superiore quasi teso fino a metà altezza. Non ruotare il busto. Cambiare lato."
+        },
+        "elevations-frontales-halteres": {
+          "name": "Alzate frontali con manubri",
+          "tip": "Sollevare i manubri davanti fino alle spalle con i gomiti appena flessi. Non dondolare all'indietro."
+        },
+        "elevations-frontales-barre": {
+          "name": "Alzate frontali con bilanciere",
+          "tip": "Con presa prona, sollevare il bilanciere al massimo all'altezza degli occhi. Addome contratto, niente slancio."
+        },
+        "elevations-frontales-poulie": {
+          "name": "Alzate frontali al cavo",
+          "tip": "Di spalle al cavo basso, portare maniglia o corda all'altezza delle spalle. Scendere piano senza inclinarsi."
+        },
+        "elevations-frontales-elastique": {
+          "name": "Alzate frontali con elastico",
+          "tip": "Piedi sull'elastico, portare le braccia avanti fino alle spalle. Non inarcare la schiena e rallentare il ritorno."
+        },
+        "elevations-scapulaires": {
+          "name": "Alzate a V sul piano scapolare",
+          "tip": "Sollevare i manubri a V, braccia a 30 gradi in avanti, pollici in alto. Fermarsi alle spalle senza sollevarle."
+        },
+        "elevations-y-poulie": {
+          "name": "Alzate a Y ai cavi",
+          "tip": "Con i cavi incrociati, portare le braccia a Y sopra la testa. Carico leggero e costole abbassate."
+        },
+        "oiseau-poulie": {
+          "name": "Aperture inverse ai cavi",
+          "tip": "Incrociare i cavi e aprire le braccia quasi tese fino alla linea della schiena. Non stringere troppo le scapole."
+        },
+        "oiseau-machine": {
+          "name": "Reverse pec deck",
+          "tip": "Petto contro lo schienale, aprire le braccia all'altezza delle spalle. Non staccare il busto per darsi slancio."
+        },
+        "oiseau-banc-incline": {
+          "name": "Alzate posteriori su panca inclinata",
+          "tip": "Petto sulla panca, aprire i manubri di lato con i gomiti morbidi. Tenere il collo allineato."
+        },
+        "ecartement-elastique": {
+          "name": "Band pull-apart",
+          "tip": "Braccia tese davanti al petto, allargare l'elastico fino a toccare il torace. Non sollevare le spalle."
+        },
+        "face-pull-elastique": {
+          "name": "Face pull con elastico",
+          "tip": "Fissare l'elastico all'altezza del viso e tirare verso la fronte con i gomiti alti. Non inarcare la zona lombare."
+        },
+        "rowing-coudes-ouverts": {
+          "name": "Rematore a gomiti larghi",
+          "tip": "Busto flesso e schiena piatta, tirare aprendo i gomiti ad angolo retto. Non sollevare il busto."
+        },
+        "tirage-menton-barre": {
+          "name": "Tirate al mento con bilanciere",
+          "tip": "Presa piuttosto larga, gomiti non oltre l'altezza delle spalle. Fermarsi se la spalla pizzica."
+        },
+        "tirage-menton-halteres": {
+          "name": "Tirate al mento con manubri",
+          "tip": "Sollevare i manubri vicino al corpo guidando con i gomiti. Non superare l'altezza delle spalle."
+        },
+        "tirage-menton-poulie": {
+          "name": "Tirate al mento al cavo",
+          "tip": "Dal cavo basso, portare la barra alla parte alta del petto. Restare dritti, senza strappi."
+        },
+        "rotation-externe-poulie": {
+          "name": "Rotazione esterna al cavo",
+          "tip": "Gomito al fianco a 90 gradi, ruotare l'avambraccio verso l'esterno. Carico leggero. Cambiare lato."
+        },
+        "rotation-externe-elastique": {
+          "name": "Rotazione esterna con elastico",
+          "tip": "Tenere un asciugamano tra gomito e fianco e aprire piano l'avambraccio. Non ruotare il busto. Cambiare lato."
+        },
+        "rotation-externe-haltere": {
+          "name": "Rotazione esterna sul fianco",
+          "tip": "Sul fianco, gomito appoggiato al costato, alzare un manubrio leggero senza staccare il gomito. Cambiare lato."
+        },
+        "rotation-interne-poulie": {
+          "name": "Rotazione interna al cavo",
+          "tip": "Gomito al fianco, portare la maniglia verso l'addome senza ruotare il busto. Carico moderato. Cambiare lato."
+        },
+        "rotation-interne-elastique": {
+          "name": "Rotazione interna con elastico",
+          "tip": "Fissare l'elastico di lato e portare l'avambraccio davanti all'addome, gomito fermo. Tornare piano. Cambiare lato."
+        },
+        "equilibre-mur": {
+          "name": "Verticale al muro",
+          "tip": "Spingere il pavimento e contrarre glutei e addome. Avanzato: scendere prima di cedere, per spalle e collo."
+        },
+        "marche-au-mur": {
+          "name": "Wall walk",
+          "tip": "Dal plank salire con i piedi sul muro avvicinando le mani. Restare compatti e scendere con controllo."
+        },
+        "pompes-equilibre-mur": {
+          "name": "Piegamenti in verticale al muro",
+          "tip": "Scendere piano con la testa tra le mani, gomiti avanti. Molto avanzato: usare un cuscino e non caricare il collo."
+        },
+        "pompes-dauphin": {
+          "name": "Piegamenti del delfino",
+          "tip": "Sugli avambracci a bacino alto, portare la testa oltre le mani e tornare. Non allargare i gomiti."
+        },
+        "cercles-bras": {
+          "name": "Piccoli cerchi con le braccia",
+          "tip": "Braccia tese in fuori, disegnare piccoli cerchi nei due sensi. Tenere le spalle basse."
+        },
+        "halo-kettlebell": {
+          "name": "Halo con kettlebell",
+          "tip": "Far girare la kettlebell intorno alla testa con i gomiti stretti. Muoversi piano tenendo fermo il collo."
+        },
+        "releve-turc": {
+          "name": "Alzata turca",
+          "tip": "Guardare la kettlebell, braccio bloccato, e alzarsi per fasi. Movimento tecnico: impararlo prima senza peso."
+        },
+        "arrache-kettlebell": {
+          "name": "Strappo con kettlebell",
+          "tip": "Spingere con le anche e in alto infilare la mano per evitare il colpo al polso. Schiena piatta. Cambiare lato."
+        },
+        "epaule-developpe-kettlebell": {
+          "name": "Girata e spinta con kettlebell",
+          "tip": "Portare la kettlebell alla spalla col gomito vicino, poi spingere. Addome contratto, non inarcarsi. Cambiare lato."
+        },
+        "arrache-haltere": {
+          "name": "Strappo con un manubrio",
+          "tip": "Partire a bacino basso, spingere con le gambe e tenere il manubrio vicino fino in alto. Schiena piatta. Cambiare lato."
+        },
+        "epaule-developpe-halteres": {
+          "name": "Girata e spinta con manubri",
+          "tip": "Portare i manubri alle spalle con la spinta delle anche, poi distendere. Mai tirare con la schiena curva."
+        },
+        "epaule-jete": {
+          "name": "Slancio (clean and jerk)",
+          "tip": "Girare il bilanciere al petto, stabilizzarsi e spingere con le gambe. Molto tecnico: impararlo con un istruttore."
+        },
+        "arrache-barre": {
+          "name": "Strappo con bilanciere",
+          "tip": "Presa larga, bilanciere vicino, portarlo sopra la testa in un solo gesto. Molto tecnico per le spalle: farsi seguire."
+        },
+        "curl-barre-ez": {
+          "name": "Curl con bilanciere EZ",
+          "tip": "Gomiti fermi ai fianchi, salire senza dondolare e scendere fino a braccia quasi tese."
+        },
+        "curl-prise-large": {
+          "name": "Curl con bilanciere a presa larga",
+          "tip": "Mani più larghe delle spalle, salire senza portare avanti i gomiti. Tenere i polsi dritti."
+        },
+        "curl-prise-serree": {
+          "name": "Curl con bilanciere a presa stretta",
+          "tip": "Mani più strette delle spalle, gomiti fermi. Non spingere col bacino per chiudere la ripetizione."
+        },
+        "curl-pupitre-barre": {
+          "name": "Curl su panca Scott con bilanciere",
+          "tip": "Ascelle contro il cuscino, salire e scendere lentamente. Non distendere di scatto i gomiti in basso."
+        },
+        "curl-pupitre-haltere": {
+          "name": "Curl su panca Scott a un braccio",
+          "tip": "Braccio ben appoggiato al cuscino, salire senza staccare il gomito. Frenare la discesa. Cambiare lato."
+        },
+        "curl-machine": {
+          "name": "Curl alla macchina",
+          "tip": "Allineare i gomiti al perno e tenere ferma la schiena. Non staccare le braccia dal cuscino."
+        },
+        "curl-concentre": {
+          "name": "Curl di concentrazione",
+          "tip": "Seduti, gomito contro l'interno coscia, salire verso la spalla senza muovere il braccio. Cambiare lato."
+        },
+        "curl-araignee": {
+          "name": "Spider curl",
+          "tip": "Petto sulla panca inclinata, braccia a penzoloni, salire con i manubri. Non portare indietro i gomiti."
+        },
+        "curl-zottman": {
+          "name": "Curl Zottman",
+          "tip": "Salire con i palmi in su, ruotare in cima e scendere con i palmi in giù. Scegliere un peso controllabile."
+        },
+        "curl-alterne": {
+          "name": "Curl alternato con supinazione",
+          "tip": "Salire un braccio alla volta ruotando il palmo verso l'alto. Tenere il busto fermo, senza torsioni."
+        },
+        "curl-marteau-croise": {
+          "name": "Curl a martello incrociato",
+          "tip": "Portare il manubrio verso la spalla opposta, pollice in alto. Non ruotare il busto, gomito vicino."
+        },
+        "curl-marteau-corde": {
+          "name": "Curl a martello con corda",
+          "tip": "Cavo basso, palmi uno di fronte all'altro, salire con i gomiti fermi. Non inclinarsi indietro."
+        },
+        "curl-barre-corps": {
+          "name": "Drag curl",
+          "tip": "Far scorrere il bilanciere lungo il busto portando indietro i gomiti. Non alzare le spalle."
+        },
+        "curl-21": {
+          "name": "Curl 21",
+          "tip": "Eseguire 7 ripetizioni nella metà bassa, 7 in quella alta e 7 complete. Carico leggero, senza dondolare."
+        },
+        "curl-tenu": {
+          "name": "Curl isometrico a metà corsa",
+          "tip": "Tenere gli avambracci paralleli al suolo, gomiti ai fianchi. Respirare senza inarcare la schiena."
+        },
+        "curl-poulie-haute": {
+          "name": "Curl ai cavi alti",
+          "tip": "Braccia a croce, gomiti all'altezza delle spalle, portare le mani verso la testa. Muovere solo gli avambracci."
+        },
+        "curl-poulie-derriere": {
+          "name": "Curl al cavo dietro il corpo",
+          "tip": "Di spalle al cavo basso, gomito dietro il busto, salire. Tenere la spalla ferma. Cambiare lato."
+        },
+        "curl-poulie-allonge": {
+          "name": "Curl al cavo da sdraiati",
+          "tip": "Supini davanti al cavo basso, gomiti a terra, portare su la barra. Non sollevare il bacino."
+        },
+        "curl-kettlebell": {
+          "name": "Curl con kettlebell",
+          "tip": "Impugnare il manico o i lati, gomiti stretti, e salire senza slancio. Tenere saldi i polsi."
+        },
+        "curl-marteau-elastique": {
+          "name": "Curl a martello con elastico",
+          "tip": "Piedi sull'elastico, palmi affacciati, portare su le mani. Gomiti fermi e ritorno controllato."
+        },
+        "curl-sangles": {
+          "name": "Curl in sospensione",
+          "tip": "Inclinati indietro col corpo compatto, portare le mani alla fronte a gomiti alti. Non far cedere il bacino."
+        },
+        "tractions-supination-lestees": {
+          "name": "Trazioni supine zavorrate",
+          "tip": "Palmi verso di sé, portare il mento sopra la sbarra. Aumentare la zavorra gradualmente per gomiti e spalle."
+        },
+        "tractions-supination-negatives": {
+          "name": "Trazioni supine negative",
+          "tip": "Saltare col mento sopra la sbarra e scendere in 3-5 secondi. Non lasciarsi cadere in fondo."
+        },
+        "barre-front-halteres": {
+          "name": "French press sdraiati con manubri",
+          "tip": "Sdraiati, braccia verticali, flettere i gomiti portando i manubri accanto alle tempie. Non allargare i gomiti."
+        },
+        "squat-ceinture": {
+          "name": "Belt squat",
+          "tip": "Cintura sui fianchi, scendere tenendo il busto eretto. Non aiutarsi tirando le maniglie con le braccia."
+        },
+        "presse-horizontale": {
+          "name": "Pressa orizzontale",
+          "tip": "Zona lombare aderente allo schienale, spingere con tutto il piede. Non bloccare di scatto le ginocchia a fine corsa."
+        },
+        "presse-une-jambe": {
+          "name": "Pressa a una gamba",
+          "tip": "Piede al centro della pedana, ginocchio in linea con il piede. Non ruotare il bacino. Cambiare lato."
+        },
+        "leg-extension-une-jambe": {
+          "name": "Leg extension monopodalica",
+          "tip": "Distendere la gamba con controllo e frenare la discesa. Non staccare l'anca dal sedile. Cambiare lato."
+        },
+        "leg-extension-poulie": {
+          "name": "Estensione della gamba al cavo basso",
+          "tip": "Cavigliera agganciata, coscia ferma, distendere il ginocchio. Non slanciare la gamba con l'anca. Cambiare lato."
+        },
+        "leg-extension-elastique": {
+          "name": "Leg extension con elastico",
+          "tip": "Seduti, elastico alla caviglia, distendere il ginocchio e tornare lentamente. Non lasciare che l'elastico scatti indietro."
+        },
+        "squat-halteres": {
+          "name": "Squat con manubri lungo i fianchi",
+          "tip": "Manubri ai lati, petto aperto, spingere sui talloni. Non incurvare la schiena scendendo."
+        },
+        "squat-talons-sureleves": {
+          "name": "Goblet squat con talloni rialzati",
+          "tip": "Talloni sui dischi, manubrio al petto, ginocchia in avanti. Non lasciare che le ginocchia cedano verso l'interno."
+        },
+        "squat-double-kettlebell": {
+          "name": "Front squat con due kettlebell",
+          "tip": "Kettlebell in posizione rack, gomiti stretti e addome contratto. Non lasciare che il busto cada in avanti."
+        },
+        "squat-saute": {
+          "name": "Squat con salto",
+          "tip": "Scendere, saltare e atterrare morbidi sugli avampiedi con le ginocchia flesse. Non ricadere a gambe rigide."
+        },
+        "squat-pulse": {
+          "name": "Squat pulsato",
+          "tip": "Restare in basso e risalire solo di pochi centimetri, con controllo. Non rimbalzare sulle ginocchia."
+        },
+        "squat-sissy": {
+          "name": "Sissy squat",
+          "tip": "In punta di piedi, ginocchia in avanti e anche aperte, con un appoggio. Progredire molto gradualmente se le ginocchia sono sensibili."
+        },
+        "squat-mur": {
+          "name": "Sedia al muro",
+          "tip": "Schiena contro il muro, cosce quasi orizzontali, ginocchia sopra le caviglie. Respirare e non appoggiare le mani sulle cosce."
+        },
+        "squat-pistol": {
+          "name": "Pistol squat",
+          "tip": "Gamba libera tesa in avanti, scendere lentamente con il tallone a terra. È avanzato: all'inizio usare un appoggio. Cambiare lato."
+        },
+        "squat-crevette": {
+          "name": "Shrimp squat",
+          "tip": "Afferrare il piede dietro e portare quel ginocchio verso terra inclinando un po' il busto. Avanzato: usare un cuscino. Cambiare lato."
+        },
+        "squat-patineur": {
+          "name": "Skater squat",
+          "tip": "Gamba libera piegata dietro, il ginocchio sfiora il suolo, braccia avanti. Non appoggiare il piede posteriore. Cambiare lato."
+        },
+        "assis-debout-une-jambe": {
+          "name": "Alzata dalla panca su una gamba",
+          "tip": "Dalla panca, inclinare il busto e spingere sul tallone. Non lasciarsi cadere sulla seduta. Cambiare lato."
+        },
+        "squat-sangles": {
+          "name": "Squat assistito in sospensione",
+          "tip": "Cinghie in tensione, sedersi bene indietro e risalire con le gambe. Non tirarsi su con le braccia."
+        },
+        "extension-genoux-sol": {
+          "name": "Reverse nordic curl",
+          "tip": "In ginocchio, anche distese, inclinarsi indietro in blocco. Iniziare con poco raggio: è molto impegnativo per le ginocchia."
+        },
+        "fentes-barre": {
+          "name": "Affondi con bilanciere",
+          "tip": "Bilanciere sui trapezi, passo ampio e ginocchio dietro verso terra. Busto eretto, il ginocchio davanti non va verso l'interno."
+        },
+        "fentes-arriere": {
+          "name": "Affondo indietro",
+          "tip": "Fare un passo ampio indietro e scendere in verticale con il peso sul piede davanti. Non sbattere il ginocchio a terra."
+        },
+        "fentes-arriere-halteres": {
+          "name": "Affondi indietro con manubri",
+          "tip": "Manubri ai lati, arretrare e spingere sul tallone davanti. Non inclinare il busto di lato."
+        },
+        "fentes-marchees": {
+          "name": "Affondi camminati",
+          "tip": "Avanzare alternando le gambe, ginocchio in linea con il piede. Evitare passi troppo corti che caricano il ginocchio."
+        },
+        "fentes-marchees-halteres": {
+          "name": "Affondi camminati con manubri",
+          "tip": "Braccia distese, spalle basse, concatenare i passi con controllo. Non affrettarsi quando arriva la fatica."
+        },
+        "fentes-sautees": {
+          "name": "Affondi saltati",
+          "tip": "Saltare, cambiare gamba e atterrare morbidi a ginocchia flesse. Provarli solo se gli affondi sono già stabili."
+        },
+        "fentes-smith": {
+          "name": "Affondi al multipower",
+          "tip": "Gambe in ampia posizione sfalsata sotto la barra, scendere dritti. Non tenere il piede davanti troppo vicino."
+        },
+        "fentes-kettlebell": {
+          "name": "Affondi con kettlebell",
+          "tip": "Kettlebell al petto, gomiti bassi, passo controllato. Non lasciare che il peso trascini il busto in avanti."
+        },
+        "squat-fendu": {
+          "name": "Split squat",
+          "tip": "Piedi sfalsati e fermi, portare il ginocchio dietro verso terra in verticale. Non caricare la gamba dietro. Cambiare lato."
+        },
+        "squat-fendu-halteres": {
+          "name": "Split squat con manubri",
+          "tip": "Manubri ai lati, busto leggermente inclinato, tallone davanti a terra. Non far oscillare i pesi. Cambiare lato."
+        },
+        "squat-bulgare-barre": {
+          "name": "Squat bulgaro con bilanciere",
+          "tip": "Piede dietro sulla panca, bilanciere sui trapezi, scendere con controllo. Iniziare leggeri per l'equilibrio. Cambiare lato."
+        },
+        "montees-banc": {
+          "name": "Step up su panca",
+          "tip": "Appoggiare tutto il piede sulla panca e spingere con quella gamba. Non darsi slancio con la gamba a terra."
+        },
+        "montees-banc-halteres": {
+          "name": "Step up con manubri",
+          "tip": "Manubri ai lati, salire a busto eretto e scendere lentamente. Controllare prima che la panca sia stabile."
+        },
+        "descente-marche": {
+          "name": "Discesa lenta dal gradino",
+          "tip": "In piedi sul gradino, abbassare lentamente l'altro tallone. Tenere il ginocchio in linea con il piede. Cambiare lato."
+        },
+        "saut-boite": {
+          "name": "Box jump",
+          "tip": "Saltare e atterrare con entrambi i piedi e ginocchia morbide, poi scendere camminando. Scegliere un'altezza sicura."
+        },
+        "saut-longueur": {
+          "name": "Salto in lungo da fermo",
+          "tip": "Slanciare le braccia, spingere forte in avanti e atterrare a ginocchia flesse. Non cadere sui talloni a gambe tese."
+        },
+        "squat-developpe-barre": {
+          "name": "Thruster con bilanciere",
+          "tip": "Dal front squat salire e spingere sopra la testa in un unico gesto. Addome teso, non inarcare la zona lombare in alto."
+        },
+        "squat-developpe-halteres": {
+          "name": "Thruster con manubri",
+          "tip": "Manubri alle spalle, accosciare e spingere sopra la testa in un unico slancio. Coste chiuse, senza inarcare."
+        },
+        "lancer-ballon-mur": {
+          "name": "Wall ball",
+          "tip": "Palla al petto, squat, lanciarla al bersaglio e riprenderla scendendo. Non riceverla a braccia rigide."
+        },
+        "epaule-barre": {
+          "name": "Girata al petto di potenza",
+          "tip": "Schiena piatta, estensione esplosiva delle anche e gomiti subito avanti. È tecnica: impararla a bilanciere scarico."
+        },
+        "souleve-roumain-une-jambe": {
+          "name": "Stacco rumeno a una gamba",
+          "tip": "Inclinare il busto mentre la gamba libera va dietro, bacino parallelo al suolo. Non curvare la schiena. Cambiare lato."
+        },
+        "souleve-roumain-une-jambe-haltere": {
+          "name": "Stacco rumeno a una gamba con manubrio",
+          "tip": "Manubrio nella mano opposta alla gamba d'appoggio, farlo scorrere vicino alla gamba. Non ruotare il bacino. Cambiare lato."
+        },
+        "souleve-roumain-decale": {
+          "name": "Stacco rumeno B-stance",
+          "tip": "Punta dietro appoggiata leggermente, peso sulla gamba davanti, anche indietro. Schiena piatta. Cambiare lato."
+        },
+        "souleve-roumain-kettlebell": {
+          "name": "Stacco rumeno con kettlebell",
+          "tip": "Kettlebell tra i piedi, anche indietro poi contrarre i glutei. Non trasformarlo in uno squat e non curvare la schiena."
+        },
+        "souleve-roumain-poulie": {
+          "name": "Stacco rumeno al cavo",
+          "tip": "Di fronte al cavo, portare le anche indietro e poi spingerle avanti. Non tirare con le braccia né con la zona lombare."
+        },
+        "souleve-roumain-smith": {
+          "name": "Stacco rumeno al multipower",
+          "tip": "Barra vicino alle cosce, ginocchia morbide, anche indietro. Fermare la discesa prima che la schiena si curvi."
+        },
+        "souleve-roumain-elastique": {
+          "name": "Stacco rumeno con elastico",
+          "tip": "Piedi sull'elastico, anche indietro e risalire stringendo i glutei. Non inclinarsi indietro in cima."
+        },
+        "souleve-jambes-tendues": {
+          "name": "Stacco a gambe tese",
+          "tip": "Gambe quasi tese, scendere finché la schiena resta piatta. Carico moderato: la zona lombare lavora molto."
+        },
+        "good-morning-assis": {
+          "name": "Good morning da seduti",
+          "tip": "Seduti, bilanciere sui trapezi, inclinare il busto a schiena piatta. Carica la zona lombare: andare leggeri e lenti."
+        },
+        "leg-curl-assis": {
+          "name": "Leg curl seduto",
+          "tip": "Ginocchia allineate al perno, rullo ben regolato, portare i talloni sotto di sé. Non staccare i glutei dal sedile."
+        },
+        "leg-curl-debout": {
+          "name": "Leg curl in piedi alla macchina",
+          "tip": "Coscia appoggiata, portare il tallone verso il gluteo senza muovere il bacino. Frenare la discesa. Cambiare lato."
+        },
+        "leg-curl-poulie": {
+          "name": "Leg curl in piedi al cavo",
+          "tip": "Cavigliera, mano al montante, flettere il ginocchio senza portare avanti la coscia. Non inarcare. Cambiare lato."
+        },
+        "leg-curl-elastique": {
+          "name": "Leg curl prono con elastico",
+          "tip": "A pancia in giù, elastico ancorato alle caviglie, portare i talloni ai glutei. Tenere il bacino a terra."
+        },
+        "leg-curl-haltere": {
+          "name": "Leg curl prono con manubrio",
+          "tip": "Proni sulla panca, manubrio ben stretto tra i piedi, salire lentamente. Farsi aiutare a posizionarlo e usare poco peso."
+        },
+        "leg-curl-ballon": {
+          "name": "Leg curl con fitball",
+          "tip": "Talloni sulla palla, bacino sollevato, farla rotolare verso di sé. Non lasciar cadere il bacino nel ritorno."
+        },
+        "leg-curl-sangles": {
+          "name": "Leg curl in sospensione",
+          "tip": "Supini, talloni nelle cinghie, bacino alto, flettere le ginocchia. Glutei contratti, senza inarcare."
+        },
+        "leg-curl-glisse": {
+          "name": "Leg curl scivolato con asciugamano",
+          "tip": "Su pavimento liscio, in ponte, far scivolare i talloni e richiamarli. Se è troppo duro, iniziare solo con la discesa."
+        },
+        "nordique-ischios": {
+          "name": "Nordic curl",
+          "tip": "In ginocchio, caviglie bloccate, scendere in blocco frenando con le mani pronte. Molto intenso: poche ripetizioni."
+        },
+        "releve-ischios-fessiers": {
+          "name": "Glute ham raise",
+          "tip": "Cosce sul cuscino, flettere le ginocchia per risalire a corpo allineato. Non piegarsi sulle anche e progredire piano."
+        },
+        "pont-marche-talons": {
+          "name": "Ponte con camminata sui talloni",
+          "tip": "Dal ponte, allontanare i talloni a piccoli passi e tornare. Bacino alto e stabile, senza oscillare."
+        },
+        "pont-long-tenu": {
+          "name": "Ponte a leva lunga in tenuta",
+          "tip": "Talloni lontani, sollevare il bacino e tenere spingendo su di essi. Coste chiuse, senza inarcare, e respirare."
+        },
+        "hip-thrust-machine": {
+          "name": "Hip thrust alla macchina",
+          "tip": "Cintura sui fianchi, mento raccolto, spingere sui talloni fino all'allineamento. Non inarcare in alto."
+        },
+        "hip-thrust-smith": {
+          "name": "Hip thrust al multipower",
+          "tip": "Dorso alto sulla panca, barra imbottita sulle anche, tibie verticali in alto. Non spingere con la zona lombare."
+        },
+        "hip-thrust-poids-corps": {
+          "name": "Hip thrust a corpo libero",
+          "tip": "Dorso alto sulla panca, piedi piatti, sollevare il bacino e stringere un secondo. Sguardo avanti, non rovesciare la testa."
+        },
+        "hip-thrust-une-jambe": {
+          "name": "Hip thrust a una gamba",
+          "tip": "Con una gamba sollevata, spingere sul tallone d'appoggio senza inclinare il bacino. Cambiare lato."
+        },
+        "hip-thrust-elastique": {
+          "name": "Hip thrust con elastico",
+          "tip": "Elastico ben fissato sui fianchi, salire e fare una pausa in alto. Non lasciare che le ginocchia si avvicinino."
+        },
+        "pont-fessier-barre": {
+          "name": "Ponte glutei con bilanciere",
+          "tip": "Sdraiati, barra imbottita sulle anche, tenerla e sollevare il bacino. Farla rotolare in posizione con cautela."
+        },
+        "pont-fessier-haltere": {
+          "name": "Ponte glutei con manubrio",
+          "tip": "Manubrio sulle anche tenuto con due mani, spingere sui talloni. Non salire inarcando la schiena."
+        },
+        "pont-fessier-elastique": {
+          "name": "Ponte glutei con elastico",
+          "tip": "Elastico sopra le ginocchia, spingerle in fuori e sollevare il bacino. Non lasciarle cedere verso l'interno."
+        },
+        "pont-fessier-tenu": {
+          "name": "Ponte glutei in tenuta",
+          "tip": "Salire fino ad allineare ginocchia, anche e spalle, poi tenere i glutei contratti. Respirare senza far scendere il bacino."
+        },
+        "pont-grenouille": {
+          "name": "Ponte a rana",
+          "tip": "Piante dei piedi unite e ginocchia aperte, sollevare il bacino stringendo i glutei. Movimento breve, senza inarcare."
+        },
+        "kickback-machine": {
+          "name": "Slanci glutei alla macchina",
+          "tip": "Busto appoggiato, spingere la pedana col tallone senza ruotare il bacino. Non inarcare a fine corsa. Cambiare lato."
+        },
+        "kickback-elastique": {
+          "name": "Slanci glutei con elastico",
+          "tip": "Elastico alle caviglie, un appoggio davanti, portare la gamba indietro. Non inclinare il busto per arrivare oltre. Cambiare lato."
+        },
+        "marche-pointes": {
+          "name": "Camminata sulle punte",
+          "tip": "Salire bene sugli avampiedi e avanzare a piccoli passi, busto dritto. Non lasciare scendere i talloni."
+        },
+        "marche-talons": {
+          "name": "Camminata sui talloni",
+          "tip": "Sollevare le punte e camminare sui talloni a piccoli passi. Non spingere i glutei indietro."
+        },
+        "releve-pointes-mur": {
+          "name": "Sollevamento tibiali al muro",
+          "tip": "Schiena al muro e talloni avanti, portare le punte verso le tibie e scendere piano. Non piegare le ginocchia."
+        },
+        "releve-pointes-elastique": {
+          "name": "Dorsiflessione con elastico",
+          "tip": "Seduti, con l'elastico fissato davanti al piede, tirare la punta verso di sé senza muovere la gamba. Cambiare lato."
+        },
+        "crunch-inverse": {
+          "name": "Crunch inverso",
+          "tip": "Sdraiati a ginocchia piegate, arrotolare il bacino verso il petto e scendere piano. Non usare lo slancio delle gambe."
+        },
+        "crunch-bicyclette": {
+          "name": "Crunch a bicicletta",
+          "tip": "Portare il gomito verso il ginocchio opposto stendendo l'altra gamba, senza fretta. Non tirare il collo."
+        },
+        "crunch-jambes-levees": {
+          "name": "Crunch a gambe sollevate",
+          "tip": "Gambe in alto, tese o a 90 gradi, staccare le spalle verso le ginocchia. Non tirare la testa."
+        },
+        "crunch-grenouille": {
+          "name": "Crunch a rana",
+          "tip": "Piante unite e ginocchia aperte, staccare le spalle espirando. Tenere il mento staccato dal petto, senza tirare il collo."
+        },
+        "crunch-haltere": {
+          "name": "Crunch con manubrio",
+          "tip": "Tenere il manubrio sul petto e arrotolare la parte alta della schiena. Iniziare leggeri, senza tirare con le braccia."
+        },
+        "crunch-machine": {
+          "name": "Crunch alla macchina",
+          "tip": "Regolare il sedile e arrotolare il busto avvicinando le costole al bacino. Non spingere con le braccia."
+        },
+        "crunch-ballon": {
+          "name": "Crunch su fitball",
+          "tip": "Zona lombare sulla palla e piedi ben piantati, arrotolare il busto. Non inarcarsi troppo all'indietro."
+        },
+        "crunch-poulie-debout": {
+          "name": "Crunch in piedi al cavo alto",
+          "tip": "Corda vicino alla testa, arrotolare il busto verso il basso espirando. Bacino fermo, senza tirare con le braccia."
+        },
+        "touches-orteils": {
+          "name": "Tocco delle punte a gambe in alto",
+          "tip": "Gambe in verticale, portare le mani verso i piedi staccando le spalle. Non slanciare le braccia."
+        },
+        "releve-buste": {
+          "name": "Sit-up",
+          "tip": "Ginocchia piegate, salire fino a sedersi e scendere piano. Non tirare il collo e non lasciarsi cadere."
+        },
+        "releve-buste-papillon": {
+          "name": "Sit-up a farfalla",
+          "tip": "Piante unite e ginocchia aperte, salire e toccare i piedi. Evitare slanci bruschi con le braccia."
+        },
+        "releve-buste-decline": {
+          "name": "Sit-up su panca declinata",
+          "tip": "Piedi bloccati, scendere piano e risalire arrotolando la schiena. Progredire gradualmente per tutelare la zona lombare."
+        },
+        "v-up": {
+          "name": "V-up",
+          "tip": "Sollevare insieme busto e gambe fino a toccare i piedi, poi scendere con controllo. Avanzato: non inarcare la schiena."
+        },
+        "v-up-alterne": {
+          "name": "V-up alternato",
+          "tip": "Sollevare una gamba tesa e toccare il piede con la mano opposta, poi alternare. Non slanciare il braccio."
+        },
+        "genoux-poitrine-assis": {
+          "name": "Ginocchia al petto da seduti",
+          "tip": "In equilibrio sui glutei, portare le ginocchia al petto e poi stendere le gambe. Non incurvare la schiena."
+        },
+        "battements-jambes": {
+          "name": "Sforbiciate verticali",
+          "tip": "Zona lombare a terra, battere le gambe tese con piccoli movimenti. Alzarle di più se la schiena si inarca."
+        },
+        "ciseaux-jambes": {
+          "name": "Forbici con le gambe",
+          "tip": "Gambe tese sollevate, incrociarle alternando quella sopra. Tenere la zona lombare aderente a terra."
+        },
+        "descente-jambes-lente": {
+          "name": "Discesa lenta delle gambe",
+          "tip": "Da gambe verticali, scendere piano senza staccare la zona lombare. Fermarsi prima che si inarchi."
+        },
+        "releve-bassin": {
+          "name": "Sollevamento bacino a gambe in alto",
+          "tip": "Gambe al soffitto, staccare leggermente i glutei spingendo i talloni in alto. Non fare oscillare le gambe."
+        },
+        "position-creuse": {
+          "name": "Tenuta hollow",
+          "tip": "Lombari a terra, spalle e gambe sollevate, braccia dietro la testa. Piegare le ginocchia se la schiena si inarca."
+        },
+        "bascule-creuse": {
+          "name": "Dondolo hollow",
+          "tip": "Mantenere la forma a barchetta e dondolare in un blocco unico. Non piegare le anche; prima imparare la tenuta."
+        },
+        "insecte-mort": {
+          "name": "Dead bug",
+          "tip": "Supini, stendere un braccio e la gamba opposta senza staccare le lombari, poi alternare. Muoversi piano."
+        },
+        "gainage-bras-tendus": {
+          "name": "Plank a braccia tese",
+          "tip": "Mani sotto le spalle, corpo in linea, addome e glutei contratti. Non lasciare cadere il bacino."
+        },
+        "gainage-jambe-levee": {
+          "name": "Plank su una gamba",
+          "tip": "In plank, sollevare un piede all'altezza del bacino senza ruotarlo. Non inarcare. Cambiare lato."
+        },
+        "gainage-touches-epaules": {
+          "name": "Plank con tocco delle spalle",
+          "tip": "In plank alto, piedi larghi, toccare la spalla opposta con la mano. Non fare oscillare il bacino."
+        },
+        "gainage-ouvertures": {
+          "name": "Plank jack",
+          "tip": "In plank, aprire e chiudere i piedi con piccoli salti. Mantenere il bacino stabile, senza rimbalzare."
+        },
+        "gainage-long-levier": {
+          "name": "Plank a leva lunga",
+          "tip": "Portare i gomiti ben oltre le spalle e stringere i glutei. Fermarsi appena la zona lombare cede."
+        },
+        "gainage-contracte": {
+          "name": "Plank RKC",
+          "tip": "Sugli avambracci, contrarre al massimo pugni, addome e glutei tirando i gomiti verso i piedi. Tenute brevi."
+        },
+        "gainage-leste": {
+          "name": "Plank zavorrato",
+          "tip": "Farsi appoggiare un disco sul bacino, non sulle lombari. Togliere carico se la schiena cede."
+        },
+        "gainage-ballon": {
+          "name": "Plank su fitball",
+          "tip": "Avambracci sulla palla, corpo dritto, piedi larghi per l'equilibrio. Non lasciare cedere la schiena."
+        },
+        "cercles-ballon": {
+          "name": "Cerchi su fitball in plank",
+          "tip": "In plank sulla palla, disegnare piccoli cerchi con gli avambracci. Tenere fermo il bacino."
+        },
+        "gainage-ours": {
+          "name": "Plank dell'orso",
+          "tip": "A quattro zampe, staccare le ginocchia di pochi centimetri con la schiena piatta. Non alzare il bacino."
+        },
+        "gainage-scie": {
+          "name": "Plank a sega",
+          "tip": "Sugli avambracci, piedi su un asciugamano, scorrere avanti e indietro. Ridurre l'ampiezza se la schiena cede."
+        },
+        "gainage-inverse": {
+          "name": "Plank inverso isometrico",
+          "tip": "Mani sotto le spalle, dita verso i piedi, alzare il bacino in linea retta. Non forzare spalle e collo."
+        },
+        "groupe-glisse": {
+          "name": "Raccolta delle ginocchia con asciugamano",
+          "tip": "In plank alto con i piedi sull'asciugamano, portare le ginocchia al petto. Spalle sopra le mani."
+        },
+        "pike-sangles": {
+          "name": "Pike al TRX",
+          "tip": "Piedi nelle cinghie, alzare il bacino a gambe tese e tornare in plank. Avanzato: spalle e schiena ben stabili."
+        },
+        "roue-abdos-debout": {
+          "name": "Ruota addominale in piedi",
+          "tip": "Da in piedi, srotolare lontano con l'addome contratto e tornare. Molto avanzato: mai cedere con la zona lombare."
+        },
+        "releve-genoux-suspendu": {
+          "name": "Ginocchia al petto alla sbarra",
+          "tip": "Appesi alla sbarra, portare le ginocchia al petto arrotolando il bacino. Evitare di oscillare."
+        },
+        "releve-pieds-barre": {
+          "name": "Piedi alla sbarra",
+          "tip": "Appesi, portare i piedi alla sbarra e scendere con controllo. Avanzato: spalle attive e niente strattoni."
+        },
+        "releve-jambes-chaise-romaine": {
+          "name": "Sollevamento gambe alla sedia romana",
+          "tip": "Schiena allo schienale, avambracci in appoggio, alzare le gambe arrotolando il bacino. Non affossare le spalle."
+        },
+        "releve-jambes-poulie": {
+          "name": "Ginocchia al petto al cavo basso",
+          "tip": "Sdraiati con le cavigliere, portare le ginocchia al petto. Controllare il ritorno senza inarcare la schiena."
+        },
+        "equerre-sol": {
+          "name": "L-sit a terra",
+          "tip": "Mani accanto ai fianchi, spingere e staccare glutei e gambe. Iniziare a ginocchia piegate e rispettare i polsi."
+        },
+        "equerre-suspendue": {
+          "name": "Tenuta a L alla sbarra",
+          "tip": "Appesi, tenere le gambe in orizzontale con le spalle basse. Piegare le ginocchia se è troppo difficile."
+        },
+        "drapeau-dragon": {
+          "name": "Dragon flag",
+          "tip": "Afferrare la panca dietro la testa e scendere in blocco. Molto avanzato: appoggio sul dorso alto, mai sul collo."
+        },
+        "aspiration-ventre": {
+          "name": "Vacuum addominale",
+          "tip": "Espirare del tutto, ritirare l'ombelico verso la colonna e tenere. Senza sforzare: respirare quando serve."
+        },
+        "chenille": {
+          "name": "Camminata del bruco",
+          "tip": "Da in piedi appoggiare le mani, camminare fino al plank e tornare. Piegare le ginocchia se serve."
+        },
+        "pallof-poulie": {
+          "name": "Pallof press al cavo",
+          "tip": "Di fianco al cavo, stendere le braccia dal petto senza far ruotare il busto. Cambiare lato."
+        },
+        "pallof-elastique": {
+          "name": "Pallof press con elastico",
+          "tip": "Elastico ancorato di lato, spingere le mani avanti e fermarsi un attimo. Resistere alla rotazione. Cambiare lato."
+        },
+        "gainage-lateral-genoux": {
+          "name": "Plank laterale sulle ginocchia",
+          "tip": "Gomito sotto la spalla, ginocchia piegate a terra, sollevare i fianchi. Non arretrare col bacino. Cambiare lato."
+        },
+        "gainage-lateral-dynamique": {
+          "name": "Plank laterale con discese del bacino",
+          "tip": "In plank laterale abbassare il fianco verso terra e risalire. Tenere la spalla stabile. Cambiare lato."
+        },
+        "gainage-lateral-jambe-levee": {
+          "name": "Plank laterale con gamba sollevata",
+          "tip": "In plank laterale alzare la gamba di sopra senza ruotare il bacino. Avanzato: spalla ben salda. Cambiare lato."
+        },
+        "gainage-lateral-rotation": {
+          "name": "Plank laterale con rotazione",
+          "tip": "In plank laterale passare il braccio libero sotto il busto e riaprirlo al soffitto. Fianchi alti. Cambiare lato."
+        },
+        "crunch-oblique": {
+          "name": "Crunch incrociato",
+          "tip": "Portare una spalla verso il ginocchio opposto, l'altra resta a terra. Non tirare la testa. Cambiare lato."
+        },
+        "crunch-oblique-debout": {
+          "name": "Crunch laterale in piedi",
+          "tip": "In piedi, alzare il ginocchio di lato e scendere col gomito dello stesso lato. Non piegarsi in avanti. Cambiare lato."
+        },
+        "touches-talons": {
+          "name": "Tocchi ai talloni",
+          "tip": "Ginocchia piegate e spalle appena sollevate, toccare un tallone e poi l'altro flettendo di lato. Collo rilassato."
+        },
+        "essuie-glaces-sol": {
+          "name": "Tergicristalli a terra",
+          "tip": "Braccia in croce, inclinare piano le gambe da un lato e dall'altro. Piegare le ginocchia per proteggere le lombari."
+        },
+        "essuie-glaces-suspendu": {
+          "name": "Tergicristalli alla sbarra",
+          "tip": "Appesi a gambe alte, spostarle da lato a lato. Molto avanzato: servono spalle forti, fermarsi al primo fastidio."
+        },
+        "releve-genoux-oblique": {
+          "name": "Ginocchia oblique alla sbarra",
+          "tip": "Appesi, portare le ginocchia verso una spalla e poi verso l'altra. Evitare slancio e oscillazioni."
+        },
+        "flexion-laterale-haltere": {
+          "name": "Flessioni laterali con manubrio",
+          "tip": "Con un solo manubrio, inclinarsi da quel lato e risalire. Non piegarsi in avanti. Cambiare lato."
+        },
+        "flexion-laterale-poulie": {
+          "name": "Flessioni laterali al cavo",
+          "tip": "Di fianco al cavo basso, raddrizzare il busto contro il carico senza ruotare. Iniziare leggeri. Cambiare lato."
+        },
+        "flexion-laterale-banc": {
+          "name": "Flessione laterale alla panca romana",
+          "tip": "Fianco sul cuscino e piedi bloccati, scendere di lato e risalire. Lentamente, senza torsioni. Cambiare lato."
+        },
+        "rotation-poulie": {
+          "name": "Rotazione del busto al cavo",
+          "tip": "Braccia quasi tese all'altezza del petto, ruotare il tronco col piede dietro che gira. Non forzare le lombari. Cambiare lato."
+        },
+        "bucheron-inverse-poulie": {
+          "name": "Woodchop dal basso al cavo",
+          "tip": "Tirare in diagonale dal fianco alla spalla opposta, ruotando i piedi. Schiena dritta. Cambiare lato."
+        },
+        "bucheron-elastique": {
+          "name": "Woodchop con elastico",
+          "tip": "Elastico fissato in alto, tirare in diagonale verso il fianco opposto. Frenare il ritorno. Cambiare lato."
+        },
+        "bucheron-haltere": {
+          "name": "Woodchop con manubrio",
+          "tip": "A due mani, portare il manubrio da una spalla al ginocchio opposto. Piegare le gambe, non la schiena. Cambiare lato."
+        },
+        "rotation-landmine": {
+          "name": "Rotazione alla landmine",
+          "tip": "Impugnare l'estremità e disegnare un arco da fianco a fianco ruotando i piedi. Carico leggero, addome saldo."
+        },
+        "rotation-machine": {
+          "name": "Torsione del busto alla macchina",
+          "tip": "Regolare l'escursione e ruotare il busto in modo fluido, bacino fermo. Non caricare troppo."
+        },
+        "rotation-russe-lestee": {
+          "name": "Russian twist con manubrio",
+          "tip": "Busto inclinato e schiena dritta, portare il manubrio da un lato all'altro ruotando le spalle. Iniziare leggeri."
+        },
+        "rotation-lancer-ballon": {
+          "name": "Lancio rotazionale della palla medica",
+          "tip": "Di fianco al muro, caricare l'anca dietro e lanciare ruotando. Ricevere a ginocchia morbide. Cambiare lato."
+        },
+        "tractions-scapulaires": {
+          "name": "Trazioni scapolari",
+          "tip": "Appesi a braccia tese, abbassare le spalle per sollevare leggermente il corpo. Non piegare i gomiti e non oscillare."
+        },
+        "tirage-scapulaire-poulie": {
+          "name": "Depressioni scapolari alla lat machine",
+          "tip": "A braccia tese, allontanare le spalle dalle orecchie e risalire lentamente. Non tirare con i gomiti."
+        },
+        "tirage-haut-barre": {
+          "name": "Tirata alta con bilanciere",
+          "tip": "Spingere con gambe e anche, poi salire con il bilanciere a gomiti alti. Schiena piatta e carico leggero all'inizio."
+        },
+        "marche-bras-tendus": {
+          "name": "Camminata con manubri sopra la testa",
+          "tip": "Braccia tese, addome contratto e passi brevi. Non inarcare la zona lombare e usare un carico moderato."
+        },
+        "curl-poignets-barre": {
+          "name": "Curl dei polsi con bilanciere",
+          "tip": "Avambracci su cosce o panca, palmi in su, flettere i polsi. Non staccare gli avambracci dall'appoggio."
+        },
+        "curl-poignets-dos": {
+          "name": "Curl dei polsi dietro la schiena",
+          "tip": "In piedi, bilanciere dietro le cosce e palmi indietro, flettere i polsi. Non sollevare le spalle."
+        },
+        "curl-poignets-poulie": {
+          "name": "Curl dei polsi al cavo",
+          "tip": "Di fronte al cavo basso, avambracci appoggiati e palmi in su, flettere i polsi. Controllare il ritorno."
+        },
+        "extension-poignets-halteres": {
+          "name": "Estensioni dei polsi con manubri",
+          "tip": "Avambracci appoggiati e palmi in giù, sollevare il dorso delle mani. Carico leggero e gomiti fermi."
+        },
+        "extension-poignets-barre": {
+          "name": "Estensioni dei polsi con bilanciere",
+          "tip": "Bilanciere a palmi in giù, avambracci appoggiati, sollevare lentamente i polsi. Non darsi slancio."
+        },
+        "extension-poignets-elastique": {
+          "name": "Estensioni del polso con elastico",
+          "tip": "Elastico sotto il piede, avambraccio sulla coscia, palmo in giù. Alzare la mano senza staccare il braccio. Cambiare lato."
+        },
+        "curl-inverse-barre": {
+          "name": "Curl inverso con bilanciere",
+          "tip": "Presa prona, gomiti al corpo, salire con i polsi dritti. Non oscillare il busto."
+        },
+        "curl-inverse-halteres": {
+          "name": "Curl inverso con manubri",
+          "tip": "Palmi in giù, salire senza allargare i gomiti. Non lasciare cedere i polsi in alto."
+        },
+        "curl-inverse-poulie": {
+          "name": "Curl inverso al cavo",
+          "tip": "Di fronte al cavo basso, palmi in giù, piegare i gomiti. Non inclinarsi indietro per aiutarsi."
+        },
+        "rotation-poignet-haltere": {
+          "name": "Pronosupinazione con manubrio",
+          "tip": "Avambraccio appoggiato, ruotare lentamente il palmo in su e in giù. Evitare carichi pesanti. Cambiare lato."
+        },
+        "inclinaison-poignet-haltere": {
+          "name": "Deviazione radiale del polso",
+          "tip": "Braccio lungo il fianco, impugnare un'estremità del manubrio e inclinare il polso. Gomito fermo. Cambiare lato."
+        },
+        "rouleau-poignets": {
+          "name": "Rullo per i polsi",
+          "tip": "Arrotolare la corda alternando le mani, poi srotolare lentamente. Non sollevare le spalle."
+        },
+        "pince-haltere": {
+          "name": "Presa a pinza sulla testa del manubrio",
+          "tip": "Afferrare la testa del manubrio con la punta delle dita, busto eretto. Non tenere i piedi sotto il peso."
+        },
+        "pince-main": {
+          "name": "Pinza per le mani",
+          "tip": "Chiudere la pinza del tutto e riaprire lentamente. Polso dritto, senza lasciarla scattare."
+        },
+        "extension-doigts-elastique": {
+          "name": "Apertura delle dita con elastico",
+          "tip": "Passare l'elastico attorno alle dita e allargarle al massimo. Richiudere lentamente a polso fermo."
+        },
+        "tenue-barre": {
+          "name": "Tenuta statica con bilanciere",
+          "tip": "In piedi, bilanciere davanti alle cosce a braccia tese, stringere forte. Non inarcarsi e posarlo prima di cedere."
+        },
+        "suspension-serviette": {
+          "name": "Sospensione con asciugamano",
+          "tip": "Passare un asciugamano sulla sbarra, afferrare i due capi e restare appesi a spalle attive. Verificare che regga."
+        },
+        "suspension-une-main": {
+          "name": "Sospensione a un braccio",
+          "tip": "Spalla bassa e attiva, corpo compatto, senza ruotare. Avanzato: fermarsi se la spalla dà fastidio. Cambiare lato."
+        },
+        "marche-fermier-kettlebell": {
+          "name": "Camminata del contadino con kettlebell",
+          "tip": "Un kettlebell per mano, spalle basse, camminare eretti a passo regolare. Non curvare la schiena nel sollevarli."
+        },
+        "marche-fermier-trap-bar": {
+          "name": "Camminata del contadino con trap bar",
+          "tip": "Posizionarsi al centro, sollevare con le gambe e camminare eretti. Girare piano per non urtare le gambe."
+        },
+        "pompes-doigts": {
+          "name": "Piegamenti sulle dita",
+          "tip": "Dita aperte e leggermente curve, corpo allineato. Iniziare sulle ginocchia senza far cedere le dita."
+        },
+        "adduction-poulie": {
+          "name": "Adduzione al cavo in piedi",
+          "tip": "Cavigliera sulla gamba vicina al cavo, portarla davanti all'altra. Non inclinare il busto. Cambiare lato."
+        },
+        "adduction-elastique": {
+          "name": "Adduzione con elastico",
+          "tip": "Elastico fissato in basso alla caviglia, portare la gamba tesa all'interno e frenare il ritorno. Cambiare lato."
+        },
+        "squat-sumo-barre": {
+          "name": "Squat sumo con bilanciere",
+          "tip": "Piedi molto larghi e punte in fuori, spingere le ginocchia all'esterno. Schiena dritta e carico leggero all'inizio."
+        },
+        "squat-sumo-kettlebell": {
+          "name": "Squat sumo con kettlebell",
+          "tip": "Kettlebell tra le gambe, scendere a petto alto. Non far collassare le ginocchia verso l'interno."
+        },
+        "squat-sumo": {
+          "name": "Squat sumo a corpo libero",
+          "tip": "Piedi larghi e punte in fuori, scendere aprendo le ginocchia. Talloni ben appoggiati a terra."
+        },
+        "squat-sumo-saute": {
+          "name": "Squat sumo con salto",
+          "tip": "Scendere a gambe larghe, saltare e atterrare morbidi a ginocchia piegate. Mai atterrare a gambe rigide."
+        },
+        "squat-cosaque": {
+          "name": "Cossack squat",
+          "tip": "Gambe molto larghe, piegarsi su un lato tenendo l'altra tesa. Alternare i lati senza forzare la discesa."
+        },
+        "squat-cosaque-haltere": {
+          "name": "Cossack squat con manubrio",
+          "tip": "Manubrio al petto, spostarsi su un lato con il tallone a terra. Non curvare la schiena. Cambiare lato."
+        },
+        "fentes-laterales": {
+          "name": "Affondi laterali",
+          "tip": "Passo ampio di lato, bacino indietro, l'altra gamba tesa. Ginocchio in linea col piede. Cambiare lato."
+        },
+        "fentes-laterales-halteres": {
+          "name": "Affondi laterali con manubri",
+          "tip": "Un manubrio per mano, passo di lato, busto un po' inclinato e schiena piatta. Spingere per tornare. Cambiare lato."
+        },
+        "glisse-laterale": {
+          "name": "Affondo laterale scivolato",
+          "tip": "Un piede su un asciugamano, farlo scivolare di lato piegando l'altra gamba, poi richiamarlo. Cambiare lato."
+        },
+        "gainage-copenhague-genou": {
+          "name": "Copenhagen plank sul ginocchio",
+          "tip": "Ginocchio superiore sulla panca, gomito sotto la spalla, sollevare il bacino. Fermarsi se duole l'inguine. Cambiare lato."
+        },
+        "gainage-copenhague": {
+          "name": "Copenhagen plank",
+          "tip": "Piede superiore sulla panca, corpo allineato, bacino alto. Molto impegnativo per l'inguine: progredire piano. Cambiare lato."
+        },
+        "serrage-ballon": {
+          "name": "Stretta del pallone tra le ginocchia",
+          "tip": "Sdraiati o seduti, stringere il pallone tra le ginocchia continuando a respirare. Non inarcare la schiena."
+        },
+        "ouverture-jambes-allonge": {
+          "name": "Aperture delle gambe da sdraiati",
+          "tip": "Gambe verso il soffitto, aprirle e chiuderle con controllo. Zona lombare a terra, senza esagerare l'apertura."
+        },
+        "rameur": {
+          "name": "Vogatore",
+          "tip": "Spingere prima con le gambe, poi inclinare il busto e tirare verso le costole. Non curvare la schiena."
+        },
+        "velo-salle": {
+          "name": "Cyclette",
+          "tip": "Regolare la sella all'altezza dell'anca e pedalare fluidi. Non accasciarsi sul manubrio."
+        },
+        "velo-air": {
+          "name": "Air bike",
+          "tip": "Spingere e tirare le leve pedalando, tronco compatto. Aumentare il ritmo gradualmente, senza dare tutto subito."
+        },
+        "tapis-course": {
+          "name": "Corsa sul tapis roulant",
+          "tip": "Correre eretti al centro del nastro, appoggio morbido sotto il bacino. Non aggrapparsi ai corrimano."
+        },
+        "marche-inclinee": {
+          "name": "Camminata in pendenza",
+          "tip": "Inclinare il nastro e camminare spingendo con i glutei, senza reggersi. Non piegarsi troppo in avanti."
+        },
+        "elliptique": {
+          "name": "Ellittica",
+          "tip": "Piedi ben appoggiati e usare anche le braccia. Busto eretto, senza pesare sulle maniglie."
+        },
+        "escalier-machine": {
+          "name": "Stair climber",
+          "tip": "Appoggiare tutto il piede sul gradino e spingere col tallone, busto eretto. Non scaricare il peso sui corrimano."
+        },
+        "ski-ergometre": {
+          "name": "Ski erg",
+          "tip": "Portare le maniglie verso le cosce flettendo le anche, addome saldo. Non curvare la zona lombare."
+        },
+        "cordes-ondulatoires": {
+          "name": "Battle rope",
+          "tip": "Ginocchia piegate e schiena piatta, creare onde rapide con le braccia. Non alzare le spalle e respirare."
+        },
+        "poussee-traineau": {
+          "name": "Spinta della slitta",
+          "tip": "Corpo inclinato e compatto, braccia salde, spingere con passi decisi. Non far cedere né curvare la schiena."
+        },
+        "grimpeur": {
+          "name": "Mountain climber",
+          "tip": "In plank, mani sotto le spalle, portare le ginocchia al petto a turno. Non alzare il sedere."
+        },
+        "grimpeur-croise": {
+          "name": "Mountain climber incrociato",
+          "tip": "In plank, portare ogni ginocchio verso il gomito opposto. Spalle sopra le mani e bacino stabile."
+        },
+        "jumping-jacks": {
+          "name": "Jumping jack",
+          "tip": "Saltare aprendo le gambe e alzando le braccia, poi tornare. Atterrare morbidi sugli avampiedi."
+        },
+        "montees-genoux": {
+          "name": "Skip alto sul posto",
+          "tip": "Correre sul posto portando le ginocchia all'altezza delle anche, braccia attive. Non inclinarsi indietro."
+        },
+        "talons-fesses": {
+          "name": "Corsa calciata",
+          "tip": "Correre sul posto portando i talloni ai glutei, ginocchia verso il basso. Non piegare il busto."
+        },
+        "sauts-patineur": {
+          "name": "Salti del pattinatore",
+          "tip": "Balzare di lato da una gamba all'altra atterrando a ginocchio morbido. Non lasciarlo cedere all'interno."
+        },
+        "saut-etoile": {
+          "name": "Salto a stella",
+          "tip": "Piegarsi e saltare aprendo braccia e gambe a stella. Atterrare a piedi ravvicinati e ginocchia piegate."
+        },
+        "sprints": {
+          "name": "Scatti brevi",
+          "tip": "Riscaldarsi, poi accelerare a fondo con busto appena inclinato e braccia attive. Rallentare gradualmente."
+        },
+        "navettes": {
+          "name": "Corsa a navetta",
+          "tip": "Scattare tra due riferimenti, abbassare il bacino per frenare e girare. Non ruotare a gamba rigida."
+        },
+        "montee-escaliers": {
+          "name": "Salita delle scale",
+          "tip": "Appoggiare bene il piede su ogni gradino, busto eretto e braccia a ritmo. Scendere camminando, senza saltare gradini."
+        },
+        "boxe-vide": {
+          "name": "Shadow boxing",
+          "tip": "In guardia, colpire ruotando anche e piedi e tornare subito al mento. Non bloccare i gomiti."
+        },
+        "marche-ours": {
+          "name": "Camminata dell'orso",
+          "tip": "Su mani e piedi con ginocchia vicino a terra, avanzare con arti opposti. Schiena piatta e bacino basso."
+        },
+        "marche-crabe": {
+          "name": "Camminata del granchio",
+          "tip": "Mani dietro e bacino sollevato, muoversi con arti opposti. Fermarsi se danno fastidio spalle o polsi."
+        },
+        "burpees-sans-saut": {
+          "name": "Burpee senza salto",
+          "tip": "Mani a terra, portare indietro un piede alla volta, rientrare e alzarsi. Non lasciar cedere il bacino."
+        },
+        "burpees-traction": {
+          "name": "Burpee con trazione",
+          "tip": "Un burpee sotto la sbarra, saltare per afferrarla e fare una trazione. Assicurare la presa ed evitare oscillazioni."
+        },
+        "burpees-halteres": {
+          "name": "Man maker con manubri",
+          "tip": "Piegamento, rematore per braccio, poi alzata e spinta sopra la testa. Avanzato: carico leggero e schiena salda."
+        },
+        "frappe-ballon-sol": {
+          "name": "Slam ball",
+          "tip": "Portare la palla sopra la testa e schiacciarla a terra accosciandosi. Raccoglierla a schiena piatta, occhio al rimbalzo."
+        },
+        "coups-pied-sac": {
+          "name": "Calci al sacco",
+          "tip": "Ruotare sul piede d'appoggio, portare dentro l'anca e colpire di tibia. Non bloccare il ginocchio. Cambiare lato."
+        },
+        "genoux-sac": {
+          "name": "Ginocchiate al sacco",
+          "tip": "Afferrare il sacco e spingere il ginocchio su col bacino avanti, sull'avampiede. Non abbassare la testa. Cambiare lato."
+        },
+        "corde-genoux-hauts": {
+          "name": "Salto con la corda a ginocchia alte",
+          "tip": "Alternare le ginocchia all'altezza delle anche, corda mossa dai polsi. Restare eretti senza battere i talloni."
+        },
+        "corde-double-tour": {
+          "name": "Doppi salti con la corda",
+          "tip": "Saltare un po' più in alto a corpo dritto e far passare la corda due volte con i polsi. Prima padroneggiare il salto singolo."
+        },
+        "yoga-respiration-ventre": {
+          "name": "Respirazione addominale",
+          "tip": "Sdraiati, mani sulla pancia, inspirare dal naso lasciandola gonfiare. Senza forzare né alzare le spalle."
+        },
+        "yoga-angle-lateral-torsion": {
+          "name": "Angolo laterale in torsione",
+          "tip": "In affondo, portare il gomito opposto all'esterno del ginocchio davanti e aprire il petto. Non forzare la zona lombare. Cambiare lato."
+        },
+        "yoga-triangle-torsion": {
+          "name": "Triangolo in torsione",
+          "tip": "Gambe tese, mano opposta accanto al piede davanti, l'altro braccio verso l'alto. Usare un mattone invece di incurvare la schiena. Cambiare lato."
+        },
+        "yoga-pyramide": {
+          "name": "Piramide",
+          "tip": "Passo corto, gambe tese e fianchi frontali: piegarsi sulla gamba davanti con la schiena lunga. Non bloccare il ginocchio. Cambiare lato."
+        },
+        "yoga-grand-angle-debout": {
+          "name": "Piegamento in piedi a gambe divaricate",
+          "tip": "Piedi molto larghi e paralleli, piegarsi dalle anche e appoggiare le mani. Peso verso l'avampiede, senza incurvare la schiena."
+        },
+        "yoga-deesse": {
+          "name": "Posizione della dea",
+          "tip": "Piedi larghi e punte in fuori, piegare le ginocchia in linea con le dita. Non lasciarle cedere verso l'interno."
+        },
+        "yoga-guirlande": {
+          "name": "Posizione della ghirlanda",
+          "tip": "Accovacciarsi con i talloni a terra, gomiti contro l'interno delle ginocchia e schiena lunga. Se i talloni si alzano, usare una coperta."
+        },
+        "yoga-chaise-torsion": {
+          "name": "Sedia in torsione",
+          "tip": "Ginocchia piegate e unite, mani giunte, gomito all'esterno del ginocchio opposto. Tenere le ginocchia allineate. Cambiare lato."
+        },
+        "yoga-fente-haute": {
+          "name": "Affondo alto",
+          "tip": "Ginocchio davanti sopra la caviglia, tallone dietro sollevato, braccia in alto. Retrovertire il bacino per non inarcarsi. Cambiare lato."
+        },
+        "yoga-fente-torsion": {
+          "name": "Affondo basso in torsione",
+          "tip": "Ginocchio dietro a terra, mano opposta accanto al piede, aprire l'altro braccio. Ruotare dalla parte alta senza forzare i lombari. Cambiare lato."
+        },
+        "yoga-lezard": {
+          "name": "Posizione della lucertola",
+          "tip": "Mani all'interno del piede davanti, abbassare i fianchi, sugli avambracci se possibile. Non forzare il ginocchio in fuori. Cambiare lato."
+        },
+        "yoga-demi-grand-ecart": {
+          "name": "Mezza spaccata",
+          "tip": "Ginocchio dietro a terra, stendere la gamba davanti e piegarsi a schiena piatta, fianchi sopra il ginocchio. Ginocchio morbido. Cambiare lato."
+        },
+        "yoga-grand-ecart": {
+          "name": "Spaccata frontale",
+          "tip": "Scivolare molto gradualmente, fianchi frontali e mani sui mattoni. Posizione avanzata: mai arrivare al dolore. Cambiare lato."
+        },
+        "yoga-demi-lune": {
+          "name": "Mezza luna",
+          "tip": "In appoggio su una gamba e una mano, alzare l'altra gamba all'altezza del fianco e aprire il petto. Non bloccare il ginocchio. Cambiare lato."
+        },
+        "yoga-demi-lune-torsion": {
+          "name": "Mezza luna in torsione",
+          "tip": "Appoggiare la mano opposta alla gamba portante, bacino in piano e l'altro braccio in alto. Usare un mattone se la schiena si curva. Cambiare lato."
+        },
+        "yoga-demi-lune-arc": {
+          "name": "Mezza luna con presa del piede",
+          "tip": "Dalla mezza luna piegare la gamba alta, afferrare il piede e spingerlo nella mano. Aprire senza forzare lombari e spalla. Cambiare lato."
+        },
+        "yoga-aigle": {
+          "name": "Posizione dell'aquila",
+          "tip": "Accavallare una coscia sull'altra, intrecciare le braccia e scendere un poco. Non torcere il ginocchio portante. Cambiare lato."
+        },
+        "yoga-danseur": {
+          "name": "Posizione del danzatore",
+          "tip": "Afferrare la caviglia dietro, spingere il piede nella mano e inclinarsi. Salire gradualmente senza comprimere i lombari. Cambiare lato."
+        },
+        "yoga-main-gros-orteil": {
+          "name": "Mano all'alluce in piedi",
+          "tip": "Afferrare l'alluce e stendere la gamba avanti con la schiena dritta. Piegare il ginocchio o usare una cinghia invece di curvarsi. Cambiare lato."
+        },
+        "yoga-grand-ecart-debout": {
+          "name": "Spaccata in piedi",
+          "tip": "Piegarsi avanti, mani a terra, e alzare una gamba verso il soffitto. Ginocchio portante morbido, senza forzare l'altezza. Cambiare lato."
+        },
+        "yoga-oiseau-paradis": {
+          "name": "Uccello del paradiso",
+          "tip": "Legare le braccia sotto una coscia, rialzarsi sull'altra gamba e stendere. Avanzata: salire piano e proteggere la spalla. Cambiare lato."
+        },
+        "yoga-equilibre-orteils": {
+          "name": "Equilibrio accovacciato sulle punte",
+          "tip": "Accovacciarsi sulle punte, sedersi sui talloni a mani giunte. Appoggiare le dita a terra se le ginocchia danno fastidio."
+        },
+        "yoga-planche": {
+          "name": "Posizione della tavola",
+          "tip": "Mani sotto le spalle, corpo allineato dalla testa ai talloni, spingere via il suolo. Non lasciare cedere i fianchi."
+        },
+        "yoga-chaturanga": {
+          "name": "Chaturanga",
+          "tip": "Dalla tavola scendere con i gomiti vicini alle costole fino ad angolo retto. Appoggiare le ginocchia se le spalle cedono."
+        },
+        "yoga-huit-points": {
+          "name": "Posizione degli otto punti",
+          "tip": "Appoggiare ginocchia, poi petto e mento tra le mani, bacino sollevato. Non caricare il mento né il collo."
+        },
+        "yoga-planche-laterale": {
+          "name": "Plank laterale di Vasistha",
+          "tip": "Su una mano e il bordo del piede, sollevare fianchi e braccio libero. Appoggiare un ginocchio se cedono polso o spalla. Cambiare lato."
+        },
+        "yoga-planche-laterale-jambe": {
+          "name": "Plank laterale con gamba alzata",
+          "tip": "Nel plank laterale afferrare l'alluce superiore e stendere la gamba. Avanzata: padroneggiare prima la versione base. Cambiare lato."
+        },
+        "yoga-dauphin": {
+          "name": "Posizione del delfino",
+          "tip": "Avambracci a terra, gomiti sotto le spalle, spingere i fianchi in alto. Piegare le ginocchia invece di schiacciare il collo."
+        },
+        "yoga-planche-dauphin": {
+          "name": "Plank del delfino",
+          "tip": "Sugli avambracci, gomiti sotto le spalle, attivare l'addome e allungare il collo. Fermarsi prima che i lombari cedano."
+        },
+        "yoga-planche-inversee": {
+          "name": "Plank inverso",
+          "tip": "Da seduti, mani dietro i fianchi, sollevare il bacino a gambe tese. Non lasciare cadere la testa se il collo è delicato."
+        },
+        "yoga-table-inversee": {
+          "name": "Tavolo inverso",
+          "tip": "Mani dietro, piedi a terra, sollevare il bacino fino all'altezza delle ginocchia. Spingere sulle mani senza alzare le spalle."
+        },
+        "yoga-chien-trois-pattes": {
+          "name": "Cane a tre zampe",
+          "tip": "Dal cane a testa in giù alzare una gamba in linea con la schiena. Fianchi in piano e mani attive. Cambiare lato."
+        },
+        "yoga-chien-torsion": {
+          "name": "Cane a testa in giù in torsione",
+          "tip": "Nel cane a testa in giù piegare le ginocchia e portare una mano alla caviglia opposta. Spalla d'appoggio salda. Cambiare lato."
+        },
+        "yoga-chose-sauvage": {
+          "name": "La cosa selvaggia",
+          "tip": "Dal cane a tre zampe portare il piede dietro e aprire il petto. Con prudenza: la spalla d'appoggio lavora molto. Cambiare lato."
+        },
+        "yoga-chien-tete-en-haut": {
+          "name": "Cane a testa in su",
+          "tip": "Braccia tese, cosce sollevate, petto avanti e spalle basse. Non schiacciare la zona lombare."
+        },
+        "yoga-sphinx": {
+          "name": "Posizione della sfinge",
+          "tip": "A pancia in giù sugli avambracci, gomiti sotto le spalle, portare il petto avanti. Inarcare con dolcezza, mai di scatto."
+        },
+        "yoga-sauterelle": {
+          "name": "Posizione della locusta",
+          "tip": "A pancia in giù sollevare petto, braccia e gambe allungandosi. Guardare a terra per non forzare il collo."
+        },
+        "yoga-demi-grenouille": {
+          "name": "Mezza rana",
+          "tip": "A pancia in giù su un avambraccio, piegare una gamba e portare il piede verso il fianco. Fermarsi se tira il ginocchio. Cambiare lato."
+        },
+        "yoga-arc": {
+          "name": "Posizione dell'arco",
+          "tip": "A pancia in giù afferrare le caviglie e spingere i piedi indietro per sollevarsi. Salire piano, attenti ai lombari."
+        },
+        "yoga-chameau": {
+          "name": "Posizione del cammello",
+          "tip": "In ginocchio, mani sui reni poi sui talloni, spingere avanti i fianchi. Non gettare indietro la testa e proteggere i lombari."
+        },
+        "yoga-pont": {
+          "name": "Posizione del ponte",
+          "tip": "Da sdraiati, piedi alla larghezza del bacino, sollevare i fianchi. Collo lungo, non girare mai la testa."
+        },
+        "yoga-roue": {
+          "name": "Posizione della ruota",
+          "tip": "Mani accanto alle orecchie, spingere con piedi e mani. Avanzata: scaldare spalle e schiena e scendere con il mento rientrato."
+        },
+        "yoga-poisson": {
+          "name": "Posizione del pesce",
+          "tip": "Da supini, spingere sugli avambracci e aprire il petto, il capo sfiora terra. Il peso resta sui gomiti, non sul collo."
+        },
+        "yoga-heros-couche": {
+          "name": "Eroe supino",
+          "tip": "Da seduti tra i talloni, sdraiarsi indietro sui gomiti o su un cuscino. Fermarsi al minimo fastidio a ginocchia o lombari."
+        },
+        "yoga-petit-tonnerre": {
+          "name": "Piccolo fulmine",
+          "tip": "In ginocchio inarcarsi fino ad appoggiare la testa, mani sulle cosce. Molto avanzata: con un insegnante, senza caricare il collo."
+        },
+        "yoga-pigeon-roi-genoux": {
+          "name": "Piccione in ginocchio",
+          "tip": "In ginocchio inarcarsi a fondo e cercare i talloni, gomiti a terra. Solo per praticanti avanzati: proteggere i lombari."
+        },
+        "yoga-baton": {
+          "name": "Posizione del bastone",
+          "tip": "Da seduti a gambe tese, mani accanto ai fianchi, allungare la colonna e tirare le punte. Non accasciarsi sul bacino."
+        },
+        "yoga-papillon": {
+          "name": "Posizione della farfalla",
+          "tip": "Piante dei piedi unite, allungarsi e lasciare scendere le ginocchia. Non premerle mai per forzare."
+        },
+        "yoga-tete-au-genou": {
+          "name": "Testa al ginocchio",
+          "tip": "Una gamba tesa e una piegata, allungare il busto verso il piede. Cercare la schiena lunga, non la fronte sul ginocchio. Cambiare lato."
+        },
+        "yoga-tete-au-genou-torsion": {
+          "name": "Testa al ginocchio in torsione",
+          "tip": "Flettersi di lato verso la gamba tesa e aprire il petto al cielo. Non lasciare ruotare la spalla in avanti. Cambiare lato."
+        },
+        "yoga-grand-angle-assis": {
+          "name": "Angolo ampio da seduti",
+          "tip": "Gambe molto divaricate e rotule in su, avanzare con le mani a schiena lunga. Sedersi su una coperta se il bacino va indietro."
+        },
+        "yoga-tortue": {
+          "name": "Posizione della tartaruga",
+          "tip": "Da seduti a gambe aperte, infilare le braccia sotto le ginocchia e portare il petto a terra. Avanzata: non forzare schiena e spalle."
+        },
+        "yoga-heron": {
+          "name": "Posizione dell'airone",
+          "tip": "Con una gamba ripiegata, sollevare l'altra verso il viso tenendo il piede. Schiena eretta, piegare il ginocchio se serve. Cambiare lato."
+        },
+        "yoga-boussole": {
+          "name": "Posizione della bussola",
+          "tip": "Da seduti, spalla sotto il ginocchio, prendere il piede e stendere aprendo il petto. Scaldare prima anche e spalle. Cambiare lato."
+        },
+        "yoga-tete-de-vache": {
+          "name": "Muso di mucca",
+          "tip": "Ginocchia sovrapposte, una mano sopra la spalla e l'altra dietro la schiena. Usare una cinghia se le dita non si toccano. Cambiare lato."
+        },
+        "yoga-bois-de-feu": {
+          "name": "Posizione dei ceppi",
+          "tip": "Sovrapporre le tibie, piedi a martello, e piegarsi piano. Mettere un cuscino se il ginocchio resta sollevato. Cambiare lato."
+        },
+        "yoga-pigeon": {
+          "name": "Piccione reale",
+          "tip": "Gamba davanti piegata, quella dietro distesa, sollevare il petto a fianchi frontali. Cuscino sotto il gluteo, proteggere il ginocchio. Cambiare lato."
+        },
+        "yoga-pigeon-endormi": {
+          "name": "Piccione addormentato",
+          "tip": "Dal piccione, adagiare il busto sugli avambracci e rilassarsi. Fermarsi se fa male il ginocchio davanti. Cambiare lato."
+        },
+        "yoga-sirene": {
+          "name": "Posizione della sirena",
+          "tip": "Nel piccione, agganciare il piede dietro al gomito e unire le mani dietro la testa. Avanzata: tutelare lombari e spalle. Cambiare lato."
+        },
+        "yoga-grenouille": {
+          "name": "Posizione della rana",
+          "tip": "Su avambracci e ginocchia, allargare le ginocchia e arretrare piano il bacino. Imbottire le ginocchia, mai fino al dolore."
+        },
+        "yoga-torsion-assise": {
+          "name": "Mezzo signore dei pesci",
+          "tip": "Incrociare un piede oltre la coscia, allungarsi e ruotare verso il ginocchio alzato. Non forzare tirando col braccio. Cambiare lato."
+        },
+        "yoga-torsion-tailleur": {
+          "name": "Torsione dolce a gambe incrociate",
+          "tip": "A gambe incrociate, una mano sul ginocchio opposto e l'altra dietro. Allungarsi inspirando, ruotare espirando. Cambiare lato."
+        },
+        "rowing-meadows": {
+          "name": "Rematore Meadows",
+          "tip": "Di lato all'estremità del bilanciere, tirare il gomito in alto e in fuori a schiena piatta, poi cambiare lato. Niente torsioni."
+        },
+        "rowing-allonge-barre": {
+          "name": "Seal row con bilanciere",
+          "tip": "Proni su una panca rialzata, tirare il bilanciere fino alla panca stringendo le scapole. Petto e gambe restano appoggiati."
+        },
+        "rowing-buste-appuye": {
+          "name": "Rematore manubri su panca inclinata",
+          "tip": "Petto sulla panca, tirare i manubri verso i fianchi e contrarre. Non sollevare né il mento né il petto."
+        },
+        "rowing-deux-halteres": {
+          "name": "Rematore a busto flesso con manubri",
+          "tip": "Bacino indietro e schiena piatta, portare i due manubri alle costole. Non rialzarsi a ogni ripetizione."
+        },
+        "rowing-machine": {
+          "name": "Rematore alla macchina",
+          "tip": "Petto contro il cuscino, partire a braccia lunghe e portare i gomiti indietro. Non far crollare le spalle al ritorno."
+        },
+        "rowing-smith": {
+          "name": "Rematore al multipower",
+          "tip": "Busto inclinato e ginocchia morbide, tirare la sbarra guidata all'ombelico. Schiena piatta e collo in linea."
+        },
+        "rowing-gorille": {
+          "name": "Rematore gorilla",
+          "tip": "Piedi larghi, schiena piatta sopra le kettlebell, tirare una e spingere l'altra a terra. Alternare senza ruotare."
+        },
+        "rowing-renegat": {
+          "name": "Rematore renegade",
+          "tip": "In plank sui manubri a piedi larghi, tirare con un braccio e cambiare lato. Se il bacino ruota, ridurre il peso."
+        },
+        "rowing-elastique": {
+          "name": "Rematore a busto inclinato con elastico",
+          "tip": "In piedi sull'elastico, busto inclinato e schiena piatta, portare le mani alle costole. Controllare che non sfugga."
+        },
+        "rowing-poulie-debout": {
+          "name": "Rematore in piedi al cavo",
+          "tip": "Ginocchia morbide e carrucola all'altezza del petto, portare indietro i gomiti. Non sbilanciarsi all'indietro."
+        },
+        "rowing-inverse-sureleve": {
+          "name": "Rematore inverso a piedi rialzati",
+          "tip": "Talloni su una panca e corpo dritto, portare il petto alla sbarra. Verificare la stabilità e non far cadere il bacino."
+        },
+        "rowing-sangles": {
+          "name": "Rematore in sospensione",
+          "tip": "Corpo inclinato e rigido, tirare le maniglie alle costole. Più avanti i piedi, più è duro; non piegare le anche."
+        },
+        "souleve-de-terre-sumo": {
+          "name": "Stacco sumo",
+          "tip": "Piedi larghi, punte in fuori, ginocchia in linea e schiena piatta, spingere il pavimento. Iniziare leggeri, mai curvarsi."
+        },
+        "souleve-de-terre-trap-bar": {
+          "name": "Stacco con trap bar",
+          "tip": "Al centro della barra, bacino indietro e petto aperto, spingere con le gambe. Mai tirare a schiena curva."
+        },
+        "souleve-de-terre-halteres": {
+          "name": "Stacco con manubri",
+          "tip": "Manubri lungo le gambe, bacino indietro e schiena neutra, poi risalire spingendo. Non allontanarli dal corpo."
+        },
+        "souleve-de-terre-kettlebell": {
+          "name": "Stacco con kettlebell",
+          "tip": "Kettlebell tra i piedi, bacino indietro e schiena piatta, poi alzarsi contraendo i glutei. Non tirare con le braccia."
+        },
+        "souleve-de-terre-deficit": {
+          "name": "Stacco in deficit",
+          "tip": "Su un rialzo basso, sistemare anche e ginocchia a schiena piatta. L'escursione è impegnativa: usare meno carico."
+        },
+        "souleve-de-terre-prise-large": {
+          "name": "Stacco con presa da strappo",
+          "tip": "Presa molto larga, bacino più basso, scapole serrate e bilanciere vicino. Meno carico: la schiena lavora di più."
+        },
+        "souleve-de-terre-elastique": {
+          "name": "Stacco con elastico",
+          "tip": "Piedi sull'elastico, mani vicino alle gambe, in alto portare avanti il bacino. Non lasciare che la schiena si curvi."
+        },
+        "rack-pull": {
+          "name": "Rack pull",
+          "tip": "Bilanciere sui fermi all'altezza delle ginocchia, schiena bloccata, spingere il bacino. Carichi alti: mai a schiena curva."
+        },
+        "nage-au-sol": {
+          "name": "Nuotata a terra",
+          "tip": "Proni con le braccia sollevate, portarle ad arco da avanti fino ai lombari. Sguardo a terra, senza inarcare troppo."
+        },
+        "anges-inverses": {
+          "name": "Angeli inversi",
+          "tip": "Proni con le mani sospese, portare le braccia dai fianchi fin sopra la testa. Non sollevare le spalle verso le orecchie."
+        },
+        "front-lever-groupe": {
+          "name": "Front lever raccolto",
+          "tip": "Appesi a braccia tese, ginocchia al petto e schiena orizzontale, spalle basse. Fermarsi se gomiti o spalle fanno male."
+        },
+        "front-lever": {
+          "name": "Front lever",
+          "tip": "Braccia tese, corpo orizzontale e rigido, glutei e addome contratti. Molto avanzato: seguire le progressioni per le spalle."
+        },
+        "back-lever": {
+          "name": "Back lever",
+          "tip": "Agli anelli, corpo orizzontale rivolto a terra, braccia tese e addome saldo. Duro per spalle e bicipiti: progredire piano."
+        },
+        "passage-arriere-anneaux": {
+          "name": "Skin the cat agli anelli",
+          "tip": "Raccolti, far passare lentamente le gambe tra le braccia e tornare. Non andare oltre quanto le spalle consentono."
+        },
+        "developpe-militaire-assis": {
+          "name": "Military press da seduti",
+          "tip": "Schiena appoggiata, bilanciere davanti alle clavicole, spingere sopra la testa. Non inarcarsi né scendere dietro la nuca."
+        },
+        "developpe-elan": {
+          "name": "Push press",
+          "tip": "Piegare leggermente le ginocchia, spingere forte con le gambe e distendere le braccia. Addome saldo, senza inarcarsi."
+        },
+        "jete-epaules": {
+          "name": "Push jerk",
+          "tip": "Molleggio, spinta, poi infilarsi sotto il bilanciere a braccia tese e rialzarsi. Tecnico: imparare a sbarra scarica."
+        },
+        "developpe-halteres-debout": {
+          "name": "Shoulder press in piedi con manubri",
+          "tip": "Manubri all'altezza delle spalle, glutei e addome contratti, spingere in alto. Non inarcarsi quando si è stanchi."
+        },
+        "barre-front-poulie": {
+          "name": "French press sdraiati al cavo",
+          "tip": "Sdraiati con il cavo basso dietro la testa, distendere a gomiti fermi. Controllare il ritorno verso la fronte."
+        },
+        "extension-poulie-corde": {
+          "name": "Push down con corda",
+          "tip": "Gomiti ai fianchi, distendere e aprire la corda in basso. Non buttarsi col peso del corpo."
+        },
+        "extension-poulie-supination": {
+          "name": "Push down a presa inversa",
+          "tip": "Palmi in su, distendere gli avambracci a gomiti fermi. Polsi dritti e carico moderato."
+        },
+        "extension-poulie-un-bras": {
+          "name": "Push down a un braccio",
+          "tip": "Gomito al fianco, distendere del tutto senza ruotare le spalle. Risalire piano. Cambiare lato."
+        },
+        "extension-poulie-croisee": {
+          "name": "Estensioni ai cavi incrociati",
+          "tip": "Afferrare i cavi incrociati e distendere verso il basso e l'esterno. Tenere fermi i gomiti."
+        },
+        "extension-nuque-poulie": {
+          "name": "Estensioni sopra la testa al cavo",
+          "tip": "Di spalle al cavo, gomiti vicino alla testa, distendere in alto. Costole abbassate per proteggere la schiena."
+        },
+        "extension-nuque-barre": {
+          "name": "Estensioni dietro la nuca con bilanciere",
+          "tip": "Abbassare il bilanciere dietro la testa piegando solo i gomiti. Attenzione a spalle e zona lombare."
+        },
+        "extension-nuque-un-bras": {
+          "name": "Estensione sopra la testa a un braccio",
+          "tip": "Gomito al soffitto, scendere dietro la testa e distendere. Non forzare la spalla. Cambiare lato."
+        },
+        "extension-nuque-elastique": {
+          "name": "Estensioni sopra la testa con elastico",
+          "tip": "Elastico sotto il piede, gomiti in alto, distendere. Evitare di inarcare la zona lombare."
+        },
+        "kickback-triceps": {
+          "name": "Kickback per tricipiti con manubrio",
+          "tip": "Busto flesso, braccio al fianco, distendere l'avambraccio indietro. Non oscillare la spalla. Cambiare lato."
+        },
+        "kickback-triceps-poulie": {
+          "name": "Kickback per tricipiti al cavo",
+          "tip": "Flessi verso il cavo, gomito alto e fermo, distendere indietro. Evitare torsioni. Cambiare lato."
+        },
+        "developpe-jm": {
+          "name": "JM press",
+          "tip": "Abbassare il bilanciere verso l'alto petto con i gomiti avanti, poi spingere. Impegna i gomiti: iniziare leggeri."
+        },
+        "developpe-tate": {
+          "name": "Tate press",
+          "tip": "Sdraiati, gomiti in fuori, scendere con i manubri al petto e distendere. Carico leggero per i gomiti."
+        },
+        "developpe-serre-smith": {
+          "name": "Panca presa stretta al multipower",
+          "tip": "Mani alla larghezza delle spalle, gomiti vicini, spingere. Non stringere troppo la presa per i polsi."
+        },
+        "extension-triceps-machine": {
+          "name": "Estensioni tricipiti alla macchina",
+          "tip": "Gomiti allineati al perno, distendere e tornare piano. Tenere la schiena appoggiata."
+        },
+        "dips-triceps": {
+          "name": "Dips per tricipiti a busto eretto",
+          "tip": "Busto verticale, gomiti indietro, scendere fino ad angolo retto. Non oltre, per proteggere le spalle."
+        },
+        "pompes-serrees": {
+          "name": "Piegamenti a mani strette",
+          "tip": "Mani sotto le spalle, gomiti lungo il corpo, scendere compatti. Non far cadere il bacino."
+        },
+        "pompes-sphinx": {
+          "name": "Piegamenti sfinge",
+          "tip": "Partire sugli avambracci e spingere sulle mani fino a distendere i gomiti. Corpo allineato, bacino basso."
+        },
+        "extension-triceps-banc": {
+          "name": "Estensioni tricipiti a corpo libero",
+          "tip": "Mani su un appoggio stabile, flettere i gomiti portando la testa sotto e distendere. Addome contratto."
+        },
+        "extension-triceps-sangles": {
+          "name": "Estensioni tricipiti in sospensione",
+          "tip": "Inclinati sulle cinghie, flettere i gomiti verso la fronte e distendere. Non far cedere il bacino."
+        },
+        "squat-avant": {
+          "name": "Front squat",
+          "tip": "Bilanciere sulle spalle davanti, gomiti alti, scendere col busto eretto. Se i gomiti cadono, ridurre il carico."
+        },
+        "squat-bras-tendus": {
+          "name": "Overhead squat",
+          "tip": "Presa larga, braccia tese sopra la testa, scendere piano. Impegna le spalle: iniziare con un bastone."
+        },
+        "squat-zercher": {
+          "name": "Zercher squat",
+          "tip": "Bilanciere nell'incavo dei gomiti, vicino al corpo, scendere dritti. Non arrotondare la zona lombare."
+        },
+        "squat-barre-basse": {
+          "name": "Squat a bilanciere basso",
+          "tip": "Bilanciere sui deltoidi posteriori, bacino indietro e busto inclinato. Addome saldo e schiena piatta."
+        },
+        "squat-boite": {
+          "name": "Box squat",
+          "tip": "Sedersi sul box con controllo, restando in tensione, poi spingere su. Non lasciarsi cadere."
+        },
+        "squat-pause": {
+          "name": "Squat con fermo",
+          "tip": "Fermarsi in basso 2 o 3 secondi restando in tensione, poi risalire. Non rilassarsi e usare meno carico."
+        },
+        "squat-landmine": {
+          "name": "Landmine squat",
+          "tip": "Tenere l'estremità del bilanciere al petto e scendere tra i talloni. Ginocchia in linea con i piedi."
+        },
+        "squat-smith": {
+          "name": "Squat al multipower",
+          "tip": "Piedi un po' avanti rispetto al bilanciere, scendere a schiena dritta. Regolare i fermi e non bloccare di scatto le ginocchia."
+        },
+        "hack-squat": {
+          "name": "Hack squat",
+          "tip": "Schiena e bacino sullo schienale, scendere a fondo con i talloni giù. Spingere senza bloccare di scatto le ginocchia."
+        },
+        "squat-pendulaire": {
+          "name": "Squat a pendolo",
+          "tip": "Appoggiare bene schiena e spalle e scendere finché il bacino resta aderente. Non rimbalzare in basso."
+        },
+        "kickback-sol": {
+          "name": "Estensione dell'anca in quadrupedia",
+          "tip": "Mani sotto le spalle, spingere il tallone verso il soffitto senza inarcare. Bacino parallelo al suolo. Cambiare lato."
+        },
+        "abduction-quatre-pattes": {
+          "name": "Idrante a quattro zampe",
+          "tip": "In quadrupedia, sollevare il ginocchio flesso di lato. Braccia tese, senza spostare il corpo dall'altra parte. Cambiare lato."
+        },
+        "coquillage": {
+          "name": "Esercizio della conchiglia",
+          "tip": "Sul fianco, piedi uniti, aprire il ginocchio superiore senza ruotare il bacino indietro. Cambiare lato."
+        },
+        "coquillage-elastique": {
+          "name": "Conchiglia con elastico",
+          "tip": "Elastico sopra le ginocchia, aprire lentamente e tornare senza perdere tensione. Bacino fermo. Cambiare lato."
+        },
+        "abduction-allonge": {
+          "name": "Abduzione sul fianco",
+          "tip": "Sollevare la gamba superiore tesa, un po' indietro, con la punta in avanti. Non ruotare il bacino. Cambiare lato."
+        },
+        "abduction-poulie": {
+          "name": "Abduzione dell'anca al cavo",
+          "tip": "Cavigliera sulla gamba esterna, tenersi e allontanare la gamba. Non inclinare il busto per aiutarsi. Cambiare lato."
+        },
+        "abduction-elastique-debout": {
+          "name": "Abduzione in piedi con elastico",
+          "tip": "Elastico alle caviglie, allontanare la gamba tesa con il bacino in bolla. Non slanciare. Cambiare lato."
+        },
+        "abduction-elastique-assis": {
+          "name": "Abduzione da seduti con elastico",
+          "tip": "Seduti sul bordo, elastico alle ginocchia, divaricare e tornare piano. Non far scivolare i piedi."
+        },
+        "marche-laterale-elastique": {
+          "name": "Camminata laterale con elastico",
+          "tip": "Ginocchia flesse ed elastico teso, piccoli passi di lato. Non unire i piedi e non oscillare il busto."
+        },
+        "tirage-entre-jambes": {
+          "name": "Pull through al cavo",
+          "tip": "Spalle al cavo e corda tra le gambe, portare le anche indietro e poi spingerle in avanti. Braccia passive e schiena piatta."
+        },
+        "swing-une-main": {
+          "name": "Swing con kettlebell a una mano",
+          "tip": "Spinta dalle anche, braccio morbido, resistere alla torsione. Padroneggiare prima lo swing a due mani. Cambiare lato."
+        },
+        "swing-haltere": {
+          "name": "Swing con manubrio",
+          "tip": "Impugnare un'estremità con due mani e spingere con le anche. Non curvare la schiena e stringere bene la presa."
+        },
+        "epaule-kettlebell": {
+          "name": "Girata con kettlebell",
+          "tip": "Tenere il peso vicino e farlo ruotare attorno al polso senza colpire l'avambraccio. Cambiare lato."
+        },
+        "fentes-croisees": {
+          "name": "Affondo incrociato dietro",
+          "tip": "Portare una gamba dietro in diagonale e scendere con il bacino frontale. Non torcere il ginocchio davanti. Cambiare lato."
+        },
+        "fentes-croisees-halteres": {
+          "name": "Affondi incrociati con manubri",
+          "tip": "Manubri ai lati, busto eretto, incrociare dietro con controllo. Restare in un raggio comodo per il ginocchio."
+        },
+        "extension-inverse-banc": {
+          "name": "Iperestensione inversa su panca",
+          "tip": "Addome sulla panca, mani salde, sollevare le gambe in linea col corpo. Non lanciarle oltre, per tutelare la zona lombare."
+        },
+        "extension-inverse-machine": {
+          "name": "Reverse hyper alla macchina",
+          "tip": "Bacino sul bordo del cuscino, sollevare le gambe con i glutei e frenare il ritorno. Niente slancio e carico leggero."
+        },
+        "avion-hanche": {
+          "name": "Aeroplano dell'anca",
+          "tip": "Su una gamba a busto inclinato, aprire e chiudere lentamente il bacino. All'inizio usare un appoggio. Cambiare lato."
+        },
+        "mollets-presse": {
+          "name": "Calf raise alla pressa",
+          "tip": "Avampiedi sul bordo basso, spingere con le punte e ginocchia morbide. Lasciare inseriti i fermi di sicurezza."
+        },
+        "mollets-smith": {
+          "name": "Calf raise al multipower",
+          "tip": "Avampiedi su un rialzo, abbassare i talloni e salire al massimo. Non rimbalzare in basso."
+        },
+        "mollets-barre": {
+          "name": "Calf raise in piedi con bilanciere",
+          "tip": "Bilanciere sui trapezi, salire dritti sulle punte e fermarsi un attimo. Non inclinarsi in avanti."
+        },
+        "mollets-ane": {
+          "name": "Donkey calf raise",
+          "tip": "Busto flesso e sostenuto, carico sul bacino, allungare bene e salire. Schiena piatta e ginocchia morbide."
+        },
+        "mollets-haltere-une-jambe": {
+          "name": "Calf raise a una gamba con manubrio",
+          "tip": "Manubrio dal lato che lavora, mano libera in appoggio, raggio completo. Non storcere la caviglia. Cambiare lato."
+        },
+        "mollets-assis-halteres": {
+          "name": "Calf raise da seduti con manubri",
+          "tip": "Seduti, manubri vicino alle ginocchia, sollevare i talloni e scendere piano. Non far rimbalzare i pesi."
+        },
+        "mollets-kettlebell": {
+          "name": "Calf raise con kettlebell",
+          "tip": "Kettlebell al petto o al fianco, salire alti sulle punte. Caviglie dritte, senza oscillare."
+        },
+        "mollets-elastique": {
+          "name": "Flessione plantare con elastico",
+          "tip": "Seduti a gambe tese, elastico sotto l'avampiede, spingere la punta e tornare piano. Tenere saldo l'elastico."
+        },
+        "mollets-genoux-flechis": {
+          "name": "Calf raise a ginocchia flesse",
+          "tip": "Ginocchia piegate e ferme, salire sulle punte per colpire il soleo. Non distendere le gambe salendo."
+        },
+        "mollets-tenus": {
+          "name": "Tenuta sulle punte",
+          "tip": "Salire alti sulle punte e tenere, caviglie dritte, vicino a un appoggio. Non spostare il peso sulle dita piccole."
+        },
+        "mollets-sautes": {
+          "name": "Pogo jump",
+          "tip": "Piccoli salti rapidi ed elastici, caviglie reattive e ginocchia morbide. Non ricadere pesantemente sui talloni."
+        },
+        "marche-valise": {
+          "name": "Camminata a valigia",
+          "tip": "Peso in una mano, camminare dritti con le spalle alla stessa altezza. Non inclinarsi. Cambiare lato."
+        },
+        "souleve-valise": {
+          "name": "Stacco a valigia",
+          "tip": "Kettlebell accanto al piede, anche indietro e schiena piatta, salire senza inclinarsi né ruotare. Cambiare lato."
+        },
+        "moulin-kettlebell": {
+          "name": "Windmill con kettlebell",
+          "tip": "Braccio teso in alto, sguardo al peso, spingere il fianco in fuori e scendere. Avanzato: carico leggerissimo. Cambiare lato."
+        },
+        "superman": {
+          "name": "Superman",
+          "tip": "Proni, sollevare braccia e gambe di pochi centimetri e riabbassare. Sguardo a terra, senza forzare l'arco."
+        },
+        "superman-alterne": {
+          "name": "Superman alternato",
+          "tip": "Proni, alzare un braccio e la gamba opposta, poi cambiare. Allungarsi lontano più che in alto."
+        },
+        "superman-tenu": {
+          "name": "Tenuta superman",
+          "tip": "Proni, alzare braccia e gambe e tenere respirando con calma. Altezza moderata, senza dolore lombare."
+        },
+        "chien-oiseau": {
+          "name": "Bird dog",
+          "tip": "A quattro zampe, stendere un braccio e la gamba opposta, fare una pausa e alternare. Il bacino non ruota."
+        },
+        "good-morning-poids-corps": {
+          "name": "Good morning a corpo libero",
+          "tip": "Mani dietro la testa, portare indietro le anche a schiena piatta e risalire. Non incurvare la colonna."
+        },
+        "good-morning-elastique": {
+          "name": "Good morning con elastico",
+          "tip": "Elastico sotto i piedi e sul dorso alto, inclinarsi dalle anche a schiena piatta. Non sul collo."
+        },
+        "good-morning-smith": {
+          "name": "Good morning al multipower",
+          "tip": "Bilanciere sui trapezi, ginocchia morbide, anche indietro a schiena piatta. Carico leggero: sollecita molto le lombari."
+        },
+        "extension-ghd": {
+          "name": "Estensioni della schiena al GHD",
+          "tip": "Anche sui cuscini, scendere col busto e risalire fino all'orizzontale. Non superare la linea retta."
+        },
+        "extension-lombaire-machine": {
+          "name": "Lower back machine",
+          "tip": "Seduti e fissati, spingere lo schienale indietro con fluidità. Niente scatti e non andare troppo oltre."
+        },
+        "extension-lombaire-ballon": {
+          "name": "Estensioni della schiena su fitball",
+          "tip": "Pancia sulla palla e piedi puntati, sollevare il busto fino in linea. Non inarcarsi oltre."
+        },
+        "tenue-lombaire-banc": {
+          "name": "Tenuta di Sorensen",
+          "tip": "Anche sul cuscino, corpo orizzontale e braccia incrociate. Fermarsi appena si perde la linea."
+        },
+        "enroulement-jefferson": {
+          "name": "Jefferson curl",
+          "tip": "Su un rialzo, arrotolare la colonna vertebra dopo vertebra e risalire. Solo esperti: carico minimo, niente dolore."
+        },
+        "shrug-poulie": {
+          "name": "Scrollate al cavo basso",
+          "tip": "Braccia tese, alzare le spalle verso le orecchie e scendere piano. Non ruotarle."
+        },
+        "shrug-machine": {
+          "name": "Scrollate alla macchina",
+          "tip": "Regolare l'altezza, alzare le spalle senza piegare i gomiti e fermarsi un attimo in alto."
+        },
+        "shrug-smith": {
+          "name": "Scrollate al multipower",
+          "tip": "Bilanciere davanti alle cosce, alzare le spalle in verticale. Testa neutra, senza spingere il mento."
+        },
+        "shrug-kettlebell": {
+          "name": "Scrollate con kettlebell",
+          "tip": "Un kettlebell per mano lungo i fianchi, sollevare le spalle. Evitare di sporgersi in avanti."
+        },
+        "shrug-elastique": {
+          "name": "Scrollate con elastico",
+          "tip": "In piedi sull'elastico, impugnare le estremità, alzare le spalle e frenare la discesa."
+        },
+        "shrug-barre-derriere": {
+          "name": "Scrollate con bilanciere dietro la schiena",
+          "tip": "Bilanciere dietro le cosce, palmi indietro, alzare le spalle. Carico moderato per non forzare le spalle davanti."
+        },
+        "shrug-trap-bar": {
+          "name": "Scrollate con trap bar",
+          "tip": "Al centro con presa neutra, alzare le spalle in verticale. Non barare molleggiando sulle ginocchia."
+        },
+        "shrug-banc-incline": {
+          "name": "Scrollate su panca inclinata",
+          "tip": "Petto sulla panca e braccia a penzoloni, alzare le spalle unendo le scapole. Non staccare il busto."
+        },
+        "elevations-y-halteres": {
+          "name": "Alzate a Y su panca inclinata",
+          "tip": "Petto sulla panca, alzare le braccia a Y con i pollici in su. Carico minimo, senza alzare le spalle."
+        },
+        "elevations-t-allonge": {
+          "name": "Alzate a T da proni",
+          "tip": "Braccia in fuori e pollici in su, sollevarle stringendo le scapole. Non alzare la testa."
+        },
+        "elevations-w-allonge": {
+          "name": "Alzate a W da proni",
+          "tip": "Gomiti piegati vicino alle costole, formare una W e portare giù le scapole. Senza strappi."
+        },
+        "glissement-mur": {
+          "name": "Scivolamenti al muro",
+          "tip": "Schiena, gomiti e polsi al muro, fare scorrere le braccia in alto. Fermarsi prima di inarcarsi o forzare le spalle."
+        },
+        "pompes-scapulaires": {
+          "name": "Piegamenti scapolari",
+          "tip": "In plank a braccia tese, avvicinare le scapole e poi spingere via il pavimento. Non piegare i gomiti."
+        },
+        "yoga-respiration-ujjayi": {
+          "name": "Respiro ujjayi",
+          "tip": "Chiudere leggermente la gola e respirare piano dal naso con un suono d'onda. Non stringere troppo."
+        },
+        "yoga-respiration-alternee": {
+          "name": "Respirazione a narici alternate",
+          "tip": "Seduti, chiudere una narice col pollice, inspirare, cambiare ed espirare. Con dolcezza, senza trattenere il fiato."
+        },
+        "yoga-respiration-abeille": {
+          "name": "Respiro dell'ape",
+          "tip": "Seduti, chiudere dolcemente le orecchie ed espirare ronzando a bocca chiusa. Non premere nel condotto."
+        },
+        "yoga-tailleur": {
+          "name": "Posizione facile",
+          "tip": "Incrociare le gambe, sedersi su un cuscino se serve e allungare la schiena. Non accasciare la zona lombare."
+        },
+        "yoga-diamant": {
+          "name": "Posizione del diamante",
+          "tip": "Sedersi sui talloni, ginocchia unite e schiena eretta. Usare un cuscino se le ginocchia tirano."
+        },
+        "yoga-heros": {
+          "name": "Posizione dell'eroe",
+          "tip": "Sedersi tra i piedi a ginocchia unite, su un mattone se serve. Non forzare mai le ginocchia."
+        },
+        "yoga-demi-lotus": {
+          "name": "Mezzo loto",
+          "tip": "Appoggiare un piede sulla coscia opposta ruotando dall'anca. Non tirare il ginocchio. Cambiare lato."
+        },
+        "yoga-lotus": {
+          "name": "Posizione del loto",
+          "tip": "Ogni piede sulla coscia opposta, solo con anche ben aperte. Sciogliere al minimo fastidio al ginocchio."
+        },
+        "yoga-lion": {
+          "name": "Posizione del leone",
+          "tip": "In ginocchio, mani sulle cosce, espirare forte a bocca aperta e lingua fuori. Non forzare mascella e gola."
+        },
+        "yoga-orteils": {
+          "name": "Seduta sulle dita dei piedi",
+          "tip": "In ginocchio, puntare le dita e sedersi piano sui talloni. Alleggerire con le mani se è troppo intenso."
+        },
+        "yoga-flexion-laterale-assise": {
+          "name": "Piegamento laterale da seduti",
+          "tip": "A gambe incrociate, una mano a terra, allungare l'altro braccio di lato. Glutei a terra. Cambiare lato."
+        },
+        "yoga-table-equilibre": {
+          "name": "Tavolo in equilibrio",
+          "tip": "A quattro zampe, distendere un braccio e la gamba opposta a bacino livellato. Non inarcare. Cambiare lato."
+        },
+        "yoga-fil-aiguille": {
+          "name": "Infilare l'ago",
+          "tip": "A quattro zampe, far scorrere un braccio sotto l'altro e posare la spalla. Non caricare il collo. Cambiare lato."
+        },
+        "yoga-chiot": {
+          "name": "Posizione del cucciolo",
+          "tip": "Anche sopra le ginocchia, avanzare con le mani e lasciare scendere il petto. Non schiacciare le spalle."
+        },
+        "yoga-enfant-lateral": {
+          "name": "Posizione del bambino laterale",
+          "tip": "Dalla posizione del bambino, portare le mani di lato e l'anca opposta al tallone. Senza forzare, cambiare lato."
+        },
+        "yoga-porte": {
+          "name": "Posizione del cancello",
+          "tip": "In ginocchio con una gamba tesa di lato, flettersi verso di essa col braccio alto. Non ruotare in avanti. Cambiare lato."
+        },
+        "yoga-montagne": {
+          "name": "Posizione della montagna",
+          "tip": "Piedi ben radicati, cosce attive, spalle rilassate, testa verso l'alto. Non bloccare le ginocchia."
+        },
+        "yoga-bras-leves": {
+          "name": "Saluto verso l'alto",
+          "tip": "Dalla montagna, alzare le braccia accanto alle orecchie con le costole chiuse. Non inarcare né alzare le spalle."
+        },
+        "yoga-croissant-debout": {
+          "name": "Mezzaluna laterale in piedi",
+          "tip": "Braccia in alto a mani unite, flettersi di lato spingendo il bacino all'opposto. Non ruotare. Cambiare lato."
+        },
+        "yoga-arc-debout": {
+          "name": "Estensione indietro in piedi",
+          "tip": "Mani ai fianchi, portare avanti il bacino e aprire il petto. Non cedere con il collo o la zona lombare."
+        },
+        "yoga-pince-debout": {
+          "name": "Piegamento in avanti in piedi",
+          "tip": "Flettersi dalle anche, ginocchia morbide e collo rilassato. Non forzare la schiena e risalire piano."
+        },
+        "yoga-demi-pince": {
+          "name": "Mezzo piegamento in avanti",
+          "tip": "Mani sugli stinchi, schiena lunga e piatta, sguardo a terra. Non curvarsi e non alzare troppo la testa."
+        },
+        "yoga-poupee-chiffon": {
+          "name": "Bambola di pezza",
+          "tip": "Piegati a ginocchia flesse, afferrare i gomiti e lasciare pendere la testa. Dondolare piano e risalire senza scatti."
+        },
+        "yoga-mains-sous-pieds": {
+          "name": "Posizione delle mani sotto i piedi",
+          "tip": "Infilare i palmi sotto le piante, ginocchia piegate, e allungare la schiena. Non tirare con la zona lombare."
+        },
+        "yoga-guerrier-1": {
+          "name": "Guerriero I",
+          "tip": "Piegare la gamba davanti, tallone dietro a terra, bacino frontale e braccia alte. Ginocchio non in dentro. Cambiare lato."
+        },
+        "yoga-guerrier-3": {
+          "name": "Guerriero III",
+          "tip": "Su una gamba, portare busto e gamba dietro paralleli a terra. Bacino livellato, muro se serve. Cambiare lato."
+        },
+        "yoga-guerrier-inverse": {
+          "name": "Guerriero rovesciato",
+          "tip": "Dal guerriero II, mano dietro sulla gamba e braccio davanti in alto e indietro. Ginocchio sempre piegato. Cambiare lato."
+        },
+        "yoga-guerrier-humble": {
+          "name": "Guerriero umile",
+          "tip": "Mani intrecciate dietro, inchinarsi all'interno del ginocchio davanti. Scendere piano senza forzare collo e spalle. Cambiare lato."
+        },
+        "yoga-angle-lateral": {
+          "name": "Angolo laterale esteso",
+          "tip": "Ginocchio piegato, avambraccio sulla coscia o mano a terra, braccio sopra l'orecchio. Non accasciarsi. Cambiare lato."
+        },
+        "yoga-marichi-1": {
+          "name": "Marichi A, piegamento avanti",
+          "tip": "Piede vicino al gluteo, legare le braccia attorno alla tibia e piegarsi sulla gamba tesa. Senza legatura, mani a terra. Cambiare lato."
+        },
+        "yoga-marichi-3": {
+          "name": "Marichi C, torsione",
+          "tip": "Ginocchio piegato, piede vicino al gluteo, gomito opposto all'esterno e ruotare allungandosi. Proteggere i lombari. Cambiare lato."
+        },
+        "yoga-bharadvaja": {
+          "name": "Torsione di Bharadvaja",
+          "tip": "Da seduti con le gambe ripiegate di lato, ruotare il busto dalla parte opposta. Collo allineato, senza forzare la testa. Cambiare lato."
+        },
+        "yoga-demi-bateau": {
+          "name": "Mezza barca",
+          "tip": "In equilibrio sugli ischi, stinchi paralleli al suolo e braccia avanti. Petto alto, senza incurvare la schiena."
+        },
+        "yoga-corbeau": {
+          "name": "Posizione del corvo",
+          "tip": "Mani a terra, ginocchia sulle braccia piegate, sbilanciarsi avanti guardando oltre. Cuscino davanti al viso e polsi ben scaldati."
+        },
+        "yoga-grue": {
+          "name": "Posizione della gru",
+          "tip": "Come il corvo ma a braccia tese: ginocchia vicino alle ascelle e dorso tondo. Avanzata: padroneggiare prima il corvo."
+        },
+        "yoga-corbeau-lateral": {
+          "name": "Corvo laterale",
+          "tip": "Da accovacciati, ruotare e appoggiare le ginocchia su un braccio, poi sbilanciarsi. Avanzata: cuscino davanti e polsi caldi. Cambiare lato."
+        },
+        "yoga-pression-epaules": {
+          "name": "Pressione sulle spalle",
+          "tip": "Cosce alte sulle braccia, mani a terra, staccare il bacino e incrociare le caviglie. Avanzata: tutelare polsi e spalle."
+        },
+        "yoga-luciole": {
+          "name": "Posizione della lucciola",
+          "tip": "Gambe sul retro delle braccia, spingere sulle mani e stendere le ginocchia. Avanzata: preparare prima anche e polsi."
+        },
+        "yoga-huit-angles": {
+          "name": "Posizione degli otto angoli",
+          "tip": "Una gamba sul braccio, caviglie incrociate, piegare i gomiti inclinandosi. Le spalle non scendono sotto i gomiti. Cambiare lato."
+        },
+        "yoga-koundinya-1": {
+          "name": "Koundinya I in torsione",
+          "tip": "Dal corvo laterale stendere una gamba avanti e una indietro. Molto avanzata: cuscino davanti e spalle ben calde. Cambiare lato."
+        },
+        "yoga-koundinya-2": {
+          "name": "Koundinya II",
+          "tip": "Da un affondo, gamba davanti sul braccio, piegare i gomiti e alzare quella dietro. Molto avanzata: iniziare col piede a terra. Cambiare lato."
+        },
+        "yoga-pigeon-volant": {
+          "name": "Piccione volante",
+          "tip": "Caviglia sul braccio, inclinarsi e stendere la gamba dietro. Avanzata: cuscino davanti, anche e polsi caldi. Cambiare lato."
+        },
+        "yoga-balance": {
+          "name": "Posizione della bilancia",
+          "tip": "Nel loto o a gambe incrociate, mani accanto ai fianchi, sollevare il bacino. Spalle basse; i mattoni sotto le mani aiutano."
+        },
+        "yoga-paon": {
+          "name": "Posizione del pavone",
+          "tip": "Gomiti contro l'addome, inclinarsi finché le gambe si staccano. Avanzata: da evitare in gravidanza o con polsi fragili."
+        },
+        "yoga-chandelle": {
+          "name": "Candela sulle spalle",
+          "tip": "Gambe verticali, mani sulla schiena, peso sulle spalle e mai sul collo. Non girare la testa; aiuta una coperta."
+        },
+        "yoga-demi-chandelle": {
+          "name": "Mezza candela",
+          "tip": "Alzare le gambe e sostenere il bacino con le mani, gomiti a terra. Non girare la testa e scendere lentamente."
+        },
+        "yoga-charrue": {
+          "name": "Aratro",
+          "tip": "Dalla candela portare i piedi dietro la testa, schiena sostenuta. Proteggere il collo: testa ferma, fermarsi se preme."
+        },
+        "yoga-genoux-oreilles": {
+          "name": "Ginocchia alle orecchie",
+          "tip": "Dall'aratro piegare le ginocchia accanto alle orecchie, schiena tonda. Il collo è molto sollecitato: restare leggeri e tenere la testa ferma."
+        },
+        "yoga-sur-la-tete": {
+          "name": "Verticale sulla testa",
+          "tip": "Mani intrecciate dietro il capo, spingere sugli avambracci prima di salire. Avanzata: con un insegnante, senza schiacciare il collo."
+        },
+        "yoga-trepied": {
+          "name": "Verticale a treppiede",
+          "tip": "Testa e mani a triangolo, gomiti ad angolo retto, ginocchia sulle braccia e salire. Il collo è sotto carico: usare il muro."
+        },
+        "yoga-avant-bras": {
+          "name": "Verticale sugli avambracci",
+          "tip": "Gomiti larghi quanto le spalle, spingere il suolo e salire una gamba alla volta. Allenarsi al muro senza cedere nelle spalle."
+        },
+        "yoga-equilibre-mains": {
+          "name": "Verticale sulle mani",
+          "tip": "Mani larghe quanto le spalle, braccia tese, addome attivo e salire. Scaldare i polsi, usare il muro e imparare a scendere di lato."
+        },
+        "yoga-scorpion": {
+          "name": "Posizione dello scorpione",
+          "tip": "Dalla verticale sugli avambracci inarcarsi e portare i piedi verso la testa. Molto avanzata: carico forte sui lombari, farsi guidare."
+        },
+        "yoga-jambes-au-mur": {
+          "name": "Gambe al muro",
+          "tip": "Glutei vicino al muro, gambe appoggiate in verticale, braccia morbide. Allontanare il bacino se tira troppo dietro."
+        },
+        "yoga-genoux-poitrine": {
+          "name": "Ginocchia al petto",
+          "tip": "Da supini, stringere le ginocchia a sé e dondolare piano. Lasciare la testa a terra senza tendere il collo."
+        },
+        "yoga-liberation-vents": {
+          "name": "Un ginocchio al petto",
+          "tip": "Da sdraiati, tenere un ginocchio al petto e l'altra gamba distesa. Spalle rilassate. Cambiare lato."
+        },
+        "yoga-jambe-tendue-allonge": {
+          "name": "Mano all'alluce da supini",
+          "tip": "Da supini, alzare una gamba con una cinghia o le dita. Bacino a terra, piegare il ginocchio se serve. Cambiare lato."
+        },
+        "yoga-pigeon-allonge": {
+          "name": "Piccione supino",
+          "tip": "Da supini, poggiare una caviglia sul ginocchio opposto e avvicinare la coscia. Testa e bacino a terra. Cambiare lato."
+        },
+        "yoga-bebe-heureux": {
+          "name": "Bambino felice",
+          "tip": "Da supini, afferrare il lato dei piedi e portare le ginocchia verso le ascelle. Lombari a terra, senza tirare forte."
+        },
+        "yoga-papillon-allonge": {
+          "name": "Farfalla supina",
+          "tip": "Da supini, piante unite, lasciare aprire le ginocchia. Mettere cuscini sotto le cosce se l'interno tira."
+        },
+        "yoga-torsion-allongee": {
+          "name": "Torsione supina",
+          "tip": "Da supini, lasciare cadere le ginocchia di lato, braccia aperte. Tenere le spalle a terra senza forzare le gambe. Cambiare lato."
+        },
+        "yoga-banane": {
+          "name": "Posizione della banana",
+          "tip": "Da sdraiati a braccia in alto, spostare piedi e mani dallo stesso lato disegnando un arco. Fianchi a terra. Cambiare lato."
+        },
+        "yoga-crocodile": {
+          "name": "Posizione del coccodrillo",
+          "tip": "A pancia in giù, fronte sulle mani, gambe aperte e molli. Respirare nell'addome senza contrarre collo e glutei."
+        },
+        "yoga-pont-soutenu": {
+          "name": "Ponte sostenuto",
+          "tip": "Sollevare il bacino, mettere un mattone sotto il sacro e rilassarsi. Mai sotto i lombari; toglierlo prima di scendere."
+        },
+        "yoga-poisson-soutenu": {
+          "name": "Pesce sostenuto",
+          "tip": "Sdraiarsi su un cuscino sotto la parte alta della schiena, testa sostenuta, braccia aperte. Il collo non deve penzolare."
+        },
+        "yoga-salutation-soleil-a": {
+          "name": "Saluto al sole A",
+          "tip": "Concatenare montagna, piegamento, tavola, chaturanga, cane in su e in giù seguendo il respiro. Appoggiare le ginocchia se serve."
+        },
+        "yoga-salutation-soleil-b": {
+          "name": "Saluto al sole B",
+          "tip": "Come la A, con la sedia e il primo guerriero su ogni lato. Allineare il ginocchio davanti e rallentare se la forma peggiora."
+        },
+        "yoga-salutation-lune": {
+          "name": "Saluto alla luna",
+          "tip": "Concatenare piano flessioni laterali, dea, triangolo e affondi, da un lato e dall'altro. Ritmo lento, senza molleggi."
         }
       },
       "muscle_pectoraux": "Pettorali",

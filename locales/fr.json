@@ -3298,6 +3298,2426 @@
         "yoga-savasana": {
           "name": "Savasana",
           "tip": "Allongé sur le dos, bras relâchés, paumes vers le haut. Fermez les yeux et respirez calmement."
+        },
+        "developpe-decline-barre": {
+          "name": "Développé décliné à la barre",
+          "tip": "Pieds bien calés, descendez la barre au bas des pectoraux, coudes légèrement rentrés. Ne la laissez pas filer vers le cou."
+        },
+        "developpe-decline-halteres": {
+          "name": "Développé décliné aux haltères",
+          "tip": "Haltères au-dessus du bas de la poitrine, descendez en contrôlant. Ne les lâchez pas brusquement en fin de série."
+        },
+        "developpe-couche-prise-neutre": {
+          "name": "Développé haltères en prise neutre",
+          "tip": "Paumes face à face, coudes près du corps, poussez droit vers le haut. N'écartez pas les coudes en descendant."
+        },
+        "developpe-couche-unilateral": {
+          "name": "Développé couché unilatéral à l'haltère",
+          "tip": "Gainez fort et poussez d'un bras sans laisser le bassin tourner, puis changez de côté. Commencez léger."
+        },
+        "developpe-sol-barre": {
+          "name": "Floor press à la barre",
+          "tip": "Allongé au sol, descendez jusqu'à poser doucement les coudes, puis poussez. Ne les laissez pas claquer par terre."
+        },
+        "developpe-sol-halteres": {
+          "name": "Floor press aux haltères",
+          "tip": "Genoux pliés, coudes à environ 45 degrés du buste, marquez un léger temps au sol. Ne rebondissez pas dessus."
+        },
+        "developpe-serre-halteres": {
+          "name": "Squeeze press aux haltères",
+          "tip": "Pressez les haltères l'un contre l'autre pendant toute la montée et la descente. Ne relâchez jamais cette pression."
+        },
+        "developpe-couche-pause": {
+          "name": "Développé couché avec pause",
+          "tip": "Posez la barre sur la poitrine, tenez une à deux secondes en restant gainé, puis poussez. Ne vous relâchez pas en bas."
+        },
+        "developpe-couche-prise-inversee": {
+          "name": "Développé couché prise inversée",
+          "tip": "Paumes vers vous, pouces autour de la barre, faites-vous aider pour la sortir du support. Ne chargez pas lourd au début."
+        },
+        "developpe-couche-smith": {
+          "name": "Développé couché à la Smith machine",
+          "tip": "Placez le banc pour que la barre arrive au milieu de la poitrine et réglez les butées. Gardez les poignets droits."
+        },
+        "developpe-incline-smith": {
+          "name": "Développé incliné à la Smith machine",
+          "tip": "Dossier à environ 30 degrés, barre vers le haut de la poitrine. N'inclinez pas trop, sinon les épaules prennent le relais."
+        },
+        "developpe-incline-machine": {
+          "name": "Développé incliné à la machine convergente",
+          "tip": "Poignées à hauteur du haut de la poitrine, dos plaqué au dossier. Poussez sans verrouiller brutalement les coudes."
+        },
+        "developpe-decline-machine": {
+          "name": "Développé décliné à la machine",
+          "tip": "Poignées face au bas de la poitrine, omoplates en arrière, poussez vers l'avant et le bas. Ne décollez pas le dos."
+        },
+        "developpe-poulie": {
+          "name": "Développé debout à la poulie",
+          "tip": "Un pied devant, buste gainé, poussez les poignées et rapprochez-les devant vous. Ne vous cambrez pas."
+        },
+        "developpe-couche-kettlebell": {
+          "name": "Développé couché aux kettlebells",
+          "tip": "Poignets droits, la cloche repose sur l'avant-bras, coudes à 45 degrés. Installez et posez les charges avec prudence."
+        },
+        "ecarte-incline-halteres": {
+          "name": "Écarté incliné aux haltères",
+          "tip": "Coudes légèrement fléchis, ouvrez les bras en arc jusqu'à sentir l'étirement. Ne descendez pas sous la ligne des épaules."
+        },
+        "ecarte-decline-halteres": {
+          "name": "Écarté décliné aux haltères",
+          "tip": "Pieds calés, ouvrez les bras en arc puis refermez au-dessus du bas de la poitrine. Restez léger pour protéger les épaules."
+        },
+        "ecarte-sol-halteres": {
+          "name": "Écarté au sol aux haltères",
+          "tip": "Allongé au sol, ouvrez les bras jusqu'à effleurer le sol avec les coudes, puis refermez. Ne laissez pas tomber les bras."
+        },
+        "ecarte-poulie-basse": {
+          "name": "Écarté poulies basses",
+          "tip": "Partez mains basses et remontez en arc jusqu'à hauteur de poitrine. Ne haussez pas les épaules et ne pliez pas les bras."
+        },
+        "ecarte-poulie-haute": {
+          "name": "Écarté poulies hautes",
+          "tip": "Buste un peu penché, amenez les mains vers le bas et devant le bassin. Gardez l'angle des coudes et évitez l'élan."
+        },
+        "ecarte-poulie-couche": {
+          "name": "Écarté couché à la poulie",
+          "tip": "Banc centré entre les poulies basses, refermez les bras au-dessus de la poitrine. Freinez bien le retour."
+        },
+        "ecarte-elastique": {
+          "name": "Écarté à l'élastique",
+          "tip": "Élastique ancré derrière vous, refermez les bras presque tendus devant la poitrine. Ne le laissez pas vous tirer en arrière."
+        },
+        "ecarte-anneaux": {
+          "name": "Écarté aux anneaux",
+          "tip": "Corps gainé, ouvrez les bras coudes souples puis refermez. Mouvement exigeant pour les épaules : commencez presque debout."
+        },
+        "presse-svend": {
+          "name": "Presse Svend",
+          "tip": "Serrez l'haltère entre vos paumes et tendez les bras devant la poitrine. Gardez les épaules basses, sans relâcher la pression."
+        },
+        "pompes-larges": {
+          "name": "Pompes prise large",
+          "tip": "Mains nettement plus larges que les épaules, corps aligné. N'ouvrez pas les coudes à angle droit et ne creusez pas le dos."
+        },
+        "pompes-inclinees": {
+          "name": "Pompes mains surélevées",
+          "tip": "Mains sur un banc stable, descendez la poitrine vers le bord, corps droit. Ne pliez pas aux hanches."
+        },
+        "pompes-mur": {
+          "name": "Pompes au mur",
+          "tip": "Mains au mur à hauteur d'épaules, pieds reculés, approchez la poitrine d'un bloc. Gardez la tête alignée."
+        },
+        "pompes-lestees": {
+          "name": "Pompes lestées",
+          "tip": "Gilet ou sac bien sanglé haut sur le dos, abdos serrés. Arrêtez si le bas du dos se creuse."
+        },
+        "pompes-elastique": {
+          "name": "Pompes avec élastique",
+          "tip": "Élastique dans le haut du dos, tenu sous les paumes. Poussez jusqu'en haut et vérifiez qu'il ne glisse pas vers la nuque."
+        },
+        "pompes-poignees": {
+          "name": "Pompes sur poignées",
+          "tip": "Poignées stables, poignets droits, descendez la poitrine entre elles. Ne forcez pas la profondeur si l'épaule tire."
+        },
+        "pompes-anneaux": {
+          "name": "Pompes aux anneaux",
+          "tip": "Corps en planche, mains près des côtes, tournez légèrement les anneaux vers l'extérieur en haut. Évitez de trembler vite."
+        },
+        "pompes-claquees": {
+          "name": "Pompes claquées",
+          "tip": "Poussez fort pour décoller, frappez dans les mains et amortissez coudes fléchis. Maîtrisez d'abord les pompes : risque aux poignets."
+        },
+        "pompes-spiderman": {
+          "name": "Pompes Spiderman",
+          "tip": "En descendant, ramenez un genou vers le coude du même côté, puis changez de côté. Ne laissez pas le bassin s'affaisser."
+        },
+        "pompes-rotation": {
+          "name": "Pompes avec rotation en T",
+          "tip": "En haut de la pompe, pivotez et tendez un bras vers le plafond, puis changez de côté. Gardez l'épaule d'appui au-dessus de la main."
+        },
+        "pompes-decalees": {
+          "name": "Pompes mains décalées",
+          "tip": "Une main en avant, l'autre en arrière, poussez avec les hanches droites, puis inversez les mains. Évitez de vriller le buste."
+        },
+        "pompes-hindoues": {
+          "name": "Pompes hindoues",
+          "tip": "Partez hanches hautes, plongez la poitrine près du sol puis redressez le buste. Allez lentement et ne forcez pas le bas du dos."
+        },
+        "pompes-une-main": {
+          "name": "Pompes à une main",
+          "tip": "Pieds écartés, main sous l'épaule, gainage maximal, puis changez de côté. Mouvement avancé : progressez d'abord en inclinaison."
+        },
+        "pompes-pseudo-planche": {
+          "name": "Pompes pseudo planche",
+          "tip": "Mains près de la taille, doigts vers l'extérieur, épaules en avant des mains. Avancez peu à peu pour ménager poignets et épaules."
+        },
+        "pompes-lentes": {
+          "name": "Pompes à tempo lent",
+          "tip": "Descendez en trois à cinq secondes, poitrine près du sol, puis remontez franchement. Ne laissez pas le bassin tomber."
+        },
+        "pompes-tenues": {
+          "name": "Pompe isométrique basse",
+          "tip": "Tenez la poitrine à quelques centimètres du sol, coudes près du corps, abdos serrés. Continuez à respirer."
+        },
+        "dips-lestes": {
+          "name": "Dips lestés",
+          "tip": "Ceinture lestée bien fixée, buste un peu penché, descendez jusqu'aux bras à angle droit. Pas plus bas : les épaules souffrent."
+        },
+        "dips-machine": {
+          "name": "Dips assistés à la machine",
+          "tip": "Plus de contrepoids aide davantage. Genoux sur le support, épaules basses, poussez sans vous laisser remonter d'un coup."
+        },
+        "dips-anneaux": {
+          "name": "Dips aux anneaux",
+          "tip": "Stabilisez d'abord les bras tendus, anneaux près du corps, puis descendez. Très exigeant pour les épaules : maîtrisez les dips fixes."
+        },
+        "tractions-larges": {
+          "name": "Tractions prise large",
+          "tip": "Mains plus larges que les épaules, tirez les coudes vers les côtes. Ne tirez pas derrière la nuque et évitez de balancer."
+        },
+        "tractions-neutres": {
+          "name": "Tractions prise neutre",
+          "tip": "Paumes face à face, partez bras tendus et montez le menton au-dessus des mains. Ne haussez pas les épaules vers les oreilles."
+        },
+        "tractions-lestees": {
+          "name": "Tractions lestées",
+          "tip": "Lest à la ceinture, gainez et montez sans balancer, puis descendez lentement. N'ajoutez du poids qu'avec des répétitions propres."
+        },
+        "tractions-commando": {
+          "name": "Tractions commando",
+          "tip": "De profil sous la barre, mains l'une devant l'autre, passez la tête d'un côté puis de l'autre. Changez aussi de main devant."
+        },
+        "tractions-archer": {
+          "name": "Tractions archer",
+          "tip": "Prise large, montez vers une main en gardant l'autre bras presque tendu, puis changez de côté. Avancé : ménagez les coudes."
+        },
+        "tractions-equerre": {
+          "name": "Tractions en équerre",
+          "tip": "Jambes tendues à l'horizontale, tirez sans les laisser retomber. Pliez les genoux si le bas du dos ou les hanches forcent trop."
+        },
+        "tractions-serviette": {
+          "name": "Tractions à la serviette",
+          "tip": "Serviettes solides passées sur la barre, serrez fort et tirez coudes vers le bas. Vérifiez le tissu et lâchez avant de glisser."
+        },
+        "tractions-poitrine": {
+          "name": "Tractions poitrine à la barre",
+          "tip": "Tirez fort en ouvrant la poitrine, coudes vers l'arrière, jusqu'à toucher la barre. Évitez l'élan et le menton projeté."
+        },
+        "tractions-tenues": {
+          "name": "Tenue menton au-dessus de la barre",
+          "tip": "Montez avec un appui, tenez le menton au-dessus, épaules basses et abdos serrés. Descendez lentement sans lâcher d'un coup."
+        },
+        "tractions-anneaux": {
+          "name": "Tractions aux anneaux",
+          "tip": "Laissez les anneaux tourner librement en montant, coudes vers les côtes. Gardez le corps gainé pour éviter le balancement."
+        },
+        "tractions-machine-assistees": {
+          "name": "Tractions assistées à la machine",
+          "tip": "Choisissez l'aide pour faire des répétitions complètes, poitrine vers la barre. Ne vous laissez pas retomber en bas."
+        },
+        "muscle-up": {
+          "name": "Muscle-up à la barre",
+          "tip": "Tirez la barre vers les hanches puis basculez le buste par-dessus. Très avancé : maîtrisez tractions et dips, les épaules sont sollicitées."
+        },
+        "montee-corde": {
+          "name": "Grimper à la corde",
+          "tip": "Coincez la corde avec les pieds, poussez sur les jambes puis tirez. Gardez de la force pour redescendre, sans glisser."
+        },
+        "tirage-vertical-serre": {
+          "name": "Tirage vertical prise serrée",
+          "tip": "Poignée serrée vers le haut de la poitrine, coudes le long du corps. Ne vous jetez pas en arrière pour tirer plus lourd."
+        },
+        "tirage-vertical-neutre": {
+          "name": "Tirage vertical prise neutre",
+          "tip": "Paumes face à face, abaissez d'abord les omoplates puis tirez les coudes. Laissez les bras remonter sans à-coup."
+        },
+        "tirage-vertical-supination": {
+          "name": "Tirage vertical en supination",
+          "tip": "Paumes vers vous, largeur d'épaules, amenez la barre au haut de la poitrine. Gardez les poignets droits, sans les casser."
+        },
+        "tirage-vertical-unilateral": {
+          "name": "Tirage vertical à un bras",
+          "tip": "Tirez le coude vers la hanche sans pencher le buste, contrôlez le retour, puis changez de côté."
+        },
+        "tirage-vertical-machine": {
+          "name": "Tirage vertical convergent",
+          "tip": "Cuisses calées, tirez les poignées vers le bas et vers le corps en serrant le dos. Ne soulevez pas les fesses du siège."
+        },
+        "tirage-horizontal-large": {
+          "name": "Tirage horizontal prise large",
+          "tip": "Tirez la barre vers le bas de la poitrine, coudes écartés, omoplates serrées. Ne basculez pas le buste en arrière."
+        },
+        "tirage-horizontal-unilateral": {
+          "name": "Tirage horizontal à un bras",
+          "tip": "Tirez la poignée vers la taille sans tourner le buste, étirez en avant au retour, puis changez de côté."
+        },
+        "tirage-vertical-elastique": {
+          "name": "Tirage vertical à l'élastique",
+          "tip": "Élastique solidement fixé en hauteur, à genoux, tirez les coudes vers les côtes. Ne laissez pas les épaules remonter."
+        },
+        "pullover-machine": {
+          "name": "Pullover à la machine",
+          "tip": "Axe de la machine aligné avec les épaules, poussez avec les coudes en arc. Revenez sans dépasser une amplitude confortable."
+        },
+        "pullover-barre": {
+          "name": "Pullover à la barre",
+          "tip": "Allongé sur un banc, descendez la barre derrière la tête coudes souples. Charge légère : ne forcez pas l'amplitude aux épaules."
+        },
+        "pullover-elastique": {
+          "name": "Pullover à l'élastique",
+          "tip": "Debout face à l'élastique haut, abaissez les bras tendus jusqu'aux cuisses. Ne pliez pas les coudes et ne cambrez pas."
+        },
+        "rowing-pendlay": {
+          "name": "Rowing Pendlay",
+          "tip": "Dos plat presque parallèle au sol, tirez d'un coup vers le bas des côtes et reposez la barre. N'arrondissez pas le bas du dos."
+        },
+        "rowing-barre-supination": {
+          "name": "Rowing Yates",
+          "tip": "Buste penché à environ 45 degrés, paumes vers l'avant, barre vers le nombril. Gainez le dos et ne tirez pas avec les biceps seuls."
+        },
+        "rowing-t-bar": {
+          "name": "Rowing T-bar",
+          "tip": "À cheval sur la barre, hanches en arrière et dos plat, tirez vers la poitrine. Allégez si le bas du dos s'arrondit."
+        },
+        "rowing-t-bar-appui": {
+          "name": "Rowing T-bar poitrine appuyée",
+          "tip": "Poitrine collée au support, tirez les coudes en arrière et serrez les omoplates. Ne décollez pas le buste pour tricher."
+        },
+        "developpe-haltere-un-bras": {
+          "name": "Développé haltère debout à un bras",
+          "tip": "Gainez fort et poussez l'haltère au-dessus de l'épaule. Ne penchez pas le buste sur le côté. Changez de côté."
+        },
+        "developpe-arnold": {
+          "name": "Développé Arnold",
+          "tip": "Partez paumes vers vous et tournez les poignets en montant. Gardez le mouvement fluide, sans cambrer le bas du dos."
+        },
+        "developpe-epaules-machine": {
+          "name": "Développé épaules à la machine",
+          "tip": "Réglez le siège pour placer les poignées à hauteur d'épaules. Poussez sans décoller le dos du dossier."
+        },
+        "developpe-epaules-smith": {
+          "name": "Développé épaules assis à la Smith machine",
+          "tip": "Descendez la barre vers le menton, coudes sous les poignets. Évitez de descendre trop bas si les épaules tirent."
+        },
+        "developpe-epaules-poulie": {
+          "name": "Développé épaules à la poulie basse",
+          "tip": "Partez les poignées aux épaules et poussez vers le haut sans hausser les épaules. Gardez les côtes rentrées."
+        },
+        "developpe-epaules-elastique": {
+          "name": "Développé épaules à l'élastique",
+          "tip": "Debout sur l'élastique, poussez les mains au-dessus de la tête. Contrôlez la descente au lieu de vous laisser tirer."
+        },
+        "developpe-landmine": {
+          "name": "Développé landmine",
+          "tip": "Poussez l'extrémité de la barre vers le haut et l'avant, abdos serrés. N'arquez pas le dos. Changez de côté."
+        },
+        "developpe-assis-sol": {
+          "name": "Z press",
+          "tip": "Assis au sol jambes tendues, poussez la barre en gardant le buste droit. Mouvement avancé : commencez léger pour le bas du dos."
+        },
+        "developpe-kettlebell-inversee": {
+          "name": "Développé kettlebell bottoms-up",
+          "tip": "Tenez la boule en l'air, poigne serrée, poignet droit, et poussez lentement. Prenez léger : elle peut basculer."
+        },
+        "rotation-cubaine": {
+          "name": "Rotation cubaine",
+          "tip": "Tirez les coudes à hauteur d'épaules, tournez les avant-bras vers le haut, puis poussez. Restez très léger pour les épaules."
+        },
+        "elevations-laterales-machine": {
+          "name": "Élévations latérales à la machine",
+          "tip": "Poussez les coussins avec les coudes jusqu'à hauteur d'épaules. Ne montez pas les épaules vers les oreilles."
+        },
+        "elevations-laterales-assis": {
+          "name": "Élévations latérales assis",
+          "tip": "Assis au bord du banc, montez les haltères sur les côtés, coudes légèrement fléchis. N'utilisez aucun élan du buste."
+        },
+        "elevations-laterales-inclinees": {
+          "name": "Élévation latérale inclinée avec appui",
+          "tip": "Tenez un support, penchez le corps et montez l'haltère du bras libre jusqu'à l'épaule. Pas d'élan. Changez de côté."
+        },
+        "elevations-laterales-allonge": {
+          "name": "Élévation latérale allongé sur le côté",
+          "tip": "Allongé sur le côté, montez le bras du dessus presque tendu jusqu'à mi-hauteur. Ne roulez pas le buste. Changez de côté."
+        },
+        "elevations-frontales-halteres": {
+          "name": "Élévations frontales aux haltères",
+          "tip": "Montez les haltères devant vous jusqu'aux épaules, coudes à peine fléchis. Ne vous balancez pas en arrière."
+        },
+        "elevations-frontales-barre": {
+          "name": "Élévations frontales à la barre",
+          "tip": "Levez la barre, mains en pronation, jusqu'à hauteur des yeux au maximum. Gardez les abdos serrés et évitez l'élan."
+        },
+        "elevations-frontales-poulie": {
+          "name": "Élévations frontales à la poulie",
+          "tip": "Dos à la poulie basse, levez le bras ou la corde jusqu'aux épaules. Résistez à la descente sans vous pencher."
+        },
+        "elevations-frontales-elastique": {
+          "name": "Élévations frontales à l'élastique",
+          "tip": "Pieds sur l'élastique, montez les bras devant vous à hauteur d'épaules. Ne cambrez pas et freinez le retour."
+        },
+        "elevations-scapulaires": {
+          "name": "Élévations en V (scaption)",
+          "tip": "Montez les haltères en V, bras à 30 degrés vers l'avant, pouces en haut. Arrêtez aux épaules sans les hausser."
+        },
+        "elevations-y-poulie": {
+          "name": "Élévations en Y à la poulie",
+          "tip": "Câbles croisés, montez les bras en Y au-dessus de la tête. Gardez la charge légère et les côtes rentrées."
+        },
+        "oiseau-poulie": {
+          "name": "Oiseau aux poulies croisées",
+          "tip": "Croisez les câbles et écartez les bras presque tendus jusqu'à la ligne du dos. Ne serrez pas trop les omoplates."
+        },
+        "oiseau-machine": {
+          "name": "Oiseau à la machine",
+          "tip": "Poitrine contre le dossier, ouvrez les bras à hauteur d'épaules. Ne décollez pas le torse pour prendre de l'élan."
+        },
+        "oiseau-banc-incline": {
+          "name": "Oiseau sur banc incliné",
+          "tip": "Poitrine sur le banc, écartez les haltères sur les côtés, coudes souples. Gardez la nuque dans l'axe."
+        },
+        "ecartement-elastique": {
+          "name": "Écartement d'élastique (pull-apart)",
+          "tip": "Bras tendus devant la poitrine, étirez l'élastique jusqu'à le toucher avec le torse. Ne haussez pas les épaules."
+        },
+        "face-pull-elastique": {
+          "name": "Face pull à l'élastique",
+          "tip": "Élastique fixé à hauteur du visage, tirez vers le front, coudes hauts. Ne creusez pas le bas du dos."
+        },
+        "rowing-coudes-ouverts": {
+          "name": "Rowing coudes ouverts aux haltères",
+          "tip": "Buste penché et dos plat, tirez les haltères en ouvrant les coudes à angle droit. Ne relevez pas le buste."
+        },
+        "tirage-menton-barre": {
+          "name": "Tirage menton à la barre",
+          "tip": "Prise assez large, tirez les coudes jusqu'à hauteur d'épaules, pas plus haut. Arrêtez si l'épaule pince."
+        },
+        "tirage-menton-halteres": {
+          "name": "Tirage menton aux haltères",
+          "tip": "Montez les haltères près du corps, coudes au-dessus des mains. Ne dépassez pas la hauteur des épaules."
+        },
+        "tirage-menton-poulie": {
+          "name": "Tirage menton à la poulie",
+          "tip": "Depuis la poulie basse, tirez la barre vers le haut de la poitrine. Gardez le buste droit, sans à-coups."
+        },
+        "rotation-externe-poulie": {
+          "name": "Rotation externe à la poulie",
+          "tip": "Coude collé au flanc et plié à 90 degrés, ouvrez l'avant-bras vers l'extérieur. Restez léger. Changez de côté."
+        },
+        "rotation-externe-elastique": {
+          "name": "Rotation externe à l'élastique",
+          "tip": "Gardez une serviette entre le coude et le flanc, puis ouvrez lentement l'avant-bras. Ne tournez pas le buste. Changez de côté."
+        },
+        "rotation-externe-haltere": {
+          "name": "Rotation externe allongé sur le côté",
+          "tip": "Sur le côté, coude posé sur le flanc, montez un petit haltère sans décoller le coude. Changez de côté."
+        },
+        "rotation-interne-poulie": {
+          "name": "Rotation interne à la poulie",
+          "tip": "Coude contre le flanc, ramenez la poignée vers le ventre sans tourner le buste. Charge modérée. Changez de côté."
+        },
+        "rotation-interne-elastique": {
+          "name": "Rotation interne à l'élastique",
+          "tip": "Élastique fixé sur le côté, ramenez l'avant-bras devant le ventre, coude immobile. Revenez lentement. Changez de côté."
+        },
+        "equilibre-mur": {
+          "name": "Équilibre sur les mains contre un mur",
+          "tip": "Poussez le sol, serrez fessiers et abdos. Mouvement avancé : descendez avant de fatiguer pour protéger épaules et nuque."
+        },
+        "marche-au-mur": {
+          "name": "Marche au mur (wall walk)",
+          "tip": "Depuis la planche, montez les pieds au mur en rapprochant les mains. Gainez fort et redescendez avec contrôle."
+        },
+        "pompes-equilibre-mur": {
+          "name": "Pompes en équilibre contre un mur",
+          "tip": "Descendez la tête doucement entre les mains, coudes vers l'avant. Très avancé : un coussin protège, sans appui sur la nuque."
+        },
+        "pompes-dauphin": {
+          "name": "Pompes dauphin",
+          "tip": "Sur les avant-bras, hanches hautes, avancez la tête au-delà des mains puis revenez. Ne laissez pas les coudes s'écarter."
+        },
+        "cercles-bras": {
+          "name": "Petits cercles bras tendus",
+          "tip": "Bras à l'horizontale, dessinez de petits cercles dans un sens puis l'autre. Gardez les épaules basses."
+        },
+        "halo-kettlebell": {
+          "name": "Halo avec kettlebell",
+          "tip": "Faites tourner la kettlebell autour de la tête, coudes serrés. Bougez lentement et gardez la nuque immobile."
+        },
+        "releve-turc": {
+          "name": "Relevé turc",
+          "tip": "Regardez la kettlebell, bras verrouillé, et montez étape par étape. Mouvement technique : apprenez-le sans poids."
+        },
+        "arrache-kettlebell": {
+          "name": "Arraché kettlebell",
+          "tip": "Propulsez avec les hanches et passez la main sous la boule en haut pour éviter le choc. Dos plat. Changez de côté."
+        },
+        "epaule-developpe-kettlebell": {
+          "name": "Épaulé-développé kettlebell",
+          "tip": "Ramenez la kettlebell à l'épaule, coude au corps, puis poussez. Gainez et ne cambrez pas. Changez de côté."
+        },
+        "arrache-haltere": {
+          "name": "Arraché à un haltère",
+          "tip": "Partez hanches basses, poussez dans les jambes et tirez l'haltère près du corps jusqu'en haut. Dos plat. Changez de côté."
+        },
+        "epaule-developpe-halteres": {
+          "name": "Épaulé-développé aux haltères",
+          "tip": "Amenez les haltères aux épaules d'une poussée des hanches, puis développez. Évitez de tirer le dos rond."
+        },
+        "epaule-jete": {
+          "name": "Épaulé-jeté",
+          "tip": "Épaulez la barre, stabilisez, puis jetez-la avec les jambes. Mouvement technique : apprenez-le avec un coach, à vide."
+        },
+        "arrache-barre": {
+          "name": "Arraché à la barre",
+          "tip": "Prise large, barre près du corps, montez-la d'un seul élan. Très technique et exigeant pour les épaules : faites-vous encadrer."
+        },
+        "curl-barre-ez": {
+          "name": "Curl à la barre EZ",
+          "tip": "Coudes fixés au corps, montez la barre coudée sans balancer le buste, puis redescendez presque bras tendus."
+        },
+        "curl-prise-large": {
+          "name": "Curl à la barre prise large",
+          "tip": "Mains plus larges que les épaules, montez la barre sans avancer les coudes. Gardez les poignets droits."
+        },
+        "curl-prise-serree": {
+          "name": "Curl à la barre prise serrée",
+          "tip": "Mains plus étroites que les épaules, coudes immobiles. Ne donnez pas de coup de reins pour finir la répétition."
+        },
+        "curl-pupitre-barre": {
+          "name": "Curl au pupitre à la barre",
+          "tip": "Aisselles contre le pupitre, montez la barre puis descendez lentement. Ne verrouillez pas brutalement les coudes en bas."
+        },
+        "curl-pupitre-haltere": {
+          "name": "Curl au pupitre à un haltère",
+          "tip": "Bras bien à plat sur le pupitre, montez l'haltère sans décoller le coude. Freinez la descente. Changez de côté."
+        },
+        "curl-machine": {
+          "name": "Curl à la machine",
+          "tip": "Alignez les coudes avec l'axe de la machine et gardez le dos stable. Évitez de décoller les bras du coussin."
+        },
+        "curl-concentre": {
+          "name": "Curl concentré",
+          "tip": "Assis, coude calé contre l'intérieur de la cuisse, montez l'haltère vers l'épaule sans bouger le bras. Changez de côté."
+        },
+        "curl-araignee": {
+          "name": "Curl araignée",
+          "tip": "Poitrine sur le banc incliné, bras pendants à la verticale, montez les haltères. Ne ramenez pas les coudes en arrière."
+        },
+        "curl-zottman": {
+          "name": "Curl Zottman",
+          "tip": "Montez paumes vers le haut, tournez en haut puis descendez paumes vers le bas. Gardez un poids maîtrisable."
+        },
+        "curl-alterne": {
+          "name": "Curl alterné avec supination",
+          "tip": "Montez un bras puis l'autre en tournant la paume vers le haut. Gardez le buste fixe, sans rotation."
+        },
+        "curl-marteau-croise": {
+          "name": "Curl marteau croisé",
+          "tip": "Montez l'haltère vers l'épaule opposée, pouce en haut. Ne tournez pas le buste et gardez le coude près du corps."
+        },
+        "curl-marteau-corde": {
+          "name": "Curl marteau à la corde",
+          "tip": "Poulie basse, paumes face à face, montez la corde en gardant les coudes fixes. Ne reculez pas les épaules."
+        },
+        "curl-barre-corps": {
+          "name": "Drag curl",
+          "tip": "Faites glisser la barre le long du buste en reculant les coudes. N'haussez pas les épaules en montant."
+        },
+        "curl-21": {
+          "name": "Curl 21",
+          "tip": "Faites 7 répétitions sur la moitié basse, 7 sur la haute, puis 7 complètes. Prenez léger et ne vous balancez pas."
+        },
+        "curl-tenu": {
+          "name": "Curl tenu à mi-course",
+          "tip": "Bloquez les avant-bras à l'horizontale, coudes au corps, et tenez. Respirez au lieu de cambrer le dos."
+        },
+        "curl-poulie-haute": {
+          "name": "Curl aux poulies hautes",
+          "tip": "Bras en croix, coudes à hauteur d'épaules, ramenez les mains vers la tête. Seuls les avant-bras bougent."
+        },
+        "curl-poulie-derriere": {
+          "name": "Curl à la poulie, bras en arrière",
+          "tip": "Dos à la poulie basse, coude en retrait du buste, montez la poignée. Gardez l'épaule en place. Changez de côté."
+        },
+        "curl-poulie-allonge": {
+          "name": "Curl à la poulie allongé",
+          "tip": "Allongé sur le dos face à la poulie basse, coudes au sol, montez la barre. Ne soulevez pas les hanches."
+        },
+        "curl-kettlebell": {
+          "name": "Curl avec kettlebell",
+          "tip": "Tenez l'anse ou les côtés, coudes au corps, et montez sans élan. Gardez les poignets fermes."
+        },
+        "curl-marteau-elastique": {
+          "name": "Curl marteau à l'élastique",
+          "tip": "Pieds sur l'élastique, paumes face à face, montez les mains. Coudes fixes et retour contrôlé."
+        },
+        "curl-sangles": {
+          "name": "Curl aux sangles de suspension",
+          "tip": "Corps gainé, penché en arrière, amenez les mains vers le front, coudes hauts. Ne laissez pas tomber les hanches."
+        },
+        "tractions-supination-lestees": {
+          "name": "Tractions supination lestées",
+          "tip": "Paumes vers vous, montez le menton au-dessus de la barre. Ajoutez du lest progressivement pour ménager coudes et épaules."
+        },
+        "tractions-supination-negatives": {
+          "name": "Tractions supination négatives",
+          "tip": "Sautez menton au-dessus de la barre puis descendez en 3 à 5 secondes. Ne vous laissez pas tomber en bas."
+        },
+        "barre-front-halteres": {
+          "name": "Barre au front aux haltères",
+          "tip": "Allongé, bras verticaux, pliez les coudes pour amener les haltères près des tempes. Ne les laissez pas s'écarter."
+        },
+        "squat-ceinture": {
+          "name": "Squat à la ceinture",
+          "tip": "Ceinture sur les hanches, descendez en gardant le buste droit. Ne vous tirez pas avec les bras sur les poignées."
+        },
+        "presse-horizontale": {
+          "name": "Presse à cuisses horizontale",
+          "tip": "Bas du dos plaqué au dossier, poussez avec tout le pied. Ne verrouillez pas brusquement les genoux en fin de course."
+        },
+        "presse-une-jambe": {
+          "name": "Presse à cuisses à une jambe",
+          "tip": "Pied au milieu du plateau, genou dans l'axe du pied. Ne laissez pas le bassin tourner. Changez de côté."
+        },
+        "leg-extension-une-jambe": {
+          "name": "Leg extension à une jambe",
+          "tip": "Tendez la jambe en contrôlant, puis freinez la descente. Ne décollez pas la hanche du siège. Changez de côté."
+        },
+        "leg-extension-poulie": {
+          "name": "Extension de jambe à la poulie basse",
+          "tip": "Sangle à la cheville, cuisse immobile, tendez le genou. Ne lancez pas la jambe avec la hanche. Changez de côté."
+        },
+        "leg-extension-elastique": {
+          "name": "Extension de jambe à l'élastique",
+          "tip": "Assis, élastique à la cheville, tendez le genou et revenez lentement. Ne laissez pas l'élastique vous ramener d'un coup."
+        },
+        "squat-halteres": {
+          "name": "Squat aux haltères bras le long du corps",
+          "tip": "Haltères de chaque côté, poitrine ouverte, poussez dans les talons. N'arrondissez pas le dos en descendant."
+        },
+        "squat-talons-sureleves": {
+          "name": "Goblet squat talons surélevés",
+          "tip": "Talons sur des disques, haltère contre la poitrine, genoux vers l'avant. Ne laissez pas les genoux rentrer."
+        },
+        "squat-double-kettlebell": {
+          "name": "Squat avant à deux kettlebells",
+          "tip": "Kettlebells en position rack, coudes près du corps, gainez fort. Ne laissez pas le buste plonger vers l'avant."
+        },
+        "squat-saute": {
+          "name": "Squat sauté",
+          "tip": "Descendez, sautez et amortissez sur la plante des pieds, genoux souples. Ne retombez pas jambes raides."
+        },
+        "squat-pulse": {
+          "name": "Squat avec petits rebonds en bas",
+          "tip": "Restez en bas du squat et remontez de quelques centimètres, en contrôle. Ne rebondissez pas sur les genoux."
+        },
+        "squat-sissy": {
+          "name": "Sissy squat",
+          "tip": "Sur la pointe des pieds, genoux en avant, hanches ouvertes, tenez un appui. Allez-y très progressivement avec les genoux sensibles."
+        },
+        "squat-mur": {
+          "name": "Chaise contre le mur",
+          "tip": "Dos plaqué au mur, cuisses vers l'horizontale, genoux au-dessus des chevilles. Respirez et ne posez pas les mains sur les cuisses."
+        },
+        "squat-pistol": {
+          "name": "Squat pistol",
+          "tip": "Jambe libre tendue devant, descendez lentement en gardant le talon au sol. Mouvement avancé : prenez un appui au début. Changez de côté."
+        },
+        "squat-crevette": {
+          "name": "Squat crevette",
+          "tip": "Tenez le pied arrière, descendez le genou vers le sol en penchant un peu le buste. Avancé : posez un coussin. Changez de côté."
+        },
+        "squat-patineur": {
+          "name": "Squat patineur",
+          "tip": "La jambe arrière pliée flotte, le genou frôle le sol, bras devant pour l'équilibre. Ne posez pas le pied arrière. Changez de côté."
+        },
+        "assis-debout-une-jambe": {
+          "name": "Assis-debout sur une jambe",
+          "tip": "Depuis un banc, penchez le buste et poussez dans le talon. Ne vous laissez pas retomber sur l'assise. Changez de côté."
+        },
+        "squat-sangles": {
+          "name": "Squat assisté aux sangles",
+          "tip": "Sangles tendues, asseyez-vous loin en arrière et remontez par les jambes. Ne tirez pas tout le corps avec les bras."
+        },
+        "extension-genoux-sol": {
+          "name": "Nordique inversé",
+          "tip": "À genoux, hanches ouvertes, penchez-vous en arrière d'un bloc. Gardez une petite amplitude au début : très exigeant pour les genoux."
+        },
+        "fentes-barre": {
+          "name": "Fentes à la barre",
+          "tip": "Barre sur les trapèzes, grand pas, genou arrière vers le sol. Gardez le buste droit et ne laissez pas le genou avant rentrer."
+        },
+        "fentes-arriere": {
+          "name": "Fentes arrière",
+          "tip": "Reculez d'un grand pas et descendez à la verticale, poids sur le pied avant. Ne claquez pas le genou au sol."
+        },
+        "fentes-arriere-halteres": {
+          "name": "Fentes arrière aux haltères",
+          "tip": "Haltères le long du corps, reculez et poussez dans le talon avant. Ne penchez pas le buste d'un côté."
+        },
+        "fentes-marchees": {
+          "name": "Fentes marchées",
+          "tip": "Avancez pas après pas, genou avant aligné sur le pied. Évitez les pas trop courts qui écrasent l'avant du genou."
+        },
+        "fentes-marchees-halteres": {
+          "name": "Fentes marchées aux haltères",
+          "tip": "Haltères bras tendus, épaules basses, enchaînez les pas avec contrôle. Ne précipitez pas la marche quand la fatigue arrive."
+        },
+        "fentes-sautees": {
+          "name": "Fentes sautées",
+          "tip": "Sautez et inversez les jambes, réception souple genoux fléchis. Ne choisissez ce mouvement que si vos fentes sont déjà stables."
+        },
+        "fentes-smith": {
+          "name": "Fentes à la machine Smith",
+          "tip": "Pieds écartés d'un grand pas sous la barre, descendez droit. Ne placez pas le pied avant trop près pour ménager le genou."
+        },
+        "fentes-kettlebell": {
+          "name": "Fentes à la kettlebell",
+          "tip": "Kettlebell tenue contre la poitrine, coudes bas, faites un pas maîtrisé. Ne laissez pas la charge vous tirer vers l'avant."
+        },
+        "squat-fendu": {
+          "name": "Squat fendu",
+          "tip": "Pieds décalés et immobiles, descendez le genou arrière à la verticale. Ne basculez pas le poids sur la jambe arrière. Changez de côté."
+        },
+        "squat-fendu-halteres": {
+          "name": "Squat fendu aux haltères",
+          "tip": "Haltères le long du corps, buste légèrement penché, talon avant au sol. Ne balancez pas les charges. Changez de côté."
+        },
+        "squat-bulgare-barre": {
+          "name": "Squat bulgare à la barre",
+          "tip": "Pied arrière sur le banc, barre sur les trapèzes, descendez avec contrôle. Équilibre exigeant : commencez léger. Changez de côté."
+        },
+        "montees-banc": {
+          "name": "Montées sur banc",
+          "tip": "Posez tout le pied sur le banc et poussez sur cette jambe. Ne prenez pas d'élan avec la jambe restée au sol."
+        },
+        "montees-banc-halteres": {
+          "name": "Montées sur banc aux haltères",
+          "tip": "Haltères le long du corps, montez en restant droit et redescendez lentement. Vérifiez que le banc est stable."
+        },
+        "descente-marche": {
+          "name": "Descente de marche sur une jambe",
+          "tip": "Debout sur la marche, descendez l'autre talon en freinant. Gardez le genou aligné sur le pied. Changez de côté."
+        },
+        "saut-boite": {
+          "name": "Saut sur boîte",
+          "tip": "Sautez et posez les deux pieds à plat, genoux souples, puis redescendez en marchant. Choisissez une hauteur sûre."
+        },
+        "saut-longueur": {
+          "name": "Saut en longueur sans élan",
+          "tip": "Balancez les bras, poussez fort vers l'avant et amortissez genoux fléchis. Ne retombez pas sur les talons jambes tendues."
+        },
+        "squat-developpe-barre": {
+          "name": "Thruster à la barre",
+          "tip": "Du squat avant, poussez dans les jambes et enchaînez le développé. Gainez et ne cambrez pas le bas du dos en haut."
+        },
+        "squat-developpe-halteres": {
+          "name": "Thruster aux haltères",
+          "tip": "Haltères aux épaules, squattez puis poussez au-dessus de la tête d'un seul élan. Gardez les côtes basses, sans cambrer."
+        },
+        "lancer-ballon-mur": {
+          "name": "Wall ball",
+          "tip": "Ballon à la poitrine, squattez puis lancez-le vers la cible et réceptionnez-le en redescendant. Ne le recevez pas bras tendus."
+        },
+        "epaule-barre": {
+          "name": "Épaulé debout à la barre",
+          "tip": "Dos plat, extension explosive des hanches puis coudes vite en avant. Technique avancée : apprenez-la à vide avant de charger."
+        },
+        "souleve-roumain-une-jambe": {
+          "name": "Soulevé de terre roumain sur une jambe",
+          "tip": "Basculez le buste en tendant la jambe libre derrière, hanches face au sol. N'arrondissez pas le dos. Changez de côté."
+        },
+        "souleve-roumain-une-jambe-haltere": {
+          "name": "Soulevé roumain sur une jambe avec haltère",
+          "tip": "Haltère dans la main opposée à la jambe d'appui, faites-le glisser le long de la jambe. Ne pivotez pas le bassin. Changez de côté."
+        },
+        "souleve-roumain-decale": {
+          "name": "Soulevé de terre roumain en B-stance",
+          "tip": "Pied arrière posé sur la pointe, poids sur la jambe avant, reculez les hanches. Gardez le dos plat. Changez de côté."
+        },
+        "souleve-roumain-kettlebell": {
+          "name": "Soulevé roumain à la kettlebell",
+          "tip": "Kettlebell entre les pieds, reculez les hanches puis serrez les fessiers. N'en faites pas un squat et gardez le dos plat."
+        },
+        "souleve-roumain-poulie": {
+          "name": "Soulevé roumain à la poulie basse",
+          "tip": "Face à la poulie, laissez les hanches reculer puis poussez-les vers l'avant. Ne tirez pas avec les bras ni le bas du dos."
+        },
+        "souleve-roumain-smith": {
+          "name": "Soulevé roumain à la machine Smith",
+          "tip": "Barre près des cuisses, genoux à peine fléchis, hanches loin en arrière. Arrêtez la descente avant que le dos s'arrondisse."
+        },
+        "souleve-roumain-elastique": {
+          "name": "Soulevé roumain à l'élastique",
+          "tip": "Pieds sur l'élastique, reculez les hanches puis redressez-vous en serrant les fessiers. Ne partez pas en arrière en haut."
+        },
+        "souleve-jambes-tendues": {
+          "name": "Soulevé de terre jambes tendues",
+          "tip": "Jambes presque droites, descendez la barre tant que le dos reste plat. Charge modérée : le bas du dos travaille beaucoup."
+        },
+        "good-morning-assis": {
+          "name": "Good morning assis",
+          "tip": "Assis, barre sur les trapèzes, penchez le buste dos plat. Mouvement qui charge le bas du dos : restez léger et lent."
+        },
+        "leg-curl-assis": {
+          "name": "Leg curl assis",
+          "tip": "Genoux dans l'axe de la machine, boudin bien calé, ramenez les talons sous vous. Ne décollez pas les fesses du siège."
+        },
+        "leg-curl-debout": {
+          "name": "Leg curl debout à la machine",
+          "tip": "Cuisse calée, montez le talon vers la fesse sans bouger le bassin. Freinez la descente. Changez de côté."
+        },
+        "leg-curl-poulie": {
+          "name": "Leg curl debout à la poulie",
+          "tip": "Sangle à la cheville, appui sur le montant, pliez le genou sans avancer la cuisse. Ne cambrez pas. Changez de côté."
+        },
+        "leg-curl-elastique": {
+          "name": "Leg curl allongé à l'élastique",
+          "tip": "À plat ventre, élastique ancré aux chevilles, ramenez les talons vers les fesses. Gardez le bassin au sol."
+        },
+        "leg-curl-haltere": {
+          "name": "Leg curl à l'haltère sur banc",
+          "tip": "À plat ventre, haltère bien serré entre les pieds, montez lentement. Faites-vous aider pour le placer et restez léger."
+        },
+        "leg-curl-ballon": {
+          "name": "Leg curl sur ballon de gym",
+          "tip": "Talons sur le ballon, hanches levées, roulez-le vers vous. Ne laissez pas le bassin retomber pendant le retour."
+        },
+        "leg-curl-sangles": {
+          "name": "Leg curl aux sangles de suspension",
+          "tip": "Sur le dos, talons dans les sangles, hanches hautes, pliez les genoux. Gardez les fessiers serrés, sans cambrer."
+        },
+        "leg-curl-glisse": {
+          "name": "Leg curl glissé sur serviette",
+          "tip": "Sur sol lisse, pont levé, faites glisser les talons loin puis ramenez-les. Commencez par la seule descente si c'est trop dur."
+        },
+        "nordique-ischios": {
+          "name": "Curl nordique",
+          "tip": "À genoux, chevilles bien bloquées, descendez le buste d'un bloc en freinant avec les mains prêtes. Très intense : peu de répétitions."
+        },
+        "releve-ischios-fessiers": {
+          "name": "Relevé ischios-fessiers (GHD)",
+          "tip": "Cuisses sur le coussin, pliez les genoux pour remonter, corps aligné. Ne cassez pas aux hanches et progressez doucement."
+        },
+        "pont-marche-talons": {
+          "name": "Pont avec marche des talons",
+          "tip": "En pont, avancez les talons à petits pas puis revenez. Gardez le bassin haut et stable, sans le laisser rouler."
+        },
+        "pont-long-tenu": {
+          "name": "Pont long tenu",
+          "tip": "Talons éloignés, soulevez le bassin et tenez en poussant dans les talons. Ne cambrez pas, rentrez les côtes et respirez."
+        },
+        "hip-thrust-machine": {
+          "name": "Hip thrust à la machine",
+          "tip": "Ceinture sur les hanches, menton rentré, poussez dans les talons jusqu'à l'alignement. Ne cambrez pas en haut."
+        },
+        "hip-thrust-smith": {
+          "name": "Hip thrust à la machine Smith",
+          "tip": "Haut du dos sur le banc, barre matelassée au pli des hanches, tibias verticaux en haut. Ne poussez pas avec le bas du dos."
+        },
+        "hip-thrust-poids-corps": {
+          "name": "Hip thrust au poids du corps",
+          "tip": "Haut du dos sur un banc, pieds à plat, levez les hanches et serrez une seconde. Regardez devant, sans basculer la tête."
+        },
+        "hip-thrust-une-jambe": {
+          "name": "Hip thrust à une jambe",
+          "tip": "Une jambe en l'air, poussez dans le talon d'appui sans pencher le bassin. Changez de côté."
+        },
+        "hip-thrust-elastique": {
+          "name": "Hip thrust à l'élastique",
+          "tip": "Élastique tendu sur les hanches et bien fixé, montez et marquez un temps. Ne laissez pas les genoux se rapprocher."
+        },
+        "pont-fessier-barre": {
+          "name": "Pont fessier à la barre",
+          "tip": "Allongé, barre coussinée sur les hanches, tenez-la et montez le bassin. Roulez-la en place avec précaution."
+        },
+        "pont-fessier-haltere": {
+          "name": "Pont fessier avec haltère",
+          "tip": "Haltère posé sur les hanches et tenu à deux mains, poussez dans les talons. Ne montez pas en cambrant."
+        },
+        "pont-fessier-elastique": {
+          "name": "Pont fessier à l'élastique",
+          "tip": "Élastique au-dessus des genoux, poussez-les vers l'extérieur et levez le bassin. Ne les laissez pas rentrer."
+        },
+        "pont-fessier-tenu": {
+          "name": "Pont fessier tenu",
+          "tip": "Montez jusqu'à aligner genoux, hanches et épaules, puis tenez fessiers serrés. Respirez sans laisser descendre le bassin."
+        },
+        "pont-grenouille": {
+          "name": "Pont grenouille",
+          "tip": "Plantes de pieds jointes, genoux ouverts, levez le bassin en serrant les fessiers. Gardez le mouvement court, sans cambrer."
+        },
+        "kickback-machine": {
+          "name": "Kickback fessier à la machine",
+          "tip": "Buste calé, poussez la plateforme avec le talon sans tourner le bassin. Ne cambrez pas en fin de geste. Changez de côté."
+        },
+        "kickback-elastique": {
+          "name": "Kickback fessier à l'élastique",
+          "tip": "Élastique aux chevilles, petit appui devant, tendez la jambe derrière. N'inclinez pas le buste pour aller plus loin. Changez de côté."
+        },
+        "marche-pointes": {
+          "name": "Marche sur la pointe des pieds",
+          "tip": "Montez haut sur les orteils et avancez à petits pas, buste droit. Ne laissez pas les talons redescendre."
+        },
+        "marche-talons": {
+          "name": "Marche sur les talons",
+          "tip": "Relevez les orteils et avancez sur les talons, à petits pas. Ne sortez pas les fesses vers l'arrière."
+        },
+        "releve-pointes-mur": {
+          "name": "Relevé de pointes dos au mur",
+          "tip": "Dos au mur, talons un peu avancés, ramenez les orteils vers les tibias puis redescendez lentement. Ne pliez pas les genoux."
+        },
+        "releve-pointes-elastique": {
+          "name": "Relevé de pointe à l'élastique",
+          "tip": "Assis, élastique fixé devant vous autour du pied, tirez la pointe vers vous sans bouger la jambe. Changez de côté."
+        },
+        "crunch-inverse": {
+          "name": "Crunch inversé",
+          "tip": "Allongé, genoux pliés, enroulez le bassin vers la poitrine puis redescendez lentement. N'utilisez pas l'élan des jambes."
+        },
+        "crunch-bicyclette": {
+          "name": "Crunch bicyclette",
+          "tip": "Amenez le coude vers le genou opposé en tendant l'autre jambe, sans précipitation. Ne tirez pas sur la nuque."
+        },
+        "crunch-jambes-levees": {
+          "name": "Crunch jambes levées",
+          "tip": "Jambes en l'air, genoux à angle droit ou tendus, décollez les épaules vers les genoux. Ne tirez pas sur la tête."
+        },
+        "crunch-grenouille": {
+          "name": "Crunch grenouille",
+          "tip": "Plantes de pieds jointes, genoux ouverts, décollez les épaules en soufflant. Gardez le menton dégagé, sans tirer la nuque."
+        },
+        "crunch-haltere": {
+          "name": "Crunch avec haltère",
+          "tip": "Tenez l'haltère contre la poitrine et enroulez le haut du dos. Commencez léger, sans tirer avec les bras."
+        },
+        "crunch-machine": {
+          "name": "Crunch à la machine",
+          "tip": "Réglez le siège, puis enroulez le buste en rapprochant les côtes du bassin. Ne poussez pas avec les bras."
+        },
+        "crunch-ballon": {
+          "name": "Crunch sur ballon",
+          "tip": "Bas du dos posé sur le ballon, pieds bien ancrés, enroulez le buste. Ne vous cambrez pas trop vers l'arrière."
+        },
+        "crunch-poulie-debout": {
+          "name": "Crunch debout à la poulie haute",
+          "tip": "Corde près de la tête, enroulez le buste vers le bas en soufflant. Gardez les hanches fixes, sans tirer avec les bras."
+        },
+        "touches-orteils": {
+          "name": "Toucher d'orteils jambes en l'air",
+          "tip": "Jambes à la verticale, montez les mains vers les pieds en décollant les épaules. Ne lancez pas les bras."
+        },
+        "releve-buste": {
+          "name": "Sit-up (relevé de buste)",
+          "tip": "Genoux pliés, remontez le buste jusqu'à la position assise et redescendez lentement. Ne tirez pas sur la nuque et ne vous laissez pas retomber."
+        },
+        "releve-buste-papillon": {
+          "name": "Sit-up papillon",
+          "tip": "Plantes de pieds jointes, genoux ouverts, montez le buste et touchez les pieds. Évitez l'élan brusque des bras."
+        },
+        "releve-buste-decline": {
+          "name": "Sit-up sur banc décliné",
+          "tip": "Pieds calés, descendez lentement puis remontez en enroulant le dos. Allez-y progressivement pour ménager le bas du dos."
+        },
+        "v-up": {
+          "name": "V-up",
+          "tip": "Montez ensemble buste et jambes pour toucher les pieds, puis redescendez sous contrôle. Exercice avancé : ne cambrez pas le bas du dos."
+        },
+        "v-up-alterne": {
+          "name": "V-up alterné",
+          "tip": "Levez une jambe tendue et allez toucher son pied avec la main opposée, puis alternez. Ne balancez pas le bras."
+        },
+        "genoux-poitrine-assis": {
+          "name": "Genoux-poitrine assis en équilibre",
+          "tip": "En appui sur les fesses, mains près des hanches, ramenez les genoux puis tendez les jambes. Ne voûtez pas le dos."
+        },
+        "battements-jambes": {
+          "name": "Battements de jambes",
+          "tip": "Bas du dos plaqué au sol, battez des jambes tendues à petite amplitude. Montez-les plus haut si le dos se creuse."
+        },
+        "ciseaux-jambes": {
+          "name": "Ciseaux de jambes",
+          "tip": "Jambes tendues au-dessus du sol, croisez-les en alternant celle du dessus. Gardez les lombaires collées au sol."
+        },
+        "descente-jambes-lente": {
+          "name": "Descente lente des jambes",
+          "tip": "Jambes tendues à la verticale, descendez-les lentement sans décoller le bas du dos. Arrêtez avant qu'il se cambre."
+        },
+        "releve-bassin": {
+          "name": "Relevé de bassin jambes verticales",
+          "tip": "Jambes vers le plafond, décollez légèrement les fesses en poussant les talons vers le haut. Ne balancez pas les jambes."
+        },
+        "position-creuse": {
+          "name": "Position creuse (hollow hold)",
+          "tip": "Lombaires plaquées, épaules et jambes décollées, bras derrière la tête. Pliez les genoux si le dos se creuse."
+        },
+        "bascule-creuse": {
+          "name": "Bascule en position creuse",
+          "tip": "Gardez la forme creuse et basculez d'avant en arrière d'un seul bloc. Ne cassez pas aux hanches ; maîtrisez d'abord le maintien."
+        },
+        "insecte-mort": {
+          "name": "Dead bug",
+          "tip": "Sur le dos, tendez un bras et la jambe opposée sans décoller les lombaires, puis alternez. Allez lentement."
+        },
+        "gainage-bras-tendus": {
+          "name": "Planche haute bras tendus",
+          "tip": "Mains sous les épaules, corps aligné, abdos et fessiers serrés. Ne laissez pas tomber les hanches."
+        },
+        "gainage-jambe-levee": {
+          "name": "Planche une jambe levée",
+          "tip": "En planche, levez un pied à hauteur de hanche sans tourner le bassin. Ne cambrez pas. Changez de côté."
+        },
+        "gainage-touches-epaules": {
+          "name": "Planche avec touches d'épaules",
+          "tip": "En planche haute, pieds écartés, touchez l'épaule opposée avec une main. Gardez le bassin immobile."
+        },
+        "gainage-ouvertures": {
+          "name": "Planche jumping jack",
+          "tip": "En planche, écartez puis resserrez les pieds en petits sauts. Gardez les hanches basses et stables."
+        },
+        "gainage-long-levier": {
+          "name": "Planche coudes avancés",
+          "tip": "Placez les coudes nettement devant les épaules et serrez les fessiers. Arrêtez dès que le bas du dos se creuse."
+        },
+        "gainage-contracte": {
+          "name": "Planche RKC",
+          "tip": "Sur les avant-bras, serrez poings, abdos et fessiers au maximum, en tirant les coudes vers les pieds. Tenue courte."
+        },
+        "gainage-leste": {
+          "name": "Planche lestée",
+          "tip": "Faites poser un disque sur le haut du bassin, pas sur les lombaires. Retirez la charge si le dos se creuse."
+        },
+        "gainage-ballon": {
+          "name": "Planche avant-bras sur ballon",
+          "tip": "Avant-bras sur le ballon, corps droit, pieds écartés pour l'équilibre. Ne laissez pas le dos se creuser."
+        },
+        "cercles-ballon": {
+          "name": "Cercles sur ballon en planche",
+          "tip": "En planche sur le ballon, dessinez de petits cercles avec les avant-bras. Gardez le bassin fixe."
+        },
+        "gainage-ours": {
+          "name": "Planche de l'ours",
+          "tip": "À quatre pattes, décollez les genoux de quelques centimètres, dos plat. Ne montez pas les fesses."
+        },
+        "gainage-scie": {
+          "name": "Planche scie",
+          "tip": "Sur les avant-bras, pieds sur une serviette, glissez le corps d'avant en arrière. Réduisez l'amplitude si le dos se creuse."
+        },
+        "gainage-inverse": {
+          "name": "Gainage inversé",
+          "tip": "Mains sous les épaules, doigts vers les pieds, montez les hanches en ligne droite. Ne forcez pas sur les épaules ni la nuque."
+        },
+        "groupe-glisse": {
+          "name": "Knee tuck glissé avec serviette",
+          "tip": "En planche haute, pieds sur une serviette, ramenez les genoux sous la poitrine. Gardez les épaules au-dessus des mains."
+        },
+        "pike-sangles": {
+          "name": "Pike aux sangles de suspension",
+          "tip": "Pieds dans les sangles, montez les hanches jambes tendues puis revenez en planche. Mouvement avancé : épaules et dos gainés."
+        },
+        "roue-abdos-debout": {
+          "name": "Roue abdominale debout",
+          "tip": "Debout, déroulez la roue loin devant, abdos serrés, puis revenez. Très avancé : ne creusez jamais le bas du dos."
+        },
+        "releve-genoux-suspendu": {
+          "name": "Relevé de genoux suspendu",
+          "tip": "Suspendu à la barre, montez les genoux vers la poitrine en enroulant le bassin. Évitez de vous balancer."
+        },
+        "releve-pieds-barre": {
+          "name": "Toes to bar",
+          "tip": "Suspendu, montez les pieds jusqu'à la barre puis redescendez sous contrôle. Avancé : épaules actives, sans à-coups."
+        },
+        "releve-jambes-chaise-romaine": {
+          "name": "Relevé de jambes à la chaise romaine",
+          "tip": "Dos calé, avant-bras en appui, montez les jambes en enroulant le bassin. Ne relâchez pas les épaules."
+        },
+        "releve-jambes-poulie": {
+          "name": "Relevé de genoux à la poulie basse",
+          "tip": "Allongé, sangle aux chevilles, ramenez les genoux vers la poitrine. Contrôlez le retour sans cambrer le dos."
+        },
+        "equerre-sol": {
+          "name": "L-sit au sol",
+          "tip": "Mains près des hanches, poussez le sol et décollez fesses et jambes. Commencez genoux pliés ; ménagez les poignets."
+        },
+        "equerre-suspendue": {
+          "name": "Équerre suspendue à la barre",
+          "tip": "Suspendu, tenez les jambes à l'horizontale, épaules tirées vers le bas. Pliez les genoux si c'est trop dur."
+        },
+        "drapeau-dragon": {
+          "name": "Dragon flag",
+          "tip": "Tenez le banc derrière la tête et descendez le corps gainé. Très avancé : appui sur le haut du dos, jamais sur la nuque."
+        },
+        "aspiration-ventre": {
+          "name": "Stomach vacuum",
+          "tip": "Videz l'air, puis rentrez le nombril vers la colonne et tenez. Restez à l'aise : reprenez votre souffle si besoin."
+        },
+        "chenille": {
+          "name": "Marche de la chenille",
+          "tip": "Debout, posez les mains au sol et avancez-les jusqu'à la planche, puis revenez. Pliez les genoux au besoin."
+        },
+        "pallof-poulie": {
+          "name": "Pallof press à la poulie",
+          "tip": "De profil à la poulie, tendez les bras devant la poitrine sans laisser le buste tourner. Changez de côté."
+        },
+        "pallof-elastique": {
+          "name": "Pallof press à l'élastique",
+          "tip": "Élastique fixé sur le côté, poussez les mains devant vous et tenez un instant. Résistez à la rotation. Changez de côté."
+        },
+        "gainage-lateral-genoux": {
+          "name": "Planche latérale sur les genoux",
+          "tip": "Coude sous l'épaule, genoux pliés au sol, levez les hanches. Ne laissez pas le bassin reculer. Changez de côté."
+        },
+        "gainage-lateral-dynamique": {
+          "name": "Planche latérale avec montées de hanche",
+          "tip": "En planche latérale, descendez la hanche vers le sol puis remontez-la. Gardez l'épaule stable. Changez de côté."
+        },
+        "gainage-lateral-jambe-levee": {
+          "name": "Gainage latéral jambe levée",
+          "tip": "En planche latérale, soulevez la jambe du dessus sans basculer le bassin. Version avancée : épaule bien ancrée. Changez de côté."
+        },
+        "gainage-lateral-rotation": {
+          "name": "Planche latérale avec rotation",
+          "tip": "En planche latérale, passez le bras libre sous le buste puis rouvrez vers le plafond. Gardez les hanches hautes. Changez de côté."
+        },
+        "crunch-oblique": {
+          "name": "Crunch oblique croisé",
+          "tip": "Amenez une épaule vers le genou opposé, l'autre reste au sol. Ne tirez pas la tête avec la main. Changez de côté."
+        },
+        "crunch-oblique-debout": {
+          "name": "Crunch oblique debout",
+          "tip": "Debout, montez le genou sur le côté et descendez le coude du même côté à sa rencontre. Ne vous penchez pas en avant. Changez de côté."
+        },
+        "touches-talons": {
+          "name": "Touches des talons",
+          "tip": "Genoux pliés, épaules légèrement décollées, touchez un talon puis l'autre en fléchissant sur le côté. Gardez la nuque longue."
+        },
+        "essuie-glaces-sol": {
+          "name": "Essuie-glaces au sol",
+          "tip": "Bras en croix, inclinez lentement les jambes d'un côté puis de l'autre. Pliez les genoux pour protéger le bas du dos."
+        },
+        "essuie-glaces-suspendu": {
+          "name": "Essuie-glaces à la barre",
+          "tip": "Suspendu, jambes levées, basculez-les d'un côté à l'autre. Très avancé : épaules solides exigées, arrêtez à la moindre gêne."
+        },
+        "releve-genoux-oblique": {
+          "name": "Relevé de genoux suspendu oblique",
+          "tip": "Suspendu, montez les genoux pliés vers une épaule, puis vers l'autre. Évitez l'élan et le balancement."
+        },
+        "flexion-laterale-haltere": {
+          "name": "Flexion latérale à l'haltère",
+          "tip": "Un seul haltère, inclinez-vous de son côté puis redressez-vous. Ne penchez pas en avant. Changez de côté."
+        },
+        "flexion-laterale-poulie": {
+          "name": "Flexion latérale à la poulie",
+          "tip": "De profil à la poulie basse, redressez le buste contre la charge sans tourner. Commencez léger. Changez de côté."
+        },
+        "flexion-laterale-banc": {
+          "name": "Flexion latérale au banc à lombaires",
+          "tip": "Hanche calée sur le coussin, pieds bloqués, descendez sur le côté puis remontez. Mouvement lent, sans torsion. Changez de côté."
+        },
+        "rotation-poulie": {
+          "name": "Rotation du buste à la poulie",
+          "tip": "Bras presque tendus à hauteur de poitrine, tournez avec le tronc en pivotant le pied arrière. Ne forcez pas le bas du dos. Changez de côté."
+        },
+        "bucheron-inverse-poulie": {
+          "name": "Bûcheron inversé à la poulie",
+          "tip": "Tirez de la hanche vers l'épaule opposée en diagonale, en pivotant les pieds. Le dos reste droit. Changez de côté."
+        },
+        "bucheron-elastique": {
+          "name": "Bûcheron à l'élastique",
+          "tip": "Élastique ancré en hauteur, tirez en diagonale vers la hanche opposée. Freinez le retour, sans arrondir le dos. Changez de côté."
+        },
+        "bucheron-haltere": {
+          "name": "Bûcheron à l'haltère",
+          "tip": "Haltère à deux mains, menez-le d'une épaule vers l'extérieur du genou opposé. Fléchissez les jambes, pas le dos. Changez de côté."
+        },
+        "rotation-landmine": {
+          "name": "Rotation landmine",
+          "tip": "Bout de la barre à deux mains, décrivez un arc d'une hanche à l'autre en pivotant les pieds. Charge légère, dos gainé."
+        },
+        "rotation-machine": {
+          "name": "Rotation du buste à la machine",
+          "tip": "Réglez l'amplitude, puis tournez le tronc sans à-coups en gardant le bassin fixe. Ne prenez pas trop lourd."
+        },
+        "rotation-russe-lestee": {
+          "name": "Rotation russe avec haltère",
+          "tip": "Assis buste incliné, dos droit, portez l'haltère d'un côté à l'autre avec les épaules. Commencez léger."
+        },
+        "rotation-lancer-ballon": {
+          "name": "Lancer rotatif de médecine-ball",
+          "tip": "De profil au mur, chargez la hanche arrière et lancez en pivotant. Rattrapez genoux fléchis. Changez de côté."
+        },
+        "tractions-scapulaires": {
+          "name": "Tractions scapulaires",
+          "tip": "Suspendu bras tendus, abaissez les épaules pour monter un peu le corps. Ne pliez pas les coudes et ne vous balancez pas."
+        },
+        "tirage-scapulaire-poulie": {
+          "name": "Tirage scapulaire à la poulie haute",
+          "tip": "Bras tendus, faites descendre les épaules loin des oreilles puis remontez lentement. Ne tirez pas avec les coudes."
+        },
+        "tirage-haut-barre": {
+          "name": "Tirage haut à la barre",
+          "tip": "Poussez avec les jambes et les hanches puis montez la barre, coudes hauts. Gardez le dos plat et commencez léger."
+        },
+        "marche-bras-tendus": {
+          "name": "Marche haltères au-dessus de la tête",
+          "tip": "Bras tendus, gainez et marchez à petits pas. Ne cambrez pas le bas du dos et choisissez une charge modérée."
+        },
+        "curl-poignets-barre": {
+          "name": "Flexion des poignets à la barre",
+          "tip": "Avant-bras posés sur les cuisses ou un banc, paumes vers le haut, enroulez les poignets. Ne décollez pas les avant-bras."
+        },
+        "curl-poignets-dos": {
+          "name": "Flexion des poignets barre derrière le dos",
+          "tip": "Debout, barre derrière les cuisses, paumes vers l'arrière, fléchissez les poignets. Ne montez pas les épaules."
+        },
+        "curl-poignets-poulie": {
+          "name": "Flexion des poignets à la poulie",
+          "tip": "Avant-bras en appui, paumes vers le haut face à la poulie basse, enroulez les poignets. Contrôlez le retour."
+        },
+        "extension-poignets-halteres": {
+          "name": "Extension des poignets aux haltères",
+          "tip": "Avant-bras en appui, paumes vers le bas, relevez le dos des mains. Prenez léger et ne bougez pas les coudes."
+        },
+        "extension-poignets-barre": {
+          "name": "Extension des poignets à la barre",
+          "tip": "Barre tenue paumes vers le bas, avant-bras en appui, relevez les poignets lentement. Ne donnez pas d'élan."
+        },
+        "extension-poignets-elastique": {
+          "name": "Extension des poignets à l'élastique",
+          "tip": "Bloquez l'élastique sous le pied, avant-bras sur la cuisse, paume vers le bas. Montez la main sans décoller le bras. Changez de côté."
+        },
+        "curl-inverse-barre": {
+          "name": "Curl inversé à la barre",
+          "tip": "Prise paumes vers le bas, coudes près du corps, montez la barre poignets droits. Ne balancez pas le buste."
+        },
+        "curl-inverse-halteres": {
+          "name": "Curl inversé aux haltères",
+          "tip": "Paumes vers le bas, montez les haltères sans écarter les coudes. Ne cassez pas les poignets en haut."
+        },
+        "curl-inverse-poulie": {
+          "name": "Curl inversé à la poulie",
+          "tip": "Debout face à la poulie basse, prise paumes vers le bas, pliez les coudes. Ne reculez pas le buste pour aider."
+        },
+        "rotation-poignet-haltere": {
+          "name": "Pronation et supination avec haltère",
+          "tip": "Avant-bras en appui, tournez lentement la paume vers le haut puis vers le bas. Évitez une charge lourde. Changez de côté."
+        },
+        "inclinaison-poignet-haltere": {
+          "name": "Inclinaison latérale du poignet",
+          "tip": "Bras le long du corps, tenez l'haltère par un bout et basculez le poignet. Ne pliez pas le coude. Changez de côté."
+        },
+        "rouleau-poignets": {
+          "name": "Rouleau à poignets",
+          "tip": "Enroulez la corde en alternant les mains, puis déroulez lentement. Ne laissez pas les épaules monter."
+        },
+        "pince-haltere": {
+          "name": "Pincement d'haltère par la tête",
+          "tip": "Saisissez la tête de l'haltère du bout des doigts et tenez droit. Restez prêt à lâcher et écartez vos pieds de dessous."
+        },
+        "pince-main": {
+          "name": "Pince de musculation (hand grip)",
+          "tip": "Fermez la pince jusqu'au bout, puis rouvrez lentement. Gardez le poignet droit et ne relâchez pas d'un coup."
+        },
+        "extension-doigts-elastique": {
+          "name": "Ouverture des doigts à l'élastique",
+          "tip": "Passez l'élastique autour des doigts et écartez-les le plus possible. Refermez lentement, poignet immobile."
+        },
+        "tenue-barre": {
+          "name": "Tenue de barre chargée",
+          "tip": "Debout, barre devant les cuisses, bras tendus, serrez fort. Ne cambrez pas et reposez la barre avant de lâcher prise."
+        },
+        "suspension-serviette": {
+          "name": "Suspension à la serviette",
+          "tip": "Passez une serviette sur la barre, saisissez les deux pans et restez suspendu, épaules actives. Vérifiez qu'elle est bien solide."
+        },
+        "suspension-une-main": {
+          "name": "Suspension à une main",
+          "tip": "Épaule abaissée et engagée, corps gainé, évitez de tourner. Mouvement avancé : arrêtez si l'épaule gêne. Changez de côté."
+        },
+        "marche-fermier-kettlebell": {
+          "name": "Marche du fermier aux kettlebells",
+          "tip": "Une kettlebell dans chaque main, épaules basses, avancez droit à pas réguliers. Ne vous penchez pas pour les soulever."
+        },
+        "marche-fermier-trap-bar": {
+          "name": "Marche du fermier à la trap bar",
+          "tip": "Placez-vous au centre, soulevez avec les jambes et marchez droit. Ne laissez pas la barre heurter vos jambes en tournant."
+        },
+        "pompes-doigts": {
+          "name": "Pompes sur les doigts",
+          "tip": "Doigts écartés et légèrement courbés, corps aligné. Commencez sur les genoux, et ne laissez pas les doigts s'écraser."
+        },
+        "adduction-poulie": {
+          "name": "Adduction debout à la poulie",
+          "tip": "Attache à la cheville côté poulie, ramenez la jambe devant l'autre. Ne penchez pas le buste. Changez de côté."
+        },
+        "adduction-elastique": {
+          "name": "Adduction debout à l'élastique",
+          "tip": "Élastique fixé bas à la cheville, ramenez la jambe tendue vers l'intérieur et freinez le retour. Changez de côté."
+        },
+        "squat-sumo-barre": {
+          "name": "Squat sumo à la barre",
+          "tip": "Pieds très écartés, pointes ouvertes, poussez les genoux vers l'extérieur. Gardez le dos droit et commencez léger."
+        },
+        "squat-sumo-kettlebell": {
+          "name": "Squat sumo à la kettlebell",
+          "tip": "Kettlebell entre les jambes, descendez poitrine haute, hanches en arrière. Ne laissez pas les genoux rentrer."
+        },
+        "squat-sumo": {
+          "name": "Squat sumo au poids du corps",
+          "tip": "Pieds larges, pointes vers l'extérieur, descendez en ouvrant les genoux. Gardez les talons au sol."
+        },
+        "squat-sumo-saute": {
+          "name": "Squat sumo sauté",
+          "tip": "Descendez en position large puis sautez, et amortissez genoux fléchis. Évitez la réception jambes raides."
+        },
+        "squat-cosaque": {
+          "name": "Squat cosaque",
+          "tip": "Jambes très écartées, fléchissez d'un côté en tendant l'autre jambe, talon au sol. Changez de côté sans forcer l'amplitude."
+        },
+        "squat-cosaque-haltere": {
+          "name": "Squat cosaque avec haltère",
+          "tip": "Haltère contre la poitrine, glissez d'un côté, talon fléchi au sol. N'arrondissez pas le dos. Changez de côté."
+        },
+        "fentes-laterales": {
+          "name": "Fentes latérales",
+          "tip": "Grand pas sur le côté, hanches en arrière, l'autre jambe tendue. Genou dans l'axe du pied. Changez de côté."
+        },
+        "fentes-laterales-halteres": {
+          "name": "Fentes latérales aux haltères",
+          "tip": "Un haltère dans chaque main, pas de côté et buste légèrement penché, dos plat. Poussez pour revenir. Changez de côté."
+        },
+        "glisse-laterale": {
+          "name": "Fente latérale glissée",
+          "tip": "Un pied sur une serviette, glissez-le sur le côté en fléchissant l'autre jambe, puis ramenez-le. Changez de côté."
+        },
+        "gainage-copenhague-genou": {
+          "name": "Planche de Copenhague sur le genou",
+          "tip": "Genou du dessus sur le banc, coude sous l'épaule, montez le bassin. Arrêtez en cas de douleur à l'aine. Changez de côté."
+        },
+        "gainage-copenhague": {
+          "name": "Planche de Copenhague",
+          "tip": "Pied du dessus sur le banc, corps aligné, bassin haut. Très exigeant pour l'aine : progressez lentement. Changez de côté."
+        },
+        "serrage-ballon": {
+          "name": "Serrage de ballon entre les genoux",
+          "tip": "Allongé ou assis, ballon entre les genoux, serrez fort sans bloquer la respiration. Ne cambrez pas le dos."
+        },
+        "ouverture-jambes-allonge": {
+          "name": "Ciseaux écartés, allongé sur le dos",
+          "tip": "Jambes vers le plafond, ouvrez puis refermez en contrôlant. Gardez le bas du dos au sol et limitez l'ouverture."
+        },
+        "rameur": {
+          "name": "Rameur",
+          "tip": "Poussez avec les jambes, puis basculez le buste et tirez la poignée au bas des côtes. N'arrondissez pas le dos."
+        },
+        "velo-salle": {
+          "name": "Vélo d'appartement",
+          "tip": "Réglez la selle à hauteur de hanche et pédalez rond, genoux dans l'axe. Ne vous affalez pas sur le guidon."
+        },
+        "velo-air": {
+          "name": "Air bike",
+          "tip": "Poussez et tirez les poignées en pédalant, buste gainé. Démarrez progressivement pour ne pas vous épuiser d'emblée."
+        },
+        "tapis-course": {
+          "name": "Course sur tapis roulant",
+          "tip": "Courez droit au milieu du tapis, foulée légère sous les hanches. Évitez de vous accrocher aux barres."
+        },
+        "marche-inclinee": {
+          "name": "Marche inclinée sur tapis",
+          "tip": "Inclinez le tapis et marchez en poussant avec les fessiers, sans vous tenir. Ne vous penchez pas trop en avant."
+        },
+        "elliptique": {
+          "name": "Vélo elliptique",
+          "tip": "Gardez les pieds à plat et poussez aussi avec les bras. Tenez le buste droit, sans vous appuyer sur les poignées."
+        },
+        "escalier-machine": {
+          "name": "Simulateur d'escaliers",
+          "tip": "Posez tout le pied sur la marche et poussez par le talon, buste droit. Ne vous suspendez pas aux rampes."
+        },
+        "ski-ergometre": {
+          "name": "Ergomètre de ski (SkiErg)",
+          "tip": "Tirez les poignées vers les cuisses en basculant les hanches, abdos serrés. N'arrondissez pas le bas du dos."
+        },
+        "cordes-ondulatoires": {
+          "name": "Cordes ondulatoires",
+          "tip": "Genoux fléchis et dos plat, créez des vagues rapides avec les bras. Ne montez pas les épaules et respirez."
+        },
+        "poussee-traineau": {
+          "name": "Poussée de traîneau",
+          "tip": "Corps incliné et gainé, bras fermes, poussez à grands pas réguliers. Ne cassez pas la ligne du dos."
+        },
+        "grimpeur": {
+          "name": "Mountain climbers",
+          "tip": "En planche, mains sous les épaules, ramenez vite les genoux tour à tour. Ne levez pas les fesses."
+        },
+        "grimpeur-croise": {
+          "name": "Mountain climbers croisés",
+          "tip": "En planche, amenez chaque genou vers le coude opposé. Gardez les épaules au-dessus des mains et le bassin stable."
+        },
+        "jumping-jacks": {
+          "name": "Jumping jacks",
+          "tip": "Sautez en écartant les jambes et en levant les bras, puis revenez. Amortissez sur l'avant des pieds, genoux souples."
+        },
+        "montees-genoux": {
+          "name": "Montées de genoux",
+          "tip": "Courez sur place en montant les genoux à hauteur de hanche, bras actifs. Ne vous penchez pas en arrière."
+        },
+        "talons-fesses": {
+          "name": "Talons-fesses",
+          "tip": "Courez sur place en ramenant les talons vers les fesses, genoux pointés vers le bas. Ne penchez pas le buste."
+        },
+        "sauts-patineur": {
+          "name": "Sauts du patineur",
+          "tip": "Bondissez d'une jambe à l'autre sur le côté, genou souple à la réception. Ne laissez pas le genou rentrer."
+        },
+        "saut-etoile": {
+          "name": "Saut en étoile",
+          "tip": "Fléchissez puis sautez en ouvrant bras et jambes en étoile. Réceptionnez pieds rapprochés, genoux fléchis."
+        },
+        "sprints": {
+          "name": "Sprints courts",
+          "tip": "Échauffez-vous d'abord, puis accélérez fort, buste légèrement penché et bras actifs. Décélérez progressivement."
+        },
+        "navettes": {
+          "name": "Course en navette",
+          "tip": "Sprintez d'un repère à l'autre, abaissez les hanches pour freiner et repartir. Évitez de pivoter jambes raides."
+        },
+        "montee-escaliers": {
+          "name": "Montée d'escaliers",
+          "tip": "Posez bien le pied sur chaque marche, buste droit, bras en rythme. Redescendez en marchant, sans sauter de marches."
+        },
+        "boxe-vide": {
+          "name": "Boxe dans le vide",
+          "tip": "En garde, frappez en tournant hanches et pieds puis revenez vite au menton. Ne verrouillez pas les coudes."
+        },
+        "marche-ours": {
+          "name": "Marche de l'ours",
+          "tip": "À quatre pattes, genoux près du sol, avancez main et pied opposés. Gardez le dos plat et le bassin bas."
+        },
+        "marche-crabe": {
+          "name": "Marche du crabe",
+          "tip": "Assis puis bassin levé, mains derrière, avancez main et pied opposés. Arrêtez si les épaules ou poignets gênent."
+        },
+        "burpees-sans-saut": {
+          "name": "Burpees sans saut",
+          "tip": "Posez les mains, reculez un pied puis l'autre, revenez et redressez-vous. Ne laissez pas le bassin s'affaisser."
+        },
+        "burpees-traction": {
+          "name": "Burpees tractions",
+          "tip": "Faites un burpee sous la barre, sautez la saisir et enchaînez une traction. Vérifiez votre prise et évitez de vous balancer."
+        },
+        "burpees-halteres": {
+          "name": "Man maker aux haltères",
+          "tip": "Pompe, rowing de chaque bras, puis relevé et développé. Mouvement avancé : charge légère et dos gainé."
+        },
+        "frappe-ballon-sol": {
+          "name": "Lancer de médecine-ball au sol",
+          "tip": "Levez le ballon haut puis claquez-le au sol en fléchissant. Ramassez-le dos plat et écartez le visage du rebond."
+        },
+        "coups-pied-sac": {
+          "name": "Coups de pied au sac",
+          "tip": "Pivotez sur le pied d'appui, engagez la hanche et frappez avec le tibia. Ne tendez pas le genou à vide. Changez de côté."
+        },
+        "genoux-sac": {
+          "name": "Coups de genou au sac",
+          "tip": "Tenez le sac, montez le genou en avançant les hanches, sur la pointe du pied d'appui. Ne baissez pas la tête. Changez de côté."
+        },
+        "corde-genoux-hauts": {
+          "name": "Corde à sauter genoux hauts",
+          "tip": "Alternez les genoux montés à hauteur de hanche, poignets souples. Restez droit et évitez de taper des talons."
+        },
+        "corde-double-tour": {
+          "name": "Double under à la corde",
+          "tip": "Sautez un peu plus haut, corps droit, et fouettez deux tours avec les poignets. Maîtrisez d'abord le saut simple."
+        },
+        "yoga-respiration-ventre": {
+          "name": "Respiration abdominale",
+          "tip": "Allongé, mains sur le ventre, inspirez par le nez en le laissant gonfler. Ne forcez pas et ne soulevez pas les épaules."
+        },
+        "yoga-angle-lateral-torsion": {
+          "name": "Angle latéral en torsion",
+          "tip": "En fente, placez le coude opposé à l'extérieur du genou avant et ouvrez la poitrine. Ne forcez pas sur le bas du dos. Changez de côté."
+        },
+        "yoga-triangle-torsion": {
+          "name": "Triangle en torsion",
+          "tip": "Jambes tendues, main opposée près du pied avant, ouvrez l'autre bras vers le ciel. Posez la main sur une brique plutôt que d'arrondir le dos. Changez de côté."
+        },
+        "yoga-pyramide": {
+          "name": "Pyramide",
+          "tip": "Jambes tendues en fente courte, hanches de face, penchez le buste dos long sur la jambe avant. Ne verrouillez pas le genou. Changez de côté."
+        },
+        "yoga-grand-angle-debout": {
+          "name": "Grand angle debout",
+          "tip": "Pieds très écartés et parallèles, basculez depuis les hanches, mains au sol. Gardez le poids vers l'avant des pieds sans arrondir le dos."
+        },
+        "yoga-deesse": {
+          "name": "Posture de la déesse",
+          "tip": "Pieds larges, pointes ouvertes, fléchissez les genoux dans l'axe des orteils. Ne laissez pas les genoux rentrer vers l'intérieur."
+        },
+        "yoga-guirlande": {
+          "name": "Guirlande",
+          "tip": "Accroupissez-vous, talons au sol, coudes contre l'intérieur des genoux et dos long. Si les talons décollent, glissez une couverture dessous."
+        },
+        "yoga-chaise-torsion": {
+          "name": "Chaise en torsion",
+          "tip": "Genoux fléchis et serrés, mains jointes, placez le coude à l'extérieur du genou opposé. Gardez les genoux alignés. Changez de côté."
+        },
+        "yoga-fente-haute": {
+          "name": "Fente haute",
+          "tip": "Genou avant au-dessus de la cheville, talon arrière levé, bras vers le ciel. Rentrez le bassin pour ne pas cambrer. Changez de côté."
+        },
+        "yoga-fente-torsion": {
+          "name": "Fente basse en torsion",
+          "tip": "Genou arrière au sol, main opposée à côté du pied avant, ouvrez l'autre bras. Tournez depuis le haut du dos, sans forcer les lombaires. Changez de côté."
+        },
+        "yoga-lezard": {
+          "name": "Lézard",
+          "tip": "Les deux mains à l'intérieur du pied avant, descendez les hanches, sur les avant-bras si possible. Ne forcez pas le genou vers l'extérieur. Changez de côté."
+        },
+        "yoga-demi-grand-ecart": {
+          "name": "Demi-grand écart",
+          "tip": "Genou arrière au sol, tendez la jambe avant et penchez le buste dos plat, hanches au-dessus du genou. Gardez le genou avant souple. Changez de côté."
+        },
+        "yoga-grand-ecart": {
+          "name": "Grand écart",
+          "tip": "Glissez très progressivement, hanches de face, avec des briques sous les mains. Posture avancée : n'allez jamais jusqu'à la douleur. Changez de côté."
+        },
+        "yoga-demi-lune": {
+          "name": "Demi-lune",
+          "tip": "En appui sur une jambe et une main, levez l'autre jambe à hauteur de hanche et ouvrez la poitrine. Ne bloquez pas le genou d'appui. Changez de côté."
+        },
+        "yoga-demi-lune-torsion": {
+          "name": "Demi-lune en torsion",
+          "tip": "Main opposée à la jambe d'appui au sol, hanches de niveau, ouvrez l'autre bras vers le ciel. Utilisez une brique si le dos s'arrondit. Changez de côté."
+        },
+        "yoga-demi-lune-arc": {
+          "name": "Demi-lune, pied tenu",
+          "tip": "Depuis la demi-lune, pliez la jambe levée, attrapez le pied et poussez-le dans la main. Ouvrez sans forcer le bas du dos ni l'épaule. Changez de côté."
+        },
+        "yoga-aigle": {
+          "name": "Aigle",
+          "tip": "Croisez une cuisse sur l'autre, puis les bras devant vous et asseyez-vous légèrement. Ne tordez pas le genou d'appui. Changez de côté."
+        },
+        "yoga-danseur": {
+          "name": "Danseur",
+          "tip": "Attrapez la cheville derrière vous, poussez le pied dans la main et penchez le buste. Montez progressivement sans écraser le bas du dos. Changez de côté."
+        },
+        "yoga-main-gros-orteil": {
+          "name": "Main au gros orteil debout",
+          "tip": "Attrapez le gros orteil et tendez la jambe devant vous, dos droit. Pliez le genou ou utilisez une sangle plutôt que de vous voûter. Changez de côté."
+        },
+        "yoga-grand-ecart-debout": {
+          "name": "Grand écart debout",
+          "tip": "Penchez le buste, mains au sol, et levez une jambe vers le ciel. Gardez le genou d'appui souple et ne forcez pas la hauteur. Changez de côté."
+        },
+        "yoga-oiseau-paradis": {
+          "name": "Oiseau de paradis",
+          "tip": "Bras liés sous la cuisse, redressez-vous sur une jambe puis tendez l'autre. Posture avancée : remontez lentement et protégez l'épaule. Changez de côté."
+        },
+        "yoga-equilibre-orteils": {
+          "name": "Équilibre accroupi sur les orteils",
+          "tip": "Accroupi sur la pointe des pieds, asseyez-vous sur les talons, mains jointes. Aidez-vous des doigts au sol si les genoux tirent."
+        },
+        "yoga-planche": {
+          "name": "Posture de la planche",
+          "tip": "Mains sous les épaules, corps aligné de la tête aux talons, repoussez le sol. Ne laissez pas les hanches s'affaisser."
+        },
+        "yoga-chaturanga": {
+          "name": "Chaturanga",
+          "tip": "Depuis la planche, descendez coudes près des côtes jusqu'à angle droit. Posez les genoux si les épaules plongent."
+        },
+        "yoga-huit-points": {
+          "name": "Salutation à huit points",
+          "tip": "Posez genoux, puis poitrine et menton entre les mains, bassin levé. Ne pesez pas sur le menton ni sur la nuque."
+        },
+        "yoga-planche-laterale": {
+          "name": "Posture de Vasishtha",
+          "tip": "Sur une main et le bord du pied, montez les hanches et l'autre bras. Posez un genou si le poignet ou l'épaule faiblit. Changez de côté."
+        },
+        "yoga-planche-laterale-jambe": {
+          "name": "Planche latérale, jambe levée",
+          "tip": "En appui latéral, attrapez le gros orteil du dessus et tendez la jambe. Version avancée : maîtrisez d'abord la planche latérale. Changez de côté."
+        },
+        "yoga-dauphin": {
+          "name": "Dauphin",
+          "tip": "Avant-bras au sol, coudes sous les épaules, poussez les hanches vers le haut. Pliez les genoux plutôt que de tasser la nuque."
+        },
+        "yoga-planche-dauphin": {
+          "name": "Planche du dauphin",
+          "tip": "Sur les avant-bras, coudes sous les épaules, rentrez le ventre et allongez la nuque. Arrêtez avant que le bas du dos se creuse."
+        },
+        "yoga-planche-inversee": {
+          "name": "Planche inversée",
+          "tip": "Assis, mains derrière les hanches, soulevez le bassin jambes tendues. Ne laissez pas tomber la tête si la nuque est sensible."
+        },
+        "yoga-table-inversee": {
+          "name": "Table inversée",
+          "tip": "Mains derrière vous, pieds à plat, montez le bassin jusqu'à la ligne des genoux. Poussez dans les mains sans hausser les épaules."
+        },
+        "yoga-chien-trois-pattes": {
+          "name": "Chien à trois pattes",
+          "tip": "Depuis le chien tête en bas, levez une jambe dans l'axe du dos. Gardez les hanches de niveau et les deux mains actives. Changez de côté."
+        },
+        "yoga-chien-torsion": {
+          "name": "Chien tête en bas en torsion",
+          "tip": "En chien tête en bas, pliez les genoux et amenez une main vers la cheville opposée. Gardez l'épaule d'appui solide. Changez de côté."
+        },
+        "yoga-chose-sauvage": {
+          "name": "Posture sauvage",
+          "tip": "Depuis le chien à trois pattes, basculez le pied derrière et ouvrez la poitrine. Avancez prudemment : l'épaule d'appui est très sollicitée. Changez de côté."
+        },
+        "yoga-chien-tete-en-haut": {
+          "name": "Chien tête en haut",
+          "tip": "Bras tendus, cuisses décollées, poitrine vers l'avant et épaules basses. N'écrasez pas le bas du dos."
+        },
+        "yoga-sphinx": {
+          "name": "Sphinx",
+          "tip": "À plat ventre sur les avant-bras, coudes sous les épaules, allongez la poitrine vers l'avant. Détendez les fesses sans creuser brusquement."
+        },
+        "yoga-sauterelle": {
+          "name": "Sauterelle",
+          "tip": "À plat ventre, levez poitrine, bras et jambes en vous allongeant. Regardez le sol pour ne pas casser la nuque."
+        },
+        "yoga-demi-grenouille": {
+          "name": "Demi-grenouille",
+          "tip": "À plat ventre sur un avant-bras, pliez une jambe et approchez le pied de la hanche. Arrêtez si le genou tire. Changez de côté."
+        },
+        "yoga-arc": {
+          "name": "Posture de l'arc",
+          "tip": "À plat ventre, attrapez les chevilles et poussez les pieds vers l'arrière pour vous soulever. Montez doucement et ménagez le bas du dos."
+        },
+        "yoga-chameau": {
+          "name": "Chameau",
+          "tip": "À genoux, mains aux reins puis aux talons, poussez les hanches vers l'avant. Ne jetez pas la tête en arrière et ménagez le bas du dos."
+        },
+        "yoga-pont": {
+          "name": "Posture du pont",
+          "tip": "Allongé, pieds à plat largeur du bassin, soulevez les hanches. Gardez la nuque longue et ne tournez jamais la tête."
+        },
+        "yoga-roue": {
+          "name": "Posture de la roue",
+          "tip": "Mains près des oreilles, poussez dans les pieds et les mains pour monter. Posture avancée : échauffez épaules et dos, redescendez menton rentré."
+        },
+        "yoga-poisson": {
+          "name": "Posture du poisson",
+          "tip": "Sur le dos, appuyez sur les avant-bras et ouvrez la poitrine, sommet du crâne frôlant le sol. Le poids reste dans les coudes, pas dans la nuque."
+        },
+        "yoga-heros-couche": {
+          "name": "Héros couché",
+          "tip": "Assis entre les talons, allongez-vous en arrière sur les coudes ou un coussin. Arrêtez à la moindre gêne aux genoux ou au bas du dos."
+        },
+        "yoga-petit-tonnerre": {
+          "name": "Petit tonnerre",
+          "tip": "À genoux, basculez en arrière jusqu'à poser la tête, mains aux cuisses. Très avancé : descendez avec un enseignant, sans peser sur la nuque."
+        },
+        "yoga-pigeon-roi-genoux": {
+          "name": "Pigeon à genoux",
+          "tip": "À genoux, cambrez profondément et allez chercher les talons, coudes au sol. Réservé aux pratiquants avancés : protégez le bas du dos."
+        },
+        "yoga-baton": {
+          "name": "Posture du bâton",
+          "tip": "Assis jambes tendues, mains près des hanches, grandissez la colonne et fléchissez les pieds. Ne vous avachissez pas sur le bassin."
+        },
+        "yoga-papillon": {
+          "name": "Papillon",
+          "tip": "Plantes de pieds jointes, grandissez-vous et laissez les genoux descendre. N'appuyez jamais sur les genoux pour les forcer."
+        },
+        "yoga-tete-au-genou": {
+          "name": "Tête au genou",
+          "tip": "Une jambe tendue, l'autre pliée, allongez le buste vers le pied tendu. Cherchez la longueur du dos, pas le front au genou. Changez de côté."
+        },
+        "yoga-tete-au-genou-torsion": {
+          "name": "Tête au genou en torsion",
+          "tip": "Inclinez-vous de côté vers la jambe tendue et ouvrez la poitrine vers le ciel. Ne roulez pas l'épaule vers le sol. Changez de côté."
+        },
+        "yoga-grand-angle-assis": {
+          "name": "Grand angle assis",
+          "tip": "Jambes très écartées, rotules vers le ciel, avancez les mains dos long. Asseyez-vous sur une couverture si le bassin bascule en arrière."
+        },
+        "yoga-tortue": {
+          "name": "Tortue",
+          "tip": "Assis jambes écartées, glissez les bras sous les genoux et allongez la poitrine au sol. Avancé : ne forcez ni le dos ni les épaules."
+        },
+        "yoga-heron": {
+          "name": "Héron",
+          "tip": "Une jambe repliée, levez l'autre tendue vers le visage en tenant le pied. Gardez le dos droit et pliez le genou levé si besoin. Changez de côté."
+        },
+        "yoga-boussole": {
+          "name": "Boussole",
+          "tip": "Assis, placez l'épaule sous le genou, saisissez le pied et tendez la jambe en ouvrant le buste. Échauffez hanches et épaules avant. Changez de côté."
+        },
+        "yoga-tete-de-vache": {
+          "name": "Tête de vache",
+          "tip": "Genoux empilés, une main par-dessus l'épaule, l'autre dans le dos. Utilisez une sangle si les doigts ne se touchent pas. Changez de côté."
+        },
+        "yoga-bois-de-feu": {
+          "name": "Posture des bûches",
+          "tip": "Empilez un tibia sur l'autre, pieds fléchis, puis penchez-vous doucement. Placez un coussin sous le genou s'il reste en l'air. Changez de côté."
+        },
+        "yoga-pigeon": {
+          "name": "Pigeon royal à une jambe",
+          "tip": "Jambe avant pliée, jambe arrière allongée, redressez la poitrine, hanches de face. Calez la fesse sur un coussin et ménagez le genou. Changez de côté."
+        },
+        "yoga-pigeon-endormi": {
+          "name": "Pigeon endormi",
+          "tip": "Depuis le pigeon, posez le buste vers l'avant sur les avant-bras et relâchez. Arrêtez si le genou avant fait mal. Changez de côté."
+        },
+        "yoga-sirene": {
+          "name": "Sirène",
+          "tip": "En pigeon, calez le pied arrière au creux du coude et joignez les mains derrière la tête. Avancé : ménagez bas du dos et épaules. Changez de côté."
+        },
+        "yoga-grenouille": {
+          "name": "Grenouille",
+          "tip": "À quatre pattes sur les avant-bras, écartez les genoux et reculez doucement le bassin. Coussinez les genoux et n'allez pas jusqu'à la douleur."
+        },
+        "yoga-torsion-assise": {
+          "name": "Demi-seigneur des poissons",
+          "tip": "Croisez un pied par-dessus la cuisse, grandissez-vous puis tournez vers le genou levé. Ne tirez pas avec le bras pour forcer. Changez de côté."
+        },
+        "yoga-torsion-tailleur": {
+          "name": "Torsion douce en tailleur",
+          "tip": "Assis jambes croisées, une main sur le genou opposé, l'autre derrière vous. Grandissez à l'inspiration, tournez à l'expiration. Changez de côté."
+        },
+        "rowing-meadows": {
+          "name": "Rowing Meadows",
+          "tip": "De profil au bout de la barre, tirez le coude vers le haut et l'extérieur, dos plat, puis changez de côté. Évitez la torsion."
+        },
+        "rowing-allonge-barre": {
+          "name": "Seal row à la barre",
+          "tip": "À plat ventre sur un banc surélevé, tirez la barre jusqu'au banc en serrant les omoplates. Gardez poitrine et jambes posées."
+        },
+        "rowing-buste-appuye": {
+          "name": "Rowing haltères sur banc incliné",
+          "tip": "Poitrine posée sur le banc, tirez les haltères vers les hanches et serrez le dos. Ne relevez pas le menton ni le buste."
+        },
+        "rowing-deux-halteres": {
+          "name": "Rowing buste penché aux haltères",
+          "tip": "Hanches en arrière, dos plat, tirez les deux haltères près des côtes. Ne vous redressez pas à chaque répétition."
+        },
+        "rowing-machine": {
+          "name": "Rowing assis à la machine",
+          "tip": "Poitrine contre le coussin, partez bras tendus et tirez les coudes en arrière. N'arrondissez pas les épaules en fin de retour."
+        },
+        "rowing-smith": {
+          "name": "Rowing à la Smith machine",
+          "tip": "Buste penché, genoux souples, tirez la barre guidée vers le nombril. Gardez le dos plat et la nuque dans l'axe."
+        },
+        "rowing-gorille": {
+          "name": "Rowing gorille",
+          "tip": "Pieds larges, dos plat au-dessus des kettlebells, tirez d'un bras en poussant l'autre au sol. Changez de côté sans tourner le buste."
+        },
+        "rowing-renegat": {
+          "name": "Rowing renégat",
+          "tip": "En planche sur les haltères, pieds écartés, tirez un bras puis changez de côté. Si le bassin pivote, allégez la charge."
+        },
+        "rowing-elastique": {
+          "name": "Rowing penché à l'élastique",
+          "tip": "Pieds sur l'élastique, buste penché dos plat, tirez les mains vers les côtes. Vérifiez que l'élastique ne peut pas s'échapper."
+        },
+        "rowing-poulie-debout": {
+          "name": "Rowing debout à la poulie",
+          "tip": "Genoux souples, poulie à hauteur de poitrine, tirez les coudes en arrière. Ne vous penchez pas en arrière pour compenser."
+        },
+        "rowing-inverse-sureleve": {
+          "name": "Rowing inversé pieds surélevés",
+          "tip": "Talons sur un banc, corps droit, amenez la poitrine à la barre. Vérifiez la stabilité du support et ne lâchez pas les hanches."
+        },
+        "rowing-sangles": {
+          "name": "Rowing aux sangles",
+          "tip": "Corps gainé incliné, tirez les poignées près des côtes. Plus les pieds avancent, plus c'est dur ; ne cassez pas aux hanches."
+        },
+        "souleve-de-terre-sumo": {
+          "name": "Soulevé de terre sumo",
+          "tip": "Pieds larges, pointes ouvertes, genoux dans l'axe, dos plat, poussez le sol. Commencez léger et n'arrondissez jamais le dos."
+        },
+        "souleve-de-terre-trap-bar": {
+          "name": "Soulevé de terre à la trap bar",
+          "tip": "Au centre de la barre, hanches en arrière, poitrine ouverte, poussez dans les jambes. Ne tirez pas avec le dos arrondi."
+        },
+        "souleve-de-terre-halteres": {
+          "name": "Soulevé de terre aux haltères",
+          "tip": "Haltères le long des jambes, hanches en arrière et dos neutre, puis remontez en poussant. Ne les éloignez pas du corps."
+        },
+        "souleve-de-terre-kettlebell": {
+          "name": "Soulevé de terre à la kettlebell",
+          "tip": "Kettlebell entre les pieds, hanches en arrière, dos plat, puis redressez-vous en serrant les fessiers. Ne tirez pas avec les bras."
+        },
+        "souleve-de-terre-deficit": {
+          "name": "Soulevé de terre en déficit",
+          "tip": "Sur une plateforme basse, descendez hanches et genoux en gardant le dos plat. Amplitude exigeante : réduisez la charge."
+        },
+        "souleve-de-terre-prise-large": {
+          "name": "Soulevé de terre prise d'arraché",
+          "tip": "Mains très écartées, hanches plus basses, omoplates serrées, barre près des tibias. Allégez : le dos travaille davantage."
+        },
+        "souleve-de-terre-elastique": {
+          "name": "Soulevé de terre à l'élastique",
+          "tip": "Pieds sur l'élastique, poignées près des jambes, poussez les hanches vers l'avant en haut. Ne laissez pas le dos s'arrondir."
+        },
+        "rack-pull": {
+          "name": "Rack pull",
+          "tip": "Barre sur les butées à hauteur de genoux, dos verrouillé, poussez les hanches. La charge est lourde : ne tirez pas dos rond."
+        },
+        "nage-au-sol": {
+          "name": "Nage au sol",
+          "tip": "À plat ventre, bras décollés, passez-les de l'avant vers le bas du dos en arc. Gardez le front vers le sol sans cambrer fort."
+        },
+        "anges-inverses": {
+          "name": "Anges inversés",
+          "tip": "À plat ventre, mains un peu décollées, glissez les bras des hanches jusqu'au-dessus de la tête. Ne haussez pas les épaules."
+        },
+        "front-lever-groupe": {
+          "name": "Front lever groupé",
+          "tip": "Suspendu bras tendus, genoux à la poitrine, dos horizontal, omoplates tirées vers le bas. Stoppez si les coudes ou épaules tirent."
+        },
+        "front-lever": {
+          "name": "Front lever",
+          "tip": "Bras tendus, corps gainé à l'horizontale, fessiers et abdos serrés. Figure très avancée : passez par les progressions, épaules en jeu."
+        },
+        "back-lever": {
+          "name": "Back lever",
+          "tip": "Aux anneaux, corps horizontal face au sol, bras tendus et abdos serrés. Très exigeant pour épaules et biceps : progressez lentement."
+        },
+        "passage-arriere-anneaux": {
+          "name": "Rotation arrière aux anneaux",
+          "tip": "Groupé, basculez lentement les jambes entre les bras puis revenez. N'allez pas plus loin que vos épaules ne le permettent."
+        },
+        "developpe-militaire-assis": {
+          "name": "Développé militaire assis",
+          "tip": "Dos calé, barre devant au niveau des clavicules, poussez au-dessus de la tête. Ne cambrez pas et ne passez pas derrière la nuque."
+        },
+        "developpe-elan": {
+          "name": "Push press",
+          "tip": "Fléchissez légèrement les genoux, poussez fort avec les jambes puis tendez les bras. Gardez les abdos serrés, sans cambrer."
+        },
+        "jete-epaules": {
+          "name": "Jeté depuis les épaules",
+          "tip": "Petit fléchissement, impulsion, puis repassez sous la barre bras tendus et redressez-vous. Technique avancée : apprenez à vide."
+        },
+        "developpe-halteres-debout": {
+          "name": "Développé épaules debout aux haltères",
+          "tip": "Haltères à hauteur d'épaules, fessiers et abdos serrés, poussez au-dessus de la tête. Ne vous cambrez pas en fin de série."
+        },
+        "barre-front-poulie": {
+          "name": "Extension au front à la poulie, allongé",
+          "tip": "Allongé, poulie basse derrière la tête, tendez les avant-bras sans bouger les coudes. Contrôlez le retour vers le front."
+        },
+        "extension-poulie-corde": {
+          "name": "Extension à la poulie à la corde",
+          "tip": "Coudes collés au corps, tendez les bras et écartez la corde en bas. Ne vous penchez pas sur la charge."
+        },
+        "extension-poulie-supination": {
+          "name": "Extension à la poulie en supination",
+          "tip": "Paumes vers le haut, tendez les avant-bras, coudes immobiles. Gardez les poignets droits avec une charge modérée."
+        },
+        "extension-poulie-un-bras": {
+          "name": "Extension à la poulie à un bras",
+          "tip": "Coude au flanc, tendez le bras jusqu'en bas sans tourner les épaules. Remontez lentement. Changez de côté."
+        },
+        "extension-poulie-croisee": {
+          "name": "Extension triceps aux poulies croisées",
+          "tip": "Saisissez les câbles en croix et tendez les bras vers le bas et l'extérieur. Gardez les coudes fixes."
+        },
+        "extension-nuque-poulie": {
+          "name": "Extension nuque à la poulie",
+          "tip": "Dos à la poulie, coudes près de la tête, tendez les bras au-dessus. Gardez les côtes rentrées pour protéger le dos."
+        },
+        "extension-nuque-barre": {
+          "name": "Extension nuque à la barre",
+          "tip": "Barre au-dessus de la tête, pliez les coudes derrière la nuque sans les écarter. Restez prudent : épaules et bas du dos."
+        },
+        "extension-nuque-un-bras": {
+          "name": "Extension nuque à un bras",
+          "tip": "Coude vers le plafond, descendez l'haltère derrière la tête puis tendez. Ne forcez pas sur l'épaule. Changez de côté."
+        },
+        "extension-nuque-elastique": {
+          "name": "Extension nuque à l'élastique",
+          "tip": "Élastique sous le pied, coudes pointés vers le haut, tendez les bras. Évitez de cambrer le bas du dos."
+        },
+        "kickback-triceps": {
+          "name": "Kickback triceps à l'haltère",
+          "tip": "Buste penché, bras collé au flanc, tendez l'avant-bras vers l'arrière. Ne balancez pas l'épaule. Changez de côté."
+        },
+        "kickback-triceps-poulie": {
+          "name": "Kickback triceps à la poulie",
+          "tip": "Penché face à la poulie, coude haut et fixe, tendez le bras en arrière. Évitez toute rotation. Changez de côté."
+        },
+        "developpe-jm": {
+          "name": "JM press",
+          "tip": "Descendez la barre vers le haut de la poitrine, coudes vers l'avant, puis poussez. Très exigeant pour les coudes : partez léger."
+        },
+        "developpe-tate": {
+          "name": "Développé Tate",
+          "tip": "Allongé, coudes ouverts, descendez les haltères vers la poitrine puis tendez. Charge légère pour ménager les coudes."
+        },
+        "developpe-serre-smith": {
+          "name": "Développé serré à la Smith machine",
+          "tip": "Mains à largeur d'épaules, coudes près du corps, poussez la barre. Ne serrez pas trop les mains pour les poignets."
+        },
+        "extension-triceps-machine": {
+          "name": "Extension triceps à la machine",
+          "tip": "Coudes alignés sur l'axe, tendez les bras puis revenez lentement. Gardez le dos appuyé."
+        },
+        "dips-triceps": {
+          "name": "Dips buste droit (triceps)",
+          "tip": "Buste vertical, coudes vers l'arrière, descendez jusqu'à l'angle droit. Pas plus bas pour ménager les épaules."
+        },
+        "pompes-serrees": {
+          "name": "Pompes mains serrées",
+          "tip": "Mains sous les épaules, coudes le long du corps, descendez en bloc. Ne laissez pas les hanches s'affaisser."
+        },
+        "pompes-sphinx": {
+          "name": "Pompes sphinx",
+          "tip": "Partez sur les avant-bras, poussez dans les mains jusqu'à tendre les coudes. Gardez le corps aligné, sans lever les fesses."
+        },
+        "extension-triceps-banc": {
+          "name": "Extension triceps sur appui",
+          "tip": "Mains sur un support stable, corps incliné, pliez les coudes pour passer la tête dessous. Serrez les abdos."
+        },
+        "extension-triceps-sangles": {
+          "name": "Extension triceps aux sangles",
+          "tip": "Penché en avant sur les sangles, pliez les coudes vers le front puis tendez. Plus les pieds reculent, plus c'est dur."
+        },
+        "squat-avant": {
+          "name": "Squat avant",
+          "tip": "Barre sur l'avant des épaules, coudes hauts, descendez buste droit. Si les coudes tombent, allégez."
+        },
+        "squat-bras-tendus": {
+          "name": "Squat d'arraché",
+          "tip": "Prise large, bras tendus au-dessus de la tête, descendez lentement. Exigeant pour les épaules : commencez avec un bâton."
+        },
+        "squat-zercher": {
+          "name": "Squat Zercher",
+          "tip": "Barre au creux des coudes, contre le ventre, descendez dos droit. Protégez les bras et évitez d'arrondir le bas du dos."
+        },
+        "squat-barre-basse": {
+          "name": "Squat barre basse",
+          "tip": "Barre sur l'arrière des épaules, buste incliné, hanches en arrière. Gainez fort et gardez le dos plat sous la charge."
+        },
+        "squat-boite": {
+          "name": "Box squat (squat sur boîte)",
+          "tip": "Asseyez-vous sous contrôle sur la boîte, sans relâcher le gainage, puis repartez. Ne vous laissez pas tomber."
+        },
+        "squat-pause": {
+          "name": "Squat avec pause",
+          "tip": "Marquez 2 à 3 secondes d'arrêt en bas, toujours gainé, puis remontez. Ne vous relâchez pas et allégez la charge."
+        },
+        "squat-landmine": {
+          "name": "Squat landmine",
+          "tip": "Tenez le bout de la barre contre la poitrine et descendez entre vos talons. Gardez les genoux dans l'axe des pieds."
+        },
+        "squat-smith": {
+          "name": "Squat à la Smith machine",
+          "tip": "Pieds un peu en avant de la barre, descendez dos droit. Ne verrouillez pas les genoux brutalement et réglez les butées."
+        },
+        "hack-squat": {
+          "name": "Hack squat",
+          "tip": "Dos et bassin collés au support, descendez profond sans décoller les talons. Poussez sans claquer les genoux."
+        },
+        "squat-pendulaire": {
+          "name": "Squat pendulaire",
+          "tip": "Calez dos et épaules, descendez aussi bas que le bassin reste collé. Contrôlez la trajectoire sans rebondir."
+        },
+        "kickback-sol": {
+          "name": "Extension de hanche à quatre pattes",
+          "tip": "Mains sous les épaules, montez le talon vers le plafond sans cambrer. Gardez les hanches face au sol. Changez de côté."
+        },
+        "abduction-quatre-pattes": {
+          "name": "Fire hydrant",
+          "tip": "À quatre pattes, levez le genou plié sur le côté. Gardez les coudes tendus sans basculer le corps à l'opposé. Changez de côté."
+        },
+        "coquillage": {
+          "name": "Coquillage (clamshell)",
+          "tip": "Couché sur le côté, pieds joints, ouvrez le genou du dessus sans rouler le bassin en arrière. Changez de côté."
+        },
+        "coquillage-elastique": {
+          "name": "Coquillage à l'élastique",
+          "tip": "Élastique au-dessus des genoux, ouvrez lentement et revenez sans lâcher la tension. Ne bougez pas le bassin. Changez de côté."
+        },
+        "abduction-allonge": {
+          "name": "Abduction couché sur le côté",
+          "tip": "Jambe du dessus tendue, montez-la un peu vers l'arrière, pointe vers l'avant. Ne roulez pas le bassin. Changez de côté."
+        },
+        "abduction-poulie": {
+          "name": "Abduction debout à la poulie",
+          "tip": "Sangle à la cheville extérieure, tenez-vous et écartez la jambe. Ne penchez pas le buste pour compenser. Changez de côté."
+        },
+        "abduction-elastique-debout": {
+          "name": "Abduction debout à l'élastique",
+          "tip": "Élastique aux chevilles, jambe tendue sur le côté, bassin à niveau. Évitez de lancer la jambe. Changez de côté."
+        },
+        "abduction-elastique-assis": {
+          "name": "Abduction assis à l'élastique",
+          "tip": "Assis au bord, élastique sur les genoux, écartez-les puis revenez lentement. Ne laissez pas les pieds glisser."
+        },
+        "marche-laterale-elastique": {
+          "name": "Marche latérale à l'élastique",
+          "tip": "Genoux fléchis, élastique tendu, faites de petits pas de côté. Ne joignez pas les pieds et ne dandinez pas le buste."
+        },
+        "tirage-entre-jambes": {
+          "name": "Pull-through à la poulie",
+          "tip": "Dos à la poulie, corde entre les jambes, reculez les hanches puis poussez-les. Gardez les bras passifs et le dos plat."
+        },
+        "swing-une-main": {
+          "name": "Swing kettlebell à une main",
+          "tip": "Impulsion des hanches, bras relâché, résistez à la rotation du buste. Maîtrisez le swing à deux mains avant. Changez de côté."
+        },
+        "swing-haltere": {
+          "name": "Swing à l'haltère",
+          "tip": "Tenez l'haltère par une extrémité à deux mains, poussez avec les hanches. N'arrondissez pas le dos et serrez bien la prise."
+        },
+        "epaule-kettlebell": {
+          "name": "Épaulé à la kettlebell",
+          "tip": "Gardez la charge près du corps et laissez-la tourner autour du poignet, sans choc sur l'avant-bras. Changez de côté."
+        },
+        "fentes-croisees": {
+          "name": "Fentes croisées",
+          "tip": "Croisez la jambe loin derrière et descendez hanches face à vous. Ne laissez pas le genou avant tourner. Changez de côté."
+        },
+        "fentes-croisees-halteres": {
+          "name": "Fentes croisées aux haltères",
+          "tip": "Haltères le long du corps, buste droit, croisez derrière en contrôle. Restez sur une amplitude confortable pour le genou."
+        },
+        "extension-inverse-banc": {
+          "name": "Extension inversée sur banc",
+          "tip": "Ventre sur le banc, mains agrippées, levez les jambes jusqu'à l'alignement. Ne les lancez pas au-dessus, le bas du dos y perd."
+        },
+        "extension-inverse-machine": {
+          "name": "Reverse hyper à la machine",
+          "tip": "Bassin au bord du coussin, montez les jambes avec les fessiers et freinez le retour. Évitez l'élan, charge légère au début."
+        },
+        "avion-hanche": {
+          "name": "Hip airplane",
+          "tip": "Sur une jambe, buste penché, ouvrez puis fermez le bassin lentement. Tenez un appui au début. Changez de côté."
+        },
+        "mollets-presse": {
+          "name": "Mollets à la presse à cuisses",
+          "tip": "Plantes des pieds au bas du plateau, poussez sur les orteils, genoux à peine fléchis. Gardez les sécurités en place."
+        },
+        "mollets-smith": {
+          "name": "Mollets à la machine Smith",
+          "tip": "Avant des pieds sur une cale, descendez les talons puis montez au plus haut. Ne rebondissez pas en bas."
+        },
+        "mollets-barre": {
+          "name": "Mollets debout à la barre",
+          "tip": "Barre sur les trapèzes, montez droit sur la pointe des pieds et marquez un temps. Ne vous penchez pas vers l'avant."
+        },
+        "mollets-ane": {
+          "name": "Mollets à l'âne",
+          "tip": "Buste penché et soutenu, charge sur le bassin, étirez bien puis montez. Gardez le dos plat et les genoux souples."
+        },
+        "mollets-haltere-une-jambe": {
+          "name": "Mollets à une jambe avec haltère",
+          "tip": "Haltère du côté qui travaille, main libre sur un appui, amplitude complète. Ne tournez pas la cheville. Changez de côté."
+        },
+        "mollets-assis-halteres": {
+          "name": "Mollets assis aux haltères",
+          "tip": "Assis, haltères tenus près des genoux, montez les talons et redescendez lentement. Ne faites pas sauter les charges."
+        },
+        "mollets-kettlebell": {
+          "name": "Mollets debout à la kettlebell",
+          "tip": "Kettlebell contre la poitrine ou à la main, montez haut sur les pointes. Gardez les chevilles droites, sans vous balancer."
+        },
+        "mollets-elastique": {
+          "name": "Extension de cheville à l'élastique",
+          "tip": "Assis jambes tendues, élastique sous l'avant-pied, poussez la pointe et revenez lentement. Tenez bien l'élastique."
+        },
+        "mollets-genoux-flechis": {
+          "name": "Mollets debout genoux fléchis",
+          "tip": "Genoux pliés et immobiles, montez sur les pointes pour cibler le soléaire. Ne tendez pas les jambes en montant."
+        },
+        "mollets-tenus": {
+          "name": "Tenue sur la pointe des pieds",
+          "tip": "Montez haut sur les pointes et tenez, chevilles droites, près d'un appui. Ne laissez pas le poids filer vers les petits orteils."
+        },
+        "mollets-sautes": {
+          "name": "Sautillements sur les pointes",
+          "tip": "Petits sauts rapides et souples, chevilles toniques, genoux à peine pliés. Ne retombez pas lourdement sur les talons."
+        },
+        "marche-valise": {
+          "name": "Marche de la valise",
+          "tip": "Une charge d'un seul côté, marchez droit, épaules à niveau. Ne penchez ni vers elle ni à l'opposé. Changez de côté."
+        },
+        "souleve-valise": {
+          "name": "Soulevé de terre valise",
+          "tip": "Kettlebell à côté du pied, hanches en arrière, dos plat, levez sans pencher ni tourner. Changez de côté."
+        },
+        "moulin-kettlebell": {
+          "name": "Moulin à la kettlebell",
+          "tip": "Bras tendu au-dessus, regard sur la charge, poussez la hanche et descendez l'autre main. Technique avancée : charge très légère. Changez de côté."
+        },
+        "superman": {
+          "name": "Superman",
+          "tip": "À plat ventre, décollez bras et jambes de quelques centimètres puis reposez. Regard au sol, sans forcer la cambrure."
+        },
+        "superman-alterne": {
+          "name": "Superman alterné",
+          "tip": "À plat ventre, levez un bras et la jambe opposée, puis changez. Allongez-vous loin plutôt que de monter haut."
+        },
+        "superman-tenu": {
+          "name": "Superman isométrique",
+          "tip": "À plat ventre, levez bras et jambes et tenez en respirant calmement. Restez modéré : pas de douleur dans les lombaires."
+        },
+        "chien-oiseau": {
+          "name": "Bird dog",
+          "tip": "À quatre pattes, tendez un bras et la jambe opposée, marquez une pause et alternez. Le bassin ne doit pas tourner."
+        },
+        "good-morning-poids-corps": {
+          "name": "Good morning sans charge",
+          "tip": "Mains derrière la tête, reculez les hanches, dos plat, puis redressez-vous. N'arrondissez pas le dos."
+        },
+        "good-morning-elastique": {
+          "name": "Good morning à l'élastique",
+          "tip": "Élastique sous les pieds et derrière la nuque, basculez à la hanche dos plat. Placez-le sur le haut du dos, pas le cou."
+        },
+        "good-morning-smith": {
+          "name": "Good morning à la machine Smith",
+          "tip": "Barre sur les trapèzes, genoux souples, reculez les hanches dos plat. Charge légère : le bas du dos est très sollicité."
+        },
+        "extension-ghd": {
+          "name": "Extension lombaire au GHD",
+          "tip": "Hanches sur le coussin, descendez le buste puis remontez jusqu'à l'horizontale. Ne dépassez pas l'alignement."
+        },
+        "extension-lombaire-machine": {
+          "name": "Extension lombaire à la machine",
+          "tip": "Assis, ceinture ajustée, poussez le dossier vers l'arrière en douceur. Ne partez pas en à-coups ni trop loin."
+        },
+        "extension-lombaire-ballon": {
+          "name": "Extension lombaire sur ballon",
+          "tip": "Ventre sur le ballon, pieds calés, remontez le buste jusqu'à l'alignement. Ne montez pas en cambrant."
+        },
+        "tenue-lombaire-banc": {
+          "name": "Test de Sorensen au banc à lombaires",
+          "tip": "Hanches sur le coussin, corps tendu à l'horizontale, bras croisés. Arrêtez dès que la position se dégrade."
+        },
+        "enroulement-jefferson": {
+          "name": "Jefferson curl",
+          "tip": "Debout sur un support, enroulez la colonne vertèbre par vertèbre, puis déroulez. Charge minime, aucune douleur, avancé uniquement."
+        },
+        "shrug-poulie": {
+          "name": "Shrugs à la poulie basse",
+          "tip": "Bras tendus, montez les épaules vers les oreilles puis redescendez lentement. Ne les faites pas rouler."
+        },
+        "shrug-machine": {
+          "name": "Shrugs à la machine",
+          "tip": "Réglez la hauteur, haussez les épaules sans plier les coudes et marquez un temps en haut."
+        },
+        "shrug-smith": {
+          "name": "Shrugs à la machine Smith",
+          "tip": "Barre devant les cuisses, tirez les épaules droit vers le haut. Gardez la tête neutre, sans avancer le menton."
+        },
+        "shrug-kettlebell": {
+          "name": "Shrugs aux kettlebells",
+          "tip": "Une kettlebell dans chaque main le long du corps, haussez les épaules. Évitez de vous pencher en avant."
+        },
+        "shrug-elastique": {
+          "name": "Shrugs à l'élastique",
+          "tip": "Pieds sur l'élastique, tenez les extrémités et haussez les épaules, puis freinez la descente."
+        },
+        "shrug-barre-derriere": {
+          "name": "Shrugs barre derrière le dos",
+          "tip": "Barre derrière les cuisses, mains en pronation, haussez les épaules. Charge modérée pour ne pas forcer l'avant des épaules."
+        },
+        "shrug-trap-bar": {
+          "name": "Shrugs à la barre hexagonale",
+          "tip": "Debout au centre, prise neutre, montez les épaules bien droit. Ne pliez pas les genoux pour tricher."
+        },
+        "shrug-banc-incline": {
+          "name": "Shrugs sur banc incliné",
+          "tip": "Poitrine sur le banc, bras pendants, serrez les omoplates en haussant les épaules. Ne décollez pas le buste."
+        },
+        "elevations-y-halteres": {
+          "name": "Élévations en Y sur banc incliné",
+          "tip": "Poitrine sur le banc, levez les bras en Y, pouces vers le haut. Charge très légère, sans hausser les épaules."
+        },
+        "elevations-t-allonge": {
+          "name": "Élévations en T à plat ventre",
+          "tip": "Bras en croix, pouces vers le plafond, décollez-les en serrant les omoplates. Ne relevez pas la tête."
+        },
+        "elevations-w-allonge": {
+          "name": "Élévations en W à plat ventre",
+          "tip": "Coudes pliés le long des côtes, formez un W et serrez les omoplates vers le bas. Sans à-coups."
+        },
+        "glissement-mur": {
+          "name": "Glissement des bras au mur",
+          "tip": "Dos au mur, coudes et poignets en contact, glissez les bras vers le haut. Arrêtez avant de cambrer ou de forcer les épaules."
+        },
+        "pompes-scapulaires": {
+          "name": "Pompes scapulaires",
+          "tip": "En planche, bras tendus, laissez les omoplates se rapprocher puis repoussez le sol. Ne pliez pas les coudes."
+        },
+        "yoga-respiration-ujjayi": {
+          "name": "Respiration de l'océan (ujjayi)",
+          "tip": "Resserrez légèrement la gorge et respirez lentement par le nez avec un doux bruit de vague. Ne serrez pas trop."
+        },
+        "yoga-respiration-alternee": {
+          "name": "Respiration alternée des narines",
+          "tip": "Assis, bouchez une narine avec le pouce, inspirez, changez et expirez par l'autre. Restez doux, sans retenir le souffle."
+        },
+        "yoga-respiration-abeille": {
+          "name": "Respiration de l'abeille",
+          "tip": "Assis, bouchez doucement les oreilles et expirez en bourdonnant bouche fermée. N'appuyez pas dans les oreilles."
+        },
+        "yoga-tailleur": {
+          "name": "Posture facile en tailleur",
+          "tip": "Croisez les jambes, asseyez-vous sur un coussin si besoin et grandissez la colonne. N'affaissez pas le bas du dos."
+        },
+        "yoga-diamant": {
+          "name": "Posture du diamant",
+          "tip": "Assis sur les talons, genoux joints, dos droit, mains sur les cuisses. Placez un coussin si les genoux tirent."
+        },
+        "yoga-heros": {
+          "name": "Posture du héros",
+          "tip": "Assis entre les pieds, genoux serrés, bassin sur un bloc au besoin. Ne forcez jamais sur les genoux."
+        },
+        "yoga-demi-lotus": {
+          "name": "Demi-lotus",
+          "tip": "Posez un pied sur la cuisse opposée en ouvrant depuis la hanche. Ne tirez pas sur le genou. Changez de côté."
+        },
+        "yoga-lotus": {
+          "name": "Lotus",
+          "tip": "Chaque pied sur la cuisse opposée, hanches bien ouvertes au préalable. Sortez de la posture au moindre tiraillement du genou."
+        },
+        "yoga-lion": {
+          "name": "Posture du lion",
+          "tip": "À genoux, mains sur les cuisses, expirez fort bouche ouverte, langue tirée. Ne forcez ni la mâchoire ni la gorge."
+        },
+        "yoga-orteils": {
+          "name": "Assise sur les orteils retournés",
+          "tip": "À genoux, retournez les orteils et asseyez-vous progressivement sur les talons. Soulagez avec les mains si c'est trop intense."
+        },
+        "yoga-flexion-laterale-assise": {
+          "name": "Étirement latéral assis",
+          "tip": "En tailleur, une main au sol, levez l'autre bras et inclinez-vous. Gardez les deux fesses posées. Changez de côté."
+        },
+        "yoga-table-equilibre": {
+          "name": "Table en équilibre",
+          "tip": "À quatre pattes, tendez un bras et la jambe opposée, bassin à l'horizontale. Ne cambrez pas. Changez de côté."
+        },
+        "yoga-fil-aiguille": {
+          "name": "Le fil dans l'aiguille",
+          "tip": "À quatre pattes, glissez un bras sous l'autre et posez l'épaule. Ne mettez pas de poids sur la nuque. Changez de côté."
+        },
+        "yoga-chiot": {
+          "name": "Posture du chiot",
+          "tip": "Hanches au-dessus des genoux, avancez les mains et laissez fondre la poitrine. Ne pincez pas les épaules."
+        },
+        "yoga-enfant-lateral": {
+          "name": "Posture de l'enfant sur le côté",
+          "tip": "En posture de l'enfant, marchez les mains d'un côté, hanche opposée vers le talon. Sans forcer, puis changez de côté."
+        },
+        "yoga-porte": {
+          "name": "Posture de la porte",
+          "tip": "À genoux, une jambe tendue sur le côté, inclinez-vous vers elle, bras levé. Ne basculez pas vers l'avant. Changez de côté."
+        },
+        "yoga-montagne": {
+          "name": "Montagne",
+          "tip": "Pieds bien ancrés, cuisses actives, épaules détendues, sommet du crâne vers le haut. Ne verrouillez pas les genoux."
+        },
+        "yoga-bras-leves": {
+          "name": "Montagne bras levés",
+          "tip": "Depuis la montagne, levez les bras près des oreilles, côtes rentrées. Ne cambrez pas et relâchez les épaules."
+        },
+        "yoga-croissant-debout": {
+          "name": "Croissant de lune debout",
+          "tip": "Bras levés mains jointes, inclinez-vous sur le côté, hanches poussées à l'opposé. Ne tournez pas le buste. Changez de côté."
+        },
+        "yoga-arc-debout": {
+          "name": "Flexion arrière debout",
+          "tip": "Mains aux hanches, poussez le bassin un peu en avant et ouvrez la poitrine. Ne cassez pas la nuque ni le bas du dos."
+        },
+        "yoga-pince-debout": {
+          "name": "Pince debout",
+          "tip": "Basculez depuis les hanches, genoux souples, nuque relâchée. Ne forcez pas le bas du dos et remontez lentement."
+        },
+        "yoga-demi-pince": {
+          "name": "Demi-pince debout",
+          "tip": "Mains sur les tibias, allongez le dos à plat, regard au sol. N'arrondissez pas et ne relevez pas trop la tête."
+        },
+        "yoga-poupee-chiffon": {
+          "name": "Poupée de chiffon",
+          "tip": "Penché, genoux fléchis, saisissez vos coudes et laissez pendre la tête. Balancez doucement et remontez sans à-coup."
+        },
+        "yoga-mains-sous-pieds": {
+          "name": "Pince mains sous les pieds",
+          "tip": "Glissez les paumes sous la plante des pieds, genoux fléchis, et allongez le dos. Ne tirez pas à la force du bas du dos."
+        },
+        "yoga-guerrier-1": {
+          "name": "Guerrier I",
+          "tip": "Jambe avant fléchie, talon arrière au sol, hanches de face, bras levés. Ne laissez pas le genou rentrer. Changez de côté."
+        },
+        "yoga-guerrier-3": {
+          "name": "Guerrier III",
+          "tip": "En appui sur une jambe, basculez le buste et la jambe arrière à l'horizontale. Hanches de niveau, appui au mur si besoin. Changez de côté."
+        },
+        "yoga-guerrier-inverse": {
+          "name": "Guerrier inversé",
+          "tip": "Depuis le guerrier II, main arrière sur la jambe, bras avant vers le ciel et l'arrière. Gardez le genou avant fléchi. Changez de côté."
+        },
+        "yoga-guerrier-humble": {
+          "name": "Guerrier humble",
+          "tip": "Mains liées dans le dos, inclinez le buste à l'intérieur du genou avant. Descendez lentement, sans peser sur la nuque. Changez de côté."
+        },
+        "yoga-angle-lateral": {
+          "name": "Angle latéral étiré",
+          "tip": "Genou avant fléchi, avant-bras sur la cuisse ou main au sol, autre bras au-dessus de l'oreille. Ne vous affaissez pas. Changez de côté."
+        },
+        "yoga-marichi-1": {
+          "name": "Marichi A, flexion avant",
+          "tip": "Pied replié près de la fesse, liez les bras autour du tibia et penchez-vous sur la jambe tendue. Sans liaison, gardez les mains au sol. Changez de côté."
+        },
+        "yoga-marichi-3": {
+          "name": "Marichi C, torsion",
+          "tip": "Genou plié, pied près de la fesse, placez le coude opposé à l'extérieur et tournez en grandissant. Protégez le bas du dos. Changez de côté."
+        },
+        "yoga-bharadvaja": {
+          "name": "Torsion de Bharadvaja",
+          "tip": "Assis, jambes repliées d'un côté, tournez le buste vers l'autre côté. Gardez la nuque alignée sans forcer la tête. Changez de côté."
+        },
+        "yoga-demi-bateau": {
+          "name": "Demi-bateau",
+          "tip": "Sur les fessiers, levez les jambes pliées, tibias parallèles au sol, bras tendus. Gardez la poitrine haute sans arrondir le dos."
+        },
+        "yoga-corbeau": {
+          "name": "Corbeau",
+          "tip": "Mains au sol, genoux sur les bras fléchis, basculez vers l'avant en regardant devant. Placez un coussin devant le visage et préparez les poignets."
+        },
+        "yoga-grue": {
+          "name": "Grue",
+          "tip": "Comme le corbeau, mais bras tendus : genoux haut près des aisselles, arrondissez le dos. Avancé : maîtrisez d'abord le corbeau."
+        },
+        "yoga-corbeau-lateral": {
+          "name": "Corbeau latéral",
+          "tip": "Accroupi, tournez le bassin et posez les deux genoux sur un bras, puis basculez. Avancé : coussin devant vous et poignets prêts. Changez de côté."
+        },
+        "yoga-pression-epaules": {
+          "name": "Pression des épaules",
+          "tip": "Cuisses hautes sur les bras, mains au sol, décollez le bassin et croisez les chevilles. Avancé : ménagez poignets et épaules."
+        },
+        "yoga-luciole": {
+          "name": "Luciole",
+          "tip": "Jambes sur l'arrière des bras, poussez dans les mains et tendez les genoux. Avancé : assouplissez d'abord les hanches et préparez les poignets."
+        },
+        "yoga-huit-angles": {
+          "name": "Posture des huit angles",
+          "tip": "Une jambe sur le bras, chevilles croisées, pliez les coudes en penchant le buste. Gardez les épaules au niveau des coudes, sans plonger. Changez de côté."
+        },
+        "yoga-koundinya-1": {
+          "name": "Koundinya I, jambes en torsion",
+          "tip": "Depuis le corbeau latéral, tendez les deux jambes, une vers l'avant, l'autre en arrière. Très avancé : coussin devant et épaules échauffées. Changez de côté."
+        },
+        "yoga-koundinya-2": {
+          "name": "Koundinya II, grand écart en appui",
+          "tip": "Depuis une fente, jambe avant sur le bras, pliez les coudes et levez l'arrière. Très avancé : progressez en gardant le pied arrière au sol. Changez de côté."
+        },
+        "yoga-pigeon-volant": {
+          "name": "Pigeon volant",
+          "tip": "Cheville croisée sur le bras, penchez-vous et tendez la jambe arrière. Avancé : coussin devant vous, hanches et poignets échauffés. Changez de côté."
+        },
+        "yoga-balance": {
+          "name": "Posture de la balance",
+          "tip": "En lotus ou jambes croisées, mains au sol près des hanches, soulevez le bassin. Épaules basses ; des briques sous les mains aident."
+        },
+        "yoga-paon": {
+          "name": "Paon",
+          "tip": "Coudes contre l'abdomen, basculez vers l'avant jusqu'à décoller les jambes. Avancé : déconseillé en cas de grossesse ou de poignets fragiles."
+        },
+        "yoga-chandelle": {
+          "name": "Chandelle",
+          "tip": "Jambes à la verticale, mains dans le dos, poids sur les épaules, jamais sur la nuque. Ne tournez pas la tête ; une couverture sous les épaules aide."
+        },
+        "yoga-demi-chandelle": {
+          "name": "Demi-chandelle",
+          "tip": "Levez les jambes et soutenez le bassin avec les mains, coudes au sol. Ne tournez pas la tête et redescendez lentement."
+        },
+        "yoga-charrue": {
+          "name": "Charrue",
+          "tip": "Depuis la chandelle, amenez les pieds derrière la tête, dos soutenu. Protégez la nuque : pas de mouvement de tête, arrêtez à la moindre pression."
+        },
+        "yoga-genoux-oreilles": {
+          "name": "Genoux aux oreilles",
+          "tip": "Depuis la charrue, pliez les genoux près des oreilles et laissez le dos s'arrondir. La nuque est très sollicitée : restez léger, tête immobile."
+        },
+        "yoga-sur-la-tete": {
+          "name": "Posture sur la tête",
+          "tip": "Mains croisées derrière le crâne, poussez dans les avant-bras avant de monter. Avancé : apprenez avec un enseignant, sans écraser la nuque."
+        },
+        "yoga-trepied": {
+          "name": "Trépied sur la tête",
+          "tip": "Tête et mains en triangle, coudes à angle droit, montez les genoux sur les bras puis les jambes. La nuque travaille : progressez près d'un mur."
+        },
+        "yoga-avant-bras": {
+          "name": "Équilibre sur les avant-bras",
+          "tip": "Coudes à largeur d'épaules, poussez le sol et montez une jambe puis l'autre. Entraînez-vous au mur et ne vous affaissez pas dans les épaules."
+        },
+        "yoga-equilibre-mains": {
+          "name": "Équilibre sur les mains",
+          "tip": "Mains à largeur d'épaules, bras tendus, gainez et montez les jambes. Échauffez les poignets, travaillez au mur et apprenez à sortir de côté."
+        },
+        "yoga-scorpion": {
+          "name": "Scorpion",
+          "tip": "Depuis l'équilibre sur les avant-bras, cambrez et approchez les pieds de la tête. Très avancé : forte charge sur le bas du dos, pratiquez encadré."
+        },
+        "yoga-jambes-au-mur": {
+          "name": "Jambes au mur",
+          "tip": "Fessiers près du mur, jambes posées à la verticale, bras relâchés. Éloignez un peu le bassin si l'arrière des jambes tire trop."
+        },
+        "yoga-genoux-poitrine": {
+          "name": "Genoux à la poitrine",
+          "tip": "Sur le dos, ramenez les deux genoux vers vous et bercez-vous doucement. Laissez la tête au sol sans tirer sur la nuque."
+        },
+        "yoga-liberation-vents": {
+          "name": "Un genou à la poitrine",
+          "tip": "Allongé, tenez un genou contre vous, l'autre jambe tendue au sol. Gardez les épaules détendues. Changez de côté."
+        },
+        "yoga-jambe-tendue-allonge": {
+          "name": "Main au gros orteil allongé",
+          "tip": "Sur le dos, montez une jambe tendue avec une sangle ou les doigts. Gardez le bassin au sol et pliez le genou si besoin. Changez de côté."
+        },
+        "yoga-pigeon-allonge": {
+          "name": "Pigeon allongé",
+          "tip": "Sur le dos, posez une cheville sur le genou opposé et ramenez la cuisse vers vous. Laissez la tête et le bassin au sol. Changez de côté."
+        },
+        "yoga-bebe-heureux": {
+          "name": "Bébé heureux",
+          "tip": "Sur le dos, attrapez le bord des pieds et tirez les genoux vers les aisselles. Gardez le bas du dos au sol, sans tirer fort."
+        },
+        "yoga-papillon-allonge": {
+          "name": "Papillon allongé",
+          "tip": "Sur le dos, plantes de pieds jointes, laissez les genoux s'ouvrir. Glissez des coussins sous les cuisses si l'intérieur tire."
+        },
+        "yoga-torsion-allongee": {
+          "name": "Torsion allongée",
+          "tip": "Sur le dos, laissez tomber les genoux d'un côté, bras en croix. Gardez les épaules au sol plutôt que de forcer les genoux. Changez de côté."
+        },
+        "yoga-banane": {
+          "name": "Posture de la banane",
+          "tip": "Allongé, bras au-dessus de la tête, déplacez pieds et mains du même côté pour former un arc. Gardez les hanches au sol. Changez de côté."
+        },
+        "yoga-crocodile": {
+          "name": "Crocodile",
+          "tip": "À plat ventre, front sur les mains, jambes écartées et relâchées. Respirez dans le ventre sans crisper la nuque ni les fesses."
+        },
+        "yoga-pont-soutenu": {
+          "name": "Pont soutenu",
+          "tip": "Soulevez le bassin et glissez une brique sous le sacrum, puis relâchez. Jamais sous les lombaires ; retirez-la avant de redescendre."
+        },
+        "yoga-poisson-soutenu": {
+          "name": "Poisson soutenu",
+          "tip": "Allongez-vous sur un coussin placé sous le haut du dos, tête soutenue, bras ouverts. Évitez que la nuque pende dans le vide."
+        },
+        "yoga-salutation-soleil-a": {
+          "name": "Salutation au soleil A",
+          "tip": "Enchaînez montagne, flexion, planche, chaturanga, chien tête en haut puis tête en bas au rythme du souffle. Posez les genoux si besoin."
+        },
+        "yoga-salutation-soleil-b": {
+          "name": "Salutation au soleil B",
+          "tip": "Comme la version A avec la chaise et le premier guerrier de chaque côté. Alignez le genou avant et ralentissez si la forme se dégrade."
+        },
+        "yoga-salutation-lune": {
+          "name": "Salutation à la lune",
+          "tip": "Enchaînez doucement étirements latéraux, déesse, triangle et fentes d'un côté puis de l'autre. Gardez un rythme lent, sans rebonds."
         }
       },
       "muscle_pectoraux": "Pectoraux",

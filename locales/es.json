@@ -3044,6 +3044,2426 @@
         "yoga-savasana": {
           "name": "Savasana",
           "tip": "Tumbado boca arriba, brazos relajados, palmas hacia arriba. Cierre los ojos y respire con calma."
+        },
+        "developpe-decline-barre": {
+          "name": "Press declinado con barra",
+          "tip": "Fije bien los pies y baje la barra a la parte baja del pecho, con los codos algo recogidos. No la deje irse hacia el cuello."
+        },
+        "developpe-decline-halteres": {
+          "name": "Press declinado con mancuernas",
+          "tip": "Empuje las mancuernas sobre la parte baja del pecho y bájelas con control. No las suelte de golpe al terminar."
+        },
+        "developpe-couche-prise-neutre": {
+          "name": "Press con mancuernas agarre neutro",
+          "tip": "Palmas enfrentadas y codos cerca del cuerpo, empuje en vertical. No abra los codos al bajar."
+        },
+        "developpe-couche-unilateral": {
+          "name": "Press de banca a una mano con mancuerna",
+          "tip": "Apriete el abdomen y empuje con un brazo sin girar la cadera, luego cambie de lado. Empiece con poco peso."
+        },
+        "developpe-sol-barre": {
+          "name": "Press en suelo con barra",
+          "tip": "Tumbado en el suelo, baje hasta apoyar suavemente los codos y empuje. No los golpee contra el piso."
+        },
+        "developpe-sol-halteres": {
+          "name": "Press en suelo con mancuernas",
+          "tip": "Rodillas dobladas y codos a unos 45 grados del tronco, haga una breve pausa en el suelo. No rebote."
+        },
+        "developpe-serre-halteres": {
+          "name": "Press con mancuernas juntas",
+          "tip": "Apriete una mancuerna contra la otra durante toda la subida y la bajada. No pierda nunca esa presión."
+        },
+        "developpe-couche-pause": {
+          "name": "Press de banca con pausa",
+          "tip": "Apoye la barra en el pecho, aguante uno o dos segundos sin perder tensión y empuje. No se relaje abajo."
+        },
+        "developpe-couche-prise-inversee": {
+          "name": "Press de banca con agarre inverso",
+          "tip": "Palmas hacia usted y pulgares rodeando la barra; pida ayuda para sacarla del soporte. No empiece con mucho peso."
+        },
+        "developpe-couche-smith": {
+          "name": "Press de banca en multipower",
+          "tip": "Coloque el banco para que la barra llegue al centro del pecho y ajuste los topes. Mantenga las muñecas rectas."
+        },
+        "developpe-incline-smith": {
+          "name": "Press inclinado en multipower",
+          "tip": "Respaldo a unos 30 grados, barra hacia la parte alta del pecho. No incline demasiado o trabajarán los hombros."
+        },
+        "developpe-incline-machine": {
+          "name": "Press inclinado en máquina convergente",
+          "tip": "Agarres a la altura de la parte alta del pecho y espalda pegada al respaldo. No bloquee los codos de golpe."
+        },
+        "developpe-decline-machine": {
+          "name": "Press declinado en máquina",
+          "tip": "Agarres frente a la parte baja del pecho y hombros atrás, empuje hacia delante y abajo. No despegue la espalda."
+        },
+        "developpe-poulie": {
+          "name": "Press de pecho de pie en polea",
+          "tip": "Un pie delante y tronco firme, empuje los agarres y júntelos al frente. No arquee la zona lumbar."
+        },
+        "developpe-couche-kettlebell": {
+          "name": "Press de banca con kettlebells",
+          "tip": "Muñecas rectas, la pesa apoyada en el antebrazo y codos a 45 grados. Coloque y deje las pesas con cuidado."
+        },
+        "ecarte-incline-halteres": {
+          "name": "Aperturas inclinadas con mancuernas",
+          "tip": "Codos algo flexionados, abra los brazos en arco hasta notar el estiramiento. No baje por debajo de los hombros."
+        },
+        "ecarte-decline-halteres": {
+          "name": "Aperturas declinadas con mancuernas",
+          "tip": "Pies sujetos, abra los brazos en arco y ciérrelos sobre la parte baja del pecho. Use poco peso por los hombros."
+        },
+        "ecarte-sol-halteres": {
+          "name": "Aperturas en el suelo con mancuernas",
+          "tip": "Tumbado en el suelo, abra los brazos hasta rozar el piso con los codos y cierre. No deje caer los brazos."
+        },
+        "ecarte-poulie-basse": {
+          "name": "Cruce de poleas bajas",
+          "tip": "Parta con las manos abajo y súbalas en arco hasta el pecho. No encoja los hombros ni flexione más los brazos."
+        },
+        "ecarte-poulie-haute": {
+          "name": "Cruce de poleas altas",
+          "tip": "Con el tronco algo inclinado, lleve las manos abajo frente a la cadera. Mantenga el ángulo del codo y sin impulso."
+        },
+        "ecarte-poulie-couche": {
+          "name": "Aperturas en polea tumbado",
+          "tip": "Banco centrado entre las poleas bajas, junte los brazos sobre el pecho. Frene bien la vuelta."
+        },
+        "ecarte-elastique": {
+          "name": "Aperturas con banda elástica",
+          "tip": "Banda anclada detrás, junte los brazos casi estirados delante del pecho. No deje que tire de usted hacia atrás."
+        },
+        "ecarte-anneaux": {
+          "name": "Aperturas en anillas",
+          "tip": "Cuerpo firme, abra los brazos con codos algo flexionados y cierre. Exige mucho a los hombros: empiece casi de pie."
+        },
+        "presse-svend": {
+          "name": "Press Svend",
+          "tip": "Apriete el peso entre las palmas y extienda los brazos desde el pecho. Hombros bajos y sin aflojar la presión."
+        },
+        "pompes-larges": {
+          "name": "Flexiones abiertas",
+          "tip": "Manos bastante más abiertas que los hombros y cuerpo alineado. No abra los codos en cruz ni hunda la cadera."
+        },
+        "pompes-inclinees": {
+          "name": "Flexiones inclinadas",
+          "tip": "Manos en un banco estable, baje el pecho hacia el borde con el cuerpo recto. No doble la cadera."
+        },
+        "pompes-mur": {
+          "name": "Flexiones en la pared",
+          "tip": "Manos en la pared a la altura de los hombros y pies atrás, acerque el pecho en bloque. No adelante la cabeza."
+        },
+        "pompes-lestees": {
+          "name": "Flexiones con lastre",
+          "tip": "Ajuste un chaleco o mochila en la parte alta de la espalda y apriete el abdomen. Pare si se hunde la zona lumbar."
+        },
+        "pompes-elastique": {
+          "name": "Flexiones con banda elástica",
+          "tip": "Banda en la parte alta de la espalda, sujeta bajo las palmas. Empuje hasta arriba y evite que suba al cuello."
+        },
+        "pompes-poignees": {
+          "name": "Flexiones con asas",
+          "tip": "Asas estables y muñecas rectas, baje el pecho entre ellas. No fuerce la profundidad si nota tirantez en el hombro."
+        },
+        "pompes-anneaux": {
+          "name": "Flexiones en anillas",
+          "tip": "Cuerpo en plancha y anillas junto a las costillas, gírelas algo hacia fuera arriba. No vaya deprisa: domine el temblor."
+        },
+        "pompes-claquees": {
+          "name": "Flexiones con palmada",
+          "tip": "Empuje con fuerza, dé la palmada y amortigüe con codos flexionados. Domine antes las normales: las muñecas reciben el impacto."
+        },
+        "pompes-spiderman": {
+          "name": "Flexiones Spiderman",
+          "tip": "Al bajar, lleve una rodilla hacia el codo del mismo lado y cambie de lado. No deje caer la cadera."
+        },
+        "pompes-rotation": {
+          "name": "Flexiones en T",
+          "tip": "Arriba, gire y lleve un brazo hacia el techo, luego cambie de lado. Mantenga el hombro de apoyo sobre la mano."
+        },
+        "pompes-decalees": {
+          "name": "Flexiones con manos alternas",
+          "tip": "Una mano adelantada y otra atrasada, empuje con la cadera nivelada y luego invierta las manos. No gire el tronco."
+        },
+        "pompes-hindoues": {
+          "name": "Flexiones hindúes",
+          "tip": "Empiece con la cadera alta, pase el pecho cerca del suelo y eleve el tronco. Vaya despacio sin forzar la zona lumbar."
+        },
+        "pompes-une-main": {
+          "name": "Flexiones a una mano",
+          "tip": "Pies separados, mano bajo el hombro y abdomen firme; cambie de lado. Es avanzado: progrese antes en inclinado."
+        },
+        "pompes-pseudo-planche": {
+          "name": "Flexiones pseudo plancha",
+          "tip": "Manos a la altura de la cintura, dedos hacia fuera y hombros por delante. Avance poco a poco para cuidar muñecas y hombros."
+        },
+        "pompes-lentes": {
+          "name": "Flexiones con bajada lenta",
+          "tip": "Baje en tres a cinco segundos hasta casi tocar el suelo y suba con decisión. No deje hundirse la cadera."
+        },
+        "pompes-tenues": {
+          "name": "Isométrico de flexión abajo",
+          "tip": "Mantenga el pecho a pocos centímetros del suelo, codos pegados y abdomen firme. No contenga la respiración."
+        },
+        "dips-lestes": {
+          "name": "Fondos lastrados",
+          "tip": "Cinturón de lastre bien sujeto y tronco algo inclinado, baje hasta doblar los codos en ángulo recto. Más abajo castiga los hombros."
+        },
+        "dips-machine": {
+          "name": "Fondos asistidos en máquina",
+          "tip": "Cuanto más contrapeso, más ayuda. Rodillas en el apoyo y hombros bajos; controle la subida y la bajada."
+        },
+        "dips-anneaux": {
+          "name": "Fondos en anillas",
+          "tip": "Estabilícese con brazos estirados y anillas pegadas antes de bajar. Muy exigente para los hombros: domine antes las paralelas."
+        },
+        "tractions-larges": {
+          "name": "Dominadas con agarre ancho",
+          "tip": "Manos más abiertas que los hombros, lleve los codos hacia las costillas. No tire tras la nuca ni se balancee."
+        },
+        "tractions-neutres": {
+          "name": "Dominadas con agarre neutro",
+          "tip": "Palmas enfrentadas, parta con brazos estirados y suba la barbilla sobre las manos. No encoja los hombros."
+        },
+        "tractions-lestees": {
+          "name": "Dominadas lastradas",
+          "tip": "Lastre en el cinturón, firme el tronco, suba sin balanceo y baje despacio. Añada peso solo con repeticiones limpias."
+        },
+        "tractions-commando": {
+          "name": "Dominadas comando",
+          "tip": "De perfil bajo la barra, una mano delante de la otra, pase la cabeza a un lado y luego al otro. Cambie la mano delantera."
+        },
+        "tractions-archer": {
+          "name": "Dominadas arquero",
+          "tip": "Agarre ancho, suba hacia una mano con el otro brazo casi recto y cambie de lado. Es avanzado: cuide los codos."
+        },
+        "tractions-equerre": {
+          "name": "Dominadas en L",
+          "tip": "Piernas estiradas en horizontal, suba sin dejarlas caer. Doble las rodillas si la cadera o la zona lumbar sufren."
+        },
+        "tractions-serviette": {
+          "name": "Dominadas con toalla",
+          "tip": "Pase toallas resistentes por la barra, agarre fuerte y lleve los codos abajo. Revise la tela y suéltese antes de resbalar."
+        },
+        "tractions-poitrine": {
+          "name": "Dominadas al pecho",
+          "tip": "Suba con fuerza abriendo el pecho, codos atrás, hasta tocar la barra. Evite el impulso y estirar la barbilla."
+        },
+        "tractions-tenues": {
+          "name": "Isométrico con barbilla sobre la barra",
+          "tip": "Suba con apoyo y mantenga la barbilla arriba, hombros bajos y abdomen firme. Baje despacio, sin soltarse de golpe."
+        },
+        "tractions-anneaux": {
+          "name": "Dominadas en anillas",
+          "tip": "Deje que las anillas giren libres al subir, codos hacia las costillas. Mantenga el cuerpo firme para no balancearse."
+        },
+        "tractions-machine-assistees": {
+          "name": "Dominadas asistidas en máquina",
+          "tip": "Elija la ayuda que permita repeticiones completas, pecho hacia la barra. No se deje caer abajo."
+        },
+        "muscle-up": {
+          "name": "Muscle-up en barra",
+          "tip": "Lleve la barra hacia la cadera y vuelque el pecho por encima. Muy avanzado: domine dominadas y fondos para cuidar los hombros."
+        },
+        "montee-corde": {
+          "name": "Trepa de cuerda",
+          "tip": "Sujete la cuerda con los pies, empuje con las piernas y tire. Guarde fuerzas para bajar y no se deslice."
+        },
+        "tirage-vertical-serre": {
+          "name": "Jalón al pecho agarre cerrado",
+          "tip": "Lleve el agarre estrecho a la parte alta del pecho, codos pegados. No se eche atrás para mover más peso."
+        },
+        "tirage-vertical-neutre": {
+          "name": "Jalón al pecho agarre neutro",
+          "tip": "Palmas enfrentadas, baje primero las escápulas y tire con los codos. Deje subir los brazos sin tirones."
+        },
+        "tirage-vertical-supination": {
+          "name": "Jalón al pecho en supinación",
+          "tip": "Palmas hacia usted al ancho de hombros, lleve la barra a la parte alta del pecho. No doble las muñecas."
+        },
+        "tirage-vertical-unilateral": {
+          "name": "Jalón a un brazo",
+          "tip": "Lleve el codo hacia la cadera sin inclinar el tronco, controle la vuelta y cambie de lado."
+        },
+        "tirage-vertical-machine": {
+          "name": "Jalón en máquina convergente",
+          "tip": "Muslos sujetos, baje los agarres hacia el cuerpo apretando la espalda. No despegue los glúteos del asiento."
+        },
+        "tirage-horizontal-large": {
+          "name": "Remo sentado agarre ancho",
+          "tip": "Lleve la barra a la parte baja del pecho, codos abiertos y omóplatos juntos. No balancee el tronco atrás."
+        },
+        "tirage-horizontal-unilateral": {
+          "name": "Remo en polea a un brazo",
+          "tip": "Lleve el agarre a la cintura sin girar el tronco, estire al volver y cambie de lado."
+        },
+        "tirage-vertical-elastique": {
+          "name": "Jalón con banda elástica",
+          "tip": "Banda bien fijada arriba, de rodillas, lleve los codos a las costillas. No deje subir los hombros."
+        },
+        "pullover-machine": {
+          "name": "Pullover en máquina",
+          "tip": "Alinee el eje con los hombros y empuje en arco con los codos. Al volver, no supere un recorrido cómodo."
+        },
+        "pullover-barre": {
+          "name": "Pullover con barra",
+          "tip": "Tumbado en un banco, baje la barra tras la cabeza con codos algo flexionados. Poco peso y sin forzar los hombros."
+        },
+        "pullover-elastique": {
+          "name": "Pullover con banda elástica",
+          "tip": "De pie frente a la banda alta, baje los brazos rectos hasta los muslos. No doble los codos ni arquee la espalda."
+        },
+        "rowing-pendlay": {
+          "name": "Remo Pendlay",
+          "tip": "Espalda plana casi paralela al suelo, tire con fuerza hacia las costillas y apoye la barra. No redondee la zona lumbar."
+        },
+        "rowing-barre-supination": {
+          "name": "Remo Yates",
+          "tip": "Tronco a unos 45 grados y agarre supino, lleve la barra al ombligo. Espalda firme y sin tirar solo con los bíceps."
+        },
+        "rowing-t-bar": {
+          "name": "Remo en barra T",
+          "tip": "A horcajadas sobre la barra, cadera atrás y espalda plana, tire hacia el pecho. Baje peso si se redondea la lumbar."
+        },
+        "rowing-t-bar-appui": {
+          "name": "Remo en T con apoyo en el pecho",
+          "tip": "Pecho pegado al apoyo, lleve los codos atrás y junte los omóplatos. No despegue el tronco para hacer trampa."
+        },
+        "developpe-haltere-un-bras": {
+          "name": "Press de hombro de pie a un brazo",
+          "tip": "Apriete el abdomen y empuje la mancuerna por encima del hombro. No incline el tronco hacia un lado. Cambie de lado."
+        },
+        "developpe-arnold": {
+          "name": "Press Arnold",
+          "tip": "Empiece con las palmas hacia usted y gírelas al subir. Muévase con fluidez, sin arquear la zona lumbar."
+        },
+        "developpe-epaules-machine": {
+          "name": "Press de hombros en máquina",
+          "tip": "Ajuste el asiento para que las asas queden a la altura de los hombros. Empuje sin separar la espalda del respaldo."
+        },
+        "developpe-epaules-smith": {
+          "name": "Press militar sentado en máquina Smith",
+          "tip": "Baje la barra hasta el mentón con los codos bajo las muñecas. No baje más si siente tensión en los hombros."
+        },
+        "developpe-epaules-poulie": {
+          "name": "Press de hombros en polea baja",
+          "tip": "Empiece con las asas en los hombros y empuje hacia arriba sin encogerlos. Mantenga las costillas abajo."
+        },
+        "developpe-epaules-elastique": {
+          "name": "Press de hombros con banda elástica",
+          "tip": "De pie sobre la banda, empuje las manos por encima de la cabeza. Controle la bajada sin dejar que la banda tire."
+        },
+        "developpe-landmine": {
+          "name": "Press landmine",
+          "tip": "Empuje el extremo de la barra hacia arriba y adelante con el abdomen firme. No arquee la espalda. Cambie de lado."
+        },
+        "developpe-assis-sol": {
+          "name": "Press Z sentado en el suelo",
+          "tip": "Sentado con las piernas estiradas, empuje la barra con el tronco erguido. Es avanzado: empiece con poco peso por la zona lumbar."
+        },
+        "developpe-kettlebell-inversee": {
+          "name": "Press bottoms-up con kettlebell",
+          "tip": "Sostenga la pesa invertida, apriete fuerte, muñeca recta y empuje despacio. Use poco peso: puede volcarse."
+        },
+        "rotation-cubaine": {
+          "name": "Press cubano",
+          "tip": "Suba los codos a la altura de los hombros, rote los antebrazos y empuje. Use muy poco peso para cuidar los hombros."
+        },
+        "elevations-laterales-machine": {
+          "name": "Elevaciones laterales en máquina",
+          "tip": "Empuje las almohadillas con los codos hasta la altura de los hombros. No los encoja hacia las orejas."
+        },
+        "elevations-laterales-assis": {
+          "name": "Elevaciones laterales sentado",
+          "tip": "Sentado y erguido, suba las mancuernas a los lados con los codos algo flexionados. No tome impulso con el tronco."
+        },
+        "elevations-laterales-inclinees": {
+          "name": "Elevación lateral inclinada con apoyo",
+          "tip": "Sujétese a un soporte, incline el cuerpo y suba el brazo libre hasta el hombro. Sin impulso. Cambie de lado."
+        },
+        "elevations-laterales-allonge": {
+          "name": "Elevación lateral tumbado de lado",
+          "tip": "Tumbado de lado, suba el brazo de arriba casi estirado hasta media altura. No ruede el tronco. Cambie de lado."
+        },
+        "elevations-frontales-halteres": {
+          "name": "Elevaciones frontales con mancuernas",
+          "tip": "Suba las mancuernas al frente hasta los hombros con los codos apenas flexionados. No se balancee hacia atrás."
+        },
+        "elevations-frontales-barre": {
+          "name": "Elevaciones frontales con barra",
+          "tip": "Con agarre prono, suba la barra como máximo a la altura de los ojos. Abdomen firme y sin impulso."
+        },
+        "elevations-frontales-poulie": {
+          "name": "Elevaciones frontales en polea",
+          "tip": "De espaldas a la polea baja, suba el agarre o la cuerda hasta los hombros. Baje despacio sin inclinarse."
+        },
+        "elevations-frontales-elastique": {
+          "name": "Elevaciones frontales con banda elástica",
+          "tip": "Pise la banda y suba los brazos al frente hasta los hombros. No arquee la espalda y frene la vuelta."
+        },
+        "elevations-scapulaires": {
+          "name": "Elevaciones en V en plano escapular",
+          "tip": "Suba las mancuernas en V, brazos a 30 grados hacia delante y pulgares arriba. Pare en los hombros sin encogerlos."
+        },
+        "elevations-y-poulie": {
+          "name": "Elevaciones en Y en polea",
+          "tip": "Con los cables cruzados, suba los brazos en Y sobre la cabeza. Use poca carga y mantenga las costillas abajo."
+        },
+        "oiseau-poulie": {
+          "name": "Aperturas invertidas en polea",
+          "tip": "Cruce los cables y abra los brazos casi estirados hasta la línea de la espalda. No junte en exceso los omóplatos."
+        },
+        "oiseau-machine": {
+          "name": "Pec deck invertido",
+          "tip": "Con el pecho en el respaldo, abra los brazos a la altura de los hombros. No despegue el torso para impulsarse."
+        },
+        "oiseau-banc-incline": {
+          "name": "Pájaros en banco inclinado",
+          "tip": "Con el pecho en el banco, abra las mancuernas a los lados con los codos sueltos. Mantenga el cuello alineado."
+        },
+        "ecartement-elastique": {
+          "name": "Aperturas con banda (pull-apart)",
+          "tip": "Con los brazos estirados al frente, separe la banda hasta tocar el pecho. No encoja los hombros."
+        },
+        "face-pull-elastique": {
+          "name": "Face pull con banda elástica",
+          "tip": "Con la banda fijada a la altura de la cara, tire hacia la frente con los codos altos. No arquee la zona lumbar."
+        },
+        "rowing-coudes-ouverts": {
+          "name": "Remo con codos abiertos para deltoides",
+          "tip": "Inclinado con la espalda plana, reme abriendo los codos en ángulo recto. No levante el tronco."
+        },
+        "tirage-menton-barre": {
+          "name": "Remo al mentón con barra",
+          "tip": "Agarre algo ancho y suba los codos solo hasta los hombros. Deténgase si nota pinzamiento."
+        },
+        "tirage-menton-halteres": {
+          "name": "Remo al mentón con mancuernas",
+          "tip": "Suba las mancuernas pegadas al cuerpo, guiando con los codos. No pase de la altura de los hombros."
+        },
+        "tirage-menton-poulie": {
+          "name": "Remo al mentón en polea",
+          "tip": "Desde la polea baja, lleve la barra a la parte alta del pecho. Mantenga el tronco recto, sin tirones."
+        },
+        "rotation-externe-poulie": {
+          "name": "Rotación externa en polea",
+          "tip": "Codo pegado al costado a 90 grados, abra el antebrazo hacia fuera. Use poco peso. Cambie de lado."
+        },
+        "rotation-externe-elastique": {
+          "name": "Rotación externa con banda elástica",
+          "tip": "Sujete una toalla entre el codo y el costado y abra despacio el antebrazo. No gire el tronco. Cambie de lado."
+        },
+        "rotation-externe-haltere": {
+          "name": "Rotación externa tumbado de lado",
+          "tip": "De lado, con el codo apoyado en el costado, suba una mancuerna pequeña sin despegar el codo. Cambie de lado."
+        },
+        "rotation-interne-poulie": {
+          "name": "Rotación interna en polea",
+          "tip": "Codo al costado, lleve el agarre hacia el abdomen sin girar el tronco. Carga moderada. Cambie de lado."
+        },
+        "rotation-interne-elastique": {
+          "name": "Rotación interna con banda elástica",
+          "tip": "Fije la banda a un lado y lleve el antebrazo ante el abdomen sin mover el codo. Vuelva despacio. Cambie de lado."
+        },
+        "equilibre-mur": {
+          "name": "Pino contra la pared",
+          "tip": "Empuje el suelo y apriete glúteos y abdomen. Es avanzado: baje antes de fatigarse para proteger hombros y cuello."
+        },
+        "marche-au-mur": {
+          "name": "Caminata por la pared (wall walk)",
+          "tip": "Desde plancha, suba los pies por la pared acercando las manos. Apriete el abdomen y baje con control para cuidar la zona lumbar."
+        },
+        "pompes-equilibre-mur": {
+          "name": "Flexiones en pino contra la pared",
+          "tip": "Baje la cabeza con suavidad entre las manos, codos adelante. Muy avanzado: use un cojín y no cargue el cuello."
+        },
+        "pompes-dauphin": {
+          "name": "Flexiones del delfín",
+          "tip": "Sobre los antebrazos, caderas altas, lleve la cabeza más allá de las manos y vuelva. No abra los codos."
+        },
+        "cercles-bras": {
+          "name": "Círculos pequeños con los brazos",
+          "tip": "Con los brazos en cruz, dibuje círculos pequeños en ambos sentidos. Mantenga los hombros bajos."
+        },
+        "halo-kettlebell": {
+          "name": "Halo con kettlebell",
+          "tip": "Gire la pesa alrededor de la cabeza con los codos cerrados. Hágalo despacio y no mueva el cuello."
+        },
+        "releve-turc": {
+          "name": "Levantamiento turco",
+          "tip": "Mire la pesa, brazo bloqueado, y levántese por fases. Es técnico: apréndalo primero sin carga."
+        },
+        "arrache-kettlebell": {
+          "name": "Arrancada con kettlebell",
+          "tip": "Impulse con la cadera y meta la mano arriba para evitar el golpe en la muñeca. Espalda recta. Cambie de lado."
+        },
+        "epaule-developpe-kettlebell": {
+          "name": "Cargada y press con kettlebell",
+          "tip": "Cargue la pesa al hombro con el codo pegado y luego empuje. Apriete el abdomen sin arquearse. Cambie de lado."
+        },
+        "arrache-haltere": {
+          "name": "Arrancada con mancuerna a un brazo",
+          "tip": "Con la cadera baja, empuje con las piernas y suba la mancuerna pegada al cuerpo. Espalda recta. Cambie de lado."
+        },
+        "epaule-developpe-halteres": {
+          "name": "Cargada y press con mancuernas",
+          "tip": "Lleve las mancuernas a los hombros con un golpe de cadera y empuje. No tire con la espalda encorvada."
+        },
+        "epaule-jete": {
+          "name": "Dos tiempos (cargada y envión)",
+          "tip": "Cargue la barra, estabilícese y láncela con las piernas. Muy técnico: apréndalo con un entrenador y barra vacía."
+        },
+        "arrache-barre": {
+          "name": "Arrancada con barra",
+          "tip": "Agarre ancho, barra pegada, súbala en un solo tiempo. Muy técnica y exigente para los hombros: busque supervisión."
+        },
+        "curl-barre-ez": {
+          "name": "Curl con barra Z",
+          "tip": "Con los codos pegados al cuerpo, suba sin balancearse y baje hasta casi estirar los brazos."
+        },
+        "curl-prise-large": {
+          "name": "Curl con barra agarre ancho",
+          "tip": "Manos más abiertas que los hombros, suba sin adelantar los codos. Mantenga las muñecas rectas."
+        },
+        "curl-prise-serree": {
+          "name": "Curl con barra agarre cerrado",
+          "tip": "Manos más juntas que los hombros y codos quietos. No empuje con la cadera para terminar."
+        },
+        "curl-pupitre-barre": {
+          "name": "Curl predicador con barra",
+          "tip": "Axilas contra el banco, suba y baje despacio. No bloquee bruscamente los codos abajo."
+        },
+        "curl-pupitre-haltere": {
+          "name": "Curl predicador a un brazo",
+          "tip": "Apoye todo el brazo en el banco y suba sin despegar el codo. Frene la bajada. Cambie de lado."
+        },
+        "curl-machine": {
+          "name": "Curl de bíceps en máquina",
+          "tip": "Alinee los codos con el eje de la máquina y mantenga la espalda estable. No despegue los brazos del apoyo."
+        },
+        "curl-concentre": {
+          "name": "Curl concentrado",
+          "tip": "Sentado, apoye el codo en la cara interna del muslo y suba sin mover el brazo. Cambie de lado."
+        },
+        "curl-araignee": {
+          "name": "Curl araña",
+          "tip": "Pecho sobre el banco inclinado y brazos colgando, suba las mancuernas. No lleve los codos hacia atrás."
+        },
+        "curl-zottman": {
+          "name": "Curl Zottman",
+          "tip": "Suba con las palmas arriba, gire en lo alto y baje con las palmas abajo. Elija un peso que controle."
+        },
+        "curl-alterne": {
+          "name": "Curl alterno con supinación",
+          "tip": "Suba un brazo y luego el otro girando la palma hacia arriba. Mantenga el tronco quieto, sin rotar."
+        },
+        "curl-marteau-croise": {
+          "name": "Curl martillo cruzado",
+          "tip": "Lleve la mancuerna hacia el hombro contrario con el pulgar arriba. No gire el tronco y pegue el codo."
+        },
+        "curl-marteau-corde": {
+          "name": "Curl martillo con cuerda",
+          "tip": "En polea baja, palmas enfrentadas, suba la cuerda con los codos fijos. No se eche hacia atrás."
+        },
+        "curl-barre-corps": {
+          "name": "Curl arrastrado",
+          "tip": "Deslice la barra pegada al torso llevando los codos atrás. No encoja los hombros al subir."
+        },
+        "curl-21": {
+          "name": "Curl 21",
+          "tip": "Haga 7 repeticiones en la mitad baja, 7 en la alta y 7 completas. Use poco peso y no se balancee."
+        },
+        "curl-tenu": {
+          "name": "Curl isométrico a media altura",
+          "tip": "Mantenga los antebrazos paralelos al suelo, codos pegados. Respire y no arquee la espalda."
+        },
+        "curl-poulie-haute": {
+          "name": "Curl en polea alta en cruz",
+          "tip": "Brazos en cruz, codos a la altura de los hombros, lleve las manos hacia la cabeza. Solo mueva los antebrazos."
+        },
+        "curl-poulie-derriere": {
+          "name": "Curl en polea por detrás",
+          "tip": "De espaldas a la polea baja, codo por detrás del torso, suba el agarre. No adelante el hombro. Cambie de lado."
+        },
+        "curl-poulie-allonge": {
+          "name": "Curl tumbado en polea baja",
+          "tip": "Tumbado boca arriba frente a la polea, codos en el suelo, suba la barra. No levante la cadera."
+        },
+        "curl-kettlebell": {
+          "name": "Curl con kettlebell",
+          "tip": "Sujete el asa o sus lados, codos pegados, y suba sin impulso. Mantenga firmes las muñecas."
+        },
+        "curl-marteau-elastique": {
+          "name": "Curl martillo con banda elástica",
+          "tip": "Pise la banda, palmas enfrentadas, y suba las manos. Codos fijos y vuelta controlada."
+        },
+        "curl-sangles": {
+          "name": "Curl en suspensión (TRX)",
+          "tip": "Inclinado atrás y con el cuerpo firme, lleve las manos a la frente con los codos altos. No deje caer la cadera."
+        },
+        "tractions-supination-lestees": {
+          "name": "Dominadas supinas con lastre",
+          "tip": "Palmas hacia usted, suba la barbilla sobre la barra. Añada lastre poco a poco para cuidar codos y hombros."
+        },
+        "tractions-supination-negatives": {
+          "name": "Dominadas supinas negativas",
+          "tip": "Salte hasta pasar la barbilla y baje en 3 a 5 segundos. No se deje caer al final."
+        },
+        "barre-front-halteres": {
+          "name": "Press francés con mancuernas",
+          "tip": "Tumbado, brazos verticales, flexione los codos hasta las sienes. No deje que se abran."
+        },
+        "squat-ceinture": {
+          "name": "Sentadilla con cinturón",
+          "tip": "Coloque el cinturón en la cadera y baje con el pecho erguido. No se ayude tirando de las asas con los brazos."
+        },
+        "presse-horizontale": {
+          "name": "Prensa horizontal",
+          "tip": "Zona lumbar pegada al respaldo, empuje con todo el pie. No bloquee las rodillas de golpe al final."
+        },
+        "presse-une-jambe": {
+          "name": "Prensa a una pierna",
+          "tip": "Pie en el centro de la plataforma, rodilla en línea con el pie. No deje que la cadera gire. Cambie de lado."
+        },
+        "leg-extension-une-jambe": {
+          "name": "Extensión de cuádriceps a una pierna",
+          "tip": "Estire la pierna con control y frene la bajada. No despegue la cadera del asiento. Cambie de lado."
+        },
+        "leg-extension-poulie": {
+          "name": "Extensión de pierna en polea baja",
+          "tip": "Con la tobillera puesta, deje el muslo quieto y estire la rodilla. No impulse desde la cadera. Cambie de lado."
+        },
+        "leg-extension-elastique": {
+          "name": "Extensión de pierna con banda",
+          "tip": "Sentado, con la banda en el tobillo, estire la rodilla y vuelva despacio. No deje que la banda tire de golpe."
+        },
+        "squat-halteres": {
+          "name": "Sentadilla con mancuernas a los lados",
+          "tip": "Mancuernas a los lados, pecho abierto, empuje con los talones. No redondee la espalda al bajar."
+        },
+        "squat-talons-sureleves": {
+          "name": "Sentadilla goblet con talones elevados",
+          "tip": "Talones sobre discos, mancuerna al pecho, rodillas hacia delante. No deje que las rodillas se junten."
+        },
+        "squat-double-kettlebell": {
+          "name": "Sentadilla frontal con dos kettlebells",
+          "tip": "Pesas en posición rack, codos cerca del cuerpo y abdomen firme. No deje que el torso caiga hacia delante."
+        },
+        "squat-saute": {
+          "name": "Sentadilla con salto",
+          "tip": "Baje, salte y amortigüe en la parte delantera del pie con las rodillas flexibles. No caiga con las piernas rígidas."
+        },
+        "squat-pulse": {
+          "name": "Sentadilla con pulsos",
+          "tip": "Quédese abajo y suba solo unos centímetros, con control. No rebote sobre las rodillas."
+        },
+        "squat-sissy": {
+          "name": "Sentadilla sissy",
+          "tip": "De puntillas, rodillas hacia delante y cadera extendida, sujetándose a un apoyo. Progrese muy poco a poco si sus rodillas son sensibles."
+        },
+        "squat-mur": {
+          "name": "Sentadilla isométrica en la pared",
+          "tip": "Espalda pegada a la pared, muslos casi horizontales, rodillas sobre los tobillos. Respire y no apoye las manos en los muslos."
+        },
+        "squat-pistol": {
+          "name": "Sentadilla pistol",
+          "tip": "Pierna libre extendida al frente, baje despacio con el talón apoyado. Es avanzado: use un apoyo al principio. Cambie de lado."
+        },
+        "squat-crevette": {
+          "name": "Sentadilla camarón",
+          "tip": "Sujete el pie de atrás y baje esa rodilla al suelo inclinando un poco el torso. Es avanzada: ponga un cojín. Cambie de lado."
+        },
+        "squat-patineur": {
+          "name": "Sentadilla patinador",
+          "tip": "Pierna libre flexionada atrás, la rodilla casi roza el suelo, brazos al frente. No apoye el pie de atrás. Cambie de lado."
+        },
+        "assis-debout-une-jambe": {
+          "name": "Sentarse y levantarse a una pierna",
+          "tip": "Desde un banco, incline el torso y empuje con el talón. No se deje caer al sentarse. Cambie de lado."
+        },
+        "squat-sangles": {
+          "name": "Sentadilla asistida en suspensión",
+          "tip": "Cintas tensas, siéntese bien atrás y suba con las piernas. No tire de todo el cuerpo con los brazos."
+        },
+        "extension-genoux-sol": {
+          "name": "Curl nórdico inverso",
+          "tip": "De rodillas, cadera extendida, incline el cuerpo atrás en bloque. Empiece con poco recorrido: exige mucho a las rodillas."
+        },
+        "fentes-barre": {
+          "name": "Zancadas con barra",
+          "tip": "Barra en los trapecios, paso amplio y rodilla trasera hacia el suelo. Torso erguido, sin que la rodilla delantera se vaya adentro."
+        },
+        "fentes-arriere": {
+          "name": "Zancada atrás",
+          "tip": "Dé un paso amplio hacia atrás y baje en vertical con el peso delante. No golpee la rodilla contra el suelo."
+        },
+        "fentes-arriere-halteres": {
+          "name": "Zancada atrás con mancuernas",
+          "tip": "Mancuernas a los lados, retroceda y empuje con el talón delantero. No incline el torso hacia un lado."
+        },
+        "fentes-marchees": {
+          "name": "Zancadas caminando",
+          "tip": "Avance alternando las piernas, con la rodilla alineada con el pie. Evite pasos demasiado cortos que carguen la rodilla."
+        },
+        "fentes-marchees-halteres": {
+          "name": "Zancadas caminando con mancuernas",
+          "tip": "Brazos estirados, hombros bajos, encadene los pasos con control. No se apresure cuando llegue el cansancio."
+        },
+        "fentes-sautees": {
+          "name": "Zancadas con salto alterno",
+          "tip": "Salte, cambie las piernas y caiga suave con las rodillas flexionadas. Hágalo solo si sus zancadas ya son estables."
+        },
+        "fentes-smith": {
+          "name": "Zancada en máquina Smith",
+          "tip": "Separe bien los pies en un paso largo bajo la barra y baje en vertical. No coloque el pie delantero demasiado cerca, para cuidar la rodilla."
+        },
+        "fentes-kettlebell": {
+          "name": "Zancadas con kettlebell",
+          "tip": "Pesa contra el pecho, codos abajo, dé un paso controlado. No deje que la carga le incline hacia delante."
+        },
+        "squat-fendu": {
+          "name": "Sentadilla dividida",
+          "tip": "Pies separados y fijos, baje la rodilla trasera en vertical. No cargue el peso en la pierna de atrás. Cambie de lado."
+        },
+        "squat-fendu-halteres": {
+          "name": "Sentadilla dividida con mancuernas",
+          "tip": "Mancuernas a los lados, torso algo inclinado, talón delantero apoyado. No balancee las pesas. Cambie de lado."
+        },
+        "squat-bulgare-barre": {
+          "name": "Sentadilla búlgara con barra",
+          "tip": "Pie trasero en el banco, barra en los trapecios, baje con control. Exige equilibrio: empiece con poco peso. Cambie de lado."
+        },
+        "montees-banc": {
+          "name": "Subida al banco",
+          "tip": "Apoye todo el pie en el banco y suba con esa pierna. No tome impulso con la pierna que queda abajo."
+        },
+        "montees-banc-halteres": {
+          "name": "Subida al banco con mancuernas",
+          "tip": "Mancuernas a los lados, suba erguido y baje despacio. Compruebe antes que el banco esté estable."
+        },
+        "descente-marche": {
+          "name": "Descenso lento desde un escalón",
+          "tip": "De pie en el escalón, baje despacio el otro talón. Mantenga la rodilla alineada con el pie. Cambie de lado."
+        },
+        "saut-boite": {
+          "name": "Salto al cajón",
+          "tip": "Salte y caiga con los dos pies apoyados y rodillas flexibles, y baje caminando. Elija una altura segura."
+        },
+        "saut-longueur": {
+          "name": "Salto de longitud sin carrera",
+          "tip": "Balancee los brazos, empuje hacia delante y amortigüe flexionando. No caiga sobre los talones con las piernas rectas."
+        },
+        "squat-developpe-barre": {
+          "name": "Thruster con barra",
+          "tip": "Desde la sentadilla frontal, suba y encadene el press. Apriete el abdomen y no arquee la zona lumbar arriba."
+        },
+        "squat-developpe-halteres": {
+          "name": "Thruster con mancuernas",
+          "tip": "Mancuernas en los hombros, haga la sentadilla y empuje arriba de un tirón. Costillas abajo, sin arquear la espalda."
+        },
+        "lancer-ballon-mur": {
+          "name": "Lanzamiento de balón a la pared",
+          "tip": "Balón al pecho, haga la sentadilla, láncelo al objetivo y recíbalo al bajar. No lo atrape con los brazos rígidos."
+        },
+        "epaule-barre": {
+          "name": "Cargada de potencia con barra",
+          "tip": "Espalda recta, extienda la cadera de forma explosiva y lance los codos al frente. Apréndala con barra vacía antes de cargar."
+        },
+        "souleve-roumain-une-jambe": {
+          "name": "Peso muerto rumano a una pierna",
+          "tip": "Incline el torso mientras la pierna libre va atrás, cadera paralela al suelo. No redondee la espalda. Cambie de lado."
+        },
+        "souleve-roumain-une-jambe-haltere": {
+          "name": "Peso muerto rumano a una pierna con mancuerna",
+          "tip": "Mancuerna en la mano contraria a la pierna de apoyo, deslícela cerca de la pierna. No abra la cadera. Cambie de lado."
+        },
+        "souleve-roumain-decale": {
+          "name": "Peso muerto rumano en posición B",
+          "tip": "Punta trasera apoyada apenas, peso en la pierna delantera, lleve la cadera atrás. Espalda recta. Cambie de lado."
+        },
+        "souleve-roumain-kettlebell": {
+          "name": "Peso muerto rumano con kettlebell",
+          "tip": "Pesa entre los pies, lleve la cadera atrás y apriete los glúteos. No lo convierta en sentadilla ni redondee la espalda."
+        },
+        "souleve-roumain-poulie": {
+          "name": "Peso muerto rumano en polea",
+          "tip": "Frente a la polea, deje ir la cadera atrás y llévela adelante. No tire con los brazos ni con la zona lumbar."
+        },
+        "souleve-roumain-smith": {
+          "name": "Peso muerto rumano en máquina Smith",
+          "tip": "Barra junto a los muslos, rodillas algo flexionadas y cadera atrás. Detenga la bajada antes de redondear la espalda."
+        },
+        "souleve-roumain-elastique": {
+          "name": "Peso muerto rumano con banda",
+          "tip": "Pise la banda, lleve la cadera atrás y suba apretando los glúteos. No se eche hacia atrás arriba."
+        },
+        "souleve-jambes-tendues": {
+          "name": "Peso muerto con piernas rígidas",
+          "tip": "Piernas casi rectas, baje mientras la espalda siga plana. Use carga moderada: la zona lumbar trabaja mucho."
+        },
+        "good-morning-assis": {
+          "name": "Buenos días sentado",
+          "tip": "Sentado, barra en los trapecios, incline el torso con la espalda plana. Carga la zona lumbar: poco peso y sin prisa."
+        },
+        "leg-curl-assis": {
+          "name": "Curl femoral sentado",
+          "tip": "Rodillas alineadas con el eje y rodillo ajustado, lleve los talones bajo el asiento. No despegue los glúteos."
+        },
+        "leg-curl-debout": {
+          "name": "Curl femoral de pie en máquina",
+          "tip": "Muslo apoyado, suba el talón al glúteo sin mover la cadera. Controle la bajada. Cambie de lado."
+        },
+        "leg-curl-poulie": {
+          "name": "Curl femoral de pie en polea",
+          "tip": "Tobillera puesta, sujétese al poste y flexione la rodilla sin adelantar el muslo. No arquee la espalda. Cambie de lado."
+        },
+        "leg-curl-elastique": {
+          "name": "Curl femoral tumbado con banda",
+          "tip": "Boca abajo, banda anclada en los tobillos, lleve los talones a los glúteos. Mantenga la cadera en el suelo."
+        },
+        "leg-curl-haltere": {
+          "name": "Curl femoral con mancuerna en banco",
+          "tip": "Boca abajo, sujete bien la mancuerna entre los pies y suba despacio. Pida ayuda para colocarla y use poco peso."
+        },
+        "leg-curl-ballon": {
+          "name": "Curl femoral con pelota suiza",
+          "tip": "Talones en la pelota, cadera arriba, acérquela rodando. No deje caer la cadera al volver."
+        },
+        "leg-curl-sangles": {
+          "name": "Curl femoral en suspensión",
+          "tip": "Boca arriba, talones en las cintas, cadera alta y flexione las rodillas. Glúteos firmes, sin arquear la espalda."
+        },
+        "leg-curl-glisse": {
+          "name": "Curl femoral deslizando con toalla",
+          "tip": "En suelo liso, en puente, deslice los talones hacia fuera y vuelva. Si cuesta, haga solo la fase de bajada."
+        },
+        "nordique-ischios": {
+          "name": "Curl nórdico",
+          "tip": "De rodillas, tobillos sujetos, baje en bloque frenando y con las manos listas. Es muy intenso: pocas repeticiones."
+        },
+        "releve-ischios-fessiers": {
+          "name": "Elevación glúteo-femoral (GHD)",
+          "tip": "Muslos en el cojín, flexione las rodillas para subir con el cuerpo alineado. No doble la cadera y progrese poco a poco."
+        },
+        "pont-marche-talons": {
+          "name": "Puente con caminata de talones",
+          "tip": "En puente, aleje los talones con pasitos y regrese. Mantenga la cadera alta y estable, sin balancearse."
+        },
+        "pont-long-tenu": {
+          "name": "Puente largo isométrico",
+          "tip": "Talones alejados, eleve la cadera y mantenga empujando con ellos. Costillas abajo, sin arquear, y respire."
+        },
+        "hip-thrust-machine": {
+          "name": "Hip thrust en máquina",
+          "tip": "Cinturón sobre la cadera, mentón recogido, empuje con los talones hasta alinearse. No arquee la espalda arriba."
+        },
+        "hip-thrust-smith": {
+          "name": "Hip thrust en máquina Smith",
+          "tip": "Espalda alta en el banco, barra acolchada en la cadera, tibias verticales arriba. No empuje con la zona lumbar."
+        },
+        "hip-thrust-poids-corps": {
+          "name": "Hip thrust sin peso",
+          "tip": "Espalda alta en un banco, pies planos, suba la cadera y apriete un segundo. Mire al frente, sin echar la cabeza atrás."
+        },
+        "hip-thrust-une-jambe": {
+          "name": "Hip thrust a una pierna",
+          "tip": "Con una pierna en el aire, empuje con el talón de apoyo sin inclinar la cadera. Cambie de lado."
+        },
+        "hip-thrust-elastique": {
+          "name": "Hip thrust con banda",
+          "tip": "Banda bien sujeta sobre la cadera, suba y haga una pausa arriba. No deje que las rodillas se junten."
+        },
+        "pont-fessier-barre": {
+          "name": "Puente de glúteos con barra",
+          "tip": "Tumbado, barra acolchada sobre la cadera, sujétela y eleve la pelvis. Colóquela rodando con cuidado."
+        },
+        "pont-fessier-haltere": {
+          "name": "Puente de glúteos con mancuerna",
+          "tip": "Mancuerna sobre la cadera sujeta con las dos manos, empuje con los talones. No suba arqueando la espalda."
+        },
+        "pont-fessier-elastique": {
+          "name": "Puente de glúteos con banda",
+          "tip": "Banda sobre las rodillas, ábralas hacia fuera y eleve la cadera. No deje que se junten."
+        },
+        "pont-fessier-tenu": {
+          "name": "Puente de glúteos isométrico",
+          "tip": "Suba hasta alinear rodillas, cadera y hombros y mantenga apretando. Respire sin dejar caer la pelvis."
+        },
+        "pont-grenouille": {
+          "name": "Puente rana",
+          "tip": "Plantas juntas y rodillas abiertas, eleve la cadera apretando los glúteos. Recorrido corto, sin arquear la espalda."
+        },
+        "kickback-machine": {
+          "name": "Patada de glúteo en máquina",
+          "tip": "Torso apoyado, empuje la plataforma con el talón sin girar la cadera. No arquee la espalda al final. Cambie de lado."
+        },
+        "kickback-elastique": {
+          "name": "Patada de glúteo con banda",
+          "tip": "Banda en los tobillos, apóyese y lleve una pierna atrás. No incline el torso para llegar más lejos. Cambie de lado."
+        },
+        "marche-pointes": {
+          "name": "Caminata de puntillas",
+          "tip": "Suba bien sobre las puntas y avance con pasos cortos, con el torso erguido. No deje caer los talones."
+        },
+        "marche-talons": {
+          "name": "Caminata de talones",
+          "tip": "Levante los dedos y camine sobre los talones con pasos cortos. No saque los glúteos hacia atrás."
+        },
+        "releve-pointes-mur": {
+          "name": "Elevación de tibiales en pared",
+          "tip": "Espalda en la pared y talones adelantados, suba las puntas hacia las espinillas y baje despacio. No doble las rodillas."
+        },
+        "releve-pointes-elastique": {
+          "name": "Dorsiflexión con banda elástica",
+          "tip": "Sentado, con la banda anclada delante, lleve la punta del pie hacia usted sin mover la pierna. Cambie de lado."
+        },
+        "crunch-inverse": {
+          "name": "Crunch invertido",
+          "tip": "Tumbado con las rodillas dobladas, lleve la pelvis hacia el pecho y baje despacio. No se impulse con las piernas."
+        },
+        "crunch-bicyclette": {
+          "name": "Crunch bicicleta",
+          "tip": "Acerque el codo a la rodilla contraria mientras estira la otra pierna, sin prisa. No tire de la nuca."
+        },
+        "crunch-jambes-levees": {
+          "name": "Crunch con piernas elevadas",
+          "tip": "Con las piernas en alto, rectas o a 90 grados, despegue los hombros hacia las rodillas. No tire de la cabeza."
+        },
+        "crunch-grenouille": {
+          "name": "Crunch rana",
+          "tip": "Plantas juntas y rodillas abiertas, despegue los hombros al exhalar. Mantenga el mentón libre, sin tirar del cuello."
+        },
+        "crunch-haltere": {
+          "name": "Crunch con mancuerna",
+          "tip": "Sujete la mancuerna sobre el pecho y enrolle la parte alta de la espalda. Empiece con poco peso, sin impulsarse con los brazos."
+        },
+        "crunch-machine": {
+          "name": "Crunch en máquina",
+          "tip": "Ajuste el asiento y enrolle el tronco acercando las costillas a la pelvis. No empuje con los brazos."
+        },
+        "crunch-ballon": {
+          "name": "Crunch en fitball",
+          "tip": "Con la zona lumbar sobre el balón y los pies firmes, enrolle el tronco. No se arquee demasiado hacia atrás."
+        },
+        "crunch-poulie-debout": {
+          "name": "Crunch en polea alta de pie",
+          "tip": "Con la cuerda junto a la cabeza, enrolle el tronco hacia abajo al exhalar. No mueva la cadera ni tire con los brazos."
+        },
+        "touches-orteils": {
+          "name": "Toques de puntas de pie tumbado",
+          "tip": "Piernas en vertical, lleve las manos hacia los pies despegando los hombros. No lance los brazos."
+        },
+        "releve-buste": {
+          "name": "Sit-up",
+          "tip": "Con las rodillas dobladas, suba hasta quedar sentado y baje despacio. No tire de la nuca ni se deje caer."
+        },
+        "releve-buste-papillon": {
+          "name": "Sit-up mariposa",
+          "tip": "Plantas juntas y rodillas abiertas, suba y toque los pies. Evite impulsarse bruscamente con los brazos."
+        },
+        "releve-buste-decline": {
+          "name": "Sit-up en banco declinado",
+          "tip": "Pies sujetos, baje despacio y suba enrollando la espalda. Progrese poco a poco para cuidar la zona lumbar."
+        },
+        "v-up": {
+          "name": "Abdominales en V",
+          "tip": "Suba tronco y piernas a la vez hasta tocar los pies y baje con control. Es avanzado: no arquee la zona lumbar."
+        },
+        "v-up-alterne": {
+          "name": "Abdominales en V alternos",
+          "tip": "Eleve una pierna recta y toque su pie con la mano contraria, luego alterne. No balancee el brazo."
+        },
+        "genoux-poitrine-assis": {
+          "name": "Encogimiento de rodillas sentado",
+          "tip": "En equilibrio sobre los glúteos, lleve las rodillas al pecho y estire las piernas. No encorve la espalda."
+        },
+        "battements-jambes": {
+          "name": "Patadas de aleteo",
+          "tip": "Zona lumbar pegada al suelo, bata las piernas rectas con poco recorrido. Súbalas más si se arquea la espalda."
+        },
+        "ciseaux-jambes": {
+          "name": "Tijeras de piernas",
+          "tip": "Con las piernas rectas sobre el suelo, crúcelas alternando cuál queda arriba. No despegue las lumbares."
+        },
+        "descente-jambes-lente": {
+          "name": "Bajada lenta de piernas",
+          "tip": "Desde la vertical, baje las piernas despacio sin despegar la zona lumbar. Pare antes de que se arquee."
+        },
+        "releve-bassin": {
+          "name": "Elevación de cadera piernas arriba",
+          "tip": "Piernas hacia el techo, despegue un poco los glúteos empujando los talones arriba. No balancee las piernas."
+        },
+        "position-creuse": {
+          "name": "Posición hueca",
+          "tip": "Lumbares pegadas, hombros y piernas en el aire, brazos atrás. Doble las rodillas si la espalda se arquea."
+        },
+        "bascule-creuse": {
+          "name": "Balanceo en posición hueca",
+          "tip": "Mantenga la postura hueca y balancéese en bloque. No doble la cadera; domine antes la posición estática."
+        },
+        "insecte-mort": {
+          "name": "Bicho muerto (dead bug)",
+          "tip": "Boca arriba, estire un brazo y la pierna contraria sin despegar las lumbares y alterne. Sin prisa."
+        },
+        "gainage-bras-tendus": {
+          "name": "Plancha alta",
+          "tip": "Manos bajo los hombros, cuerpo alineado, abdomen y glúteos firmes. No deje caer la cadera."
+        },
+        "gainage-jambe-levee": {
+          "name": "Plancha con una pierna elevada",
+          "tip": "En plancha, eleve un pie a la altura de la cadera sin girar la pelvis. No arquee. Cambie de lado."
+        },
+        "gainage-touches-epaules": {
+          "name": "Plancha con toques de hombro",
+          "tip": "En plancha alta con pies separados, toque el hombro contrario. No balancee la cadera."
+        },
+        "gainage-ouvertures": {
+          "name": "Plancha con saltos de tijera",
+          "tip": "En plancha, abra y cierre los pies con saltos cortos. Mantenga la cadera estable, sin rebotar."
+        },
+        "gainage-long-levier": {
+          "name": "Plancha de palanca larga",
+          "tip": "Coloque los codos bien por delante de los hombros y apriete los glúteos. Pare si la zona lumbar se hunde."
+        },
+        "gainage-contracte": {
+          "name": "Plancha RKC",
+          "tip": "Sobre antebrazos, apriete puños, abdomen y glúteos al máximo tirando de los codos hacia los pies. Series cortas."
+        },
+        "gainage-leste": {
+          "name": "Plancha con peso",
+          "tip": "Pida que le coloquen un disco sobre la pelvis, no en las lumbares. Quite peso si la espalda se hunde."
+        },
+        "gainage-ballon": {
+          "name": "Plancha en fitball",
+          "tip": "Antebrazos sobre el balón, cuerpo recto y pies separados para equilibrarse. No deje hundir la espalda."
+        },
+        "cercles-ballon": {
+          "name": "Círculos en fitball en plancha",
+          "tip": "En plancha sobre el balón, dibuje círculos pequeños con los antebrazos. No mueva la cadera."
+        },
+        "gainage-ours": {
+          "name": "Plancha del oso",
+          "tip": "A cuatro patas, separe las rodillas unos centímetros del suelo con la espalda plana. No suba la cadera."
+        },
+        "gainage-scie": {
+          "name": "Plancha sierra",
+          "tip": "Sobre antebrazos y pies en una toalla, deslice el cuerpo adelante y atrás. Acorte el recorrido si se arquea."
+        },
+        "gainage-inverse": {
+          "name": "Plancha invertida isométrica",
+          "tip": "Manos bajo los hombros, dedos hacia los pies, suba la cadera en línea recta. No fuerce hombros ni cuello."
+        },
+        "groupe-glisse": {
+          "name": "Encogimiento deslizante con toalla",
+          "tip": "En plancha alta con los pies en una toalla, lleve las rodillas al pecho. Hombros siempre sobre las manos."
+        },
+        "pike-sangles": {
+          "name": "Pike en suspensión",
+          "tip": "Pies en las correas, suba la cadera con las piernas rectas y vuelva a la plancha. Avanzado: proteja hombros y espalda."
+        },
+        "roue-abdos-debout": {
+          "name": "Rueda abdominal de pie",
+          "tip": "De pie, ruede lejos con el abdomen firme y regrese. Muy avanzado: no deje hundir nunca la zona lumbar."
+        },
+        "releve-genoux-suspendu": {
+          "name": "Elevación de rodillas colgado",
+          "tip": "Colgado de la barra, suba las rodillas al pecho enrollando la pelvis. Evite balancearse."
+        },
+        "releve-pieds-barre": {
+          "name": "Pies a la barra",
+          "tip": "Colgado, lleve los pies a la barra y baje con control. Avanzado: hombros activos y sin tirones."
+        },
+        "releve-jambes-chaise-romaine": {
+          "name": "Elevación de piernas en silla romana",
+          "tip": "Espalda apoyada y antebrazos firmes, suba las piernas enrollando la pelvis. No hunda los hombros."
+        },
+        "releve-jambes-poulie": {
+          "name": "Encogimiento de rodillas en polea baja",
+          "tip": "Tumbado con tobilleras, lleve las rodillas al pecho. Controle la vuelta sin arquear la espalda."
+        },
+        "equerre-sol": {
+          "name": "L-sit en el suelo",
+          "tip": "Manos junto a la cadera, empuje el suelo y eleve glúteos y piernas. Empiece con rodillas dobladas y cuide las muñecas."
+        },
+        "equerre-suspendue": {
+          "name": "L-sit colgado en barra",
+          "tip": "Colgado, mantenga las piernas en horizontal y los hombros hacia abajo. Doble las rodillas si cuesta demasiado."
+        },
+        "drapeau-dragon": {
+          "name": "Bandera del dragón",
+          "tip": "Agarre el banco tras la cabeza y baje el cuerpo en bloque. Muy avanzado: apoye la espalda alta, nunca el cuello."
+        },
+        "aspiration-ventre": {
+          "name": "Vacío abdominal",
+          "tip": "Saque todo el aire, meta el ombligo hacia la columna y mantenga. No se fuerce: respire cuando lo necesite."
+        },
+        "chenille": {
+          "name": "Gusano (inchworm)",
+          "tip": "De pie, apoye las manos y camine con ellas hasta la plancha y vuelva. Doble las rodillas si hace falta."
+        },
+        "pallof-poulie": {
+          "name": "Press Pallof en polea",
+          "tip": "De lado a la polea, estire los brazos desde el pecho sin dejar girar el tronco. Cambie de lado."
+        },
+        "pallof-elastique": {
+          "name": "Press Pallof con banda elástica",
+          "tip": "Con la banda anclada a un lado, empuje las manos al frente y haga una pausa. Resista el giro. Cambie de lado."
+        },
+        "gainage-lateral-genoux": {
+          "name": "Plancha lateral sobre rodillas",
+          "tip": "Codo bajo el hombro y rodillas apoyadas, eleve la cadera. No la lleve hacia atrás. Cambie de lado."
+        },
+        "gainage-lateral-dynamique": {
+          "name": "Plancha lateral con descensos de cadera",
+          "tip": "En plancha lateral, baje la cadera hacia el suelo y súbala. Mantenga el hombro estable. Cambie de lado."
+        },
+        "gainage-lateral-jambe-levee": {
+          "name": "Plancha lateral isométrica con pierna arriba",
+          "tip": "En plancha lateral, eleve la pierna de arriba sin girar la cadera. Avanzado: hombro firme. Cambie de lado."
+        },
+        "gainage-lateral-rotation": {
+          "name": "Plancha lateral con rotación",
+          "tip": "En plancha lateral, pase el brazo libre bajo el tronco y ábralo al techo. Cadera alta. Cambie de lado."
+        },
+        "crunch-oblique": {
+          "name": "Crunch cruzado",
+          "tip": "Lleve un hombro hacia la rodilla contraria mientras el otro queda apoyado. No tire de la cabeza. Cambie de lado."
+        },
+        "crunch-oblique-debout": {
+          "name": "Crunch oblicuo de pie",
+          "tip": "De pie, suba la rodilla por un lado y baje el codo del mismo lado a su encuentro. No se incline adelante. Cambie de lado."
+        },
+        "touches-talons": {
+          "name": "Toques de talones",
+          "tip": "Rodillas dobladas y hombros algo elevados, toque un talón y otro inclinándose de lado. No tense el cuello."
+        },
+        "essuie-glaces-sol": {
+          "name": "Limpiaparabrisas en el suelo",
+          "tip": "Brazos en cruz, incline despacio las piernas a un lado y al otro. Doble las rodillas para proteger las lumbares."
+        },
+        "essuie-glaces-suspendu": {
+          "name": "Limpiaparabrisas colgado",
+          "tip": "Colgado con las piernas arriba, llévelas de lado a lado. Muy avanzado: exige hombros fuertes; pare si hay molestias."
+        },
+        "releve-genoux-oblique": {
+          "name": "Elevación lateral de rodillas colgado",
+          "tip": "Colgado, lleve las rodillas hacia un hombro y luego hacia el otro. Evite el impulso y el balanceo."
+        },
+        "flexion-laterale-haltere": {
+          "name": "Flexión lateral con mancuerna",
+          "tip": "Con una sola mancuerna, inclínese hacia ese lado y vuelva. No se vaya hacia delante. Cambie de lado."
+        },
+        "flexion-laterale-poulie": {
+          "name": "Flexión lateral en polea",
+          "tip": "De lado a la polea baja, enderece el tronco contra la carga sin girar. Empiece ligero. Cambie de lado."
+        },
+        "flexion-laterale-banc": {
+          "name": "Flexión lateral en banco romano",
+          "tip": "Cadera en la almohadilla y pies fijos, baje de lado y suba. Lento y sin torsión. Cambie de lado."
+        },
+        "rotation-poulie": {
+          "name": "Rotación de tronco en polea",
+          "tip": "Brazos casi rectos a la altura del pecho, gire el tronco pivotando el pie trasero. No fuerce las lumbares. Cambie de lado."
+        },
+        "bucheron-inverse-poulie": {
+          "name": "Leñador ascendente en polea",
+          "tip": "Tire en diagonal desde la cadera hasta el hombro contrario, pivotando los pies. Espalda recta. Cambie de lado."
+        },
+        "bucheron-elastique": {
+          "name": "Leñador con banda elástica",
+          "tip": "Con la banda anclada arriba, tire en diagonal hacia la cadera contraria. Frene la vuelta. Cambie de lado."
+        },
+        "bucheron-haltere": {
+          "name": "Leñador con mancuerna",
+          "tip": "Con las dos manos, lleve la mancuerna de un hombro a la rodilla contraria. Flexione las piernas, no la espalda. Cambie de lado."
+        },
+        "rotation-landmine": {
+          "name": "Rotación landmine",
+          "tip": "Con el extremo de la barra, trace un arco de cadera a cadera pivotando los pies. Poca carga y abdomen firme."
+        },
+        "rotation-machine": {
+          "name": "Rotación de tronco en máquina",
+          "tip": "Ajuste el recorrido y gire el tronco con suavidad, con la cadera fija. No use demasiado peso."
+        },
+        "rotation-russe-lestee": {
+          "name": "Giro ruso con mancuerna",
+          "tip": "Sentado e inclinado atrás con la espalda recta, lleve la mancuerna de lado a lado. Empiece con poco peso."
+        },
+        "rotation-lancer-ballon": {
+          "name": "Lanzamiento rotacional de balón medicinal",
+          "tip": "De lado a la pared, cargue la cadera trasera y lance pivotando. Reciba con rodillas flexionadas. Cambie de lado."
+        },
+        "tractions-scapulaires": {
+          "name": "Dominadas escapulares",
+          "tip": "Colgado con los brazos estirados, baje los hombros para elevar un poco el cuerpo. No doble los codos ni se balancee."
+        },
+        "tirage-scapulaire-poulie": {
+          "name": "Jalón escapular en polea alta",
+          "tip": "Con los brazos estirados, aleje los hombros de las orejas y vuelva despacio. No tire con los codos."
+        },
+        "tirage-haut-barre": {
+          "name": "Tirón alto con barra",
+          "tip": "Impulse con piernas y cadera y suba la barra con los codos altos. Mantenga la espalda recta y empiece con poco peso."
+        },
+        "marche-bras-tendus": {
+          "name": "Paseo con mancuernas sobre la cabeza",
+          "tip": "Brazos estirados, abdomen firme y pasos cortos. No arquee la zona lumbar y elija un peso moderado."
+        },
+        "curl-poignets-barre": {
+          "name": "Curl de muñeca con barra",
+          "tip": "Antebrazos apoyados en muslos o banco, palmas arriba, flexione las muñecas. No despegue los antebrazos."
+        },
+        "curl-poignets-dos": {
+          "name": "Curl de muñeca por detrás de la espalda",
+          "tip": "De pie, barra tras los muslos y palmas hacia atrás, flexione las muñecas. No suba los hombros."
+        },
+        "curl-poignets-poulie": {
+          "name": "Curl de muñeca en polea",
+          "tip": "Frente a la polea baja, antebrazos apoyados y palmas arriba, flexione las muñecas. Controle la bajada."
+        },
+        "extension-poignets-halteres": {
+          "name": "Extensión de muñeca con mancuernas",
+          "tip": "Antebrazos apoyados y palmas abajo, eleve el dorso de las manos. Use poco peso y no mueva los codos."
+        },
+        "extension-poignets-barre": {
+          "name": "Extensión de muñeca con barra",
+          "tip": "Barra con las palmas abajo y antebrazos apoyados, suba las muñecas despacio. No tome impulso."
+        },
+        "extension-poignets-elastique": {
+          "name": "Extensión de muñeca con banda elástica",
+          "tip": "Pise la banda, antebrazo sobre el muslo y palma abajo. Suba la mano sin despegar el brazo. Cambie de lado."
+        },
+        "curl-inverse-barre": {
+          "name": "Curl inverso con barra",
+          "tip": "Agarre en pronación, codos pegados al cuerpo, suba la barra con las muñecas rectas. No balancee el tronco."
+        },
+        "curl-inverse-halteres": {
+          "name": "Curl inverso con mancuernas",
+          "tip": "Palmas abajo, suba las mancuernas sin separar los codos. No deje caer las muñecas arriba."
+        },
+        "curl-inverse-poulie": {
+          "name": "Curl inverso en polea",
+          "tip": "Frente a la polea baja, palmas abajo, flexione los codos. No se eche atrás para ayudarse."
+        },
+        "rotation-poignet-haltere": {
+          "name": "Pronosupinación con mancuerna",
+          "tip": "Antebrazo apoyado, gire despacio la palma hacia arriba y hacia abajo. Evite cargas pesadas. Cambie de lado."
+        },
+        "inclinaison-poignet-haltere": {
+          "name": "Desviación de muñeca con mancuerna",
+          "tip": "Brazo al costado, sujete la mancuerna por un extremo e incline la muñeca. No doble el codo. Cambie de lado."
+        },
+        "rouleau-poignets": {
+          "name": "Rodillo de muñeca",
+          "tip": "Enrolle la cuerda alternando las manos y desenrolle despacio. No deje que los hombros suban."
+        },
+        "pince-haltere": {
+          "name": "Pinza de mancuerna por el disco",
+          "tip": "Sujete la cabeza de la mancuerna con la punta de los dedos, erguido. No deje los pies debajo del peso."
+        },
+        "pince-main": {
+          "name": "Pinza de mano (hand grip)",
+          "tip": "Cierre la pinza del todo y abra despacio. Mantenga la muñeca recta y no la suelte de golpe."
+        },
+        "extension-doigts-elastique": {
+          "name": "Extensión de dedos con goma",
+          "tip": "Rodee los dedos con la goma y ábralos al máximo. Cierre despacio sin mover la muñeca."
+        },
+        "tenue-barre": {
+          "name": "Sostén estático con barra",
+          "tip": "De pie, barra ante los muslos y brazos estirados, apriete fuerte. No arquee la espalda y déjela antes de perder el agarre."
+        },
+        "suspension-serviette": {
+          "name": "Colgado con toalla",
+          "tip": "Pase una toalla por la barra, sujete ambos extremos y cuélguese con hombros activos. Compruebe antes que aguanta."
+        },
+        "suspension-une-main": {
+          "name": "Colgado a una mano",
+          "tip": "Hombro bajo y activo, cuerpo firme y sin girar. Es avanzado: pare si el hombro molesta. Cambie de lado."
+        },
+        "marche-fermier-kettlebell": {
+          "name": "Paseo del granjero con kettlebells",
+          "tip": "Una pesa rusa en cada mano, hombros bajos, camine erguido con paso regular. No curve la espalda al levantarlas."
+        },
+        "marche-fermier-trap-bar": {
+          "name": "Paseo del granjero con barra hexagonal",
+          "tip": "Colóquese en el centro, levante con las piernas y camine erguido. Gire despacio para que la barra no le golpee."
+        },
+        "pompes-doigts": {
+          "name": "Flexiones sobre los dedos",
+          "tip": "Dedos abiertos y algo curvados, cuerpo alineado. Empiece de rodillas y no deje que los dedos se hundan."
+        },
+        "adduction-poulie": {
+          "name": "Aducción de cadera en polea",
+          "tip": "Tobillera en la pierna junto a la polea, crúcela por delante de la otra. No incline el tronco. Cambie de lado."
+        },
+        "adduction-elastique": {
+          "name": "Aducción de cadera con banda",
+          "tip": "Banda anclada abajo en el tobillo, lleve la pierna estirada hacia dentro y frene la vuelta. Cambie de lado."
+        },
+        "squat-sumo-barre": {
+          "name": "Sentadilla sumo con barra",
+          "tip": "Pies muy separados y puntas fuera, empuje las rodillas hacia fuera. Espalda recta y empiece con poco peso."
+        },
+        "squat-sumo-kettlebell": {
+          "name": "Sentadilla sumo con kettlebell",
+          "tip": "Pesa rusa entre las piernas, baje con el pecho alto. No deje que las rodillas se vayan hacia dentro."
+        },
+        "squat-sumo": {
+          "name": "Sentadilla sumo sin peso",
+          "tip": "Pies anchos y puntas fuera, baje abriendo las rodillas. No levante los talones del suelo."
+        },
+        "squat-sumo-saute": {
+          "name": "Sentadilla sumo con salto",
+          "tip": "Baje en posición amplia, salte y amortigüe con las rodillas flexionadas. No caiga con las piernas rígidas."
+        },
+        "squat-cosaque": {
+          "name": "Sentadilla cosaca",
+          "tip": "Piernas muy abiertas, flexione un lado con la otra estirada. Alterne los lados sin forzar la amplitud."
+        },
+        "squat-cosaque-haltere": {
+          "name": "Sentadilla cosaca con mancuerna",
+          "tip": "Mancuerna al pecho, desplácese a un lado con el talón apoyado. No curve la espalda. Cambie de lado."
+        },
+        "fentes-laterales": {
+          "name": "Zancadas laterales",
+          "tip": "Paso amplio al lado, cadera atrás y la otra pierna estirada. Rodilla alineada con el pie. Cambie de lado."
+        },
+        "fentes-laterales-halteres": {
+          "name": "Zancadas laterales con mancuernas",
+          "tip": "Una mancuerna en cada mano, paso lateral, torso algo inclinado y espalda recta. Empuje para volver. Cambie de lado."
+        },
+        "glisse-laterale": {
+          "name": "Zancada lateral deslizante",
+          "tip": "Con un pie sobre una toalla, deslícelo al lado flexionando la otra pierna y recójalo. Cambie de lado."
+        },
+        "gainage-copenhague-genou": {
+          "name": "Plancha Copenhague con rodilla apoyada",
+          "tip": "Rodilla de arriba en el banco, codo bajo el hombro, eleve la cadera. Pare si duele la ingle. Cambie de lado."
+        },
+        "gainage-copenhague": {
+          "name": "Plancha Copenhague",
+          "tip": "Pie de arriba en el banco, cuerpo alineado y cadera alta. Exige mucho a la ingle: progrese poco a poco. Cambie de lado."
+        },
+        "serrage-ballon": {
+          "name": "Apretar el balón entre las rodillas",
+          "tip": "Tumbado o sentado, con un balón entre las rodillas, apriete sin dejar de respirar. No arquee la espalda."
+        },
+        "ouverture-jambes-allonge": {
+          "name": "Apertura y cierre de piernas tumbado",
+          "tip": "Piernas hacia el techo, ábralas y ciérrelas con control. No despegue la zona lumbar ni fuerce la apertura."
+        },
+        "rameur": {
+          "name": "Remo en máquina",
+          "tip": "Empuje primero con las piernas, luego incline el torso y tire hacia las costillas. No curve la espalda."
+        },
+        "velo-salle": {
+          "name": "Bicicleta estática",
+          "tip": "Ajuste el sillín a la altura de la cadera y pedalee redondo. No se desplome sobre el manillar."
+        },
+        "velo-air": {
+          "name": "Bicicleta de aire",
+          "tip": "Empuje y tire de las manillas al pedalear, con el tronco firme. Suba el ritmo poco a poco, sin vaciarse al inicio."
+        },
+        "tapis-course": {
+          "name": "Carrera en cinta",
+          "tip": "Corra erguido en el centro de la cinta, pisando suave bajo la cadera. No se agarre a las barras."
+        },
+        "marche-inclinee": {
+          "name": "Caminata inclinada en cinta",
+          "tip": "Suba la inclinación y camine empujando con los glúteos, sin agarrarse. No se eche demasiado hacia delante."
+        },
+        "elliptique": {
+          "name": "Elíptica",
+          "tip": "Pies planos y trabaje también los brazos. Mantenga el torso erguido sin apoyar el peso en las manillas."
+        },
+        "escalier-machine": {
+          "name": "Máquina de escaleras",
+          "tip": "Apoye todo el pie en el escalón y empuje con el talón, erguido. No descargue el peso en las barandillas."
+        },
+        "ski-ergometre": {
+          "name": "Ergómetro de esquí",
+          "tip": "Tire de las asas hacia los muslos flexionando la cadera, abdomen firme. No redondee la zona lumbar."
+        },
+        "cordes-ondulatoires": {
+          "name": "Cuerdas de batida",
+          "tip": "Rodillas flexionadas y espalda recta, haga ondas rápidas con los brazos. No encoja los hombros y respire."
+        },
+        "poussee-traineau": {
+          "name": "Empuje de trineo",
+          "tip": "Cuerpo inclinado y firme, brazos sólidos, empuje con zancadas regulares. No hunda ni curve la espalda."
+        },
+        "grimpeur": {
+          "name": "Escaladores",
+          "tip": "En plancha, manos bajo los hombros, lleve las rodillas al pecho alternando. No suba los glúteos."
+        },
+        "grimpeur-croise": {
+          "name": "Escaladores cruzados",
+          "tip": "En plancha, lleve cada rodilla al codo contrario. Hombros sobre las manos y cadera estable."
+        },
+        "jumping-jacks": {
+          "name": "Saltos de tijera",
+          "tip": "Salte abriendo las piernas y subiendo los brazos, y vuelva. Caiga suave sobre la punta de los pies."
+        },
+        "montees-genoux": {
+          "name": "Rodillas al pecho corriendo",
+          "tip": "Corra en el sitio subiendo las rodillas a la altura de la cadera, con brazos activos. No se eche atrás."
+        },
+        "talons-fesses": {
+          "name": "Talones a los glúteos",
+          "tip": "Trote en el sitio llevando los talones a los glúteos, rodillas hacia abajo. No incline el torso."
+        },
+        "sauts-patineur": {
+          "name": "Saltos de patinador",
+          "tip": "Salte de una pierna a otra hacia los lados, cayendo con la rodilla flexible. No la deje irse hacia dentro."
+        },
+        "saut-etoile": {
+          "name": "Salto estrella",
+          "tip": "Flexione y salte abriendo brazos y piernas en forma de estrella. Caiga con los pies juntos y rodillas flexionadas."
+        },
+        "sprints": {
+          "name": "Esprints cortos",
+          "tip": "Caliente antes y acelere a fondo, algo inclinado y con brazos activos. Frene de forma progresiva."
+        },
+        "navettes": {
+          "name": "Carrera de ida y vuelta",
+          "tip": "Corra entre dos marcas y baje la cadera para frenar y girar. No pivote con la pierna rígida."
+        },
+        "montee-escaliers": {
+          "name": "Subir escaleras",
+          "tip": "Apoye bien el pie en cada peldaño, erguido y con los brazos al ritmo. Baje andando, sin saltar escalones."
+        },
+        "boxe-vide": {
+          "name": "Boxeo de sombra",
+          "tip": "En guardia, golpee girando cadera y pies y vuelva rápido al mentón. No bloquee los codos."
+        },
+        "marche-ours": {
+          "name": "Caminata del oso",
+          "tip": "A cuatro apoyos con rodillas cerca del suelo, avance mano y pie contrarios. Espalda plana y cadera baja."
+        },
+        "marche-crabe": {
+          "name": "Caminata del cangrejo",
+          "tip": "Manos atrás y cadera elevada, avance mano y pie contrarios. Pare si molestan hombros o muñecas."
+        },
+        "burpees-sans-saut": {
+          "name": "Burpees sin salto",
+          "tip": "Apoye las manos, lleve atrás un pie y luego el otro, vuelva y levántese. No deje caer la cadera."
+        },
+        "burpees-traction": {
+          "name": "Burpees con dominada",
+          "tip": "Haga un burpee bajo la barra, salte a agarrarla y haga una dominada. Asegure el agarre y no se balancee."
+        },
+        "burpees-halteres": {
+          "name": "Man maker con mancuernas",
+          "tip": "Flexión, remo con cada brazo, levántese y presione arriba. Es avanzado: poco peso y espalda firme."
+        },
+        "frappe-ballon-sol": {
+          "name": "Lanzamientos de balón al suelo",
+          "tip": "Suba el balón y estréllelo contra el suelo flexionando. Recójalo con la espalda recta y cuidado con el rebote."
+        },
+        "coups-pied-sac": {
+          "name": "Patadas al saco",
+          "tip": "Gire sobre el pie de apoyo, meta la cadera y golpee con la tibia. No bloquee la rodilla. Cambie de lado."
+        },
+        "genoux-sac": {
+          "name": "Rodillazos al saco",
+          "tip": "Sujete el saco y suba la rodilla adelantando la cadera, sobre la punta del pie. No baje la cabeza. Cambie de lado."
+        },
+        "corde-genoux-hauts": {
+          "name": "Saltar a la comba con rodillas altas",
+          "tip": "Alterne rodillas a la altura de la cadera, girando con las muñecas. Manténgase erguido sin golpear los talones."
+        },
+        "corde-double-tour": {
+          "name": "Saltos dobles a la comba",
+          "tip": "Salte un poco más alto, cuerpo recto, y dé dos vueltas con las muñecas. Domine antes el salto simple."
+        },
+        "yoga-respiration-ventre": {
+          "name": "Respiración abdominal",
+          "tip": "Tumbado, manos en el vientre, inspire por la nariz dejando que se eleve. No fuerce ni levante los hombros."
+        },
+        "yoga-angle-lateral-torsion": {
+          "name": "Ángulo lateral en torsión",
+          "tip": "En zancada, apoye el codo contrario por fuera de la rodilla delantera y abra el pecho. No fuerce la zona lumbar. Cambie de lado."
+        },
+        "yoga-triangle-torsion": {
+          "name": "Triángulo en torsión",
+          "tip": "Piernas estiradas, mano contraria junto al pie delantero y otro brazo arriba. Use un bloque antes que redondear la espalda. Cambie de lado."
+        },
+        "yoga-pyramide": {
+          "name": "Postura de la pirámide",
+          "tip": "Paso corto, piernas estiradas y caderas al frente: flexiónese sobre la pierna delantera con la espalda larga. No bloquee la rodilla. Cambie de lado."
+        },
+        "yoga-grand-angle-debout": {
+          "name": "Flexión de pie con piernas abiertas",
+          "tip": "Pies muy separados y paralelos, flexione desde las caderas y apoye las manos. Lleve el peso hacia delante sin redondear la espalda."
+        },
+        "yoga-deesse": {
+          "name": "Postura de la diosa",
+          "tip": "Pies separados y puntas hacia fuera, flexione las rodillas en línea con los dedos. No deje que se hundan hacia dentro."
+        },
+        "yoga-guirlande": {
+          "name": "Postura de la guirnalda",
+          "tip": "En cuclillas, talones apoyados, codos contra el interior de las rodillas y espalda larga. Si se levantan los talones, ponga una manta debajo."
+        },
+        "yoga-chaise-torsion": {
+          "name": "Silla en torsión",
+          "tip": "Rodillas flexionadas y juntas, palmas unidas, codo por fuera de la rodilla contraria. Mantenga las rodillas niveladas. Cambie de lado."
+        },
+        "yoga-fente-haute": {
+          "name": "Zancada alta",
+          "tip": "Rodilla delantera sobre el tobillo, talón trasero elevado, brazos arriba. Meta la pelvis para no arquear la zona lumbar. Cambie de lado."
+        },
+        "yoga-fente-torsion": {
+          "name": "Zancada baja con torsión",
+          "tip": "Rodilla trasera al suelo, mano contraria junto al pie y abra el otro brazo. Gire desde la parte alta, sin forzar las lumbares. Cambie de lado."
+        },
+        "yoga-lezard": {
+          "name": "Postura del lagarto",
+          "tip": "Ambas manos por dentro del pie delantero, baje las caderas y apoye los antebrazos si puede. No fuerce la rodilla. Cambie de lado."
+        },
+        "yoga-demi-grand-ecart": {
+          "name": "Medio split",
+          "tip": "Rodilla trasera al suelo, estire la pierna delantera e incline el tronco con la espalda plana. No bloquee la rodilla. Cambie de lado."
+        },
+        "yoga-grand-ecart": {
+          "name": "Split frontal",
+          "tip": "Deslícese muy poco a poco, caderas al frente y manos en bloques. Es avanzada: nunca llegue al dolor. Cambie de lado."
+        },
+        "yoga-demi-lune": {
+          "name": "Media luna",
+          "tip": "Apoyado en una pierna y una mano, eleve la otra pierna a la altura de la cadera y abra el pecho. No bloquee la rodilla. Cambie de lado."
+        },
+        "yoga-demi-lune-torsion": {
+          "name": "Media luna en torsión",
+          "tip": "Apoye la mano contraria a la pierna de base, caderas niveladas y el otro brazo al cielo. Use un bloque si la espalda se curva. Cambie de lado."
+        },
+        "yoga-demi-lune-arc": {
+          "name": "Media luna con agarre del pie",
+          "tip": "Desde la media luna, flexione la pierna alta, tome el pie y empújelo contra la mano. Abra sin forzar lumbares ni hombro. Cambie de lado."
+        },
+        "yoga-aigle": {
+          "name": "Postura del águila",
+          "tip": "Cruce un muslo sobre el otro, entrelace los brazos y baje un poco. No tuerza la rodilla de apoyo. Cambie de lado."
+        },
+        "yoga-danseur": {
+          "name": "Postura del bailarín",
+          "tip": "Sujete el tobillo por detrás, empuje el pie contra la mano e incline el tronco. Suba poco a poco sin comprimir las lumbares. Cambie de lado."
+        },
+        "yoga-main-gros-orteil": {
+          "name": "Mano al dedo gordo de pie",
+          "tip": "Sujete el dedo gordo y estire la pierna al frente con la espalda recta. Flexione la rodilla o use una cinta antes que encorvarse. Cambie de lado."
+        },
+        "yoga-grand-ecart-debout": {
+          "name": "Split de pie",
+          "tip": "Flexiónese, manos al suelo, y eleve una pierna hacia el techo. Mantenga la rodilla de apoyo suave sin forzar la altura. Cambie de lado."
+        },
+        "yoga-oiseau-paradis": {
+          "name": "Ave del paraíso",
+          "tip": "Entrelace los brazos bajo un muslo, incorpórese sobre la otra pierna y extienda. Avanzada: suba despacio y cuide el hombro. Cambie de lado."
+        },
+        "yoga-equilibre-orteils": {
+          "name": "Equilibrio en cuclillas de puntillas",
+          "tip": "En cuclillas sobre las puntas, siéntese en los talones con las palmas unidas. Apoye los dedos si las rodillas molestan."
+        },
+        "yoga-planche": {
+          "name": "Postura de la plancha",
+          "tip": "Manos bajo los hombros, cuerpo alineado de la cabeza a los talones, empuje el suelo. No deje caer las caderas."
+        },
+        "yoga-chaturanga": {
+          "name": "Chaturanga",
+          "tip": "Desde la plancha, baje con los codos junto a las costillas hasta el ángulo recto. Apoye las rodillas si los hombros se hunden."
+        },
+        "yoga-huit-points": {
+          "name": "Saludo de ocho puntos",
+          "tip": "Apoye rodillas, luego pecho y mentón entre las manos, cadera elevada. No cargue el peso en el mentón ni el cuello."
+        },
+        "yoga-planche-laterale": {
+          "name": "Plancha lateral de yoga",
+          "tip": "Sobre una mano y el canto del pie, eleve caderas y el otro brazo. Apoye una rodilla si falla la muñeca o el hombro. Cambie de lado."
+        },
+        "yoga-planche-laterale-jambe": {
+          "name": "Plancha lateral con pierna elevada",
+          "tip": "En plancha lateral, sujete el dedo gordo de arriba y estire la pierna. Avanzada: domine antes la versión básica. Cambie de lado."
+        },
+        "yoga-dauphin": {
+          "name": "Postura del delfín",
+          "tip": "Antebrazos al suelo, codos bajo los hombros, eleve las caderas. Flexione las rodillas antes que hundir el cuello."
+        },
+        "yoga-planche-dauphin": {
+          "name": "Plancha del delfín",
+          "tip": "Sobre los antebrazos, codos bajo los hombros, meta el abdomen y alargue el cuello. Pare antes de hundir las lumbares."
+        },
+        "yoga-planche-inversee": {
+          "name": "Plancha invertida",
+          "tip": "Sentado, manos tras las caderas, eleve la pelvis con las piernas estiradas. No deje caer la cabeza si el cuello es sensible."
+        },
+        "yoga-table-inversee": {
+          "name": "Mesa invertida",
+          "tip": "Manos atrás y pies apoyados, suba la pelvis hasta la altura de las rodillas. Empuje con las manos sin encoger los hombros."
+        },
+        "yoga-chien-trois-pattes": {
+          "name": "Perro a tres patas",
+          "tip": "Desde el perro boca abajo, eleve una pierna en línea con la espalda. Mantenga las caderas niveladas y ambas manos activas. Cambie de lado."
+        },
+        "yoga-chien-torsion": {
+          "name": "Perro boca abajo en torsión",
+          "tip": "En perro boca abajo, flexione las rodillas y lleve una mano al tobillo contrario. Mantenga firme el hombro de apoyo. Cambie de lado."
+        },
+        "yoga-chose-sauvage": {
+          "name": "Postura salvaje",
+          "tip": "Desde el perro a tres patas, gire el pie hacia atrás y abra el pecho. Con cuidado: el hombro de apoyo trabaja mucho. Cambie de lado."
+        },
+        "yoga-chien-tete-en-haut": {
+          "name": "Perro boca arriba",
+          "tip": "Brazos estirados, muslos en el aire, pecho al frente y hombros abajo. No comprima la zona lumbar."
+        },
+        "yoga-sphinx": {
+          "name": "Postura de la esfinge",
+          "tip": "Boca abajo sobre los antebrazos, codos bajo los hombros, lleve el pecho al frente. Arquee con suavidad, nunca de golpe."
+        },
+        "yoga-sauterelle": {
+          "name": "Postura del saltamontes",
+          "tip": "Boca abajo, eleve pecho, brazos y piernas alargándose. Mire al suelo para no forzar el cuello."
+        },
+        "yoga-demi-grenouille": {
+          "name": "Media rana",
+          "tip": "Boca abajo sobre un antebrazo, flexione una pierna y acerque el pie a la cadera. Pare si molesta la rodilla. Cambie de lado."
+        },
+        "yoga-arc": {
+          "name": "Postura del arco",
+          "tip": "Boca abajo, sujete los tobillos y empuje los pies hacia atrás para elevarse. Suba despacio y cuide las lumbares."
+        },
+        "yoga-chameau": {
+          "name": "Postura del camello",
+          "tip": "De rodillas, manos en los riñones y luego en los talones, caderas al frente. No eche la cabeza atrás y cuide las lumbares."
+        },
+        "yoga-pont": {
+          "name": "Postura del puente",
+          "tip": "Tumbado, pies al ancho de la cadera, eleve la pelvis. Mantenga el cuello largo y no gire la cabeza."
+        },
+        "yoga-roue": {
+          "name": "Postura de la rueda",
+          "tip": "Manos junto a las orejas, empuje con pies y manos. Avanzada: caliente hombros y espalda y baje con el mentón recogido."
+        },
+        "yoga-poisson": {
+          "name": "Postura del pez",
+          "tip": "Boca arriba, empuje con los antebrazos y abra el pecho, coronilla rozando el suelo. El peso va en los codos, no en el cuello."
+        },
+        "yoga-heros-couche": {
+          "name": "Héroe reclinado",
+          "tip": "Sentado entre los talones, recuéstese sobre los codos o un cojín. Pare ante cualquier molestia en rodillas o lumbares."
+        },
+        "yoga-petit-tonnerre": {
+          "name": "Pequeño rayo",
+          "tip": "De rodillas, arquee hacia atrás hasta apoyar la cabeza, manos en los muslos. Muy avanzada: aprenda con un profesor sin cargar el cuello."
+        },
+        "yoga-pigeon-roi-genoux": {
+          "name": "Paloma de rodillas",
+          "tip": "De rodillas, arquee profundamente y busque los talones con los codos en el suelo. Solo avanzados: proteja la zona lumbar."
+        },
+        "yoga-baton": {
+          "name": "Postura del bastón",
+          "tip": "Sentado con las piernas estiradas, manos junto a las caderas, alargue la columna y flexione los pies. No se desplome."
+        },
+        "yoga-papillon": {
+          "name": "Postura de la mariposa",
+          "tip": "Plantas de los pies juntas, crezca y deje caer las rodillas. Nunca las presione para forzarlas."
+        },
+        "yoga-tete-au-genou": {
+          "name": "Cabeza a la rodilla",
+          "tip": "Una pierna estirada y otra flexionada, lleve el pecho hacia el pie. Busque la espalda larga, no la frente en la rodilla. Cambie de lado."
+        },
+        "yoga-tete-au-genou-torsion": {
+          "name": "Cabeza a la rodilla en torsión",
+          "tip": "Inclínese de lado hacia la pierna estirada y abra el pecho al cielo. No deje caer el hombro hacia delante. Cambie de lado."
+        },
+        "yoga-grand-angle-assis": {
+          "name": "Ángulo abierto sentado",
+          "tip": "Piernas muy abiertas y rótulas arriba, avance las manos con la espalda larga. Siéntese sobre una manta si la pelvis se va atrás."
+        },
+        "yoga-tortue": {
+          "name": "Postura de la tortuga",
+          "tip": "Sentado con las piernas abiertas, pase los brazos bajo las rodillas y baje el pecho. Avanzada: no fuerce espalda ni hombros."
+        },
+        "yoga-heron": {
+          "name": "Postura de la garza",
+          "tip": "Con una pierna plegada, eleve la otra hacia la cara sujetando el pie. Espalda erguida y flexione la rodilla si hace falta. Cambie de lado."
+        },
+        "yoga-boussole": {
+          "name": "Postura del compás",
+          "tip": "Sentado, meta el hombro bajo la rodilla, tome el pie y estire abriendo el pecho. Caliente antes caderas y hombros. Cambie de lado."
+        },
+        "yoga-tete-de-vache": {
+          "name": "Cara de vaca",
+          "tip": "Rodillas apiladas, una mano por encima del hombro y otra por la espalda. Use una cinta si no llegan los dedos. Cambie de lado."
+        },
+        "yoga-bois-de-feu": {
+          "name": "Postura de los troncos",
+          "tip": "Apile una espinilla sobre la otra, pies flexionados, e inclínese suavemente. Ponga un cojín si la rodilla queda en el aire. Cambie de lado."
+        },
+        "yoga-pigeon": {
+          "name": "Paloma real",
+          "tip": "Pierna delantera flexionada, trasera estirada, erga el pecho con las caderas al frente. Apoye el glúteo en un cojín y cuide la rodilla. Cambie de lado."
+        },
+        "yoga-pigeon-endormi": {
+          "name": "Paloma dormida",
+          "tip": "Desde la paloma, baje el tronco sobre los antebrazos y relájese. Pare si duele la rodilla delantera. Cambie de lado."
+        },
+        "yoga-sirene": {
+          "name": "Postura de la sirena",
+          "tip": "En paloma, encaje el pie trasero en el codo y una las manos tras la cabeza. Avanzada: cuide lumbares y hombros. Cambie de lado."
+        },
+        "yoga-grenouille": {
+          "name": "Postura de la rana",
+          "tip": "Sobre antebrazos y rodillas, separe las rodillas y lleve la cadera atrás suavemente. Acolche las rodillas sin llegar al dolor."
+        },
+        "yoga-torsion-assise": {
+          "name": "Medio señor de los peces",
+          "tip": "Cruce un pie sobre el muslo, crezca y gire hacia la rodilla elevada. No fuerce tirando con el brazo. Cambie de lado."
+        },
+        "yoga-torsion-tailleur": {
+          "name": "Torsión suave con piernas cruzadas",
+          "tip": "Piernas cruzadas, una mano en la rodilla contraria y otra atrás. Crezca al inspirar y gire al espirar. Cambie de lado."
+        },
+        "rowing-meadows": {
+          "name": "Remo Meadows",
+          "tip": "De lado al extremo de la barra, suba el codo hacia fuera con la espalda plana y cambie de lado. No gire el tronco."
+        },
+        "rowing-allonge-barre": {
+          "name": "Remo seal con barra",
+          "tip": "Boca abajo en un banco elevado, suba la barra hasta el banco juntando los omóplatos. No despegue pecho ni piernas."
+        },
+        "rowing-buste-appuye": {
+          "name": "Remo con mancuernas en banco inclinado",
+          "tip": "Pecho apoyado en el banco, lleve las mancuernas hacia la cadera y apriete. No levante la barbilla ni el pecho."
+        },
+        "rowing-deux-halteres": {
+          "name": "Remo inclinado con mancuernas",
+          "tip": "Cadera atrás y espalda plana, lleve ambas mancuernas a las costillas. No se incorpore en cada repetición."
+        },
+        "rowing-machine": {
+          "name": "Remo sentado en máquina",
+          "tip": "Pecho contra el apoyo, parta con brazos largos y lleve los codos atrás. No hunda los hombros al volver."
+        },
+        "rowing-smith": {
+          "name": "Remo en multipower",
+          "tip": "Tronco inclinado y rodillas algo flexionadas, lleve la barra guiada al ombligo. Espalda plana y cuello neutro."
+        },
+        "rowing-gorille": {
+          "name": "Remo gorila",
+          "tip": "Pies abiertos y espalda plana sobre las pesas, tire con un brazo y empuje la otra contra el suelo. Alterne sin girar."
+        },
+        "rowing-renegat": {
+          "name": "Remo renegado",
+          "tip": "En plancha sobre las mancuernas y pies separados, reme con un brazo y cambie de lado. Si gira la cadera, quite peso."
+        },
+        "rowing-elastique": {
+          "name": "Remo inclinado con banda",
+          "tip": "Pise la banda, incline el tronco con la espalda plana y lleve las manos a las costillas. Asegúrese de que no se escape."
+        },
+        "rowing-poulie-debout": {
+          "name": "Remo de pie en polea",
+          "tip": "Rodillas algo flexionadas y polea a la altura del pecho, lleve los codos atrás. No se eche hacia atrás."
+        },
+        "rowing-inverse-sureleve": {
+          "name": "Remo invertido con pies elevados",
+          "tip": "Talones en un banco y cuerpo recto, lleve el pecho a la barra. Compruebe que todo esté estable y no baje la cadera."
+        },
+        "rowing-sangles": {
+          "name": "Remo en suspensión",
+          "tip": "Cuerpo inclinado y firme, lleve las asas a las costillas. Cuanto más adelante los pies, más difícil; no doble la cadera."
+        },
+        "souleve-de-terre-sumo": {
+          "name": "Peso muerto sumo",
+          "tip": "Pies muy abiertos, puntas fuera, rodillas alineadas y espalda plana; empuje el suelo. Empiece ligero y no redondee."
+        },
+        "souleve-de-terre-trap-bar": {
+          "name": "Peso muerto con barra hexagonal",
+          "tip": "En el centro de la barra, cadera atrás y pecho abierto, empuje con las piernas. No tire con la espalda redondeada."
+        },
+        "souleve-de-terre-halteres": {
+          "name": "Peso muerto con mancuernas",
+          "tip": "Mancuernas junto a las piernas, cadera atrás y espalda neutra; suba empujando el suelo. No las aleje del cuerpo."
+        },
+        "souleve-de-terre-kettlebell": {
+          "name": "Peso muerto con kettlebell",
+          "tip": "Pesa entre los pies, cadera atrás y espalda plana; incorpórese apretando los glúteos. No tire con los brazos."
+        },
+        "souleve-de-terre-deficit": {
+          "name": "Peso muerto en déficit",
+          "tip": "Sobre una plataforma baja, coloque cadera y rodillas con la espalda plana. El recorrido es exigente: use menos peso."
+        },
+        "souleve-de-terre-prise-large": {
+          "name": "Peso muerto con agarre de arrancada",
+          "tip": "Manos muy abiertas, cadera más baja, omóplatos firmes y barra pegada. Use menos peso: la espalda trabaja más."
+        },
+        "souleve-de-terre-elastique": {
+          "name": "Peso muerto con banda elástica",
+          "tip": "Pise la banda, manos junto a las piernas y lleve la cadera adelante arriba. No deje que la espalda se redondee."
+        },
+        "rack-pull": {
+          "name": "Rack pull (peso muerto parcial)",
+          "tip": "Barra en los topes a la altura de las rodillas, espalda bloqueada y cadera adelante. Con tanto peso, nunca redondee."
+        },
+        "nage-au-sol": {
+          "name": "Nadador boca abajo",
+          "tip": "Boca abajo con los brazos elevados, llévelos en arco desde delante hasta la zona lumbar. Mire al suelo sin arquear de más."
+        },
+        "anges-inverses": {
+          "name": "Ángeles invertidos",
+          "tip": "Boca abajo con las manos algo elevadas, deslice los brazos de la cadera hasta arriba de la cabeza. No encoja los hombros."
+        },
+        "front-lever-groupe": {
+          "name": "Front lever agrupado",
+          "tip": "Colgado con brazos rectos, rodillas al pecho y espalda horizontal, hombros abajo. Pare si molestan codos u hombros."
+        },
+        "front-lever": {
+          "name": "Front lever",
+          "tip": "Brazos rectos y cuerpo horizontal, glúteos y abdomen firmes. Muy avanzado: siga las progresiones para cuidar los hombros."
+        },
+        "back-lever": {
+          "name": "Back lever",
+          "tip": "En anillas, cuerpo horizontal mirando al suelo, brazos rectos y abdomen firme. Exige mucho a hombros y bíceps: avance despacio."
+        },
+        "passage-arriere-anneaux": {
+          "name": "Giro atrás en anillas",
+          "tip": "Agrupado, pase despacio las piernas entre los brazos y vuelva. No llegue más allá de lo que permitan sus hombros."
+        },
+        "developpe-militaire-assis": {
+          "name": "Press militar sentado con barra",
+          "tip": "Espalda apoyada y barra delante a la altura de las clavículas, empuje arriba. No arquee ni la baje tras la nuca."
+        },
+        "developpe-elan": {
+          "name": "Push press",
+          "tip": "Flexione un poco las rodillas, impulse con las piernas y extienda los brazos. Abdomen firme, sin arquear la zona lumbar."
+        },
+        "jete-epaules": {
+          "name": "Envión desde los hombros",
+          "tip": "Flexione, impulse y métase bajo la barra con brazos bloqueados antes de erguirse. Es técnico: aprenda con la barra vacía."
+        },
+        "developpe-halteres-debout": {
+          "name": "Press de hombros de pie con mancuernas",
+          "tip": "Mancuernas a la altura de los hombros, glúteos y abdomen firmes, empuje arriba. No se arquee al cansarse."
+        },
+        "barre-front-poulie": {
+          "name": "Press francés tumbado en polea",
+          "tip": "Tumbado, con la polea baja detrás, estire los antebrazos sin mover los codos. Controle la vuelta a la frente."
+        },
+        "extension-poulie-corde": {
+          "name": "Extensión de tríceps con cuerda",
+          "tip": "Codos pegados, estire los brazos y abra la cuerda abajo. No cargue el cuerpo sobre el peso."
+        },
+        "extension-poulie-supination": {
+          "name": "Extensión en polea con agarre supino",
+          "tip": "Palmas arriba, estire los antebrazos sin mover los codos. Muñecas rectas y carga moderada."
+        },
+        "extension-poulie-un-bras": {
+          "name": "Extensión en polea a un brazo",
+          "tip": "Codo al costado, estire del todo sin girar los hombros. Suba despacio. Cambie de lado."
+        },
+        "extension-poulie-croisee": {
+          "name": "Extensión de tríceps en poleas cruzadas",
+          "tip": "Tome los cables cruzados y estire hacia abajo y afuera. Mantenga los codos fijos."
+        },
+        "extension-nuque-poulie": {
+          "name": "Extensión por encima en polea",
+          "tip": "De espaldas a la polea, codos junto a la cabeza, estire hacia arriba. Costillas abajo para proteger la espalda."
+        },
+        "extension-nuque-barre": {
+          "name": "Extensión tras nuca con barra",
+          "tip": "Baje la barra tras la cabeza flexionando solo los codos, sin abrirlos. Cuidado con hombros y zona lumbar."
+        },
+        "extension-nuque-un-bras": {
+          "name": "Extensión tras nuca a un brazo",
+          "tip": "Con el codo hacia el techo, baje la mancuerna tras la cabeza y estire. No fuerce el hombro. Cambie de lado."
+        },
+        "extension-nuque-elastique": {
+          "name": "Extensión tras nuca con banda elástica",
+          "tip": "Pise la banda, apunte los codos arriba y estire. Evite arquear la zona lumbar."
+        },
+        "kickback-triceps": {
+          "name": "Patada de tríceps con mancuerna",
+          "tip": "Inclinado, brazo pegado al costado, estire el antebrazo atrás. No balancee el hombro. Cambie de lado."
+        },
+        "kickback-triceps-poulie": {
+          "name": "Patada de tríceps en polea",
+          "tip": "Inclinado frente a la polea, codo alto y quieto, estire atrás. Evite girar. Cambie de lado."
+        },
+        "developpe-jm": {
+          "name": "Press JM",
+          "tip": "Baje la barra hacia la parte alta del pecho con los codos adelante y empuje. Exige mucho a los codos: empiece suave."
+        },
+        "developpe-tate": {
+          "name": "Press Tate",
+          "tip": "Tumbado, codos abiertos, baje las mancuernas al pecho y estire. Poco peso para cuidar los codos."
+        },
+        "developpe-serre-smith": {
+          "name": "Press cerrado en máquina Smith",
+          "tip": "Manos a la anchura de los hombros, codos pegados, empuje. No junte demasiado las manos, por las muñecas."
+        },
+        "extension-triceps-machine": {
+          "name": "Extensión de tríceps en máquina",
+          "tip": "Codos alineados con el eje, estire y vuelva despacio. Mantenga la espalda apoyada."
+        },
+        "dips-triceps": {
+          "name": "Fondos en paralelas para tríceps",
+          "tip": "Tronco vertical y codos atrás, baje hasta el ángulo recto. No más, para proteger los hombros."
+        },
+        "pompes-serrees": {
+          "name": "Flexiones con manos juntas",
+          "tip": "Manos bajo los hombros, codos junto al cuerpo, baje en bloque. No deje caer la cadera."
+        },
+        "pompes-sphinx": {
+          "name": "Flexiones esfinge",
+          "tip": "Parta sobre los antebrazos y empuje con las manos hasta estirar. Cuerpo alineado, sin subir los glúteos."
+        },
+        "extension-triceps-banc": {
+          "name": "Extensión de tríceps en apoyo",
+          "tip": "Manos en un apoyo firme, flexione los codos hasta pasar la cabeza por debajo y estire. Abdomen activo."
+        },
+        "extension-triceps-sangles": {
+          "name": "Extensión de tríceps en TRX",
+          "tip": "Inclinado sobre las cintas, flexione hacia la frente y estire. No deje caer la cadera."
+        },
+        "squat-avant": {
+          "name": "Sentadilla frontal",
+          "tip": "Barra sobre los hombros por delante, codos altos, baje erguido. Si los codos caen, quite peso."
+        },
+        "squat-bras-tendus": {
+          "name": "Sentadilla sobre la cabeza",
+          "tip": "Agarre ancho, brazos bloqueados arriba, baje despacio. Exige a los hombros: empiece con un palo."
+        },
+        "squat-zercher": {
+          "name": "Sentadilla Zercher",
+          "tip": "Barra en el pliegue de los codos, pegada al cuerpo, baje con la espalda recta. No redondee la zona lumbar."
+        },
+        "squat-barre-basse": {
+          "name": "Sentadilla con barra baja",
+          "tip": "Barra sobre la parte posterior de los hombros, cadera atrás y tronco inclinado. Apriete el abdomen, espalda recta."
+        },
+        "squat-boite": {
+          "name": "Sentadilla al cajón",
+          "tip": "Siéntese con control en el cajón sin relajar el abdomen y suba. No se deje caer."
+        },
+        "squat-pause": {
+          "name": "Sentadilla con pausa",
+          "tip": "Pare 2 o 3 segundos abajo sin perder tensión y suba. No se relaje y use menos peso."
+        },
+        "squat-landmine": {
+          "name": "Sentadilla landmine",
+          "tip": "Sujete el extremo de la barra en el pecho y baje entre los talones. Rodillas alineadas con los pies."
+        },
+        "squat-smith": {
+          "name": "Sentadilla en máquina Smith",
+          "tip": "Pies algo por delante de la barra, baje con la espalda recta. Ajuste los topes y no bloquee de golpe las rodillas."
+        },
+        "hack-squat": {
+          "name": "Sentadilla hack",
+          "tip": "Espalda y pelvis en el respaldo, baje hondo sin despegar los talones. Empuje sin bloquear de golpe las rodillas."
+        },
+        "squat-pendulaire": {
+          "name": "Sentadilla péndulo",
+          "tip": "Apoye bien espalda y hombros y baje mientras la pelvis siga pegada. No rebote abajo."
+        },
+        "kickback-sol": {
+          "name": "Patada de glúteo en cuadrupedia",
+          "tip": "Manos bajo los hombros, lleve el talón al techo sin arquear. Mantenga la cadera paralela al suelo. Cambie de lado."
+        },
+        "abduction-quatre-pattes": {
+          "name": "Hidrante",
+          "tip": "A cuatro patas, eleve la rodilla flexionada hacia un lado. Brazos firmes, sin cargar el cuerpo al otro lado. Cambie de lado."
+        },
+        "coquillage": {
+          "name": "Almeja",
+          "tip": "Tumbado de lado, pies juntos, abra la rodilla de arriba sin echar la cadera atrás. Cambie de lado."
+        },
+        "coquillage-elastique": {
+          "name": "Almeja con banda",
+          "tip": "Banda sobre las rodillas, abra despacio y cierre sin perder tensión. No mueva la pelvis. Cambie de lado."
+        },
+        "abduction-allonge": {
+          "name": "Abducción de cadera tumbado de lado",
+          "tip": "Suba la pierna de arriba estirada, algo hacia atrás y con la punta al frente. No gire la pelvis. Cambie de lado."
+        },
+        "abduction-poulie": {
+          "name": "Abducción de cadera en polea",
+          "tip": "Tobillera en la pierna exterior, sujétese y sepárela. No incline el torso para compensar. Cambie de lado."
+        },
+        "abduction-elastique-debout": {
+          "name": "Abducción de pie con banda",
+          "tip": "Banda en los tobillos, separe la pierna estirada con la cadera nivelada. Evite lanzarla. Cambie de lado."
+        },
+        "abduction-elastique-assis": {
+          "name": "Abducción sentado con banda",
+          "tip": "Sentado al borde, banda en las rodillas, sepárelas y vuelva despacio. No deje que los pies se deslicen."
+        },
+        "marche-laterale-elastique": {
+          "name": "Caminata lateral con banda",
+          "tip": "Rodillas flexionadas y banda tensa, dé pasos cortos de lado. No junte los pies ni balancee el torso."
+        },
+        "tirage-entre-jambes": {
+          "name": "Pull-through en polea",
+          "tip": "De espaldas a la polea, cuerda entre las piernas, lleve la cadera atrás y empuje. Brazos pasivos, espalda plana."
+        },
+        "swing-une-main": {
+          "name": "Swing con kettlebell a una mano",
+          "tip": "Impulse con la cadera, brazo suelto y sin girar el torso. Domine antes el swing a dos manos. Cambie de lado."
+        },
+        "swing-haltere": {
+          "name": "Swing con mancuerna",
+          "tip": "Sujete un extremo con las dos manos e impulse con la cadera. No redondee la espalda y agarre con firmeza."
+        },
+        "epaule-kettlebell": {
+          "name": "Cargada con kettlebell",
+          "tip": "Mantenga la pesa cerca y deje que rodee la muñeca sin golpear el antebrazo. Cambie de lado."
+        },
+        "fentes-croisees": {
+          "name": "Zancada de reverencia",
+          "tip": "Cruce una pierna por detrás y baje con la cadera al frente. No deje que la rodilla delantera gire. Cambie de lado."
+        },
+        "fentes-croisees-halteres": {
+          "name": "Zancada de reverencia con mancuernas",
+          "tip": "Mancuernas a los lados, torso erguido, cruce atrás con control. Use un recorrido cómodo para la rodilla."
+        },
+        "extension-inverse-banc": {
+          "name": "Hiperextensión inversa en banco",
+          "tip": "Abdomen sobre el banco, agárrese y suba las piernas hasta alinearlas. No las lance más arriba, cuide la zona lumbar."
+        },
+        "extension-inverse-machine": {
+          "name": "Reverse hyper en máquina",
+          "tip": "Cadera al borde del cojín, suba las piernas con los glúteos y frene la vuelta. Sin impulso y con poco peso al inicio."
+        },
+        "avion-hanche": {
+          "name": "Avión de cadera",
+          "tip": "A una pierna con el torso inclinado, abra y cierre la cadera despacio. Sujétese al principio. Cambie de lado."
+        },
+        "mollets-presse": {
+          "name": "Gemelos en prensa",
+          "tip": "Puntas en el borde inferior, empuje con los dedos y rodillas algo flexionadas. Mantenga puestos los seguros."
+        },
+        "mollets-smith": {
+          "name": "Gemelos en máquina Smith",
+          "tip": "Puntas sobre un taco, baje los talones y suba al máximo. No rebote abajo."
+        },
+        "mollets-barre": {
+          "name": "Elevación de talones con barra",
+          "tip": "Barra en los trapecios, suba recto de puntillas y haga una pausa. No se incline hacia delante."
+        },
+        "mollets-ane": {
+          "name": "Elevación de talones tipo burro",
+          "tip": "Torso inclinado y apoyado, carga sobre la cadera, estire bien y suba. Espalda plana y rodillas flexibles."
+        },
+        "mollets-haltere-une-jambe": {
+          "name": "Gemelo a una pierna con mancuerna",
+          "tip": "Mancuerna del lado que trabaja, otra mano apoyada, recorrido completo. No tuerza el tobillo. Cambie de lado."
+        },
+        "mollets-assis-halteres": {
+          "name": "Gemelos sentado con mancuernas",
+          "tip": "Sentado, mancuernas cerca de las rodillas, eleve los talones y baje despacio. No haga rebotar las pesas."
+        },
+        "mollets-kettlebell": {
+          "name": "Elevación de talones con kettlebell",
+          "tip": "Pesa en el pecho o a un lado, suba alto de puntillas. Tobillos rectos y sin balancearse."
+        },
+        "mollets-elastique": {
+          "name": "Flexión plantar con banda",
+          "tip": "Sentado, piernas estiradas, banda bajo el antepié, apunte los dedos y vuelva despacio. Sujete bien la banda."
+        },
+        "mollets-genoux-flechis": {
+          "name": "Elevación de talones con rodillas flexionadas",
+          "tip": "Rodillas dobladas y quietas, suba de puntillas para trabajar el sóleo. No estire las piernas al subir."
+        },
+        "mollets-tenus": {
+          "name": "Isométrico de puntillas",
+          "tip": "Suba alto de puntillas y mantenga con los tobillos rectos, cerca de un apoyo. No cargue en los dedos pequeños."
+        },
+        "mollets-sautes": {
+          "name": "Saltos pogo",
+          "tip": "Haga saltitos rápidos y elásticos, tobillos firmes y rodillas apenas flexionadas. No caiga pesado sobre los talones."
+        },
+        "marche-valise": {
+          "name": "Paseo del maletín",
+          "tip": "Con peso en una sola mano, camine erguido con los hombros nivelados. No se incline. Cambie de lado."
+        },
+        "souleve-valise": {
+          "name": "Peso muerto maletín",
+          "tip": "Pesa rusa junto al pie, cadera atrás y espalda plana, levántese sin inclinarse ni girar. Cambie de lado."
+        },
+        "moulin-kettlebell": {
+          "name": "Molino con pesa rusa",
+          "tip": "Brazo estirado arriba, mirada en la pesa, saque la cadera y baje la otra mano. Avanzado: muy poco peso. Cambie de lado."
+        },
+        "superman": {
+          "name": "Superman",
+          "tip": "Boca abajo, eleve brazos y piernas unos centímetros y baje. Mire al suelo y no fuerce el arco lumbar."
+        },
+        "superman-alterne": {
+          "name": "Superman alterno",
+          "tip": "Boca abajo, eleve un brazo y la pierna contraria y cambie. Alárguese lejos más que subir alto."
+        },
+        "superman-tenu": {
+          "name": "Superman isométrico",
+          "tip": "Boca abajo, eleve brazos y piernas y mantenga respirando. Altura moderada, sin dolor lumbar."
+        },
+        "chien-oiseau": {
+          "name": "Pájaro-perro",
+          "tip": "A cuatro patas, estire un brazo y la pierna contraria, pause y alterne. La cadera no debe girar."
+        },
+        "good-morning-poids-corps": {
+          "name": "Buenos días sin peso",
+          "tip": "Manos tras la nuca, lleve la cadera atrás con la espalda plana y vuelva a subir. No encorve la columna."
+        },
+        "good-morning-elastique": {
+          "name": "Buenos días con banda elástica",
+          "tip": "Banda bajo los pies y sobre la parte alta de la espalda, incline desde la cadera. No la apoye en el cuello."
+        },
+        "good-morning-smith": {
+          "name": "Buenos días en multipower",
+          "tip": "Barra en los trapecios y rodillas suaves, lleve la cadera atrás con la espalda plana. Poco peso: exige las lumbares."
+        },
+        "extension-ghd": {
+          "name": "Extensión lumbar en GHD",
+          "tip": "Cadera en las almohadillas, baje el tronco y suba hasta la horizontal. No pase de la línea recta."
+        },
+        "extension-lombaire-machine": {
+          "name": "Extensión lumbar en máquina",
+          "tip": "Sentado y sujeto, empuje el respaldo hacia atrás con suavidad. Sin tirones ni ir demasiado lejos."
+        },
+        "extension-lombaire-ballon": {
+          "name": "Extensión lumbar en fitball",
+          "tip": "Vientre sobre el balón y pies firmes, suba el pecho hasta alinear el cuerpo. No se arquee al subir."
+        },
+        "tenue-lombaire-banc": {
+          "name": "Isométrico de Sorensen",
+          "tip": "Cadera en el apoyo, cuerpo horizontal y brazos cruzados. Pare en cuanto pierda la línea recta."
+        },
+        "enroulement-jefferson": {
+          "name": "Curl Jefferson",
+          "tip": "Sobre un cajón, enrolle la columna vértebra a vértebra y suba igual. Solo avanzados: carga mínima y sin dolor."
+        },
+        "shrug-poulie": {
+          "name": "Encogimientos en polea baja",
+          "tip": "Brazos rectos, suba los hombros hacia las orejas y baje despacio. No los haga girar."
+        },
+        "shrug-machine": {
+          "name": "Encogimientos en máquina",
+          "tip": "Ajuste la altura, encoja los hombros sin doblar los codos y haga una pausa arriba."
+        },
+        "shrug-smith": {
+          "name": "Encogimientos en multipower",
+          "tip": "Barra delante de los muslos, suba los hombros en vertical. Cabeza neutra, sin adelantar el mentón."
+        },
+        "shrug-kettlebell": {
+          "name": "Encogimientos con pesas rusas",
+          "tip": "Una pesa en cada mano a los costados, encoja bien los hombros. Evite inclinarse adelante."
+        },
+        "shrug-elastique": {
+          "name": "Encogimientos con banda elástica",
+          "tip": "Pise la banda, sujete los extremos, encoja los hombros y frene la bajada."
+        },
+        "shrug-barre-derriere": {
+          "name": "Encogimientos con barra por detrás",
+          "tip": "Barra tras los muslos, palmas atrás, encoja los hombros. Peso moderado para no forzar la parte anterior del hombro."
+        },
+        "shrug-trap-bar": {
+          "name": "Encogimientos con barra hexagonal",
+          "tip": "En el centro, agarre neutro, suba los hombros en vertical. No haga trampa flexionando las rodillas."
+        },
+        "shrug-banc-incline": {
+          "name": "Encogimientos en banco inclinado",
+          "tip": "Pecho apoyado y brazos colgando, encoja los hombros juntando los omóplatos. No despegue el pecho."
+        },
+        "elevations-y-halteres": {
+          "name": "Elevaciones en Y en banco inclinado",
+          "tip": "Pecho en el banco, suba los brazos en Y con los pulgares arriba. Muy poco peso y sin encoger hombros."
+        },
+        "elevations-t-allonge": {
+          "name": "Elevaciones en T boca abajo",
+          "tip": "Brazos en cruz y pulgares arriba, elévelos juntando los omóplatos. No levante la cabeza."
+        },
+        "elevations-w-allonge": {
+          "name": "Elevaciones en W boca abajo",
+          "tip": "Codos doblados cerca de las costillas, forme una W y lleve los omóplatos abajo. Sin tirones."
+        },
+        "glissement-mur": {
+          "name": "Deslizamientos en la pared",
+          "tip": "Espalda, codos y muñecas en la pared, deslice los brazos arriba. Pare antes de arquearse o forzar los hombros."
+        },
+        "pompes-scapulaires": {
+          "name": "Flexiones escapulares",
+          "tip": "En plancha con brazos rectos, junte los omóplatos y luego empuje el suelo. No doble los codos."
+        },
+        "yoga-respiration-ujjayi": {
+          "name": "Respiración ujjayi (oceánica)",
+          "tip": "Cierre un poco la garganta y respire lento por la nariz con un suave sonido de ola. No apriete demasiado."
+        },
+        "yoga-respiration-alternee": {
+          "name": "Respiración alterna por las fosas nasales",
+          "tip": "Sentado, tape una fosa con el pulgar, inspire, cambie y espire por la otra. Con suavidad, sin retener el aire."
+        },
+        "yoga-respiration-abeille": {
+          "name": "Respiración de la abeja",
+          "tip": "Sentado, tape suavemente los oídos y espire zumbando con la boca cerrada. No meta los dedos en el oído."
+        },
+        "yoga-tailleur": {
+          "name": "Postura fácil",
+          "tip": "Cruce las piernas, use un cojín si hace falta y alargue la columna. No hunda la zona lumbar."
+        },
+        "yoga-diamant": {
+          "name": "Postura del diamante",
+          "tip": "Siéntese sobre los talones, rodillas juntas y espalda erguida. Ponga un cojín si las rodillas molestan."
+        },
+        "yoga-heros": {
+          "name": "Postura del héroe",
+          "tip": "Siéntese entre los pies con las rodillas juntas, sobre un bloque si hace falta. Nunca fuerce las rodillas."
+        },
+        "yoga-demi-lotus": {
+          "name": "Medio loto",
+          "tip": "Apoye un pie en el muslo contrario rotando desde la cadera. No tire de la rodilla. Cambie de lado."
+        },
+        "yoga-lotus": {
+          "name": "Postura del loto",
+          "tip": "Cada pie sobre el muslo contrario, solo con la cadera bien abierta. Deshaga la postura ante la mínima molestia de rodilla."
+        },
+        "yoga-lion": {
+          "name": "Postura del león",
+          "tip": "De rodillas, manos en los muslos, espire con fuerza, boca abierta y lengua fuera. No fuerce mandíbula ni garganta."
+        },
+        "yoga-orteils": {
+          "name": "Sentado sobre los dedos de los pies",
+          "tip": "De rodillas, apoye los dedos y siéntese poco a poco en los talones. Descargue con las manos si es intenso."
+        },
+        "yoga-flexion-laterale-assise": {
+          "name": "Flexión lateral sentada",
+          "tip": "Con las piernas cruzadas y una mano en el suelo, arquee el otro brazo. No levante los glúteos. Cambie de lado."
+        },
+        "yoga-table-equilibre": {
+          "name": "Mesa en equilibrio",
+          "tip": "A cuatro patas, extienda un brazo y la pierna contraria con la cadera nivelada. No arquee la espalda. Cambie de lado."
+        },
+        "yoga-fil-aiguille": {
+          "name": "Enhebrar la aguja",
+          "tip": "A cuatro patas, deslice un brazo bajo el otro y apoye el hombro. No cargue el cuello. Cambie de lado."
+        },
+        "yoga-chiot": {
+          "name": "Postura del cachorro",
+          "tip": "Cadera sobre las rodillas, avance las manos y deje caer el pecho. No comprima los hombros."
+        },
+        "yoga-enfant-lateral": {
+          "name": "Postura del niño con estiramiento lateral",
+          "tip": "Desde la postura del niño, lleve las manos a un lado y la cadera opuesta al talón. Sin forzar, cambie de lado."
+        },
+        "yoga-porte": {
+          "name": "Postura de la puerta",
+          "tip": "De rodillas con una pierna estirada al lado, inclínese sobre ella con el brazo arriba. No se venza adelante. Cambie de lado."
+        },
+        "yoga-montagne": {
+          "name": "Postura de la montaña",
+          "tip": "Pies bien arraigados, muslos activos, hombros sueltos y coronilla hacia arriba. No bloquee las rodillas."
+        },
+        "yoga-bras-leves": {
+          "name": "Saludo hacia arriba",
+          "tip": "Desde la montaña, suba los brazos junto a las orejas, costillas recogidas. No arquee ni encoja los hombros."
+        },
+        "yoga-croissant-debout": {
+          "name": "Media luna de pie con flexión lateral",
+          "tip": "Brazos arriba y manos unidas, inclínese al lado empujando la cadera al contrario. No gire el torso. Cambie de lado."
+        },
+        "yoga-arc-debout": {
+          "name": "Extensión hacia atrás de pie",
+          "tip": "Manos en la cadera, adelante un poco la pelvis y abra el pecho. No hunda el cuello ni la zona lumbar."
+        },
+        "yoga-pince-debout": {
+          "name": "Flexión hacia delante de pie",
+          "tip": "Flexione desde la cadera, rodillas suaves y cuello suelto. No fuerce la zona lumbar y suba despacio."
+        },
+        "yoga-demi-pince": {
+          "name": "Media flexión de pie",
+          "tip": "Manos en las espinillas, alargue la espalda plana mirando al suelo. No la curve ni levante demasiado la cabeza."
+        },
+        "yoga-poupee-chiffon": {
+          "name": "Muñeca de trapo",
+          "tip": "Inclinado y con rodillas flexionadas, sujete los codos y deje colgar la cabeza. Balancéese suave y suba sin tirones."
+        },
+        "yoga-mains-sous-pieds": {
+          "name": "Postura de manos bajo los pies",
+          "tip": "Deslice las palmas bajo las plantas, rodillas flexionadas, y alargue la espalda. No tire con la zona lumbar."
+        },
+        "yoga-guerrier-1": {
+          "name": "Guerrero I",
+          "tip": "Rodilla delantera flexionada, talón trasero apoyado, cadera al frente y brazos arriba. No meta la rodilla. Cambie de lado."
+        },
+        "yoga-guerrier-3": {
+          "name": "Guerrero III",
+          "tip": "Sobre una pierna, incline el torso y eleve la otra hasta la horizontal. Cadera nivelada, apóyese si hace falta. Cambie de lado."
+        },
+        "yoga-guerrier-inverse": {
+          "name": "Guerrero invertido",
+          "tip": "Desde guerrero II, mano trasera en la pierna y brazo delantero arriba y atrás. No pierda la flexión de la rodilla. Cambie de lado."
+        },
+        "yoga-guerrier-humble": {
+          "name": "Guerrero humilde",
+          "tip": "Manos entrelazadas atrás, incline el torso por dentro de la rodilla. Baje despacio sin forzar cuello ni hombros. Cambie de lado."
+        },
+        "yoga-angle-lateral": {
+          "name": "Ángulo lateral extendido",
+          "tip": "Rodilla flexionada, antebrazo en el muslo o mano al suelo y brazo sobre la oreja. No se hunda. Cambie de lado."
+        },
+        "yoga-marichi-1": {
+          "name": "Marichi A, flexión adelante",
+          "tip": "Pie cerca del glúteo, rodee la espinilla con los brazos y flexiónese sobre la pierna estirada. Sin enlace, manos al suelo. Cambie de lado."
+        },
+        "yoga-marichi-3": {
+          "name": "Marichi C, torsión",
+          "tip": "Rodilla flexionada y pie junto al glúteo, codo contrario por fuera y gire alargando la columna. Cuide las lumbares. Cambie de lado."
+        },
+        "yoga-bharadvaja": {
+          "name": "Torsión de Bharadvaja",
+          "tip": "Sentado con las piernas plegadas a un lado, gire el tronco al otro. Mantenga el cuello alineado sin forzar la cabeza. Cambie de lado."
+        },
+        "yoga-demi-bateau": {
+          "name": "Medio barco",
+          "tip": "Sobre los isquiones, eleve las piernas flexionadas con las espinillas paralelas al suelo. Pecho alto, sin redondear la espalda."
+        },
+        "yoga-corbeau": {
+          "name": "Postura del cuervo",
+          "tip": "Manos al suelo, rodillas sobre los brazos flexionados, incline hacia delante mirando al frente. Ponga un cojín y caliente las muñecas."
+        },
+        "yoga-grue": {
+          "name": "Postura de la grulla",
+          "tip": "Como el cuervo pero con brazos estirados: rodillas cerca de las axilas y espalda redonda. Avanzada: domine antes el cuervo."
+        },
+        "yoga-corbeau-lateral": {
+          "name": "Cuervo lateral",
+          "tip": "En cuclillas, gire y apoye ambas rodillas en un brazo, luego incline. Avanzada: cojín delante y muñecas calientes. Cambie de lado."
+        },
+        "yoga-pression-epaules": {
+          "name": "Presión sobre los hombros",
+          "tip": "Muslos altos sobre los brazos, manos al suelo, despegue la pelvis y cruce los tobillos. Avanzada: cuide muñecas y hombros."
+        },
+        "yoga-luciole": {
+          "name": "Postura de la luciérnaga",
+          "tip": "Piernas sobre la parte posterior de los brazos, empuje y estire las rodillas. Avanzada: prepare antes caderas y muñecas."
+        },
+        "yoga-huit-angles": {
+          "name": "Postura de los ocho ángulos",
+          "tip": "Una pierna sobre el brazo, tobillos cruzados, flexione los codos e incline. No baje los hombros más que los codos. Cambie de lado."
+        },
+        "yoga-koundinya-1": {
+          "name": "Koundinya I en torsión",
+          "tip": "Desde el cuervo lateral, estire una pierna delante y otra atrás. Muy avanzada: cojín delante y hombros calientes. Cambie de lado."
+        },
+        "yoga-koundinya-2": {
+          "name": "Koundinya II",
+          "tip": "Desde una zancada, pierna delantera sobre el brazo, flexione codos y eleve la trasera. Muy avanzada: empiece con ese pie apoyado. Cambie de lado."
+        },
+        "yoga-pigeon-volant": {
+          "name": "Paloma voladora",
+          "tip": "Tobillo sobre el brazo, incline el cuerpo y estire la pierna trasera. Avanzada: cojín delante, caderas y muñecas calientes. Cambie de lado."
+        },
+        "yoga-balance": {
+          "name": "Postura de la balanza",
+          "tip": "En loto o piernas cruzadas, manos junto a las caderas, eleve la pelvis. Hombros bajos; unos bloques bajo las manos ayudan."
+        },
+        "yoga-paon": {
+          "name": "Postura del pavo real",
+          "tip": "Codos contra el abdomen, incline hasta despegar las piernas. Avanzada: evítela en el embarazo o con muñecas débiles."
+        },
+        "yoga-chandelle": {
+          "name": "Postura sobre los hombros",
+          "tip": "Piernas verticales, manos en la espalda, peso en los hombros, nunca en el cuello. No gire la cabeza; use una manta."
+        },
+        "yoga-demi-chandelle": {
+          "name": "Media vela",
+          "tip": "Eleve las piernas y sostenga la pelvis con las manos, codos en el suelo. No gire la cabeza y baje despacio."
+        },
+        "yoga-charrue": {
+          "name": "Postura del arado",
+          "tip": "Desde la vela, lleve los pies detrás de la cabeza con la espalda sostenida. Proteja el cuello: cabeza quieta, pare si hay presión."
+        },
+        "yoga-genoux-oreilles": {
+          "name": "Rodillas a las orejas",
+          "tip": "Desde el arado, flexione las rodillas junto a las orejas y redondee la espalda. El cuello sufre: sin peso y con la cabeza quieta."
+        },
+        "yoga-sur-la-tete": {
+          "name": "Parada de cabeza",
+          "tip": "Manos entrelazadas tras la cabeza, empuje con los antebrazos antes de subir. Avanzada: aprenda con profesor sin aplastar el cuello."
+        },
+        "yoga-trepied": {
+          "name": "Parada de cabeza en trípode",
+          "tip": "Cabeza y manos en triángulo, codos en ángulo recto, rodillas a los brazos y suba. Carga el cuello: practique junto a una pared."
+        },
+        "yoga-avant-bras": {
+          "name": "Equilibrio sobre antebrazos",
+          "tip": "Codos al ancho de hombros, empuje el suelo y suba una pierna y luego otra. Practique en la pared sin hundir los hombros."
+        },
+        "yoga-equilibre-mains": {
+          "name": "Parada de manos",
+          "tip": "Manos al ancho de hombros, brazos firmes, active el abdomen y suba. Caliente muñecas, use la pared y aprenda a salir de lado."
+        },
+        "yoga-scorpion": {
+          "name": "Postura del escorpión",
+          "tip": "Desde el equilibrio sobre antebrazos, arquee y acerque los pies a la cabeza. Muy avanzada: exige mucho a las lumbares, hágalo con guía."
+        },
+        "yoga-jambes-au-mur": {
+          "name": "Piernas en la pared",
+          "tip": "Glúteos cerca de la pared, piernas verticales apoyadas y brazos sueltos. Aleje un poco la cadera si tira demasiado."
+        },
+        "yoga-genoux-poitrine": {
+          "name": "Rodillas al pecho",
+          "tip": "Boca arriba, abrace las rodillas y balancéese suavemente. Deje la cabeza en el suelo sin tensar el cuello."
+        },
+        "yoga-liberation-vents": {
+          "name": "Una rodilla al pecho",
+          "tip": "Tumbado, sujete una rodilla contra el pecho con la otra pierna estirada. Hombros relajados. Cambie de lado."
+        },
+        "yoga-jambe-tendue-allonge": {
+          "name": "Mano al dedo gordo tumbado",
+          "tip": "Boca arriba, eleve una pierna con una cinta o los dedos. Pelvis en el suelo y flexione la rodilla si hace falta. Cambie de lado."
+        },
+        "yoga-pigeon-allonge": {
+          "name": "Paloma tumbada",
+          "tip": "Boca arriba, cruce un tobillo sobre la rodilla contraria y acerque el muslo. Cabeza y pelvis en el suelo. Cambie de lado."
+        },
+        "yoga-bebe-heureux": {
+          "name": "Bebé feliz",
+          "tip": "Boca arriba, sujete el borde de los pies y lleve las rodillas hacia las axilas. Lumbares en el suelo, sin tirar fuerte."
+        },
+        "yoga-papillon-allonge": {
+          "name": "Mariposa tumbada",
+          "tip": "Boca arriba, plantas juntas, deje abrir las rodillas. Ponga cojines bajo los muslos si tira la cara interna."
+        },
+        "yoga-torsion-allongee": {
+          "name": "Torsión tumbada",
+          "tip": "Boca arriba, deje caer las rodillas a un lado, brazos en cruz. Priorice los hombros en el suelo sin forzar. Cambie de lado."
+        },
+        "yoga-banane": {
+          "name": "Postura de la banana",
+          "tip": "Tumbado con los brazos arriba, lleve pies y manos al mismo lado formando un arco. No despegue las caderas. Cambie de lado."
+        },
+        "yoga-crocodile": {
+          "name": "Postura del cocodrilo",
+          "tip": "Boca abajo, frente sobre las manos, piernas separadas y sueltas. Respire con el abdomen sin tensar cuello ni glúteos."
+        },
+        "yoga-pont-soutenu": {
+          "name": "Puente con apoyo",
+          "tip": "Eleve la pelvis, coloque un bloque bajo el sacro y relájese. Nunca bajo las lumbares; retírelo antes de bajar."
+        },
+        "yoga-poisson-soutenu": {
+          "name": "Pez con apoyo",
+          "tip": "Recuéstese sobre un cojín bajo la parte alta de la espalda, cabeza apoyada y brazos abiertos. No deje el cuello colgando."
+        },
+        "yoga-salutation-soleil-a": {
+          "name": "Saludo al sol A",
+          "tip": "Encadene montaña, flexión, plancha, chaturanga, perro arriba y perro abajo al ritmo de la respiración. Apoye las rodillas si lo necesita."
+        },
+        "yoga-salutation-soleil-b": {
+          "name": "Saludo al sol B",
+          "tip": "Como la A, añadiendo la silla y el guerrero uno a cada lado. Alinee la rodilla delantera y baje el ritmo si pierde la forma."
+        },
+        "yoga-salutation-lune": {
+          "name": "Saludo a la luna",
+          "tip": "Encadene suavemente inclinaciones laterales, diosa, triángulo y zancadas hacia ambos lados. Ritmo lento y sin rebotes."
         }
       },
       "muscle_pectoraux": "Pecho",

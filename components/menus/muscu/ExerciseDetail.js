@@ -7,7 +7,7 @@ import { useMuscu } from './MuscuContext';
 import { Sheet, MuscleTag, MUSCLE_TINT, Stat, muscleColor, A, TYPE } from './kit';
 import { RAYON, ESPACE } from '../../ui/marche';
 import { exerciseHistory, records } from '../../../lib/menus/muscuTraining';
-import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { exerciseById, iconeExercice } from '../../../lib/menus/muscuExercises';
 import { animFor } from '../../../lib/menus/muscuAnim';
 import AnimLoop from './AnimLoop';
 import { creerStyles } from '../../ui/apparence';
@@ -52,12 +52,12 @@ export default function ExerciseDetail({ exId, visible, onClose, footer }) {
         <View style={{ paddingBottom: 16 }}>
           {anim ? (
             <AnimLoop anim={anim} playing={visible} radius={22} style={s.anim} />
-          ) : ex.custom ? (
-            // Exercice personnel : pas d'animation, une icône sobre à la place.
+          ) : (
+            // Pas d'animation : une icône sobre à la place.
             <View style={[s.persoIcone, { backgroundColor: (MUSCLE_TINT[ex.muscle] || [A.greenPale])[0] }]}>
-              <Ionicons name="barbell-outline" size={40} color={color} />
+              <Ionicons name={iconeExercice(ex)} size={40} color={color} />
             </View>
-          ) : null}
+          )}
           <View style={s.tags}>
             <MuscleTag muscle={ex.muscle} label={muscleName(ex.muscle)} />
             {(ex.also || []).map((m) => (
