@@ -3042,6 +3042,2426 @@
         "yoga-savasana": {
           "name": "Savasana",
           "tip": "Lig op uw rug, armen ontspannen, handpalmen omhoog. Sluit uw ogen en adem rustig."
+        },
+        "developpe-decline-barre": {
+          "name": "Decline bankdrukken met barbell",
+          "tip": "Zet uw voeten vast en laat de stang naar de onderborst zakken. Laat hem niet richting uw nek afdrijven."
+        },
+        "developpe-decline-halteres": {
+          "name": "Decline press met dumbbells",
+          "tip": "Druk boven de onderborst uit en zak gecontroleerd. Laat de dumbbells na de set niet zomaar vallen."
+        },
+        "developpe-couche-prise-neutre": {
+          "name": "Dumbbell press met neutrale greep",
+          "tip": "Handpalmen naar elkaar, ellebogen dicht bij het lichaam, recht omhoog drukken. Laat de ellebogen niet uitwaaieren."
+        },
+        "developpe-couche-unilateral": {
+          "name": "Eenarmig dumbbell bankdrukken",
+          "tip": "Span de romp aan en druk met één arm zonder dat uw heupen draaien, wissel dan van kant. Begin licht."
+        },
+        "developpe-sol-barre": {
+          "name": "Floor press met barbell",
+          "tip": "Zak liggend op de grond tot uw bovenarmen zacht neerkomen en druk dan uit. Laat de ellebogen niet op de vloer klappen."
+        },
+        "developpe-sol-halteres": {
+          "name": "Floor press met dumbbells",
+          "tip": "Knieën gebogen, ellebogen ongeveer 45 graden van de romp, pauzeer kort op de vloer. Veer niet terug."
+        },
+        "developpe-serre-halteres": {
+          "name": "Dumbbell squeeze press",
+          "tip": "Duw de dumbbells bij het uitdrukken en zakken stevig tegen elkaar. Laat die spanning niet verslappen."
+        },
+        "developpe-couche-pause": {
+          "name": "Bankdrukken met pauze",
+          "tip": "Leg de stang op de borst, houd een tot twee seconden vast met spanning en druk uit. Ontspan onderaan niet."
+        },
+        "developpe-couche-prise-inversee": {
+          "name": "Bankdrukken met onderhandse greep",
+          "tip": "Handpalmen naar u toe, duimen om de stang, laat iemand helpen bij het uit het rek tillen. Begin niet zwaar."
+        },
+        "developpe-couche-smith": {
+          "name": "Bankdrukken in de Smith machine",
+          "tip": "Zet de bank zo dat de stang midden op de borst uitkomt en stel de stops in. Houd uw polsen recht."
+        },
+        "developpe-incline-smith": {
+          "name": "Incline press in de Smith machine",
+          "tip": "Zet de rugleuning op ongeveer 30 graden en zak naar de bovenborst. Te steil belast vooral de schouders."
+        },
+        "developpe-incline-machine": {
+          "name": "Convergerende incline chest press",
+          "tip": "Handvatten ter hoogte van de bovenborst, rug tegen het kussen. Klap de ellebogen niet hard op slot."
+        },
+        "developpe-decline-machine": {
+          "name": "Decline chest press machine",
+          "tip": "Handvatten op de hoogte van de onderborst, schouders naar achteren, druk naar voren en omlaag. Rug tegen het kussen."
+        },
+        "developpe-poulie": {
+          "name": "Staande cable chest press",
+          "tip": "Eén voet voor, romp aangespannen, duw de handvatten naar voren tot ze samenkomen. Maak geen holle rug."
+        },
+        "developpe-couche-kettlebell": {
+          "name": "Kettlebell bankdrukken",
+          "tip": "Polsen recht, de bal rust tegen de onderarm, ellebogen op 45 graden. Pak en leg de gewichten voorzichtig weg."
+        },
+        "ecarte-incline-halteres": {
+          "name": "Incline dumbbell fly",
+          "tip": "Ellebogen licht gebogen, open de armen in een boog tot u rek voelt. Zak niet onder schouderhoogte."
+        },
+        "ecarte-decline-halteres": {
+          "name": "Decline dumbbell fly",
+          "tip": "Voeten vast, open de armen in een boog en sluit ze boven de onderborst. Houd het licht voor uw schouders."
+        },
+        "ecarte-sol-halteres": {
+          "name": "Dumbbell fly op de vloer",
+          "tip": "Open liggend de armen tot de ellebogen de vloer raken en sluit weer. Laat de armen niet vallen."
+        },
+        "ecarte-poulie-basse": {
+          "name": "Low-to-high cable fly",
+          "tip": "Begin met de handen laag en beweeg in een boog omhoog tot borsthoogte. Trek de schouders niet op."
+        },
+        "ecarte-poulie-haute": {
+          "name": "High-to-low cable fly",
+          "tip": "Leun iets naar voren en breng de handen omlaag voor de heupen. Houd de ellebooghoek gelijk en zwaai niet."
+        },
+        "ecarte-poulie-couche": {
+          "name": "Liggende cable fly",
+          "tip": "Zet de bank midden tussen de lage katrollen en breng de armen boven de borst samen. Rem de weg terug af."
+        },
+        "ecarte-elastique": {
+          "name": "Fly met weerstandsband",
+          "tip": "Veranker de band achter u en sluit de bijna gestrekte armen voor de borst. Laat u niet terugtrekken."
+        },
+        "ecarte-anneaux": {
+          "name": "Ring fly",
+          "tip": "Houd uw lichaam strak, open de armen met zachte ellebogen en sluit. Zwaar voor de schouders: begin bijna rechtop."
+        },
+        "presse-svend": {
+          "name": "Svend press",
+          "tip": "Klem het gewicht tussen de handpalmen en strek de armen vanaf de borst. Houd de schouders laag en blijf knijpen."
+        },
+        "pompes-larges": {
+          "name": "Brede push-ups",
+          "tip": "Handen ruim breder dan de schouders, lichaam in één lijn. Steek de ellebogen niet haaks uit en zak niet door."
+        },
+        "pompes-inclinees": {
+          "name": "Incline push-ups",
+          "tip": "Handen op een stevige bank, breng de borst met een recht lichaam naar de rand. Knik niet in de heupen."
+        },
+        "pompes-mur": {
+          "name": "Muur push-ups",
+          "tip": "Handen op schouderhoogte tegen de muur, voeten naar achteren, breng de borst als één geheel. Steek het hoofd niet vooruit."
+        },
+        "pompes-lestees": {
+          "name": "Verzwaarde push-ups",
+          "tip": "Gesp een vest of rugzak hoog op de rug en span de buik aan. Stop zodra uw onderrug doorzakt."
+        },
+        "pompes-elastique": {
+          "name": "Push-ups met weerstandsband",
+          "tip": "Band over de bovenrug, vastgeklemd onder de handpalmen. Druk helemaal uit en let dat hij niet naar de nek schuift."
+        },
+        "pompes-poignees": {
+          "name": "Push-ups op handgrepen",
+          "tip": "Zet de grepen stevig neer, polsen recht, en zak met de borst ertussen. Forceer de diepte niet als de schouder trekt."
+        },
+        "pompes-anneaux": {
+          "name": "Ring push-ups",
+          "tip": "Plankhouding, ringen dicht bij de ribben, draai ze bovenaan iets naar buiten. Haast u niet en beheers het wiebelen."
+        },
+        "pompes-claquees": {
+          "name": "Klap push-ups",
+          "tip": "Zet explosief af, klap en land met gebogen ellebogen. Beheers eerst gewone push-ups: de polsen vangen de klap op."
+        },
+        "pompes-spiderman": {
+          "name": "Spiderman push-ups",
+          "tip": "Trek tijdens het zakken een knie naar de elleboog aan dezelfde kant en wissel van kant. Laat de heupen niet zakken."
+        },
+        "pompes-rotation": {
+          "name": "T push-ups",
+          "tip": "Draai bovenaan open en reik met één arm naar het plafond, wissel dan van kant. Houd de steunschouder boven de hand."
+        },
+        "pompes-decalees": {
+          "name": "Push-ups met verspringende handen",
+          "tip": "Eén hand voor en één achter, druk met rechte heupen en wissel dan de handen. Draai de romp niet mee."
+        },
+        "pompes-hindoues": {
+          "name": "Hindu push-ups",
+          "tip": "Start met de heupen hoog, duik met de borst vlak over de vloer en kom omhoog. Ga rustig en forceer de onderrug niet."
+        },
+        "pompes-une-main": {
+          "name": "Eenarmige push-ups",
+          "tip": "Voeten wijd, hand onder de schouder, volledig aanspannen en wissel van kant. Gevorderd: bouw eerst schuin op."
+        },
+        "pompes-pseudo-planche": {
+          "name": "Pseudo planche push-ups",
+          "tip": "Handen bij de taille, vingers naar buiten, schouders vóór de handen. Leun geleidelijk verder om polsen en schouders te sparen."
+        },
+        "pompes-lentes": {
+          "name": "Trage push-ups",
+          "tip": "Zak in drie tot vijf seconden tot vlak boven de vloer en druk krachtig op. Laat de heupen niet doorhangen."
+        },
+        "pompes-tenues": {
+          "name": "Push-up onderaan vasthouden",
+          "tip": "Houd de borst net boven de vloer, ellebogen dicht bij het lichaam en buik strak. Blijf ademen."
+        },
+        "dips-lestes": {
+          "name": "Verzwaarde dips",
+          "tip": "Maak de dipriem goed vast, leun iets voorover en zak tot een rechte hoek. Dieper belast de schouders te veel."
+        },
+        "dips-machine": {
+          "name": "Ondersteunde dips op de machine",
+          "tip": "Meer tegengewicht geeft meer hulp. Kniel op het kussen, houd de schouders laag en beweeg gecontroleerd."
+        },
+        "dips-anneaux": {
+          "name": "Ring dips",
+          "tip": "Sta eerst stabiel met gestrekte armen, ringen dicht bij u, en zak dan. Zwaar voor de schouders: beheers eerst bardips."
+        },
+        "tractions-larges": {
+          "name": "Brede pull-ups",
+          "tip": "Grijp breder dan de schouders en trek de ellebogen naar de ribben. Trek nooit achter de nek en zwaai niet."
+        },
+        "tractions-neutres": {
+          "name": "Pull-ups met neutrale greep",
+          "tip": "Handpalmen naar elkaar, begin met gestrekte armen en breng de kin boven de handen. Trek de schouders niet op."
+        },
+        "tractions-lestees": {
+          "name": "Verzwaarde pull-ups",
+          "tip": "Gewicht aan de riem, romp strak, trek zonder zwaaien en zak langzaam. Verzwaar pas bij nette herhalingen."
+        },
+        "tractions-commando": {
+          "name": "Commando pull-ups",
+          "tip": "Zijwaarts onder de stang, handen achter elkaar, trek het hoofd afwisselend links en rechts langs. Wissel ook de voorste hand."
+        },
+        "tractions-archer": {
+          "name": "Archer pull-ups",
+          "tip": "Brede greep, trek naar één hand terwijl de andere arm bijna gestrekt blijft, wissel van kant. Gevorderd: spaar de ellebogen."
+        },
+        "tractions-equerre": {
+          "name": "L-sit pull-ups",
+          "tip": "Houd de benen gestrekt vooruit en trek zonder ze te laten zakken. Buig de knieën als heupen of onderrug het zwaar hebben."
+        },
+        "tractions-serviette": {
+          "name": "Handdoek pull-ups",
+          "tip": "Hang stevige handdoeken over de stang, knijp hard en trek de ellebogen omlaag. Controleer de stof en stop voor u wegglijdt."
+        },
+        "tractions-poitrine": {
+          "name": "Chest-to-bar pull-ups",
+          "tip": "Trek krachtig met open borst, ellebogen naar achteren, tot u de stang raakt. Niet schoppen of de kin reiken."
+        },
+        "tractions-tenues": {
+          "name": "Vasthouden met kin boven de stang",
+          "tip": "Stap omhoog en houd de kin boven de stang, schouders laag en buik strak. Zak langzaam in plaats van los te laten."
+        },
+        "tractions-anneaux": {
+          "name": "Ring pull-ups",
+          "tip": "Laat de ringen vrij meedraaien, ellebogen naar de ribben. Houd spanning zodat u niet gaat slingeren."
+        },
+        "tractions-machine-assistees": {
+          "name": "Ondersteunde pull-ups op de machine",
+          "tip": "Kies genoeg hulp voor volledige herhalingen, borst naar de stang. Laat u onderaan niet vallen."
+        },
+        "muscle-up": {
+          "name": "Muscle-up aan de stang",
+          "tip": "Trek de stang naar de heupen en kantel de borst eroverheen. Zeer gevorderd: beheers eerst pull-ups en dips."
+        },
+        "montee-corde": {
+          "name": "Touwklimmen",
+          "tip": "Klem het touw met de voeten, duw met de benen en trek dan. Bewaar kracht voor de afdaling en glijd niet omlaag."
+        },
+        "tirage-vertical-serre": {
+          "name": "Lat pulldown met smalle greep",
+          "tip": "Trek de smalle greep naar de bovenborst, ellebogen langs het lichaam. Gooi u niet achterover voor meer gewicht."
+        },
+        "tirage-vertical-neutre": {
+          "name": "Lat pulldown met neutrale greep",
+          "tip": "Handpalmen naar elkaar, trek eerst de schouderbladen omlaag en dan met de ellebogen. Keer zonder schokken terug."
+        },
+        "tirage-vertical-supination": {
+          "name": "Onderhandse lat pulldown",
+          "tip": "Handpalmen naar u toe op schouderbreedte, breng de stang naar de bovenborst. Knik de polsen niet."
+        },
+        "tirage-vertical-unilateral": {
+          "name": "Eenarmige lat pulldown",
+          "tip": "Trek de elleboog richting heup zonder opzij te leunen, keer gecontroleerd terug en wissel van kant."
+        },
+        "tirage-vertical-machine": {
+          "name": "Convergerende pulldown machine",
+          "tip": "Bovenbenen vast, trek de handvatten omlaag en naar binnen met een aangespannen rug. Kom niet van de zitting."
+        },
+        "tirage-horizontal-large": {
+          "name": "Zittend roeien met brede greep",
+          "tip": "Trek de stang naar de onderborst, ellebogen wijd, schouderbladen samen. Wieg niet naar achteren."
+        },
+        "tirage-horizontal-unilateral": {
+          "name": "Eenarmig zittend kabelroeien",
+          "tip": "Trek het handvat naar de taille zonder te draaien, reik naar voren bij het teruggaan en wissel van kant."
+        },
+        "tirage-vertical-elastique": {
+          "name": "Pulldown met weerstandsband",
+          "tip": "Bevestig de band stevig boven u, kniel en trek de ellebogen naar de ribben. Laat de schouders niet omhoogkomen."
+        },
+        "pullover-machine": {
+          "name": "Pullover machine",
+          "tip": "Zet het draaipunt gelijk met de schouders en beweeg met de ellebogen in een boog. Ga niet verder terug dan prettig voelt."
+        },
+        "pullover-barre": {
+          "name": "Pullover met barbell",
+          "tip": "Liggend op de bank zakt de stang met zachte ellebogen achter het hoofd. Houd het licht en forceer de schouders niet."
+        },
+        "pullover-elastique": {
+          "name": "Straight-arm pulldown met band",
+          "tip": "Sta voor de hoog bevestigde band en breng gestrekte armen naar de dijen. Buig de ellebogen niet en maak geen holle rug."
+        },
+        "rowing-pendlay": {
+          "name": "Pendlay row",
+          "tip": "Vlakke rug bijna evenwijdig aan de vloer, trek explosief naar de ribben en zet de stang neer. Rond de onderrug niet."
+        },
+        "rowing-barre-supination": {
+          "name": "Yates row",
+          "tip": "Romp op ongeveer 45 graden, onderhandse greep, trek naar de navel. Houd de rug strak en trek niet alleen met de biceps."
+        },
+        "rowing-t-bar": {
+          "name": "T-bar row",
+          "tip": "Sta over de stang, heupen achteruit en rug vlak, trek naar de borst. Neem minder gewicht als de onderrug rondt."
+        },
+        "rowing-t-bar-appui": {
+          "name": "T-bar row met borststeun",
+          "tip": "Houd de borst op het kussen, trek de ellebogen naar achteren en knijp de schouderbladen samen. Kom niet los."
+        },
+        "developpe-haltere-un-bras": {
+          "name": "Eenarmige staande dumbbell press",
+          "tip": "Span uw romp aan en duw de dumbbell recht boven de schouder. Leun niet opzij. Wissel van kant."
+        },
+        "developpe-arnold": {
+          "name": "Arnold press",
+          "tip": "Begin met de handpalmen naar u toe en draai ze tijdens het drukken. Beweeg vloeiend zonder de onderrug hol te trekken."
+        },
+        "developpe-epaules-machine": {
+          "name": "Schouderpers op de machine",
+          "tip": "Stel de zitting zo in dat de handvatten op schouderhoogte staan. Duw zonder uw rug van het kussen te halen."
+        },
+        "developpe-epaules-smith": {
+          "name": "Zittende schouderpers in de Smith machine",
+          "tip": "Laat de stang tot kinhoogte zakken, ellebogen onder de polsen. Ga niet dieper als uw schouders trekken."
+        },
+        "developpe-epaules-poulie": {
+          "name": "Schouderpers aan de lage kabel",
+          "tip": "Begin met de handvatten bij uw schouders en duw omhoog zonder de schouders op te trekken. Houd de ribben laag."
+        },
+        "developpe-epaules-elastique": {
+          "name": "Schouderpers met weerstandsband",
+          "tip": "Ga op de band staan en duw uw handen boven het hoofd. Laat gecontroleerd zakken en laat de band niet trekken."
+        },
+        "developpe-landmine": {
+          "name": "Landmine press",
+          "tip": "Duw het uiteinde van de stang schuin omhoog met aangespannen buik. Trek uw rug niet hol. Wissel van kant."
+        },
+        "developpe-assis-sol": {
+          "name": "Z-press",
+          "tip": "Zit met gestrekte benen op de vloer en druk rechtop. Gevorderde oefening: begin licht om uw onderrug te sparen."
+        },
+        "developpe-kettlebell-inversee": {
+          "name": "Bottoms-up kettlebell press",
+          "tip": "Houd de bel omgekeerd, knijp stevig, pols recht en druk langzaam. Kies licht, want hij kan omvallen."
+        },
+        "rotation-cubaine": {
+          "name": "Cuban press",
+          "tip": "Trek de ellebogen tot schouderhoogte, draai de onderarmen omhoog en druk. Houd het heel licht voor uw schouders."
+        },
+        "elevations-laterales-machine": {
+          "name": "Zijwaarts heffen op de machine",
+          "tip": "Duw de kussens met uw ellebogen tot schouderhoogte. Trek uw schouders niet naar de oren."
+        },
+        "elevations-laterales-assis": {
+          "name": "Zittend zijwaarts heffen",
+          "tip": "Zit rechtop en hef de dumbbells opzij met licht gebogen ellebogen. Zwaai niet mee met uw bovenlichaam."
+        },
+        "elevations-laterales-inclinees": {
+          "name": "Schuin zijwaarts heffen met steun",
+          "tip": "Houd een paal vast, leun weg en hef de vrije arm tot schouderhoogte. Niet zwaaien. Wissel van kant."
+        },
+        "elevations-laterales-allonge": {
+          "name": "Zijwaarts heffen in zijligging",
+          "tip": "Lig op uw zij en hef de bovenste, bijna gestrekte arm tot halverwege. Rol niet mee met uw romp. Wissel van kant."
+        },
+        "elevations-frontales-halteres": {
+          "name": "Voorwaarts heffen met dumbbells",
+          "tip": "Hef de dumbbells voor u tot schouderhoogte met licht gebogen ellebogen. Wieg niet achterover."
+        },
+        "elevations-frontales-barre": {
+          "name": "Voorwaarts heffen met barbell",
+          "tip": "Hef de stang met bovenhandse greep niet hoger dan ooghoogte. Span uw buik aan en vermijd zwaaien."
+        },
+        "elevations-frontales-poulie": {
+          "name": "Voorwaarts heffen aan de kabel",
+          "tip": "Sta met uw rug naar de lage katrol en hef greep of touw tot schouderhoogte. Zak langzaam zonder te leunen."
+        },
+        "elevations-frontales-elastique": {
+          "name": "Voorwaarts heffen met weerstandsband",
+          "tip": "Sta op de band en hef uw armen naar voren tot schouderhoogte. Niet hol trekken en langzaam terug."
+        },
+        "elevations-scapulaires": {
+          "name": "Scaption raise",
+          "tip": "Hef de dumbbells in een V, armen 30 graden naar voren, duimen omhoog. Stop op schouderhoogte zonder op te trekken."
+        },
+        "elevations-y-poulie": {
+          "name": "Y-raise aan de kabel",
+          "tip": "Kruis de kabels en breng uw armen in een Y boven het hoofd. Houd het gewicht licht en de ribben laag."
+        },
+        "oiseau-poulie": {
+          "name": "Reverse fly aan de kabels",
+          "tip": "Kruis de kabels en open uw bijna gestrekte armen tot op ruglijn. Knijp de schouderbladen niet te sterk samen."
+        },
+        "oiseau-machine": {
+          "name": "Reverse pec deck",
+          "tip": "Borst tegen het kussen, open uw armen op schouderhoogte. Kom niet los met uw romp om vaart te maken."
+        },
+        "oiseau-banc-incline": {
+          "name": "Reverse fly op schuine bank",
+          "tip": "Leg uw borst op de bank en hef de dumbbells breed met soepele ellebogen. Houd uw nek in lijn."
+        },
+        "ecartement-elastique": {
+          "name": "Band pull-apart",
+          "tip": "Armen gestrekt op borsthoogte, trek de band uit elkaar tot hij uw borst raakt. Trek uw schouders niet op."
+        },
+        "face-pull-elastique": {
+          "name": "Face pull met weerstandsband",
+          "tip": "Bevestig de band op gezichtshoogte en trek naar uw voorhoofd met hoge ellebogen. Trek de onderrug niet hol."
+        },
+        "rowing-coudes-ouverts": {
+          "name": "Roeien met wijde ellebogen",
+          "tip": "Buig voorover met vlakke rug en roei met de ellebogen haaks naar buiten. Kom niet omhoog met uw romp."
+        },
+        "tirage-menton-barre": {
+          "name": "Upright row met barbell",
+          "tip": "Neem een vrij brede greep en hef de ellebogen niet boven schouderhoogte. Stop bij een knellend gevoel."
+        },
+        "tirage-menton-halteres": {
+          "name": "Upright row met dumbbells",
+          "tip": "Hef de dumbbells dicht langs het lichaam, ellebogen voorop. Ga niet boven schouderhoogte."
+        },
+        "tirage-menton-poulie": {
+          "name": "Upright row aan de kabel",
+          "tip": "Trek de stang van de lage katrol naar de bovenborst. Sta rechtop en ruk niet aan het gewicht."
+        },
+        "rotation-externe-poulie": {
+          "name": "Exorotatie aan de kabel",
+          "tip": "Elleboog in 90 graden tegen uw zij, draai de onderarm naar buiten. Houd het licht. Wissel van kant."
+        },
+        "rotation-externe-elastique": {
+          "name": "Exorotatie met weerstandsband",
+          "tip": "Klem een handdoek tussen elleboog en zij en open langzaam de onderarm. Draai niet mee. Wissel van kant."
+        },
+        "rotation-externe-haltere": {
+          "name": "Exorotatie in zijligging",
+          "tip": "Lig op uw zij, elleboog op uw flank, en hef een lichte dumbbell zonder de elleboog te lossen. Wissel van kant."
+        },
+        "rotation-interne-poulie": {
+          "name": "Endorotatie aan de kabel",
+          "tip": "Houd de elleboog tegen uw zij en breng de greep naar de buik zonder te draaien. Matig gewicht. Wissel van kant."
+        },
+        "rotation-interne-elastique": {
+          "name": "Endorotatie met weerstandsband",
+          "tip": "Bevestig de band opzij en draai uw onderarm voor de buik met stille elleboog. Keer langzaam terug. Wissel van kant."
+        },
+        "equilibre-mur": {
+          "name": "Handstand tegen de muur",
+          "tip": "Duw de vloer weg en span billen en buik aan. Gevorderd: kom omlaag vóór u moe wordt, voor schouders en nek."
+        },
+        "marche-au-mur": {
+          "name": "Wall walk",
+          "tip": "Loop vanuit plankhouding met uw voeten de muur op terwijl de handen dichterbij komen. Blijf aangespannen en zak beheerst."
+        },
+        "pompes-equilibre-mur": {
+          "name": "Handstand push-up tegen de muur",
+          "tip": "Laat uw hoofd zacht tussen de handen zakken, ellebogen naar voren. Zeer zwaar: gebruik een kussen en belast uw nek niet."
+        },
+        "pompes-dauphin": {
+          "name": "Dolfijn push-up",
+          "tip": "Steun op de onderarmen met hoge heupen, breng uw hoofd voorbij de handen en terug. Laat de ellebogen niet uitwijken."
+        },
+        "cercles-bras": {
+          "name": "Kleine armcirkels",
+          "tip": "Armen gestrekt opzij, maak kleine cirkels in beide richtingen. Houd uw schouders laag."
+        },
+        "halo-kettlebell": {
+          "name": "Kettlebell halo",
+          "tip": "Draai de kettlebell rond uw hoofd met de ellebogen dicht. Beweeg langzaam en houd uw nek stil."
+        },
+        "releve-turc": {
+          "name": "Turkish get-up",
+          "tip": "Kijk naar de bel, arm gestrekt, en kom stap voor stap overeind. Technisch: leer het eerst zonder gewicht."
+        },
+        "arrache-kettlebell": {
+          "name": "Kettlebell snatch",
+          "tip": "Duw vanuit de heupen en steek uw hand bovenaan door, zodat de pols geen klap krijgt. Vlakke rug. Wissel van kant."
+        },
+        "epaule-developpe-kettlebell": {
+          "name": "Kettlebell clean and press",
+          "tip": "Breng de bel met de elleboog dicht naar de schouder en druk dan uit. Span aan, niet hol trekken. Wissel van kant."
+        },
+        "arrache-haltere": {
+          "name": "Eenarmige dumbbell snatch",
+          "tip": "Begin met lage heupen, duw vanuit de benen en houd de dumbbell dicht bij u. Vlakke rug. Wissel van kant."
+        },
+        "epaule-developpe-halteres": {
+          "name": "Clean and press met dumbbells",
+          "tip": "Breng de dumbbells met een heupstoot naar de schouders en druk uit. Trek nooit met een bolle rug."
+        },
+        "epaule-jete": {
+          "name": "Clean and jerk",
+          "tip": "Breng de stang op de borst, stabiliseer en stoot uit met de benen. Zeer technisch: leer het met een coach."
+        },
+        "arrache-barre": {
+          "name": "Snatch met barbell",
+          "tip": "Brede greep, stang dichtbij, in één beweging boven het hoofd. Zeer technisch en zwaar voor de schouders: vraag begeleiding."
+        },
+        "curl-barre-ez": {
+          "name": "EZ-bar curl",
+          "tip": "Houd de ellebogen langs uw zij en krul zonder te zwaaien. Laat zakken tot de armen bijna gestrekt zijn."
+        },
+        "curl-prise-large": {
+          "name": "Barbell curl met brede greep",
+          "tip": "Handen breder dan de schouders, krul zonder de ellebogen naar voren te brengen. Houd de polsen recht."
+        },
+        "curl-prise-serree": {
+          "name": "Barbell curl met smalle greep",
+          "tip": "Handen smaller dan de schouders, ellebogen stil. Stoot niet met uw heupen om de herhaling af te maken."
+        },
+        "curl-pupitre-barre": {
+          "name": "Preacher curl met barbell",
+          "tip": "Oksels tegen het kussen, krul omhoog en zak langzaam. Klap de ellebogen onderaan niet op slot."
+        },
+        "curl-pupitre-haltere": {
+          "name": "Eenarmige preacher curl",
+          "tip": "Leg de bovenarm vlak op het kussen en krul zonder de elleboog te lichten. Zak beheerst. Wissel van kant."
+        },
+        "curl-machine": {
+          "name": "Biceps curl op de machine",
+          "tip": "Zet uw ellebogen op één lijn met het draaipunt en houd de rug stil. Til de armen niet van het kussen."
+        },
+        "curl-concentre": {
+          "name": "Concentration curl",
+          "tip": "Zit, zet uw elleboog tegen de binnenkant van de dij en krul zonder de bovenarm te bewegen. Wissel van kant."
+        },
+        "curl-araignee": {
+          "name": "Spider curl",
+          "tip": "Borst op de schuine bank, armen recht omlaag, krul de dumbbells. Trek uw ellebogen niet naar achteren."
+        },
+        "curl-zottman": {
+          "name": "Zottman curl",
+          "tip": "Krul met de palmen omhoog, draai bovenaan en zak met de palmen omlaag. Kies een beheersbaar gewicht."
+        },
+        "curl-alterne": {
+          "name": "Afwisselende curl met draai",
+          "tip": "Krul om en om en draai de palm omhoog tijdens het heffen. Houd uw romp stil en draai niet mee."
+        },
+        "curl-marteau-croise": {
+          "name": "Cross-body hammer curl",
+          "tip": "Krul naar de tegenoverliggende schouder met de duim omhoog. Draai niet mee en houd de elleboog dicht."
+        },
+        "curl-marteau-corde": {
+          "name": "Hammer curl met touw",
+          "tip": "Lage katrol, palmen naar elkaar, krul het touw met stille ellebogen. Leun niet achterover."
+        },
+        "curl-barre-corps": {
+          "name": "Drag curl",
+          "tip": "Schuif de stang langs uw romp omhoog met de ellebogen naar achteren. Trek uw schouders niet op."
+        },
+        "curl-21": {
+          "name": "21-curl",
+          "tip": "Doe 7 halen in de onderste helft, 7 in de bovenste en 7 volledige. Neem licht en zwaai niet."
+        },
+        "curl-tenu": {
+          "name": "Isometrische curl",
+          "tip": "Houd uw onderarmen evenwijdig aan de vloer, ellebogen in de zij. Blijf ademen en leun niet achterover."
+        },
+        "curl-poulie-haute": {
+          "name": "Curl aan de hoge kabels",
+          "tip": "Armen wijd, ellebogen op schouderhoogte, breng de handen naar uw hoofd. Alleen de onderarmen bewegen."
+        },
+        "curl-poulie-derriere": {
+          "name": "Kabelcurl achter het lichaam",
+          "tip": "Rug naar de lage katrol, elleboog achter de romp, en krul. Houd de schouder op zijn plek. Wissel van kant."
+        },
+        "curl-poulie-allonge": {
+          "name": "Liggende kabelcurl",
+          "tip": "Lig op uw rug voor de lage katrol, ellebogen op de vloer, en krul de stang. Til uw heupen niet op."
+        },
+        "curl-kettlebell": {
+          "name": "Kettlebell curl",
+          "tip": "Pak het handvat of de zijkanten, ellebogen dicht, en krul zonder vaart. Houd uw polsen stevig."
+        },
+        "curl-marteau-elastique": {
+          "name": "Hammer curl met weerstandsband",
+          "tip": "Sta op de band, palmen naar elkaar, en krul. Houd de ellebogen vast en ga beheerst terug."
+        },
+        "curl-sangles": {
+          "name": "Biceps curl in de suspension trainer",
+          "tip": "Leun met strak lichaam achterover en krul de handen naar uw voorhoofd, ellebogen hoog. Laat de heupen niet zakken."
+        },
+        "tractions-supination-lestees": {
+          "name": "Verzwaarde chin-up",
+          "tip": "Palmen naar u toe, trek uw kin boven de stang. Bouw gewicht geleidelijk op om ellebogen en schouders te sparen."
+        },
+        "tractions-supination-negatives": {
+          "name": "Negatieve chin-up",
+          "tip": "Spring omhoog tot de kin boven de stang is en zak in 3 tot 5 seconden. Laat u onderaan niet vallen."
+        },
+        "barre-front-halteres": {
+          "name": "Skull crushers met dumbbells",
+          "tip": "Lig met verticale armen en buig de ellebogen tot de dumbbells naast uw slapen zijn. Laat ze niet uitwijken."
+        },
+        "squat-ceinture": {
+          "name": "Belt squat",
+          "tip": "Leg de gordel om uw heupen en zak met een rechte borst. Trek uzelf niet omhoog aan de handgrepen."
+        },
+        "presse-horizontale": {
+          "name": "Horizontale legpress",
+          "tip": "Houd uw onderrug tegen het kussen en duw met de hele voet. Klap uw knieën aan het einde niet op slot."
+        },
+        "presse-une-jambe": {
+          "name": "Eenbenige legpress",
+          "tip": "Voet midden op de plaat, knie in lijn met de voet. Laat uw bekken niet draaien. Wissel van kant."
+        },
+        "leg-extension-une-jambe": {
+          "name": "Eenbenige leg extension",
+          "tip": "Strek het been gecontroleerd en laat het langzaam zakken. Til uw heup niet van de zitting. Wissel van kant."
+        },
+        "leg-extension-poulie": {
+          "name": "Leg extension aan de kabel",
+          "tip": "Band om de enkel, houd het bovenbeen stil en strek de knie. Zwaai niet vanuit de heup. Wissel van kant."
+        },
+        "leg-extension-elastique": {
+          "name": "Leg extension met weerstandsband",
+          "tip": "Zit met de band om uw enkel, strek de knie en ga langzaam terug. Laat de band uw been niet terugtrekken."
+        },
+        "squat-halteres": {
+          "name": "Dumbbell squat",
+          "tip": "Houd de dumbbells naast uw lichaam, borst vooruit, en duw door uw hielen. Maak uw rug niet bol bij het zakken."
+        },
+        "squat-talons-sureleves": {
+          "name": "Goblet squat met verhoogde hielen",
+          "tip": "Hielen op schijven, dumbbell tegen de borst, knieën naar voren. Laat uw knieën niet naar binnen vallen."
+        },
+        "squat-double-kettlebell": {
+          "name": "Front squat met twee kettlebells",
+          "tip": "Kettlebells in de rackpositie, ellebogen dicht tegen u aan, span de romp aan. Laat uw borst niet naar voren zakken."
+        },
+        "squat-saute": {
+          "name": "Squat jump",
+          "tip": "Zak, spring en land zacht op de bal van uw voeten met gebogen knieën. Land niet met stijve benen."
+        },
+        "squat-pulse": {
+          "name": "Pulserende squat",
+          "tip": "Blijf laag en kom gecontroleerd slechts een paar centimeter omhoog. Veer niet door op uw knieën."
+        },
+        "squat-sissy": {
+          "name": "Sissy squat",
+          "tip": "Op de tenen, knieën naar voren en heupen gestrekt, met steun. Bouw heel rustig op als uw knieën gevoelig zijn."
+        },
+        "squat-mur": {
+          "name": "Muurzit",
+          "tip": "Rug plat tegen de muur, bovenbenen bijna horizontaal, knieën boven de enkels. Blijf ademen en steun niet met uw handen op de benen."
+        },
+        "squat-pistol": {
+          "name": "Pistol squat",
+          "tip": "Strek het vrije been naar voren en zak langzaam met de hiel op de grond. Gevorderd: gebruik eerst steun. Wissel van kant."
+        },
+        "squat-crevette": {
+          "name": "Shrimp squat",
+          "tip": "Houd de achterste voet vast en breng die knie naar de grond, iets voorover. Gevorderd, leg een kussen neer. Wissel van kant."
+        },
+        "squat-patineur": {
+          "name": "Skater squat",
+          "tip": "Buig het vrije been naar achteren, de knie bijna tot de grond, armen voor u. Zet de achterste voet niet neer. Wissel van kant."
+        },
+        "assis-debout-une-jambe": {
+          "name": "Eenbenig opstaan van de bank",
+          "tip": "Leun vanaf de bank naar voren en duw door uw hiel omhoog. Laat u niet terugvallen op de zitting. Wissel van kant."
+        },
+        "squat-sangles": {
+          "name": "Squat aan de suspension trainer",
+          "tip": "Houd de banden strak, ga ver naar achteren zitten en kom met de benen omhoog. Trek u niet op met de armen."
+        },
+        "extension-genoux-sol": {
+          "name": "Omgekeerde nordic curl",
+          "tip": "Kniel met gestrekte heupen en leun als één geheel achterover. Begin klein, dit vraagt veel van de knieën."
+        },
+        "fentes-barre": {
+          "name": "Lunges met barbell",
+          "tip": "Stang op de bovenrug, grote stap en achterste knie richting vloer. Blijf rechtop en laat de voorste knie niet naar binnen vallen."
+        },
+        "fentes-arriere": {
+          "name": "Achterwaartse lunge",
+          "tip": "Stap ver naar achteren en zak recht omlaag met het gewicht op de voorste voet. Stoot de knie niet op de grond."
+        },
+        "fentes-arriere-halteres": {
+          "name": "Achterwaartse lunge met dumbbells",
+          "tip": "Dumbbells langs uw lichaam, stap terug en duw door de voorste hiel. Kantel uw romp niet opzij."
+        },
+        "fentes-marchees": {
+          "name": "Walking lunges",
+          "tip": "Stap om en om naar voren, voorste knie in lijn met de voet. Vermijd te korte passen die de knie belasten."
+        },
+        "fentes-marchees-halteres": {
+          "name": "Walking lunges met dumbbells",
+          "tip": "Armen lang, schouders laag, schakel de passen gecontroleerd aaneen. Haast u niet als u moe wordt."
+        },
+        "fentes-sautees": {
+          "name": "Jumping lunges",
+          "tip": "Spring, wissel van been en land zacht met gebogen knieën. Doe dit pas als gewone lunges stabiel zijn."
+        },
+        "fentes-smith": {
+          "name": "Lunge in de Smith machine",
+          "tip": "Zet de voeten in een lange spreidstand onder de stang en zak recht. Zet de voorste voet ver genoeg voor de knie."
+        },
+        "fentes-kettlebell": {
+          "name": "Lunges met kettlebell",
+          "tip": "Houd de kettlebell voor de borst, ellebogen laag, stap gecontroleerd. Laat het gewicht u niet naar voren trekken."
+        },
+        "squat-fendu": {
+          "name": "Split squat",
+          "tip": "Houd de voeten in spreidstand vast en zak met de achterste knie recht omlaag. Leun niet op het achterste been. Wissel van kant."
+        },
+        "squat-fendu-halteres": {
+          "name": "Split squat met dumbbells",
+          "tip": "Dumbbells langs uw lichaam, romp iets voorover, voorste hiel op de grond. Laat de gewichten niet zwaaien. Wissel van kant."
+        },
+        "squat-bulgare-barre": {
+          "name": "Bulgarian split squat met barbell",
+          "tip": "Achterste voet op de bank, stang op de bovenrug, zak gecontroleerd. Balans is lastig, begin licht. Wissel van kant."
+        },
+        "montees-banc": {
+          "name": "Step-up",
+          "tip": "Zet de hele voet op de bank en duw u met dat been omhoog. Zet niet af met het onderste been."
+        },
+        "montees-banc-halteres": {
+          "name": "Step-up met dumbbells",
+          "tip": "Dumbbells langs uw lichaam, stap rechtop omhoog en zak langzaam. Controleer eerst of de bank stevig staat."
+        },
+        "descente-marche": {
+          "name": "Excentrische step-down",
+          "tip": "Sta op een trede en laat de andere hiel langzaam naar de grond zakken. Houd de knie boven de voet. Wissel van kant."
+        },
+        "saut-boite": {
+          "name": "Box jump",
+          "tip": "Spring en land met beide voeten plat en zachte knieën, stap daarna af. Kies een veilige hoogte."
+        },
+        "saut-longueur": {
+          "name": "Vertesprong uit stand",
+          "tip": "Zwaai de armen, zet krachtig naar voren af en land met gebogen knieën. Land niet op uw hielen met gestrekte benen."
+        },
+        "squat-developpe-barre": {
+          "name": "Thruster met barbell",
+          "tip": "Kom uit de front squat en druk in één beweging boven het hoofd. Span de romp aan en maak boven geen holle rug."
+        },
+        "squat-developpe-halteres": {
+          "name": "Thruster met dumbbells",
+          "tip": "Dumbbells bij de schouders, squat en druk vloeiend boven het hoofd. Houd uw ribben laag en hol uw rug niet."
+        },
+        "lancer-ballon-mur": {
+          "name": "Wall ball",
+          "tip": "Bal voor de borst, squat, gooi naar het doel en vang tijdens het zakken. Vang niet met gestrekte armen."
+        },
+        "epaule-barre": {
+          "name": "Power clean",
+          "tip": "Rechte rug, explosief de heupen strekken en de ellebogen snel naar voren. Technisch: leer het eerst met een lege stang."
+        },
+        "souleve-roumain-une-jambe": {
+          "name": "Eenbenige Roemeense deadlift",
+          "tip": "Scharnier vanuit de heup met het vrije been naar achteren, bekken recht. Maak uw rug niet bol. Wissel van kant."
+        },
+        "souleve-roumain-une-jambe-haltere": {
+          "name": "Eenbenige Roemeense deadlift met dumbbell",
+          "tip": "Dumbbell aan de kant tegenover het standbeen, laat hem dicht langs het been zakken. Draai uw bekken niet open. Wissel van kant."
+        },
+        "souleve-roumain-decale": {
+          "name": "B-stance Roemeense deadlift",
+          "tip": "Achterste tenen licht op de grond, gewicht op het voorste been, heupen naar achteren. Rechte rug. Wissel van kant."
+        },
+        "souleve-roumain-kettlebell": {
+          "name": "Roemeense deadlift met kettlebell",
+          "tip": "Kettlebell tussen de voeten, heupen naar achteren, dan de billen aanspannen. Maak er geen squat van en houd de rug recht."
+        },
+        "souleve-roumain-poulie": {
+          "name": "Roemeense deadlift aan de kabel",
+          "tip": "Kijk naar de katrol, laat de heupen naar achteren gaan en duw ze weer vooruit. Trek niet met armen of onderrug."
+        },
+        "souleve-roumain-smith": {
+          "name": "Roemeense deadlift in de Smith machine",
+          "tip": "Stang dicht langs de dijen, knieën licht gebogen, heupen ver naar achteren. Stop voordat uw rug bol wordt."
+        },
+        "souleve-roumain-elastique": {
+          "name": "Roemeense deadlift met weerstandsband",
+          "tip": "Ga op de band staan, scharnier naar achteren en kom met aangespannen billen omhoog. Leun boven niet achterover."
+        },
+        "souleve-jambes-tendues": {
+          "name": "Stiff-leg deadlift",
+          "tip": "Benen bijna gestrekt, zak alleen zolang de rug recht blijft. Matig gewicht: de onderrug werkt hard."
+        },
+        "good-morning-assis": {
+          "name": "Zittende good morning",
+          "tip": "Zit met de stang op de bovenrug en buig met rechte rug voorover. Belast de onderrug: blijf licht en rustig."
+        },
+        "leg-curl-assis": {
+          "name": "Zittende leg curl",
+          "tip": "Knieën op het draaipunt, kussen goed vast, trek de hielen onder u. Til uw billen niet van de zitting."
+        },
+        "leg-curl-debout": {
+          "name": "Staande leg curl op het apparaat",
+          "tip": "Bovenbeen gesteund, breng de hiel naar de bil zonder het bekken te bewegen. Zak gecontroleerd. Wissel van kant."
+        },
+        "leg-curl-poulie": {
+          "name": "Staande leg curl aan de kabel",
+          "tip": "Band om de enkel, houd het frame vast en buig de knie zonder het bovenbeen te bewegen. Geen holle rug. Wissel van kant."
+        },
+        "leg-curl-elastique": {
+          "name": "Liggende leg curl met band",
+          "tip": "Op uw buik, verankerde band om de enkels, breng de hielen naar de billen. Houd de heupen op de grond."
+        },
+        "leg-curl-haltere": {
+          "name": "Leg curl met dumbbell op de bank",
+          "tip": "Buiklig, klem de dumbbell stevig tussen de voeten en buig rustig. Laat u helpen bij het plaatsen en houd het licht."
+        },
+        "leg-curl-ballon": {
+          "name": "Leg curl met gymbal",
+          "tip": "Hielen op de bal, heupen omhoog, rol de bal naar u toe. Laat uw heupen niet zakken op de terugweg."
+        },
+        "leg-curl-sangles": {
+          "name": "Leg curl aan de suspension trainer",
+          "tip": "Op de rug, hielen in de lussen, heupen hoog en buig de knieën. Billen aangespannen, geen holle rug."
+        },
+        "leg-curl-glisse": {
+          "name": "Glijdende leg curl met handdoek",
+          "tip": "Op een gladde vloer in brughouding de hielen uit en terug schuiven. Te zwaar? Begin alleen met het uitschuiven."
+        },
+        "nordique-ischios": {
+          "name": "Nordic curl",
+          "tip": "Kniel met vastgezette enkels en laat u als één geheel zakken, handen klaar. Zeer zwaar: doe weinig herhalingen."
+        },
+        "releve-ischios-fessiers": {
+          "name": "Glute-ham raise",
+          "tip": "Bovenbenen op het kussen, buig de knieën om in één lijn omhoog te komen. Knik niet in de heup en bouw rustig op."
+        },
+        "pont-marche-talons": {
+          "name": "Brug met hielwandeling",
+          "tip": "Loop vanuit de brug met kleine pasjes op de hielen uit en terug. Houd de heupen hoog en stil."
+        },
+        "pont-long-tenu": {
+          "name": "Lange brug vasthouden",
+          "tip": "Hielen ver weg, til de heupen op en houd vast door in de hielen te duwen. Ribben laag, geen holle rug, blijf ademen."
+        },
+        "hip-thrust-machine": {
+          "name": "Hip thrust op het apparaat",
+          "tip": "Gordel over de heupen, kin ingetrokken, duw door de hielen tot een rechte lijn. Hol uw rug boven niet."
+        },
+        "hip-thrust-smith": {
+          "name": "Hip thrust in de Smith machine",
+          "tip": "Bovenrug op de bank, stang met kussen in de liesplooi, schenen boven verticaal. Duw niet vanuit de onderrug."
+        },
+        "hip-thrust-poids-corps": {
+          "name": "Hip thrust met lichaamsgewicht",
+          "tip": "Bovenrug op een bank, voeten plat, til de heupen en knijp een tel. Kijk vooruit en gooi uw hoofd niet achterover."
+        },
+        "hip-thrust-une-jambe": {
+          "name": "Eenbenige hip thrust",
+          "tip": "Til één been op en duw door de standhiel zonder uw bekken te kantelen. Wissel van kant."
+        },
+        "hip-thrust-elastique": {
+          "name": "Hip thrust met weerstandsband",
+          "tip": "Zet de band goed vast over de heupen, kom omhoog en pauzeer. Laat de knieën niet naar elkaar gaan."
+        },
+        "pont-fessier-barre": {
+          "name": "Glute bridge met barbell",
+          "tip": "Lig met de stang met kussen op de heupen, houd hem vast en til op. Rol hem voorzichtig op zijn plek."
+        },
+        "pont-fessier-haltere": {
+          "name": "Glute bridge met dumbbell",
+          "tip": "Houd een dumbbell met beide handen op de heupen en duw door de hielen. Win geen hoogte door te hollen."
+        },
+        "pont-fessier-elastique": {
+          "name": "Glute bridge met weerstandsband",
+          "tip": "Band boven de knieën, duw ze naar buiten en til de heupen op. Laat ze niet naar binnen zakken."
+        },
+        "pont-fessier-tenu": {
+          "name": "Glute bridge vasthouden",
+          "tip": "Kom omhoog tot knieën, heupen en schouders in lijn zijn en houd de billen strak. Adem zonder te zakken."
+        },
+        "pont-grenouille": {
+          "name": "Frog pumps",
+          "tip": "Voetzolen tegen elkaar, knieën open, til de heupen en knijp de billen. Houd de beweging kort, geen holle rug."
+        },
+        "kickback-machine": {
+          "name": "Glute kickback op het apparaat",
+          "tip": "Romp gesteund, duw de plaat met de hiel naar achteren zonder te draaien. Geen holle rug aan het einde. Wissel van kant."
+        },
+        "kickback-elastique": {
+          "name": "Glute kickback met weerstandsband",
+          "tip": "Band om de enkels, steun vast en strek een been naar achteren. Leun niet voorover om verder te komen. Wissel van kant."
+        },
+        "marche-pointes": {
+          "name": "Op de tenen lopen",
+          "tip": "Kom hoog op de bal van de voet en zet kleine passen, romp rechtop. Laat uw hielen niet zakken."
+        },
+        "marche-talons": {
+          "name": "Op de hielen lopen",
+          "tip": "Til uw tenen op en loop met kleine passen op de hielen. Steek uw billen niet naar achteren."
+        },
+        "releve-pointes-mur": {
+          "name": "Scheenbeenheffen tegen de muur",
+          "tip": "Rug tegen de muur, hielen iets naar voren, trek uw tenen naar de schenen en zak langzaam. Buig uw knieën niet."
+        },
+        "releve-pointes-elastique": {
+          "name": "Voetheffen met weerstandsband",
+          "tip": "Zittend, band voor u vastgemaakt en om de voet, trek uw tenen naar u toe zonder het been te bewegen. Wissel van kant."
+        },
+        "crunch-inverse": {
+          "name": "Omgekeerde crunch",
+          "tip": "Liggend met gebogen knieën rolt u het bekken naar de borst en zakt u langzaam. Gebruik geen zwaai uit de benen."
+        },
+        "crunch-bicyclette": {
+          "name": "Bicycle crunch",
+          "tip": "Breng de elleboog naar de andere knie en strek het andere been, rustig. Trek niet aan uw nek."
+        },
+        "crunch-jambes-levees": {
+          "name": "Crunch met geheven benen",
+          "tip": "Benen omhoog, gestrekt of in een rechte hoek, breng uw schouders richting de knieën. Trek niet aan uw hoofd."
+        },
+        "crunch-grenouille": {
+          "name": "Frog crunch",
+          "tip": "Voetzolen tegen elkaar, knieën open, til uw schouders op terwijl u uitademt. Houd de kin vrij en trek niet aan uw nek."
+        },
+        "crunch-haltere": {
+          "name": "Crunch met dumbbell",
+          "tip": "Houd de dumbbell op uw borst en rol de bovenrug op. Begin licht en ruk niet met uw armen."
+        },
+        "crunch-machine": {
+          "name": "Buikspiermachine",
+          "tip": "Stel de zitting in en rol uw romp op, ribben richting bekken. Duw het gewicht niet met uw armen."
+        },
+        "crunch-ballon": {
+          "name": "Crunch op de gymbal",
+          "tip": "Onderrug op de bal, voeten stevig, rol uw romp op. Overstrek niet te ver naar achteren."
+        },
+        "crunch-poulie-debout": {
+          "name": "Staande cable crunch",
+          "tip": "Touw bij het hoofd, rol uw romp omlaag terwijl u uitademt. Houd de heupen stil en trek niet met de armen."
+        },
+        "touches-orteils": {
+          "name": "Toe touch crunch",
+          "tip": "Benen verticaal, reik met uw handen naar de voeten en til de schouders op. Zwaai niet met de armen."
+        },
+        "releve-buste": {
+          "name": "Sit-up",
+          "tip": "Knieën gebogen, kom op tot zit en rol langzaam terug. Trek niet aan uw nek en val niet terug."
+        },
+        "releve-buste-papillon": {
+          "name": "Butterfly sit-up",
+          "tip": "Voetzolen tegen elkaar, knieën open, kom op en tik uw voeten aan. Zwaai uzelf niet met de armen omhoog."
+        },
+        "releve-buste-decline": {
+          "name": "Decline sit-up",
+          "tip": "Voeten vastgezet, zak langzaam en rol weer op. Bouw rustig op, want dit kan de onderrug belasten."
+        },
+        "v-up": {
+          "name": "V-up",
+          "tip": "Breng romp en benen tegelijk omhoog, raak uw voeten en zak beheerst. Gevorderd: houd uw onderrug niet hol."
+        },
+        "v-up-alterne": {
+          "name": "Afwisselende V-up",
+          "tip": "Hef een gestrekt been en reik met de andere hand naar de voet, dan wisselen. Zwaai niet met de arm."
+        },
+        "genoux-poitrine-assis": {
+          "name": "Zittende knee tuck",
+          "tip": "Balanceer op uw zitvlak, trek de knieën in en strek dan de benen. Zak niet in met uw rug."
+        },
+        "battements-jambes": {
+          "name": "Flutter kicks",
+          "tip": "Onderrug tegen de grond, maak kleine slagen met gestrekte benen. Houd ze hoger als uw rug hol trekt."
+        },
+        "ciseaux-jambes": {
+          "name": "Scissor kicks",
+          "tip": "Gestrekte benen boven de grond kruisen en afwisselend boven. Houd uw onderrug plat op de vloer."
+        },
+        "descente-jambes-lente": {
+          "name": "Langzaam benen laten zakken",
+          "tip": "Vanuit verticaal laat u de benen langzaam zakken met de onderrug op de grond. Stop voor die hol trekt."
+        },
+        "releve-bassin": {
+          "name": "Heup heffen met benen omhoog",
+          "tip": "Benen naar het plafond, til uw billen iets op door de hielen omhoog te duwen. Wieg niet met de benen."
+        },
+        "position-creuse": {
+          "name": "Hollow hold",
+          "tip": "Onderrug op de grond, schouders en benen los, armen boven het hoofd. Buig de knieën als uw rug hol trekt."
+        },
+        "bascule-creuse": {
+          "name": "Hollow rock",
+          "tip": "Houd de holle vorm vast en wieg als één geheel. Knik niet in de heupen; beheers eerst de statische houding."
+        },
+        "insecte-mort": {
+          "name": "Dead bug",
+          "tip": "Op uw rug strekt u een arm en het andere been, onderrug blijft liggen, dan wisselen. Doe het rustig."
+        },
+        "gainage-bras-tendus": {
+          "name": "Hoge plank",
+          "tip": "Handen onder de schouders, lichaam in één lijn, buik en billen aangespannen. Laat de heupen niet zakken."
+        },
+        "gainage-jambe-levee": {
+          "name": "Plank met één been omhoog",
+          "tip": "Til in plank een voet tot heuphoogte zonder het bekken te draaien. Niet hol trekken. Wissel van kant."
+        },
+        "gainage-touches-epaules": {
+          "name": "Plank met schoudertikken",
+          "tip": "In hoge plank met brede voeten tikt u de andere schouder aan. Laat uw heupen niet wiebelen."
+        },
+        "gainage-ouvertures": {
+          "name": "Plank jacks",
+          "tip": "Spring in plank met de voeten uit en weer bij elkaar. Houd de heupen stabiel en laat ze niet stuiteren."
+        },
+        "gainage-long-levier": {
+          "name": "Long lever plank",
+          "tip": "Zet uw ellebogen ruim voor de schouders en knijp de billen samen. Stop zodra de onderrug doorzakt."
+        },
+        "gainage-contracte": {
+          "name": "RKC plank",
+          "tip": "Op de onderarmen vuisten, buik en billen maximaal aanspannen en ellebogen richting voeten trekken. Houd kort vast."
+        },
+        "gainage-leste": {
+          "name": "Verzwaarde plank",
+          "tip": "Laat een schijf op het bekken leggen, niet op de onderrug. Verlaag het gewicht als u doorzakt."
+        },
+        "gainage-ballon": {
+          "name": "Plank op de gymbal",
+          "tip": "Onderarmen op de bal, lichaam recht, voeten uit elkaar voor balans. Laat de onderrug niet zakken."
+        },
+        "cercles-ballon": {
+          "name": "Stir the pot",
+          "tip": "Maak in plank op de bal kleine cirkels met uw onderarmen. Houd de heupen stil."
+        },
+        "gainage-ours": {
+          "name": "Bear plank",
+          "tip": "Op handen en knieën tilt u de knieën een paar centimeter op, rug vlak. Laat de billen niet omhoog komen."
+        },
+        "gainage-scie": {
+          "name": "Zaagplank",
+          "tip": "Op de onderarmen, voeten op een handdoek, schuif heen en weer. Maak het kleiner als de onderrug doorzakt."
+        },
+        "gainage-inverse": {
+          "name": "Omgekeerde plank vasthouden",
+          "tip": "Handen onder de schouders, vingers naar de voeten, til de heupen in een rechte lijn. Forceer schouders en nek niet."
+        },
+        "groupe-glisse": {
+          "name": "Knee tuck met handdoek",
+          "tip": "In hoge plank met voeten op een handdoek schuift u de knieën onder de borst. Houd de schouders boven de handen."
+        },
+        "pike-sangles": {
+          "name": "Pike in de suspension trainer",
+          "tip": "Voeten in de lussen, breng de heupen omhoog met gestrekte benen en keer terug. Gevorderd: houd schouders stabiel."
+        },
+        "roue-abdos-debout": {
+          "name": "Ab wheel rollout vanuit stand",
+          "tip": "Rol vanuit stand ver uit met aangespannen buik en trek terug. Zeer zwaar: laat de onderrug nooit doorzakken."
+        },
+        "releve-genoux-suspendu": {
+          "name": "Hangende knee raise",
+          "tip": "Hangend aan de stang brengt u de knieën naar de borst en kantelt het bekken. Voorkom zwaaien."
+        },
+        "releve-pieds-barre": {
+          "name": "Toes to bar",
+          "tip": "Breng hangend uw voeten naar de stang en zak beheerst. Gevorderd: houd de schouders actief en ruk niet."
+        },
+        "releve-jambes-chaise-romaine": {
+          "name": "Leg raise in de Romeinse stoel",
+          "tip": "Rug tegen het kussen, steun op de onderarmen, hef de benen en kantel het bekken. Zak niet in de schouders."
+        },
+        "releve-jambes-poulie": {
+          "name": "Liggende knee raise aan de kabel",
+          "tip": "Liggend met enkelbanden trekt u de knieën naar de borst. Ga beheerst terug zonder de rug hol te trekken."
+        },
+        "equerre-sol": {
+          "name": "L-sit op de grond",
+          "tip": "Handen naast de heupen, duw u op en til billen en benen. Begin met gebogen knieën en ontzie uw polsen."
+        },
+        "equerre-suspendue": {
+          "name": "Hangende L-hold",
+          "tip": "Houd hangend de benen horizontaal met de schouders omlaag. Buig uw knieën als het te zwaar is."
+        },
+        "drapeau-dragon": {
+          "name": "Dragon flag",
+          "tip": "Pak de bank achter uw hoofd en zak als één plank. Zeer zwaar: steun op de bovenrug, nooit op de nek."
+        },
+        "aspiration-ventre": {
+          "name": "Stomach vacuum",
+          "tip": "Adem helemaal uit, trek de navel naar de wervelkolom en houd vast. Forceer niet en adem wanneer nodig."
+        },
+        "chenille": {
+          "name": "Inchworm",
+          "tip": "Zet vanuit stand de handen neer, loop ermee naar plank en weer terug. Buig de knieën indien nodig."
+        },
+        "pallof-poulie": {
+          "name": "Pallof press aan de kabel",
+          "tip": "Sta zijwaarts aan de kabel en duw uit vanaf de borst zonder de romp te laten draaien. Wissel van kant."
+        },
+        "pallof-elastique": {
+          "name": "Pallof press met weerstandsband",
+          "tip": "Band opzij vastgemaakt, duw de handen recht vooruit en houd even. Weersta de draai. Wissel van kant."
+        },
+        "gainage-lateral-genoux": {
+          "name": "Zijplank op de knieën",
+          "tip": "Elleboog onder de schouder, knieën gebogen op de grond, til de heupen. Laat ze niet naar achteren zakken. Wissel van kant."
+        },
+        "gainage-lateral-dynamique": {
+          "name": "Zijplank met hip dips",
+          "tip": "Laat in zijplank de heup richting vloer zakken en til weer op. Houd de schouder stabiel. Wissel van kant."
+        },
+        "gainage-lateral-jambe-levee": {
+          "name": "Zijplank met geheven been",
+          "tip": "Til in zijplank het bovenste been zonder het bekken te kantelen. Gevorderd: schouder stevig. Wissel van kant."
+        },
+        "gainage-lateral-rotation": {
+          "name": "Zijplank met rotatie",
+          "tip": "Steek in zijplank de vrije arm onder de romp door en open naar het plafond. Heupen hoog. Wissel van kant."
+        },
+        "crunch-oblique": {
+          "name": "Schuine crunch",
+          "tip": "Breng een schouder richting de andere knie terwijl de andere blijft liggen. Trek niet aan uw hoofd. Wissel van kant."
+        },
+        "crunch-oblique-debout": {
+          "name": "Staande zijwaartse crunch",
+          "tip": "Hef staand de knie opzij en breng de elleboog aan dezelfde kant omlaag. Buig niet voorover. Wissel van kant."
+        },
+        "touches-talons": {
+          "name": "Heel taps",
+          "tip": "Knieën gebogen, schouders net los, tik om en om uw hielen aan met een zijbuiging. Houd de nek lang."
+        },
+        "essuie-glaces-sol": {
+          "name": "Ruitenwissers op de grond",
+          "tip": "Armen wijd, laat de benen langzaam van links naar rechts zakken. Buig de knieën om de onderrug te sparen."
+        },
+        "essuie-glaces-suspendu": {
+          "name": "Hangende ruitenwissers",
+          "tip": "Zwaai hangend met geheven benen van links naar rechts. Zeer zwaar: vraagt sterke schouders; stop bij pijn."
+        },
+        "releve-genoux-oblique": {
+          "name": "Hangende schuine knee raise",
+          "tip": "Trek hangend de knieën richting de ene schouder, dan de andere. Vermijd zwaai en vaart."
+        },
+        "flexion-laterale-haltere": {
+          "name": "Zijbuiging met dumbbell",
+          "tip": "Met één dumbbell buigt u naar die kant en komt weer op. Niet voorover leunen. Wissel van kant."
+        },
+        "flexion-laterale-poulie": {
+          "name": "Zijbuiging aan de kabel",
+          "tip": "Zijwaarts aan de lage kabel richt u de romp op tegen het gewicht zonder te draaien. Begin licht. Wissel van kant."
+        },
+        "flexion-laterale-banc": {
+          "name": "Zijbuiging op de hyperextensiebank",
+          "tip": "Heup op het kussen, voeten vast, zak zijwaarts en kom op. Langzaam en zonder draaien. Wissel van kant."
+        },
+        "rotation-poulie": {
+          "name": "Romprotatie aan de kabel",
+          "tip": "Armen bijna gestrekt op borsthoogte, draai vanuit de romp en pivoteer de achterste voet. Forceer de onderrug niet. Wissel van kant."
+        },
+        "bucheron-inverse-poulie": {
+          "name": "Omgekeerde woodchop aan de kabel",
+          "tip": "Trek diagonaal van de heup naar de andere schouder en draai de voeten mee. Rug recht. Wissel van kant."
+        },
+        "bucheron-elastique": {
+          "name": "Woodchop met weerstandsband",
+          "tip": "Band hoog vastgemaakt, trek diagonaal naar de andere heup. Rem de terugweg af, rug recht. Wissel van kant."
+        },
+        "bucheron-haltere": {
+          "name": "Woodchop met dumbbell",
+          "tip": "Breng de dumbbell met twee handen van de schouder naar de andere knie. Buig de benen, niet de rug. Wissel van kant."
+        },
+        "rotation-landmine": {
+          "name": "Landmine rotatie",
+          "tip": "Houd het stanguiteinde vast en beweeg in een boog van heup tot heup met draaiende voeten. Licht gewicht, romp strak."
+        },
+        "rotation-machine": {
+          "name": "Romprotatiemachine",
+          "tip": "Stel het bereik in en draai de romp vloeiend met vaste heupen. Kies het gewicht niet te zwaar."
+        },
+        "rotation-russe-lestee": {
+          "name": "Russian twist met dumbbell",
+          "tip": "Leun met rechte rug achterover en breng de dumbbell van kant tot kant vanuit de schouders. Begin licht."
+        },
+        "rotation-lancer-ballon": {
+          "name": "Rotatieworp met medicijnbal",
+          "tip": "Zijwaarts van de muur laadt u de achterste heup en werpt u al draaiend. Vang met zachte knieën. Wissel van kant."
+        },
+        "tractions-scapulaires": {
+          "name": "Scapula pull-ups",
+          "tip": "Hang met gestrekte armen en trek uw schouders omlaag zodat u iets omhoogkomt. Buig de ellebogen niet en zwaai niet."
+        },
+        "tirage-scapulaire-poulie": {
+          "name": "Scapula pulldown aan de kabel",
+          "tip": "Houd de armen gestrekt, trek de schouders weg van de oren en ga langzaam terug. Trek niet met de ellebogen."
+        },
+        "tirage-haut-barre": {
+          "name": "Barbell high pull",
+          "tip": "Zet af met benen en heupen en trek de stang met hoge ellebogen omhoog. Houd de rug recht en begin licht."
+        },
+        "marche-bras-tendus": {
+          "name": "Overhead carry met dumbbells",
+          "tip": "Strek de armen boven het hoofd, span de romp aan en loop met kleine passen. Trek de onderrug niet hol. Kies een matig gewicht."
+        },
+        "curl-poignets-barre": {
+          "name": "Wrist curl met barbell",
+          "tip": "Leg de onderarmen op de dijen of een bank, handpalmen omhoog, en krul de polsen. Til de onderarmen niet op."
+        },
+        "curl-poignets-dos": {
+          "name": "Wrist curl achter de rug",
+          "tip": "Sta met de stang achter de dijen, handpalmen naar achteren, en krul de polsen. Trek de schouders niet op."
+        },
+        "curl-poignets-poulie": {
+          "name": "Cable wrist curl",
+          "tip": "Sta of zit voor de lage katrol, onderarmen gesteund, palmen omhoog, en krul de polsen. Ga beheerst terug."
+        },
+        "extension-poignets-halteres": {
+          "name": "Omgekeerde wrist curl met dumbbells",
+          "tip": "Onderarmen gesteund, palmen omlaag, til de handruggen op. Neem licht gewicht en houd de ellebogen stil."
+        },
+        "extension-poignets-barre": {
+          "name": "Omgekeerde wrist curl met barbell",
+          "tip": "Houd de stang met palmen omlaag, onderarmen gesteund, en strek de polsen langzaam. Gebruik geen zwaai."
+        },
+        "extension-poignets-elastique": {
+          "name": "Polsextensie met weerstandsband",
+          "tip": "Zet de band onder uw voet, onderarm op de dij, palm omlaag. Hef de hand zonder de arm te tillen. Wissel van kant."
+        },
+        "curl-inverse-barre": {
+          "name": "Reverse curl met barbell",
+          "tip": "Bovenhandse greep, ellebogen langs het lichaam, breng de stang omhoog met rechte polsen. Zwaai niet met de romp."
+        },
+        "curl-inverse-halteres": {
+          "name": "Reverse curl met dumbbells",
+          "tip": "Palmen omlaag, breng de dumbbells omhoog zonder de ellebogen te spreiden. Knik de polsen bovenaan niet."
+        },
+        "curl-inverse-poulie": {
+          "name": "Cable reverse curl",
+          "tip": "Sta voor de lage katrol, palmen omlaag, en buig de ellebogen. Leun niet achterover om te helpen."
+        },
+        "rotation-poignet-haltere": {
+          "name": "Pronatie en supinatie met dumbbell",
+          "tip": "Steun de onderarm en draai de palm langzaam omhoog en omlaag. Vermijd zwaar gewicht. Wissel van kant."
+        },
+        "inclinaison-poignet-haltere": {
+          "name": "Zijwaartse polsbuiging met dumbbell",
+          "tip": "Arm langs het lichaam, houd de dumbbell aan één uiteinde en kantel de pols. Elleboog stil. Wissel van kant."
+        },
+        "rouleau-poignets": {
+          "name": "Polsroller",
+          "tip": "Rol het koord hand over hand op en laat het langzaam zakken. Laat de schouders niet omhoogkomen."
+        },
+        "pince-haltere": {
+          "name": "Pinch hold aan de dumbbellkop",
+          "tip": "Pak de kop van de dumbbell met de vingertoppen en sta rechtop. Houd uw voeten er niet onder."
+        },
+        "pince-main": {
+          "name": "Handknijper",
+          "tip": "Knijp de handtrainer helemaal dicht en open langzaam. Houd de pols recht en laat niet terugschieten."
+        },
+        "extension-doigts-elastique": {
+          "name": "Vingers spreiden met elastiek",
+          "tip": "Doe het elastiek om de vingers en spreid ze zo ver mogelijk. Sluit langzaam zonder de pols te bewegen."
+        },
+        "tenue-barre": {
+          "name": "Barbell hold",
+          "tip": "Sta met de stang voor de dijen, armen gestrekt, en knijp hard. Leun niet achterover en leg op tijd neer."
+        },
+        "suspension-serviette": {
+          "name": "Handdoekhang",
+          "tip": "Leg een handdoek over de stang, pak beide uiteinden en hang met actieve schouders. Controleer eerst of hij sterk is."
+        },
+        "suspension-une-main": {
+          "name": "Eenarmige hang",
+          "tip": "Houd de schouder actief omlaag en het lichaam strak, draai niet. Gevorderd: stop bij schouderpijn. Wissel van kant."
+        },
+        "marche-fermier-kettlebell": {
+          "name": "Farmer's carry met kettlebells",
+          "tip": "Een kettlebell in elke hand, schouders laag, loop rechtop en gelijkmatig. Maak geen bolle rug bij het optillen."
+        },
+        "marche-fermier-trap-bar": {
+          "name": "Farmer's carry met trapbar",
+          "tip": "Sta in het midden, til vanuit de benen en loop rechtop. Draai langzaam zodat de stang niet tegen uw benen zwaait."
+        },
+        "pompes-doigts": {
+          "name": "Push-ups op de vingertoppen",
+          "tip": "Vingers gespreid en licht gebogen, lichaam recht. Begin op de knieën en laat de vingers niet doorzakken."
+        },
+        "adduction-poulie": {
+          "name": "Cable adductie staand",
+          "tip": "Enkelband aan het been bij de katrol, breng het voor het andere langs. Leun niet opzij. Wissel van kant."
+        },
+        "adduction-elastique": {
+          "name": "Adductie met weerstandsband",
+          "tip": "Band laag vastzetten om de enkel, trek het gestrekte been naar binnen en rem de terugweg. Wissel van kant."
+        },
+        "squat-sumo-barre": {
+          "name": "Sumosquat met barbell",
+          "tip": "Brede stand, tenen naar buiten, duw de knieën naar buiten. Houd de rug recht en begin licht."
+        },
+        "squat-sumo-kettlebell": {
+          "name": "Sumosquat met kettlebell",
+          "tip": "Kettlebell tussen de benen, zak met de borst omhoog. Laat de knieën niet naar binnen vallen."
+        },
+        "squat-sumo": {
+          "name": "Sumosquat zonder gewicht",
+          "tip": "Voeten breed, tenen naar buiten, zak terwijl u de knieën opent. Houd de hielen op de grond."
+        },
+        "squat-sumo-saute": {
+          "name": "Sumosquat met sprong",
+          "tip": "Zak in een brede squat, spring en land zacht met gebogen knieën. Land nooit met stijve benen."
+        },
+        "squat-cosaque": {
+          "name": "Cossack squat",
+          "tip": "Sta wijd, zak naar één kant met het andere been gestrekt. Wissel van kant en forceer de diepte niet."
+        },
+        "squat-cosaque-haltere": {
+          "name": "Cossack squat met dumbbell",
+          "tip": "Dumbbell voor de borst, zak naar één kant met de hiel op de grond. Maak de rug niet bol. Wissel van kant."
+        },
+        "fentes-laterales": {
+          "name": "Zijwaartse lunges",
+          "tip": "Grote stap opzij, heupen naar achteren, ander been gestrekt. Knie in lijn met de voet. Wissel van kant."
+        },
+        "fentes-laterales-halteres": {
+          "name": "Zijwaartse lunges met dumbbells",
+          "tip": "Een dumbbell in elke hand, stap opzij, iets voorover met rechte rug en duw terug. Wissel van kant."
+        },
+        "glisse-laterale": {
+          "name": "Glijdende zijwaartse lunge",
+          "tip": "Zet één voet op een handdoek, schuif hem opzij terwijl de andere knie buigt en trek terug. Wissel van kant."
+        },
+        "gainage-copenhague-genou": {
+          "name": "Copenhagen plank op de knie",
+          "tip": "Bovenste knie op de bank, elleboog onder de schouder, til de heupen. Stop bij liespijn. Wissel van kant."
+        },
+        "gainage-copenhague": {
+          "name": "Copenhagen plank",
+          "tip": "Bovenste voet op de bank, lichaam recht, heupen hoog. Zwaar voor de lies, bouw rustig op. Wissel van kant."
+        },
+        "serrage-ballon": {
+          "name": "Bal knijpen tussen de knieën",
+          "tip": "Liggend of zittend, knijp stevig in een bal tussen de knieën en blijf ademen. Trek de rug niet hol."
+        },
+        "ouverture-jambes-allonge": {
+          "name": "Liggend benen spreiden en sluiten",
+          "tip": "Benen naar het plafond, beheerst openen en sluiten. Houd de onderrug op de grond en spreid niet te ver."
+        },
+        "rameur": {
+          "name": "Roeimachine",
+          "tip": "Duw eerst met de benen, kantel dan de romp en trek naar de onderste ribben. Maak de rug niet bol."
+        },
+        "velo-salle": {
+          "name": "Hometrainer",
+          "tip": "Zet het zadel op heuphoogte en trap soepel met de knieën in lijn. Hang niet op het stuur."
+        },
+        "velo-air": {
+          "name": "Air bike",
+          "tip": "Duw en trek aan de handvatten terwijl u trapt, romp aangespannen. Bouw het tempo rustig op."
+        },
+        "tapis-course": {
+          "name": "Hardlopen op de loopband",
+          "tip": "Loop rechtop in het midden van de band en land zacht onder de heupen. Houd u niet vast aan de stangen."
+        },
+        "marche-inclinee": {
+          "name": "Wandelen op helling",
+          "tip": "Zet de helling omhoog en duw vanuit de bilspieren, handen los. Leun niet te ver naar voren."
+        },
+        "elliptique": {
+          "name": "Crosstrainer",
+          "tip": "Houd de voeten plat en werk ook met de armen. Blijf rechtop en steun niet op de handvatten."
+        },
+        "escalier-machine": {
+          "name": "Traploper",
+          "tip": "Zet de hele voet op de trede en duw via de hiel, rechtop. Hang niet op de leuningen."
+        },
+        "ski-ergometre": {
+          "name": "Ski-ergometer",
+          "tip": "Trek de handgrepen naar de dijen door in de heupen te buigen, buik strak. Rond de onderrug niet."
+        },
+        "cordes-ondulatoires": {
+          "name": "Battle ropes",
+          "tip": "Buig de knieën, rug recht, en maak snelle golven met de armen. Trek de schouders niet op en blijf ademen."
+        },
+        "poussee-traineau": {
+          "name": "Sled push",
+          "tip": "Leun schuin naar voren met strakke romp en stevige armen en zet krachtige passen. Laat de rug niet doorzakken."
+        },
+        "grimpeur": {
+          "name": "Mountain climbers",
+          "tip": "In plankhouding, handen onder de schouders, trek de knieën om en om in. Steek uw billen niet omhoog."
+        },
+        "grimpeur-croise": {
+          "name": "Gekruiste mountain climbers",
+          "tip": "In plank, breng elke knie naar de tegenovergestelde elleboog. Schouders boven de handen, heupen stil."
+        },
+        "jumping-jacks": {
+          "name": "Jumping jacks",
+          "tip": "Spring de voeten uit elkaar met de armen omhoog en terug. Land zacht op de voorvoeten met soepele knieën."
+        },
+        "montees-genoux": {
+          "name": "Knieheffen",
+          "tip": "Loop op de plaats met de knieën tot heuphoogte en beweeg de armen mee. Leun niet achterover."
+        },
+        "talons-fesses": {
+          "name": "Hakken-billen",
+          "tip": "Loop op de plaats en breng de hielen naar de billen, knieën omlaag. Buig niet voorover."
+        },
+        "sauts-patineur": {
+          "name": "Schaatssprongen",
+          "tip": "Spring zijwaarts van het ene been op het andere en land met een zachte knie. Laat de knie niet naar binnen vallen."
+        },
+        "saut-etoile": {
+          "name": "Stersprongen",
+          "tip": "Zak even en spring met armen en benen als een ster gespreid. Land met de voeten dichter bijeen en knieën gebogen."
+        },
+        "sprints": {
+          "name": "Korte sprints",
+          "tip": "Warm eerst op, versnel dan fel, licht voorover en met actieve armen. Rem geleidelijk af."
+        },
+        "navettes": {
+          "name": "Shuttle runs",
+          "tip": "Sprint tussen twee merktekens en zak in de heupen om te remmen en keren. Draai niet op een stijf been."
+        },
+        "montee-escaliers": {
+          "name": "Traplopen",
+          "tip": "Zet de voet goed op elke trede, blijf rechtop en zwaai de armen mee. Loop rustig terug zonder treden over te slaan."
+        },
+        "boxe-vide": {
+          "name": "Schaduwboksen",
+          "tip": "Sla vanuit uw dekking met draai uit heup en voeten en trek snel terug naar de kin. Overstrek de ellebogen niet."
+        },
+        "marche-ours": {
+          "name": "Berengang",
+          "tip": "Op handen en voeten met de knieën net boven de grond, verplaats tegenovergestelde hand en voet. Heupen laag."
+        },
+        "marche-crabe": {
+          "name": "Krabbengang",
+          "tip": "Handen achter u en heupen omhoog, loop met tegenovergestelde hand en voet. Stop bij schouder- of polsklachten."
+        },
+        "burpees-sans-saut": {
+          "name": "Burpees zonder sprong",
+          "tip": "Zet de handen neer, stap voet voor voet naar achteren, terug en kom overeind. Laat de heupen niet zakken."
+        },
+        "burpees-traction": {
+          "name": "Burpee pull-ups",
+          "tip": "Doe een burpee onder de stang, spring ernaartoe en trek u op. Pak eerst stevig vast en zwaai niet."
+        },
+        "burpees-halteres": {
+          "name": "Man makers met dumbbells",
+          "tip": "Push-up, elke arm roeien, dan omhoog en uitdrukken. Gevorderd: neem licht en houd de rug stevig."
+        },
+        "frappe-ballon-sol": {
+          "name": "Medicine ball slams",
+          "tip": "Breng de bal boven het hoofd en smijt hem omlaag terwijl u zakt. Raap op met rechte rug en let op de stuit."
+        },
+        "coups-pied-sac": {
+          "name": "Trappen op de bokszak",
+          "tip": "Draai op de standvoet, kantel de heup in en raak met het scheenbeen. Klap de knie niet door. Wissel van kant."
+        },
+        "genoux-sac": {
+          "name": "Kniestoten op de bokszak",
+          "tip": "Houd de zak vast en stoot de knie omhoog met de heupen naar voren, op de bal van de voet. Hoofd omhoog. Wissel van kant."
+        },
+        "corde-genoux-hauts": {
+          "name": "Touwtjespringen met hoge knieën",
+          "tip": "Hef de knieën om en om tot heuphoogte en draai vanuit de polsen. Blijf rechtop en kom niet op de hielen."
+        },
+        "corde-double-tour": {
+          "name": "Dubbelspringen (double unders)",
+          "tip": "Spring iets hoger met recht lichaam en zwiep twee draaien uit de polsen. Beheers eerst de enkele sprong."
+        },
+        "yoga-respiration-ventre": {
+          "name": "Buikademhaling",
+          "tip": "Lig met de handen op de buik en laat die rijzen bij het inademen door de neus. Forceer niet en houd de schouders laag."
+        },
+        "yoga-angle-lateral-torsion": {
+          "name": "Gedraaide zijwaartse hoek",
+          "tip": "Zet in een uitval de tegenoverliggende elleboog buiten de voorste knie en open uw borst. Forceer de onderrug niet. Wissel van kant."
+        },
+        "yoga-triangle-torsion": {
+          "name": "Gedraaide driehoek",
+          "tip": "Benen gestrekt, tegenoverliggende hand naast de voorste voet, andere arm omhoog. Gebruik een blok in plaats van uw rug te bollen. Wissel van kant."
+        },
+        "yoga-pyramide": {
+          "name": "Piramidehouding",
+          "tip": "Korte pas, benen gestrekt, heupen recht: buig met een lange rug over het voorste been. Zet de knie niet op slot. Wissel van kant."
+        },
+        "yoga-grand-angle-debout": {
+          "name": "Staande vooroverbuiging met gespreide benen",
+          "tip": "Voeten wijd en evenwijdig, scharnier vanuit de heupen en zet uw handen neer. Gewicht iets naar voren, rug niet bollen."
+        },
+        "yoga-deesse": {
+          "name": "Godinhouding",
+          "tip": "Brede stand, tenen naar buiten, buig de knieën in lijn met de tenen. Laat de knieën niet naar binnen vallen."
+        },
+        "yoga-guirlande": {
+          "name": "Guirlandehouding",
+          "tip": "Hurk diep, hielen op de grond, ellebogen tegen de binnenkant van de knieën. Komen uw hielen los, leg er dan een deken onder."
+        },
+        "yoga-chaise-torsion": {
+          "name": "Gedraaide stoel",
+          "tip": "Knieën gebogen en tegen elkaar, handpalmen samen, elleboog buiten de andere knie. Houd de knieën gelijk. Wissel van kant."
+        },
+        "yoga-fente-haute": {
+          "name": "Hoge uitvalspas",
+          "tip": "Voorste knie boven de enkel, achterste hiel los, armen omhoog. Kantel uw bekken zodat de onderrug niet hol trekt. Wissel van kant."
+        },
+        "yoga-fente-torsion": {
+          "name": "Lage uitvalspas met draai",
+          "tip": "Achterste knie op de grond, andere hand naast de voorste voet, open de vrije arm. Draai vanuit de bovenrug, niet vanuit de onderrug. Wissel van kant."
+        },
+        "yoga-lezard": {
+          "name": "Hagedishouding",
+          "tip": "Beide handen aan de binnenkant van de voorste voet, laat de heupen zakken, eventueel op de onderarmen. Forceer de knie niet. Wissel van kant."
+        },
+        "yoga-demi-grand-ecart": {
+          "name": "Halve spagaat",
+          "tip": "Achterste knie op de grond, strek het voorste been en buig met vlakke rug, heupen boven de knie. Houd de voorste knie soepel. Wissel van kant."
+        },
+        "yoga-grand-ecart": {
+          "name": "Spagaat",
+          "tip": "Glijd heel geleidelijk, heupen recht, handen op blokken. Dit is een gevorderde houding: ga nooit tot pijn. Wissel van kant."
+        },
+        "yoga-demi-lune": {
+          "name": "Halve maan",
+          "tip": "Steun op een been en een hand, til het andere been tot heuphoogte en open de borst. Zet de standknie niet op slot. Wissel van kant."
+        },
+        "yoga-demi-lune-torsion": {
+          "name": "Gedraaide halve maan",
+          "tip": "Zet de hand tegenover het standbeen neer, heupen recht, andere arm omhoog. Gebruik een blok als uw rug bol wordt. Wissel van kant."
+        },
+        "yoga-demi-lune-arc": {
+          "name": "Halve maan met voetgreep",
+          "tip": "Buig vanuit de halve maan het bovenste been, pak de voet en duw hem in uw hand. Forceer onderrug en schouder niet. Wissel van kant."
+        },
+        "yoga-aigle": {
+          "name": "Adelaarhouding",
+          "tip": "Sla het ene bovenbeen over het andere, verstrengel de armen en zak iets. Draai de standknie niet mee. Wissel van kant."
+        },
+        "yoga-danseur": {
+          "name": "Danserhouding",
+          "tip": "Pak uw enkel achter u, duw de voet in de hand en kantel naar voren. Kom geleidelijk hoger zonder de onderrug te knikken. Wissel van kant."
+        },
+        "yoga-main-gros-orteil": {
+          "name": "Staande hand-tot-grote-teen",
+          "tip": "Pak de grote teen en strek het been naar voren met rechte rug. Buig liever de knie of gebruik een riem dan bol te staan. Wissel van kant."
+        },
+        "yoga-grand-ecart-debout": {
+          "name": "Staande spagaat",
+          "tip": "Buig voorover, handen op de grond, en til een been omhoog. Houd de standknie soepel en forceer de hoogte niet. Wissel van kant."
+        },
+        "yoga-oiseau-paradis": {
+          "name": "Paradijsvogel",
+          "tip": "Haak de armen onder een dij, kom op het andere been staan en strek. Gevorderd: kom rustig omhoog en spaar uw schouder. Wissel van kant."
+        },
+        "yoga-equilibre-orteils": {
+          "name": "Hurkbalans op de tenen",
+          "tip": "Hurk op de bal van uw voeten, zit op uw hielen met de handen samen. Steun met uw vingers als de knieën trekken."
+        },
+        "yoga-planche": {
+          "name": "Plankhouding",
+          "tip": "Handen onder de schouders, lichaam in een lijn van hoofd tot hielen, duw de vloer weg. Laat de heupen niet doorzakken."
+        },
+        "yoga-chaturanga": {
+          "name": "Chaturanga",
+          "tip": "Zak vanuit de plank met de ellebogen langs de ribben tot een rechte hoek. Zet de knieën neer als de schouders wegzakken."
+        },
+        "yoga-huit-points": {
+          "name": "Achtpuntshouding",
+          "tip": "Zet knieën, dan borst en kin tussen de handen, billen omhoog. Laat geen gewicht op kin of nek rusten."
+        },
+        "yoga-planche-laterale": {
+          "name": "Zijplank uit yoga",
+          "tip": "Op een hand en de zijkant van de voet, til heupen en vrije arm op. Zet een knie neer als pols of schouder moe wordt. Wissel van kant."
+        },
+        "yoga-planche-laterale-jambe": {
+          "name": "Zijplank met teengreep",
+          "tip": "Pak in de zijplank de bovenste grote teen en strek het been. Gevorderd: beheers eerst de gewone zijplank. Wissel van kant."
+        },
+        "yoga-dauphin": {
+          "name": "Dolfijnhouding",
+          "tip": "Onderarmen op de grond, ellebogen onder de schouders, duw de heupen omhoog. Buig liever de knieën dan in uw nek te zakken."
+        },
+        "yoga-planche-dauphin": {
+          "name": "Dolfijnplank",
+          "tip": "Op de onderarmen, ellebogen onder de schouders, span de buik aan en maak de nek lang. Stop voordat de onderrug doorzakt."
+        },
+        "yoga-planche-inversee": {
+          "name": "Omgekeerde plank",
+          "tip": "Zittend, handen achter de heupen, til het bekken met gestrekte benen. Laat het hoofd niet hangen bij een gevoelige nek."
+        },
+        "yoga-table-inversee": {
+          "name": "Omgekeerde tafel",
+          "tip": "Handen achter u, voeten plat, til de heupen tot kniehoogte. Duw in de handen zonder de schouders op te trekken."
+        },
+        "yoga-chien-trois-pattes": {
+          "name": "Driebenige hond",
+          "tip": "Til vanuit de neerwaartse hond een been in het verlengde van de rug. Houd de heupen recht en beide handen actief. Wissel van kant."
+        },
+        "yoga-chien-torsion": {
+          "name": "Gedraaide neerwaartse hond",
+          "tip": "Buig in de neerwaartse hond de knieën en reik met een hand naar de andere enkel. Houd de steunschouder stevig. Wissel van kant."
+        },
+        "yoga-chose-sauvage": {
+          "name": "Wild thing-houding",
+          "tip": "Draai vanuit de driebenige hond de voet achterlangs en open de borst. Voorzichtig: de steunschouder krijgt veel te verduren. Wissel van kant."
+        },
+        "yoga-chien-tete-en-haut": {
+          "name": "Opwaartse hond",
+          "tip": "Armen gestrekt, bovenbenen los van de grond, borst naar voren, schouders laag. Knik niet in de onderrug."
+        },
+        "yoga-sphinx": {
+          "name": "Sfinxhouding",
+          "tip": "Lig op uw buik op de onderarmen, ellebogen onder de schouders, breng de borst naar voren. Strek rustig, nooit abrupt."
+        },
+        "yoga-sauterelle": {
+          "name": "Sprinkhaanhouding",
+          "tip": "Lig op uw buik en til borst, armen en benen terwijl u verlengt. Kijk naar de grond om de nek te sparen."
+        },
+        "yoga-demi-grenouille": {
+          "name": "Halve kikker",
+          "tip": "Op uw buik, steunend op een onderarm, buig een been en breng de voet naar de heup. Stop als de knie trekt. Wissel van kant."
+        },
+        "yoga-arc": {
+          "name": "Booghouding",
+          "tip": "Op uw buik de enkels vastpakken en de voeten naar achteren duwen om omhoog te komen. Rustig, en spaar de onderrug."
+        },
+        "yoga-chameau": {
+          "name": "Kameelhouding",
+          "tip": "Geknield de handen op de onderrug en dan op de hielen, heupen naar voren. Gooi het hoofd niet achterover en spaar de rug."
+        },
+        "yoga-pont": {
+          "name": "Brughouding",
+          "tip": "Liggend, voeten op heupbreedte, til de heupen op. Houd de nek lang en draai het hoofd niet."
+        },
+        "yoga-roue": {
+          "name": "Wielhouding",
+          "tip": "Handen naast de oren, duw met voeten en handen omhoog. Gevorderd: warm schouders en rug op en daal met ingetrokken kin."
+        },
+        "yoga-poisson": {
+          "name": "Vishouding",
+          "tip": "Op uw rug, duw in de onderarmen en til de borst, kruin licht op de grond. Het gewicht blijft op de ellebogen, niet in de nek."
+        },
+        "yoga-heros-couche": {
+          "name": "Liggende held",
+          "tip": "Zit tussen de hielen en leun achterover op ellebogen of een bolster. Stop bij last van knieën of onderrug."
+        },
+        "yoga-petit-tonnerre": {
+          "name": "Kleine donderschicht",
+          "tip": "Geknield achteroverbuigen tot het hoofd rust, handen op de dijen. Zeer gevorderd: leer met een docent en ontlast de nek."
+        },
+        "yoga-pigeon-roi-genoux": {
+          "name": "Knielende koningsduif",
+          "tip": "Geknield diep achteroverbuigen en de hielen pakken, ellebogen naar de grond. Alleen voor gevorderden: bescherm de onderrug."
+        },
+        "yoga-baton": {
+          "name": "Stokhouding",
+          "tip": "Zit met gestrekte benen, handen naast de heupen, maak de rug lang en trek de tenen aan. Zak niet onderuit."
+        },
+        "yoga-papillon": {
+          "name": "Vlinderhouding",
+          "tip": "Voetzolen tegen elkaar, zit rechtop en laat de knieën zakken. Duw nooit op de knieën om te forceren."
+        },
+        "yoga-tete-au-genou": {
+          "name": "Hoofd-naar-kniehouding",
+          "tip": "Een been gestrekt, een gebogen, reik met de borst naar de voet. Een lange rug telt, niet het voorhoofd op de knie. Wissel van kant."
+        },
+        "yoga-tete-au-genou-torsion": {
+          "name": "Gedraaide hoofd-naar-kniehouding",
+          "tip": "Buig zijwaarts naar het gestrekte been en draai de borst omhoog. Laat de onderste schouder niet naar voren rollen. Wissel van kant."
+        },
+        "yoga-grand-angle-assis": {
+          "name": "Zittende spreidhouding",
+          "tip": "Benen wijd, knieschijven omhoog, loop met de handen naar voren met lange rug. Zit op een deken als het bekken kantelt."
+        },
+        "yoga-tortue": {
+          "name": "Schildpadhouding",
+          "tip": "Zit wijdbeens, schuif de armen onder de knieën en breng de borst omlaag. Gevorderd: forceer rug en schouders niet."
+        },
+        "yoga-heron": {
+          "name": "Reigerhouding",
+          "tip": "Vouw een been terug en breng het andere aan de voet naar uw gezicht. Houd de rug recht en buig de knie zo nodig. Wissel van kant."
+        },
+        "yoga-boussole": {
+          "name": "Kompashouding",
+          "tip": "Zittend de schouder onder de knie, pak de voet, strek het been en open de borst. Warm eerst heupen en schouders op. Wissel van kant."
+        },
+        "yoga-tete-de-vache": {
+          "name": "Koeienkophouding",
+          "tip": "Stapel de knieën, een hand over de schouder, de andere achter de rug. Gebruik een riem als de vingers elkaar niet raken. Wissel van kant."
+        },
+        "yoga-bois-de-feu": {
+          "name": "Brandhouthouding",
+          "tip": "Leg het ene scheenbeen op het andere, voeten aangetrokken, en buig zacht voorover. Steun een zwevende knie met een kussen. Wissel van kant."
+        },
+        "yoga-pigeon": {
+          "name": "Koningsduif",
+          "tip": "Voorste been gebogen, achterste lang, borst omhoog en heupen recht. Steun de bil met een kussen en spaar de knie. Wissel van kant."
+        },
+        "yoga-pigeon-endormi": {
+          "name": "Slapende duif",
+          "tip": "Leg vanuit de duif uw romp op de onderarmen en ontspan. Stop als de voorste knie pijn doet. Wissel van kant."
+        },
+        "yoga-sirene": {
+          "name": "Zeemeerminhouding",
+          "tip": "Haak in de duif de achterste voet in de elleboog en vouw de handen achter het hoofd. Gevorderd: spaar rug en schouders. Wissel van kant."
+        },
+        "yoga-grenouille": {
+          "name": "Kikkerhouding",
+          "tip": "Op onderarmen en knieën de knieën spreiden en het bekken zacht naar achteren brengen. Leg iets onder de knieën, nooit tot pijn."
+        },
+        "yoga-torsion-assise": {
+          "name": "Halve heer der vissen",
+          "tip": "Zet een voet over het andere bovenbeen, zit lang en draai naar de opgetrokken knie. Trek niet met de arm. Wissel van kant."
+        },
+        "yoga-torsion-tailleur": {
+          "name": "Zachte draai in kleermakerszit",
+          "tip": "In kleermakerszit een hand op de andere knie, de andere achter u. Word lang bij inademen, draai bij uitademen. Wissel van kant."
+        },
+        "rowing-meadows": {
+          "name": "Meadows row",
+          "tip": "Sta dwars bij het stanguiteinde, trek de elleboog omhoog en naar buiten met vlakke rug en wissel van kant. Niet draaien."
+        },
+        "rowing-allonge-barre": {
+          "name": "Seal row met barbell",
+          "tip": "Lig op de buik op een verhoogde bank en trek de stang tot aan de bank met de schouderbladen samen. Borst en benen blijven liggen."
+        },
+        "rowing-buste-appuye": {
+          "name": "Dumbbell row op schuine bank",
+          "tip": "Borst op de schuine bank, trek de dumbbells richting heupen en knijp. Til kin en borst niet op."
+        },
+        "rowing-deux-halteres": {
+          "name": "Voorovergebogen dumbbell row",
+          "tip": "Heupen achteruit, rug vlak, trek beide dumbbells naar de ribben. Kom niet bij elke herhaling omhoog."
+        },
+        "rowing-machine": {
+          "name": "Zittende machine row",
+          "tip": "Borst tegen het kussen, start met lange armen en trek de ellebogen achteruit. Laat de schouders niet inzakken."
+        },
+        "rowing-smith": {
+          "name": "Row in de Smith machine",
+          "tip": "Buig voorover met zachte knieën en trek de geleide stang naar de navel. Rug vlak en nek neutraal."
+        },
+        "rowing-gorille": {
+          "name": "Gorilla row",
+          "tip": "Brede stand, vlakke rug boven de kettlebells, trek de ene en duw de andere in de vloer. Wissel zonder te draaien."
+        },
+        "rowing-renegat": {
+          "name": "Renegade row",
+          "tip": "Plank op de dumbbells met de voeten wijd, roei met één arm en wissel van kant. Draaien de heupen, neem dan lichter."
+        },
+        "rowing-elastique": {
+          "name": "Voorovergebogen row met band",
+          "tip": "Sta op de band, buig voorover met vlakke rug en trek de handen naar de ribben. Zorg dat de band niet wegschiet."
+        },
+        "rowing-poulie-debout": {
+          "name": "Staand kabelroeien",
+          "tip": "Zachte knieën, katrol op borsthoogte, trek de ellebogen naar achteren. Leun niet achterover om te compenseren."
+        },
+        "rowing-inverse-sureleve": {
+          "name": "Omgekeerd roeien met voeten hoog",
+          "tip": "Hielen op een bank, lichaam recht, trek de borst naar de stang. Controleer de stabiliteit en houd de heupen hoog."
+        },
+        "rowing-sangles": {
+          "name": "Row aan de suspension trainer",
+          "tip": "Leun gestrekt achterover en trek de grepen naar de ribben. Voeten verder naar voren maakt het zwaarder; niet inknikken."
+        },
+        "souleve-de-terre-sumo": {
+          "name": "Sumo deadlift",
+          "tip": "Brede stand, tenen naar buiten, knieën in lijn, rug vlak, duw de vloer weg. Begin licht en rond de rug nooit."
+        },
+        "souleve-de-terre-trap-bar": {
+          "name": "Trap bar deadlift",
+          "tip": "Sta in het midden, heupen achteruit, borst vooruit en duw vanuit de benen. Trek nooit met een ronde rug."
+        },
+        "souleve-de-terre-halteres": {
+          "name": "Deadlift met dumbbells",
+          "tip": "Dumbbells langs de benen, heupen achteruit en rug neutraal, kom dan duwend overeind. Laat ze niet van u af bewegen."
+        },
+        "souleve-de-terre-kettlebell": {
+          "name": "Deadlift met kettlebell",
+          "tip": "Kettlebell tussen de voeten, heupen achteruit, rug vlak, kom omhoog met aangespannen billen. Ruk niet met de armen."
+        },
+        "souleve-de-terre-deficit": {
+          "name": "Deficit deadlift",
+          "tip": "Sta op een lage verhoging en zet heupen en knieën met vlakke rug. Het langere bereik is zwaar: neem minder gewicht."
+        },
+        "souleve-de-terre-prise-large": {
+          "name": "Snatch grip deadlift",
+          "tip": "Grijp heel wijd, zak dieper met de heupen, schouderbladen strak en stang dichtbij. Neem lichter: de rug werkt harder."
+        },
+        "souleve-de-terre-elastique": {
+          "name": "Deadlift met weerstandsband",
+          "tip": "Sta op de band, handen dicht bij de benen en duw bovenaan de heupen naar voren. Laat de rug niet rond worden."
+        },
+        "rack-pull": {
+          "name": "Rack pull",
+          "tip": "Leg de stang op de pinnen rond kniehoogte, zet de rug vast en duw de heupen door. Zwaar gewicht: nooit met ronde rug."
+        },
+        "nage-au-sol": {
+          "name": "Zwemmers in buiklig",
+          "tip": "Lig op de buik en zwaai de geheven armen van voor naar de onderrug. Kijk naar de vloer en maak geen te holle rug."
+        },
+        "anges-inverses": {
+          "name": "Omgekeerde sneeuwengelen",
+          "tip": "Lig op de buik met zwevende handen en beweeg de armen van de heupen tot boven het hoofd. Trek de schouders niet op."
+        },
+        "front-lever-groupe": {
+          "name": "Tuck front lever",
+          "tip": "Hang met gestrekte armen, knieën naar de borst, rug horizontaal en schouders omlaag. Stop bij pijn in ellebogen of schouders."
+        },
+        "front-lever": {
+          "name": "Front lever",
+          "tip": "Armen gestrekt, lichaam horizontaal en stijf, billen en buik strak. Zeer gevorderd: werk eerst de opbouwstappen af."
+        },
+        "back-lever": {
+          "name": "Back lever",
+          "tip": "Aan de ringen horizontaal met het gezicht omlaag, armen gestrekt, buik strak. Zwaar voor schouders en biceps: bouw rustig op."
+        },
+        "passage-arriere-anneaux": {
+          "name": "Skin the cat",
+          "tip": "Trek de knieën in, draai de benen langzaam tussen de armen door en keer terug. Ga niet verder dan uw schouders toelaten."
+        },
+        "developpe-militaire-assis": {
+          "name": "Zittende shoulder press met barbell",
+          "tip": "Rug gesteund, stang vooraan op sleutelbeenhoogte, druk boven het hoofd. Geen holle rug en niet achter de nek."
+        },
+        "developpe-elan": {
+          "name": "Push press",
+          "tip": "Zak licht door de knieën, zet krachtig af met de benen en strek de armen. Buik strak en geen holle rug."
+        },
+        "jete-epaules": {
+          "name": "Push jerk",
+          "tip": "Zak, zet af, duik met gestrekte armen onder de stang en kom overeind. Technisch: leer het eerst met een lege stang."
+        },
+        "developpe-halteres-debout": {
+          "name": "Staande dumbbell shoulder press",
+          "tip": "Dumbbells op schouderhoogte, billen en buik strak, druk boven het hoofd. Leun niet achterover bij vermoeidheid."
+        },
+        "barre-front-poulie": {
+          "name": "Liggende triceps extension aan de kabel",
+          "tip": "Lig met de lage katrol achter uw hoofd en strek de armen met stille ellebogen. Keer beheerst terug naar het voorhoofd."
+        },
+        "extension-poulie-corde": {
+          "name": "Triceps pushdown met touw",
+          "tip": "Ellebogen vast in de zij, strek de armen en spreid het touw onderaan. Hang niet met uw gewicht erop."
+        },
+        "extension-poulie-supination": {
+          "name": "Pushdown met onderhandse greep",
+          "tip": "Palmen omhoog, strek de onderarmen met stille ellebogen. Houd de polsen recht en kies matig gewicht."
+        },
+        "extension-poulie-un-bras": {
+          "name": "Eenarmige triceps pushdown",
+          "tip": "Elleboog in de zij, strek volledig zonder de schouders te draaien. Keer langzaam terug. Wissel van kant."
+        },
+        "extension-poulie-croisee": {
+          "name": "Triceps extension met gekruiste kabels",
+          "tip": "Pak de kabels gekruist vast en strek schuin omlaag naar buiten. Houd de ellebogen op hun plaats."
+        },
+        "extension-nuque-poulie": {
+          "name": "Overhead triceps extension aan de kabel",
+          "tip": "Rug naar de katrol, ellebogen bij het hoofd, en strek boven u. Houd de ribben laag voor uw rug."
+        },
+        "extension-nuque-barre": {
+          "name": "Overhead triceps extension met barbell",
+          "tip": "Laat de stang achter uw hoofd zakken door alleen de ellebogen te buigen. Let op schouders en onderrug."
+        },
+        "extension-nuque-un-bras": {
+          "name": "Eenarmige overhead extension",
+          "tip": "Elleboog naar het plafond, laat de dumbbell achter het hoofd zakken en strek. Forceer de schouder niet. Wissel van kant."
+        },
+        "extension-nuque-elastique": {
+          "name": "Overhead extension met weerstandsband",
+          "tip": "Zet de band onder uw voet, ellebogen omhoog en strek. Trek uw onderrug niet hol."
+        },
+        "kickback-triceps": {
+          "name": "Triceps kickback met dumbbell",
+          "tip": "Buig voorover, bovenarm langs de zij, en strek de onderarm naar achteren. Niet zwaaien. Wissel van kant."
+        },
+        "kickback-triceps-poulie": {
+          "name": "Triceps kickback aan de kabel",
+          "tip": "Buig voorover richting de katrol, elleboog hoog en stil, en strek naar achteren. Niet draaien. Wissel van kant."
+        },
+        "developpe-jm": {
+          "name": "JM press",
+          "tip": "Laat de stang naar de bovenborst zakken met de ellebogen naar voren en duw. Zwaar voor de ellebogen: begin licht."
+        },
+        "developpe-tate": {
+          "name": "Tate press",
+          "tip": "Lig met de ellebogen naar buiten, breng de dumbbells naar de borst en strek. Houd het licht voor uw ellebogen."
+        },
+        "developpe-serre-smith": {
+          "name": "Smal bankdrukken in de Smith machine",
+          "tip": "Handen op schouderbreedte, ellebogen dicht, duw de stang. Niet te smal, om uw polsen te sparen."
+        },
+        "extension-triceps-machine": {
+          "name": "Triceps extension op de machine",
+          "tip": "Ellebogen op het draaipunt, strek en keer langzaam terug. Houd uw rug tegen het kussen."
+        },
+        "dips-triceps": {
+          "name": "Triceps dips rechtop",
+          "tip": "Blijf rechtop, ellebogen naar achter, en zak tot een rechte hoek. Niet dieper, voor uw schouders."
+        },
+        "pompes-serrees": {
+          "name": "Smalle push-up",
+          "tip": "Handen onder de schouders, ellebogen langs de ribben, zak als één geheel. Laat de heupen niet hangen."
+        },
+        "pompes-sphinx": {
+          "name": "Sphinx push-up",
+          "tip": "Begin op de onderarmen en duw in uw handen tot de ellebogen gestrekt zijn. Blijf recht, heupen laag."
+        },
+        "extension-triceps-banc": {
+          "name": "Triceps extension met lichaamsgewicht",
+          "tip": "Handen op een stevige bank, buig de ellebogen tot uw hoofd eronder duikt en strek. Span de buik aan."
+        },
+        "extension-triceps-sangles": {
+          "name": "Triceps extension in de suspension trainer",
+          "tip": "Leun in de banden, buig de ellebogen naar uw voorhoofd en strek. Laat de heupen niet zakken."
+        },
+        "squat-avant": {
+          "name": "Front squat",
+          "tip": "Stang op de voorkant van de schouders, ellebogen hoog, zak rechtop. Zakken de ellebogen, neem minder gewicht."
+        },
+        "squat-bras-tendus": {
+          "name": "Overhead squat",
+          "tip": "Brede greep, armen gestrekt boven het hoofd, zak langzaam. Zwaar voor de schouders: begin met een stok."
+        },
+        "squat-zercher": {
+          "name": "Zercher squat",
+          "tip": "Houd de stang in de elleboogplooien dicht bij u en zak rechtop. Maak uw onderrug niet bol."
+        },
+        "squat-barre-basse": {
+          "name": "Low-bar squat",
+          "tip": "Leg de stang op de achterste schouders, heupen naar achter en licht voorover. Span stevig aan met vlakke rug."
+        },
+        "squat-boite": {
+          "name": "Box squat",
+          "tip": "Ga beheerst op de box zitten, blijf aangespannen en duw omhoog. Plof er niet op neer."
+        },
+        "squat-pause": {
+          "name": "Pauze squat",
+          "tip": "Houd onderaan 2 tot 3 seconden aangespannen vast en duw omhoog. Niet ontspannen en neem minder gewicht."
+        },
+        "squat-landmine": {
+          "name": "Landmine squat",
+          "tip": "Houd het stanguiteinde voor de borst en zak tussen uw hielen. Laat de knieën de tenen volgen."
+        },
+        "squat-smith": {
+          "name": "Squat in de Smith machine",
+          "tip": "Zet uw voeten iets voor de stang en zak met rechte rug. Stel de stoppers in en klap de knieën niet op slot."
+        },
+        "hack-squat": {
+          "name": "Hack squat",
+          "tip": "Rug en bekken tegen het kussen, zak diep met de hielen plat. Duw zonder de knieën op slot te klappen."
+        },
+        "squat-pendulaire": {
+          "name": "Pendulum squat",
+          "tip": "Zet rug en schouders stevig en zak zo diep als uw bekken aangesloten blijft. Veer niet onderaan."
+        },
+        "kickback-sol": {
+          "name": "Heupstrekking op handen en knieën",
+          "tip": "Handen onder de schouders, duw de hiel naar het plafond zonder te hollen. Heupen recht. Wissel van kant."
+        },
+        "abduction-quatre-pattes": {
+          "name": "Brandkraan-oefening",
+          "tip": "Op handen en knieën het gebogen been zijwaarts heffen. Armen gestrekt en niet naar de andere kant hangen. Wissel van kant."
+        },
+        "coquillage": {
+          "name": "Clamshell",
+          "tip": "Lig op uw zij, voeten bij elkaar, open de bovenste knie zonder het bekken naar achteren te rollen. Wissel van kant."
+        },
+        "coquillage-elastique": {
+          "name": "Clamshell met weerstandsband",
+          "tip": "Band boven de knieën, open langzaam en sluit zonder spanning te verliezen. Bekken stil. Wissel van kant."
+        },
+        "abduction-allonge": {
+          "name": "Zijwaarts beenheffen in zijligging",
+          "tip": "Hef het gestrekte bovenbeen iets naar achteren met de tenen naar voren. Rol het bekken niet. Wissel van kant."
+        },
+        "abduction-poulie": {
+          "name": "Heupabductie aan de kabel",
+          "tip": "Band om de buitenste enkel, houd vast en breng het been zijwaarts. Leun niet met de romp mee. Wissel van kant."
+        },
+        "abduction-elastique-debout": {
+          "name": "Staande abductie met weerstandsband",
+          "tip": "Band om de enkels, breng een gestrekt been zijwaarts met het bekken recht. Zwaai niet. Wissel van kant."
+        },
+        "abduction-elastique-assis": {
+          "name": "Zittende abductie met weerstandsband",
+          "tip": "Zit op de rand met de band om de knieën, duw ze uiteen en keer langzaam terug. Laat uw voeten niet schuiven."
+        },
+        "marche-laterale-elastique": {
+          "name": "Zijwaarts lopen met weerstandsband",
+          "tip": "Knieën gebogen en band strak, zet kleine zijpassen. Sluit uw voeten niet en wiebel niet met de romp."
+        },
+        "tirage-entre-jambes": {
+          "name": "Cable pull-through",
+          "tip": "Met uw rug naar de katrol, touw tussen de benen, heupen naar achteren en dan vooruit. Armen passief, rug recht."
+        },
+        "swing-une-main": {
+          "name": "Eenhandige kettlebell swing",
+          "tip": "Kracht uit de heupen, arm los, draai niet mee. Beheers eerst de swing met twee handen. Wissel van kant."
+        },
+        "swing-haltere": {
+          "name": "Dumbbell swing",
+          "tip": "Pak één uiteinde met beide handen en zwaai vanuit de heupen. Houd de rug recht en grijp stevig vast."
+        },
+        "epaule-kettlebell": {
+          "name": "Kettlebell clean",
+          "tip": "Houd de bel dicht bij u en laat hem om de pols draaien, zonder op de onderarm te klappen. Wissel van kant."
+        },
+        "fentes-croisees": {
+          "name": "Curtsy lunge",
+          "tip": "Zet een been schuin achter het andere en zak met de heupen naar voren. Laat de voorste knie niet draaien. Wissel van kant."
+        },
+        "fentes-croisees-halteres": {
+          "name": "Curtsy lunge met dumbbells",
+          "tip": "Dumbbells langs uw lichaam, borst omhoog, kruis gecontroleerd achterlangs. Kies een bereik dat prettig is voor de knie."
+        },
+        "extension-inverse-banc": {
+          "name": "Omgekeerde hyperextensie op de bank",
+          "tip": "Buik op de bank, houd vast en hef de benen tot lichaamslijn. Zwaai niet hoger, ter wille van de onderrug."
+        },
+        "extension-inverse-machine": {
+          "name": "Reverse hyper machine",
+          "tip": "Bekken op de rand van het kussen, hef de benen vanuit de billen en rem de terugweg. Geen vaart, begin licht."
+        },
+        "avion-hanche": {
+          "name": "Heupvliegtuig",
+          "tip": "Op één been met voorover gebogen romp het bekken langzaam openen en sluiten. Houd eerst iets vast. Wissel van kant."
+        },
+        "mollets-presse": {
+          "name": "Calf raise op de legpress",
+          "tip": "Voorvoet op de onderrand, duw met de tenen en houd de knieën licht gebogen. Laat de veiligheidspallen staan."
+        },
+        "mollets-smith": {
+          "name": "Calf raise in de Smith machine",
+          "tip": "Voorvoet op een blok, laat de hielen zakken en kom zo hoog mogelijk. Veer onderaan niet."
+        },
+        "mollets-barre": {
+          "name": "Staande calf raise met barbell",
+          "tip": "Stang op de bovenrug, kom recht op uw tenen en pauzeer even. Kantel niet naar voren."
+        },
+        "mollets-ane": {
+          "name": "Donkey calf raise",
+          "tip": "Buig voorover met steun, gewicht op het bekken, rek goed en kom omhoog. Rechte rug en zachte knieën."
+        },
+        "mollets-haltere-une-jambe": {
+          "name": "Eenbenige calf raise met dumbbell",
+          "tip": "Dumbbell aan de werkende kant, vrije hand op steun, volledig bereik. Zwik niet door de enkel. Wissel van kant."
+        },
+        "mollets-assis-halteres": {
+          "name": "Zittende calf raise met dumbbells",
+          "tip": "Zit met de dumbbells bij de knieën, hef de hielen en zak langzaam. Laat de gewichten niet stuiteren."
+        },
+        "mollets-kettlebell": {
+          "name": "Calf raise met kettlebell",
+          "tip": "Houd de kettlebell voor de borst of opzij en kom hoog op uw tenen. Enkels recht en niet wiebelen."
+        },
+        "mollets-elastique": {
+          "name": "Plantairflexie met weerstandsband",
+          "tip": "Zit met gestrekte benen, band onder de voorvoet, strek de tenen en keer rustig terug. Houd de band stevig vast."
+        },
+        "mollets-genoux-flechis": {
+          "name": "Calf raise met gebogen knieën",
+          "tip": "Houd de knieën gebogen en stil terwijl u op de tenen komt, voor de soleus. Strek de benen niet."
+        },
+        "mollets-tenus": {
+          "name": "Op de tenen blijven staan",
+          "tip": "Kom hoog op uw tenen en houd vast met rechte enkels, bij een steun. Laat het gewicht niet naar de kleine tenen rollen."
+        },
+        "mollets-sautes": {
+          "name": "Pogo jumps",
+          "tip": "Kleine, snelle, verende sprongetjes met stevige enkels en zachte knieën. Land niet zwaar op uw hielen."
+        },
+        "marche-valise": {
+          "name": "Suitcase carry",
+          "tip": "Gewicht in één hand, loop rechtop met gelijke schouders. Leun niet naar een kant. Wissel van kant."
+        },
+        "souleve-valise": {
+          "name": "Suitcase deadlift",
+          "tip": "Kettlebell naast de voet, heupen naar achter, rug vlak, kom op zonder te hellen of draaien. Wissel van kant."
+        },
+        "moulin-kettlebell": {
+          "name": "Kettlebell windmill",
+          "tip": "Arm gestrekt boven, ogen op de bel, duw de heup uit en reik omlaag. Gevorderd: heel licht voor de schouder. Wissel van kant."
+        },
+        "superman": {
+          "name": "Superman",
+          "tip": "Op de buik tilt u armen en benen enkele centimeters op en laat ze zakken. Kijk naar de vloer en forceer niet."
+        },
+        "superman-alterne": {
+          "name": "Afwisselende superman",
+          "tip": "Op de buik tilt u een arm en het andere been op, dan wisselen. Reik ver in plaats van hoog."
+        },
+        "superman-tenu": {
+          "name": "Superman vasthouden",
+          "tip": "Op de buik armen en benen optillen, vasthouden en rustig ademen. Blijf gematigd, zonder pijn in de onderrug."
+        },
+        "chien-oiseau": {
+          "name": "Bird dog",
+          "tip": "Op handen en knieën strekt u een arm en het andere been, even vasthouden en wisselen. Heupen niet draaien."
+        },
+        "good-morning-poids-corps": {
+          "name": "Good morning zonder gewicht",
+          "tip": "Handen achter het hoofd, duw de heupen naar achter met een vlakke rug en kom op. Maak de rug niet bol."
+        },
+        "good-morning-elastique": {
+          "name": "Good morning met weerstandsband",
+          "tip": "Band onder de voeten en over de bovenrug, buig vanuit de heupen met vlakke rug. Niet op de nek."
+        },
+        "good-morning-smith": {
+          "name": "Good morning in de Smith machine",
+          "tip": "Stang op de trapezius, knieën los, heupen naar achter met vlakke rug. Licht gewicht: de onderrug werkt hard."
+        },
+        "extension-ghd": {
+          "name": "Rugextensie op de GHD",
+          "tip": "Heupen op de kussens, laat de romp zakken en kom tot horizontaal. Ga niet verder dan een rechte lijn."
+        },
+        "extension-lombaire-machine": {
+          "name": "Rugextensiemachine",
+          "tip": "Zittend en vastgezet duwt u het kussen rustig naar achteren. Niet rukken en niet te ver."
+        },
+        "extension-lombaire-ballon": {
+          "name": "Rugextensie op de gymbal",
+          "tip": "Buik op de bal, voeten schrap, til de borst tot een rechte lijn. Trek de rug niet hol."
+        },
+        "tenue-lombaire-banc": {
+          "name": "Sorensen hold",
+          "tip": "Heupen op het kussen, lichaam horizontaal, armen gekruist. Stop zodra u de rechte lijn verliest."
+        },
+        "enroulement-jefferson": {
+          "name": "Jefferson curl",
+          "tip": "Rol op een verhoging wervel voor wervel omlaag en weer op. Alleen gevorderden: heel licht en stop bij pijn."
+        },
+        "shrug-poulie": {
+          "name": "Shrugs aan de kabel",
+          "tip": "Armen gestrekt, breng de schouders naar de oren en zak langzaam. Rol er niet mee."
+        },
+        "shrug-machine": {
+          "name": "Shrugs op de machine",
+          "tip": "Stel de hoogte in, haal de schouders op zonder de ellebogen te buigen en houd boven even vast."
+        },
+        "shrug-smith": {
+          "name": "Shrugs in de Smith machine",
+          "tip": "Stang voor de dijen, haal de schouders recht omhoog. Hoofd neutraal en steek de kin niet uit."
+        },
+        "shrug-kettlebell": {
+          "name": "Shrugs met kettlebells",
+          "tip": "In elke hand een kettlebell langs het lichaam, haal de schouders hoog op. Leun niet voorover."
+        },
+        "shrug-elastique": {
+          "name": "Shrugs met weerstandsband",
+          "tip": "Ga op de band staan, pak de uiteinden, haal de schouders op en rem het zakken af."
+        },
+        "shrug-barre-derriere": {
+          "name": "Shrugs met stang achter de rug",
+          "tip": "Stang achter de dijen, handpalmen naar achter, haal de schouders op. Matig gewicht om de voorkant te sparen."
+        },
+        "shrug-trap-bar": {
+          "name": "Shrugs met trap bar",
+          "tip": "Sta in het midden met neutrale greep en haal de schouders recht op. Veer niet mee uit de knieën."
+        },
+        "shrug-banc-incline": {
+          "name": "Shrugs op de schuine bank",
+          "tip": "Borst op de bank, armen hangend, haal de schouders op en knijp de schouderbladen samen. Borst blijft liggen."
+        },
+        "elevations-y-halteres": {
+          "name": "Y-raise op de schuine bank",
+          "tip": "Borst op de bank, hef de armen in een Y met de duimen omhoog. Heel licht en niet de schouders optrekken."
+        },
+        "elevations-t-allonge": {
+          "name": "T-raise in buiklig",
+          "tip": "Armen opzij, duimen omhoog, til ze op door de schouderbladen samen te knijpen. Hoofd niet optillen."
+        },
+        "elevations-w-allonge": {
+          "name": "W-raise in buiklig",
+          "tip": "Ellebogen gebogen bij de ribben, vorm een W en trek de schouderbladen omlaag samen. Niet rukken."
+        },
+        "glissement-mur": {
+          "name": "Wall slide",
+          "tip": "Rug, ellebogen en polsen tegen de muur, schuif de armen omhoog. Stop voor u hol trekt of de schouders forceert."
+        },
+        "pompes-scapulaires": {
+          "name": "Scapula push-up",
+          "tip": "In plank met gestrekte armen laat u de schouderbladen samenkomen en duwt u de vloer weg. Ellebogen niet buigen."
+        },
+        "yoga-respiration-ujjayi": {
+          "name": "Oceaanademhaling",
+          "tip": "Vernauw de keel licht en adem langzaam door de neus met een zacht golfgeluid. Knijp niet te hard."
+        },
+        "yoga-respiration-alternee": {
+          "name": "Wisselademhaling",
+          "tip": "Zit en sluit een neusgat met de duim, adem in, wissel en adem uit. Blijf zacht en houd de adem niet vast."
+        },
+        "yoga-respiration-abeille": {
+          "name": "Bijenademhaling",
+          "tip": "Zit, sluit zacht de oren en neurie bij het uitademen met gesloten mond. Duw niet in de gehoorgang."
+        },
+        "yoga-tailleur": {
+          "name": "Kleermakerszit",
+          "tip": "Kruis de benen, ga eventueel op een kussen zitten en maak de rug lang. Zak onderin niet in."
+        },
+        "yoga-diamant": {
+          "name": "Hielzit",
+          "tip": "Zit op de hielen, knieën samen, rug recht, handen op de dijen. Gebruik een kussen als de knieën trekken."
+        },
+        "yoga-heros": {
+          "name": "Heldenhouding",
+          "tip": "Zit tussen de voeten met de knieën samen, zo nodig op een blok. Forceer de knieën nooit."
+        },
+        "yoga-demi-lotus": {
+          "name": "Halve lotus",
+          "tip": "Leg een voet op de andere dij en draai vanuit de heup. Trek niet aan de knie. Wissel van kant."
+        },
+        "yoga-lotus": {
+          "name": "Lotushouding",
+          "tip": "Beide voeten op de tegenovergestelde dij, alleen met soepele heupen. Stop bij de minste spanning in de knie."
+        },
+        "yoga-lion": {
+          "name": "Leeuwhouding",
+          "tip": "Kniel met de handen op de dijen en adem krachtig uit, mond wijd, tong uit. Forceer kaak en keel niet."
+        },
+        "yoga-orteils": {
+          "name": "Tenenzit",
+          "tip": "Kniel, zet de tenen om en zak rustig op de hielen. Ontlast met de handen als het te fel wordt."
+        },
+        "yoga-flexion-laterale-assise": {
+          "name": "Zittende zijbuiging",
+          "tip": "In kleermakerszit, een hand op de grond, reik met de andere arm eroverheen. Billen aan de grond. Wissel van kant."
+        },
+        "yoga-table-equilibre": {
+          "name": "Balancerende tafelhouding",
+          "tip": "Op handen en knieën, strek een arm en het andere been, heupen recht. Trek de rug niet hol. Wissel van kant."
+        },
+        "yoga-fil-aiguille": {
+          "name": "Draad door de naald",
+          "tip": "Op handen en knieën, schuif een arm onder de andere door en laat de schouder rusten. Nek ontlasten. Wissel van kant."
+        },
+        "yoga-chiot": {
+          "name": "Puppyhouding",
+          "tip": "Heupen boven de knieën, loop de handen vooruit en laat de borst zakken. Knel de schouders niet af."
+        },
+        "yoga-enfant-lateral": {
+          "name": "Kindhouding met zijwaartse rek",
+          "tip": "Loop vanuit de kindhouding de handen opzij en laat de andere heup naar de hiel zakken. Wissel daarna van kant."
+        },
+        "yoga-porte": {
+          "name": "Poorthouding",
+          "tip": "Kniel met een been opzij gestrekt en buig erover met de arm omhoog. Kantel niet naar voren. Wissel van kant."
+        },
+        "yoga-montagne": {
+          "name": "Berghouding",
+          "tip": "Sta stevig, span de dijen licht, ontspan de schouders en groei omhoog. Zet de knieën niet op slot."
+        },
+        "yoga-bras-leves": {
+          "name": "Opwaartse groet",
+          "tip": "Breng vanuit de berg de armen naast de oren, ribben ingetrokken. Trek de rug niet hol en de schouders niet op."
+        },
+        "yoga-croissant-debout": {
+          "name": "Staande halve maan zijbuiging",
+          "tip": "Armen omhoog, handen samen, buig opzij en duw de heupen de andere kant op. Niet draaien. Wissel van kant."
+        },
+        "yoga-arc-debout": {
+          "name": "Staande achterwaartse buiging",
+          "tip": "Handen op de heupen, bekken iets naar voren en borst omhoog. Knak niet in nek of onderrug."
+        },
+        "yoga-pince-debout": {
+          "name": "Staande vooroverbuiging",
+          "tip": "Buig vanuit de heupen met zachte knieën en losse nek. Forceer de onderrug niet en kom langzaam omhoog."
+        },
+        "yoga-demi-pince": {
+          "name": "Halve vooroverbuiging",
+          "tip": "Handen op de schenen, maak een lange vlakke rug en kijk omlaag. Rond niet af en strek de nek niet omhoog."
+        },
+        "yoga-poupee-chiffon": {
+          "name": "Lappenpop",
+          "tip": "Buig voorover met gebogen knieën, pak de ellebogen en laat het hoofd hangen. Wieg zacht en kom zonder ruk omhoog."
+        },
+        "yoga-mains-sous-pieds": {
+          "name": "Gorillahouding",
+          "tip": "Schuif de handpalmen onder de voetzolen, knieën gebogen, en maak de rug lang. Ruk niet vanuit de onderrug."
+        },
+        "yoga-guerrier-1": {
+          "name": "Krijger I",
+          "tip": "Buig de voorste knie, achterhiel op de grond, heupen naar voren, armen omhoog. Knie niet naar binnen. Wissel van kant."
+        },
+        "yoga-guerrier-3": {
+          "name": "Krijger III",
+          "tip": "Sta op één been en breng romp en achterbeen horizontaal. Heupen recht, gebruik zo nodig een muur. Wissel van kant."
+        },
+        "yoga-guerrier-inverse": {
+          "name": "Omgekeerde krijger",
+          "tip": "Vanuit krijger II, achterste hand op het been en voorste arm omhoog en naar achteren. Knie blijft gebogen. Wissel van kant."
+        },
+        "yoga-guerrier-humble": {
+          "name": "Nederige krijger",
+          "tip": "Vouw de handen achter de rug en buig binnen de voorste knie. Zak langzaam en ontzie nek en schouders. Wissel van kant."
+        },
+        "yoga-angle-lateral": {
+          "name": "Gestrekte zijwaartse hoek",
+          "tip": "Buig de voorste knie, onderarm op de dij of hand op de grond, arm over het oor. Zak niet in. Wissel van kant."
+        },
+        "yoga-marichi-1": {
+          "name": "Marichi A, vooroverbuiging",
+          "tip": "Voet dicht bij het zitbot, sla de armen om het scheenbeen en buig over het gestrekte been. Lukt dat niet, handen op de grond. Wissel van kant."
+        },
+        "yoga-marichi-3": {
+          "name": "Marichi C, draai",
+          "tip": "Een knie opgetrokken, zet de andere elleboog aan de buitenkant en draai terwijl u verlengt. Spaar de onderrug. Wissel van kant."
+        },
+        "yoga-bharadvaja": {
+          "name": "Draai van Bharadvaja",
+          "tip": "Zit met beide benen naar een kant gevouwen en draai de romp de andere kant op. Houd de nek in lijn zonder te forceren. Wissel van kant."
+        },
+        "yoga-demi-bateau": {
+          "name": "Halve boot",
+          "tip": "Balanceer op de zitbotten, scheenbenen evenwijdig aan de vloer, armen vooruit. Houd de borst hoog en bol de rug niet."
+        },
+        "yoga-corbeau": {
+          "name": "Kraaihouding",
+          "tip": "Handen neer, knieën op de gebogen armen, kantel naar voren en kijk vooruit. Leg een kussen voor uw gezicht en warm de polsen op."
+        },
+        "yoga-grue": {
+          "name": "Kraanvogelhouding",
+          "tip": "Als de kraai maar met gestrekte armen: knieën hoog bij de oksels, bovenrug bol. Gevorderd: beheers eerst de kraai."
+        },
+        "yoga-corbeau-lateral": {
+          "name": "Zijwaartse kraai",
+          "tip": "Draai vanuit hurkzit, leg beide knieën op een bovenarm en kantel. Gevorderd: kussen ervoor en warme polsen. Wissel van kant."
+        },
+        "yoga-pression-epaules": {
+          "name": "Schouderdrukhouding",
+          "tip": "Bovenbenen hoog op de bovenarmen, handen neer, til het bekken en kruis de enkels. Gevorderd: spaar polsen en schouders."
+        },
+        "yoga-luciole": {
+          "name": "Vuurvlieghouding",
+          "tip": "Benen op de achterkant van de armen, duw in de handen en strek de knieën. Gevorderd: bereid eerst heupen en polsen voor."
+        },
+        "yoga-huit-angles": {
+          "name": "Achthoekhouding",
+          "tip": "Haak een been over de arm, kruis de enkels en buig de ellebogen. Laat de schouders niet onder ellebooghoogte zakken. Wissel van kant."
+        },
+        "yoga-koundinya-1": {
+          "name": "Koundinya I",
+          "tip": "Strek vanuit de zijwaartse kraai een been naar voren en een naar achteren. Zeer gevorderd: kussen ervoor, warme schouders. Wissel van kant."
+        },
+        "yoga-koundinya-2": {
+          "name": "Koundinya II",
+          "tip": "Leg vanuit een uitval het voorste been op de arm, buig de ellebogen en til het achterste. Begin met die voet op de grond. Wissel van kant."
+        },
+        "yoga-pigeon-volant": {
+          "name": "Vliegende duif",
+          "tip": "Haak de enkel over de arm, leun naar voren en strek het achterste been. Kussen ervoor, heupen en polsen warm. Wissel van kant."
+        },
+        "yoga-balance": {
+          "name": "Weegschaalhouding",
+          "tip": "In lotus of kleermakerszit, handen naast de heupen, til uw zitvlak op. Schouders laag; blokken onder de handen helpen."
+        },
+        "yoga-paon": {
+          "name": "Pauwhouding",
+          "tip": "Ellebogen in de buik, leun naar voren tot de benen loskomen. Gevorderd: niet bij zwangerschap of zwakke polsen."
+        },
+        "yoga-chandelle": {
+          "name": "Schouderstand",
+          "tip": "Benen recht omhoog, handen in de rug, gewicht op de schouders, nooit op de nek. Draai het hoofd niet; een deken helpt."
+        },
+        "yoga-demi-chandelle": {
+          "name": "Halve schouderstand",
+          "tip": "Til de benen en ondersteun het bekken met de handen, ellebogen op de grond. Draai het hoofd niet en daal rustig."
+        },
+        "yoga-charrue": {
+          "name": "Ploeghouding",
+          "tip": "Breng vanuit de schouderstand de voeten achter het hoofd, rug gesteund. Bescherm de nek: hoofd stil en stop bij druk."
+        },
+        "yoga-genoux-oreilles": {
+          "name": "Knieën bij de oren",
+          "tip": "Buig vanuit de ploeg de knieën naast de oren en laat de rug bol worden. De nek krijgt veel druk: blijf licht, hoofd stil."
+        },
+        "yoga-sur-la-tete": {
+          "name": "Hoofdstand",
+          "tip": "Vouw de handen achter het hoofd en duw in de onderarmen voor u omhoog gaat. Leer met een docent en stuik de nek niet in."
+        },
+        "yoga-trepied": {
+          "name": "Driepuntshoofdstand",
+          "tip": "Hoofd en handen in een driehoek, ellebogen haaks, knieën op de armen, dan omhoog. De nek wordt belast: oefen bij een muur."
+        },
+        "yoga-avant-bras": {
+          "name": "Onderarmstand",
+          "tip": "Ellebogen op schouderbreedte, duw de vloer weg en zwaai een voor een de benen op. Oefen bij de muur, zak niet in de schouders."
+        },
+        "yoga-equilibre-mains": {
+          "name": "Handstand",
+          "tip": "Handen op schouderbreedte, armen gestrekt, span aan en zwaai op. Warm de polsen op, oefen bij de muur en leer zijwaarts afstappen."
+        },
+        "yoga-scorpion": {
+          "name": "Schorpioenhouding",
+          "tip": "Buig vanuit de onderarmstand achterover en breng de voeten naar het hoofd. Zeer gevorderd: zware belasting onderrug, oefen onder begeleiding."
+        },
+        "yoga-jambes-au-mur": {
+          "name": "Benen tegen de muur",
+          "tip": "Billen dicht bij de muur, benen rechtop rustend, armen ontspannen. Schuif iets weg als de achterkant te veel trekt."
+        },
+        "yoga-genoux-poitrine": {
+          "name": "Knieën naar de borst",
+          "tip": "Op uw rug beide knieën naar u toe trekken en zacht wiegen. Laat het hoofd liggen en span de nek niet."
+        },
+        "yoga-liberation-vents": {
+          "name": "Een knie naar de borst",
+          "tip": "Liggend een knie naar u toe houden, het andere been gestrekt. Houd de schouders ontspannen. Wissel van kant."
+        },
+        "yoga-jambe-tendue-allonge": {
+          "name": "Liggende hand-tot-grote-teen",
+          "tip": "Op uw rug een been heffen met een riem of uw vingers. Bekken op de grond en buig de knie zo nodig. Wissel van kant."
+        },
+        "yoga-pigeon-allonge": {
+          "name": "Liggende duif",
+          "tip": "Op uw rug een enkel op de andere knie leggen en het bovenbeen naar u toe trekken. Hoofd en bekken blijven liggen. Wissel van kant."
+        },
+        "yoga-bebe-heureux": {
+          "name": "Blije baby",
+          "tip": "Op uw rug de buitenkant van de voeten pakken en de knieën naar de oksels trekken. Onderrug op de grond, niet rukken."
+        },
+        "yoga-papillon-allonge": {
+          "name": "Liggende vlinder",
+          "tip": "Op uw rug, voetzolen samen, laat de knieën openvallen. Leg kussens onder de dijen als de binnenkant trekt."
+        },
+        "yoga-torsion-allongee": {
+          "name": "Liggende wervelkolomdraai",
+          "tip": "Op uw rug de knieën naar een kant laten zakken, armen wijd. Houd de schouders op de grond en forceer niet. Wissel van kant."
+        },
+        "yoga-banane": {
+          "name": "Bananenhouding",
+          "tip": "Liggend met de armen boven het hoofd voeten en handen naar dezelfde kant brengen. Houd beide heupen op de grond. Wissel van kant."
+        },
+        "yoga-crocodile": {
+          "name": "Krokodilhouding",
+          "tip": "Op uw buik, voorhoofd op de handen, benen los uit elkaar. Adem naar de buik zonder nek of billen te spannen."
+        },
+        "yoga-pont-soutenu": {
+          "name": "Ondersteunde brug",
+          "tip": "Til het bekken, schuif een blok onder het heiligbeen en ontspan. Nooit onder de onderrug; haal het weg voor u daalt."
+        },
+        "yoga-poisson-soutenu": {
+          "name": "Ondersteunde vis",
+          "tip": "Ga op een bolster onder de bovenrug liggen, hoofd gesteund, armen open. Laat de nek niet vrij hangen."
+        },
+        "yoga-salutation-soleil-a": {
+          "name": "Zonnegroet A",
+          "tip": "Vloei van berg naar vooroverbuiging, plank, chaturanga, opwaartse en neerwaartse hond op de adem. Zet zo nodig de knieën neer."
+        },
+        "yoga-salutation-soleil-b": {
+          "name": "Zonnegroet B",
+          "tip": "Als versie A, met de stoel en de eerste krijger aan elke kant. Houd de voorste knie in lijn en vertraag als de vorm verslapt."
+        },
+        "yoga-salutation-lune": {
+          "name": "Maangroet",
+          "tip": "Vloei rustig door zijbuigingen, godin, driehoek en uitvallen, eerst de ene dan de andere kant. Traag, zonder veren."
         }
       },
       "muscle_pectoraux": "Borst",

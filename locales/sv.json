@@ -3042,6 +3042,2426 @@
         "yoga-savasana": {
           "name": "Savasana",
           "tip": "Ligg på rygg med avslappnade armar och handflatorna uppåt. Blunda och andas lugnt."
+        },
+        "developpe-decline-barre": {
+          "name": "Decline bänkpress med skivstång",
+          "tip": "Lås fast fötterna och sänk stången mot nedre bröstet. Låt den inte glida upp mot halsen."
+        },
+        "developpe-decline-halteres": {
+          "name": "Decline hantelpress",
+          "tip": "Pressa hantlarna över nedre bröstet och sänk med kontroll. Släpp dem inte hastigt när setet är klart."
+        },
+        "developpe-couche-prise-neutre": {
+          "name": "Hantelpress med neutralt grepp",
+          "tip": "Handflatorna mot varandra och armbågarna nära kroppen, pressa rakt upp. Låt inte armbågarna fara ut."
+        },
+        "developpe-couche-unilateral": {
+          "name": "Enarms hantelpress på bänk",
+          "tip": "Spänn bålen och pressa med en arm utan att höften vrids, byt sedan sida. Börja lätt."
+        },
+        "developpe-sol-barre": {
+          "name": "Golvpress med skivstång",
+          "tip": "Ligg på golvet, sänk tills överarmarna nuddar mjukt och pressa upp. Slå inte armbågarna i golvet."
+        },
+        "developpe-sol-halteres": {
+          "name": "Golvpress med hantlar",
+          "tip": "Böjda knän, armbågarna cirka 45 grader från bålen, pausa kort mot golvet. Studsa inte."
+        },
+        "developpe-serre-halteres": {
+          "name": "Squeeze press med hantlar",
+          "tip": "Pressa hantlarna hårt mot varandra hela vägen upp och ner. Släpp aldrig på trycket."
+        },
+        "developpe-couche-pause": {
+          "name": "Bänkpress med paus",
+          "tip": "Lägg stången mot bröstet, håll en till två sekunder med full spänning och pressa. Slappna inte av i botten."
+        },
+        "developpe-couche-prise-inversee": {
+          "name": "Bänkpress med omvänt grepp",
+          "tip": "Handflatorna mot dig och tummarna runt stången, ta hjälp med att lyfta ur den. Börja inte tungt."
+        },
+        "developpe-couche-smith": {
+          "name": "Bänkpress i Smithmaskin",
+          "tip": "Placera bänken så att stången träffar mitten av bröstet och ställ in stoppen. Håll handlederna raka."
+        },
+        "developpe-incline-smith": {
+          "name": "Lutande press i Smithmaskin",
+          "tip": "Ställ ryggstödet i cirka 30 grader och sänk mot övre bröstet. För brant lutning flyttar jobbet till axlarna."
+        },
+        "developpe-incline-machine": {
+          "name": "Lutande konvergerande bröstpress",
+          "tip": "Handtagen i höjd med övre bröstet och ryggen mot dynan. Lås inte armbågarna med ett ryck."
+        },
+        "developpe-decline-machine": {
+          "name": "Decline bröstpress i maskin",
+          "tip": "Handtagen mot nedre bröstet, axlarna bakåt, pressa framåt och nedåt. Håll ryggen mot dynan."
+        },
+        "developpe-poulie": {
+          "name": "Stående bröstpress i kabel",
+          "tip": "Ena foten fram och spänd bål, pressa handtagen framåt och för ihop dem. Svanka inte."
+        },
+        "developpe-couche-kettlebell": {
+          "name": "Bänkpress med kettlebells",
+          "tip": "Raka handleder med klotet mot underarmen och armbågarna i 45 grader. Ta upp och lägg ner vikterna försiktigt."
+        },
+        "ecarte-incline-halteres": {
+          "name": "Lutande hantelflyes",
+          "tip": "Lätt böjda armbågar, öppna armarna i en båge tills det sträcker. Gå inte under axelhöjd."
+        },
+        "ecarte-decline-halteres": {
+          "name": "Decline hantelflyes",
+          "tip": "Lås fötterna, öppna armarna i en båge och för ihop dem över nedre bröstet. Håll vikten lätt för axlarna."
+        },
+        "ecarte-sol-halteres": {
+          "name": "Hantelflyes på golvet",
+          "tip": "Ligg på golvet, öppna armarna tills armbågarna nuddar och för ihop. Låt inte armarna falla."
+        },
+        "ecarte-poulie-basse": {
+          "name": "Kabelflyes nerifrån och upp",
+          "tip": "Börja med händerna lågt och för dem i en båge upp till brösthöjd. Dra inte upp axlarna."
+        },
+        "ecarte-poulie-haute": {
+          "name": "Kabelflyes uppifrån och ner",
+          "tip": "Luta dig lätt framåt och för händerna ner framför höfterna. Håll armbågsvinkeln och undvik att gunga."
+        },
+        "ecarte-poulie-couche": {
+          "name": "Liggande kabelflyes",
+          "tip": "Ställ bänken mitt mellan de låga trissorna och för ihop armarna över bröstet. Bromsa vägen tillbaka."
+        },
+        "ecarte-elastique": {
+          "name": "Flyes med gummiband",
+          "tip": "Fäst bandet bakom dig och för ihop nästan raka armar framför bröstet. Låt det inte rycka dig bakåt."
+        },
+        "ecarte-anneaux": {
+          "name": "Flyes i ringar",
+          "tip": "Håll kroppen styv, öppna armarna med mjuka armbågar och för ihop. Tufft för axlarna: börja nästan upprätt."
+        },
+        "presse-svend": {
+          "name": "Svend-press",
+          "tip": "Kläm vikten mellan handflatorna och sträck armarna rakt ut från bröstet. Axlarna nere, släpp inte på trycket."
+        },
+        "pompes-larges": {
+          "name": "Breda armhävningar",
+          "tip": "Händerna klart bredare än axlarna, kroppen i en linje. Peka inte armbågarna rakt ut och låt inte höften sjunka."
+        },
+        "pompes-inclinees": {
+          "name": "Lutande armhävningar",
+          "tip": "Händerna på en stadig bänk, sänk bröstet mot kanten med rak kropp. Böj inte i höften."
+        },
+        "pompes-mur": {
+          "name": "Väggarmhävningar",
+          "tip": "Händerna mot väggen i axelhöjd och fötterna bakåt, för in bröstet som en enhet. Skjut inte fram huvudet."
+        },
+        "pompes-lestees": {
+          "name": "Armhävningar med extra vikt",
+          "tip": "Spänn fast väst eller ryggsäck högt på ryggen och spänn magen. Sluta om ländryggen börjar sjunka."
+        },
+        "pompes-elastique": {
+          "name": "Armhävningar med gummiband",
+          "tip": "Lägg bandet över övre ryggen och håll det under handflatorna. Pressa hela vägen och låt det inte glida mot nacken."
+        },
+        "pompes-poignees": {
+          "name": "Armhävningar på handtag",
+          "tip": "Stadiga handtag och raka handleder, sänk bröstet mellan dem. Tvinga inte djupet om axeln stramar."
+        },
+        "pompes-anneaux": {
+          "name": "Armhävningar i ringar",
+          "tip": "Kroppen i planka, ringarna nära revbenen, vrid dem lätt utåt i toppläget. Skynda inte, kontrollera vinglet."
+        },
+        "pompes-claquees": {
+          "name": "Klapparmhävningar",
+          "tip": "Tryck ifrån explosivt, klappa och landa med böjda armbågar. Behärska vanliga först, handlederna tar smällen."
+        },
+        "pompes-spiderman": {
+          "name": "Spiderman-armhävningar",
+          "tip": "Dra ena knät mot armbågen på samma sida när du sänker dig, byt sedan sida. Låt inte höften sjunka."
+        },
+        "pompes-rotation": {
+          "name": "T-armhävningar",
+          "tip": "Rotera upp i toppläget och sträck en arm mot taket, byt sedan sida. Håll stödaxeln över handen."
+        },
+        "pompes-decalees": {
+          "name": "Förskjutna armhävningar",
+          "tip": "En hand framåt och en bakåt, pressa med raka höfter och byt sedan händer. Vrid inte bålen."
+        },
+        "pompes-hindoues": {
+          "name": "Hinduarmhävningar",
+          "tip": "Börja med höften högt, dyk med bröstet nära golvet och lyft överkroppen. Gå lugnt och pressa inte ländryggen."
+        },
+        "pompes-une-main": {
+          "name": "Enarmsarmhävningar",
+          "tip": "Brett mellan fötterna, handen under axeln, spänn allt och byt sida. Avancerat: bygg upp med händerna högt först."
+        },
+        "pompes-pseudo-planche": {
+          "name": "Pseudo planche-armhävningar",
+          "tip": "Händerna vid midjan, fingrarna utåt och axlarna framför händerna. Luta fram gradvis för handleder och axlar."
+        },
+        "pompes-lentes": {
+          "name": "Armhävningar med långsam sänkning",
+          "tip": "Sänk dig under tre till fem sekunder nästan till golvet och pressa upp bestämt. Låt inte höften hänga."
+        },
+        "pompes-tenues": {
+          "name": "Armhävning med hållning i botten",
+          "tip": "Håll bröstet strax över golvet, armbågarna nära kroppen och magen spänd. Fortsätt andas."
+        },
+        "dips-lestes": {
+          "name": "Dips med extra vikt",
+          "tip": "Fäst viktbältet ordentligt, luta lätt framåt och sänk till rät vinkel i armbågen. Djupare tär på axlarna."
+        },
+        "dips-machine": {
+          "name": "Assisterade dips i maskin",
+          "tip": "Mer motvikt ger mer hjälp. Stå på knä på dynan, håll axlarna nere och rör dig kontrollerat."
+        },
+        "dips-anneaux": {
+          "name": "Ringdips",
+          "tip": "Stabilisera först med raka armar och ringarna nära, sänk sedan. Mycket tufft för axlarna: klara vanliga dips först."
+        },
+        "tractions-larges": {
+          "name": "Breda pull-ups",
+          "tip": "Greppa bredare än axlarna och dra armbågarna mot revbenen. Dra aldrig bakom nacken och gunga inte."
+        },
+        "tractions-neutres": {
+          "name": "Pull-ups med neutralt grepp",
+          "tip": "Handflatorna mot varandra, börja med raka armar och för hakan över händerna. Dra inte upp axlarna mot öronen."
+        },
+        "tractions-lestees": {
+          "name": "Pull-ups med extra vikt",
+          "tip": "Vikten i bältet, spänn bålen, dra utan att gunga och sänk långsamt. Öka först när repetitionerna är rena."
+        },
+        "tractions-commando": {
+          "name": "Kommando-pull-ups",
+          "tip": "Stå i sidled under stången med händerna efter varandra och för huvudet växelvis åt sidorna. Byt även främre hand."
+        },
+        "tractions-archer": {
+          "name": "Archer pull-ups",
+          "tip": "Brett grepp, dra mot ena handen med andra armen nästan rak och byt sedan sida. Avancerat: var rädd om armbågarna."
+        },
+        "tractions-equerre": {
+          "name": "L-sit pull-ups",
+          "tip": "Håll benen raka framåt och dra utan att låta dem sjunka. Böj knäna om höft eller ländrygg tar för mycket."
+        },
+        "tractions-serviette": {
+          "name": "Handduks-pull-ups",
+          "tip": "Häng stadiga handdukar över stången, greppa hårt och dra armbågarna nedåt. Kontrollera tyget och kliv av innan du glider."
+        },
+        "tractions-poitrine": {
+          "name": "Pull-ups till bröstet",
+          "tip": "Dra kraftfullt med öppet bröst och armbågarna bakåt tills du nuddar stången. Sparka inte och sträck inte hakan."
+        },
+        "tractions-tenues": {
+          "name": "Statisk hållning med hakan över stången",
+          "tip": "Kliv upp och håll hakan över stången med axlarna nere och magen spänd. Sänk långsamt i stället för att släppa."
+        },
+        "tractions-anneaux": {
+          "name": "Pull-ups i ringar",
+          "tip": "Låt ringarna rotera fritt när du drar, armbågarna mot revbenen. Håll spänningen så att du inte gungar."
+        },
+        "tractions-machine-assistees": {
+          "name": "Assisterade pull-ups i maskin",
+          "tip": "Välj så mycket hjälp att du klarar hela rörelsen, bröstet mot stången. Fall inte ner i botten."
+        },
+        "muscle-up": {
+          "name": "Muscle-up på stång",
+          "tip": "Dra stången mot höften och rulla över bröstet. Mycket avancerat: behärska pull-ups och dips först, för axlarnas skull."
+        },
+        "montee-corde": {
+          "name": "Repklättring",
+          "tip": "Lås repet med fötterna, tryck med benen och dra sedan. Spara kraft till nedfärden och kana aldrig ner."
+        },
+        "tirage-vertical-serre": {
+          "name": "Latsdrag med smalt grepp",
+          "tip": "Dra det smala handtaget till övre bröstet med armbågarna längs sidorna. Kasta dig inte bakåt för mer vikt."
+        },
+        "tirage-vertical-neutre": {
+          "name": "Latsdrag med neutralt grepp",
+          "tip": "Handflatorna mot varandra, sänk skulderbladen först och dra sedan med armbågarna. Släpp upp utan ryck."
+        },
+        "tirage-vertical-supination": {
+          "name": "Latsdrag med underhandsgrepp",
+          "tip": "Handflatorna mot dig i axelbredd, för stången till övre bröstet. Håll handlederna raka."
+        },
+        "tirage-vertical-unilateral": {
+          "name": "Enarms latsdrag",
+          "tip": "Dra armbågen mot höften utan att luta åt sidan, bromsa tillbaka och byt sedan sida."
+        },
+        "tirage-vertical-machine": {
+          "name": "Konvergerande latsdrag i maskin",
+          "tip": "Låren fastlåsta, dra handtagen ned och inåt och spänn ryggen. Lyft inte från sitsen."
+        },
+        "tirage-horizontal-large": {
+          "name": "Sittande rodd med brett grepp",
+          "tip": "Dra stången mot nedre bröstet med armbågarna ut och skulderbladen ihop. Gunga inte bakåt."
+        },
+        "tirage-horizontal-unilateral": {
+          "name": "Enarms sittande kabelrodd",
+          "tip": "Dra handtaget till midjan utan att vrida bålen, sträck fram på vägen tillbaka och byt sida."
+        },
+        "tirage-vertical-elastique": {
+          "name": "Latsdrag med gummiband",
+          "tip": "Fäst bandet säkert högt upp, stå på knä och dra armbågarna mot revbenen. Låt inte axlarna krypa upp."
+        },
+        "pullover-machine": {
+          "name": "Pullover i maskin",
+          "tip": "Ställ rotationsaxeln i linje med axlarna och för armbågarna i en båge. Gå inte längre tillbaka än bekvämt."
+        },
+        "pullover-barre": {
+          "name": "Pullover med skivstång",
+          "tip": "Ligg på en bänk och sänk stången bakom huvudet med mjuka armbågar. Håll det lätt och tvinga inte axlarna."
+        },
+        "pullover-elastique": {
+          "name": "Raka armdrag med gummiband",
+          "tip": "Stå vänd mot det högt fästa bandet och för raka armar ned till låren. Böj inte armbågarna och svanka inte."
+        },
+        "rowing-pendlay": {
+          "name": "Pendlay-rodd",
+          "tip": "Plan rygg nästan parallell med golvet, dra explosivt till revbenen och ställ ner stången. Runda aldrig ländryggen."
+        },
+        "rowing-barre-supination": {
+          "name": "Yates-rodd",
+          "tip": "Överkroppen i cirka 45 grader, underhandsgrepp, dra stången till naveln. Spänd rygg och dra inte bara med biceps."
+        },
+        "rowing-t-bar": {
+          "name": "T-bar rodd",
+          "tip": "Stå över stången, skjut höften bakåt med plan rygg och dra mot bröstet. Lätta på vikten om ländryggen rundas."
+        },
+        "rowing-t-bar-appui": {
+          "name": "T-bar rodd med bröststöd",
+          "tip": "Håll bröstet mot dynan, dra armbågarna bakåt och kläm ihop skulderbladen. Lyft inte överkroppen för att fuska."
+        },
+        "developpe-haltere-un-bras": {
+          "name": "Stående enarms hantelpress",
+          "tip": "Spänn bålen hårt och pressa hanteln rakt över axeln. Luta inte åt sidan. Byt sida."
+        },
+        "developpe-arnold": {
+          "name": "Arnoldpress",
+          "tip": "Börja med handflatorna mot dig och vrid ut dem när du pressar. Rör dig mjukt utan att svanka."
+        },
+        "developpe-epaules-machine": {
+          "name": "Axelpress i maskin",
+          "tip": "Ställ in sitsen så att handtagen börjar i axelhöjd. Pressa utan att ryggen lämnar ryggstödet."
+        },
+        "developpe-epaules-smith": {
+          "name": "Sittande axelpress i smithmaskin",
+          "tip": "Sänk stången till hakhöjd med armbågarna under handlederna. Gå inte djupare om det stramar i axlarna."
+        },
+        "developpe-epaules-poulie": {
+          "name": "Axelpress i låg kabel",
+          "tip": "Börja med handtagen vid axlarna och pressa uppåt utan att dra upp axlarna. Håll revbenen nere."
+        },
+        "developpe-epaules-elastique": {
+          "name": "Axelpress med motståndsband",
+          "tip": "Stå på bandet och pressa händerna över huvudet. Bromsa vägen ner i stället för att låta bandet dra."
+        },
+        "developpe-landmine": {
+          "name": "Landminepress",
+          "tip": "Pressa stångänden uppåt och framåt med spänd mage. Svanka inte. Byt sida."
+        },
+        "developpe-assis-sol": {
+          "name": "Z-press",
+          "tip": "Sitt på golvet med raka ben och pressa med upprätt bål. Avancerad övning: börja lätt för ländryggens skull."
+        },
+        "developpe-kettlebell-inversee": {
+          "name": "Bottoms-up-press med kettlebell",
+          "tip": "Håll klotet uppåt, krama hårt, rak handled och pressa långsamt. Välj lätt vikt, den kan välta."
+        },
+        "rotation-cubaine": {
+          "name": "Kubansk press",
+          "tip": "Dra armbågarna till axelhöjd, rotera underarmarna uppåt och pressa. Kör mycket lätt för axlarnas skull."
+        },
+        "elevations-laterales-machine": {
+          "name": "Sidolyft i maskin",
+          "tip": "Driv dynorna med armbågarna upp till axelhöjd. Dra inte upp axlarna mot öronen."
+        },
+        "elevations-laterales-assis": {
+          "name": "Sittande sidolyft",
+          "tip": "Sitt rak och lyft hantlarna åt sidorna med lätt böjda armbågar. Ta inte sving med överkroppen."
+        },
+        "elevations-laterales-inclinees": {
+          "name": "Lutande sidolyft med stöd",
+          "tip": "Håll i ett stöd, luta dig ut och lyft den fria armen till axelhöjd. Sving inte. Byt sida."
+        },
+        "elevations-laterales-allonge": {
+          "name": "Liggande sidolyft på sidan",
+          "tip": "Ligg på sidan och lyft den övre, nästan raka armen halvvägs upp. Rulla inte med bålen. Byt sida."
+        },
+        "elevations-frontales-halteres": {
+          "name": "Frontlyft med hantlar",
+          "tip": "Lyft hantlarna framför dig till axelhöjd med lätt böjda armbågar. Gunga inte bakåt."
+        },
+        "elevations-frontales-barre": {
+          "name": "Frontlyft med skivstång",
+          "tip": "Lyft stången med överhandsgrepp högst till ögonhöjd. Håll magen spänd och undvik sving."
+        },
+        "elevations-frontales-poulie": {
+          "name": "Frontlyft i kabel",
+          "tip": "Stå med ryggen mot den låga trissan och lyft handtaget eller repet till axelhöjd. Sänk sakta utan att luta dig."
+        },
+        "elevations-frontales-elastique": {
+          "name": "Frontlyft med motståndsband",
+          "tip": "Stå på bandet och lyft armarna framåt till axelhöjd. Svanka inte och bromsa på vägen tillbaka."
+        },
+        "elevations-scapulaires": {
+          "name": "V-lyft i skulderbladsplanet",
+          "tip": "Lyft hantlarna i ett V, armarna 30 grader framåt och tummarna upp. Stanna i axelhöjd utan att dra upp axlarna."
+        },
+        "elevations-y-poulie": {
+          "name": "Y-lyft i kabel",
+          "tip": "Med korsade kablar för du armarna upp i ett Y över huvudet. Håll vikten lätt och revbenen nere."
+        },
+        "oiseau-poulie": {
+          "name": "Omvända flyes i kabel",
+          "tip": "Korsa kablarna och för ut de nästan raka armarna till ryggens linje. Knip inte ihop skulderbladen för hårt."
+        },
+        "oiseau-machine": {
+          "name": "Omvänd pec deck",
+          "tip": "Bröstet mot dynan, för ut armarna i axelhöjd. Lyft inte överkroppen för att få fart."
+        },
+        "oiseau-banc-incline": {
+          "name": "Omvända flyes mot lutande bänk",
+          "tip": "Vila bröstet mot bänken och lyft hantlarna brett med mjuka armbågar. Håll nacken i linje."
+        },
+        "ecartement-elastique": {
+          "name": "Band pull-apart",
+          "tip": "Raka armar i brösthöjd, dra isär bandet tills det når bröstet. Dra inte upp axlarna."
+        },
+        "face-pull-elastique": {
+          "name": "Face pull med motståndsband",
+          "tip": "Fäst bandet i ansiktshöjd och dra mot pannan med höga armbågar. Svanka inte."
+        },
+        "rowing-coudes-ouverts": {
+          "name": "Rodd med utåtvinklade armbågar",
+          "tip": "Fäll framåt med rak rygg och ro med armbågarna utåt i rät vinkel. Res inte överkroppen."
+        },
+        "tirage-menton-barre": {
+          "name": "Upprätt rodd med skivstång",
+          "tip": "Ta ett ganska brett grepp och lyft armbågarna högst till axelhöjd. Sluta om det nyper i axeln."
+        },
+        "tirage-menton-halteres": {
+          "name": "Upprätt rodd med hantlar",
+          "tip": "Lyft hantlarna nära kroppen med armbågarna först. Gå inte över axelhöjd."
+        },
+        "tirage-menton-poulie": {
+          "name": "Upprätt rodd i kabel",
+          "tip": "Dra stången från låg trissa till övre bröstet. Stå rak och undvik ryck."
+        },
+        "rotation-externe-poulie": {
+          "name": "Utåtrotation i kabel",
+          "tip": "Håll armbågen mot sidan i 90 grader och rotera underarmen utåt. Kör lätt. Byt sida."
+        },
+        "rotation-externe-elastique": {
+          "name": "Utåtrotation med motståndsband",
+          "tip": "Kläm en handduk mellan armbåge och sida och för sakta ut underarmen. Vrid inte bålen. Byt sida."
+        },
+        "rotation-externe-haltere": {
+          "name": "Liggande utåtrotation på sidan",
+          "tip": "Ligg på sidan med armbågen mot revbenen och lyft en lätt hantel utan att armbågen släpper. Byt sida."
+        },
+        "rotation-interne-poulie": {
+          "name": "Inåtrotation i kabel",
+          "tip": "Håll armbågen mot sidan och för handtaget till magen utan att vrida dig. Måttlig vikt. Byt sida."
+        },
+        "rotation-interne-elastique": {
+          "name": "Inåtrotation med motståndsband",
+          "tip": "Fäst bandet vid sidan och för underarmen framför magen med stilla armbåge. Gå sakta tillbaka. Byt sida."
+        },
+        "equilibre-mur": {
+          "name": "Handstående mot vägg",
+          "tip": "Tryck ifrån golvet och spänn säte och mage. Avancerat: gå ner innan du tröttnar för att skona axlar och nacke."
+        },
+        "marche-au-mur": {
+          "name": "Väggklättring med fötterna",
+          "tip": "Gå från plankan upp med fötterna på väggen och flytta händerna inåt. Håll spänningen och gå ner kontrollerat."
+        },
+        "pompes-equilibre-mur": {
+          "name": "Handstående armhävningar mot vägg",
+          "tip": "Sänk huvudet mjukt mellan händerna med armbågarna framåt. Mycket avancerat: använd dyna och belasta aldrig nacken."
+        },
+        "pompes-dauphin": {
+          "name": "Delfinpush-up",
+          "tip": "Stå på underarmarna med höga höfter, för huvudet förbi händerna och tillbaka. Låt inte armbågarna glida isär."
+        },
+        "cercles-bras": {
+          "name": "Små armcirklar",
+          "tip": "Raka armar ut i axelhöjd, rita små cirklar åt båda håll. Håll axlarna nere."
+        },
+        "halo-kettlebell": {
+          "name": "Kettlebell halo",
+          "tip": "Cirkla kettlebellen runt huvudet med armbågarna nära. Rör dig långsamt och håll nacken stilla."
+        },
+        "releve-turc": {
+          "name": "Turkisk get-up",
+          "tip": "Titta på klotet, håll armen låst och res dig steg för steg. Teknisk övning: lär den utan vikt först."
+        },
+        "arrache-kettlebell": {
+          "name": "Kettlebellryck",
+          "tip": "Driv med höfterna och stick igenom handen överst så att klotet inte slår mot handleden. Rak rygg. Byt sida."
+        },
+        "epaule-developpe-kettlebell": {
+          "name": "Frivändning och press med kettlebell",
+          "tip": "Vänd upp klotet till axeln med armbågen nära och pressa sedan. Spänn bålen utan att svanka. Byt sida."
+        },
+        "arrache-haltere": {
+          "name": "Enarms hantelryck",
+          "tip": "Börja med låga höfter, driv med benen och håll hanteln nära hela vägen. Rak rygg. Byt sida."
+        },
+        "epaule-developpe-halteres": {
+          "name": "Frivändning och press med hantlar",
+          "tip": "Få upp hantlarna till axlarna med höftdriv och pressa sedan. Dra aldrig med krum rygg."
+        },
+        "epaule-jete": {
+          "name": "Stöt (clean and jerk)",
+          "tip": "Vänd upp stången, stabilisera och stöt upp med benen. Mycket teknisk: lär dig med coach och tom stång."
+        },
+        "arrache-barre": {
+          "name": "Ryck med skivstång",
+          "tip": "Brett grepp, stången nära, lyft över huvudet i en rörelse. Mycket tekniskt och krävande för axlarna: ta hjälp av coach."
+        },
+        "curl-barre-ez": {
+          "name": "Curl med EZ-stång",
+          "tip": "Håll armbågarna intill kroppen och curla utan sving. Sänk tills armarna är nästan raka."
+        },
+        "curl-prise-large": {
+          "name": "Skivstångscurl med brett grepp",
+          "tip": "Greppa bredare än axlarna och curla utan att armbågarna glider fram. Håll handlederna raka."
+        },
+        "curl-prise-serree": {
+          "name": "Skivstångscurl med smalt grepp",
+          "tip": "Greppa smalare än axlarna och håll armbågarna stilla. Stöt inte med höften för att klara repet."
+        },
+        "curl-pupitre-barre": {
+          "name": "Predikantcurl med skivstång",
+          "tip": "Armhålorna mot dynan, curla upp och sänk sakta. Lås inte armbågarna häftigt längst ner."
+        },
+        "curl-pupitre-haltere": {
+          "name": "Enarms predikantcurl",
+          "tip": "Låt överarmen vila platt på dynan och curla utan att lyfta armbågen. Bromsa nedåt. Byt sida."
+        },
+        "curl-machine": {
+          "name": "Bicepscurl i maskin",
+          "tip": "Lägg armbågarna i linje med maskinens axel och håll ryggen stilla. Lyft inte armarna från dynan."
+        },
+        "curl-concentre": {
+          "name": "Koncentrationscurl",
+          "tip": "Sitt, stöd armbågen mot insidan av låret och curla utan att röra överarmen. Byt sida."
+        },
+        "curl-araignee": {
+          "name": "Spindelcurl",
+          "tip": "Bröstet mot lutande bänk, armarna hängande rakt ner, curla hantlarna. Dra inte armbågarna bakåt."
+        },
+        "curl-zottman": {
+          "name": "Zottmancurl",
+          "tip": "Curla upp med handflatorna uppåt, vrid överst och sänk med handflatorna nedåt. Välj en vikt du styr."
+        },
+        "curl-alterne": {
+          "name": "Alternerande curl med vridning",
+          "tip": "Curla en arm i taget och vrid handflatan uppåt under lyftet. Håll bålen stilla utan att rotera."
+        },
+        "curl-marteau-croise": {
+          "name": "Korsande hammercurl",
+          "tip": "Curla mot motsatt axel med tummen upp. Vrid inte bålen och håll armbågen nära."
+        },
+        "curl-marteau-corde": {
+          "name": "Hammercurl med rep",
+          "tip": "Låg trissa, handflatorna mot varandra, curla repet med fasta armbågar. Luta dig inte bakåt."
+        },
+        "curl-barre-corps": {
+          "name": "Dragcurl",
+          "tip": "Låt stången glida upp längs kroppen genom att föra armbågarna bakåt. Dra inte upp axlarna."
+        },
+        "curl-21": {
+          "name": "21:or för biceps",
+          "tip": "Gör 7 reps i nedre halvan, 7 i övre och 7 hela. Kör lätt och sving inte."
+        },
+        "curl-tenu": {
+          "name": "Isometrisk curlhållning",
+          "tip": "Håll underarmarna parallella med golvet, armbågarna mot sidorna. Fortsätt andas och luta dig inte bakåt."
+        },
+        "curl-poulie-haute": {
+          "name": "Curl i höga kablar",
+          "tip": "Armarna ut åt sidorna med armbågarna i axelhöjd, för händerna mot huvudet. Bara underarmarna rör sig."
+        },
+        "curl-poulie-derriere": {
+          "name": "Kabelcurl bakom kroppen",
+          "tip": "Ryggen mot låg trissa, armbågen bakom bålen, och curla. Håll axeln på plats. Byt sida."
+        },
+        "curl-poulie-allonge": {
+          "name": "Liggande kabelcurl",
+          "tip": "Ligg på rygg vänd mot låg trissa, armbågarna i golvet, och curla stången. Lyft inte höften."
+        },
+        "curl-kettlebell": {
+          "name": "Kettlebellcurl",
+          "tip": "Fatta handtaget eller sidorna, armbågarna in, och curla utan sving. Håll handlederna stadiga."
+        },
+        "curl-marteau-elastique": {
+          "name": "Hammercurl med motståndsband",
+          "tip": "Stå på bandet, handflatorna mot varandra, och curla. Håll armbågarna stilla och bromsa tillbaka."
+        },
+        "curl-sangles": {
+          "name": "Bicepscurl i slingor",
+          "tip": "Luta dig bakåt med spänd kropp och för händerna mot pannan med höga armbågar. Låt inte höften hänga."
+        },
+        "tractions-supination-lestees": {
+          "name": "Chins med extravikt",
+          "tip": "Handflatorna mot dig, dra hakan över stången. Öka vikten stegvis för att skona armbågar och axlar."
+        },
+        "tractions-supination-negatives": {
+          "name": "Negativa chins med underhandsgrepp",
+          "tip": "Hoppa upp med hakan över stången och sänk dig under 3 till 5 sekunder. Släpp inte längst ner."
+        },
+        "barre-front-halteres": {
+          "name": "Skullcrushers med hantlar",
+          "tip": "Ligg med armarna lodrätt och böj armbågarna så hantlarna hamnar vid tinningarna. Låt dem inte gå isär."
+        },
+        "squat-ceinture": {
+          "name": "Bältesknäböj",
+          "tip": "Lägg bältet runt höfterna och sänk dig med upprätt överkropp. Dra inte upp dig med armarna i handtagen."
+        },
+        "presse-horizontale": {
+          "name": "Horisontell benpress",
+          "tip": "Håll ländryggen mot dynan och tryck med hela foten. Lås inte knäna med ett ryck i toppläget."
+        },
+        "presse-une-jambe": {
+          "name": "Enbens benpress",
+          "tip": "Placera foten mitt på plattan och för knät i linje med tårna. Vrid inte höften. Byt sida."
+        },
+        "leg-extension-une-jambe": {
+          "name": "Enbens bensträckare",
+          "tip": "Sträck benet med kontroll och sänk långsamt. Lyft inte höften från sitsen. Byt sida."
+        },
+        "leg-extension-poulie": {
+          "name": "Bensträck i kabel",
+          "tip": "Fäst remmen vid ankeln, håll låret stilla och sträck knät. Svinga inte benet från höften. Byt sida."
+        },
+        "leg-extension-elastique": {
+          "name": "Bensträck med gummiband",
+          "tip": "Sitt med bandet runt ankeln, sträck knät och för tillbaka långsamt. Låt inte bandet rycka tillbaka benet."
+        },
+        "squat-halteres": {
+          "name": "Knäböj med hantlar",
+          "tip": "Håll hantlarna vid sidorna, bröstet upp och tryck ifrån med hälarna. Runda inte ryggen på vägen ner."
+        },
+        "squat-talons-sureleves": {
+          "name": "Goblet squat med upphöjda hälar",
+          "tip": "Hälarna på viktskivor, hanteln mot bröstet och knäna framåt. Låt inte knäna falla inåt."
+        },
+        "squat-double-kettlebell": {
+          "name": "Frontböj med två kettlebells",
+          "tip": "Håll kloten i rackläge med armbågarna nära kroppen och spänn bålen. Låt inte överkroppen falla framåt."
+        },
+        "squat-saute": {
+          "name": "Upphopp från knäböj",
+          "tip": "Böj, hoppa och landa mjukt på framfoten med böjda knän. Landa inte med raka, stela ben."
+        },
+        "squat-pulse": {
+          "name": "Pulserande knäböj",
+          "tip": "Stanna nere och res dig bara några centimeter med kontroll. Studsa inte på knäna."
+        },
+        "squat-sissy": {
+          "name": "Sissy squat",
+          "tip": "Gå upp på tå, för knäna framåt med öppen höft och håll i ett stöd. Öka mycket försiktigt om knäna är känsliga."
+        },
+        "squat-mur": {
+          "name": "Jägarvila",
+          "tip": "Ryggen platt mot väggen, låren nästan vågräta och knäna över anklarna. Andas och vila inte händerna på låren."
+        },
+        "squat-pistol": {
+          "name": "Pistolböj",
+          "tip": "Sträck det fria benet framåt och sänk långsamt med hälen i golvet. Avancerat, ta stöd till en början. Byt sida."
+        },
+        "squat-crevette": {
+          "name": "Räkböj",
+          "tip": "Håll i bakre foten och sänk knät mot golvet med lätt framåtlutad bål. Avancerat, lägg en dyna under. Byt sida."
+        },
+        "squat-patineur": {
+          "name": "Skridskoböj",
+          "tip": "Böj det fria benet bakåt, låt knät nästan nudda golvet och håll armarna fram. Sätt inte ner bakre foten. Byt sida."
+        },
+        "assis-debout-une-jambe": {
+          "name": "Enbens uppresning från bänk",
+          "tip": "Luta dig fram från bänken och tryck upp genom hälen. Fall inte tillbaka ner på sitsen. Byt sida."
+        },
+        "squat-sangles": {
+          "name": "Assisterad knäböj i slingor",
+          "tip": "Håll banden sträckta, sitt långt bakåt och res dig med benen. Dra dig inte upp med armarna."
+        },
+        "extension-genoux-sol": {
+          "name": "Omvänd nordic curl",
+          "tip": "Stå på knä med sträckt höft och luta bakåt som en enhet. Börja med kort rörelse, det tar hårt på knäna."
+        },
+        "fentes-barre": {
+          "name": "Utfall med skivstång",
+          "tip": "Stången på övre ryggen, ta ett långt steg och sänk bakre knät. Håll överkroppen rak och låt inte främre knät falla inåt."
+        },
+        "fentes-arriere": {
+          "name": "Bakåtutfall",
+          "tip": "Kliv långt bakåt och sjunk rakt ner med vikten på främre foten. Slå inte knät i golvet."
+        },
+        "fentes-arriere-halteres": {
+          "name": "Bakåtutfall med hantlar",
+          "tip": "Hantlarna vid sidorna, kliv bak och tryck ifrån med främre hälen. Luta inte överkroppen åt sidan."
+        },
+        "fentes-marchees": {
+          "name": "Gående utfall",
+          "tip": "Gå framåt med växelvisa steg, främre knät i linje med foten. Undvik för korta steg som belastar knät."
+        },
+        "fentes-marchees-halteres": {
+          "name": "Gående utfall med hantlar",
+          "tip": "Långa armar och sänkta axlar, koppla ihop stegen med kontroll. Stressa inte när tröttheten kommer."
+        },
+        "fentes-sautees": {
+          "name": "Hoppande utfall",
+          "tip": "Hoppa, byt ben och landa mjukt med böjda knän. Börja först när vanliga utfall känns stabila."
+        },
+        "fentes-smith": {
+          "name": "Utfall i smithmaskin",
+          "tip": "Stå brett isär fram och bak under stången och sänk rakt ner. Sätt främre foten tillräckligt långt fram."
+        },
+        "fentes-kettlebell": {
+          "name": "Utfall med kettlebell",
+          "tip": "Håll klotet mot bröstet med armbågarna ner och ta ett kontrollerat steg. Låt inte vikten dra dig framåt."
+        },
+        "squat-fendu": {
+          "name": "Splitböj",
+          "tip": "Låt fötterna stå kvar isär och sänk bakre knät rakt ner. Flytta inte vikten till bakre benet. Byt sida."
+        },
+        "squat-fendu-halteres": {
+          "name": "Splitböj med hantlar",
+          "tip": "Hantlarna vid sidorna, lätt framåtlutad och främre hälen i golvet. Låt inte vikterna gunga. Byt sida."
+        },
+        "squat-bulgare-barre": {
+          "name": "Bulgariska utfall med skivstång",
+          "tip": "Bakre foten på bänken, stången på övre ryggen, sänk med kontroll. Balansen är svår, börja lätt. Byt sida."
+        },
+        "montees-banc": {
+          "name": "Uppsteg på bänk",
+          "tip": "Sätt hela foten på bänken och tryck upp med det benet. Skjut inte ifrån med det bakre benet."
+        },
+        "montees-banc-halteres": {
+          "name": "Uppsteg med hantlar",
+          "tip": "Hantlarna vid sidorna, kliv upp med rak rygg och sänk långsamt. Kontrollera först att bänken står stadigt."
+        },
+        "descente-marche": {
+          "name": "Långsamma nedsteg",
+          "tip": "Stå på ett trappsteg och sänk den andra hälen långsamt mot golvet. Håll knät över foten. Byt sida."
+        },
+        "saut-boite": {
+          "name": "Lådhopp",
+          "tip": "Hoppa upp och landa med hela fötterna och mjuka knän, kliv sedan ner. Välj en säker höjd."
+        },
+        "saut-longueur": {
+          "name": "Stående längdhopp",
+          "tip": "Pendla med armarna, skjut kraftigt framåt och landa med böjda knän. Landa inte på hälarna med raka ben."
+        },
+        "squat-developpe-barre": {
+          "name": "Thrusters med skivstång",
+          "tip": "Res dig ur en frontböj och pressa direkt över huvudet. Spänn bålen och svanka inte i toppläget."
+        },
+        "squat-developpe-halteres": {
+          "name": "Thrusters med hantlar",
+          "tip": "Hantlar vid axlarna, böj och pressa över huvudet i ett flöde. Håll ner revbenen och svanka inte."
+        },
+        "lancer-ballon-mur": {
+          "name": "Wall balls",
+          "tip": "Bollen vid bröstet, gör en knäböj, kasta mot målet och fånga på vägen ner. Ta inte emot med raka armar."
+        },
+        "epaule-barre": {
+          "name": "Frivändning",
+          "tip": "Rak rygg, explosiv höftsträckning och snabba armbågar framåt. Tekniskt: lär in med tom stång innan du lastar."
+        },
+        "souleve-roumain-une-jambe": {
+          "name": "Enbens rumänsk marklyft",
+          "tip": "Fäll i höften och sträck det fria benet bakåt med rak höft. Runda inte ryggen. Byt sida."
+        },
+        "souleve-roumain-une-jambe-haltere": {
+          "name": "Enbens rumänsk marklyft med hantel",
+          "tip": "Hanteln i motsatt hand mot stödbenet, för den nära benet nedåt. Vrid inte upp höften. Byt sida."
+        },
+        "souleve-roumain-decale": {
+          "name": "B-stance rumänsk marklyft",
+          "tip": "Vila lätt på bakre tån, lägg vikten på främre benet och skjut höften bak. Rak rygg. Byt sida."
+        },
+        "souleve-roumain-kettlebell": {
+          "name": "Rumänsk marklyft med kettlebell",
+          "tip": "Klotet mellan fötterna, skjut höften bak och knip sätet. Gör det inte till en knäböj och runda inte ryggen."
+        },
+        "souleve-roumain-poulie": {
+          "name": "Rumänsk marklyft i kabel",
+          "tip": "Stå vänd mot kabeln, låt höften gå bak och skjut den sedan fram. Dra inte med armarna eller ländryggen."
+        },
+        "souleve-roumain-smith": {
+          "name": "Rumänsk marklyft i smithmaskin",
+          "tip": "Stången nära låren, lätt böjda knän och höften långt bak. Vänd innan ryggen börjar runda sig."
+        },
+        "souleve-roumain-elastique": {
+          "name": "Rumänsk marklyft med gummiband",
+          "tip": "Stå på bandet, fäll bak höften och res dig med spänt säte. Luta inte bakåt i toppläget."
+        },
+        "souleve-jambes-tendues": {
+          "name": "Marklyft med raka ben",
+          "tip": "Nästan raka ben, sänk bara så länge ryggen är rak. Måttlig vikt, ländryggen får jobba hårt."
+        },
+        "good-morning-assis": {
+          "name": "Sittande good mornings",
+          "tip": "Sitt med stången på övre ryggen och fäll framåt med rak rygg. Belastar ländryggen, håll det lätt och långsamt."
+        },
+        "leg-curl-assis": {
+          "name": "Sittande lårcurl",
+          "tip": "Knäna i linje med leden på maskinen, dynan fast, dra hälarna in under dig. Lyft inte sätet från sitsen."
+        },
+        "leg-curl-debout": {
+          "name": "Stående lårcurl i maskin",
+          "tip": "Låret mot stödet, för hälen mot sätet utan att röra höften. Bromsa på vägen ner. Byt sida."
+        },
+        "leg-curl-poulie": {
+          "name": "Stående lårcurl i kabel",
+          "tip": "Rem runt ankeln, håll i stativet och böj knät utan att föra låret framåt. Svanka inte. Byt sida."
+        },
+        "leg-curl-elastique": {
+          "name": "Liggande lårcurl med gummiband",
+          "tip": "Ligg på mage med förankrat band runt anklarna och för hälarna mot sätet. Håll höften kvar i golvet."
+        },
+        "leg-curl-haltere": {
+          "name": "Liggande lårcurl med hantel",
+          "tip": "Ligg på mage, kläm hanteln stadigt mellan fötterna och böj långsamt. Få hjälp att placera den och håll det lätt."
+        },
+        "leg-curl-ballon": {
+          "name": "Lårcurl på pilatesboll",
+          "tip": "Hälarna på bollen, höften upp, rulla in den mot dig. Låt inte höften sjunka på vägen tillbaka."
+        },
+        "leg-curl-sangles": {
+          "name": "Lårcurl i slingor",
+          "tip": "Ligg på rygg med hälarna i slingorna, lyft höften och böj knäna. Spänt säte utan att svanka."
+        },
+        "leg-curl-glisse": {
+          "name": "Glidande lårcurl på handduk",
+          "tip": "På slätt golv i brygga, glid ut med hälarna och dra tillbaka. Börja bara med utglidningen om det är för tungt."
+        },
+        "nordique-ischios": {
+          "name": "Nordic hamstring",
+          "tip": "Stå på knä med låsta anklar och sänk kroppen som en enhet, händerna redo. Mycket tungt, gör få repetitioner."
+        },
+        "releve-ischios-fessiers": {
+          "name": "Glute ham raise",
+          "tip": "Låren på dynan, böj knäna för att dra upp kroppen i en linje. Vik inte i höften och öka försiktigt."
+        },
+        "pont-marche-talons": {
+          "name": "Brygga med hälgång",
+          "tip": "Från bryggan går du ut med hälarna i små steg och tillbaka. Håll höften hög och stilla."
+        },
+        "pont-long-tenu": {
+          "name": "Lång brygga, statisk",
+          "tip": "Hälarna långt bort, lyft höften och håll genom att trycka ner dem. Revbenen ner, svanka inte, andas."
+        },
+        "hip-thrust-machine": {
+          "name": "Höftlyft i maskin",
+          "tip": "Bältet över höften, hakan in, tryck genom hälarna till en rak linje. Svanka inte i toppläget."
+        },
+        "hip-thrust-smith": {
+          "name": "Höftlyft i smithmaskin",
+          "tip": "Övre ryggen på bänken, vadderad stång i höftvecket, lodräta skenben i toppen. Tryck inte med ländryggen."
+        },
+        "hip-thrust-poids-corps": {
+          "name": "Höftlyft med kroppsvikt",
+          "tip": "Övre ryggen på en bänk, fötterna platt, lyft höften och knip en sekund. Titta framåt, kasta inte bak huvudet."
+        },
+        "hip-thrust-une-jambe": {
+          "name": "Enbens höftlyft",
+          "tip": "Lyft ett ben och tryck genom stödhälen utan att höften tippar åt sidan. Byt sida."
+        },
+        "hip-thrust-elastique": {
+          "name": "Höftlyft med gummiband",
+          "tip": "Fäst bandet säkert över höften, lyft och pausa i toppen. Låt inte knäna gå ihop."
+        },
+        "pont-fessier-barre": {
+          "name": "Glute bridge med skivstång",
+          "tip": "Ligg ner med vadderad stång över höften, håll i den och lyft. Rulla den försiktigt på plats."
+        },
+        "pont-fessier-haltere": {
+          "name": "Glute bridge med hantel",
+          "tip": "Håll en hantel på höften med båda händer och tryck genom hälarna. Ta inte höjd genom att svanka."
+        },
+        "pont-fessier-elastique": {
+          "name": "Glute bridge med miniband",
+          "tip": "Bandet ovanför knäna, pressa dem utåt och lyft höften. Låt dem inte falla inåt."
+        },
+        "pont-fessier-tenu": {
+          "name": "Statisk glute bridge",
+          "tip": "Lyft tills knän, höft och axlar är i linje och håll med spänt säte. Andas utan att höften sjunker."
+        },
+        "pont-grenouille": {
+          "name": "Grodbrygga",
+          "tip": "Fotsulorna ihop och knäna utåt, lyft höften och knip sätet. Kort rörelse utan att svanka."
+        },
+        "kickback-machine": {
+          "name": "Glute kickback i maskin",
+          "tip": "Överkroppen mot stödet, tryck plattan bakåt med hälen utan att vrida höften. Svanka inte. Byt sida."
+        },
+        "kickback-elastique": {
+          "name": "Glute kickback med gummiband",
+          "tip": "Bandet vid anklarna, håll i ett stöd och för benet bakåt. Fäll inte fram för att nå längre. Byt sida."
+        },
+        "marche-pointes": {
+          "name": "Tågång",
+          "tip": "Res dig högt på tåballarna och gå med korta steg, överkroppen rak. Låt inte hälarna sjunka."
+        },
+        "marche-talons": {
+          "name": "Hälgång",
+          "tip": "Lyft tårna och gå på hälarna med korta steg. Skjut inte ut rumpan bakåt."
+        },
+        "releve-pointes-mur": {
+          "name": "Tibialislyft mot vägg",
+          "tip": "Ryggen mot väggen och hälarna lite framför, dra tårna mot smalbenen och sänk långsamt. Böj inte knäna."
+        },
+        "releve-pointes-elastique": {
+          "name": "Fotlyft med gummiband",
+          "tip": "Sittande, bandet fäst framför och runt foten, dra tårna mot dig utan att röra benet. Byt sida."
+        },
+        "crunch-inverse": {
+          "name": "Omvänd crunch",
+          "tip": "Ligg med böjda knän, rulla upp bäckenet mot bröstet och sänk långsamt. Ta inte fart med benen."
+        },
+        "crunch-bicyclette": {
+          "name": "Cykelcrunch",
+          "tip": "För armbågen mot motsatt knä och sträck andra benet, i lugn takt. Dra inte i nacken."
+        },
+        "crunch-jambes-levees": {
+          "name": "Crunch med lyfta ben",
+          "tip": "Benen i luften, raka eller i rät vinkel, lyft skuldrorna mot knäna. Dra inte i huvudet."
+        },
+        "crunch-grenouille": {
+          "name": "Grodcrunch",
+          "tip": "Fotsulorna ihop och knäna isär, lyft skuldrorna på utandning. Håll hakan fri och dra inte i nacken."
+        },
+        "crunch-haltere": {
+          "name": "Crunch med hantel",
+          "tip": "Håll hanteln mot bröstet och rulla upp övre ryggen. Börja lätt och ryck inte med armarna."
+        },
+        "crunch-machine": {
+          "name": "Magmaskin",
+          "tip": "Ställ in sätet och rulla ihop överkroppen så att revbenen närmar sig höften. Tryck inte med armarna."
+        },
+        "crunch-ballon": {
+          "name": "Crunch på gymboll",
+          "tip": "Ländryggen mot bollen och fötterna stadigt, rulla upp överkroppen. Svanka inte för långt bakåt."
+        },
+        "crunch-poulie-debout": {
+          "name": "Stående kabelcrunch",
+          "tip": "Repet vid huvudet, rulla överkroppen nedåt på utandning. Håll höften stilla och dra inte med armarna."
+        },
+        "touches-orteils": {
+          "name": "Tåtouch med raka ben",
+          "tip": "Benen lodrätt, sträck händerna mot fötterna och lyft skuldrorna. Kasta inte med armarna."
+        },
+        "releve-buste": {
+          "name": "Sit-up",
+          "tip": "Böjda knän, res överkroppen till sittande och sänk långsamt. Dra inte i nacken och fall inte bakåt."
+        },
+        "releve-buste-papillon": {
+          "name": "Fjärilssitup",
+          "tip": "Fotsulorna ihop och knäna ut, res dig och nudda fötterna. Ryck inte upp dig med armarna."
+        },
+        "releve-buste-decline": {
+          "name": "Situp på lutande bänk",
+          "tip": "Fötterna låsta, sänk långsamt och rulla upp igen. Öka försiktigt, övningen kan belasta ländryggen."
+        },
+        "v-up": {
+          "name": "V-up",
+          "tip": "Lyft överkropp och ben samtidigt, nudda fötterna och sänk kontrollerat. Avancerat: låt inte ländryggen svanka."
+        },
+        "v-up-alterne": {
+          "name": "Växelvis V-up",
+          "tip": "Lyft ett rakt ben och nå foten med motsatt hand, byt sedan. Sväng inte med armen."
+        },
+        "genoux-poitrine-assis": {
+          "name": "Sittande knäindrag",
+          "tip": "Balansera på sätet, dra in knäna och sträck sedan ut benen. Sjunk inte ihop i ryggen."
+        },
+        "battements-jambes": {
+          "name": "Flutter kicks",
+          "tip": "Pressa ländryggen mot golvet och sparka med raka ben i små rörelser. Lyft dem högre om ryggen svankar."
+        },
+        "ciseaux-jambes": {
+          "name": "Saxen",
+          "tip": "Korsa raka ben strax ovanför golvet och växla vilket som är överst. Håll ländryggen mot golvet."
+        },
+        "descente-jambes-lente": {
+          "name": "Långsamma bensänkningar",
+          "tip": "Börja med benen lodrätt och sänk långsamt med ländryggen kvar i golvet. Stanna innan den svankar."
+        },
+        "releve-bassin": {
+          "name": "Höftlyft med benen rakt upp",
+          "tip": "Benen mot taket, lyft sätet lätt genom att trycka hälarna uppåt. Gunga inte med benen."
+        },
+        "position-creuse": {
+          "name": "Hollow hold",
+          "tip": "Ländryggen mot golvet, skuldror och ben lyfta, armarna över huvudet. Böj knäna om ryggen svankar."
+        },
+        "bascule-creuse": {
+          "name": "Hollow rock",
+          "tip": "Behåll hålpositionen och gunga fram och tillbaka i ett stycke. Vik dig inte i höften; lär dig hålla stilla först."
+        },
+        "insecte-mort": {
+          "name": "Dead bug",
+          "tip": "På rygg, sträck ut en arm och motsatt ben med ländryggen kvar i golvet, växla sedan. Ta det lugnt."
+        },
+        "gainage-bras-tendus": {
+          "name": "Hög planka",
+          "tip": "Händerna under axlarna, kroppen i en rak linje, spänn mage och säte. Låt inte höften hänga."
+        },
+        "gainage-jambe-levee": {
+          "name": "Planka med ett ben lyft",
+          "tip": "Lyft ena foten till höfthöjd i plankan utan att vrida bäckenet. Svanka inte. Byt sida."
+        },
+        "gainage-touches-epaules": {
+          "name": "Planka med axelklapp",
+          "tip": "I hög planka med fötterna brett, klappa motsatt axel. Låt inte höften gunga."
+        },
+        "gainage-ouvertures": {
+          "name": "Plankjacks",
+          "tip": "Hoppa isär och ihop med fötterna i plankan. Håll höften stilla utan att studsa."
+        },
+        "gainage-long-levier": {
+          "name": "Planka med lång hävarm",
+          "tip": "Placera armbågarna en bit framför axlarna och spänn sätet. Avbryt så fort ländryggen sjunker."
+        },
+        "gainage-contracte": {
+          "name": "RKC-planka",
+          "tip": "På underarmarna, spänn nävar, mage och säte maximalt och dra armbågarna mot fötterna. Håll kort tid."
+        },
+        "gainage-leste": {
+          "name": "Planka med vikt",
+          "tip": "Låt någon lägga en viktskiva över bäckenet, inte på ländryggen. Minska vikten om du sjunker ihop."
+        },
+        "gainage-ballon": {
+          "name": "Planka på gymboll",
+          "tip": "Underarmarna på bollen, kroppen rak och fötterna isär för balans. Låt inte ländryggen sjunka."
+        },
+        "cercles-ballon": {
+          "name": "Stir the pot på boll",
+          "tip": "Stå i planka på bollen och rita små cirklar med underarmarna. Håll höften stilla."
+        },
+        "gainage-ours": {
+          "name": "Björnplanka",
+          "tip": "På alla fyra, lyft knäna några centimeter med plan rygg. Låt inte sätet åka upp."
+        },
+        "gainage-scie": {
+          "name": "Sågplanka",
+          "tip": "På underarmarna med fötterna på en handduk, glid fram och tillbaka. Korta rörelsen om ryggen svankar."
+        },
+        "gainage-inverse": {
+          "name": "Omvänd planka statiskt",
+          "tip": "Händerna under axlarna med fingrarna mot fötterna, lyft höften till en rak linje. Pressa inte axlar eller nacke."
+        },
+        "groupe-glisse": {
+          "name": "Knäindrag med handduk",
+          "tip": "I hög planka med fötterna på en handduk, dra in knäna under bröstet. Axlarna kvar över händerna."
+        },
+        "pike-sangles": {
+          "name": "Pike i träningsslingor",
+          "tip": "Fötterna i slingorna, lyft höften med raka ben och gå tillbaka till plankan. Avancerat: stabila axlar och rygg."
+        },
+        "roue-abdos-debout": {
+          "name": "Stående maghjul",
+          "tip": "Rulla från stående långt ut med spänd mage och dra tillbaka. Mycket svårt: låt aldrig ländryggen sjunka."
+        },
+        "releve-genoux-suspendu": {
+          "name": "Hängande knälyft",
+          "tip": "Häng i stången och dra knäna mot bröstet med rullat bäcken. Undvik att pendla."
+        },
+        "releve-pieds-barre": {
+          "name": "Tår till stången",
+          "tip": "Häng och för fötterna till stången, sänk kontrollerat. Avancerat: aktiva axlar och inga ryck."
+        },
+        "releve-jambes-chaise-romaine": {
+          "name": "Benlyft i romersk stol",
+          "tip": "Ryggen mot dynan och underarmarna i stöd, lyft benen och rulla bäckenet. Sjunk inte ner i axlarna."
+        },
+        "releve-jambes-poulie": {
+          "name": "Liggande knälyft i kabel",
+          "tip": "Ligg med vristband och dra knäna mot bröstet. Bromsa tillbaka utan att svanka."
+        },
+        "equerre-sol": {
+          "name": "L-sits på golvet",
+          "tip": "Händerna vid höfterna, tryck ifrån och lyft säte och ben. Börja med böjda knän och var försiktig med handlederna."
+        },
+        "equerre-suspendue": {
+          "name": "Hängande L-sits",
+          "tip": "Häng och håll benen vågrätt med axlarna nerdragna. Böj knäna om det är för tungt."
+        },
+        "drapeau-dragon": {
+          "name": "Drakflaggan",
+          "tip": "Greppa bänken bakom huvudet och sänk kroppen i ett stycke. Mycket svårt: vila på övre ryggen, aldrig på nacken."
+        },
+        "aspiration-ventre": {
+          "name": "Magvakuum",
+          "tip": "Andas ut helt, dra naveln in mot ryggraden och håll. Pressa inte, andas när du behöver."
+        },
+        "chenille": {
+          "name": "Larvgång",
+          "tip": "Sätt händerna i golvet från stående, gå ut till planka och tillbaka. Böj knäna vid behov."
+        },
+        "pallof-poulie": {
+          "name": "Pallofpress i kabel",
+          "tip": "Stå sidledes mot kabeln och pressa ut från bröstet utan att bålen vrids. Byt sida."
+        },
+        "pallof-elastique": {
+          "name": "Pallofpress med gummiband",
+          "tip": "Fäst bandet vid sidan, pressa händerna rakt fram och pausa. Stå emot vridningen. Byt sida."
+        },
+        "gainage-lateral-genoux": {
+          "name": "Sidoplanka på knä",
+          "tip": "Armbågen under axeln, böjda knän i golvet, lyft höften. Låt den inte glida bakåt. Byt sida."
+        },
+        "gainage-lateral-dynamique": {
+          "name": "Sidoplanka med höftdippar",
+          "tip": "Sänk höften mot golvet i sidoplankan och lyft igen. Håll axeln stabil. Byt sida."
+        },
+        "gainage-lateral-jambe-levee": {
+          "name": "Sidoplanka med benlyft",
+          "tip": "Lyft det övre benet i sidoplankan utan att bäckenet rullar. Avancerat: håll axeln stadig. Byt sida."
+        },
+        "gainage-lateral-rotation": {
+          "name": "Sidoplanka med rotation",
+          "tip": "För den fria armen in under kroppen i sidoplankan och öppna mot taket. Håll höften uppe. Byt sida."
+        },
+        "crunch-oblique": {
+          "name": "Sned crunch",
+          "tip": "För ena skuldran mot motsatt knä medan den andra ligger kvar. Dra inte i huvudet. Byt sida."
+        },
+        "crunch-oblique-debout": {
+          "name": "Stående sidocrunch",
+          "tip": "Lyft knät ut åt sidan och för armbågen på samma sida ner mot det. Luta inte framåt. Byt sida."
+        },
+        "touches-talons": {
+          "name": "Hälklapp",
+          "tip": "Böjda knän och skuldrorna lätt lyfta, nå växelvis mot varje häl. Håll nacken lång."
+        },
+        "essuie-glaces-sol": {
+          "name": "Vindrutetorkare på golvet",
+          "tip": "Armarna ut, sänk benen långsamt från sida till sida. Böj knäna för att skona ländryggen."
+        },
+        "essuie-glaces-suspendu": {
+          "name": "Hängande vindrutetorkare",
+          "tip": "Häng med benen uppe och för dem från sida till sida. Mycket svårt: kräver starka axlar, avbryt vid smärta."
+        },
+        "releve-genoux-oblique": {
+          "name": "Sneda knälyft i häng",
+          "tip": "Häng och dra knäna mot ena axeln och sedan den andra. Undvik fart och pendling."
+        },
+        "flexion-laterale-haltere": {
+          "name": "Sidböjning med hantel",
+          "tip": "Håll en hantel, böj åt den sidan och res dig. Luta inte framåt. Byt sida."
+        },
+        "flexion-laterale-poulie": {
+          "name": "Sidböjning i kabel",
+          "tip": "Sidledes mot den låga trissan, räta upp bålen mot vikten utan att vrida. Börja lätt. Byt sida."
+        },
+        "flexion-laterale-banc": {
+          "name": "Sidböjning i romersk bänk",
+          "tip": "Höften på dynan och fötterna låsta, sänk åt sidan och lyft. Långsamt utan vridning. Byt sida."
+        },
+        "rotation-poulie": {
+          "name": "Bålrotation i kabel",
+          "tip": "Nästan raka armar i brösthöjd, rotera med bålen och vrid bakre foten. Ryck inte i ländryggen. Byt sida."
+        },
+        "bucheron-inverse-poulie": {
+          "name": "Omvänd vedhuggare i kabel",
+          "tip": "Dra diagonalt från höften upp mot motsatt axel och vrid fötterna. Rak rygg. Byt sida."
+        },
+        "bucheron-elastique": {
+          "name": "Vedhuggare med gummiband",
+          "tip": "Fäst bandet högt och dra diagonalt ner mot motsatt höft. Bromsa tillbaka med rak rygg. Byt sida."
+        },
+        "bucheron-haltere": {
+          "name": "Vedhuggare med hantel",
+          "tip": "Håll hanteln med båda händerna och för den från axeln mot motsatt knä. Böj benen, inte ryggen. Byt sida."
+        },
+        "rotation-landmine": {
+          "name": "Landminerotation",
+          "tip": "Håll stångänden och för den i en båge från höft till höft, vrid fötterna. Lätt vikt och spänd bål."
+        },
+        "rotation-machine": {
+          "name": "Rotationsmaskin för bålen",
+          "tip": "Ställ in rörelsevidden och vrid bålen mjukt med stilla höft. Välj inte för tung vikt."
+        },
+        "rotation-russe-lestee": {
+          "name": "Rysk twist med hantel",
+          "tip": "Luta dig bakåt med rak rygg och för hanteln från sida till sida med axlarna. Börja lätt."
+        },
+        "rotation-lancer-ballon": {
+          "name": "Rotationskast med medicinboll",
+          "tip": "Sidan mot väggen, ladda bakre höften och kasta med vridning. Ta emot med mjuka knän. Byt sida."
+        },
+        "tractions-scapulaires": {
+          "name": "Scapulära pullups",
+          "tip": "Häng med raka armar och dra ner axlarna så att kroppen lyfts en aning. Böj inte armbågarna och gunga inte."
+        },
+        "tirage-scapulaire-poulie": {
+          "name": "Scapulärt latsdrag i kabel",
+          "tip": "Håll armarna raka, dra axlarna bort från öronen och gå långsamt tillbaka. Dra inte med armbågarna."
+        },
+        "tirage-haut-barre": {
+          "name": "Högt drag med skivstång",
+          "tip": "Skjut ifrån med ben och höfter och dra upp stången med höga armbågar. Håll ryggen rak och börja lätt."
+        },
+        "marche-bras-tendus": {
+          "name": "Overhead carry med hantlar",
+          "tip": "Raka armar över huvudet, spänn bålen och ta korta steg. Svanka inte och välj en måttlig vikt."
+        },
+        "curl-poignets-barre": {
+          "name": "Handledscurl med skivstång",
+          "tip": "Vila underarmarna på låren eller en bänk, handflatorna upp, och böj handlederna. Lyft inte underarmarna."
+        },
+        "curl-poignets-dos": {
+          "name": "Handledscurl bakom ryggen",
+          "tip": "Stå med stången bakom låren, handflatorna bakåt, och böj handlederna. Dra inte upp axlarna."
+        },
+        "curl-poignets-poulie": {
+          "name": "Handledscurl i kabel",
+          "tip": "Mot det låga draget, underarmarna stödda och handflatorna upp, böj handlederna. Kontrollera vägen tillbaka."
+        },
+        "extension-poignets-halteres": {
+          "name": "Handledsextension med hantlar",
+          "tip": "Underarmarna stödda, handflatorna ned, lyft handryggarna. Välj lätt vikt och håll armbågarna stilla."
+        },
+        "extension-poignets-barre": {
+          "name": "Handledsextension med skivstång",
+          "tip": "Håll stången med handflatorna ned, underarmarna stödda, och lyft handlederna långsamt. Ta inte fart."
+        },
+        "extension-poignets-elastique": {
+          "name": "Handledsextension med gummiband",
+          "tip": "Fäst bandet under foten, underarmen på låret, handflatan ned. Lyft handen utan att lyfta armen. Byt sida."
+        },
+        "curl-inverse-barre": {
+          "name": "Omvänd curl med skivstång",
+          "tip": "Överhandsgrepp, armbågarna intill kroppen, lyft stången med raka handleder. Gunga inte med överkroppen."
+        },
+        "curl-inverse-halteres": {
+          "name": "Omvänd curl med hantlar",
+          "tip": "Handflatorna ned, curla hantlarna utan att armbågarna glider ut. Vik inte handlederna i toppen."
+        },
+        "curl-inverse-poulie": {
+          "name": "Omvänd curl i kabel",
+          "tip": "Stå vänd mot det låga draget, handflatorna ned, och böj armbågarna. Luta dig inte bakåt för att hjälpa till."
+        },
+        "rotation-poignet-haltere": {
+          "name": "Pronation och supination med hantel",
+          "tip": "Stöd underarmen och vrid handflatan långsamt uppåt och nedåt. Undvik tung vikt. Byt sida."
+        },
+        "inclinaison-poignet-haltere": {
+          "name": "Radialdeviation med hantel",
+          "tip": "Armen längs sidan, håll hanteln i ena änden och vinkla handleden. Böj inte armbågen. Byt sida."
+        },
+        "rouleau-poignets": {
+          "name": "Handledsrulle",
+          "tip": "Rulla upp snöret hand över hand och sänk långsamt. Låt inte axlarna krypa upp."
+        },
+        "pince-haltere": {
+          "name": "Nypgrepp om hantelhuvudet",
+          "tip": "Greppa hantelhuvudet med fingertopparna och stå upprätt. Ha inte fötterna under vikten."
+        },
+        "pince-main": {
+          "name": "Handgrepptränare",
+          "tip": "Kläm ihop greppet helt och öppna långsamt. Håll handleden rak och låt det inte snärta upp."
+        },
+        "extension-doigts-elastique": {
+          "name": "Fingerspret med gummiband",
+          "tip": "Lägg bandet runt fingrarna och spreta så brett du kan. Stäng långsamt utan att röra handleden."
+        },
+        "tenue-barre": {
+          "name": "Statiskt grepphåll med skivstång",
+          "tip": "Stå med stången framför låren, raka armar, och krama hårt. Luta inte bakåt och ställ ner innan greppet släpper."
+        },
+        "suspension-serviette": {
+          "name": "Häng i handduk",
+          "tip": "Lägg en handduk över stången, greppa båda ändarna och häng med aktiva axlar. Kontrollera först att den håller."
+        },
+        "suspension-une-main": {
+          "name": "Enarmshäng",
+          "tip": "Håll axeln aktiv och nedåt, spänn kroppen och rotera inte. Avancerat: sluta om axeln gör ont. Byt sida."
+        },
+        "marche-fermier-kettlebell": {
+          "name": "Farmer's walk med kettlebells",
+          "tip": "En kettlebell i varje hand, axlarna låga, gå upprätt med jämna steg. Runda inte ryggen när du lyfter dem."
+        },
+        "marche-fermier-trap-bar": {
+          "name": "Farmer's walk med hexstång",
+          "tip": "Stå mitt i stången, lyft med benen och gå upprätt. Vänd långsamt så att stången inte slår mot benen."
+        },
+        "pompes-doigts": {
+          "name": "Armhävningar på fingertopparna",
+          "tip": "Spreta fingrarna, håll dem lätt böjda och kroppen rak. Börja på knäna och låt inte fingrarna vika sig."
+        },
+        "adduction-poulie": {
+          "name": "Stående höftadduktion i kabel",
+          "tip": "Fotrem på benet närmast draget, för det framför det andra. Luta inte överkroppen. Byt sida."
+        },
+        "adduction-elastique": {
+          "name": "Höftadduktion med gummiband",
+          "tip": "Fäst bandet lågt runt ankeln, dra det raka benet inåt och bromsa tillbaka. Byt sida."
+        },
+        "squat-sumo-barre": {
+          "name": "Sumoknäböj med skivstång",
+          "tip": "Bred fotställning, tårna utåt, pressa knäna utåt. Håll ryggen rak och börja lätt."
+        },
+        "squat-sumo-kettlebell": {
+          "name": "Sumoknäböj med kettlebell",
+          "tip": "Håll kettlebellen mellan benen och sänk dig med bröstet högt. Låt inte knäna falla inåt."
+        },
+        "squat-sumo": {
+          "name": "Sumoknäböj utan vikt",
+          "tip": "Brett mellan fötterna, tårna utåt, sänk dig och öppna knäna. Håll hälarna i golvet."
+        },
+        "squat-sumo-saute": {
+          "name": "Sumohopp",
+          "tip": "Gå ner i bred knäböj, hoppa och landa mjukt med böjda knän. Landa aldrig med stela ben."
+        },
+        "squat-cosaque": {
+          "name": "Kosackknäböj",
+          "tip": "Stå brett, böj åt ena sidan med andra benet rakt. Byt sida och tvinga inte fram djupet."
+        },
+        "squat-cosaque-haltere": {
+          "name": "Kosackknäböj med hantel",
+          "tip": "Hantel mot bröstet, sjunk åt ena sidan med hälen i golvet. Runda inte ryggen. Byt sida."
+        },
+        "fentes-laterales": {
+          "name": "Sidoutfall",
+          "tip": "Ta ett stort kliv åt sidan, höften bakåt, andra benet rakt. Knät i linje med foten. Byt sida."
+        },
+        "fentes-laterales-halteres": {
+          "name": "Sidoutfall med hantlar",
+          "tip": "En hantel i varje hand, kliv åt sidan, fäll lätt med rak rygg och tryck tillbaka. Byt sida."
+        },
+        "glisse-laterale": {
+          "name": "Glidande sidoutfall",
+          "tip": "Ena foten på en handduk, glid ut åt sidan medan andra knät böjs och dra in igen. Byt sida."
+        },
+        "gainage-copenhague-genou": {
+          "name": "Copenhagenplanka på knä",
+          "tip": "Övre knät på bänken, armbågen under axeln, lyft höften. Sluta om ljumsken gör ont. Byt sida."
+        },
+        "gainage-copenhague": {
+          "name": "Copenhagenplanka",
+          "tip": "Övre foten på bänken, kroppen rak, höften högt. Tungt för ljumsken, öka försiktigt. Byt sida."
+        },
+        "serrage-ballon": {
+          "name": "Bollklämning mellan knäna",
+          "tip": "Liggande eller sittande, kläm en boll hårt mellan knäna och fortsätt andas. Svanka inte."
+        },
+        "ouverture-jambes-allonge": {
+          "name": "Benöppningar i ryggläge",
+          "tip": "Benen mot taket, öppna och stäng kontrollerat. Håll ländryggen i golvet och öppna inte för långt."
+        },
+        "rameur": {
+          "name": "Roddmaskin",
+          "tip": "Tryck först med benen, fäll sedan bakåt och dra till nedre revbenen. Runda inte ryggen."
+        },
+        "velo-salle": {
+          "name": "Motionscykel",
+          "tip": "Ställ sadeln i höfthöjd och trampa runt med knäna i rak linje. Häng inte över styret."
+        },
+        "velo-air": {
+          "name": "Airbike",
+          "tip": "Tryck och dra i handtagen medan du trampar med spänd bål. Öka tempot gradvis, gå inte ut för hårt."
+        },
+        "tapis-course": {
+          "name": "Löpning på löpband",
+          "tip": "Spring upprätt mitt på bandet och landa mjukt under höften. Häng inte i handtagen."
+        },
+        "marche-inclinee": {
+          "name": "Lutande gång på löpband",
+          "tip": "Höj lutningen och gå med tryck från sätet utan att hålla i. Luta inte för långt framåt."
+        },
+        "elliptique": {
+          "name": "Crosstrainer",
+          "tip": "Håll fötterna platt och arbeta med armarna. Stå upprätt och häng inte på handtagen."
+        },
+        "escalier-machine": {
+          "name": "Trappmaskin",
+          "tip": "Sätt hela foten på steget och tryck genom hälen, upprätt. Häng inte på räckena."
+        },
+        "ski-ergometre": {
+          "name": "Stakmaskin",
+          "tip": "Dra handtagen ner mot låren genom att fälla i höften med spänd bål. Runda inte ländryggen."
+        },
+        "cordes-ondulatoires": {
+          "name": "Battle ropes",
+          "tip": "Böj knäna, håll ryggen rak och gör snabba vågor med armarna. Dra inte upp axlarna, andas jämnt."
+        },
+        "poussee-traineau": {
+          "name": "Slädskjut",
+          "tip": "Luta dig fram med spänd bål och stadiga armar och ta kraftfulla steg. Låt inte ryggen svikta."
+        },
+        "grimpeur": {
+          "name": "Mountain climbers",
+          "tip": "I plankan med händerna under axlarna, dra in knäna ett i taget. Skjut inte upp rumpan."
+        },
+        "grimpeur-croise": {
+          "name": "Korsande mountain climbers",
+          "tip": "I plankan, för varje knä mot motsatt armbåge. Axlarna över händerna och höften stilla."
+        },
+        "jumping-jacks": {
+          "name": "Sprattelgubbar",
+          "tip": "Hoppa isär med fötterna och för upp armarna, hoppa tillbaka. Landa mjukt på framfoten med lätta knän."
+        },
+        "montees-genoux": {
+          "name": "Höga knän",
+          "tip": "Spring på stället med knäna upp till höfthöjd och pendla armarna. Luta dig inte bakåt."
+        },
+        "talons-fesses": {
+          "name": "Hälkickar",
+          "tip": "Jogga på stället och sparka hälarna mot rumpan med knäna nedåt. Fäll inte överkroppen."
+        },
+        "sauts-patineur": {
+          "name": "Skridskohopp",
+          "tip": "Hoppa i sidled från ben till ben och landa med mjukt knä. Låt inte knät falla inåt."
+        },
+        "saut-etoile": {
+          "name": "Stjärnhopp",
+          "tip": "Böj lätt, hoppa och sträck ut armar och ben som en stjärna. Landa med fötterna närmare och böjda knän."
+        },
+        "sprints": {
+          "name": "Korta sprinter",
+          "tip": "Värm upp först, accelerera sedan hårt med lätt framåtlutning och aktiva armar. Bromsa mjukt."
+        },
+        "navettes": {
+          "name": "Skyttellöpning",
+          "tip": "Spurta mellan två markeringar och sänk höften för att bromsa och vända. Vrid inte på ett stelt ben."
+        },
+        "montee-escaliers": {
+          "name": "Trappgång",
+          "tip": "Sätt foten ordentligt på varje steg, håll dig upprätt och pendla armarna. Gå lugnt ner utan att hoppa över steg."
+        },
+        "boxe-vide": {
+          "name": "Skuggboxning",
+          "tip": "Slå från gard med vridning i höft och fötter och dra snabbt tillbaka till hakan. Lås inte armbågarna."
+        },
+        "marche-ours": {
+          "name": "Björngång",
+          "tip": "På händer och fötter med knäna strax över golvet, flytta motsatt hand och fot. Plan rygg, låg höft."
+        },
+        "marche-crabe": {
+          "name": "Krabbgång",
+          "tip": "Händerna bakom och höften lyft, gå med motsatt hand och fot. Sluta om axlar eller handleder gör ont."
+        },
+        "burpees-sans-saut": {
+          "name": "Burpees utan hopp",
+          "tip": "Sätt ner händerna, stega bakåt en fot i taget, stega in och res dig. Låt inte höften sjunka."
+        },
+        "burpees-traction": {
+          "name": "Burpees med chins",
+          "tip": "Gör en burpee under stången, hoppa upp och gör en pullup. Säkra greppet först och undvik att gunga."
+        },
+        "burpees-halteres": {
+          "name": "Man makers med hantlar",
+          "tip": "Armhävning, rodd med varje arm, vänd upp och pressa. Avancerat: lätt vikt och stabil rygg."
+        },
+        "frappe-ballon-sol": {
+          "name": "Slamballkast",
+          "tip": "Lyft bollen över huvudet och släng den i golvet med en knäböj. Plocka upp med rak rygg och se upp för studsen."
+        },
+        "coups-pied-sac": {
+          "name": "Sparkar mot sandsäck",
+          "tip": "Vrid på stödfoten, för in höften och träffa med skenbenet. Överstreck inte knät. Byt sida."
+        },
+        "genoux-sac": {
+          "name": "Knästötar mot sandsäck",
+          "tip": "Håll i säcken och stöt upp knät med höften framåt, på stödfotens tåballe. Håll huvudet uppe. Byt sida."
+        },
+        "corde-genoux-hauts": {
+          "name": "Hopprep med höga knän",
+          "tip": "Växla knäna upp till höfthöjd och snurra repet med handlederna. Håll dig upprätt, inte på hälarna."
+        },
+        "corde-double-tour": {
+          "name": "Dubbelhopp med hopprep",
+          "tip": "Hoppa lite högre med rak kropp och piska två varv med handlederna. Behärska enkelhoppen först."
+        },
+        "yoga-respiration-ventre": {
+          "name": "Magandning",
+          "tip": "Ligg med händerna på magen och låt den höjas när du andas in genom näsan. Pressa inte och lyft inte axlarna."
+        },
+        "yoga-angle-lateral-torsion": {
+          "name": "Roterad sidovinkel",
+          "tip": "Från ett utfall, sätt motsatt armbåge utanför främre knät och öppna bröstet. Pressa inte ländryggen. Byt sida."
+        },
+        "yoga-triangle-torsion": {
+          "name": "Roterad triangel",
+          "tip": "Raka ben, motsatt hand vid främre foten och andra armen uppåt. Använd ett block hellre än att runda ryggen. Byt sida."
+        },
+        "yoga-pyramide": {
+          "name": "Pyramiden",
+          "tip": "Kort steg, raka ben och rak höft: fäll fram över främre benet med lång rygg. Lås inte knät. Byt sida."
+        },
+        "yoga-grand-angle-debout": {
+          "name": "Bredbent stående framåtfällning",
+          "tip": "Fötterna brett och parallellt, fäll från höften och sätt händerna i golvet. Lägg vikten lite framåt utan att runda ryggen."
+        },
+        "yoga-deesse": {
+          "name": "Gudinnan",
+          "tip": "Bred ställning, tårna utåt, böj knäna i linje med tårna. Låt inte knäna falla inåt."
+        },
+        "yoga-guirlande": {
+          "name": "Girlanden",
+          "tip": "Sitt djupt på huk med hälarna i golvet, armbågarna mot knänas insida och lång rygg. Lyfter hälarna, lägg en filt under."
+        },
+        "yoga-chaise-torsion": {
+          "name": "Roterad stol",
+          "tip": "Böjda knän ihop, handflatorna mot varandra, armbågen utanför motsatt knä. Håll knäna i linje. Byt sida."
+        },
+        "yoga-fente-haute": {
+          "name": "Högt utfall",
+          "tip": "Främre knät över fotleden, bakre hälen lyft, armarna uppåt. Tippa in bäckenet så att ländryggen inte svankar. Byt sida."
+        },
+        "yoga-fente-torsion": {
+          "name": "Lågt utfall med rotation",
+          "tip": "Bakre knät i golvet, motsatt hand bredvid främre foten, öppna andra armen. Vrid från övre ryggen, pressa inte ländryggen. Byt sida."
+        },
+        "yoga-lezard": {
+          "name": "Ödlan",
+          "tip": "Båda händerna innanför främre foten, sänk höften, gärna ner på underarmarna. Tvinga inte knät utåt. Byt sida."
+        },
+        "yoga-demi-grand-ecart": {
+          "name": "Halv spagat",
+          "tip": "Bakre knät i golvet, sträck främre benet och fäll fram med rak rygg, höften över knät. Håll främre knät mjukt. Byt sida."
+        },
+        "yoga-grand-ecart": {
+          "name": "Spagat",
+          "tip": "Glid ner mycket gradvis med rak höft och händerna på block. Avancerad position: gå aldrig in i smärta. Byt sida."
+        },
+        "yoga-demi-lune": {
+          "name": "Halvmånen",
+          "tip": "Balansera på ett ben och en hand, lyft andra benet i höfthöjd och öppna bröstet. Lås inte ståknät. Byt sida."
+        },
+        "yoga-demi-lune-torsion": {
+          "name": "Roterad halvmåne",
+          "tip": "Sätt ner handen motsatt ståbenet, håll höften jämn och sträck andra armen uppåt. Använd block om ryggen rundas. Byt sida."
+        },
+        "yoga-demi-lune-arc": {
+          "name": "Halvmånen med fotgrepp",
+          "tip": "Från halvmånen, böj översta benet, fatta foten och tryck den mot handen. Öppna utan att pressa ländrygg eller axel. Byt sida."
+        },
+        "yoga-aigle": {
+          "name": "Örnen",
+          "tip": "Lägg ena låret över det andra, fläta armarna och sätt dig lite. Vrid inte ståknät. Byt sida."
+        },
+        "yoga-danseur": {
+          "name": "Dansaren",
+          "tip": "Fatta fotleden bakom dig, tryck foten mot handen och luta framåt. Höj gradvis utan att klämma ländryggen. Byt sida."
+        },
+        "yoga-main-gros-orteil": {
+          "name": "Stående hand till stortå",
+          "tip": "Fatta stortån och sträck benet framåt med rak rygg. Böj knät eller använd ett band hellre än att kuta. Byt sida."
+        },
+        "yoga-grand-ecart-debout": {
+          "name": "Stående spagat",
+          "tip": "Fäll fram med händerna i golvet och lyft ett ben mot taket. Håll ståknät mjukt och tvinga inte höjden. Byt sida."
+        },
+        "yoga-oiseau-paradis": {
+          "name": "Paradisfågeln",
+          "tip": "Lås händerna under ena låret, res dig på andra benet och sträck. Avancerat: kom upp långsamt och skydda axeln. Byt sida."
+        },
+        "yoga-equilibre-orteils": {
+          "name": "Tåbalans i huk",
+          "tip": "Sitt på huk på tårna, vila sätet på hälarna med handflatorna ihop. Stöd med fingrarna om knäna känns."
+        },
+        "yoga-planche": {
+          "name": "Plankan i yoga",
+          "tip": "Händerna under axlarna, kroppen i en linje från huvud till häl, tryck ifrån golvet. Låt inte höften hänga."
+        },
+        "yoga-chaturanga": {
+          "name": "Chaturanga",
+          "tip": "Sänk från plankan med armbågarna nära revbenen till rät vinkel. Sätt ner knäna om axlarna dyker."
+        },
+        "yoga-huit-points": {
+          "name": "Åttapunktsställningen",
+          "tip": "Sätt ner knäna, sedan bröst och haka mellan händerna med höften uppe. Lägg ingen tyngd på hakan eller nacken."
+        },
+        "yoga-planche-laterale": {
+          "name": "Sidoplankan i yoga",
+          "tip": "På en hand och fotens kant, lyft höften och övre armen. Sätt ner ett knä om handleden eller axeln tröttnar. Byt sida."
+        },
+        "yoga-planche-laterale-jambe": {
+          "name": "Sidoplanka med lyft ben",
+          "tip": "I sidoplankan, fatta övre stortån och sträck benet. Avancerat: behärska den vanliga sidoplankan först. Byt sida."
+        },
+        "yoga-dauphin": {
+          "name": "Delfinen",
+          "tip": "Underarmarna i golvet, armbågarna under axlarna, lyft höften högt. Böj hellre knäna än att sjunka ner i nacken."
+        },
+        "yoga-planche-dauphin": {
+          "name": "Delfinplankan",
+          "tip": "På underarmarna med armbågarna under axlarna, spänn magen och gör nacken lång. Avbryt innan ländryggen sjunker."
+        },
+        "yoga-planche-inversee": {
+          "name": "Omvänd planka",
+          "tip": "Sitt med händerna bakom höften och lyft bäckenet med raka ben. Släpp inte huvudet bakåt om nacken är känslig."
+        },
+        "yoga-table-inversee": {
+          "name": "Omvänt bord",
+          "tip": "Händerna bakom, fötterna i golvet, lyft höften i knähöjd. Tryck i händerna utan att dra upp axlarna."
+        },
+        "yoga-chien-trois-pattes": {
+          "name": "Trebent hund",
+          "tip": "Från nedåtgående hund, lyft ett ben i linje med ryggen. Håll höften jämn och båda händerna aktiva. Byt sida."
+        },
+        "yoga-chien-torsion": {
+          "name": "Roterad nedåtgående hund",
+          "tip": "I nedåtgående hund, böj knäna och för en hand mot motsatt fotled. Håll stödaxeln stark. Byt sida."
+        },
+        "yoga-chose-sauvage": {
+          "name": "Det vilda djuret",
+          "tip": "Från trebent hund, sätt foten bakom och öppna bröstet. Var försiktig: stödaxeln belastas hårt. Byt sida."
+        },
+        "yoga-chien-tete-en-haut": {
+          "name": "Uppåtgående hund",
+          "tip": "Raka armar, låren lyfta, bröstet fram och axlarna nere. Kläm inte ihop ländryggen."
+        },
+        "yoga-sphinx": {
+          "name": "Sfinxen",
+          "tip": "Ligg på mage på underarmarna med armbågarna under axlarna och för bröstet framåt. Svanka mjukt, aldrig ryckigt."
+        },
+        "yoga-sauterelle": {
+          "name": "Gräshoppan",
+          "tip": "Ligg på mage och lyft bröst, armar och ben medan du förlänger dig. Titta i golvet för att skona nacken."
+        },
+        "yoga-demi-grenouille": {
+          "name": "Halva grodan",
+          "tip": "Ligg på mage på ena underarmen, böj ett ben och för foten mot höften. Sluta om knät gör ont. Byt sida."
+        },
+        "yoga-arc": {
+          "name": "Bågen",
+          "tip": "Ligg på mage, fatta fotlederna och tryck fötterna bakåt för att lyfta. Res dig lugnt och skona ländryggen."
+        },
+        "yoga-chameau": {
+          "name": "Kamelen",
+          "tip": "Stå på knä, händerna på ländryggen och sedan på hälarna, höften fram. Kasta inte huvudet bakåt och skona ryggen."
+        },
+        "yoga-pont": {
+          "name": "Bryggan i yoga",
+          "tip": "Ligg på rygg med fötterna höftbrett och lyft höften. Håll nacken lång och vrid aldrig på huvudet."
+        },
+        "yoga-roue": {
+          "name": "Hjulet",
+          "tip": "Händerna vid öronen, tryck ifrån med fötter och händer. Avancerat: värm upp axlar och rygg och sänk dig med hakan indragen."
+        },
+        "yoga-poisson": {
+          "name": "Fisken",
+          "tip": "Ligg på rygg, tryck i underarmarna och lyft bröstet, hjässan nuddar golvet. Vikten ska vila på armbågarna, inte nacken."
+        },
+        "yoga-heros-couche": {
+          "name": "Liggande hjälten",
+          "tip": "Sitt mellan hälarna och luta dig bakåt på armbågar eller en bolster. Avbryt vid obehag i knän eller ländrygg."
+        },
+        "yoga-petit-tonnerre": {
+          "name": "Lilla åskviggen",
+          "tip": "Stå på knä och böj bakåt tills huvudet vilar, händerna på låren. Mycket avancerat: lär med lärare och avlasta nacken."
+        },
+        "yoga-pigeon-roi-genoux": {
+          "name": "Kungsduvan på knä",
+          "tip": "Stå på knä, böj djupt bakåt och nå hälarna med armbågarna mot golvet. Endast för vana: skydda ländryggen."
+        },
+        "yoga-baton": {
+          "name": "Stavställningen",
+          "tip": "Sitt med raka ben, händerna vid höfterna, förläng ryggen och vinkla upp fötterna. Sjunk inte ihop bakåt."
+        },
+        "yoga-papillon": {
+          "name": "Fjärilen",
+          "tip": "Fotsulorna ihop, sitt rakt och låt knäna sjunka. Tryck aldrig på knäna för att tvinga ner dem."
+        },
+        "yoga-tete-au-genou": {
+          "name": "Huvud mot knä",
+          "tip": "Ett ben rakt och ett böjt, sträck bröstet mot foten. Sikta på lång rygg, inte pannan mot knät. Byt sida."
+        },
+        "yoga-tete-au-genou-torsion": {
+          "name": "Roterad huvud mot knä",
+          "tip": "Sidböj mot det raka benet och vrid bröstet uppåt. Låt inte nedre axeln rulla framåt. Byt sida."
+        },
+        "yoga-grand-angle-assis": {
+          "name": "Sittande bredvinkel",
+          "tip": "Benen brett isär, knäskålarna uppåt, gå fram med händerna med lång rygg. Sitt på en filt om bäckenet tippar bakåt."
+        },
+        "yoga-tortue": {
+          "name": "Sköldpaddan",
+          "tip": "Sitt brett, skjut in armarna under knäna och sträck bröstet mot golvet. Avancerat: tvinga inte rygg eller axlar."
+        },
+        "yoga-heron": {
+          "name": "Hägern",
+          "tip": "Vik ett ben bakåt och lyft det andra mot ansiktet med grepp om foten. Håll ryggen rak och böj knät vid behov. Byt sida."
+        },
+        "yoga-boussole": {
+          "name": "Kompassen",
+          "tip": "Sittande, för axeln under knät, fatta foten och sträck benet medan bröstet öppnas. Värm höfter och axlar först. Byt sida."
+        },
+        "yoga-tete-de-vache": {
+          "name": "Kohuvudet",
+          "tip": "Knäna staplade, en hand över axeln och den andra bakom ryggen. Använd ett band om fingrarna inte möts. Byt sida."
+        },
+        "yoga-bois-de-feu": {
+          "name": "Vedträna",
+          "tip": "Lägg ena smalbenet på det andra med vinklade fötter och fäll mjukt framåt. Stötta knät med en kudde om det svävar. Byt sida."
+        },
+        "yoga-pigeon": {
+          "name": "Kungsduvan",
+          "tip": "Främre benet böjt, bakre långt, res bröstet med rak höft. Stötta skinkan med en kudde och skona knät. Byt sida."
+        },
+        "yoga-pigeon-endormi": {
+          "name": "Sovande duvan",
+          "tip": "Från duvan, lägg överkroppen på underarmarna och slappna av. Avbryt om främre knät gör ont. Byt sida."
+        },
+        "yoga-sirene": {
+          "name": "Sjöjungfrun",
+          "tip": "I duvan, haka bakre foten i armvecket och knäpp händerna bakom huvudet. Avancerat: skona ländrygg och axlar. Byt sida."
+        },
+        "yoga-grenouille": {
+          "name": "Grodan",
+          "tip": "På underarmar och knän, sära knäna och för höften mjukt bakåt. Lägg något mjukt under knäna och gå inte in i smärta."
+        },
+        "yoga-torsion-assise": {
+          "name": "Sittande ryggvridning",
+          "tip": "Korsa ena foten över låret, sträck på dig och vrid mot det uppställda knät. Ryck inte med armen. Byt sida."
+        },
+        "yoga-torsion-tailleur": {
+          "name": "Mjuk vridning i skräddarsits",
+          "tip": "Sitt med korsade ben, en hand på motsatt knä och den andra bakom. Väx på inandning, vrid på utandning. Byt sida."
+        },
+        "rowing-meadows": {
+          "name": "Meadows-rodd",
+          "tip": "Stå i sidled vid stångens ände, dra armbågen upp och ut med plan rygg och byt sedan sida. Vrid inte upp."
+        },
+        "rowing-allonge-barre": {
+          "name": "Seal row med skivstång",
+          "tip": "Ligg på mage på en upphöjd bänk och dra stången upp till bänken med skulderbladen ihop. Bröst och ben ligger kvar."
+        },
+        "rowing-buste-appuye": {
+          "name": "Hantelrodd på lutande bänk",
+          "tip": "Bröstet mot bänken, dra hantlarna mot höfterna och kläm ihop. Lyft varken hakan eller bröstet."
+        },
+        "rowing-deux-halteres": {
+          "name": "Framåtlutad hantelrodd",
+          "tip": "Höften bakåt och plan rygg, dra båda hantlarna till revbenen. Res dig inte vid varje repetition."
+        },
+        "rowing-machine": {
+          "name": "Sittande rodd i maskin",
+          "tip": "Bröstet mot dynan, börja med långa armar och dra armbågarna bakåt. Låt inte axlarna sjunka ihop."
+        },
+        "rowing-smith": {
+          "name": "Rodd i Smithmaskin",
+          "tip": "Luta dig fram med mjuka knän och dra den styrda stången till naveln. Plan rygg och neutral nacke."
+        },
+        "rowing-gorille": {
+          "name": "Gorillarodd",
+          "tip": "Bred fotställning och plan rygg över klotet, dra det ena och tryck det andra mot golvet. Växla utan att vrida."
+        },
+        "rowing-renegat": {
+          "name": "Renegade-rodd",
+          "tip": "Planka på hantlarna med brett mellan fötterna, ro med en arm och byt sida. Vrids höften, ta lättare vikt."
+        },
+        "rowing-elastique": {
+          "name": "Framåtlutad rodd med gummiband",
+          "tip": "Stå på bandet, luta dig fram med plan rygg och dra händerna till revbenen. Se till att det inte kan slinka iväg."
+        },
+        "rowing-poulie-debout": {
+          "name": "Stående kabelrodd",
+          "tip": "Mjuka knän och trissan i brösthöjd, dra armbågarna bakåt. Luta dig inte bakåt för att få med vikten."
+        },
+        "rowing-inverse-sureleve": {
+          "name": "Omvänd rodd med upphöjda fötter",
+          "tip": "Hälarna på en bänk och rak kropp, dra bröstet till stången. Kontrollera att allt står stadigt och håll höften uppe."
+        },
+        "rowing-sangles": {
+          "name": "Rodd i slingtränare",
+          "tip": "Luta dig bakåt som en planka och dra handtagen till revbenen. Fötterna längre fram gör det tyngre; vik inte i höften."
+        },
+        "souleve-de-terre-sumo": {
+          "name": "Sumomarklyft",
+          "tip": "Bred ställning, tårna ut, knäna i samma linje, plan rygg, tryck ifrån golvet. Börja lätt och runda aldrig ryggen."
+        },
+        "souleve-de-terre-trap-bar": {
+          "name": "Marklyft med trapbar",
+          "tip": "Stå mitt i stången, höften bakåt, bröstet upp och driv med benen. Dra aldrig med rund rygg."
+        },
+        "souleve-de-terre-halteres": {
+          "name": "Marklyft med hantlar",
+          "tip": "Hantlarna längs benen, höften bakåt och neutral rygg, res dig genom att trycka ifrån. Låt dem inte glida ut."
+        },
+        "souleve-de-terre-kettlebell": {
+          "name": "Marklyft med kettlebell",
+          "tip": "Klotet mellan fötterna, höften bakåt och plan rygg, res dig och spänn sätet. Ryck inte med armarna."
+        },
+        "souleve-de-terre-deficit": {
+          "name": "Deficit-marklyft",
+          "tip": "Stå på en låg platta och ställ in höft och knän med plan rygg. Den längre rörelsen är krävande, så ta mindre vikt."
+        },
+        "souleve-de-terre-prise-large": {
+          "name": "Marklyft med ryckgrepp",
+          "tip": "Greppa mycket brett, sänk höften, spänn skulderbladen och håll stången nära. Ta lättare: ryggen får jobba hårdare."
+        },
+        "souleve-de-terre-elastique": {
+          "name": "Marklyft med gummiband",
+          "tip": "Stå på bandet med händerna nära benen och skjut fram höften i toppen. Låt inte ryggen rundas."
+        },
+        "rack-pull": {
+          "name": "Rack pull",
+          "tip": "Lägg stången på stöden i knähöjd, lås ryggen och skjut fram höften. Det blir tungt, så dra aldrig med rund rygg."
+        },
+        "nage-au-sol": {
+          "name": "Simtag på mage",
+          "tip": "Ligg på mage med lyfta armar och för dem i en båge framifrån till ländryggen. Titta i golvet och svanka inte för mycket."
+        },
+        "anges-inverses": {
+          "name": "Omvända snöänglar",
+          "tip": "Ligg på mage med svävande händer och för armarna från höften till över huvudet. Dra inte upp axlarna."
+        },
+        "front-lever-groupe": {
+          "name": "Hopkrupen front lever",
+          "tip": "Häng med raka armar, knäna mot bröstet, ryggen vågrät och axlarna ned. Avbryt om armbågar eller axlar gör ont."
+        },
+        "front-lever": {
+          "name": "Front lever",
+          "tip": "Raka armar, kroppen vågrät och styv, spänn säte och mage. Mycket avancerat: gå via förstegen för axlarnas skull."
+        },
+        "back-lever": {
+          "name": "Back lever",
+          "tip": "I ringar, kroppen vågrät med ansiktet ned, raka armar och spänd mage. Tufft för axlar och biceps: gå långsamt fram."
+        },
+        "passage-arriere-anneaux": {
+          "name": "Skin the cat i ringar",
+          "tip": "Kura ihop, för benen långsamt bakåt mellan armarna och återvänd. Gå inte längre än axlarna bekvämt tillåter."
+        },
+        "developpe-militaire-assis": {
+          "name": "Sittande militärpress",
+          "tip": "Ryggstöd, stången framför i höjd med nyckelbenen, pressa över huvudet. Svanka inte och sänk inte bakom nacken."
+        },
+        "developpe-elan": {
+          "name": "Push press",
+          "tip": "Niga lätt, driv på hårt med benen och sträck sedan ut armarna. Spänd mage och ingen svank."
+        },
+        "jete-epaules": {
+          "name": "Push jerk",
+          "tip": "Niga, driv upp, dyk under stången med raka armar och res dig. Tekniskt: lär dig med tom stång först."
+        },
+        "developpe-halteres-debout": {
+          "name": "Stående hantelpress för axlar",
+          "tip": "Hantlarna i axelhöjd, spänt säte och mage, pressa över huvudet. Luta dig inte bakåt när du tröttnar."
+        },
+        "barre-front-poulie": {
+          "name": "Liggande kabelextension mot pannan",
+          "tip": "Ligg med låg trissa bakom huvudet och sträck armarna med stilla armbågar. Bromsa tillbaka mot pannan."
+        },
+        "extension-poulie-corde": {
+          "name": "Triceps pushdown med rep",
+          "tip": "Armbågarna mot sidan, sträck armarna och dra isär repet längst ner. Lägg inte kroppsvikten på."
+        },
+        "extension-poulie-supination": {
+          "name": "Pushdown med underhandsgrepp",
+          "tip": "Handflatorna uppåt, sträck underarmarna med stilla armbågar. Raka handleder och måttlig vikt."
+        },
+        "extension-poulie-un-bras": {
+          "name": "Enarms pushdown i kabel",
+          "tip": "Armbågen mot sidan, sträck helt utan att vrida axlarna. Gå sakta tillbaka. Byt sida."
+        },
+        "extension-poulie-croisee": {
+          "name": "Korsade tricepsextensioner i kabel",
+          "tip": "Fatta kablarna korsvis och sträck armarna ner och ut. Håll armbågarna på plats."
+        },
+        "extension-nuque-poulie": {
+          "name": "Triceps över huvudet i kabel",
+          "tip": "Ryggen mot trissan, armbågarna nära huvudet, sträck uppåt. Håll revbenen nere för ryggens skull."
+        },
+        "extension-nuque-barre": {
+          "name": "Skivstångsextension bakom huvudet",
+          "tip": "Sänk stången bakom huvudet genom att bara böja armbågarna. Var försiktig med axlar och ländrygg."
+        },
+        "extension-nuque-un-bras": {
+          "name": "Enarms extension över huvudet",
+          "tip": "Armbågen mot taket, sänk hanteln bakom huvudet och sträck. Tvinga inte axeln. Byt sida."
+        },
+        "extension-nuque-elastique": {
+          "name": "Triceps över huvudet med band",
+          "tip": "Fäst bandet under foten, peka armbågarna uppåt och sträck. Svanka inte."
+        },
+        "kickback-triceps": {
+          "name": "Triceps kickback med hantel",
+          "tip": "Fäll framåt med överarmen mot sidan och sträck underarmen bakåt. Sving inte axeln. Byt sida."
+        },
+        "kickback-triceps-poulie": {
+          "name": "Triceps kickback i kabel",
+          "tip": "Fäll framåt mot trissan, armbågen högt och stilla, och sträck bakåt. Vrid inte. Byt sida."
+        },
+        "developpe-jm": {
+          "name": "JM-press",
+          "tip": "Sänk stången mot övre bröstet med armbågarna framåt och pressa. Hårt för armbågarna: börja lätt."
+        },
+        "developpe-tate": {
+          "name": "Tatepress",
+          "tip": "Ligg med armbågarna utåt, sänk hantlarna till bröstet och sträck. Kör lätt för armbågarnas skull."
+        },
+        "developpe-serre-smith": {
+          "name": "Smal bänkpress i smithmaskin",
+          "tip": "Händerna axelbrett, armbågarna intill, pressa. Greppa inte för smalt, för handledernas skull."
+        },
+        "extension-triceps-machine": {
+          "name": "Tricepsextension i maskin",
+          "tip": "Armbågarna i linje med axeln, sträck och gå sakta tillbaka. Håll ryggen mot stödet."
+        },
+        "dips-triceps": {
+          "name": "Upprätta triceps dips",
+          "tip": "Håll bålen upprätt, armbågarna bakåt och sänk till rät vinkel. Gå inte djupare, för axlarnas skull."
+        },
+        "pompes-serrees": {
+          "name": "Smala armhävningar",
+          "tip": "Händerna under axlarna, armbågarna intill kroppen, sänk hela kroppen samlat. Låt inte höften hänga."
+        },
+        "pompes-sphinx": {
+          "name": "Sfinxarmhävningar",
+          "tip": "Börja på underarmarna och pressa upp i händerna tills armbågarna är raka. Håll kroppen rak."
+        },
+        "extension-triceps-banc": {
+          "name": "Tricepsextension mot bänk",
+          "tip": "Händerna på en stadig bänk, böj armbågarna så huvudet går under den och sträck. Håll magen spänd."
+        },
+        "extension-triceps-sangles": {
+          "name": "Tricepsextension i slingor",
+          "tip": "Luta dig mot banden, böj armbågarna mot pannan och sträck. Låt inte höften sjunka."
+        },
+        "squat-avant": {
+          "name": "Frontböj",
+          "tip": "Stången på framsidan av axlarna, armbågarna högt, böj upprätt. Sjunker armbågarna, minska vikten."
+        },
+        "squat-bras-tendus": {
+          "name": "Överhuvudböj",
+          "tip": "Brett grepp, armarna låsta över huvudet, böj långsamt. Krävande för axlarna: börja med en käpp."
+        },
+        "squat-zercher": {
+          "name": "Zercherböj",
+          "tip": "Håll stången i armvecken nära kroppen och böj upprätt. Krumma inte ländryggen."
+        },
+        "squat-barre-basse": {
+          "name": "Low bar-böj",
+          "tip": "Stången över bakre axlarna, höften bakåt och lätt framåtlutad. Spänn hårt och håll ryggen rak."
+        },
+        "squat-boite": {
+          "name": "Boxböj",
+          "tip": "Sätt dig kontrollerat på lådan, behåll spänningen och pressa upp. Dunsa inte ner."
+        },
+        "squat-pause": {
+          "name": "Pausböj",
+          "tip": "Håll 2 till 3 sekunder i botten med bibehållen spänning och pressa upp. Slappna inte av och kör lättare."
+        },
+        "squat-landmine": {
+          "name": "Landmineböj",
+          "tip": "Håll stångänden vid bröstet och sätt dig mellan hälarna. Låt knäna följa tårnas riktning."
+        },
+        "squat-smith": {
+          "name": "Knäböj i smithmaskin",
+          "tip": "Fötterna lite framför stången, böj med rak rygg. Ställ in säkerhetsstoppen och lås inte knäna häftigt."
+        },
+        "hack-squat": {
+          "name": "Hackböj",
+          "tip": "Rygg och höft mot dynan, gå djupt med hälarna i plattan. Pressa upp utan att slå igen knäna."
+        },
+        "squat-pendulaire": {
+          "name": "Pendelböj",
+          "tip": "Placera rygg och axlar stadigt och gå så djupt höften ligger kvar. Studsa inte i botten."
+        },
+        "kickback-sol": {
+          "name": "Höftsträck på alla fyra",
+          "tip": "Händerna under axlarna, pressa hälen mot taket utan att svanka. Håll höften rak. Byt sida."
+        },
+        "abduction-quatre-pattes": {
+          "name": "Brandposten",
+          "tip": "På alla fyra lyfter du det böjda knät ut åt sidan. Raka armar och flytta inte över kroppen. Byt sida."
+        },
+        "coquillage": {
+          "name": "Musslan",
+          "tip": "Ligg på sidan med fötterna ihop och öppna övre knät utan att rulla höften bakåt. Byt sida."
+        },
+        "coquillage-elastique": {
+          "name": "Musslan med miniband",
+          "tip": "Bandet ovanför knäna, öppna långsamt och stäng med kvarhållen spänning. Håll höften still. Byt sida."
+        },
+        "abduction-allonge": {
+          "name": "Sidliggande benlyft",
+          "tip": "Lyft det raka övre benet lite bakåt med tårna framåt. Rulla inte höften. Byt sida."
+        },
+        "abduction-poulie": {
+          "name": "Höftabduktion i kabel",
+          "tip": "Rem runt yttre ankeln, håll i stativet och för benet utåt. Luta inte överkroppen för att fuska. Byt sida."
+        },
+        "abduction-elastique-debout": {
+          "name": "Stående abduktion med gummiband",
+          "tip": "Bandet vid anklarna, för det raka benet utåt med höften vågrät. Svinga inte. Byt sida."
+        },
+        "abduction-elastique-assis": {
+          "name": "Sittande abduktion med gummiband",
+          "tip": "Sitt längst ut med bandet runt knäna, pressa isär och för tillbaka långsamt. Låt inte fötterna glida."
+        },
+        "marche-laterale-elastique": {
+          "name": "Sidogång med miniband",
+          "tip": "Böjda knän och spänt band, ta små steg åt sidan. För inte ihop fötterna och vagga inte med överkroppen."
+        },
+        "tirage-entre-jambes": {
+          "name": "Pull-through i kabel",
+          "tip": "Ryggen mot kabeln, repet mellan benen, fäll bak höften och skjut fram. Passiva armar och rak rygg."
+        },
+        "swing-une-main": {
+          "name": "Enarmssving med kettlebell",
+          "tip": "Driv från höften, avslappnad arm och stå emot vridning. Lär dig tvåhandssvingen först. Byt sida."
+        },
+        "swing-haltere": {
+          "name": "Hantelsving",
+          "tip": "Greppa ena änden av hanteln med båda händer och driv med höften. Rak rygg och håll ett stadigt grepp."
+        },
+        "epaule-kettlebell": {
+          "name": "Kettlebell clean",
+          "tip": "Håll klotet nära och låt det rulla runt handleden utan att slå mot underarmen. Byt sida."
+        },
+        "fentes-croisees": {
+          "name": "Korsade bakåtutfall",
+          "tip": "Kliv snett bakom med ena benet och sjunk med höften framåt. Vrid inte främre knät. Byt sida."
+        },
+        "fentes-croisees-halteres": {
+          "name": "Korsade utfall med hantlar",
+          "tip": "Hantlarna vid sidorna, rak överkropp, korsa bakom med kontroll. Håll ett djup som känns bra för knät."
+        },
+        "extension-inverse-banc": {
+          "name": "Omvänd hyper på bänk",
+          "tip": "Magen på bänken, håll i och lyft benen till kroppens linje. Kasta inte högre, skona ländryggen."
+        },
+        "extension-inverse-machine": {
+          "name": "Reverse hyper i maskin",
+          "tip": "Höften vid dynans kant, lyft benen med sätet och bromsa tillbaka. Undvik sving och börja lätt."
+        },
+        "avion-hanche": {
+          "name": "Höftflygplanet",
+          "tip": "Stå på ett ben med framåtfälld bål och öppna och stäng höften långsamt. Håll i något först. Byt sida."
+        },
+        "mollets-presse": {
+          "name": "Vadpress i benpress",
+          "tip": "Främre delen av foten på plattans nederkant, tryck med tårna med mjuka knän. Låt spärrarna sitta."
+        },
+        "mollets-smith": {
+          "name": "Tåhävningar i smithmaskin",
+          "tip": "Främre foten på en kloss, sänk hälarna och res dig så högt du kan. Studsa inte i bottenläget."
+        },
+        "mollets-barre": {
+          "name": "Stående tåhävningar med skivstång",
+          "tip": "Stången på övre ryggen, gå rakt upp på tå och pausa. Tippa inte framåt."
+        },
+        "mollets-ane": {
+          "name": "Åsnetåhävningar",
+          "tip": "Fäll fram med stöd och vikten över höften, sträck ut helt och res dig. Rak rygg och mjuka knän."
+        },
+        "mollets-haltere-une-jambe": {
+          "name": "Enbens tåhävning med hantel",
+          "tip": "Hanteln på arbetssidan, fria handen mot stöd, full rörelse. Vicka inte ut ankeln. Byt sida."
+        },
+        "mollets-assis-halteres": {
+          "name": "Sittande tåhävningar med hantlar",
+          "tip": "Sitt med hantlarna nära knäna, lyft hälarna och sänk långsamt. Studsa inte med vikterna."
+        },
+        "mollets-kettlebell": {
+          "name": "Tåhävningar med kettlebell",
+          "tip": "Håll klotet mot bröstet eller vid sidan och gå högt upp på tå. Raka anklar och gunga inte."
+        },
+        "mollets-elastique": {
+          "name": "Fotsträck med gummiband",
+          "tip": "Sitt med raka ben och bandet under framfoten, peka tårna och för tillbaka långsamt. Håll bandet stadigt."
+        },
+        "mollets-genoux-flechis": {
+          "name": "Tåhävningar med böjda knän",
+          "tip": "Håll knäna böjda och stilla när du går upp på tå för att träffa soleus. Räta inte ut benen."
+        },
+        "mollets-tenus": {
+          "name": "Statisk tåstående",
+          "tip": "Gå högt upp på tå och håll med raka anklar nära ett stöd. Låt inte vikten rulla ut mot lilltårna."
+        },
+        "mollets-sautes": {
+          "name": "Pogohopp",
+          "tip": "Små, snabba, fjädrande hopp med stabila anklar och mjuka knän. Landa inte tungt på hälarna."
+        },
+        "marche-valise": {
+          "name": "Resväskebärning",
+          "tip": "Vikt i ena handen, gå rakt med axlarna i nivå. Luta dig inte åt någon sida. Byt sida."
+        },
+        "souleve-valise": {
+          "name": "Resväskemarklyft",
+          "tip": "Kettlebellen bredvid foten, höften bak och plan rygg, res dig utan att luta eller vrida. Byt sida."
+        },
+        "moulin-kettlebell": {
+          "name": "Väderkvarn med kettlebell",
+          "tip": "Sträckt arm över huvudet, blicken på vikten, skjut ut höften och nå nedåt. Avancerat: mycket lätt vikt. Byt sida."
+        },
+        "superman": {
+          "name": "Superman",
+          "tip": "Ligg på mage, lyft armar och ben några centimeter och sänk. Titta i golvet och pressa inte svanken."
+        },
+        "superman-alterne": {
+          "name": "Växelvis superman",
+          "tip": "På mage, lyft en arm och motsatt ben och byt sedan. Sträck långt snarare än högt."
+        },
+        "superman-tenu": {
+          "name": "Superman statiskt",
+          "tip": "På mage, lyft armar och ben, håll och andas lugnt. Lagom högt och ingen smärta i ländryggen."
+        },
+        "chien-oiseau": {
+          "name": "Fågelhunden",
+          "tip": "På alla fyra, sträck en arm och motsatt ben, pausa och byt. Höften får inte vridas."
+        },
+        "good-morning-poids-corps": {
+          "name": "Good morning utan vikt",
+          "tip": "Händerna bakom huvudet, för höften bakåt med plan rygg och res dig. Runda inte ryggen."
+        },
+        "good-morning-elastique": {
+          "name": "Good morning med gummiband",
+          "tip": "Bandet under fötterna och över övre ryggen, fäll i höften med plan rygg. Inte mot nacken."
+        },
+        "good-morning-smith": {
+          "name": "Good morning i Smithmaskin",
+          "tip": "Stången på kappmuskeln, mjuka knän, höften bak med plan rygg. Lätt vikt, ländryggen belastas hårt."
+        },
+        "extension-ghd": {
+          "name": "Rygglyft i GHD",
+          "tip": "Höften på dynorna, sänk överkroppen och lyft till vågrätt. Gå inte förbi rak linje."
+        },
+        "extension-lombaire-machine": {
+          "name": "Ryggresningsmaskin",
+          "tip": "Sitt fastspänd och pressa dynan mjukt bakåt. Ryck inte och gå inte för långt."
+        },
+        "extension-lombaire-ballon": {
+          "name": "Rygglyft på gymboll",
+          "tip": "Magen på bollen och fötterna i stöd, lyft bröstet tills kroppen är rak. Överdriv inte svanken."
+        },
+        "tenue-lombaire-banc": {
+          "name": "Sorensenhållning",
+          "tip": "Höften på dynan, kroppen vågrät och armarna korsade. Avbryt så fort du tappar den raka linjen."
+        },
+        "enroulement-jefferson": {
+          "name": "Jefferson curl",
+          "tip": "Rulla ner kota för kota från en låda och upp igen. Endast för vana: mycket lätt vikt, avbryt vid smärta."
+        },
+        "shrug-poulie": {
+          "name": "Axelryck i kabel",
+          "tip": "Raka armar, lyft axlarna mot öronen och sänk långsamt. Rulla inte med dem."
+        },
+        "shrug-machine": {
+          "name": "Axelryck i maskin",
+          "tip": "Ställ in höjden, ryck på axlarna utan att böja armbågarna och pausa i toppen."
+        },
+        "shrug-smith": {
+          "name": "Axelryck i Smithmaskin",
+          "tip": "Stången framför låren, ryck rakt uppåt. Håll huvudet neutralt utan att skjuta fram hakan."
+        },
+        "shrug-kettlebell": {
+          "name": "Axelryck med kettlebells",
+          "tip": "En kettlebell i varje hand längs sidorna, ryck upp axlarna. Luta inte framåt."
+        },
+        "shrug-elastique": {
+          "name": "Axelryck med gummiband",
+          "tip": "Stå på bandet, håll i ändarna, ryck upp axlarna och bromsa på vägen ner."
+        },
+        "shrug-barre-derriere": {
+          "name": "Axelryck med stången bakom ryggen",
+          "tip": "Stången bakom låren, handflatorna bakåt, ryck upp. Måttlig vikt så att axlarnas framsida skonas."
+        },
+        "shrug-trap-bar": {
+          "name": "Axelryck med trapbar",
+          "tip": "Stå i mitten med neutralt grepp och ryck rakt upp. Fuska inte genom att svikta i knäna."
+        },
+        "shrug-banc-incline": {
+          "name": "Axelryck på lutande bänk",
+          "tip": "Bröstet mot bänken med hängande armar, ryck upp och dra ihop skulderbladen. Lyft inte bröstet."
+        },
+        "elevations-y-halteres": {
+          "name": "Y-lyft på lutande bänk",
+          "tip": "Bröstet mot bänken, lyft armarna i ett Y med tummarna upp. Mycket lätt vikt, dra inte upp axlarna."
+        },
+        "elevations-t-allonge": {
+          "name": "T-lyft på mage",
+          "tip": "Armarna rakt ut med tummarna upp, lyft genom att dra ihop skulderbladen. Lyft inte huvudet."
+        },
+        "elevations-w-allonge": {
+          "name": "W-lyft på mage",
+          "tip": "Böjda armbågar nära revbenen, forma ett W och dra ner skulderbladen. Inga ryck."
+        },
+        "glissement-mur": {
+          "name": "Väggänglar",
+          "tip": "Rygg, armbågar och handleder mot väggen, glid armarna uppåt. Stanna innan du svankar eller tvingar axlarna."
+        },
+        "pompes-scapulaires": {
+          "name": "Skulderbladsarmhävningar",
+          "tip": "I planka med raka armar, låt skulderbladen mötas och tryck sedan ifrån golvet. Böj inte armbågarna."
+        },
+        "yoga-respiration-ujjayi": {
+          "name": "Havsandning (ujjayi)",
+          "tip": "Snäva svalget lätt och andas långsamt genom näsan med ett mjukt brus. Kläm inte åt för hårt."
+        },
+        "yoga-respiration-alternee": {
+          "name": "Växelvis näsandning",
+          "tip": "Sitt, stäng ena näsborren med tummen, andas in, byt och andas ut. Var mjuk och håll inte andan."
+        },
+        "yoga-respiration-abeille": {
+          "name": "Biandning",
+          "tip": "Sitt, slut öronen försiktigt och surra på utandningen med stängd mun. Tryck inte in i hörselgången."
+        },
+        "yoga-tailleur": {
+          "name": "Skräddarställning",
+          "tip": "Korsa benen, sitt på en kudde vid behov och förläng ryggraden. Sjunk inte ihop i ländryggen."
+        },
+        "yoga-diamant": {
+          "name": "Diamantställningen",
+          "tip": "Sitt på hälarna med knäna ihop, rak rygg och händerna på låren. Lägg en kudde om knäna protesterar."
+        },
+        "yoga-heros": {
+          "name": "Hjälteställningen",
+          "tip": "Sitt mellan fötterna med knäna ihop, på ett block vid behov. Tvinga aldrig knäna."
+        },
+        "yoga-demi-lotus": {
+          "name": "Halv lotus",
+          "tip": "Lägg ena foten på motsatt lår och rotera från höften. Dra inte i knät. Byt sida."
+        },
+        "yoga-lotus": {
+          "name": "Lotusställningen",
+          "tip": "Vardera foten på motsatt lår, först när höfterna är öppna. Gå ur vid minsta drag i knät."
+        },
+        "yoga-lion": {
+          "name": "Lejonställningen",
+          "tip": "Knästående med händerna på låren, andas ut kraftigt med öppen mun och tungan ute. Spänn inte käke eller hals."
+        },
+        "yoga-orteils": {
+          "name": "Tåsittande",
+          "tip": "Stå på knä, vik tårna under och sätt dig sakta på hälarna. Avlasta med händerna om det blir för intensivt."
+        },
+        "yoga-flexion-laterale-assise": {
+          "name": "Sittande sidoböj",
+          "tip": "Sitt med korsade ben, ena handen i golvet, sträck andra armen över. Håll sittknölarna nere. Byt sida."
+        },
+        "yoga-table-equilibre": {
+          "name": "Balanserande bordet",
+          "tip": "På alla fyra, sträck ut en arm och motsatt ben med höften plan. Svanka inte. Byt sida."
+        },
+        "yoga-fil-aiguille": {
+          "name": "Trä nålen",
+          "tip": "På alla fyra, för ena armen under den andra och vila axeln. Lägg ingen vikt på nacken. Byt sida."
+        },
+        "yoga-chiot": {
+          "name": "Valpen",
+          "tip": "Höfterna över knäna, vandra fram med händerna och låt bröstet sjunka. Kläm inte axlarna."
+        },
+        "yoga-enfant-lateral": {
+          "name": "Barnets position åt sidan",
+          "tip": "Från barnets position, vandra händerna åt sidan och sänk motsatt höft mot hälen. Byt sedan sida."
+        },
+        "yoga-porte": {
+          "name": "Porten",
+          "tip": "Stå på knä med ett ben rakt åt sidan och böj över det med övre armen. Rulla inte framåt. Byt sida."
+        },
+        "yoga-montagne": {
+          "name": "Berget",
+          "tip": "Förankra fötterna, aktivera låren, slappna av i axlarna och väx uppåt. Lås inte knäna."
+        },
+        "yoga-bras-leves": {
+          "name": "Berget med armarna uppåt",
+          "tip": "Från berget, lyft armarna bredvid öronen med indragna revben. Svanka inte och sänk axlarna."
+        },
+        "yoga-croissant-debout": {
+          "name": "Stående månskära",
+          "tip": "Armarna upp med knäppta händer, böj åt sidan och tryck höften åt andra hållet. Vrid inte. Byt sida."
+        },
+        "yoga-arc-debout": {
+          "name": "Stående bakåtböj",
+          "tip": "Händerna på höfterna, för bäckenet lätt framåt och lyft bröstet. Knäck inte i nacke eller ländrygg."
+        },
+        "yoga-pince-debout": {
+          "name": "Stående framåtfällning",
+          "tip": "Fäll från höften med mjuka knän och avslappnad nacke. Pressa inte ländryggen och res dig sakta."
+        },
+        "yoga-demi-pince": {
+          "name": "Halv framåtfällning",
+          "tip": "Händerna på smalbenen, förläng en plan rygg och titta nedåt. Runda inte och knäck inte nacken uppåt."
+        },
+        "yoga-poupee-chiffon": {
+          "name": "Trasdockan",
+          "tip": "Fäll framåt med böjda knän, håll om armbågarna och låt huvudet hänga. Gunga mjukt och res dig utan ryck."
+        },
+        "yoga-mains-sous-pieds": {
+          "name": "Gorillaställningen",
+          "tip": "För handflatorna under fotsulorna med böjda knän och förläng ryggen. Ryck inte från ländryggen."
+        },
+        "yoga-guerrier-1": {
+          "name": "Krigaren I",
+          "tip": "Böj främre knät, förankra bakre hälen, höften framåt och armarna upp. Låt inte knät falla inåt. Byt sida."
+        },
+        "yoga-guerrier-3": {
+          "name": "Krigaren III",
+          "tip": "Stå på ett ben och fäll överkropp och bakre ben vågrätt. Håll höften plan, ta stöd mot vägg vid behov. Byt sida."
+        },
+        "yoga-guerrier-inverse": {
+          "name": "Omvänd krigare",
+          "tip": "Från krigaren II, bakre handen på benet, sträck främre armen upp och bakåt. Behåll knät böjt. Byt sida."
+        },
+        "yoga-guerrier-humble": {
+          "name": "Ödmjuk krigare",
+          "tip": "Knäpp händerna bakom ryggen och buga innanför främre knät. Sänk långsamt och skona nacke och axlar. Byt sida."
+        },
+        "yoga-angle-lateral": {
+          "name": "Utsträckta sidovinkeln",
+          "tip": "Böj främre knät, underarmen på låret eller handen i golvet, övre armen över örat. Sjunk inte ihop. Byt sida."
+        },
+        "yoga-marichi-1": {
+          "name": "Marichi A, framåtfällning",
+          "tip": "Sätt foten nära sätesbenet, bind armarna runt smalbenet och fäll över det raka benet. Utan lås, händerna i golvet. Byt sida."
+        },
+        "yoga-marichi-3": {
+          "name": "Marichi C, vridning",
+          "tip": "Ett knä uppställt, sätt motsatt armbåge utanför och vrid medan du förlänger ryggen. Skona ländryggen. Byt sida."
+        },
+        "yoga-bharadvaja": {
+          "name": "Bharadvajas vridning",
+          "tip": "Sitt med benen vikta åt ena sidan och vrid överkroppen åt andra. Håll nacken i linje utan att tvinga huvudet. Byt sida."
+        },
+        "yoga-demi-bateau": {
+          "name": "Halva båten",
+          "tip": "Balansera på sittknölarna med smalbenen parallella med golvet och armarna fram. Håll bröstet lyft utan att runda ryggen."
+        },
+        "yoga-corbeau": {
+          "name": "Kråkan",
+          "tip": "Händerna i golvet, knäna på böjda armar, luta framåt och titta längre fram. Lägg en kudde framför och värm upp handlederna."
+        },
+        "yoga-grue": {
+          "name": "Tranan",
+          "tip": "Som kråkan men med raka armar: knäna högt vid armhålorna och rund övre rygg. Avancerat: behärska kråkan först."
+        },
+        "yoga-corbeau-lateral": {
+          "name": "Sidokråkan",
+          "tip": "Från huk, vrid dig, vila båda knäna på ena överarmen och luta framåt. Avancerat: kudde framför och varma handleder. Byt sida."
+        },
+        "yoga-pression-epaules": {
+          "name": "Axelpressställningen",
+          "tip": "Låren högt på överarmarna, händerna i golvet, lyft höften och korsa fotlederna. Avancerat: skona handleder och axlar."
+        },
+        "yoga-luciole": {
+          "name": "Eldflugan",
+          "tip": "Benen mot armarnas baksida, tryck i händerna och sträck knäna. Avancerat: förbered höfter och handleder först."
+        },
+        "yoga-huit-angles": {
+          "name": "Åttavinkeln",
+          "tip": "Haka ett ben över armen, korsa fotlederna och böj armbågarna framåt. Låt inte axlarna gå under armbågshöjd. Byt sida."
+        },
+        "yoga-koundinya-1": {
+          "name": "Koundinya I",
+          "tip": "Från sidokråkan, sträck ett ben framåt och ett bakåt. Mycket avancerat: kudde framför och uppvärmda axlar. Byt sida."
+        },
+        "yoga-koundinya-2": {
+          "name": "Koundinya II",
+          "tip": "Från ett utfall, lägg främre benet på armen, böj armbågarna och lyft det bakre. Börja med bakre foten i golvet. Byt sida."
+        },
+        "yoga-pigeon-volant": {
+          "name": "Flygande duvan",
+          "tip": "Haka fotleden över armen, luta framåt och sträck bakre benet. Kudde framför, varma höfter och handleder. Byt sida."
+        },
+        "yoga-balance": {
+          "name": "Vågskålen",
+          "tip": "I lotus eller med korsade ben, händerna vid höfterna, lyft sätet. Håll axlarna nere; block under händerna hjälper."
+        },
+        "yoga-paon": {
+          "name": "Påfågeln",
+          "tip": "Armbågarna mot magen, luta framåt tills benen lyfter. Avancerat: undvik vid graviditet eller svaga handleder."
+        },
+        "yoga-chandelle": {
+          "name": "Skulderstående",
+          "tip": "Benen lodrätt, händerna mot ryggen, vikten på axlarna, aldrig nacken. Vrid inte huvudet; en filt hjälper."
+        },
+        "yoga-demi-chandelle": {
+          "name": "Halvt skulderstående",
+          "tip": "Lyft benen och stötta höften med händerna, armbågarna i golvet. Vrid inte huvudet och sänk långsamt."
+        },
+        "yoga-charrue": {
+          "name": "Plogen",
+          "tip": "Från skulderstående, för fötterna bakom huvudet med stöd i ryggen. Skydda nacken: håll huvudet stilla och avbryt vid tryck."
+        },
+        "yoga-genoux-oreilles": {
+          "name": "Knäna mot öronen",
+          "tip": "Från plogen, böj knäna intill öronen och låt ryggen rundas. Nacken belastas: håll dig lätt och huvudet stilla."
+        },
+        "yoga-sur-la-tete": {
+          "name": "Huvudstående",
+          "tip": "Knäpp händerna bakom huvudet och tryck i underarmarna innan du lyfter. Lär med lärare och pressa inte ihop nacken."
+        },
+        "yoga-trepied": {
+          "name": "Trefotsstående på huvudet",
+          "tip": "Huvud och händer i triangel, rät vinkel i armbågarna, knäna på armarna, sedan upp. Nacken belastas: öva vid en vägg."
+        },
+        "yoga-avant-bras": {
+          "name": "Underarmsstående",
+          "tip": "Armbågarna axelbrett, tryck ifrån golvet och sparka upp ett ben i taget. Öva vid vägg och sjunk inte i axlarna."
+        },
+        "yoga-equilibre-mains": {
+          "name": "Handstående",
+          "tip": "Händerna axelbrett, raka armar, spänn bålen och sparka upp. Värm handlederna, öva vid vägg och lär dig kliva ut åt sidan."
+        },
+        "yoga-scorpion": {
+          "name": "Skorpionen",
+          "tip": "Från underarmsstående, svanka och för fötterna mot huvudet. Mycket avancerat: stor belastning på ländryggen, öva med handledning."
+        },
+        "yoga-jambes-au-mur": {
+          "name": "Benen mot väggen",
+          "tip": "Sätet nära väggen, benen vilande lodrätt, armarna avslappnade. Flytta ut höften lite om baksidan drar för mycket."
+        },
+        "yoga-genoux-poitrine": {
+          "name": "Knäna mot bröstet",
+          "tip": "Ligg på rygg, krama in båda knäna och gunga mjukt. Låt huvudet ligga kvar och spänn inte nacken."
+        },
+        "yoga-liberation-vents": {
+          "name": "Ett knä mot bröstet",
+          "tip": "Ligg på rygg och håll ett knä intill dig medan andra benet är rakt. Slappna av i axlarna. Byt sida."
+        },
+        "yoga-jambe-tendue-allonge": {
+          "name": "Liggande hand till stortå",
+          "tip": "Ligg på rygg och lyft ett ben med band eller fingrar. Håll bäckenet nere och böj knät vid behov. Byt sida."
+        },
+        "yoga-pigeon-allonge": {
+          "name": "Liggande duvan",
+          "tip": "Ligg på rygg, lägg ena fotleden på motsatt knä och dra låret mot dig. Huvud och bäcken vilar kvar. Byt sida."
+        },
+        "yoga-bebe-heureux": {
+          "name": "Glada barnet",
+          "tip": "Ligg på rygg, fatta fötternas utsida och dra knäna mot armhålorna. Ländryggen kvar i golvet, ryck inte."
+        },
+        "yoga-papillon-allonge": {
+          "name": "Liggande fjärilen",
+          "tip": "Ligg på rygg med fotsulorna ihop och låt knäna falla isär. Stötta låren med kuddar om insidan drar."
+        },
+        "yoga-torsion-allongee": {
+          "name": "Liggande ryggvridning",
+          "tip": "Ligg på rygg och låt knäna falla åt ena sidan, armarna ut. Håll axlarna nere hellre än att tvinga knäna. Byt sida."
+        },
+        "yoga-banane": {
+          "name": "Bananen",
+          "tip": "Ligg med armarna över huvudet och flytta fötter och händer åt samma håll i en båge. Håll höfterna nere. Byt sida."
+        },
+        "yoga-crocodile": {
+          "name": "Krokodilen",
+          "tip": "Ligg på mage med pannan på händerna och benen avslappnat isär. Andas ner i magen utan att spänna nacke eller säte."
+        },
+        "yoga-pont-soutenu": {
+          "name": "Stöttad brygga",
+          "tip": "Lyft höften, skjut ett block under korsbenet och slappna av. Aldrig under ländryggen; ta bort det före nedgången."
+        },
+        "yoga-poisson-soutenu": {
+          "name": "Stöttad fisk",
+          "tip": "Lägg dig över en bolster under övre ryggen med huvudet stöttat och armarna öppna. Låt inte nacken hänga fritt."
+        },
+        "yoga-salutation-soleil-a": {
+          "name": "Solhälsning A",
+          "tip": "Flöda från berget till framåtfällning, planka, chaturanga, uppåtgående och nedåtgående hund med andningen. Sätt ner knäna vid behov."
+        },
+        "yoga-salutation-soleil-b": {
+          "name": "Solhälsning B",
+          "tip": "Som version A, med stolen och första krigaren på varje sida. Rikta främre knät rätt och sakta ner om formen brister."
+        },
+        "yoga-salutation-lune": {
+          "name": "Månhälsningen",
+          "tip": "Flöda mjukt genom sidböjar, gudinnan, triangeln och utfall, först åt ena och sedan andra hållet. Långsamt, utan att gunga."
         }
       },
       "muscle_pectoraux": "Bröst",

@@ -3044,6 +3044,2426 @@
         "yoga-savasana": {
           "name": "Savasana",
           "tip": "Deitado de costas, braços relaxados, palmas para cima. Feche os olhos e respire com calma."
+        },
+        "developpe-decline-barre": {
+          "name": "Supino declinado com barra",
+          "tip": "Prenda bem os pés e desça a barra até a parte baixa do peito. Não deixe que ela vá em direção ao pescoço."
+        },
+        "developpe-decline-halteres": {
+          "name": "Supino declinado com halteres",
+          "tip": "Empurre os halteres acima da parte baixa do peito e desça com controle. Não os solte de repente no fim da série."
+        },
+        "developpe-couche-prise-neutre": {
+          "name": "Supino com halteres pegada neutra",
+          "tip": "Palmas voltadas uma para a outra e cotovelos junto ao corpo, empurre na vertical. Não abra os cotovelos na descida."
+        },
+        "developpe-couche-unilateral": {
+          "name": "Supino unilateral com halter",
+          "tip": "Contraia o abdômen e empurre com um braço sem girar o quadril, depois troque de lado. Comece leve."
+        },
+        "developpe-sol-barre": {
+          "name": "Floor press com barra",
+          "tip": "Deitado no chão, desça até os cotovelos tocarem de leve e empurre. Não os deixe bater no piso."
+        },
+        "developpe-sol-halteres": {
+          "name": "Floor press com halteres",
+          "tip": "Joelhos dobrados e cotovelos a cerca de 45 graus do tronco, faça uma breve pausa no chão. Não quique."
+        },
+        "developpe-serre-halteres": {
+          "name": "Supino com halteres unidos",
+          "tip": "Pressione um halter contra o outro durante toda a subida e a descida. Nunca alivie essa pressão."
+        },
+        "developpe-couche-pause": {
+          "name": "Supino com pausa no peito",
+          "tip": "Encoste a barra no peito, segure um a dois segundos sem perder a tensão e empurre. Não relaxe embaixo."
+        },
+        "developpe-couche-prise-inversee": {
+          "name": "Supino com pegada supinada",
+          "tip": "Palmas voltadas para você e polegares em volta da barra; peça ajuda para tirá-la do suporte. Não comece pesado."
+        },
+        "developpe-couche-smith": {
+          "name": "Supino reto no Smith",
+          "tip": "Posicione o banco para a barra chegar ao meio do peito e ajuste as travas. Mantenha os punhos retos."
+        },
+        "developpe-incline-smith": {
+          "name": "Supino inclinado no Smith",
+          "tip": "Encosto a cerca de 30 graus, barra em direção à parte alta do peito. Inclinação demais passa o esforço aos ombros."
+        },
+        "developpe-incline-machine": {
+          "name": "Supino inclinado na máquina convergente",
+          "tip": "Pegas na altura da parte alta do peito e costas no encosto. Não trave os cotovelos com força."
+        },
+        "developpe-decline-machine": {
+          "name": "Supino declinado na máquina",
+          "tip": "Pegas à frente da parte baixa do peito e ombros para trás, empurre para a frente e para baixo. Não desencoste."
+        },
+        "developpe-poulie": {
+          "name": "Supino em pé na polia",
+          "tip": "Um pé à frente e tronco firme, empurre as pegas e aproxime-as diante de si. Não arqueie a lombar."
+        },
+        "developpe-couche-kettlebell": {
+          "name": "Supino com kettlebells",
+          "tip": "Punhos retos, a bola apoiada no antebraço e cotovelos a 45 graus. Pegue e pouse os pesos com cuidado."
+        },
+        "ecarte-incline-halteres": {
+          "name": "Crucifixo inclinado com halteres",
+          "tip": "Cotovelos um pouco flexionados, abra os braços em arco até sentir o alongamento. Não desça abaixo dos ombros."
+        },
+        "ecarte-decline-halteres": {
+          "name": "Crucifixo declinado com halteres",
+          "tip": "Pés presos, abra os braços em arco e feche-os sobre a parte baixa do peito. Use pouca carga pelos ombros."
+        },
+        "ecarte-sol-halteres": {
+          "name": "Crucifixo no chão com halteres",
+          "tip": "Deitado no chão, abra os braços até os cotovelos roçarem o piso e feche. Não deixe os braços caírem."
+        },
+        "ecarte-poulie-basse": {
+          "name": "Crucifixo na polia baixa",
+          "tip": "Comece com as mãos baixas e suba em arco até a altura do peito. Não encolha os ombros nem dobre mais os braços."
+        },
+        "ecarte-poulie-haute": {
+          "name": "Crucifixo na polia alta",
+          "tip": "Tronco um pouco inclinado, leve as mãos para baixo à frente do quadril. Mantenha o ângulo dos cotovelos, sem impulso."
+        },
+        "ecarte-poulie-couche": {
+          "name": "Crucifixo deitado na polia",
+          "tip": "Banco centrado entre as polias baixas, feche os braços acima do peito. Controle bem o retorno."
+        },
+        "ecarte-elastique": {
+          "name": "Crucifixo com elástico",
+          "tip": "Elástico preso atrás, feche os braços quase estendidos à frente do peito. Não deixe que ele puxe você para trás."
+        },
+        "ecarte-anneaux": {
+          "name": "Crucifixo nas argolas",
+          "tip": "Corpo firme, abra os braços com cotovelos soltos e feche. Exige muito dos ombros: comece quase em pé."
+        },
+        "presse-svend": {
+          "name": "Press Svend",
+          "tip": "Aperte o peso entre as palmas e estenda os braços a partir do peito. Ombros baixos, sem aliviar a pressão."
+        },
+        "pompes-larges": {
+          "name": "Flexões abertas",
+          "tip": "Mãos bem mais afastadas que os ombros e corpo alinhado. Não abra os cotovelos em cruz nem deixe o quadril cair."
+        },
+        "pompes-inclinees": {
+          "name": "Flexões inclinadas",
+          "tip": "Mãos num banco estável, leve o peito até a borda com o corpo reto. Não dobre o quadril."
+        },
+        "pompes-mur": {
+          "name": "Flexões na parede",
+          "tip": "Mãos na parede à altura dos ombros e pés recuados, aproxime o peito em bloco. Não projete a cabeça."
+        },
+        "pompes-lestees": {
+          "name": "Flexões com carga",
+          "tip": "Prenda um colete ou mochila no alto das costas e contraia o abdômen. Pare se a lombar ceder."
+        },
+        "pompes-elastique": {
+          "name": "Flexões com elástico",
+          "tip": "Elástico no alto das costas, preso sob as palmas. Empurre até o topo e não deixe que suba para o pescoço."
+        },
+        "pompes-poignees": {
+          "name": "Flexões com apoios de mão",
+          "tip": "Apoios firmes e punhos retos, desça o peito entre eles. Não force a profundidade se o ombro repuxar."
+        },
+        "pompes-anneaux": {
+          "name": "Flexões nas argolas",
+          "tip": "Corpo em prancha e argolas junto às costelas, gire-as um pouco para fora em cima. Sem pressa: controle a oscilação."
+        },
+        "pompes-claquees": {
+          "name": "Flexões com palma",
+          "tip": "Empurre com força, bata palma e amorteça com os cotovelos dobrados. Domine antes as normais: os punhos sofrem o impacto."
+        },
+        "pompes-spiderman": {
+          "name": "Flexões Homem-Aranha",
+          "tip": "Ao descer, leve um joelho ao cotovelo do mesmo lado e troque de lado. Não deixe o quadril cair."
+        },
+        "pompes-rotation": {
+          "name": "Flexões em T",
+          "tip": "No topo, gire e estenda um braço para o teto, depois troque de lado. Mantenha o ombro de apoio sobre a mão."
+        },
+        "pompes-decalees": {
+          "name": "Flexões com mãos alternadas",
+          "tip": "Uma mão à frente e outra atrás, empurre com o quadril alinhado e depois inverta as mãos. Não torça o tronco."
+        },
+        "pompes-hindoues": {
+          "name": "Flexões hindus",
+          "tip": "Comece com o quadril alto, passe o peito rente ao chão e eleve o tronco. Vá devagar, sem forçar a lombar."
+        },
+        "pompes-une-main": {
+          "name": "Flexões com um braço",
+          "tip": "Pés afastados, mão sob o ombro e tronco firme; troque de lado. É avançado: evolua primeiro em inclinação."
+        },
+        "pompes-pseudo-planche": {
+          "name": "Flexões pseudo prancha",
+          "tip": "Mãos junto à cintura, dedos para fora e ombros à frente das mãos. Avance aos poucos para poupar punhos e ombros."
+        },
+        "pompes-lentes": {
+          "name": "Flexões com descida lenta",
+          "tip": "Desça em três a cinco segundos até perto do chão e suba com firmeza. Não deixe o quadril cair."
+        },
+        "pompes-tenues": {
+          "name": "Isometria de flexão embaixo",
+          "tip": "Mantenha o peito a poucos centímetros do chão, cotovelos junto ao corpo e abdômen firme. Não prenda a respiração."
+        },
+        "dips-lestes": {
+          "name": "Paralelas com carga",
+          "tip": "Cinto de carga bem preso e tronco um pouco inclinado, desça até o cotovelo fazer ângulo reto. Mais fundo castiga os ombros."
+        },
+        "dips-machine": {
+          "name": "Paralelas assistidas na máquina",
+          "tip": "Mais contrapeso significa mais ajuda. Joelhos no apoio e ombros baixos; controle a subida e a descida."
+        },
+        "dips-anneaux": {
+          "name": "Paralelas nas argolas",
+          "tip": "Estabilize com os braços estendidos e argolas junto ao corpo antes de descer. Exige muito dos ombros: domine antes as barras."
+        },
+        "tractions-larges": {
+          "name": "Barra fixa com pegada aberta",
+          "tip": "Mãos mais abertas que os ombros, leve os cotovelos às costelas. Não puxe atrás da nuca nem balance."
+        },
+        "tractions-neutres": {
+          "name": "Barra fixa com pegada neutra",
+          "tip": "Palmas frente a frente, comece com braços estendidos e suba o queixo acima das mãos. Não encolha os ombros."
+        },
+        "tractions-lestees": {
+          "name": "Barra fixa com carga",
+          "tip": "Carga no cinto, tronco firme, suba sem balanço e desça devagar. Só aumente o peso com repetições limpas."
+        },
+        "tractions-commando": {
+          "name": "Barra fixa comando",
+          "tip": "De lado sob a barra, uma mão à frente da outra, passe a cabeça alternando os lados. Troque também a mão da frente."
+        },
+        "tractions-archer": {
+          "name": "Barra fixa arqueiro",
+          "tip": "Pegada aberta, suba em direção a uma mão com o outro braço quase reto e troque de lado. É avançado: cuide dos cotovelos."
+        },
+        "tractions-equerre": {
+          "name": "Barra fixa em L",
+          "tip": "Pernas estendidas na horizontal, puxe sem deixá-las cair. Dobre os joelhos se o quadril ou a lombar sofrerem."
+        },
+        "tractions-serviette": {
+          "name": "Barra fixa com toalha",
+          "tip": "Passe toalhas resistentes pela barra, aperte firme e leve os cotovelos para baixo. Confira o tecido e solte antes de escorregar."
+        },
+        "tractions-poitrine": {
+          "name": "Barra fixa peito na barra",
+          "tip": "Puxe forte abrindo o peito, cotovelos para trás, até tocar a barra. Evite o impulso e projetar o queixo."
+        },
+        "tractions-tenues": {
+          "name": "Isometria com queixo acima da barra",
+          "tip": "Suba com apoio e segure o queixo acima, ombros baixos e abdômen firme. Desça devagar, sem soltar de repente."
+        },
+        "tractions-anneaux": {
+          "name": "Barra nas argolas",
+          "tip": "Deixe as argolas girarem livres ao subir, cotovelos rumo às costelas. Mantenha o corpo firme para não balançar."
+        },
+        "tractions-machine-assistees": {
+          "name": "Barra assistida na máquina",
+          "tip": "Escolha a ajuda que permita repetições completas, peito rumo à barra. Não despenque na parte baixa."
+        },
+        "muscle-up": {
+          "name": "Muscle-up na barra",
+          "tip": "Puxe a barra até o quadril e vire o peito por cima. Muito avançado: domine antes barras e paralelas para poupar os ombros."
+        },
+        "montee-corde": {
+          "name": "Subida na corda",
+          "tip": "Trave a corda com os pés, empurre com as pernas e puxe. Guarde força para descer e nunca escorregue."
+        },
+        "tirage-vertical-serre": {
+          "name": "Puxada com pegada fechada",
+          "tip": "Leve a pega estreita à parte alta do peito, cotovelos junto ao corpo. Não se jogue para trás."
+        },
+        "tirage-vertical-neutre": {
+          "name": "Puxada com pegada neutra",
+          "tip": "Palmas frente a frente, baixe primeiro as escápulas e puxe pelos cotovelos. Deixe os braços subirem sem trancos."
+        },
+        "tirage-vertical-supination": {
+          "name": "Puxada supinada",
+          "tip": "Palmas para você na largura dos ombros, leve a barra à parte alta do peito. Não dobre os punhos."
+        },
+        "tirage-vertical-unilateral": {
+          "name": "Puxada unilateral",
+          "tip": "Leve o cotovelo ao quadril sem inclinar o tronco, controle a volta e troque de lado."
+        },
+        "tirage-vertical-machine": {
+          "name": "Puxada na máquina articulada",
+          "tip": "Coxas presas, puxe as pegas para baixo e para o corpo contraindo as costas. Não saia do assento."
+        },
+        "tirage-horizontal-large": {
+          "name": "Remada baixa com pegada aberta",
+          "tip": "Puxe a barra à parte baixa do peito, cotovelos abertos e escápulas juntas. Não balance o tronco para trás."
+        },
+        "tirage-horizontal-unilateral": {
+          "name": "Remada baixa unilateral",
+          "tip": "Puxe a pega à cintura sem girar o tronco, alongue na volta e troque de lado."
+        },
+        "tirage-vertical-elastique": {
+          "name": "Puxada com elástico",
+          "tip": "Elástico bem preso no alto, de joelhos, leve os cotovelos às costelas. Não deixe os ombros subirem."
+        },
+        "pullover-machine": {
+          "name": "Pullover na máquina",
+          "tip": "Alinhe o eixo com os ombros e empurre em arco com os cotovelos. Volte só até onde for confortável."
+        },
+        "pullover-barre": {
+          "name": "Pullover com barra",
+          "tip": "Deitado no banco, desça a barra atrás da cabeça com cotovelos soltos. Carga leve, sem forçar os ombros."
+        },
+        "pullover-elastique": {
+          "name": "Pullover em pé com elástico",
+          "tip": "De frente para o elástico alto, baixe os braços estendidos até as coxas. Não dobre os cotovelos nem arqueie as costas."
+        },
+        "rowing-pendlay": {
+          "name": "Remada Pendlay",
+          "tip": "Costas retas quase paralelas ao chão, puxe com força até as costelas e pouse a barra. Não arredonde a lombar."
+        },
+        "rowing-barre-supination": {
+          "name": "Remada Yates",
+          "tip": "Tronco a cerca de 45 graus e pegada supinada, leve a barra ao umbigo. Costas firmes e sem puxar só com os bíceps."
+        },
+        "rowing-t-bar": {
+          "name": "Remada cavalinho",
+          "tip": "Com a barra entre as pernas, quadril para trás e costas retas, puxe ao peito. Reduza a carga se a lombar curvar."
+        },
+        "rowing-t-bar-appui": {
+          "name": "Remada cavalinho com apoio",
+          "tip": "Peito colado no apoio, leve os cotovelos para trás e una as escápulas. Não tire o tronco para roubar."
+        },
+        "developpe-haltere-un-bras": {
+          "name": "Desenvolvimento unilateral em pé com halter",
+          "tip": "Contraia o abdômen e empurre o halter acima do ombro. Não incline o tronco para o lado. Troque de lado."
+        },
+        "developpe-arnold": {
+          "name": "Desenvolvimento Arnold",
+          "tip": "Comece com as palmas voltadas para você e gire-as ao subir. Mova com fluidez, sem arquear a lombar."
+        },
+        "developpe-epaules-machine": {
+          "name": "Desenvolvimento na máquina",
+          "tip": "Ajuste o banco para as pegas ficarem à altura dos ombros. Empurre sem descolar as costas do encosto."
+        },
+        "developpe-epaules-smith": {
+          "name": "Desenvolvimento sentado no Smith",
+          "tip": "Desça a barra até a altura do queixo, cotovelos sob os punhos. Não desça mais se os ombros repuxarem."
+        },
+        "developpe-epaules-poulie": {
+          "name": "Desenvolvimento na polia baixa",
+          "tip": "Comece com os puxadores nos ombros e empurre sem encolhê-los. Mantenha as costelas baixas."
+        },
+        "developpe-epaules-elastique": {
+          "name": "Desenvolvimento com elástico",
+          "tip": "Em pé sobre o elástico, empurre as mãos acima da cabeça. Controle a descida sem deixar o elástico puxar."
+        },
+        "developpe-landmine": {
+          "name": "Desenvolvimento landmine",
+          "tip": "Empurre a ponta da barra para cima e à frente com o abdômen firme. Não arqueie as costas. Troque de lado."
+        },
+        "developpe-assis-sol": {
+          "name": "Z press",
+          "tip": "Sentado no chão com pernas estendidas, empurre com o tronco ereto. Exercício avançado: comece leve para poupar a lombar."
+        },
+        "developpe-kettlebell-inversee": {
+          "name": "Desenvolvimento bottoms-up com kettlebell",
+          "tip": "Segure o peso invertido, aperte forte, punho reto, e empurre devagar. Use carga leve: ele pode tombar."
+        },
+        "rotation-cubaine": {
+          "name": "Rotação cubana",
+          "tip": "Leve os cotovelos à altura dos ombros, gire os antebraços para cima e empurre. Use bem pouco peso pelos ombros."
+        },
+        "elevations-laterales-machine": {
+          "name": "Elevação lateral na máquina",
+          "tip": "Empurre os apoios com os cotovelos até a altura dos ombros. Não leve os ombros em direção às orelhas."
+        },
+        "elevations-laterales-assis": {
+          "name": "Elevação lateral sentado",
+          "tip": "Sentado e ereto, erga os halteres para os lados com os cotovelos levemente flexionados. Não embale com o tronco."
+        },
+        "elevations-laterales-inclinees": {
+          "name": "Elevação lateral inclinada com apoio",
+          "tip": "Segure um apoio, incline o corpo e erga o braço livre até o ombro. Sem impulso. Troque de lado."
+        },
+        "elevations-laterales-allonge": {
+          "name": "Elevação lateral deitado de lado",
+          "tip": "Deitado de lado, erga o braço de cima quase estendido até meia altura. Não role o tronco. Troque de lado."
+        },
+        "elevations-frontales-halteres": {
+          "name": "Elevação frontal com halteres",
+          "tip": "Erga os halteres à frente até os ombros, cotovelos levemente flexionados. Não balance o corpo para trás."
+        },
+        "elevations-frontales-barre": {
+          "name": "Elevação frontal com barra",
+          "tip": "Com pegada pronada, erga a barra no máximo até a altura dos olhos. Abdômen firme e sem impulso."
+        },
+        "elevations-frontales-poulie": {
+          "name": "Elevação frontal na polia",
+          "tip": "De costas para a polia baixa, erga o puxador ou a corda até os ombros. Desça devagar sem se inclinar."
+        },
+        "elevations-frontales-elastique": {
+          "name": "Elevação frontal com elástico",
+          "tip": "Pise no elástico e erga os braços à frente até os ombros. Não arqueie as costas e freie a volta."
+        },
+        "elevations-scapulaires": {
+          "name": "Elevação em V no plano escapular",
+          "tip": "Erga os halteres em V, braços 30 graus à frente e polegares para cima. Pare nos ombros sem encolhê-los."
+        },
+        "elevations-y-poulie": {
+          "name": "Elevação em Y na polia",
+          "tip": "Com os cabos cruzados, leve os braços em Y acima da cabeça. Use pouca carga e mantenha as costelas baixas."
+        },
+        "oiseau-poulie": {
+          "name": "Crucifixo inverso na polia",
+          "tip": "Cruze os cabos e abra os braços quase estendidos até a linha das costas. Não esprema demais as escápulas."
+        },
+        "oiseau-machine": {
+          "name": "Voador inverso",
+          "tip": "Peito no apoio, abra os braços à altura dos ombros. Não afaste o tronco para ganhar impulso."
+        },
+        "oiseau-banc-incline": {
+          "name": "Crucifixo inverso no banco inclinado",
+          "tip": "Peito no banco, abra os halteres para os lados com cotovelos soltos. Mantenha o pescoço alinhado."
+        },
+        "ecartement-elastique": {
+          "name": "Abertura de elástico (pull-apart)",
+          "tip": "Braços estendidos à frente, afaste o elástico até encostar no peito. Não encolha os ombros."
+        },
+        "face-pull-elastique": {
+          "name": "Face pull com elástico",
+          "tip": "Prenda o elástico na altura do rosto e puxe em direção à testa com cotovelos altos. Não arqueie a lombar."
+        },
+        "rowing-coudes-ouverts": {
+          "name": "Remada com cotovelos abertos",
+          "tip": "Inclinado e com as costas retas, puxe abrindo os cotovelos em ângulo reto. Não levante o tronco."
+        },
+        "tirage-menton-barre": {
+          "name": "Remada alta com barra",
+          "tip": "Use pegada um pouco aberta e suba os cotovelos só até os ombros. Pare se sentir pinçar."
+        },
+        "tirage-menton-halteres": {
+          "name": "Remada alta com halteres",
+          "tip": "Suba os halteres junto ao corpo, com os cotovelos liderando. Não passe da altura dos ombros."
+        },
+        "tirage-menton-poulie": {
+          "name": "Remada alta na polia",
+          "tip": "Da polia baixa, puxe a barra até a parte superior do peito. Fique ereto e evite trancos."
+        },
+        "rotation-externe-poulie": {
+          "name": "Rotação externa na polia",
+          "tip": "Cotovelo colado ao corpo a 90 graus, gire o antebraço para fora. Use pouca carga. Troque de lado."
+        },
+        "rotation-externe-elastique": {
+          "name": "Rotação externa com elástico",
+          "tip": "Segure uma toalha entre o cotovelo e o corpo e abra devagar o antebraço. Não gire o tronco. Troque de lado."
+        },
+        "rotation-externe-haltere": {
+          "name": "Rotação externa deitado de lado",
+          "tip": "De lado, cotovelo apoiado no tronco, erga um halter leve sem descolar o cotovelo. Troque de lado."
+        },
+        "rotation-interne-poulie": {
+          "name": "Rotação interna na polia",
+          "tip": "Cotovelo junto ao corpo, leve o puxador ao abdômen sem girar o tronco. Carga moderada. Troque de lado."
+        },
+        "rotation-interne-elastique": {
+          "name": "Rotação interna com elástico",
+          "tip": "Prenda o elástico ao lado e traga o antebraço à frente do abdômen, cotovelo parado. Volte devagar. Troque de lado."
+        },
+        "equilibre-mur": {
+          "name": "Parada de mãos na parede",
+          "tip": "Empurre o chão e contraia glúteos e abdômen. Avançado: desça antes de cansar para proteger ombros e pescoço."
+        },
+        "marche-au-mur": {
+          "name": "Caminhada na parede (wall walk)",
+          "tip": "Da prancha, suba os pés pela parede aproximando as mãos. Contraia o core e desça com controle."
+        },
+        "pompes-equilibre-mur": {
+          "name": "Flexão em parada de mãos na parede",
+          "tip": "Desça a cabeça suavemente entre as mãos, cotovelos à frente. Muito avançado: use um apoio e não sobrecarregue o pescoço."
+        },
+        "pompes-dauphin": {
+          "name": "Flexão golfinho",
+          "tip": "Sobre os antebraços, quadril alto, leve a cabeça além das mãos e volte. Não deixe os cotovelos abrirem."
+        },
+        "cercles-bras": {
+          "name": "Pequenos círculos com os braços",
+          "tip": "Braços abertos à altura dos ombros, faça círculos pequenos nos dois sentidos. Mantenha os ombros baixos."
+        },
+        "halo-kettlebell": {
+          "name": "Halo com kettlebell",
+          "tip": "Gire o kettlebell em volta da cabeça com os cotovelos fechados. Vá devagar e mantenha o pescoço parado."
+        },
+        "releve-turc": {
+          "name": "Levantamento turco",
+          "tip": "Olhe para o peso, braço travado, e levante-se por etapas. Movimento técnico: aprenda primeiro sem carga."
+        },
+        "arrache-kettlebell": {
+          "name": "Arranque com kettlebell",
+          "tip": "Impulsione com o quadril e passe a mão no alto para não bater no punho. Costas retas. Troque de lado."
+        },
+        "epaule-developpe-kettlebell": {
+          "name": "Clean and press com kettlebell",
+          "tip": "Leve o kettlebell ao ombro com o cotovelo junto e depois empurre. Contraia o core sem arquear. Troque de lado."
+        },
+        "arrache-haltere": {
+          "name": "Arranque com um halter",
+          "tip": "Comece com o quadril baixo, impulsione com as pernas e suba o halter junto ao corpo. Costas retas. Troque de lado."
+        },
+        "epaule-developpe-halteres": {
+          "name": "Clean and press com halteres",
+          "tip": "Leve os halteres aos ombros com impulso do quadril e empurre. Nunca puxe com as costas curvadas."
+        },
+        "epaule-jete": {
+          "name": "Arremesso (clean and jerk)",
+          "tip": "Leve a barra aos ombros, estabilize e lance com as pernas. Muito técnico: aprenda com um treinador e a barra vazia."
+        },
+        "arrache-barre": {
+          "name": "Arranco olímpico com barra",
+          "tip": "Pegada larga, barra junto ao corpo, suba num só movimento. Muito técnico e exigente para os ombros: tenha orientação."
+        },
+        "curl-barre-ez": {
+          "name": "Rosca com barra W",
+          "tip": "Cotovelos junto ao corpo, suba sem balançar e desça até quase estender os braços."
+        },
+        "curl-prise-large": {
+          "name": "Rosca direta com pegada aberta",
+          "tip": "Mãos além da largura dos ombros, suba sem levar os cotovelos à frente. Mantenha os punhos retos."
+        },
+        "curl-prise-serree": {
+          "name": "Rosca direta com pegada fechada",
+          "tip": "Mãos mais juntas que os ombros, cotovelos parados. Não jogue o quadril para terminar a repetição."
+        },
+        "curl-pupitre-barre": {
+          "name": "Rosca Scott com barra",
+          "tip": "Axilas no apoio, suba e desça devagar. Não estenda os cotovelos de forma brusca embaixo."
+        },
+        "curl-pupitre-haltere": {
+          "name": "Rosca Scott unilateral com halter",
+          "tip": "Braço bem apoiado, suba sem tirar o cotovelo do apoio. Controle a descida. Troque de lado."
+        },
+        "curl-machine": {
+          "name": "Rosca na máquina",
+          "tip": "Alinhe os cotovelos ao eixo da máquina e mantenha as costas estáveis. Não tire os braços do apoio."
+        },
+        "curl-concentre": {
+          "name": "Rosca concentrada",
+          "tip": "Sentado, apoie o cotovelo na parte interna da coxa e suba sem mexer o braço. Troque de lado."
+        },
+        "curl-araignee": {
+          "name": "Rosca aranha",
+          "tip": "Peito no banco inclinado, braços pendentes, suba os halteres. Não puxe os cotovelos para trás."
+        },
+        "curl-zottman": {
+          "name": "Rosca Zottman",
+          "tip": "Suba com as palmas para cima, gire no alto e desça com as palmas para baixo. Use um peso controlável."
+        },
+        "curl-alterne": {
+          "name": "Rosca alternada com supinação",
+          "tip": "Suba um braço de cada vez girando a palma para cima. Mantenha o tronco parado, sem torcer."
+        },
+        "curl-marteau-croise": {
+          "name": "Rosca martelo cruzada",
+          "tip": "Leve o halter ao ombro oposto com o polegar para cima. Não gire o tronco e mantenha o cotovelo junto."
+        },
+        "curl-marteau-corde": {
+          "name": "Rosca martelo na corda",
+          "tip": "Na polia baixa, palmas frente a frente, suba a corda com os cotovelos fixos. Não se incline para trás."
+        },
+        "curl-barre-corps": {
+          "name": "Rosca drag",
+          "tip": "Deslize a barra rente ao tronco levando os cotovelos para trás. Não encolha os ombros ao subir."
+        },
+        "curl-21": {
+          "name": "Rosca 21",
+          "tip": "Faça 7 repetições na metade de baixo, 7 na de cima e 7 completas. Use carga leve e não balance."
+        },
+        "curl-tenu": {
+          "name": "Rosca isométrica",
+          "tip": "Segure os antebraços paralelos ao chão, cotovelos junto ao corpo. Respire e não arqueie as costas."
+        },
+        "curl-poulie-haute": {
+          "name": "Rosca na polia alta em cruz",
+          "tip": "Braços abertos, cotovelos à altura dos ombros, leve as mãos à cabeça. Mova só os antebraços."
+        },
+        "curl-poulie-derriere": {
+          "name": "Rosca na polia por trás do corpo",
+          "tip": "De costas para a polia baixa, cotovelo atrás do tronco, suba o puxador. Ombro firme. Troque de lado."
+        },
+        "curl-poulie-allonge": {
+          "name": "Rosca deitado na polia baixa",
+          "tip": "Deitado de costas diante da polia, cotovelos no chão, suba a barra. Não levante o quadril."
+        },
+        "curl-kettlebell": {
+          "name": "Rosca com kettlebell",
+          "tip": "Segure a alça ou as laterais, cotovelos juntos, e suba sem impulso. Mantenha os punhos firmes."
+        },
+        "curl-marteau-elastique": {
+          "name": "Rosca martelo com elástico",
+          "tip": "Pise no elástico, palmas frente a frente, e suba as mãos. Cotovelos fixos e volta controlada."
+        },
+        "curl-sangles": {
+          "name": "Rosca na fita de suspensão",
+          "tip": "Incline-se para trás com o corpo firme e leve as mãos à testa, cotovelos altos. Não deixe o quadril cair."
+        },
+        "tractions-supination-lestees": {
+          "name": "Barra fixa supinada com peso",
+          "tip": "Palmas voltadas para você, leve o queixo acima da barra. Aumente o peso aos poucos, por cotovelos e ombros."
+        },
+        "tractions-supination-negatives": {
+          "name": "Barra fixa supinada negativa",
+          "tip": "Salte até o queixo passar a barra e desça em 3 a 5 segundos. Não despenque no final."
+        },
+        "barre-front-halteres": {
+          "name": "Tríceps testa com halteres",
+          "tip": "Deitado, braços na vertical, flexione os cotovelos levando os halteres às têmporas. Não abra os cotovelos."
+        },
+        "squat-ceinture": {
+          "name": "Agachamento com cinto",
+          "tip": "Cinto no quadril, desça com o tronco ereto. Não se puxe para cima com os braços nos apoios."
+        },
+        "presse-horizontale": {
+          "name": "Leg press horizontal",
+          "tip": "Lombar apoiada no encosto, empurre com o pé inteiro. Não trave os joelhos de forma brusca no final."
+        },
+        "presse-une-jambe": {
+          "name": "Leg press unilateral",
+          "tip": "Pé no meio da plataforma, joelho alinhado com o pé. Não deixe o quadril girar. Troque de lado."
+        },
+        "leg-extension-une-jambe": {
+          "name": "Cadeira extensora unilateral",
+          "tip": "Estenda a perna com controle e segure a descida. Não tire o quadril do assento. Troque de lado."
+        },
+        "leg-extension-poulie": {
+          "name": "Extensão de joelho na polia baixa",
+          "tip": "Caneleira no tornozelo, coxa parada, estenda o joelho. Não lance a perna com o quadril. Troque de lado."
+        },
+        "leg-extension-elastique": {
+          "name": "Extensão de joelho com elástico",
+          "tip": "Sentado, elástico no tornozelo, estenda o joelho e volte devagar. Não deixe o elástico puxar de uma vez."
+        },
+        "squat-halteres": {
+          "name": "Agachamento com halteres ao lado do corpo",
+          "tip": "Halteres ao lado do corpo, peito aberto, empurre pelos calcanhares. Não arredonde as costas ao descer."
+        },
+        "squat-talons-sureleves": {
+          "name": "Agachamento goblet com calcanhares elevados",
+          "tip": "Calcanhares sobre anilhas, halter junto ao peito, joelhos para a frente. Não deixe os joelhos caírem para dentro."
+        },
+        "squat-double-kettlebell": {
+          "name": "Agachamento frontal com dois kettlebells",
+          "tip": "Kettlebells na posição de rack, cotovelos junto ao corpo, abdômen firme. Não deixe o tronco cair para a frente."
+        },
+        "squat-saute": {
+          "name": "Agachamento com salto",
+          "tip": "Agache, salte e aterrisse suave na ponta dos pés com os joelhos flexionados. Não caia com as pernas rígidas."
+        },
+        "squat-pulse": {
+          "name": "Agachamento pulsado",
+          "tip": "Fique embaixo e suba só alguns centímetros, com controle. Não faça rebote nos joelhos."
+        },
+        "squat-sissy": {
+          "name": "Agachamento sissy",
+          "tip": "Na ponta dos pés, joelhos à frente e quadril estendido, segurando um apoio. Avance bem aos poucos se os joelhos forem sensíveis."
+        },
+        "squat-mur": {
+          "name": "Cadeira isométrica na parede",
+          "tip": "Costas na parede, coxas quase na horizontal, joelhos sobre os tornozelos. Respire e não apoie as mãos nas coxas."
+        },
+        "squat-pistol": {
+          "name": "Agachamento pistol",
+          "tip": "Perna livre estendida à frente, desça devagar com o calcanhar no chão. É avançado: use apoio no começo. Troque de lado."
+        },
+        "squat-crevette": {
+          "name": "Agachamento camarão",
+          "tip": "Segure o pé de trás e desça esse joelho até o chão, inclinando um pouco o tronco. É avançado: use almofada. Troque de lado."
+        },
+        "squat-patineur": {
+          "name": "Agachamento patinador",
+          "tip": "Perna livre dobrada atrás, joelho quase tocando o chão, braços à frente. Não apoie o pé de trás. Troque de lado."
+        },
+        "assis-debout-une-jambe": {
+          "name": "Sentar e levantar em uma perna",
+          "tip": "A partir do banco, incline o tronco e empurre pelo calcanhar. Não se deixe cair ao sentar. Troque de lado."
+        },
+        "squat-sangles": {
+          "name": "Agachamento assistido na fita de suspensão",
+          "tip": "Fitas esticadas, sente bem para trás e suba com as pernas. Não puxe o corpo todo com os braços."
+        },
+        "extension-genoux-sol": {
+          "name": "Nórdico reverso",
+          "tip": "Ajoelhado, quadril estendido, incline o corpo para trás em bloco. Comece com pouca amplitude: exige muito dos joelhos."
+        },
+        "fentes-barre": {
+          "name": "Avanço com barra",
+          "tip": "Barra no trapézio, passo largo, joelho de trás rumo ao chão. Tronco reto, sem deixar o joelho da frente cair para dentro."
+        },
+        "fentes-arriere": {
+          "name": "Avanço para trás",
+          "tip": "Dê um passo longo para trás e desça na vertical, peso no pé da frente. Não bata o joelho no chão."
+        },
+        "fentes-arriere-halteres": {
+          "name": "Avanço para trás com halteres",
+          "tip": "Halteres ao lado do corpo, recue e empurre pelo calcanhar da frente. Não incline o tronco para um lado."
+        },
+        "fentes-marchees": {
+          "name": "Avanço caminhando",
+          "tip": "Avance alternando as pernas, joelho alinhado com o pé. Evite passos curtos demais, que sobrecarregam o joelho."
+        },
+        "fentes-marchees-halteres": {
+          "name": "Avanço caminhando com halteres",
+          "tip": "Braços estendidos, ombros baixos, encadeie os passos com controle. Não apresse a marcha quando cansar."
+        },
+        "fentes-sautees": {
+          "name": "Avanço com salto alternado",
+          "tip": "Salte, troque as pernas e aterrisse suave com os joelhos flexionados. Só faça quando o avanço comum estiver estável."
+        },
+        "fentes-smith": {
+          "name": "Avanço no Smith",
+          "tip": "Pés em passada longa sob a barra, desça na vertical. Não deixe o pé da frente perto demais, para poupar o joelho."
+        },
+        "fentes-kettlebell": {
+          "name": "Avanço com kettlebell",
+          "tip": "Kettlebell junto ao peito, cotovelos baixos, passo controlado. Não deixe a carga puxar o tronco para a frente."
+        },
+        "squat-fendu": {
+          "name": "Agachamento afundo",
+          "tip": "Pés afastados e fixos, desça o joelho de trás na vertical. Não jogue o peso na perna de trás. Troque de lado."
+        },
+        "squat-fendu-halteres": {
+          "name": "Agachamento afundo com halteres",
+          "tip": "Halteres ao lado, tronco levemente inclinado, calcanhar da frente no chão. Não balance os pesos. Troque de lado."
+        },
+        "squat-bulgare-barre": {
+          "name": "Agachamento búlgaro com barra",
+          "tip": "Pé de trás no banco, barra no trapézio, desça com controle. Exige equilíbrio: comece leve. Troque de lado."
+        },
+        "montees-banc": {
+          "name": "Subida no banco",
+          "tip": "Apoie o pé inteiro no banco e suba com essa perna. Não pegue impulso com a perna de baixo."
+        },
+        "montees-banc-halteres": {
+          "name": "Subida no banco com halteres",
+          "tip": "Halteres ao lado, suba com o tronco ereto e desça devagar. Verifique antes se o banco está firme."
+        },
+        "descente-marche": {
+          "name": "Descida lenta do degrau",
+          "tip": "Em pé no degrau, desça devagar o outro calcanhar. Mantenha o joelho alinhado com o pé. Troque de lado."
+        },
+        "saut-boite": {
+          "name": "Salto na caixa",
+          "tip": "Salte e aterrisse com os dois pés inteiros e joelhos flexíveis, depois desça andando. Escolha uma altura segura."
+        },
+        "saut-longueur": {
+          "name": "Salto em distância parado",
+          "tip": "Balance os braços, empurre forte para a frente e aterrisse com os joelhos flexionados. Não caia nos calcanhares com as pernas retas."
+        },
+        "squat-developpe-barre": {
+          "name": "Thruster com barra",
+          "tip": "Do agachamento frontal, suba e emende o desenvolvimento. Contraia o abdômen e não arqueie a lombar no alto."
+        },
+        "squat-developpe-halteres": {
+          "name": "Thruster com halteres",
+          "tip": "Halteres nos ombros, agache e empurre acima da cabeça num só movimento. Costelas baixas, sem arquear a lombar."
+        },
+        "lancer-ballon-mur": {
+          "name": "Arremesso de bola na parede",
+          "tip": "Bola no peito, agache, lance no alvo e receba já descendo. Não pegue a bola com os braços travados."
+        },
+        "epaule-barre": {
+          "name": "Power clean com barra",
+          "tip": "Costas retas, estenda o quadril com explosão e leve os cotovelos à frente. Aprenda com a barra vazia antes de pôr carga."
+        },
+        "souleve-roumain-une-jambe": {
+          "name": "Levantamento terra romeno unilateral",
+          "tip": "Incline o tronco levando a perna livre para trás, quadril paralelo ao chão. Não arredonde as costas. Troque de lado."
+        },
+        "souleve-roumain-une-jambe-haltere": {
+          "name": "Terra romeno unilateral com halter",
+          "tip": "Halter na mão oposta à perna de apoio, deslize-o junto à perna. Não abra o quadril. Troque de lado."
+        },
+        "souleve-roumain-decale": {
+          "name": "Terra romeno em B-stance",
+          "tip": "Ponta do pé de trás só apoiando, peso na perna da frente, quadril para trás. Costas retas. Troque de lado."
+        },
+        "souleve-roumain-kettlebell": {
+          "name": "Terra romeno com kettlebell",
+          "tip": "Kettlebell entre os pés, leve o quadril para trás e contraia os glúteos. Não vire agachamento nem arredonde as costas."
+        },
+        "souleve-roumain-poulie": {
+          "name": "Terra romeno na polia",
+          "tip": "De frente para a polia, leve o quadril para trás e depois à frente. Não puxe com os braços nem com a lombar."
+        },
+        "souleve-roumain-smith": {
+          "name": "Terra romeno no Smith",
+          "tip": "Barra rente às coxas, joelhos levemente flexionados, quadril bem atrás. Pare a descida antes de arredondar as costas."
+        },
+        "souleve-roumain-elastique": {
+          "name": "Terra romeno com elástico",
+          "tip": "Pise no elástico, leve o quadril para trás e suba contraindo os glúteos. Não jogue o tronco para trás no alto."
+        },
+        "souleve-jambes-tendues": {
+          "name": "Levantamento terra com pernas rígidas",
+          "tip": "Pernas quase retas, desça só enquanto as costas ficarem planas. Carga moderada: a lombar trabalha muito."
+        },
+        "good-morning-assis": {
+          "name": "Good morning sentado",
+          "tip": "Sentado, barra no trapézio, incline o tronco com as costas retas. Exige da lombar: use pouca carga e vá devagar."
+        },
+        "leg-curl-assis": {
+          "name": "Cadeira flexora",
+          "tip": "Joelhos alinhados ao eixo, rolo bem ajustado, puxe os calcanhares para baixo. Não tire o glúteo do assento."
+        },
+        "leg-curl-debout": {
+          "name": "Flexora em pé na máquina",
+          "tip": "Coxa apoiada, leve o calcanhar ao glúteo sem mexer o quadril. Controle a descida. Troque de lado."
+        },
+        "leg-curl-poulie": {
+          "name": "Flexão de joelho em pé na polia",
+          "tip": "Caneleira, mão no suporte, dobre o joelho sem avançar a coxa. Não arqueie a lombar. Troque de lado."
+        },
+        "leg-curl-elastique": {
+          "name": "Flexão de joelhos deitado com elástico",
+          "tip": "De bruços, elástico preso nos tornozelos, leve os calcanhares ao glúteo. Mantenha o quadril no chão."
+        },
+        "leg-curl-haltere": {
+          "name": "Flexora deitada com halter",
+          "tip": "De bruços no banco, prenda o halter entre os pés e suba devagar. Peça ajuda para posicionar e use pouca carga."
+        },
+        "leg-curl-ballon": {
+          "name": "Flexão de joelhos na bola suíça",
+          "tip": "Calcanhares na bola, quadril elevado, puxe-a rolando. Não deixe o quadril cair na volta."
+        },
+        "leg-curl-sangles": {
+          "name": "Flexão de joelhos na fita de suspensão",
+          "tip": "De costas, calcanhares nas fitas, quadril alto, dobre os joelhos. Glúteos firmes, sem arquear."
+        },
+        "leg-curl-glisse": {
+          "name": "Flexão de joelhos deslizando na toalha",
+          "tip": "Em piso liso, em ponte, deslize os calcanhares e traga de volta. Se for difícil, faça só a descida."
+        },
+        "nordique-ischios": {
+          "name": "Flexão nórdica",
+          "tip": "Ajoelhado, tornozelos presos, desça o corpo em bloco, com as mãos prontas. É muito intenso: poucas repetições."
+        },
+        "releve-ischios-fessiers": {
+          "name": "Elevação glúteo-isquiotibial",
+          "tip": "Coxas no apoio, dobre os joelhos para subir com o corpo alinhado. Não dobre o quadril e evolua aos poucos."
+        },
+        "pont-marche-talons": {
+          "name": "Ponte com caminhada de calcanhares",
+          "tip": "Na ponte, afaste os calcanhares em passinhos e volte. Quadril alto e estável, sem balançar."
+        },
+        "pont-long-tenu": {
+          "name": "Ponte longa isométrica",
+          "tip": "Calcanhares afastados, eleve o quadril e segure empurrando-os no chão. Costelas baixas, sem arquear, e respire."
+        },
+        "hip-thrust-machine": {
+          "name": "Elevação de quadril na máquina",
+          "tip": "Cinto sobre o quadril, queixo recolhido, empurre pelos calcanhares até alinhar. Não arqueie no alto."
+        },
+        "hip-thrust-smith": {
+          "name": "Elevação de quadril no Smith",
+          "tip": "Costas altas no banco, barra acolchoada no quadril, canelas verticais no alto. Não empurre com a lombar."
+        },
+        "hip-thrust-poids-corps": {
+          "name": "Elevação de quadril sem carga",
+          "tip": "Costas altas no banco, pés inteiros no chão, suba o quadril e contraia. Olhe à frente, sem jogar a cabeça para trás."
+        },
+        "hip-thrust-une-jambe": {
+          "name": "Elevação de quadril unilateral",
+          "tip": "Com uma perna no ar, empurre pelo calcanhar apoiado sem inclinar o quadril. Troque de lado."
+        },
+        "hip-thrust-elastique": {
+          "name": "Elevação de quadril com elástico",
+          "tip": "Elástico bem preso sobre o quadril, suba e faça uma pausa. Não deixe os joelhos se aproximarem."
+        },
+        "pont-fessier-barre": {
+          "name": "Ponte de glúteos com barra",
+          "tip": "Deitado, barra acolchoada sobre o quadril, segure e suba a pelve. Role a barra até o lugar com cuidado."
+        },
+        "pont-fessier-haltere": {
+          "name": "Ponte de glúteos com halter",
+          "tip": "Halter sobre o quadril, seguro com as duas mãos, empurre pelos calcanhares. Não suba arqueando a lombar."
+        },
+        "pont-fessier-elastique": {
+          "name": "Ponte de glúteos com elástico",
+          "tip": "Elástico acima dos joelhos, empurre-os para fora e eleve o quadril. Não deixe os joelhos fecharem."
+        },
+        "pont-fessier-tenu": {
+          "name": "Ponte de glúteos isométrica",
+          "tip": "Suba até alinhar joelhos, quadril e ombros e segure contraindo. Respire sem deixar o quadril descer."
+        },
+        "pont-grenouille": {
+          "name": "Ponte sapo",
+          "tip": "Solas unidas e joelhos abertos, eleve o quadril contraindo os glúteos. Movimento curto, sem arquear."
+        },
+        "kickback-machine": {
+          "name": "Coice de glúteo na máquina",
+          "tip": "Tronco apoiado, empurre a plataforma com o calcanhar sem girar o quadril. Não arqueie no fim. Troque de lado."
+        },
+        "kickback-elastique": {
+          "name": "Coice de glúteo com elástico",
+          "tip": "Elástico nos tornozelos, apoie as mãos e leve a perna atrás. Não incline o tronco para ir mais longe. Troque de lado."
+        },
+        "marche-pointes": {
+          "name": "Caminhada na ponta dos pés",
+          "tip": "Suba bem na ponta dos pés e dê passos curtos, com o tronco ereto. Não deixe os calcanhares caírem."
+        },
+        "marche-talons": {
+          "name": "Caminhada nos calcanhares",
+          "tip": "Levante os dedos e ande sobre os calcanhares com passos curtos. Não empine o quadril para trás."
+        },
+        "releve-pointes-mur": {
+          "name": "Elevação de tibial na parede",
+          "tip": "Costas na parede e calcanhares à frente, puxe os dedos em direção às canelas e desça devagar. Não dobre os joelhos."
+        },
+        "releve-pointes-elastique": {
+          "name": "Dorsiflexão com elástico",
+          "tip": "Sentado, com o elástico preso à frente e no pé, puxe a ponta do pé para você sem mover a perna. Troque de lado."
+        },
+        "crunch-inverse": {
+          "name": "Abdominal reverso",
+          "tip": "Deitado, joelhos dobrados, enrole a pelve em direção ao peito e desça devagar. Não use o impulso das pernas."
+        },
+        "crunch-bicyclette": {
+          "name": "Abdominal bicicleta",
+          "tip": "Leve o cotovelo ao joelho oposto enquanto estende a outra perna, sem pressa. Não puxe o pescoço."
+        },
+        "crunch-jambes-levees": {
+          "name": "Abdominal com pernas elevadas",
+          "tip": "Com as pernas no ar, esticadas ou a 90 graus, tire os ombros do chão rumo aos joelhos. Não puxe a cabeça."
+        },
+        "crunch-grenouille": {
+          "name": "Abdominal sapo",
+          "tip": "Solas unidas e joelhos abertos, tire os ombros do chão ao expirar. Mantenha o queixo afastado, sem puxar o pescoço."
+        },
+        "crunch-haltere": {
+          "name": "Abdominal com halter",
+          "tip": "Segure o halter sobre o peito e enrole a parte superior das costas. Comece leve, sem puxar com os braços."
+        },
+        "crunch-machine": {
+          "name": "Abdominal na máquina",
+          "tip": "Ajuste o banco e enrole o tronco aproximando as costelas do quadril. Não empurre o peso com os braços."
+        },
+        "crunch-ballon": {
+          "name": "Abdominal na bola suíça",
+          "tip": "Lombar apoiada na bola e pés firmes, enrole o tronco. Não arqueie demais para trás."
+        },
+        "crunch-poulie-debout": {
+          "name": "Abdominal em pé na polia alta",
+          "tip": "Corda junto à cabeça, enrole o tronco para baixo ao expirar. Quadril parado, sem puxar com os braços."
+        },
+        "touches-orteils": {
+          "name": "Abdominal tocando os pés",
+          "tip": "Pernas na vertical, leve as mãos aos pés tirando os ombros do chão. Não jogue os braços."
+        },
+        "releve-buste": {
+          "name": "Abdominal completo (sit-up)",
+          "tip": "Joelhos dobrados, suba até sentar e desça devagar. Não puxe o pescoço nem se deixe cair."
+        },
+        "releve-buste-papillon": {
+          "name": "Abdominal borboleta",
+          "tip": "Solas unidas e joelhos abertos, suba e toque os pés. Evite dar impulso brusco com os braços."
+        },
+        "releve-buste-decline": {
+          "name": "Abdominal no banco declinado",
+          "tip": "Pés presos, desça devagar e suba enrolando as costas. Evolua aos poucos para poupar a lombar."
+        },
+        "v-up": {
+          "name": "Abdominal canivete",
+          "tip": "Suba tronco e pernas juntos até tocar os pés e desça com controle. Avançado: não deixe a lombar arquear."
+        },
+        "v-up-alterne": {
+          "name": "Abdominal canivete alternado",
+          "tip": "Eleve uma perna esticada e toque o pé com a mão oposta, depois alterne. Não balance o braço."
+        },
+        "genoux-poitrine-assis": {
+          "name": "Joelhos ao peito sentado",
+          "tip": "Equilibrado sobre os glúteos, traga os joelhos ao peito e estenda as pernas. Não curve as costas."
+        },
+        "battements-jambes": {
+          "name": "Batidas de pernas",
+          "tip": "Lombar colada ao chão, bata as pernas esticadas em pequena amplitude. Suba-as mais se a lombar arquear."
+        },
+        "ciseaux-jambes": {
+          "name": "Tesoura de pernas",
+          "tip": "Com as pernas esticadas no ar, cruze-as alternando a de cima. Mantenha a lombar colada ao chão."
+        },
+        "descente-jambes-lente": {
+          "name": "Descida lenta de pernas",
+          "tip": "Partindo da vertical, desça as pernas devagar sem tirar a lombar do chão. Pare antes de arquear."
+        },
+        "releve-bassin": {
+          "name": "Elevação de quadril pernas ao alto",
+          "tip": "Pernas para o teto, tire um pouco o quadril do chão empurrando os calcanhares para cima. Não balance."
+        },
+        "position-creuse": {
+          "name": "Posição de canoa (hollow hold)",
+          "tip": "Lombar no chão, ombros e pernas elevados, braços atrás da cabeça. Dobre os joelhos se a lombar arquear."
+        },
+        "bascule-creuse": {
+          "name": "Balanço em canoa (hollow rock)",
+          "tip": "Mantenha o corpo em forma de canoa e balance como um bloco. Não dobre o quadril; domine antes a posição parada."
+        },
+        "insecte-mort": {
+          "name": "Inseto morto (dead bug)",
+          "tip": "De costas, estenda um braço e a perna oposta sem tirar a lombar do chão e alterne. Vá devagar."
+        },
+        "gainage-bras-tendus": {
+          "name": "Prancha alta",
+          "tip": "Mãos sob os ombros, corpo alinhado, abdômen e glúteos firmes. Não deixe o quadril cair."
+        },
+        "gainage-jambe-levee": {
+          "name": "Prancha com uma perna elevada",
+          "tip": "Na prancha, eleve um pé à altura do quadril sem girar a pelve. Não arqueie. Troque de lado."
+        },
+        "gainage-touches-epaules": {
+          "name": "Prancha com toque no ombro",
+          "tip": "Na prancha alta com pés afastados, toque o ombro oposto. Não deixe o quadril balançar."
+        },
+        "gainage-ouvertures": {
+          "name": "Prancha com polichinelo de pernas",
+          "tip": "Na prancha, abra e feche os pés com pequenos saltos. Mantenha o quadril estável, sem quicar."
+        },
+        "gainage-long-levier": {
+          "name": "Prancha com cotovelos à frente",
+          "tip": "Apoie os cotovelos bem à frente dos ombros e contraia os glúteos. Pare se a lombar afundar."
+        },
+        "gainage-contracte": {
+          "name": "Prancha RKC",
+          "tip": "Sobre os antebraços, contraia punhos, abdômen e glúteos ao máximo, puxando os cotovelos para os pés. Tempo curto."
+        },
+        "gainage-leste": {
+          "name": "Prancha com peso",
+          "tip": "Peça para colocarem uma anilha sobre o quadril, não na lombar. Reduza a carga se as costas cederem."
+        },
+        "gainage-ballon": {
+          "name": "Prancha na bola suíça",
+          "tip": "Antebraços na bola, corpo reto e pés afastados para equilibrar. Não deixe a lombar ceder."
+        },
+        "cercles-ballon": {
+          "name": "Círculos na bola em prancha",
+          "tip": "Em prancha sobre a bola, desenhe pequenos círculos com os antebraços. Mantenha o quadril parado."
+        },
+        "gainage-ours": {
+          "name": "Prancha do urso",
+          "tip": "Em quatro apoios, tire os joelhos do chão por poucos centímetros, costas retas. Não suba o quadril."
+        },
+        "gainage-scie": {
+          "name": "Prancha serrote",
+          "tip": "Nos antebraços, pés sobre uma toalha, deslize o corpo para frente e para trás. Reduza se a lombar arquear."
+        },
+        "gainage-inverse": {
+          "name": "Prancha invertida isométrica",
+          "tip": "Mãos sob os ombros, dedos para os pés, suba o quadril em linha reta. Não force ombros nem pescoço."
+        },
+        "groupe-glisse": {
+          "name": "Encolhimento deslizante com toalha",
+          "tip": "Na prancha alta com os pés numa toalha, leve os joelhos ao peito. Ombros sempre sobre as mãos."
+        },
+        "pike-sangles": {
+          "name": "Pike na fita de suspensão",
+          "tip": "Pés nas alças, suba o quadril com pernas esticadas e volte à prancha. Avançado: ombros e costas firmes."
+        },
+        "roue-abdos-debout": {
+          "name": "Roda abdominal em pé",
+          "tip": "Em pé, role bem à frente com o abdômen firme e volte. Muito avançado: nunca deixe a lombar ceder."
+        },
+        "releve-genoux-suspendu": {
+          "name": "Elevação de joelhos na barra",
+          "tip": "Pendurado na barra, leve os joelhos ao peito enrolando a pelve. Evite balançar."
+        },
+        "releve-pieds-barre": {
+          "name": "Pés à barra",
+          "tip": "Pendurado, leve os pés até a barra e desça com controle. Avançado: ombros ativos e sem trancos."
+        },
+        "releve-jambes-chaise-romaine": {
+          "name": "Elevação de pernas na cadeira romana",
+          "tip": "Costas no encosto e antebraços apoiados, suba as pernas enrolando a pelve. Não afunde os ombros."
+        },
+        "releve-jambes-poulie": {
+          "name": "Joelhos ao peito na polia baixa",
+          "tip": "Deitado com tornozeleiras, leve os joelhos ao peito. Controle a volta sem arquear a lombar."
+        },
+        "equerre-sol": {
+          "name": "L-sit no chão",
+          "tip": "Mãos ao lado do quadril, empurre o chão e erga glúteos e pernas. Comece de joelhos dobrados e poupe os punhos."
+        },
+        "equerre-suspendue": {
+          "name": "L-sit suspenso na barra",
+          "tip": "Pendurado, mantenha as pernas na horizontal e os ombros para baixo. Dobre os joelhos se estiver difícil."
+        },
+        "drapeau-dragon": {
+          "name": "Bandeira do dragão",
+          "tip": "Segure o banco atrás da cabeça e desça o corpo em bloco. Muito avançado: apoie o alto das costas, nunca o pescoço."
+        },
+        "aspiration-ventre": {
+          "name": "Vácuo abdominal",
+          "tip": "Solte todo o ar, puxe o umbigo em direção à coluna e segure. Não force: respire quando precisar."
+        },
+        "chenille": {
+          "name": "Caminhada da lagarta",
+          "tip": "Em pé, apoie as mãos e caminhe com elas até a prancha e volte. Dobre os joelhos se precisar."
+        },
+        "pallof-poulie": {
+          "name": "Pallof press na polia",
+          "tip": "De lado para a polia, estenda os braços à frente do peito sem deixar o tronco girar. Troque de lado."
+        },
+        "pallof-elastique": {
+          "name": "Pallof press com elástico",
+          "tip": "Elástico preso ao lado, empurre as mãos à frente e faça uma pausa. Resista à rotação. Troque de lado."
+        },
+        "gainage-lateral-genoux": {
+          "name": "Prancha lateral de joelhos",
+          "tip": "Cotovelo sob o ombro e joelhos no chão, eleve o quadril. Não o deixe ir para trás. Troque de lado."
+        },
+        "gainage-lateral-dynamique": {
+          "name": "Prancha lateral com descida de quadril",
+          "tip": "Na prancha lateral, desça o quadril em direção ao chão e suba. Ombro estável. Troque de lado."
+        },
+        "gainage-lateral-jambe-levee": {
+          "name": "Prancha lateral isométrica de perna alta",
+          "tip": "Na prancha lateral, eleve a perna de cima sem girar o quadril. Avançado: ombro firme. Troque de lado."
+        },
+        "gainage-lateral-rotation": {
+          "name": "Prancha lateral com rotação",
+          "tip": "Na prancha lateral, passe o braço livre por baixo do tronco e abra para o teto. Quadril alto. Troque de lado."
+        },
+        "crunch-oblique": {
+          "name": "Abdominal cruzado",
+          "tip": "Leve um ombro em direção ao joelho oposto, o outro fica no chão. Não puxe a cabeça. Troque de lado."
+        },
+        "crunch-oblique-debout": {
+          "name": "Abdominal lateral em pé",
+          "tip": "Em pé, suba o joelho pela lateral e desça o cotovelo do mesmo lado. Não se incline para a frente. Troque de lado."
+        },
+        "touches-talons": {
+          "name": "Toque nos calcanhares",
+          "tip": "Joelhos dobrados e ombros pouco elevados, toque um calcanhar e depois o outro. Mantenha o pescoço relaxado."
+        },
+        "essuie-glaces-sol": {
+          "name": "Limpador de para-brisa no chão",
+          "tip": "Braços abertos, incline as pernas devagar de um lado ao outro. Dobre os joelhos para proteger a lombar."
+        },
+        "essuie-glaces-suspendu": {
+          "name": "Limpador de para-brisa na barra",
+          "tip": "Pendurado com as pernas erguidas, leve-as de um lado ao outro. Muito avançado: exige ombros fortes; pare se doer."
+        },
+        "releve-genoux-oblique": {
+          "name": "Elevação oblíqua de joelhos na barra",
+          "tip": "Pendurado, leve os joelhos em direção a um ombro e depois ao outro. Evite impulso e balanço."
+        },
+        "flexion-laterale-haltere": {
+          "name": "Flexão lateral com halter",
+          "tip": "Com um só halter, incline-se para o lado dele e volte. Não tombe para a frente. Troque de lado."
+        },
+        "flexion-laterale-poulie": {
+          "name": "Flexão lateral na polia",
+          "tip": "De lado para a polia baixa, endireite o tronco contra a carga sem girar. Comece leve. Troque de lado."
+        },
+        "flexion-laterale-banc": {
+          "name": "Flexão lateral no banco romano",
+          "tip": "Quadril no apoio e pés presos, desça de lado e suba. Devagar e sem torcer. Troque de lado."
+        },
+        "rotation-poulie": {
+          "name": "Rotação de tronco na polia",
+          "tip": "Braços quase esticados na altura do peito, gire o tronco pivotando o pé de trás. Não force a lombar. Troque de lado."
+        },
+        "bucheron-inverse-poulie": {
+          "name": "Lenhador de baixo para cima na polia",
+          "tip": "Puxe na diagonal do quadril ao ombro oposto, girando os pés. Costas retas. Troque de lado."
+        },
+        "bucheron-elastique": {
+          "name": "Lenhador com elástico",
+          "tip": "Elástico preso no alto, puxe na diagonal até o quadril oposto. Controle a volta. Troque de lado."
+        },
+        "bucheron-haltere": {
+          "name": "Lenhador com halter",
+          "tip": "Com as duas mãos, leve o halter de um ombro ao joelho oposto. Flexione as pernas, não as costas. Troque de lado."
+        },
+        "rotation-landmine": {
+          "name": "Rotação landmine",
+          "tip": "Segure a ponta da barra e faça um arco de um quadril ao outro, girando os pés. Carga leve e abdômen firme."
+        },
+        "rotation-machine": {
+          "name": "Rotação de tronco na máquina",
+          "tip": "Ajuste a amplitude e gire o tronco sem trancos, quadril fixo. Não exagere na carga."
+        },
+        "rotation-russe-lestee": {
+          "name": "Rotação russa com halter",
+          "tip": "Incline o tronco com a coluna reta e leve o halter de um lado ao outro, girando os ombros. Comece leve."
+        },
+        "rotation-lancer-ballon": {
+          "name": "Arremesso rotacional de medicine ball",
+          "tip": "De lado para a parede, carregue o quadril de trás e lance girando. Receba com joelhos soltos. Troque de lado."
+        },
+        "tractions-scapulaires": {
+          "name": "Barra fixa escapular",
+          "tip": "Pendurado com os braços estendidos, abaixe os ombros para subir um pouco o corpo. Não dobre os cotovelos nem balance."
+        },
+        "tirage-scapulaire-poulie": {
+          "name": "Puxada escapular na polia alta",
+          "tip": "Braços estendidos, afaste os ombros das orelhas e volte devagar. Não puxe com os cotovelos."
+        },
+        "tirage-haut-barre": {
+          "name": "Puxada alta explosiva com barra",
+          "tip": "Impulsione com pernas e quadril e suba a barra com os cotovelos altos. Mantenha as costas retas e comece leve."
+        },
+        "marche-bras-tendus": {
+          "name": "Caminhada com halteres acima da cabeça",
+          "tip": "Braços estendidos, abdômen firme e passos curtos. Não arqueie a lombar e use uma carga moderada."
+        },
+        "curl-poignets-barre": {
+          "name": "Rosca de punho com barra",
+          "tip": "Antebraços nas coxas ou no banco, palmas para cima, flexione os punhos. Não tire os antebraços do apoio."
+        },
+        "curl-poignets-dos": {
+          "name": "Rosca de punho por trás das costas",
+          "tip": "Em pé, barra atrás das coxas e palmas para trás, flexione os punhos. Não eleve os ombros."
+        },
+        "curl-poignets-poulie": {
+          "name": "Rosca de punho na polia",
+          "tip": "De frente para a polia baixa, antebraços apoiados e palmas para cima, flexione os punhos. Controle a volta."
+        },
+        "extension-poignets-halteres": {
+          "name": "Extensão de punho com halteres",
+          "tip": "Antebraços apoiados e palmas para baixo, eleve o dorso das mãos. Use pouco peso e não mexa os cotovelos."
+        },
+        "extension-poignets-barre": {
+          "name": "Extensão de punho com barra",
+          "tip": "Barra com as palmas para baixo e antebraços apoiados, eleve os punhos devagar. Não use impulso."
+        },
+        "extension-poignets-elastique": {
+          "name": "Extensão de punho com elástico",
+          "tip": "Prenda o elástico sob o pé, antebraço na coxa, palma para baixo. Suba a mão sem tirar o braço. Troque de lado."
+        },
+        "curl-inverse-barre": {
+          "name": "Rosca inversa com barra",
+          "tip": "Pegada pronada, cotovelos junto ao corpo, suba a barra com os punhos retos. Não balance o tronco."
+        },
+        "curl-inverse-halteres": {
+          "name": "Rosca inversa com halteres",
+          "tip": "Palmas para baixo, suba os halteres sem abrir os cotovelos. Não deixe os punhos caírem no alto."
+        },
+        "curl-inverse-poulie": {
+          "name": "Rosca inversa na polia",
+          "tip": "De frente para a polia baixa, palmas para baixo, flexione os cotovelos. Não jogue o tronco para trás."
+        },
+        "rotation-poignet-haltere": {
+          "name": "Pronação e supinação com halter",
+          "tip": "Antebraço apoiado, gire devagar a palma para cima e para baixo. Evite carga pesada. Troque de lado."
+        },
+        "inclinaison-poignet-haltere": {
+          "name": "Desvio de punho com halter",
+          "tip": "Braço ao lado do corpo, segure o halter por uma ponta e incline o punho. Não dobre o cotovelo. Troque de lado."
+        },
+        "rouleau-poignets": {
+          "name": "Rolo de punho",
+          "tip": "Enrole a corda alternando as mãos e desenrole devagar. Não deixe os ombros subirem."
+        },
+        "pince-haltere": {
+          "name": "Pinça segurando o halter pela ponta",
+          "tip": "Segure a ponta do halter com os dedos e fique ereto. Não deixe os pés embaixo do peso."
+        },
+        "pince-main": {
+          "name": "Alicate de mão (hand grip)",
+          "tip": "Feche o hand grip por completo e abra devagar. Punho reto, sem soltar de repente."
+        },
+        "extension-doigts-elastique": {
+          "name": "Abertura dos dedos com elástico",
+          "tip": "Passe o elástico em volta dos dedos e abra-os ao máximo. Feche devagar sem mexer o punho."
+        },
+        "tenue-barre": {
+          "name": "Sustentação estática com barra",
+          "tip": "Em pé, barra à frente das coxas e braços estendidos, aperte forte. Não arqueie as costas e apoie antes de soltar."
+        },
+        "suspension-serviette": {
+          "name": "Suspensão na toalha",
+          "tip": "Passe uma toalha na barra, segure as duas pontas e fique pendurado com ombros ativos. Confira se ela aguenta."
+        },
+        "suspension-une-main": {
+          "name": "Suspensão com um braço",
+          "tip": "Ombro baixo e ativo, corpo firme, sem girar. É avançado: pare se o ombro incomodar. Troque de lado."
+        },
+        "marche-fermier-kettlebell": {
+          "name": "Caminhada do fazendeiro com kettlebells",
+          "tip": "Um kettlebell em cada mão, ombros baixos, caminhe ereto em passos firmes. Não arredonde as costas ao erguê-los."
+        },
+        "marche-fermier-trap-bar": {
+          "name": "Caminhada do fazendeiro com trap bar",
+          "tip": "Fique no centro, levante com as pernas e caminhe ereto. Vire devagar para a barra não bater nas pernas."
+        },
+        "pompes-doigts": {
+          "name": "Flexão na ponta dos dedos",
+          "tip": "Dedos afastados e levemente curvados, corpo alinhado. Comece de joelhos e não deixe os dedos cederem."
+        },
+        "adduction-poulie": {
+          "name": "Adução de quadril na polia",
+          "tip": "Caneleira na perna do lado da polia, cruze-a à frente da outra. Não incline o tronco. Troque de lado."
+        },
+        "adduction-elastique": {
+          "name": "Adução de quadril com elástico",
+          "tip": "Elástico preso baixo no tornozelo, leve a perna estendida para dentro e controle a volta. Troque de lado."
+        },
+        "squat-sumo-barre": {
+          "name": "Agachamento sumô com barra",
+          "tip": "Pés bem afastados e pontas para fora, empurre os joelhos para fora. Costas retas e comece leve."
+        },
+        "squat-sumo-kettlebell": {
+          "name": "Agachamento sumô com kettlebell",
+          "tip": "Kettlebell entre as pernas, desça com o peito aberto. Não deixe os joelhos caírem para dentro."
+        },
+        "squat-sumo": {
+          "name": "Agachamento sumô sem carga",
+          "tip": "Pés afastados e pontas para fora, desça abrindo os joelhos. Mantenha os calcanhares no chão."
+        },
+        "squat-sumo-saute": {
+          "name": "Agachamento sumô com salto",
+          "tip": "Desça com os pés afastados, salte e amorteça com os joelhos flexionados. Não aterrisse de pernas rígidas."
+        },
+        "squat-cosaque": {
+          "name": "Agachamento cossaco",
+          "tip": "Pernas bem abertas, flexione um lado com a outra estendida. Alterne os lados sem forçar a amplitude."
+        },
+        "squat-cosaque-haltere": {
+          "name": "Agachamento cossaco com halter",
+          "tip": "Halter junto ao peito, desloque-se para um lado com o calcanhar no chão. Não arredonde as costas. Troque de lado."
+        },
+        "fentes-laterales": {
+          "name": "Avanço lateral",
+          "tip": "Passo largo para o lado, quadril para trás e a outra perna estendida. Joelho alinhado ao pé. Troque de lado."
+        },
+        "fentes-laterales-halteres": {
+          "name": "Avanço lateral com halteres",
+          "tip": "Um halter em cada mão, passo para o lado, tronco um pouco inclinado e costas retas. Empurre para voltar. Troque de lado."
+        },
+        "glisse-laterale": {
+          "name": "Avanço lateral deslizante",
+          "tip": "Com um pé sobre a toalha, deslize-o para o lado flexionando a outra perna e traga de volta. Troque de lado."
+        },
+        "gainage-copenhague-genou": {
+          "name": "Prancha Copenhague com joelho apoiado",
+          "tip": "Joelho de cima no banco, cotovelo sob o ombro, eleve o quadril. Pare se doer a virilha. Troque de lado."
+        },
+        "gainage-copenhague": {
+          "name": "Prancha Copenhague",
+          "tip": "Pé de cima no banco, corpo alinhado, quadril alto. Exige muito da virilha: evolua aos poucos. Troque de lado."
+        },
+        "serrage-ballon": {
+          "name": "Aperto de bola entre os joelhos",
+          "tip": "Deitado ou sentado, aperte a bola entre os joelhos sem prender a respiração. Não arqueie as costas."
+        },
+        "ouverture-jambes-allonge": {
+          "name": "Abertura de pernas deitado",
+          "tip": "Pernas para o teto, abra e feche com controle. Mantenha a lombar no chão e não force a abertura."
+        },
+        "rameur": {
+          "name": "Remo ergômetro",
+          "tip": "Empurre primeiro com as pernas, depois incline o tronco e puxe até as costelas. Não arredonde as costas."
+        },
+        "velo-salle": {
+          "name": "Bicicleta ergométrica",
+          "tip": "Ajuste o selim na altura do quadril e pedale redondo. Não desabe sobre o guidão."
+        },
+        "velo-air": {
+          "name": "Air bike",
+          "tip": "Empurre e puxe as alavancas enquanto pedala, tronco firme. Aumente o ritmo aos poucos, sem explodir de início."
+        },
+        "tapis-course": {
+          "name": "Corrida na esteira",
+          "tip": "Corra ereto no meio da esteira, pisando leve abaixo do quadril. Não se segure nas barras."
+        },
+        "marche-inclinee": {
+          "name": "Caminhada inclinada na esteira",
+          "tip": "Aumente a inclinação e caminhe empurrando com os glúteos, sem se segurar. Não se incline demais à frente."
+        },
+        "elliptique": {
+          "name": "Elíptico",
+          "tip": "Pés inteiros nos pedais e use também os braços. Fique ereto, sem apoiar o peso nas alças."
+        },
+        "escalier-machine": {
+          "name": "Simulador de escada",
+          "tip": "Apoie o pé inteiro no degrau e empurre pelo calcanhar, ereto. Não descarregue o peso nos corrimãos."
+        },
+        "ski-ergometre": {
+          "name": "Ergômetro de esqui",
+          "tip": "Puxe as manoplas até as coxas dobrando o quadril, abdômen firme. Não arredonde a lombar."
+        },
+        "cordes-ondulatoires": {
+          "name": "Corda naval",
+          "tip": "Joelhos flexionados e costas retas, faça ondas rápidas com os braços. Não encolha os ombros e respire."
+        },
+        "poussee-traineau": {
+          "name": "Empurrada de trenó",
+          "tip": "Corpo inclinado e firme, braços sólidos, empurre com passadas fortes. Não deixe as costas cederem."
+        },
+        "grimpeur": {
+          "name": "Escalador",
+          "tip": "Em prancha, mãos sob os ombros, traga os joelhos alternadamente. Não levante o quadril."
+        },
+        "grimpeur-croise": {
+          "name": "Escalador cruzado",
+          "tip": "Em prancha, leve cada joelho ao cotovelo oposto. Ombros sobre as mãos e quadril estável."
+        },
+        "jumping-jacks": {
+          "name": "Polichinelo",
+          "tip": "Salte afastando as pernas e subindo os braços, depois volte. Aterrisse suave na ponta dos pés."
+        },
+        "montees-genoux": {
+          "name": "Corrida com joelhos altos",
+          "tip": "Corra no lugar elevando os joelhos à altura do quadril, braços ativos. Não se incline para trás."
+        },
+        "talons-fesses": {
+          "name": "Corrida com calcanhar no glúteo",
+          "tip": "Corra no lugar levando os calcanhares ao glúteo, joelhos para baixo. Não dobre o tronco."
+        },
+        "sauts-patineur": {
+          "name": "Saltos do patinador",
+          "tip": "Salte de uma perna à outra para os lados, pousando com o joelho solto. Não o deixe cair para dentro."
+        },
+        "saut-etoile": {
+          "name": "Salto estrela",
+          "tip": "Flexione e salte abrindo braços e pernas em estrela. Aterrisse com os pés próximos e joelhos flexionados."
+        },
+        "sprints": {
+          "name": "Tiros curtos",
+          "tip": "Aqueça antes, depois acelere forte com leve inclinação e braços ativos. Desacelere aos poucos."
+        },
+        "navettes": {
+          "name": "Corrida de vai e vem",
+          "tip": "Corra entre duas marcas e abaixe o quadril para frear e virar. Não gire com a perna travada."
+        },
+        "montee-escaliers": {
+          "name": "Subida de escadas",
+          "tip": "Apoie bem o pé em cada degrau, ereto e com os braços no ritmo. Desça caminhando, sem pular degraus."
+        },
+        "boxe-vide": {
+          "name": "Boxe na sombra",
+          "tip": "Em guarda, golpeie girando quadril e pés e volte rápido ao queixo. Não trave os cotovelos."
+        },
+        "marche-ours": {
+          "name": "Caminhada do urso",
+          "tip": "Sobre mãos e pés com joelhos rente ao chão, avance mão e pé opostos. Costas retas e quadril baixo."
+        },
+        "marche-crabe": {
+          "name": "Caminhada do caranguejo",
+          "tip": "Mãos atrás e quadril elevado, avance mão e pé opostos. Pare se ombros ou punhos incomodarem."
+        },
+        "burpees-sans-saut": {
+          "name": "Burpee sem salto",
+          "tip": "Apoie as mãos, leve um pé de cada vez para trás, volte e levante. Não deixe o quadril cair."
+        },
+        "burpees-traction": {
+          "name": "Burpee com barra fixa",
+          "tip": "Faça um burpee sob a barra, salte para agarrá-la e puxe. Firme a pegada antes e evite balançar."
+        },
+        "burpees-halteres": {
+          "name": "Man maker com halteres",
+          "tip": "Flexão, remada com cada braço, levante e desenvolva. É avançado: carga leve e costas firmes."
+        },
+        "frappe-ballon-sol": {
+          "name": "Arremesso de medicine ball no chão",
+          "tip": "Eleve a bola e bata-a no chão agachando. Pegue-a com as costas retas e cuidado com o quique."
+        },
+        "coups-pied-sac": {
+          "name": "Chutes no saco",
+          "tip": "Gire o pé de apoio, encaixe o quadril e bata com a canela. Não trave o joelho. Troque de lado."
+        },
+        "genoux-sac": {
+          "name": "Joelhadas no saco",
+          "tip": "Segure o saco e suba o joelho projetando o quadril, na ponta do pé de apoio. Não baixe a cabeça. Troque de lado."
+        },
+        "corde-genoux-hauts": {
+          "name": "Pular corda com joelhos altos",
+          "tip": "Alterne os joelhos na altura do quadril, girando a corda com os punhos. Fique ereto, sem bater os calcanhares."
+        },
+        "corde-double-tour": {
+          "name": "Salto duplo na corda",
+          "tip": "Salte um pouco mais alto, corpo reto, e gire a corda duas vezes com os punhos. Domine antes o salto simples."
+        },
+        "yoga-respiration-ventre": {
+          "name": "Respiração abdominal",
+          "tip": "Deitado, mãos na barriga, inspire pelo nariz deixando-a subir. Não force nem eleve os ombros."
+        },
+        "yoga-angle-lateral-torsion": {
+          "name": "Ângulo lateral em torção",
+          "tip": "No avanço, apoie o cotovelo oposto por fora do joelho da frente e abra o peito. Não force a lombar. Troque de lado."
+        },
+        "yoga-triangle-torsion": {
+          "name": "Triângulo em torção",
+          "tip": "Pernas estendidas, mão oposta ao lado do pé da frente e o outro braço para cima. Use um bloco em vez de arredondar as costas. Troque de lado."
+        },
+        "yoga-pyramide": {
+          "name": "Postura da pirâmide",
+          "tip": "Passo curto, pernas estendidas e quadril de frente: incline o tronco sobre a perna da frente com as costas longas. Não trave o joelho. Troque de lado."
+        },
+        "yoga-grand-angle-debout": {
+          "name": "Flexão em pé com pernas afastadas",
+          "tip": "Pés bem afastados e paralelos, incline-se a partir do quadril e apoie as mãos. Leve o peso à frente sem arredondar as costas."
+        },
+        "yoga-deesse": {
+          "name": "Postura da deusa",
+          "tip": "Pés afastados e pontas para fora, flexione os joelhos na direção dos dedos. Não deixe os joelhos caírem para dentro."
+        },
+        "yoga-guirlande": {
+          "name": "Postura da guirlanda",
+          "tip": "Agache com os calcanhares no chão, cotovelos na parte interna dos joelhos e costas longas. Se os calcanhares subirem, apoie numa manta."
+        },
+        "yoga-chaise-torsion": {
+          "name": "Cadeira em torção",
+          "tip": "Joelhos flexionados e juntos, palmas unidas, cotovelo por fora do joelho oposto. Mantenha os joelhos alinhados. Troque de lado."
+        },
+        "yoga-fente-haute": {
+          "name": "Avanço alto",
+          "tip": "Joelho da frente sobre o tornozelo, calcanhar de trás elevado, braços para cima. Encaixe a pelve para não arquear a lombar. Troque de lado."
+        },
+        "yoga-fente-torsion": {
+          "name": "Avanço baixo com torção",
+          "tip": "Joelho de trás no chão, mão oposta ao lado do pé e abra o outro braço. Gire pela parte alta das costas, sem forçar a lombar. Troque de lado."
+        },
+        "yoga-lezard": {
+          "name": "Postura do lagarto",
+          "tip": "As duas mãos por dentro do pé da frente, baixe o quadril e apoie os antebraços se puder. Não force o joelho para fora. Troque de lado."
+        },
+        "yoga-demi-grand-ecart": {
+          "name": "Meio espacate",
+          "tip": "Joelho de trás no chão, estenda a perna da frente e incline com as costas retas, quadril sobre o joelho. Não trave o joelho. Troque de lado."
+        },
+        "yoga-grand-ecart": {
+          "name": "Espacate frontal",
+          "tip": "Deslize bem aos poucos, quadril de frente e mãos em blocos. Postura avançada: nunca force até doer. Troque de lado."
+        },
+        "yoga-demi-lune": {
+          "name": "Meia-lua",
+          "tip": "Apoiado numa perna e numa mão, eleve a outra perna à altura do quadril e abra o peito. Não trave o joelho de apoio. Troque de lado."
+        },
+        "yoga-demi-lune-torsion": {
+          "name": "Meia-lua em torção",
+          "tip": "Apoie a mão oposta à perna de base, quadril nivelado e o outro braço para o alto. Use um bloco se as costas arredondarem. Troque de lado."
+        },
+        "yoga-demi-lune-arc": {
+          "name": "Meia-lua segurando o pé",
+          "tip": "Da meia-lua, dobre a perna de cima, segure o pé e empurre-o contra a mão. Abra sem forçar lombar ou ombro. Troque de lado."
+        },
+        "yoga-aigle": {
+          "name": "Postura da águia",
+          "tip": "Cruze uma coxa sobre a outra, entrelace os braços e sente um pouco. Não torça o joelho de apoio. Troque de lado."
+        },
+        "yoga-danseur": {
+          "name": "Postura do dançarino",
+          "tip": "Segure o tornozelo atrás, empurre o pé contra a mão e incline o tronco. Suba aos poucos sem comprimir a lombar. Troque de lado."
+        },
+        "yoga-main-gros-orteil": {
+          "name": "Mão no dedão em pé",
+          "tip": "Segure o dedão e estenda a perna à frente, coluna ereta. Flexione o joelho ou use uma faixa em vez de curvar as costas. Troque de lado."
+        },
+        "yoga-grand-ecart-debout": {
+          "name": "Espacate em pé",
+          "tip": "Incline-se, mãos no chão, e eleve uma perna para o teto. Mantenha o joelho de apoio solto sem forçar a altura. Troque de lado."
+        },
+        "yoga-oiseau-paradis": {
+          "name": "Ave-do-paraíso",
+          "tip": "Entrelace os braços sob uma coxa, levante na outra perna e estenda. Avançada: suba devagar e proteja o ombro. Troque de lado."
+        },
+        "yoga-equilibre-orteils": {
+          "name": "Equilíbrio agachado na ponta dos pés",
+          "tip": "Agachado na ponta dos pés, sente sobre os calcanhares com as palmas unidas. Apoie os dedos se os joelhos incomodarem."
+        },
+        "yoga-planche": {
+          "name": "Postura da prancha",
+          "tip": "Mãos sob os ombros, corpo alinhado da cabeça aos calcanhares, empurre o chão. Não deixe o quadril cair."
+        },
+        "yoga-chaturanga": {
+          "name": "Chaturanga",
+          "tip": "Da prancha, desça com os cotovelos junto às costelas até o ângulo reto. Apoie os joelhos se os ombros afundarem."
+        },
+        "yoga-huit-points": {
+          "name": "Saudação em oito pontos",
+          "tip": "Apoie joelhos, depois peito e queixo entre as mãos, quadril elevado. Não coloque peso no queixo nem no pescoço."
+        },
+        "yoga-planche-laterale": {
+          "name": "Prancha lateral do yoga",
+          "tip": "Sobre uma mão e a borda do pé, eleve o quadril e o outro braço. Apoie um joelho se o punho ou ombro cansar. Troque de lado."
+        },
+        "yoga-planche-laterale-jambe": {
+          "name": "Prancha lateral com perna elevada",
+          "tip": "Na prancha lateral, segure o dedão de cima e estenda a perna. Avançada: domine antes a versão básica. Troque de lado."
+        },
+        "yoga-dauphin": {
+          "name": "Postura do golfinho",
+          "tip": "Antebraços no chão, cotovelos sob os ombros, eleve o quadril. Dobre os joelhos em vez de afundar o pescoço."
+        },
+        "yoga-planche-dauphin": {
+          "name": "Prancha do golfinho",
+          "tip": "Sobre os antebraços, cotovelos sob os ombros, contraia o abdômen e alongue o pescoço. Pare antes de a lombar ceder."
+        },
+        "yoga-planche-inversee": {
+          "name": "Prancha invertida",
+          "tip": "Sentado, mãos atrás do quadril, eleve a pelve com as pernas estendidas. Não solte a cabeça se o pescoço for sensível."
+        },
+        "yoga-table-inversee": {
+          "name": "Mesa invertida",
+          "tip": "Mãos atrás e pés no chão, eleve o quadril até a linha dos joelhos. Empurre com as mãos sem encolher os ombros."
+        },
+        "yoga-chien-trois-pattes": {
+          "name": "Cão de três patas",
+          "tip": "Do cão olhando para baixo, eleve uma perna alinhada às costas. Quadril nivelado e as duas mãos ativas. Troque de lado."
+        },
+        "yoga-chien-torsion": {
+          "name": "Cão olhando para baixo em torção",
+          "tip": "No cão olhando para baixo, dobre os joelhos e leve uma mão ao tornozelo oposto. Mantenha firme o ombro de apoio. Troque de lado."
+        },
+        "yoga-chose-sauvage": {
+          "name": "Postura selvagem",
+          "tip": "Do cão de três patas, vire o pé para trás e abra o peito. Com cuidado: o ombro de apoio trabalha muito. Troque de lado."
+        },
+        "yoga-chien-tete-en-haut": {
+          "name": "Cão olhando para cima",
+          "tip": "Braços estendidos, coxas fora do chão, peito à frente e ombros baixos. Não comprima a lombar."
+        },
+        "yoga-sphinx": {
+          "name": "Postura da esfinge",
+          "tip": "De bruços sobre os antebraços, cotovelos sob os ombros, leve o peito à frente. Arqueie com suavidade, sem trancos."
+        },
+        "yoga-sauterelle": {
+          "name": "Postura do gafanhoto",
+          "tip": "De bruços, eleve peito, braços e pernas, alongando-se. Olhe para o chão para não forçar o pescoço."
+        },
+        "yoga-demi-grenouille": {
+          "name": "Meia rã",
+          "tip": "De bruços sobre um antebraço, dobre uma perna e aproxime o pé do quadril. Pare se o joelho incomodar. Troque de lado."
+        },
+        "yoga-arc": {
+          "name": "Postura do arco",
+          "tip": "De bruços, segure os tornozelos e empurre os pés para trás para subir. Suba devagar e poupe a lombar."
+        },
+        "yoga-chameau": {
+          "name": "Postura do camelo",
+          "tip": "De joelhos, mãos na lombar e depois nos calcanhares, quadril à frente. Não jogue a cabeça para trás e proteja a lombar."
+        },
+        "yoga-pont": {
+          "name": "Postura da ponte",
+          "tip": "Deitado, pés na largura do quadril, eleve a pelve. Mantenha o pescoço longo e nunca vire a cabeça."
+        },
+        "yoga-roue": {
+          "name": "Postura da roda",
+          "tip": "Mãos ao lado das orelhas, empurre com pés e mãos. Avançada: aqueça ombros e costas e desça com o queixo recolhido."
+        },
+        "yoga-poisson": {
+          "name": "Postura do peixe",
+          "tip": "De costas, apoie os antebraços e abra o peito, topo da cabeça tocando de leve. O peso fica nos cotovelos, não no pescoço."
+        },
+        "yoga-heros-couche": {
+          "name": "Herói reclinado",
+          "tip": "Sentado entre os calcanhares, deite para trás sobre os cotovelos ou uma almofada. Pare se joelhos ou lombar incomodarem."
+        },
+        "yoga-petit-tonnerre": {
+          "name": "Pequeno raio",
+          "tip": "De joelhos, arqueie para trás até apoiar a cabeça, mãos nas coxas. Muito avançada: aprenda com um professor sem pesar no pescoço."
+        },
+        "yoga-pigeon-roi-genoux": {
+          "name": "Pombo ajoelhado",
+          "tip": "De joelhos, arqueie fundo e alcance os calcanhares, cotovelos no chão. Só para avançados: proteja a lombar."
+        },
+        "yoga-baton": {
+          "name": "Postura do bastão",
+          "tip": "Sentado com as pernas estendidas, mãos ao lado do quadril, alongue a coluna e flexione os pés. Não desabe na pelve."
+        },
+        "yoga-papillon": {
+          "name": "Postura da borboleta",
+          "tip": "Solas unidas, cresça a coluna e deixe os joelhos descerem. Nunca empurre os joelhos para forçar."
+        },
+        "yoga-tete-au-genou": {
+          "name": "Cabeça no joelho",
+          "tip": "Uma perna estendida e outra dobrada, leve o peito em direção ao pé. Busque costas longas, não a testa no joelho. Troque de lado."
+        },
+        "yoga-tete-au-genou-torsion": {
+          "name": "Cabeça no joelho em torção",
+          "tip": "Incline de lado para a perna estendida e abra o peito para o alto. Não deixe o ombro de baixo rolar à frente. Troque de lado."
+        },
+        "yoga-grand-angle-assis": {
+          "name": "Ângulo aberto sentado",
+          "tip": "Pernas bem abertas e joelhos para cima, avance as mãos com as costas longas. Sente numa manta se a pelve cair para trás."
+        },
+        "yoga-tortue": {
+          "name": "Postura da tartaruga",
+          "tip": "Sentado de pernas abertas, passe os braços sob os joelhos e leve o peito ao chão. Avançada: não force costas nem ombros."
+        },
+        "yoga-heron": {
+          "name": "Postura da garça",
+          "tip": "Com uma perna dobrada, eleve a outra em direção ao rosto segurando o pé. Costas eretas, dobre o joelho se precisar. Troque de lado."
+        },
+        "yoga-boussole": {
+          "name": "Postura da bússola",
+          "tip": "Sentado, encaixe o ombro sob o joelho, segure o pé e estenda abrindo o peito. Aqueça antes quadris e ombros. Troque de lado."
+        },
+        "yoga-tete-de-vache": {
+          "name": "Cara de vaca",
+          "tip": "Joelhos empilhados, uma mão por cima do ombro e outra pelas costas. Use uma faixa se os dedos não se tocarem. Troque de lado."
+        },
+        "yoga-bois-de-feu": {
+          "name": "Postura da lenha empilhada",
+          "tip": "Empilhe uma canela sobre a outra, pés flexionados, e incline-se com suavidade. Apoie o joelho se ficar no ar. Troque de lado."
+        },
+        "yoga-pigeon": {
+          "name": "Pombo real",
+          "tip": "Perna da frente dobrada, a de trás estendida, erga o peito com o quadril de frente. Apoie o glúteo e proteja o joelho. Troque de lado."
+        },
+        "yoga-pigeon-endormi": {
+          "name": "Pombo adormecido",
+          "tip": "Do pombo, deite o tronco sobre os antebraços e relaxe. Pare se o joelho da frente doer. Troque de lado."
+        },
+        "yoga-sirene": {
+          "name": "Postura da sereia",
+          "tip": "No pombo, encaixe o pé de trás no cotovelo e junte as mãos atrás da cabeça. Avançada: proteja lombar e ombros. Troque de lado."
+        },
+        "yoga-grenouille": {
+          "name": "Postura da rã",
+          "tip": "Sobre antebraços e joelhos, afaste os joelhos e leve o quadril para trás devagar. Acolchoe os joelhos, sem chegar à dor."
+        },
+        "yoga-torsion-assise": {
+          "name": "Meio senhor dos peixes",
+          "tip": "Cruze um pé sobre a coxa, cresça a coluna e gire para o joelho elevado. Não force puxando com o braço. Troque de lado."
+        },
+        "yoga-torsion-tailleur": {
+          "name": "Torção suave de pernas cruzadas",
+          "tip": "Pernas cruzadas, uma mão no joelho oposto e a outra atrás. Cresça ao inspirar e gire ao expirar. Troque de lado."
+        },
+        "rowing-meadows": {
+          "name": "Remada Meadows",
+          "tip": "De lado para a ponta da barra, puxe o cotovelo para cima e para fora, costas retas, e troque de lado. Não torça."
+        },
+        "rowing-allonge-barre": {
+          "name": "Remada seal com barra",
+          "tip": "De bruços num banco elevado, puxe a barra até o banco unindo as escápulas. Mantenha peito e pernas apoiados."
+        },
+        "rowing-buste-appuye": {
+          "name": "Remada com halteres no banco inclinado",
+          "tip": "Peito apoiado no banco, puxe os halteres rumo ao quadril e contraia. Não levante o queixo nem o peito."
+        },
+        "rowing-deux-halteres": {
+          "name": "Remada curvada com halteres",
+          "tip": "Quadril para trás e costas retas, leve os dois halteres às costelas. Não se levante a cada repetição."
+        },
+        "rowing-machine": {
+          "name": "Remada sentada na máquina",
+          "tip": "Peito no apoio, comece com os braços longos e leve os cotovelos para trás. Não deixe os ombros caírem na volta."
+        },
+        "rowing-smith": {
+          "name": "Remada curvada no Smith",
+          "tip": "Tronco inclinado e joelhos soltos, puxe a barra guiada ao umbigo. Costas retas e pescoço neutro."
+        },
+        "rowing-gorille": {
+          "name": "Remada gorila",
+          "tip": "Pés afastados e costas retas sobre os kettlebells, puxe um e empurre o outro no chão. Alterne sem girar o tronco."
+        },
+        "rowing-renegat": {
+          "name": "Remada renegada",
+          "tip": "Em prancha sobre os halteres com pés afastados, reme com um braço e troque de lado. Se o quadril girar, reduza o peso."
+        },
+        "rowing-elastique": {
+          "name": "Remada curvada com elástico",
+          "tip": "Pise no elástico, incline o tronco com as costas retas e leve as mãos às costelas. Confira que ele não escape."
+        },
+        "rowing-poulie-debout": {
+          "name": "Remada em pé na polia",
+          "tip": "Joelhos soltos e polia na altura do peito, leve os cotovelos para trás. Não se incline para trás."
+        },
+        "rowing-inverse-sureleve": {
+          "name": "Remada invertida com pés elevados",
+          "tip": "Calcanhares num banco e corpo reto, leve o peito à barra. Verifique a estabilidade e não deixe o quadril cair."
+        },
+        "rowing-sangles": {
+          "name": "Remada em suspensão",
+          "tip": "Corpo inclinado e firme, puxe as pegas até as costelas. Quanto mais à frente os pés, mais difícil; não dobre o quadril."
+        },
+        "souleve-de-terre-sumo": {
+          "name": "Levantamento terra sumô",
+          "tip": "Pés bem afastados, pontas para fora, joelhos alinhados e costas retas; empurre o chão. Comece leve e nunca arredonde."
+        },
+        "souleve-de-terre-trap-bar": {
+          "name": "Levantamento terra com barra hexagonal",
+          "tip": "No centro da barra, quadril para trás e peito aberto, empurre com as pernas. Não puxe com as costas curvadas."
+        },
+        "souleve-de-terre-halteres": {
+          "name": "Levantamento terra com halteres",
+          "tip": "Halteres junto às pernas, quadril para trás e coluna neutra; suba empurrando o chão. Não os afaste do corpo."
+        },
+        "souleve-de-terre-kettlebell": {
+          "name": "Levantamento terra com kettlebell",
+          "tip": "Kettlebell entre os pés, quadril para trás e costas retas; levante contraindo os glúteos. Não puxe com os braços."
+        },
+        "souleve-de-terre-deficit": {
+          "name": "Levantamento terra em déficit",
+          "tip": "Sobre uma plataforma baixa, ajuste quadril e joelhos com as costas retas. A amplitude exige muito: use menos carga."
+        },
+        "souleve-de-terre-prise-large": {
+          "name": "Levantamento terra pegada de arranco",
+          "tip": "Mãos bem abertas, quadril mais baixo, escápulas firmes e barra junto ao corpo. Use menos peso: as costas trabalham mais."
+        },
+        "souleve-de-terre-elastique": {
+          "name": "Levantamento terra com elástico",
+          "tip": "Pise no elástico, mãos junto às pernas e leve o quadril à frente no topo. Não deixe as costas arredondarem."
+        },
+        "rack-pull": {
+          "name": "Rack pull",
+          "tip": "Barra nos apoios à altura dos joelhos, costas travadas e quadril à frente. A carga é alta: nunca puxe curvado."
+        },
+        "nage-au-sol": {
+          "name": "Nadador no chão",
+          "tip": "De bruços com os braços elevados, leve-os em arco da frente até a lombar. Olhe para o chão sem arquear demais."
+        },
+        "anges-inverses": {
+          "name": "Anjos invertidos",
+          "tip": "De bruços com as mãos suspensas, leve os braços do quadril até acima da cabeça. Não encolha os ombros."
+        },
+        "front-lever-groupe": {
+          "name": "Front lever grupado",
+          "tip": "Pendurado com braços retos, joelhos ao peito e costas horizontais, ombros baixos. Pare se doerem cotovelos ou ombros."
+        },
+        "front-lever": {
+          "name": "Front lever",
+          "tip": "Braços retos e corpo horizontal, glúteos e abdômen firmes. Muito avançado: siga as progressões para poupar os ombros."
+        },
+        "back-lever": {
+          "name": "Back lever",
+          "tip": "Nas argolas, corpo horizontal virado para o chão, braços retos e abdômen firme. Exige muito de ombros e bíceps: vá devagar."
+        },
+        "passage-arriere-anneaux": {
+          "name": "Skin the cat nas argolas",
+          "tip": "Grupado, passe devagar as pernas entre os braços e volte. Não vá além do que os ombros permitem com conforto."
+        },
+        "developpe-militaire-assis": {
+          "name": "Desenvolvimento sentado com barra",
+          "tip": "Costas apoiadas e barra à frente na altura das clavículas, empurre acima. Não arqueie nem desça atrás da nuca."
+        },
+        "developpe-elan": {
+          "name": "Push press",
+          "tip": "Flexione um pouco os joelhos, impulsione com as pernas e estenda os braços. Abdômen firme, sem arquear a lombar."
+        },
+        "jete-epaules": {
+          "name": "Arremesso dos ombros (push jerk)",
+          "tip": "Flexione, impulsione, entre sob a barra com braços travados e levante. É técnico: aprenda com a barra vazia."
+        },
+        "developpe-halteres-debout": {
+          "name": "Desenvolvimento em pé com halteres",
+          "tip": "Halteres na altura dos ombros, glúteos e abdômen firmes, empurre acima. Não arqueie as costas ao cansar."
+        },
+        "barre-front-poulie": {
+          "name": "Tríceps testa na polia",
+          "tip": "Deitado, polia baixa atrás da cabeça, estenda os braços sem mover os cotovelos. Controle a volta à testa."
+        },
+        "extension-poulie-corde": {
+          "name": "Tríceps na corda",
+          "tip": "Cotovelos colados ao corpo, estenda os braços e abra a corda embaixo. Não jogue o peso do corpo."
+        },
+        "extension-poulie-supination": {
+          "name": "Tríceps na polia pegada supinada",
+          "tip": "Palmas para cima, estenda os antebraços com os cotovelos parados. Punhos retos e carga moderada."
+        },
+        "extension-poulie-un-bras": {
+          "name": "Tríceps unilateral na polia",
+          "tip": "Cotovelo ao lado do corpo, estenda por completo sem girar os ombros. Volte devagar. Troque de lado."
+        },
+        "extension-poulie-croisee": {
+          "name": "Tríceps cruzado no crossover",
+          "tip": "Segure os cabos cruzados e estenda para baixo e para fora. Mantenha os cotovelos fixos."
+        },
+        "extension-nuque-poulie": {
+          "name": "Tríceps francês na polia",
+          "tip": "De costas para a polia, cotovelos perto da cabeça, estenda acima. Costelas baixas para proteger as costas."
+        },
+        "extension-nuque-barre": {
+          "name": "Tríceps francês com barra",
+          "tip": "Desça a barra atrás da cabeça flexionando só os cotovelos. Cuidado com os ombros e a lombar."
+        },
+        "extension-nuque-un-bras": {
+          "name": "Tríceps francês unilateral",
+          "tip": "Cotovelo para o teto, desça o halter atrás da cabeça e estenda. Não force o ombro. Troque de lado."
+        },
+        "extension-nuque-elastique": {
+          "name": "Tríceps francês com elástico",
+          "tip": "Prenda o elástico sob o pé, cotovelos para cima, e estenda. Evite arquear a lombar."
+        },
+        "kickback-triceps": {
+          "name": "Tríceps coice com halter",
+          "tip": "Inclinado, braço junto ao tronco, estenda o antebraço para trás. Não balance o ombro. Troque de lado."
+        },
+        "kickback-triceps-poulie": {
+          "name": "Tríceps coice na polia",
+          "tip": "Inclinado de frente para a polia, cotovelo alto e parado, estenda para trás. Sem torcer. Troque de lado."
+        },
+        "developpe-jm": {
+          "name": "JM press",
+          "tip": "Desça a barra rumo ao alto do peito com os cotovelos à frente e empurre. Exige dos cotovelos: comece leve."
+        },
+        "developpe-tate": {
+          "name": "Tate press",
+          "tip": "Deitado, cotovelos abertos, desça os halteres ao peito e estenda. Carga leve para poupar os cotovelos."
+        },
+        "developpe-serre-smith": {
+          "name": "Supino fechado no Smith",
+          "tip": "Mãos na largura dos ombros, cotovelos junto ao corpo, empurre. Não feche demais, pelos punhos."
+        },
+        "extension-triceps-machine": {
+          "name": "Extensão de tríceps na máquina",
+          "tip": "Cotovelos alinhados ao eixo, estenda e volte devagar. Mantenha as costas apoiadas."
+        },
+        "dips-triceps": {
+          "name": "Paralelas para tríceps",
+          "tip": "Tronco vertical, cotovelos para trás, desça até 90 graus. Não vá além, para poupar os ombros."
+        },
+        "pompes-serrees": {
+          "name": "Flexão fechada",
+          "tip": "Mãos sob os ombros, cotovelos rente ao corpo, desça em bloco. Não deixe o quadril cair."
+        },
+        "pompes-sphinx": {
+          "name": "Flexão esfinge",
+          "tip": "Comece nos antebraços e empurre as mãos até estender os cotovelos. Corpo alinhado, sem subir o quadril."
+        },
+        "extension-triceps-banc": {
+          "name": "Extensão de tríceps com peso corporal",
+          "tip": "Mãos num apoio firme, flexione os cotovelos até a cabeça passar abaixo e estenda. Abdômen contraído."
+        },
+        "extension-triceps-sangles": {
+          "name": "Tríceps na fita de suspensão",
+          "tip": "Inclinado nas fitas, flexione os cotovelos rumo à testa e estenda. Não deixe o quadril cair."
+        },
+        "squat-avant": {
+          "name": "Agachamento frontal",
+          "tip": "Barra na frente dos ombros, cotovelos altos, desça com o tronco ereto. Se os cotovelos caírem, reduza a carga."
+        },
+        "squat-bras-tendus": {
+          "name": "Agachamento com barra acima da cabeça",
+          "tip": "Pegada larga, braços travados no alto, agache devagar. Exige dos ombros: comece com um bastão."
+        },
+        "squat-zercher": {
+          "name": "Agachamento Zercher",
+          "tip": "Barra na dobra dos cotovelos, junto ao corpo, agache ereto. Não arredonde a lombar."
+        },
+        "squat-barre-basse": {
+          "name": "Agachamento com barra baixa",
+          "tip": "Barra na parte de trás dos ombros, quadril para trás e tronco inclinado. Contraia o core, costas retas."
+        },
+        "squat-boite": {
+          "name": "Agachamento na caixa",
+          "tip": "Sente-se na caixa com controle, mantenha a tensão e suba. Não despenque sobre ela."
+        },
+        "squat-pause": {
+          "name": "Agachamento com pausa",
+          "tip": "Pare 2 a 3 segundos embaixo mantendo a tensão e suba. Não relaxe e use menos carga."
+        },
+        "squat-landmine": {
+          "name": "Agachamento landmine",
+          "tip": "Segure a ponta da barra no peito e desça entre os calcanhares. Joelhos alinhados com os pés."
+        },
+        "squat-smith": {
+          "name": "Agachamento no Smith",
+          "tip": "Pés um pouco à frente da barra, desça com as costas retas. Ajuste as travas e não trave os joelhos de repente."
+        },
+        "hack-squat": {
+          "name": "Agachamento hack",
+          "tip": "Costas e quadril no apoio, desça fundo sem tirar os calcanhares. Empurre sem travar os joelhos com força."
+        },
+        "squat-pendulaire": {
+          "name": "Agachamento pêndulo",
+          "tip": "Apoie bem costas e ombros e desça enquanto o quadril ficar colado. Não quique no fundo."
+        },
+        "kickback-sol": {
+          "name": "Extensão de quadril em quatro apoios",
+          "tip": "Mãos sob os ombros, leve o calcanhar ao teto sem arquear. Mantenha o quadril nivelado. Troque de lado."
+        },
+        "abduction-quatre-pattes": {
+          "name": "Hidrante",
+          "tip": "Em quatro apoios, eleve o joelho dobrado para o lado. Braços firmes, sem jogar o corpo para o outro lado. Troque de lado."
+        },
+        "coquillage": {
+          "name": "Concha",
+          "tip": "Deitado de lado, pés unidos, abra o joelho de cima sem rolar o quadril para trás. Troque de lado."
+        },
+        "coquillage-elastique": {
+          "name": "Concha com elástico",
+          "tip": "Elástico acima dos joelhos, abra devagar e volte sem perder a tensão. Quadril parado. Troque de lado."
+        },
+        "abduction-allonge": {
+          "name": "Abdução deitado de lado",
+          "tip": "Eleve a perna de cima estendida, um pouco para trás, ponta do pé à frente. Não gire a pelve. Troque de lado."
+        },
+        "abduction-poulie": {
+          "name": "Abdução de quadril na polia",
+          "tip": "Caneleira no tornozelo externo, segure o apoio e afaste a perna. Não incline o tronco para compensar. Troque de lado."
+        },
+        "abduction-elastique-debout": {
+          "name": "Abdução em pé com elástico",
+          "tip": "Elástico nos tornozelos, afaste a perna estendida com o quadril nivelado. Não dê impulso. Troque de lado."
+        },
+        "abduction-elastique-assis": {
+          "name": "Abdução sentado com elástico",
+          "tip": "Sentado na beirada, elástico nos joelhos, afaste-os e volte devagar. Não deixe os pés escorregarem."
+        },
+        "marche-laterale-elastique": {
+          "name": "Caminhada lateral com elástico",
+          "tip": "Joelhos flexionados e elástico esticado, dê passos curtos de lado. Não junte os pés nem balance o tronco."
+        },
+        "tirage-entre-jambes": {
+          "name": "Pull-through na polia",
+          "tip": "De costas para a polia, corda entre as pernas, leve o quadril atrás e empurre. Braços passivos, costas retas."
+        },
+        "swing-une-main": {
+          "name": "Swing com kettlebell em uma mão",
+          "tip": "Impulso do quadril, braço solto, sem girar o tronco. Domine antes o swing com duas mãos. Troque de lado."
+        },
+        "swing-haltere": {
+          "name": "Swing com halter",
+          "tip": "Segure uma ponta do halter com as duas mãos e impulsione com o quadril. Não arredonde as costas e firme a pegada."
+        },
+        "epaule-kettlebell": {
+          "name": "Clean com kettlebell",
+          "tip": "Mantenha o peso junto ao corpo e deixe-o girar no punho, sem bater no antebraço. Troque de lado."
+        },
+        "fentes-croisees": {
+          "name": "Avanço cruzado",
+          "tip": "Cruze uma perna atrás e desça com o quadril de frente. Não deixe o joelho da frente torcer. Troque de lado."
+        },
+        "fentes-croisees-halteres": {
+          "name": "Avanço cruzado com halteres",
+          "tip": "Halteres ao lado, tronco ereto, cruze atrás com controle. Fique numa amplitude confortável para o joelho."
+        },
+        "extension-inverse-banc": {
+          "name": "Extensão reversa no banco",
+          "tip": "Abdômen no banco, segure firme e eleve as pernas até alinhar. Não lance mais alto, para poupar a lombar."
+        },
+        "extension-inverse-machine": {
+          "name": "Hiperextensão reversa na máquina",
+          "tip": "Quadril na borda do apoio, suba as pernas com os glúteos e segure a volta. Sem embalo e com carga leve no início."
+        },
+        "avion-hanche": {
+          "name": "Avião de quadril",
+          "tip": "Em uma perna, tronco inclinado, abra e feche o quadril devagar. Segure um apoio no começo. Troque de lado."
+        },
+        "mollets-presse": {
+          "name": "Panturrilha no leg press",
+          "tip": "Ponta dos pés na borda inferior, empurre com os dedos, joelhos levemente flexionados. Mantenha as travas de segurança."
+        },
+        "mollets-smith": {
+          "name": "Panturrilha no Smith",
+          "tip": "Ponta dos pés num calço, desça os calcanhares e suba ao máximo. Não quique embaixo."
+        },
+        "mollets-barre": {
+          "name": "Panturrilha em pé com barra",
+          "tip": "Barra no trapézio, suba reto na ponta dos pés e faça uma pausa. Não incline o corpo à frente."
+        },
+        "mollets-ane": {
+          "name": "Panturrilha burrinho",
+          "tip": "Tronco inclinado e apoiado, carga no quadril, alongue bem e suba. Costas retas e joelhos destravados."
+        },
+        "mollets-haltere-une-jambe": {
+          "name": "Panturrilha unilateral com halter",
+          "tip": "Halter do lado que trabalha, outra mão no apoio, amplitude total. Não torça o tornozelo. Troque de lado."
+        },
+        "mollets-assis-halteres": {
+          "name": "Panturrilha sentado com halteres",
+          "tip": "Sentado, halteres perto dos joelhos, eleve os calcanhares e desça devagar. Não faça os pesos quicarem."
+        },
+        "mollets-kettlebell": {
+          "name": "Panturrilha com kettlebell",
+          "tip": "Kettlebell no peito ou ao lado, suba bem alto na ponta dos pés. Tornozelos retos, sem balançar."
+        },
+        "mollets-elastique": {
+          "name": "Flexão plantar com elástico",
+          "tip": "Sentado, pernas esticadas, elástico na ponta do pé, empurre e volte devagar. Segure bem o elástico."
+        },
+        "mollets-genoux-flechis": {
+          "name": "Panturrilha com joelhos flexionados",
+          "tip": "Joelhos dobrados e parados, suba na ponta dos pés para focar o sóleo. Não estique as pernas ao subir."
+        },
+        "mollets-tenus": {
+          "name": "Isometria na ponta dos pés",
+          "tip": "Suba bem alto na ponta dos pés e segure, tornozelos retos, perto de um apoio. Não jogue o peso para os dedinhos."
+        },
+        "mollets-sautes": {
+          "name": "Saltitos na ponta dos pés",
+          "tip": "Faça saltos curtos e rápidos, tornozelos firmes e joelhos levemente flexionados. Não caia pesado nos calcanhares."
+        },
+        "marche-valise": {
+          "name": "Caminhada da mala",
+          "tip": "Carga em uma só mão, ande ereto com os ombros nivelados. Não se incline para os lados. Troque de lado."
+        },
+        "souleve-valise": {
+          "name": "Levantamento terra mala",
+          "tip": "Kettlebell ao lado do pé, quadril atrás e costas retas, suba sem inclinar nem girar. Troque de lado."
+        },
+        "moulin-kettlebell": {
+          "name": "Moinho com kettlebell",
+          "tip": "Braço estendido acima, olhos no peso, empurre o quadril e desça a outra mão. Avançado: carga bem leve. Troque de lado."
+        },
+        "superman": {
+          "name": "Superman",
+          "tip": "De bruços, eleve braços e pernas poucos centímetros e desça. Olhe para o chão, sem forçar o arco."
+        },
+        "superman-alterne": {
+          "name": "Superman alternado",
+          "tip": "De bruços, eleve um braço e a perna oposta e troque. Alongue-se para longe, não para o alto."
+        },
+        "superman-tenu": {
+          "name": "Superman isométrico",
+          "tip": "De bruços, eleve braços e pernas e segure respirando com calma. Altura moderada, sem dor lombar."
+        },
+        "chien-oiseau": {
+          "name": "Perdigueiro",
+          "tip": "Em quatro apoios, estenda um braço e a perna oposta, pause e alterne. O quadril não deve girar."
+        },
+        "good-morning-poids-corps": {
+          "name": "Good morning sem peso",
+          "tip": "Mãos atrás da cabeça, leve o quadril para trás com as costas retas e suba. Não curve a coluna."
+        },
+        "good-morning-elastique": {
+          "name": "Good morning com elástico",
+          "tip": "Elástico sob os pés e na parte alta das costas, incline pelo quadril com a coluna reta. Não apoie no pescoço."
+        },
+        "good-morning-smith": {
+          "name": "Good morning no Smith",
+          "tip": "Barra no trapézio, joelhos soltos, quadril para trás com costas retas. Carga leve: exige muito da lombar."
+        },
+        "extension-ghd": {
+          "name": "Extensão lombar no GHD",
+          "tip": "Quadril nos apoios, desça o tronco e suba até a horizontal. Não passe da linha reta."
+        },
+        "extension-lombaire-machine": {
+          "name": "Extensão lombar na máquina",
+          "tip": "Sentado e preso, empurre o encosto para trás com suavidade. Sem trancos nem ir longe demais."
+        },
+        "extension-lombaire-ballon": {
+          "name": "Extensão lombar na bola suíça",
+          "tip": "Barriga na bola e pés firmes, suba o peito até alinhar o corpo. Não arqueie ao subir."
+        },
+        "tenue-lombaire-banc": {
+          "name": "Isometria de Sorensen",
+          "tip": "Quadril no apoio, corpo na horizontal e braços cruzados. Pare assim que perder o alinhamento."
+        },
+        "enroulement-jefferson": {
+          "name": "Jefferson curl",
+          "tip": "Sobre um caixote, enrole a coluna vértebra por vértebra e volte. Só avançados: carga mínima e sem dor."
+        },
+        "shrug-poulie": {
+          "name": "Encolhimento na polia baixa",
+          "tip": "Braços esticados, suba os ombros em direção às orelhas e desça devagar. Não os gire."
+        },
+        "shrug-machine": {
+          "name": "Encolhimento na máquina",
+          "tip": "Ajuste a altura, encolha os ombros sem dobrar os cotovelos e pause no alto."
+        },
+        "shrug-smith": {
+          "name": "Encolhimento no Smith",
+          "tip": "Barra à frente das coxas, eleve os ombros na vertical. Cabeça neutra, sem projetar o queixo."
+        },
+        "shrug-kettlebell": {
+          "name": "Encolhimento com kettlebells",
+          "tip": "Um kettlebell em cada mão ao lado do corpo, encolha os ombros. Evite inclinar-se à frente."
+        },
+        "shrug-elastique": {
+          "name": "Encolhimento com elástico",
+          "tip": "Pise no elástico, segure as pontas, encolha os ombros e controle a descida."
+        },
+        "shrug-barre-derriere": {
+          "name": "Encolhimento com barra atrás das costas",
+          "tip": "Barra atrás das coxas, palmas para trás, encolha os ombros. Carga moderada para poupar a frente do ombro."
+        },
+        "shrug-trap-bar": {
+          "name": "Encolhimento com barra hexagonal",
+          "tip": "No centro, pegada neutra, eleve os ombros na vertical. Não roube dobrando os joelhos."
+        },
+        "shrug-banc-incline": {
+          "name": "Encolhimento no banco inclinado",
+          "tip": "Peito no banco e braços soltos, encolha os ombros juntando as escápulas. Não tire o peito do apoio."
+        },
+        "elevations-y-halteres": {
+          "name": "Elevação em Y no banco inclinado",
+          "tip": "Peito no banco, eleve os braços em Y com os polegares para cima. Bem leve, sem encolher os ombros."
+        },
+        "elevations-t-allonge": {
+          "name": "Elevação em T de bruços",
+          "tip": "Braços abertos e polegares para cima, eleve-os juntando as escápulas. Não levante a cabeça."
+        },
+        "elevations-w-allonge": {
+          "name": "Elevação em W de bruços",
+          "tip": "Cotovelos dobrados junto às costelas, forme um W e desça as escápulas. Sem trancos."
+        },
+        "glissement-mur": {
+          "name": "Deslizamento de braços na parede",
+          "tip": "Costas, cotovelos e punhos na parede, deslize os braços para cima. Pare antes de arquear ou forçar os ombros."
+        },
+        "pompes-scapulaires": {
+          "name": "Flexão escapular",
+          "tip": "Na prancha com braços esticados, junte as escápulas e depois empurre o chão. Não dobre os cotovelos."
+        },
+        "yoga-respiration-ujjayi": {
+          "name": "Respiração oceânica (ujjayi)",
+          "tip": "Contraia levemente a garganta e respire devagar pelo nariz com um som de onda. Não aperte demais."
+        },
+        "yoga-respiration-alternee": {
+          "name": "Respiração alternada pelas narinas",
+          "tip": "Sentado, feche uma narina com o polegar, inspire, troque e solte pela outra. Com suavidade, sem prender o ar."
+        },
+        "yoga-respiration-abeille": {
+          "name": "Respiração da abelha",
+          "tip": "Sentado, feche suavemente os ouvidos e solte o ar zumbindo de boca fechada. Não pressione o canal."
+        },
+        "yoga-tailleur": {
+          "name": "Postura fácil",
+          "tip": "Cruze as pernas, sente numa almofada se precisar e alongue a coluna. Não deixe a lombar desabar."
+        },
+        "yoga-diamant": {
+          "name": "Postura do diamante",
+          "tip": "Sente sobre os calcanhares, joelhos juntos e coluna ereta. Use uma almofada se os joelhos incomodarem."
+        },
+        "yoga-heros": {
+          "name": "Postura do herói",
+          "tip": "Sente entre os pés com os joelhos juntos, sobre um bloco se preciso. Nunca force os joelhos."
+        },
+        "yoga-demi-lotus": {
+          "name": "Meio lótus",
+          "tip": "Apoie um pé na coxa oposta girando a partir do quadril. Não puxe o joelho. Troque de lado."
+        },
+        "yoga-lotus": {
+          "name": "Postura de lótus",
+          "tip": "Cada pé sobre a coxa oposta, só com os quadris bem abertos. Saia ao menor incômodo no joelho."
+        },
+        "yoga-lion": {
+          "name": "Postura do leão",
+          "tip": "De joelhos, mãos nas coxas, solte o ar com força, boca aberta e língua para fora. Não force a mandíbula."
+        },
+        "yoga-orteils": {
+          "name": "Sentado sobre os dedos dos pés",
+          "tip": "De joelhos, apoie os dedos e sente aos poucos nos calcanhares. Alivie com as mãos se ficar intenso."
+        },
+        "yoga-flexion-laterale-assise": {
+          "name": "Flexão lateral sentada",
+          "tip": "De pernas cruzadas, uma mão no chão, estenda o outro braço por cima. Glúteos no chão. Troque de lado."
+        },
+        "yoga-table-equilibre": {
+          "name": "Mesa em equilíbrio",
+          "tip": "Em quatro apoios, estenda um braço e a perna oposta com o quadril nivelado. Não arqueie. Troque de lado."
+        },
+        "yoga-fil-aiguille": {
+          "name": "Passar a linha na agulha",
+          "tip": "Em quatro apoios, deslize um braço sob o outro e apoie o ombro. Não pese no pescoço. Troque de lado."
+        },
+        "yoga-chiot": {
+          "name": "Postura do cachorrinho",
+          "tip": "Quadril sobre os joelhos, avance as mãos e deixe o peito descer. Não comprima os ombros."
+        },
+        "yoga-enfant-lateral": {
+          "name": "Postura da criança lateral",
+          "tip": "Na postura da criança, leve as mãos para um lado e o quadril oposto ao calcanhar. Sem forçar, troque de lado."
+        },
+        "yoga-porte": {
+          "name": "Postura do portão",
+          "tip": "De joelhos, com uma perna estendida ao lado, incline-se sobre ela com o braço alto. Não tombe à frente. Troque de lado."
+        },
+        "yoga-montagne": {
+          "name": "Postura da montanha",
+          "tip": "Pés bem firmes, coxas ativas, ombros soltos e topo da cabeça para o alto. Não trave os joelhos."
+        },
+        "yoga-bras-leves": {
+          "name": "Saudação para o alto",
+          "tip": "Da montanha, eleve os braços ao lado das orelhas, costelas fechadas. Não arqueie nem encolha os ombros."
+        },
+        "yoga-croissant-debout": {
+          "name": "Meia-lua em pé",
+          "tip": "Braços no alto e mãos unidas, incline para o lado levando o quadril ao oposto. Não gire o tronco. Troque de lado."
+        },
+        "yoga-arc-debout": {
+          "name": "Extensão para trás em pé",
+          "tip": "Mãos no quadril, leve a pelve um pouco à frente e abra o peito. Não force o pescoço nem a lombar."
+        },
+        "yoga-pince-debout": {
+          "name": "Flexão à frente em pé",
+          "tip": "Dobre a partir do quadril, joelhos soltos e pescoço relaxado. Não force a lombar e suba devagar."
+        },
+        "yoga-demi-pince": {
+          "name": "Meia flexão à frente",
+          "tip": "Mãos nas canelas, alongue as costas retas olhando o chão. Não arredonde nem levante demais a cabeça."
+        },
+        "yoga-poupee-chiffon": {
+          "name": "Boneca de pano",
+          "tip": "Inclinado, joelhos flexionados, segure os cotovelos e solte a cabeça. Balance de leve e suba sem trancos."
+        },
+        "yoga-mains-sous-pieds": {
+          "name": "Postura das mãos sob os pés",
+          "tip": "Deslize as palmas sob as solas, joelhos flexionados, e alongue a coluna. Não puxe com a lombar."
+        },
+        "yoga-guerrier-1": {
+          "name": "Guerreiro I",
+          "tip": "Joelho da frente flexionado, calcanhar de trás no chão, quadril de frente e braços no alto. Não deixe o joelho cair para dentro. Troque de lado."
+        },
+        "yoga-guerrier-3": {
+          "name": "Guerreiro III",
+          "tip": "Sobre uma perna, leve o tronco e a outra perna à horizontal. Quadril nivelado, use a parede se preciso. Troque de lado."
+        },
+        "yoga-guerrier-inverse": {
+          "name": "Guerreiro invertido",
+          "tip": "Do guerreiro II, mão de trás na perna e braço da frente para cima e para trás. Mantenha o joelho dobrado. Troque de lado."
+        },
+        "yoga-guerrier-humble": {
+          "name": "Guerreiro humilde",
+          "tip": "Mãos entrelaçadas nas costas, incline o tronco por dentro do joelho. Desça devagar sem forçar pescoço e ombros. Troque de lado."
+        },
+        "yoga-angle-lateral": {
+          "name": "Ângulo lateral estendido",
+          "tip": "Joelho flexionado, antebraço na coxa ou mão no chão, braço por cima da orelha. Não desabe. Troque de lado."
+        },
+        "yoga-marichi-1": {
+          "name": "Marichi A, flexão à frente",
+          "tip": "Pé junto ao glúteo, enlace os braços na canela e incline sobre a perna estendida. Sem o enlace, mãos no chão. Troque de lado."
+        },
+        "yoga-marichi-3": {
+          "name": "Marichi C, torção",
+          "tip": "Joelho dobrado e pé junto ao glúteo, cotovelo oposto por fora e gire alongando a coluna. Proteja a lombar. Troque de lado."
+        },
+        "yoga-bharadvaja": {
+          "name": "Torção de Bharadvaja",
+          "tip": "Sentado com as pernas dobradas para um lado, gire o tronco para o outro. Pescoço alinhado, sem forçar a cabeça. Troque de lado."
+        },
+        "yoga-demi-bateau": {
+          "name": "Meio barco",
+          "tip": "Sobre os ísquios, eleve as pernas dobradas com as canelas paralelas ao chão. Peito alto, sem arredondar as costas."
+        },
+        "yoga-corbeau": {
+          "name": "Postura do corvo",
+          "tip": "Mãos no chão, joelhos sobre os braços dobrados, incline à frente olhando adiante. Ponha uma almofada e aqueça os punhos."
+        },
+        "yoga-grue": {
+          "name": "Postura do grou",
+          "tip": "Como o corvo, mas com os braços estendidos: joelhos junto às axilas e costas arredondadas. Avançada: domine antes o corvo."
+        },
+        "yoga-corbeau-lateral": {
+          "name": "Corvo lateral",
+          "tip": "Agachado, gire e apoie os dois joelhos num braço, depois incline. Avançada: almofada à frente e punhos aquecidos. Troque de lado."
+        },
+        "yoga-pression-epaules": {
+          "name": "Pressão nos ombros",
+          "tip": "Coxas altas sobre os braços, mãos no chão, tire o quadril e cruze os tornozelos. Avançada: proteja punhos e ombros."
+        },
+        "yoga-luciole": {
+          "name": "Postura do vaga-lume",
+          "tip": "Pernas sobre a parte de trás dos braços, empurre o chão e estenda os joelhos. Avançada: prepare antes quadris e punhos."
+        },
+        "yoga-huit-angles": {
+          "name": "Postura dos oito ângulos",
+          "tip": "Uma perna sobre o braço, tornozelos cruzados, dobre os cotovelos inclinando. Ombros não descem além dos cotovelos. Troque de lado."
+        },
+        "yoga-koundinya-1": {
+          "name": "Koundinya I em torção",
+          "tip": "Do corvo lateral, estenda uma perna à frente e outra atrás. Muito avançada: almofada à frente e ombros aquecidos. Troque de lado."
+        },
+        "yoga-koundinya-2": {
+          "name": "Koundinya II",
+          "tip": "Do avanço, perna da frente sobre o braço, dobre os cotovelos e eleve a de trás. Muito avançada: comece com o pé no chão. Troque de lado."
+        },
+        "yoga-pigeon-volant": {
+          "name": "Pombo voador",
+          "tip": "Tornozelo sobre o braço, incline-se e estenda a perna de trás. Avançada: almofada à frente, quadris e punhos aquecidos. Troque de lado."
+        },
+        "yoga-balance": {
+          "name": "Postura da balança",
+          "tip": "Em lótus ou pernas cruzadas, mãos ao lado do quadril, eleve a pelve. Ombros baixos; blocos sob as mãos ajudam."
+        },
+        "yoga-paon": {
+          "name": "Postura do pavão",
+          "tip": "Cotovelos contra o abdômen, incline até as pernas saírem do chão. Avançada: evite na gravidez ou com punhos frágeis."
+        },
+        "yoga-chandelle": {
+          "name": "Vela sobre os ombros",
+          "tip": "Pernas na vertical, mãos nas costas, peso nos ombros, nunca no pescoço. Não vire a cabeça; uma manta ajuda."
+        },
+        "yoga-demi-chandelle": {
+          "name": "Meia vela",
+          "tip": "Eleve as pernas e apoie o quadril nas mãos, cotovelos no chão. Não vire a cabeça e desça devagar."
+        },
+        "yoga-charrue": {
+          "name": "Arado",
+          "tip": "Da vela, leve os pés atrás da cabeça com as costas apoiadas. Proteja o pescoço: cabeça parada, pare se houver pressão."
+        },
+        "yoga-genoux-oreilles": {
+          "name": "Joelhos nas orelhas",
+          "tip": "Do arado, dobre os joelhos ao lado das orelhas e arredonde as costas. O pescoço é muito exigido: sem peso, cabeça parada."
+        },
+        "yoga-sur-la-tete": {
+          "name": "Parada de cabeça",
+          "tip": "Mãos entrelaçadas atrás da cabeça, empurre com os antebraços antes de subir. Avançada: aprenda com professor, sem esmagar o pescoço."
+        },
+        "yoga-trepied": {
+          "name": "Parada de cabeça em tripé",
+          "tip": "Cabeça e mãos em triângulo, cotovelos em ângulo reto, joelhos nos braços e suba. Sobrecarrega o pescoço: treine junto à parede."
+        },
+        "yoga-avant-bras": {
+          "name": "Parada de antebraços",
+          "tip": "Cotovelos na largura dos ombros, empurre o chão e suba uma perna de cada vez. Treine na parede sem afundar os ombros."
+        },
+        "yoga-equilibre-mains": {
+          "name": "Parada de mãos",
+          "tip": "Mãos na largura dos ombros, braços firmes, contraia e suba. Aqueça os punhos, use a parede e aprenda a sair de lado."
+        },
+        "yoga-scorpion": {
+          "name": "Postura do escorpião",
+          "tip": "Da parada de antebraços, arqueie e aproxime os pés da cabeça. Muito avançada: carga alta na lombar, pratique com orientação."
+        },
+        "yoga-jambes-au-mur": {
+          "name": "Pernas na parede",
+          "tip": "Glúteos perto da parede, pernas apoiadas na vertical, braços soltos. Afaste um pouco o quadril se puxar demais."
+        },
+        "yoga-genoux-poitrine": {
+          "name": "Joelhos no peito",
+          "tip": "De costas, abrace os joelhos e balance suavemente. Deixe a cabeça no chão sem tensionar o pescoço."
+        },
+        "yoga-liberation-vents": {
+          "name": "Um joelho no peito",
+          "tip": "Deitado, segure um joelho junto ao corpo com a outra perna estendida. Ombros relaxados. Troque de lado."
+        },
+        "yoga-jambe-tendue-allonge": {
+          "name": "Mão no dedão deitado",
+          "tip": "De costas, eleve uma perna com uma faixa ou os dedos. Pelve no chão e dobre o joelho se precisar. Troque de lado."
+        },
+        "yoga-pigeon-allonge": {
+          "name": "Pombo deitado",
+          "tip": "De costas, cruze um tornozelo sobre o joelho oposto e puxe a coxa. Cabeça e quadril no chão. Troque de lado."
+        },
+        "yoga-bebe-heureux": {
+          "name": "Bebê feliz",
+          "tip": "De costas, segure a borda dos pés e leve os joelhos em direção às axilas. Lombar no chão, sem puxar com força."
+        },
+        "yoga-papillon-allonge": {
+          "name": "Borboleta deitada",
+          "tip": "De costas, solas unidas, deixe os joelhos se abrirem. Apoie as coxas em almofadas se a parte interna puxar."
+        },
+        "yoga-torsion-allongee": {
+          "name": "Torção deitada",
+          "tip": "De costas, deixe os joelhos caírem para um lado, braços abertos. Mantenha os ombros no chão sem forçar. Troque de lado."
+        },
+        "yoga-banane": {
+          "name": "Postura da banana",
+          "tip": "Deitado com os braços acima, leve pés e mãos para o mesmo lado formando um arco. Quadril no chão. Troque de lado."
+        },
+        "yoga-crocodile": {
+          "name": "Postura do crocodilo",
+          "tip": "De bruços, testa nas mãos, pernas afastadas e soltas. Respire pelo abdômen sem contrair pescoço nem glúteos."
+        },
+        "yoga-pont-soutenu": {
+          "name": "Ponte com apoio",
+          "tip": "Eleve a pelve, coloque um bloco sob o sacro e relaxe. Nunca sob a lombar; retire antes de descer."
+        },
+        "yoga-poisson-soutenu": {
+          "name": "Peixe com apoio",
+          "tip": "Deite sobre uma almofada sob a parte alta das costas, cabeça apoiada e braços abertos. Não deixe o pescoço pendurado."
+        },
+        "yoga-salutation-soleil-a": {
+          "name": "Saudação ao sol A",
+          "tip": "Encadeie montanha, flexão, prancha, chaturanga, cão para cima e para baixo no ritmo da respiração. Apoie os joelhos se precisar."
+        },
+        "yoga-salutation-soleil-b": {
+          "name": "Saudação ao sol B",
+          "tip": "Como a A, com a cadeira e o guerreiro um de cada lado. Alinhe o joelho da frente e desacelere se perder a forma."
+        },
+        "yoga-salutation-lune": {
+          "name": "Saudação à lua",
+          "tip": "Encadeie com suavidade inclinações laterais, deusa, triângulo e avanços, para um lado e outro. Ritmo lento, sem impulsos."
         }
       },
       "muscle_pectoraux": "Peitoral",

@@ -144,7 +144,7 @@ import {
   topSet,
 } from '../../../lib/menus/muscuFeedback';
 import ExerciseDetail from './ExerciseDetail';
-import { exerciseById, alternativesOf } from '../../../lib/menus/muscuExercises';
+import { exerciseById, alternativesOf, iconeExercice } from '../../../lib/menus/muscuExercises';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
 import { marquerSeanceAffichee } from '../../../lib/menus/muscuResume';
@@ -2471,10 +2471,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             <View>
               {alternativesOf(sheetX.exId, owned)
                 .filter((alt) => !active.exercises.some((e) => e.exId === alt.id))
+                // Les plus proches ; le reste s'ouvre avec « Autre exercice de la bibliothèque ».
+                .sort((a, b) => (a.biblio ? 1 : 0) - (b.biblio ? 1 : 0))
+                .slice(0, 12)
                 .map((alt) => (
                   <Row
                     key={alt.id}
-                    icon="barbell-outline"
+                    icon={iconeExercice(alt)}
                     title={exName(alt.id)}
                     subtitle={t(`muscu.equip_${alt.equip}`)}
                     onPress={() => replaceAt(sheet.i, alt.id)}

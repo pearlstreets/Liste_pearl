@@ -3042,6 +3042,2426 @@
         "yoga-savasana": {
           "name": "Savasana",
           "tip": "Auf dem Rücken liegen, Arme locker, Handflächen nach oben. Augen schließen und ruhig atmen."
+        },
+        "developpe-decline-barre": {
+          "name": "Negativ-Bankdrücken mit Langhantel",
+          "tip": "Füße fest einhaken und die Stange zum unteren Brustbereich führen. Lassen Sie sie nicht Richtung Hals wandern."
+        },
+        "developpe-decline-halteres": {
+          "name": "Negativ-Bankdrücken mit Kurzhanteln",
+          "tip": "Drücken Sie über der unteren Brust und senken Sie kontrolliert ab. Lassen Sie die Hanteln am Satzende nicht einfach fallen."
+        },
+        "developpe-couche-prise-neutre": {
+          "name": "Kurzhantel-Bankdrücken im Neutralgriff",
+          "tip": "Handflächen zueinander, Ellbogen nah am Körper, gerade nach oben drücken. Beim Senken nicht ausstellen."
+        },
+        "developpe-couche-unilateral": {
+          "name": "Einarmiges Kurzhantel-Bankdrücken",
+          "tip": "Rumpf fest anspannen und mit einem Arm drücken, ohne die Hüfte zu drehen, dann Seite wechseln. Leicht beginnen."
+        },
+        "developpe-sol-barre": {
+          "name": "Floor Press mit Langhantel",
+          "tip": "Am Boden liegend absenken, bis die Oberarme sanft aufsetzen, dann drücken. Die Ellbogen nicht aufschlagen lassen."
+        },
+        "developpe-sol-halteres": {
+          "name": "Floor Press mit Kurzhanteln",
+          "tip": "Knie gebeugt, Ellbogen etwa 45 Grad vom Rumpf, am Boden kurz innehalten. Nicht vom Boden abfedern."
+        },
+        "developpe-serre-halteres": {
+          "name": "Squeeze Press mit Kurzhanteln",
+          "tip": "Pressen Sie die Hanteln beim Drücken und Senken fest gegeneinander. Lassen Sie diese Spannung nie nach."
+        },
+        "developpe-couche-pause": {
+          "name": "Bankdrücken mit Pause",
+          "tip": "Stange auf die Brust setzen, ein bis zwei Sekunden angespannt halten, dann drücken. Unten nicht locker lassen."
+        },
+        "developpe-couche-prise-inversee": {
+          "name": "Bankdrücken im Untergriff",
+          "tip": "Handflächen zu Ihnen, Daumen um die Stange, beim Ausheben helfen lassen. Starten Sie nicht mit schwerem Gewicht."
+        },
+        "developpe-couche-smith": {
+          "name": "Bankdrücken an der Multipresse",
+          "tip": "Bank so stellen, dass die Stange zur Brustmitte führt, und Sicherungen einstellen. Handgelenke gerade halten."
+        },
+        "developpe-incline-smith": {
+          "name": "Schrägbankdrücken an der Multipresse",
+          "tip": "Lehne auf etwa 30 Grad, Stange zur oberen Brust. Nicht zu steil stellen, sonst übernehmen die Schultern."
+        },
+        "developpe-incline-machine": {
+          "name": "Konvergierende Schrägbrustpresse",
+          "tip": "Griffe auf Höhe der oberen Brust, Rücken am Polster. Die Ellbogen nicht ruckartig durchstrecken."
+        },
+        "developpe-decline-machine": {
+          "name": "Negativ-Brustpresse an der Maschine",
+          "tip": "Griffe auf Höhe der unteren Brust, Schultern zurück, nach vorn unten drücken. Den Rücken nicht vom Polster lösen."
+        },
+        "developpe-poulie": {
+          "name": "Stehende Brustpresse am Kabelzug",
+          "tip": "Schrittstellung, Rumpf fest, die Griffe nach vorn drücken und zusammenführen. Kein Hohlkreuz machen."
+        },
+        "developpe-couche-kettlebell": {
+          "name": "Kettlebell-Bankdrücken",
+          "tip": "Handgelenke gerade, die Kugel liegt am Unterarm, Ellbogen bei 45 Grad. Die Gewichte vorsichtig aufnehmen und ablegen."
+        },
+        "ecarte-incline-halteres": {
+          "name": "Fliegende auf der Schrägbank",
+          "tip": "Ellbogen leicht gebeugt, die Arme im Bogen bis zur Dehnung öffnen. Nicht tiefer als die Schultern gehen."
+        },
+        "ecarte-decline-halteres": {
+          "name": "Fliegende auf der Negativbank",
+          "tip": "Füße fixiert, Arme im Bogen öffnen und über der unteren Brust schließen. Zum Schutz der Schultern leicht bleiben."
+        },
+        "ecarte-sol-halteres": {
+          "name": "Fliegende am Boden",
+          "tip": "Am Boden liegend die Arme öffnen, bis die Ellbogen den Boden streifen, dann schließen. Die Arme nicht fallen lassen."
+        },
+        "ecarte-poulie-basse": {
+          "name": "Kabelfliegende von unten",
+          "tip": "Mit tiefen Händen starten und im Bogen auf Brusthöhe führen. Schultern nicht hochziehen, Arme nicht beugen."
+        },
+        "ecarte-poulie-haute": {
+          "name": "Kabelfliegende von oben",
+          "tip": "Leicht vorneigen und die Hände vor der Hüfte zusammenführen. Ellbogenwinkel halten und keinen Schwung nehmen."
+        },
+        "ecarte-poulie-couche": {
+          "name": "Liegende Fliegende am Kabelzug",
+          "tip": "Bank mittig zwischen die unteren Rollen stellen und die Arme über der Brust schließen. Den Rückweg bremsen."
+        },
+        "ecarte-elastique": {
+          "name": "Fliegende mit Widerstandsband",
+          "tip": "Band hinter sich befestigen und die fast gestreckten Arme vor der Brust schließen. Nicht zurückreißen lassen."
+        },
+        "ecarte-anneaux": {
+          "name": "Fliegende an den Ringen",
+          "tip": "Körper fest, Arme mit weichen Ellbogen öffnen und schließen. Fordert die Schultern stark: fast aufrecht beginnen."
+        },
+        "presse-svend": {
+          "name": "Svend Press",
+          "tip": "Gewicht zwischen den Handflächen zusammenpressen und von der Brust nach vorn strecken. Schultern unten, Druck halten."
+        },
+        "pompes-larges": {
+          "name": "Breite Liegestütze",
+          "tip": "Hände deutlich breiter als schulterbreit, Körper in einer Linie. Ellbogen nicht rechtwinklig ausstellen, nicht durchhängen."
+        },
+        "pompes-inclinees": {
+          "name": "Liegestütze mit erhöhten Händen",
+          "tip": "Hände auf eine stabile Bank, Brust mit geradem Körper zur Kante senken. Nicht in der Hüfte abknicken."
+        },
+        "pompes-mur": {
+          "name": "Wandliegestütze",
+          "tip": "Hände auf Schulterhöhe an die Wand, Füße zurück, die Brust als Ganzes heranführen. Den Kopf nicht vorschieben."
+        },
+        "pompes-lestees": {
+          "name": "Liegestütze mit Zusatzgewicht",
+          "tip": "Weste oder Rucksack fest und weit oben am Rücken, Bauch anspannen. Aufhören, sobald der untere Rücken durchhängt."
+        },
+        "pompes-elastique": {
+          "name": "Liegestütze mit Widerstandsband",
+          "tip": "Band über den oberen Rücken, unter den Handflächen halten. Ganz hochdrücken und nicht in den Nacken rutschen lassen."
+        },
+        "pompes-poignees": {
+          "name": "Liegestütze auf Griffen",
+          "tip": "Griffe stabil aufstellen, Handgelenke gerade, Brust dazwischen senken. Bei Zug in der Schulter nicht tiefer gehen."
+        },
+        "pompes-anneaux": {
+          "name": "Ringliegestütze",
+          "tip": "Körper in Planke, Ringe nah an den Rippen, oben leicht nach außen drehen. Nicht hetzen, sondern das Wackeln kontrollieren."
+        },
+        "pompes-claquees": {
+          "name": "Klatschliegestütze",
+          "tip": "Explosiv abdrücken, klatschen und mit gebeugten Armen landen. Erst normale Liegestütze beherrschen, die Handgelenke fangen viel ab."
+        },
+        "pompes-spiderman": {
+          "name": "Spiderman-Liegestütze",
+          "tip": "Beim Absenken ein Knie zum Ellbogen derselben Seite ziehen, dann Seite wechseln. Die Hüfte nicht absacken lassen."
+        },
+        "pompes-rotation": {
+          "name": "T-Liegestütze",
+          "tip": "Oben aufdrehen und einen Arm zur Decke strecken, dann Seite wechseln. Die Stützschulter bleibt über der Hand."
+        },
+        "pompes-decalees": {
+          "name": "Versetzte Liegestütze",
+          "tip": "Eine Hand vor, eine zurück, mit gerader Hüfte drücken, dann die Hände tauschen. Den Rumpf nicht verdrehen."
+        },
+        "pompes-hindoues": {
+          "name": "Hindu-Liegestütze",
+          "tip": "Mit hoher Hüfte starten, die Brust bodennah durchtauchen und aufrichten. Langsam und ohne Druck auf den unteren Rücken."
+        },
+        "pompes-une-main": {
+          "name": "Einarmige Liegestütze",
+          "tip": "Füße breit, Hand unter der Schulter, voll anspannen, dann Seite wechseln. Fortgeschritten: erst erhöht aufbauen."
+        },
+        "pompes-pseudo-planche": {
+          "name": "Pseudo-Planche-Liegestütze",
+          "tip": "Hände neben der Taille, Finger nach außen, Schultern vor den Händen. Nur allmählich vorlehnen, um Handgelenke und Schultern zu schonen."
+        },
+        "pompes-lentes": {
+          "name": "Langsame Liegestütze",
+          "tip": "Drei bis fünf Sekunden bis knapp über den Boden absenken, dann kraftvoll hochdrücken. Die Hüfte nicht durchhängen lassen."
+        },
+        "pompes-tenues": {
+          "name": "Liegestütz unten halten",
+          "tip": "Die Brust knapp über dem Boden halten, Ellbogen nah am Körper, Bauch fest. Weiteratmen, nicht die Luft anhalten."
+        },
+        "dips-lestes": {
+          "name": "Dips mit Zusatzgewicht",
+          "tip": "Gewichtsgürtel sicher befestigen, leicht vorlehnen und bis zum rechten Winkel senken. Tiefer belastet die Schultern stark."
+        },
+        "dips-machine": {
+          "name": "Unterstützte Dips an der Maschine",
+          "tip": "Mehr Gegengewicht bedeutet mehr Hilfe. Auf das Polster knien, Schultern unten halten und kontrolliert bewegen."
+        },
+        "dips-anneaux": {
+          "name": "Ring-Dips",
+          "tip": "Erst mit gestreckten Armen stabil stützen, Ringe nah, dann senken. Sehr schulterintensiv: vorher Barrendips beherrschen."
+        },
+        "tractions-larges": {
+          "name": "Breite Klimmzüge",
+          "tip": "Weiter als schulterbreit greifen und die Ellbogen Richtung Rippen ziehen. Nicht in den Nacken ziehen oder schwingen."
+        },
+        "tractions-neutres": {
+          "name": "Klimmzüge im Neutralgriff",
+          "tip": "Handflächen zueinander, aus gestreckten Armen das Kinn über die Hände ziehen. Schultern nicht zu den Ohren ziehen."
+        },
+        "tractions-lestees": {
+          "name": "Klimmzüge mit Zusatzgewicht",
+          "tip": "Gewicht am Gürtel, Rumpf fest, ohne Schwung ziehen und langsam ablassen. Erst bei sauberen Wiederholungen steigern."
+        },
+        "tractions-commando": {
+          "name": "Kommando-Klimmzüge",
+          "tip": "Seitlich unter die Stange, Hände hintereinander, den Kopf abwechselnd links und rechts vorbeiziehen. Auch die vordere Hand wechseln."
+        },
+        "tractions-archer": {
+          "name": "Archer-Klimmzüge",
+          "tip": "Weit greifen, zu einer Hand ziehen, der andere Arm bleibt fast gestreckt, dann Seite wechseln. Schonen Sie die Ellbogen."
+        },
+        "tractions-equerre": {
+          "name": "L-Sit-Klimmzüge",
+          "tip": "Beine waagerecht gestreckt halten und ziehen, ohne sie sinken zu lassen. Bei Überlastung von Hüfte oder Rücken Knie beugen."
+        },
+        "tractions-serviette": {
+          "name": "Handtuch-Klimmzüge",
+          "tip": "Feste Handtücher über die Stange legen, kräftig greifen und die Ellbogen nach unten ziehen. Stoff prüfen, nicht abrutschen."
+        },
+        "tractions-poitrine": {
+          "name": "Klimmzüge bis zur Brust",
+          "tip": "Mit offener Brust kräftig ziehen, Ellbogen nach hinten, bis zur Stangenberührung. Nicht schwingen und kein Kinn recken."
+        },
+        "tractions-tenues": {
+          "name": "Haltung mit Kinn über der Stange",
+          "tip": "Mit Hilfe hochsteigen, Kinn über der Stange halten, Schultern unten, Bauch fest. Langsam ablassen statt loszulassen."
+        },
+        "tractions-anneaux": {
+          "name": "Ringklimmzüge",
+          "tip": "Die Ringe beim Ziehen frei drehen lassen, Ellbogen zu den Rippen. Körperspannung halten, damit nichts pendelt."
+        },
+        "tractions-machine-assistees": {
+          "name": "Unterstützte Klimmzüge an der Maschine",
+          "tip": "Unterstützung so wählen, dass volle Wiederholungen gelingen, Brust zur Stange. Unten nicht hineinfallen."
+        },
+        "muscle-up": {
+          "name": "Muscle-up an der Stange",
+          "tip": "Die Stange zur Hüfte ziehen und die Brust darüberkippen. Sehr anspruchsvoll: erst Klimmzüge und Dips sicher beherrschen."
+        },
+        "montee-corde": {
+          "name": "Seilklettern",
+          "tip": "Das Seil mit den Füßen klemmen, mit den Beinen schieben, dann ziehen. Kraft für den Abstieg aufsparen, nie rutschen."
+        },
+        "tirage-vertical-serre": {
+          "name": "Latzug mit engem Griff",
+          "tip": "Den engen Griff zur oberen Brust ziehen, Ellbogen am Körper. Nicht nach hinten werfen, um mehr Gewicht zu bewegen."
+        },
+        "tirage-vertical-neutre": {
+          "name": "Latzug im Neutralgriff",
+          "tip": "Handflächen zueinander, erst die Schulterblätter senken, dann mit den Ellbogen ziehen. Ohne Ruck zurückführen."
+        },
+        "tirage-vertical-supination": {
+          "name": "Latzug im Untergriff",
+          "tip": "Handflächen zu Ihnen, schulterbreit, die Stange zur oberen Brust ziehen. Die Handgelenke nicht abknicken."
+        },
+        "tirage-vertical-unilateral": {
+          "name": "Einarmiger Latzug",
+          "tip": "Den Ellbogen Richtung Hüfte ziehen, ohne zur Seite zu kippen, kontrolliert zurück, dann Seite wechseln."
+        },
+        "tirage-vertical-machine": {
+          "name": "Konvergierender Latzug an der Maschine",
+          "tip": "Oberschenkel fixiert, die Griffe nach unten innen ziehen und den Rücken anspannen. Nicht vom Sitz abheben."
+        },
+        "tirage-horizontal-large": {
+          "name": "Breites Kabelrudern sitzend",
+          "tip": "Die Stange zur unteren Brust ziehen, Ellbogen außen, Schulterblätter zusammen. Nicht nach hinten pendeln."
+        },
+        "tirage-horizontal-unilateral": {
+          "name": "Einarmiges Kabelrudern sitzend",
+          "tip": "Den Griff zur Taille ziehen, ohne den Rumpf zu drehen, beim Zurückgehen strecken, dann Seite wechseln."
+        },
+        "tirage-vertical-elastique": {
+          "name": "Latzug mit Widerstandsband",
+          "tip": "Band sicher oben befestigen, hinknien und die Ellbogen zu den Rippen ziehen. Schultern nicht hochwandern lassen."
+        },
+        "pullover-machine": {
+          "name": "Pullover an der Maschine",
+          "tip": "Drehpunkt auf Schulterhöhe einstellen und mit den Ellbogen im Bogen ziehen. Nur so weit zurück, wie es angenehm ist."
+        },
+        "pullover-barre": {
+          "name": "Langhantel-Überzüge",
+          "tip": "Auf der Bank die Stange mit leicht gebeugten Armen hinter den Kopf senken. Leicht bleiben, Schultern nicht überdehnen."
+        },
+        "pullover-elastique": {
+          "name": "Überzüge mit Widerstandsband",
+          "tip": "Vor dem hoch befestigten Band die gestreckten Arme bis zu den Oberschenkeln führen. Nicht beugen, kein Hohlkreuz."
+        },
+        "rowing-pendlay": {
+          "name": "Pendlay-Rudern",
+          "tip": "Rücken flach und fast waagerecht, explosiv zu den Rippen ziehen und die Stange absetzen. Den unteren Rücken nie runden."
+        },
+        "rowing-barre-supination": {
+          "name": "Yates-Rudern",
+          "tip": "Oberkörper etwa 45 Grad, Untergriff, die Stange zum Bauchnabel ziehen. Rücken fest und nicht nur mit dem Bizeps arbeiten."
+        },
+        "rowing-t-bar": {
+          "name": "T-Bar-Rudern",
+          "tip": "Über der Stange stehen, Hüfte zurück, Rücken flach, zur Brust ziehen. Weniger Gewicht, falls der untere Rücken rundet."
+        },
+        "rowing-t-bar-appui": {
+          "name": "T-Bar-Rudern mit Brustauflage",
+          "tip": "Brust bleibt auf dem Polster, Ellbogen nach hinten, Schulterblätter zusammen. Nicht zum Schummeln abheben."
+        },
+        "developpe-haltere-un-bras": {
+          "name": "Einarmiges Kurzhantel-Schulterdrücken im Stehen",
+          "tip": "Rumpf fest anspannen und die Hantel gerade über die Schulter drücken. Nicht zur Seite kippen. Seite wechseln."
+        },
+        "developpe-arnold": {
+          "name": "Arnold Press",
+          "tip": "Mit den Handflächen zum Körper starten und beim Drücken nach vorn drehen. Flüssig bewegen, kein Hohlkreuz."
+        },
+        "developpe-epaules-machine": {
+          "name": "Schulterpresse an der Maschine",
+          "tip": "Den Sitz so einstellen, dass die Griffe auf Schulterhöhe sind. Drücken, ohne den Rücken vom Polster zu lösen."
+        },
+        "developpe-epaules-smith": {
+          "name": "Schulterdrücken sitzend an der Multipresse",
+          "tip": "Stange auf Kinnhöhe senken, Ellbogen unter den Handgelenken. Nicht tiefer gehen, wenn die Schultern ziehen."
+        },
+        "developpe-epaules-poulie": {
+          "name": "Schulterdrücken am tiefen Kabelzug",
+          "tip": "Griffe an den Schultern und nach oben drücken, ohne die Schultern hochzuziehen. Rippen unten halten."
+        },
+        "developpe-epaules-elastique": {
+          "name": "Schulterdrücken mit Widerstandsband",
+          "tip": "Auf dem Band stehen und die Hände über den Kopf drücken. Langsam absenken, nicht vom Band ziehen lassen."
+        },
+        "developpe-landmine": {
+          "name": "Landmine Press",
+          "tip": "Das Stangenende mit festem Bauch nach vorn oben drücken. Kein Hohlkreuz machen. Seite wechseln."
+        },
+        "developpe-assis-sol": {
+          "name": "Z-Press",
+          "tip": "Mit gestreckten Beinen am Boden sitzen und aufrecht drücken. Fortgeschritten: leicht beginnen, um den unteren Rücken zu schonen."
+        },
+        "developpe-kettlebell-inversee": {
+          "name": "Bottoms-up Kettlebell Press",
+          "tip": "Kugel nach oben, fest greifen, Handgelenk gerade und langsam drücken. Leicht wählen, sie kann umkippen."
+        },
+        "rotation-cubaine": {
+          "name": "Cuban Press",
+          "tip": "Ellbogen auf Schulterhöhe ziehen, Unterarme nach oben drehen, dann drücken. Für die Schultern sehr leicht bleiben."
+        },
+        "elevations-laterales-machine": {
+          "name": "Seitheben an der Maschine",
+          "tip": "Die Polster mit den Ellbogen bis auf Schulterhöhe führen. Die Schultern nicht zu den Ohren ziehen."
+        },
+        "elevations-laterales-assis": {
+          "name": "Seitheben im Sitzen",
+          "tip": "Aufrecht sitzen und die Hanteln mit leicht gebeugten Ellbogen seitlich heben. Nicht mit dem Oberkörper Schwung holen."
+        },
+        "elevations-laterales-inclinees": {
+          "name": "Seitheben in Schräglage",
+          "tip": "An einer Stütze festhalten, wegneigen und den freien Arm bis auf Schulterhöhe heben. Ohne Schwung. Seite wechseln."
+        },
+        "elevations-laterales-allonge": {
+          "name": "Seitheben in Seitenlage",
+          "tip": "Auf der Seite liegen und den oberen, fast gestreckten Arm halb anheben. Den Rumpf nicht mitrollen. Seite wechseln."
+        },
+        "elevations-frontales-halteres": {
+          "name": "Frontheben mit Kurzhanteln",
+          "tip": "Hanteln mit leicht gebeugten Ellbogen vor dem Körper bis auf Schulterhöhe heben. Nicht zurückschwingen."
+        },
+        "elevations-frontales-barre": {
+          "name": "Frontheben mit der Langhantel",
+          "tip": "Im Obergriff die Stange höchstens bis Augenhöhe heben. Bauch anspannen und keinen Schwung nutzen."
+        },
+        "elevations-frontales-poulie": {
+          "name": "Frontheben am Kabelzug",
+          "tip": "Mit dem Rücken zum tiefen Zug Griff oder Seil bis auf Schulterhöhe heben. Langsam senken, nicht vorlehnen."
+        },
+        "elevations-frontales-elastique": {
+          "name": "Frontheben mit Widerstandsband",
+          "tip": "Auf das Band treten und die Arme nach vorn bis auf Schulterhöhe heben. Kein Hohlkreuz, langsam zurück."
+        },
+        "elevations-scapulaires": {
+          "name": "V-Heben in der Schulterblattebene",
+          "tip": "Hanteln V-förmig heben, Arme 30 Grad nach vorn, Daumen oben. Auf Schulterhöhe stoppen, Schultern nicht hochziehen."
+        },
+        "elevations-y-poulie": {
+          "name": "Y-Heben am Kabelzug",
+          "tip": "Mit gekreuzten Seilen die Arme in Y-Form über den Kopf führen. Wenig Gewicht nehmen und die Rippen unten halten."
+        },
+        "oiseau-poulie": {
+          "name": "Reverse Flys am Kabelzug",
+          "tip": "Seile kreuzen und die fast gestreckten Arme bis auf Rückenhöhe öffnen. Die Schulterblätter nicht zu stark zusammenziehen."
+        },
+        "oiseau-machine": {
+          "name": "Reverse Butterfly an der Maschine",
+          "tip": "Brust ans Polster, die Arme auf Schulterhöhe öffnen. Den Oberkörper nicht lösen, um Schwung zu holen."
+        },
+        "oiseau-banc-incline": {
+          "name": "Vorgebeugtes Seitheben auf der Schrägbank",
+          "tip": "Brust auf die Bank und die Hanteln mit leicht gebeugten Ellbogen seitlich heben. Nacken in Verlängerung halten."
+        },
+        "ecartement-elastique": {
+          "name": "Band Pull-Apart",
+          "tip": "Arme vor der Brust gestreckt, das Band bis zum Brustkorb auseinanderziehen. Die Schultern nicht hochziehen."
+        },
+        "face-pull-elastique": {
+          "name": "Face Pull mit Widerstandsband",
+          "tip": "Band auf Gesichtshöhe befestigen und mit hohen Ellbogen zur Stirn ziehen. Kein Hohlkreuz machen."
+        },
+        "rowing-coudes-ouverts": {
+          "name": "Rudern mit weiten Ellbogen",
+          "tip": "Mit geradem Rücken vorbeugen und mit rechtwinklig ausgestellten Ellbogen rudern. Den Oberkörper nicht aufrichten."
+        },
+        "tirage-menton-barre": {
+          "name": "Aufrechtes Rudern mit der Langhantel",
+          "tip": "Eher weit greifen und die Ellbogen höchstens auf Schulterhöhe ziehen. Bei Einklemmgefühl abbrechen."
+        },
+        "tirage-menton-halteres": {
+          "name": "Aufrechtes Rudern mit Kurzhanteln",
+          "tip": "Hanteln nah am Körper hochziehen, die Ellbogen führen. Nicht über Schulterhöhe hinausgehen."
+        },
+        "tirage-menton-poulie": {
+          "name": "Aufrechtes Rudern am Kabelzug",
+          "tip": "Vom tiefen Zug die Stange zur oberen Brust ziehen. Aufrecht bleiben und nicht reißen."
+        },
+        "rotation-externe-poulie": {
+          "name": "Außenrotation am Kabelzug",
+          "tip": "Ellbogen im 90-Grad-Winkel an der Seite, den Unterarm nach außen drehen. Leicht bleiben. Seite wechseln."
+        },
+        "rotation-externe-elastique": {
+          "name": "Außenrotation mit Band",
+          "tip": "Ein Handtuch zwischen Ellbogen und Körper klemmen und den Unterarm langsam öffnen. Rumpf nicht drehen. Seite wechseln."
+        },
+        "rotation-externe-haltere": {
+          "name": "Außenrotation in Seitenlage",
+          "tip": "In Seitenlage den Ellbogen an der Flanke halten und eine leichte Hantel hochdrehen. Seite wechseln."
+        },
+        "rotation-interne-poulie": {
+          "name": "Innenrotation am Kabelzug",
+          "tip": "Ellbogen an der Seite halten und den Griff zum Bauch drehen, ohne den Rumpf mitzunehmen. Mäßiges Gewicht. Seite wechseln."
+        },
+        "rotation-interne-elastique": {
+          "name": "Innenrotation mit Band",
+          "tip": "Band seitlich befestigen und den Unterarm bei ruhigem Ellbogen vor den Bauch führen. Langsam zurück. Seite wechseln."
+        },
+        "equilibre-mur": {
+          "name": "Handstand an der Wand",
+          "tip": "Den Boden wegdrücken, Gesäß und Bauch anspannen. Fortgeschritten: vor der Ermüdung abgehen, um Schultern und Nacken zu schonen."
+        },
+        "marche-au-mur": {
+          "name": "Wall Walk",
+          "tip": "Aus der Planke die Füße die Wand hochlaufen und die Hände nachsetzen. Fest anspannen und kontrolliert zurück."
+        },
+        "pompes-equilibre-mur": {
+          "name": "Handstand-Liegestütze an der Wand",
+          "tip": "Den Kopf sanft zwischen die Hände senken, Ellbogen nach vorn. Sehr anspruchsvoll: Polster nutzen, den Nacken nie belasten."
+        },
+        "pompes-dauphin": {
+          "name": "Delfin-Liegestütze",
+          "tip": "Auf den Unterarmen mit hoher Hüfte den Kopf über die Hände schieben und zurück. Die Ellbogen nicht ausweichen lassen."
+        },
+        "cercles-bras": {
+          "name": "Kleine Armkreise",
+          "tip": "Arme seitlich gestreckt und kleine Kreise in beide Richtungen ziehen. Die Schultern tief halten."
+        },
+        "halo-kettlebell": {
+          "name": "Kettlebell Halo",
+          "tip": "Die Kettlebell mit engen Ellbogen um den Kopf führen. Langsam bewegen und den Nacken ruhig halten."
+        },
+        "releve-turc": {
+          "name": "Türkisches Aufstehen",
+          "tip": "Blick zur Kettlebell, Arm gestreckt, und Schritt für Schritt aufstehen. Technisch anspruchsvoll: erst ohne Gewicht lernen."
+        },
+        "arrache-kettlebell": {
+          "name": "Kettlebell Snatch",
+          "tip": "Kraft aus der Hüfte und oben die Hand durchschieben, damit es nicht aufs Handgelenk schlägt. Rücken gerade. Seite wechseln."
+        },
+        "epaule-developpe-kettlebell": {
+          "name": "Kettlebell Clean and Press",
+          "tip": "Die Kettlebell mit engem Ellbogen zur Schulter umsetzen, dann drücken. Anspannen, kein Hohlkreuz. Seite wechseln."
+        },
+        "arrache-haltere": {
+          "name": "Einarmiges Kurzhantelreißen",
+          "tip": "Mit tiefer Hüfte starten, aus den Beinen drücken und die Hantel nah am Körper hochführen. Rücken gerade. Seite wechseln."
+        },
+        "epaule-developpe-halteres": {
+          "name": "Clean and Press mit Kurzhanteln",
+          "tip": "Die Hanteln mit Hüftschwung zu den Schultern bringen, dann drücken. Nie mit rundem Rücken ziehen."
+        },
+        "epaule-jete": {
+          "name": "Stoßen (Clean and Jerk)",
+          "tip": "Die Stange umsetzen, stabilisieren und mit den Beinen ausstoßen. Sehr technisch: mit Trainer und leerer Stange lernen."
+        },
+        "arrache-barre": {
+          "name": "Reißen mit der Langhantel",
+          "tip": "Weit greifen, Stange nah halten und in einem Zug über den Kopf bringen. Sehr technisch und schulterbelastend: mit Anleitung üben."
+        },
+        "curl-barre-ez": {
+          "name": "SZ-Curls",
+          "tip": "Ellbogen am Körper halten und ohne Schwung beugen. Bis zur fast vollen Streckung absenken."
+        },
+        "curl-prise-large": {
+          "name": "Langhantelcurls im weiten Griff",
+          "tip": "Weiter als schulterbreit greifen und beugen, ohne die Ellbogen vorzuschieben. Handgelenke gerade halten."
+        },
+        "curl-prise-serree": {
+          "name": "Langhantelcurls im engen Griff",
+          "tip": "Enger als schulterbreit greifen, Ellbogen ruhig halten. Nicht mit der Hüfte nachhelfen."
+        },
+        "curl-pupitre-barre": {
+          "name": "Scottcurls mit der Langhantel",
+          "tip": "Achseln ans Polster, beugen und langsam absenken. Unten die Ellbogen nicht ruckartig durchstrecken."
+        },
+        "curl-pupitre-haltere": {
+          "name": "Einarmige Scottcurls",
+          "tip": "Den Oberarm flach aufs Polster legen und beugen, ohne den Ellbogen abzuheben. Kontrolliert senken. Seite wechseln."
+        },
+        "curl-machine": {
+          "name": "Bizepscurls an der Maschine",
+          "tip": "Ellbogen auf die Drehachse ausrichten und den Rücken ruhig halten. Die Arme nicht vom Polster heben."
+        },
+        "curl-concentre": {
+          "name": "Konzentrationscurls",
+          "tip": "Im Sitzen den Ellbogen an die Oberschenkelinnenseite stützen und beugen, ohne den Oberarm zu bewegen. Seite wechseln."
+        },
+        "curl-araignee": {
+          "name": "Spider Curls",
+          "tip": "Mit der Brust auf der Schrägbank die Arme senkrecht hängen lassen und beugen. Die Ellbogen nicht zurückziehen."
+        },
+        "curl-zottman": {
+          "name": "Zottman Curls",
+          "tip": "Mit den Handflächen nach oben beugen, oben drehen und mit Handflächen nach unten senken. Gewicht kontrollierbar wählen."
+        },
+        "curl-alterne": {
+          "name": "Alternierende Curls mit Drehung",
+          "tip": "Abwechselnd beugen und dabei die Handfläche nach oben drehen. Den Oberkörper ruhig halten."
+        },
+        "curl-marteau-croise": {
+          "name": "Cross-Body Hammercurls",
+          "tip": "Hantel mit dem Daumen oben zur Gegenschulter führen. Rumpf nicht drehen, Ellbogen nah am Körper."
+        },
+        "curl-marteau-corde": {
+          "name": "Hammercurls am Seilzug",
+          "tip": "Am tiefen Zug mit zueinander zeigenden Handflächen beugen, Ellbogen fixiert. Nicht zurücklehnen."
+        },
+        "curl-barre-corps": {
+          "name": "Drag Curls",
+          "tip": "Die Stange am Körper hochziehen und die Ellbogen nach hinten führen. Die Schultern nicht hochziehen."
+        },
+        "curl-21": {
+          "name": "21er Curls",
+          "tip": "7 Wiederholungen unten, 7 oben, dann 7 über den vollen Weg. Leichtes Gewicht und kein Schwung."
+        },
+        "curl-tenu": {
+          "name": "Isometrisches Curl-Halten",
+          "tip": "Unterarme waagerecht halten, Ellbogen am Körper. Weiteratmen und nicht ins Hohlkreuz gehen."
+        },
+        "curl-poulie-haute": {
+          "name": "Doppelbizeps-Curls am Kabelzug",
+          "tip": "Arme weit, Ellbogen auf Schulterhöhe, die Hände zum Kopf führen. Nur die Unterarme bewegen sich."
+        },
+        "curl-poulie-derriere": {
+          "name": "Kabelcurls hinter dem Körper",
+          "tip": "Mit dem Rücken zum tiefen Zug den Ellbogen hinter dem Rumpf halten und beugen. Schulter stabil. Seite wechseln."
+        },
+        "curl-poulie-allonge": {
+          "name": "Liegende Curls am Kabelzug",
+          "tip": "Rücklings zum tiefen Zug liegen, Ellbogen am Boden, die Stange beugen. Die Hüfte nicht anheben."
+        },
+        "curl-kettlebell": {
+          "name": "Kettlebell Curls",
+          "tip": "Am Griff oder an den Seiten fassen, Ellbogen eng, ohne Schwung beugen. Handgelenke stabil halten."
+        },
+        "curl-marteau-elastique": {
+          "name": "Hammercurls mit Widerstandsband",
+          "tip": "Auf dem Band stehen und mit zueinander zeigenden Handflächen beugen. Ellbogen fix, langsam zurück."
+        },
+        "curl-sangles": {
+          "name": "Bizepscurls am Schlingentrainer",
+          "tip": "Mit gespanntem Körper zurücklehnen und die Hände zur Stirn ziehen, Ellbogen hoch. Hüfte nicht durchhängen lassen."
+        },
+        "tractions-supination-lestees": {
+          "name": "Klimmzüge im Untergriff mit Zusatzgewicht",
+          "tip": "Handflächen zu sich, Kinn über die Stange ziehen. Gewicht schrittweise steigern, um Ellbogen und Schultern zu schonen."
+        },
+        "tractions-supination-negatives": {
+          "name": "Negative Klimmzüge im Untergriff",
+          "tip": "Hochspringen, Kinn über die Stange, dann 3 bis 5 Sekunden absenken. Unten nicht fallen lassen."
+        },
+        "barre-front-halteres": {
+          "name": "Stirndrücken mit Kurzhanteln",
+          "tip": "Liegend die Arme senkrecht, Ellbogen beugen und die Hanteln neben die Schläfen führen. Ellbogen nicht ausstellen."
+        },
+        "squat-ceinture": {
+          "name": "Belt Squat",
+          "tip": "Gurt um die Hüfte legen und mit aufrechtem Oberkörper absenken. Ziehen Sie sich nicht mit den Armen an den Griffen hoch."
+        },
+        "presse-horizontale": {
+          "name": "Horizontale Beinpresse",
+          "tip": "Unteren Rücken am Polster lassen und mit dem ganzen Fuß drücken. Die Knie am Ende nicht ruckartig durchstrecken."
+        },
+        "presse-une-jambe": {
+          "name": "Einbeinige Beinpresse",
+          "tip": "Fuß mittig auf die Platte, Knie in Richtung der Zehen führen. Die Hüfte nicht verdrehen. Seite wechseln."
+        },
+        "leg-extension-une-jambe": {
+          "name": "Einbeiniger Beinstrecker",
+          "tip": "Bein kontrolliert strecken und langsam ablassen. Die Hüfte nicht vom Sitz heben. Seite wechseln."
+        },
+        "leg-extension-poulie": {
+          "name": "Beinstrecken am Kabelzug",
+          "tip": "Fußschlaufe anlegen, Oberschenkel ruhig halten und das Knie strecken. Nicht aus der Hüfte schwingen. Seite wechseln."
+        },
+        "leg-extension-elastique": {
+          "name": "Beinstrecken mit Widerstandsband",
+          "tip": "Im Sitzen das Band am Knöchel befestigen, Knie strecken und langsam zurück. Das Band nicht zurückschnellen lassen."
+        },
+        "squat-halteres": {
+          "name": "Kurzhantel-Kniebeuge",
+          "tip": "Hanteln seitlich halten, Brust raus und aus den Fersen drücken. Beim Absenken den Rücken nicht runden."
+        },
+        "squat-talons-sureleves": {
+          "name": "Goblet Squat mit erhöhten Fersen",
+          "tip": "Fersen auf Scheiben, Hantel vor der Brust, Knie nach vorn schieben. Die Knie nicht nach innen fallen lassen."
+        },
+        "squat-double-kettlebell": {
+          "name": "Doppel-Kettlebell-Frontkniebeuge",
+          "tip": "Kettlebells in der Rack-Position, Ellbogen eng, Rumpf fest anspannen. Den Oberkörper nicht nach vorn kippen lassen."
+        },
+        "squat-saute": {
+          "name": "Sprungkniebeuge",
+          "tip": "Absenken, springen und weich auf dem Fußballen mit gebeugten Knien landen. Nicht mit steifen Beinen aufkommen."
+        },
+        "squat-pulse": {
+          "name": "Pulsierende Kniebeuge",
+          "tip": "Unten bleiben und nur wenige Zentimeter kontrolliert hochkommen. Nicht aus den Knien federn."
+        },
+        "squat-sissy": {
+          "name": "Sissy Squat",
+          "tip": "Auf die Zehenspitzen, Knie nach vorn, Hüfte gestreckt, festhalten. Bei empfindlichen Knien nur sehr langsam steigern."
+        },
+        "squat-mur": {
+          "name": "Wandsitzen",
+          "tip": "Rücken flach an die Wand, Oberschenkel fast waagerecht, Knie über den Knöcheln. Weiteratmen und nicht auf die Oberschenkel stützen."
+        },
+        "squat-pistol": {
+          "name": "Pistol Squat",
+          "tip": "Freies Bein nach vorn strecken, langsam absenken, Ferse bleibt unten. Fortgeschritten, anfangs festhalten. Seite wechseln."
+        },
+        "squat-crevette": {
+          "name": "Shrimp Squat",
+          "tip": "Hinteren Fuß greifen und das Knie mit leicht geneigtem Oberkörper absenken. Anspruchsvoll, Polster unterlegen. Seite wechseln."
+        },
+        "squat-patineur": {
+          "name": "Skater Squat",
+          "tip": "Freies Bein nach hinten anwinkeln, Knie fast zum Boden, Arme nach vorn. Den hinteren Fuß nicht absetzen. Seite wechseln."
+        },
+        "assis-debout-une-jambe": {
+          "name": "Einbeiniges Aufstehen von der Bank",
+          "tip": "Von der Bank aus vorlehnen und aus der Ferse hochdrücken. Nicht auf die Bank zurückfallen. Seite wechseln."
+        },
+        "squat-sangles": {
+          "name": "Kniebeuge am Schlingentrainer",
+          "tip": "Gurte auf Spannung, weit nach hinten setzen und aus den Beinen aufstehen. Nicht mit den Armen hochziehen."
+        },
+        "extension-genoux-sol": {
+          "name": "Reverse Nordic Curl",
+          "tip": "Im Kniestand mit gestreckter Hüfte als Einheit zurücklehnen. Klein beginnen, die Knie werden stark gefordert."
+        },
+        "fentes-barre": {
+          "name": "Ausfallschritte mit Langhantel",
+          "tip": "Stange auf den oberen Rücken, großer Schritt, hinteres Knie Richtung Boden. Aufrecht bleiben, vorderes Knie nicht nach innen."
+        },
+        "fentes-arriere": {
+          "name": "Ausfallschritt rückwärts",
+          "tip": "Großen Schritt zurück und senkrecht absenken, Gewicht auf dem vorderen Fuß. Das Knie nicht auf den Boden schlagen."
+        },
+        "fentes-arriere-halteres": {
+          "name": "Rückwärtsausfallschritt mit Kurzhanteln",
+          "tip": "Hanteln seitlich, zurücksteigen und aus der vorderen Ferse drücken. Den Oberkörper nicht zur Seite neigen."
+        },
+        "fentes-marchees": {
+          "name": "Gehende Ausfallschritte",
+          "tip": "Schritt für Schritt vorwärts, vorderes Knie in Linie mit dem Fuß. Keine zu kurzen Schritte, die das Knie belasten."
+        },
+        "fentes-marchees-halteres": {
+          "name": "Walking Lunges mit Kurzhanteln",
+          "tip": "Arme lang, Schultern tief, die Schritte kontrolliert verbinden. Bei Ermüdung nicht hetzen."
+        },
+        "fentes-sautees": {
+          "name": "Sprung-Ausfallschritte",
+          "tip": "Springen, Beine wechseln und weich mit gebeugten Knien landen. Erst, wenn normale Ausfallschritte stabil sind."
+        },
+        "fentes-smith": {
+          "name": "Ausfallschritte an der Multipresse",
+          "tip": "Weite Schrittstellung unter der Stange und senkrecht absenken. Vorderen Fuß weit genug setzen, das schont das Knie."
+        },
+        "fentes-kettlebell": {
+          "name": "Ausfallschritte mit Kettlebell",
+          "tip": "Kettlebell vor der Brust halten, Ellbogen tief, kontrolliert ausschreiten. Nicht vom Gewicht nach vorn ziehen lassen."
+        },
+        "squat-fendu": {
+          "name": "Split Squat",
+          "tip": "Füße versetzt stehen lassen und das hintere Knie senkrecht absenken. Gewicht nicht nach hinten verlagern. Seite wechseln."
+        },
+        "squat-fendu-halteres": {
+          "name": "Split Squat mit Kurzhanteln",
+          "tip": "Hanteln seitlich, Oberkörper leicht vorgeneigt, vordere Ferse am Boden. Gewichte nicht pendeln lassen. Seite wechseln."
+        },
+        "squat-bulgare-barre": {
+          "name": "Bulgarian Split Squat mit Langhantel",
+          "tip": "Hinterer Fuß auf der Bank, Stange auf dem oberen Rücken, kontrolliert absenken. Leicht beginnen. Seite wechseln."
+        },
+        "montees-banc": {
+          "name": "Aufsteigen auf die Bank",
+          "tip": "Ganzen Fuß auf die Bank setzen und aus diesem Bein hochdrücken. Nicht mit dem unteren Bein abstoßen."
+        },
+        "montees-banc-halteres": {
+          "name": "Step-ups mit Kurzhanteln",
+          "tip": "Hanteln seitlich, aufrecht hochsteigen und langsam zurück. Prüfen Sie zuerst, ob die Bank stabil steht."
+        },
+        "descente-marche": {
+          "name": "Exzentrischer Step-down",
+          "tip": "Auf der Stufe stehen und die andere Ferse langsam Richtung Boden führen. Knie über dem Fuß halten. Seite wechseln."
+        },
+        "saut-boite": {
+          "name": "Box Jump",
+          "tip": "Abspringen, mit ganzen Füßen und weichen Knien landen, dann heruntersteigen. Wählen Sie eine sichere Höhe."
+        },
+        "saut-longueur": {
+          "name": "Standweitsprung",
+          "tip": "Arme schwingen, kräftig nach vorn abdrücken und mit gebeugten Knien landen. Nicht steif auf den Fersen aufkommen."
+        },
+        "squat-developpe-barre": {
+          "name": "Thruster mit Langhantel",
+          "tip": "Aus der Frontkniebeuge mit Beinschwung direkt über Kopf drücken. Rumpf fest, oben nicht ins Hohlkreuz gehen."
+        },
+        "squat-developpe-halteres": {
+          "name": "Thruster mit Kurzhanteln",
+          "tip": "Hanteln an den Schultern, in die Kniebeuge und fließend über Kopf drücken. Rippen unten halten, kein Hohlkreuz."
+        },
+        "lancer-ballon-mur": {
+          "name": "Wall Ball",
+          "tip": "Ball vor der Brust, Kniebeuge, zum Ziel werfen und beim Absenken fangen. Nicht mit gestreckten Armen auffangen."
+        },
+        "epaule-barre": {
+          "name": "Power Clean",
+          "tip": "Rücken gerade, Hüfte explosiv strecken, Ellbogen schnell nach vorn. Technisch: erst mit leerer Stange lernen."
+        },
+        "souleve-roumain-une-jambe": {
+          "name": "Einbeiniges rumänisches Kreuzheben",
+          "tip": "Aus der Hüfte vorbeugen, freies Bein nach hinten, Becken parallel zum Boden. Rücken nicht runden. Seite wechseln."
+        },
+        "souleve-roumain-une-jambe-haltere": {
+          "name": "Einbeiniges rumänisches Kreuzheben mit Kurzhantel",
+          "tip": "Hantel in der Gegenhand zum Standbein nah am Bein hinabführen. Das Becken nicht aufdrehen. Seite wechseln."
+        },
+        "souleve-roumain-decale": {
+          "name": "B-Stance rumänisches Kreuzheben",
+          "tip": "Hintere Zehen nur leicht aufsetzen, Gewicht aufs vordere Bein, Hüfte zurück. Rücken gerade. Seite wechseln."
+        },
+        "souleve-roumain-kettlebell": {
+          "name": "Rumänisches Kreuzheben mit Kettlebell",
+          "tip": "Kettlebell zwischen den Füßen, Hüfte zurück, dann Gesäß anspannen. Keine Kniebeuge daraus machen, Rücken gerade."
+        },
+        "souleve-roumain-poulie": {
+          "name": "Rumänisches Kreuzheben am Kabelzug",
+          "tip": "Mit Blick zum Kabelzug die Hüfte zurück und dann nach vorn schieben. Nicht mit Armen oder unterem Rücken ziehen."
+        },
+        "souleve-roumain-smith": {
+          "name": "Rumänisches Kreuzheben an der Multipresse",
+          "tip": "Stange nah an den Oberschenkeln, Knie leicht gebeugt, Hüfte weit zurück. Stoppen, bevor der Rücken rund wird."
+        },
+        "souleve-roumain-elastique": {
+          "name": "Rumänisches Kreuzheben mit Band",
+          "tip": "Auf das Band stellen, Hüfte zurück und mit angespanntem Gesäß aufrichten. Oben nicht nach hinten lehnen."
+        },
+        "souleve-jambes-tendues": {
+          "name": "Kreuzheben mit gestreckten Beinen",
+          "tip": "Beine fast gestreckt, nur so tief, wie der Rücken gerade bleibt. Mäßiges Gewicht, der untere Rücken arbeitet stark."
+        },
+        "good-morning-assis": {
+          "name": "Good Mornings im Sitzen",
+          "tip": "Sitzend, Stange auf dem oberen Rücken, mit geradem Rücken vorbeugen. Belastet die Lende: leicht und langsam bleiben."
+        },
+        "leg-curl-assis": {
+          "name": "Beinbeuger sitzend",
+          "tip": "Knie zur Drehachse ausrichten, Polster fixieren und die Fersen unter den Sitz ziehen. Gesäß nicht abheben."
+        },
+        "leg-curl-debout": {
+          "name": "Beinbeuger stehend an der Maschine",
+          "tip": "Oberschenkel anlegen, Ferse zum Gesäß ziehen, ohne das Becken zu bewegen. Langsam ablassen. Seite wechseln."
+        },
+        "leg-curl-poulie": {
+          "name": "Beinbeugen stehend am Kabelzug",
+          "tip": "Fußschlaufe anlegen, festhalten und das Knie beugen, ohne den Oberschenkel vorzuschieben. Kein Hohlkreuz. Seite wechseln."
+        },
+        "leg-curl-elastique": {
+          "name": "Beinbeugen liegend mit Band",
+          "tip": "In Bauchlage, verankertes Band an den Knöcheln, Fersen zum Gesäß ziehen. Die Hüfte bleibt am Boden."
+        },
+        "leg-curl-haltere": {
+          "name": "Beinbeugen mit Kurzhantel auf der Bank",
+          "tip": "Bauchlage, Hantel fest zwischen die Füße klemmen und langsam beugen. Beim Platzieren helfen lassen, leicht bleiben."
+        },
+        "leg-curl-ballon": {
+          "name": "Beinbeugen auf dem Gymnastikball",
+          "tip": "Fersen auf den Ball, Hüfte heben und den Ball heranrollen. Beim Zurückrollen die Hüfte nicht absacken lassen."
+        },
+        "leg-curl-sangles": {
+          "name": "Beinbeugen am Schlingentrainer",
+          "tip": "In Rückenlage Fersen in die Schlaufen, Hüfte hoch und Knie beugen. Gesäß fest, nicht ins Hohlkreuz."
+        },
+        "leg-curl-glisse": {
+          "name": "Beinbeugen mit Handtuch-Slider",
+          "tip": "Auf glattem Boden in der Brücke die Fersen hinaus und zurück gleiten. Ist es zu schwer, nur das Ausstrecken üben."
+        },
+        "nordique-ischios": {
+          "name": "Nordic Curl",
+          "tip": "Im Kniestand mit fixierten Knöcheln als Einheit absenken, Hände bereit. Sehr intensiv, nur wenige Wiederholungen."
+        },
+        "releve-ischios-fessiers": {
+          "name": "Glute Ham Raise",
+          "tip": "Oberschenkel aufs Polster, durch Kniebeugen in gerader Linie hochziehen. In der Hüfte nicht einknicken, langsam steigern."
+        },
+        "pont-marche-talons": {
+          "name": "Brücke mit Fersenlauf",
+          "tip": "Aus der Brücke in kleinen Schritten mit den Fersen hinaus und zurück. Hüfte hoch und ruhig halten."
+        },
+        "pont-long-tenu": {
+          "name": "Lange Brücke halten",
+          "tip": "Fersen weit weg, Hüfte heben und in die Fersen drückend halten. Rippen unten, kein Hohlkreuz, weiteratmen."
+        },
+        "hip-thrust-machine": {
+          "name": "Hip Thrust an der Maschine",
+          "tip": "Gurt über die Hüfte, Kinn zur Brust, aus den Fersen bis zur Geraden drücken. Oben nicht ins Hohlkreuz."
+        },
+        "hip-thrust-smith": {
+          "name": "Hip Thrust an der Multipresse",
+          "tip": "Oberer Rücken auf der Bank, gepolsterte Stange in der Leiste, oben Schienbeine senkrecht. Nicht aus der Lende drücken."
+        },
+        "hip-thrust-poids-corps": {
+          "name": "Hip Thrust ohne Gewicht",
+          "tip": "Oberen Rücken auf die Bank, Füße flach, Hüfte heben und kurz anspannen. Blick nach vorn, Kopf nicht nach hinten."
+        },
+        "hip-thrust-une-jambe": {
+          "name": "Einbeiniger Hip Thrust",
+          "tip": "Ein Bein anheben und aus der Standferse drücken, ohne das Becken zu kippen. Seite wechseln."
+        },
+        "hip-thrust-elastique": {
+          "name": "Hip Thrust mit Widerstandsband",
+          "tip": "Band sicher über die Hüfte spannen, hochdrücken und oben pausieren. Die Knie nicht zusammenfallen lassen."
+        },
+        "pont-fessier-barre": {
+          "name": "Glute Bridge mit Langhantel",
+          "tip": "Liegend die gepolsterte Stange auf die Hüfte, festhalten und das Becken heben. Vorsichtig in Position rollen."
+        },
+        "pont-fessier-haltere": {
+          "name": "Glute Bridge mit Kurzhantel",
+          "tip": "Hantel mit beiden Händen auf der Hüfte halten und aus den Fersen drücken. Höhe nicht durch Hohlkreuz holen."
+        },
+        "pont-fessier-elastique": {
+          "name": "Glute Bridge mit Miniband",
+          "tip": "Band über den Knien, Knie nach außen drücken und die Hüfte heben. Sie nicht nach innen fallen lassen."
+        },
+        "pont-fessier-tenu": {
+          "name": "Glute Bridge halten",
+          "tip": "Heben, bis Knie, Hüfte und Schultern eine Linie bilden, dann Gesäß fest halten. Atmen, ohne abzusinken."
+        },
+        "pont-grenouille": {
+          "name": "Frog Pumps",
+          "tip": "Fußsohlen zusammen, Knie offen, Hüfte heben und Gesäß anspannen. Kurzer Weg, kein Hohlkreuz."
+        },
+        "kickback-machine": {
+          "name": "Glute Kickback an der Maschine",
+          "tip": "Oberkörper anlegen und die Platte mit der Ferse nach hinten drücken, ohne zu drehen. Kein Hohlkreuz. Seite wechseln."
+        },
+        "kickback-elastique": {
+          "name": "Glute Kickback mit Band",
+          "tip": "Band um die Knöchel, abstützen und ein Bein nach hinten führen. Nicht vorbeugen, um weiter zu kommen. Seite wechseln."
+        },
+        "marche-pointes": {
+          "name": "Zehenspitzengang",
+          "tip": "Hoch auf die Ballen gehen und kleine Schritte machen, Oberkörper aufrecht. Fersen nicht absinken lassen."
+        },
+        "marche-talons": {
+          "name": "Fersengang",
+          "tip": "Zehen anheben und in kurzen Schritten auf den Fersen gehen. Das Gesäß nicht nach hinten schieben."
+        },
+        "releve-pointes-mur": {
+          "name": "Schienbeinheben an der Wand",
+          "tip": "Rücken an die Wand, Fersen etwas vorn, Zehen zum Schienbein ziehen und langsam senken. Knie nicht beugen."
+        },
+        "releve-pointes-elastique": {
+          "name": "Fußheben mit Widerstandsband",
+          "tip": "Im Sitzen, Band vorn fixiert und um den Fuß, Zehen heranziehen, ohne das Bein zu bewegen. Seite wechseln."
+        },
+        "crunch-inverse": {
+          "name": "Reverse Crunch",
+          "tip": "In Rückenlage mit gebeugten Knien das Becken zur Brust einrollen und langsam senken. Keinen Schwung aus den Beinen holen."
+        },
+        "crunch-bicyclette": {
+          "name": "Fahrrad-Crunch",
+          "tip": "Ellbogen zum gegenüberliegenden Knie führen und das andere Bein strecken, ohne Hast. Nicht am Nacken ziehen."
+        },
+        "crunch-jambes-levees": {
+          "name": "Crunch mit angehobenen Beinen",
+          "tip": "Beine oben, gestreckt oder im rechten Winkel, Schultern Richtung Knie anheben. Nicht am Kopf ziehen."
+        },
+        "crunch-grenouille": {
+          "name": "Frosch-Crunch",
+          "tip": "Fußsohlen zusammen, Knie offen, beim Ausatmen die Schultern anheben. Kinn frei lassen und nicht am Nacken ziehen."
+        },
+        "crunch-haltere": {
+          "name": "Crunch mit Kurzhantel",
+          "tip": "Hantel auf der Brust halten und den oberen Rücken einrollen. Leicht beginnen und nicht mit den Armen reißen."
+        },
+        "crunch-machine": {
+          "name": "Bauchmaschine",
+          "tip": "Sitz einstellen, dann den Oberkörper einrollen und die Rippen zum Becken führen. Nicht mit den Armen drücken."
+        },
+        "crunch-ballon": {
+          "name": "Crunch auf dem Gymnastikball",
+          "tip": "Unterer Rücken auf dem Ball, Füße fest, Oberkörper einrollen. Nicht zu weit nach hinten überstrecken."
+        },
+        "crunch-poulie-debout": {
+          "name": "Kabel-Crunch im Stehen",
+          "tip": "Seil am Kopf, beim Ausatmen den Oberkörper nach unten einrollen. Hüfte ruhig halten, nicht mit den Armen ziehen."
+        },
+        "touches-orteils": {
+          "name": "Zehen-Crunch mit Beinen senkrecht",
+          "tip": "Beine senkrecht, mit den Händen zu den Füßen greifen und die Schultern anheben. Arme nicht schwingen."
+        },
+        "releve-buste": {
+          "name": "Sit-up",
+          "tip": "Knie gebeugt, bis zum Sitz aufrichten und langsam zurückrollen. Nicht am Nacken ziehen oder sich fallen lassen."
+        },
+        "releve-buste-papillon": {
+          "name": "Butterfly-Sit-up",
+          "tip": "Fußsohlen zusammen, Knie offen, aufrichten und die Füße berühren. Nicht ruckartig mit den Armen Schwung holen."
+        },
+        "releve-buste-decline": {
+          "name": "Sit-up auf der Negativbank",
+          "tip": "Füße fixiert, langsam senken und rund wieder aufrollen. Vorsichtig steigern, um den unteren Rücken zu schonen."
+        },
+        "v-up": {
+          "name": "V-Up",
+          "tip": "Oberkörper und Beine gleichzeitig heben, Füße berühren, kontrolliert senken. Fortgeschritten: kein Hohlkreuz zulassen."
+        },
+        "v-up-alterne": {
+          "name": "Wechselseitiger V-Up",
+          "tip": "Ein gestrecktes Bein heben und mit der Gegenhand zum Fuß greifen, dann wechseln. Den Arm nicht schleudern."
+        },
+        "genoux-poitrine-assis": {
+          "name": "Knieanziehen im Sitz",
+          "tip": "Auf dem Gesäß balancieren, Knie zur Brust ziehen, dann Beine strecken. Den Rücken nicht rund sacken lassen."
+        },
+        "battements-jambes": {
+          "name": "Flutter Kicks",
+          "tip": "Unteren Rücken in den Boden drücken, gestreckte Beine klein auf und ab schlagen. Bei Hohlkreuz höher halten."
+        },
+        "ciseaux-jambes": {
+          "name": "Beinschere",
+          "tip": "Gestreckte Beine knapp über dem Boden überkreuzen und oben abwechseln. Den unteren Rücken am Boden lassen."
+        },
+        "descente-jambes-lente": {
+          "name": "Langsames Beinsenken",
+          "tip": "Beine senkrecht starten und langsam senken, unterer Rücken bleibt am Boden. Vor dem Hohlkreuz stoppen."
+        },
+        "releve-bassin": {
+          "name": "Beckenheben mit Beinen senkrecht",
+          "tip": "Beine zur Decke, das Gesäß leicht anheben und die Fersen nach oben schieben. Nicht mit den Beinen pendeln."
+        },
+        "position-creuse": {
+          "name": "Hollow Hold",
+          "tip": "Unterer Rücken am Boden, Schultern und Beine angehoben, Arme über Kopf. Bei Hohlkreuz die Knie beugen."
+        },
+        "bascule-creuse": {
+          "name": "Hollow Rocks",
+          "tip": "Die Schalenposition halten und als Einheit vor und zurück wippen. Nicht in der Hüfte knicken, erst das Halten üben."
+        },
+        "insecte-mort": {
+          "name": "Toter Käfer",
+          "tip": "In Rückenlage einen Arm und das Gegenbein strecken, unterer Rücken bleibt unten, dann wechseln. Langsam bleiben."
+        },
+        "gainage-bras-tendus": {
+          "name": "Plank mit gestreckten Armen",
+          "tip": "Hände unter den Schultern, Körper in einer Linie, Bauch und Gesäß angespannt. Hüfte nicht durchhängen lassen."
+        },
+        "gainage-jambe-levee": {
+          "name": "Einbeiniger Plank",
+          "tip": "Im Plank einen Fuß auf Hüfthöhe heben, ohne das Becken zu drehen. Kein Hohlkreuz. Seite wechseln."
+        },
+        "gainage-touches-epaules": {
+          "name": "Plank mit Schultertippen",
+          "tip": "Im hohen Plank mit breiten Füßen die Gegenschulter antippen. Das Becken nicht schaukeln lassen."
+        },
+        "gainage-ouvertures": {
+          "name": "Plank Jacks",
+          "tip": "Im Plank die Füße im Sprung öffnen und schließen. Die Hüfte ruhig halten, nicht auf und ab federn."
+        },
+        "gainage-long-levier": {
+          "name": "Plank mit langem Hebel",
+          "tip": "Ellbogen deutlich vor die Schultern setzen, Gesäß anspannen. Aufhören, sobald der untere Rücken durchhängt."
+        },
+        "gainage-contracte": {
+          "name": "RKC-Plank",
+          "tip": "Auf den Unterarmen Fäuste, Bauch und Gesäß maximal anspannen, Ellbogen Richtung Füße ziehen. Nur kurz halten."
+        },
+        "gainage-leste": {
+          "name": "Gewichtsplank",
+          "tip": "Eine Scheibe aufs Becken legen lassen, nicht ins Hohlkreuz. Gewicht reduzieren, wenn der Rücken durchhängt."
+        },
+        "gainage-ballon": {
+          "name": "Plank auf dem Gymnastikball",
+          "tip": "Unterarme auf den Ball, Körper gerade, Füße breit für die Balance. Den Rücken nicht durchhängen lassen."
+        },
+        "cercles-ballon": {
+          "name": "Stir the Pot auf dem Ball",
+          "tip": "Im Plank auf dem Ball mit den Unterarmen kleine Kreise ziehen. Das Becken ruhig halten."
+        },
+        "gainage-ours": {
+          "name": "Bear Plank",
+          "tip": "Im Vierfüßlerstand die Knie wenige Zentimeter anheben, Rücken flach. Das Gesäß nicht nach oben schieben."
+        },
+        "gainage-scie": {
+          "name": "Body Saw",
+          "tip": "Auf den Unterarmen, Füße auf einem Handtuch, den Körper vor und zurück schieben. Bei Hohlkreuz kleiner arbeiten."
+        },
+        "gainage-inverse": {
+          "name": "Umgekehrter Plank",
+          "tip": "Hände unter den Schultern, Finger zu den Füßen, Hüfte zur Linie heben. Schultern und Nacken nicht überlasten."
+        },
+        "groupe-glisse": {
+          "name": "Knieanziehen mit Handtuch",
+          "tip": "Im hohen Plank mit Füßen auf dem Handtuch die Knie zur Brust ziehen. Schultern bleiben über den Händen."
+        },
+        "pike-sangles": {
+          "name": "Pike im Schlingentrainer",
+          "tip": "Füße in den Schlaufen, Hüfte mit gestreckten Beinen heben, zurück in den Plank. Fortgeschritten: Schultern stabil halten."
+        },
+        "roue-abdos-debout": {
+          "name": "Bauchroller im Stehen",
+          "tip": "Aus dem Stand weit ausrollen, Bauch fest, dann zurückziehen. Sehr schwer: den unteren Rücken nie durchhängen lassen."
+        },
+        "releve-genoux-suspendu": {
+          "name": "Hängendes Knieheben",
+          "tip": "An der Stange hängend die Knie zur Brust ziehen und das Becken einrollen. Nicht schaukeln."
+        },
+        "releve-pieds-barre": {
+          "name": "Toes to Bar",
+          "tip": "Im Hang die Füße zur Stange bringen und kontrolliert senken. Anspruchsvoll: Schultern aktiv, nicht reißen."
+        },
+        "releve-jambes-chaise-romaine": {
+          "name": "Beinheben an der Dip-Station",
+          "tip": "Rücken ans Polster, Unterarme auflegen, Beine heben und das Becken einrollen. Nicht in die Schultern sacken."
+        },
+        "releve-jambes-poulie": {
+          "name": "Liegendes Knieanziehen am Kabelzug",
+          "tip": "Liegend mit Fußschlaufen die Knie zur Brust ziehen. Den Rückweg kontrollieren, ohne ins Hohlkreuz zu gehen."
+        },
+        "equerre-sol": {
+          "name": "L-Sit am Boden",
+          "tip": "Hände neben die Hüfte, in den Boden drücken, Gesäß und Beine abheben. Erst mit gebeugten Knien, Handgelenke schonen."
+        },
+        "equerre-suspendue": {
+          "name": "L-Hang an der Stange",
+          "tip": "Im Hang die Beine waagerecht halten, Schultern nach unten ziehen. Wenn zu schwer, die Knie beugen."
+        },
+        "drapeau-dragon": {
+          "name": "Dragon Flag",
+          "tip": "Bank hinter dem Kopf greifen und den Körper gestreckt senken. Sehr schwer: auf dem oberen Rücken liegen, nie auf dem Nacken."
+        },
+        "aspiration-ventre": {
+          "name": "Stomach Vacuum",
+          "tip": "Ganz ausatmen, den Nabel zur Wirbelsäule ziehen und halten. Nicht pressen, bei Bedarf wieder atmen."
+        },
+        "chenille": {
+          "name": "Raupengang",
+          "tip": "Aus dem Stand die Hände aufsetzen, bis zum Plank vorlaufen und zurück. Die Knie bei Bedarf beugen."
+        },
+        "pallof-poulie": {
+          "name": "Pallof Press am Kabelzug",
+          "tip": "Seitlich zum Kabel die Hände von der Brust wegdrücken, ohne den Rumpf drehen zu lassen. Seite wechseln."
+        },
+        "pallof-elastique": {
+          "name": "Pallof Press mit Band",
+          "tip": "Band seitlich befestigen, Hände gerade nach vorn drücken und kurz halten. Der Drehung widerstehen. Seite wechseln."
+        },
+        "gainage-lateral-genoux": {
+          "name": "Seitstütz auf den Knien",
+          "tip": "Ellbogen unter der Schulter, Knie gebeugt am Boden, Hüfte heben. Das Becken nicht nach hinten schieben. Seite wechseln."
+        },
+        "gainage-lateral-dynamique": {
+          "name": "Seitstütz mit Hüftheben",
+          "tip": "Im Seitstütz die Hüfte Richtung Boden senken und wieder heben. Die Schulter stabil halten. Seite wechseln."
+        },
+        "gainage-lateral-jambe-levee": {
+          "name": "Seitstütz mit angehobenem Bein",
+          "tip": "Im Seitstütz das obere Bein heben, ohne das Becken zu kippen. Anspruchsvoll: Schulter stabil. Seite wechseln."
+        },
+        "gainage-lateral-rotation": {
+          "name": "Seitstütz mit Rotation",
+          "tip": "Im Seitstütz den freien Arm unter den Körper führen und zur Decke öffnen. Hüfte oben halten. Seite wechseln."
+        },
+        "crunch-oblique": {
+          "name": "Schräger Crunch",
+          "tip": "Eine Schulter zum Gegenknie führen, die andere bleibt liegen. Den Kopf nicht ziehen. Seite wechseln."
+        },
+        "crunch-oblique-debout": {
+          "name": "Stehender seitlicher Crunch",
+          "tip": "Im Stehen das Knie seitlich heben und den Ellbogen derselben Seite dorthin senken. Nicht nach vorn beugen. Seite wechseln."
+        },
+        "touches-talons": {
+          "name": "Fersentippen",
+          "tip": "Knie gebeugt, Schultern leicht angehoben, abwechselnd seitlich zu den Fersen greifen. Den Nacken lang lassen."
+        },
+        "essuie-glaces-sol": {
+          "name": "Scheibenwischer am Boden",
+          "tip": "Arme zur Seite, Beine langsam von Seite zu Seite senken. Zum Schutz des unteren Rückens die Knie beugen."
+        },
+        "essuie-glaces-suspendu": {
+          "name": "Hängende Scheibenwischer",
+          "tip": "Im Hang die Beine heben und von Seite zu Seite schwenken. Sehr schwer: starke Schultern nötig, bei Schmerz stoppen."
+        },
+        "releve-genoux-oblique": {
+          "name": "Hängendes Knieheben zur Seite",
+          "tip": "Im Hang die Knie zu einer Schulter ziehen, dann zur anderen. Ohne Schwung und Pendeln."
+        },
+        "flexion-laterale-haltere": {
+          "name": "Seitbeugen mit Kurzhantel",
+          "tip": "Mit nur einer Hantel zu dieser Seite neigen und wieder aufrichten. Nicht nach vorn kippen. Seite wechseln."
+        },
+        "flexion-laterale-poulie": {
+          "name": "Seitbeugen am Kabelzug",
+          "tip": "Seitlich zum unteren Kabel den Rumpf gegen den Zug aufrichten, ohne zu drehen. Leicht beginnen. Seite wechseln."
+        },
+        "flexion-laterale-banc": {
+          "name": "Seitbeugen am Rückenstrecker",
+          "tip": "Hüfte auf dem Polster, Füße fixiert, seitlich absenken und anheben. Langsam, ohne zu verdrehen. Seite wechseln."
+        },
+        "rotation-poulie": {
+          "name": "Rumpfrotation am Kabelzug",
+          "tip": "Arme fast gestreckt auf Brusthöhe, aus dem Rumpf drehen, hinteren Fuß mitdrehen. Unteren Rücken nicht reißen. Seite wechseln."
+        },
+        "bucheron-inverse-poulie": {
+          "name": "Umgekehrter Holzhacker am Kabel",
+          "tip": "Diagonal von der Hüfte zur Gegenschulter ziehen und die Füße mitdrehen. Rücken gerade. Seite wechseln."
+        },
+        "bucheron-elastique": {
+          "name": "Holzhacker mit Widerstandsband",
+          "tip": "Band hoch befestigen und diagonal zur Gegenhüfte ziehen. Rückweg bremsen, Rücken gerade. Seite wechseln."
+        },
+        "bucheron-haltere": {
+          "name": "Holzhacker mit Kurzhantel",
+          "tip": "Hantel beidhändig von einer Schulter zum Gegenknie führen. Aus den Beinen beugen, nicht aus dem Rücken. Seite wechseln."
+        },
+        "rotation-landmine": {
+          "name": "Landmine-Rotation",
+          "tip": "Stangenende halten und im Bogen von Hüfte zu Hüfte führen, Füße mitdrehen. Leicht laden, Rumpf fest."
+        },
+        "rotation-machine": {
+          "name": "Rotationsmaschine für den Rumpf",
+          "tip": "Bewegungsumfang einstellen und den Rumpf gleichmäßig drehen, Becken fix. Nicht zu schwer wählen."
+        },
+        "rotation-russe-lestee": {
+          "name": "Russian Twist mit Kurzhantel",
+          "tip": "Mit geradem Rücken zurücklehnen und die Hantel aus den Schultern von Seite zu Seite führen. Leicht beginnen."
+        },
+        "rotation-lancer-ballon": {
+          "name": "Rotationswurf mit Medizinball",
+          "tip": "Seitlich zur Wand, hintere Hüfte laden und im Drehen werfen. Mit weichen Knien fangen. Seite wechseln."
+        },
+        "tractions-scapulaires": {
+          "name": "Scapula Pull-ups",
+          "tip": "Mit gestreckten Armen hängen und die Schultern nach unten ziehen, bis der Körper leicht steigt. Ellbogen nicht beugen, nicht schwingen."
+        },
+        "tirage-scapulaire-poulie": {
+          "name": "Schulterblatt-Latzug",
+          "tip": "Arme gestreckt lassen, Schultern weg von den Ohren nach unten ziehen und langsam zurück. Nicht mit den Ellbogen ziehen."
+        },
+        "tirage-haut-barre": {
+          "name": "Langhantel High Pull",
+          "tip": "Kraft aus Beinen und Hüfte, dann die Stange mit hohen Ellbogen hochziehen. Rücken gerade halten und leicht beginnen."
+        },
+        "marche-bras-tendus": {
+          "name": "Overhead Carry mit Kurzhanteln",
+          "tip": "Arme über Kopf gestreckt, Rumpf anspannen und kleine Schritte gehen. Kein Hohlkreuz, moderates Gewicht wählen."
+        },
+        "curl-poignets-barre": {
+          "name": "Langhantel-Handgelenkcurl",
+          "tip": "Unterarme auf Oberschenkel oder Bank, Handflächen nach oben, Handgelenke beugen. Die Unterarme nicht abheben."
+        },
+        "curl-poignets-dos": {
+          "name": "Handgelenkcurl hinter dem Rücken",
+          "tip": "Stange stehend hinter den Oberschenkeln, Handflächen nach hinten, Handgelenke beugen. Schultern nicht hochziehen."
+        },
+        "curl-poignets-poulie": {
+          "name": "Handgelenkcurl am Kabelzug",
+          "tip": "Am unteren Zug, Unterarme abgestützt, Handflächen oben, Handgelenke beugen. Den Rückweg kontrollieren."
+        },
+        "extension-poignets-halteres": {
+          "name": "Kurzhantel-Handgelenkstrecken",
+          "tip": "Unterarme abgestützt, Handflächen unten, Handrücken anheben. Leicht trainieren und die Ellbogen ruhig halten."
+        },
+        "extension-poignets-barre": {
+          "name": "Langhantel-Handgelenkstrecken",
+          "tip": "Stange im Obergriff, Unterarme abgestützt, Handgelenke langsam anheben. Ohne Schwung arbeiten."
+        },
+        "extension-poignets-elastique": {
+          "name": "Handgelenkstrecken mit Band",
+          "tip": "Band unter den Fuß, Unterarm auf den Oberschenkel, Handfläche unten. Hand heben, Arm liegen lassen. Seite wechseln."
+        },
+        "curl-inverse-barre": {
+          "name": "Reverse Curl mit der Langhantel",
+          "tip": "Obergriff, Ellbogen am Körper, Stange mit geraden Handgelenken heben. Nicht mit dem Oberkörper schwingen."
+        },
+        "curl-inverse-halteres": {
+          "name": "Reverse Curl mit Kurzhanteln",
+          "tip": "Handflächen nach unten, Hanteln beugen, ohne die Ellbogen abzuspreizen. Oben nicht in den Handgelenken abknicken."
+        },
+        "curl-inverse-poulie": {
+          "name": "Reverse Curl am Kabelzug",
+          "tip": "Am unteren Zug stehen, Obergriff, Ellbogen beugen. Nicht zurücklehnen, um nachzuhelfen."
+        },
+        "rotation-poignet-haltere": {
+          "name": "Unterarmdrehen mit Kurzhantel",
+          "tip": "Unterarm ablegen, Handfläche langsam nach oben und unten drehen. Kein schweres Gewicht. Seite wechseln."
+        },
+        "inclinaison-poignet-haltere": {
+          "name": "Handgelenk-Seitneigen mit Kurzhantel",
+          "tip": "Arm seitlich, Hantel an einem Ende fassen und das Handgelenk kippen. Ellbogen ruhig halten. Seite wechseln."
+        },
+        "rouleau-poignets": {
+          "name": "Handgelenkroller",
+          "tip": "Schnur abwechselnd mit beiden Händen aufrollen und langsam ablassen. Schultern nicht hochziehen."
+        },
+        "pince-haltere": {
+          "name": "Fingerspitzen-Halten am Hantelkopf",
+          "tip": "Den Hantelkopf mit den Fingerspitzen greifen und aufrecht halten. Die Füße nie darunter stellen."
+        },
+        "pince-main": {
+          "name": "Handtrainer (Gripper)",
+          "tip": "Gripper ganz schließen und langsam öffnen. Handgelenk gerade halten und nicht zurückschnappen lassen."
+        },
+        "extension-doigts-elastique": {
+          "name": "Fingerspreizen mit Band",
+          "tip": "Band um die Finger legen und so weit wie möglich spreizen. Langsam schließen, Handgelenk ruhig halten."
+        },
+        "tenue-barre": {
+          "name": "Langhantel-Halten",
+          "tip": "Stange mit gestreckten Armen vor den Oberschenkeln fest greifen. Nicht zurücklehnen und vor Griffverlust ablegen."
+        },
+        "suspension-serviette": {
+          "name": "Handtuchhang",
+          "tip": "Handtuch über die Stange legen, beide Enden greifen und mit aktiven Schultern hängen. Vorher die Stabilität prüfen."
+        },
+        "suspension-une-main": {
+          "name": "Einarmiger Hang",
+          "tip": "Schulter aktiv nach unten, Körper gespannt, nicht drehen. Fortgeschritten: bei Schulterschmerz abbrechen. Seite wechseln."
+        },
+        "marche-fermier-kettlebell": {
+          "name": "Farmer's Walk mit Kettlebells",
+          "tip": "In jeder Hand eine Kettlebell, Schultern tief, aufrecht und gleichmäßig gehen. Beim Aufheben den Rücken nicht runden."
+        },
+        "marche-fermier-trap-bar": {
+          "name": "Farmer's Walk mit der Trap Bar",
+          "tip": "Mittig stehen, aus den Beinen heben und aufrecht gehen. Langsam wenden, damit die Stange nicht gegen die Beine schwingt."
+        },
+        "pompes-doigts": {
+          "name": "Fingerliegestütze",
+          "tip": "Finger gespreizt und leicht gebeugt, Körper gerade. Auf den Knien beginnen und die Finger nicht durchknicken lassen."
+        },
+        "adduction-poulie": {
+          "name": "Adduktion am Kabelzug",
+          "tip": "Fußschlaufe am zugnahen Bein, dieses vor dem anderen kreuzen. Oberkörper nicht neigen. Seite wechseln."
+        },
+        "adduction-elastique": {
+          "name": "Adduktion mit Widerstandsband",
+          "tip": "Band tief befestigt am Knöchel, gestrecktes Bein nach innen ziehen und langsam zurückführen. Seite wechseln."
+        },
+        "squat-sumo-barre": {
+          "name": "Sumo-Kniebeuge mit Langhantel",
+          "tip": "Breiter Stand, Zehen nach außen, Knie nach außen drücken. Rücken gerade halten und leicht beginnen."
+        },
+        "squat-sumo-kettlebell": {
+          "name": "Sumo-Kniebeuge mit Kettlebell",
+          "tip": "Kettlebell zwischen den Beinen, mit aufrechter Brust absenken. Die Knie nicht nach innen fallen lassen."
+        },
+        "squat-sumo": {
+          "name": "Sumo-Kniebeuge ohne Gewicht",
+          "tip": "Füße weit, Zehen nach außen, beim Absenken die Knie öffnen. Die Fersen bleiben am Boden."
+        },
+        "squat-sumo-saute": {
+          "name": "Sumo Squat Jumps",
+          "tip": "In die breite Hocke gehen, abspringen und weich mit gebeugten Knien landen. Nie mit steifen Beinen aufkommen."
+        },
+        "squat-cosaque": {
+          "name": "Cossack Squat",
+          "tip": "Weit stehen, zu einer Seite beugen, das andere Bein gestreckt. Seiten wechseln und die Tiefe nicht erzwingen."
+        },
+        "squat-cosaque-haltere": {
+          "name": "Cossack Squat mit Kurzhantel",
+          "tip": "Hantel an der Brust, zu einer Seite sinken, Ferse bleibt unten. Rücken nicht runden. Seite wechseln."
+        },
+        "fentes-laterales": {
+          "name": "Seitliche Ausfallschritte",
+          "tip": "Großer Schritt zur Seite, Hüfte zurück, anderes Bein gestreckt. Knie in Fußrichtung. Seite wechseln."
+        },
+        "fentes-laterales-halteres": {
+          "name": "Seitliche Ausfallschritte mit Kurzhanteln",
+          "tip": "Hanteln in beiden Händen, zur Seite treten, Oberkörper leicht vor, Rücken gerade. Zurückdrücken. Seite wechseln."
+        },
+        "glisse-laterale": {
+          "name": "Seitlicher Gleit-Ausfallschritt",
+          "tip": "Einen Fuß aufs Handtuch, seitlich hinausgleiten, das andere Bein beugen und zurückziehen. Seite wechseln."
+        },
+        "gainage-copenhague-genou": {
+          "name": "Copenhagen Plank mit Knieauflage",
+          "tip": "Oberes Knie auf die Bank, Ellbogen unter die Schulter, Becken heben. Bei Leistenschmerz abbrechen. Seite wechseln."
+        },
+        "gainage-copenhague": {
+          "name": "Copenhagen Plank",
+          "tip": "Oberer Fuß auf die Bank, Körper gerade, Hüfte hoch. Sehr fordernd für die Leiste, langsam steigern. Seite wechseln."
+        },
+        "serrage-ballon": {
+          "name": "Ballpressen zwischen den Knien",
+          "tip": "Liegend oder sitzend einen Ball zwischen den Knien fest zusammendrücken und weiteratmen. Kein Hohlkreuz."
+        },
+        "ouverture-jambes-allonge": {
+          "name": "Beinöffnen in Rückenlage",
+          "tip": "Beine zur Decke, kontrolliert öffnen und schließen. Unteren Rücken am Boden lassen und nicht zu weit öffnen."
+        },
+        "rameur": {
+          "name": "Rudergerät",
+          "tip": "Zuerst mit den Beinen drücken, dann Oberkörper zurück und Griff zu den unteren Rippen ziehen. Rücken nicht runden."
+        },
+        "velo-salle": {
+          "name": "Fahrradergometer",
+          "tip": "Sattel auf Hüfthöhe einstellen und rund treten, Knie gerade führen. Nicht auf den Lenker lehnen."
+        },
+        "velo-air": {
+          "name": "Air Bike",
+          "tip": "Griffe drücken und ziehen, während Sie treten, Rumpf fest. Das Tempo schrittweise steigern statt sofort alles zu geben."
+        },
+        "tapis-course": {
+          "name": "Laufen auf dem Laufband",
+          "tip": "Aufrecht in der Bandmitte laufen und weich unter der Hüfte aufsetzen. Nicht an den Griffen festhalten."
+        },
+        "marche-inclinee": {
+          "name": "Steigungsgehen auf dem Laufband",
+          "tip": "Steigung einstellen, aus dem Gesäß abdrücken und freihändig gehen. Nicht zu weit vorbeugen."
+        },
+        "elliptique": {
+          "name": "Crosstrainer",
+          "tip": "Füße flach lassen und die Arme mitarbeiten. Aufrecht bleiben, nicht auf die Griffe stützen."
+        },
+        "escalier-machine": {
+          "name": "Treppensteiger",
+          "tip": "Ganzen Fuß aufsetzen und über die Ferse hochdrücken, aufrecht bleiben. Nicht auf das Geländer stützen."
+        },
+        "ski-ergometre": {
+          "name": "Ski-Ergometer",
+          "tip": "Griffe aus der Hüftbeuge zu den Oberschenkeln ziehen, Bauch fest. Den unteren Rücken nicht runden."
+        },
+        "cordes-ondulatoires": {
+          "name": "Battle Ropes",
+          "tip": "Knie gebeugt, Rücken gerade, mit den Armen schnelle Wellen erzeugen. Schultern nicht hochziehen, weiteratmen."
+        },
+        "poussee-traineau": {
+          "name": "Schlittenschieben",
+          "tip": "Nach vorn lehnen, Rumpf und Arme fest, mit kräftigen Schritten schieben. Rücken nicht durchhängen lassen."
+        },
+        "grimpeur": {
+          "name": "Mountain Climbers",
+          "tip": "Im Stütz, Hände unter den Schultern, Knie abwechselnd schnell anziehen. Das Gesäß nicht hochschieben."
+        },
+        "grimpeur-croise": {
+          "name": "Cross-Body Mountain Climbers",
+          "tip": "Im Stütz jedes Knie zum gegenüberliegenden Ellbogen ziehen. Schultern über den Händen, Becken stabil."
+        },
+        "jumping-jacks": {
+          "name": "Hampelmann",
+          "tip": "Beine auseinander springen, Arme nach oben, dann zurück. Weich auf den Fußballen landen, Knie locker."
+        },
+        "montees-genoux": {
+          "name": "Kniehebelauf",
+          "tip": "Auf der Stelle laufen, Knie bis Hüfthöhe, Arme mitschwingen. Nicht zurücklehnen."
+        },
+        "talons-fesses": {
+          "name": "Anfersen",
+          "tip": "Auf der Stelle laufen und die Fersen zum Gesäß führen, Knie zeigen nach unten. Nicht vornüberbeugen."
+        },
+        "sauts-patineur": {
+          "name": "Skater Jumps",
+          "tip": "Seitlich von einem Bein aufs andere springen und weich landen. Das Knie nicht nach innen knicken lassen."
+        },
+        "saut-etoile": {
+          "name": "Sternsprünge",
+          "tip": "Kurz beugen, hochspringen und Arme und Beine zum Stern spreizen. Mit engeren Füßen und gebeugten Knien landen."
+        },
+        "sprints": {
+          "name": "Kurzsprints",
+          "tip": "Erst aufwärmen, dann mit leichter Vorlage und kräftigem Armschwung antreten. Allmählich abbremsen."
+        },
+        "navettes": {
+          "name": "Pendelläufe",
+          "tip": "Zwischen zwei Markierungen sprinten, zum Bremsen und Wenden die Hüfte senken. Nicht auf steifem Bein drehen."
+        },
+        "montee-escaliers": {
+          "name": "Treppensteigen",
+          "tip": "Fuß sicher auf jede Stufe setzen, aufrecht bleiben, Arme mitnehmen. Gehend hinunter, keine Stufen auslassen."
+        },
+        "boxe-vide": {
+          "name": "Schattenboxen",
+          "tip": "Aus der Deckung mit Hüft- und Fußdrehung schlagen und sofort zum Kinn zurück. Ellbogen nicht durchstrecken."
+        },
+        "marche-ours": {
+          "name": "Bärengang",
+          "tip": "Auf Händen und Füßen, Knie knapp über dem Boden, gegengleich vorwärts. Rücken flach, Hüfte tief."
+        },
+        "marche-crabe": {
+          "name": "Krebsgang",
+          "tip": "Hände hinten, Becken angehoben, gegengleich laufen. Bei Beschwerden in Schultern oder Handgelenken abbrechen."
+        },
+        "burpees-sans-saut": {
+          "name": "Burpees ohne Sprung",
+          "tip": "Hände aufsetzen, Füße nacheinander zurück, wieder heran und aufrichten. Die Hüfte nicht durchhängen lassen."
+        },
+        "burpees-traction": {
+          "name": "Burpee Pull-ups",
+          "tip": "Burpee unter der Stange, hochspringen, greifen und einen Klimmzug. Erst sicher greifen und nicht schwingen."
+        },
+        "burpees-halteres": {
+          "name": "Man Maker mit Kurzhanteln",
+          "tip": "Liegestütz, je ein Rudern, dann umsetzen und drücken. Fortgeschritten: leicht wählen und den Rücken stabil halten."
+        },
+        "frappe-ballon-sol": {
+          "name": "Medizinball-Slams",
+          "tip": "Ball über den Kopf führen und in die Hocke zu Boden schmettern. Mit geradem Rücken aufheben, Rückprall beachten."
+        },
+        "coups-pied-sac": {
+          "name": "Kicks am Boxsack",
+          "tip": "Auf dem Standfuß drehen, Hüfte eindrehen und mit dem Schienbein treffen. Knie nicht durchschlagen. Seite wechseln."
+        },
+        "genoux-sac": {
+          "name": "Kniestöße am Boxsack",
+          "tip": "Sack halten, Knie mit vorgeschobener Hüfte hochstoßen, Standfuß auf dem Ballen. Kopf oben lassen. Seite wechseln."
+        },
+        "corde-genoux-hauts": {
+          "name": "Seilspringen mit Kniehub",
+          "tip": "Knie abwechselnd auf Hüfthöhe, das Seil aus den Handgelenken drehen. Aufrecht bleiben, nicht auf die Fersen."
+        },
+        "corde-double-tour": {
+          "name": "Double Unders",
+          "tip": "Etwas höher mit geradem Körper springen und das Seil zweimal aus den Handgelenken peitschen. Erst Einfachsprünge beherrschen."
+        },
+        "yoga-respiration-ventre": {
+          "name": "Bauchatmung",
+          "tip": "Im Liegen Hände auf den Bauch, durch die Nase einatmen und ihn heben lassen. Nicht pressen, Schultern ruhig."
+        },
+        "yoga-angle-lateral-torsion": {
+          "name": "Gedrehter seitlicher Winkel",
+          "tip": "Im Ausfallschritt den Gegenellbogen außen ans vordere Knie setzen und die Brust öffnen. Den unteren Rücken nicht zwingen. Seite wechseln."
+        },
+        "yoga-triangle-torsion": {
+          "name": "Gedrehtes Dreieck",
+          "tip": "Beine gestreckt, Gegenhand neben den vorderen Fuß, anderen Arm nach oben. Lieber einen Block nutzen, als den Rücken zu runden. Seite wechseln."
+        },
+        "yoga-pyramide": {
+          "name": "Pyramide",
+          "tip": "Kurzer Schritt, Beine gestreckt, Becken gerade: mit langem Rücken über das vordere Bein beugen. Knie nicht durchdrücken. Seite wechseln."
+        },
+        "yoga-grand-angle-debout": {
+          "name": "Stehende Grätsche mit Vorbeuge",
+          "tip": "Füße weit und parallel, aus der Hüfte nach vorn beugen, Hände aufsetzen. Gewicht leicht auf den Vorfuß, Rücken nicht runden."
+        },
+        "yoga-deesse": {
+          "name": "Göttin",
+          "tip": "Breiter Stand, Zehen nach außen, Knie in Richtung der Zehen beugen. Die Knie nicht nach innen kippen lassen."
+        },
+        "yoga-guirlande": {
+          "name": "Girlande",
+          "tip": "Tief hocken, Fersen am Boden, Ellbogen innen an die Knie, Rücken lang. Heben die Fersen ab, eine Decke darunterlegen."
+        },
+        "yoga-chaise-torsion": {
+          "name": "Gedrehter Stuhl",
+          "tip": "Knie gebeugt und zusammen, Handflächen aneinander, Ellbogen außen ans Gegenknie. Die Knie gleichauf halten. Seite wechseln."
+        },
+        "yoga-fente-haute": {
+          "name": "Hoher Ausfallschritt",
+          "tip": "Vorderes Knie über dem Knöchel, hintere Ferse angehoben, Arme hoch. Becken leicht kippen, nicht ins Hohlkreuz fallen. Seite wechseln."
+        },
+        "yoga-fente-torsion": {
+          "name": "Tiefer Ausfallschritt mit Drehung",
+          "tip": "Hinteres Knie ablegen, Gegenhand neben den vorderen Fuß, anderen Arm öffnen. Aus dem oberen Rücken drehen, nicht aus dem unteren. Seite wechseln."
+        },
+        "yoga-lezard": {
+          "name": "Eidechse",
+          "tip": "Beide Hände innen neben den vorderen Fuß, Hüfte sinken lassen, eventuell auf die Unterarme. Das Knie nicht nach außen zwingen. Seite wechseln."
+        },
+        "yoga-demi-grand-ecart": {
+          "name": "Halber Spagat",
+          "tip": "Hinteres Knie ablegen, vorderes Bein strecken und mit geradem Rücken vorbeugen, Hüfte über dem Knie. Vorderes Knie weich lassen. Seite wechseln."
+        },
+        "yoga-grand-ecart": {
+          "name": "Spagat",
+          "tip": "Sehr langsam hineingleiten, Becken gerade, Hände auf Blöcke. Fortgeschrittene Haltung: nie in den Schmerz gehen. Seite wechseln."
+        },
+        "yoga-demi-lune": {
+          "name": "Halbmond",
+          "tip": "Auf ein Bein und eine Hand stützen, das andere Bein auf Hüfthöhe heben, Brust öffnen. Standknie nicht durchdrücken. Seite wechseln."
+        },
+        "yoga-demi-lune-torsion": {
+          "name": "Gedrehter Halbmond",
+          "tip": "Gegenhand zum Standbein aufsetzen, Becken waagerecht, anderen Arm nach oben. Bei rundem Rücken einen Block nutzen. Seite wechseln."
+        },
+        "yoga-demi-lune-arc": {
+          "name": "Zuckerrohr-Haltung",
+          "tip": "Aus dem Halbmond das obere Bein beugen, Fuß greifen und in die Hand drücken. Sanft öffnen, Lendenwirbel und Schulter schonen. Seite wechseln."
+        },
+        "yoga-aigle": {
+          "name": "Adler",
+          "tip": "Einen Oberschenkel über den anderen schlagen, Arme verschlingen und leicht absenken. Das Standknie nicht verdrehen. Seite wechseln."
+        },
+        "yoga-danseur": {
+          "name": "Tänzer",
+          "tip": "Knöchel hinten greifen, Fuß in die Hand drücken und nach vorn neigen. Langsam höher, ohne den unteren Rücken zu stauchen. Seite wechseln."
+        },
+        "yoga-main-gros-orteil": {
+          "name": "Stehende Hand-zum-Zeh-Haltung",
+          "tip": "Großen Zeh greifen und das Bein nach vorn strecken, Rücken aufrecht. Lieber das Knie beugen oder einen Gurt nutzen. Seite wechseln."
+        },
+        "yoga-grand-ecart-debout": {
+          "name": "Stehender Spagat",
+          "tip": "Vorbeugen, Hände aufsetzen und ein Bein zur Decke heben. Standknie weich halten und die Höhe nicht erzwingen. Seite wechseln."
+        },
+        "yoga-oiseau-paradis": {
+          "name": "Paradiesvogel",
+          "tip": "Arme unter einem Oberschenkel binden, auf dem anderen Bein aufrichten und strecken. Fortgeschritten: langsam hochkommen, Schulter schonen. Seite wechseln."
+        },
+        "yoga-equilibre-orteils": {
+          "name": "Zehenspitzen-Balance in der Hocke",
+          "tip": "Auf den Fußballen hocken, auf die Fersen setzen, Handflächen zusammen. Bei Kniedruck mit den Fingern abstützen."
+        },
+        "yoga-planche": {
+          "name": "Brett-Haltung",
+          "tip": "Hände unter den Schultern, Körper in einer Linie, den Boden wegdrücken. Die Hüfte nicht durchhängen lassen."
+        },
+        "yoga-chaturanga": {
+          "name": "Vierfuß-Stab",
+          "tip": "Aus dem Brett absenken, Ellbogen eng an den Rippen, bis zum rechten Winkel. Sinken die Schultern ab, Knie ablegen."
+        },
+        "yoga-huit-points": {
+          "name": "Acht-Punkte-Haltung",
+          "tip": "Erst Knie, dann Brust und Kinn zwischen die Hände, Gesäß bleibt oben. Kinn und Nacken nicht belasten."
+        },
+        "yoga-planche-laterale": {
+          "name": "Seitstütz im Yoga",
+          "tip": "Auf einer Hand und der Fußkante Hüfte und freien Arm heben. Bei müdem Handgelenk oder Schulter ein Knie ablegen. Seite wechseln."
+        },
+        "yoga-planche-laterale-jambe": {
+          "name": "Seitstütz mit Zehengriff",
+          "tip": "Im Seitstütz den oberen großen Zeh greifen und das Bein strecken. Fortgeschritten: erst den normalen Seitstütz beherrschen. Seite wechseln."
+        },
+        "yoga-dauphin": {
+          "name": "Delfin",
+          "tip": "Unterarme ablegen, Ellbogen unter den Schultern, Hüfte hoch schieben. Lieber die Knie beugen, als in den Nacken zu sinken."
+        },
+        "yoga-planche-dauphin": {
+          "name": "Delfin-Brett",
+          "tip": "Auf den Unterarmen, Ellbogen unter den Schultern, Bauch anspannen, Nacken lang. Aufhören, bevor der untere Rücken durchhängt."
+        },
+        "yoga-planche-inversee": {
+          "name": "Umgekehrtes Brett",
+          "tip": "Im Sitz Hände hinter die Hüfte, Becken mit gestreckten Beinen heben. Bei empfindlichem Nacken den Kopf nicht hängen lassen."
+        },
+        "yoga-table-inversee": {
+          "name": "Umgekehrter Tisch",
+          "tip": "Hände hinten, Füße flach, Becken auf Kniehöhe heben. In die Hände drücken, ohne die Schultern hochzuziehen."
+        },
+        "yoga-chien-trois-pattes": {
+          "name": "Dreibeiniger Hund",
+          "tip": "Aus dem herabschauenden Hund ein Bein in Rückenlinie heben. Becken gerade halten, beide Hände drücken. Seite wechseln."
+        },
+        "yoga-chien-torsion": {
+          "name": "Gedrehter herabschauender Hund",
+          "tip": "Im herabschauenden Hund die Knie beugen und eine Hand zum Gegenknöchel führen. Stützschulter stabil halten. Seite wechseln."
+        },
+        "yoga-chose-sauvage": {
+          "name": "Wild Thing",
+          "tip": "Aus dem dreibeinigen Hund den Fuß nach hinten setzen und die Brust öffnen. Vorsichtig: die Stützschulter wird stark belastet. Seite wechseln."
+        },
+        "yoga-chien-tete-en-haut": {
+          "name": "Heraufschauender Hund",
+          "tip": "Arme gestreckt, Oberschenkel abgehoben, Brust nach vorn, Schultern tief. Den unteren Rücken nicht stauchen."
+        },
+        "yoga-sphinx": {
+          "name": "Sphinx",
+          "tip": "In Bauchlage auf die Unterarme, Ellbogen unter den Schultern, Brust nach vorn ziehen. Sanft wölben, nie ruckartig."
+        },
+        "yoga-sauterelle": {
+          "name": "Heuschrecke",
+          "tip": "In Bauchlage Brust, Arme und Beine anheben und lang werden. Zum Boden schauen, um den Nacken zu schonen."
+        },
+        "yoga-demi-grenouille": {
+          "name": "Halber Frosch",
+          "tip": "In Bauchlage auf einem Unterarm ein Bein beugen und den Fuß zur Hüfte ziehen. Bei Zug im Knie aufhören. Seite wechseln."
+        },
+        "yoga-arc": {
+          "name": "Bogen",
+          "tip": "In Bauchlage die Knöchel greifen und die Füße nach hinten drücken. Langsam anheben und den unteren Rücken schonen."
+        },
+        "yoga-chameau": {
+          "name": "Kamel",
+          "tip": "Im Kniestand Hände ans Kreuz, dann an die Fersen, Hüfte nach vorn. Kopf nicht nach hinten werfen, Lendenwirbel schonen."
+        },
+        "yoga-pont": {
+          "name": "Schulterbrücke",
+          "tip": "In Rückenlage, Füße hüftbreit, das Becken heben. Nacken lang lassen und den Kopf nie drehen."
+        },
+        "yoga-roue": {
+          "name": "Rad",
+          "tip": "Hände neben die Ohren, mit Füßen und Händen hochdrücken. Fortgeschritten: Schultern und Rücken aufwärmen, mit eingezogenem Kinn absenken."
+        },
+        "yoga-poisson": {
+          "name": "Fisch",
+          "tip": "In Rückenlage in die Unterarme drücken, Brust heben, Scheitel berührt leicht den Boden. Gewicht in den Ellbogen, nicht im Nacken."
+        },
+        "yoga-heros-couche": {
+          "name": "Liegender Held",
+          "tip": "Zwischen die Fersen setzen und auf Ellbogen oder Polster zurücklehnen. Bei Beschwerden in Knien oder Kreuz abbrechen."
+        },
+        "yoga-petit-tonnerre": {
+          "name": "Kleiner Donnerkeil",
+          "tip": "Im Kniestand zurückbeugen, bis der Kopf aufsetzt, Hände an den Schenkeln. Sehr anspruchsvoll: nur angeleitet, Nacken nicht belasten."
+        },
+        "yoga-pigeon-roi-genoux": {
+          "name": "Taube im Kniestand",
+          "tip": "Im Kniestand tief zurückbeugen und die Fersen greifen, Ellbogen zum Boden. Nur für Geübte: den unteren Rücken schützen."
+        },
+        "yoga-baton": {
+          "name": "Stabhaltung",
+          "tip": "Mit gestreckten Beinen sitzen, Hände neben der Hüfte, Wirbelsäule lang, Füße angezogen. Nicht ins Becken zusammensacken."
+        },
+        "yoga-papillon": {
+          "name": "Schmetterling",
+          "tip": "Fußsohlen aneinander, aufrichten und die Knie sinken lassen. Niemals mit Druck auf die Knie nachhelfen."
+        },
+        "yoga-tete-au-genou": {
+          "name": "Kopf-zum-Knie-Haltung",
+          "tip": "Ein Bein gestreckt, eines gebeugt, Brust Richtung Fuß strecken. Auf einen langen Rücken achten, nicht auf die Stirn am Knie. Seite wechseln."
+        },
+        "yoga-tete-au-genou-torsion": {
+          "name": "Gedrehte Kopf-zum-Knie-Haltung",
+          "tip": "Seitlich zum gestreckten Bein neigen und die Brust nach oben drehen. Die untere Schulter nicht nach vorn rollen. Seite wechseln."
+        },
+        "yoga-grand-angle-assis": {
+          "name": "Sitzende Grätsche",
+          "tip": "Beine weit, Kniescheiben nach oben, Hände mit langem Rücken nach vorn. Kippt das Becken nach hinten, auf eine Decke setzen."
+        },
+        "yoga-tortue": {
+          "name": "Schildkröte",
+          "tip": "Im Grätschsitz die Arme unter die Knie schieben, Brust Richtung Boden. Fortgeschritten: Rücken und Schultern nicht zwingen."
+        },
+        "yoga-heron": {
+          "name": "Reiher",
+          "tip": "Ein Bein nach hinten falten, das andere am Fuß zum Gesicht heben. Rücken aufrecht halten, das Knie notfalls beugen. Seite wechseln."
+        },
+        "yoga-boussole": {
+          "name": "Kompass",
+          "tip": "Im Sitz die Schulter unters Knie schieben, Fuß greifen, Bein strecken und öffnen. Vorher Hüften und Schultern aufwärmen. Seite wechseln."
+        },
+        "yoga-tete-de-vache": {
+          "name": "Kuhgesicht",
+          "tip": "Knie übereinander, eine Hand über die Schulter, die andere hinter den Rücken. Berühren sich die Finger nicht, Gurt nutzen. Seite wechseln."
+        },
+        "yoga-bois-de-feu": {
+          "name": "Feuerholz",
+          "tip": "Schienbeine übereinander, Füße angezogen, sanft vorbeugen. Schwebt das obere Knie, ein Kissen unterlegen. Seite wechseln."
+        },
+        "yoga-pigeon": {
+          "name": "Königstaube",
+          "tip": "Vorderes Bein gebeugt, hinteres lang, Brust aufrichten, Becken gerade. Gesäß auf ein Kissen stützen, das Knie schonen. Seite wechseln."
+        },
+        "yoga-pigeon-endormi": {
+          "name": "Schlafende Taube",
+          "tip": "Aus der Taube den Oberkörper auf die Unterarme ablegen und loslassen. Bei Schmerz im vorderen Knie abbrechen. Seite wechseln."
+        },
+        "yoga-sirene": {
+          "name": "Meerjungfrau",
+          "tip": "In der Taube den hinteren Fuß in die Armbeuge haken, Hände hinterm Kopf fassen. Fortgeschritten: Kreuz und Schultern schonen. Seite wechseln."
+        },
+        "yoga-grenouille": {
+          "name": "Frosch",
+          "tip": "Auf Unterarmen und Knien die Knie weit öffnen und das Becken sanft zurückschieben. Knie polstern, nie in den Schmerz."
+        },
+        "yoga-torsion-assise": {
+          "name": "Drehsitz",
+          "tip": "Einen Fuß über den Oberschenkel stellen, aufrichten und zum aufgestellten Knie drehen. Nicht mit dem Arm erzwingen. Seite wechseln."
+        },
+        "yoga-torsion-tailleur": {
+          "name": "Sanfte Drehung im Schneidersitz",
+          "tip": "Im Schneidersitz eine Hand aufs Gegenknie, die andere nach hinten. Einatmend aufrichten, ausatmend drehen. Seite wechseln."
+        },
+        "rowing-meadows": {
+          "name": "Meadows-Rudern",
+          "tip": "Quer zum Stangenende stehen, Ellbogen nach oben außen ziehen, Rücken flach, dann Seite wechseln. Nicht aufdrehen."
+        },
+        "rowing-allonge-barre": {
+          "name": "Seal Row mit Langhantel",
+          "tip": "Bäuchlings auf erhöhter Bank die Stange bis zur Bank ziehen und die Schulterblätter zusammenführen. Brust und Beine liegen lassen."
+        },
+        "rowing-buste-appuye": {
+          "name": "Kurzhantelrudern auf der Schrägbank",
+          "tip": "Brust auf der Schrägbank, Hanteln Richtung Hüfte ziehen und anspannen. Weder Kinn noch Brust anheben."
+        },
+        "rowing-deux-halteres": {
+          "name": "Vorgebeugtes Kurzhantelrudern",
+          "tip": "Hüfte zurück, Rücken flach, beide Hanteln zu den Rippen ziehen. Nicht bei jeder Wiederholung aufrichten."
+        },
+        "rowing-machine": {
+          "name": "Sitzendes Maschinenrudern",
+          "tip": "Brust am Polster, aus langen Armen die Ellbogen nach hinten ziehen. Beim Zurückgehen die Schultern nicht hängen lassen."
+        },
+        "rowing-smith": {
+          "name": "Rudern an der Multipresse",
+          "tip": "Vorgebeugt mit weichen Knien die geführte Stange zum Nabel ziehen. Rücken flach und Nacken neutral halten."
+        },
+        "rowing-gorille": {
+          "name": "Gorilla-Rudern",
+          "tip": "Breiter Stand, flacher Rücken über den Kettlebells, eine ziehen und die andere in den Boden drücken. Ohne Drehen wechseln."
+        },
+        "rowing-renegat": {
+          "name": "Renegade Row",
+          "tip": "Liegestützhaltung auf den Hanteln, Füße breit, einarmig rudern, dann Seite wechseln. Dreht die Hüfte, leichter wählen."
+        },
+        "rowing-elastique": {
+          "name": "Vorgebeugtes Rudern mit Band",
+          "tip": "Auf das Band stellen, mit flachem Rücken vorbeugen und die Hände zu den Rippen ziehen. Das Band darf nicht wegrutschen."
+        },
+        "rowing-poulie-debout": {
+          "name": "Stehendes Kabelrudern",
+          "tip": "Knie locker, Rolle auf Brusthöhe, Ellbogen nach hinten ziehen. Nicht nach hinten lehnen, um das Gewicht zu bewegen."
+        },
+        "rowing-inverse-sureleve": {
+          "name": "Umgekehrtes Rudern mit erhöhten Füßen",
+          "tip": "Fersen auf einer Bank, Körper gerade, die Brust zur Stange ziehen. Stabilität prüfen und die Hüfte oben halten."
+        },
+        "rowing-sangles": {
+          "name": "Rudern am Schlingentrainer",
+          "tip": "Gerade zurücklehnen und die Griffe zu den Rippen ziehen. Füße weiter vor macht es schwerer; nicht in der Hüfte knicken."
+        },
+        "souleve-de-terre-sumo": {
+          "name": "Sumo-Kreuzheben",
+          "tip": "Breiter Stand, Zehen außen, Knie darüber, Rücken flach, den Boden wegdrücken. Leicht beginnen, nie den Rücken runden."
+        },
+        "souleve-de-terre-trap-bar": {
+          "name": "Kreuzheben mit Trap Bar",
+          "tip": "Mittig stehen, Hüfte zurück, Brust raus und aus den Beinen drücken. Nie mit rundem Rücken ziehen."
+        },
+        "souleve-de-terre-halteres": {
+          "name": "Kreuzheben mit Kurzhanteln",
+          "tip": "Hanteln neben den Beinen, Hüfte zurück, Rücken neutral, dann aus den Beinen hochdrücken. Nicht vom Körper wegführen."
+        },
+        "souleve-de-terre-kettlebell": {
+          "name": "Kreuzheben mit Kettlebell",
+          "tip": "Kettlebell zwischen den Füßen, Hüfte zurück, Rücken flach, dann mit angespanntem Gesäß aufrichten. Nicht mit den Armen reißen."
+        },
+        "souleve-de-terre-deficit": {
+          "name": "Defizit-Kreuzheben",
+          "tip": "Auf einem flachen Podest Hüfte und Knie einstellen, Rücken flach. Der längere Weg ist fordernd: weniger Gewicht nehmen."
+        },
+        "souleve-de-terre-prise-large": {
+          "name": "Kreuzheben mit Reißgriff",
+          "tip": "Sehr weit greifen, Hüfte tiefer, Schulterblätter fest, Stange nah. Leichter wählen, denn der Rücken arbeitet härter."
+        },
+        "souleve-de-terre-elastique": {
+          "name": "Kreuzheben mit Widerstandsband",
+          "tip": "Auf das Band stellen, Hände nah an den Beinen und oben die Hüfte nach vorn schieben. Den Rücken nicht runden."
+        },
+        "rack-pull": {
+          "name": "Rack Pull",
+          "tip": "Stange auf Kniehöhe ablegen, Rücken fest verriegeln und die Hüfte vorschieben. Bei hohem Gewicht nie rund ziehen."
+        },
+        "nage-au-sol": {
+          "name": "Schwimmer in Bauchlage",
+          "tip": "Bäuchlings die angehobenen Arme im Bogen von vorn zum unteren Rücken führen. Blick zum Boden, nicht ins starke Hohlkreuz."
+        },
+        "anges-inverses": {
+          "name": "Umgekehrte Schneeengel",
+          "tip": "In Bauchlage die schwebenden Arme von der Hüfte bis über den Kopf führen. Die Schultern nicht hochziehen."
+        },
+        "front-lever-groupe": {
+          "name": "Front Lever gehockt",
+          "tip": "Mit gestreckten Armen hängen, Knie zur Brust, Rücken waagerecht, Schultern tief. Bei Schmerz in Ellbogen oder Schulter abbrechen."
+        },
+        "front-lever": {
+          "name": "Front Lever",
+          "tip": "Arme gestreckt, Körper waagerecht und steif, Gesäß und Bauch fest. Sehr schwer: über Vorstufen aufbauen und Schultern schonen."
+        },
+        "back-lever": {
+          "name": "Back Lever",
+          "tip": "An den Ringen waagerecht mit Blick zum Boden, Arme gestreckt, Bauch fest. Hart für Schultern und Bizeps: langsam steigern."
+        },
+        "passage-arriere-anneaux": {
+          "name": "Skin the Cat",
+          "tip": "Gehockt die Beine langsam zwischen den Armen hindurchdrehen und zurück. Nur so weit, wie es die Schultern zulassen."
+        },
+        "developpe-militaire-assis": {
+          "name": "Sitzendes Langhantel-Schulterdrücken",
+          "tip": "Rücken angelehnt, Stange vorn auf Schlüsselbeinhöhe, nach oben drücken. Kein Hohlkreuz, nicht hinter den Nacken."
+        },
+        "developpe-elan": {
+          "name": "Push Press",
+          "tip": "Knie leicht beugen, kräftig aus den Beinen antreiben und die Arme durchstrecken. Bauch fest, kein Hohlkreuz."
+        },
+        "jete-epaules": {
+          "name": "Push Jerk",
+          "tip": "Einknicken, antreiben, mit gestreckten Armen unter die Stange tauchen und aufstehen. Technisch: erst mit leerer Stange üben."
+        },
+        "developpe-halteres-debout": {
+          "name": "Stehendes Kurzhantel-Schulterdrücken",
+          "tip": "Hanteln auf Schulterhöhe, Gesäß und Bauch fest, nach oben drücken. Bei Ermüdung nicht ins Hohlkreuz fallen."
+        },
+        "barre-front-poulie": {
+          "name": "Stirndrücken am Kabelzug",
+          "tip": "Liegend, tiefer Zug hinter dem Kopf, die Unterarme bei ruhigen Ellbogen strecken. Kontrolliert zur Stirn zurück."
+        },
+        "extension-poulie-corde": {
+          "name": "Trizepsdrücken am Seil",
+          "tip": "Ellbogen am Körper, Arme strecken und unten das Seil auseinanderziehen. Nicht mit dem Körpergewicht drücken."
+        },
+        "extension-poulie-supination": {
+          "name": "Trizepsdrücken im Untergriff",
+          "tip": "Handflächen nach oben, Unterarme bei ruhigen Ellbogen strecken. Handgelenke gerade, mäßiges Gewicht."
+        },
+        "extension-poulie-un-bras": {
+          "name": "Einarmiges Trizepsdrücken am Kabel",
+          "tip": "Ellbogen an der Seite, ganz strecken, ohne die Schultern zu drehen. Langsam zurück. Seite wechseln."
+        },
+        "extension-poulie-croisee": {
+          "name": "Überkreuz-Trizepsdrücken",
+          "tip": "Die Seile über Kreuz greifen und die Arme nach unten außen strecken. Die Ellbogen an Ort und Stelle halten."
+        },
+        "extension-nuque-poulie": {
+          "name": "Überkopf-Trizepsdrücken am Kabel",
+          "tip": "Rücken zum Zug, Ellbogen nah am Kopf, Arme über dem Kopf strecken. Rippen unten halten, um den Rücken zu schonen."
+        },
+        "extension-nuque-barre": {
+          "name": "Überkopf-Trizepsstrecken mit Langhantel",
+          "tip": "Stange nur aus den Ellbogen hinter den Kopf senken. Vorsichtig mit Schultern und unterem Rücken."
+        },
+        "extension-nuque-un-bras": {
+          "name": "Einarmiges Überkopf-Trizepsstrecken",
+          "tip": "Ellbogen zur Decke, Hantel hinter den Kopf senken und strecken. Die Schulter nicht zwingen. Seite wechseln."
+        },
+        "extension-nuque-elastique": {
+          "name": "Überkopf-Trizepsstrecken mit Band",
+          "tip": "Band unter den Fuß, Ellbogen nach oben richten und strecken. Kein Hohlkreuz machen."
+        },
+        "kickback-triceps": {
+          "name": "Trizeps-Kickbacks mit Kurzhantel",
+          "tip": "Vorgebeugt den Oberarm an die Seite legen und den Unterarm nach hinten strecken. Nicht schwingen. Seite wechseln."
+        },
+        "kickback-triceps-poulie": {
+          "name": "Trizeps-Kickbacks am Kabelzug",
+          "tip": "Zum Zug vorgebeugt, Ellbogen hoch und ruhig, nach hinten strecken. Nicht verdrehen. Seite wechseln."
+        },
+        "developpe-jm": {
+          "name": "JM Press",
+          "tip": "Stange mit vorgeschobenen Ellbogen zur oberen Brust senken und drücken. Ellbogenlastig: leicht beginnen."
+        },
+        "developpe-tate": {
+          "name": "Tate Press",
+          "tip": "Liegend mit ausgestellten Ellbogen die Hanteln zur Brust senken und strecken. Leicht bleiben, um die Ellbogen zu schonen."
+        },
+        "developpe-serre-smith": {
+          "name": "Enges Bankdrücken an der Multipresse",
+          "tip": "Schulterbreit greifen, Ellbogen anlegen und drücken. Nicht zu eng fassen, um die Handgelenke zu schonen."
+        },
+        "extension-triceps-machine": {
+          "name": "Trizepsstrecken an der Maschine",
+          "tip": "Ellbogen auf die Drehachse setzen, strecken und langsam zurück. Den Rücken angelehnt lassen."
+        },
+        "dips-triceps": {
+          "name": "Trizeps-Dips aufrecht",
+          "tip": "Oberkörper aufrecht, Ellbogen nach hinten, bis zum rechten Winkel senken. Nicht tiefer, um die Schultern zu schonen."
+        },
+        "pompes-serrees": {
+          "name": "Enge Liegestütze",
+          "tip": "Hände unter den Schultern, Ellbogen am Körper, den Körper als Ganzes senken. Hüfte nicht durchhängen lassen."
+        },
+        "pompes-sphinx": {
+          "name": "Sphinx-Liegestütze",
+          "tip": "Auf den Unterarmen starten und in die Hände drücken, bis die Ellbogen gestreckt sind. Körper gerade halten."
+        },
+        "extension-triceps-banc": {
+          "name": "Trizepsstrecken mit Körpergewicht",
+          "tip": "Hände auf eine stabile Unterlage, Ellbogen beugen, bis der Kopf darunter taucht. Bauch angespannt lassen."
+        },
+        "extension-triceps-sangles": {
+          "name": "Trizepsstrecken am Schlingentrainer",
+          "tip": "In die Schlaufen lehnen, die Ellbogen zur Stirn beugen und strecken. Die Hüfte nicht absacken lassen."
+        },
+        "squat-avant": {
+          "name": "Frontkniebeuge",
+          "tip": "Stange auf den vorderen Schultern, Ellbogen hoch, aufrecht beugen. Sinken die Ellbogen, Gewicht senken."
+        },
+        "squat-bras-tendus": {
+          "name": "Überkopfkniebeuge",
+          "tip": "Weit greifen, Arme über dem Kopf gestreckt, langsam beugen. Fordert die Schultern: mit einem Stab beginnen."
+        },
+        "squat-zercher": {
+          "name": "Zercher-Kniebeuge",
+          "tip": "Stange in den Ellenbeugen nah am Bauch halten und aufrecht beugen. Den unteren Rücken nicht runden."
+        },
+        "squat-barre-basse": {
+          "name": "Low-Bar-Kniebeuge",
+          "tip": "Stange auf den hinteren Schultern, Hüfte nach hinten, leicht vorbeugen. Fest anspannen, Rücken gerade halten."
+        },
+        "squat-boite": {
+          "name": "Box-Kniebeuge",
+          "tip": "Kontrolliert auf die Box setzen, Spannung halten und hochdrücken. Nicht darauf plumpsen lassen."
+        },
+        "squat-pause": {
+          "name": "Pausenkniebeuge",
+          "tip": "Unten 2 bis 3 Sekunden gespannt halten, dann hochdrücken. Nicht entspannen und weniger Gewicht nehmen."
+        },
+        "squat-landmine": {
+          "name": "Landmine-Kniebeuge",
+          "tip": "Das Stangenende vor der Brust halten und zwischen die Fersen beugen. Knie in Richtung der Zehen führen."
+        },
+        "squat-smith": {
+          "name": "Kniebeuge an der Multipresse",
+          "tip": "Füße etwas vor der Stange, mit geradem Rücken beugen. Sicherungen einstellen und Knie nicht durchschlagen."
+        },
+        "hack-squat": {
+          "name": "Hackenschmidt-Kniebeuge",
+          "tip": "Rücken und Becken am Polster, tief beugen, Fersen unten. Hochdrücken, ohne die Knie durchzuschlagen."
+        },
+        "squat-pendulaire": {
+          "name": "Pendel-Kniebeuge",
+          "tip": "Rücken und Schultern fest anlegen und so tief gehen, wie das Becken anliegt. Unten nicht federn."
+        },
+        "kickback-sol": {
+          "name": "Hüftstrecken im Vierfüßlerstand",
+          "tip": "Hände unter die Schultern, Ferse zur Decke schieben ohne Hohlkreuz. Becken gerade halten. Seite wechseln."
+        },
+        "abduction-quatre-pattes": {
+          "name": "Fire Hydrants",
+          "tip": "Im Vierfüßlerstand das gebeugte Knie seitlich heben. Arme gestreckt lassen und nicht zur Gegenseite kippen. Seite wechseln."
+        },
+        "coquillage": {
+          "name": "Muschelübung",
+          "tip": "In Seitlage mit geschlossenen Füßen das obere Knie öffnen, ohne das Becken zurückzurollen. Seite wechseln."
+        },
+        "coquillage-elastique": {
+          "name": "Muschelübung mit Miniband",
+          "tip": "Band über den Knien, langsam öffnen und unter Spannung schließen. Das Becken ruhig halten. Seite wechseln."
+        },
+        "abduction-allonge": {
+          "name": "Beinheben in Seitlage",
+          "tip": "Das gestreckte obere Bein leicht nach hinten heben, Zehen zeigen nach vorn. Becken nicht drehen. Seite wechseln."
+        },
+        "abduction-poulie": {
+          "name": "Hüftabduktion am Kabelzug",
+          "tip": "Schlaufe am äußeren Knöchel, festhalten und das Bein abspreizen. Den Oberkörper nicht neigen. Seite wechseln."
+        },
+        "abduction-elastique-debout": {
+          "name": "Abduktion im Stand mit Band",
+          "tip": "Band um die Knöchel, das gestreckte Bein seitlich führen, Becken waagerecht. Nicht schwingen. Seite wechseln."
+        },
+        "abduction-elastique-assis": {
+          "name": "Abduktion im Sitzen mit Band",
+          "tip": "Vorne auf der Kante, Band um die Knie, auseinanderdrücken und langsam zurück. Die Füße nicht rutschen lassen."
+        },
+        "marche-laterale-elastique": {
+          "name": "Seitwärtsgehen mit Miniband",
+          "tip": "Knie gebeugt, Band gespannt, kleine Schritte zur Seite. Füße nicht schließen und den Oberkörper nicht wiegen."
+        },
+        "tirage-entre-jambes": {
+          "name": "Cable Pull-Through",
+          "tip": "Rücken zum Kabelzug, Seil zwischen den Beinen, Hüfte zurück und dann vorschieben. Arme passiv, Rücken gerade."
+        },
+        "swing-une-main": {
+          "name": "Einarmiger Kettlebell Swing",
+          "tip": "Schwung aus der Hüfte, Arm locker, nicht verdrehen. Zuerst den beidhändigen Swing beherrschen. Seite wechseln."
+        },
+        "swing-haltere": {
+          "name": "Kurzhantel-Swing",
+          "tip": "Ein Ende der Hantel mit beiden Händen fassen und aus der Hüfte schwingen. Rücken gerade, fest zugreifen."
+        },
+        "epaule-kettlebell": {
+          "name": "Kettlebell Clean",
+          "tip": "Kettlebell nah am Körper führen und um das Handgelenk gleiten lassen, ohne auf den Unterarm zu knallen. Seite wechseln."
+        },
+        "fentes-croisees": {
+          "name": "Curtsy Lunge",
+          "tip": "Ein Bein schräg hinter dem anderen aufsetzen, Hüfte bleibt vorn. Das vordere Knie nicht verdrehen. Seite wechseln."
+        },
+        "fentes-croisees-halteres": {
+          "name": "Curtsy Lunge mit Kurzhanteln",
+          "tip": "Hanteln seitlich, Brust aufrecht, kontrolliert nach hinten kreuzen. Nur so tief, wie es dem Knie angenehm ist."
+        },
+        "extension-inverse-banc": {
+          "name": "Reverse Hyperextension auf der Bank",
+          "tip": "Bauch auf die Bank, festhalten und die Beine bis zur Körperlinie heben. Nicht höher schwingen, schonen Sie die Lende."
+        },
+        "extension-inverse-machine": {
+          "name": "Reverse-Hyper-Maschine",
+          "tip": "Becken an die Polsterkante, Beine mit dem Gesäß heben und langsam zurück. Ohne Schwung, anfangs leicht."
+        },
+        "avion-hanche": {
+          "name": "Hip Airplane",
+          "tip": "Auf einem Bein mit vorgeneigtem Oberkörper das Becken langsam öffnen und schließen. Anfangs festhalten. Seite wechseln."
+        },
+        "mollets-presse": {
+          "name": "Wadenheben an der Beinpresse",
+          "tip": "Fußballen an die Unterkante, mit den Zehen drücken, Knie leicht gebeugt. Die Sicherungen eingerastet lassen."
+        },
+        "mollets-smith": {
+          "name": "Wadenheben an der Multipresse",
+          "tip": "Vorderfuß auf einen Block, Fersen senken und so hoch wie möglich kommen. Unten nicht federn."
+        },
+        "mollets-barre": {
+          "name": "Wadenheben mit Langhantel",
+          "tip": "Stange auf dem oberen Rücken, senkrecht auf die Zehenspitzen und kurz halten. Nicht nach vorn kippen."
+        },
+        "mollets-ane": {
+          "name": "Eselwadenheben",
+          "tip": "Vorgebeugt abstützen, Last auf dem Becken, voll dehnen und dann heben. Rücken gerade, Knie weich."
+        },
+        "mollets-haltere-une-jambe": {
+          "name": "Einbeiniges Wadenheben mit Kurzhantel",
+          "tip": "Hantel auf der Arbeitsseite, freie Hand abstützen, volle Bewegung. Sprunggelenk nicht wegkippen. Seite wechseln."
+        },
+        "mollets-assis-halteres": {
+          "name": "Wadenheben sitzend mit Kurzhanteln",
+          "tip": "Sitzend die Hanteln nahe den Knien halten, Fersen heben und langsam senken. Die Gewichte nicht wippen lassen."
+        },
+        "mollets-kettlebell": {
+          "name": "Wadenheben mit Kettlebell",
+          "tip": "Kettlebell vor der Brust oder seitlich halten und hoch auf die Zehen. Sprunggelenke gerade, nicht schwanken."
+        },
+        "mollets-elastique": {
+          "name": "Fußstrecken mit Widerstandsband",
+          "tip": "Mit gestreckten Beinen sitzen, Band um den Vorfuß, Zehen wegstrecken und langsam zurück. Band gut festhalten."
+        },
+        "mollets-genoux-flechis": {
+          "name": "Wadenheben mit gebeugten Knien",
+          "tip": "Knie gebeugt und ruhig halten, auf die Zehen steigen, um den Schollenmuskel zu treffen. Beine nicht strecken."
+        },
+        "mollets-tenus": {
+          "name": "Zehenstand halten",
+          "tip": "Hoch auf die Zehen und mit geraden Sprunggelenken halten, nahe einer Stütze. Nicht zu den kleinen Zehen kippen."
+        },
+        "mollets-sautes": {
+          "name": "Pogo Jumps",
+          "tip": "Kleine, schnelle, federnde Sprünge mit festen Sprunggelenken und weichen Knien. Nicht schwer auf den Fersen landen."
+        },
+        "marche-valise": {
+          "name": "Suitcase Carry",
+          "tip": "Gewicht in einer Hand, aufrecht mit waagerechten Schultern gehen. Nicht zur Seite neigen. Seite wechseln."
+        },
+        "souleve-valise": {
+          "name": "Suitcase Deadlift",
+          "tip": "Kettlebell neben dem Fuß, Hüfte zurück, Rücken flach, ohne Neigen oder Drehen aufrichten. Seite wechseln."
+        },
+        "moulin-kettlebell": {
+          "name": "Kettlebell Windmill",
+          "tip": "Arm gestreckt über Kopf, Blick zur Kugel, Hüfte rausschieben und hinabgreifen. Anspruchsvoll: sehr leicht wählen. Seite wechseln."
+        },
+        "superman": {
+          "name": "Superman",
+          "tip": "In Bauchlage Arme und Beine wenige Zentimeter heben und senken. Blick zum Boden, nicht ins Hohlkreuz zwingen."
+        },
+        "superman-alterne": {
+          "name": "Superman im Wechsel",
+          "tip": "In Bauchlage einen Arm und das Gegenbein heben, dann wechseln. Lieber lang strecken als hoch heben."
+        },
+        "superman-tenu": {
+          "name": "Superman halten",
+          "tip": "In Bauchlage Arme und Beine heben, halten und ruhig atmen. Maßvoll bleiben, kein Schmerz im unteren Rücken."
+        },
+        "chien-oiseau": {
+          "name": "Bird Dog",
+          "tip": "Im Vierfüßlerstand einen Arm und das Gegenbein strecken, kurz halten, wechseln. Das Becken nicht drehen."
+        },
+        "good-morning-poids-corps": {
+          "name": "Good Morning ohne Gewicht",
+          "tip": "Hände hinter den Kopf, Hüfte mit flachem Rücken nach hinten schieben, aufrichten. Den Rücken nicht runden."
+        },
+        "good-morning-elastique": {
+          "name": "Good Morning mit Widerstandsband",
+          "tip": "Band unter die Füße und auf den oberen Rücken, mit flachem Rücken aus der Hüfte beugen. Nicht in den Nacken legen."
+        },
+        "good-morning-smith": {
+          "name": "Good Morning an der Multipresse",
+          "tip": "Stange auf den Trapezmuskeln, Knie weich, Hüfte zurück, Rücken flach. Leicht laden, der untere Rücken arbeitet stark."
+        },
+        "extension-ghd": {
+          "name": "Rückenstrecken am GHD",
+          "tip": "Hüfte auf die Polster, Oberkörper senken und bis zur Waagerechten heben. Nicht darüber hinaus überstrecken."
+        },
+        "extension-lombaire-machine": {
+          "name": "Rückenstreckermaschine",
+          "tip": "Sitzend und fixiert das Polster gleichmäßig nach hinten drücken. Nicht ruckartig und nicht zu weit."
+        },
+        "extension-lombaire-ballon": {
+          "name": "Rückenstrecken auf dem Gymnastikball",
+          "tip": "Bauch auf den Ball, Füße abstützen, Oberkörper bis zur Linie heben. Nicht ins Hohlkreuz drücken."
+        },
+        "tenue-lombaire-banc": {
+          "name": "Sorensen-Halten",
+          "tip": "Hüfte auf dem Polster, Körper waagerecht, Arme verschränkt. Aufhören, sobald die Linie nachgibt."
+        },
+        "enroulement-jefferson": {
+          "name": "Jefferson Curl",
+          "tip": "Auf einer Box Wirbel für Wirbel abrollen und zurück. Nur für Geübte: minimales Gewicht, bei Schmerz stoppen."
+        },
+        "shrug-poulie": {
+          "name": "Shrugs am Kabelzug",
+          "tip": "Arme gestreckt, Schultern Richtung Ohren heben und langsam senken. Nicht kreisen."
+        },
+        "shrug-machine": {
+          "name": "Shrugs an der Maschine",
+          "tip": "Höhe einstellen, Schultern ohne Ellbogenbeugung heben und oben kurz halten."
+        },
+        "shrug-smith": {
+          "name": "Shrugs an der Multipresse",
+          "tip": "Stange vor den Oberschenkeln, Schultern gerade nach oben ziehen. Kopf neutral, Kinn nicht vorschieben."
+        },
+        "shrug-kettlebell": {
+          "name": "Shrugs mit Kettlebells",
+          "tip": "Je eine Kettlebell seitlich halten und die Schultern hochziehen. Nicht nach vorn lehnen."
+        },
+        "shrug-elastique": {
+          "name": "Shrugs mit Widerstandsband",
+          "tip": "Auf das Band stellen, Enden halten, Schultern hochziehen und das Senken bremsen."
+        },
+        "shrug-barre-derriere": {
+          "name": "Shrugs hinter dem Rücken",
+          "tip": "Stange hinter den Oberschenkeln, Handflächen nach hinten, Schultern heben. Moderat laden, vordere Schulter schonen."
+        },
+        "shrug-trap-bar": {
+          "name": "Shrugs mit der Trap Bar",
+          "tip": "In die Mitte stellen, neutral greifen, Schultern gerade hochziehen. Nicht mit den Knien nachfedern."
+        },
+        "shrug-banc-incline": {
+          "name": "Shrugs auf der Schrägbank",
+          "tip": "Brust auf der Bank, Arme hängen, Schultern heben und Schulterblätter zusammenziehen. Brust liegen lassen."
+        },
+        "elevations-y-halteres": {
+          "name": "Y-Raises auf der Schrägbank",
+          "tip": "Brust auf der Bank, Arme im Y heben, Daumen oben. Sehr leicht wählen und Schultern nicht hochziehen."
+        },
+        "elevations-t-allonge": {
+          "name": "T-Raises in Bauchlage",
+          "tip": "Arme zur Seite, Daumen nach oben, durch Zusammenziehen der Schulterblätter anheben. Kopf unten lassen."
+        },
+        "elevations-w-allonge": {
+          "name": "W-Raises in Bauchlage",
+          "tip": "Ellbogen gebeugt nah an den Rippen, ein W bilden, Schulterblätter nach unten ziehen. Nicht reißen."
+        },
+        "glissement-mur": {
+          "name": "Wandengel an der Wand",
+          "tip": "Rücken an die Wand, Ellbogen und Handgelenke anlegen, Arme hochschieben. Vor Hohlkreuz oder Zwang stoppen."
+        },
+        "pompes-scapulaires": {
+          "name": "Schulterblatt-Liegestütze",
+          "tip": "Im Stütz mit gestreckten Armen die Schulterblätter zusammensinken lassen, dann wegdrücken. Ellbogen nicht beugen."
+        },
+        "yoga-respiration-ujjayi": {
+          "name": "Ujjayi-Atmung",
+          "tip": "Die Kehle leicht verengen und langsam durch die Nase atmen, mit sanftem Meeresrauschen. Nicht zu stark pressen."
+        },
+        "yoga-respiration-alternee": {
+          "name": "Wechselatmung",
+          "tip": "Im Sitzen ein Nasenloch mit dem Daumen schließen, einatmen, wechseln und ausatmen. Sanft bleiben, Luft nicht anhalten."
+        },
+        "yoga-respiration-abeille": {
+          "name": "Bienenatmung",
+          "tip": "Im Sitzen die Ohren sanft verschließen und beim Ausatmen mit geschlossenem Mund summen. Nicht in den Gehörgang drücken."
+        },
+        "yoga-tailleur": {
+          "name": "Einfacher Sitz",
+          "tip": "Beine kreuzen, bei Bedarf auf ein Kissen setzen und die Wirbelsäule lang machen. Unten nicht zusammensacken."
+        },
+        "yoga-diamant": {
+          "name": "Fersensitz",
+          "tip": "Auf die Fersen setzen, Knie zusammen, Rücken aufrecht, Hände auf den Oberschenkeln. Bei Knieziehen ein Kissen nutzen."
+        },
+        "yoga-heros": {
+          "name": "Heldensitz",
+          "tip": "Zwischen den Füßen sitzen, Knie zusammen, bei Bedarf auf einem Block. Die Knie nie zwingen."
+        },
+        "yoga-demi-lotus": {
+          "name": "Halber Lotussitz",
+          "tip": "Einen Fuß auf den anderen Oberschenkel legen, aus der Hüfte drehen. Nicht am Knie ziehen. Seite wechseln."
+        },
+        "yoga-lotus": {
+          "name": "Lotussitz",
+          "tip": "Beide Füße auf den Gegenschenkel, nur mit offenen Hüften. Beim kleinsten Ziehen im Knie auflösen."
+        },
+        "yoga-lion": {
+          "name": "Löwenhaltung",
+          "tip": "Im Kniesitz kräftig ausatmen, Mund weit, Zunge heraus. Kiefer und Hals nicht überanstrengen."
+        },
+        "yoga-orteils": {
+          "name": "Zehensitz",
+          "tip": "Kniend die Zehen aufstellen und langsam auf die Fersen setzen. Bei zu starkem Zug mit den Händen entlasten."
+        },
+        "yoga-flexion-laterale-assise": {
+          "name": "Seitbeuge im Sitzen",
+          "tip": "Im Schneidersitz eine Hand aufstützen, den anderen Arm darüber strecken. Gesäß am Boden lassen. Seite wechseln."
+        },
+        "yoga-table-equilibre": {
+          "name": "Diagonaler Vierfüßlerstand",
+          "tip": "Im Vierfüßlerstand Arm und Gegenbein strecken, Becken gerade. Kein Hohlkreuz. Seite wechseln."
+        },
+        "yoga-fil-aiguille": {
+          "name": "Nadelöhr",
+          "tip": "Im Vierfüßlerstand einen Arm unter dem anderen durchschieben und die Schulter ablegen. Nacken entlasten. Seite wechseln."
+        },
+        "yoga-chiot": {
+          "name": "Welpenhaltung",
+          "tip": "Hüfte über den Knien, Hände nach vorn wandern und die Brust sinken lassen. Die Schultern nicht einklemmen."
+        },
+        "yoga-enfant-lateral": {
+          "name": "Kindhaltung mit Seitdehnung",
+          "tip": "In der Kindhaltung die Hände zur Seite wandern, Gegenhüfte zur Ferse. Nicht zwingen, dann Seite wechseln."
+        },
+        "yoga-porte": {
+          "name": "Torhaltung",
+          "tip": "Kniend ein Bein seitlich strecken und sich mit erhobenem Arm darüber neigen. Nicht nach vorn kippen. Seite wechseln."
+        },
+        "yoga-montagne": {
+          "name": "Berghaltung",
+          "tip": "Füße fest verwurzeln, Oberschenkel aktivieren, Schultern lösen und nach oben wachsen. Knie nicht durchdrücken."
+        },
+        "yoga-bras-leves": {
+          "name": "Berg mit erhobenen Armen",
+          "tip": "Aus der Berghaltung die Arme neben die Ohren heben, Rippen einziehen. Kein Hohlkreuz, Schultern tief."
+        },
+        "yoga-croissant-debout": {
+          "name": "Stehende Mondsichel",
+          "tip": "Arme oben, Hände verschränkt, zur Seite neigen und die Hüfte gegenschieben. Nicht verdrehen. Seite wechseln."
+        },
+        "yoga-arc-debout": {
+          "name": "Stehende Rückbeuge",
+          "tip": "Hände an die Hüfte, Becken leicht vor und Brust heben. Nicht in Nacken oder unteren Rücken abknicken."
+        },
+        "yoga-pince-debout": {
+          "name": "Stehende Vorbeuge",
+          "tip": "Aus der Hüfte beugen, Knie weich, Nacken locker. Den unteren Rücken nicht zwingen und langsam aufrichten."
+        },
+        "yoga-demi-pince": {
+          "name": "Halbe Vorbeuge",
+          "tip": "Hände an die Schienbeine, Rücken lang und flach, Blick zum Boden. Nicht runden und den Nacken nicht überstrecken."
+        },
+        "yoga-poupee-chiffon": {
+          "name": "Stoffpuppe",
+          "tip": "Mit gebeugten Knien vorbeugen, Ellbogen fassen, Kopf hängen lassen. Sanft pendeln, ohne Ruck aufrichten."
+        },
+        "yoga-mains-sous-pieds": {
+          "name": "Vorbeuge mit Händen unter den Füßen",
+          "tip": "Handflächen unter die Fußsohlen, Knie gebeugt, Rücken lang machen. Nicht aus dem unteren Rücken reißen."
+        },
+        "yoga-guerrier-1": {
+          "name": "Krieger I",
+          "tip": "Vorderes Knie beugen, hintere Ferse erden, Hüfte nach vorn, Arme hoch. Knie nicht einknicken. Seite wechseln."
+        },
+        "yoga-guerrier-3": {
+          "name": "Krieger III",
+          "tip": "Auf einem Bein Oberkörper und hinteres Bein waagerecht bringen. Hüfte gerade, notfalls an der Wand stützen. Seite wechseln."
+        },
+        "yoga-guerrier-inverse": {
+          "name": "Friedvoller Krieger",
+          "tip": "Aus Krieger II hintere Hand ans Bein, vorderen Arm nach oben und hinten. Vorderes Knie gebeugt lassen. Seite wechseln."
+        },
+        "yoga-guerrier-humble": {
+          "name": "Demütiger Krieger",
+          "tip": "Hände hinten verschränken und innen am vorderen Knie verneigen. Langsam senken, Nacken und Schultern schonen. Seite wechseln."
+        },
+        "yoga-angle-lateral": {
+          "name": "Gestreckter seitlicher Winkel",
+          "tip": "Vorderes Knie beugen, Unterarm aufs Bein oder Hand zum Boden, Arm über das Ohr. Nicht einsinken. Seite wechseln."
+        },
+        "yoga-marichi-1": {
+          "name": "Marichi A, Vorbeuge",
+          "tip": "Fuß nah ans Gesäß stellen, Arme um das Schienbein binden und übers gestreckte Bein beugen. Ohne Bindung Hände am Boden. Seite wechseln."
+        },
+        "yoga-marichi-3": {
+          "name": "Marichi C, Drehung",
+          "tip": "Ein Knie aufstellen, Gegenellbogen außen ansetzen und mit langer Wirbelsäule drehen. Den unteren Rücken schonen. Seite wechseln."
+        },
+        "yoga-bharadvaja": {
+          "name": "Drehsitz nach Bharadvaja",
+          "tip": "Beide Beine zu einer Seite falten und den Oberkörper zur anderen drehen. Nacken in Linie, den Kopf nicht zwingen. Seite wechseln."
+        },
+        "yoga-demi-bateau": {
+          "name": "Halbes Boot",
+          "tip": "Auf den Sitzhöckern balancieren, Schienbeine parallel zum Boden, Arme vor. Brust heben und den Rücken nicht runden."
+        },
+        "yoga-corbeau": {
+          "name": "Krähe",
+          "tip": "Hände aufsetzen, Knie auf die gebeugten Arme, nach vorn verlagern, Blick voraus. Kissen vors Gesicht, Handgelenke aufwärmen."
+        },
+        "yoga-grue": {
+          "name": "Kranich",
+          "tip": "Wie die Krähe, aber mit gestreckten Armen: Knie hoch zu den Achseln, oberen Rücken runden. Erst die Krähe sicher beherrschen."
+        },
+        "yoga-corbeau-lateral": {
+          "name": "Seitliche Krähe",
+          "tip": "In der Hocke drehen, beide Knie auf einen Oberarm legen und nach vorn verlagern. Kissen davor, Handgelenke aufwärmen. Seite wechseln."
+        },
+        "yoga-pression-epaules": {
+          "name": "Schulterdruck-Haltung",
+          "tip": "Oberschenkel hoch auf die Oberarme, Hände aufsetzen, Becken heben, Knöchel kreuzen. Handgelenke und Schultern schonen."
+        },
+        "yoga-luciole": {
+          "name": "Glühwürmchen",
+          "tip": "Beine auf die Rückseite der Arme, in die Hände drücken und die Knie strecken. Vorher Hüften dehnen und Handgelenke aufwärmen."
+        },
+        "yoga-huit-angles": {
+          "name": "Acht-Winkel-Haltung",
+          "tip": "Ein Bein über den Arm, Knöchel kreuzen, Ellbogen beugen und vorlehnen. Schultern nicht tiefer als die Ellbogen. Seite wechseln."
+        },
+        "yoga-koundinya-1": {
+          "name": "Koundinya I",
+          "tip": "Aus der seitlichen Krähe ein Bein nach vorn, eines nach hinten strecken. Sehr anspruchsvoll: Kissen davor, Schultern aufwärmen. Seite wechseln."
+        },
+        "yoga-koundinya-2": {
+          "name": "Koundinya II",
+          "tip": "Aus dem Ausfallschritt das vordere Bein auf den Arm, Ellbogen beugen, hinteres Bein heben. Anfangs den Fuß unten lassen. Seite wechseln."
+        },
+        "yoga-pigeon-volant": {
+          "name": "Fliegende Taube",
+          "tip": "Knöchel über den Arm haken, vorlehnen und das hintere Bein strecken. Kissen davor, Hüften und Handgelenke aufwärmen. Seite wechseln."
+        },
+        "yoga-balance": {
+          "name": "Waage im Lotus",
+          "tip": "Im Lotus oder Schneidersitz die Hände neben die Hüfte, das Becken heben. Schultern tief; Blöcke unter den Händen helfen."
+        },
+        "yoga-paon": {
+          "name": "Pfau",
+          "tip": "Ellbogen in den Bauch, vorlehnen, bis die Beine abheben. Sehr fordernd: nicht in der Schwangerschaft oder bei schwachen Handgelenken."
+        },
+        "yoga-chandelle": {
+          "name": "Schulterstand",
+          "tip": "Beine senkrecht, Hände am Rücken, Gewicht auf den Schultern, nie auf dem Nacken. Kopf nicht drehen; Decke unterlegen."
+        },
+        "yoga-demi-chandelle": {
+          "name": "Halber Schulterstand",
+          "tip": "Beine heben und das Becken mit den Händen stützen, Ellbogen am Boden. Kopf nicht drehen, langsam absenken."
+        },
+        "yoga-charrue": {
+          "name": "Pflug",
+          "tip": "Aus dem Schulterstand die Füße hinter den Kopf führen, Rücken stützen. Nacken schützen: Kopf ruhig, bei Druck abbrechen."
+        },
+        "yoga-genoux-oreilles": {
+          "name": "Knie-zum-Ohr-Haltung",
+          "tip": "Aus dem Pflug die Knie neben die Ohren beugen, Rücken rund. Der Nacken wird stark belastet: leicht bleiben, Kopf ruhig."
+        },
+        "yoga-sur-la-tete": {
+          "name": "Kopfstand",
+          "tip": "Hände hinter dem Kopf verschränken, kräftig in die Unterarme drücken, dann heben. Nur angeleitet lernen, den Nacken nicht stauchen."
+        },
+        "yoga-trepied": {
+          "name": "Dreipunkt-Kopfstand",
+          "tip": "Kopf und Hände als Dreieck, Ellbogen rechtwinklig, Knie auf die Arme, dann heben. Belastet den Nacken: an der Wand üben."
+        },
+        "yoga-avant-bras": {
+          "name": "Unterarmstand",
+          "tip": "Ellbogen schulterbreit, Boden wegdrücken und ein Bein nach dem anderen hoch. An der Wand üben, nicht in die Schultern sacken."
+        },
+        "yoga-equilibre-mains": {
+          "name": "Handstand",
+          "tip": "Hände schulterbreit, Arme gestreckt, Rumpf anspannen und hochschwingen. Handgelenke aufwärmen, an der Wand üben, seitlich abrollen lernen."
+        },
+        "yoga-scorpion": {
+          "name": "Skorpion",
+          "tip": "Aus dem Unterarmstand ins Hohlkreuz und die Füße zum Kopf senken. Sehr anspruchsvoll: hohe Last im Kreuz, nur angeleitet üben."
+        },
+        "yoga-jambes-au-mur": {
+          "name": "Beine an die Wand",
+          "tip": "Gesäß nah an die Wand, Beine senkrecht anlehnen, Arme locker. Zieht es hinten zu stark, etwas abrücken."
+        },
+        "yoga-genoux-poitrine": {
+          "name": "Knie zur Brust",
+          "tip": "In Rückenlage beide Knie heranziehen und sanft wiegen. Kopf liegen lassen, den Nacken nicht anspannen."
+        },
+        "yoga-liberation-vents": {
+          "name": "Ein Knie zur Brust",
+          "tip": "Im Liegen ein Knie heranziehen, das andere Bein gestreckt ablegen. Schultern locker lassen. Seite wechseln."
+        },
+        "yoga-jambe-tendue-allonge": {
+          "name": "Liegende Hand-zum-Zeh-Haltung",
+          "tip": "In Rückenlage ein Bein mit Gurt oder Fingern anheben. Becken bleibt unten, Knie notfalls beugen. Seite wechseln."
+        },
+        "yoga-pigeon-allonge": {
+          "name": "Liegende Taube",
+          "tip": "In Rückenlage einen Knöchel aufs Gegenknie legen und den Schenkel heranziehen. Kopf und Becken bleiben unten. Seite wechseln."
+        },
+        "yoga-bebe-heureux": {
+          "name": "Glückliches Baby",
+          "tip": "In Rückenlage die Fußaußenkanten greifen und die Knie Richtung Achseln ziehen. Unteren Rücken unten lassen, nicht reißen."
+        },
+        "yoga-papillon-allonge": {
+          "name": "Liegender Schmetterling",
+          "tip": "In Rückenlage Fußsohlen aneinander, die Knie öffnen lassen. Zieht es innen, Kissen unter die Schenkel legen."
+        },
+        "yoga-torsion-allongee": {
+          "name": "Liegende Wirbelsäulendrehung",
+          "tip": "In Rückenlage die Knie zu einer Seite sinken lassen, Arme ausgebreitet. Schultern bleiben unten, nichts erzwingen. Seite wechseln."
+        },
+        "yoga-banane": {
+          "name": "Banane",
+          "tip": "Liegend Arme über den Kopf, Füße und Hände zur selben Seite wandern lassen. Beide Hüften am Boden halten. Seite wechseln."
+        },
+        "yoga-crocodile": {
+          "name": "Krokodil in Bauchlage",
+          "tip": "Bäuchlings, Stirn auf den Händen, Beine locker geöffnet. In den Bauch atmen, Nacken und Gesäß nicht anspannen."
+        },
+        "yoga-pont-soutenu": {
+          "name": "Gestützte Brücke",
+          "tip": "Becken heben, Block unter das Kreuzbein schieben und loslassen. Nie unter die Lendenwirbel; vor dem Absenken entfernen."
+        },
+        "yoga-poisson-soutenu": {
+          "name": "Gestützter Fisch",
+          "tip": "Auf ein Polster unter dem oberen Rücken legen, Kopf gestützt, Arme offen. Den Nacken nicht frei hängen lassen."
+        },
+        "yoga-salutation-soleil-a": {
+          "name": "Sonnengruß A",
+          "tip": "Berghaltung, Vorbeuge, Brett, Chaturanga, heraufschauender und herabschauender Hund im Atemrhythmus. Bei Bedarf Knie ablegen."
+        },
+        "yoga-salutation-soleil-b": {
+          "name": "Sonnengruß B",
+          "tip": "Wie Variante A, dazu Stuhl und erster Krieger auf jeder Seite. Vorderes Knie ausrichten und langsamer werden, wenn die Form leidet."
+        },
+        "yoga-salutation-lune": {
+          "name": "Mondgruß",
+          "tip": "Sanft durch Seitbeugen, Göttin, Dreieck und Ausfallschritte fließen, erst eine, dann die andere Seite. Langsam, ohne Wippen."
         }
       },
       "muscle_pectoraux": "Brust",

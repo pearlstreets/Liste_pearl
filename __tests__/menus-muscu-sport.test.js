@@ -144,7 +144,7 @@ describe('nouveaux muscles et priorités', () => {
     NOUVEAUX.forEach((m) => {
       expect(MUSCLES).toContain(m);
       expect(FOCUS).toContain(m);
-      const n = EXERCISES.filter((x) => x.muscle === m).length;
+      const n = EXERCISES.filter((x) => x.muscle === m && !x.biblio).length;
       expect(n).toBeGreaterThanOrEqual(2);
       expect(n).toBeLessThanOrEqual(3);
       expect(RECOVERY_H[m]).toBeGreaterThan(0);

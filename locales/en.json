@@ -3042,6 +3042,2426 @@
         "yoga-savasana": {
           "name": "Savasana",
           "tip": "Lie on your back, arms relaxed, palms up. Close your eyes and breathe calmly."
+        },
+        "developpe-decline-barre": {
+          "name": "Decline barbell bench press",
+          "tip": "Lock your feet in and lower the bar to your lower chest, elbows slightly tucked. Do not let it drift toward your neck."
+        },
+        "developpe-decline-halteres": {
+          "name": "Decline dumbbell press",
+          "tip": "Press the dumbbells over your lower chest and lower them with control. Do not just drop them when the set ends."
+        },
+        "developpe-couche-prise-neutre": {
+          "name": "Neutral grip dumbbell bench press",
+          "tip": "Palms facing each other, elbows close to your sides, press straight up. Do not let the elbows flare on the way down."
+        },
+        "developpe-couche-unilateral": {
+          "name": "Single-arm dumbbell bench press",
+          "tip": "Brace hard and press with one arm without letting your hips rotate, then switch sides. Start light."
+        },
+        "developpe-sol-barre": {
+          "name": "Barbell floor press",
+          "tip": "Lying on the floor, lower until your upper arms touch down gently, then press. Do not let your elbows slam into the ground."
+        },
+        "developpe-sol-halteres": {
+          "name": "Dumbbell floor press",
+          "tip": "Knees bent, elbows about 45 degrees from your torso, pause briefly on the floor. Do not bounce off it."
+        },
+        "developpe-serre-halteres": {
+          "name": "Dumbbell squeeze press",
+          "tip": "Keep the dumbbells pushed hard against each other all the way up and down. Never let that squeeze relax."
+        },
+        "developpe-couche-pause": {
+          "name": "Paused bench press",
+          "tip": "Touch the bar to your chest, hold for one or two seconds while staying tight, then press. Do not relax at the bottom."
+        },
+        "developpe-couche-prise-inversee": {
+          "name": "Reverse grip bench press",
+          "tip": "Palms facing you, thumbs wrapped around the bar, have a spotter help you unrack it. Do not start heavy."
+        },
+        "developpe-couche-smith": {
+          "name": "Smith machine bench press",
+          "tip": "Position the bench so the bar lands on your mid chest and set the safety stops. Keep your wrists straight."
+        },
+        "developpe-incline-smith": {
+          "name": "Smith machine incline press",
+          "tip": "Set the bench to about 30 degrees and lower to your upper chest. Too steep an angle shifts the work to the shoulders."
+        },
+        "developpe-incline-machine": {
+          "name": "Incline converging chest press",
+          "tip": "Set the handles level with your upper chest and keep your back on the pad. Do not snap your elbows locked."
+        },
+        "developpe-decline-machine": {
+          "name": "Decline chest press machine",
+          "tip": "Line the handles up with your lower chest, shoulders back, and press forward and down. Keep your back on the pad."
+        },
+        "developpe-poulie": {
+          "name": "Standing cable chest press",
+          "tip": "Stagger your stance, brace, and press the handles forward until they come together. Do not arch your lower back."
+        },
+        "developpe-couche-kettlebell": {
+          "name": "Kettlebell bench press",
+          "tip": "Keep wrists straight with the bell resting on your forearm, elbows at 45 degrees. Get the weights in and out carefully."
+        },
+        "ecarte-incline-halteres": {
+          "name": "Incline dumbbell fly",
+          "tip": "With a soft bend in the elbows, open your arms in an arc until you feel a stretch. Do not drop below shoulder level."
+        },
+        "ecarte-decline-halteres": {
+          "name": "Decline dumbbell fly",
+          "tip": "Feet locked, open your arms in an arc and close them over your lower chest. Keep the load light to spare your shoulders."
+        },
+        "ecarte-sol-halteres": {
+          "name": "Dumbbell floor fly",
+          "tip": "Lying on the floor, open your arms until your elbows brush the ground, then close. Do not let your arms fall."
+        },
+        "ecarte-poulie-basse": {
+          "name": "Low-to-high cable fly",
+          "tip": "Start with hands low and sweep up in an arc to chest height. Do not shrug or turn it into a curl."
+        },
+        "ecarte-poulie-haute": {
+          "name": "High-to-low cable fly",
+          "tip": "Lean slightly forward and bring your hands down in front of your hips. Keep the elbow angle fixed and avoid swinging."
+        },
+        "ecarte-poulie-couche": {
+          "name": "Lying cable fly",
+          "tip": "Center a bench between low pulleys and bring your arms together above your chest. Resist the cables on the way back."
+        },
+        "ecarte-elastique": {
+          "name": "Resistance band chest fly",
+          "tip": "Anchor the band behind you and close your nearly straight arms in front of your chest. Do not let it yank you back."
+        },
+        "ecarte-anneaux": {
+          "name": "Ring chest fly",
+          "tip": "Stay rigid, open your arms with soft elbows, then close. It is demanding on the shoulders, so start nearly upright."
+        },
+        "presse-svend": {
+          "name": "Svend press",
+          "tip": "Squeeze the weight between your palms and extend your arms from your chest. Keep shoulders down and never ease the squeeze."
+        },
+        "pompes-larges": {
+          "name": "Wide push-ups",
+          "tip": "Hands well wider than your shoulders, body in one line. Do not flare the elbows straight out or let your hips sag."
+        },
+        "pompes-inclinees": {
+          "name": "Incline push-ups",
+          "tip": "Hands on a stable bench, lower your chest to the edge with a straight body. Do not bend at the hips."
+        },
+        "pompes-mur": {
+          "name": "Wall push-ups",
+          "tip": "Hands on the wall at shoulder height, feet back, bring your chest in as one piece. Keep your head in line."
+        },
+        "pompes-lestees": {
+          "name": "Weighted push-ups",
+          "tip": "Strap a vest or backpack high on your back and brace your abs. Stop as soon as your lower back starts to sag."
+        },
+        "pompes-elastique": {
+          "name": "Banded push-ups",
+          "tip": "Loop the band across your upper back and pin it under your palms. Press to the top and keep it from riding up your neck."
+        },
+        "pompes-poignees": {
+          "name": "Push-ups on handles",
+          "tip": "Set the handles firmly, keep wrists straight and sink your chest between them. Do not force depth if your shoulders pull."
+        },
+        "pompes-anneaux": {
+          "name": "Ring push-ups",
+          "tip": "Hold a plank, keep the rings close to your ribs and turn them slightly out at the top. Go slowly to control the wobble."
+        },
+        "pompes-claquees": {
+          "name": "Clap push-ups",
+          "tip": "Explode off the floor, clap and land with bent elbows. Master regular push-ups first, as wrists and shoulders take the impact."
+        },
+        "pompes-spiderman": {
+          "name": "Spiderman push-ups",
+          "tip": "As you lower, drive one knee toward the elbow on the same side, then switch sides. Do not let your hips drop."
+        },
+        "pompes-rotation": {
+          "name": "T push-ups",
+          "tip": "At the top, rotate and reach one arm to the ceiling, then switch sides. Keep the supporting shoulder stacked over your hand."
+        },
+        "pompes-decalees": {
+          "name": "Staggered push-ups",
+          "tip": "One hand forward and one back, press with hips square, then swap hands. Avoid twisting your torso."
+        },
+        "pompes-hindoues": {
+          "name": "Hindu push-ups",
+          "tip": "Start with hips high, swoop your chest near the floor, then lift your torso. Move slowly and do not crank your lower back."
+        },
+        "pompes-une-main": {
+          "name": "One-arm push-ups",
+          "tip": "Feet wide, hand under the shoulder, brace fully, then switch sides. This is advanced, so build up on an incline first."
+        },
+        "pompes-pseudo-planche": {
+          "name": "Pseudo planche push-ups",
+          "tip": "Hands by your waist, fingers turned out, shoulders ahead of your hands. Lean forward gradually to protect wrists and shoulders."
+        },
+        "pompes-lentes": {
+          "name": "Slow eccentric push-ups",
+          "tip": "Take three to five seconds to lower your chest near the floor, then press up firmly. Do not let your hips sag."
+        },
+        "pompes-tenues": {
+          "name": "Push-up bottom hold",
+          "tip": "Hover your chest just above the floor, elbows close to your sides and abs tight. Keep breathing."
+        },
+        "dips-lestes": {
+          "name": "Weighted dips",
+          "tip": "Secure a dip belt, lean slightly forward and lower until your elbows reach a right angle. Going deeper stresses the shoulders."
+        },
+        "dips-machine": {
+          "name": "Assisted dip machine",
+          "tip": "More counterweight means more help. Kneel on the pad, keep shoulders down and control the way up and down."
+        },
+        "dips-anneaux": {
+          "name": "Ring dips",
+          "tip": "First hold steady with straight arms, rings close, then lower. Very hard on the shoulders, so master bar dips first."
+        },
+        "tractions-larges": {
+          "name": "Wide grip pull-ups",
+          "tip": "Grip wider than your shoulders and drive your elbows toward your ribs. Never pull behind the neck or swing."
+        },
+        "tractions-neutres": {
+          "name": "Neutral grip pull-ups",
+          "tip": "Palms facing each other, start from straight arms and bring your chin over your hands. Do not shrug toward your ears."
+        },
+        "tractions-lestees": {
+          "name": "Weighted pull-ups",
+          "tip": "Hang the load from a belt, brace, pull without swinging and lower slowly. Add weight only once your reps are clean."
+        },
+        "tractions-commando": {
+          "name": "Commando pull-ups",
+          "tip": "Stand sideways to the bar, hands close in a staggered grip, pull your head to alternate sides. Switch the front hand too."
+        },
+        "tractions-archer": {
+          "name": "Archer pull-ups",
+          "tip": "With a wide grip, pull toward one hand while the other arm stays nearly straight, then switch sides. Advanced: mind your elbows."
+        },
+        "tractions-equerre": {
+          "name": "L-sit pull-ups",
+          "tip": "Hold your legs straight out in front and pull without letting them drop. Bend your knees if your hips or back struggle."
+        },
+        "tractions-serviette": {
+          "name": "Towel pull-ups",
+          "tip": "Loop sturdy towels over the bar, grip hard and drive your elbows down. Check the fabric and step off before you slip."
+        },
+        "tractions-poitrine": {
+          "name": "Chest-to-bar pull-ups",
+          "tip": "Pull hard with an open chest, elbows back, until you touch the bar. Avoid kicking or craning your chin over."
+        },
+        "tractions-tenues": {
+          "name": "Chin-over-bar hold",
+          "tip": "Step up, hold your chin above the bar with shoulders down and abs tight. Lower slowly instead of letting go."
+        },
+        "tractions-anneaux": {
+          "name": "Ring pull-ups",
+          "tip": "Let the rings rotate freely as you pull, elbows toward your ribs. Stay tight so you do not swing."
+        },
+        "tractions-machine-assistees": {
+          "name": "Assisted pull-up machine",
+          "tip": "Pick enough assistance for full reps, chest toward the bar. Do not drop into the bottom position."
+        },
+        "muscle-up": {
+          "name": "Bar muscle-up",
+          "tip": "Pull the bar toward your hips, then roll your chest over it. Very advanced: own your pull-ups and dips first to spare your shoulders."
+        },
+        "montee-corde": {
+          "name": "Rope climb",
+          "tip": "Lock the rope with your feet, push with your legs, then pull. Save strength for the descent and never slide down."
+        },
+        "tirage-vertical-serre": {
+          "name": "Close grip lat pulldown",
+          "tip": "Draw the close handle to your upper chest with elbows by your sides. Do not throw yourself back to move more weight."
+        },
+        "tirage-vertical-neutre": {
+          "name": "Neutral grip lat pulldown",
+          "tip": "Palms facing each other, set your shoulder blades down first, then pull with the elbows. Let the arms rise without jerking."
+        },
+        "tirage-vertical-supination": {
+          "name": "Underhand lat pulldown",
+          "tip": "Palms toward you at shoulder width, bring the bar to your upper chest. Keep your wrists straight rather than curled."
+        },
+        "tirage-vertical-unilateral": {
+          "name": "Single-arm lat pulldown",
+          "tip": "Drive your elbow toward your hip without leaning sideways, control the return, then switch sides."
+        },
+        "tirage-vertical-machine": {
+          "name": "Plate-loaded lat pulldown",
+          "tip": "Thighs locked in, pull the handles down and in while squeezing your back. Do not lift off the seat."
+        },
+        "tirage-horizontal-large": {
+          "name": "Wide grip seated cable row",
+          "tip": "Row the bar to your lower chest, elbows out, squeezing the shoulder blades. Do not rock your torso back."
+        },
+        "tirage-horizontal-unilateral": {
+          "name": "Single-arm seated cable row",
+          "tip": "Row the handle to your waist without twisting, reach forward on the return, then switch sides."
+        },
+        "tirage-vertical-elastique": {
+          "name": "Resistance band lat pulldown",
+          "tip": "Anchor the band firmly overhead, kneel and pull your elbows toward your ribs. Do not let your shoulders creep up."
+        },
+        "pullover-machine": {
+          "name": "Machine pullover",
+          "tip": "Line the pivot up with your shoulders and sweep down with your elbows. Return only as far as your shoulders allow comfortably."
+        },
+        "pullover-barre": {
+          "name": "Barbell pullover",
+          "tip": "Lying on a bench, lower the bar behind your head with soft elbows. Go light and never force the shoulder range."
+        },
+        "pullover-elastique": {
+          "name": "Band straight-arm pulldown",
+          "tip": "Face a high anchored band and sweep straight arms down to your thighs. Do not bend the elbows or arch your back."
+        },
+        "rowing-pendlay": {
+          "name": "Pendlay row",
+          "tip": "Back flat and nearly parallel to the floor, pull explosively to your ribs and reset the bar down. Never round your lower back."
+        },
+        "rowing-barre-supination": {
+          "name": "Yates row",
+          "tip": "Torso at about 45 degrees, underhand grip, pull the bar to your navel. Keep your back braced and do not just curl it."
+        },
+        "rowing-t-bar": {
+          "name": "T-bar row",
+          "tip": "Straddle the bar, hinge with a flat back and pull toward your chest. Lighten the load if your lower back rounds."
+        },
+        "rowing-t-bar-appui": {
+          "name": "Chest-supported T-bar row",
+          "tip": "Keep your chest on the pad, drive the elbows back and squeeze your shoulder blades. Do not lift your torso to cheat."
+        },
+        "developpe-haltere-un-bras": {
+          "name": "Single-arm standing dumbbell press",
+          "tip": "Brace hard and press the dumbbell straight over your shoulder. Do not lean to the side. Switch sides."
+        },
+        "developpe-arnold": {
+          "name": "Arnold press",
+          "tip": "Start with palms facing you and rotate them out as you press. Move smoothly without arching your lower back."
+        },
+        "developpe-epaules-machine": {
+          "name": "Machine shoulder press",
+          "tip": "Set the seat so the handles start at shoulder height. Press without letting your back leave the pad."
+        },
+        "developpe-epaules-smith": {
+          "name": "Seated Smith machine shoulder press",
+          "tip": "Lower the bar to chin level with elbows under wrists. Do not go deeper if your shoulders feel strained."
+        },
+        "developpe-epaules-poulie": {
+          "name": "Low cable shoulder press",
+          "tip": "Start with the handles at your shoulders and press up without shrugging. Keep your ribs down."
+        },
+        "developpe-epaules-elastique": {
+          "name": "Resistance band overhead press",
+          "tip": "Stand on the band and press your hands overhead. Control the way down instead of letting the band pull you."
+        },
+        "developpe-landmine": {
+          "name": "Landmine press",
+          "tip": "Press the end of the bar up and forward with abs tight. Do not arch your back. Switch sides."
+        },
+        "developpe-assis-sol": {
+          "name": "Z press",
+          "tip": "Sit on the floor with legs straight and press while staying tall. Advanced lift: start light to protect your lower back."
+        },
+        "developpe-kettlebell-inversee": {
+          "name": "Bottoms-up kettlebell press",
+          "tip": "Hold the bell upside down, grip hard, wrist straight, and press slowly. Go light, as it can tip over."
+        },
+        "rotation-cubaine": {
+          "name": "Cuban press",
+          "tip": "Row the elbows to shoulder height, rotate the forearms up, then press. Keep it very light for your shoulders."
+        },
+        "elevations-laterales-machine": {
+          "name": "Machine lateral raise",
+          "tip": "Drive the pads with your elbows up to shoulder height. Do not shrug your shoulders toward your ears."
+        },
+        "elevations-laterales-assis": {
+          "name": "Seated lateral raise",
+          "tip": "Sit tall and lift the dumbbells out to the sides with soft elbows. Do not use your torso to swing them."
+        },
+        "elevations-laterales-inclinees": {
+          "name": "Leaning dumbbell lateral raise",
+          "tip": "Hold a post, lean away and raise the free arm to shoulder height. Do not swing. Switch sides."
+        },
+        "elevations-laterales-allonge": {
+          "name": "Side-lying lateral raise",
+          "tip": "Lie on your side and raise the top arm, nearly straight, to about halfway. Do not roll your torso. Switch sides."
+        },
+        "elevations-frontales-halteres": {
+          "name": "Dumbbell front raise",
+          "tip": "Lift the dumbbells in front of you to shoulder height with a slight elbow bend. Do not rock backward."
+        },
+        "elevations-frontales-barre": {
+          "name": "Barbell front raise",
+          "tip": "With an overhand grip, raise the bar no higher than eye level. Keep your abs tight and avoid momentum."
+        },
+        "elevations-frontales-poulie": {
+          "name": "Cable front raise",
+          "tip": "Face away from a low pulley and raise the handle or rope to shoulder height. Lower slowly without leaning."
+        },
+        "elevations-frontales-elastique": {
+          "name": "Resistance band front raise",
+          "tip": "Step on the band and lift your arms forward to shoulder height. Do not arch, and slow the return."
+        },
+        "elevations-scapulaires": {
+          "name": "Scaption raise",
+          "tip": "Raise the dumbbells in a V, arms angled 30 degrees forward, thumbs up. Stop at shoulder height without shrugging."
+        },
+        "elevations-y-poulie": {
+          "name": "Cable Y raise",
+          "tip": "With cables crossed, sweep your arms up into a Y overhead. Keep the load light and your ribs down."
+        },
+        "oiseau-poulie": {
+          "name": "Cable reverse fly",
+          "tip": "Cross the cables and open your nearly straight arms out to the sides. Do not squeeze the shoulder blades too much."
+        },
+        "oiseau-machine": {
+          "name": "Reverse pec deck fly",
+          "tip": "Chest against the pad, open your arms at shoulder height. Do not lift your torso off to create momentum."
+        },
+        "oiseau-banc-incline": {
+          "name": "Chest-supported incline reverse fly",
+          "tip": "Rest your chest on the bench and raise the dumbbells out wide with soft elbows. Keep your neck in line."
+        },
+        "ecartement-elastique": {
+          "name": "Band pull-apart",
+          "tip": "Arms straight at chest height, stretch the band until it reaches your chest. Do not shrug your shoulders."
+        },
+        "face-pull-elastique": {
+          "name": "Resistance band face pull",
+          "tip": "Anchor the band at face height and pull toward your forehead with elbows high. Do not arch your lower back."
+        },
+        "rowing-coudes-ouverts": {
+          "name": "Wide-elbow rear delt row",
+          "tip": "Hinge with a flat back and row with elbows flared to right angles. Do not raise your torso to help."
+        },
+        "tirage-menton-barre": {
+          "name": "Barbell upright row",
+          "tip": "Use a fairly wide grip and lift elbows no higher than your shoulders. Stop if you feel pinching."
+        },
+        "tirage-menton-halteres": {
+          "name": "Dumbbell upright row",
+          "tip": "Lift the dumbbells close to your body with elbows leading. Do not go above shoulder height."
+        },
+        "tirage-menton-poulie": {
+          "name": "Cable upright row",
+          "tip": "From a low pulley, pull the bar to your upper chest. Stand tall and avoid jerking the weight."
+        },
+        "rotation-externe-poulie": {
+          "name": "Cable external rotation",
+          "tip": "Elbow pinned to your side at 90 degrees, rotate the forearm outward. Keep it light. Switch sides."
+        },
+        "rotation-externe-elastique": {
+          "name": "Band external rotation",
+          "tip": "Hold a towel between elbow and side, then slowly open the forearm. Do not twist your torso. Switch sides."
+        },
+        "rotation-externe-haltere": {
+          "name": "Side-lying external rotation",
+          "tip": "Lie on your side, elbow on your ribs, and lift a small dumbbell without the elbow leaving. Switch sides."
+        },
+        "rotation-interne-poulie": {
+          "name": "Cable internal rotation",
+          "tip": "Keep your elbow at your side and bring the handle to your belly without turning. Moderate load. Switch sides."
+        },
+        "rotation-interne-elastique": {
+          "name": "Band internal rotation",
+          "tip": "Anchor the band to the side and draw your forearm across your belly, elbow still. Return slowly. Switch sides."
+        },
+        "equilibre-mur": {
+          "name": "Wall handstand hold",
+          "tip": "Push the floor away and squeeze glutes and abs. Advanced: come down before fatigue to protect shoulders and neck."
+        },
+        "marche-au-mur": {
+          "name": "Wall walk",
+          "tip": "From a plank, walk your feet up the wall as your hands move in. Stay braced and come down under control."
+        },
+        "pompes-equilibre-mur": {
+          "name": "Wall handstand push-up",
+          "tip": "Lower your head gently between your hands, elbows forward. Very advanced: use a pad and never load your neck."
+        },
+        "pompes-dauphin": {
+          "name": "Dolphin push-up",
+          "tip": "On your forearms with hips high, shift your head past your hands and back. Do not let your elbows flare."
+        },
+        "cercles-bras": {
+          "name": "Small arm circles",
+          "tip": "Arms straight out at shoulder height, draw small circles both ways. Keep your shoulders down."
+        },
+        "halo-kettlebell": {
+          "name": "Kettlebell halo",
+          "tip": "Circle the kettlebell around your head with elbows close. Move slowly and keep your neck still."
+        },
+        "releve-turc": {
+          "name": "Turkish get-up",
+          "tip": "Keep your eyes on the bell, arm locked, and rise step by step. Technical move: learn it unloaded first."
+        },
+        "arrache-kettlebell": {
+          "name": "Kettlebell snatch",
+          "tip": "Drive with your hips and punch your hand through at the top to avoid banging the wrist. Flat back. Switch sides."
+        },
+        "epaule-developpe-kettlebell": {
+          "name": "Kettlebell clean and press",
+          "tip": "Clean the bell to your shoulder with elbow close, then press. Brace and do not arch. Switch sides."
+        },
+        "arrache-haltere": {
+          "name": "Single-arm dumbbell snatch",
+          "tip": "Start with hips low, drive through your legs and keep the dumbbell close all the way up. Flat back. Switch sides."
+        },
+        "epaule-developpe-halteres": {
+          "name": "Dumbbell clean and press",
+          "tip": "Use your hips to bring the dumbbells to your shoulders, then press. Never pull with a rounded back."
+        },
+        "epaule-jete": {
+          "name": "Clean and jerk",
+          "tip": "Clean the bar, settle, then drive it up with your legs. Highly technical: learn it with a coach and an empty bar."
+        },
+        "arrache-barre": {
+          "name": "Barbell snatch",
+          "tip": "Wide grip, bar close, lift it overhead in one motion. Very technical and hard on shoulders: get coaching first."
+        },
+        "curl-barre-ez": {
+          "name": "EZ bar curl",
+          "tip": "Keep your elbows at your sides and curl without swinging. Lower until your arms are almost straight."
+        },
+        "curl-prise-large": {
+          "name": "Wide-grip barbell curl",
+          "tip": "Hands wider than shoulders, curl without letting your elbows drift forward. Keep wrists straight."
+        },
+        "curl-prise-serree": {
+          "name": "Close-grip barbell curl",
+          "tip": "Hands narrower than shoulders, elbows still. Do not thrust your hips to finish the rep."
+        },
+        "curl-pupitre-barre": {
+          "name": "Barbell preacher curl",
+          "tip": "Armpits against the pad, curl up and lower slowly. Do not snap your elbows straight at the bottom."
+        },
+        "curl-pupitre-haltere": {
+          "name": "One-arm dumbbell preacher curl",
+          "tip": "Rest the upper arm flat on the pad and curl without lifting the elbow. Control the descent. Switch sides."
+        },
+        "curl-machine": {
+          "name": "Machine biceps curl",
+          "tip": "Line your elbows up with the pivot and keep your back still. Do not let your arms leave the pad."
+        },
+        "curl-concentre": {
+          "name": "Concentration curl",
+          "tip": "Seated, brace your elbow against the inner thigh and curl to your shoulder without moving the upper arm. Switch sides."
+        },
+        "curl-araignee": {
+          "name": "Spider curl",
+          "tip": "Chest on an incline bench, arms hanging straight down, curl the dumbbells. Do not pull your elbows back."
+        },
+        "curl-zottman": {
+          "name": "Zottman curl",
+          "tip": "Curl up palms up, turn at the top and lower palms down. Pick a weight you can fully control."
+        },
+        "curl-alterne": {
+          "name": "Alternating supinating curl",
+          "tip": "Curl one arm at a time, turning the palm up as you lift. Keep your torso still without twisting."
+        },
+        "curl-marteau-croise": {
+          "name": "Cross-body hammer curl",
+          "tip": "Curl toward the opposite shoulder, thumb up. Do not rotate your torso, and keep the elbow close."
+        },
+        "curl-marteau-corde": {
+          "name": "Rope hammer curl",
+          "tip": "Low pulley, palms facing each other, curl the rope with elbows fixed. Do not lean or swing back."
+        },
+        "curl-barre-corps": {
+          "name": "Drag curl",
+          "tip": "Slide the bar up your torso by moving your elbows back. Do not shrug as you lift."
+        },
+        "curl-21": {
+          "name": "21s biceps curl",
+          "tip": "Do 7 reps in the lower half, 7 in the upper half, then 7 full reps. Go light and do not swing."
+        },
+        "curl-tenu": {
+          "name": "Isometric curl hold",
+          "tip": "Hold your forearms parallel to the floor with elbows at your sides. Keep breathing and do not lean back."
+        },
+        "curl-poulie-haute": {
+          "name": "High cable curl",
+          "tip": "Arms out wide with elbows at shoulder height, curl your hands toward your head. Only the forearms move."
+        },
+        "curl-poulie-derriere": {
+          "name": "Behind-the-body cable curl",
+          "tip": "Face away from a low pulley, elbow behind your torso, and curl. Keep the shoulder back. Switch sides."
+        },
+        "curl-poulie-allonge": {
+          "name": "Lying cable curl",
+          "tip": "Lie on your back facing a low pulley, elbows on the floor, and curl the bar. Do not lift your hips."
+        },
+        "curl-kettlebell": {
+          "name": "Kettlebell curl",
+          "tip": "Grip the handle or horns, elbows in, and curl without momentum. Keep your wrists firm."
+        },
+        "curl-marteau-elastique": {
+          "name": "Resistance band hammer curl",
+          "tip": "Stand on the band, palms facing each other, and curl. Keep elbows fixed and control the return."
+        },
+        "curl-sangles": {
+          "name": "Suspension trainer biceps curl",
+          "tip": "Lean back with a rigid body and curl your hands to your forehead, elbows high. Do not let your hips sag."
+        },
+        "tractions-supination-lestees": {
+          "name": "Weighted chin-up",
+          "tip": "Palms facing you, pull your chin over the bar. Add weight gradually to spare your elbows and shoulders."
+        },
+        "tractions-supination-negatives": {
+          "name": "Negative chin-up",
+          "tip": "Jump to the top with chin over the bar, then lower for 3 to 5 seconds. Do not drop at the bottom."
+        },
+        "barre-front-halteres": {
+          "name": "Dumbbell skull crusher",
+          "tip": "Lying with arms vertical, bend your elbows to bring the dumbbells beside your temples. Do not let elbows flare."
+        },
+        "squat-ceinture": {
+          "name": "Belt squat",
+          "tip": "Set the belt around your hips and sit down with an upright chest. Do not pull yourself up with your arms on the handles."
+        },
+        "presse-horizontale": {
+          "name": "Horizontal leg press",
+          "tip": "Keep your lower back against the pad and push through the whole foot. Do not snap your knees locked at the end."
+        },
+        "presse-une-jambe": {
+          "name": "Single-leg press",
+          "tip": "Place the foot mid-platform and track the knee over the toes. Do not let your hips twist. Switch sides."
+        },
+        "leg-extension-une-jambe": {
+          "name": "Single-leg extension",
+          "tip": "Straighten the leg with control, then lower slowly. Do not lift your hip off the seat. Switch sides."
+        },
+        "leg-extension-poulie": {
+          "name": "Cable leg extension",
+          "tip": "With the strap on your ankle, keep the thigh still and straighten the knee. Do not swing from the hip. Switch sides."
+        },
+        "leg-extension-elastique": {
+          "name": "Resistance band leg extension",
+          "tip": "Sit with the band on your ankle, straighten the knee and return slowly. Do not let the band snap your leg back."
+        },
+        "squat-halteres": {
+          "name": "Dumbbell squat",
+          "tip": "Hold the dumbbells at your sides, chest up, and drive through your heels. Do not round your back on the way down."
+        },
+        "squat-talons-sureleves": {
+          "name": "Heel-elevated goblet squat",
+          "tip": "Heels on plates, dumbbell at your chest, let the knees travel forward. Do not let them cave inward."
+        },
+        "squat-double-kettlebell": {
+          "name": "Double kettlebell front squat",
+          "tip": "Hold the bells in the rack position, elbows close, and brace hard. Do not let your chest fold forward."
+        },
+        "squat-saute": {
+          "name": "Jump squat",
+          "tip": "Squat, jump and land softly on the balls of your feet with bent knees. Do not land with stiff legs."
+        },
+        "squat-pulse": {
+          "name": "Pulse squat",
+          "tip": "Stay low and rise just a few centimetres with control. Do not bounce off your knees."
+        },
+        "squat-sissy": {
+          "name": "Sissy squat",
+          "tip": "Rise onto your toes, send the knees forward and keep hips open while holding support. Build up slowly if your knees are sensitive."
+        },
+        "squat-mur": {
+          "name": "Wall sit",
+          "tip": "Back flat on the wall, thighs near parallel, knees over ankles. Keep breathing and do not rest your hands on your thighs."
+        },
+        "squat-pistol": {
+          "name": "Pistol squat",
+          "tip": "Extend the free leg forward and lower slowly with the heel down. It is advanced, so use support at first. Switch sides."
+        },
+        "squat-crevette": {
+          "name": "Shrimp squat",
+          "tip": "Hold your back foot and lower that knee toward the floor, leaning slightly forward. Advanced, so use a pad. Switch sides."
+        },
+        "squat-patineur": {
+          "name": "Skater squat",
+          "tip": "Bend the free leg behind you and let that knee nearly touch the floor, arms forward. Do not rest the back foot. Switch sides."
+        },
+        "assis-debout-une-jambe": {
+          "name": "Single-leg sit-to-stand",
+          "tip": "From a bench, lean forward and press through your heel to stand. Do not drop back onto the seat. Switch sides."
+        },
+        "squat-sangles": {
+          "name": "Suspension trainer squat",
+          "tip": "Keep the straps taut, sit well back and stand using your legs. Do not haul yourself up with your arms."
+        },
+        "extension-genoux-sol": {
+          "name": "Reverse Nordic curl",
+          "tip": "Kneel with hips open and lean back as one unit. Start with a short range, as it is very demanding on the knees."
+        },
+        "fentes-barre": {
+          "name": "Barbell lunge",
+          "tip": "Bar on your upper back, take a long step and drop the back knee. Stay upright and do not let the front knee cave in."
+        },
+        "fentes-arriere": {
+          "name": "Reverse lunge",
+          "tip": "Step well back and drop straight down with weight on the front foot. Do not bang the knee on the floor."
+        },
+        "fentes-arriere-halteres": {
+          "name": "Dumbbell reverse lunge",
+          "tip": "Dumbbells at your sides, step back and drive through the front heel. Do not tilt your torso to one side."
+        },
+        "fentes-marchees": {
+          "name": "Walking lunge",
+          "tip": "Step forward one leg after the other, front knee in line with the foot. Avoid short steps that crowd the knee."
+        },
+        "fentes-marchees-halteres": {
+          "name": "Dumbbell walking lunge",
+          "tip": "Arms long, shoulders down, link each step with control. Do not rush the steps as fatigue sets in."
+        },
+        "fentes-sautees": {
+          "name": "Jumping lunge",
+          "tip": "Jump, switch legs and land softly with bent knees. Only try it once your regular lunges feel stable."
+        },
+        "fentes-smith": {
+          "name": "Smith machine lunge",
+          "tip": "Set a long split stance under the bar and lower straight down. Keep the front foot far enough to spare the knee."
+        },
+        "fentes-kettlebell": {
+          "name": "Kettlebell lunge",
+          "tip": "Hold the bell at your chest, elbows down, and take a controlled step. Do not let the weight pull you forward."
+        },
+        "squat-fendu": {
+          "name": "Split squat",
+          "tip": "Keep both feet planted and lower the back knee straight down. Do not shift your weight onto the back leg. Switch sides."
+        },
+        "squat-fendu-halteres": {
+          "name": "Dumbbell split squat",
+          "tip": "Dumbbells at your sides, torso slightly forward, front heel down. Do not let the weights swing. Switch sides."
+        },
+        "squat-bulgare-barre": {
+          "name": "Barbell Bulgarian split squat",
+          "tip": "Back foot on a bench, bar on your upper back, lower with control. Balance is tricky, so start light. Switch sides."
+        },
+        "montees-banc": {
+          "name": "Step-up",
+          "tip": "Place your whole foot on the bench and drive through that leg. Do not push off with the trailing foot."
+        },
+        "montees-banc-halteres": {
+          "name": "Dumbbell step-up",
+          "tip": "Hold dumbbells at your sides, step up tall and lower slowly. Check that the bench is stable first."
+        },
+        "descente-marche": {
+          "name": "Eccentric step-down",
+          "tip": "Stand on a step and slowly lower the other heel toward the floor. Keep the knee over the foot. Switch sides."
+        },
+        "saut-boite": {
+          "name": "Box jump",
+          "tip": "Jump and land with both feet flat and knees soft, then step down. Pick a height you can clear safely."
+        },
+        "saut-longueur": {
+          "name": "Standing broad jump",
+          "tip": "Swing your arms, push forward hard and land with bent knees. Do not land on your heels with straight legs."
+        },
+        "squat-developpe-barre": {
+          "name": "Barbell thruster",
+          "tip": "Rise from a front squat and use the leg drive to press overhead. Brace and do not arch your lower back at the top."
+        },
+        "squat-developpe-halteres": {
+          "name": "Dumbbell thruster",
+          "tip": "Dumbbells at shoulders, squat then press overhead in one flow. Keep your ribs down and avoid arching."
+        },
+        "lancer-ballon-mur": {
+          "name": "Wall ball shot",
+          "tip": "Ball at your chest, squat, throw it to the target and catch it as you descend. Do not catch it with locked arms."
+        },
+        "epaule-barre": {
+          "name": "Power clean",
+          "tip": "Flat back, explode through the hips and whip your elbows forward. It is technical, so learn it with an empty bar before loading."
+        },
+        "souleve-roumain-une-jambe": {
+          "name": "Single-leg Romanian deadlift",
+          "tip": "Hinge forward while the free leg reaches back, hips square to the floor. Do not round your back. Switch sides."
+        },
+        "souleve-roumain-une-jambe-haltere": {
+          "name": "Single-leg dumbbell Romanian deadlift",
+          "tip": "Hold the dumbbell opposite the standing leg and slide it down close to the shin. Do not open your hips. Switch sides."
+        },
+        "souleve-roumain-decale": {
+          "name": "B-stance Romanian deadlift",
+          "tip": "Rest the back toes lightly, load the front leg and push your hips back. Keep a flat back. Switch sides."
+        },
+        "souleve-roumain-kettlebell": {
+          "name": "Kettlebell Romanian deadlift",
+          "tip": "Push your hips back with the bell between your feet, then squeeze your glutes. Do not turn it into a squat or round your back."
+        },
+        "souleve-roumain-poulie": {
+          "name": "Cable Romanian deadlift",
+          "tip": "Face the pulley, let your hips travel back then drive them forward. Do not pull with your arms or lower back."
+        },
+        "souleve-roumain-smith": {
+          "name": "Smith machine Romanian deadlift",
+          "tip": "Bar close to your thighs, knees soft, hips far back. Stop lowering before your back starts to round."
+        },
+        "souleve-roumain-elastique": {
+          "name": "Resistance band Romanian deadlift",
+          "tip": "Stand on the band, hinge back and stand up squeezing your glutes. Do not lean back at the top."
+        },
+        "souleve-jambes-tendues": {
+          "name": "Stiff-leg deadlift",
+          "tip": "Keep the legs nearly straight and lower only while your back stays flat. Use moderate weight, as the lower back works hard."
+        },
+        "good-morning-assis": {
+          "name": "Seated good morning",
+          "tip": "Sit with the bar on your upper back and hinge forward with a flat spine. It loads the lower back, so stay light and slow."
+        },
+        "leg-curl-assis": {
+          "name": "Seated leg curl",
+          "tip": "Line your knees up with the pivot, secure the pad and pull your heels under you. Do not lift your hips off the seat."
+        },
+        "leg-curl-debout": {
+          "name": "Standing machine leg curl",
+          "tip": "Brace the thigh and curl your heel toward the glute without moving your hips. Control the descent. Switch sides."
+        },
+        "leg-curl-poulie": {
+          "name": "Standing cable leg curl",
+          "tip": "Strap on the ankle, hold the frame and bend the knee without moving the thigh forward. Do not arch. Switch sides."
+        },
+        "leg-curl-elastique": {
+          "name": "Lying band leg curl",
+          "tip": "Lie face down with an anchored band on your ankles and curl the heels in. Keep your hips on the floor."
+        },
+        "leg-curl-haltere": {
+          "name": "Dumbbell lying leg curl",
+          "tip": "Lie face down, clamp the dumbbell between your feet and curl slowly. Get help placing it and keep it light."
+        },
+        "leg-curl-ballon": {
+          "name": "Swiss ball leg curl",
+          "tip": "Heels on the ball, hips lifted, roll it toward you. Do not let your hips sag on the way back."
+        },
+        "leg-curl-sangles": {
+          "name": "Suspension hamstring curl",
+          "tip": "On your back with heels in the straps, lift your hips and bend the knees. Keep glutes tight without arching."
+        },
+        "leg-curl-glisse": {
+          "name": "Towel slider leg curl",
+          "tip": "On a smooth floor, hold a bridge and slide your heels out and back. Start with just the lowering if it is too hard."
+        },
+        "nordique-ischios": {
+          "name": "Nordic hamstring curl",
+          "tip": "Kneel with ankles locked and lower your body as one unit, hands ready to catch. It is intense, so keep reps low."
+        },
+        "releve-ischios-fessiers": {
+          "name": "Glute-ham raise",
+          "tip": "Thighs on the pad, bend your knees to pull your body up in one line. Do not break at the hips and build up gradually."
+        },
+        "pont-marche-talons": {
+          "name": "Hamstring walkout",
+          "tip": "From a bridge, walk your heels out in small steps and back. Keep hips high and level without rocking."
+        },
+        "pont-long-tenu": {
+          "name": "Long-lever bridge hold",
+          "tip": "Heels far away, lift your hips and hold by driving into them. Keep your ribs down, avoid arching and breathe."
+        },
+        "hip-thrust-machine": {
+          "name": "Machine hip thrust",
+          "tip": "Belt over your hips, chin tucked, drive through your heels to a straight line. Do not overarch at the top."
+        },
+        "hip-thrust-smith": {
+          "name": "Smith machine hip thrust",
+          "tip": "Upper back on the bench, padded bar in the hip crease, shins vertical at the top. Do not push from your lower back."
+        },
+        "hip-thrust-poids-corps": {
+          "name": "Bodyweight hip thrust",
+          "tip": "Upper back on a bench, feet flat, lift your hips and squeeze for a second. Look ahead and do not throw your head back."
+        },
+        "hip-thrust-une-jambe": {
+          "name": "Single-leg hip thrust",
+          "tip": "Raise one leg and drive through the planted heel while keeping your hips level. Switch sides."
+        },
+        "hip-thrust-elastique": {
+          "name": "Resistance band hip thrust",
+          "tip": "Secure the band across your hips, lift and pause at the top. Do not let your knees drift together."
+        },
+        "pont-fessier-barre": {
+          "name": "Barbell glute bridge",
+          "tip": "Lie down with a padded bar over your hips, steady it and lift. Roll it into position carefully."
+        },
+        "pont-fessier-haltere": {
+          "name": "Dumbbell glute bridge",
+          "tip": "Hold a dumbbell on your hips with both hands and drive through your heels. Do not get height by arching."
+        },
+        "pont-fessier-elastique": {
+          "name": "Banded glute bridge",
+          "tip": "With a band above your knees, press them outward and lift your hips. Do not let them collapse inward."
+        },
+        "pont-fessier-tenu": {
+          "name": "Glute bridge hold",
+          "tip": "Lift until knees, hips and shoulders align, then hold with glutes tight. Breathe without letting your hips drop."
+        },
+        "pont-grenouille": {
+          "name": "Frog pump",
+          "tip": "Soles together and knees open, lift your hips while squeezing your glutes. Keep it short and do not arch."
+        },
+        "kickback-machine": {
+          "name": "Machine glute kickback",
+          "tip": "Chest supported, push the plate back with your heel without rotating your hips. Do not arch at the end. Switch sides."
+        },
+        "kickback-elastique": {
+          "name": "Banded glute kickback",
+          "tip": "Band at your ankles, hold a support and drive one leg back. Do not lean forward to get further. Switch sides."
+        },
+        "marche-pointes": {
+          "name": "Tiptoe walk",
+          "tip": "Rise high onto the balls of your feet and take small steps, torso tall. Do not let your heels sink."
+        },
+        "marche-talons": {
+          "name": "Heel walk",
+          "tip": "Lift your toes and walk on your heels with short steps. Do not stick your hips out behind you."
+        },
+        "releve-pointes-mur": {
+          "name": "Wall tibialis raise",
+          "tip": "Back to the wall, heels slightly forward, pull your toes toward your shins and lower slowly. Keep your knees straight."
+        },
+        "releve-pointes-elastique": {
+          "name": "Banded ankle dorsiflexion",
+          "tip": "Sitting, band anchored ahead and looped over your foot, pull your toes toward you without moving the leg. Switch sides."
+        },
+        "crunch-inverse": {
+          "name": "Reverse crunch",
+          "tip": "Lying with knees bent, curl your pelvis toward your chest and lower slowly. Do not swing your legs for momentum."
+        },
+        "crunch-bicyclette": {
+          "name": "Bicycle crunch",
+          "tip": "Bring elbow to opposite knee while the other leg extends, at a steady pace. Do not pull on your neck."
+        },
+        "crunch-jambes-levees": {
+          "name": "Legs-up crunch",
+          "tip": "Legs raised, knees bent at 90 degrees or straight, lift your shoulders toward your knees. Do not yank your head."
+        },
+        "crunch-grenouille": {
+          "name": "Frog crunch",
+          "tip": "Soles together, knees open, lift your shoulders as you exhale. Keep your chin off your chest and do not pull your neck."
+        },
+        "crunch-haltere": {
+          "name": "Weighted dumbbell crunch",
+          "tip": "Hold the dumbbell on your chest and curl your upper back up. Start light and do not heave with your arms."
+        },
+        "crunch-machine": {
+          "name": "Ab crunch machine",
+          "tip": "Set the seat, then curl your torso, bringing ribs toward hips. Do not push the weight with your arms."
+        },
+        "crunch-ballon": {
+          "name": "Stability ball crunch",
+          "tip": "Lower back on the ball, feet planted, curl your torso up. Do not arch too far back over the ball."
+        },
+        "crunch-poulie-debout": {
+          "name": "Standing cable crunch",
+          "tip": "Rope by your head, curl your torso down as you exhale. Keep the hips still and do not pull with your arms."
+        },
+        "touches-orteils": {
+          "name": "Toe touch crunch",
+          "tip": "Legs vertical, reach your hands toward your feet, lifting your shoulders. Do not fling your arms."
+        },
+        "releve-buste": {
+          "name": "Sit-up",
+          "tip": "Knees bent, raise your torso to sitting and lower slowly. Do not pull on your neck or drop back."
+        },
+        "releve-buste-papillon": {
+          "name": "Butterfly sit-up",
+          "tip": "Soles together, knees open, sit up and touch your feet. Avoid jerking yourself up with your arms."
+        },
+        "releve-buste-decline": {
+          "name": "Decline sit-up",
+          "tip": "Feet locked in, lower slowly and curl back up. Build up gradually, as this can stress the lower back."
+        },
+        "v-up": {
+          "name": "V-up",
+          "tip": "Lift torso and legs together to touch your feet, then lower with control. Advanced: stop if your lower back arches."
+        },
+        "v-up-alterne": {
+          "name": "Alternating V-up",
+          "tip": "Raise one straight leg and reach for its foot with the opposite hand, then switch. Do not swing the arm."
+        },
+        "genoux-poitrine-assis": {
+          "name": "Seated knee tuck",
+          "tip": "Balance on your seat, hands by your hips, draw knees in then extend your legs. Do not slump your back."
+        },
+        "battements-jambes": {
+          "name": "Flutter kicks",
+          "tip": "Lower back pressed down, kick your straight legs in small beats. Raise them higher if your back arches."
+        },
+        "ciseaux-jambes": {
+          "name": "Scissor kicks",
+          "tip": "Legs straight above the floor, cross them over, alternating which is on top. Keep your lower back flat."
+        },
+        "descente-jambes-lente": {
+          "name": "Slow leg lowers",
+          "tip": "Legs vertical, lower them slowly while your lower back stays down. Stop before it starts to arch."
+        },
+        "releve-bassin": {
+          "name": "Vertical leg hip raise",
+          "tip": "Legs toward the ceiling, lift your hips slightly by pushing your heels up. Do not rock your legs."
+        },
+        "position-creuse": {
+          "name": "Hollow body hold",
+          "tip": "Lower back pressed down, shoulders and legs off the floor, arms overhead. Bend your knees if your back arches."
+        },
+        "bascule-creuse": {
+          "name": "Hollow rock",
+          "tip": "Hold the hollow shape and rock back and forth as one piece. Do not break at the hips; master the static hold first."
+        },
+        "insecte-mort": {
+          "name": "Dead bug",
+          "tip": "On your back, extend one arm and the opposite leg while your lower back stays down, then alternate. Go slowly."
+        },
+        "gainage-bras-tendus": {
+          "name": "High plank",
+          "tip": "Hands under shoulders, body in one line, abs and glutes tight. Do not let your hips sag."
+        },
+        "gainage-jambe-levee": {
+          "name": "Single-leg plank",
+          "tip": "In a plank, lift one foot to hip height without twisting your pelvis. Do not arch. Switch sides."
+        },
+        "gainage-touches-epaules": {
+          "name": "Plank shoulder taps",
+          "tip": "In a high plank with feet wide, tap the opposite shoulder with one hand. Keep your hips from rocking."
+        },
+        "gainage-ouvertures": {
+          "name": "Plank jacks",
+          "tip": "In a plank, hop your feet apart and back together. Keep your hips level, without bouncing."
+        },
+        "gainage-long-levier": {
+          "name": "Long-lever plank",
+          "tip": "Set your elbows well ahead of your shoulders and squeeze your glutes. Stop as soon as your lower back sags."
+        },
+        "gainage-contracte": {
+          "name": "RKC plank",
+          "tip": "On forearms, clench fists, abs and glutes as hard as you can, pulling elbows toward toes. Keep holds short."
+        },
+        "gainage-leste": {
+          "name": "Weighted plank",
+          "tip": "Have a plate placed over your hips and mid back, not the lower back alone. Drop the load if you sag."
+        },
+        "gainage-ballon": {
+          "name": "Stability ball plank",
+          "tip": "Forearms on the ball, body straight, feet apart for balance. Do not let your lower back sag."
+        },
+        "cercles-ballon": {
+          "name": "Stir the pot",
+          "tip": "Plank on the ball and draw small circles with your forearms. Keep your hips still and your back flat."
+        },
+        "gainage-ours": {
+          "name": "Bear plank",
+          "tip": "On all fours, lift your knees a few centimetres with a flat back. Do not let your hips rise."
+        },
+        "gainage-scie": {
+          "name": "Body saw",
+          "tip": "On forearms, feet on a towel, slide your body back and forth. Shorten the range if your lower back arches."
+        },
+        "gainage-inverse": {
+          "name": "Reverse plank hold",
+          "tip": "Hands under shoulders, fingers toward feet, lift hips into a straight line. Go easy on your shoulders and neck."
+        },
+        "groupe-glisse": {
+          "name": "Towel slide knee tuck",
+          "tip": "High plank with feet on a towel, slide your knees under your chest. Keep shoulders stacked over hands."
+        },
+        "pike-sangles": {
+          "name": "Suspension trainer pike",
+          "tip": "Feet in the straps, raise your hips with straight legs, then return to plank. Advanced: keep shoulders braced."
+        },
+        "roue-abdos-debout": {
+          "name": "Standing ab wheel rollout",
+          "tip": "From standing, roll the wheel far out with abs braced, then pull back. Very advanced: never let your lower back sag."
+        },
+        "releve-genoux-suspendu": {
+          "name": "Hanging knee raise",
+          "tip": "Hanging from the bar, bring your knees to your chest and tuck your pelvis. Avoid swinging."
+        },
+        "releve-pieds-barre": {
+          "name": "Toes to bar",
+          "tip": "Hanging, raise your feet to the bar and lower with control. Advanced: keep shoulders engaged and avoid jerking."
+        },
+        "releve-jambes-chaise-romaine": {
+          "name": "Captain's chair leg raise",
+          "tip": "Back against the pad, forearms supported, raise your legs and curl your pelvis. Do not sink into your shoulders."
+        },
+        "releve-jambes-poulie": {
+          "name": "Lying cable knee raise",
+          "tip": "Lying down with cuffs on your ankles, pull your knees to your chest. Control the return without arching."
+        },
+        "equerre-sol": {
+          "name": "Floor L-sit",
+          "tip": "Hands by your hips, push down and lift seat and legs. Start with knees bent and go easy on your wrists."
+        },
+        "equerre-suspendue": {
+          "name": "Hanging L-hold",
+          "tip": "Hanging, hold your legs level with shoulders pulled down. Bend your knees if it is too hard."
+        },
+        "drapeau-dragon": {
+          "name": "Dragon flag",
+          "tip": "Grip the bench behind your head and lower your body as one line. Very advanced: rest on upper back, never the neck."
+        },
+        "aspiration-ventre": {
+          "name": "Stomach vacuum",
+          "tip": "Breathe out fully, draw your navel toward your spine and hold. Never strain; breathe again whenever you need."
+        },
+        "chenille": {
+          "name": "Inchworm",
+          "tip": "From standing, place your hands down, walk them out to a plank and back. Bend your knees as needed."
+        },
+        "pallof-poulie": {
+          "name": "Cable Pallof press",
+          "tip": "Side-on to the cable, press your hands out from the chest without letting your torso turn. Switch sides."
+        },
+        "pallof-elastique": {
+          "name": "Band Pallof press",
+          "tip": "Band anchored to one side, press your hands straight out and pause. Resist the twist. Switch sides."
+        },
+        "gainage-lateral-genoux": {
+          "name": "Side plank on knees",
+          "tip": "Elbow under shoulder, knees bent on the floor, lift your hips. Do not let them drift back. Switch sides."
+        },
+        "gainage-lateral-dynamique": {
+          "name": "Side plank hip dips",
+          "tip": "In a side plank, lower your hip toward the floor and lift it again. Keep the shoulder stable. Switch sides."
+        },
+        "gainage-lateral-jambe-levee": {
+          "name": "Side plank with leg raise",
+          "tip": "In a side plank, lift the top leg without rolling your hips. Advanced: keep the shoulder firm. Switch sides."
+        },
+        "gainage-lateral-rotation": {
+          "name": "Side plank with rotation",
+          "tip": "In a side plank, thread your free arm under your body, then open to the ceiling. Keep hips high. Switch sides."
+        },
+        "crunch-oblique": {
+          "name": "Cross-body crunch",
+          "tip": "Bring one shoulder toward the opposite knee while the other stays down. Do not pull your head. Switch sides."
+        },
+        "crunch-oblique-debout": {
+          "name": "Standing side crunch",
+          "tip": "Standing, raise your knee out to the side and bring the same elbow down to meet it. Stay upright. Switch sides."
+        },
+        "touches-talons": {
+          "name": "Heel taps",
+          "tip": "Knees bent, shoulders just off the floor, reach side to side for each heel. Keep your neck long and relaxed."
+        },
+        "essuie-glaces-sol": {
+          "name": "Floor windshield wipers",
+          "tip": "Arms out wide, lower your legs slowly side to side. Bend your knees to protect your lower back."
+        },
+        "essuie-glaces-suspendu": {
+          "name": "Hanging windshield wipers",
+          "tip": "Hanging with legs raised, sweep them side to side. Very advanced: needs strong shoulders; stop at any pain."
+        },
+        "releve-genoux-oblique": {
+          "name": "Hanging oblique knee raise",
+          "tip": "Hanging, draw bent knees up toward one shoulder, then the other. Avoid momentum and swinging."
+        },
+        "flexion-laterale-haltere": {
+          "name": "Dumbbell side bend",
+          "tip": "Hold one dumbbell, bend toward that side and come back up. Do not lean forward. Switch sides."
+        },
+        "flexion-laterale-poulie": {
+          "name": "Cable side bend",
+          "tip": "Side-on to a low pulley, straighten your torso against the load without twisting. Start light. Switch sides."
+        },
+        "flexion-laterale-banc": {
+          "name": "Roman chair side bend",
+          "tip": "Hip on the pad, feet locked, lower sideways and raise again. Move slowly without twisting. Switch sides."
+        },
+        "rotation-poulie": {
+          "name": "Cable torso rotation",
+          "tip": "Arms nearly straight at chest height, turn with your torso and pivot the back foot. Do not wrench your lower back. Switch sides."
+        },
+        "bucheron-inverse-poulie": {
+          "name": "Low-to-high cable woodchop",
+          "tip": "Pull diagonally from hip to opposite shoulder, pivoting your feet. Keep your back straight. Switch sides."
+        },
+        "bucheron-elastique": {
+          "name": "Band woodchop",
+          "tip": "Band anchored high, pull diagonally down to the opposite hip. Control the return, back straight. Switch sides."
+        },
+        "bucheron-haltere": {
+          "name": "Dumbbell woodchop",
+          "tip": "Two hands on the dumbbell, swing it from one shoulder to the opposite knee. Bend your legs, not your back. Switch sides."
+        },
+        "rotation-landmine": {
+          "name": "Landmine rotation",
+          "tip": "Holding the bar end, arc it from hip to hip while pivoting your feet. Stay light and keep your core braced."
+        },
+        "rotation-machine": {
+          "name": "Rotary torso machine",
+          "tip": "Set the range, then rotate your torso smoothly with hips fixed. Do not load it too heavy."
+        },
+        "rotation-russe-lestee": {
+          "name": "Dumbbell Russian twist",
+          "tip": "Lean back with a straight spine and take the dumbbell side to side, turning your shoulders. Start light."
+        },
+        "rotation-lancer-ballon": {
+          "name": "Rotational medicine ball throw",
+          "tip": "Side-on to a wall, load the back hip and throw as you pivot. Catch with soft knees. Switch sides."
+        },
+        "tractions-scapulaires": {
+          "name": "Scapular pull-ups",
+          "tip": "Hanging with straight arms, pull your shoulders down to lift your body slightly. Do not bend your elbows or swing."
+        },
+        "tirage-scapulaire-poulie": {
+          "name": "Scapular cable pulldown",
+          "tip": "Arms straight, draw your shoulders down away from your ears, then return slowly. Do not pull with your elbows."
+        },
+        "tirage-haut-barre": {
+          "name": "Barbell high pull",
+          "tip": "Drive with legs and hips, then raise the bar with elbows high. Keep your back flat and start light."
+        },
+        "marche-bras-tendus": {
+          "name": "Dumbbell overhead carry",
+          "tip": "Lock your arms overhead, brace and walk with short steps. Do not arch your lower back, and use a moderate weight."
+        },
+        "curl-poignets-barre": {
+          "name": "Barbell wrist curl",
+          "tip": "Rest your forearms on thighs or a bench, palms up, and curl the wrists. Do not lift your forearms off."
+        },
+        "curl-poignets-dos": {
+          "name": "Behind-the-back barbell wrist curl",
+          "tip": "Stand with the bar behind your thighs, palms facing back, and curl your wrists. Do not shrug your shoulders."
+        },
+        "curl-poignets-poulie": {
+          "name": "Cable wrist curl",
+          "tip": "Facing a low pulley with forearms supported and palms up, curl your wrists. Control the way back."
+        },
+        "extension-poignets-halteres": {
+          "name": "Dumbbell reverse wrist curl",
+          "tip": "Forearms supported, palms down, lift the backs of your hands. Go light and keep your elbows still."
+        },
+        "extension-poignets-barre": {
+          "name": "Barbell reverse wrist curl",
+          "tip": "Hold the bar palms down with forearms supported and raise your wrists slowly. Do not use momentum."
+        },
+        "extension-poignets-elastique": {
+          "name": "Resistance band wrist extension",
+          "tip": "Anchor the band under your foot, forearm on thigh, palm down. Raise your hand without lifting the arm. Switch sides."
+        },
+        "curl-inverse-barre": {
+          "name": "Barbell reverse curl",
+          "tip": "Overhand grip, elbows at your sides, raise the bar with straight wrists. Do not swing your torso."
+        },
+        "curl-inverse-halteres": {
+          "name": "Dumbbell reverse curl",
+          "tip": "Palms down, curl the dumbbells without letting your elbows drift out. Do not let your wrists drop at the top."
+        },
+        "curl-inverse-poulie": {
+          "name": "Cable reverse curl",
+          "tip": "Face the low pulley, palms down, and bend your elbows. Do not lean back to help the weight up."
+        },
+        "rotation-poignet-haltere": {
+          "name": "Dumbbell pronation and supination",
+          "tip": "Forearm supported, slowly turn your palm up, then down. Avoid heavy weights. Switch sides."
+        },
+        "inclinaison-poignet-haltere": {
+          "name": "Dumbbell radial deviation",
+          "tip": "Arm at your side, hold one end of the dumbbell and tilt your wrist. Keep the elbow still. Switch sides."
+        },
+        "rouleau-poignets": {
+          "name": "Wrist roller",
+          "tip": "Roll the cord up hand over hand, then lower it slowly. Do not let your shoulders creep up."
+        },
+        "pince-haltere": {
+          "name": "Dumbbell head pinch hold",
+          "tip": "Grip the head of the dumbbell with your fingertips and stand tall. Keep your feet out from underneath it."
+        },
+        "pince-main": {
+          "name": "Hand gripper",
+          "tip": "Close the gripper fully, then open it slowly. Keep your wrist straight and do not let it snap open."
+        },
+        "extension-doigts-elastique": {
+          "name": "Band finger extensions",
+          "tip": "Loop the band around your fingers and spread them as wide as you can. Close slowly without moving your wrist."
+        },
+        "tenue-barre": {
+          "name": "Barbell static hold",
+          "tip": "Stand with the bar at your thighs, arms straight, and grip hard. Do not lean back, and rack it before your grip fails."
+        },
+        "suspension-serviette": {
+          "name": "Towel hang",
+          "tip": "Drape a towel over the bar, grip both ends and hang with active shoulders. Check the towel is sturdy first."
+        },
+        "suspension-une-main": {
+          "name": "One-arm dead hang",
+          "tip": "Keep the shoulder pulled down and your body tight, avoid spinning. Advanced: stop if the shoulder hurts. Switch sides."
+        },
+        "marche-fermier-kettlebell": {
+          "name": "Kettlebell farmer's carry",
+          "tip": "One kettlebell in each hand, shoulders down, walk tall with steady steps. Do not round your back to pick them up."
+        },
+        "marche-fermier-trap-bar": {
+          "name": "Trap bar farmer's carry",
+          "tip": "Stand in the centre, lift with your legs and walk tall. Turn slowly so the bar does not swing into your legs."
+        },
+        "pompes-doigts": {
+          "name": "Fingertip push-ups",
+          "tip": "Spread your fingers, keep them slightly curved and your body straight. Start on your knees and do not let the fingers collapse."
+        },
+        "adduction-poulie": {
+          "name": "Cable hip adduction",
+          "tip": "With the cuff on the ankle nearest the pulley, sweep the leg across the other one. Do not lean. Switch sides."
+        },
+        "adduction-elastique": {
+          "name": "Band hip adduction",
+          "tip": "Anchor the band low around your ankle, pull the straight leg inward and resist on the way back. Switch sides."
+        },
+        "squat-sumo-barre": {
+          "name": "Barbell sumo squat",
+          "tip": "Wide stance, toes out, push your knees outward as you lower. Keep your back straight and start light."
+        },
+        "squat-sumo-kettlebell": {
+          "name": "Kettlebell sumo squat",
+          "tip": "Hold the kettlebell between your legs, sit down with your chest up. Do not let your knees cave in."
+        },
+        "squat-sumo": {
+          "name": "Bodyweight sumo squat",
+          "tip": "Feet wide, toes turned out, lower while opening your knees. Keep your heels on the floor."
+        },
+        "squat-sumo-saute": {
+          "name": "Sumo squat jumps",
+          "tip": "Drop into a wide squat, jump, and land softly with bent knees. Never land with stiff legs."
+        },
+        "squat-cosaque": {
+          "name": "Cossack squat",
+          "tip": "Stand wide, bend into one side while the other leg stays straight. Switch sides and do not force the depth."
+        },
+        "squat-cosaque-haltere": {
+          "name": "Dumbbell Cossack squat",
+          "tip": "Hold a dumbbell at your chest and shift to one side, heel down. Do not round your back. Switch sides."
+        },
+        "fentes-laterales": {
+          "name": "Lateral lunges",
+          "tip": "Take a big step sideways, hips back, other leg straight. Keep the knee in line with the foot. Switch sides."
+        },
+        "fentes-laterales-halteres": {
+          "name": "Dumbbell lateral lunges",
+          "tip": "A dumbbell in each hand, step out, hinge slightly with a flat back and push to return. Switch sides."
+        },
+        "glisse-laterale": {
+          "name": "Sliding lateral lunge",
+          "tip": "With one foot on a towel, slide it out as the other knee bends, then drag it back in. Switch sides."
+        },
+        "gainage-copenhague-genou": {
+          "name": "Short-lever Copenhagen plank",
+          "tip": "Top knee on the bench, elbow under shoulder, lift your hips. Stop if your groin hurts. Switch sides."
+        },
+        "gainage-copenhague": {
+          "name": "Copenhagen plank",
+          "tip": "Top foot on the bench, body in line, hips high. Very demanding on the groin, so build up slowly. Switch sides."
+        },
+        "serrage-ballon": {
+          "name": "Adductor ball squeeze",
+          "tip": "Lying or seated with a ball between your knees, squeeze firmly while breathing. Do not arch your back."
+        },
+        "ouverture-jambes-allonge": {
+          "name": "Lying leg openers",
+          "tip": "Legs up toward the ceiling, open and close them with control. Keep your lower back down and do not open too far."
+        },
+        "rameur": {
+          "name": "Rowing machine",
+          "tip": "Push with your legs first, then swing the torso and pull to the lower ribs. Do not round your back."
+        },
+        "velo-salle": {
+          "name": "Stationary bike",
+          "tip": "Set the saddle at hip height and pedal smoothly, knees tracking straight. Do not slump on the handlebars."
+        },
+        "velo-air": {
+          "name": "Air bike",
+          "tip": "Push and pull the handles as you pedal with a braced trunk. Build the pace gradually instead of going all out at once."
+        },
+        "tapis-course": {
+          "name": "Treadmill running",
+          "tip": "Run tall in the middle of the belt, landing softly under your hips. Do not hang on to the rails."
+        },
+        "marche-inclinee": {
+          "name": "Incline treadmill walk",
+          "tip": "Raise the incline and walk by driving through your glutes, hands free. Do not lean too far forward."
+        },
+        "elliptique": {
+          "name": "Elliptical trainer",
+          "tip": "Keep your feet flat and work the arms too. Stay upright instead of leaning your weight on the handles."
+        },
+        "escalier-machine": {
+          "name": "Stair climber",
+          "tip": "Place your whole foot on each step and drive through the heel, staying tall. Do not prop yourself on the rails."
+        },
+        "ski-ergometre": {
+          "name": "Ski erg",
+          "tip": "Drive the handles down past your thighs by hinging at the hips with a tight core. Do not round your lower back."
+        },
+        "cordes-ondulatoires": {
+          "name": "Battle ropes",
+          "tip": "Bend your knees, keep your back flat and make fast waves with your arms. Do not shrug, and keep breathing."
+        },
+        "poussee-traineau": {
+          "name": "Sled push",
+          "tip": "Lean in with a braced trunk and firm arms, then drive with strong steps. Do not let your back sag or round."
+        },
+        "grimpeur": {
+          "name": "Mountain climbers",
+          "tip": "From a plank with hands under shoulders, drive your knees in one at a time. Do not let your hips pike up."
+        },
+        "grimpeur-croise": {
+          "name": "Cross-body mountain climbers",
+          "tip": "From a plank, drive each knee toward the opposite elbow. Keep shoulders over hands and hips steady."
+        },
+        "jumping-jacks": {
+          "name": "Jumping jacks",
+          "tip": "Jump your feet apart as your arms go up, then return. Land softly on the balls of your feet with loose knees."
+        },
+        "montees-genoux": {
+          "name": "High knees",
+          "tip": "Run on the spot, raising your knees to hip height and pumping your arms. Do not lean back."
+        },
+        "talons-fesses": {
+          "name": "Butt kicks",
+          "tip": "Jog on the spot, flicking your heels toward your glutes with knees pointing down. Do not fold forward."
+        },
+        "sauts-patineur": {
+          "name": "Skater jumps",
+          "tip": "Bound sideways from one leg to the other, landing on a soft knee. Do not let that knee cave inward."
+        },
+        "saut-etoile": {
+          "name": "Star jumps",
+          "tip": "Dip, then jump and spread arms and legs into a star shape. Land with feet closer together and knees bent."
+        },
+        "sprints": {
+          "name": "Short sprints",
+          "tip": "Warm up first, then accelerate hard with a slight forward lean and driving arms. Slow down gradually."
+        },
+        "navettes": {
+          "name": "Shuttle runs",
+          "tip": "Sprint between two markers, drop your hips to brake and turn. Do not pivot on a stiff leg."
+        },
+        "montee-escaliers": {
+          "name": "Stair climbing",
+          "tip": "Plant your foot well on each step, stay tall and swing your arms. Walk back down without skipping steps."
+        },
+        "boxe-vide": {
+          "name": "Shadow boxing",
+          "tip": "From your guard, punch by turning hips and feet, then snap back to your chin. Do not lock your elbows."
+        },
+        "marche-ours": {
+          "name": "Bear crawl",
+          "tip": "On hands and feet with knees just off the floor, move opposite hand and foot. Keep your back flat and hips low."
+        },
+        "marche-crabe": {
+          "name": "Crab walk",
+          "tip": "Hands behind you and hips lifted, walk with opposite hand and foot. Stop if your shoulders or wrists hurt."
+        },
+        "burpees-sans-saut": {
+          "name": "Step-back burpees",
+          "tip": "Place your hands down, step back one foot at a time, step in and stand. Do not let your hips sag."
+        },
+        "burpees-traction": {
+          "name": "Burpee pull-ups",
+          "tip": "Do a burpee under the bar, jump to grab it and pull up. Secure your grip first and avoid swinging."
+        },
+        "burpees-halteres": {
+          "name": "Dumbbell man makers",
+          "tip": "Push-up, row each arm, then clean and press overhead. Advanced move: go light and keep your back braced."
+        },
+        "frappe-ballon-sol": {
+          "name": "Medicine ball slams",
+          "tip": "Raise the ball overhead and slam it down as you squat. Pick it up with a flat back and watch the rebound."
+        },
+        "coups-pied-sac": {
+          "name": "Heavy bag kicks",
+          "tip": "Pivot on your standing foot, turn the hip over and strike with the shin. Do not snap the knee straight. Switch sides."
+        },
+        "genoux-sac": {
+          "name": "Heavy bag knee strikes",
+          "tip": "Hold the bag and drive your knee up with hips forward, on the ball of the standing foot. Keep your head up. Switch sides."
+        },
+        "corde-genoux-hauts": {
+          "name": "High-knee skipping",
+          "tip": "Alternate knees up to hip height while turning the rope with your wrists. Stay tall and off your heels."
+        },
+        "corde-double-tour": {
+          "name": "Double unders",
+          "tip": "Jump a little higher with a straight body and whip two turns from the wrists. Master single skips first."
+        },
+        "yoga-respiration-ventre": {
+          "name": "Belly breathing",
+          "tip": "Lie down with hands on your belly and let it rise as you breathe in through your nose. Do not force it or lift your shoulders."
+        },
+        "yoga-angle-lateral-torsion": {
+          "name": "Revolved side angle",
+          "tip": "From a lunge, hook the opposite elbow outside your front knee and open the chest. Do not force your lower back. Switch sides."
+        },
+        "yoga-triangle-torsion": {
+          "name": "Revolved triangle",
+          "tip": "Legs straight, place the opposite hand by your front foot and reach the other arm up. Use a block rather than rounding your back. Switch sides."
+        },
+        "yoga-pyramide": {
+          "name": "Pyramid pose",
+          "tip": "Short stance, legs straight, hips square: fold over the front leg with a long back. Avoid locking the knee. Switch sides."
+        },
+        "yoga-grand-angle-debout": {
+          "name": "Wide-legged forward bend",
+          "tip": "Feet wide and parallel, hinge from the hips and place your hands down. Keep weight toward the balls of the feet without rounding your back."
+        },
+        "yoga-deesse": {
+          "name": "Goddess pose",
+          "tip": "Wide stance, toes turned out, bend your knees in line with your toes. Do not let your knees cave inward."
+        },
+        "yoga-guirlande": {
+          "name": "Garland pose",
+          "tip": "Squat deep, heels down, elbows against the inner knees and back long. If your heels lift, slide a folded blanket under them."
+        },
+        "yoga-chaise-torsion": {
+          "name": "Revolved chair",
+          "tip": "Knees bent and together, palms pressed, hook your elbow outside the opposite knee. Keep the knees level. Switch sides."
+        },
+        "yoga-fente-haute": {
+          "name": "High lunge",
+          "tip": "Front knee over ankle, back heel lifted, arms overhead. Tuck your pelvis so your lower back does not arch. Switch sides."
+        },
+        "yoga-fente-torsion": {
+          "name": "Twisted low lunge",
+          "tip": "Back knee down, opposite hand beside the front foot, open the other arm up. Rotate from the upper back without forcing the lower back. Switch sides."
+        },
+        "yoga-lezard": {
+          "name": "Lizard pose",
+          "tip": "Both hands inside the front foot, sink your hips and lower to the forearms if comfortable. Do not force the knee outward. Switch sides."
+        },
+        "yoga-demi-grand-ecart": {
+          "name": "Half splits",
+          "tip": "Back knee down, straighten the front leg and hinge forward with a flat back, hips over the knee. Keep the front knee soft. Switch sides."
+        },
+        "yoga-grand-ecart": {
+          "name": "Front splits",
+          "tip": "Slide in very gradually, hips square, hands on blocks. This is an advanced pose: never push into pain. Switch sides."
+        },
+        "yoga-demi-lune": {
+          "name": "Half moon",
+          "tip": "Balance on one leg and hand, lift the other leg to hip height and open the chest. Do not lock the standing knee. Switch sides."
+        },
+        "yoga-demi-lune-torsion": {
+          "name": "Revolved half moon",
+          "tip": "Hand opposite the standing leg down, hips level, reach the other arm to the sky. Use a block if your back rounds. Switch sides."
+        },
+        "yoga-demi-lune-arc": {
+          "name": "Sugarcane pose",
+          "tip": "From half moon, bend the top leg, catch the foot and kick into your hand. Open gently without straining lower back or shoulder. Switch sides."
+        },
+        "yoga-aigle": {
+          "name": "Eagle pose",
+          "tip": "Cross one thigh over the other, wrap your arms and sit slightly. Do not twist the standing knee. Switch sides."
+        },
+        "yoga-danseur": {
+          "name": "Dancer pose",
+          "tip": "Hold your ankle behind you, kick into the hand and tip forward. Rise gradually without crunching your lower back. Switch sides."
+        },
+        "yoga-main-gros-orteil": {
+          "name": "Standing hand-to-big-toe",
+          "tip": "Hold your big toe and extend the leg forward, spine tall. Bend the knee or use a strap rather than rounding. Switch sides."
+        },
+        "yoga-grand-ecart-debout": {
+          "name": "Standing splits",
+          "tip": "Fold forward, hands down, and lift one leg toward the ceiling. Keep the standing knee soft and do not force the height. Switch sides."
+        },
+        "yoga-oiseau-paradis": {
+          "name": "Bird of paradise",
+          "tip": "Bind your arms under one thigh, stand up on the other leg, then extend. Advanced: rise slowly and protect the shoulder. Switch sides."
+        },
+        "yoga-equilibre-orteils": {
+          "name": "Toe balance squat",
+          "tip": "Squat on the balls of your feet, sit on your heels, palms together. Touch the floor for support if your knees complain."
+        },
+        "yoga-planche": {
+          "name": "Plank pose",
+          "tip": "Hands under shoulders, body in one line from head to heels, push the floor away. Do not let your hips sag."
+        },
+        "yoga-chaturanga": {
+          "name": "Chaturanga",
+          "tip": "From plank, lower with elbows close to your ribs to a right angle. Drop your knees if your shoulders dip."
+        },
+        "yoga-huit-points": {
+          "name": "Knees-chest-chin",
+          "tip": "Lower knees, then chest and chin between your hands, hips raised. Do not put weight on your chin or neck."
+        },
+        "yoga-planche-laterale": {
+          "name": "Side plank pose (Vasisthasana)",
+          "tip": "On one hand and the edge of your foot, lift hips and top arm. Drop a knee if wrist or shoulder tires. Switch sides."
+        },
+        "yoga-planche-laterale-jambe": {
+          "name": "Side plank with toe hold",
+          "tip": "In side plank, catch the top big toe and extend the leg. Advanced: master the basic side plank first. Switch sides."
+        },
+        "yoga-dauphin": {
+          "name": "Dolphin pose",
+          "tip": "Forearms down, elbows under shoulders, lift your hips high. Bend your knees rather than sinking into your neck."
+        },
+        "yoga-planche-dauphin": {
+          "name": "Dolphin plank",
+          "tip": "On your forearms, elbows under shoulders, brace your belly and lengthen your neck. Stop before your lower back sags."
+        },
+        "yoga-planche-inversee": {
+          "name": "Reverse plank",
+          "tip": "Sitting, hands behind hips, lift your pelvis with straight legs. Do not drop your head back if your neck is sensitive."
+        },
+        "yoga-table-inversee": {
+          "name": "Reverse tabletop",
+          "tip": "Hands behind you, feet flat, lift hips level with your knees. Press through your hands without shrugging."
+        },
+        "yoga-chien-trois-pattes": {
+          "name": "Three-legged dog",
+          "tip": "From downward dog, lift one leg in line with your back. Keep hips level and both hands pressing. Switch sides."
+        },
+        "yoga-chien-torsion": {
+          "name": "Revolved downward dog",
+          "tip": "In downward dog, bend your knees and reach one hand to the opposite ankle. Keep the supporting shoulder strong. Switch sides."
+        },
+        "yoga-chose-sauvage": {
+          "name": "Wild thing",
+          "tip": "From three-legged dog, flip the foot behind and open your chest. Go carefully: the supporting shoulder works hard. Switch sides."
+        },
+        "yoga-chien-tete-en-haut": {
+          "name": "Upward dog",
+          "tip": "Arms straight, thighs off the floor, chest forward and shoulders down. Do not crunch your lower back."
+        },
+        "yoga-sphinx": {
+          "name": "Sphinx pose",
+          "tip": "Lie on your front on your forearms, elbows under shoulders, and draw the chest forward. Arch gently, never abruptly."
+        },
+        "yoga-sauterelle": {
+          "name": "Locust pose",
+          "tip": "Lying on your front, lift chest, arms and legs while lengthening. Look down so you do not strain your neck."
+        },
+        "yoga-demi-grenouille": {
+          "name": "Half frog pose",
+          "tip": "On your front propped on one forearm, bend one leg and draw the foot toward your hip. Stop if the knee hurts. Switch sides."
+        },
+        "yoga-arc": {
+          "name": "Bow pose",
+          "tip": "Lying face down, hold your ankles and kick back to lift. Rise slowly and be careful with your lower back."
+        },
+        "yoga-chameau": {
+          "name": "Camel pose",
+          "tip": "Kneeling, hands on your lower back then heels, press hips forward. Do not throw your head back and protect your lower back."
+        },
+        "yoga-pont": {
+          "name": "Bridge pose",
+          "tip": "Lying down, feet hip-width, lift your hips. Keep your neck long and never turn your head while up."
+        },
+        "yoga-roue": {
+          "name": "Wheel pose",
+          "tip": "Hands by your ears, press into feet and hands to rise. Advanced: warm up shoulders and back, and tuck your chin to come down."
+        },
+        "yoga-poisson": {
+          "name": "Fish pose",
+          "tip": "On your back, press into your forearms and lift the chest, crown lightly touching. Keep the weight in your elbows, not your neck."
+        },
+        "yoga-heros-couche": {
+          "name": "Reclining hero",
+          "tip": "Sit between your heels and lean back onto elbows or a bolster. Stop at any discomfort in the knees or lower back."
+        },
+        "yoga-petit-tonnerre": {
+          "name": "Little thunderbolt",
+          "tip": "Kneeling, arch back until your head rests, hands on thighs. Very advanced: learn with a teacher and keep weight off the neck."
+        },
+        "yoga-pigeon-roi-genoux": {
+          "name": "King pigeon on knees",
+          "tip": "Kneeling, bend deeply back and reach for your heels, elbows to the floor. Advanced practitioners only: protect your lower back."
+        },
+        "yoga-baton": {
+          "name": "Staff pose",
+          "tip": "Sit with legs straight, hands by your hips, lengthen your spine and flex your feet. Do not slump back onto your pelvis."
+        },
+        "yoga-papillon": {
+          "name": "Butterfly pose",
+          "tip": "Soles together, sit tall and let your knees relax down. Never push on your knees to force them."
+        },
+        "yoga-tete-au-genou": {
+          "name": "Head-to-knee pose",
+          "tip": "One leg straight, one bent, reach your chest toward the straight foot. Aim for a long back, not forehead to knee. Switch sides."
+        },
+        "yoga-tete-au-genou-torsion": {
+          "name": "Revolved head-to-knee",
+          "tip": "Side bend toward the straight leg and rotate your chest to the sky. Do not let the lower shoulder roll forward. Switch sides."
+        },
+        "yoga-grand-angle-assis": {
+          "name": "Seated wide-angle pose",
+          "tip": "Legs wide, kneecaps up, walk your hands forward with a long back. Sit on a blanket if your pelvis tips backward."
+        },
+        "yoga-tortue": {
+          "name": "Tortoise pose",
+          "tip": "Seated wide, slide your arms under your knees and stretch your chest down. Advanced: never force your back or shoulders."
+        },
+        "yoga-heron": {
+          "name": "Heron pose",
+          "tip": "One leg folded back, raise the other toward your face holding the foot. Keep your back tall and bend the raised knee if needed. Switch sides."
+        },
+        "yoga-boussole": {
+          "name": "Compass pose",
+          "tip": "Seated, tuck your shoulder under the knee, hold the foot and straighten the leg, opening the chest. Warm up hips and shoulders. Switch sides."
+        },
+        "yoga-tete-de-vache": {
+          "name": "Cow face pose",
+          "tip": "Stack your knees, one hand over the shoulder, the other behind your back. Use a strap if your fingers do not meet. Switch sides."
+        },
+        "yoga-bois-de-feu": {
+          "name": "Fire log pose",
+          "tip": "Stack one shin on the other, feet flexed, then fold gently. Support the top knee with a cushion if it floats. Switch sides."
+        },
+        "yoga-pigeon": {
+          "name": "One-legged king pigeon",
+          "tip": "Front leg bent, back leg long, lift your chest and square the hips. Prop the hip on a cushion and protect the knee. Switch sides."
+        },
+        "yoga-pigeon-endormi": {
+          "name": "Sleeping pigeon",
+          "tip": "From pigeon, fold your torso down onto your forearms and relax. Stop if the front knee hurts. Switch sides."
+        },
+        "yoga-sirene": {
+          "name": "Mermaid pose",
+          "tip": "In pigeon, hook the back foot in your elbow and clasp hands behind your head. Advanced: protect lower back and shoulders. Switch sides."
+        },
+        "yoga-grenouille": {
+          "name": "Frog pose",
+          "tip": "On forearms and knees, widen your knees and ease your hips back. Pad your knees and never push into pain."
+        },
+        "yoga-torsion-assise": {
+          "name": "Half lord of the fishes",
+          "tip": "Cross one foot over the opposite thigh, sit tall, then turn toward the raised knee. Do not yank with your arm. Switch sides."
+        },
+        "yoga-torsion-tailleur": {
+          "name": "Easy seated twist",
+          "tip": "Cross-legged, one hand on the opposite knee, the other behind you. Lengthen on the inhale, turn on the exhale. Switch sides."
+        },
+        "rowing-meadows": {
+          "name": "Meadows row",
+          "tip": "Stand side-on to the landmine, pull the elbow up and out with a flat back, then switch sides. Do not twist to lift."
+        },
+        "rowing-allonge-barre": {
+          "name": "Barbell seal row",
+          "tip": "Lie face down on a raised bench and pull the bar up to the bench, squeezing your shoulder blades. Keep chest and legs down."
+        },
+        "rowing-buste-appuye": {
+          "name": "Chest-supported dumbbell row",
+          "tip": "Chest on the incline bench, row the dumbbells toward your hips and squeeze. Do not lift your chin or chest."
+        },
+        "rowing-deux-halteres": {
+          "name": "Bent-over dumbbell row",
+          "tip": "Hips back and back flat, pull both dumbbells to your ribs. Do not stand up with every rep."
+        },
+        "rowing-machine": {
+          "name": "Seated machine row",
+          "tip": "Chest against the pad, start with arms long and drive the elbows back. Do not let your shoulders slump on the return."
+        },
+        "rowing-smith": {
+          "name": "Smith machine row",
+          "tip": "Hinge over with soft knees and pull the guided bar to your navel. Keep your back flat and your neck neutral."
+        },
+        "rowing-gorille": {
+          "name": "Gorilla row",
+          "tip": "Wide stance, flat back over the bells, row one while pushing the other into the floor. Switch sides without twisting."
+        },
+        "rowing-renegat": {
+          "name": "Renegade row",
+          "tip": "Plank on the dumbbells with feet wide, row one arm, then switch sides. If your hips rotate, go lighter."
+        },
+        "rowing-elastique": {
+          "name": "Bent-over band row",
+          "tip": "Stand on the band, hinge with a flat back and row your hands to your ribs. Make sure it cannot slip from under your feet."
+        },
+        "rowing-poulie-debout": {
+          "name": "Standing cable row",
+          "tip": "Soft knees, pulley at chest height, drive your elbows back. Do not lean back to move the weight."
+        },
+        "rowing-inverse-sureleve": {
+          "name": "Feet-elevated inverted row",
+          "tip": "Heels on a bench, body straight, pull your chest to the bar. Check the setup is stable and keep your hips up."
+        },
+        "rowing-sangles": {
+          "name": "Suspension trainer row",
+          "tip": "Lean back in a straight line and pull the handles to your ribs. Walking your feet forward makes it harder; do not fold at the hips."
+        },
+        "souleve-de-terre-sumo": {
+          "name": "Sumo deadlift",
+          "tip": "Wide stance, toes out, knees tracking them, flat back, push the floor away. Start light and never round your back."
+        },
+        "souleve-de-terre-trap-bar": {
+          "name": "Trap bar deadlift",
+          "tip": "Stand centered, hips back, chest proud, and drive through your legs. Never pull with a rounded back."
+        },
+        "souleve-de-terre-halteres": {
+          "name": "Dumbbell deadlift",
+          "tip": "Keep the dumbbells beside your legs, hips back and spine neutral, then stand by pushing down. Do not let them drift away."
+        },
+        "souleve-de-terre-kettlebell": {
+          "name": "Kettlebell deadlift",
+          "tip": "Bell between your feet, hips back, back flat, then stand up squeezing your glutes. Do not yank with your arms."
+        },
+        "souleve-de-terre-deficit": {
+          "name": "Deficit deadlift",
+          "tip": "Stand on a low platform and set hips and knees with a flat back. The longer range is demanding, so use less weight."
+        },
+        "souleve-de-terre-prise-large": {
+          "name": "Snatch grip deadlift",
+          "tip": "Grip very wide, sit the hips lower, pull the shoulder blades tight and keep the bar close. Go lighter; your back works harder."
+        },
+        "souleve-de-terre-elastique": {
+          "name": "Resistance band deadlift",
+          "tip": "Stand on the band, hands close to your legs, and drive your hips forward at the top. Do not let your back round."
+        },
+        "rack-pull": {
+          "name": "Rack pull",
+          "tip": "Set the bar on pins around knee height, lock your back and drive the hips through. Loads get heavy, so never pull rounded."
+        },
+        "nage-au-sol": {
+          "name": "Prone swimmers",
+          "tip": "Lying face down with arms raised, sweep them from overhead to your lower back. Keep your eyes on the floor and do not over-arch."
+        },
+        "anges-inverses": {
+          "name": "Reverse snow angels",
+          "tip": "Face down with hands hovering, sweep your arms from your hips to overhead. Do not shrug your shoulders."
+        },
+        "front-lever-groupe": {
+          "name": "Tuck front lever",
+          "tip": "Hang with straight arms, knees to chest and back level, shoulders pulled down. Stop if your elbows or shoulders hurt."
+        },
+        "front-lever": {
+          "name": "Front lever",
+          "tip": "Arms straight, body level and rigid, glutes and abs tight. Very advanced: work through progressions first to protect your shoulders."
+        },
+        "back-lever": {
+          "name": "Back lever",
+          "tip": "On rings, hold your body level facing the floor, arms straight and abs tight. Very hard on shoulders and biceps: progress slowly."
+        },
+        "passage-arriere-anneaux": {
+          "name": "Skin the cat",
+          "tip": "Tuck up and slowly pass your legs through between your arms, then return. Go no deeper than your shoulders comfortably allow."
+        },
+        "developpe-militaire-assis": {
+          "name": "Seated barbell shoulder press",
+          "tip": "Back supported, bar at collarbone height in front, press overhead. Do not arch or lower it behind your neck."
+        },
+        "developpe-elan": {
+          "name": "Push press",
+          "tip": "Dip your knees slightly, drive hard with your legs, then lock the bar out. Keep your abs tight and do not arch your back."
+        },
+        "jete-epaules": {
+          "name": "Push jerk",
+          "tip": "Dip, drive, then drop under the bar with locked arms and stand up. It is technical, so learn it with an empty bar first."
+        },
+        "developpe-halteres-debout": {
+          "name": "Standing dumbbell shoulder press",
+          "tip": "Dumbbells at shoulder height, glutes and abs tight, press overhead. Do not lean back as you tire."
+        },
+        "barre-front-poulie": {
+          "name": "Lying cable triceps extension",
+          "tip": "Lie with a low pulley behind your head and straighten your arms, elbows still. Control the return toward your forehead."
+        },
+        "extension-poulie-corde": {
+          "name": "Rope triceps pushdown",
+          "tip": "Elbows pinned, straighten your arms and spread the rope at the bottom. Do not lean your weight on it."
+        },
+        "extension-poulie-supination": {
+          "name": "Reverse-grip triceps pushdown",
+          "tip": "Palms up, straighten your forearms with elbows still. Keep wrists straight and use a moderate load."
+        },
+        "extension-poulie-un-bras": {
+          "name": "Single-arm cable pushdown",
+          "tip": "Elbow at your side, extend fully without rotating your shoulders. Return slowly. Switch sides."
+        },
+        "extension-poulie-croisee": {
+          "name": "Cross-cable triceps extension",
+          "tip": "Grab the opposite cables and extend your arms down and out. Keep your elbows locked in place."
+        },
+        "extension-nuque-poulie": {
+          "name": "Overhead cable triceps extension",
+          "tip": "Face away from the pulley, elbows near your head, and extend overhead. Keep ribs down to protect your back."
+        },
+        "extension-nuque-barre": {
+          "name": "Overhead barbell triceps extension",
+          "tip": "Lower the bar behind your head by bending only the elbows. Take care with your shoulders and lower back."
+        },
+        "extension-nuque-un-bras": {
+          "name": "Single-arm overhead dumbbell extension",
+          "tip": "Point your elbow up, lower the dumbbell behind your head, then extend. Do not force the shoulder. Switch sides."
+        },
+        "extension-nuque-elastique": {
+          "name": "Band overhead triceps extension",
+          "tip": "Anchor the band under your foot, point elbows up and extend. Do not arch your lower back."
+        },
+        "kickback-triceps": {
+          "name": "Dumbbell triceps kickback",
+          "tip": "Hinge forward, upper arm by your side, and extend the forearm back. Do not swing the shoulder. Switch sides."
+        },
+        "kickback-triceps-poulie": {
+          "name": "Cable triceps kickback",
+          "tip": "Hinge facing the pulley, elbow high and still, and extend back. Avoid twisting. Switch sides."
+        },
+        "developpe-jm": {
+          "name": "JM press",
+          "tip": "Lower the bar toward the upper chest with elbows forward, then press. Tough on elbows: start light."
+        },
+        "developpe-tate": {
+          "name": "Tate press",
+          "tip": "Lying down with elbows out, lower the dumbbells to your chest, then extend. Stay light to spare your elbows."
+        },
+        "developpe-serre-smith": {
+          "name": "Smith machine close-grip bench press",
+          "tip": "Hands shoulder-width, elbows tucked, press the bar. Do not grip too narrow, to protect your wrists."
+        },
+        "extension-triceps-machine": {
+          "name": "Machine triceps extension",
+          "tip": "Align your elbows with the pivot, extend, and return slowly. Keep your back against the pad."
+        },
+        "dips-triceps": {
+          "name": "Upright triceps dip",
+          "tip": "Stay upright with elbows back and lower to a right angle. Go no deeper, to protect your shoulders."
+        },
+        "pompes-serrees": {
+          "name": "Close-grip push-up",
+          "tip": "Hands under shoulders, elbows brushing your ribs, lower as one unit. Do not let your hips sag."
+        },
+        "pompes-sphinx": {
+          "name": "Sphinx push-up",
+          "tip": "Start on your forearms and press into your hands until elbows straighten. Stay in one line, hips down."
+        },
+        "extension-triceps-banc": {
+          "name": "Bodyweight triceps extension",
+          "tip": "Hands on a sturdy bench, bend your elbows so your head dips below it, then extend. Keep your abs braced."
+        },
+        "extension-triceps-sangles": {
+          "name": "Suspension triceps extension",
+          "tip": "Lean into the straps, bend elbows to your forehead, then extend. Step back to make it harder, keep hips up."
+        },
+        "squat-avant": {
+          "name": "Front squat",
+          "tip": "Rest the bar on the front of your shoulders, elbows high, and squat upright. If elbows drop, reduce the load."
+        },
+        "squat-bras-tendus": {
+          "name": "Overhead squat",
+          "tip": "Wide grip, arms locked overhead, squat slowly. Demanding on shoulders: start with a broomstick."
+        },
+        "squat-zercher": {
+          "name": "Zercher squat",
+          "tip": "Hold the bar in the crooks of your elbows, close to your body, and squat tall. Do not round your lower back."
+        },
+        "squat-barre-basse": {
+          "name": "Low-bar squat",
+          "tip": "Rest the bar across your rear delts, sit your hips back and lean forward slightly. Brace hard with a flat back."
+        },
+        "squat-boite": {
+          "name": "Box squat",
+          "tip": "Sit back onto the box with control, stay tight, then drive up. Do not crash down onto it."
+        },
+        "squat-pause": {
+          "name": "Pause squat",
+          "tip": "Hold 2 to 3 seconds at the bottom while staying braced, then drive up. Do not relax there; use less weight."
+        },
+        "squat-landmine": {
+          "name": "Landmine squat",
+          "tip": "Hold the bar end at your chest and sit down between your heels. Keep your knees tracking over your toes."
+        },
+        "squat-smith": {
+          "name": "Smith machine squat",
+          "tip": "Set your feet slightly ahead of the bar and squat with a straight back. Set the safety stops and avoid snapping your knees."
+        },
+        "hack-squat": {
+          "name": "Hack squat",
+          "tip": "Keep back and hips on the pad and lower deep with heels down. Press up without snapping your knees."
+        },
+        "squat-pendulaire": {
+          "name": "Pendulum squat",
+          "tip": "Set your back and shoulders firmly and go as deep as your hips stay on the pad. Do not bounce out of the bottom."
+        },
+        "kickback-sol": {
+          "name": "Quadruped hip extension",
+          "tip": "Hands under shoulders, press your heel toward the ceiling without arching. Keep hips square. Switch sides."
+        },
+        "abduction-quatre-pattes": {
+          "name": "Fire hydrant",
+          "tip": "On all fours, lift the bent knee out to the side. Keep your arms straight and do not shift away. Switch sides."
+        },
+        "coquillage": {
+          "name": "Clamshell",
+          "tip": "Lie on your side with feet together and open the top knee without rolling your hips back. Switch sides."
+        },
+        "coquillage-elastique": {
+          "name": "Banded clamshell",
+          "tip": "Band above the knees, open slowly and return without losing tension. Keep the pelvis still. Switch sides."
+        },
+        "abduction-allonge": {
+          "name": "Side-lying hip abduction",
+          "tip": "Lift the straight top leg slightly behind you with toes forward. Do not roll your pelvis. Switch sides."
+        },
+        "abduction-poulie": {
+          "name": "Cable hip abduction",
+          "tip": "Strap on the outer ankle, hold the frame and move the leg out. Do not lean your torso to cheat. Switch sides."
+        },
+        "abduction-elastique-debout": {
+          "name": "Standing banded hip abduction",
+          "tip": "Band at your ankles, move a straight leg out while keeping hips level. Do not swing it. Switch sides."
+        },
+        "abduction-elastique-assis": {
+          "name": "Seated banded hip abduction",
+          "tip": "Sit on the edge with a band around your knees, push them apart and return slowly. Keep your feet from sliding."
+        },
+        "marche-laterale-elastique": {
+          "name": "Banded lateral walk",
+          "tip": "Stay in a half squat and take small side steps with the band taut. Do not bring feet together or sway."
+        },
+        "tirage-entre-jambes": {
+          "name": "Cable pull-through",
+          "tip": "Face away with the rope between your legs, hinge back, then drive your hips forward. Keep arms passive and back flat."
+        },
+        "swing-une-main": {
+          "name": "One-arm kettlebell swing",
+          "tip": "Drive with your hips, keep the arm loose and resist twisting. Master the two-hand swing first. Switch sides."
+        },
+        "swing-haltere": {
+          "name": "Dumbbell swing",
+          "tip": "Grip one end of the dumbbell with both hands and drive with your hips. Keep your back flat and hold on firmly."
+        },
+        "epaule-kettlebell": {
+          "name": "Kettlebell clean",
+          "tip": "Keep the bell close and let it roll around your wrist instead of slamming your forearm. Switch sides."
+        },
+        "fentes-croisees": {
+          "name": "Curtsy lunge",
+          "tip": "Step one leg diagonally behind and lower with hips facing forward. Do not let the front knee twist. Switch sides."
+        },
+        "fentes-croisees-halteres": {
+          "name": "Dumbbell curtsy lunge",
+          "tip": "Dumbbells at your sides, chest tall, step behind with control. Keep to a range that feels comfortable for your knee."
+        },
+        "extension-inverse-banc": {
+          "name": "Bench reverse hyperextension",
+          "tip": "Hips at the bench edge, hold on and raise your legs to body height. Do not kick higher, to protect your lower back."
+        },
+        "extension-inverse-machine": {
+          "name": "Reverse hyper machine",
+          "tip": "Hips at the pad edge, raise your legs with your glutes and slow the return. Avoid momentum and start light."
+        },
+        "avion-hanche": {
+          "name": "Hip airplane",
+          "tip": "On one leg with torso hinged, slowly open and close your hips. Hold a support at first. Switch sides."
+        },
+        "mollets-presse": {
+          "name": "Leg press calf raise",
+          "tip": "Balls of your feet on the lower edge, press through your toes with soft knees. Keep the safety stops in place."
+        },
+        "mollets-smith": {
+          "name": "Smith machine calf raise",
+          "tip": "Toes on a block, lower your heels then rise as high as you can. Do not bounce at the bottom."
+        },
+        "mollets-barre": {
+          "name": "Standing barbell calf raise",
+          "tip": "Bar on your upper back, rise straight onto your toes and pause. Do not tip forward."
+        },
+        "mollets-ane": {
+          "name": "Donkey calf raise",
+          "tip": "Hinge and support your torso with the load on your hips, stretch fully then rise. Keep a flat back and soft knees."
+        },
+        "mollets-haltere-une-jambe": {
+          "name": "Single-leg dumbbell calf raise",
+          "tip": "Dumbbell on the working side, free hand on support, use full range. Do not roll your ankle out. Switch sides."
+        },
+        "mollets-assis-halteres": {
+          "name": "Seated dumbbell calf raise",
+          "tip": "Sit with dumbbells steadied near your knees, lift your heels and lower slowly. Do not bounce the weights."
+        },
+        "mollets-kettlebell": {
+          "name": "Kettlebell calf raise",
+          "tip": "Hold the bell at your chest or side and rise high onto your toes. Keep ankles straight and do not sway."
+        },
+        "mollets-elastique": {
+          "name": "Banded plantar flexion",
+          "tip": "Sit with legs straight, loop the band under your forefoot, point your toes and return slowly. Keep a firm grip on the band."
+        },
+        "mollets-genoux-flechis": {
+          "name": "Bent-knee calf raise",
+          "tip": "Keep your knees bent and still as you rise onto your toes to target the soleus. Do not straighten your legs."
+        },
+        "mollets-tenus": {
+          "name": "Calf raise hold",
+          "tip": "Rise high onto your toes and hold with straight ankles, near a support. Do not let your weight roll to the little toes."
+        },
+        "mollets-sautes": {
+          "name": "Pogo hops",
+          "tip": "Take small, quick, springy hops with stiff ankles and soft knees. Do not land heavily on your heels."
+        },
+        "marche-valise": {
+          "name": "Suitcase carry",
+          "tip": "Weight in one hand, walk tall with level shoulders. Do not lean toward it or away. Switch sides."
+        },
+        "souleve-valise": {
+          "name": "Kettlebell suitcase deadlift",
+          "tip": "Kettlebell beside your foot, hips back, flat back, stand up without tilting or twisting. Switch sides."
+        },
+        "moulin-kettlebell": {
+          "name": "Kettlebell windmill",
+          "tip": "Arm locked overhead, eyes on the bell, push the hip out and reach down. Advanced: go very light for your shoulder. Switch sides."
+        },
+        "superman": {
+          "name": "Superman",
+          "tip": "Lying face down, lift arms and legs a few centimetres and lower. Look at the floor and do not force the arch."
+        },
+        "superman-alterne": {
+          "name": "Alternating superman",
+          "tip": "Face down, raise one arm and the opposite leg, then switch. Reach long rather than high."
+        },
+        "superman-tenu": {
+          "name": "Superman hold",
+          "tip": "Face down, lift arms and legs and hold while breathing calmly. Keep it moderate, with no lower back pain."
+        },
+        "chien-oiseau": {
+          "name": "Bird dog",
+          "tip": "On all fours, extend one arm and the opposite leg, pause, then switch. Do not let your hips rotate."
+        },
+        "good-morning-poids-corps": {
+          "name": "Bodyweight good morning",
+          "tip": "Hands behind your head, push your hips back with a flat back, then stand. Do not round your spine."
+        },
+        "good-morning-elastique": {
+          "name": "Band good morning",
+          "tip": "Band under your feet and over your upper back, hinge at the hips with a flat spine. Keep it off your neck."
+        },
+        "good-morning-smith": {
+          "name": "Smith machine good morning",
+          "tip": "Bar on your traps, soft knees, push hips back with a flat spine. Load light: it works the lower back hard."
+        },
+        "extension-ghd": {
+          "name": "GHD back extension",
+          "tip": "Hips on the pads, lower your torso and raise it to horizontal. Do not go past a straight line."
+        },
+        "extension-lombaire-machine": {
+          "name": "Back extension machine",
+          "tip": "Seated and strapped in, press the pad back smoothly. Do not jerk or push too far."
+        },
+        "extension-lombaire-ballon": {
+          "name": "Stability ball back extension",
+          "tip": "Belly on the ball, feet braced, lift your chest until your body is straight. Do not crank into an arch."
+        },
+        "tenue-lombaire-banc": {
+          "name": "Sorensen hold",
+          "tip": "Hips on the pad, body level, arms crossed. Stop as soon as you can no longer hold the straight line."
+        },
+        "enroulement-jefferson": {
+          "name": "Jefferson curl",
+          "tip": "On a box, roll down one vertebra at a time, then back up. Advanced only: use a tiny load and stop if it hurts."
+        },
+        "shrug-poulie": {
+          "name": "Cable shrug",
+          "tip": "Arms straight, lift your shoulders toward your ears and lower slowly. Do not roll them."
+        },
+        "shrug-machine": {
+          "name": "Machine shrug",
+          "tip": "Set the height, shrug without bending your elbows and pause at the top."
+        },
+        "shrug-smith": {
+          "name": "Smith machine shrug",
+          "tip": "Bar in front of your thighs, shrug straight up. Keep your head neutral without jutting your chin."
+        },
+        "shrug-kettlebell": {
+          "name": "Kettlebell shrug",
+          "tip": "A kettlebell in each hand at your sides, shrug up high. Avoid leaning forward."
+        },
+        "shrug-elastique": {
+          "name": "Band shrug",
+          "tip": "Stand on the band, hold the ends and shrug up, then control the way down."
+        },
+        "shrug-barre-derriere": {
+          "name": "Behind-the-back barbell shrug",
+          "tip": "Bar behind your thighs, palms facing back, shrug up. Use moderate weight to spare the front of your shoulders."
+        },
+        "shrug-trap-bar": {
+          "name": "Trap bar shrug",
+          "tip": "Stand in the middle with a neutral grip and shrug straight up. Do not cheat by dipping your knees."
+        },
+        "shrug-banc-incline": {
+          "name": "Chest-supported incline shrug",
+          "tip": "Chest on the bench, arms hanging, shrug up and back to squeeze your shoulder blades. Keep your chest down."
+        },
+        "elevations-y-halteres": {
+          "name": "Incline dumbbell Y raise",
+          "tip": "Chest on the bench, raise your arms into a Y with thumbs up. Go very light and do not shrug."
+        },
+        "elevations-t-allonge": {
+          "name": "Prone T raise",
+          "tip": "Arms out to the sides, thumbs up, lift them by squeezing your shoulder blades. Do not raise your head."
+        },
+        "elevations-w-allonge": {
+          "name": "Prone W raise",
+          "tip": "Elbows bent near your ribs, make a W and squeeze your shoulder blades down. No jerking."
+        },
+        "glissement-mur": {
+          "name": "Wall slide",
+          "tip": "Back to the wall, elbows and wrists touching, slide your arms up. Stop before you arch or strain your shoulders."
+        },
+        "pompes-scapulaires": {
+          "name": "Scapular push-up",
+          "tip": "In a plank with straight arms, let your shoulder blades come together, then push the floor away. Keep elbows locked."
+        },
+        "yoga-respiration-ujjayi": {
+          "name": "Ocean breath",
+          "tip": "Narrow your throat slightly and breathe slowly through your nose with a soft wave sound. Do not squeeze hard."
+        },
+        "yoga-respiration-alternee": {
+          "name": "Alternate nostril breathing",
+          "tip": "Seated, close one nostril with your thumb, inhale, switch and exhale through the other. Stay gentle, no breath holds."
+        },
+        "yoga-respiration-abeille": {
+          "name": "Humming bee breath",
+          "tip": "Sit, gently close your ears and hum as you exhale with lips closed. Do not press into the ear canals."
+        },
+        "yoga-tailleur": {
+          "name": "Easy seat",
+          "tip": "Cross your legs, sit on a cushion if needed and lengthen your spine. Do not let your lower back collapse."
+        },
+        "yoga-diamant": {
+          "name": "Thunderbolt pose",
+          "tip": "Sit back on your heels, knees together, spine tall, hands on thighs. Add a cushion if your knees complain."
+        },
+        "yoga-heros": {
+          "name": "Hero pose",
+          "tip": "Sit between your feet with knees together, on a block if needed. Never force your knees."
+        },
+        "yoga-demi-lotus": {
+          "name": "Half lotus",
+          "tip": "Place one foot on the opposite thigh, rotating from the hip. Do not pull on the knee. Switch sides."
+        },
+        "yoga-lotus": {
+          "name": "Full lotus",
+          "tip": "Each foot rests on the opposite thigh once your hips are open. Come out at the slightest knee strain."
+        },
+        "yoga-lion": {
+          "name": "Lion pose",
+          "tip": "Kneel with hands on thighs and exhale strongly, mouth wide and tongue out. Do not strain your jaw or throat."
+        },
+        "yoga-orteils": {
+          "name": "Toe squat",
+          "tip": "Kneel, tuck your toes under and slowly sit back on your heels. Ease off with your hands if it gets too intense."
+        },
+        "yoga-flexion-laterale-assise": {
+          "name": "Seated side stretch",
+          "tip": "Cross-legged, one hand on the floor, reach the other arm over. Keep both sit bones down. Switch sides."
+        },
+        "yoga-table-equilibre": {
+          "name": "Balancing table pose",
+          "tip": "On all fours, extend one arm and the opposite leg with hips level. Do not arch your back. Switch sides."
+        },
+        "yoga-fil-aiguille": {
+          "name": "Thread the needle",
+          "tip": "On all fours, slide one arm under the other and rest the shoulder. Keep weight off your neck. Switch sides."
+        },
+        "yoga-chiot": {
+          "name": "Puppy pose",
+          "tip": "Keep hips over knees, walk your hands forward and melt your chest down. Do not pinch your shoulders."
+        },
+        "yoga-enfant-lateral": {
+          "name": "Side child's pose",
+          "tip": "From child's pose, walk your hands to one side and sink the opposite hip to the heel. Then switch sides."
+        },
+        "yoga-porte": {
+          "name": "Gate pose",
+          "tip": "Kneeling with one leg out to the side, arch over it with the top arm. Do not roll forward. Switch sides."
+        },
+        "yoga-montagne": {
+          "name": "Mountain pose",
+          "tip": "Ground your feet, engage your thighs, relax your shoulders and lengthen upward. Do not lock your knees."
+        },
+        "yoga-bras-leves": {
+          "name": "Upward salute",
+          "tip": "From mountain pose, raise your arms beside your ears with ribs drawn in. Do not arch, and drop your shoulders."
+        },
+        "yoga-croissant-debout": {
+          "name": "Standing crescent bend",
+          "tip": "Arms up with hands clasped, bend sideways as your hips press the other way. Do not twist. Switch sides."
+        },
+        "yoga-arc-debout": {
+          "name": "Standing backbend",
+          "tip": "Hands on your hips, ease the pelvis forward and lift your chest. Do not collapse into your neck or lower back."
+        },
+        "yoga-pince-debout": {
+          "name": "Standing forward fold",
+          "tip": "Hinge from your hips with soft knees and a relaxed neck. Do not strain your lower back, and rise slowly."
+        },
+        "yoga-demi-pince": {
+          "name": "Half forward fold",
+          "tip": "Hands on your shins, lengthen a flat back and look down. Do not round, or crane your neck up."
+        },
+        "yoga-poupee-chiffon": {
+          "name": "Rag doll",
+          "tip": "Fold with bent knees, hold opposite elbows and let your head hang. Sway gently and come up without jerking."
+        },
+        "yoga-mains-sous-pieds": {
+          "name": "Gorilla pose",
+          "tip": "Slide your palms under your soles with knees bent and lengthen your spine. Do not yank from your lower back."
+        },
+        "yoga-guerrier-1": {
+          "name": "Warrior I",
+          "tip": "Bend the front knee, root the back heel, square your hips and raise your arms. Do not let the knee cave in. Switch sides."
+        },
+        "yoga-guerrier-3": {
+          "name": "Warrior III",
+          "tip": "Balance on one leg and tip torso and back leg level with the floor. Keep hips square, use a wall if needed. Switch sides."
+        },
+        "yoga-guerrier-inverse": {
+          "name": "Reverse warrior",
+          "tip": "From warrior II, rest the back hand on your leg and reach the front arm up and back. Keep the front knee bent. Switch sides."
+        },
+        "yoga-guerrier-humble": {
+          "name": "Humble warrior",
+          "tip": "Clasp your hands behind you and bow inside the front knee. Lower slowly and keep your neck and shoulders easy. Switch sides."
+        },
+        "yoga-angle-lateral": {
+          "name": "Extended side angle",
+          "tip": "Bend the front knee, forearm on thigh or hand down, top arm over your ear. Do not slump into it. Switch sides."
+        },
+        "yoga-marichi-1": {
+          "name": "Marichi A forward fold",
+          "tip": "Plant one foot near your sit bone, bind around the shin and fold over the straight leg. Without the bind, keep hands down. Switch sides."
+        },
+        "yoga-marichi-3": {
+          "name": "Marichi C twist",
+          "tip": "One knee up, foot near your sit bone, hook the opposite elbow outside and rotate while lengthening. Protect your lower back. Switch sides."
+        },
+        "yoga-bharadvaja": {
+          "name": "Bharadvaja's twist",
+          "tip": "Sit with both legs folded to one side and turn your torso the other way. Keep the neck in line, without forcing the head. Switch sides."
+        },
+        "yoga-demi-bateau": {
+          "name": "Half boat",
+          "tip": "Balance on your sit bones, shins parallel to the floor, arms forward. Keep your chest lifted and do not round your back."
+        },
+        "yoga-corbeau": {
+          "name": "Crow pose",
+          "tip": "Hands down, knees on your bent arms, tip forward and gaze ahead. Put a cushion in front of your face and warm up your wrists."
+        },
+        "yoga-grue": {
+          "name": "Crane pose",
+          "tip": "Like crow but with straight arms: knees high near the armpits, round your upper back. Advanced: master crow first."
+        },
+        "yoga-corbeau-lateral": {
+          "name": "Side crow",
+          "tip": "Squatting, twist and rest both knees on one upper arm, then lean forward. Advanced: cushion ahead and wrists warm. Switch sides."
+        },
+        "yoga-pression-epaules": {
+          "name": "Shoulder-pressing pose",
+          "tip": "Thighs high on your upper arms, hands down, lift your hips and cross the ankles. Advanced: protect wrists and shoulders."
+        },
+        "yoga-luciole": {
+          "name": "Firefly pose",
+          "tip": "Legs resting on the backs of your arms, press down and straighten the knees. Advanced: open your hips and warm your wrists first."
+        },
+        "yoga-huit-angles": {
+          "name": "Eight-angle pose",
+          "tip": "Hook a leg over your arm, cross ankles and bend the elbows as you lean. Keep shoulders level with elbows, no lower. Switch sides."
+        },
+        "yoga-koundinya-1": {
+          "name": "Koundinya I twist balance",
+          "tip": "From side crow, extend both legs, one forward and one back. Very advanced: cushion ahead and shoulders warmed up. Switch sides."
+        },
+        "yoga-koundinya-2": {
+          "name": "Koundinya II arm balance",
+          "tip": "From a lunge, rest the front leg on your arm, bend elbows and lift the back leg. Very advanced: start with the back foot down. Switch sides."
+        },
+        "yoga-pigeon-volant": {
+          "name": "Flying pigeon",
+          "tip": "Hook your ankle over your arm, lean forward and extend the back leg. Advanced: cushion ahead, hips and wrists warm. Switch sides."
+        },
+        "yoga-balance": {
+          "name": "Scale pose",
+          "tip": "In lotus or crossed legs, hands beside your hips, press and lift your seat. Keep shoulders down; blocks under the hands help."
+        },
+        "yoga-paon": {
+          "name": "Peacock pose",
+          "tip": "Elbows into your belly, lean forward until the legs lift. Advanced: avoid it if pregnant or if your wrists are weak."
+        },
+        "yoga-chandelle": {
+          "name": "Shoulder stand",
+          "tip": "Legs vertical, hands on your back, weight on the shoulders, never the neck. Do not turn your head; a folded blanket helps."
+        },
+        "yoga-demi-chandelle": {
+          "name": "Supported half shoulder stand",
+          "tip": "Raise your legs and cradle your hips in your hands, elbows down. Do not turn your head and lower slowly."
+        },
+        "yoga-charrue": {
+          "name": "Plow pose",
+          "tip": "From shoulder stand, take your feet behind your head, back supported. Protect your neck: keep the head still and stop if it presses."
+        },
+        "yoga-genoux-oreilles": {
+          "name": "Ear pressure pose",
+          "tip": "From plow, bend your knees beside your ears and let your back round. Your neck takes strain: stay light and keep your head still."
+        },
+        "yoga-sur-la-tete": {
+          "name": "Supported headstand",
+          "tip": "Cup your head in clasped hands and push into your forearms before lifting. Advanced: learn with a teacher and never crush your neck."
+        },
+        "yoga-trepied": {
+          "name": "Tripod headstand",
+          "tip": "Head and hands in a triangle, elbows at right angles, knees onto arms, then lift. Your neck is loaded: build up near a wall."
+        },
+        "yoga-avant-bras": {
+          "name": "Forearm stand",
+          "tip": "Elbows shoulder-width, push the floor away and kick up one leg then the other. Practise at a wall and do not sink into your shoulders."
+        },
+        "yoga-equilibre-mains": {
+          "name": "Handstand",
+          "tip": "Hands shoulder-width, arms locked, brace and kick up. Warm your wrists, practise at a wall and learn to exit sideways."
+        },
+        "yoga-scorpion": {
+          "name": "Scorpion pose",
+          "tip": "From forearm stand, arch and lower your feet toward your head. Very advanced: heavy load on the lower back, practise with guidance."
+        },
+        "yoga-jambes-au-mur": {
+          "name": "Legs up the wall",
+          "tip": "Hips close to the wall, legs resting upright, arms relaxed. Move your hips back a little if your hamstrings pull."
+        },
+        "yoga-genoux-poitrine": {
+          "name": "Knees to chest",
+          "tip": "On your back, hug both knees in and rock gently. Keep your head down and do not strain your neck."
+        },
+        "yoga-liberation-vents": {
+          "name": "Single knee to chest",
+          "tip": "Lying down, hold one knee in while the other leg stays long on the floor. Keep your shoulders relaxed. Switch sides."
+        },
+        "yoga-jambe-tendue-allonge": {
+          "name": "Reclining hand-to-big-toe",
+          "tip": "On your back, raise one straight leg with a strap or your fingers. Keep the pelvis down and bend the knee if needed. Switch sides."
+        },
+        "yoga-pigeon-allonge": {
+          "name": "Reclined figure four",
+          "tip": "On your back, cross one ankle over the opposite knee and draw the thigh in. Keep head and hips on the floor. Switch sides."
+        },
+        "yoga-bebe-heureux": {
+          "name": "Happy baby",
+          "tip": "On your back, hold the outer feet and draw your knees toward your armpits. Keep your lower back down and do not yank."
+        },
+        "yoga-papillon-allonge": {
+          "name": "Reclined butterfly",
+          "tip": "On your back, soles together, let your knees fall open. Support your thighs with cushions if the inner legs pull."
+        },
+        "yoga-torsion-allongee": {
+          "name": "Supine spinal twist",
+          "tip": "On your back, drop your knees to one side, arms out. Keep your shoulders down rather than forcing the knees. Switch sides."
+        },
+        "yoga-banane": {
+          "name": "Banana pose",
+          "tip": "Lying with arms overhead, walk feet and hands to the same side to make a curve. Keep both hips down. Switch sides."
+        },
+        "yoga-crocodile": {
+          "name": "Crocodile pose",
+          "tip": "Lie on your front, forehead on your hands, legs apart and soft. Breathe into your belly without tensing neck or buttocks."
+        },
+        "yoga-pont-soutenu": {
+          "name": "Supported bridge",
+          "tip": "Lift your hips, slide a block under your sacrum and relax. Never under the lower spine; remove it before lowering."
+        },
+        "yoga-poisson-soutenu": {
+          "name": "Supported fish",
+          "tip": "Lie back over a bolster under your upper back, head supported, arms open. Do not let your neck hang unsupported."
+        },
+        "yoga-salutation-soleil-a": {
+          "name": "Sun salutation A",
+          "tip": "Flow from mountain to fold, plank, chaturanga, upward then downward dog with your breath. Lower your knees if needed."
+        },
+        "yoga-salutation-soleil-b": {
+          "name": "Sun salutation B",
+          "tip": "Like version A, adding chair pose and warrior one on each side. Track the front knee and slow down if your form slips."
+        },
+        "yoga-salutation-lune": {
+          "name": "Moon salutation",
+          "tip": "Flow gently through side bends, goddess, triangle and lunges, one side then the other. Keep it slow, without bouncing."
         }
       },
       "muscle_pectoraux": "Chest",

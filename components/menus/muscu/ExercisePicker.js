@@ -14,7 +14,14 @@ import { Sheet, MuscleTag, MUSCLE_TINT, ChipToggle, BlackButton, A, keyboardDone
 import { Field } from '../ui';
 import { RAYON, TAILLES, ESPACE } from '../../ui/marche';
 import { useMuscu } from './MuscuContext';
-import { MUSCLES, exerciseById, exercisesFor, allExercises, customExercises } from '../../../lib/menus/muscuExercises';
+import {
+  MUSCLES,
+  exerciseById,
+  exercisesFor,
+  allExercises,
+  customExercises,
+  iconeExercice,
+} from '../../../lib/menus/muscuExercises';
 import CreerExercice from './CreerExercice';
 import ExerciseDetail from './ExerciseDetail';
 import ExerciseTile, { GRILLE, COLONNE } from './ExerciseTile';
@@ -33,7 +40,7 @@ const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress, browse }) 
       style={s.row}
     >
       <View style={[s.rowIcon, { backgroundColor: bg }]}>
-        <Ionicons name="barbell-outline" size={20} color={fg} />
+        <Ionicons name={iconeExercice(ex)} size={20} color={fg} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={s.rowTitle} numberOfLines={2}>
@@ -57,6 +64,10 @@ const ExRow = memo(function ExRow({ ex, name, muscle, equip, onPress, browse }) 
 
 // Galerie : tuiles affichées d'abord, puis ajoutées à chaque approche du bas (images légères en mémoire).
 const PAQUET = 16;
+// Liste simple : lignes basses, assez pour remplir un grand écran.
+const PAQUET_LIGNES = 40;
+// Puces : yoga et cardio d'abord, puis les muscles.
+const PUCES = ['yoga', 'cardio', ...MUSCLES];
 
 export default function ExercisePicker({
   visible,
@@ -79,7 +90,8 @@ export default function ExercisePicker({
   const [mine, setMine] = useState(true);
   const [creer, setCreer] = useState(false);
   const [fiche, setFiche] = useState(null);
-  const [montrees, setMontrees] = useState(PAQUET);
+  const paquet = galerie ? PAQUET : PAQUET_LIGNES;
+  const [montrees, setMontrees] = useState(paquet);
   // Change après une création : la liste relit la bibliothèque (exercices personnels compris).
   const [version, setVersion] = useState(0);
 
@@ -96,7 +108,7 @@ export default function ExercisePicker({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- muscleDepart : lu à l'ouverture seulement
   }, [visible]);
-  useEffect(() => setMontrees(PAQUET), [visible, query, muscle, mine]);
+  useEffect(() => setMontrees(paquet), [visible, query, muscle, mine, paquet]);
 
   const named = useMemo(
     () =>
@@ -106,7 +118,8 @@ export default function ExercisePicker({
           name: exName(ex.id),
           key: norm(`${exName(ex.id)} ${muscleName(ex.muscle)}`),
         }))
-        .sort((a, b) => a.name.localeCompare(b.name)),
+        // Les classiques d'abord, puis la bibliothèque étendue.
+        .sort((a, b) => (a.ex.biblio ? 1 : 0) - (b.ex.biblio ? 1 : 0) || a.name.localeCompare(b.name)),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- version : relecture après une création
     [mine, place, exName, muscleName, version]
   );
@@ -182,7 +195,7 @@ export default function ExercisePicker({
   const onScroll = (e) => {
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
     if (contentOffset.y + layoutMeasurement.height * 2 > contentSize.height)
-      setMontrees((n) => (n < list.length ? n + PAQUET : n));
+      setMontrees((n) => (n < list.length ? n + paquet : n));
   };
 
   return (
@@ -192,7 +205,7 @@ export default function ExercisePicker({
       title={title || t('muscu.wk_pick_title')}
       full
       footer={galerie ? pied : null}
-      defilement={galerie ? { onScroll, scrollEventThrottle: 100 } : null}
+      defilement={{ onScroll, scrollEventThrottle: 100 }}
     >
       <View style={s.search}>
         <Ionicons name="search" size={18} color={A.faint} style={s.searchIcon} />
@@ -224,8 +237,8 @@ export default function ExercisePicker({
           }}
         />
         {(remplace && muscleDepart
-          ? [muscleDepart, ...['yoga', ...MUSCLES].filter((m) => m !== muscleDepart)]
-          : ['yoga', ...MUSCLES]
+          ? [muscleDepart, ...PUCES.filter((m) => m !== muscleDepart)]
+          : PUCES
         ).map((m) => (
           <ChipToggle
             key={m}
@@ -264,7 +277,7 @@ export default function ExercisePicker({
           })}
         </View>
       ) : list.length ? (
-        list.map((x) => (
+        list.slice(0, montrees).map((x) => (
           <ExRow
             key={x.ex.id}
             ex={x.ex}

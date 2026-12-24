@@ -51,11 +51,34 @@ const PROCHE = {
   'mollets-une-jambe': 'mollets-poids-corps',
   'gainage-dynamique': 'gainage',
   'good-morning': 'souleve-roumain',
+  'developpe-couche-pause': 'developpe-couche',
+  'pompes-lestees': 'pompes',
+  'pompes-lentes': 'pompes',
+  'dips-lestes': 'dips',
+  'dips-triceps': 'dips',
+  'tractions-lestees': 'tractions',
+  'tractions-supination-lestees': 'chin-up',
+  'tractions-supination-negatives': 'chin-up',
+  'curl-barre-ez': 'curl-barre',
+  'curl-21': 'curl-barre',
+  'curl-alterne': 'curl-halteres',
+  'squat-pause': 'squat',
+  'squat-barre-basse': 'squat',
+  'squat-pulse': 'squat-poids-corps',
+  'pont-fessier-tenu': 'pont-fessier',
+  'mollets-tenus': 'mollets-poids-corps',
+  'gainage-contracte': 'gainage',
+  'gainage-leste': 'gainage',
+  'descente-jambes-lente': 'releve-jambes',
 };
 
 // Identifiants connus, lus dans la bibliothèque (E('id', ...)).
 const lib = fs.readFileSync(path.join(ROOT, 'lib/menus/muscuExercises.js'), 'utf8');
-const IDS = new Set([...lib.matchAll(/\bE\('([a-z0-9-]+)'/g)].map((m) => m[1]));
+// Bibliothèque étendue : une ligne = ['id', 'muscle', ...].
+const biblio = fs.readFileSync(path.join(ROOT, 'lib/menus/muscuBiblio.js'), 'utf8');
+const IDS = new Set(
+  [...lib.matchAll(/\bE\('([a-z0-9-]+)'/g), ...biblio.matchAll(/^ {2}\['([a-z0-9-]+)'/gm)].map((m) => m[1])
+);
 
 const frameName = (n) => `f${String(n).padStart(2, '0')}.webp`;
 
