@@ -1,5 +1,6 @@
-// Jour de la barre « Mes repas » (design B, 24/12) : nom, date et nombre de repas prévus (couverts). Jour choisi =
-// case vert fluo ; aujourd'hui non choisi = case vert pâle ; coche verte quand tous les repas du jour sont faits.
+// Jour de « Mes repas », même style que les jours de Sport (muscu/JourSemaine, demande du user du 24/12) :
+// capsule vert clair sur aujourd'hui seulement, rond vert fluo et couverts quand des repas sont prévus, coche quand
+// ils sont tous faits, petit point sans repas ; le nombre de repas est écrit dessous. Autre jour choisi = anneau.
 import React, { memo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -7,9 +8,8 @@ import { MARCHE } from '../../ui/marche';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import { A, MAX_FONT } from '../muscu/kit';
 
-export default memo(function JourRepas({ d, label, numero, nombre, a11y, fait, selected, today, alert, onPress }) {
-  const encre = selected ? MARCHE.surAccent : A.ink;
-  const doux = selected ? MARCHE.surAccent : A.muted;
+export default memo(function JourRepas({ d, label, nombre, a11y, fait, selected, today, alert, onPress }) {
+  const actif = selected || today;
   return (
     <TouchableOpacity
       activeOpacity={0.85}
@@ -17,46 +17,67 @@ export default memo(function JourRepas({ d, label, numero, nombre, a11y, fait, s
       accessibilityRole="button"
       accessibilityLabel={a11y}
       accessibilityState={{ selected, checked: !!fait }}
-      hitSlop={{ top: 4, bottom: 4 }}
-      style={[s.jour, today && s.auj, selected && s.choisi]}
+      hitSlop={{ top: 6, bottom: 6 }}
+      style={[s.jour, today && s.auj]}
     >
-      <Text style={[s.nom, { color: doux }]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+      <Text style={[s.nom, actif && s.nomActif]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
         {label}
       </Text>
-      <Text style={[s.numero, { color: encre }]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
-        {numero}
-      </Text>
-      <View style={[s.repas, !nombre && s.vide]}>
-        <Ionicons
-          name={fait ? 'checkmark-circle' : 'restaurant'}
-          size={fait ? 14 : 11}
-          color={selected ? MARCHE.surAccent : fait ? A.greenText : A.muted}
-        />
-        <Text style={[s.nombre, { color: encre }]} maxFontSizeMultiplier={MAX_FONT}>
-          {nombre}
-        </Text>
+      <View style={[s.disque, fait ? s.fait : nombre > 0 ? s.prevu : null]}>
+        {fait ? (
+          <Ionicons name="checkmark" size={20} color={SOMBRE ? MARCHE.surAccent : '#FFFFFF'} />
+        ) : nombre > 0 ? (
+          <Ionicons name="restaurant" size={16} color={MARCHE.surAccent} />
+        ) : (
+          <View style={s.point} />
+        )}
+        {selected && !today ? <View pointerEvents="none" style={s.anneau} /> : null}
+        {alert ? <View style={s.alerte} /> : null}
       </View>
-      {alert ? <View style={s.alerte} /> : null}
+      <Text style={[s.nombre, actif && s.nombreActif]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+        {nombre}
+      </Text>
     </TouchableOpacity>
   );
 });
 
 const s = creerStyles(() => ({
-  jour: { flex: 1, minWidth: 0, alignItems: 'center', paddingVertical: 8, borderRadius: 14 },
-  auj: { backgroundColor: SOMBRE ? 'rgba(215,242,92,0.18)' : '#E3F2A6' },
-  choisi: { backgroundColor: MARCHE.accent },
-  nom: { fontSize: 12, fontWeight: '600' },
-  numero: { fontSize: 17, fontWeight: '800', marginTop: 1, fontVariant: ['tabular-nums'] },
-  repas: { flexDirection: 'row', alignItems: 'center', gap: 3, height: 16, marginTop: 4 },
-  vide: { opacity: 0.45 },
-  nombre: { fontSize: 12, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  jour: { flex: 1, minWidth: 0, alignItems: 'center', paddingHorizontal: 2, paddingVertical: 6, borderRadius: 14 },
+  auj: { backgroundColor: SOMBRE ? 'rgba(215,242,92,0.18)' : '#EEF8C4' },
+  nom: { fontSize: 12, fontWeight: '600', color: A.muted, marginBottom: 6 },
+  nomActif: { color: A.ink, fontWeight: '800' },
+  disque: {
+    width: 34,
+    height: 34,
+    flexShrink: 0,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  prevu: { backgroundColor: MARCHE.accent },
+  fait: { backgroundColor: A.green },
+  point: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: A.ring },
+  anneau: {
+    position: 'absolute',
+    top: -4,
+    left: -4,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    borderWidth: 2,
+    borderColor: A.ink,
+  },
+  nombre: { fontSize: 13, fontWeight: '700', color: A.muted, marginTop: 6, fontVariant: ['tabular-nums'] },
+  nombreActif: { color: A.ink, fontWeight: '800' },
   alerte: {
     position: 'absolute',
-    top: 4,
-    end: 4,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
+    top: -2,
+    end: -2,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    borderWidth: 1.5,
+    borderColor: A.card,
     backgroundColor: MARCHE.danger,
   },
 }));

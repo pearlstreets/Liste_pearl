@@ -1558,7 +1558,6 @@ export default function WeekScreen({
                   <JourRepas
                     key={dd.day}
                     d={dd.day}
-                    numero={date ? Number(date.slice(8)) : ''}
                     nombre={repas.length}
                     fait={repasTousFaits(repas, elan.suivi, date)}
                     selected={dd.day === day}
@@ -2055,8 +2054,8 @@ const s = creerStyles(() => ({
   },
   bannerTxt: { flex: 1, fontSize: 13, color: ETATS.alerte.texte, fontWeight: '600', marginHorizontal: 8 },
   bannerAct: { fontSize: 13, fontWeight: '600', color: ETATS.alerte.texte, textDecorationLine: 'underline' },
-  // Barre des jours : une seule bande claire, jour choisi en vert fluo.
-  pills: { flexDirection: 'row', padding: 4, borderRadius: 18, backgroundColor: MARCHE.subtle },
+  // Jours : même présentation que la semaine de Sport (JourRepas).
+  pills: { flexDirection: 'row' },
   paire: { flexDirection: 'row', alignItems: 'stretch', gap: 10 },
   mealPaire: { flex: 1, minWidth: 0 },
   alert: {
