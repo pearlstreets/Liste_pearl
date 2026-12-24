@@ -26,6 +26,7 @@ import TexteEquilibre from "../../../components/ui/TexteEquilibre";
 import Toast from "../../../components/ui/Toast";
 import { demanderAvisApresMoment, signalerPaiement } from "../../../services/avisStore";
 import { allerA } from "../../../app/onglets";
+import { noterEtape } from '../../../services/ecransUsage';
 
 // Détail d'une commande (carte live, livreur, code, pourboire, note, signalement,
 // annulation) et fenêtre « Recommander », au même niveau.
@@ -485,6 +486,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   if (sansOption.length) { Alert.alert(t('stock.chooseOption', 'Choisissez une option'), sansOption.join('\n')); return; }
                   // Panier existant GARDÉ : les articles recommandés s'y ajoutent.
                   await modifierPanier((existant) => ajouterAuPanier(existant, selected), { secours: [] });
+                  noterEtape('article_panier');
                   DeviceEventEmitter.emit('CART_UPDATED');
                   // Close everything at once and navigate
                   setReorderVisible(false);

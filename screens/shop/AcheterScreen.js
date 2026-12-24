@@ -23,6 +23,8 @@ import { Chip } from "../../components/menus/ui";
 import { dispositionPanier } from "./logiqueAcheter";
 import { attentesAcheter, EVT_OUVRIR_FAVORIS, EVT_MES_COMMANDES } from "./attentesAcheter";
 import { creerStyles } from '../../components/ui/apparence';
+import { ROUTE_ACHETER } from '../../app/onglets';
+import { useEcran } from '../../services/ecransUsage';
 
 // Onglet « Acheter » : segments « Panier » et « Boutiques ». Le Panier montre le
 // panier (CartScreen) puis, dans la même liste qui défile, « À acheter » (l'ancien
@@ -111,6 +113,9 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
   // Rayons ouverts depuis les Favoris : leur fermeture rouvre les Favoris, sur la même rubrique.
   const [rayonsDepuisFavoris, setRayonsDepuisFavoris] = React.useState(false);
   const [favVue, setFavVue] = React.useState(null);
+  useEcran(segment, !!segment && !surPanier, ROUTE_ACHETER); // le Panier se déclare lui-même (CartScreen : panier ou mes commandes)
+  useEcran('favoris', favVisible);
+  useEcran('rayons', rayonsVisible);
   const retourFavoris = React.useRef(null);
   const navigation = useNavigation();
   // Incrémenté à la fermeture des Favoris et des Rayons : les écrans relisent leurs favoris.
@@ -346,7 +351,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
         <View style={[styles.pane, !surPanier && styles.cache]}>
           <FiletErreur>
             <FocusDuSegment actif={surPanier}>
-              <CartScreen integre isAuth={isAuth} pied={aAcheter} defilerVersPied={versAAcheter} onOuvrirBoutique={panierVersBoutique} />
+              <CartScreen integre actif={surPanier} isAuth={isAuth} pied={aAcheter} defilerVersPied={versAAcheter} onOuvrirBoutique={panierVersBoutique} />
             </FocusDuSegment>
           </FiletErreur>
           <RejouerMesCommandes />

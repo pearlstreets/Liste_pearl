@@ -17,12 +17,17 @@ import CookMode from './CookMode';
 import RecipeEditScreen from './RecipeEditScreen';
 import { OUVRIR_SEGMENT } from '../../lib/menus/suivi';
 import { creerStyles } from '../ui/apparence';
+import { useEcran } from '../../services/ecransUsage';
+
+const ECRANS_DESSUS = { recipe: 'recette', cook: 'cuisine', recipeEdit: 'recette_modif' };
 
 function Contenu({ navigation, route }) {
   const t = useT();
   const m = useMenus();
   const focused = useIsFocused();
   const [stack, setStack] = useState([]); // {type:'recipe',id,mealKey} | {type:'cook',id,persons} | {type:'recipeEdit',id}
+  const dessusUsage = stack.length ? ECRANS_DESSUS[stack[stack.length - 1].type] : null;
+  useEcran(dessusUsage, !!dessusUsage, 'muscu');
   const push = useCallback((x) => setStack((s) => [...s, x]), []);
   const pop = useCallback(() => setStack((s) => s.slice(0, -1)), []);
   const openRecipe = useCallback((id, mealKey) => push({ type: 'recipe', id, mealKey }), [push]);

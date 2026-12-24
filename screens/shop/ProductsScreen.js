@@ -37,6 +37,7 @@ import { nomAffiche } from "../../lib/nomArticle";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { BoutonRessort, usePop } from '../../components/ui/anim';
+import { noterEtape } from '../../services/ecransUsage';
 
 // Confirmation « Ajouté » : même bouton, animable (rebond à l'apparition).
 const ToucheAnimee = Animated.createAnimatedComponent(TouchableOpacity);
@@ -954,6 +955,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       }
       await modifierPanier((panier) => ajouterAuPanier(panier, actifs.map(versArticlePanier)));
       DeviceEventEmitter.emit('CART_UPDATED');
+      noterEtape('article_panier');
       leger();
       await viderApresAjout();
     } catch {
@@ -975,6 +977,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       // Quantité cumulée plafonnée au stock connu de l'option (ajouterAuPanier).
       await modifierPanier((panier) => ajouterAuPanier(panier, pousses));
       DeviceEventEmitter.emit('CART_UPDATED');
+      noterEtape('article_panier');
       leger();
       await viderApresAjout();
     } catch {

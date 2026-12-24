@@ -1,5 +1,6 @@
 // Ecran Ma semaine : nombre entier de convives sur les cartes, bandeau « semaine modifiee depuis le dernier ajout »
 // affiche seulement apres un ajout a la liste pour cette semaine.
+jest.mock('../services/ecransUsage', () => ({ noterEtape: jest.fn(), useEcran: jest.fn(), viderEcrans: jest.fn() }));
 jest.mock('react-native', () => ({
   View: 'View',
   Text: 'Text',

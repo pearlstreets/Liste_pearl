@@ -48,6 +48,7 @@ import {
 } from './useRayons';
 import { creerStyles } from '../../../components/ui/apparence';
 import TexteEquilibre from '../../../components/ui/TexteEquilibre';
+import { useRechercheVide } from '../../../services/ecransUsage';
 
 export const PUCE_PREFERES = 'preferes';
 export const PUCE_TOUT = 'tout';
@@ -141,6 +142,7 @@ export default function RayonsScreen({
     produitsDe(puce === PUCE_TOUT ? produits : filtrerParRayon(produits, puce));
     return out;
   }, [recherche, puce, produits, habituels, pret, rayons, t]);
+  useRechercheVide(!chargement && !erreur && lignes.some((l) => l.type === 'vide' && l.cle === 'vide'), recherche);
 
   const ajouter = async (p, option) => {
     if (enCours) return;

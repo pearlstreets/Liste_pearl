@@ -43,6 +43,12 @@ import {
   allerA,
   ongletDOrigine,
 } from '../../app/onglets';
+import { useEcran } from '../../services/ecransUsage';
+
+const ECRANS_DESSUS = {
+  recipe: 'recette', cook: 'cuisine', batch: 'batch', express: 'express', recipeEdit: 'recette_modif',
+  settings: 'reglages_menus', sharedWeek: 'semaine_partagee', receivedWeek: 'semaine_recue', month: 'mois',
+};
 
 // Écrans secondaires chargés à leur premier affichage (wrappers à identité stable, définis ici) :
 // MenusScreen n'évalue plus leurs ~200 modules à l'ouverture de l'onglet. Un préchargement au repos
@@ -154,6 +160,11 @@ function Inner({ navigation, route }) {
 
   // Notification de rappel touchée : on arrive sur le bon écran, sans calque par-dessus.
   const { ready, onboarded, recipeById } = m;
+  // Compteurs anonymes : segment affiché, puis page ouverte par-dessus.
+  const dessusUsage = stack.length ? ECRANS_DESSUS[stack[stack.length - 1].type] : null;
+  useEcran('menus_presentation', !!m.localReady && !onboarded, 'menus');
+  useEcran(tab === 'week' ? 'semaine' : 'decouvrir', !!ready && !!onboarded, 'menus');
+  useEcran(dessusUsage, !!ready && !!onboarded && !!dessusUsage, 'menus');
   const sharedWeeks = useSharedWeeks(focused && ready && onboarded);
   // Préchargement au repos des écrans les plus ouverts (Recettes, fiche, mode cuisine) : leur premier
   // affichage reste instantané bien qu'ils ne soient plus évalués avec l'onglet.

@@ -24,6 +24,7 @@ import SelecteurLangue, { estLangueCourante } from "../../components/commun/Sele
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../../components/ui/GlisserPourFermer';
+import { noterEtape, useEcran } from '../../services/ecransUsage';
 
 const authStyles = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: THEME.bg },
@@ -156,6 +157,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   const { t, i18n: i18nAuth } = useTranslation();
   const [isLogin, setIsLogin] = React.useState(() => (modeAuthGarde !== null ? modeAuthGarde : initialIsLogin));
   React.useEffect(() => { modeAuthGarde = isLogin; }, [isLogin]);
+  useEcran(isLogin ? 'connexion' : 'inscription');
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [pseudo, setPseudo] = React.useState('');
@@ -320,6 +322,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     const free = await checkEmailAvailable(email.trim());
     setLoading(false);
     if (!free) { setFieldErr({ email: t('auth.errorEmailTaken', 'Cette adresse e-mail est déjà utilisée.') }); return; }
+    noterEtape('inscription_commencee');
     setStep(2);
   };
 
@@ -361,6 +364,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     const finirInscription = async () => {
       if (fini) return;
       fini = true;
+      noterEtape('inscription_finie');
       // Enregistre l'adresse saisie dans le carnet -> devient l'adresse de
       // livraison affichée directement dans le profil (best-effort, non bloquant).
       try {

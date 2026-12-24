@@ -43,6 +43,7 @@ import ModaleLivreur from "./modales/ModaleLivreur";
 import CarteErreur from "./modales/CarteErreur";
 import { adresseParDefaut, adresseInscription } from "./modales/adresseLogique";
 import { doitRecharger, toutCharger } from "./modales/chargement";
+import { useEcran } from '../../services/ecransUsage';
 
 // Profil rangé en groupes : Mes achats (commandes, favoris, Pearl One),
 // Mon compte (adresse, paiement, partage de listes), Préférences, puis Plus
@@ -111,6 +112,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   // Passer d'une fenêtre ouverte à une autre : la première se ferme, la suivante
   // s'ouvre à son onDismiss (iOS) ; filet si onDismiss ne vient pas.
   const [feuille, setFeuille] = React.useState(null);
+  useEcran(feuille && `profil_${feuille}`, !!feuille);
   const feuilleRef = React.useRef(null);
   const suivanteRef = React.useRef(null);
   const filetRef = React.useRef(null);

@@ -1639,7 +1639,7 @@
       "familyShareLabel": "Mijn week delen met mijn naasten",
       "familyShareHint": "Mensen met toegang tot uw lijst zien uw maaltijden van de week, nooit uw profiel, notities of budget.",
       "usageLabel": "Anonieme gebruiksmeting",
-      "usageHint": "We tellen alleen, per dag en per taal, de gemaakte menu's, de verstuurde boodschappen en de terugkeer van de ene week naar de andere. Deze tellers bevatten geen account, apparaat-ID of IP-adres.",
+      "usageHint": "We tellen alleen, per dag en per taal, de gemaakte menu's, de verstuurde boodschappen en de terugkeer van de ene week naar de andere. We tellen ook de geopende schermen en de belangrijkste stappen (lijst, account, winkelmandje, betaling), zonder de inhoud ervan. Deze tellers bevatten geen account, apparaat-ID of IP-adres.",
       "privacyNote": "Details over de gebruikte gegevens en over uw rechten vindt u in ons privacybeleid.",
       "privacyLink": "Privacybeleid",
       "blocMeals": "Mijn maaltijden",

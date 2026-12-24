@@ -83,6 +83,7 @@ import {
   cleAjout, lotAjouts, listesRecues, origineListeRecue, articlesAComparer,
   opsAjout, reappliquerFile,
 } from "./logiqueListe";
+import { noterArticleListe } from '../../services/ecransUsage';
 
 // Préférence « Ranger par rayon » de Ma Liste.
 const KEY_PAR_RAYON = 'SG_LIST_PAR_RAYON';
@@ -814,6 +815,7 @@ export default function ListScreen() {
   // `fete` : ligne éclairée, un son et une vibration (coupés pour un texte partagé depuis une autre app).
   const ajouterArticles = (recus, fete = true) => {
     if (!recus || recus.length === 0) return;
+    const listeVide = !partageEditable && itemsRef.current.length === 0;
     const ajouts = reprendreNoms(recus, partageEditable ? sourceRef.current : itemsRef.current, langueListe);
     if (partageEditable) {
       const ops = opsAjout(sourceRef.current, ajouts);
@@ -825,7 +827,9 @@ export default function ListScreen() {
     // Dernier article ajouté : montré à l'écran (jamais caché sous le bouton du bas).
     const dernier = ajouts[ajouts.length - 1];
     if (dernier && dernier.name) aMontrerRef.current = { nom: nomNormalise(dernier.name), n: 0 };
+    const jamaisAjoute = listeVide && historiqueRef.current.length === 0;
     noterHistorique(ajouts.map(a => a.name));
+    noterArticleListe(jamaisAjoute);
     if (fete) feterAjout(ajouts);
   };
   // Ajout fait par la personne : un seul « plop » et une seule vibration, même pour plusieurs articles.

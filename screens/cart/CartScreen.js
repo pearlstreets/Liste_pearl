@@ -96,6 +96,7 @@ import ListeMagique from "./parcours/ListeMagique";
 import TexteEquilibre from "../../components/ui/TexteEquilibre";
 import { allerA } from "../../app/onglets";
 import { creerStyles } from "../../components/ui/apparence";
+import { noterEtape, useEcran } from '../../services/ecransUsage';
 
 // Panier vide : boutons « Parcourir les boutiques » et « Comparer ma liste » (mise en page seule).
 const VIDE_ACTIONS = { alignSelf: 'stretch', marginTop: 16, gap: 10 };
@@ -128,7 +129,7 @@ function BandeauAnnuler({ toast, onHide, bottom, t }) {
 // écran vide). defilerVersPied : compteur, chaque hausse fait défiler jusqu'à elle.
 const LISTE_VIDE = [];
 const CACHE_VUE = { display: 'none' };
-const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0, onOuvrirBoutique }) => {
+const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defilerVersPied = 0, onOuvrirBoutique }) => {
   const { t, i18n } = useTranslation();
   const { fmtPrice, currency } = useCurrency();
   const navigation = useNavigation();
@@ -219,6 +220,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   const [addProductSearch, setAddProductSearch] = React.useState('');
   // Vue affichée : 'panier' ou 'commandes' (Mes commandes, ouverte par le lien en haut du panier).
   const [vue, setVue] = React.useState('panier');
+  useEcran(vue === 'commandes' ? 'mes_commandes' : 'panier', actif, 'acheter');
   // Historique, détail et suivi live des commandes (une seule instance : le
   // relevé livraison 30 s et le suivi 5 s du détail vivent ici).
   const mesCommandes = useCommandes(t);
@@ -622,6 +624,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     });
   }, []);
   const ouvrirConfirm = React.useCallback(() => {
+    noterEtape('commande_ouverte');
     setPopup(null); setEtape('livraison'); setCgvAcceptees(cgvMemoriseesRef.current); setConfirmVisible(true);
   }, []);
   // Remplacement d'un article (« Changer ») par un produit de sa boutique.
@@ -674,7 +677,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     if (Date.now() - focusCommandesRef.current > 3000) loadOrders();
     if (veutConfirmerRef.current) {
       veutConfirmerRef.current = false;
-      planifier(() => { setPopup(null); setEtape('livraison'); setConfirmVisible(true); }, 450);
+      planifier(() => { noterEtape('commande_ouverte'); setPopup(null); setEtape('livraison'); setConfirmVisible(true); }, 450);
     }
   }, [isAuth, loadOrders]);
 
@@ -1459,6 +1462,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   // Paiement réussi → on rejoue la confirmation LOCALE existante (historique +
   // course livreur + tracker). La commande pro est désormais payée.
   const onCardPaySuccess = React.useCallback(async () => {
+    noterEtape('commande_payee');
     setCardModalVisible(false);
     const p = pendingPaymentRef.current;
     // Livraison : la course a été pré-créée au checkout (même orderId). Le paiement
@@ -1746,6 +1750,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       price: p.price || 0, shop: g.shop, shopId: g.companyId, productId: p.id, companyId: g.companyId,
       image: p.image || '', category: g.category || 'product_purchase',
     };
+    noterEtape('article_panier');
     await modifierPanier((base) => ajouterAuPanier(base, [ligne]), {
       cocher: (sel, panier) => {
         const idx = positionArticle(panier, ligne);

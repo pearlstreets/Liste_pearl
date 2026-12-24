@@ -1639,7 +1639,7 @@
       "familyShareLabel": "Meine Woche mit meinen Liebsten teilen",
       "familyShareHint": "Personen mit Zugriff auf Ihre Liste sehen Ihre Mahlzeiten der Woche, niemals Ihr Profil, Ihre Notizen oder Ihr Budget.",
       "usageLabel": "Anonyme Nutzungsmessung",
-      "usageHint": "Wir zählen nur pro Tag und Sprache die erstellten Menüs, die gesendeten Einkäufe und die Rückkehr von einer Woche zur nächsten. Diese Zähler enthalten weder Konto noch Gerätekennung noch IP-Adresse.",
+      "usageHint": "Wir zählen nur pro Tag und Sprache die erstellten Menüs, die gesendeten Einkäufe und die Rückkehr von einer Woche zur nächsten. Wir zählen auch die geöffneten Bildschirme und die wichtigsten Schritte (Liste, Konto, Warenkorb, Zahlung), ohne deren Inhalt. Diese Zähler enthalten weder Konto noch Gerätekennung noch IP-Adresse.",
       "privacyNote": "Einzelheiten zu den verwendeten Daten und zu Ihren Rechten finden Sie in unserer Datenschutzerklärung.",
       "privacyLink": "Datenschutzerklärung",
       "blocMeals": "Meine Mahlzeiten",

@@ -49,6 +49,7 @@ import { routeDOnglet, ROUTE_MUSCU } from "./onglets";
 import { MARCHE } from '../components/ui/marche';
 import SqueletteDemarrage from '../components/ui/squelettes/SqueletteDemarrage';
 import BandeauHorsConnexion from '../components/ui/BandeauHorsConnexion';
+import { demarrerEcransUsage, noterOnglet } from '../services/ecransUsage';
 
 
 
@@ -208,6 +209,7 @@ const demarrerServicesDifferes = (i18n) => {
   InteractionManager.runAfterInteractions(() => {
     try { startMenusSync(AppState); } catch (e) {}
     try { startMenuReminders(AppState, i18n); } catch (e) {}
+    try { demarrerEcransUsage(AppState); } catch (e) {}
   });
 };
 // Erreurs JavaScript globales : dernière erreur gardée (PL_DERNIERE_ERREUR), gestionnaire précédent conservé.
@@ -528,7 +530,7 @@ export default function App() {
       <DeuxEcrans>
       <MargesCotes>
       <FiletErreur>
-      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); ouvrirMuscuDepuisRepos(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(isAuth === false); demarrerServicesDifferes(i18nApp); ouvrirPartageEnAttente(); }} theme={navTheme}>
+      <NavigationContainer ref={navRef} linking={LIENS} initialState={etatNavSansPrecharges(etatNav.current)} onStateChange={(e) => { etatNav.current = e; noterOnglet(e); }} onReady={() => { ouvrirMenusDepuisLien(); ouvrirOngletApresRechargement(); ouvrirMenusDepuisRappel(); ouvrirMuscuDepuisRepos(); if (!navPreteUneFois.current) { navPreteUneFois.current = true; ouvrirMuscuEnCours(); } consommerDestination(); prechargerOnglets(isAuth === false); demarrerServicesDifferes(i18nApp); ouvrirPartageEnAttente(); try { noterOnglet(navRef.current && navRef.current.getRootState()); } catch (e) {} }} theme={navTheme}>
         <MainNavigator onLogout={surDeconnexion} isAuth={isAuth} />
       </NavigationContainer>
       </FiletErreur>

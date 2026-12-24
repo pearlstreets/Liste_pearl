@@ -22,6 +22,7 @@ import {
   articleDepuisProduit,
 } from '../../../lib/rayons';
 import { prixSurDemande, panierAvecProduit } from '../logiqueAcheter';
+import { noterEtape } from '../../../services/ecransUsage';
 
 const SLUG = 'product_purchase';
 const DUREE_ACHATS_MS = 5 * 60 * 1000;
@@ -175,6 +176,7 @@ export async function ajouterProduit(p, option) {
   // Panier illisible : l'erreur remonte, rien n'est écrit (jamais un panier écrasé).
   await modifierPanier((panier) => ajouterAuPanier(panier, [article]));
   DeviceEventEmitter.emit('CART_UPDATED');
+  noterEtape('article_panier');
   return { ajoute: true };
 }
 
@@ -195,5 +197,6 @@ export async function enregistrerDansPanier(shop, product, { qty = 1, option = n
   });
   if (!suite) return false;
   DeviceEventEmitter.emit('CART_UPDATED');
+  noterEtape('article_panier');
   return true;
 }
