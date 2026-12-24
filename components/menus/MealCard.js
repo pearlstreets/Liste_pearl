@@ -175,6 +175,21 @@ function MealCard({
   // Accompagnement choisi : compté dans les calories affichées.
   const kcalShown = (Number(recipe.kcal) || 0) + (side ? Number(side.kcal) || 0 : 0);
   const nPeople = people > 0 ? people : Math.max(1, Math.round(Number(meal.persons) || 1));
+  const badges =
+    left || meal.batchOf || meal.locked || (meal.cookPersons > meal.persons + 0.01 && !meal.free) ? (
+      <View style={[s.badges, photoHaute && s.tuileBadges]}>
+        {left ? <Badge icon="repeat" label={t('week.leftover')} tone="info" /> : null}
+        {meal.batchOf ? (
+          <Badge icon="checkmark-circle" label={t('week.prepared')} tone="info" />
+        ) : null}
+        {meal.cookPersons > meal.persons + 0.01 && !meal.leftoverOf && !meal.free ? (
+          <Badge icon="people" label={t('week.cookDouble')} tone="accent" />
+        ) : null}
+        {meal.locked ? <Badge icon="lock-closed" label={t('week.locked')} /> : null}
+      </View>
+    ) : null;
+  // Case « Mangé » (jour même et jours passés) : écrite dans le suivi du jour.
+  const mange = <CaseMange meal={meal} recipe={recipe} title={title} side={side} />;
   return (
     <View style={[s.card, photoHaute && s.tuile, style]}>
       {photoHaute ? (
@@ -195,6 +210,10 @@ function MealCard({
                   <Ionicons name="time-outline" size={14} color={T.muted} />
                   <Text style={s.metaTxt} numberOfLines={1}>{dureeTexte(t, recipe.timeMin)}</Text>
                 </View>
+                <View style={s.meta} accessible accessibilityLabel={t('week.persons', { count: nPeople })}>
+                  <Ionicons name="people-outline" size={14} color={T.muted} />
+                  <Text style={s.metaTxt} numberOfLines={1}>{nPeople}</Text>
+                </View>
                 {!recipe.custom ? (
                   <View style={s.meta}>
                     <Ionicons name="flame-outline" size={14} color={T.muted} />
@@ -203,10 +222,6 @@ function MealCard({
                     </Text>
                   </View>
                 ) : null}
-                <View style={s.meta} accessible accessibilityLabel={t('week.persons', { count: nPeople })}>
-                  <Ionicons name="people-outline" size={14} color={T.muted} />
-                  <Text style={s.metaTxt} numberOfLines={1}>{nPeople}</Text>
-                </View>
               </View>
               {!recipe.custom || left ? (
                 <Text style={s.priceLine} numberOfLines={2}>
@@ -220,6 +235,11 @@ function MealCard({
                     {chezVousText}
                   </Text>
                 </View>
+              ) : null}
+              {reasonText ? (
+                <Text style={s.raison} numberOfLines={2}>
+                  {reasonText}
+                </Text>
               ) : null}
             </View>
           </TouchableOpacity>
@@ -306,24 +326,8 @@ function MealCard({
         <Ionicons name="chevron-forward" size={18} color={T.muted} style={s.chevron} />
       </BoutonRessort>
       )}
-      {/* Deux cartes côte à côte : l'espace libre va ici, la case et le bouton restent alignés en bas. */}
-      {photoHaute ? <View style={{ flexGrow: 1 }} /> : null}
-      {/* Case « Mangé » (jour même et jours passés) : écrite dans le suivi du jour. */}
-      <View style={photoHaute ? s.tuileMange : null}>
-        <CaseMange meal={meal} recipe={recipe} title={title} side={side} />
-      </View>
-      {left || meal.batchOf || meal.locked || (meal.cookPersons > meal.persons + 0.01 && !meal.free) ? (
-        <View style={s.badges}>
-          {left ? <Badge icon="repeat" label={t('week.leftover')} tone="info" /> : null}
-          {meal.batchOf ? (
-            <Badge icon="checkmark-circle" label={t('week.prepared')} tone="info" />
-          ) : null}
-          {meal.cookPersons > meal.persons + 0.01 && !meal.leftoverOf && !meal.free ? (
-            <Badge icon="people" label={t('week.cookDouble')} tone="accent" />
-          ) : null}
-          {meal.locked ? <Badge icon="lock-closed" label={t('week.locked')} /> : null}
-        </View>
-      ) : null}
+      {photoHaute ? null : mange}
+      {badges}
       {side ? (
         <TouchableOpacity
           activeOpacity={0.8}
@@ -374,6 +378,8 @@ function MealCard({
           </Text>
         </TouchableOpacity>
       ) : null}
+      {/* Deux cartes côte à côte : l'espace libre va ici, la case et le bouton restent alignés en bas. */}
+      {photoHaute ? <View style={s.tuileMange}>{mange}</View> : null}
       {/* Remplacer visible ; les autres gestes dans la feuille « ⋯ » (onMore). Sans onMore : boutons ronds. */}
       <View style={[s.actions, s.actionsCarte, photoHaute && s.tuileActions]}>
         <Action
@@ -464,8 +470,9 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     backgroundColor: MARCHE.card,
   },
-  tuileMange: { paddingHorizontal: 10, marginBottom: 6 },
-  tuileLigne: { marginHorizontal: 12, flexWrap: 'wrap', rowGap: 6 },
+  tuileMange: { flexGrow: 1, justifyContent: 'flex-end', paddingHorizontal: 10, marginBottom: 6 },
+  tuileBadges: { marginTop: 8, marginBottom: 4 },
+  tuileLigne: { marginHorizontal: 12, marginTop: 8, marginBottom: 0, flexWrap: 'wrap', rowGap: 6 },
   tuileIdee: { flexBasis: '75%' },
   tuileActions: { paddingHorizontal: 6, paddingBottom: 10, paddingTop: 4 },
   free: { padding: 16, backgroundColor: T.card, borderStyle: 'dashed', borderColor: T.brand },
