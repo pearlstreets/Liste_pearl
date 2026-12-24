@@ -576,6 +576,8 @@ export default function DiscoverScreen({
       query: dq,
       filters: {
         group: group || undefined,
+        // une boisson n'est pas une idée de repas : elle reste dans le groupe Boissons, la recherche et les favoris
+        sansBoissons: (mode === 'ideas' || mode === 'season') && !group && !dq.trim(),
         tags,
         favoritesOnly: mode === 'favorites',
         favorites: favFiltre,
@@ -695,6 +697,7 @@ export default function DiscoverScreen({
     const toUseUp = useUp.filter((k) => fridge.includes(k));
     const pf = profile && profile.prefs;
     const filters = {
+      sansBoissons: true,
       maxTimeMin: pf && pf.quick > 0 ? pf.quick : undefined,
       balanced: pf && pf.balanced === true ? true : undefined,
     };
@@ -794,7 +797,7 @@ export default function DiscoverScreen({
       if (key === 'balanced' && !healthOk) continue;
       const opts = {
         query: '',
-        filters: filtersOf[key],
+        filters: { ...filtersOf[key], sansBoissons: true },
         titleOf: (r) => texts.recipeTitle(r.id),
         ingredientNameOf: (k) => texts.ingredientName(k),
       };

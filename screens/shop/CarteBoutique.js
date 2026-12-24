@@ -3,7 +3,7 @@
 // commande et frais. Une donnée inconnue n'est jamais affichée (pas de
 // « 0 € », pas de mode supposé).
 // Infos réelles (minimum, modes) : /users/company/<id>/details, lues au plus
-// 4 à la fois et gardées 5 minutes (lireInfosBoutiqueMemo, useInfosCartesBoutiques).
+// 4 à la fois, gardées 5 minutes et sur le téléphone (lib/modesBoutiques, useInfosCartesBoutiques).
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import ImageCache from '../../components/ui/ImageCache';
@@ -12,41 +12,19 @@ import { Ionicons } from '../../components/ui/IoniconsSens';
 import { RAYON, TAILLES } from '../../components/ui/marche';
 import { THEME } from '../../components/commun/theme';
 import { creerStyles } from '../../components/ui/apparence';
-import { getShopDetails } from '../../services/shops';
-import { lireInfosBoutique } from '../cart/parcours/logique';
+import { Squelette, BlocSquelette } from '../../components/ui/Squelette';
+import { hydraterModes, infosConnues, lireInfosBoutiqueMemo } from '../../lib/modesBoutiques';
 import { avecConcurrence } from '../../lib/limiteConcurrence';
 import { villePaysDrapeau } from '../../lib/adresse';
 
-const INFOS_DUREE_MS = 5 * 60 * 1000;
-const _infosBoutiques = new Map(); // id -> { at, info }
-
-/** Infos réelles d'une boutique (minimum, modes), gardées 5 minutes. Rejette si illisible. */
-export async function lireInfosBoutiqueMemo(id) {
-  const cle = String(id);
-  const deja = _infosBoutiques.get(cle);
-  if (deja && Date.now() - deja.at < INFOS_DUREE_MS) return deja.info;
-  const info = lireInfosBoutique(await getShopDetails(cle));
-  _infosBoutiques.set(cle, { at: Date.now(), info });
-  return info;
-}
-
-/** Infos déjà connues (même anciennes), sans réseau. */
-function infosConnues(ids) {
-  const out = {};
-  (ids || []).forEach((id) => {
-    const e = _infosBoutiques.get(String(id));
-    if (e && e.info) out[String(id)] = e.info;
-  });
-  return out;
-}
-
 /**
- * { [id]: infos } des boutiques demandées, lues quand `actif` (segment visible).
+ * { [id]: infos } des boutiques demandées, lues quand `actif` (segment visible). Infos déjà connues (mémoire
+ * ou téléphone) rendues tout de suite. Absent = lecture en cours ; null = lecture ratée (plus de squelette).
  * Chaque id n'est lu qu'une fois par montage ; aucune mise à jour après démontage.
  */
 export function useInfosCartesBoutiques(ids, actif = true) {
   const cle = (Array.isArray(ids) ? ids : []).filter((id) => id != null && id !== '').map(String).join(',');
-  const [infos, setInfos] = React.useState(() => infosConnues(cle ? cle.split(',') : []));
+  const [lues, setInfos] = React.useState({});
   const demandes = React.useRef(new Set());
   // Monté : une lecture lancée par un rendu précédent arrive quand même (la
   // liste des ids grandit au défilement), jamais après le démontage.
@@ -57,16 +35,21 @@ export function useInfosCartesBoutiques(ids, actif = true) {
     const aLire = cle.split(',').filter((id) => !demandes.current.has(id));
     if (!aLire.length) return;
     aLire.forEach((id) => demandes.current.add(id));
-    avecConcurrence(aLire, 4, async (id) => {
-      let info = null;
-      try { info = await lireInfosBoutiqueMemo(id); } catch { info = null; }
-      // Lecture ratée : l'id pourra être redemandé plus tard.
-      if (!info) { demandes.current.delete(id); return null; }
-      if (monte.current) setInfos((prev) => (prev[id] === info ? prev : { ...prev, [id]: info }));
-      return info;
+    hydraterModes().then(() => {
+      if (!monte.current) return;
+      const connues = infosConnues(aLire);
+      if (Object.keys(connues).length) setInfos((prev) => ({ ...connues, ...prev }));
+      avecConcurrence(aLire, 4, async (id) => {
+        let info = null;
+        try { info = await lireInfosBoutiqueMemo(id); } catch { info = null; }
+        // Lecture ratée : l'id pourra être redemandé plus tard, les infos déjà connues restent.
+        if (!info) demandes.current.delete(id);
+        if (monte.current) setInfos((prev) => (prev[id] === info || (!info && prev[id]) ? prev : { ...prev, [id]: info }));
+        return info;
+      });
     });
   }, [actif, cle]);
-  return infos;
+  return React.useMemo(() => ({ ...infosConnues(cle ? cle.split(',') : []), ...lues }), [cle, lues]);
 }
 
 /**
@@ -74,6 +57,7 @@ export function useInfosCartesBoutiques(ids, actif = true) {
  * favori, onFavori : cœur (masqué sans onFavori). onPress : carte touchable.
  * gauche : élément posé avant la vignette (case à cocher de Comparer).
  * infos : réponse de lireInfosBoutique (modes, minimum), null = inconnues.
+ * modesEnAttente : modes pas encore lus, leurs pastilles sont en squelette (carte compacte).
  * montrerModes / montrerMinimum : afficher ces infos quand elles sont connues.
  * ligneFrais : texte de frais (Comparer, livraison), masqué si vide.
  * enCarte : fond de carte (Boutiques) ; false = en-tête posé dans une carte.
@@ -86,7 +70,7 @@ export function useInfosCartesBoutiques(ids, actif = true) {
 export default function CarteBoutique({
   nom, image, adresse, nbProduits = null, favori = false, onFavori, onPress, gauche = null,
   infos = null, montrerModes = true, montrerMinimum = true, ligneFrais = '', enCarte = true,
-  taille = 64, chevron = false, fmtPrice, style, sousNom = null, compacte = false, apresAdresse = '',
+  taille = 64, chevron = false, fmtPrice, style, sousNom = null, compacte = false, apresAdresse = '', modesEnAttente = false,
 }) {
   const { t, i18n } = useTranslation();
   const { texte: ligneAdresse, drapeau } = adresse ? villePaysDrapeau(adresse, i18n?.language) : { texte: '', drapeau: '' };
@@ -181,7 +165,7 @@ export default function CarteBoutique({
 
   if (!compacte) return <View style={[enCarte ? st.carte : st.entete, style]}>{haut}</View>;
   // Carte compacte : pastilles SOUS l'image, sur toute la largeur, alignées sur le bord gauche de l'image.
-  const pastilles = <PastillesUneLigne nbProduits={nbProduits} modes={modes} minimum={minimum} t={t} />;
+  const pastilles = <PastillesUneLigne nbProduits={nbProduits} modes={modes} minimum={minimum} enAttente={modesEnAttente && !infos} t={t} />;
   return (
     <View style={[enCarte ? st.carte : st.entete, st.carteColonne, style]}>
       <View style={st.haut}>{haut}</View>
@@ -198,7 +182,7 @@ export default function CarteBoutique({
 // pour décider sans aller-retour.
 const ECART_PASTILLES = 6;
 const LARGEUR_ICONE_SEULE = 8 + 12 + 8;
-function PastillesUneLigne({ nbProduits, modes, minimum, t }) {
+function PastillesUneLigne({ nbProduits, modes, minimum, enAttente, t }) {
   const [iconesSeules, setIconesSeules] = React.useState(0); // nb de pastilles de service en icône seule (depuis la droite)
   const largeurs = React.useRef({});
   const largeurLigne = React.useRef(0);
@@ -233,6 +217,12 @@ function PastillesUneLigne({ nbProduits, modes, minimum, t }) {
         <View style={[st.badge, st.pastilleCompacte]} onLayout={mesurer('produits', true)}>
           <Text style={st.badgeTxt} numberOfLines={1}>{t('counts.products', { count: Number(nbProduits) || 0 })}</Text>
         </View>
+      ) : null}
+      {enAttente ? (
+        <Squelette style={st.attente}>
+          <BlocSquelette style={[st.pastilleAttente, { width: 112 }]} />
+          <BlocSquelette style={[st.pastilleAttente, { width: 84 }]} />
+        </Squelette>
       ) : null}
       {modes.map((m, i) => {
         const iconeSeule = i >= modes.length - iconesSeules;
@@ -302,6 +292,9 @@ const st = creerStyles(() => ({
   metaUneLigne: { flexWrap: 'nowrap', overflow: 'hidden' },
   metaSousImage: { marginTop: 8 },
   pastilleCompacte: { paddingVertical: 2, marginRight: ECART_PASTILLES, flexShrink: 0 },
+  // Même hauteur que les vraies pastilles : la carte ne bouge pas quand elles arrivent.
+  attente: { flexDirection: 'row', flexShrink: 1, marginTop: 2 },
+  pastilleAttente: { height: 19, borderRadius: 999, marginRight: ECART_PASTILLES, flexShrink: 1 },
   coeurPetit: { width: 32, height: 32, borderRadius: 16, marginLeft: 0, alignSelf: 'center' },
   colonneDroite: { alignSelf: 'center', alignItems: 'center', marginLeft: 8, flexShrink: 0 },
   chevronBas: { marginTop: 6 },
