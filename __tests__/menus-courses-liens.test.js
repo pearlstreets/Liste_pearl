@@ -1,6 +1,7 @@
 // Menus, Ma Liste et panier : ce qui est déjà parti (liste, panier, achats) n'est jamais redemandé ni doublé, les
 // ingrédients d'un plat remplacé quittent la liste, et seuls les jours à venir comptent dans les courses.
 const mockStore = new Map();
+jest.mock('../services/ecransUsage', () => ({ noterEtape: jest.fn(), useEcran: jest.fn(), viderEcrans: jest.fn() }));
 jest.mock('@react-native-async-storage/async-storage', () => ({
   __esModule: true,
   default: {

@@ -1,6 +1,7 @@
 // Lot 23, chantier « parcours » : acheter les ingrédients, une seule boutique par défaut,
 // mémoire du mode et de l'adresse au panier, prochain vrai créneau, essentiels de Ma Liste.
 const mockStore = {};
+jest.mock('../services/ecransUsage', () => ({ noterEtape: jest.fn(), useEcran: jest.fn(), viderEcrans: jest.fn() }));
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn((k) => Promise.resolve(k in mockStore ? mockStore[k] : null)),
   setItem: jest.fn((k, v) => {

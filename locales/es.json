@@ -1639,7 +1639,7 @@
       "familyShareLabel": "Compartir mi semana con mis allegados",
       "familyShareHint": "Las personas con acceso a su lista ven sus comidas de la semana, nunca su perfil, sus notas ni su presupuesto.",
       "usageLabel": "Medición de uso anónima",
-      "usageHint": "Solo contamos, por día e idioma, los menús generados, las compras enviadas y los regresos de una semana a otra. Estos contadores no contienen cuenta, identificador de dispositivo ni dirección IP.",
+      "usageHint": "Solo contamos, por día e idioma, los menús generados, las compras enviadas y los regresos de una semana a otra. También contamos las pantallas abiertas y los pasos clave (lista, cuenta, cesta, pago), sin su contenido. Estos contadores no contienen cuenta, identificador de dispositivo ni dirección IP.",
       "privacyNote": "El detalle de los datos utilizados y de sus derechos figura en nuestra política de privacidad.",
       "privacyLink": "Política de privacidad",
       "blocMeals": "Mis comidas",

@@ -7,6 +7,7 @@ import { Ligne } from './RemindersSection';
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import { isMenusUsageEnabled, setMenusUsageEnabled } from '../../services/menusUsage';
+import { viderEcrans } from '../../services/ecransUsage';
 import { LEGAL_URLS } from '../../services/config';
 import { T } from './theme';
 import { MARCHE } from '../ui/marche';
@@ -56,6 +57,7 @@ export default function PrivacySection({ connected }) {
   const changeUsage = useCallback((on) => {
     setUsage(on);
     setMenusUsageEnabled(on);
+    if (!on) viderEcrans();
   }, []);
   const exportEnCours = useRef(false);
   const exporter = useCallback(async () => {

@@ -39,6 +39,7 @@ import { enregistrerDansPanier } from "./rayons/useRayons";
 import { favorisVisibles } from "../../lib/boutiquesEnLigne";
 import { ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { usePoigneePage } from "../cart/orders/PoigneePage";
+import { useEcran } from '../../services/ecransUsage';
 
 const ToucheAnimee = Animated.createAnimatedComponent(TouchableOpacity);
 
@@ -76,6 +77,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   const [refreshing, setRefreshing] = React.useState(false);
   const [error, setError] = React.useState(false);
   const [selectedShop, setSelectedShop] = React.useState(null);
+  useEcran('boutique', !!selectedShop);
   const [toast, setToast] = React.useState('');
   // Rebond du bandeau à chaque ajout, même quand il est déjà affiché (faux puis vrai à l'image suivante).
   const [rebond, setRebond] = React.useState(false);

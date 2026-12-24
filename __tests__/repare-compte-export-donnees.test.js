@@ -1,4 +1,5 @@
 // Export de mes données (portabilité) : clés sauvegardées sur le compte, sans les photos.
+jest.mock('../services/ecransUsage', () => ({ noterEtape: jest.fn(), useEcran: jest.fn(), viderEcrans: jest.fn() }));
 jest.mock('react-native', () => ({
   Alert: { alert: jest.fn() },
   Linking: { openURL: jest.fn() },

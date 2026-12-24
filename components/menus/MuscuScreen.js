@@ -43,6 +43,7 @@ import { creerStyles } from '../ui/apparence';
 import { T, TAILLES } from './theme';
 import { RAYON, ESPACE, MARCHE, rondNav, ICONE_NAV } from '../ui/marche';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { useEcran } from '../../services/ecransUsage';
 
 // Volets du segment : trois, pour comprendre l'onglet d'un coup d'œil. Nutrition reste un volet (paramètre de
 // route, « Composer ») mais s'ouvre depuis Aujourd'hui, en page avec retour.
@@ -140,6 +141,13 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
     if (!ouvert && applique) setSurMesure(false);
   }, []);
   const scroll = useRef(null);
+  // Compteurs anonymes : volet affiché, puis page ouverte par-dessus.
+  const commence = started && !onboarding;
+  useEcran('muscu_demarrage', !!ready && !commence, 'muscu');
+  useEcran(`muscu_${tab}`, !!ready && commence, 'muscu');
+  useEcran('muscu_reglages', settings, 'muscu');
+  useEcran('muscu_sur_mesure', surMesure, 'muscu');
+  useEcran('muscu_seance', !!workout, 'muscu');
   const focused = useIsFocused();
   // Bas de page : la barre d'onglets est en dessous de la page (pas par-dessus), une simple marge suffit
   // (avant : hauteur de la barre en plus, grand blanc sous la dernière carte, 16/12).

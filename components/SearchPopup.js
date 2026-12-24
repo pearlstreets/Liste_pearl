@@ -26,6 +26,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { MARCHE, ETATS, SERIF, TAILLES, RAYON, TYPO } from './ui/marche';
 import TexteEquilibre from './ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from './ui/GlisserPourFermer';
+import { useRechercheVide } from '../services/ecransUsage';
 
 
 const RptBtn = ({ onPress, onLongAction, style, children }) => {
@@ -432,6 +433,7 @@ export default function SearchPopup({
   const formatPrice = useMemo(() => fmtPriceProp || ((v) => fmtEuro(v) + ' €'), [fmtPriceProp]);
   const [query, setQuery] = useState(initialQuery || '');
   const [results, setResults] = useState([]);
+  useRechercheVide(visible && !results.length, query);
   // Track items with qty > 0: { [itemId]: { item, qty } }
   const [selectedItems, setSelectedItems] = useState({});
 
