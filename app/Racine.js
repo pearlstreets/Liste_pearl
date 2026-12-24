@@ -164,9 +164,9 @@ const prechargerOnglets = (invite) => {
         navRef.dispatch(CommonActions.preload(nom));
       } catch {}
     }, 1500 + i * 600));
-    // Horaires des boutiques demandés tout de suite : prêts avant l'ouverture de Boutiques.
+    // Boutiques, horaires et modes de réception demandés tout de suite : prêts avant l'ouverture de Boutiques.
     setTimeout(() => {
-      try { require('../lib/shopsCache').prechargerInfosBoutiques().catch(() => {}); } catch {}
+      try { require('../lib/shopsCache').prechargerBoutiques().catch(() => {}); } catch {}
     }, 800);
     // Puis les modules de Menus et Muscu (chargés sans montage, voir MainNavigator).
     setTimeout(() => {

@@ -44,6 +44,10 @@ const ToucheAnimee = Animated.createAnimatedComponent(TouchableOpacity);
 
 // File des écritures de KEY_FAV_SHOPS depuis cet écran (lecture, modification, écriture l'une après l'autre).
 let fileFavorisBoutiques = Promise.resolve();
+// Dernière position GPS lue depuis l'ouverture de l'app : tri et distances justes dès le retour sur l'écran.
+let dernierePosition = null;
+// Attente la plus longue des infos des cartes (squelette) avant d'afficher ce qui est arrivé.
+const ATTENTE_CARTES_MS = 2000;
 
 
 // ── Écran BOUTIQUES : vrais shops Pearl Streets (product_purchase) + produits ──
@@ -95,7 +99,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   // Horaires / position / rayon des boutiques (serveur récent), position de l'utilisateur
   // (GPS déjà autorisé, sinon adresse par défaut), tri par distance et filtre « Ouvert maintenant ».
   const [infos, setInfos] = React.useState(() => peekInfosBoutiques());
-  const [position, setPosition] = React.useState(null); // { latitude, longitude, source: 'gps' | 'adresse' }
+  const [infosFinies, setInfosFinies] = React.useState(() => !!peekInfosBoutiques());
+  const [position, setPosition] = React.useState(() => dernierePosition); // { latitude, longitude, source: 'gps' | 'adresse' }
   const [triProche, setTriProche] = React.useState(true);
   // « Près de moi » touché : position GPS en cours de lecture (puce montrée active).
   const [procheAttente, setProcheAttente] = React.useState(false);
@@ -140,8 +145,12 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     let vivant = true;
     let reseau = false;
     // Horaires gardés sur le téléphone d'abord (affichés tout de suite), le réseau les remplace ensuite.
-    hydrateInfosBoutiques().then((m) => { if (vivant && !reseau && m && m.size) setInfos(m); });
-    loadInfosBoutiques().then((m) => { if (vivant && m && m.size) { reseau = true; setInfos(m); } });
+    hydrateInfosBoutiques().then((m) => { if (vivant && !reseau && m && m.size) { setInfos(m); setInfosFinies(true); } });
+    loadInfosBoutiques().then((m) => {
+      if (!vivant) return;
+      if (m && m.size) { reseau = true; setInfos(m); }
+      setInfosFinies(true);
+    });
     return () => { vivant = false; };
   }, []);
 
@@ -172,7 +181,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
       if (!pos) pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
       const c = pos && pos.coords;
       if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return 'indisponible';
-      setPosition({ latitude: c.latitude, longitude: c.longitude, source: 'gps' });
+      dernierePosition = { latitude: c.latitude, longitude: c.longitude, source: 'gps' };
+      setPosition(dernierePosition);
       return 'ok';
     } catch (e) {
       return 'indisponible';
@@ -205,9 +215,11 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   // Boutiques favorites : même stockage que Comparer et Favoris (KEY_FAV_SHOPS,
   // tableau de noms).
   const [favShops, setFavShops] = React.useState([]);
+  const [favorisLus, setFavorisLus] = React.useState(false);
   const loadFavShops = React.useCallback(async () => {
     try { const raw = await AsyncStorage.getItem(KEY_FAV_SHOPS); const arr = raw ? JSON.parse(raw) : []; setFavShops(Array.isArray(arr) ? arr : []); }
     catch (e) { setFavShops([]); }
+    setFavorisLus(true);
   }, []);
   React.useEffect(() => { if (visible) loadFavShops(); }, [visible, loadFavShops, favTick]);
   // Favoris changés par le compte (autre téléphone, reconnexion) : relus.
@@ -287,11 +299,12 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
 
   // Une seule lecture de la position, quand l'écran est visible et qu'au moins une boutique a des coordonnées.
   const positionLue = React.useRef(false);
+  const [positionFinie, setPositionFinie] = React.useState(() => !!dernierePosition);
   React.useEffect(() => {
     if (!visible || !aPositions || positionLue.current) return;
     positionLue.current = true;
     (async () => {
-      if ((await lirePositionGps(false)) === 'ok') return;
+      if ((await lirePositionGps(false)) === 'ok') { setPositionFinie(true); return; }
       // Sans GPS (refusé ou pas encore demandé) : l'adresse du compte sert au tri.
       try {
         const liste = await fetchAddresses();
@@ -302,6 +315,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
           setPosition((p) => p || { latitude: lat, longitude: lng, source: 'adresse' });
         }
       } catch (e) {}
+      setPositionFinie(true);
     })();
   }, [visible, aPositions, lirePositionGps]);
 
@@ -415,7 +429,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         chevron
         compacte
         taille={76}
-        sousNom={<LigneOuverture boutique={item} />}
+        sousNom={<LigneOuverture boutique={item} enAttente={!infosFinies} />}
+        modesEnAttente={item.id != null && infosShops[String(item.id)] === undefined}
         apresAdresse={libelleDistance(t, kmParId.get(String(item.id)), i18n.language)}
       />
       <View style={shopStyles.carteBoutiqueInfos}>
@@ -463,10 +478,12 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
 
   // Filtres de recherche (boutiques + produits d'une boutique). Insensible à la casse.
   const _q = (s) => String(s || '').toLowerCase().trim();
-  // Infos des boutiques vues à l'écran ; toutes quand un filtre de mode est choisi.
-  const idsAInformer = filtreMode
-    ? (Array.isArray(shops) ? shops : []).map((s) => s && s.id).filter((id) => id != null).map(String).join(',')
-    : idsVus;
+  // Modes de réception : boutiques vues à l'écran d'abord, puis toutes les autres (les pastilles sont prêtes
+  // avant le défilement).
+  const idsAInformer = [...new Set([
+    ...(idsVus ? idsVus.split(',') : []),
+    ...(Array.isArray(shops) ? shops : []).map((s) => s && s.id).filter((id) => id != null).map(String),
+  ])].join(',');
   const infosShops = useInfosCartesBoutiques(idsAInformer ? idsAInformer.split(',') : [], visible);
   // Puces de mode gardées une fois apparues : les infos se relisent à chaque filtre (toutes les
   // boutiques au choix d'un mode) et arrivaient vides un instant, la rangée perdait une puce puis la
@@ -503,6 +520,18 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     return { lignesTriees: triees, kmParId: km };
   }, [boutiquesCherchees, favorisSeuls, filtreMode, favShops, infosShops, triProche, position, ouvertSeul, aHoraires]);
   const filteredShops = lignesTriees.map((l) => l.boutique);
+  // Cartes montrées complètes d'un coup : squelette tant que horaires, position, favoris et modes des premières
+  // cartes manquent, 2 s au plus (ensuite chaque info manquante garde son propre squelette dans la carte).
+  const [pret, setPret] = React.useState(false);
+  const completes = shops.length > 0 && infosFinies && favorisLus && (positionFinie || !aPositions)
+    && filteredShops.slice(0, 5).every((b) => !b || b.id == null || infosShops[String(b.id)] !== undefined);
+  React.useEffect(() => { if (completes) setPret(true); }, [completes]);
+  React.useEffect(() => {
+    if (pret || !visible || !shops.length) return undefined;
+    const minuteur = setTimeout(() => setPret(true), ATTENTE_CARTES_MS);
+    return () => clearTimeout(minuteur);
+  }, [pret, visible, shops.length]);
+  const enAttente = loading || (!error && shops.length > 0 && !pret && !completes);
   const procheActif = triProche && !!position && position.source === 'gps';
   const filtreActif = !!qRecherche || favorisSeuls || !!filtreMode || (ouvertSeul && aHoraires);
   // Un filtre dont la donnée a disparu (plus aucun favori) est relâché.
@@ -551,7 +580,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         </View>
       )}
 
-      {!loading && !error && shops.length > 0 ? (
+      {!enAttente && !error && shops.length > 0 ? (
         <View style={shopStyles.searchWrap}>
           {chercheEnCours ? (
             <ActivityIndicator size="small" color={THEME.faint} style={shopStyles.searchSpin}
@@ -574,7 +603,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         </View>
       ) : null}
 
-      {!loading && !error && shops.length > 0 && puces.length > 0 ? (
+      {!enAttente && !error && shops.length > 0 && puces.length > 0 ? (
         <ScrollView ref={pucesRef} horizontal showsHorizontalScrollIndicator={false} style={shopStyles.pucesWrap}
           contentContainerStyle={shopStyles.puces} keyboardShouldPersistTaps="handled"
           onLayout={(e) => { pucesVue.current.largeur = e.nativeEvent.layout.width; }}
@@ -601,12 +630,10 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         </ScrollView>
       ) : null}
 
-      {loading ? (
+      {enAttente ? (
         <View>
           <SqueletteRechercheBoutiques />
-          <View style={{ paddingTop: 16 }}>
-            <SqueletteBoutiques />
-          </View>
+          <SqueletteBoutiques />
         </View>
       ) : error ? (
         <View style={shopStyles.center}>
@@ -633,7 +660,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
           initialNumToRender={5}
           maxToRenderPerBatch={5}
           windowSize={7}
-          extraData={[favShops, infosShops, position, infos, recherche]}
+          extraData={[favShops, infosShops, position, infos, infosFinies, recherche]}
           contentContainerStyle={filteredShops.length ? { padding: TAILLES.marge, paddingTop: 4, paddingBottom: 40 } : { flexGrow: 1, padding: TAILLES.marge }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={BRAND} />}
           keyboardShouldPersistTaps="handled"

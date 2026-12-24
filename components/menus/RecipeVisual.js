@@ -18,6 +18,7 @@ const ICONE = {
   entree: 'leaf-outline',
   dessert: 'ice-cream-outline',
   'petit-dejeuner': 'cafe-outline',
+  boisson: 'cafe-outline',
 };
 
 const Zoom = memo(function Zoom({ source, children }) {

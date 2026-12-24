@@ -3,6 +3,7 @@ import { View, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { THEME } from '../../components/commun/theme';
 import { creerStyles } from '../../components/ui/apparence';
+import { Squelette, BlocSquelette } from '../../components/ui/Squelette';
 import { etatOuverture, formatDistance, horsZone } from '../../lib/shopsCache';
 
 // Couleurs de l'horaire (demande du 14/12) : vert si ouvert, rouge si fermé.
@@ -18,11 +19,12 @@ function libelleOuverture(t, etat) {
 }
 
 // Horaire d'une carte boutique, sous le nom : petit rond de couleur puis le texte, sans cadre.
-export function LigneOuverture({ boutique }) {
+// enAttente : horaires pas encore reçus, un trait gris de même hauteur tient la place.
+export function LigneOuverture({ boutique, enAttente = false }) {
   const { t } = useTranslation();
   const etat = etatOuverture(boutique);
   const lib = libelleOuverture(t, etat);
-  if (!lib) return null;
+  if (!lib) return enAttente ? <Squelette style={styles.attente}><BlocSquelette style={styles.attenteTrait} /></Squelette> : null;
   const couleur = etat.ouvert ? VERT_OUVERT : ROUGE_FERME;
   return (
     <View style={styles.ouverture}>
@@ -62,6 +64,8 @@ const styles = creerStyles(() => ({
   ligne: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 6, gap: 8 },
   // Même taille que l'adresse (13), en semi-gras.
   ouverture: { flexDirection: 'row', alignItems: 'center', marginTop: 3 },
+  attente: { height: 17, justifyContent: 'center', marginTop: 3 },
+  attenteTrait: { height: 13, width: '62%' },
   rond: { width: 7, height: 7, borderRadius: 3.5, marginRight: 6, flexShrink: 0 },
   ouvertureTxt: { fontSize: 14, fontWeight: '500', flexShrink: 1 },
   meta: { fontSize: 12, fontWeight: '600', color: THEME.muted, fontVariant: ['tabular-nums'] },

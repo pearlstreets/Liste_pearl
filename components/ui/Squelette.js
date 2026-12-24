@@ -61,30 +61,41 @@ const Texte = ({ ligne, police, largeur, style }) => (
 // Largeurs typiques des vrais textes (noms de boutique, pastille « N produits »).
 const NOMS = ['42%', '78%', '56%', '68%', '50%', '72%'];
 const PASTILLES = [86, 72, 86, 88, 80, 86];
+const FILTRES = [132, 104, 124];
 
 /**
- * Liste des boutiques : copie de la carte de ShopsScreen (photo 64, nom 16,
- * adresse 13, pastille « N produits » et chevron, cœur rond 44 en haut à droite).
+ * Liste des boutiques : copie de la carte de ShopsScreen (photo 76, nom 17, horaire et adresse 14, cœur 32
+ * et flèche à droite, pastilles sous la photo), avec la rangée de filtres au-dessus.
  */
 export function SqueletteBoutiques({ nombre = 6 }) {
   const opacite = usePulsation();
   return (
-    <Animated.View style={{ opacity: opacite, paddingHorizontal: TAILLES.marge, paddingTop: 4 }}
+    <Animated.View style={{ opacity: opacite, paddingHorizontal: TAILLES.marge }}
       accessibilityRole="progressbar" accessibilityState={{ busy: true }}>
+      <View style={s.filtres}>
+        {FILTRES.map((l) => <Bloc key={l} style={[s.filtre, { width: l }]} />)}
+      </View>
       {Array.from({ length: nombre }).map((_, i) => (
         <View key={i} style={s.carteBoutique}>
-          <Bloc style={s.photo} />
-          <View style={{ flex: 1 }}>
-            <Texte ligne={19} police={16} largeur={NOMS[i % NOMS.length]} />
-            <Texte ligne={15.5} police={13} largeur="94%" style={{ marginTop: 2 }} />
-            <View style={s.rangeePastille}>
-              <Bloc style={[s.pastille, { width: PASTILLES[i % PASTILLES.length] }]} />
+          <View style={s.hautBoutique}>
+            <Bloc style={s.photo} />
+            <View style={{ flex: 1 }}>
+              <Texte ligne={20} police={16} largeur={NOMS[i % NOMS.length]} />
+              <Texte ligne={17} police={13} largeur="62%" style={{ marginTop: 3 }} />
+              <Texte ligne={17} police={13} largeur="80%" style={{ marginTop: 3 }} />
+            </View>
+            <View style={s.colonneBoutique}>
+              <Bloc style={s.rond} />
               <View style={s.zoneChevron}>
                 <Bloc style={s.chevron} />
               </View>
             </View>
           </View>
-          <Bloc style={s.rond} />
+          <View style={s.rangeePastille}>
+            <Bloc style={[s.pastille, { width: PASTILLES[i % PASTILLES.length] }]} />
+            <Bloc style={[s.pastille, { width: 112 }]} />
+            <Bloc style={[s.pastille, { width: 84 }]} />
+          </View>
         </View>
       ))}
     </Animated.View>
@@ -148,14 +159,18 @@ export function SqueletteComparer({ nombre = 3 }) {
 const s = creerStyles(() => ({
   // Gris bien visible sur le fond clair (pas de blocs presque blancs).
   bloc: { backgroundColor: selonMode(MARCHE.border, MARCHE.subtle), borderRadius: 6 },
-  // Mêmes mesures que shopStyles.card / cover / badgeRow / badge / favBtn de ShopsScreen.
-  carteBoutique: { flexDirection: 'row', alignItems: 'center', backgroundColor: MARCHE.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: MARCHE.border },
-  photo: { width: 64, height: 64, flexShrink: 0, borderRadius: 12, marginRight: 12 },
-  rangeePastille: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 },
-  pastille: { height: 22, borderRadius: RAYON.pilule },
-  zoneChevron: { width: 18, height: 18, alignItems: 'center', justifyContent: 'center' },
+  // Mêmes mesures que shopStyles.puces / carteBoutique de ShopsScreen et la carte compacte de CarteBoutique.
+  filtres: { flexDirection: 'row', marginBottom: 12, overflow: 'hidden' },
+  filtre: { height: 36, borderRadius: RAYON.puce, marginRight: 8, flexShrink: 0 },
+  carteBoutique: { backgroundColor: MARCHE.card, borderRadius: RAYON.carte, padding: 16, marginBottom: 8, borderWidth: 1, borderColor: MARCHE.border },
+  hautBoutique: { flexDirection: 'row', alignItems: 'center' },
+  colonneBoutique: { alignItems: 'center', marginLeft: 8, flexShrink: 0 },
+  photo: { width: 76, height: 76, flexShrink: 0, borderRadius: 12, marginRight: 16 },
+  rangeePastille: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
+  pastille: { height: 19, borderRadius: RAYON.pilule, marginRight: 6, flexShrink: 1 },
+  zoneChevron: { width: 18, height: 18, marginTop: 6, alignItems: 'center', justifyContent: 'center' },
   chevron: { width: 8, height: 14, borderRadius: 3 },
-  rond: { flexShrink: 0, width: TAILLES.icone, height: TAILLES.icone, borderRadius: TAILLES.icone / 2, marginLeft: 12, alignSelf: 'flex-start' },
+  rond: { flexShrink: 0, width: 32, height: 32, borderRadius: 16 },
   // Mêmes mesures que prodStyles.card / cardHead / shopIcon / metaChip / picked / stepper / addMoreBtn / totalsBox de ProductsScreen.
   carteComparer: { backgroundColor: MARCHE.card, borderRadius: RAYON.carte, padding: 16, marginHorizontal: TAILLES.marge, marginTop: 12, borderWidth: 1, borderColor: MARCHE.border },
   tete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
