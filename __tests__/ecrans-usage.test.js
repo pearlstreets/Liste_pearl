@@ -153,3 +153,14 @@ test('app quittée : dernier écran noté une fois, puis envoi', async () => {
     { g: 'sortie', n: 'profil' },
   ]);
 });
+
+test('file pleine : un écran ouvert pendant un envoi n’est pas perdu', async () => {
+  for (let i = 0; i < 50; i++) e.noterEtape('article_liste');
+  await poser();
+  global.fetch = jest.fn(async () => {
+    await Promise.all([e.noterEtape('commande_ouverte'), e.noterEtape('commande_payee')]);
+    return { status: 204 };
+  });
+  await e.envoyerEcrans();
+  expect(file()).toEqual(['etape:commande_ouverte', 'etape:commande_payee']);
+});

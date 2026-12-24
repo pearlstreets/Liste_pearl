@@ -129,7 +129,7 @@ function BandeauAnnuler({ toast, onHide, bottom, t }) {
 // écran vide). defilerVersPied : compteur, chaque hausse fait défiler jusqu'à elle.
 const LISTE_VIDE = [];
 const CACHE_VUE = { display: 'none' };
-const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0, onOuvrirBoutique }) => {
+const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defilerVersPied = 0, onOuvrirBoutique }) => {
   const { t, i18n } = useTranslation();
   const { fmtPrice, currency } = useCurrency();
   const navigation = useNavigation();
@@ -220,7 +220,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
   const [addProductSearch, setAddProductSearch] = React.useState('');
   // Vue affichée : 'panier' ou 'commandes' (Mes commandes, ouverte par le lien en haut du panier).
   const [vue, setVue] = React.useState('panier');
-  useEcran('mes_commandes', vue === 'commandes', 'acheter');
+  useEcran(vue === 'commandes' ? 'mes_commandes' : 'panier', actif, 'acheter');
   // Historique, détail et suivi live des commandes (une seule instance : le
   // relevé livraison 30 s et le suivi 5 s du détail vivent ici).
   const mesCommandes = useCommandes(t);
@@ -677,7 +677,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
     if (Date.now() - focusCommandesRef.current > 3000) loadOrders();
     if (veutConfirmerRef.current) {
       veutConfirmerRef.current = false;
-      planifier(() => { setPopup(null); setEtape('livraison'); setConfirmVisible(true); }, 450);
+      planifier(() => { noterEtape('commande_ouverte'); setPopup(null); setEtape('livraison'); setConfirmVisible(true); }, 450);
     }
   }, [isAuth, loadOrders]);
 
@@ -1750,6 +1750,7 @@ const CartScreen = ({ isAuth, integre = false, pied = null, defilerVersPied = 0,
       price: p.price || 0, shop: g.shop, shopId: g.companyId, productId: p.id, companyId: g.companyId,
       image: p.image || '', category: g.category || 'product_purchase',
     };
+    noterEtape('article_panier');
     await modifierPanier((base) => ajouterAuPanier(base, [ligne]), {
       cocher: (sel, panier) => {
         const idx = positionArticle(panier, ligne);

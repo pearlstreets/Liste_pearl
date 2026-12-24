@@ -827,8 +827,9 @@ export default function ListScreen() {
     // Dernier article ajouté : montré à l'écran (jamais caché sous le bouton du bas).
     const dernier = ajouts[ajouts.length - 1];
     if (dernier && dernier.name) aMontrerRef.current = { nom: nomNormalise(dernier.name), n: 0 };
+    const jamaisAjoute = listeVide && historiqueRef.current.length === 0;
     noterHistorique(ajouts.map(a => a.name));
-    noterArticleListe(listeVide);
+    noterArticleListe(jamaisAjoute);
     if (fete) feterAjout(ajouts);
   };
   // Ajout fait par la personne : un seul « plop » et une seule vibration, même pour plusieurs articles.

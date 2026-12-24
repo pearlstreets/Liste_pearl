@@ -113,7 +113,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
   // Rayons ouverts depuis les Favoris : leur fermeture rouvre les Favoris, sur la même rubrique.
   const [rayonsDepuisFavoris, setRayonsDepuisFavoris] = React.useState(false);
   const [favVue, setFavVue] = React.useState(null);
-  useEcran(segment, !!segment, ROUTE_ACHETER);
+  useEcran(segment, !!segment && !surPanier, ROUTE_ACHETER); // le Panier se déclare lui-même (CartScreen : panier ou mes commandes)
   useEcran('favoris', favVisible);
   useEcran('rayons', rayonsVisible);
   const retourFavoris = React.useRef(null);
@@ -351,7 +351,7 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
         <View style={[styles.pane, !surPanier && styles.cache]}>
           <FiletErreur>
             <FocusDuSegment actif={surPanier}>
-              <CartScreen integre isAuth={isAuth} pied={aAcheter} defilerVersPied={versAAcheter} onOuvrirBoutique={panierVersBoutique} />
+              <CartScreen integre actif={surPanier} isAuth={isAuth} pied={aAcheter} defilerVersPied={versAAcheter} onOuvrirBoutique={panierVersBoutique} />
             </FocusDuSegment>
           </FiletErreur>
           <RejouerMesCommandes />

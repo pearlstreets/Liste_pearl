@@ -55,11 +55,15 @@ function programmer() {
   }, ECRANS_DELAI_MS);
 }
 
+let enVol = 0; // évènements en cours d'envoi, en tête de file
 function noter(g, n) {
   if (!valide({ g, n })) return Promise.resolve();
   return enFile(async () => {
     if (!(await isMenusUsageEnabled())) return;
-    await ecrire([...(await lire()), { g, n }].slice(-ECRANS_MAX));
+    const q = [...(await lire()), { g, n }];
+    // File pleine : ce qui sort par la tête n'est plus à retirer après l'envoi.
+    enVol = Math.max(0, enVol - Math.max(0, q.length - ECRANS_MAX));
+    await ecrire(q.slice(-ECRANS_MAX));
     programmer();
   });
 }
@@ -67,7 +71,7 @@ function noter(g, n) {
 /** Étape clé : premier article, recherche vide, inscription, panier, paiement. */
 export const noterEtape = (nom) => noter('etape', nom);
 
-/** Articles ajoutés à la liste. `listeVide` : aucun article avant ; le premier n'est compté qu'une fois. */
+/** Articles ajoutés à la liste. `listeVide` : aucun article avant, ni dans l'historique ; le premier n'est compté qu'une fois. */
 export async function noterArticleListe(listeVide) {
   await noterEtape('article_liste');
   try {
@@ -104,12 +108,16 @@ export function envoyerEcrans() {
   envoi = (async () => {
     try {
       if (!(await isMenusUsageEnabled())) return;
-      const lot = await enFile(lire);
+      const lot = await enFile(async () => {
+        const q = await lire();
+        enVol = q.length;
+        return q;
+      });
       if (!lot || !lot.length) return;
       const code = await poster(lot);
       // 400 et 413 : renvoyer le même lot ne servirait à rien.
       if (!((code >= 200 && code < 300) || code === 400 || code === 413)) return;
-      await enFile(async () => ecrire((await lire()).slice(lot.length)));
+      await enFile(async () => ecrire((await lire()).slice(enVol)));
     } catch {
       // Jamais d'erreur visible.
     } finally {
