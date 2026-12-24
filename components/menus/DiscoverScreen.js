@@ -1320,8 +1320,8 @@ export default function DiscoverScreen({
     ) : null;
   }
 
-  const sansSugBarre = mode !== 'ideas' || !!q || nFiltres > 0;
   // Barre unique : la saisie filtre la liste (130 ms après la dernière frappe), la flèche pose la question.
+  // Ses suggestions (« Recettes avec ce que j'ai »…) restent toujours affichées, filtre ou onglet choisi compris.
   const barre = (
     <View style={s.head}>
       {/* Carte héros sombre : surtitre, titre, puis la barre dans une pilule semi-transparente. */}
@@ -1338,7 +1338,7 @@ export default function DiscoverScreen({
         >
           {t('discover.title')}
         </Text>
-        <View style={[s.heroChamp, sansSugBarre ? null : { paddingBottom: 10 }]}>
+        <View style={[s.heroChamp, { paddingBottom: 10 }]}>
           <BarreDemander
             domaine="recettes"
             onOpenRecipe={onOpenRecipe}
@@ -1347,8 +1347,6 @@ export default function DiscoverScreen({
             icone="search"
             // court : jamais coupé par l'icône photo, sans chiffre qui contredirait le total des filtres
             placeholder={t('fix3.rechercherRecette', 'Rechercher une recette')}
-            // filtres actifs : les résultats filtrés juste sous la barre, sans rangée de questions au-dessus
-            sansSuggestions={sansSugBarre}
           />
         </View>
       </View>

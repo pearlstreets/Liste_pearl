@@ -74,7 +74,6 @@ function BarreRecettes({
   onChangeValeur,
   placeholder,
   icone,
-  sansSuggestions,
 }) {
   const t = useT();
   const m = useMenus();
@@ -187,7 +186,7 @@ function BarreRecettes({
       <Demander
         domaine="recettes"
         placeholder={placeholder || t('demander.placeholderRecettes')}
-        suggestions={sansSuggestions ? null : suggestions}
+        suggestions={suggestions}
         local={local}
         ia={ia}
         langue={langue}
@@ -321,7 +320,7 @@ function BarreMuscu({ style, onOuvert, sombre }) {
 /**
  * Barre « Demander ». domaine : 'recettes' | 'muscu'. onOpenRecipe : ouvre la fiche d'une recette (recettes).
  * Recettes, barre unique de l'écran : valeur + onChangeValeur font du même champ la recherche par mots-clés
- * (la flèche envoie la phrase à l'assistant) ; placeholder, icone et sansSuggestions l'habillent.
+ * (la flèche envoie la phrase à l'assistant) ; placeholder et icone l'habillent.
  */
 export default function BarreDemander({
   domaine,
@@ -331,7 +330,6 @@ export default function BarreDemander({
   onChangeValeur,
   placeholder,
   icone,
-  sansSuggestions,
   onOuvert,
   sombre,
 }) {
@@ -344,7 +342,6 @@ export default function BarreDemander({
       onChangeValeur={onChangeValeur}
       placeholder={placeholder}
       icone={icone}
-      sansSuggestions={sansSuggestions}
     />
   );
 }
