@@ -25,6 +25,7 @@ beforeAll(() => {
     meta: require('../data/menus/gen/meta.js'),
     hdr: require('../data/menus/gen/hdr.js'),
     loaders: require('../data/menus/gen/loaders.js'),
+    monde: { meta: require('../data/menus/monde/meta.js'), loaders: require('../data/menus/monde/loaders.js') },
   });
   resetMenusCache();
   catalog = getCatalog();
