@@ -38,6 +38,10 @@ import BandeSemaine from './semaine/BandeSemaine';
 import MedaillesMenus from './semaine/MedaillesMenus';
 import PastillesSemaine from './semaine/PastillesSemaine';
 import Entree from './semaine/Entree';
+import JourRepas from './semaine/JourRepas';
+import ApportsJour from './semaine/ApportsJour';
+import { repasDesCreneaux, rangeesRepas, repasTousFaits } from '../../lib/menus/bandeRepas';
+import { useRangeeSens } from './muscu/kit';
 import useElanMenus from './semaine/useElanMenus';
 import CarteReprise from './CarteReprise';
 import {
@@ -202,53 +206,6 @@ export function headcountFor(profile, day, slot) {
   return Math.max(1, adults + (cantine ? 0 : children));
 }
 
-// Jours écrits en entier en arabe : plus petits, pour tenir dans le rond.
-const ARABE = /[\u0600-\u06ff]/;
-
-const DayPill = React.memo(function DayPill({
-  d,
-  selected,
-  count,
-  today,
-  alert,
-  onPress,
-  label,
-  a11y,
-}) {
-  return (
-    <TouchableOpacity
-      activeOpacity={0.85}
-      onPress={() => onPress(d)}
-      accessibilityRole="button"
-      accessibilityLabel={a11y}
-      accessibilityState={{ selected }}
-      style={s.pill}
-    >
-      <View style={[s.pillRond, selected && s.pillOn]}>
-        <Text
-          style={[s.pillTxt, ARABE.test(label) && s.pillTxtArabe, selected && { color: MARCHE.surAccent }]}
-          numberOfLines={1}
-        >
-          {label}
-        </Text>
-        {today && !selected ? <View style={s.today} /> : null}
-        {alert ? <View style={s.pillAlert} /> : null}
-      </View>
-      <View style={s.pillDots}>
-        {(count > 2 ? [0, 1, 2] : [0, 1]).map((i) => (
-          <View
-            key={i}
-            style={[
-              s.pillDot,
-              i < count && { backgroundColor: T.brand },
-            ]}
-          />
-        ))}
-      </View>
-    </TouchableOpacity>
-  );
-});
-
 export default function WeekScreen({
   navigation,
   onOpenRecipe,
@@ -274,7 +231,10 @@ export default function WeekScreen({
 }) {
   const t = useT();
   // Petit écran : en-tête et pied resserrés, le premier repas reste visible sans défiler.
-  const compact = useWindowDimensions().height < 700;
+  const fenetre = useWindowDimensions();
+  const compact = fenetre.height < 700;
+  // Deux repas côte à côte ; petit écran ou grands caractères : l'un sous l'autre, en pleine largeur.
+  const deuxColonnes = fenetre.width >= 360 && !(fenetre.fontScale > 1.25);
   const m = useMenus();
   const { plan, busy, genError, texts, recipeById, ingredients, lang } = m;
   const todayIdx = plan ? dayIndexIn(plan.weekStart) : -1;
@@ -615,6 +575,7 @@ export default function WeekScreen({
   // Accueil vivant : élan lu dans le suivi, entrée en cascade une fois par jour, boucles seulement à l'écran ;
   // « réduire les animations » (ou réglage pas encore lu) : rien ne bouge.
   const elan = useElanMenus({ plan, costs });
+  const rangee = useRangeeSens(); // jours et titre du jour : de droite à gauche en arabe
   // Reprise après une absence : « Bon retour ! N jours sans menu », les jours qui restent recomposés.
   const [repriseOccupe, setRepriseOccupe] = useState(false);
   const reprendre = useCallback(
@@ -1255,7 +1216,7 @@ export default function WeekScreen({
   };
   calendrierRef.current = ajouterAuCalendrier;
 
-  const renderMeal = (meal) => {
+  const renderMeal = (meal, enPaire) => {
     if (!meal) return null;
     const recipe = meal.recipeId ? recipeById.get(meal.recipeId) : null;
     const price = costs[meal.key];
@@ -1304,7 +1265,8 @@ export default function WeekScreen({
         sideIdea={idea}
         sideIdeaTitle={idea ? texts.recipeTitle(idea.id) : ''}
         onAddSide={idea ? () => m.setMealSide(meal.key, idea.id) : undefined}
-        style={badKeys.has(meal.key) ? s.cardInBad : null}
+        photoHaute={enPaire ? 128 : 160}
+        style={badKeys.has(meal.key) ? s.cardInBad : enPaire ? s.mealPaire : null}
       />
     );
     if (!badKeys.has(meal.key)) return card;
@@ -1318,6 +1280,21 @@ export default function WeekScreen({
       </View>
     );
   };
+
+  // Repas du jour choisi : deux plats qui se suivent côte à côte, le reste (repas libre, alerte) en pleine largeur.
+  const repasAffiches = () =>
+    rangeesRepas(
+      [cur.matin, cur.midi, cur.soir],
+      (meal) => deuxColonnes && !meal.free && !badKeys.has(meal.key) && !!recipeById.get(meal.recipeId)
+    ).map((r) =>
+      r.length === 1 ? (
+        renderMeal(r[0])
+      ) : (
+        <View key={r[0].key} style={[s.paire, rangee]}>
+          {r.map((meal) => renderMeal(meal, true))}
+        </View>
+      )
+    );
 
   // ── Accueil : héros Ce soir ──
   // Une seule action pleine : Cuisiner (mode cuisine du repas), Reprendre si la cuisine est commencée,
@@ -1573,61 +1550,30 @@ export default function WeekScreen({
             {warn && warn.code !== 'over_budget' ? (
               <ErrorBox text={t(`week.warn.${warn.code}`)} />
             ) : null}
-            <View style={s.pills}>
+            <View style={[s.pills, rangee]}>
               {days.map((dd) => {
-                const count = [dd.matin, dd.midi, dd.soir].filter(
-                  (x) => x && (x.recipeId || x.free)
-                ).length;
+                const repas = repasDesCreneaux(dd);
+                const date = dateDuRepas(plan.weekStart, dd.day);
                 return (
-                  <DayPill
+                  <JourRepas
                     key={dd.day}
                     d={dd.day}
+                    nombre={repas.length}
+                    fait={repasTousFaits(repas, elan.suivi, date)}
                     selected={dd.day === day}
-                    count={count}
                     today={dd.day === todayIdx}
                     alert={badDays.has(dd.day)}
                     onPress={setDay}
                     label={t(`days.short.${dd.day}`)}
-                    a11y={t(`days.long.${dd.day}`)}
+                    a11y={`${t(`days.long.${dd.day}`)}, ${t('history.meals', { count: repas.length })}`}
                   />
                 );
               })}
             </View>
-            <Text style={[s.dayTitle, compact && s.dayTitleCompact]} numberOfLines={1}>{t(`days.long.${day}`)}</Text>
-            {totals[day] && totals[day].meals > 0 && totals[day].members.length > 0 ? (
-              <Text style={s.dayNutri}>
-                {totals[day].members.length <= 4
-                  ? [t('kcalInfo.dayHeader')]
-                      .concat(
-                        totals[day].members.map((p) =>
-                          t('kcalInfo.dayPerson', {
-                            name: (p.name || '').trim() || t('nutri.person', { n: p.n }),
-                            kcal: p.kcal,
-                            protein: p.protein,
-                            targetKcal: p.targetKcal,
-                            targetProtein: p.targetProtein,
-                          })
-                        )
-                      )
-                      .join('\n')
-                  : t('kcalInfo.dayHousehold', totals[day].household)}
-              </Text>
-            ) : totals[day] && totals[day].meals > 0 ? (
-              <Text style={s.dayNutri}>
-                {t('kcalInfo.day', { kcal: totals[day].kcal, protein: totals[day].protein })}
-                {totals[day].target
-                  ? `\n${t('kcalInfo.dayTarget', {
-                      kcal: totals[day].target.kcal,
-                      protein: totals[day].target.protein,
-                    })}`
-                  : ''}
-              </Text>
-            ) : null}
+            <ApportsJour titre={t(`days.long.${day}`)} jour={totals[day]} t={t} />
 
             {busy ? <TexteEquilibre style={s.composing}>{t('week.composing')}</TexteEquilibre> : null}
-            {renderMeal(cur.matin)}
-            {renderMeal(cur.midi)}
-            {renderMeal(cur.soir)}
+            {repasAffiches()}
             {!cur.matin && !cur.midi && !cur.soir ? (
               <TexteEquilibre style={s.none}>{t('week.noMeal')}</TexteEquilibre>
             ) : null}
@@ -2108,44 +2054,10 @@ const s = creerStyles(() => ({
   },
   bannerTxt: { flex: 1, fontSize: 13, color: ETATS.alerte.texte, fontWeight: '600', marginHorizontal: 8 },
   bannerAct: { fontSize: 13, fontWeight: '600', color: ETATS.alerte.texte, textDecorationLine: 'underline' },
-  pills: { flexDirection: 'row', marginTop: 12, gap: 4 },
-  // Jour en rond verrouillé (largeur = hauteur), points des repas en dessous ; jour actif plein vert fluo.
-  pill: { flex: 1, minWidth: 0, alignItems: 'center' },
-  pillRond: {
-    width: TAILLES.boutonPetit,
-    height: TAILLES.boutonPetit,
-    minWidth: TAILLES.boutonPetit,
-    borderRadius: TAILLES.boutonPetit / 2,
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 1,
-    backgroundColor: T.card,
-    borderWidth: 1,
-    borderColor: T.border,
-  },
-  pillOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
-  pillTxt: { ...TYPO.boutonPetit, alignSelf: 'stretch', textAlign: 'center', color: T.muted },
-  pillTxtArabe: { fontSize: 12 },
-  pillDots: { flexDirection: 'row', marginTop: 5 },
-  pillDot: {
-    width: 5,
-    height: 5,
-    borderRadius: 2.5,
-    flexShrink: 0,
-    backgroundColor: T.border,
-    marginHorizontal: 1.5,
-  },
-  today: {
-    position: 'absolute',
-    top: 2,
-    right: 2,
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    flexShrink: 0,
-    backgroundColor: T.brand,
-  },
+  // Jours : même présentation que la semaine de Sport (JourRepas).
+  pills: { flexDirection: 'row' },
+  paire: { flexDirection: 'row', alignItems: 'stretch', gap: 10 },
+  mealPaire: { flex: 1, minWidth: 0 },
   alert: {
     backgroundColor: T.dangerSoft,
     borderRadius: RAYON.carte,
@@ -2179,27 +2091,6 @@ const s = creerStyles(() => ({
     paddingVertical: 8,
   },
   badHeadTxt: { flex: 1, marginLeft: 8, fontSize: 13, fontWeight: '600', color: T.danger },
-  pillAlert: {
-    position: 'absolute',
-    top: 1,
-    left: 1,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    flexShrink: 0,
-    backgroundColor: T.danger,
-  },
-  dayTitle: {
-    fontSize: 20,
-    fontWeight: '800',
-    fontStyle: 'italic',
-    letterSpacing: -0.2,
-    lineHeight: 28,
-    color: T.ink,
-    marginTop: 12,
-    marginBottom: 8,
-  },
-  dayTitleCompact: { fontSize: 18, marginTop: 8, marginBottom: 4 },
   composing: { fontSize: 13, color: T.muted, marginBottom: 8, fontWeight: '600' },
   countRow: {
     flexDirection: 'row',
@@ -2226,7 +2117,6 @@ const s = creerStyles(() => ({
     paddingHorizontal: 16,
   },
   addBtnTxt: { color: T.ink, ...TYPO.boutonPetit, marginLeft: 8, flexShrink: 1 },
-  dayNutri: { fontSize: 13, color: T.muted, marginBottom: 8, lineHeight: 17 },
   none: { fontSize: 15, color: T.muted, textAlign: 'center', paddingVertical: 16 },
   bar: {
     paddingHorizontal: TAILLES.marge,

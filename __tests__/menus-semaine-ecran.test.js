@@ -36,6 +36,9 @@ jest.mock('../components/menus/muscu/useMouvementReduit', () => ({ __esModule: t
 jest.mock('../components/menus/semaine/HerosCeSoir', () => ({ __esModule: true, default: 'HerosCeSoir', useCuisineEnCours: () => null }));
 jest.mock('../components/menus/semaine/RondsSemaine', () => 'RondsSemaine');
 jest.mock('../components/menus/semaine/BandeSemaine', () => 'BandeSemaine');
+jest.mock('../components/menus/semaine/JourRepas', () => 'JourRepas');
+jest.mock('../components/menus/semaine/ApportsJour', () => 'ApportsJour');
+jest.mock('../components/menus/muscu/kit', () => ({ useRangeeSens: () => null }));
 jest.mock('../components/menus/semaine/MedaillesMenus', () => 'MedaillesMenus');
 jest.mock('../components/menus/semaine/PastillesSemaine', () => 'PastillesSemaine');
 jest.mock('../components/menus/semaine/Entree', () => 'Entree');
