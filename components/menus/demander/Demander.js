@@ -9,6 +9,7 @@ import useT from '../useT';
 import Barre from './Barre';
 import Feuille from './Feuille';
 import useDemande from './useDemande';
+import { PopupFormulesHost } from '../pearlOne/PopupFormules';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
@@ -84,6 +85,7 @@ export default function Demander({
         titreIdees={titreIdees}
       />
       <Feuille visible={!!etat && !masque} onClose={fermer} titre={etat ? etat.question : ''}>
+        <PopupFormulesHost />
         {etat && etat.phase === 'charge' ? (
           <View style={s.centre}>
             <ActivityIndicator size="small" color={T.ink} />

@@ -10,6 +10,8 @@ import Bouton from '../demander/Bouton';
 import LignesRecettes from '../demander/LignesRecettes';
 import useT from '../useT';
 import usePhotoIA from './usePhotoIA';
+import { PopupFormulesHost } from '../pearlOne/PopupFormules';
+import { lireDroitsPearlOne } from '../../../services/pearlOne';
 import { Mention, CarteAbonnement, ChoixPhoto, Analyse, MessageErreur, MessageRefus } from './Commun';
 import { clesDepuisNoms, recettesAvecIngredients } from '../../../lib/menus/demanderRecettes';
 import { freeKeyOf } from '../../../lib/menus/myRecipes';
@@ -53,15 +55,23 @@ function Resultat({ donnees, lexique, noms, contexte, fridge, setFridge, onVoir,
   const plus = () => lignes.length < MAX_LIGNES && setLignes((l) => [...l, nouvelle('')]);
 
   const chercher = () => {
-    const { cles } = resoudre();
+    const { cles, groupes } = resoudre();
     setFait({});
     try {
       if (!cles.length) throw new Error('aucun');
-      setRecettes(recettesAvecIngredients(cles, contexte()));
+      setRecettes(recettesAvecIngredients(cles, contexte(), groupes));
     } catch {
       setRecettes({ cle: 'rep.frigoRien', params: {}, actions: [], meta: {}, vide: true });
     }
   };
+  // Ingrédients reconnus : les recettes viennent tout de suite, sans autre appui.
+  const chercherRef = useRef(chercher);
+  chercherRef.current = chercher;
+  useEffect(() => {
+    if (!donnees.ingredients.length) return undefined;
+    const id = setTimeout(() => chercherRef.current(), 50); // laisse la liste s'afficher avant le calcul
+    return () => clearTimeout(id);
+  }, [donnees]);
   const ajouterFrigo = async () => {
     if (ajoute) return;
     const r = resoudre();
@@ -182,10 +192,17 @@ export default function FrigoPhoto({
   useEffect(() => {
     if (!visible) reinitialiser();
   }, [visible, reinitialiser]);
+  // Abonnement pris (ou offert) depuis la dernière lecture : statut relu à l'ouverture, sans le cache de 6 h.
+  const membreRef = useRef(membre);
+  membreRef.current = membre;
+  useEffect(() => {
+    if (visible && !membreRef.current) lireDroitsPearlOne({ forcer: true }).catch(() => null);
+  }, [visible]);
   const abonnement = !membre || (etat.phase === 'erreur' && etat.raison === 'pearl_one_requis');
 
   return (
     <Feuille clavier visible={visible} onClose={onClose} titre={t('photo.titreFrigo')}>
+      <PopupFormulesHost />
       <View style={{ paddingBottom: 6 }}>
         {abonnement ? (
           <CarteAbonnement texte={t('photo.abonnementFrigo')} />

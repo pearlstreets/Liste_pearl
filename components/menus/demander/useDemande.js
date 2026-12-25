@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { interrogerAssistant } from '../../../services/assistantIA';
 import { estPearlOne } from '../../../services/pearlOne';
 import { questionPropre } from '../../../lib/menus/demanderIA';
+import { reponseExacte } from '../../../lib/menus/ingredientsExacts';
 
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -57,7 +58,9 @@ export default function useDemande({ domaine, local, ia, langue, membre }) {
           vide: !!rep.vide,
           avertir: !!rep.avertir,
         };
-        if (membre && !intention.vide) {
+        // Ingrédients cités (« pâtes steak haché ») : la réponse exacte du moteur local est gardée telle quelle.
+        const exacte = reponseExacte(intention, rep);
+        if (membre && !intention.vide && !exacte) {
           const prep = ia(intention, rep);
           const r = await interrogerAssistant({
             domaine,
@@ -82,7 +85,7 @@ export default function useDemande({ domaine, local, ia, langue, membre }) {
             // abonnement expiré côté serveur : on relit le statut pour que l'écran suive
             if (r.raison === 'pearl_one_requis') estPearlOne({ forcer: true }).catch(() => null);
           }
-        } else if (!membre && intention.ouverte) {
+        } else if (!membre && !exacte && intention.ouverte) {
           resultat.note = 'upsell';
         }
         if (actuel()) setEtat({ phase: 'ok', question, resultat });

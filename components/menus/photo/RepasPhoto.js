@@ -9,6 +9,7 @@ import Feuille from '../demander/Feuille';
 import Bouton from '../demander/Bouton';
 import useT from '../useT';
 import usePhotoIA from './usePhotoIA';
+import { PopupFormulesHost } from '../pearlOne/PopupFormules';
 import { Mention, CarteAbonnement, ChoixPhoto, Analyse, MessageErreur, MessageRefus } from './Commun';
 import {
   lignesRepas,
@@ -151,6 +152,7 @@ export default function RepasPhoto({
 
   return (
     <Feuille clavier visible={visible} onClose={onClose} titre={t('photo.titreRepas')}>
+      <PopupFormulesHost />
       <View style={{ paddingBottom: 6 }}>
         {abonnement ? (
           <CarteAbonnement texte={t('photo.abonnementRepas')} onSaisie={saisie} />
