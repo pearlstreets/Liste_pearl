@@ -65,7 +65,14 @@ export default function ExerciseDetail({ exId: demande, visible, onClose, footer
   );
 
   return (
-    <Sheet visible={visible && !!ex} onClose={onClose} title={ex ? exName(ex.id) : ''} full footer={footer}>
+    <Sheet
+      visible={visible && !!ex}
+      onClose={onClose}
+      title={ex ? exName(ex.id) : ''}
+      full
+      footer={footer}
+      cle={exId}
+    >
       {ex ? (
         <View style={{ paddingBottom: 16 }}>
           {avant ? (
