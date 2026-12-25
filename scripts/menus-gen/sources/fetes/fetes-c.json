@@ -1,0 +1,537 @@
+{
+ "gb/christmas-pudding-fruits-secs-rhum": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gb/mince-pies-fruits-secs-epices": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gb/christmas-cake-anglais-pate-amande": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "de/lebkuchen-pain-epices-nuremberg": {
+  "fetes": [
+   "noel",
+   "saint-nicolas"
+  ],
+  "role": "dessert"
+ },
+ "de/pfeffernuesse-petits-fours-poivre-glaces": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "se/pepparkakor-biscuits-epices-suedois": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "no/riskrem-riz-creme-sauce-rouge": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "nl/kerststol-brioche-noel-pate-amande": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gb/trifle-framboises-creme-vanille": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gb/shortbread-ecossais-beurre": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "stollen-maison": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "at/vanillekipferl-croissants-amande-vanille": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "dk/risalamande-riz-amandes-sauce-cerises": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "dk/aebleskiver-boules-cardamome-confiture": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "no/krumkake-gaufrettes-roulees-cardamome-chantilly-framboises": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fi/joulutorttu-etoiles-feuilletees-pruneaux-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "buche-de-noel-chocolat": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/kouglof-alsacien-raisins-rhum-amandes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gb/dinde-de-noel-anglaise-gravy": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "gb/honey-glazed-ham-moutarde-clous": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "de/gaensebraten-oie-rotie-pommes": {
+  "fetes": [
+   "noel",
+   "saint-martin"
+  ],
+  "role": "plat"
+ },
+ "de/kartoffelsalat-mit-wuerstchen-reveillon": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "se/julskinka-jambon-noel-moutarde-chapelure": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "no/ribbe-poitrine-porc-croustillante-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "no/pinnekjott-cotes-agneau-salees-vapeur": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "fi/joulukinkku-jambon-noel-finlandais": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "se/kottbullar-sauce-creme-airelles": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "dk/flaeskesteg-roti-porc-couenne-chou-rouge": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "gb/roast-beef-yorkshire-puddings-gravy": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "gb/boeuf-wellington-rumsteck-champignons": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "gb/pigs-in-blankets-chipolatas-bacon": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "gb/roast-potatoes-anglaises-croustillantes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "gb/farce-sauge-oignon-anglaise": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "gb/cranberry-sauce-orange": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "gb/bread-sauce-anglaise-clou-girofle": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "gb/choux-bruxelles-bacon-chataignes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "gb/panais-rotis-miel-anglais": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "de/kartoffelkloesse-quenelles-pomme-de-terre": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "de/rotkohl-chou-rouge-pommes-allemand": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "de/kartoffelsalat-souabe-bouillon": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "dk/brunede-kartofler-pommes-de-terre-caramel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "fi/lanttulaatikko-gratin-rutabaga-navet": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "fi/rosolli-salade-betterave-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "se/janssons-frestelse-gratin-anchois": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "is/laufabraud-pain-feuille-noel-islandais": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "de/gluehwein-vin-chaud-marche-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "dk/boernegloegg-gloegg-sans-alcool-danois": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "se/glogg-sans-alcool-suedois-epices-raisins-amande": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "fi/alkoholiton-glogi-finlandais-myrtille": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "eggnog-lait-de-poule-rhum": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "se/lussekatter-brioches-safran-sainte-lucie": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "be/cramique-adapte-brioche-raisins": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "se/risgrynsgrot-porridge-riz-lait-cannelle-suedois": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "se/smorgastarta-gateau-sandwich-saumon-crevettes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "se/gravlax-saumon-sauce-moutarde-aneth": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "no/gravlaks-saumon-marine-aneth-sauce-moutarde": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "ie/saumon-fume-irlandais-brown-bread-beurre-citron": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fondue-savoyarde": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ch/fondue-neuchateloise-gruyere-emmental-vin-blanc": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "nl/oliebollen-beignets-hollandais-raisins-pomme": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "nl/pepernoten-petites-noix-saint-nicolas": {
+  "fetes": [
+   "saint-nicolas"
+  ],
+  "role": "dessert"
+ },
+ "be/speculoos-maison-biscuits-cassonade-epices": {
+  "fetes": [
+   "saint-nicolas"
+  ],
+  "role": "dessert"
+ },
+ "de/weckmann-bonhomme-brioche-saint-martin": {
+  "fetes": [
+   "saint-martin",
+   "saint-nicolas"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "ch/dreikoenigskuchen-couronne-rois-suisse": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "dk/fastelavnsboller-brioches-carnaval-creme": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "fi/laskiaispulla-brioche-carnaval-finlandaise": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "se/semlor-brioches-cardamome-amande-creme": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "gb/hot-cross-buns-epices-raisins": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "gb/simnel-cake-paques-pate-amande": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "de/osterlamm-agneau-pascal-genoise": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "ch/zopf-tresse-suisse-beurre-dimanche": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "gb/cotelettes-agneau-sauce-menthe-petits-pois-pommes-de-terre": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "is/lambalaeri-islandais-gigot-agneau-pommes-de-terre-caramelisees": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "fr/gigot-agneau-flageolets-ail-thym-sante": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "gb/toffee-apples-pommes-amour": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "dessert"
+ },
+ "gb/soul-cakes-biscuits-toussaint": {
+  "fetes": [
+   "halloween",
+   "jour-des-morts"
+  ],
+  "role": "dessert"
+ },
+ "gb/parkin-gateau-avoine-gingembre": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "dessert"
+ },
+ "ie/barmbrack-cake-raisins-secs-orange": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "dessert"
+ },
+ "ie/corned-beef-and-cabbage-saumure": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "plat"
+ },
+ "ie/bacon-and-cabbage-petit-sale-sauce-persil": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "plat"
+ },
+ "ie/irish-stew-agneau-pommes-de-terre-carottes": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "plat"
+ },
+ "ie/beef-and-guinness-stew-boeuf-stout-carottes": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "plat"
+ },
+ "ie/colcannon-puree-chou-vert-oignons-nouveaux": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "accompagnement"
+ },
+ "ie/champ-puree-oignons-nouveaux-beurre": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "accompagnement"
+ },
+ "ie/soda-bread-irlandais-bicarbonate": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "accompagnement"
+ },
+ "ie/porter-cake-irlandais-raisins-secs-epices": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "dessert"
+ },
+ "de/zimtsterne-etoiles-cannelle-amandes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gb/gigot-agneau-roti-anglais-sauce-menthe": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ }
+}

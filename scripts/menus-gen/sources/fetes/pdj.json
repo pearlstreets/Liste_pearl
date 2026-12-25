@@ -1,0 +1,443 @@
+{
+ "us/granola-chocolat-noisette-croustillant": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/granola-coco-amande": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/granola-noix-de-pecan-sirop-erable": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/granola-pomme-cannelle": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/granola-sale-aux-graines": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/granola-sans-sucre-ajoute-banane": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/corn-flakes-maison-polenta": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/riz-souffle-chocolat-petit-dejeuner": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/cereales-croustillantes-riz-souffle-miel": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/boules-de-cereales-chocolat-maison": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/overnight-oats-chocolat": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/overnight-oats-pomme-cannelle": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/overnight-oats-cafe": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/baked-oats-banane": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/baked-oats-myrtilles": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/baked-oats-facon-carrot-cake": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/smoothie-bowl-fraise": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/smoothie-bowl-tropical": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/smoothie-bowl-vert-epinards-kiwi": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/tartines-beurre-de-cacahuete-banane": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "us/oeufs-florentine-epinards-hollandaise": {
+  "fetes": [
+   "brunch",
+   "paques",
+   "nouvel-an",
+   "saint-valentin",
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "us/oeufs-royale-saumon-fume-hollandaise": {
+  "fetes": [
+   "brunch",
+   "paques",
+   "nouvel-an",
+   "saint-valentin",
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "us/french-toast-farci-fraises-fromage-frais": {
+  "fetes": [
+   "brunch",
+   "saint-valentin",
+   "anniversaire",
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "us/cookies-petit-dejeuner-banane-avoine": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "gb/porridge-poire-amande": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "gb/porridge-coco-mangue": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "gb/porridge-chocolat-banane": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "gb/porridge-sale-oeuf-au-plat": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "gb/champignons-creme-sur-toast": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "entree"
+ },
+ "gb/beans-on-toast-haricots-tomate": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "gb/flapjacks-anglais-avoine-golden-syrup": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "ch/muesli-croustillant-four": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "ch/muesli-fruits-secs-sans-cuisson": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "ch/creme-budwig-suisse": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "cn/xiao-mi-zhou-bouillie-millet-courge": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "pe/quinua-con-leche-pomme-cannelle": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "jp/pancakes-souffles-japonais": {
+  "fetes": [
+   "brunch",
+   "chandeleur",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "es/porras-madrilenes-beignets-spirale": {
+  "fetes": [
+   "brunch",
+   "carnaval"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "ar/medialunas-argentines-croissants-sucres": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "nl/hagelslag-tartines-beurre-chocolat": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "it/tartines-ricotta-figues-miel": {
+  "fetes": [
+   "brunch",
+   "roch-hachana"
+  ],
+  "role": "entree"
+ },
+ "fr/croissants-aux-amandes-maison": {
+  "fetes": [
+   "brunch",
+   "anniversaire",
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "fr/compote-pommes-poires-sans-sucre-ajoute": {
+  "fetes": [],
+  "role": "petit-dejeuner"
+ },
+ "mimosa-orange-vin-petillant": {
+  "fetes": [
+   "brunch",
+   "nouvel-an",
+   "anniversaire",
+   "paques"
+  ],
+  "role": "boisson"
+ },
+ "bellini-peche-vin-petillant": {
+  "fetes": [
+   "brunch",
+   "saint-valentin",
+   "anniversaire"
+  ],
+  "role": "boisson"
+ },
+ "jus-orange-presse-maison": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "boisson"
+ },
+ "salade-fruits-frais-menthe": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "entree"
+ },
+ "oeufs-mimosa-yaourt": {
+  "fetes": [
+   "brunch",
+   "paques"
+  ],
+  "role": "entree"
+ },
+ "quiche-lorraine": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "quiche-saumon-poireaux": {
+  "fetes": [
+   "brunch",
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "quiche-poireaux-chevre": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "omelette-fines-herbes-salade": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "shakshuka-oeufs-tomates": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "us/oeufs-benedicte-jambon-sauce-hollandaise": {
+  "fetes": [
+   "brunch",
+   "paques",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "oeufs-cocotte-epinards-creme": {
+  "fetes": [
+   "brunch",
+   "paques"
+  ],
+  "role": "entree"
+ },
+ "fr/oeufs-cocotte-saumon-fume-ciboulette-sante": {
+  "fetes": [
+   "brunch",
+   "paques",
+   "saint-valentin"
+  ],
+  "role": "entree"
+ },
+ "ie/oeufs-brouilles-saumon-fume-pain-brun-irlandais": {
+  "fetes": [
+   "brunch",
+   "saint-patrick"
+  ],
+  "role": "plat"
+ },
+ "gb/full-english-breakfast-saucisses-oeufs-beans": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "gb/bubble-and-squeak-chou-pommes-de-terre-bacon-oeuf": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "us/hash-browns-galettes-pommes-de-terre-rapees": {
+  "fetes": [
+   "brunch",
+   "hanoucca"
+  ],
+  "role": "accompagnement"
+ },
+ "gb/kedgeree-haddock-riz-curry-oeufs": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "au/smashed-avo-avocat-ecrase-feta-oeuf-poche-pain-grille": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "bagel-saumon-cream-cheese": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "us/breakfast-burrito-oeufs-bacon-pommes-de-terre-cheddar": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "us/pancakes-americains-epais-sirop-erable": {
+  "fetes": [
+   "brunch",
+   "chandeleur",
+   "carnaval",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "pancakes-moelleux-banane": {
+  "fetes": [
+   "brunch",
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "us/dutch-baby-crepe-soufflee-four-citron-sucre": {
+  "fetes": [
+   "brunch",
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "be/gaufres-de-liege-sucre-perle": {
+  "fetes": [
+   "brunch",
+   "chandeleur",
+   "carnaval",
+   "saint-nicolas"
+  ],
+  "role": "dessert"
+ },
+ "pain-perdu-cannelle": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "dessert"
+ },
+ "us/cinnamon-rolls-brioches-cannelle-glacage": {
+  "fetes": [
+   "brunch",
+   "noel",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "us/banana-bread-cake-banane-cannelle": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "dessert"
+ },
+ "gb/scones-creme-fraiche-confiture": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "dessert"
+ },
+ "fr/pain-epices-miel-maison": {
+  "fetes": [
+   "noel",
+   "saint-nicolas",
+   "roch-hachana"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "gb/drop-scones-ecossais-confiture": {
+  "fetes": [
+   "brunch",
+   "chandeleur"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "by/syrniki-bielorusses-galettes-fromage-blanc": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "ru/oladyi-beignets-kefir-smetana-confiture": {
+  "fetes": [
+   "brunch",
+   "carnaval"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "br/pao-de-queijo-petits-pains-fromage-tapioca": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "aperitif"
+ }
+}

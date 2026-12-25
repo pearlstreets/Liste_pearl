@@ -2068,7 +2068,7 @@
     },
     "discover": {
       "title": "Recepten",
-      "countBadge": "16.000+ recepten",
+      "countBadge": "17.000+ recepten",
       "searchPlaceholder": "Een gerecht, een ingrediënt...",
       "modes": {
         "ideas": "Ideeën",
@@ -2108,7 +2108,7 @@
         "budget": "Klein budget",
         "balanced": "Gebalanceerd"
       },
-      "barPlaceholder": "Zoek in 16.000+ recepten",
+      "barPlaceholder": "Zoek in 17.000+ recepten",
       "filters": {
         "title": "Filters",
         "button": "Filters ({{n}})",
@@ -7782,6 +7782,58 @@
       "attenteTitre": "Week nu niet beschikbaar",
       "horsLigne": "Controleer uw verbinding en probeer het opnieuw.",
       "occupe": "Probeer het later opnieuw."
+    },
+    "fetes": {
+      "titre": "Feestmenu's",
+      "intro": "Kies een feest: we stellen een volledige maaltijd voor, van borrelhapje tot dessert.",
+      "repas": "Onze volledige maaltijd",
+      "autre": "Een andere maaltijd",
+      "bientot": "Binnenkort",
+      "videTitre": "Geen recepten voor u",
+      "videTexte": "De recepten voor dit feest passen niet bij uw diëten of allergieën.",
+      "nom": {
+        "noel": "Kerst",
+        "nouvel-an": "Oud en nieuw",
+        "epiphanie": "Driekoningen, koningentaart",
+        "nouvel-an-lunaire": "Maannieuwjaar",
+        "chandeleur": "Lichtmis",
+        "carnaval": "Carnaval",
+        "saint-valentin": "Valentijnsdag",
+        "saint-patrick": "St. Patrick’s Day",
+        "paques": "Pasen",
+        "ramadan": "Ramadan",
+        "aid": "Suikerfeest en Offerfeest",
+        "pessah": "Pesach",
+        "hanoucca": "Chanoeka",
+        "roch-hachana": "Rosj Hasjana",
+        "diwali": "Diwali",
+        "holi": "Holi",
+        "norouz": "Noroez",
+        "saint-jean": "Midzomer",
+        "halloween": "Halloween",
+        "jour-des-morts": "Dag van de Doden",
+        "thanksgiving": "Thanksgiving",
+        "mi-automne": "Midherfstfeest",
+        "saint-martin": "Sint-Maarten",
+        "saint-nicolas": "Sinterklaas",
+        "anniversaire": "Verjaardag",
+        "brunch": "Brunch"
+      },
+      "role": {
+        "aperitif": "Borrelhapje",
+        "entree": "Voorgerecht",
+        "plat": "Hoofdgerecht",
+        "dessert": "Dessert"
+      },
+      "roles": {
+        "petit-dejeuner": "Ontbijt",
+        "aperitif": "Borrelhapjes",
+        "entree": "Voorgerechten",
+        "plat": "Hoofdgerechten",
+        "accompagnement": "Bijgerechten",
+        "dessert": "Desserts",
+        "boisson": "Dranken"
+      }
     }
   },
   "counts": {

@@ -1,0 +1,57 @@
+{
+ "fr/roses-des-sables-chocolat": {
+  "fetes": [
+   "anniversaire",
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "fr/caramels-mous-beurre-sale": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/guimauve-maison-vanille": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/moka-genoise-creme-beurre-cafe": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/tarte-au-chocolat-ganache": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/pastis-landais-brioche-rhum": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "fr/brioche-feuilletee-maison": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "fr/croissants-pur-beurre-maison": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "de/spritzgebaeck-biscuits-spritz-poche": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ }
+}

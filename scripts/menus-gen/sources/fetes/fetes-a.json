@@ -1,0 +1,531 @@
+{
+ "fr/toasts-foie-gras-chutney-figues-pain-epices": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fr/blinis-saumon-fume-creme-ciboulette": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fr/verrines-avocat-crevettes-citron-vert": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fr/verrines-betterave-chevre-frais-noix": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fr/tartines-fete-chevre-miel-noix": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fr/tartines-saumon-fume-beurre-aneth": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fr/camembert-roti-au-four-a-tremper": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fr/feuilletes-escargots-beurre-persille": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fr/buche-salee-saumon-fume-fromage-frais": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fr/foie-gras-poele-pommes-caramelisees": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/huitres-sauce-mignonnette-echalote": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/huitres-gratinees-au-champagne": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/coquilles-saint-jacques-gratinees-normande": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/veloute-de-chataignes-creme": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/veloute-potimarron-chataignes": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/plateau-de-fruits-de-mer-mayonnaise": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/langouste-mayonnaise-court-bouillon": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/carpaccio-saint-jacques-citron-vert": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/mousse-de-foies-de-volaille-cognac": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/dinde-de-noel-farcie-aux-marrons": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "fr/chapon-roti-farci-champignons": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "fr/oie-de-noel-rotie-aux-pommes": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/pintade-aux-champignons-creme-cognac": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/cailles-farcies-aux-raisins": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/boudin-blanc-aux-pommes": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/homard-thermidor": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/langouste-grillee-beurre-ail": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/roti-chevreuil-sauce-grand-veneur": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/jambon-roti-glace-au-miel-moutarde": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/saumon-en-croute-feuilletee-epinards": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/roti-de-veau-orloff": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/fagots-de-haricots-verts-au-lard": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "fr/puree-de-celeri-rave-aux-marrons": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "fr/marrons-braises-petits-oignons": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "fr/poelee-de-champignons-ail-persil": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "fr/raclette-charcuterie-pommes-de-terre": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/fondue-bourguignonne": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/mont-dor-au-four-pommes-de-terre": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/gougeres-bourguignonnes-comte": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "feuilletes-chevre-miel": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "rillettes-thon-ciboulette-toasts": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "tartinade-saumon-fume-fromage-blanc": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "tartinade-betterave-chevre-noix": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "foie-gras-mi-cuit-maison": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "escargots-de-bourgogne": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "be/vol-au-vent-poulet-boulettes-champignons": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "bisque-de-homard": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "tartare-de-saumon": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "se/gravlax-saumon-sauce-moutarde-aneth": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "soupe-oignon-gratinee": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/oeufs-cocotte-saumon-fume-ciboulette-sante": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "carpaccio-betterave-poire-chevre": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "it/carpaccio-boeuf-roquette-parmesan": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "souffle-fromage-salade": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "magret-canard-a-l-orange": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "gb/boeuf-wellington-rumsteck-champignons": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fondue-savoyarde": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ch/fondue-neuchateloise-gruyere-emmental-vin-blanc": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "tournedos-rossini": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "lotte-a-l-armoricaine": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "confit-de-canard-maison": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "pommes-sarladaises-cuisse-canard": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "gratin-dauphinois-salade": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "pommes-duchesse": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "pommes-dauphines": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "chou-rouge-pommes-pommes-de-terre": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "choux-bruxelles-roties-miel-noix": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "buche-de-noel-chocolat": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "vacherin-glace-vanille-framboise": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "truffes-chocolat-cacao": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "fr/nougat-glace-miel-fruits-secs-coulis": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "fr/mont-blanc-meringue-creme-marrons-chantilly": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "fr/gateau-ardechois-creme-marrons": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "fr/reine-de-saba-chocolat-amandes": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "fr/charlotte-chocolat-mousse-biscuits-cuillere": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "mousse-chocolat-noir": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ }
+}

@@ -52,3 +52,12 @@ module.exports = {
     },
   },
 };
+
+// Ingrédients des repas de fête et des petits déjeuners (24/12/2026)
+Object.assign(module.exports, require('./ingredients-fetes.js'));
+
+// Ingrédients des grands classiques manquants (25/12/2026)
+Object.assign(module.exports, require('./ingredients-classiques.js'));
+
+// Seconde vague de classiques (25/12/2026)
+Object.assign(module.exports, require('./ingredients-classiques-2.js'));

@@ -1,0 +1,455 @@
+{
+ "it/baccala-fritto-napolitain-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "it/insalata-di-rinforzo-chou-fleur-napolitaine": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "it/crostini-toscans-foies-volaille": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "it/cotechino-e-lenticchie-nouvel-an": {
+  "fetes": [
+   "nouvel-an",
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "it/cappone-al-forno-herbes-pommes-de-terre": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "it/abbacchio-al-forno-romain-paques": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "it/timballo-pates-four-sauce-viande": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "it/struffoli-napolitains-miel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "it/panforte-de-sienne-fruits-secs": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "it/ricciarelli-de-sienne-amandes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "it/zeppole-saint-joseph-creme": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "it/castagnole-carnaval-italien": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "it/chiacchiere-bugnes-italiennes-carnaval": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "it/frittelle-venitiennes-raisins-carnaval": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "it/colomba-de-paques-italienne": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "it/pastiera-napolitaine-ble-ricotta": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "it/casatiello-napolitain-paques": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "aperitif"
+ },
+ "it/pizza-di-scarola-napolitaine": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "it/fave-dei-morti-amandes-toussaint": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "dessert"
+ },
+ "it/pan-dei-morti-cacao-raisins": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "dessert"
+ },
+ "es/langostinos-plancha-gros-sel": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "es/sopa-de-galets-escudella-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "es/canelones-san-esteban-viandes-roties": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "es/besugo-al-horno-pommes-de-terre": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "es/pavo-relleno-navideno-dinde-farcie": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "es/lombarda-navidena-pommes-pignons": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "es/polvorones-andalous-amandes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "es/turron-chocolat-riz-souffle": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "es/roscon-de-reyes-espagnol": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "es/mona-de-pascua-oeufs": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "es/hornazo-salamanque-porc-chorizo": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "es/potaje-de-vigilia-pois-chiches-morue": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "es/huesos-de-santo-toussaint": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "dessert"
+ },
+ "es/panellets-catalans-pignons-patate-douce": {
+  "fetes": [
+   "jour-des-morts",
+   "halloween"
+  ],
+  "role": "dessert"
+ },
+ "es/coca-de-sant-joan-fruits-confits": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "dessert"
+ },
+ "pt/bacalhau-da-consoada-morue-choux": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "pt/cabrito-assado-chevreau-pommes-de-terre": {
+  "fetes": [
+   "paques",
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "pt/rabanadas-noel-portugaises": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "pt/aletria-vermicelles-sucres-cannelle": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "pt/filhos-portugaises-potiron-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "pt/folar-de-pascoa-oeufs-portugais": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "pt/rissois-crevettes-portugais": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "aperitif"
+ },
+ "mt/imbuljuta-tal-qastan-chataignes-cacao": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "mt/figolli-biscuits-paques-maltais": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "tortellini-in-brodo": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "it/vitello-tonnato-sauce-thon-capres": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "lasagnes-bolognaise": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "panettone-maison": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "nougat-blanc-amandes-pistaches": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "turron-de-jijona": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "buche-de-noel-chocolat": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "salade-clementines-kiwis-grenade-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "it/torta-pasqualina-ligure-epinards-ricotta-oeufs": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "entree"
+ },
+ "suppli-romains": {
+  "fetes": [
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "aperitif"
+ },
+ "gambas-al-ajillo": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "es/calamares-a-la-plancha-calamars-ail-persil-citron": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "aperitif"
+ },
+ "agneau-asado-espagnol": {
+  "fetes": [
+   "noel",
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "es/ensaladilla-rusa-thon-oeuf": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "es/torrijas-semaine-sainte-miel": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "es/bunuelos-de-viento-sucre": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "dessert"
+ },
+ "croquetas-de-jambon": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "chou-rouge-pommes-pommes-de-terre": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "pt/bacalhau-a-bras-oeufs-olives": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "pt/bacalhau-com-natas-gratine": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "pt/bacalhau-a-gomes-de-sa-oignons-oeufs-olives": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "pt/polvo-a-lagareiro-pommes-de-terre-ecrasees": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "pt/bolinhos-de-bacalhau-persil": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "pt/sonhos-beignets-portugais-sucre-cannelle": {
+  "fetes": [
+   "noel",
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "pt/arroz-doce-citron-cannelle": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "pt/caldo-verde-chou-chourico": {
+  "fetes": [
+   "nouvel-an",
+   "saint-jean"
+  ],
+  "role": "entree"
+ },
+ "pt/cataplana-algarve-palourdes-gambas-chourico": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "pt/bolo-rei-adapte-couronne-brioche-fruits-confits-noix": {
+  "fetes": [
+   "noel",
+   "epiphanie"
+  ],
+  "role": "dessert"
+ }
+}

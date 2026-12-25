@@ -1,0 +1,81 @@
+{
+ "hu/bejgli-roule-noix-hongrois": {
+  "fetes": [
+   "noel",
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "dk/kransekage-anneaux-amande": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "dk/brunsviger-brioche-cassonade": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "dk/flodeboller-tetes-guimauve-chocolat": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "is/kleinur-beignets-torsades-islandais": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "is/vinarterta-gateau-pruneaux-cardamome": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gb/dundee-cake-ecossais-amandes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "it/pandoro-veronais-maison": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "it/cavallucci-siennois-noix-anis": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "pt/azevias-chaussons-pois-chiches": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fi/porkkanalaatikko-gratin-carottes-riz": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "ru/pryaniki-pain-epices-miel-glaces": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "pl/faworki-chrust-beignets-croustillants": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ }
+}

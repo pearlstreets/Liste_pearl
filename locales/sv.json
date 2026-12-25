@@ -2068,7 +2068,7 @@
     },
     "discover": {
       "title": "Recept",
-      "countBadge": "16 000+ recept",
+      "countBadge": "17 000+ recept",
       "searchPlaceholder": "En maträtt, en ingrediens...",
       "modes": {
         "ideas": "Idéer",
@@ -2108,7 +2108,7 @@
         "budget": "Liten budget",
         "balanced": "Balanserat"
       },
-      "barPlaceholder": "Sök bland 16 000+ recept",
+      "barPlaceholder": "Sök bland 17 000+ recept",
       "filters": {
         "title": "Filter",
         "button": "Filter ({{n}})",
@@ -7782,6 +7782,58 @@
       "attenteTitre": "Veckan är inte tillgänglig just nu",
       "horsLigne": "Kontrollera anslutningen och försök igen.",
       "occupe": "Försök igen lite senare."
+    },
+    "fetes": {
+      "titre": "Högtidsmenyer",
+      "intro": "Välj en högtid så föreslår vi en hel måltid, från tilltugg till efterrätt.",
+      "repas": "Vår hela måltid",
+      "autre": "En annan måltid",
+      "bientot": "Snart",
+      "videTitre": "Inga recept för dig",
+      "videTexte": "Recepten för den här högtiden passar inte dina koster eller allergier.",
+      "nom": {
+        "noel": "Jul",
+        "nouvel-an": "Nyår",
+        "epiphanie": "Trettondedagen, kungakaka",
+        "nouvel-an-lunaire": "Månnyåret",
+        "chandeleur": "Kyndelsmässodagen",
+        "carnaval": "Karneval och fettisdagen",
+        "saint-valentin": "Alla hjärtans dag",
+        "saint-patrick": "St. Patrick’s Day",
+        "paques": "Påsk",
+        "ramadan": "Ramadan",
+        "aid": "Eid",
+        "pessah": "Pesach",
+        "hanoucca": "Chanukka",
+        "roch-hachana": "Rosh hashana",
+        "diwali": "Diwali",
+        "holi": "Holi",
+        "norouz": "Nouruz",
+        "saint-jean": "Midsommar",
+        "halloween": "Halloween",
+        "jour-des-morts": "De dödas dag",
+        "thanksgiving": "Thanksgiving",
+        "mi-automne": "Midhöstfesten",
+        "saint-martin": "Mårten Gås",
+        "saint-nicolas": "Sankt Nikolaus",
+        "anniversaire": "Födelsedag",
+        "brunch": "Brunch"
+      },
+      "role": {
+        "aperitif": "Tilltugg",
+        "entree": "Förrätt",
+        "plat": "Varmrätt",
+        "dessert": "Efterrätt"
+      },
+      "roles": {
+        "petit-dejeuner": "Frukost",
+        "aperitif": "Tilltugg",
+        "entree": "Förrätter",
+        "plat": "Varmrätter",
+        "accompagnement": "Tillbehör",
+        "dessert": "Efterrätter",
+        "boisson": "Drycker"
+      }
     }
   },
   "counts": {

@@ -2068,7 +2068,7 @@
     },
     "discover": {
       "title": "食谱",
-      "countBadge": "16,000+ 道食谱",
+      "countBadge": "17,000+ 道食谱",
       "searchPlaceholder": "菜品、食材…",
       "modes": {
         "ideas": "灵感",
@@ -2108,7 +2108,7 @@
         "budget": "省钱之选",
         "balanced": "营养均衡"
       },
-      "barPlaceholder": "在 16,000+ 道食谱中搜索",
+      "barPlaceholder": "在 17,000+ 道食谱中搜索",
       "filters": {
         "title": "筛选",
         "button": "筛选（{{n}}）",
@@ -7782,6 +7782,58 @@
       "attenteTitre": "一周菜单暂时无法显示",
       "horsLigne": "请检查网络连接，然后重试。",
       "occupe": "请稍后重试。"
+    },
+    "fetes": {
+      "titre": "节日菜单",
+      "intro": "选择一个节日，我们为您推荐从开胃小食到甜点的完整一餐。",
+      "repas": "推荐的完整一餐",
+      "autre": "换一餐",
+      "bientot": "即将到来",
+      "videTitre": "没有适合您的食谱",
+      "videTexte": "这个节日的食谱不符合您的饮食方式或过敏情况。",
+      "nom": {
+        "noel": "圣诞节",
+        "nouvel-an": "新年",
+        "epiphanie": "主显节（国王饼）",
+        "nouvel-an-lunaire": "春节",
+        "chandeleur": "圣烛节",
+        "carnaval": "狂欢节",
+        "saint-valentin": "情人节",
+        "saint-patrick": "圣帕特里克节",
+        "paques": "复活节",
+        "ramadan": "斋月",
+        "aid": "开斋节和宰牲节",
+        "pessah": "逾越节",
+        "hanoucca": "光明节",
+        "roch-hachana": "犹太新年",
+        "diwali": "排灯节",
+        "holi": "洒红节",
+        "norouz": "诺鲁孜节",
+        "saint-jean": "仲夏节",
+        "halloween": "万圣节",
+        "jour-des-morts": "亡灵节",
+        "thanksgiving": "感恩节",
+        "mi-automne": "中秋节",
+        "saint-martin": "圣马丁节",
+        "saint-nicolas": "圣尼古拉节",
+        "anniversaire": "生日",
+        "brunch": "早午餐"
+      },
+      "role": {
+        "aperitif": "开胃小食",
+        "entree": "前菜",
+        "plat": "主菜",
+        "dessert": "甜点"
+      },
+      "roles": {
+        "petit-dejeuner": "早餐",
+        "aperitif": "开胃小食",
+        "entree": "前菜",
+        "plat": "主菜",
+        "accompagnement": "配菜",
+        "dessert": "甜点",
+        "boisson": "饮品"
+      }
     }
   },
   "counts": {

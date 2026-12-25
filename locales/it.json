@@ -2069,7 +2069,7 @@
     },
     "discover": {
       "title": "Ricette",
-      "countBadge": "+16.000 ricette",
+      "countBadge": "+17.000 ricette",
       "searchPlaceholder": "Un piatto, un ingrediente...",
       "modes": {
         "ideas": "Idee",
@@ -2109,7 +2109,7 @@
         "budget": "Spesa contenuta",
         "balanced": "Equilibrato"
       },
-      "barPlaceholder": "Cerca tra oltre 16.000 ricette",
+      "barPlaceholder": "Cerca tra oltre 17.000 ricette",
       "filters": {
         "title": "Filtri",
         "button": "Filtri ({{n}})",
@@ -7788,6 +7788,58 @@
       "attenteTitre": "Settimana non disponibile al momento",
       "horsLigne": "Controlli la connessione e riprovi.",
       "occupe": "Riprovi un po' più tardi."
+    },
+    "fetes": {
+      "titre": "Menu delle feste",
+      "intro": "Scegliere una festa: proponiamo un pasto completo, dall'aperitivo al dolce.",
+      "repas": "Il nostro pasto completo",
+      "autre": "Un altro pasto",
+      "bientot": "In arrivo",
+      "videTitre": "Nessuna ricetta adatta",
+      "videTexte": "Le ricette di questa festa non vanno bene per le diete o le allergie indicate.",
+      "nom": {
+        "noel": "Natale",
+        "nouvel-an": "Capodanno",
+        "epiphanie": "Epifania",
+        "nouvel-an-lunaire": "Capodanno lunare",
+        "chandeleur": "Candelora",
+        "carnaval": "Carnevale",
+        "saint-valentin": "San Valentino",
+        "saint-patrick": "San Patrizio",
+        "paques": "Pasqua",
+        "ramadan": "Ramadan",
+        "aid": "Eid",
+        "pessah": "Pesach",
+        "hanoucca": "Hanukkah",
+        "roch-hachana": "Rosh haShanah",
+        "diwali": "Diwali",
+        "holi": "Holi",
+        "norouz": "Nowruz",
+        "saint-jean": "San Giovanni",
+        "halloween": "Halloween",
+        "jour-des-morts": "Giorno dei morti",
+        "thanksgiving": "Ringraziamento",
+        "mi-automne": "Festa di metà autunno",
+        "saint-martin": "San Martino",
+        "saint-nicolas": "San Nicola",
+        "anniversaire": "Compleanno",
+        "brunch": "Brunch"
+      },
+      "role": {
+        "aperitif": "Aperitivo",
+        "entree": "Antipasto",
+        "plat": "Piatto principale",
+        "dessert": "Dolce"
+      },
+      "roles": {
+        "petit-dejeuner": "Colazioni",
+        "aperitif": "Aperitivi",
+        "entree": "Antipasti",
+        "plat": "Piatti principali",
+        "accompagnement": "Contorni",
+        "dessert": "Dolci",
+        "boisson": "Bevande"
+      }
     }
   },
   "counts": {

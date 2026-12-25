@@ -1,0 +1,7 @@
+{
+ "fr/ris-de-veau-creme-champignons": { "fetes": ["noel", "nouvel-an"], "role": "plat" },
+ "fr/civet-de-sanglier": { "fetes": ["noel"], "role": "plat" },
+ "fr/chateaubriand-sauce-bearnaise": { "fetes": ["saint-valentin"], "role": "plat" },
+ "fr/langoustines-roties-beurre-ail": { "fetes": ["noel", "nouvel-an"], "role": "entree" },
+ "fr/langoustines-mayonnaise": { "fetes": ["noel", "nouvel-an"], "role": "entree" }
+}

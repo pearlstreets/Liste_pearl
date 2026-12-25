@@ -1,0 +1,980 @@
+{
+ "il/latkes-galettes-pommes-de-terre-hanoucca": {
+  "fetes": [
+   "hanoucca"
+  ],
+  "role": "entree"
+ },
+ "il/kugel-nouilles-sucre-raisins-cannelle": {
+  "fetes": [
+   "roch-hachana",
+   "hanoucca"
+  ],
+  "role": "dessert"
+ },
+ "il/keftes-de-prasa-croquettes-poireaux": {
+  "fetes": [
+   "pessah",
+   "roch-hachana",
+   "hanoucca"
+  ],
+  "role": "entree"
+ },
+ "pl/cholent-boeuf-haricots-orge-chabbat": {
+  "fetes": [
+   "hanoucca"
+  ],
+  "role": "plat"
+ },
+ "pl/tzimmes-carottes-miel-pruneaux": {
+  "fetes": [
+   "roch-hachana",
+   "pessah"
+  ],
+  "role": "entree"
+ },
+ "pl/haroset-ashkenaze-pommes-noix-vin": {
+  "fetes": [
+   "pessah"
+  ],
+  "role": "entree"
+ },
+ "pl/lekach-gateau-miel-cafe-roch-hachana": {
+  "fetes": [
+   "roch-hachana"
+  ],
+  "role": "dessert"
+ },
+ "pl/kreplach-raviolis-boeuf-bouillon": {
+  "fetes": [
+   "roch-hachana"
+  ],
+  "role": "entree"
+ },
+ "pl/kugel-pommes-de-terre-oignon-four": {
+  "fetes": [
+   "pessah",
+   "hanoucca",
+   "roch-hachana"
+  ],
+  "role": "accompagnement"
+ },
+ "pl/foies-de-volaille-haches-oignon-oeuf": {
+  "fetes": [
+   "pessah",
+   "roch-hachana"
+  ],
+  "role": "aperitif"
+ },
+ "us/brisket-braise-oignons-juif": {
+  "fetes": [
+   "pessah",
+   "roch-hachana",
+   "hanoucca"
+  ],
+  "role": "plat"
+ },
+ "us/matzo-brei-pain-azyme-oeufs": {
+  "fetes": [
+   "pessah",
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "us/blintzes-fromage-blanc-chavouot": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "dessert"
+ },
+ "ma/dafina-boeuf-ble-pois-chiches-oeufs": {
+  "fetes": [
+   "hanoucca"
+  ],
+  "role": "plat"
+ },
+ "ma/haroset-sefarade-dattes-figues-amandes": {
+  "fetes": [
+   "pessah"
+  ],
+  "role": "aperitif"
+ },
+ "ma/fekkas-marocains-amandes-anis": {
+  "fetes": [
+   "aid",
+   "ramadan"
+  ],
+  "role": "dessert"
+ },
+ "tn/msoki-agneau-legumes-herbes-pessah": {
+  "fetes": [
+   "pessah"
+  ],
+  "role": "plat"
+ },
+ "tn/boulou-pain-brioche-raisins-amandes": {
+  "fetes": [
+   "roch-hachana"
+  ],
+  "role": "dessert"
+ },
+ "ir/sabzi-polo-mahi-riz-aux-herbes-poisson": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "plat"
+ },
+ "ir/reshteh-polo-riz-nouilles-dattes-nouvel-an-persan": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "plat"
+ },
+ "ir/nan-e-berenji-biscuits-farine-de-riz-eau-de-rose": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "dessert"
+ },
+ "ir/baghlava-persane-amandes-cardamome-losanges": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "dessert"
+ },
+ "af/haft-mewa-sept-fruits-secs-norouz": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "dessert"
+ },
+ "tr/gullac-ramadan-lait-noix-eau-de-rose": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "dessert"
+ },
+ "eg/balah-el-sham-beignets-canneles-sirop": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "eg/roqaq-feuilles-farcies-viande-aid": {
+  "fetes": [
+   "aid",
+   "ramadan"
+  ],
+  "role": "plat"
+ },
+ "pk/badam-doodh-lait-amandes-safran-cardamome": {
+  "fetes": [
+   "ramadan",
+   "aid",
+   "holi",
+   "diwali"
+  ],
+  "role": "boisson"
+ },
+ "lb/mafroukeh-semoule-creme-pistaches": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "lb/znoud-el-sit-rouleaux-creme-sirop": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "sa/debyaza-compote-aid-abricot-fruits-secs": {
+  "fetes": [
+   "aid",
+   "ramadan"
+  ],
+  "role": "dessert"
+ },
+ "za/boeber-vermicelles-sagou-lait-ramadan-cap": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "za/geelrys-riz-jaune-raisins-cannelle": {
+  "fetes": [
+   "aid",
+   "paques"
+  ],
+  "role": "accompagnement"
+ },
+ "harira-agneau-lentilles": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "entree"
+ },
+ "dz/chorba-frik-agneau-algerienne": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "entree"
+ },
+ "fattouch-pita-grillee": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "entree"
+ },
+ "borek-viande-hachee": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "aperitif"
+ },
+ "dz/bourek-algerien-viande-hachee-persil": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "aperitif"
+ },
+ "briouates-a-la-viande-et-aux-amandes": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "aperitif"
+ },
+ "dj/sambusa-djiboutiens-viande-hachee": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "aperitif"
+ },
+ "houmous-crudites-pita": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "aperitif"
+ },
+ "jo/hummus-jordanien-pois-chiches-tahini-huile-olive": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "aperitif"
+ },
+ "eg/foul-medames-egyptien-feves-cumin-citron": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "ma/briouates-sucrees-miel-farce-amande-fleur-oranger": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "ma/chebakia-sesame-miel-fleur-oranger": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "ma/sellou-farine-grillee-amandes-sesame": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "lb/maamoul-semoule-dattes-noix-fleur-oranger": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "sy/mamoul-adapte-gateaux-semoule-dattes-fleur-oranger": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "ly/ghraiba-libyenne-sables-amandes": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "ma/ghriba-amandes-marocaine-craquelee-citron": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "eg/ghorayeba-sables-egyptiens-fondants-beurre": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "dz/makrout-el-koucha-dattes-four-miel": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "tn/makroudh-kairouan-frits-dattes-miel": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "eg/kahk-biscuits-aid-beurre-dattes-sesame": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "ma/kaab-el-ghzal-cornes-de-gazelle-amandes": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "dz/tcharek-el-ariane-croissants-amandes-sucre-glace": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "ma/mhancha-serpent-amandes-fleur-oranger": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "baklava-noix-miel": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "az/pakhlava-bakou-noix-miel-safran": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "eg/basbousa-gateau-semoule-yaourt-coco-sirop": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "eg/qatayef-crepes-egyptiennes-noix-sirop": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "lb/atayef-crepes-farcies-ricotta-pistache-sirop": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "ps/qatayef-palestiniens-crepes-fourrees-noix": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "eg/konafa-egyptienne-creme-lait-pistaches-sirop": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "jo/knafeh-nabulsieh-kadaif-fromage-sirop": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "eg/om-ali-feuillete-lait-fruits-secs-four": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "mouhalabieh-fleur-oranger-pistache": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "pk/sheer-khurma-vermicelles-lait-dattes": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "dz/kalb-el-louz-gateau-semoule-amandes-sirop": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "dz/griwech-tresses-frites-miel-sesame": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "dz/zlabia-adaptee-spirales-frites-sirop-fleur-oranger": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "iq/kleicha-biscuits-irakiens-dattes-cardamome": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "lb/meghli-entremets-riz-carvi-cannelle-fruits-secs": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "sa/luqaimat-beignets-safran-cardamome-miel": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "ke/kaimati-boulettes-frites-sirop-cardamome": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "pk/haleem-boeuf-ble-concasse-lentilles": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "jo/mansaf-adapte-agneau-sauce-yaourt-riz-amandes": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "sa/kabsa-poulet-riz-epice-amandes-raisins": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "iq/quzi-adapte-agneau-confit-riz-petits-pois-amandes": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "sy/ouzi-baluchons-brick-riz-epice-boeuf-petits-pois": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "ma/mechoui-epaule-agneau-cumin-four": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "mr/mechoui-agneau-four-epices-mauritanie": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "dz/lham-lahlou-agneau-pruneaux-abricots": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "ma/mrouzia-agneau-raisins-amandes-miel": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "ma/rfissa-poulet-lentilles-fenugrec": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "ma/couscous-tfaya-poulet-oignons-caramelises-raisins": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "couscous-poulet-legumes": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "dz/mthewem-boulettes-ail-agneau-sauce-rouge": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "so/bariis-iskukaris-somalien-riz-agneau-raisins": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "thiebou-yapp-agneau-oignons": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "ma/seffa-medfouna-poulet-vermicelles": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "gm/jus-tamarin-gambien-gingembre": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "boisson"
+ },
+ "lb/jallab-adapte-dattes-raisins-eau-de-rose-pignons": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "boisson"
+ },
+ "sy/qamar-al-din-boisson-abricot-syrienne": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "boisson"
+ },
+ "ma/sharbat-bil-louz-lait-amandes-fleur-oranger": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "boisson"
+ },
+ "il/sufganiyot-beignets-hanoucca-confiture": {
+  "fetes": [
+   "hanoucca"
+  ],
+  "role": "dessert"
+ },
+ "soupe-boulettes-matsa": {
+  "fetes": [
+   "pessah"
+  ],
+  "role": "entree"
+ },
+ "gefilte-fish": {
+  "fetes": [
+   "pessah"
+  ],
+  "role": "entree"
+ },
+ "il/challah-pain-tresse-shabbat-miel-sesame": {
+  "fetes": [
+   "roch-hachana"
+  ],
+  "role": "accompagnement"
+ },
+ "il/rugelach-croissants-chocolat-cannelle-noix": {
+  "fetes": [
+   "hanoucca"
+  ],
+  "role": "dessert"
+ },
+ "il/hamin-boeuf-pommes-de-terre-pois-chiches-oeufs-bruns": {
+  "fetes": [
+   "hanoucca"
+  ],
+  "role": "plat"
+ },
+ "il/sabich-pita-aubergine-frite-oeuf-tahini": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "us/new-york-cheesecake-cuit-four": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "ir/kuku-sabzi-omelette-herbes-noix-four": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "entree"
+ },
+ "ir/ash-reshteh-soupe-herbes-legumineuses-kashk": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "entree"
+ },
+ "ir/sholeh-zard-riz-safran-eau-de-rose": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "dessert"
+ },
+ "ir/nan-e-nokhodchi-biscuits-pois-chiches-cardamome": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "dessert"
+ },
+ "uz/plov-ouzbek-agneau-carottes-pois-chiches": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "plat"
+ },
+ "az/shah-plov-azeri-riz-croute-agneau-fruits-secs": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "plat"
+ },
+ "jollof-riz-poulet": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "et/doro-wat-poulet-oeufs-berbere": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "thieboudienne-cabillaud-riz": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "poulet-yassa-oignons-citron": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "mafe-poulet-legumes-arachide": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "cm/ndole-epinards-boeuf-crevettes-cacahuetes": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "cm/poulet-dg-camerounais-plantains-legumes": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "ke/nyama-choma-agneau-grille-kachumbari": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "ng/egusi-graines-courge-boeuf-epinards": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "mg/romazava-boeuf-bouillon-bredes-gingembre": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "dibi-agneau-oignons-moutarde": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "mg/akoho-sy-voanio-poulet-lait-coco-tomate": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "cm/kondre-plantains-agneau-epices": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "cd/moambe-poulet-congolais-noix-palme-riz": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "ug/luwombo-ougandais-poulet-sauce-arachide-papillote": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "gm/benachin-gambien-riz-poulet-tomate": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "et/injera-teff-awaze-ricotta": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "accompagnement"
+ },
+ "ng/chin-chin-petits-biscuits-frits-muscade": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "aperitif"
+ },
+ "puff-puff-beignets": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "aperitif"
+ },
+ "ng/meat-pie-nigerian-boeuf-pommes-de-terre": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "aperitif"
+ },
+ "ng/moi-moi-niebe-poivron-vapeur": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "aperitif"
+ },
+ "za/malva-pudding-abricot-sauce-vanille": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "za/melktert-tarte-lait-cannelle": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "za/koeksisters-adaptees-tresses-frites-sirop-citron-gingembre": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "sn/bissap-jus-hibiscus-menthe-vanille": {
+  "fetes": [
+   "anniversaire",
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "ci/gnamakoudji-jus-gingembre-ivoirien": {
+  "fetes": [
+   "anniversaire",
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "bj/jus-gingembre-beninois-citron": {
+  "fetes": [
+   "anniversaire",
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "iq/shorbat-adas-irakienne-lentilles-citron": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "entree"
+ },
+ "lb/shorbet-adas-soupe-lentilles-corail-citron": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "entree"
+ },
+ "tn/chorba-adess-soupe-lentilles-tunisienne-cumin-citron": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "entree"
+ },
+ "mr/soupe-lentilles-mauritanienne-cumin-citron-coriandre": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "entree"
+ },
+ "mr/dattes-farcies-amandes-mauritanie": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "ir/ranginak-dattes-noix-farine-grillee": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "dessert"
+ },
+ "ir/mast-o-khiar-yaourt-concombre-menthe-noix": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "aperitif"
+ },
+ "ir/salade-shirazi-concombre-tomate-menthe": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "accompagnement"
+ },
+ "ma/khobz-pain-marocain-rond-semoule": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "accompagnement"
+ },
+ "dz/matlouh-pain-leve-semoule-poele-algerien": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "accompagnement"
+ },
+ "lb/khebez-arabi-pains-pita-libanais-maison": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "accompagnement"
+ },
+ "il/matbucha-poivrons-grilles-tomates-mijotees-ail": {
+  "fetes": [
+   "roch-hachana",
+   "hanoucca"
+  ],
+  "role": "aperitif"
+ },
+ "hamantaschen-au-pavot": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ }
+}

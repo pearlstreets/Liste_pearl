@@ -1,0 +1,475 @@
+{
+ "bouchees-feuilletees-jambon-moutarde-comte": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "aperitif"
+ },
+ "feuilletes-chevre-miel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "aperitif"
+ },
+ "pains-saucisses-feuilletes": {
+  "fetes": [
+   "noel",
+   "anniversaire"
+  ],
+  "role": "aperitif"
+ },
+ "tartinade-saumon-fume-fromage-blanc": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "fr/gougeres-bourguignonnes-comte": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "foie-gras-mi-cuit-maison": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "bisque-de-homard": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "pl/barszcz-czerwony-bouillon-betterave-clair": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "se/gravlax-saumon-sauce-moutarde-aneth": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "dk/smorrebrod-oeuf-crevettes-saumon-fume": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "ca/tourtiere-quebecoise-porc-boeuf-epices": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "gb/boeuf-wellington-rumsteck-champignons": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "fr/saint-jacques-poelees-fondue-poireaux-sante": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "saint-valentin"
+  ],
+  "role": "plat"
+ },
+ "ve/hallacas-adaptees-papillotes-mais-ragout-porc-poulet": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "it/vitello-tonnato-sauce-thon-capres": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "se/janssons-frestelse-gratin-anchois": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "hr/zagorska-purica-s-mlincima-dinde-zagorje-pates-fines-cuites-au-four": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "buche-de-noel-chocolat": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "panettone-maison": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "stollen-maison": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "turron-de-jijona": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "salade-clementines-kiwis-grenade-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "at/vanillekipferl-croissants-amande-vanille": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "be/speculoos-maison-biscuits-cassonade-epices": {
+  "fetes": [
+   "noel",
+   "saint-nicolas"
+  ],
+  "role": "dessert"
+ },
+ "dk/risalamande-riz-amandes-sauce-cerises": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fi/joulutorttu-etoiles-feuilletees-pruneaux-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "eggnog-lait-de-poule-rhum": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "dk/boernegloegg-gloegg-sans-alcool-danois": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "se/glogg-sans-alcool-suedois-epices-raisins-amande": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "bouchees-feuilletees-tomates-cerises": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "kr/tteokguk-soupe-gateau-riz-boeuf-oeuf": {
+  "fetes": [
+   "nouvel-an",
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "fr/galette-des-rois-frangipane-feve": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "cn/canard-laque-pekinois-crepes-maison": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "cn/nian-gao-cantonais-sucre-roux-vapeur": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "dessert"
+ },
+ "crepes-epinards-ricotta": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "plat"
+ },
+ "dz/mhadjeb-crepes-semoule-farce-tomate-oignon": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "plat"
+ },
+ "ua/nalysnyky-ukrainiens-sales-crepes-fromage-blanc-aneth": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "entree"
+ },
+ "crepes-faciles": {
+  "fetes": [
+   "chandeleur",
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "fr/crepes-suzette-beurre-orange-sans-alcool": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "hu/gundel-palacsinta-crepes-noix-sauce-chocolat": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "pl/nalesniki-z-serem-crepes-fromage-blanc-vanille": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "ar/panqueques-crepes-argentines-dulce-de-leche": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "fr/bugnes-lyonnaises-fleur-oranger": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "us/pancakes-americains-epais-sirop-erable": {
+  "fetes": [
+   "carnaval",
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "risotto-saumon-fume-epinards": {
+  "fetes": [
+   "saint-valentin"
+  ],
+  "role": "plat"
+ },
+ "ie/irish-stew-agneau-pommes-de-terre-carottes": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "plat"
+ },
+ "ie/saumon-fume-irlandais-brown-bread-beurre-citron": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "entree"
+ },
+ "ie/colcannon-puree-chou-vert-oignons-nouveaux": {
+  "fetes": [
+   "saint-patrick",
+   "halloween"
+  ],
+  "role": "accompagnement"
+ },
+ "ie/irish-apple-cake-pommes-cannelle": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "dessert"
+ },
+ "irish-coffee-whisky-creme": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "boisson"
+ },
+ "harira-agneau-lentilles": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "entree"
+ },
+ "tr/ramazan-pidesi-pain-plat-sesame-maison": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "entree"
+ },
+ "uz/samsa-chaussons-agneau-oignon-cumin": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "entree"
+ },
+ "ma/chebakia-sesame-miel-fleur-oranger": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "dessert"
+ },
+ "eg/qatayef-crepes-egyptiennes-noix-sirop": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "dessert"
+ },
+ "ps/qatayef-palestiniens-crepes-fourrees-noix": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "dessert"
+ },
+ "lb/atayef-crepes-farcies-ricotta-pistache-sirop": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "dessert"
+ },
+ "eg/kahk-biscuits-aid-beurre-dattes-sesame": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "lb/maamoul-semoule-dattes-noix-fleur-oranger": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "pk/sheer-khurma-vermicelles-lait-dattes": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "ma/mhancha-serpent-amandes-fleur-oranger": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "gefilte-fish": {
+  "fetes": [
+   "pessah",
+   "roch-hachana"
+  ],
+  "role": "entree"
+ },
+ "il/sufganiyot-beignets-hanoucca-confiture": {
+  "fetes": [
+   "hanoucca"
+  ],
+  "role": "dessert"
+ },
+ "il/challah-pain-tresse-shabbat-miel-sesame": {
+  "fetes": [
+   "roch-hachana"
+  ],
+  "role": "accompagnement"
+ },
+ "in/besan-ladoo-boules-farine-pois-chiches-cardamome": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/gulab-jamun-lait-en-poudre-sirop": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/jalebi-adapte-spirales-frites-sirop-safran": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/nariyal-barfi-fondant-coco-cardamome": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "ie/barmbrack-cake-raisins-secs-orange": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "dessert"
+ },
+ "us/pumpkin-pie-tarte-potiron-epices": {
+  "fetes": [
+   "halloween",
+   "thanksgiving"
+  ],
+  "role": "dessert"
+ },
+ "mx/pan-de-muerto-brioche-fleur-oranger-orange": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "dessert"
+ },
+ "guacamole-chips-tortilla": {
+  "fetes": [
+   "jour-des-morts",
+   "anniversaire"
+  ],
+  "role": "aperitif"
+ },
+ "bagel-saumon-cream-cheese": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "oeufs-brouilles-toasts": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "pancakes-moelleux-banane": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "us/dutch-baby-crepe-soufflee-four-citron-sucre": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "fr/gougeres-bourguignonnes-comte": {
+  "fetes": [
+   "epiphanie",
+   "carnaval"
+  ],
+  "role": "aperitif"
+ },
+ "fr/blinis-saumon-fume-creme-ciboulette": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "aperitif"
+ },
+ "fr/veloute-de-chataignes-creme": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "entree"
+ },
+ "fr/veloute-potimarron-chataignes": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "entree"
+ },
+ "it/crostini-toscans-foies-volaille": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "aperitif"
+ },
+ "fr/pintade-aux-champignons-creme-cognac": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "plat"
+ },
+ "agneau-asado-espagnol": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "plat"
+ },
+ "mx/tamales-poulet-sauce-piments": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "plat"
+ },
+ "fr/joues-de-porc-au-cidre": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "plat"
+ },
+ "es/chocolate-a-la-taza-chocolat-chaud-epais-espagnol": {
+  "fetes": [
+   "epiphanie",
+   "carnaval"
+  ],
+  "role": "boisson"
+ },
+ "lasagnes-bolognaise": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "plat"
+ },
+ "us/gumbo-poulet-saucisse-gombos-roux-brun": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "plat"
+ },
+ "us/jambalaya-poulet-saucisse-fumee-crevettes": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "plat"
+ },
+ "us/red-beans-and-rice-haricots-rouges-saucisse-fumee": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "plat"
+ },
+ "br/feijoada-bresilienne-haricots-noirs-porc": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "plat"
+ },
+ "gp/colombo-poulet-antillais-legumes-riz": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "plat"
+ },
+ "ee/hernesupp-estonienne-pois-casses-lard": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "entree"
+ },
+ "soupe-pois-casses-lardons": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "entree"
+ },
+ "gp/accras-morue-antillais-persil-piment": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "aperitif"
+ },
+ "br/coxinhas-croquettes-poulet-bresiliennes": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "aperitif"
+ },
+ "br/pao-de-queijo-petits-pains-fromage-tapioca": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "aperitif"
+ },
+ "br/farofa-farine-manioc-grillee-lardons-oeuf": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "accompagnement"
+ },
+ "caipirinha-cachaca-citron-vert": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "boisson"
+ }
+}

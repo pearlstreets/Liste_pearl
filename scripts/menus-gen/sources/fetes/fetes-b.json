@@ -1,0 +1,490 @@
+{
+ "be/cougnou-belge-sucre-perle": {
+  "fetes": [
+   "noel",
+   "saint-nicolas"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "ch/cuchaule-fribourgeoise-safran": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "de/zimtsterne-etoiles-cannelle-amandes": {
+  "fetes": [
+   "noel",
+   "saint-nicolas"
+  ],
+  "role": "dessert"
+ },
+ "dz/mouna-oranaise-paques": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "fr/mendiants-chocolat-noir-fruits-secs": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "fr/orangettes-chocolat-noir": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "fr/marrons-glaces-maison": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "fr/pompe-a-l-huile-provencale": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/nougat-noir-miel-amandes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/buche-roulee-creme-marrons": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/buche-roulee-citron": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/buche-roulee-cafe": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/buche-roulee-fruits-rouges": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/buche-glacee-vanille-framboise": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/buche-sans-cuisson-petits-beurre": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/butterbredele-sables-noel-alsaciens": {
+  "fetes": [
+   "noel",
+   "saint-nicolas"
+  ],
+  "role": "dessert"
+ },
+ "fr/mannele-saint-nicolas-alsace": {
+  "fetes": [
+   "saint-nicolas",
+   "noel"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "fr/fruits-deguises-pate-amande": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "fr/papillotes-chocolat-praline-maison": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "fr/galette-des-rois-poire-chocolat": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "fr/galette-des-rois-aux-pommes": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "fr/couronne-des-rois-provencale": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "fr/gateau-des-rois-bordelais": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "fr/merveilles-charentaises-carnaval": {
+  "fetes": [
+   "carnaval",
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "fr/beignets-carnaval-confiture": {
+  "fetes": [
+   "carnaval",
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "fr/gaufres-fourrees-vergeoise-nord": {
+  "fetes": [
+   "nouvel-an",
+   "noel",
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "fr/agneau-pascal-alsacien-lammele": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "fr/nid-de-paques-gateau-chocolat": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "fr/oeufs-en-chocolat-garnis-maison": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "fr/pate-de-paques-berrichon": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "fr/asperges-sauce-hollandaise": {
+  "fetes": [
+   "paques",
+   "anniversaire"
+  ],
+  "role": "entree"
+ },
+ "fr/gateau-anniversaire-chocolat-ganache": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/berawecka-pain-fruits-alsacien": {
+  "fetes": [
+   "noel",
+   "saint-nicolas"
+  ],
+  "role": "dessert"
+ },
+ "fr/pates-de-fruits-pomme-framboise": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "gb/bonshommes-pain-epices-gingerbread": {
+  "fetes": [
+   "noel",
+   "saint-nicolas"
+  ],
+  "role": "dessert"
+ },
+ "us/king-cake-nouvelle-orleans": {
+  "fetes": [
+   "carnaval",
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "us/layer-cake-vanille-creme-beurre": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "buche-de-noel-chocolat": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "truffes-chocolat-cacao": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "calissons-maison": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/pain-epices-miel-maison": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/schwowebredele-alsaciens-cannelle-amandes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "stollen-maison": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/kouglof-alsacien-raisins-rhum-amandes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "croquembouche-choux-caramel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "fr/saint-honore-simplifie-choux-caramel-chantilly": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/opera-simplifie-cafe-ganache-chocolat": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/charlotte-fraises-biscuits-cuillere-mousse": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/fraisier-genoise-creme-mousseline-vanille": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "au/pavlova-meringue-chantilly-fruits-passion": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/omelette-norvegienne-glace-vanille-meringue-doree": {
+  "fetes": [
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/paris-brest-creme-mousseline-praline-noisette": {
+  "fetes": [
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "de/foret-noire-sans-alcool-cerises-chantilly": {
+  "fetes": [
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "vacherin-glace-vanille-framboise": {
+  "fetes": [
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/bavarois-framboises-creme-anglaise-gelifiee": {
+  "fetes": [
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "fr/galette-des-rois-frangipane-feve": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "crepes-faciles": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "fr/crepes-suzette-beurre-orange-sans-alcool": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "fr/bugnes-lyonnaises-fleur-oranger": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "be/gaufres-de-liege-sucre-perle": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "fr/pets-de-nonne-beignets-souffles-pate-a-choux": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "fondant-chocolat-coeur-coulant": {
+  "fetes": [
+   "saint-valentin"
+  ],
+  "role": "dessert"
+ },
+ "fr/gougeres-bourguignonnes-comte": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "paques",
+   "saint-valentin",
+   "anniversaire"
+  ],
+  "role": "aperitif"
+ },
+ "foie-gras-mi-cuit-maison": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "saint-valentin"
+  ],
+  "role": "entree"
+ },
+ "escargots-de-bourgogne": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fr/gigot-agneau-flageolets-ail-thym-sante": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "pommes-duchesse": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "paques",
+   "saint-valentin",
+   "anniversaire"
+  ],
+  "role": "accompagnement"
+ },
+ "pommes-dauphines": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "paques",
+   "anniversaire"
+  ],
+  "role": "accompagnement"
+ },
+ "fr/fraises-enrobees-chocolat": {
+  "fetes": [
+   "saint-valentin"
+  ],
+  "role": "dessert"
+ },
+ "magret-canard-a-l-orange": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "saint-valentin"
+  ],
+  "role": "plat"
+ },
+ "lapin-pruneaux": {
+  "fetes": [
+   "noel",
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "fr/saint-jacques-poelees-fondue-poireaux-sante": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "saint-valentin"
+  ],
+  "role": "entree"
+ },
+ "poulet-roti-citron-pommes-de-terre": {
+  "fetes": [
+   "anniversaire",
+   "epiphanie"
+  ],
+  "role": "plat"
+ },
+ "kir-vin-blanc-creme-cassis": {
+  "fetes": [
+   "anniversaire",
+   "saint-valentin"
+  ],
+  "role": "aperitif"
+ }
+}

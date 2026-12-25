@@ -1,0 +1,810 @@
+{
+ "cn/changshou-mian-nouilles-longevite-poulet": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "cn/lo-han-jai-delice-de-bouddha": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "cn/canard-laque-pekinois-crepes-maison": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "cn/shi-zi-tou-boulettes-tete-de-lion-chou-chinois": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "cn/poulet-poche-cantonais-gingembre-ciboule": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "cn/jiaozi-porc-chou-pate-maison": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "vn/banh-chung-gateau-riz-gluant-tet": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "vn/thit-kho-trung-porc-oeufs-braises-eau-de-coco": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "vn/ga-luoc-la-chanh-poulet-poche-citron-vert-gingembre": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "vn/xoi-ga-riz-gluant-poulet-echalotes-frites": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "kr/tteokguk-soupe-gateau-riz-boeuf-oeuf": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "cn/fa-gao-gateaux-prosperite-vapeur": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "dessert"
+ },
+ "cn/nian-gao-cantonais-sucre-roux-vapeur": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "dessert"
+ },
+ "cn/ba-bao-fan-riz-gluant-huit-tresors-azuki": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "dessert"
+ },
+ "cn/tang-yuan-boulettes-riz-gluant-sesame-sirop-gingembre": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "dessert"
+ },
+ "vn/che-ba-mau-dessert-trois-couleurs": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "dessert"
+ },
+ "vn/che-troi-nuoc-boules-mungo-sirop-gingembre": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "dessert"
+ },
+ "kr/yakgwa-biscuits-miel-gingembre-frits": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "dessert"
+ },
+ "hk/lo-bak-go-gateau-de-navet-cantonais": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "entree"
+ },
+ "sg/yusheng-salade-prosperite-saumon": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "entree"
+ },
+ "vn/canh-mang-gio-heo-soupe-bambou-jarret-tet": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "entree"
+ },
+ "cn/chun-juan-rouleaux-printemps-chinois": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "entree"
+ },
+ "vn/cha-gio-nems-frits-porc-vermicelles": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "entree"
+ },
+ "kr/donggeurang-ttaeng-jeon-galettes-porc-tofu": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "entree"
+ },
+ "kr/dongtae-jeon-poisson-pane-oeuf-fete": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "entree"
+ },
+ "sg/bak-kwa-porc-laque-en-feuilles": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "mi-automne"
+  ],
+  "role": "aperitif"
+ },
+ "vn/dua-gop-legumes-marines-tet": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "accompagnement"
+ },
+ "kr/japchae-nouilles-patate-douce-boeuf": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "accompagnement"
+ },
+ "kr/galbijjim-cotes-boeuf-braisees-fete": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "mi-automne"
+  ],
+  "role": "plat"
+ },
+ "kr/galbi-cotes-boeuf-marinees-poire": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "mi-automne"
+  ],
+  "role": "plat"
+ },
+ "kr/pajeon-galette-oignons-nouveaux": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "mi-automne"
+  ],
+  "role": "entree"
+ },
+ "kr/hobak-jeon-rondelles-courgette-oeuf": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "mi-automne"
+  ],
+  "role": "entree"
+ },
+ "kr/kimchi-jeon-galette-croustillante-kimchi": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "mi-automne"
+  ],
+  "role": "entree"
+ },
+ "kp/songpyeon-gateaux-riz-sesame-miel": {
+  "fetes": [
+   "mi-automne"
+  ],
+  "role": "dessert"
+ },
+ "cn/yue-bing-gateaux-lune-adaptes-azuki": {
+  "fetes": [
+   "mi-automne"
+  ],
+  "role": "dessert"
+ },
+ "cn/zongzi-porc-shiitake-riz-gluant": {
+  "fetes": [
+   "mi-automne"
+  ],
+  "role": "plat"
+ },
+ "jp/toshikoshi-soba-bouillon-crevettes": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "jp/ozoni-soupe-nouvel-an-mochi-maison": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "jp/kuromame-soja-noir-sucre-osechi": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "jp/datemaki-omelette-roulee-sucree-osechi": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "jp/kohaku-namasu-radis-carotte-vinaigres": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "jp/chikuzen-ni-poulet-legumes-racines-osechi": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "jp/kurikinton-puree-patate-douce-chataignes": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "jp/chirashi-saumon-avocat": {
+  "fetes": [
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "jp/kurisumasu-keki-genoise-fraises-chantilly": {
+  "fetes": [
+   "noel",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "jp/karaage-poulet-gingembre": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "jp/temakis-crevettes-avocat": {
+  "fetes": [
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "entree"
+ },
+ "jp/tempura-crevettes-legumes": {
+  "fetes": [
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "entree"
+ },
+ "jp/sakura-mochi-chomeiji-crepes-azuki": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "jp/dorayaki-azuki": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "jp/sukiyaki-boeuf-tofu": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ph/lechon-belly-poitrine-porc-roulee-rotie": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ph/hamonado-porc-braise-ananas-philippin": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ph/lechon-kawali-poitrine-porc-frite-sauce-vinaigre": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ph/pancit-canton-nouilles-sautees-poulet-legumes": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "accompagnement"
+ },
+ "ph/pancit-bihon-vermicelles-riz-porc-legumes": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "accompagnement"
+ },
+ "ph/lumpia-shanghai-rouleaux-porc-frits": {
+  "fetes": [
+   "noel",
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "aperitif"
+ },
+ "ph/puto-petits-gateaux-riz-vapeur-fromage": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "ph/bibingka-gateau-riz-coco-fromage": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "ph/leche-flan-philippin-jaunes-lait-concentre": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "ph/halo-halo-glace-pilee-haricots-mangue": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "id/ketupat-gateaux-riz-presses-lebaran": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "accompagnement"
+ },
+ "my/lemang-riz-gluant-coco-au-four": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "accompagnement"
+ },
+ "id/sambal-goreng-kentang-pommes-de-terre-oeufs": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "accompagnement"
+ },
+ "id/opor-ayam-poulet-lait-coco-oeufs": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "rendang-boeuf-coco": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "id/soto-ayam-soupe-poulet-curcuma-nouilles": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "entree"
+ },
+ "my/satay-boeuf-malais-citronnelle-sauce-cacahuete": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "aperitif"
+ },
+ "id/nastar-sables-fourres-ananas-lebaran": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "my/kuih-bakar-pandan-gateau-coco-four": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "my/kuih-ketayap-crepes-pandan-noix-coco-sucre-roux": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "bn/kuih-cincin-anneaux-frits-sucre-roux-brunei": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "my/kuih-keria-beignets-patate-douce-glacage-sucre-roux": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "sg/kueh-lapis-gateau-vapeur-etages-coco-pandan": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "sg/kueh-dadar-crepes-pandan-coco-sucre-roux": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "sg/satay-bee-hoon-vermicelles-sauce-cacahuete-fruits-de-mer": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "th/khao-tom-mat-banane-riz-gluant-coco": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "th/khao-niao-mamuang-riz-gluant-mangue": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "in/rasgulla-boules-paneer-sirop": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/modak-bouchees-vapeur-coco-ganesh": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/parippu-payasam-mungo-coco-jaggery": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/shankarpali-losanges-sucres-diwali": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/besan-ladoo-boules-farine-pois-chiches-cardamome": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/nariyal-barfi-fondant-coco-cardamome": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/kaju-katli-losanges-noix-cajou": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/kheer-riz-au-lait-cardamome-pistaches": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/rasmalai-adapte-ricotta-lait-safran": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/sandesh-adapte-paneer-cardamome-pistaches": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "gajar-halwa-carottes-pistaches": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/gujiya-chaussons-coco-amandes-holi": {
+  "fetes": [
+   "holi"
+  ],
+  "role": "dessert"
+ },
+ "in/malpua-beignets-banane-fenouil-sirop": {
+  "fetes": [
+   "holi"
+  ],
+  "role": "dessert"
+ },
+ "in/puran-poli-galettes-fourrees-pois-jaggery": {
+  "fetes": [
+   "holi"
+  ],
+  "role": "dessert"
+ },
+ "in/gulab-jamun-lait-en-poudre-sirop": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "dessert"
+ },
+ "in/jalebi-adapte-spirales-frites-sirop-safran": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "dessert"
+ },
+ "in/murukku-spirales-farine-riz-diwali": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "aperitif"
+ },
+ "samoussas-legumes-four": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "aperitif"
+ },
+ "in/pakoras-legumes-chutney-menthe": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "aperitif"
+ },
+ "in/dahi-vada-beignets-haricot-yaourt": {
+  "fetes": [
+   "holi",
+   "diwali"
+  ],
+  "role": "entree"
+ },
+ "in/paneer-tikka-masala-poivrons": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "plat"
+ },
+ "in/chole-bhature-penjab": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "plat"
+ },
+ "biryani-poulet-epices": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "plat"
+ },
+ "in/pulao-legumes-cajou-epices-entieres": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "accompagnement"
+ },
+ "in/naan-ail-coriandre-poele": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "accompagnement"
+ },
+ "in/raita-concombre-menthe-cumin": {
+  "fetes": [
+   "diwali",
+   "holi"
+  ],
+  "role": "accompagnement"
+ },
+ "in/thandai-lait-amandes-epices-holi": {
+  "fetes": [
+   "holi"
+  ],
+  "role": "boisson"
+ },
+ "in/lassi-mangue-cardamome": {
+  "fetes": [
+   "holi",
+   "diwali"
+  ],
+  "role": "boisson"
+ },
+ "in/lassi-sale-cumin-menthe": {
+  "fetes": [
+   "holi",
+   "diwali"
+  ],
+  "role": "boisson"
+ },
+ "in/mishti-doi-yaourt-sucre-caramelise-bengale": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "np/sel-roti-anneaux-riz-banane-cardamome": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "lk/kiribath-riz-au-lait-de-coco-banane-sucre-roux": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "lk/hoppers-appa-riz-coco-oeuf-lunu-miris": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "pk/sheer-khurma-vermicelles-lait-dattes": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "dessert"
+ },
+ "pk/lassi-sale-pakistanais-cumin-menthe": {
+  "fetes": [
+   "aid",
+   "ramadan"
+  ],
+  "role": "boisson"
+ },
+ "au/jambon-de-noel-glace-miel-moutarde-australien": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "nz/hangi-adapte-four-poulet-porc-legumes-racines": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "au/prawns-on-the-barbie-brochettes-crevettes-salsa-mangue-roquette": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "fj/kokoda-fidjien-poisson-cru-coco-citron-vert": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "au/damper-pain-du-bush-beurre-miel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "au/white-christmas-carres-coco-blanc": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "au/pavlova-meringue-chantilly-fruits-passion": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "au/rum-balls-boules-rhum-speculoos-coco": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "aperitif"
+ },
+ "au/lamingtons-genoise-chocolat-coco": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "au/anzac-biscuits-avoine-coco-miel": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "to/otai-pasteque-coco-citron-vert-tongien": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "pg/poisson-bouilli-coco-epinards-papou": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "cn/bar-vapeur-gingembre-ciboule-cantonais": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "kp/sujeonggwa-boisson-cannelle-gingembre-pignons": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "boisson"
+ },
+ "tw/feng-li-su-gateaux-ananas-taiwanais": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "dessert"
+ }
+}

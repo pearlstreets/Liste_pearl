@@ -1,0 +1,27 @@
+{
+ "de/berliner-krapfen-boules-a-la-confiture": {
+  "fetes": [
+   "nouvel-an",
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "it/bollito-misto-sauce-verte": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "dk/wienerbrod-viennoiserie-danoise-pate-amande": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "pt/cozido-a-portuguesa-pot-au-feu": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "plat"
+ }
+}

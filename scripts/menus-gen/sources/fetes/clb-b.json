@@ -1,0 +1,125 @@
+{
+ "al/shendetlie-gateau-miel-noix-albanais": {
+  "fetes": [
+   "aid",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "bg/mekitsi-beignets-bulgares-yaourt": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "es/butifarra-amb-mongetes-saucisse-haricots": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "plat"
+ },
+ "es/calcots-romesco-jeunes-poireaux": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "entree"
+ },
+ "es/ensaimada-majorque-saindoux": {
+  "fetes": [
+   "carnaval",
+   "brunch"
+  ],
+  "role": "dessert"
+ },
+ "es/carrilleras-al-vino-tinto-joues-porc": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "gr/pastitsada-corfiote-poulet-pates-epices": {
+  "fetes": [
+   "carnaval",
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "it/carciofi-alla-giudia-artichauts-frits": {
+  "fetes": [
+   "pessah",
+   "paques"
+  ],
+  "role": "entree"
+ },
+ "it/cassoeula-milanaise-porc-chou": {
+  "fetes": [
+   "saint-martin"
+  ],
+  "role": "plat"
+ },
+ "it/maritozzi-romains-chantilly": {
+  "fetes": [
+   "saint-valentin",
+   "brunch"
+  ],
+  "role": "dessert"
+ },
+ "it/agnolotti-del-plin-piemont-viande": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "it/sbrisolona-mantoue-amandes-polenta": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "mt/timpana-macaronis-croute-feuilletee-malte": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "plat"
+ },
+ "mt/qaghaq-tal-ghasel-anneaux-miel-malte": {
+  "fetes": [
+   "noel",
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "pt/chanfana-agneau-vin-rouge-bairrada": {
+  "fetes": [
+   "noel",
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "rs/krofne-beignets-balkans-confiture": {
+  "fetes": [
+   "carnaval",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "tr/haydari-meze-yaourt-ail-aneth": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "aperitif"
+ },
+ "tr/tavuk-gogsu-entremets-turc-poulet": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "dessert"
+ },
+ "tr/su-boregi-borek-pate-pochee-fromage": {
+  "fetes": [
+   "ramadan",
+   "aid"
+  ],
+  "role": "plat"
+ }
+}

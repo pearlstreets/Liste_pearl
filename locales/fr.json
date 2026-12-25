@@ -2068,7 +2068,7 @@
     },
     "discover": {
       "title": "Recettes",
-      "countBadge": "+16 000 recettes",
+      "countBadge": "+17 000 recettes",
       "searchPlaceholder": "Un plat, un ingrédient...",
       "modes": {
         "ideas": "Idées",
@@ -2108,7 +2108,7 @@
         "budget": "Petit budget",
         "balanced": "Équilibré"
       },
-      "barPlaceholder": "Rechercher parmi +16 000 recettes",
+      "barPlaceholder": "Rechercher parmi +17 000 recettes",
       "filters": {
         "title": "Filtres",
         "button": "Filtres ({{n}})",
@@ -7782,6 +7782,58 @@
       "attenteTitre": "Semaine indisponible pour le moment",
       "horsLigne": "Vérifiez votre connexion, puis réessayez.",
       "occupe": "Réessayez un peu plus tard."
+    },
+    "fetes": {
+      "titre": "Menus par fête",
+      "intro": "Choisissez une fête : nous vous proposons un repas complet, de l'apéritif au dessert.",
+      "repas": "Notre repas complet",
+      "autre": "Un autre repas",
+      "bientot": "Bientôt",
+      "videTitre": "Aucune recette pour vous",
+      "videTexte": "Les recettes de cette fête ne vont pas avec vos régimes ou vos allergies.",
+      "nom": {
+        "noel": "Noël",
+        "nouvel-an": "Nouvel An",
+        "epiphanie": "Épiphanie, galette des rois",
+        "nouvel-an-lunaire": "Nouvel An lunaire",
+        "chandeleur": "Chandeleur",
+        "carnaval": "Carnaval et Mardi gras",
+        "saint-valentin": "Saint-Valentin",
+        "saint-patrick": "Saint-Patrick",
+        "paques": "Pâques",
+        "ramadan": "Ramadan",
+        "aid": "Aïd",
+        "pessah": "Pessah",
+        "hanoucca": "Hanoucca",
+        "roch-hachana": "Roch Hachana",
+        "diwali": "Diwali",
+        "holi": "Holi",
+        "norouz": "Norouz",
+        "saint-jean": "Saint-Jean",
+        "halloween": "Halloween",
+        "jour-des-morts": "Jour des morts",
+        "thanksgiving": "Thanksgiving",
+        "mi-automne": "Fête de la mi-automne",
+        "saint-martin": "Saint-Martin",
+        "saint-nicolas": "Saint-Nicolas",
+        "anniversaire": "Anniversaire",
+        "brunch": "Brunch"
+      },
+      "role": {
+        "aperitif": "Apéritif",
+        "entree": "Entrée",
+        "plat": "Plat",
+        "dessert": "Dessert"
+      },
+      "roles": {
+        "petit-dejeuner": "Petits déjeuners",
+        "aperitif": "Apéritifs",
+        "entree": "Entrées",
+        "plat": "Plats",
+        "accompagnement": "Accompagnements",
+        "dessert": "Desserts",
+        "boisson": "Boissons"
+      }
     }
   },
   "counts": {
