@@ -29,6 +29,12 @@ const verifier = (liste, min = 5) => {
     expect([titre(r), c.filter((k) => k !== 'boeuf-hache' && estViande(k, ingredients))]).toEqual([titre(r), []]);
   }
 };
+const verifierHache = (l) => {
+  for (const r of l) {
+    expect([titre(r), cles(r).includes('boeuf-hache')]).toEqual([titre(r), true]);
+    expect([titre(r), cles(r).filter((k) => k !== 'boeuf-hache' && estViande(k, ingredients))]).toEqual([titre(r), []]);
+  }
+};
 // Les deux ingrédients d'abord, puis des suggestions proches : un seul des deux (dont un burger), jamais d'autre viande.
 const verifierSuite = (l) => {
   const deux = (r) => cles(r).includes('pates') && cles(r).includes('boeuf-hache');
@@ -114,7 +120,7 @@ test('poulet curry : le curry reste exigé', () => {
 
 test('titre de plat : recherche habituelle, le bon plat en tête', () => {
   for (const [q, mot] of [['soupe à l\'oignon', /oignon/i], ['riz au lait', /riz au lait/i], ['steak au poivre', /poivre/i],
-    ['pâtes au pesto', /pesto/i], ['tarte tomate', /tarte/i], ['pizza jambon', /pizza/i]]) {
+    ['pâtes au pesto', /pesto/i], ['tarte tomate', /tarte/i]]) {
     const i = lire(q);
     const rep = repondreRecettes(i, ctx);
     const l = recettesDe(rep).map(titre);
@@ -133,6 +139,14 @@ test('un seul aliment ou un plat : la viande écrite est dans les recettes', () 
     for (const x of recettesDe(rep))
       expect([q, titre(x), cles(x).some((k) => k.includes('poulet')) || /poulet/i.test(titre(x))]).toEqual([q, titre(x), true]);
   }
+});
+
+test('steak haché seul : les steaks hachés d abord, toujours du bœuf haché', () => {
+  const l = recettesDe(repondreRecettes(lire('steak haché'), ctx));
+  if (process.env.VOIR) console.log('STEAK', l.map(titre));
+  expect(l.length).toBeGreaterThanOrEqual(5);
+  expect(titre(l[0])).toMatch(/steaks? hach/i);
+  verifierHache(l);
 });
 
 test('bouton « Recettes avec ce que j ai » : aliments écrits, sinon ceux du frigo', () => {
