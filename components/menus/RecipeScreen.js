@@ -1350,7 +1350,7 @@ export default function RecipeScreen({
           />
         </View>
       </View>
-      {/* Une seule rangée (52 pt + marges) : la photo et les ingrédients restent visibles ; les autres actions
+      {/* Une seule rangée (44 pt + marges) : la photo et les ingrédients restent visibles ; les autres actions
           sont dans le menu ⋯ (au-dessus de la barre d'onglets, qui garde déjà la zone du bas). */}
       <View style={s.bar}>
         {weekMeal ? (
@@ -1703,6 +1703,8 @@ const s = creerStyles(() => ({
   stepTxt: { flex: 1, fontSize: 16, color: T.ink, lineHeight: 24 },
   bar: {
     flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,
     paddingBottom: 8,
@@ -1710,23 +1712,23 @@ const s = creerStyles(() => ({
     borderTopColor: T.border,
     backgroundColor: T.bg,
   },
-  // Boutons du bas : même hauteur, texte centré ; un blanc à contour fin et un noir.
-  // Libellé sur 2 lignes au besoin : la hauteur reste 52 et ne grandit qu'avec un texte agrandi.
+  // Boutons du bas : même hauteur (44), à la largeur de leur texte et centrés ensemble (demande du user 26/12).
+  // Libellé sur 2 lignes au besoin : la hauteur ne grandit qu'avec un texte agrandi.
   barBtn: {
-    flex: 1,
+    flexShrink: 1,
     minWidth: 0,
     height: 'auto',
-    minHeight: TAILLES.bouton,
+    minHeight: TAILLES.boutonPetit,
     borderRadius: RAYON.bouton,
-    paddingHorizontal: 12,
+    paddingHorizontal: 20,
     paddingVertical: 4,
   },
   barGap: { width: 10 },
   // Liste de courses : carré sombre aux coins arrondis, verrouillé, à côté du gros bouton.
   barPanier: {
-    width: TAILLES.bouton,
-    height: TAILLES.bouton,
-    minWidth: TAILLES.bouton,
+    width: TAILLES.boutonPetit,
+    height: TAILLES.boutonPetit,
+    minWidth: TAILLES.boutonPetit,
     borderRadius: RAYON.bouton,
     flexShrink: 0,
     alignSelf: 'center',
