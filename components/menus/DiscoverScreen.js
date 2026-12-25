@@ -67,6 +67,9 @@ import RondMode from './RondMode';
 import { isolerPrix } from './MealCard';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import BarreDemander from './demander/BarreDemander';
+import { construireLexique } from '../../lib/menus/demander';
+import { rechercheExacte } from '../../lib/menus/ingredientsExacts';
+import { listerProches } from '../../lib/menus/demanderRecettes';
 import { MARCHE, RAYON, TYPO, rondNav, ICONE_NAV } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
@@ -602,11 +605,25 @@ export default function DiscoverScreen({
     [coutRecette, persFoyer]
   );
 
+  // « pâtes steak haché » tapé dans la recherche : recettes qui contiennent exactement ces ingrédients.
+  const chercheTexte = !!dq.trim();
+  const reperes = useMemo(() => {
+    if (!chercheTexte) return null;
+    const noms = Object.keys(ingredients || {}).map((key) => ({ key, name: texts.ingredientName(key) }));
+    return { lexique: construireLexique(t), noms, ingredients };
+  }, [chercheTexte, ingredients, texts, t]);
+  // Mes recettes : ingrédients écrits librement, recherche habituelle.
+  const exact = useMemo(
+    () => (reperes && mode !== 'myRecipes' ? rechercheExacte(dq, reperes) : null),
+    [dq, reperes, mode]
+  );
+
   const results = useMemo(() => {
     if (mode === 'fridge' || mode === 'history') return null;
     const opts = {
-      query: dq,
+      query: exact ? exact.query : dq,
       filters: {
+        ...(exact ? exact.filters : null),
         group: group || undefined,
         // une boisson n'est pas une idée de repas : elle reste dans le groupe Boissons, la recherche et les favoris
         sansBoissons: (mode === 'ideas' || mode === 'season') && !group && !dq.trim(),
@@ -624,6 +641,43 @@ export default function DiscoverScreen({
       },
       titleOf: (r) => texts.recipeTitle(r.id),
       ingredientNameOf: (k) => texts.ingredientName(k),
+    };
+    const affiner = { maxCost, maxKcal, minProtein, tri: triEffectif };
+    // Après les recettes exactes : les recettes personnelles trouvées par leur titre, puis celles qui utilisent un
+    // seul des ingrédients tapés (burgers, autres plats de pâtes...).
+    const avecProches = (refs, legacy) => {
+      if (!exact) return { total: refs.length, refs: Array.from(refs), legacy };
+      const vus = new Set(legacy.map((r) => r.id));
+      const perso = searchRecipes(
+        (base.legacy || recipes || []).filter((r) => r && r.custom && !vus.has(r.id)),
+        {
+          ...opts,
+          query: dq,
+          filters: { ...opts.filters, requiredIngredients: undefined, excludedIngredients: undefined },
+        }
+      );
+      const proches = listerProches(
+        { catalog: useCat ? catalog : null, recipes, base, ingredients, profile, lang: tl, texts },
+        {
+          filtres: { ...opts.filters, requiredIngredients: undefined },
+          have: exact.groupes.flat(),
+          groupes: exact.groupes,
+          limite: 40,
+          placard: true,
+        }
+      ).map((x) => x.recipe);
+      const plus = [...perso, ...proches.filter((r) => !vus.has(r.id) && !perso.includes(r))];
+      const n = legacy.length;
+      const tout = [...legacy, ...plus];
+      const suite = affinerResultats(
+        plus.map((_, i) => -(n + i + 1)),
+        tout,
+        affiner,
+        null,
+        infoLegacy
+      );
+      const ordre = [...refs, ...suite];
+      return { total: ordre.length, refs: ordre, legacy: tout };
     };
     if (useCat && mode !== 'myRecipes') {
       try {
@@ -643,7 +697,7 @@ export default function DiscoverScreen({
           cols,
           infoLegacy
         );
-        return { total: refs.length, refs: Array.from(refs), legacy: r.legacy };
+        return avecProches(refs, r.legacy);
       } catch {
         /* repli : recettes écrites à la main seules */
       }
@@ -656,11 +710,12 @@ export default function DiscoverScreen({
       null,
       infoLegacy
     );
-    return { total: refs.length, refs: Array.from(refs), legacy: list };
+    return avecProches(refs, list);
   }, [
     mode,
     base,
     dq,
+    exact,
     group,
     tags,
     balanced,
@@ -682,6 +737,8 @@ export default function DiscoverScreen({
     tl,
     seed,
     recipes,
+    ingredients,
+    profile,
   ]);
 
   // Pagination : 30 recettes d'abord, 30 de plus à chaque fin de liste ; repart à 30 quand les résultats changent.

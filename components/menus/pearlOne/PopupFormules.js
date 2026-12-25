@@ -294,14 +294,27 @@ export function PopupFormules({ visible, raison, onClose }) {
   );
 }
 
-/** À monter une fois dans l'onglet Menus : ouvre le pop-up sur ouvrirPopupFormules(raison). */
+// Hôtes montés, du plus ancien au plus récent : seul le dernier ouvre le pop-up.
+const hotes = [];
+
+/**
+ * À monter dans l'onglet Menus, et dans chaque feuille (Modal) qui propose l'abonnement : ouvre le pop-up sur
+ * ouvrirPopupFormules(raison). iOS n'affiche pas un Modal par-dessus une feuille ouverte s'il n'est pas monté
+ * dedans : le pop-up restait invisible et bloquait tous les appuis.
+ */
 export function PopupFormulesHost() {
   const [etat, setEtat] = useState({ visible: false, raison: null });
   useEffect(() => {
+    const moi = {};
+    hotes.push(moi);
     const sub = DeviceEventEmitter.addListener(OUVRIR_POPUP_FORMULES, (e) => {
+      if (hotes[hotes.length - 1] !== moi) return;
       setEtat({ visible: true, raison: (e && e.raison) || null });
     });
-    return () => sub.remove();
+    return () => {
+      sub.remove();
+      hotes.splice(hotes.indexOf(moi), 1);
+    };
   }, []);
   const fermer = useCallback(() => setEtat((x) => ({ ...x, visible: false })), []);
   useRelectureAuRetour(etat.visible, fermer);
