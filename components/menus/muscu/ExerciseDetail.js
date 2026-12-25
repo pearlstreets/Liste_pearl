@@ -8,7 +8,8 @@ import { Sheet, MuscleTag, MUSCLE_TINT, Stat, muscleColor, A, TYPE } from './kit
 import { RAYON, ESPACE } from '../../ui/marche';
 import { exerciseHistory, records } from '../../../lib/menus/muscuTraining';
 import { exerciseById, iconeExercice } from '../../../lib/menus/muscuExercises';
-import { animFor } from '../../../lib/menus/muscuAnim';
+import { dureeLongue, texteDuree } from '../../../lib/menus/muscuDuree';
+import { useAnimFor } from './AnimPerso';
 import AnimLoop from './AnimLoop';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -33,7 +34,9 @@ export default function ExerciseDetail({ exId, visible, onClose, footer }) {
     isSec
       ? st.kg > 0
         ? t('muscu.ed_setSecKg', { s: st.reps, kg: fmt(st.kg) })
-        : t('muscu.ed_setSec', { s: st.reps })
+        : dureeLongue(st.reps)
+          ? texteDuree(t, st.reps)
+          : t('muscu.ed_setSec', { s: st.reps })
       : st.kg > 0
         ? t('muscu.ed_setKg', { kg: fmt(st.kg), reps: st.reps })
         : t('muscu.ed_setBw', { reps: st.reps });
@@ -42,6 +45,7 @@ export default function ExerciseDetail({ exId, visible, onClose, footer }) {
   const maxRm = Math.max(1, ...chart.map((h) => h.oneRm || 0));
   const color = ex ? muscleColor(ex.muscle) : A.green;
   const recent = history.slice(-5).reverse();
+  const animFor = useAnimFor();
   const anim = ex ? animFor(ex.id) : null;
   // Conseil : absent pour un exercice personnel (aucune carte vide).
   const tip = ex ? exTip(ex.id) : '';
@@ -70,7 +74,7 @@ export default function ExerciseDetail({ exId, visible, onClose, footer }) {
               <Ionicons name="barbell-outline" size={18} color={A.greenText} />
               <Text style={s.factLabel}>{t('muscu.ed_equipment')}</Text>
               <Text style={s.factValue} numberOfLines={1}>
-                {t(`muscu.equip_${ex.equip}`)}
+                {t(`muscu.equip_${ex.lieu || ex.equip}`)}
               </Text>
             </View>
             <View style={s.fact}>
@@ -138,7 +142,7 @@ export default function ExerciseDetail({ exId, visible, onClose, footer }) {
                           accessible
                           accessibilityLabel={`${shortDate(h.date, lang)}, ${
                             isSec
-                              ? t('muscu.pg_seconds', { n: fmt(h.oneRm, 0) })
+                              ? texteDuree(t, Math.round(h.oneRm))
                               : t('muscu.kg', { n: fmt(h.oneRm, 0) })
                           }`}
                         >

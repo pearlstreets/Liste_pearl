@@ -324,7 +324,7 @@ describe('carte Répétitions en anneau (choix A du 16/12)', () => {
     const c = src.slice(src.indexOf('anneau={'), src.indexOf('{lastTxt || whyTxt ? ('));
     expect(c).toContain('<RingTimer');
     expect(c).toContain('progress={clockOn ? partSerie(repCount, repTarget) : 0}');
-    expect(c).toContain('{Math.min(clockOn ? repCount : 0, repTarget)}');
+    expect(c).toContain(': Math.min(clockOn ? repCount : 0, repTarget)}');
     expect(c).not.toContain('s.compteurBarre');
   });
 });

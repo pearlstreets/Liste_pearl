@@ -15,7 +15,7 @@ import NutritionPanel from './NutritionPanel';
 import MonteeCard, { stepLabel } from './MonteeCard';
 import ExerciseDetail from './ExerciseDetail';
 import { AnimPoster } from './AnimLoop';
-import { animFor } from '../../../lib/menus/muscuAnim';
+import { useAnimFor } from './AnimPerso';
 import {
   A,
   TYPE,
@@ -44,6 +44,7 @@ import { hourLabel, waterOf } from '../../../lib/menus/muscu';
 import { eauViseeLe } from '../../../lib/menus/suivi';
 import { tiredFor } from '../../../lib/menus/muscuSetup';
 import { stepFor } from '../../../lib/menus/muscuMontee';
+import { dureeLongue, plageDuree, texteDuree } from '../../../lib/menus/muscuDuree';
 import {
   movedWeekPlan,
   weekDates,
@@ -310,6 +311,7 @@ export default function WeekPanel({
     plan,
     patchProfile,
   } = useMuscu();
+  const animFor = useAnimFor();
   // Recalculé à minuit et au retour dans l'app (today vient du contexte).
   const { todayIdx, monday } = useMemo(() => weekBase(today), [today]);
   const [sel, setSel] = useState(todayIdx);
@@ -586,7 +588,7 @@ export default function WeekPanel({
         // Séries toutes pareilles : « 3 séries de 10 répétitions à 20 kg » ; sinon chaque série faite.
         const same = sets.every((st) => st.reps === first.reps && (st.kg || 0) === (first.kg || 0));
         const one = (st) => {
-          const r = sec ? t('muscu.wk_sec', { n: st.reps }) : String(st.reps);
+          const r = sec ? texteDuree(t, st.reps) : String(st.reps);
           if (st.kg > 0) return `${fmt(st.kg)} kg x ${r}`;
           return sec ? r : `${t('muscu.wk_bw')} x ${r}`;
         };
@@ -606,10 +608,12 @@ export default function WeekPanel({
               </Text>
               {sets.length && same ? (
                 <Text style={s.exSets}>
-                  {t(sec ? 'muscu.wk_setsSec' : 'muscu.wk_sets', {
-                    n: sets.length,
-                    reps: first.reps,
-                  })}
+                  {sec && dureeLongue(first.reps)
+                    ? `${sets.length} x ${texteDuree(t, first.reps)}`
+                    : t(sec ? 'muscu.wk_setsSec' : 'muscu.wk_sets', {
+                        n: sets.length,
+                        reps: first.reps,
+                      })}
                   {first.kg > 0 ? t('muscu.wk_atKg', { kg: fmt(first.kg) }) : ''}
                 </Text>
               ) : sets.length ? (
@@ -640,10 +644,12 @@ export default function WeekPanel({
               {exName(p.exId)}
             </Text>
             <Text style={s.exSets}>
-              {t(
-                (exerciseById(p.exId) || {}).unit === 'sec' ? 'muscu.wk_setsSec' : 'muscu.wk_sets',
-                { n, reps }
-              )}
+              {(exerciseById(p.exId) || {}).unit === 'sec' && dureeLongue(p.repsMax)
+                ? `${n} x ${plageDuree(t, p.repsMin, p.repsMax)}`
+                : t(
+                    (exerciseById(p.exId) || {}).unit === 'sec' ? 'muscu.wk_setsSec' : 'muscu.wk_sets',
+                    { n, reps }
+                  )}
               {kg > 0 ? `${t('muscu.wk_atKg', { kg: fmt(kg) })}` : ''}
             </Text>
             {step ? <Text style={s.exStep}>{step}</Text> : null}

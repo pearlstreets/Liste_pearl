@@ -5462,6 +5462,654 @@
         "yoga-salutation-lune": {
           "name": "Mondgruß",
           "tip": "Sanft durch Seitbeugen, Göttin, Dreieck und Ausfallschritte fließen, erst eine, dann die andere Seite. Langsam, ohne Wippen."
+        },
+        "course-footing": {
+          "name": "Lockerer Dauerlauf",
+          "tip": "In einem Tempo laufen, bei dem Reden ohne Atemnot möglich ist. Lieber den Schritt verkürzen als beschleunigen."
+        },
+        "course-recuperation": {
+          "name": "Regenerationslauf",
+          "tip": "Am Tag nach einer harten Einheit ganz langsam traben. Gehen, sobald die Luft knapp wird."
+        },
+        "course-sortie-longue": {
+          "name": "Langer Lauf",
+          "tip": "Von Anfang bis Ende locker bleiben und regelmäßig trinken. Pro Woche höchstens zehn Minuten verlängern."
+        },
+        "course-marche": {
+          "name": "Lauf-Geh-Wechsel",
+          "tip": "Locker traben, in der Pause gehen. So gelingt der Einstieg ins Laufen am besten."
+        },
+        "course-tempo": {
+          "name": "Tempodauerlauf",
+          "tip": "Ein zügiges, aber gleichmäßiges Tempo halten, bei dem nur wenige Worte möglich sind. Vorher zehn Minuten einlaufen."
+        },
+        "course-seuil": {
+          "name": "Schwellenintervalle",
+          "tip": "Schnell laufen, ohne sich völlig auszupowern, in der Pause traben. Bei jedem Block das gleiche Tempo halten."
+        },
+        "course-progressive": {
+          "name": "Progressiver Dauerlauf",
+          "tip": "Sehr ruhig starten und alle zehn Minuten etwas schneller werden. Nicht zu schnell beginnen."
+        },
+        "course-fartlek": {
+          "name": "Fahrtspiel",
+          "tip": "Mit dem Tempo spielen: bis zu einem Baum oder einer Kurve beschleunigen, dann langsamer werden. Locker und entspannt bleiben."
+        },
+        "course-30-30": {
+          "name": "30/30-Intervalle",
+          "tip": "Dreißig Sekunden schnell laufen, dann dreißig Sekunden traben. Ein Tempo wählen, das bis zum Schluss durchzuhalten ist."
+        },
+        "course-fractionne-court": {
+          "name": "Minutenintervalle",
+          "tip": "Eine Minute schnell laufen, dann im Trab erholen. Bei Müdigkeit den Oberkörper aufrecht halten."
+        },
+        "course-fractionne-long": {
+          "name": "Lange Intervalle",
+          "tip": "In kräftigem, aber gleichmäßigem Tempo laufen, dann zwei Minuten traben. Das erste nicht zu schnell angehen."
+        },
+        "course-pyramide": {
+          "name": "Pyramidenintervalle",
+          "tip": "1, 2, 3, 2 und 1 Minute schnell laufen, dazwischen jeweils gleich lang traben. Kraft für den Schluss aufsparen."
+        },
+        "course-allure-10k": {
+          "name": "10-km-Renntempo",
+          "tip": "Im angestrebten 10-km-Tempo laufen, mit gleichmäßigem Schritt und tiefen Schultern. Im Trab erholen."
+        },
+        "course-allure-semi": {
+          "name": "Halbmarathontempo",
+          "tip": "Ins angestrebte Tempo für den Halbmarathon finden und es halten. Zwischen den zwei Blöcken drei Minuten traben."
+        },
+        "course-allure-marathon": {
+          "name": "Marathontempo",
+          "tip": "Im angestrebten Marathontempo laufen, ohne je zu überziehen. Auch das Trinken im Laufen üben."
+        },
+        "course-lignes-droites": {
+          "name": "Steigerungsläufe",
+          "tip": "Allmählich bis zu einem schnellen Tempo steigern, dann auslaufen lassen. Groß und locker bleiben."
+        },
+        "course-cotes-courtes": {
+          "name": "Kurze Bergläufe",
+          "tip": "Schnell hochlaufen, Knie hoch und Arme aktiv, dann hinuntergehen. Den ganzen Körper vorneigen, nicht nur den Oberkörper."
+        },
+        "course-cotes-longues": {
+          "name": "Lange Bergläufe",
+          "tip": "Mit gleichmäßiger Anstrengung und kurzem Schritt hochlaufen. Zur Erholung locker hinunter."
+        },
+        "course-sprint-cote": {
+          "name": "Bergsprints",
+          "tip": "Am steilen Hang mit kräftigen Armen voll durchziehen, dann vollständig erholen. Gut aufgewärmt sein."
+        },
+        "course-descente": {
+          "name": "Bergablaufen",
+          "tip": "Den Schritt verkürzen und den Fuß unter dem Körper aufsetzen. Nicht mit der Ferse weit vorne bremsen."
+        },
+        "course-trail": {
+          "name": "Trailrunning",
+          "tip": "Drei Schritte vorausschauen und die Füße gut anheben. An steilen Anstiegen gehen ist ganz normal."
+        },
+        "course-sable": {
+          "name": "Laufen im Sand",
+          "tip": "Mit kleinen Schritten nah am Wasser laufen, wo der Sand fest ist. Kurz anfangen, die Waden arbeiten stark."
+        },
+        "course-orientation": {
+          "name": "Orientierungslauf",
+          "tip": "Die Karte im Trab lesen und vor jedem Posten langsamer werden. Wasser und Handy mitnehmen."
+        },
+        "course-chien": {
+          "name": "Laufen mit Hund (Canicross)",
+          "tip": "Eine locker hängende Leine an der Hüfte tragen und den Hund Pausen bestimmen lassen. Heiße Stunden meiden."
+        },
+        "course-tours-piste": {
+          "name": "Bahnrunden",
+          "tip": "Jede Runde in derselben Zeit laufen, dann gehend erholen. In den Kurven innen bleiben."
+        },
+        "course-arriere": {
+          "name": "Rückwärtslaufen",
+          "tip": "Mit kleinen Schritten rückwärts laufen, Oberkörper leicht vorgeneigt. Ebenen Boden wählen und über die Schulter schauen."
+        },
+        "course-pas-chasses": {
+          "name": "Seitgalopp",
+          "tip": "Seitwärts bewegen, ohne die Füße zu kreuzen, Hüfte tief. Bei jedem Satz die Richtung wechseln."
+        },
+        "course-pas-croises": {
+          "name": "Überkreuzlauf (Carioca)",
+          "tip": "Seitwärts laufen und dabei einen Fuß erst vorn, dann hinten kreuzen. Die Hüfte drehen, die Schultern frontal lassen."
+        },
+        "course-foulees-bondissantes": {
+          "name": "Sprunglauf",
+          "tip": "Von einem Bein aufs andere springen, Knie hoch und lange Flugphase. Mit flachem Fuß unter dem Körper landen."
+        },
+        "course-pas-sautes": {
+          "name": "Hopserlauf",
+          "tip": "Hüpfen und bei jedem Schritt ein Knie anheben, Gegenarm nach vorn. Auf dem Vorfuß abfedern."
+        },
+        "course-griffe": {
+          "name": "Greifschritte",
+          "tip": "Knie anheben, Bein ausklappen, dann den Fuß nach hinten ziehend aufsetzen. Einen schnellen, leichten Bodenkontakt suchen."
+        },
+        "course-jambes-tendues": {
+          "name": "Lauf mit gestreckten Beinen",
+          "tip": "Mit fast gestreckten Beinen vorwärts laufen und den Boden nach hinten ziehen. Oberkörper aufrecht halten."
+        },
+        "course-cloche-pied": {
+          "name": "Einbeinhüpfen",
+          "tip": "Mit kleinen Sprüngen auf nur einem Bein vorwärts, dann die Seite wechseln. Mit weichem Knie abfedern."
+        },
+        "course-slalom": {
+          "name": "Hütchenslalom",
+          "tip": "Die Markierungen mit kurzen, schnellen Schritten umlaufen, Hüfte tief. Vom äußeren Fuß abdrücken."
+        },
+        "echelle-agilite": {
+          "name": "Koordinationsleiter",
+          "tip": "Schnell beide Füße in jedes Feld setzen, auf dem Vorfuß. Eine mit Kreide gemalte Leiter geht auch."
+        },
+        "course-sur-place": {
+          "name": "Laufen auf der Stelle",
+          "tip": "Auf der Stelle laufen, mit leichten Füßen und aktiven Armen. Aufrecht bleiben und gleichmäßig atmen."
+        },
+        "tapis-fractionne": {
+          "name": "Laufband-Intervalle",
+          "tip": "Eine Minute das Tempo erhöhen, dann zurück zum lockeren Trab. Erst nachlassen, wenn das Band langsamer geworden ist."
+        },
+        "tapis-cote": {
+          "name": "Bergauflaufen auf dem Laufband",
+          "tip": "Das Band auf 4 bis 6 % Steigung stellen und mit kleinen Schritten laufen. Zur Erholung die Steigung senken."
+        },
+        "tapis-marche": {
+          "name": "Gehen auf dem Laufband",
+          "tip": "Zügig gehen, Blick nach vorn, Arme frei. Nicht an den Griffen festhalten."
+        },
+        "tapis-incurve": {
+          "name": "Curved-Laufband",
+          "tip": "Zum Beschleunigen weiter nach oben in die Wölbung gehen, zum Bremsen zurück. Im Gehen anfangen."
+        },
+        "marche-tranquille": {
+          "name": "Gemütliches Gehen",
+          "tip": "Im eigenen Rhythmus gehen, Schultern locker, Blick weit nach vorn. Ideal für Ruhetage."
+        },
+        "marche-rapide": {
+          "name": "Zügiges Gehen",
+          "tip": "Gehen, als wäre man spät dran, mit angewinkelten, schwingenden Armen. Reden sollte noch möglich sein, leicht außer Atem."
+        },
+        "marche-fractionnee": {
+          "name": "Intervallgehen",
+          "tip": "Drei Minuten sehr schnell gehen, dann drei Minuten langsam. Erst den Armschwung vergrößern, dann den Schritt."
+        },
+        "marche-digestive": {
+          "name": "Verdauungsspaziergang",
+          "tip": "Direkt nach dem Essen zehn bis fünfzehn Minuten leichten Schrittes gehen. Nicht auf Tempo aus sein."
+        },
+        "marche-nordique": {
+          "name": "Nordic Walking",
+          "tip": "Die Stöcke hinter dem Körper einsetzen und abdrücken, bis sich die Hand öffnet. Oberkörper leicht vorgeneigt halten."
+        },
+        "marche-randonnee": {
+          "name": "Wandern",
+          "tip": "Ruhig losgehen und auch bergauf gleichmäßig bleiben. Wasser, einen Snack und gute Schuhe mitnehmen."
+        },
+        "marche-lestee": {
+          "name": "Gewichtsmarsch (Rucking)",
+          "tip": "Einen eng sitzenden Rucksack tragen, anfangs mit höchstens 10 % des Körpergewichts. Rücken gerade halten."
+        },
+        "marche-cotes": {
+          "name": "Bergaufgehen",
+          "tip": "Den Schritt verkürzen und den ganzen Fuß aufsetzen. Aus dem Gesäß drücken, ohne in der Hüfte einzuknicken."
+        },
+        "marche-athletique": {
+          "name": "Sportgehen",
+          "tip": "Immer einen Fuß am Boden und das vordere Bein gestreckt halten. Die Hüfte mitrollen lassen."
+        },
+        "marche-afghane": {
+          "name": "Afghanisches Gehen",
+          "tip": "Drei Schritte einatmen, einen Schritt halten, drei Schritte ausatmen, einen Schritt halten. Durch die Nase atmen."
+        },
+        "marche-meditative": {
+          "name": "Gehmeditation",
+          "tip": "Ganz langsam gehen und jedes Aufsetzen spüren, von der Ferse bis zu den Zehen. Schweift der Geist ab, zurück zum Atem."
+        },
+        "marche-arriere": {
+          "name": "Rückwärtsgehen",
+          "tip": "Auf ebenem, freiem Boden rückwärts gehen, Zehen zuerst. Regelmäßig nach hinten schauen."
+        },
+        "marche-sable": {
+          "name": "Gehen im Sand",
+          "tip": "Barfuß auf feuchtem Sand gehen, für mehr Anstrengung dann auf weichem. Mit zwanzig Minuten beginnen."
+        },
+        "marche-raquettes": {
+          "name": "Schneeschuhwandern",
+          "tip": "Die Füße etwas weiter auseinandersetzen und die Knie gut anheben. Auf markierten Wegen bleiben."
+        },
+        "marche-longe-cote": {
+          "name": "Meerwandern",
+          "tip": "Im Meer gehen, das Wasser bis über die Taille, und mit den Armen schieben. Niemals allein hineingehen."
+        },
+        "marche-sur-place": {
+          "name": "Gehen auf der Stelle",
+          "tip": "Auf der Stelle gehen, Knie anheben und Arme schwingen. Perfekt vor dem Fernseher."
+        },
+        "marche-genoux-hauts": {
+          "name": "Gehen mit Kniehub",
+          "tip": "Jedes Knie ohne Sprung bis auf Hüfthöhe heben, Oberkörper aufrecht. Mit der Gegenhand ans Knie tippen."
+        },
+        "corde-pieds-alternes": {
+          "name": "Seilspringen im Wechselschritt",
+          "tip": "Von einem Fuß auf den anderen wechseln, wie beim Laufen auf der Stelle. Ellbogen nah am Körper halten."
+        },
+        "corde-un-pied": {
+          "name": "Einbeiniges Seilspringen",
+          "tip": "Auf einem Bein springen, den anderen Fuß knapp angehoben, dann wechseln. Kleine, weiche Sprünge machen."
+        },
+        "corde-boxeur": {
+          "name": "Boxerschritt mit Seil",
+          "tip": "Das Gewicht mit kleinem Federn von einem Fuß auf den anderen verlagern. Locker bleiben, dieser Schritt ermüdet am wenigsten."
+        },
+        "corde-laterale": {
+          "name": "Seilspringen mit Seitsprüngen",
+          "tip": "Mit geschlossenen Füßen rechts und links über eine Linie springen. Die Schultern frontal lassen."
+        },
+        "corde-avant-arriere": {
+          "name": "Seilspringen vor und zurück",
+          "tip": "Mit geschlossenen Füßen ein kleines Stück vor, dann zurück springen. Nicht weiter als eine Fußlänge."
+        },
+        "corde-ecart": {
+          "name": "Grätschsprünge mit Seil",
+          "tip": "Bei einem Durchschlag die Füße schulterbreit öffnen, beim nächsten schließen. Nicht zu weit grätschen."
+        },
+        "corde-ciseaux": {
+          "name": "Scherensprünge mit Seil",
+          "tip": "Ein Fuß vorn, der andere hinten, bei jedem Durchschlag wechseln. Nur einen kleinen Abstand zwischen den Füßen lassen."
+        },
+        "corde-twist": {
+          "name": "Twist-Sprünge mit Seil",
+          "tip": "Bei jedem Sprung die Hüfte abwechselnd zu den Seiten drehen, Schultern frontal. Auf dem Vorfuß bleiben."
+        },
+        "corde-croisee": {
+          "name": "Criss-Cross mit Seil",
+          "tip": "Bei einem Durchschlag die Unterarme vor dem Bauch kreuzen, dann öffnen. Die Hände tief halten."
+        },
+        "corde-balancier": {
+          "name": "Side Swing mit Seil",
+          "tip": "Das Seil erst an der einen, dann an der anderen Seite vorbeiführen, bevor man wieder springt. Beide Hände zusammenhalten."
+        },
+        "corde-arriere": {
+          "name": "Rückwärts-Seilspringen",
+          "tip": "Das Seil aus den Handgelenken rückwärts drehen, flach springen. Die Hände leicht vor dem Körper halten."
+        },
+        "corde-talons-fesses": {
+          "name": "Seilspringen mit Anfersen",
+          "tip": "Bei jedem Durchschlag eine Ferse Richtung Gesäß ziehen. Die Knie zeigen nach unten."
+        },
+        "corde-coups-pied": {
+          "name": "Seilspringen mit Beinkicks",
+          "tip": "Bei jedem Sprung ein gestrecktes Bein nach vorn schwingen, ohne den Oberkörper zu neigen. Fuß bis auf Kniehöhe."
+        },
+        "corde-talon-pointe": {
+          "name": "Ferse-Spitze mit Seil",
+          "tip": "Bei jedem Durchschlag eine Ferse vorn, dann eine Fußspitze hinten aufsetzen. Langsam machen, um den Rhythmus zu finden."
+        },
+        "corde-accroupie": {
+          "name": "Seilspringen in der Hocke",
+          "tip": "Mit gebeugten Knien und geradem Rücken springen und tief bleiben. Aufhören, sobald die Oberschenkel nachgeben."
+        },
+        "corde-course": {
+          "name": "Laufen mit Springseil",
+          "tip": "Laufend vorwärts bewegen, ein Durchschlag alle zwei Schritte. Ebenen, freien Boden wählen."
+        },
+        "corde-triple-tour": {
+          "name": "Triple Unders",
+          "tip": "Hoch springen, Rumpf angespannt, und das Seil dreimal durchschlagen. Erst lange Serien von Double Unders beherrschen."
+        },
+        "corde-lestee": {
+          "name": "Seilspringen mit schwerem Seil",
+          "tip": "Ein schweres Seil aus Schultern und Handgelenken in ruhigem Rhythmus drehen. Die Sprünge flach halten."
+        },
+        "corde-30-30": {
+          "name": "30/30 mit Seil",
+          "tip": "Dreißig Sekunden schnell springen, dann dreißig Sekunden verschnaufen. Denselben Rhythmus bis zum Ende halten."
+        },
+        "corde-endurance": {
+          "name": "Ausdauer-Seilspringen",
+          "tip": "In lockerem Rhythmus springen und zur Erholung den Schritt wechseln. Bleibt das Seil hängen, kurz anhalten."
+        },
+        "corde-invisible": {
+          "name": "Seilspringen ohne Seil",
+          "tip": "Flach springen und die Handgelenke wie mit echtem Seil drehen. Ideal für die Wohnung."
+        },
+        "velo-balade": {
+          "name": "Gemütliche Radtour",
+          "tip": "Locker in einem leichten Gang fahren. Helm tragen und gut sichtbar bleiben."
+        },
+        "velo-route": {
+          "name": "Rennradfahren",
+          "tip": "Rund treten, etwa 80 bis 90 Umdrehungen pro Minute, Ellbogen locker. Trinken, bevor der Durst kommt."
+        },
+        "velo-vtt": {
+          "name": "Mountainbiken",
+          "tip": "Bergab aus dem Sattel gehen, Arme und Knie locker. Weit vor das Vorderrad schauen."
+        },
+        "velo-cotes": {
+          "name": "Bergfahren mit dem Rad",
+          "tip": "Im Sitzen gleichmäßig in einem leichten Gang hochfahren. Bei ruhiger Abfahrt erholen."
+        },
+        "velo-electrique": {
+          "name": "E-Bike",
+          "tip": "Die Unterstützung auf die niedrigste Stufe stellen, damit es anstrengend bleibt. Früher bremsen, das Rad ist schwer."
+        },
+        "velo-bmx": {
+          "name": "BMX-Race",
+          "tip": "In den Senken drücken und auf den Wellen entlasten, Arme und Beine locker. Helm und Handschuhe tragen."
+        },
+        "trottinette": {
+          "name": "Tretroller",
+          "tip": "Weit nach hinten abstoßen und alle zehn Stöße das Bein wechseln. Das Standbein locker gebeugt halten."
+        },
+        "velo-spinning": {
+          "name": "Indoor Cycling (Spinning)",
+          "tip": "Der Musik folgen und den Widerstand variieren. Immer etwas Widerstand lassen, um nicht ins Leere zu treten."
+        },
+        "velo-fractionne": {
+          "name": "Rad-Intervalle",
+          "tip": "Eine Minute kräftig treten, dann die Beine locker drehen. Sitzen bleiben, Rücken lang."
+        },
+        "velo-sprint": {
+          "name": "Rad-Sprints",
+          "tip": "Bei ordentlichem Widerstand voll durchtreten, dann richtig erholen. Vorher zehn Minuten aufwärmen."
+        },
+        "velo-tabata": {
+          "name": "Rad-Tabata",
+          "tip": "Zwanzig Sekunden voll treten, zehn Sekunden verschnaufen, achtmal. Nur an Tagen machen, an denen man fit ist."
+        },
+        "velo-danseuse": {
+          "name": "Wiegetritt",
+          "tip": "Aus dem Sattel gehen, Hüfte über den Pedalen, Hände leicht. Vorher den Widerstand erhöhen."
+        },
+        "velo-couche": {
+          "name": "Liegeergometer",
+          "tip": "Den Rücken an die Lehne drücken und über die Ferse schieben. Das Knie am Ende der Bewegung leicht gebeugt lassen."
+        },
+        "velo-bras": {
+          "name": "Armergometer",
+          "tip": "Die Kurbeln drehen und den Oberkörper ruhig halten. Nach der Hälfte die Richtung wechseln."
+        },
+        "rameur-endurance": {
+          "name": "Ausdauerrudern",
+          "tip": "18 bis 22 Schläge pro Minute halten und vor allem mit den Beinen drücken. Doppelt so langsam zurückrollen."
+        },
+        "rameur-fractionne": {
+          "name": "Ruder-Intervalle",
+          "tip": "Eine Minute kräftig rudern, dann eine Minute ganz locker. Auch bei Müdigkeit den Rücken lang halten."
+        },
+        "rameur-500": {
+          "name": "500-Meter-Blöcke am Rudergerät",
+          "tip": "500 Meter in kräftigem, gleichmäßigem Tempo rudern. Die Zeit notieren, um sie beim nächsten Mal zu schlagen."
+        },
+        "rameur-sprint": {
+          "name": "Ruder-Sprints",
+          "tip": "Vom Start weg schnell und kräftig ziehen, die Beine zuerst. Bei lockerem Rudern erholen."
+        },
+        "elliptique-arriere": {
+          "name": "Crosstrainer rückwärts",
+          "tip": "Rückwärts treten, Knie leicht gebeugt, Oberkörper aufrecht. Zu Beginn den Widerstand senken."
+        },
+        "elliptique-fractionne": {
+          "name": "Crosstrainer-Intervalle",
+          "tip": "Eine Minute beschleunigen und mit den Armen mitdrücken, dann locker lassen. Die Fersen unten lassen."
+        },
+        "escalier-fractionne": {
+          "name": "Stairmaster-Intervalle",
+          "tip": "Schnell steigen, ohne sich auf die Griffe zu stützen, dann langsamer. Den ganzen Fuß auf die Stufe setzen."
+        },
+        "ski-ergometre-fractionne": {
+          "name": "SkiErg-Intervalle",
+          "tip": "Kräftig ziehen und dabei in der Hüfte beugen, dann lösen. Die Arme ohne Ruck nach oben gleiten lassen."
+        },
+        "grimpeur-vertical": {
+          "name": "Vertikal-Climber",
+          "tip": "Mit gegengleichem Arm und Bein in großen, gleichmäßigen Bewegungen steigen. Oberkörper nah am Gerät halten."
+        },
+        "velo-air-fractionne": {
+          "name": "Air-Bike-Intervalle",
+          "tip": "Voll drücken, ziehen und treten, dann locker drehen. Die erste Runde mit 80 % angehen."
+        },
+        "mini-stepper": {
+          "name": "Mini-Stepper",
+          "tip": "Mit dem ganzen Fuß drücken, Oberkörper aufrecht, ohne das Knie durchzustrecken. Gleichmäßigen Rhythmus halten."
+        },
+        "step-base": {
+          "name": "Step: Basic Step",
+          "tip": "Erst einen Fuß, dann den anderen hinauf, in gleicher Reihenfolge wieder hinunter. Den ganzen Fuß auf den Step setzen."
+        },
+        "step-genou": {
+          "name": "Step: Knee Lift",
+          "tip": "Auf den Step steigen und das andere Knie bis auf Hüfthöhe heben. Nach der Hälfte das Bein wechseln."
+        },
+        "step-lateral": {
+          "name": "Step: seitlich überqueren",
+          "tip": "Seitwärts über den Step steigen, ein Fuß nach dem anderen. Die Knie locker halten."
+        },
+        "step-rapide": {
+          "name": "Step: schnelles Auf und Ab",
+          "tip": "Mit kleinen, schnellen Schritten auf- und absteigen, Arme aktiv. Auf den Step schauen, um ihn nicht zu verfehlen."
+        },
+        "step-touches": {
+          "name": "Step: Toe Taps",
+          "tip": "Hüpfend mit einer Fußspitze, dann mit der anderen die Kante des Steps antippen. Leichtfüßig bleiben."
+        },
+        "trampoline-rebonds": {
+          "name": "Schwingen auf dem Minitrampolin",
+          "tip": "Lieber die Füße nach unten drücken als hoch springen. Knie locker und Bauch angespannt halten."
+        },
+        "trampoline-course": {
+          "name": "Laufen auf dem Minitrampolin",
+          "tip": "Auf der Stelle in der Mitte der Sprungmatte laufen, Knie anheben. Den Blick geradeaus richten."
+        },
+        "hula-hoop": {
+          "name": "Hula-Hoop",
+          "tip": "Einen Fuß vor den anderen stellen und das Becken vor und zurück schieben. Bei jedem Satz die Richtung wechseln."
+        },
+        "danse-cardio": {
+          "name": "Dance-Cardio",
+          "tip": "Die eigene Musik auflegen und Seitschritte, Drehungen und gehobene Arme kombinieren. Zwischen zwei Songs in Bewegung bleiben."
+        },
+        "danse-latine": {
+          "name": "Latin Dance",
+          "tip": "Salsa- und Merengueschritte abwechseln, Hüfte beweglich, Arme lebendig. Die Knie immer leicht beugen."
+        },
+        "pas-touches": {
+          "name": "Side Steps (Step Touch)",
+          "tip": "Einen Schritt zur Seite machen, den anderen Fuß heranziehen, dann zurück. Die Arme schwingen, um das Tempo zu steigern."
+        },
+        "jacks-sans-saut": {
+          "name": "Hampelmann ohne Sprung",
+          "tip": "Jeweils ein Bein öffnen und dabei die Arme heben. Schont die Knie und stört die Nachbarn nicht."
+        },
+        "jacks-avant": {
+          "name": "Hampelmann mit Armen nach vorn",
+          "tip": "In die Grätsche springen und die Arme auf Schulterhöhe öffnen, dann vor dem Körper schließen."
+        },
+        "jacks-croises": {
+          "name": "Überkreuz-Hampelmann",
+          "tip": "Auseinanderspringen, dann Arme und Beine kreuzen. Jedes Mal den vorderen Fuß wechseln."
+        },
+        "jacks-squat": {
+          "name": "Squat Jacks",
+          "tip": "In die Grätsche springen und in die Kniebeuge gehen, dann zurück in den Stand. Die Knie nach außen halten."
+        },
+        "petits-pas-rapides": {
+          "name": "Fast Feet (Tappings)",
+          "tip": "So schnell wie möglich auf der Stelle trippeln, Knie gebeugt, Hüfte tief. Auf dem Vorfuß bleiben."
+        },
+        "sauts-ski": {
+          "name": "Skihüpfer",
+          "tip": "Mit geschlossenen Füßen von einer Seite zur anderen springen, Knie gebeugt. Leise abfedern."
+        },
+        "sauts-avant-arriere": {
+          "name": "Vor-zurück-Sprünge",
+          "tip": "Mit geschlossenen Füßen vor und hinter eine Linie springen. Kleine, schnelle Sprünge machen."
+        },
+        "sauts-genoux-poitrine": {
+          "name": "Hocksprünge",
+          "tip": "Springen, die Knie zur Brust ziehen und weich landen. Aufhören, wenn die Landungen schwer werden."
+        },
+        "sauts-demi-tour": {
+          "name": "180-Grad-Sprünge",
+          "tip": "Beugen, springen und um 180 Grad drehen, dann in die andere Richtung zurück. Jede Landung stabilisieren."
+        },
+        "sauts-ciseaux": {
+          "name": "Scherensprünge",
+          "tip": "Hüpfend abwechselnd einen Fuß vor und einen zurück setzen, Arme gegengleich. Die Knie locker halten."
+        },
+        "sauts-grenouille": {
+          "name": "Froschsprünge",
+          "tip": "Mit den Händen Richtung Boden in die Hocke gehen, dann nach vorn springen. Mit den Fersen am Boden landen, Rücken lang."
+        },
+        "sprawl": {
+          "name": "Sprawl",
+          "tip": "Hände aufsetzen, Füße nach hinten in die Plank werfen, dann ohne Liegestütz aufstehen. Bauch angespannt halten."
+        },
+        "genou-tire": {
+          "name": "Knieheber mit Armzug",
+          "tip": "Ausfallschritt zurück, Arme gestreckt nach oben, dann Knie und Hände zueinander ziehen. Nach der Hälfte die Seite wechseln."
+        },
+        "genou-coude-debout": {
+          "name": "Knie zum Ellbogen im Stehen",
+          "tip": "Ein Knie zum gegenüberliegenden Ellbogen heben und den Oberkörper eindrehen. Rücken gerade halten."
+        },
+        "toucher-pied-sautille": {
+          "name": "Gehüpfte Fußtipper",
+          "tip": "Hüpfen und vor dem Körper mit der Gegenhand den Fuß berühren. Lieber den Fuß heben als sich vorbeugen."
+        },
+        "talons-devant": {
+          "name": "Fersen nach vorn",
+          "tip": "Eine Ferse vorn aufsetzen, dann die andere, und die Arme nach vorn drücken. Aufrecht bleiben und im Takt lächeln."
+        },
+        "patineur-sans-saut": {
+          "name": "Skater ohne Sprung",
+          "tip": "Einen großen Schritt zur Seite machen und das andere Bein dahinter kreuzen. Die Arme wie beim Eislaufen schwingen."
+        },
+        "squat-coups-poing": {
+          "name": "Kniebeuge mit Boxschlägen",
+          "tip": "In die Kniebeuge gehen, hochkommen und rechts-links nach vorn schlagen. Die Ellbogen locker halten."
+        },
+        "uppercuts": {
+          "name": "Schnelle Uppercuts",
+          "tip": "Von unten nach oben schlagen und die Hüfte eindrehen, Knie locker. Die andere Hand am Kinn lassen."
+        },
+        "esquives-boxe": {
+          "name": "Pendeln und Abducken (Boxen)",
+          "tip": "Die Beine beugen und den Kopf von rechts nach links unter einer gedachten Schnur durchführen. Hände oben lassen."
+        },
+        "kick-boxing-vide": {
+          "name": "Schatten-Kickboxen",
+          "tip": "Zwei Schläge und einen Tritt aneinanderreihen, dann neu aufstellen. Jeden Schlag kontrollieren, das Gelenk nicht durchschnappen lassen."
+        },
+        "coups-pied-avant": {
+          "name": "Frontkicks",
+          "tip": "Knie anheben, dann das Bein nach vorn strecken, Deckung oben. Die Beine abwechseln, ohne sich nach hinten zu lehnen."
+        },
+        "nage-crawl": {
+          "name": "Kraulschwimmen",
+          "tip": "Den Arm weit nach vorn strecken und zum Atmen den Körper drehen. Fortlaufend ins Wasser ausatmen."
+        },
+        "nage-brasse": {
+          "name": "Brustschwimmen",
+          "tip": "Ziehen, atmen, mit den Beinen stoßen, dann gleiten. Den Kopf ins Wasser nehmen, um den Nacken zu schonen."
+        },
+        "nage-dos": {
+          "name": "Rückenkraul",
+          "tip": "Die Hüfte hoch halten und an die Decke schauen. Die Hand mit dem kleinen Finger zuerst eintauchen."
+        },
+        "nage-papillon": {
+          "name": "Schmetterlingsschwimmen",
+          "tip": "Die Welle aus der Brust einleiten, zwei Beinschläge je Armzug. Kurze, saubere Bahnen schwimmen."
+        },
+        "nage-quatre-nages": {
+          "name": "Lagenschwimmen",
+          "tip": "Schmetterling, Rücken, Brust und Kraul nacheinander, je eine Bahn. Kraft für das Kraulen aufsparen."
+        },
+        "nage-fractionne": {
+          "name": "Schwimmintervalle",
+          "tip": "Ein oder zwei Bahnen zügig schwimmen, dann am Beckenrand verschnaufen. Auf eine saubere Technik achten."
+        },
+        "nage-battements-planche": {
+          "name": "Beinschlag mit Schwimmbrett",
+          "tip": "Das Brett mit gestreckten Armen halten und aus der Hüfte schlagen, Fußgelenke locker. Die Knie nicht zu stark beugen."
+        },
+        "nage-pull-buoy": {
+          "name": "Kraul mit Pull-Buoy",
+          "tip": "Den Auftriebskörper zwischen die Oberschenkel klemmen und nur mit den Armen schwimmen. Das Wasser bis zur Hüfte durchziehen."
+        },
+        "nage-palmes": {
+          "name": "Kraul mit Flossen",
+          "tip": "Mit kleinen, gleichmäßigen Bewegungen aus der Hüfte schlagen. Die Dauer begrenzen, um die Fußgelenke zu schonen."
+        },
+        "nage-ondulations": {
+          "name": "Delfinkicks unter Wasser",
+          "tip": "Arme nach vorn gestreckt, vom Becken bis zu den geschlossenen Füßen wellen. Zum Atmen auftauchen, sobald es nötig ist."
+        },
+        "nage-sur-place": {
+          "name": "Wassertreten",
+          "tip": "Senkrecht bleiben, Kopf über Wasser, mit Brustbeinschlag und paddelnden Armen. In Randnähe bleiben."
+        },
+        "nage-eau-libre": {
+          "name": "Freiwasserschwimmen",
+          "tip": "Alle sechs Atemzüge zur Orientierung nach vorn schauen. Nie allein losschwimmen und eine sichtbare Boje mitnehmen."
+        },
+        "aqua-course": {
+          "name": "Aquajogging",
+          "tip": "Mit einem Gürtel im tiefen Wasser laufen, Oberkörper aufrecht. Ideal, um ohne Stoßbelastung fit zu bleiben."
+        },
+        "aqua-marche": {
+          "name": "Aquawalking",
+          "tip": "In brusthohem Wasser mit großen Schritten gehen. Das Wasser mit offenen Händen schieben."
+        },
+        "aqua-jacks": {
+          "name": "Hampelmann im Wasser",
+          "tip": "Arme und Beine unter Wasser gegen den Widerstand öffnen und schließen. Die Schultern unter Wasser lassen."
+        },
+        "aqua-genoux": {
+          "name": "Kniehebelauf im Wasser",
+          "tip": "Die Knie nacheinander anheben, Rücken gerade, und das Wasser mit den Händen wegdrücken."
+        },
+        "aqua-battements-bord": {
+          "name": "Beinschlag am Beckenrand",
+          "tip": "Am Rand festhalten, Körper gestreckt, mit fast gestreckten Beinen schlagen. Bauch angespannt halten."
+        },
+        "aqua-velo": {
+          "name": "Aquabike",
+          "tip": "Im Wasser treten, Rücken gerade, Hände leicht am Lenker. Schneller treten, um den Widerstand zu erhöhen."
+        },
+        "roller": {
+          "name": "Inlineskaten",
+          "tip": "Mit gebeugten Knien seitlich abstoßen und auf einem Fuß gleiten. Helm und Schützer tragen."
+        },
+        "patin-glace": {
+          "name": "Eislaufen",
+          "tip": "Die Knie beugen und mit der Kufe nach außen abstoßen. Für das Gleichgewicht die Arme vorn halten."
+        },
+        "ski-fond-classique": {
+          "name": "Langlauf klassisch",
+          "tip": "Mit einem Bein und dem gegenüberliegenden Stock abstoßen, dann gleiten. Sprunggelenke und Knie gebeugt halten."
+        },
+        "ski-fond-patinage": {
+          "name": "Langlauf Skating",
+          "tip": "Mit den Ski in V-Stellung abstoßen und beide Stöcke gleichzeitig einsetzen. Auf jedem Ski lange gleiten."
+        },
+        "ski-randonnee": {
+          "name": "Skitourengehen",
+          "tip": "Den Ski ohne Anheben vorschieben, in einem Tempo, bei dem man reden kann. Immer die Lawinengefahr prüfen."
+        },
+        "aviron": {
+          "name": "Rudern auf dem Wasser",
+          "tip": "Mit den Beinen drücken, den Rücken öffnen, dann mit den Armen ziehen. Langsam nach vorn zurückrollen."
+        },
+        "kayak": {
+          "name": "Kajakfahren",
+          "tip": "Das Paddel nahe den Füßen einstechen und den Oberkörper drehen, statt mit den Armen zu ziehen. Schwimmweste tragen."
+        },
+        "paddle": {
+          "name": "Stand-up-Paddling",
+          "tip": "Knie locker halten und zum Horizont schauen. Mit Bauch und Rücken ziehen, Arme fast gestreckt."
         }
       },
       "muscle_pectoraux": "Brust",
@@ -5743,6 +6391,10 @@
       "equip_elastique": "Widerstandsband/-bänder",
       "equip_sac": "Boxsack",
       "equip_corde": "Springseil",
+      "equip_exterieur": "Draußen",
+      "equip_piscine": "Schwimmbad",
+      "equip_velo": "Fahrrad",
+      "equip_accessoire": "Kleingerät",
       "pf2_step": "Schritt {{n}} von {{total}}",
       "pf2_next": "Weiter",
       "pf2_back": "Zurück",
@@ -6185,6 +6837,7 @@
       "prog_level": "Stufe {{n}} von {{m}}",
       "prog_nextKg": "Nächster Schritt: +{{kg}} kg",
       "prog_nextSecs": "Nächster Schritt: +{{n}} s",
+      "prog_nextDuree": "Nächster Schritt: +{{duree}}",
       "prog_nextReps": "Nächster Schritt: eine Wiederholung mehr",
       "prog_weekRamp": "Aufbauwoche {{n}}",
       "prog_weekDeload": "Entlastungswoche",
@@ -6452,6 +7105,7 @@
       "mp_rapSeance": "Heutiges Training",
       "mp_rapSeanceAide": "An Trainingstagen, vor Ihrer üblichen Uhrzeit",
       "mp_reposAide": "Auto: die empfohlene Pause für jede Übung. Eine bei einer Übung im Programm eingestellte Pause hat Vorrang.",
+      "mp_animGrp": "Animationen",
       "mp_reposGrp": "Standardpause",
       "mp_reposIso": "Isolationsübungen",
       "mp_reposPoly": "Mehrgelenksübungen",

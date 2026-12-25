@@ -10,25 +10,16 @@ import { ESPACE, RAYON, TYPO } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { stepFor } from '../../../lib/menus/muscuMontee';
+import { exerciseById } from '../../../lib/menus/muscuExercises';
 import { stepLabel } from './MonteeCard';
-
-/** « 45 s », « 2 min », « 2 min 30 ». */
-export function dureeCourte(t, sec) {
-  const v = Math.max(0, Math.round(Number(sec) || 0));
-  if (v < 60) return t('muscu.wk_sec', { n: v });
-  const m = Math.floor(v / 60);
-  const r = v % 60;
-  return r
-    ? t('muscu.av_wk_dur_ms', { m, s: String(r).padStart(2, '0') })
-    : t('muscu.av_wk_dur_m', { m });
-}
+import { dureeCourte } from '../../../lib/menus/muscuDuree';
 
 /** Libellé court de l'étape suivante (muscuProgression.nextStep), '' sans étape. */
 function etapeCourte(t, fmt, step) {
   if (!step) return '';
   if (step.kind === 'level') return t('muscu.sx.chip_level', { n: step.n, m: step.m });
   if (step.kind === 'kg') return t('muscu.sx.chip_kg', { kg: fmt(step.kg, 2) });
-  if (step.kind === 'secs') return t('muscu.sx.chip_secs', { n: step.n });
+  if (step.kind === 'secs') return step.n >= 60 ? `+${dureeCourte(t, step.n)}` : t('muscu.sx.chip_secs', { n: step.n });
   return t('muscu.sx.chip_reps');
 }
 
@@ -61,7 +52,9 @@ export default function PastillesConseils({ ex, partner, lastSet }) {
     });
   if (ex.dropLast && lastSet)
     items.push({ key: 'drop', court: t('muscu.sx.chip_drop'), long: t('muscu.prog_dropLast') });
-  items.push({ key: 'rir', court: t('muscu.sx.chip_rir'), long: t('muscu.prog_rir') });
+  // Posture tenue ou effort au temps (yoga, gainage) : pas de répétitions à garder en réserve.
+  if ((exerciseById(ex.exId) || {}).unit !== 'sec')
+    items.push({ key: 'rir', court: t('muscu.sx.chip_rir'), long: t('muscu.prog_rir') });
   const detail = items.find((it) => it.key === ouverte);
   return (
     <View style={s.bloc}>

@@ -22,10 +22,11 @@ import { Ionicons } from '../../ui/IoniconsSens';
 import { A, TYPE, IconBtn, ProgressSegments, ask } from './kit';
 import { useMuscu } from './MuscuContext';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { chronoDuree, dureeLongue } from '../../../lib/menus/muscuDuree';
 import AnimLoop from './AnimLoop';
 import ColonneEtapes from './ColonneEtapes';
 import ChronoRepos from './ChronoRepos';
-import { animFor } from '../../../lib/menus/muscuAnim';
+import { useAnimFor } from './AnimPerso';
 import { colonneVideo, etapesApres, nSur } from '../../../lib/menus/muscuColonne';
 import TempoControl, { useTempo } from './TempoControl';
 import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
@@ -123,6 +124,7 @@ export default function PlayerLandscape({
   const court = Math.min(W, H);
   const insets = useSafeAreaInsets();
   const { active, setActive, exName, t, fmt, log, prenom } = useMuscu();
+  const animFor = useAnimFor();
   const activeRef = useRef(active);
   activeRef.current = active;
   const startedAt = active ? active.startedAt : 0;
@@ -341,6 +343,7 @@ export default function PlayerLandscape({
     if (onCompteRef.current && cur) onCompteRef.current(key, count);
   }, [key, count]);
   const running = lance && phase === 'work' && !paused && !!cur;
+  const longue = sec && dureeLongue(target);
   useEffect(() => {
     if (!running) return undefined;
     const c = clockRef.current;
@@ -358,7 +361,8 @@ export default function PlayerLandscape({
       const t0 = Date.now();
       // Minuterie suspendue (écran verrouillé, autre app) : le temps passé hors de l'app ne compte aucune
       // répétition, l'horloge reprend où elle était.
-      if (t0 - last > Math.max(1500, step * 4)) c.start += t0 - last - step;
+      // Longue durée (course, vélo) : le temps passé écran éteint compte.
+      if (!longue && t0 - last > Math.max(1500, step * 4)) c.start += t0 - last - step;
       last = t0;
       const r = repClock(c.start, t0, repMs);
       // Repères rythmiques : « tic » à mi-boucle (descente), « tac » en fin de boucle (montée).
@@ -379,18 +383,18 @@ export default function PlayerLandscape({
       clearInterval(id);
       c.frac = Math.min(0.999, Math.max(0, (Date.now() - c.start) / repMs));
     };
-  }, [running, key, repMs, sec, nFrames]);
+  }, [running, key, repMs, sec, nFrames, longue]);
 
   // App quittée ou écran verrouillé pendant une série : pause, aucune répétition comptée en son absence.
   useEffect(() => {
-    if (!running) return undefined;
+    if (!running || longue) return undefined;
     const sub = AppState.addEventListener('change', (st) => {
       if (st !== 'active') setPaused(true);
     });
     return () => {
       if (sub && sub.remove) sub.remove();
     };
-  }, [running]);
+  }, [running, longue]);
 
   /** Répétition faite : compte tout de suite (sans dépasser la cible) et recale l'horloge. */
   const repDone = () => {
@@ -671,7 +675,9 @@ export default function PlayerLandscape({
                       ? {
                           label: t('muscu.sx.col_duree', 'Durée'),
                           court: t('muscu.sx.col_duree_court', 'Durée'),
-                          valeur: `${Math.max(0, Math.min(count, target))} s / ${target} s`,
+                          valeur: dureeLongue(target)
+                            ? `${chronoDuree(Math.min(count, target))} / ${chronoDuree(target)}`
+                            : `${Math.max(0, Math.min(count, target))} s / ${target} s`,
                         }
                       : {
                           label: t('muscu.sx.col_reps', 'Répétitions'),

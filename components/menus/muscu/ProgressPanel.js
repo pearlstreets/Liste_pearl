@@ -30,6 +30,7 @@ import {
 import ExerciseDetail, { shortDate } from './ExerciseDetail';
 import { trainingStats, records, sessionStats } from '../../../lib/menus/muscuTraining';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { dureeLongue, texteDuree } from '../../../lib/menus/muscuDuree';
 import { weightTrend, currentWeight } from '../../../lib/menus/muscu';
 import { pointsPoids } from '../../../lib/menus/suivi';
 import { GraphiquesSuivi } from '../suivi/TableauSuivi';
@@ -556,7 +557,7 @@ function SessionDetail({ session, onDelete }) {
         volume: (v) => t('muscu.kg', { n: v }),
         serieKg: (kg, reps) => t('muscu.pr_setKg', { kg, reps }),
         serieBw: (reps) => t('muscu.pr_setBw', { reps }),
-        serieSec: (sec) => t('muscu.pr_setSec', { s: sec }),
+        serieSec: (sec) => (dureeLongue(sec) ? texteDuree(t, sec) : t('muscu.pr_setSec', { s: sec })),
         signature: t('share.signature'),
       }),
       dayName(session)
@@ -609,7 +610,9 @@ function SessionDetail({ session, onDelete }) {
                 <Text style={s.detailSetNum}>{j + 1}</Text>
                 <Text style={s.detailSetTxt}>
                   {sec
-                    ? t('muscu.pr_setSec', { s: z.reps })
+                    ? dureeLongue(z.reps)
+                      ? texteDuree(t, z.reps)
+                      : t('muscu.pr_setSec', { s: z.reps })
                     : z.kg > 0
                       ? t('muscu.pr_setKg', { kg: fmt(z.kg), reps: z.reps })
                       : t('muscu.pr_setBw', { reps: z.reps })}

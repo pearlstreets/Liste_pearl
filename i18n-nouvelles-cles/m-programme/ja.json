@@ -81,6 +81,7 @@
       "mp_rapSeance": "今日のトレーニング",
       "mp_rapSeanceAide": "トレーニング日に、いつもの時間の前に",
       "mp_reposAide": "自動：種目ごとの推奨休憩。プログラム内の種目で設定した休憩が優先されます。",
+      "mp_animGrp": "アニメーション",
       "mp_reposGrp": "標準の休憩",
       "mp_reposIso": "単関節種目",
       "mp_reposPoly": "多関節種目",

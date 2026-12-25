@@ -4,8 +4,8 @@ Copie de référence : scripts/muscu-anim/s3_envoi_anim.py du dépôt Pearl List
 ~/list-muscu-anim/ par scripts/muscu-anim-envoi.sh.
 
 Usage (dans le venv Django) : python ~/list-muscu-anim/s3_envoi_anim.py <VERSION>
-- envoie chaque fichier de ~/list-muscu-anim/v<VERSION>/<id>/fNN.webp vers
-  uploads/list-muscu/anim/v<VERSION>/<id>/fNN.webp (image/webp, cache d'un an immuable),
+- envoie chaque fichier de ~/list-muscu-anim/v<VERSION>/<id>/{affiche,fNN}.webp vers
+  uploads/list-muscu/anim/v<VERSION>/<id>/<même nom> (image/webp, cache d'un an immuable),
   JAMAIS par-dessus un objet existant (head_object d'abord) ;
 - compte les fichiers en ligne sous uploads/list-muscu/anim/v<VERSION>/ ;
 - vérifie 3 adresses CloudFront en HTTP 200.
@@ -16,6 +16,7 @@ import os
 import re
 import sys
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 APP = "/home/ubuntu/Backend-Marketplace-Python/Marketplace---Pearl-Streets/BackendPython/Marketplace"
 DOSSIER = os.path.expanduser("~/list-muscu-anim")
@@ -24,7 +25,7 @@ RACINE = "uploads/list-muscu/anim/"
 CDN = "https://d24hrna6wu3lb7.cloudfront.net/"
 VERSION_RE = re.compile(r"^[0-9a-f]{6,16}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,79}$")
-IMAGE_RE = re.compile(r"^f\d{2,3}\.webp$")
+IMAGE_RE = re.compile(r"^(affiche|f\d{2,3})\.webp$")
 
 if len(sys.argv) < 2 or not VERSION_RE.match(sys.argv[1]):
     print("usage : s3_envoi_anim.py <VERSION> (hexadécimal)")
@@ -87,28 +88,35 @@ def fichiers():
     return out
 
 
+def envoyer_un(element):
+    rel, chemin = element
+    if not webp_ok(chemin):
+        print("REFUS " + rel)
+        return "refus"
+    cle = PREFIXE + rel
+    if existe(cle):
+        return "deja"
+    with open(chemin, "rb") as f:
+        s3.put_object(
+            Bucket=BUCKET,
+            Key=cle,
+            Body=f,
+            ContentType="image/webp",
+            CacheControl="public, max-age=31536000, immutable",
+        )
+    return "nouveau"
+
+
 def envoyer(liste):
     nouveaux, deja, refus = 0, 0, 0
-    for rel, chemin in liste:
-        if not webp_ok(chemin):
-            print("REFUS " + rel)
-            refus += 1
-            continue
-        cle = PREFIXE + rel
-        if existe(cle):
-            deja += 1
-            continue
-        with open(chemin, "rb") as f:
-            s3.put_object(
-                Bucket=BUCKET,
-                Key=cle,
-                Body=f,
-                ContentType="image/webp",
-                CacheControl="public, max-age=31536000, immutable",
-            )
-        nouveaux += 1
-        if nouveaux % 200 == 0:
-            print("... %d envoyés" % nouveaux, flush=True)
+    # Huit envois à la fois : environ 18 000 petits fichiers par série.
+    with ThreadPoolExecutor(8) as groupe:
+        for res in groupe.map(envoyer_un, liste):
+            nouveaux += res == "nouveau"
+            deja += res == "deja"
+            refus += res == "refus"
+            if res == "nouveau" and nouveaux % 1000 == 0:
+                print("... %d envoyés" % nouveaux, flush=True)
     print("NOUVEAUX %d" % nouveaux)
     print("DEJA %d" % deja)
     return refus

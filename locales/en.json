@@ -5462,6 +5462,654 @@
         "yoga-salutation-lune": {
           "name": "Moon salutation",
           "tip": "Flow gently through side bends, goddess, triangle and lunges, one side then the other. Keep it slow, without bouncing."
+        },
+        "course-footing": {
+          "name": "Easy run",
+          "tip": "Run at a pace where you can talk without getting breathless. Shorten your stride rather than speed up."
+        },
+        "course-recuperation": {
+          "name": "Recovery run",
+          "tip": "Jog very slowly the day after a hard session. Walk as soon as you feel out of breath."
+        },
+        "course-sortie-longue": {
+          "name": "Long run",
+          "tip": "Keep an easy pace from start to finish and drink regularly. Add no more than ten minutes a week."
+        },
+        "course-marche": {
+          "name": "Run-walk intervals",
+          "tip": "Jog gently, then walk during the rest. It is the best way to start running."
+        },
+        "course-tempo": {
+          "name": "Tempo run",
+          "tip": "Hold a brisk but even pace where you can only say a few words. Warm up for ten minutes first."
+        },
+        "course-seuil": {
+          "name": "Threshold intervals",
+          "tip": "Run fast without finishing exhausted, then jog during the rest. Keep the same pace on every block."
+        },
+        "course-progressive": {
+          "name": "Progression run",
+          "tip": "Start very easy and speed up a little every ten minutes. Do not start too fast."
+        },
+        "course-fartlek": {
+          "name": "Fartlek",
+          "tip": "Play with your pace: speed up to a tree or a bend, then slow down. Stay loose and relaxed."
+        },
+        "course-30-30": {
+          "name": "30/30 intervals",
+          "tip": "Run fast for thirty seconds, then jog for thirty seconds. Start at a pace you can hold to the end."
+        },
+        "course-fractionne-court": {
+          "name": "One-minute intervals",
+          "tip": "Run fast for one minute, then recover at a jog. Keep your torso upright when you tire."
+        },
+        "course-fractionne-long": {
+          "name": "Long intervals",
+          "tip": "Run at a strong but even pace, then jog for two minutes. Do not go out too fast on the first one."
+        },
+        "course-pyramide": {
+          "name": "Pyramid intervals",
+          "tip": "Run fast for 1, 2, 3, 2 then 1 minute, with an equal jog between each. Save some energy for the end."
+        },
+        "course-allure-10k": {
+          "name": "10K pace run",
+          "tip": "Run at your 10 km goal pace with a steady stride and low shoulders. Recover at a jog."
+        },
+        "course-allure-semi": {
+          "name": "Half marathon pace run",
+          "tip": "Settle into your half marathon goal pace and hold it. Jog for three minutes between the two blocks."
+        },
+        "course-allure-marathon": {
+          "name": "Marathon pace run",
+          "tip": "Run at your marathon goal pace without ever forcing. Practice drinking while running too."
+        },
+        "course-lignes-droites": {
+          "name": "Strides",
+          "tip": "Gradually build up to a fast pace, then let yourself slow down. Stay tall and relaxed."
+        },
+        "course-cotes-courtes": {
+          "name": "Short hill repeats",
+          "tip": "Run up fast, knees high and arms driving, then walk back down. Lean with your whole body, not just your torso."
+        },
+        "course-cotes-longues": {
+          "name": "Long hill repeats",
+          "tip": "Climb at a steady effort with a short stride. Come down gently to recover."
+        },
+        "course-sprint-cote": {
+          "name": "Hill sprints",
+          "tip": "Drive all out up a steep slope with powerful arms, then recover fully. Be well warmed up."
+        },
+        "course-descente": {
+          "name": "Downhill running",
+          "tip": "Shorten your stride and land with your foot under you. Avoid braking with your heel far out in front."
+        },
+        "course-trail": {
+          "name": "Trail running",
+          "tip": "Look three steps ahead and lift your feet well. Walking the steep climbs is normal."
+        },
+        "course-sable": {
+          "name": "Sand running",
+          "tip": "Take short steps near the water, where the sand is firm. Start short, your calves work very hard."
+        },
+        "course-orientation": {
+          "name": "Orienteering",
+          "tip": "Read the map while jogging and slow down before each control. Take water and your phone."
+        },
+        "course-chien": {
+          "name": "Running with your dog",
+          "tip": "Use a slack leash around your waist and let your dog set the breaks. Avoid the hot hours."
+        },
+        "course-tours-piste": {
+          "name": "Track laps",
+          "tip": "Run each lap in the same time, then recover by walking. Stay on the inside on the bends."
+        },
+        "course-arriere": {
+          "name": "Backward running",
+          "tip": "Run backward with short steps, torso leaning slightly forward. Choose flat ground and look over your shoulder."
+        },
+        "course-pas-chasses": {
+          "name": "Side shuffles",
+          "tip": "Move sideways without crossing your feet, hips low. Switch direction each set."
+        },
+        "course-pas-croises": {
+          "name": "Carioca",
+          "tip": "Move sideways, crossing one foot in front, then behind. Rotate your hips and keep your shoulders square."
+        },
+        "course-foulees-bondissantes": {
+          "name": "Bounding",
+          "tip": "Bound from one leg to the other, knee high with plenty of air time. Land flat-footed, under your body."
+        },
+        "course-pas-sautes": {
+          "name": "Skips",
+          "tip": "Skip, raising a knee on each step with the opposite arm forward. Bounce on the balls of your feet."
+        },
+        "course-griffe": {
+          "name": "Paw-back drill",
+          "tip": "Raise the knee, unfold the leg, then sweep the foot down and back to the ground. Aim for a quick, light contact."
+        },
+        "course-jambes-tendues": {
+          "name": "Straight-leg running",
+          "tip": "Move forward with legs almost straight, pulling the ground backward. Keep your torso upright."
+        },
+        "course-cloche-pied": {
+          "name": "Single-leg hops",
+          "tip": "Travel on one leg with small hops, then switch sides. Land with a soft knee."
+        },
+        "course-slalom": {
+          "name": "Cone slalom",
+          "tip": "Weave around the markers with quick little steps, hips low. Push off the outside foot."
+        },
+        "echelle-agilite": {
+          "name": "Agility ladder",
+          "tip": "Quickly place both feet in each square, on the balls of your feet. A ladder drawn in chalk works too."
+        },
+        "course-sur-place": {
+          "name": "Running in place",
+          "tip": "Run on the spot with light feet and active arms. Keep your torso upright and breathe steadily."
+        },
+        "tapis-fractionne": {
+          "name": "Treadmill intervals",
+          "tip": "Raise the speed for one minute, then drop back to an easy jog. Wait for the belt to slow before you ease off."
+        },
+        "tapis-cote": {
+          "name": "Treadmill hill running",
+          "tip": "Set the incline to 4 to 6% and run with short strides. Lower the incline to recover."
+        },
+        "tapis-marche": {
+          "name": "Treadmill walking",
+          "tip": "Walk briskly, eyes ahead and arms free. Do not hold on to the rails."
+        },
+        "tapis-incurve": {
+          "name": "Curved treadmill",
+          "tip": "Move up the curve to speed up, move back to slow down. Start by walking."
+        },
+        "marche-tranquille": {
+          "name": "Gentle walk",
+          "tip": "Walk at your own pace, shoulders relaxed and eyes far ahead. Ideal on rest days."
+        },
+        "marche-rapide": {
+          "name": "Brisk walk",
+          "tip": "Walk as if you were running late, bent arms swinging. You should be slightly breathless when you talk."
+        },
+        "marche-fractionnee": {
+          "name": "Interval walking",
+          "tip": "Walk very fast for three minutes, then slowly for three minutes. Lengthen your arm swing before you lengthen your step."
+        },
+        "marche-digestive": {
+          "name": "After-meal walk",
+          "tip": "Walk for ten to fifteen minutes at a light pace, right after eating. Do not try to go fast."
+        },
+        "marche-nordique": {
+          "name": "Nordic walking",
+          "tip": "Plant the poles behind you and push until your hand opens. Keep your torso leaning slightly forward."
+        },
+        "marche-randonnee": {
+          "name": "Hiking",
+          "tip": "Start gently and keep a steady step, even uphill. Bring water, a snack and good shoes."
+        },
+        "marche-lestee": {
+          "name": "Rucking",
+          "tip": "Wear a snug backpack loaded with no more than 10% of your body weight at first. Keep your back straight."
+        },
+        "marche-cotes": {
+          "name": "Hill walking",
+          "tip": "Shorten your step and plant your whole foot. Push with your glutes without bending over."
+        },
+        "marche-athletique": {
+          "name": "Race walking",
+          "tip": "Always keep one foot on the ground and the front leg straight. Let your hips roll."
+        },
+        "marche-afghane": {
+          "name": "Afghan walking",
+          "tip": "Breathe in for three steps, hold for one, breathe out for three, hold for one. Breathe through your nose."
+        },
+        "marche-meditative": {
+          "name": "Walking meditation",
+          "tip": "Walk very slowly, feeling each step from heel to toes. Come back to your breath when your mind wanders."
+        },
+        "marche-arriere": {
+          "name": "Backward walking",
+          "tip": "Walk backward on flat, clear ground, toes first. Look behind you regularly."
+        },
+        "marche-sable": {
+          "name": "Sand walking",
+          "tip": "Walk barefoot on wet sand, then on soft sand for more effort. Start with twenty minutes."
+        },
+        "marche-raquettes": {
+          "name": "Snowshoeing",
+          "tip": "Keep your feet a little apart and lift your knees well. Stay on marked trails."
+        },
+        "marche-longe-cote": {
+          "name": "Sea wading",
+          "tip": "Walk in the sea with the water above your waist, pushing with your arms. Never go alone."
+        },
+        "marche-sur-place": {
+          "name": "Marching in place",
+          "tip": "March on the spot, raising your knees and swinging your arms. Perfect in front of the TV."
+        },
+        "marche-genoux-hauts": {
+          "name": "High-knee march",
+          "tip": "Raise each knee to hip height without jumping, torso upright. Touch your knee with the opposite hand."
+        },
+        "corde-pieds-alternes": {
+          "name": "Alternate-foot jump rope",
+          "tip": "Switch from one foot to the other as if running in place. Keep your elbows close to your body."
+        },
+        "corde-un-pied": {
+          "name": "Single-leg jump rope",
+          "tip": "Jump on one leg with the other foot just off the floor, then switch. Make small, soft jumps."
+        },
+        "corde-boxeur": {
+          "name": "Boxer skip",
+          "tip": "Shift your weight from one foot to the other with a small bounce. Stay relaxed, it is the least tiring step."
+        },
+        "corde-laterale": {
+          "name": "Side-to-side jump rope",
+          "tip": "Jump right then left of a line, feet together. Keep your shoulders square."
+        },
+        "corde-avant-arriere": {
+          "name": "Front-to-back jump rope",
+          "tip": "Make a small jump forward, then backward, feet together. Go no farther than one foot length."
+        },
+        "corde-ecart": {
+          "name": "Jumping jack jump rope",
+          "tip": "Open your feet to shoulder width on one turn, close them on the next. Do not go too wide."
+        },
+        "corde-ciseaux": {
+          "name": "Scissor jump rope",
+          "tip": "One foot in front, the other behind, and switch on each turn. Keep a small gap between your feet."
+        },
+        "corde-twist": {
+          "name": "Twister jump rope",
+          "tip": "Turn your hips to one side then the other with each jump, shoulders square. Stay on the balls of your feet."
+        },
+        "corde-croisee": {
+          "name": "Criss-cross jump rope",
+          "tip": "Cross your forearms in front of your stomach on one turn, then open them. Keep your hands low."
+        },
+        "corde-balancier": {
+          "name": "Side swings",
+          "tip": "Swing the rope to one side, then the other, before jumping again. Keep both hands together."
+        },
+        "corde-arriere": {
+          "name": "Backward jump rope",
+          "tip": "Turn the rope backward with your wrists, jumping low. Keep your hands slightly in front of you."
+        },
+        "corde-talons-fesses": {
+          "name": "Butt-kick jump rope",
+          "tip": "Bring one heel toward your glutes on each turn. Keep your knees pointing down."
+        },
+        "corde-coups-pied": {
+          "name": "Front-kick jump rope",
+          "tip": "Kick a straight leg forward on each jump without leaning your torso. Raise your foot to knee height."
+        },
+        "corde-talon-pointe": {
+          "name": "Heel-toe jump rope",
+          "tip": "Tap a heel in front, then a toe behind, on each turn. Go slowly to find the rhythm."
+        },
+        "corde-accroupie": {
+          "name": "Low squat jump rope",
+          "tip": "Jump with bent knees and a straight back, staying low. Stop as soon as your thighs give out."
+        },
+        "corde-course": {
+          "name": "Jump rope running",
+          "tip": "Run forward with one turn of the rope every two strides. Choose flat, clear ground."
+        },
+        "corde-triple-tour": {
+          "name": "Triple unders",
+          "tip": "Jump high, body braced, and pass the rope under three times. First master long sets of double unders."
+        },
+        "corde-lestee": {
+          "name": "Weighted jump rope",
+          "tip": "Turn a heavy rope with your shoulders and wrists at a slow rhythm. Keep your jumps low."
+        },
+        "corde-30-30": {
+          "name": "30/30 jump rope",
+          "tip": "Jump fast for thirty seconds, then rest for thirty seconds. Keep the same rhythm to the end."
+        },
+        "corde-endurance": {
+          "name": "Endurance jump rope",
+          "tip": "Jump at an easy rhythm and change steps to rest. Pause for a moment if the rope catches."
+        },
+        "corde-invisible": {
+          "name": "Ropeless jump rope",
+          "tip": "Jump low and turn your wrists as with a real rope. Ideal in an apartment."
+        },
+        "velo-balade": {
+          "name": "Leisure bike ride",
+          "tip": "Ride without straining, in an easy gear. Wear a helmet and stay visible."
+        },
+        "velo-route": {
+          "name": "Road cycling",
+          "tip": "Pedal smoothly, at around 80 to 90 revolutions per minute, elbows soft. Drink before you feel thirsty."
+        },
+        "velo-vtt": {
+          "name": "Mountain biking",
+          "tip": "Rise out of the saddle on descents, arms and knees loose. Look well ahead of your wheel."
+        },
+        "velo-cotes": {
+          "name": "Cycling hill climbs",
+          "tip": "Climb seated, at a steady rhythm, in an easy gear. Recover by coming down gently."
+        },
+        "velo-electrique": {
+          "name": "E-bike ride",
+          "tip": "Set the assistance to the lowest level to keep a real effort. Brake earlier, the bike is heavy."
+        },
+        "velo-bmx": {
+          "name": "BMX track riding",
+          "tip": "Push in the dips and unweight over the bumps, arms and legs loose. Wear a helmet and gloves."
+        },
+        "trottinette": {
+          "name": "Kick scooter",
+          "tip": "Push far behind you and switch legs every ten pushes. Keep the standing knee soft."
+        },
+        "velo-spinning": {
+          "name": "Spin bike",
+          "tip": "Follow the music and vary the resistance. Always keep some load so you do not spin freely."
+        },
+        "velo-fractionne": {
+          "name": "Cycling intervals",
+          "tip": "Pedal hard for one minute, then spin your legs easily. Stay seated, back long."
+        },
+        "velo-sprint": {
+          "name": "Bike sprints",
+          "tip": "Pedal all out against good resistance, then recover properly. Warm up for ten minutes first."
+        },
+        "velo-tabata": {
+          "name": "Bike Tabata",
+          "tip": "Pedal all out for twenty seconds, rest for ten seconds, eight times. Save it for days when you feel good."
+        },
+        "velo-danseuse": {
+          "name": "Out-of-the-saddle cycling",
+          "tip": "Rise out of the saddle, hips above the pedals and hands light. Increase the resistance first."
+        },
+        "velo-couche": {
+          "name": "Recumbent bike",
+          "tip": "Rest your back against the seat and push through your heel. Keep your knee slightly bent at full reach."
+        },
+        "velo-bras": {
+          "name": "Arm bike",
+          "tip": "Turn the cranks while keeping your torso still. Change direction halfway through."
+        },
+        "rameur-endurance": {
+          "name": "Steady-state rowing",
+          "tip": "Hold 18 to 22 strokes per minute and push mainly with your legs. Return twice as slowly."
+        },
+        "rameur-fractionne": {
+          "name": "Rowing intervals",
+          "tip": "Row hard for one minute, then very gently for one minute. Keep your back long even when tired."
+        },
+        "rameur-500": {
+          "name": "500 m rowing repeats",
+          "tip": "Row 500 meters at a strong, even pace. Note your time and beat it next time."
+        },
+        "rameur-sprint": {
+          "name": "Rowing sprints",
+          "tip": "Pull fast and hard from the start, legs first. Recover by rowing easily."
+        },
+        "elliptique-arriere": {
+          "name": "Reverse elliptical",
+          "tip": "Pedal backward, knees slightly bent and torso upright. Lower the resistance to start."
+        },
+        "elliptique-fractionne": {
+          "name": "Elliptical intervals",
+          "tip": "Speed up for one minute, pushing with your arms, then ease off. Keep your heels down."
+        },
+        "escalier-fractionne": {
+          "name": "Stair climber intervals",
+          "tip": "Climb fast without leaning on the rails, then slow down. Plant your whole foot on the step."
+        },
+        "ski-ergometre-fractionne": {
+          "name": "SkiErg intervals",
+          "tip": "Pull hard while hinging at the hips, then release. Let your arms come back up smoothly."
+        },
+        "grimpeur-vertical": {
+          "name": "Vertical climber",
+          "tip": "Climb with opposite arm and leg in big, steady movements. Keep your torso close to the machine."
+        },
+        "velo-air-fractionne": {
+          "name": "Air bike intervals",
+          "tip": "Push, pull and pedal all out, then turn gently. Start at 80% on the first one."
+        },
+        "mini-stepper": {
+          "name": "Mini stepper",
+          "tip": "Press with your whole foot, torso upright, without locking your knee. Keep a steady rhythm."
+        },
+        "step-base": {
+          "name": "Step: basic step",
+          "tip": "Step up with one foot then the other, step down in the same order. Plant your whole foot on the step."
+        },
+        "step-genou": {
+          "name": "Step: knee lift",
+          "tip": "Step up and raise the other knee to hip height. Switch legs halfway through."
+        },
+        "step-lateral": {
+          "name": "Step: lateral over the top",
+          "tip": "Cross over the step sideways, one foot after the other. Keep your knees soft."
+        },
+        "step-rapide": {
+          "name": "Step: fast step-ups",
+          "tip": "Step up and down with quick little steps, arms active. Watch the step so you do not miss it."
+        },
+        "step-touches": {
+          "name": "Step: toe taps",
+          "tip": "Tap the edge of the step with one toe, then the other, hopping lightly. Stay light."
+        },
+        "trampoline-rebonds": {
+          "name": "Rebounder bouncing",
+          "tip": "Push your feet down rather than jumping high. Keep your knees soft and your core tight."
+        },
+        "trampoline-course": {
+          "name": "Rebounder jogging",
+          "tip": "Run on the spot in the center of the mat, knees up. Keep looking straight ahead."
+        },
+        "hula-hoop": {
+          "name": "Hula hoop",
+          "tip": "With one foot in front of the other, push your hips back and forth. Change direction each set."
+        },
+        "danse-cardio": {
+          "name": "Cardio dance",
+          "tip": "Put on your music and link side steps, turns and raised arms. Keep moving between songs."
+        },
+        "danse-latine": {
+          "name": "Latin dance",
+          "tip": "Alternate salsa and merengue steps, hips loose and arms lively. Always keep your knees slightly bent."
+        },
+        "pas-touches": {
+          "name": "Step touch",
+          "tip": "Step to the side, bring the other foot in, then go back. Swing your arms to raise the pace."
+        },
+        "jacks-sans-saut": {
+          "name": "Step jacks",
+          "tip": "Step one leg out at a time while raising your arms. Easy on the knees and quiet for the neighbors."
+        },
+        "jacks-avant": {
+          "name": "Seal jacks",
+          "tip": "Jump your legs apart while opening your arms at shoulder height, then close them in front of you."
+        },
+        "jacks-croises": {
+          "name": "Cross jacks",
+          "tip": "Jump open, then cross your arms and legs. Switch which foot goes in front each time."
+        },
+        "jacks-squat": {
+          "name": "Squat jacks",
+          "tip": "Jump your feet apart as you drop into a squat, then come back up. Keep your knees pushed out."
+        },
+        "petits-pas-rapides": {
+          "name": "Fast feet",
+          "tip": "Patter your feet as fast as possible, knees bent and hips low. Stay on the balls of your feet."
+        },
+        "sauts-ski": {
+          "name": "Ski hops",
+          "tip": "Jump from side to side with feet together, knees bent. Land quietly."
+        },
+        "sauts-avant-arriere": {
+          "name": "Front-to-back hops",
+          "tip": "With feet together, jump in front of and behind a line. Keep the jumps small and quick."
+        },
+        "sauts-genoux-poitrine": {
+          "name": "Tuck jumps",
+          "tip": "Jump, bringing your knees toward your chest, then land softly. Stop if you start landing heavily."
+        },
+        "sauts-demi-tour": {
+          "name": "180 jumps",
+          "tip": "Bend, jump and turn 180 degrees, then come back the other way. Stick every landing."
+        },
+        "sauts-ciseaux": {
+          "name": "Scissor hops",
+          "tip": "Hop, alternating one foot forward and one back, with opposite arms. Keep your knees soft."
+        },
+        "sauts-grenouille": {
+          "name": "Frog jumps",
+          "tip": "Crouch with your hands toward the floor, then leap forward. Land with heels down and back long."
+        },
+        "sprawl": {
+          "name": "Sprawl",
+          "tip": "Put your hands down, kick your feet back into a plank, then stand up without a push-up. Keep your core tight."
+        },
+        "genou-tire": {
+          "name": "Standing knee drive",
+          "tip": "From a reverse lunge with arms overhead, drive your knee and hands toward each other. Switch sides halfway."
+        },
+        "genou-coude-debout": {
+          "name": "Standing knee to elbow",
+          "tip": "Raise a knee toward the opposite elbow, rotating your torso. Keep your back straight."
+        },
+        "toucher-pied-sautille": {
+          "name": "Hopping toe touches",
+          "tip": "Hop and touch your foot with the opposite hand, in front of you. Raise the foot rather than bend over."
+        },
+        "talons-devant": {
+          "name": "Heel digs",
+          "tip": "Tap one heel in front, then the other, while pushing your arms out. Keep your torso upright and smile to the beat."
+        },
+        "patineur-sans-saut": {
+          "name": "No-jump skaters",
+          "tip": "Take a big step to the side and cross the other leg behind. Swing your arms like a skater."
+        },
+        "squat-coups-poing": {
+          "name": "Squat and punch",
+          "tip": "Squat down, stand back up and punch right and left in front of you. Keep your elbows soft."
+        },
+        "uppercuts": {
+          "name": "Fast uppercuts",
+          "tip": "Punch upward while rotating your hips, knees soft. Keep the other hand at your chin."
+        },
+        "esquives-boxe": {
+          "name": "Boxing bob and weave",
+          "tip": "Bend your legs and pass your head under an imaginary rope, from right to left. Keep your hands high."
+        },
+        "kick-boxing-vide": {
+          "name": "Shadow kickboxing",
+          "tip": "Throw two punches and a kick, then reset. Control every strike without snapping the joint."
+        },
+        "coups-pied-avant": {
+          "name": "Front kicks",
+          "tip": "Raise your knee, then extend your leg in front, guard up. Alternate legs without leaning back."
+        },
+        "nage-crawl": {
+          "name": "Front crawl",
+          "tip": "Reach your arm far forward and rotate your body to breathe. Exhale steadily into the water."
+        },
+        "nage-brasse": {
+          "name": "Breaststroke",
+          "tip": "Pull, breathe, kick, then glide. Tuck your head back into the water to protect your neck."
+        },
+        "nage-dos": {
+          "name": "Backstroke",
+          "tip": "Keep your hips high and your eyes on the ceiling. Enter the water little finger first."
+        },
+        "nage-papillon": {
+          "name": "Butterfly stroke",
+          "tip": "Undulate from the chest, with two kicks per arm stroke. Swim short lengths with good form."
+        },
+        "nage-quatre-nages": {
+          "name": "Individual medley",
+          "tip": "Swim butterfly, backstroke, breaststroke and crawl, one length each. Save some strength for the crawl."
+        },
+        "nage-fractionne": {
+          "name": "Swim intervals",
+          "tip": "Swim one or two lengths at a fast pace, then rest at the wall. Keep good technique."
+        },
+        "nage-battements-planche": {
+          "name": "Kickboard kicks",
+          "tip": "Hold the board with straight arms and kick from the hips, ankles loose. Avoid bending your knees too much."
+        },
+        "nage-pull-buoy": {
+          "name": "Pull buoy crawl",
+          "tip": "Squeeze the float between your thighs and swim with your arms only. Pull the water back to your hip."
+        },
+        "nage-palmes": {
+          "name": "Crawl with fins",
+          "tip": "Kick with small, steady movements from the hips. Limit the duration to spare your ankles."
+        },
+        "nage-ondulations": {
+          "name": "Underwater dolphin kick",
+          "tip": "Arms stretched ahead, undulate from the hips with feet together. Come up to breathe whenever you need to."
+        },
+        "nage-sur-place": {
+          "name": "Treading water",
+          "tip": "Stay upright, head out of the water, with a breaststroke kick and sculling arms. Stay near the edge."
+        },
+        "nage-eau-libre": {
+          "name": "Open water swimming",
+          "tip": "Look up every six breaths to get your bearings. Never go alone and tow a visible swim buoy."
+        },
+        "aqua-course": {
+          "name": "Deep water running",
+          "tip": "Run in deep water with a flotation belt, torso upright. Great for staying fit without impact."
+        },
+        "aqua-marche": {
+          "name": "Water walking",
+          "tip": "Walk with long steps in chest-deep water. Push the water with open hands."
+        },
+        "aqua-jacks": {
+          "name": "Water jumping jacks",
+          "tip": "Open and close arms and legs underwater, against the resistance. Keep your shoulders submerged."
+        },
+        "aqua-genoux": {
+          "name": "Water high knees",
+          "tip": "Raise one knee after the other, back straight, pushing the water back with your hands."
+        },
+        "aqua-battements-bord": {
+          "name": "Poolside flutter kicks",
+          "tip": "Hold the edge, body stretched out, and kick with legs almost straight. Keep your core tight."
+        },
+        "aqua-velo": {
+          "name": "Aqua cycling",
+          "tip": "Pedal in the water, back straight and hands light on the handlebars. Speed up to increase the resistance."
+        },
+        "roller": {
+          "name": "Inline skating",
+          "tip": "Push out to the side, knees bent, and glide on one foot. Wear a helmet and protective pads."
+        },
+        "patin-glace": {
+          "name": "Ice skating",
+          "tip": "Bend your knees and push outward with the blade. Keep your arms in front for balance."
+        },
+        "ski-fond-classique": {
+          "name": "Classic cross-country skiing",
+          "tip": "Push with one leg and the opposite pole, then glide. Keep your ankles and knees bent."
+        },
+        "ski-fond-patinage": {
+          "name": "Skate skiing",
+          "tip": "Push your skis out in a V and plant both poles together. Glide long on each ski."
+        },
+        "ski-randonnee": {
+          "name": "Ski touring",
+          "tip": "Slide the ski without lifting it, at a pace where you can talk. Always check the avalanche risk."
+        },
+        "aviron": {
+          "name": "On-water rowing",
+          "tip": "Push with your legs, open your back, then pull with your arms. Come forward slowly."
+        },
+        "kayak": {
+          "name": "Kayaking",
+          "tip": "Plant the paddle near your feet and rotate your torso rather than pulling with your arms. Wear a life jacket."
+        },
+        "paddle": {
+          "name": "Stand-up paddleboarding",
+          "tip": "Keep your knees soft and your eyes on the horizon. Pull with your core and back, arms almost straight."
         }
       },
       "muscle_pectoraux": "Chest",
@@ -5743,6 +6391,10 @@
       "equip_elastique": "Resistance band(s)",
       "equip_sac": "Punching bag",
       "equip_corde": "Jump rope",
+      "equip_exterieur": "Outdoors",
+      "equip_piscine": "Pool",
+      "equip_velo": "Bike",
+      "equip_accessoire": "Small equipment",
       "pf2_step": "Step {{n}} of {{total}}",
       "pf2_next": "Continue",
       "pf2_back": "Back",
@@ -6185,6 +6837,7 @@
       "prog_level": "Level {{n}} of {{m}}",
       "prog_nextKg": "Next step: +{{kg}} kg",
       "prog_nextSecs": "Next step: +{{n}} s",
+      "prog_nextDuree": "Next step: +{{duree}}",
       "prog_nextReps": "Next step: one more repetition",
       "prog_weekRamp": "Week {{n}} of build-up",
       "prog_weekDeload": "Lighter week",
@@ -6452,6 +7105,7 @@
       "mp_rapSeance": "Today's workout",
       "mp_rapSeanceAide": "On training days, before your usual time",
       "mp_reposAide": "Auto: the recommended rest for each exercise. Rest set on an exercise in your program takes priority.",
+      "mp_animGrp": "Animations",
       "mp_reposGrp": "Default rest",
       "mp_reposIso": "Isolation exercises",
       "mp_reposPoly": "Compound exercises",

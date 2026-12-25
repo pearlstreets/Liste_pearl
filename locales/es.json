@@ -5464,6 +5464,654 @@
         "yoga-salutation-lune": {
           "name": "Saludo a la luna",
           "tip": "Encadene suavemente inclinaciones laterales, diosa, triángulo y zancadas hacia ambos lados. Ritmo lento y sin rebotes."
+        },
+        "course-footing": {
+          "name": "Rodaje suave",
+          "tip": "Corra a un ritmo que le permita hablar sin ahogarse. Acorte la zancada en lugar de acelerar."
+        },
+        "course-recuperation": {
+          "name": "Rodaje regenerativo",
+          "tip": "Trote muy despacio al día siguiente de una sesión dura. Camine en cuanto note que le falta el aire."
+        },
+        "course-sortie-longue": {
+          "name": "Tirada larga",
+          "tip": "Mantenga un ritmo cómodo de principio a fin y beba con regularidad. Alargue como máximo diez minutos por semana."
+        },
+        "course-marche": {
+          "name": "Alternar caminar y correr",
+          "tip": "Trote suavemente y camine durante el descanso. Es la mejor manera de empezar a correr."
+        },
+        "course-tempo": {
+          "name": "Carrera tempo",
+          "tip": "Lleve un ritmo exigente pero constante, en el que solo pueda decir unas palabras. Caliente diez minutos antes."
+        },
+        "course-seuil": {
+          "name": "Series en umbral",
+          "tip": "Corra rápido sin acabar agotado y trote durante el descanso. Mantenga el mismo ritmo en cada bloque."
+        },
+        "course-progressive": {
+          "name": "Rodaje progresivo",
+          "tip": "Salga muy tranquilo y acelere un poco cada diez minutos. No arranque demasiado rápido."
+        },
+        "course-fartlek": {
+          "name": "Fartlek",
+          "tip": "Juegue con el ritmo: acelere hasta un árbol o una curva y luego afloje. Vaya suelto y relajado."
+        },
+        "course-30-30": {
+          "name": "Series 30/30",
+          "tip": "Corra rápido treinta segundos y trote treinta segundos. Salga a un ritmo que pueda sostener hasta el final."
+        },
+        "course-fractionne-court": {
+          "name": "Series de un minuto",
+          "tip": "Corra rápido un minuto y recupere trotando. Mantenga el tronco erguido cuando llegue el cansancio."
+        },
+        "course-fractionne-long": {
+          "name": "Series largas",
+          "tip": "Corra a un ritmo fuerte pero constante y trote dos minutos. No salga demasiado rápido en la primera."
+        },
+        "course-pyramide": {
+          "name": "Series en pirámide",
+          "tip": "Corra rápido 1, 2, 3, 2 y 1 minuto, con el mismo tiempo de trote entre cada uno. Guarde fuerzas para el final."
+        },
+        "course-allure-10k": {
+          "name": "Ritmo de 10 km",
+          "tip": "Corra al ritmo objetivo de 10 km, zancada regular y hombros bajos. Recupere trotando."
+        },
+        "course-allure-semi": {
+          "name": "Ritmo de media maratón",
+          "tip": "Coja el ritmo objetivo del día de la media maratón y manténgalo. Trote tres minutos entre los dos bloques."
+        },
+        "course-allure-marathon": {
+          "name": "Ritmo de maratón",
+          "tip": "Corra al ritmo objetivo de maratón, sin forzar nunca. Practique también a beber corriendo."
+        },
+        "course-lignes-droites": {
+          "name": "Rectas progresivas",
+          "tip": "Acelere poco a poco hasta un ritmo rápido y luego déjese frenar. Vaya erguido y relajado."
+        },
+        "course-cotes-courtes": {
+          "name": "Cuestas cortas",
+          "tip": "Suba rápido, rodillas altas y brazos activos, y baje andando. Incline todo el cuerpo, no solo el tronco."
+        },
+        "course-cotes-longues": {
+          "name": "Cuestas largas",
+          "tip": "Suba con un esfuerzo constante y zancada corta. Baje despacio para recuperar."
+        },
+        "course-sprint-cote": {
+          "name": "Esprint en cuesta",
+          "tip": "Empuje a tope en una pendiente fuerte, brazos potentes, y recupere por completo. Caliente bien antes."
+        },
+        "course-descente": {
+          "name": "Carrera en bajada",
+          "tip": "Acorte la zancada y apoye el pie bajo el cuerpo. Evite frenar con el talón muy por delante."
+        },
+        "course-trail": {
+          "name": "Trail por la naturaleza",
+          "tip": "Mire tres pasos por delante y levante bien los pies. Camine en las subidas duras, es normal."
+        },
+        "course-sable": {
+          "name": "Carrera en arena",
+          "tip": "Corra con pasos cortos cerca del agua, donde la arena está dura. Empiece poco, los gemelos trabajan mucho."
+        },
+        "course-orientation": {
+          "name": "Carrera de orientación",
+          "tip": "Lea el mapa trotando y reduzca antes de cada baliza. Lleve agua y el teléfono."
+        },
+        "course-chien": {
+          "name": "Correr con su perro (canicross)",
+          "tip": "Lleve una correa suelta a la cintura y deje que su perro marque las pausas. Evite las horas de calor."
+        },
+        "course-tours-piste": {
+          "name": "Vueltas a la pista",
+          "tip": "Haga cada vuelta en el mismo tiempo y recupere andando. Vaya pegado a la cuerda en las curvas."
+        },
+        "course-arriere": {
+          "name": "Carrera de espaldas",
+          "tip": "Corra hacia atrás con pasos cortos, tronco algo inclinado hacia delante. Elija suelo llano y mire por encima del hombro."
+        },
+        "course-pas-chasses": {
+          "name": "Desplazamiento lateral",
+          "tip": "Muévase de lado sin cruzar los pies, con la cadera baja. Cambie de sentido en cada serie."
+        },
+        "course-pas-croises": {
+          "name": "Pasos cruzados (carioca)",
+          "tip": "Avance de lado cruzando un pie por delante y luego por detrás. Gire la cadera y deje los hombros de frente."
+        },
+        "course-foulees-bondissantes": {
+          "name": "Zancadas saltadas",
+          "tip": "Salte de una pierna a otra, rodilla alta y mucha suspensión. Caiga con el pie plano, bajo el cuerpo."
+        },
+        "course-pas-sautes": {
+          "name": "Skipping con brinco",
+          "tip": "Dé brincos subiendo una rodilla en cada paso, con el brazo contrario delante. Rebote sobre la parte delantera del pie."
+        },
+        "course-griffe": {
+          "name": "Zarpazos",
+          "tip": "Suba la rodilla, estire la pierna y lleve el pie al suelo hacia atrás. Busque un apoyo vivo y ligero."
+        },
+        "course-jambes-tendues": {
+          "name": "Carrera con piernas rectas",
+          "tip": "Avance con las piernas casi rectas, tirando del suelo hacia atrás. Mantenga el tronco erguido."
+        },
+        "course-cloche-pied": {
+          "name": "Saltos a la pata coja",
+          "tip": "Avance sobre una sola pierna con saltitos y cambie de lado. Amortigüe con la rodilla flexible."
+        },
+        "course-slalom": {
+          "name": "Eslalon entre conos",
+          "tip": "Rodee las marcas con apoyos cortos y rápidos, cadera baja. Empuje con el pie exterior."
+        },
+        "echelle-agilite": {
+          "name": "Escalera de agilidad",
+          "tip": "Apoye rápido los dos pies en cada casilla, sobre la parte delantera. Una escalera dibujada con tiza también sirve."
+        },
+        "course-sur-place": {
+          "name": "Correr en el sitio",
+          "tip": "Corra en el sitio, pies ligeros y brazos activos. Mantenga el tronco erguido y respire con regularidad."
+        },
+        "tapis-fractionne": {
+          "name": "Series en cinta",
+          "tip": "Suba la velocidad un minuto y vuelva a un trote suave. Espere a que la cinta frene antes de relajarse."
+        },
+        "tapis-cote": {
+          "name": "Cuestas en cinta",
+          "tip": "Incline la cinta del 4 al 6 % y corra con zancadas cortas. Baje la pendiente para recuperar."
+        },
+        "tapis-marche": {
+          "name": "Caminata en cinta",
+          "tip": "Camine a buen paso, mirada al frente y brazos libres. No se agarre a las barras."
+        },
+        "tapis-incurve": {
+          "name": "Cinta curva",
+          "tip": "Avance hacia la parte alta de la curva para acelerar y retroceda para frenar. Empiece caminando."
+        },
+        "marche-tranquille": {
+          "name": "Paseo tranquilo",
+          "tip": "Camine a su ritmo, hombros relajados y mirada a lo lejos. Ideal para los días de descanso."
+        },
+        "marche-rapide": {
+          "name": "Caminata rápida",
+          "tip": "Camine como si llegara tarde, balanceando los brazos doblados. Debe poder hablar con un ligero ahogo."
+        },
+        "marche-fractionnee": {
+          "name": "Caminata por intervalos",
+          "tip": "Camine muy rápido tres minutos y despacio tres minutos. Alargue los brazos antes que el paso."
+        },
+        "marche-digestive": {
+          "name": "Paseo después de comer",
+          "tip": "Camine de diez a quince minutos, a paso ligero, justo después de comer. No busque ir rápido."
+        },
+        "marche-nordique": {
+          "name": "Marcha nórdica",
+          "tip": "Clave los bastones detrás de usted y empuje hasta abrir la mano. Lleve el tronco algo inclinado."
+        },
+        "marche-randonnee": {
+          "name": "Senderismo",
+          "tip": "Salga despacio y mantenga un paso regular, incluso subiendo. Lleve agua, algo de comer y buen calzado."
+        },
+        "marche-lestee": {
+          "name": "Marcha con mochila lastrada (rucking)",
+          "tip": "Lleve la mochila bien ajustada, cargada como máximo al 10 % de su peso al principio. Espalda recta."
+        },
+        "marche-cotes": {
+          "name": "Caminata en cuesta",
+          "tip": "Acorte el paso y apoye todo el pie. Empuje con los glúteos sin doblarse en dos."
+        },
+        "marche-athletique": {
+          "name": "Marcha atlética",
+          "tip": "Mantenga siempre un pie en el suelo y la pierna delantera estirada. Deje que la cadera ruede."
+        },
+        "marche-afghane": {
+          "name": "Marcha afgana",
+          "tip": "Inspire en tres pasos, retenga uno, espire en tres pasos, retenga uno. Respire por la nariz."
+        },
+        "marche-meditative": {
+          "name": "Caminata meditativa",
+          "tip": "Camine muy despacio sintiendo cada apoyo, del talón a los dedos. Vuelva a la respiración cuando la mente se vaya."
+        },
+        "marche-arriere": {
+          "name": "Caminar hacia atrás",
+          "tip": "Camine hacia atrás sobre suelo llano y despejado, apoyando primero los dedos. Mire atrás con frecuencia."
+        },
+        "marche-sable": {
+          "name": "Caminata por la arena",
+          "tip": "Camine descalzo por la arena húmeda y luego por la blanda para más esfuerzo. Empiece con veinte minutos."
+        },
+        "marche-raquettes": {
+          "name": "Raquetas de nieve",
+          "tip": "Separe un poco los pies y levante bien las rodillas. No salga de los senderos señalizados."
+        },
+        "marche-longe-cote": {
+          "name": "Marcha acuática en el mar (longe-côte)",
+          "tip": "Camine en el mar, con el agua por encima de la cintura, empujando con los brazos. No vaya nunca solo."
+        },
+        "marche-sur-place": {
+          "name": "Marcha en el sitio",
+          "tip": "Marche en el sitio subiendo las rodillas y balanceando los brazos. Perfecto delante del televisor."
+        },
+        "marche-genoux-hauts": {
+          "name": "Marcha con rodillas altas",
+          "tip": "Suba cada rodilla a la altura de la cadera sin saltar, tronco erguido. Toque la rodilla con la mano contraria."
+        },
+        "corde-pieds-alternes": {
+          "name": "Comba con pies alternos",
+          "tip": "Pase de un pie al otro como si corriera en el sitio. Mantenga los codos cerca del cuerpo."
+        },
+        "corde-un-pied": {
+          "name": "Comba a un pie",
+          "tip": "Salte sobre una pierna, con el otro pie apenas despegado, y cambie. Haga saltos pequeños y suaves."
+        },
+        "corde-boxeur": {
+          "name": "Paso del boxeador con comba",
+          "tip": "Pase el peso de un pie al otro con un pequeño rebote. Vaya relajado, es el paso que menos cansa."
+        },
+        "corde-laterale": {
+          "name": "Comba con saltos laterales",
+          "tip": "Salte a derecha e izquierda de una línea con los pies juntos. Mantenga los hombros de frente."
+        },
+        "corde-avant-arriere": {
+          "name": "Comba adelante y atrás",
+          "tip": "Dé un saltito hacia delante y luego hacia atrás, pies juntos. No pase de la longitud de un pie."
+        },
+        "corde-ecart": {
+          "name": "Comba abriendo y cerrando piernas",
+          "tip": "Abra los pies a la anchura de los hombros en una vuelta y ciérrelos en la siguiente. No los separe demasiado."
+        },
+        "corde-ciseaux": {
+          "name": "Comba en tijera",
+          "tip": "Un pie delante y otro detrás, cambiando en cada vuelta. Mantenga poca separación entre los pies."
+        },
+        "corde-twist": {
+          "name": "Comba con twist",
+          "tip": "Gire la cadera a un lado y a otro en cada salto, hombros de frente. Quédese sobre la parte delantera del pie."
+        },
+        "corde-croisee": {
+          "name": "Comba con brazos cruzados",
+          "tip": "Cruce los antebrazos delante del abdomen en una vuelta y ábralos. Mantenga las manos bajas."
+        },
+        "corde-balancier": {
+          "name": "Comba con balanceo lateral",
+          "tip": "Pase la cuerda por un lado y luego por el otro antes de volver a saltar. Mantenga las manos juntas."
+        },
+        "corde-arriere": {
+          "name": "Comba hacia atrás",
+          "tip": "Gire la cuerda hacia atrás con las muñecas, con saltos bajos. Mantenga las manos un poco por delante."
+        },
+        "corde-talons-fesses": {
+          "name": "Comba con talones a los glúteos",
+          "tip": "Lleve un talón hacia los glúteos en cada vuelta. Mantenga las rodillas hacia abajo."
+        },
+        "corde-coups-pied": {
+          "name": "Comba con patadas al frente",
+          "tip": "Lance una pierna estirada al frente en cada salto, sin inclinar el tronco. Suba el pie a la altura de la rodilla."
+        },
+        "corde-talon-pointe": {
+          "name": "Comba talón-punta",
+          "tip": "Apoye un talón delante y luego una punta detrás en cada vuelta. Vaya despacio para coger el ritmo."
+        },
+        "corde-accroupie": {
+          "name": "Comba en posición baja",
+          "tip": "Salte con las rodillas flexionadas y la espalda recta, sin subir. Pare cuando los muslos no aguanten más."
+        },
+        "corde-course": {
+          "name": "Correr saltando a la comba",
+          "tip": "Avance corriendo, una vuelta de cuerda cada dos zancadas. Elija un suelo llano y despejado."
+        },
+        "corde-triple-tour": {
+          "name": "Saltos triples a la comba (triple under)",
+          "tip": "Salte alto, cuerpo firme, y pase la cuerda tres veces. Domine antes series largas de dobles."
+        },
+        "corde-lestee": {
+          "name": "Comba lastrada",
+          "tip": "Gire una cuerda pesada con hombros y muñecas, a ritmo lento. Mantenga los saltos bajos."
+        },
+        "corde-30-30": {
+          "name": "Comba 30/30",
+          "tip": "Salte rápido treinta segundos y recupere treinta segundos. Mantenga el mismo ritmo hasta el final."
+        },
+        "corde-endurance": {
+          "name": "Comba de resistencia",
+          "tip": "Salte a un ritmo cómodo y cambie de paso para descansar. Pare un instante si la cuerda se engancha."
+        },
+        "corde-invisible": {
+          "name": "Comba sin cuerda",
+          "tip": "Salte bajo y gire las muñecas como con una cuerda de verdad. Ideal para un piso."
+        },
+        "velo-balade": {
+          "name": "Paseo en bici",
+          "tip": "Ruede sin forzar, con un desarrollo suave. Póngase casco y hágase ver."
+        },
+        "velo-route": {
+          "name": "Ciclismo de carretera",
+          "tip": "Pedalee redondo, a unas 80 a 90 pedaladas por minuto, codos sueltos. Beba antes de tener sed."
+        },
+        "velo-vtt": {
+          "name": "Bicicleta de montaña",
+          "tip": "Levántese del sillín en las bajadas, brazos y rodillas flexibles. Mire lejos por delante de la rueda."
+        },
+        "velo-cotes": {
+          "name": "Cuestas en bici",
+          "tip": "Suba sentado, a ritmo constante, con un desarrollo suave. Recupere bajando despacio."
+        },
+        "velo-electrique": {
+          "name": "Bicicleta eléctrica",
+          "tip": "Ponga la asistencia al mínimo para hacer un esfuerzo real. Frene antes, la bici pesa."
+        },
+        "velo-bmx": {
+          "name": "BMX en pista",
+          "tip": "Empuje en los huecos y aligérese en las jorobas, brazos y piernas flexibles. Lleve casco y guantes."
+        },
+        "trottinette": {
+          "name": "Patinete sin motor",
+          "tip": "Empuje lejos hacia atrás y cambie de pierna cada diez impulsos. Mantenga flexible la rodilla de apoyo."
+        },
+        "velo-spinning": {
+          "name": "Spinning",
+          "tip": "Siga la música y varíe la resistencia. Deje siempre algo de carga para no pedalear en vacío."
+        },
+        "velo-fractionne": {
+          "name": "Series en bici",
+          "tip": "Pedalee fuerte un minuto y luego mueva las piernas sin forzar. Siga sentado, con la espalda larga."
+        },
+        "velo-sprint": {
+          "name": "Esprints en bici",
+          "tip": "Pedalee a tope con buena resistencia y recupere de verdad. Caliente diez minutos antes."
+        },
+        "velo-tabata": {
+          "name": "Tabata en bici",
+          "tip": "Pedalee a tope veinte segundos, respire diez segundos, ocho veces. Déjelo para los días en que esté en forma."
+        },
+        "velo-danseuse": {
+          "name": "Pedaleo de pie",
+          "tip": "Levántese del sillín, cadera sobre los pedales y manos ligeras. Suba antes la resistencia."
+        },
+        "velo-couche": {
+          "name": "Bicicleta reclinada",
+          "tip": "Apoye la espalda en el respaldo y empuje con el talón. Deje la rodilla algo flexionada al final del recorrido."
+        },
+        "velo-bras": {
+          "name": "Bicicleta de brazos",
+          "tip": "Gire las manivelas con el tronco quieto. Cambie de sentido a mitad del tiempo."
+        },
+        "rameur-endurance": {
+          "name": "Remo de resistencia en máquina",
+          "tip": "Lleve de 18 a 22 paladas por minuto y empuje sobre todo con las piernas. Vuelva el doble de despacio."
+        },
+        "rameur-fractionne": {
+          "name": "Series en máquina de remo",
+          "tip": "Reme fuerte un minuto y muy suave otro minuto. Mantenga la espalda larga aun cansado."
+        },
+        "rameur-500": {
+          "name": "Bloques de 500 metros en máquina de remo",
+          "tip": "Reme 500 metros a un ritmo fuerte y parejo. Anote su tiempo para mejorarlo la próxima vez."
+        },
+        "rameur-sprint": {
+          "name": "Esprints en máquina de remo",
+          "tip": "Tire rápido y fuerte desde la salida, primero las piernas. Recupere remando sin forzar."
+        },
+        "elliptique-arriere": {
+          "name": "Elíptica hacia atrás",
+          "tip": "Pedalee hacia atrás, rodillas algo flexionadas y tronco erguido. Baje la resistencia para empezar."
+        },
+        "elliptique-fractionne": {
+          "name": "Series en elíptica",
+          "tip": "Acelere un minuto empujando con los brazos y luego afloje. Mantenga los talones apoyados."
+        },
+        "escalier-fractionne": {
+          "name": "Series en máquina de escaleras",
+          "tip": "Suba rápido sin apoyarse en las barandillas y luego afloje. Apoye todo el pie en el escalón."
+        },
+        "ski-ergometre-fractionne": {
+          "name": "Series en SkiErg",
+          "tip": "Tire fuerte flexionando la cadera y afloje. Deje subir los brazos sin tirones."
+        },
+        "grimpeur-vertical": {
+          "name": "Escalador vertical",
+          "tip": "Suba brazo y pierna contrarios con movimientos amplios y regulares. Mantenga el tronco cerca de la máquina."
+        },
+        "velo-air-fractionne": {
+          "name": "Series en bicicleta de aire",
+          "tip": "Empuje, tire y pedalee a tope, y luego gire suave. Salga al 80 % en la primera."
+        },
+        "mini-stepper": {
+          "name": "Mini stepper",
+          "tip": "Pise con todo el pie, tronco erguido, sin bloquear la rodilla. Mantenga un ritmo regular."
+        },
+        "step-base": {
+          "name": "Step: paso básico",
+          "tip": "Suba un pie y luego el otro, y baje en el mismo orden. Apoye todo el pie en el step."
+        },
+        "step-genou": {
+          "name": "Step: elevación de rodilla",
+          "tip": "Suba al step y eleve la otra rodilla a la altura de la cadera. Cambie de pierna a mitad del tiempo."
+        },
+        "step-lateral": {
+          "name": "Step: paso lateral por encima",
+          "tip": "Pase de lado por encima del step, un pie detrás del otro. Mantenga las rodillas flexibles."
+        },
+        "step-rapide": {
+          "name": "Step: subidas rápidas",
+          "tip": "Suba y baje con pasos cortos y rápidos, brazos activos. Mire el step para no fallar."
+        },
+        "step-touches": {
+          "name": "Step: toques con la punta",
+          "tip": "Toque el borde del step con una punta y luego con la otra, dando saltitos. Vaya ligero."
+        },
+        "trampoline-rebonds": {
+          "name": "Rebotes en minitrampolín",
+          "tip": "Empuje con los pies hacia abajo en vez de saltar alto. Rodillas flexibles y abdomen firme."
+        },
+        "trampoline-course": {
+          "name": "Carrera en minitrampolín",
+          "tip": "Corra en el sitio en el centro de la lona, subiendo las rodillas. Mantenga la mirada al frente."
+        },
+        "hula-hoop": {
+          "name": "Hula hoop",
+          "tip": "Un pie delante del otro, mueva la pelvis de delante atrás. Cambie de sentido en cada serie."
+        },
+        "danse-cardio": {
+          "name": "Baile cardio",
+          "tip": "Ponga su música y encadene pasos laterales, giros y brazos arriba. No pare entre canciones."
+        },
+        "danse-latine": {
+          "name": "Baile latino",
+          "tip": "Alterne pasos de salsa y merengue, cadera suelta y brazos vivos. Flexione siempre un poco las rodillas."
+        },
+        "pas-touches": {
+          "name": "Paso y toque lateral",
+          "tip": "Dé un paso al lado, junte el otro pie y vuelva. Balancee los brazos para subir el ritmo."
+        },
+        "jacks-sans-saut": {
+          "name": "Jumping jack sin salto",
+          "tip": "Abra una pierna cada vez mientras sube los brazos. Suave para las rodillas y sin ruido para los vecinos."
+        },
+        "jacks-avant": {
+          "name": "Jacks con brazos al frente",
+          "tip": "Salte abriendo las piernas y los brazos a la altura de los hombros, y ciérrelos delante."
+        },
+        "jacks-croises": {
+          "name": "Jacks cruzados",
+          "tip": "Salte abriendo y luego cruce brazos y piernas. Alterne cada vez el pie que pasa delante."
+        },
+        "jacks-squat": {
+          "name": "Jacks con sentadilla",
+          "tip": "Salte separando los pies mientras baja en sentadilla y vuelva arriba. Rodillas hacia fuera."
+        },
+        "petits-pas-rapides": {
+          "name": "Pasitos rápidos",
+          "tip": "Pise lo más rápido posible, rodillas flexionadas y cadera baja. Quédese sobre la parte delantera del pie."
+        },
+        "sauts-ski": {
+          "name": "Saltos de esquiador",
+          "tip": "Salte con los pies juntos de un lado a otro, rodillas flexionadas. Amortigüe sin hacer ruido."
+        },
+        "sauts-avant-arriere": {
+          "name": "Saltos adelante y atrás",
+          "tip": "Salte con los pies juntos delante y detrás de una línea. Haga saltos cortos y rápidos."
+        },
+        "sauts-genoux-poitrine": {
+          "name": "Saltos con rodillas al pecho",
+          "tip": "Salte llevando las rodillas al pecho y caiga con suavidad. Pare si cae pesadamente."
+        },
+        "sauts-demi-tour": {
+          "name": "Saltos con media vuelta",
+          "tip": "Flexione, salte y gire 180 grados, y vuelva en el otro sentido. Estabilice cada caída."
+        },
+        "sauts-ciseaux": {
+          "name": "Saltos en tijera alternos",
+          "tip": "Alterne un pie delante y otro detrás dando saltitos, con brazos opuestos. Rodillas flexibles."
+        },
+        "sauts-grenouille": {
+          "name": "Saltos de rana",
+          "tip": "Baje con las manos hacia el suelo y salte hacia delante. Caiga con los talones apoyados, espalda larga."
+        },
+        "sprawl": {
+          "name": "Sprawl",
+          "tip": "Apoye las manos, lance los pies atrás hasta la plancha y levántese sin flexión. Abdomen firme."
+        },
+        "genou-tire": {
+          "name": "Tirón de rodilla de pie",
+          "tip": "Zancada atrás, brazos estirados arriba, y lleve la rodilla y las manos una hacia otra. Cambie de lado a mitad del tiempo."
+        },
+        "genou-coude-debout": {
+          "name": "Rodilla al codo de pie",
+          "tip": "Suba una rodilla hacia el codo contrario girando el tronco. Mantenga la espalda recta."
+        },
+        "toucher-pied-sautille": {
+          "name": "Toques de pie saltando",
+          "tip": "Dé saltitos y toque el pie con la mano contraria, por delante. Suba el pie en vez de agacharse."
+        },
+        "talons-devant": {
+          "name": "Talones al frente",
+          "tip": "Apoye un talón delante y luego el otro, empujando con los brazos. Mantenga el tronco erguido y sonría al compás."
+        },
+        "patineur-sans-saut": {
+          "name": "Patinador sin salto",
+          "tip": "Dé un paso amplio al lado y cruce la otra pierna por detrás. Balancee los brazos como un patinador."
+        },
+        "squat-coups-poing": {
+          "name": "Sentadilla con puñetazos",
+          "tip": "Baje en sentadilla, suba y golpee derecha-izquierda al frente. Mantenga los codos sueltos."
+        },
+        "uppercuts": {
+          "name": "Uppercuts rápidos",
+          "tip": "Golpee de abajo arriba girando la cadera, rodillas flexibles. Deje la otra mano en el mentón."
+        },
+        "esquives-boxe": {
+          "name": "Esquivas de boxeo",
+          "tip": "Flexione las piernas y pase la cabeza bajo una cuerda imaginaria, de derecha a izquierda. Manos altas."
+        },
+        "kick-boxing-vide": {
+          "name": "Kickboxing de sombra",
+          "tip": "Encadene dos puñetazos y una patada y recoloque la guardia. Controle cada golpe, sin bloquear la articulación."
+        },
+        "coups-pied-avant": {
+          "name": "Patadas frontales",
+          "tip": "Suba la rodilla y estire la pierna al frente, guardia alta. Alterne las piernas sin echarse atrás."
+        },
+        "nage-crawl": {
+          "name": "Crol",
+          "tip": "Alargue el brazo bien adelante y gire el cuerpo para respirar. Suelte el aire en el agua sin parar."
+        },
+        "nage-brasse": {
+          "name": "Braza",
+          "tip": "Tire, respire, empuje con las piernas y deslice. Meta la cabeza en el agua para proteger la nuca."
+        },
+        "nage-dos": {
+          "name": "Nado de espalda",
+          "tip": "Mantenga la cadera alta y la mirada al techo. Meta la mano en el agua por el meñique."
+        },
+        "nage-papillon": {
+          "name": "Nado mariposa",
+          "tip": "Ondule desde el pecho, dos patadas por brazada. Nade largos cortos y bien hechos."
+        },
+        "nage-quatre-nages": {
+          "name": "Estilos",
+          "tip": "Encadene mariposa, espalda, braza y crol, un largo de cada. Guarde fuerzas para el crol."
+        },
+        "nage-fractionne": {
+          "name": "Series de natación",
+          "tip": "Nade uno o dos largos a buen ritmo y recupere en el borde. Cuide la técnica."
+        },
+        "nage-battements-planche": {
+          "name": "Patada con tabla",
+          "tip": "Sujete la tabla con los brazos estirados y bata desde la cadera, tobillos sueltos. No doble demasiado las rodillas."
+        },
+        "nage-pull-buoy": {
+          "name": "Crol con pull buoy",
+          "tip": "Apriete el flotador entre los muslos y nade solo con los brazos. Tire del agua hasta la cadera."
+        },
+        "nage-palmes": {
+          "name": "Crol con aletas",
+          "tip": "Bata con movimientos pequeños y regulares desde la cadera. Limite el tiempo para cuidar los tobillos."
+        },
+        "nage-ondulations": {
+          "name": "Ondulaciones subacuáticas",
+          "tip": "Brazos estirados delante, ondule desde la pelvis con los pies juntos. Suba a respirar cuando lo necesite."
+        },
+        "nage-sur-place": {
+          "name": "Flotación en vertical",
+          "tip": "En vertical, cabeza fuera del agua, piernas de braza y brazos remando en el sitio. Quédese cerca del borde."
+        },
+        "nage-eau-libre": {
+          "name": "Natación en aguas abiertas",
+          "tip": "Levante la vista cada seis respiraciones para orientarse. No salga nunca solo y lleve una boya visible."
+        },
+        "aqua-course": {
+          "name": "Carrera en el agua",
+          "tip": "Corra en agua profunda con un cinturón, tronco erguido. Ideal para mantenerse en forma sin impacto."
+        },
+        "aqua-marche": {
+          "name": "Caminata en el agua",
+          "tip": "Camine con el agua a la altura del pecho, a grandes pasos. Empuje el agua con las manos abiertas."
+        },
+        "aqua-jacks": {
+          "name": "Saltos de tijera en el agua",
+          "tip": "Abra y cierre brazos y piernas bajo el agua, contra la resistencia. Hombros sumergidos."
+        },
+        "aqua-genoux": {
+          "name": "Elevación de rodillas en el agua",
+          "tip": "Suba las rodillas una tras otra, espalda recta, empujando el agua con las manos."
+        },
+        "aqua-battements-bord": {
+          "name": "Patada en el borde",
+          "tip": "Agárrese al borde, cuerpo estirado, y bata las piernas casi rectas. Abdomen firme."
+        },
+        "aqua-velo": {
+          "name": "Aquabike",
+          "tip": "Pedalee en el agua, espalda recta y manos ligeras en el manillar. Acelere para aumentar la resistencia."
+        },
+        "roller": {
+          "name": "Patinaje en línea",
+          "tip": "Empuje hacia el lado, rodillas flexionadas, y deslícese sobre un pie. Lleve casco y protecciones."
+        },
+        "patin-glace": {
+          "name": "Patinaje sobre hielo",
+          "tip": "Flexione las rodillas y empuje hacia fuera con la cuchilla. Brazos delante para el equilibrio."
+        },
+        "ski-fond-classique": {
+          "name": "Esquí de fondo clásico",
+          "tip": "Empuje con una pierna y el bastón contrario, y deslice. Tobillos y rodillas flexionados."
+        },
+        "ski-fond-patinage": {
+          "name": "Esquí de fondo estilo patinador",
+          "tip": "Empuje con los esquís en V y clave los dos bastones a la vez. Deslice largo sobre cada esquí."
+        },
+        "ski-randonnee": {
+          "name": "Esquí de travesía",
+          "tip": "Deslice el esquí sin levantarlo, a un ritmo que le permita hablar. Compruebe siempre el riesgo de aludes."
+        },
+        "aviron": {
+          "name": "Remo en el agua",
+          "tip": "Empuje con las piernas, abra la espalda y luego tire con los brazos. Vuelva despacio hacia delante."
+        },
+        "kayak": {
+          "name": "Kayak",
+          "tip": "Clave la pala cerca de los pies y gire el tronco en vez de tirar con los brazos. Lleve chaleco."
+        },
+        "paddle": {
+          "name": "Paddle surf",
+          "tip": "Rodillas flexibles y mirada al horizonte. Tire con el abdomen y la espalda, brazos casi estirados."
         }
       },
       "muscle_pectoraux": "Pecho",
@@ -5745,6 +6393,10 @@
       "equip_elastique": "Banda(s) elástica(s)",
       "equip_sac": "Saco de boxeo",
       "equip_corde": "Comba",
+      "equip_exterieur": "Aire libre",
+      "equip_piscine": "Piscina",
+      "equip_velo": "Bicicleta",
+      "equip_accessoire": "Accesorio pequeño",
       "pf2_step": "Paso {{n}} de {{total}}",
       "pf2_next": "Continuar",
       "pf2_back": "Atrás",
@@ -6187,6 +6839,7 @@
       "prog_level": "Nivel {{n}} de {{m}}",
       "prog_nextKg": "Próximo paso: +{{kg}} kg",
       "prog_nextSecs": "Próximo paso: +{{n}} s",
+      "prog_nextDuree": "Próximo paso: +{{duree}}",
       "prog_nextReps": "Próximo paso: una repetición más",
       "prog_weekRamp": "Semana {{n}} de progresión",
       "prog_weekDeload": "Semana ligera",
@@ -6457,6 +7110,7 @@
       "mp_rapSeance": "Sesión del día",
       "mp_rapSeanceAide": "Los días de entrenamiento, antes de su hora habitual",
       "mp_reposAide": "Auto: el descanso recomendado para cada ejercicio. Un descanso ajustado en un ejercicio del programa tiene prioridad.",
+      "mp_animGrp": "Animaciones",
       "mp_reposGrp": "Descanso por defecto",
       "mp_reposIso": "Ejercicios de aislamiento",
       "mp_reposPoly": "Ejercicios multiarticulares",

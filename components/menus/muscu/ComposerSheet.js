@@ -22,6 +22,7 @@ import ExerciseDetail from './ExerciseDetail';
 import ExerciseTile, { TuileAjouter, GRILLE, COLONNE } from './ExerciseTile';
 import JourSemaine from './JourSemaine';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { plageDuree } from '../../../lib/menus/muscuDuree';
 import { estimateMinutes } from '../../../lib/menus/muscuTraining';
 import {
   THEMES,
@@ -54,7 +55,7 @@ const MAX_EXERCICES = 15;
 const seriesDe = (x, t) => {
   const ex = exerciseById(x.exId);
   const plage = x.repsMin === x.repsMax ? `${x.repsMin}` : `${x.repsMin}-${x.repsMax}`;
-  return `${x.sets} x ${ex && ex.unit === 'sec' ? t('muscu.pg_seconds', { n: plage }) : plage}`;
+  return `${x.sets} x ${ex && ex.unit === 'sec' ? plageDuree(t, x.repsMin, x.repsMax) : plage}`;
 };
 
 // Langues où le nom d'un jour garde sa majuscule dans une phrase.

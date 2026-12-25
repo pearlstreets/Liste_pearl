@@ -174,10 +174,12 @@ export const Stepper = memo(function Stepper({
 }) {
   const t = useT();
   const v = Number(value) || 0;
+  // step : un nombre, ou (valeur, sens) => nombre (durées : le pas grandit avec la durée).
+  const pas = (dir) => (typeof step === 'function' ? step(v, dir) : step);
   return (
     <View style={s.stepper} accessibilityRole="adjustable" accessibilityLabel={label}>
       <TouchableOpacity
-        onPress={() => onChange(Math.max(min, v - step))}
+        onPress={() => onChange(Math.max(min, v - pas(-1)))}
         style={[s.stepBtn, compact && s.stepBtnC, v <= min && { opacity: 0.4 }]}
         disabled={v <= min}
         hitSlop={compact ? 8 : 6}
@@ -188,7 +190,7 @@ export const Stepper = memo(function Stepper({
       </TouchableOpacity>
       <Text style={[s.stepVal, compact && s.stepValC]} numberOfLines={1}>{format ? format(v) : String(v)}</Text>
       <TouchableOpacity
-        onPress={() => onChange(Math.min(max, v + step))}
+        onPress={() => onChange(Math.min(max, v + pas(1)))}
         style={[s.stepBtn, compact && s.stepBtnC, v >= max && { opacity: 0.4 }]}
         disabled={v >= max}
         hitSlop={compact ? 8 : 6}

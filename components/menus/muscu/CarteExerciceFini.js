@@ -9,6 +9,7 @@ import { A, Card, MARCHE } from './kit';
 import { ESPACE, TYPO } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import { progressShareText } from '../../../lib/menus/partage';
+import { texteDuree } from '../../../lib/menus/muscuDuree';
 import { STORE } from './SoundPills';
 
 /** « 5 × 6 », « 3 × 45 s » : séries faites × répétitions (ou secondes) de la dernière. */
@@ -16,7 +17,7 @@ export function detailExerciceFini(t, x, ex) {
   const faites = (x && Array.isArray(x.sets) ? x.sets : []).filter((st) => st && st.done);
   if (!faites.length) return '';
   const reps = faites[faites.length - 1].reps;
-  const r = ex && ex.unit === 'sec' ? t('muscu.wk_sec', { n: reps }) : String(reps);
+  const r = ex && ex.unit === 'sec' ? texteDuree(t, reps) : String(reps);
   return `${faites.length} × ${r}`;
 }
 

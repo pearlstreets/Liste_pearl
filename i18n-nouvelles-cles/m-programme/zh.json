@@ -81,6 +81,7 @@
       "mp_rapSeance": "今日训练",
       "mp_rapSeanceAide": "训练日，在您惯常的时间之前",
       "mp_reposAide": "自动：每个动作的推荐休息时间。计划中某个动作单独设置的休息时间优先。",
+      "mp_animGrp": "动画",
       "mp_reposGrp": "默认休息时间",
       "mp_reposIso": "孤立动作",
       "mp_reposPoly": "复合动作",
