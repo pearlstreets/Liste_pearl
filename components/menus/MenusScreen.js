@@ -46,7 +46,7 @@ import {
 import { useEcran } from '../../services/ecransUsage';
 
 const ECRANS_DESSUS = {
-  recipe: 'recette', cook: 'cuisine', batch: 'batch', express: 'express', recipeEdit: 'recette_modif',
+  recipe: 'recette', cook: 'cuisine', batch: 'batch', fetes: 'fetes', express: 'express', recipeEdit: 'recette_modif',
   settings: 'reglages_menus', sharedWeek: 'semaine_partagee', receivedWeek: 'semaine_recue', month: 'mois',
 };
 
@@ -65,6 +65,7 @@ const DiscoverScreen = paresseux(() => require('./DiscoverScreen').default);
 const RecipeScreen = paresseux(() => require('./RecipeScreen').default);
 const CookMode = paresseux(() => require('./CookMode').default);
 const BatchScreen = paresseux(() => require('./BatchScreen').default);
+const FetesScreen = paresseux(() => require('./FetesScreen').default);
 const ExpressScreen = paresseux(() => require('./ExpressScreen').default);
 const RecipeEditScreen = paresseux(() => require('./RecipeEditScreen').default);
 const SettingsScreen = paresseux(() => require('./SettingsScreen').default);
@@ -130,6 +131,7 @@ function Inner({ navigation, route }) {
   );
   const openEdit = useCallback((id) => push({ type: 'recipeEdit', id: id || null }), [push]);
   const openBatch = useCallback(() => push({ type: 'batch' }), [push]);
+  const openFetes = useCallback((fete) => push({ type: 'fetes', fete: fete || null }), [push]);
   const openExpress = useCallback(() => push({ type: 'express' }), [push]);
   const goWeek = useCallback(() => {
     setStack([]);
@@ -480,6 +482,7 @@ function Inner({ navigation, route }) {
             onOpenWeek={goWeek}
             onAddRecipe={openEdit}
             onOpenBatch={openBatch}
+            onOpenFetes={openFetes}
             entete={entete}
             defilable={!rangement.tenu}
           />
@@ -522,6 +525,15 @@ function Inner({ navigation, route }) {
             />
           ) : null}
           {top.type === 'batch' ? <BatchScreen onClose={pop} onOpenRecipe={openRecipe} /> : null}
+          {top.type === 'fetes' ? (
+            <FetesScreen
+              key={top.fete || 'liste'}
+              fete={top.fete}
+              onOpenFete={openFetes}
+              onOpenRecipe={openRecipe}
+              onClose={pop}
+            />
+          ) : null}
           {top.type === 'express' ? (
             <ExpressScreen onClose={pop} onDone={goWeek} navigation={navigation} />
           ) : null}

@@ -1,0 +1,80 @@
+{
+ "us/rice-krispie-treats-guimauve": {
+  "fetes": [
+   "anniversaire",
+   "halloween"
+  ],
+  "role": "dessert"
+ },
+ "us/sundae-vanille-sauce-chocolat": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "us/monkey-bread-caramel-cannelle": {
+  "fetes": [
+   "brunch",
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "us/corned-beef-hash-oeufs": {
+  "fetes": [
+   "brunch",
+   "saint-patrick"
+  ],
+  "role": "plat"
+ },
+ "nz/lolly-cake-neo-zelandais": {
+  "fetes": [
+   "noel",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "gp/sorbet-coco-antillais": {
+  "fetes": [
+   "noel",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "co/natilla-colombienne-sucre-roux-cannelle-coco": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gp/blanc-manger-coco-antillais-vanille-citron-vert": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gp/gratin-de-christophines-antillais-lardons-gruyere": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "br/pacoca-bresilienne-cacahuete": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "dessert"
+ },
+ "br/pamonha-bresilienne-mais": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "dessert"
+ },
+ "cu/pan-con-lechon-cubain-mojo": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ }
+}

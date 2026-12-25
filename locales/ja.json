@@ -2068,7 +2068,7 @@
     },
     "discover": {
       "title": "レシピ",
-      "countBadge": "16,000件以上のレシピ",
+      "countBadge": "17,000件以上のレシピ",
       "searchPlaceholder": "料理名、食材など",
       "modes": {
         "ideas": "アイデア",
@@ -2108,7 +2108,7 @@
         "budget": "お手頃",
         "balanced": "バランスの良い食事"
       },
-      "barPlaceholder": "16,000以上のレシピから検索",
+      "barPlaceholder": "17,000以上のレシピから検索",
       "filters": {
         "title": "絞り込み",
         "button": "絞り込み（{{n}}）",
@@ -7782,6 +7782,58 @@
       "attenteTitre": "現在、献立を表示できません",
       "horsLigne": "接続を確認して、もう一度お試しください。",
       "occupe": "しばらくしてからもう一度お試しください。"
+    },
+    "fetes": {
+      "titre": "行事のメニュー",
+      "intro": "行事を選ぶと、おつまみからデザートまでの献立をご提案します。",
+      "repas": "おすすめの献立",
+      "autre": "別の献立",
+      "bientot": "もうすぐ",
+      "videTitre": "合うレシピがありません",
+      "videTexte": "この行事のレシピは、食事制限やアレルギーに合いません。",
+      "nom": {
+        "noel": "クリスマス",
+        "nouvel-an": "お正月",
+        "epiphanie": "公現祭（ガレット・デ・ロワ）",
+        "nouvel-an-lunaire": "旧正月",
+        "chandeleur": "聖燭祭",
+        "carnaval": "カーニバル",
+        "saint-valentin": "バレンタインデー",
+        "saint-patrick": "聖パトリックの日",
+        "paques": "イースター",
+        "ramadan": "ラマダン",
+        "aid": "イード",
+        "pessah": "過越祭",
+        "hanoucca": "ハヌカー",
+        "roch-hachana": "ローシュ・ハッシャーナー",
+        "diwali": "ディワリ",
+        "holi": "ホーリー",
+        "norouz": "ノウルーズ",
+        "saint-jean": "夏至祭",
+        "halloween": "ハロウィン",
+        "jour-des-morts": "死者の日",
+        "thanksgiving": "感謝祭",
+        "mi-automne": "中秋節",
+        "saint-martin": "聖マルティンの日",
+        "saint-nicolas": "聖ニコラウスの日",
+        "anniversaire": "誕生日",
+        "brunch": "ブランチ"
+      },
+      "role": {
+        "aperitif": "おつまみ",
+        "entree": "前菜",
+        "plat": "メイン",
+        "dessert": "デザート"
+      },
+      "roles": {
+        "petit-dejeuner": "朝食",
+        "aperitif": "おつまみ",
+        "entree": "前菜",
+        "plat": "メイン",
+        "accompagnement": "付け合わせ",
+        "dessert": "デザート",
+        "boisson": "飲み物"
+      }
     }
   },
   "counts": {

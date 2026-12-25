@@ -101,6 +101,12 @@ const POIDS_PIECE_AJOUTS = {
   'fleur-sureau': 10, // ombelle
   'boyau-porc': 15, // longueur pour une fournée
   'boyau-mouton': 10,
+  // 24/12/2026, fêtes du monde
+  caille: 180, // caille prête à cuire, avec os
+  langouste: 500, // valeurs rapportées au poids avec carapace
+  'boudin-blanc': 125,
+  croissant: 60,
+  kaki: 170,
 };
 
 function echec(msg) {

@@ -2069,7 +2069,7 @@
     },
     "discover": {
       "title": "Receitas",
-      "countBadge": "+16.000 receitas",
+      "countBadge": "+17.000 receitas",
       "searchPlaceholder": "Um prato, um ingrediente...",
       "modes": {
         "ideas": "Ideias",
@@ -2109,7 +2109,7 @@
         "budget": "Orçamento baixo",
         "balanced": "Equilibrado"
       },
-      "barPlaceholder": "Pesquisar em mais de 16 000 receitas",
+      "barPlaceholder": "Pesquisar em mais de 17 000 receitas",
       "filters": {
         "title": "Filtros",
         "button": "Filtros ({{n}})",
@@ -7788,6 +7788,58 @@
       "attenteTitre": "Semana indisponível de momento",
       "horsLigne": "Verifique a sua ligação e tente novamente.",
       "occupe": "Tente novamente um pouco mais tarde."
+    },
+    "fetes": {
+      "titre": "Menus de festa",
+      "intro": "Escolha uma festa: sugerimos uma refeição completa, do aperitivo à sobremesa.",
+      "repas": "Nossa refeição completa",
+      "autre": "Outra refeição",
+      "bientot": "Em breve",
+      "videTitre": "Nenhuma receita para você",
+      "videTexte": "As receitas desta festa não combinam com suas dietas ou alergias.",
+      "nom": {
+        "noel": "Natal",
+        "nouvel-an": "Ano Novo",
+        "epiphanie": "Epifania, bolo-rei",
+        "nouvel-an-lunaire": "Ano Novo Lunar",
+        "chandeleur": "Candelária",
+        "carnaval": "Carnaval",
+        "saint-valentin": "Dia dos Namorados",
+        "saint-patrick": "Dia de São Patrício",
+        "paques": "Páscoa",
+        "ramadan": "Ramadã",
+        "aid": "Eid",
+        "pessah": "Pessach",
+        "hanoucca": "Chanucá",
+        "roch-hachana": "Rosh Hashaná",
+        "diwali": "Diwali",
+        "holi": "Holi",
+        "norouz": "Noruz",
+        "saint-jean": "São João",
+        "halloween": "Halloween",
+        "jour-des-morts": "Dia dos Mortos",
+        "thanksgiving": "Ação de Graças",
+        "mi-automne": "Festival do Meio do Outono",
+        "saint-martin": "São Martinho",
+        "saint-nicolas": "São Nicolau",
+        "anniversaire": "Aniversário",
+        "brunch": "Brunch"
+      },
+      "role": {
+        "aperitif": "Aperitivo",
+        "entree": "Entrada",
+        "plat": "Prato principal",
+        "dessert": "Sobremesa"
+      },
+      "roles": {
+        "petit-dejeuner": "Cafés da manhã",
+        "aperitif": "Aperitivos",
+        "entree": "Entradas",
+        "plat": "Pratos principais",
+        "accompagnement": "Acompanhamentos",
+        "dessert": "Sobremesas",
+        "boisson": "Bebidas"
+      }
     }
   },
   "counts": {

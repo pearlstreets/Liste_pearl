@@ -1,0 +1,450 @@
+{
+ "pl/uszka-raviolis-champignons-barszcz": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "pl/pierogi-chou-champignons-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "pl/mazurek-paques-chocolat-fruits-secs": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "pl/biala-kielbasa-four-oignons": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "pl/sledz-w-oleju-hareng-huile-oignons": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "ua/kutia-ble-pavot-miel-noix": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "cz/vanocka-brioche-tressee-noel-tcheque": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "cz/vanilkove-rohlicky-croissants-vanille": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "cz/smazeny-kapr-carpe-panee-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "cz/bramborovy-salat-noel-tcheque": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "cz/rybi-polevka-soupe-carpe-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "cz/svarak-vin-chaud-tcheque": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "boisson"
+ },
+ "hu/beigli-roule-pavot-noix": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "hu/szaloncukor-fondants-chocolat-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "hu/husveti-sonka-jambon-paques-raifort": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "ro/salata-de-boeuf-roumaine-mayonnaise": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "ro/piftie-roumaine-porc-gelee-ail": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "ro/pasca-paques-roumaine-fromage-blanc": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "ro/drob-de-miel-terrine-paques-agneau": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "entree"
+ },
+ "bg/kozunak-brioche-paques-bulgare": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "bg/kapama-bansko-viandes-choucroute": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ru/kholodets-russe-boeuf-porc-gelee": {
+  "fetes": [
+   "nouvel-an",
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "ru/koulitch-brioche-paques-russe": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "ru/paskha-fromage-blanc-paques-russe": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "ru/vinegret-salade-russe-betterave": {
+  "fetes": [
+   "nouvel-an",
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "ru/napoleon-millefeuille-russe": {
+  "fetes": [
+   "nouvel-an",
+   "anniversaire"
+  ],
+  "role": "dessert"
+ },
+ "lt/kuciukai-petits-biscuits-pavot-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "lt/aguonu-pienas-lait-pavot-lituanien": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "lv/piparkukas-biscuits-epices-noel-letton": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "rs/cesnica-pain-noel-serbe-piece": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "rs/bozicna-pogaca-pain-serbe-veille-noel": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "rs/pecenica-porc-roti-noel-serbe": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "hr/medenjaci-biscuits-miel-croates": {
+  "fetes": [
+   "noel",
+   "saint-nicolas"
+  ],
+  "role": "dessert"
+ },
+ "hr/bakalar-morue-pommes-de-terre-veille-noel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "gr/vasilopita-gateau-nouvel-an-piece": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "gr/christopsomo-pain-noel-grec": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "gr/hirino-selino-porc-celeri-avgolemono": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "gr/diples-rubans-frits-miel-noix": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "gr/tsoureki-brioche-paques-grecque": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "gr/magiritsa-soupe-paques-agneau-laitue": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "entree"
+ },
+ "gr/koulourakia-biscuits-paques-grecs": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "gr/kokkina-avga-oeufs-rouges-paques": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "aperitif"
+ },
+ "gr/arni-sto-fourno-agneau-paques-citron": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "cy/flaounes-chypriotes-fromage-menthe-paques": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "aperitif"
+ },
+ "pl/bigos-choucroute-chou-porc-saucisse-fumee": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "hu/toltott-kaposzta-roules-chou-porc-choucroute": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "md/sarmale-chou-farcis-porc-riz-moldavie": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "hr/zagorska-purica-s-mlincima-dinde-zagorje-pates-fines-cuites-au-four": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "cz/kachna-zeli-knedliky-canard-roti-chou-tcheque": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "ee/verivorst-boudin-four-choucroute-carvi-pommes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "ge/satsivi-poulet-sauce-froide-noix-epices": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "pl/barszcz-czerwony-bouillon-betterave-clair": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "sk/kapustnica-soupe-choucroute-saucisse-champignons-pruneaux": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "hu/halaszle-adapte-soupe-poisson-paprika": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "ee/rosolje-salade-betterave-hareng-pomme": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "entree"
+ },
+ "pl/makowiec-roule-brioche-pavot": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "pl/piernik-pain-epices-polonais-prunes": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "ro/cozonac-brioche-roumaine-noix-cacao-rhum": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gr/kourabiedes-sables-amandes-fleur-oranger": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gr/melomakarona-biscuits-miel-noix-orange-huile-olive": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "hr/potica-slovene-roule-noix-miel-moule-cake": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "ge/gozinaki-georgien-noix-miel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "ua/uzvar-ukrainien-compote-fruits-secs-miel": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "ru/salade-olivier-russe-jambon-cornichons": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "hareng-sous-manteau": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "ru/pelmeni-raviolis-russes-boeuf-porc": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "ru/medovik-gateau-miel-creme-aigre-adapte": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "am/gata-brioches-roulees-garniture-khoriz-vanille": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "am/ghapama-potimarron-farci-riz-fruits-secs-miel": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ge/khachapuri-adjarouli-barques-fromage-oeuf": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "pl/zurek-adapte-soupe-aigre-saucisse-oeufs": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "entree"
+ },
+ "pl/babka-piaskowa-gateau-sable-citron": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "dessert"
+ },
+ "cy/kleftiko-agneau-four-chypriote": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ }
+}

@@ -1,0 +1,643 @@
+{
+ "us/roast-turkey-dinde-rotie-thanksgiving-beurre-herbes": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "us/turkey-gravy-sauce-jus-de-dinde-thanksgiving": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "us/cornbread-stuffing-farce-pain-de-mais-thanksgiving": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "us/sweet-potato-casserole-patates-douces-guimauves": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "us/green-bean-casserole-haricots-verts-champignons-oignons-frits": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "us/mashed-potatoes-puree-americaine-beurre-lait": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "us/cornbread-pain-mais-sud-americain": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "us/mac-and-cheese-cheddar-gratine-four": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "us/collard-greens-chou-cavalier-mijote-lard-fume": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "accompagnement"
+ },
+ "us/honey-baked-ham-jambon-glace-miel-clous-de-girofle": {
+  "fetes": [
+   "noel",
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "us/prime-rib-cote-de-boeuf-rotie-jus-raifort": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "us/gingerbread-house-maison-pain-d-epices-glacage": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "us/sugar-cookies-biscuits-de-noel-glaces-americains": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "ca/sucre-a-la-creme-quebecois-cassonade": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "us/pumpkin-pie-tarte-potiron-epices": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "pecan-pie": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "us/apple-pie-tourte-pommes-cannelle": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "ca/tarte-au-sucre-quebecoise-cassonade": {
+  "fetes": [
+   "thanksgiving",
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "eggnog-lait-de-poule-rhum": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "boisson"
+ },
+ "us/shrimp-cocktail-crevettes-sauce-raifort-ketchup": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "us/spinach-artichoke-dip-epinards-artichauts-gratine": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "us/cheese-ball-boule-de-fromage-noix-de-pecan": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "us/spinach-balls-boulettes-epinards-parmesan-four": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "oeufs-mimosa-yaourt": {
+  "fetes": [
+   "paques",
+   "anniversaire",
+   "brunch"
+  ],
+  "role": "aperitif"
+ },
+ "us/crab-cakes-galettes-de-crabe-du-maryland": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "us/clam-chowder-palourdes-nouvelle-angleterre": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "us/hoppin-john-riz-niebe-lardons-sud": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "us/halloween-pumpkin-cookies-biscuits-potiron-epices": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "dessert"
+ },
+ "ca/tourtiere-quebecoise-porc-boeuf-epices": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ca/ragout-boulettes-quebecois-farine-grillee": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ca/ragout-de-pattes-quebecois-pieds-de-porc-farine-grillee": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ca/cipaille-quebecois-tourte-trois-viandes-pommes-de-terre": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "mx/pavo-relleno-mexicain-dinde-farcie-picadillo-fruits": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "mx/bacalao-a-la-mexicana-navideno-morue-tomate-olives": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "mx/tamales-poulet-sauce-piments": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "mx/ensalada-de-nochebuena-betteraves-oranges-cacahuetes": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "mx/rosca-de-reyes-couronne-des-rois-mexicaine": {
+  "fetes": [
+   "epiphanie"
+  ],
+  "role": "dessert"
+ },
+ "mx/calabaza-en-tacha-citrouille-confite-piloncillo": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "dessert"
+ },
+ "mx/pan-de-muerto-brioche-fleur-oranger-orange": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "dessert"
+ },
+ "mx/bunuelos-sirop-orange-cannelle": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "mx/ponche-navideno-punch-chaud-fruits-mexicain": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "mx/champurrado-atole-chocolat-masa-cannelle": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "mx/chiles-en-nogada-adaptes-poivrons-noix": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "plat"
+ },
+ "ve/pan-de-jamon-venezuelien-roule-jambon-olives-raisins": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "ve/ensalada-de-gallina-venezuelienne-poulet-pommes-de-terre": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "br/salpicao-de-frango-salade-poulet-batata-palha": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "ar/matambre-arrollado-adapte-bavette-roulee-oeufs-legumes": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "it/vitello-tonnato-sauce-thon-capres": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "ve/hallacas-adaptees-papillotes-mais-ragout-porc-poulet": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "pr/pasteles-portoricains-plantain-vert-porc-papillotes": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "do/pernil-portoricain-echine-ail-origan": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "pe/pavo-navideno-peruvien-dinde-marinee-aji-pisco": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "br/peru-de-natal-bresilien-dinde-marinee-citron-vin-blanc": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "bo/picana-navidena-bolivienne-pot-au-feu-trois-viandes-vin": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "cu/lechon-asado-cubain-echine-porc-mojo": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "do/arroz-con-gandules-portoricain-sofrito": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "br/arroz-a-grega-bresilien-riz-legumes-raisins": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "br/farofa-farine-manioc-grillee-lardons-oeuf": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "br/bobo-de-camarao-crevettes-puree-manioc": {
+  "fetes": [
+   "carnaval",
+   "anniversaire"
+  ],
+  "role": "plat"
+ },
+ "do/tembleque-portoricain-coco-cannelle": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "co/natilla-colombienne-sucre-roux-cannelle-coco": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "co/bunuelos-colombiens-fromage-tapioca": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "ar/pan-dulce-argentin-brioche-de-noel-fruits-secs": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "cl/pan-de-pascua-chilien-gateau-epice-fruits-confits-noix": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "br/pave-bresilien-biscuits-creme-chocolat": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "br/mousse-de-maracuja-fruit-passion-bresilienne": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "br/brigadeiros-truffes-chocolat-bresiliennes": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "pr/coquito-sans-alcool-portoricain-coco-cannelle": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "cl/cola-de-mono-chilien-lait-cafe-eau-de-vie-epices": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "pe/chocolatada-peruvienne-chocolat-chaud-de-noel-epices": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "ec/guaguas-de-pan-equatoriennes-brioches-en-forme-de-bebe": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "dessert"
+ },
+ "ec/colada-morada-boisson-equatorienne-mures-cannelle": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "boisson"
+ },
+ "ec/fanesca-adaptee-morue-courge-haricots-feves-mais": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "jm/black-cake-jamaicain-gateau-de-noel-fruits-rhum": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "gp/tablettes-coco-antillaises-sucre-roux-citron-vert": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "dessert"
+ },
+ "jm/christmas-ham-jamaicain-glace-ananas-rhum": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "gp/jambon-de-noel-antillais-ananas-clous-de-girofle": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "boudin-creole": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "ht/griot-haitien-porc-marine-agrumes-frit": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "plat"
+ },
+ "jm/sorrel-jamaicain-hibiscus-gingembre-epices": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "dm/sorrel-hibiscus-gingembre-dominiquais": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "gp/schrubb-liqueur-de-noel-antillaise-rhum-orange": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "gp/punch-coco-sans-alcool-muscade-vanille": {
+  "fetes": [
+   "noel"
+  ],
+  "role": "boisson"
+ },
+ "ti-punch-rhum-agricole-citron-vert": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "boisson"
+ },
+ "planteur-antillais": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "boisson"
+ },
+ "gp/pates-sales-antillais-feuilletes-porc-epice": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "gp/accras-morue-antillais-persil-piment": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "aperitif"
+ },
+ "ht/soup-joumou-haitienne-boeuf-potiron-legumes-pates": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "gp/christophines-farcies-antillaises-boeuf-gratinees": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "entree"
+ },
+ "jm/rice-and-peas-riz-haricots-rouges-coco-thym": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "gp/gratin-de-christophines-antillais-lardons-gruyere": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "ht/pikliz-haitien-chou-carotte-piment-vinaigre": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "accompagnement"
+ },
+ "gp/matoutou-de-crabe-antillais-riz-paques": {
+  "fetes": [
+   "paques"
+  ],
+  "role": "plat"
+ },
+ "salade-clementines-kiwis-grenade-noel": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ },
+ "buche-de-noel-chocolat": {
+  "fetes": [
+   "noel",
+   "nouvel-an"
+  ],
+  "role": "dessert"
+ }
+}

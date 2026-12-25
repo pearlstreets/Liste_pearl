@@ -2068,7 +2068,7 @@
     },
     "discover": {
       "title": "Rezepte",
-      "countBadge": "16.000+ Rezepte",
+      "countBadge": "17.000+ Rezepte",
       "searchPlaceholder": "Ein Gericht, eine Zutat...",
       "modes": {
         "ideas": "Ideen",
@@ -2108,7 +2108,7 @@
         "budget": "Kleines Budget",
         "balanced": "Ausgewogen"
       },
-      "barPlaceholder": "In über 16.000 Rezepten suchen",
+      "barPlaceholder": "In über 17.000 Rezepten suchen",
       "filters": {
         "title": "Filter",
         "button": "Filter ({{n}})",
@@ -7782,6 +7782,58 @@
       "attenteTitre": "Woche derzeit nicht verfügbar",
       "horsLigne": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
       "occupe": "Versuchen Sie es etwas später erneut."
+    },
+    "fetes": {
+      "titre": "Festmenüs",
+      "intro": "Fest auswählen: Wir schlagen ein komplettes Menü vor, vom Aperitif bis zum Dessert.",
+      "repas": "Unser komplettes Menü",
+      "autre": "Anderes Menü",
+      "bientot": "Bald",
+      "videTitre": "Keine passenden Rezepte",
+      "videTexte": "Die Rezepte für dieses Fest passen nicht zu Ihren Ernährungsweisen oder Allergien.",
+      "nom": {
+        "noel": "Weihnachten",
+        "nouvel-an": "Silvester und Neujahr",
+        "epiphanie": "Dreikönigstag, Königskuchen",
+        "nouvel-an-lunaire": "Mondneujahr",
+        "chandeleur": "Lichtmess",
+        "carnaval": "Karneval und Fasching",
+        "saint-valentin": "Valentinstag",
+        "saint-patrick": "St. Patrick’s Day",
+        "paques": "Ostern",
+        "ramadan": "Ramadan",
+        "aid": "Zuckerfest und Opferfest",
+        "pessah": "Pessach",
+        "hanoucca": "Chanukka",
+        "roch-hachana": "Rosch ha-Schana",
+        "diwali": "Diwali",
+        "holi": "Holi",
+        "norouz": "Nouruz",
+        "saint-jean": "Mittsommer",
+        "halloween": "Halloween",
+        "jour-des-morts": "Tag der Toten",
+        "thanksgiving": "Thanksgiving",
+        "mi-automne": "Mondfest",
+        "saint-martin": "Martinstag",
+        "saint-nicolas": "Nikolaus",
+        "anniversaire": "Geburtstag",
+        "brunch": "Brunch"
+      },
+      "role": {
+        "aperitif": "Aperitif",
+        "entree": "Vorspeise",
+        "plat": "Hauptgericht",
+        "dessert": "Dessert"
+      },
+      "roles": {
+        "petit-dejeuner": "Frühstück",
+        "aperitif": "Aperitif-Häppchen",
+        "entree": "Vorspeisen",
+        "plat": "Hauptgerichte",
+        "accompagnement": "Beilagen",
+        "dessert": "Desserts",
+        "boisson": "Getränke"
+      }
     }
   },
   "counts": {

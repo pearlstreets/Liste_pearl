@@ -2068,7 +2068,7 @@
     },
     "discover": {
       "title": "Recipes",
-      "countBadge": "16,000+ recipes",
+      "countBadge": "17,000+ recipes",
       "searchPlaceholder": "A dish, an ingredient...",
       "modes": {
         "ideas": "Ideas",
@@ -2108,7 +2108,7 @@
         "budget": "Budget friendly",
         "balanced": "Balanced"
       },
-      "barPlaceholder": "Search 16,000+ recipes",
+      "barPlaceholder": "Search 17,000+ recipes",
       "filters": {
         "title": "Filters",
         "button": "Filters ({{n}})",
@@ -7782,6 +7782,58 @@
       "attenteTitre": "Week unavailable right now",
       "horsLigne": "Check your connection, then try again.",
       "occupe": "Try again a little later."
+    },
+    "fetes": {
+      "titre": "Holiday menus",
+      "intro": "Pick a holiday: we suggest a full meal, from nibbles to dessert.",
+      "repas": "Our full meal",
+      "autre": "Another meal",
+      "bientot": "Coming up",
+      "videTitre": "No recipes for you",
+      "videTexte": "The recipes for this holiday don't fit your diets or allergies.",
+      "nom": {
+        "noel": "Christmas",
+        "nouvel-an": "New Year",
+        "epiphanie": "Epiphany, king cake",
+        "nouvel-an-lunaire": "Lunar New Year",
+        "chandeleur": "Candlemas",
+        "carnaval": "Carnival and Mardi Gras",
+        "saint-valentin": "Valentine's Day",
+        "saint-patrick": "St Patrick's Day",
+        "paques": "Easter",
+        "ramadan": "Ramadan",
+        "aid": "Eid",
+        "pessah": "Passover",
+        "hanoucca": "Hanukkah",
+        "roch-hachana": "Rosh Hashanah",
+        "diwali": "Diwali",
+        "holi": "Holi",
+        "norouz": "Nowruz",
+        "saint-jean": "Midsummer",
+        "halloween": "Halloween",
+        "jour-des-morts": "Day of the Dead",
+        "thanksgiving": "Thanksgiving",
+        "mi-automne": "Mid-Autumn Festival",
+        "saint-martin": "St Martin's Day",
+        "saint-nicolas": "St Nicholas Day",
+        "anniversaire": "Birthday",
+        "brunch": "Brunch"
+      },
+      "role": {
+        "aperitif": "Nibbles",
+        "entree": "Starter",
+        "plat": "Main",
+        "dessert": "Dessert"
+      },
+      "roles": {
+        "petit-dejeuner": "Breakfasts",
+        "aperitif": "Nibbles",
+        "entree": "Starters",
+        "plat": "Mains",
+        "accompagnement": "Sides",
+        "dessert": "Desserts",
+        "boisson": "Drinks"
+      }
     }
   },
   "counts": {

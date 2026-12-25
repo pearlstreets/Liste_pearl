@@ -377,7 +377,7 @@ module.exports = [
         'Poner los frijoles en remojo 8 horas y cocerlos 40 minutos en agua sin sal, hasta que estén tiernos.',
         'Sofreír la cebolla en juliana y el ajo en el aceite, añadir el concentrado y los tomates troceados, y cocinar 5 minutos.',
         'Añadir los frijoles escurridos, el boniato en dados, el laurel, la guindilla, la sal, la pimienta y 40 cl de agua, y cocer a fuego lento 25 minutos.',
-        'Aplastar groseramente parte de los frijoles para espesar la salsa.',
+        'Aplastar toscamente parte de los frijoles para espesar la salsa.',
         'Rellenar las baguettes, cortadas en trozos y abiertas, con el ndambé bien caliente.'],
       it: ["Ndambé, stufato di fagioli dall'occhio al pomodoro nel panino",
         "Mettere a bagno i fagioli per 8 ore, poi cuocerli 40 minuti in acqua non salata, finché sono teneri.",

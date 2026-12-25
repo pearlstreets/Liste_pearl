@@ -83,21 +83,21 @@ const REGIMES = ['vegetarien', 'vegan', 'sans-gluten', 'sans-lactose', 'sans-por
 
 // Lexique francais des allergenes (extrait de lib/menus/allergens.js, partie francaise, plus quelques mots).
 const LEX = {
-  gluten: 'ble farine farines pain pate pates semoule couscous boulgour orge seigle epeautre chapelure biscuit brioche crepe nouille nouilles raviolis lasagne lasagnes spaghetti tagliatelle tagliatelles macaroni gnocchi avoine seitan malt',
-  lait: 'lait beurre creme fromage yaourt yogourt lactose mozzarella parmesan gruyere emmental comte chevre feta mascarpone ricotta lactoserum ghee bechamel cheddar burrata chantilly reblochon roquefort gorgonzola pecorino halloumi brie raclette',
+  gluten: 'ble farine farines pain pate pates semoule couscous boulgour orge seigle epeautre chapelure biscuit brioche crepe nouille nouilles raviolis lasagne lasagnes spaghetti tagliatelle tagliatelles macaroni gnocchi avoine seitan malt croissant croissants',
+  lait: 'lait beurre creme fromage yaourt yogourt lactose mozzarella parmesan gruyere emmental comte chevre feta mascarpone ricotta lactoserum ghee bechamel cheddar burrata chantilly reblochon roquefort gorgonzola pecorino halloumi brie raclette camembert',
   oeuf: 'oeuf oeufs mayonnaise meringue',
-  poisson: 'poisson saumon thon cabillaud morue truite sardine sardines maquereau anchois colin merlu dorade hareng lotte surimi haddock sole nuoc',
-  crustaces: 'crevette crevettes crabe homard langouste langoustine gambas ecrevisse crustace crustaces moule moules huitre huitres palourde palourdes bulot calamar calamars encornet seiche poulpe',
+  poisson: 'poisson saumon thon cabillaud morue truite sardine sardines maquereau anchois colin merlu dorade hareng lotte surimi haddock sole nuoc carpe rouget rougets anguille anguilles',
+  crustaces: 'crevette crevettes crabe homard langouste langoustine gambas ecrevisse crustace crustaces moule moules huitre huitres palourde palourdes bulot calamar calamars encornet seiche poulpe langoustines bulots',
   soja: 'soja tofu tempeh miso edamame tamari',
   sesame: 'sesame tahini tahin gomasio',
   'fruits-a-coque': 'noix noisette noisettes amande amandes pistache pistaches cajou pecan macadamia pignon pignons praline arachide cacahuete cacahuetes nougat frangipane',
   miel: 'miel',
-  porc: 'porc lardon lardons lard jambon bacon saucisse saucisses saucisson chorizo pancetta coppa rillettes andouille boudin chipolata chipolatas prosciutto gelatine guanciale',
+  porc: 'porc lardon lardons lard jambon bacon saucisse saucisses saucisson chorizo pancetta coppa rillettes andouille boudin chipolata chipolatas prosciutto gelatine guanciale guimauve guimauves cotechino sanglier saindoux',
   celeri: 'celeri',
   moutarde: 'moutarde',
   lupin: 'lupin',
   sulfites: 'vin vins vinaigre biere cidre',
-  viande: 'viande boeuf veau agneau poulet dinde canard mouton lapin steak volaille merguez bavette magret gigot cuisse cuisses escalope escalopes cotelette cotelettes rumsteck paleron',
+  viande: 'viande boeuf veau agneau poulet dinde canard mouton lapin steak volaille merguez bavette magret gigot cuisse cuisses escalope escalopes cotelette cotelettes rumsteck paleron chapon oie pintade cailles chevreuil tripes sanglier pastrami gesier gesiers grenouille grenouilles',
   alcool: 'vin biere rhum cognac whisky vodka alcool cidre calvados porto marsala kirsch liqueur',
 };
 const LEX_MOTS = Object.fromEntries(Object.entries(LEX).map(([k, v]) => [k, new Set(v.split(' '))]));
@@ -105,7 +105,7 @@ const LEX_EXPR = { crustaces: ['fruits de mer', 'saint jacques'] };
 // Expressions qui contiennent un mot du lexique sans l'allergene (retirees avant lecture d'un texte).
 const FAUX_AMIS = [
   'lait de coco', 'lait d amande', 'lait d avoine', 'noix de coco', 'noix de muscade', 'beurre de cacahuete', 'pate de curry',
-  'pate a tartiner', 'noix de saint jacques', 'creme de coco', 'eau de coco', 'noix de beurre', 'nouilles de riz', 'noix de palme',
+  'pate a tartiner', 'noix de saint jacques', 'creme de coco', 'eau de coco', 'noix de beurre', 'nouilles de riz', 'noix de palme', 'oeufs de saumon',
 ];
 // Textes des etapes seulement : « moule » y est le moule a gateau (aucun ingredient « moules » n'existe), et les steaks
 // des burgers sont aussi les galettes vegetales (les burgers a la viande ont leur viande dans les ingredients).

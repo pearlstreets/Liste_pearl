@@ -1,0 +1,13 @@
+{
+ "kr/ogokbap-riz-cinq-grains": {"fetes":["nouvel-an-lunaire"],"role":"accompagnement"},
+ "ir/zoolbia-spirales-frites-sirop": {"fetes":["ramadan"],"role":"dessert"},
+ "pk/halwa-puri-semoule-pois-chiches": {"fetes":["aid"],"role":"petit-dejeuner"},
+ "pk/sindhi-biryani-agneau-pommes-de-terre": {"fetes":["aid"],"role":"plat"},
+ "bd/chomchom-douceurs-lait-caille-sirop": {"fetes":["aid"],"role":"dessert"},
+ "in/medu-vada-beignets-urad-dal": {"fetes":["diwali"],"role":"aperitif"},
+ "jp/amazake-riz-koji": {"fetes":["nouvel-an"],"role":"boisson"},
+ "cn/sachima-batonnets-frits-miel": {"fetes":["nouvel-an-lunaire"],"role":"dessert"},
+ "ph/ensaymada-brioches-beurre-fromage": {"fetes":["noel"],"role":"petit-dejeuner"},
+ "ph/crispy-pata-jarret-frit": {"fetes":["noel"],"role":"plat"},
+ "ph/mango-float-gateau-mangue-sans-cuisson": {"fetes":["noel","anniversaire"],"role":"dessert"}
+}

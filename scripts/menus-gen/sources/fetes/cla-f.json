@@ -1,0 +1,51 @@
+{
+ "az/shekerbura-chaussons-norouz-amandes": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "dessert"
+ },
+ "az/levengi-poulet-farci-noix-grenade": {
+  "fetes": [
+   "norouz"
+  ],
+  "role": "plat"
+ },
+ "in/rava-kesari-semoule-safran": {
+  "fetes": [
+   "diwali"
+  ],
+  "role": "dessert"
+ },
+ "in/kachori-moong-dal-frits": {
+  "fetes": [
+   "holi",
+   "diwali"
+  ],
+  "role": "aperitif"
+ },
+ "bd/kacchi-biryani-agneau-dhaka": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "ps/sumaghiyyeh-gazaoui-sumac-tahini": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "ps/qidreh-agneau-riz-pois-chiches-ail": {
+  "fetes": [
+   "aid"
+  ],
+  "role": "plat"
+ },
+ "eg/sahlab-lait-chaud-fleur-oranger-pistache": {
+  "fetes": [
+   "ramadan"
+  ],
+  "role": "boisson"
+ }
+}

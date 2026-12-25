@@ -1,0 +1,406 @@
+{
+ "gb/champignons-creme-sur-toast": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "aperitif"
+ },
+ "guacamole-chips-tortilla": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "aperitif"
+ },
+ "us/nachos-tex-mex-boeuf-cheddar-guacamole": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "aperitif"
+ },
+ "champignons-farcis-riz": {
+  "fetes": [
+   "halloween",
+   "thanksgiving"
+  ],
+  "role": "aperitif"
+ },
+ "veloute-courge-chevre-croutons": {
+  "fetes": [
+   "halloween",
+   "thanksgiving"
+  ],
+  "role": "entree"
+ },
+ "soupe-butternut-lentilles-corail": {
+  "fetes": [
+   "halloween",
+   "thanksgiving"
+  ],
+  "role": "entree"
+ },
+ "at/kuerbiscremesuppe-potiron-graines-courge-autrichienne": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "entree"
+ },
+ "cl/sopaipillas-chiliennes-potiron-frites": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "entree"
+ },
+ "gratin-butternut-creme": {
+  "fetes": [
+   "halloween",
+   "thanksgiving"
+  ],
+  "role": "plat"
+ },
+ "risotto-butternut": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "plat"
+ },
+ "gb/shepherds-pie-agneau-puree-gratinee": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "plat"
+ },
+ "ie/dublin-coddle-saucisses-bacon-pommes-de-terre": {
+  "fetes": [
+   "halloween",
+   "saint-patrick"
+  ],
+  "role": "plat"
+ },
+ "us/halloween-pumpkin-cookies-biscuits-potiron-epices": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "dessert"
+ },
+ "fr/gateau-moelleux-potiron-cannelle": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "dessert"
+ },
+ "bg/tikvenik-feuillete-potiron-noix-cannelle": {
+  "fetes": [
+   "halloween"
+  ],
+  "role": "dessert"
+ },
+ "veloute-champignons": {
+  "fetes": [
+   "thanksgiving",
+   "saint-martin"
+  ],
+  "role": "entree"
+ },
+ "fr/toasts-foie-gras-chutney-figues-pain-epices": {
+  "fetes": [
+   "saint-nicolas"
+  ],
+  "role": "aperitif"
+ },
+ "soupe-pois-casses-lardons": {
+  "fetes": [
+   "saint-nicolas",
+   "saint-martin"
+  ],
+  "role": "entree"
+ },
+ "carbonade-flamande": {
+  "fetes": [
+   "saint-nicolas"
+  ],
+  "role": "plat"
+ },
+ "nl/stamppot-boerenkool-kale-saucisse-fumee": {
+  "fetes": [
+   "saint-nicolas"
+  ],
+  "role": "plat"
+ },
+ "nl/hachee-boeuf-oignons-chou-rouge-pommes": {
+  "fetes": [
+   "saint-nicolas"
+  ],
+  "role": "plat"
+ },
+ "de/sauerbraten-boeuf-marine-speculoos-chou-rouge": {
+  "fetes": [
+   "saint-nicolas"
+  ],
+  "role": "plat"
+ },
+ "be/hochepot-flamand-boeuf-saucisse-legumes-sante": {
+  "fetes": [
+   "saint-nicolas"
+  ],
+  "role": "plat"
+ },
+ "nl/pannenkoeken-crepes-hollandaises-lardons-pommes": {
+  "fetes": [
+   "saint-nicolas",
+   "chandeleur"
+  ],
+  "role": "plat"
+ },
+ "de/flaedlesuppe-bouillon-lanieres-crepes": {
+  "fetes": [
+   "saint-martin"
+  ],
+  "role": "entree"
+ },
+ "cz/kachna-zeli-knedliky-canard-roti-chou-tcheque": {
+  "fetes": [
+   "saint-martin"
+  ],
+  "role": "plat"
+ },
+ "sk/pecena-kacka-slovaque-canard-roti-chou-rouge-lokse": {
+  "fetes": [
+   "saint-martin"
+  ],
+  "role": "plat"
+ },
+ "confit-de-canard-maison": {
+  "fetes": [
+   "saint-martin"
+  ],
+  "role": "plat"
+ },
+ "canard-navets": {
+  "fetes": [
+   "saint-martin"
+  ],
+  "role": "plat"
+ },
+ "de/rotkohl-chou-rouge-pommes-allemand": {
+  "fetes": [
+   "saint-martin"
+  ],
+  "role": "accompagnement"
+ },
+ "pommes-four-speculoos": {
+  "fetes": [
+   "saint-martin"
+  ],
+  "role": "dessert"
+ },
+ "de/lebkuchen-pain-epices-nuremberg": {
+  "fetes": [
+   "saint-martin"
+  ],
+  "role": "dessert"
+ },
+ "fr/blinis-saumon-fume-creme-ciboulette": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "aperitif"
+ },
+ "fi/pinaattiohukaiset-crepes-epinards-confiture-airelles": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "entree"
+ },
+ "galette-complete-sarrasin": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "plat"
+ },
+ "galettes-sarrasin-champignons-oeuf": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "plat"
+ },
+ "se/raggmunk-lardons-airelles": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "plat"
+ },
+ "at/palatschinken-confiture-abricots": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "ro/clatite-cu-branza-dulce-crepes-roumaines-fromage-blanc-raisins": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "nl/poffertjes-mini-crepes-beurre-sucre": {
+  "fetes": [
+   "chandeleur"
+  ],
+  "role": "dessert"
+ },
+ "ie/boxty-galettes-pommes-de-terre-bacon": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "aperitif"
+ },
+ "ie/seafood-chowder-irlandais-poissons-crevettes": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "entree"
+ },
+ "ie/carrot-and-coriander-soup-soupe-irlandaise-carottes-coriandre": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "entree"
+ },
+ "ie/saumon-atlantique-poele-colcannon-leger-chou-oignons-nouveaux": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "plat"
+ },
+ "ie/brown-bread-ice-cream-glace-pain-caramelise": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "dessert"
+ },
+ "ie/barmbrack-cake-raisins-secs-orange": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "dessert"
+ },
+ "petit-dejeuner-irlandais-complet": {
+  "fetes": [
+   "saint-patrick"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "mx/queso-fundido-chorizo-mexicain": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "aperitif"
+ },
+ "pozole-rouge-porc-mais": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "entree"
+ },
+ "mx/pozole-verde-de-poulet-mais-graines-courge-legere": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "entree"
+ },
+ "mx/ceviche-crevettes-tostadas-mexicain": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "entree"
+ },
+ "mole-poblano-simplifie-poulet": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "plat"
+ },
+ "mx/tamales-poulet-sauce-piments": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "plat"
+ },
+ "mx/enmoladas-poulet-sauce-mole-chocolat": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "plat"
+ },
+ "mx/calabaza-en-tacha-citrouille-confite-piloncillo": {
+  "fetes": [
+   "jour-des-morts"
+  ],
+  "role": "dessert"
+ },
+ "se/skagenroera-legere-crevettes-skyr-aneth-toasts": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "aperitif"
+ },
+ "se/gravlax-saumon-sauce-moutarde-aneth": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "entree"
+ },
+ "dk/smorrebrod-oeuf-crevettes-saumon-fume": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "entree"
+ },
+ "pt/sardinhas-assadas-salade-poivrons": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "plat"
+ },
+ "dk/stegt-fisk-persillesovs-filets-colin-panes-pommes-de-terre": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "plat"
+ },
+ "dk/koldskal-babeurre-froid-fraises": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "dessert"
+ },
+ "gb/eton-mess-fraises-meringue": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "dessert"
+ },
+ "dk/rodgrod-med-flode-fruits-rouges": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "dessert"
+ },
+ "es/tarta-de-santiago-amandes-citron": {
+  "fetes": [
+   "pessah"
+  ],
+  "role": "dessert"
+ },
+ "dz/mchewek-macarons-algeriens-amandes-effilees": {
+  "fetes": [
+   "pessah"
+  ],
+  "role": "dessert"
+ },
+ "ht/soup-joumou-haitienne-boeuf-potiron-legumes-pates": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "entree"
+ }
+}

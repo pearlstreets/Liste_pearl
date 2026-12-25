@@ -2176,7 +2176,7 @@
     },
     "discover": {
       "title": "وصفات",
-      "countBadge": "+16٬000 وصفة",
+      "countBadge": "+17٬000 وصفة",
       "searchPlaceholder": "طبق، مكون...",
       "modes": {
         "ideas": "أفكار",
@@ -2216,7 +2216,7 @@
         "budget": "ميزانية صغيرة",
         "balanced": "متوازن"
       },
-      "barPlaceholder": "ابحث بين أكثر من 16000 وصفة",
+      "barPlaceholder": "ابحث بين أكثر من 17000 وصفة",
       "filters": {
         "title": "عوامل التصفية",
         "button": "عوامل التصفية ({{n}})",
@@ -8340,6 +8340,58 @@
       "attenteTitre": "الأسبوع غير متاح حاليًا",
       "horsLigne": "تحققوا من الاتصال ثم أعيدوا المحاولة.",
       "occupe": "أعيدوا المحاولة لاحقًا."
+    },
+    "fetes": {
+      "titre": "قوائم الأعياد",
+      "intro": "اختاروا عيدًا نقترح عليكم وجبة كاملة، من المقبلات إلى الحلوى.",
+      "repas": "وجبتنا الكاملة",
+      "autre": "وجبة أخرى",
+      "bientot": "قريبًا",
+      "videTitre": "لا توجد وصفات مناسبة لكم",
+      "videTexte": "وصفات هذا العيد لا تناسب أنظمتكم الغذائية أو حساسياتكم.",
+      "nom": {
+        "noel": "عيد الميلاد",
+        "nouvel-an": "رأس السنة",
+        "epiphanie": "عيد الغطاس وكعكة الملوك",
+        "nouvel-an-lunaire": "رأس السنة القمرية",
+        "chandeleur": "عيد الشموع",
+        "carnaval": "الكرنفال",
+        "saint-valentin": "عيد الحب",
+        "saint-patrick": "عيد القديس باتريك",
+        "paques": "عيد الفصح",
+        "ramadan": "رمضان",
+        "aid": "العيد",
+        "pessah": "عيد الفصح اليهودي",
+        "hanoucca": "حانوكا",
+        "roch-hachana": "رأس السنة العبرية",
+        "diwali": "ديوالي",
+        "holi": "هولي",
+        "norouz": "نوروز",
+        "saint-jean": "عيد القديس يوحنا",
+        "halloween": "هالوين",
+        "jour-des-morts": "يوم الموتى",
+        "thanksgiving": "عيد الشكر",
+        "mi-automne": "مهرجان منتصف الخريف",
+        "saint-martin": "عيد القديس مارتن",
+        "saint-nicolas": "عيد القديس نيكولاس",
+        "anniversaire": "عيد ميلاد",
+        "brunch": "برانش"
+      },
+      "role": {
+        "aperitif": "مقبلات خفيفة",
+        "entree": "طبق أول",
+        "plat": "طبق رئيسي",
+        "dessert": "حلوى"
+      },
+      "roles": {
+        "petit-dejeuner": "فطور",
+        "aperitif": "مقبلات خفيفة",
+        "entree": "أطباق أولى",
+        "plat": "أطباق رئيسية",
+        "accompagnement": "أطباق جانبية",
+        "dessert": "حلويات",
+        "boisson": "مشروبات"
+      }
     }
   },
   "counts": {

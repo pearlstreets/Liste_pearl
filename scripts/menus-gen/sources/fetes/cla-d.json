@@ -1,0 +1,45 @@
+{
+ "br/canjica-bresilienne-mais-lait-coco": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "dessert"
+ },
+ "br/pe-de-moleque-bresilien-cacahuetes": {
+  "fetes": [
+   "saint-jean"
+  ],
+  "role": "dessert"
+ },
+ "us/malasadas-hawaiennes-beignets-sucres": {
+  "fetes": [
+   "carnaval"
+  ],
+  "role": "dessert"
+ },
+ "us/sweet-potato-pie-tarte-patate-douce": {
+  "fetes": [
+   "thanksgiving"
+  ],
+  "role": "dessert"
+ },
+ "us/deviled-eggs-oeufs-farcis-americains": {
+  "fetes": [
+   "paques",
+   "thanksgiving"
+  ],
+  "role": "aperitif"
+ },
+ "us/chicken-and-waffles-poulet-frit-gaufres": {
+  "fetes": [
+   "brunch"
+  ],
+  "role": "plat"
+ },
+ "mx/menudo-mexicain-tripes-piment-mais": {
+  "fetes": [
+   "nouvel-an"
+  ],
+  "role": "plat"
+ }
+}

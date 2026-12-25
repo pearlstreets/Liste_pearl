@@ -76,6 +76,11 @@ function grammes(l) {
 // Réglage d'une recette : clé = id, ou champ `recette` (« pays/id ») pour un lot du monde, rangé par pays.
 const PAR_RECETTE = {};
 for (const x of Object.values(REGLAGES)) if (x.recette) PAR_RECETTE[x.recette] = x;
+// Réglages de portions en attente d'identifiant w- (lots pas encore construits) : portions-attente/*.json, clé = pays/id
+const ATTENTE = path.join(__dirname, 'portions-attente');
+if (fs.existsSync(ATTENTE))
+  for (const f of fs.readdirSync(ATTENTE).filter((x) => x.endsWith('.json')))
+    Object.assign(PAR_RECETTE, JSON.parse(fs.readFileSync(path.join(ATTENTE, f), 'utf8')));
 const reglageDe = (r, dossier) => PAR_RECETTE[`${dossier}/${r.id}`] || REGLAGES[r.id] || {};
 // Part mangée d'un ingrédient (partMangee, lib/menus/ficheInfos.js) : 1 sans réglage, celle de l'énergie à défaut.
 function part(reglage, key, nutriment) {

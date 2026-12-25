@@ -39,6 +39,7 @@ import {
 } from '../../lib/menus';
 import { groupOfRecipe } from '../../lib/menus/groups';
 import { selectionsAccueil } from '../../lib/menus/accueil';
+import { fetesTriees } from '../../lib/menus/fetes';
 import {
   filtresInitiaux,
   pucesActives,
@@ -83,6 +84,7 @@ const MODE_ICON = {
   season: 'leaf',
   fridge: 'snow',
   batch: 'layers',
+  fetes: 'gift',
   history: 'time',
 };
 // Ajout à la semaine : écran du calendrier chargé au premier ajout seulement.
@@ -261,6 +263,35 @@ const CarteIdee = memo(function CarteIdee({ mode, label, onPress }) {
   );
 });
 
+// « Menus par fête » : carte sur toute la largeur, avec les prochaines fêtes.
+const CarteFetes = memo(function CarteFetes({ onPress }) {
+  const t = useT();
+  const prochaines = useMemo(() => fetesTriees().slice(0, 3), []);
+  const suite = prochaines.map((x) => t(`fetes.nom.${x}`)).join(' · ');
+  return (
+    <TouchableOpacity
+      activeOpacity={0.85}
+      onPress={() => onPress()}
+      style={s.carteFetes}
+      accessibilityRole="button"
+      accessibilityLabel={`${t('fetes.titre')}, ${suite}`}
+    >
+      <View style={s.carteIcone}>
+        <Ionicons name={MODE_ICON.fetes} size={20} color={T.brandDark} />
+      </View>
+      <View style={s.carteFetesCorps}>
+        <Text style={s.carteFetesTitre} numberOfLines={1}>
+          {t('fetes.titre')}
+        </Text>
+        <Text style={s.carteFetesTxt} numberOfLines={1}>
+          {suite}
+        </Text>
+      </View>
+      <Ionicons name="chevron-forward" size={20} color={T.faint} />
+    </TouchableOpacity>
+  );
+});
+
 // Bannière « Sélection » d'un groupe (reprise de l'accueil de Menus) : ouvre Idées filtré sur ce groupe.
 const BanniereSelection = memo(function BanniereSelection({ recipe, group, kicker, title, cta, onPress }) {
   return (
@@ -294,6 +325,7 @@ export default function DiscoverScreen({
   onOpenWeek,
   onAddRecipe,
   onOpenBatch,
+  onOpenFetes,
   initialGroup,
   // Barre Semaine / Recettes : elle défile avec la page.
   entete = null,
@@ -1173,10 +1205,13 @@ export default function DiscoverScreen({
   ) : null;
 
   const cartesIdees = (
-    <View style={s.cartes}>
-      {CARTES_IDEES.map((x) => (
-        <CarteIdee key={x} mode={x} label={t(`discover.modes.${x}`)} onPress={ouvrirCarte} />
-      ))}
+    <View>
+      <View style={[s.cartes, onOpenFetes && { marginBottom: 8 }]}>
+        {CARTES_IDEES.map((x) => (
+          <CarteIdee key={x} mode={x} label={t(`discover.modes.${x}`)} onPress={ouvrirCarte} />
+        ))}
+      </View>
+      {onOpenFetes ? <CarteFetes onPress={onOpenFetes} /> : null}
     </View>
   );
 
@@ -1521,6 +1556,21 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  carteFetes: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 64,
+    backgroundColor: MARCHE.card,
+    borderRadius: RAYON.carte,
+    borderWidth: 1,
+    borderColor: T.border,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 12,
+  },
+  carteFetesCorps: { flex: 1, marginHorizontal: 12 },
+  carteFetesTitre: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: T.ink },
+  carteFetesTxt: { fontSize: 13, lineHeight: 18, color: T.muted, fontWeight: '600', marginTop: 2 },
   carteIcone: {
     width: 36,
     height: 36,

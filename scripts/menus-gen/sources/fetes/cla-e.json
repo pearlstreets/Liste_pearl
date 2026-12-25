@@ -1,0 +1,47 @@
+{
+ "cn/har-gow-raviolis-crevettes-vapeur": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "brunch"
+  ],
+  "role": "entree"
+ },
+ "cn/dong-po-rou-porc-hangzhou": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "cn/poulet-du-mendiant-simplifie-cocotte": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "plat"
+ },
+ "cn/tanghulu-fraises-raisins-caramel": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "dessert"
+ },
+ "cn/jiu-cai-he-zi-chaussons-ciboulette-oeuf": {
+  "fetes": [
+   "nouvel-an-lunaire"
+  ],
+  "role": "petit-dejeuner"
+ },
+ "kr/miyeok-guk-soupe-algues-boeuf": {
+  "fetes": [
+   "anniversaire"
+  ],
+  "role": "entree"
+ },
+ "id/lapis-legit-gateau-couches-epices": {
+  "fetes": [
+   "nouvel-an-lunaire",
+   "noel",
+   "aid"
+  ],
+  "role": "dessert"
+ }
+}

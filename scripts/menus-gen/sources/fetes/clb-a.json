@@ -1,0 +1,6 @@
+{
+  "fr/sauce-madere-classique": { "fetes": ["noel", "nouvel-an"], "role": "accompagnement" },
+  "fr/salsifis-a-la-creme-persil": { "fetes": ["noel"], "role": "accompagnement" },
+  "fr/sables-au-beurre-nature": { "fetes": ["noel"], "role": "dessert" },
+  "fr/poires-au-vin-rouge-epice": { "fetes": ["noel"], "role": "dessert" }
+}
