@@ -65,6 +65,7 @@ import { FeteMedaille } from './MedaillesSerie';
 import { ecouterFetes, jourDerniereFete } from '../../../services/muscuFetes';
 import SectionAccueil from './SectionAccueil';
 import CoachsPearl from './CoachsPearl';
+import SallesPearl from './SallesPearl';
 import useMouvementReduit, {
   useCompteur,
   usePulsation,
@@ -1199,6 +1200,7 @@ export default function WeekPanel({
         {avecSeance ? (
           <Entree index={7} jouer={entree}>
             <CoachsPearl t={t} />
+            <SallesPearl t={t} />
           </Entree>
         ) : null}
         <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />
