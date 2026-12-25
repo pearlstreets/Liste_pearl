@@ -30,6 +30,7 @@ import {
   exercicesCompacts,
   profilCompact,
 } from '../../../lib/menus/demanderIA';
+import { avecMesAliments } from '../../../lib/menus/ingredientsExacts';
 import { dayIndexIn } from '../../../lib/menus/weeks';
 import { lireCommande } from '../../../lib/menus/muscuCommandes';
 
@@ -85,6 +86,9 @@ function BarreRecettes({
   const noms = useRef({ cle: null, liste: [] });
   const mRef = useRef(m);
   mRef.current = m;
+  const valeurRef = useRef(valeur);
+  valeurRef.current = valeur;
+  const phraseFrigo = t('demander.sug.recettes1');
 
   // Noms des ingrédients dans la langue, construits à la première demande seulement.
   const nomsIngredients = () => {
@@ -123,18 +127,25 @@ function BarreRecettes({
     (phrase) => {
       const c = contexte();
       c.base = baseRecettes(c);
-      const intention = comprendre(phrase, {
-        domaine: 'recettes',
-        lexique,
-        ingredients: nomsIngredients(),
-        mois: new Date().getMonth(),
-        aujourdhui: c.aujourdhui,
-      });
+      const lire = (texte) =>
+        comprendre(texte, {
+          domaine: 'recettes',
+          lexique,
+          ingredients: nomsIngredients(),
+          mois: new Date().getMonth(),
+          aujourdhui: c.aujourdhui,
+        });
+      let intention = lire(phrase);
+      // « Recettes avec ce que j'ai » : les aliments écrits dans la barre, sinon ceux du frigo.
+      if (phrase === phraseFrigo) {
+        const ecrit = String(valeurRef.current || '').trim();
+        intention = avecMesAliments(intention, { saisie: ecrit ? lire(ecrit) : null, fridge: c.fridge });
+      }
       if (intention.vide) return { intention, rep: NON_COMPRIS };
       return { intention, rep: repondreRecettes(intention, c) };
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lexique]
+    [lexique, phraseFrigo]
   );
   const ia = useCallback((intention) => {
     const c = contexte();

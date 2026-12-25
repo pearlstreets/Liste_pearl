@@ -4,7 +4,7 @@ import { getRecipes, getIngredients, getCatalog, getTexts } from '../lib/menus/r
 import { defaultProfile } from '../lib/menus/profile';
 import { construireLexique, comprendre } from '../lib/menus/demander';
 import { repondreRecettes, clesDepuisNoms, recettesAvecIngredients, listerProches } from '../lib/menus/demanderRecettes';
-import { rechercheExacte, reponseExacte, estViande } from '../lib/menus/ingredientsExacts';
+import { rechercheExacte, reponseExacte, estViande, avecMesAliments } from '../lib/menus/ingredientsExacts';
 import { searchCatalog } from '../lib/menus/searchIndex';
 import { searchRecipes } from '../lib/menus/search';
 import fr from '../locales/fr.json';
@@ -110,6 +110,44 @@ test('poulet curry : le curry reste exigé', () => {
   const l = recettesDe(repondreRecettes(lire('poulet curry'), ctx));
   expect(l.length).toBeGreaterThan(0);
   expect(cles(l[0])).toContain('curry');
+});
+
+test('titre de plat : recherche habituelle, le bon plat en tête', () => {
+  for (const [q, mot] of [['soupe à l\'oignon', /oignon/i], ['riz au lait', /riz au lait/i], ['steak au poivre', /poivre/i],
+    ['pâtes au pesto', /pesto/i], ['tarte tomate', /tarte/i], ['pizza jambon', /pizza/i]]) {
+    const i = lire(q);
+    const rep = repondreRecettes(i, ctx);
+    const l = recettesDe(rep).map(titre);
+    if (process.env.VOIR) console.log(q, i.mode, l);
+    expect([q, l.slice(0, 2).some((x) => mot.test(x))]).toEqual([q, true]);
+    expect([q, reponseExacte(i, rep)]).toEqual([q, false]);
+    expect([q, rechercheExacte(q, { lexique, noms, ingredients })]).toEqual([q, null]);
+  }
+  expect(lire('pâtes au steak haché').groupesIng).toHaveLength(2);
+});
+
+test('bouton « Recettes avec ce que j ai » : aliments écrits, sinon ceux du frigo', () => {
+  const i = lire(fr.menus.demander.sug.recettes1);
+  const ecrits = avecMesAliments(i, { saisie: lire('pâtes steak haché'), fridge: ['poulet-filet'] });
+  const frigo = avecMesAliments(i, { saisie: null, fridge: ['pates', 'boeuf-hache'] });
+  for (const x of [ecrits, frigo]) {
+    const rep = repondreRecettes(x, ctx);
+    verifierSuite(recettesDe(rep));
+    expect(reponseExacte(x, rep)).toBe(true);
+  }
+  expect(avecMesAliments(i, { saisie: lire('bonjour'), fridge: [] })).toBe(i);
+  expect(repondreRecettes(i, ctx).cle).toBe('rep.frigoVide');
+});
+
+test('aliment « Toujours » : les suggestions restent ; sans viande citée, aucune viande', () => {
+  const pour = (groupes, pantry) =>
+    listerProches({ ...ctx, profile: { ...ctx.profile, pantry } }, { filtres: {}, have: groupes.flat(), groupes, limite: 40, placard: true }).map((x) => x.recipe);
+  const a = pour([['pates'], ['boeuf-hache']], ['pates', 'boeuf-hache']);
+  expect(a.some((r) => cles(r).includes('pates'))).toBe(true);
+  expect(a.some((r) => cles(r).includes('boeuf-hache'))).toBe(true);
+  const b = pour([['pates'], ['pesto']], []);
+  expect(b.length).toBeGreaterThan(5);
+  for (const r of b) expect([titre(r), cles(r).filter((k) => estViande(k, ingredients))]).toEqual([titre(r), []]);
 });
 
 test('photo d un frigo plein : la viande citée, jamais une autre', () => {
