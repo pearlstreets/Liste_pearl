@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { T } from '../theme';
-import { RAYON } from '../../ui/marche';
+import { ETATS, RAYON } from '../../ui/marche';
 import Bouton from './Bouton';
 import RecipeVisual from '../RecipeVisual';
 import { warningList } from '../Sheets';
@@ -14,6 +14,9 @@ import { jourDeDate, repasDuPlan } from '../../../lib/menus/demanderRecettes';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { dureeTexte } from '../../../lib/menus/duree';
+
+const PHOTO = 172; // hauteur de la photo en tête de carte
+const MAX_NOMS = 4;
 
 const cap = (s) => (typeof s === 'string' && s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
@@ -48,6 +51,21 @@ export default function LignesRecettes({ actions, meta, fait, marquerFait, onVoi
     } catch {
       return String(id);
     }
+  };
+
+  // Noms des ingrédients à montrer : les premiers, puis « +n ».
+  const nomsDe = (keys) => {
+    const noms = [];
+    for (const k of Array.isArray(keys) ? keys : []) {
+      try {
+        const n = texts.ingredientName(k);
+        if (n) noms.push(n);
+      } catch {
+        /* ingrédient sans nom : ignoré */
+      }
+    }
+    const reste = noms.length - MAX_NOMS;
+    return `${noms.slice(0, MAX_NOMS).join(', ')}${reste > 0 ? ` +${reste}` : ''}`;
   };
 
   const confirmer = (recette, repasVise, cle) => {
@@ -134,42 +152,69 @@ export default function LignesRecettes({ actions, meta, fait, marquerFait, onVoi
         const cle = vise ? `${recette.id}|${vise.key}` : `${recette.id}|libre`;
         const ok = !!fait[cle];
         const info = meta && meta[recette.id];
-        let ligne = '';
-        try {
-          ligne = [
-            recette.timeMin ? dureeTexte(t, recette.timeMin) : '',
-            recette.kcal ? `${recette.kcal} ${t('kcal')}` : '',
-          ]
-            .filter(Boolean)
-            .join(' · ');
-        } catch {
-          ligne = '';
-        }
+        const titre = titreRecette(recette.id);
+        const presents = nomsDe(info && info.presents);
+        const manque = nomsDe(info && info.manque);
         return (
           <View key={`${a.type}-${recette.id}-${k}`} style={s.carte}>
-            <View style={s.haut}>
-              <RecipeVisual recipe={recette} height={52} round />
-              <View style={{ flex: 1, marginLeft: 12 }}>
+            {/* Photo, titre et ingrédients : toute la zone ouvre la recette, comme « Voir ». */}
+            <TouchableOpacity
+              activeOpacity={0.85}
+              onPress={onVoir ? () => onVoir(recette.id) : undefined}
+              disabled={!onVoir}
+              accessibilityRole={onVoir ? 'button' : undefined}
+            >
+              <RecipeVisual recipe={recette} height={PHOTO} />
+              <View style={s.corps}>
                 <Text style={s.titre} numberOfLines={2}>
-                  {titreRecette(recette.id)}
+                  {titre}
                 </Text>
-                {ligne ? <Text style={s.meta}>{ligne}</Text> : null}
+                <View style={s.metas}>
+                  {recette.timeMin ? (
+                    <View style={s.metaBloc}>
+                      <Ionicons name="time-outline" size={16} color={T.muted} />
+                      <Text style={s.meta}>{dureeTexte(t, recette.timeMin)}</Text>
+                    </View>
+                  ) : null}
+                  {recette.kcal ? (
+                    <View style={s.metaBloc}>
+                      <Ionicons name="flame-outline" size={16} color={T.muted} />
+                      <Text style={s.meta}>{`${recette.kcal} ${t('kcal')}`}</Text>
+                    </View>
+                  ) : null}
+                </View>
                 {info ? (
-                  <Text style={s.meta}>
-                    {info.manquants > 0
-                      ? t('demander.manquants', { n: info.manquants })
-                      : t('demander.toutPresent')}
-                  </Text>
+                  <View style={s.ingredients}>
+                    {presents || !info.manquants ? (
+                      <View style={s.ligne}>
+                        <Ionicons name="checkmark-circle" size={18} color={ETATS.succes.texte} />
+                        <Text style={s.present} numberOfLines={2}>
+                          {info.manquants ? presents : t('demander.toutPresent')}
+                        </Text>
+                      </View>
+                    ) : null}
+                    {info.manquants > 0 ? (
+                      <View style={s.ligne}>
+                        <Ionicons name="basket-outline" size={18} color={T.muted} />
+                        <Text style={s.manque} numberOfLines={2}>
+                          {manque
+                            ? t('fridge.missing', { list: manque })
+                            : t('demander.manquants', { n: info.manquants })}
+                        </Text>
+                      </View>
+                    ) : null}
+                  </View>
                 ) : null}
               </View>
-            </View>
+            </TouchableOpacity>
             <View style={s.actions}>
               {onVoir ? (
                 <Bouton
-                  blanc
+                  blanc={a.type !== 'voir_recette' && !!vise}
                   icon="eye-outline"
                   label={t('demander.voir')}
                   onPress={() => onVoir(recette.id)}
+                  style={s.bouton}
                 />
               ) : null}
               {a.type === 'voir_recette' || !vise ? (
@@ -179,6 +224,7 @@ export default function LignesRecettes({ actions, meta, fait, marquerFait, onVoi
                   label={ok ? t('demander.ajoute') : t('month.addTitle')}
                   disabled={ok}
                   onPress={() => setChoix(recette)}
+                  style={s.bouton}
                 />
               ) : (
                 <Bouton
@@ -197,6 +243,7 @@ export default function LignesRecettes({ actions, meta, fait, marquerFait, onVoi
                   }
                   disabled={ok}
                   onPress={() => confirmer(recette, vise, cle)}
+                  style={s.bouton}
                 />
               )}
             </View>
@@ -212,14 +259,21 @@ const s = creerStyles(() => ({
     borderWidth: 1,
     borderColor: T.border,
     borderRadius: RAYON.carte,
-    padding: 16,
-    marginBottom: 12,
+    marginBottom: 16,
     backgroundColor: T.card,
+    overflow: 'hidden',
   },
-  haut: { flexDirection: 'row', alignItems: 'center' },
-  titre: { fontSize: 15, fontWeight: '700', color: T.ink },
-  meta: { fontSize: 12.5, color: T.muted, marginTop: 2 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 12, gap: 12 },
+  corps: { paddingHorizontal: 16, paddingTop: 12 },
+  titre: { fontSize: 17, lineHeight: 22, fontWeight: '800', color: T.ink },
+  metas: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4, marginTop: 8 },
+  metaBloc: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  meta: { fontSize: 13, color: T.muted },
+  ingredients: { marginTop: 12, gap: 8 },
+  ligne: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  present: { flex: 1, fontSize: 14, lineHeight: 18, fontWeight: '600', color: ETATS.succes.texte },
+  manque: { flex: 1, fontSize: 14, lineHeight: 18, color: T.muted },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: 16 },
+  bouton: { flexGrow: 1 },
   retour: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   retourTxt: { fontSize: 14, fontWeight: '700', color: T.ink, marginLeft: 4, flex: 1 },
   sous: { fontSize: 13, color: T.muted, marginBottom: 12 },
