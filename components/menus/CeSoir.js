@@ -240,7 +240,6 @@ export const CeSoirSheet = memo(function CeSoirSheet({ mealKey, today, costs, ex
           onChangeText={setQuery}
           placeholder={t('discover.searchPlaceholder')}
           returnKeyType="search"
-          autoCorrect={false}
           style={s.rechercheChamp}
           accessibilityLabel={t('discover.searchPlaceholder')}
         />

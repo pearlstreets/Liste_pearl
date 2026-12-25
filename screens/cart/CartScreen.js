@@ -2839,7 +2839,7 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
                 </View>
               </View>
               <Text style={[cartStyles.addrFieldLabel, { marginTop: 12 }]}>{t('profile.street')}</Text>
-              <TextInput value={addrForm.house_building} onChangeText={onAddrRueChange} placeholder={t('auth.addressAutoPlaceholder', 'Commencez à taper votre adresse…')} placeholderTextColor={THEME.faint} autoCorrect={false} style={cartStyles.addrInput} />
+              <TextInput value={addrForm.house_building} onChangeText={onAddrRueChange} placeholder={t('auth.addressAutoPlaceholder', 'Commencez à taper votre adresse…')} placeholderTextColor={THEME.faint} style={cartStyles.addrInput} />
               {addrSugg.length > 0 && (
                 <View style={cartStyles.addrSuggestBox}>
                   {addrSugg.map((s, i) => (

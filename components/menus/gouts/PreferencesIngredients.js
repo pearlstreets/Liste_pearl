@@ -142,7 +142,6 @@ function PreferencesIngredients({ profil, onChange, onChampFocus }) {
         onFocus={onChampFocus ? () => onChampFocus(champ.current) : undefined}
         onChangeText={setQ}
         placeholder={t('gouts.ingredients.chercher', 'Ajouter un ingrédient')}
-        autoCorrect={false}
         returnKeyType="done"
       />
       </View>

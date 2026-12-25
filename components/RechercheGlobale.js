@@ -435,7 +435,6 @@ export default function RechercheGlobale({ visible, onClose }) {
               placeholderTextColor={MARCHE.faint}
               style={s.saisie}
               autoFocus
-              autoCorrect={false}
               autoCapitalize="none"
               returnKeyType="search"
               onSubmitEditing={() => {

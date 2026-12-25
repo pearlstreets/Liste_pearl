@@ -230,7 +230,6 @@ function RecipePicker({ onPick, onClose }) {
           value={q}
           onChangeText={setQ}
           placeholder={t('month.searchPh')}
-          autoCorrect={false}
           autoFocus
           returnKeyType="search"
         />

@@ -864,7 +864,6 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
           onChangeText={setQ}
           placeholder={t('gouts.remplacer.chercher', 'Chercher une recette')}
           placeholderTextColor={T.faint}
-          autoCorrect={false}
           returnKeyType="search"
           style={s.swapChamp}
           accessibilityLabel={t('gouts.remplacer.chercher', 'Chercher une recette')}

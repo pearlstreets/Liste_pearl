@@ -73,7 +73,7 @@ export default function ModaleEditionProfil({ visible, profile, onClose, onDismi
 
               <View style={profStyles.fieldGroup}>
                 <Text style={profStyles.fieldLabel}>{t('profile.email')}</Text>
-                <TextInput value={email} onChangeText={setEmail} placeholder={t('profile.emailPlaceholder')} keyboardType="email-address" autoCapitalize="none"
+                <TextInput value={email} onChangeText={setEmail} placeholder={t('profile.emailPlaceholder')} keyboardType="email-address" autoComplete="email" textContentType="emailAddress" autoCapitalize="none"
                   placeholderTextColor={THEME.faint} style={profStyles.field} />
               </View>
 

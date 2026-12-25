@@ -352,7 +352,6 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
             value={q}
             onChangeText={setQ}
             placeholder={t('fridge.search')}
-            autoCorrect={false}
             returnKeyType="search"
             accessibilityLabel={t('fridge.search')}
           />

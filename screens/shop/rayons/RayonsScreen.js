@@ -342,7 +342,6 @@ export default function RayonsScreen({
           placeholderTextColor={THEME.faint}
           style={st.champ}
           returnKeyType="search"
-          autoCorrect={false}
           accessibilityLabel={t('rayons.rechercher')}
         />
         {recherche ? (
