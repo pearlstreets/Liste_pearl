@@ -126,6 +126,15 @@ test('titre de plat : recherche habituelle, le bon plat en tête', () => {
   expect(lire('pâtes au steak haché').groupesIng).toHaveLength(2);
 });
 
+test('un seul aliment ou un plat : la viande écrite est dans les recettes', () => {
+  for (const q of ['poulet', 'poulet rôti', 'poulet au curry', 'poulet basquaise', 'soupe poulet', 'tacos poulet', 'dîner rapide poulet']) {
+    const rep = repondreRecettes(lire(q), ctx);
+    expect([q, rep.cle]).toEqual([q, 'rep.recettes']);
+    for (const x of recettesDe(rep))
+      expect([q, titre(x), cles(x).some((k) => k.includes('poulet')) || /poulet/i.test(titre(x))]).toEqual([q, titre(x), true]);
+  }
+});
+
 test('bouton « Recettes avec ce que j ai » : aliments écrits, sinon ceux du frigo', () => {
   const i = lire(fr.menus.demander.sug.recettes1);
   const ecrits = avecMesAliments(i, { saisie: lire('pâtes steak haché'), fridge: ['poulet-filet'] });
