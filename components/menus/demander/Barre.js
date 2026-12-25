@@ -74,7 +74,6 @@ const Barre = memo(function Barre({
             submitBehavior="blurAndSubmit"
             returnKeyType="send"
             onSubmitEditing={() => envoyer()}
-            autoCorrect={false}
             selectionColor={LIME}
             accessibilityLabel={t('demander.titre')}
           />
@@ -132,7 +131,6 @@ const Barre = memo(function Barre({
           maxLength={MAX}
           returnKeyType={pilote ? 'search' : 'send'}
           onSubmitEditing={pilote ? undefined : () => envoyer()}
-          autoCorrect={false}
           accessibilityLabel={t('demander.titre')}
         />
         {texte ? (

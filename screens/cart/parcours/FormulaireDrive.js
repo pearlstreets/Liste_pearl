@@ -15,7 +15,7 @@ export default function FormulaireDrive({ valeurs, onChange, t }) {
       <Text style={ps.sectionTitre}>{t('drive.vehiculeTitre')}</Text>
       <TexteEquilibre style={ps.sectionSub}>{t('drive.vehiculeAide')}</TexteEquilibre>
       <Text style={ps.label}>{t('drive.vehicule')}</Text>
-      <TextInput value={v.vehicule || ''} onChangeText={set('vehicule')} maxLength={MAX_VEHICULE} autoCorrect={false}
+      <TextInput value={v.vehicule || ''} onChangeText={set('vehicule')} maxLength={MAX_VEHICULE}
         placeholder={t('drive.vehiculeExemple')} placeholderTextColor={THEME.faint} style={ps.champ} />
       <View style={{ flexDirection: 'row', gap: 12 }}>
         <View style={{ flex: 1 }}>

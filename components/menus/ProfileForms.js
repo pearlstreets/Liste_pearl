@@ -650,7 +650,6 @@ export const DietSection = memo(function DietSection({
                 value={q}
                 onChangeText={setQ}
                 placeholder={t('diet.dislikesPlaceholder')}
-                autoCorrect={false}
                 returnKeyType="done"
                 onSubmitEditing={addFirst}
               />
@@ -962,7 +961,6 @@ export const FridgeSection = memo(function FridgeSection({ fridge, setFridge, te
         value={q}
         onChangeText={setQ}
         placeholder={t('fridge.search')}
-        autoCorrect={false}
         returnKeyType="search"
       />
       {found.length ? (

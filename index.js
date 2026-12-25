@@ -4,11 +4,13 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import App from './App';
 import { poserCoupureTexte } from './components/ui/coupureTexte';
 import { poserAlignementArabe } from './components/ui/alignementArabe';
+import { brancherClavierRemonteCases } from './utils/clavierRemonteCases';
 import { poserAlertesMaison, HoteAlerte } from './components/ui/AlerteMaison';
 
 poserCoupureTexte();
 poserAlignementArabe();
 poserAlertesMaison();
+brancherClavierRemonteCases();
 
 // Filet racine : une erreur d'affichage hors des filets des écrans (démarrage, choix de la langue,
 // connexion) montre l'écran sobre de FiletErreur au lieu d'un écran blanc ; « Réessayer » remonte

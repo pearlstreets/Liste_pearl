@@ -561,7 +561,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
               <>
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('profile.email', 'Adresse e-mail')}</Text>
-                  <TextInput value={email} onChangeText={(v) => { setEmail(v); clearFE('email'); }} placeholder={t('auth.emailPlaceholder')} placeholderTextColor={THEME.faint} keyboardType="email-address" autoCapitalize="none" returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => inscMdpRef.current?.focus()} style={[authStyles.field, fieldErr.email && authStyles.fieldInvalid]} />
+                  <TextInput value={email} onChangeText={(v) => { setEmail(v); clearFE('email'); }} placeholder={t('auth.emailPlaceholder')} placeholderTextColor={THEME.faint} keyboardType="email-address" autoComplete="email" textContentType="emailAddress" autoCapitalize="none" returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => inscMdpRef.current?.focus()} style={[authStyles.field, fieldErr.email && authStyles.fieldInvalid]} />
                   {fieldErr.email ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.email}</TexteEquilibre> : null}
                 </View>
                 <View style={authStyles.fieldGroup}>
@@ -655,7 +655,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                     <Text numberOfLines={1} style={authStyles.countryBtnTxt}>{t('countries.' + (COUNTRIES.find(c => c.name === addrCountry)?.code || ''), { defaultValue: addrCountry })}</Text>
                     <Ionicons name="chevron-down" size={14} color={THEME.muted} />
                   </TouchableOpacity>
-                  <TextInput value={addrLine} onChangeText={onAddrLineChange} placeholder={t('auth.addressAutoPlaceholder', 'Commencez à taper votre adresse…')} placeholderTextColor={THEME.faint} autoCorrect={false} style={[authStyles.field, { marginTop: 8 }]} />
+                  <TextInput value={addrLine} onChangeText={onAddrLineChange} placeholder={t('auth.addressAutoPlaceholder', 'Commencez à taper votre adresse…')} placeholderTextColor={THEME.faint} style={[authStyles.field, { marginTop: 8 }]} />
                   {addrSuggestions.length > 0 && (
                     <View style={authStyles.suggestBox}>
                       {addrSuggestions.map((s, i) => (

@@ -330,7 +330,7 @@ export default function ModaleAdresses({
 
         <View style={profStyles.fieldGroup}>
           <Text style={profStyles.fieldLabel}>{t('profile.street')}</Text>
-          <TextInput value={form.house_building} onChangeText={surRue} placeholder={t('auth.addressAutoPlaceholder', 'Commencez à taper votre adresse…')} placeholderTextColor={THEME.faint} autoCorrect={false} style={profStyles.field} />
+          <TextInput value={form.house_building} onChangeText={surRue} placeholder={t('auth.addressAutoPlaceholder', 'Commencez à taper votre adresse…')} placeholderTextColor={THEME.faint} style={profStyles.field} />
           {suggestions.length > 0 && (
             <View style={lstyles.suggestBox}>
               {suggestions.map((s, i) => (

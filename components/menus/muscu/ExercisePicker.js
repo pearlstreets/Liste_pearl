@@ -214,7 +214,6 @@ export default function ExercisePicker({
           value={query}
           onChangeText={setQuery}
           placeholder={t('muscu.wk_pick_search')}
-          autoCorrect={false}
           returnKeyType="search"
           clearButtonMode="while-editing"
           style={s.searchField}
