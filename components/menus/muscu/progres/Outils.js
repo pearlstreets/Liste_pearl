@@ -6,6 +6,8 @@ import { Ionicons } from '../../../ui/IoniconsSens';
 import { useMuscu } from '../MuscuContext';
 import { A, Card, Row } from '../kit';
 import { texteProgramme } from '../../../../lib/menus/muscuStats';
+import { exerciseById } from '../../../../lib/menus/muscuExercises';
+import { plageDuree } from '../../../../lib/menus/muscuDuree';
 import { ESPACE } from '../../../ui/marche';
 import { creerStyles } from '../../../ui/apparence';
 import { partagerTexte } from './commun';
@@ -19,6 +21,10 @@ export function useTexteProgramme() {
         titre: t('muscu.pg_partProgTitre', 'Mon programme de musculation'),
         exName,
         dayName,
+        reps: (x) => {
+          const ex = exerciseById(x.exId);
+          return ex && ex.unit === 'sec' && x.repsMax ? plageDuree(t, x.repsMin || x.repsMax, x.repsMax) : '';
+        },
         ligne: (n, reps) => t('muscu.pg_partLigne', { n, reps, defaultValue: '{{n}} x {{reps}}' }),
         signature: t('share.signature'),
       }),

@@ -5,14 +5,14 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { A, MAX_FONT, MUSCLE_TINT, muscleColor, a11yLabel } from './kit';
 import { AnimPoster, FOND_ANIM } from './AnimLoop';
-import { animFor } from '../../../lib/menus/muscuAnim';
+import { useAnimFor } from './AnimPerso';
 import { exerciseById, iconeExercice } from '../../../lib/menus/muscuExercises';
 import { MARCHE, ESPACE } from '../../ui/marche';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 
 /** Image du mouvement ; sans image, une icône sur la couleur du muscle. */
 const Affiche = memo(function Affiche({ exId }) {
-  const anim = animFor(exId);
+  const anim = useAnimFor()(exId);
   if (anim && anim.poster) return <AnimPoster anim={anim} width="100%" height="100%" radius={0} />;
   const ex = exerciseById(exId);
   const fond = ex && MUSCLE_TINT[ex.muscle] ? MUSCLE_TINT[ex.muscle][0] : A.rest;

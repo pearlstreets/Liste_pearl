@@ -5462,6 +5462,654 @@
         "yoga-salutation-lune": {
           "name": "Månhälsningen",
           "tip": "Flöda mjukt genom sidböjar, gudinnan, triangeln och utfall, först åt ena och sedan andra hållet. Långsamt, utan att gunga."
+        },
+        "course-footing": {
+          "name": "Lugn distanslöpning",
+          "tip": "Spring i ett tempo där du kan prata utan att bli andfådd. Korta steget hellre än att öka farten."
+        },
+        "course-recuperation": {
+          "name": "Återhämtningsjogg",
+          "tip": "Jogga mycket långsamt dagen efter ett hårt pass. Börja gå så snart du blir andfådd."
+        },
+        "course-sortie-longue": {
+          "name": "Långpass",
+          "tip": "Håll ett lugnt tempo hela vägen och drick regelbundet. Förläng med högst tio minuter i veckan."
+        },
+        "course-marche": {
+          "name": "Intervaller med gång och jogg",
+          "tip": "Jogga lugnt och gå sedan under vilan. Det är det bästa sättet att börja springa."
+        },
+        "course-tempo": {
+          "name": "Tempolöpning",
+          "tip": "Håll ett raskt men jämnt tempo där du bara kan säga några få ord. Värm upp i tio minuter först."
+        },
+        "course-seuil": {
+          "name": "Tröskelintervaller",
+          "tip": "Spring snabbt utan att bli helt slut, och jogga under vilan. Håll samma tempo i varje block."
+        },
+        "course-progressive": {
+          "name": "Stegrande löpning",
+          "tip": "Börja mycket lugnt och öka lite var tionde minut. Starta inte för snabbt."
+        },
+        "course-fartlek": {
+          "name": "Fartlek",
+          "tip": "Lek med tempot: öka till ett träd eller en kurva och sakta sedan ner. Håll dig mjuk och avslappnad."
+        },
+        "course-30-30": {
+          "name": "30/30-intervaller",
+          "tip": "Spring snabbt i trettio sekunder och jogga i trettio sekunder. Starta i ett tempo du orkar hålla ända in i mål."
+        },
+        "course-fractionne-court": {
+          "name": "Minutintervaller",
+          "tip": "Spring snabbt i en minut och återhämta dig sedan med jogg. Håll överkroppen upprätt när tröttheten kommer."
+        },
+        "course-fractionne-long": {
+          "name": "Långa intervaller",
+          "tip": "Spring i ett högt men jämnt tempo och jogga sedan i två minuter. Gå inte ut för hårt på den första."
+        },
+        "course-pyramide": {
+          "name": "Pyramidintervaller",
+          "tip": "Spring snabbt i 1, 2, 3, 2 och 1 minut, med lika lång jogg mellan varje. Spara lite kraft till slutet."
+        },
+        "course-allure-10k": {
+          "name": "Löpning i milfart",
+          "tip": "Spring i ditt måltempo för 10 km med jämnt steg och låga axlar. Återhämta dig med jogg."
+        },
+        "course-allure-semi": {
+          "name": "Löpning i halvmarafart",
+          "tip": "Lägg dig i ditt måltempo för halvmaran och håll det. Jogga i tre minuter mellan de två blocken."
+        },
+        "course-allure-marathon": {
+          "name": "Löpning i marafart",
+          "tip": "Spring i ditt måltempo för maran utan att någonsin pressa. Träna även på att dricka i farten."
+        },
+        "course-lignes-droites": {
+          "name": "Stegringslopp",
+          "tip": "Öka gradvis till hög fart och låt sedan farten avta. Håll dig rak och avslappnad."
+        },
+        "course-cotes-courtes": {
+          "name": "Korta backintervaller",
+          "tip": "Spring snabbt uppför med höga knän och aktiva armar, gå sedan ner. Luta hela kroppen, inte bara överkroppen."
+        },
+        "course-cotes-longues": {
+          "name": "Långa backintervaller",
+          "tip": "Spring uppför med jämn ansträngning och korta steg. Ta det lugnt nerför för att återhämta dig."
+        },
+        "course-sprint-cote": {
+          "name": "Backsprinter",
+          "tip": "Ge allt uppför en brant backe med kraftfulla armar och återhämta dig sedan helt. Var ordentligt uppvärmd."
+        },
+        "course-descente": {
+          "name": "Utförslöpning",
+          "tip": "Korta steget och sätt ner foten under dig. Undvik att bromsa med hälen långt framför kroppen."
+        },
+        "course-trail": {
+          "name": "Traillöpning",
+          "tip": "Titta tre steg framåt och lyft fötterna ordentligt. Det är helt normalt att gå i branta backar."
+        },
+        "course-sable": {
+          "name": "Löpning i sand",
+          "tip": "Ta korta steg nära vattnet, där sanden är hård. Börja kort, vaderna får jobba mycket."
+        },
+        "course-orientation": {
+          "name": "Orientering",
+          "tip": "Läs kartan medan du joggar och sakta ner före varje kontroll. Ta med vatten och mobilen."
+        },
+        "course-chien": {
+          "name": "Löpning med hund",
+          "tip": "Ha ett slakt koppel runt midjan och låt hunden bestämma pauserna. Undvik de varma timmarna."
+        },
+        "course-tours-piste": {
+          "name": "Banvarv",
+          "tip": "Spring varje varv på samma tid och gå sedan för att återhämta dig. Håll dig på innerbanan i kurvorna."
+        },
+        "course-arriere": {
+          "name": "Baklängeslöpning",
+          "tip": "Spring baklänges med korta steg och överkroppen lätt framåtlutad. Välj plant underlag och titta över axeln."
+        },
+        "course-pas-chasses": {
+          "name": "Sidogalopp",
+          "tip": "Förflytta dig i sidled utan att korsa fötterna, med låg höft. Byt riktning varje set."
+        },
+        "course-pas-croises": {
+          "name": "Korssteg (carioca)",
+          "tip": "Rör dig i sidled och korsa ena foten framför och sedan bakom. Vrid höften och håll axlarna raka framåt."
+        },
+        "course-foulees-bondissantes": {
+          "name": "Stegsprång",
+          "tip": "Hoppa från ett ben till det andra med högt knä och lång svävfas. Landa på hela foten, under kroppen."
+        },
+        "course-pas-sautes": {
+          "name": "Indianhopp",
+          "tip": "Studsa fram och lyft ett knä i varje steg, med motsatt arm framåt. Fjädra på framfoten."
+        },
+        "course-griffe": {
+          "name": "Krafsövning",
+          "tip": "Lyft knät, sträck ut benet och dra sedan foten bakåt ner i marken. Sök en snabb och lätt isättning."
+        },
+        "course-jambes-tendues": {
+          "name": "Löpning med raka ben",
+          "tip": "Ta dig framåt med nästan raka ben och dra marken bakåt. Håll överkroppen upprätt."
+        },
+        "course-cloche-pied": {
+          "name": "Enbenshopp",
+          "tip": "Ta dig fram på ett ben med små hopp och byt sedan sida. Dämpa med mjukt knä."
+        },
+        "course-slalom": {
+          "name": "Konslalom",
+          "tip": "Runda markeringarna med snabba små steg och låg höft. Skjut ifrån med den yttre foten."
+        },
+        "echelle-agilite": {
+          "name": "Agilitystege",
+          "tip": "Sätt snabbt ner båda fötterna i varje ruta, på framfoten. En stege ritad med krita går också bra."
+        },
+        "course-sur-place": {
+          "name": "Löpning på stället",
+          "tip": "Spring på stället med lätta fötter och aktiva armar. Håll överkroppen upprätt och andas jämnt."
+        },
+        "tapis-fractionne": {
+          "name": "Intervaller på löpband",
+          "tip": "Höj farten i en minut och gå sedan ner till lugn jogg. Vänta tills bandet saktat in innan du slappnar av."
+        },
+        "tapis-cote": {
+          "name": "Backlöpning på löpband",
+          "tip": "Ställ lutningen på 4 till 6 % och spring med korta steg. Sänk lutningen för att återhämta dig."
+        },
+        "tapis-marche": {
+          "name": "Gång på löpband",
+          "tip": "Gå i rask takt med blicken framåt och armarna fria. Håll dig inte i handtagen."
+        },
+        "tapis-incurve": {
+          "name": "Böjt löpband",
+          "tip": "Flytta dig upp i kurvan för att öka farten, backa för att sakta ner. Börja med att gå."
+        },
+        "marche-tranquille": {
+          "name": "Lugn promenad",
+          "tip": "Gå i din egen takt med avslappnade axlar och blicken långt fram. Perfekt på vilodagar."
+        },
+        "marche-rapide": {
+          "name": "Rask promenad",
+          "tip": "Gå som om du vore sen, med böjda armar som pendlar. Du ska bli lätt andfådd när du pratar."
+        },
+        "marche-fractionnee": {
+          "name": "Intervallgång",
+          "tip": "Gå mycket snabbt i tre minuter och sedan långsamt i tre minuter. Förläng armrörelsen innan du förlänger steget."
+        },
+        "marche-digestive": {
+          "name": "Promenad efter maten",
+          "tip": "Gå i tio till femton minuter i lätt takt, direkt efter maten. Försök inte gå fort."
+        },
+        "marche-nordique": {
+          "name": "Stavgång",
+          "tip": "Sätt i stavarna bakom dig och skjut ifrån tills handen öppnas. Håll överkroppen lätt framåtlutad."
+        },
+        "marche-randonnee": {
+          "name": "Vandring",
+          "tip": "Börja lugnt och håll jämna steg, även uppför. Ta med vatten, mellanmål och bra skor."
+        },
+        "marche-lestee": {
+          "name": "Viktad gång (rucking)",
+          "tip": "Bär en tätt åtsittande ryggsäck med högst 10 % av din kroppsvikt i början. Håll ryggen rak."
+        },
+        "marche-cotes": {
+          "name": "Backgång",
+          "tip": "Korta steget och sätt ner hela foten. Skjut ifrån med rumpan utan att vika dig dubbel."
+        },
+        "marche-athletique": {
+          "name": "Tävlingsgång",
+          "tip": "Ha alltid en fot i marken och främre benet sträckt. Låt höfterna rulla."
+        },
+        "marche-afghane": {
+          "name": "Afghansk gång",
+          "tip": "Andas in på tre steg, håll andan ett steg, andas ut på tre steg, håll ett steg. Andas genom näsan."
+        },
+        "marche-meditative": {
+          "name": "Gångmeditation",
+          "tip": "Gå mycket långsamt och känn varje steg, från häl till tår. Återvänd till andningen när tankarna vandrar."
+        },
+        "marche-arriere": {
+          "name": "Baklängesgång",
+          "tip": "Gå baklänges på plant och fritt underlag, med tårna först. Titta bakom dig regelbundet."
+        },
+        "marche-sable": {
+          "name": "Gång i sand",
+          "tip": "Gå barfota på våt sand och sedan i mjuk sand för mer motstånd. Börja med tjugo minuter."
+        },
+        "marche-raquettes": {
+          "name": "Snöskovandring",
+          "tip": "Ha fötterna lite isär och lyft knäna ordentligt. Håll dig på markerade leder."
+        },
+        "marche-longe-cote": {
+          "name": "Vattenvandring i havet",
+          "tip": "Gå i havet med vatten till ovanför midjan och driv på med armarna. Gå aldrig ensam."
+        },
+        "marche-sur-place": {
+          "name": "Gång på stället",
+          "tip": "Gå på stället, lyft knäna och pendla med armarna. Perfekt framför tv:n."
+        },
+        "marche-genoux-hauts": {
+          "name": "Marsch med höga knän",
+          "tip": "Lyft varje knä till höfthöjd utan att hoppa, med rak överkropp. Rör vid knät med motsatt hand."
+        },
+        "corde-pieds-alternes": {
+          "name": "Hopprep med växelvisa fötter",
+          "tip": "Växla mellan fötterna som när du springer på stället. Håll armbågarna nära kroppen."
+        },
+        "corde-un-pied": {
+          "name": "Hopprep på ett ben",
+          "tip": "Hoppa på ett ben med andra foten strax ovanför golvet, byt sedan. Gör små, mjuka hopp."
+        },
+        "corde-boxeur": {
+          "name": "Boxarsteg med hopprep",
+          "tip": "Flytta vikten från ena foten till den andra med en liten studs. Slappna av, det är det minst tröttande steget."
+        },
+        "corde-laterale": {
+          "name": "Sidledshopp med hopprep",
+          "tip": "Hoppa till höger och vänster om en linje med fötterna ihop. Håll axlarna raka framåt."
+        },
+        "corde-avant-arriere": {
+          "name": "Hopprep framåt och bakåt",
+          "tip": "Hoppa ett litet steg framåt och sedan bakåt med fötterna ihop. Hoppa inte längre än en fotlängd."
+        },
+        "corde-ecart": {
+          "name": "Sprattelhopp med hopprep",
+          "tip": "Sära fötterna till axelbredd på ett varv och för ihop dem på nästa. Sära inte för mycket."
+        },
+        "corde-ciseaux": {
+          "name": "Saxhopp med hopprep",
+          "tip": "Ena foten fram, den andra bak, och byt på varje varv. Håll ett litet avstånd mellan fötterna."
+        },
+        "corde-twist": {
+          "name": "Twisthopp med hopprep",
+          "tip": "Vrid höften åt ena och sedan andra hållet i varje hopp, med axlarna raka. Håll dig på framfoten."
+        },
+        "corde-croisee": {
+          "name": "Korshopp med hopprep",
+          "tip": "Korsa underarmarna framför magen på ett varv och öppna sedan. Håll händerna lågt."
+        },
+        "corde-balancier": {
+          "name": "Sidosving med hopprep",
+          "tip": "Sving repet åt ena sidan och sedan den andra innan du hoppar igen. Håll händerna ihop."
+        },
+        "corde-arriere": {
+          "name": "Baklängeshopp med hopprep",
+          "tip": "Snurra repet bakåt med handlederna och hoppa lågt. Håll händerna lite framför dig."
+        },
+        "corde-talons-fesses": {
+          "name": "Hopprep med hälkickar",
+          "tip": "För en häl mot rumpan på varje varv. Håll knäna pekande nedåt."
+        },
+        "corde-coups-pied": {
+          "name": "Hopprep med framåtsparkar",
+          "tip": "Sparka fram ett rakt ben i varje hopp utan att luta överkroppen. Lyft foten till knähöjd."
+        },
+        "corde-talon-pointe": {
+          "name": "Häl- och tåisättning med hopprep",
+          "tip": "Sätt i en häl framför och sedan en tå bakom, på varje varv. Gå långsamt för att hitta rytmen."
+        },
+        "corde-accroupie": {
+          "name": "Hopprep i låg position",
+          "tip": "Hoppa med böjda knän och rak rygg och håll dig lågt. Sluta så fort låren inte orkar längre."
+        },
+        "corde-course": {
+          "name": "Löpning med hopprep",
+          "tip": "Spring framåt med ett repvarv på vartannat steg. Välj plant och fritt underlag."
+        },
+        "corde-triple-tour": {
+          "name": "Trippelhopp med hopprep",
+          "tip": "Hoppa högt med spänd kropp och för repet under tre gånger. Behärska först långa serier av dubbelhopp."
+        },
+        "corde-lestee": {
+          "name": "Tungt hopprep",
+          "tip": "Snurra ett tungt rep med axlar och handleder i långsam takt. Håll hoppen låga."
+        },
+        "corde-30-30": {
+          "name": "Hopprep 30/30",
+          "tip": "Hoppa snabbt i trettio sekunder och vila i trettio sekunder. Håll samma rytm till slutet."
+        },
+        "corde-endurance": {
+          "name": "Uthållighetshopp med hopprep",
+          "tip": "Hoppa i lugn takt och byt steg för att vila. Stanna till en stund om repet fastnar."
+        },
+        "corde-invisible": {
+          "name": "Hopprep utan rep",
+          "tip": "Hoppa lågt och snurra handlederna som med ett riktigt rep. Perfekt i lägenhet."
+        },
+        "velo-balade": {
+          "name": "Cykeltur",
+          "tip": "Cykla utan att ta i, på en lätt växel. Bär hjälm och se till att du syns."
+        },
+        "velo-route": {
+          "name": "Landsvägscykling",
+          "tip": "Trampa runt, cirka 80 till 90 varv i minuten, med mjuka armbågar. Drick innan du blir törstig."
+        },
+        "velo-vtt": {
+          "name": "Mountainbike",
+          "tip": "Res dig från sadeln i utförsbackar med mjuka armar och knän. Titta långt framför hjulet."
+        },
+        "velo-cotes": {
+          "name": "Backträning på cykel",
+          "tip": "Cykla uppför sittande i jämn takt på en lätt växel. Återhämta dig genom att rulla lugnt ner."
+        },
+        "velo-electrique": {
+          "name": "Elcykel",
+          "tip": "Ställ assistansen på lägsta nivån så att du får en riktig ansträngning. Bromsa tidigare, cykeln är tung."
+        },
+        "velo-bmx": {
+          "name": "BMX på bana",
+          "tip": "Tryck på i svackorna och avlasta över gupporna med mjuka armar och ben. Bär hjälm och handskar."
+        },
+        "trottinette": {
+          "name": "Sparkcykel",
+          "tip": "Skjut ifrån långt bakåt och byt ben var tionde spark. Håll stödbenets knä mjukt."
+        },
+        "velo-spinning": {
+          "name": "Spinningcykel",
+          "tip": "Följ musiken och variera motståndet. Ha alltid lite belastning så att du inte trampar på tomgång."
+        },
+        "velo-fractionne": {
+          "name": "Cykelintervaller",
+          "tip": "Trampa hårt i en minut och snurra sedan benen utan att ta i. Sitt kvar med lång rygg."
+        },
+        "velo-sprint": {
+          "name": "Cykelsprinter",
+          "tip": "Trampa för fullt med ordentligt motstånd och återhämta dig sedan på riktigt. Värm upp i tio minuter först."
+        },
+        "velo-tabata": {
+          "name": "Tabata på cykel",
+          "tip": "Trampa för fullt i tjugo sekunder, vila i tio sekunder, åtta gånger. Spara det till dagar då du är i form."
+        },
+        "velo-danseuse": {
+          "name": "Stående cykling",
+          "tip": "Res dig från sadeln med höften över pedalerna och lätta händer. Öka motståndet först."
+        },
+        "velo-couche": {
+          "name": "Liggcykel",
+          "tip": "Håll ryggen mot ryggstödet och tryck med hälen. Håll knät lätt böjt i ytterläget."
+        },
+        "velo-bras": {
+          "name": "Armcykel",
+          "tip": "Veva runt medan överkroppen hålls stilla. Byt riktning efter halva tiden."
+        },
+        "rameur-endurance": {
+          "name": "Distansrodd i maskin",
+          "tip": "Håll 18 till 22 årtag i minuten och tryck främst med benen. Gå tillbaka dubbelt så långsamt."
+        },
+        "rameur-fractionne": {
+          "name": "Intervaller i roddmaskin",
+          "tip": "Ro hårt i en minut och sedan mycket lugnt i en minut. Håll ryggen lång även när du är trött."
+        },
+        "rameur-500": {
+          "name": "500-metersintervaller i roddmaskin",
+          "tip": "Ro 500 meter i ett högt och jämnt tempo. Notera tiden och slå den nästa gång."
+        },
+        "rameur-sprint": {
+          "name": "Sprinter i roddmaskin",
+          "tip": "Dra snabbt och hårt från start, benen först. Återhämta dig genom att ro lugnt."
+        },
+        "elliptique-arriere": {
+          "name": "Crosstrainer baklänges",
+          "tip": "Trampa bakåt med lätt böjda knän och rak överkropp. Sänk motståndet i början."
+        },
+        "elliptique-fractionne": {
+          "name": "Intervaller på crosstrainer",
+          "tip": "Öka farten i en minut och tryck på med armarna, slappna sedan av. Håll hälarna nere."
+        },
+        "escalier-fractionne": {
+          "name": "Intervaller i trappmaskin",
+          "tip": "Gå snabbt uppför utan att stödja dig på handtagen och sakta sedan ner. Sätt hela foten på steget."
+        },
+        "ski-ergometre-fractionne": {
+          "name": "Intervaller i stakmaskin",
+          "tip": "Dra kraftigt och fäll i höften, släpp sedan efter. Låt armarna gå upp igen utan ryck."
+        },
+        "grimpeur-vertical": {
+          "name": "Vertikal klättermaskin",
+          "tip": "Klättra med motsatt arm och ben i stora, jämna rörelser. Håll överkroppen nära maskinen."
+        },
+        "velo-air-fractionne": {
+          "name": "Intervaller på airbike",
+          "tip": "Tryck, dra och trampa för fullt och snurra sedan lugnt. Börja på 80 % i den första."
+        },
+        "mini-stepper": {
+          "name": "Ministepper",
+          "tip": "Tryck med hela foten, med rak överkropp och utan att låsa knät. Håll en jämn takt."
+        },
+        "step-base": {
+          "name": "Step: grundsteg",
+          "tip": "Kliv upp med en fot och sedan den andra, kliv ner i samma ordning. Sätt hela foten på brädan."
+        },
+        "step-genou": {
+          "name": "Step: knälyft",
+          "tip": "Kliv upp på brädan och lyft det andra knät till höfthöjd. Byt ben efter halva tiden."
+        },
+        "step-lateral": {
+          "name": "Step: överkliv i sidled",
+          "tip": "Kliv över brädan i sidled, en fot i taget. Håll knäna mjuka."
+        },
+        "step-rapide": {
+          "name": "Step: snabba uppsteg",
+          "tip": "Kliv upp och ner med snabba små steg och aktiva armar. Titta på brädan så att du inte missar den."
+        },
+        "step-touches": {
+          "name": "Step: tåtouch",
+          "tip": "Nudda brädans kant med ena tån och sedan den andra, med små hopp. Var lätt på foten."
+        },
+        "trampoline-rebonds": {
+          "name": "Studs på minitrampolin",
+          "tip": "Tryck fötterna nedåt i stället för att hoppa högt. Håll knäna mjuka och magen spänd."
+        },
+        "trampoline-course": {
+          "name": "Löpning på minitrampolin",
+          "tip": "Spring på stället mitt på duken och lyft knäna. Ha blicken rakt fram."
+        },
+        "hula-hoop": {
+          "name": "Rockring",
+          "tip": "Ställ ena foten framför den andra och skjut bäckenet fram och tillbaka. Byt riktning varje set."
+        },
+        "danse-cardio": {
+          "name": "Konditionsdans",
+          "tip": "Sätt på din musik och varva sidsteg, snurrar och armar i luften. Fortsätt röra dig mellan låtarna."
+        },
+        "danse-latine": {
+          "name": "Latinamerikansk dans",
+          "tip": "Växla mellan salsasteg och merenguesteg med rörlig höft och levande armar. Ha alltid knäna lätt böjda."
+        },
+        "pas-touches": {
+          "name": "Step touch i sidled",
+          "tip": "Ta ett steg åt sidan, för in den andra foten och gå sedan tillbaka. Sving med armarna för att höja tempot."
+        },
+        "jacks-sans-saut": {
+          "name": "Sprattelgubbar utan hopp",
+          "tip": "Kliv ut med ett ben i taget medan du lyfter armarna. Skonsamt för knäna och tyst för grannarna."
+        },
+        "jacks-avant": {
+          "name": "Sprattelgubbar med armarna framåt",
+          "tip": "Hoppa isär med benen och öppna armarna i axelhöjd, för sedan ihop dem framför dig."
+        },
+        "jacks-croises": {
+          "name": "Korsade sprattelgubbar",
+          "tip": "Hoppa isär och korsa sedan armar och ben. Byt vilken fot som är främst varje gång."
+        },
+        "jacks-squat": {
+          "name": "Squat jacks",
+          "tip": "Hoppa isär med fötterna ner i knäböj och res dig sedan igen. Håll knäna utåt."
+        },
+        "petits-pas-rapides": {
+          "name": "Snabba fötter",
+          "tip": "Trampa så snabbt du kan med böjda knän och låg höft. Håll dig på framfoten."
+        },
+        "sauts-ski": {
+          "name": "Slalomhopp",
+          "tip": "Hoppa jämfota från sida till sida med böjda knän. Landa tyst."
+        },
+        "sauts-avant-arriere": {
+          "name": "Jämfotahopp fram och tillbaka",
+          "tip": "Hoppa jämfota framför och bakom en linje. Gör små och snabba hopp."
+        },
+        "sauts-genoux-poitrine": {
+          "name": "Upphopp med knäna mot bröstet",
+          "tip": "Hoppa och dra knäna mot bröstet, landa sedan mjukt. Sluta om du börjar landa tungt."
+        },
+        "sauts-demi-tour": {
+          "name": "180-graders hopp",
+          "tip": "Böj på benen, hoppa och vrid 180 grader, hoppa sedan tillbaka åt andra hållet. Stabilisera varje landning."
+        },
+        "sauts-ciseaux": {
+          "name": "Saxhopp",
+          "tip": "Växla med en fot fram och en bak i små hopp, med motsatta armar. Håll knäna mjuka."
+        },
+        "sauts-grenouille": {
+          "name": "Grodhopp",
+          "tip": "Gå ner med händerna mot golvet och hoppa sedan framåt. Landa med hälarna i golvet och lång rygg."
+        },
+        "sprawl": {
+          "name": "Sprawl",
+          "tip": "Sätt i händerna, kasta bak fötterna till plankan och res dig sedan utan armhävning. Håll magen spänd."
+        },
+        "genou-tire": {
+          "name": "Stående knädrag",
+          "tip": "Stå i bakåtutfall med armarna uppsträckta och dra sedan knät och händerna mot varandra. Byt sida halvvägs."
+        },
+        "genou-coude-debout": {
+          "name": "Stående knä mot armbåge",
+          "tip": "Lyft ett knä mot motsatt armbåge och vrid överkroppen. Håll ryggen rak."
+        },
+        "toucher-pied-sautille": {
+          "name": "Fotnudd med hopp",
+          "tip": "Hoppa lätt och nudda foten med motsatt hand framför dig. Lyft foten hellre än att böja dig."
+        },
+        "talons-devant": {
+          "name": "Hälisättningar framåt",
+          "tip": "Sätt i en häl framför och sedan den andra och tryck ut armarna. Håll överkroppen upprätt och le i takt."
+        },
+        "patineur-sans-saut": {
+          "name": "Skridskosteg utan hopp",
+          "tip": "Ta ett stort steg åt sidan och korsa det andra benet bakom. Sving armarna som en skridskoåkare."
+        },
+        "squat-coups-poing": {
+          "name": "Knäböj med slag",
+          "tip": "Gå ner i knäböj, res dig och slå höger och vänster framför dig. Håll armbågarna mjuka."
+        },
+        "uppercuts": {
+          "name": "Snabba uppercuts",
+          "tip": "Slå nerifrån och upp och vrid höften, med mjuka knän. Håll den andra handen vid hakan."
+        },
+        "esquives-boxe": {
+          "name": "Duckningar i boxning",
+          "tip": "Böj på benen och för huvudet under ett tänkt snöre, från höger till vänster. Håll händerna högt."
+        },
+        "kick-boxing-vide": {
+          "name": "Skuggkickboxning",
+          "tip": "Gör två slag och en spark och gå sedan tillbaka till gard. Kontrollera varje träff utan att låsa leden med ett ryck."
+        },
+        "coups-pied-avant": {
+          "name": "Framåtsparkar",
+          "tip": "Lyft knät och sträck sedan ut benet framför dig med hög gard. Byt ben utan att luta dig bakåt."
+        },
+        "nage-crawl": {
+          "name": "Crawl",
+          "tip": "Sträck armen långt fram och vrid kroppen för att andas. Blås ut i vattnet hela tiden."
+        },
+        "nage-brasse": {
+          "name": "Bröstsim",
+          "tip": "Dra, andas, sparka med benen och glid sedan. Stoppa ner huvudet i vattnet igen för att skydda nacken."
+        },
+        "nage-dos": {
+          "name": "Ryggcrawl",
+          "tip": "Håll höften högt och blicken mot taket. Sätt i handen i vattnet med lillfingret först."
+        },
+        "nage-papillon": {
+          "name": "Fjärilsim",
+          "tip": "Gör vågrörelsen från bröstet, med två bensparkar per armtag. Simma korta längder med bra teknik."
+        },
+        "nage-quatre-nages": {
+          "name": "Medley",
+          "tip": "Simma fjäril, ryggsim, bröstsim och crawl, en längd av varje. Spara krafter till crawlen."
+        },
+        "nage-fractionne": {
+          "name": "Simintervaller",
+          "tip": "Simma en eller två längder i hög fart och vila sedan vid kanten. Behåll en fin teknik."
+        },
+        "nage-battements-planche": {
+          "name": "Bensparkar med simplatta",
+          "tip": "Håll plattan med raka armar och sparka från höften med mjuka vrister. Undvik att böja knäna för mycket."
+        },
+        "nage-pull-buoy": {
+          "name": "Crawl med dolme",
+          "tip": "Kläm dolmen mellan låren och simma bara med armarna. Dra vattnet ända till höften."
+        },
+        "nage-palmes": {
+          "name": "Crawl med simfenor",
+          "tip": "Sparka med små, jämna rörelser från höften. Begränsa tiden för att skona vristerna."
+        },
+        "nage-ondulations": {
+          "name": "Delfinkick under vatten",
+          "tip": "Sträck armarna framåt och gör vågrörelser från höften med fötterna ihop. Gå upp och andas så fort du behöver."
+        },
+        "nage-sur-place": {
+          "name": "Vattentrampning",
+          "tip": "Håll dig lodrätt med huvudet över vattnet, med bröstsimsben och sculling med armarna. Håll dig nära kanten."
+        },
+        "nage-eau-libre": {
+          "name": "Simning i öppet vatten",
+          "tip": "Lyft blicken var sjätte andetag för att orientera dig. Simma aldrig ensam och ha en väl synlig simboj."
+        },
+        "aqua-course": {
+          "name": "Vattenlöpning",
+          "tip": "Spring i djupt vatten med flytbälte och rak överkropp. Perfekt för att hålla formen utan stötar."
+        },
+        "aqua-marche": {
+          "name": "Gång i vatten",
+          "tip": "Gå med långa steg i vatten upp till bröstet. Tryck undan vattnet med öppna händer."
+        },
+        "aqua-jacks": {
+          "name": "Sprattelgubbar i vatten",
+          "tip": "För isär och ihop armar och ben under vattnet, mot motståndet. Håll axlarna under ytan."
+        },
+        "aqua-genoux": {
+          "name": "Höga knän i vatten",
+          "tip": "Lyft ett knä i taget med rak rygg och tryck undan vattnet med händerna."
+        },
+        "aqua-battements-bord": {
+          "name": "Bensparkar vid bassängkanten",
+          "tip": "Håll i kanten med utsträckt kropp och sparka med nästan raka ben. Håll magen spänd."
+        },
+        "aqua-velo": {
+          "name": "Vattencykling",
+          "tip": "Trampa i vattnet med rak rygg och lätta händer på styret. Öka farten för att få mer motstånd."
+        },
+        "roller": {
+          "name": "Inlines",
+          "tip": "Skjut ifrån åt sidan med böjda knän och glid på en fot. Bär hjälm och skydd."
+        },
+        "patin-glace": {
+          "name": "Skridskoåkning",
+          "tip": "Böj på knäna och skjut ifrån utåt med skenan. Håll armarna framför dig för balansen."
+        },
+        "ski-fond-classique": {
+          "name": "Klassisk längdskidåkning",
+          "tip": "Skjut ifrån med ena benet och motsatt stav och glid sedan. Håll fotleder och knän böjda."
+        },
+        "ski-fond-patinage": {
+          "name": "Längdskidåkning i skate",
+          "tip": "Skjut ut skidorna i V och sätt i båda stavarna samtidigt. Glid länge på varje skida."
+        },
+        "ski-randonnee": {
+          "name": "Toppturer på skidor",
+          "tip": "Låt skidan glida utan att lyfta den, i en takt där du kan prata. Kontrollera alltid lavinrisken."
+        },
+        "aviron": {
+          "name": "Rodd på vatten",
+          "tip": "Tryck ifrån med benen, öppna ryggen och dra sedan med armarna. Gå lugnt framåt igen."
+        },
+        "kayak": {
+          "name": "Kajakpaddling",
+          "tip": "Sätt i paddeln nära fötterna och vrid överkroppen i stället för att dra med armarna. Bär flytväst."
+        },
+        "paddle": {
+          "name": "Stand up paddle (SUP)",
+          "tip": "Håll knäna mjuka och blicken mot horisonten. Dra med mage och rygg, med nästan raka armar."
         }
       },
       "muscle_pectoraux": "Bröst",
@@ -5743,6 +6391,10 @@
       "equip_elastique": "Gummiband",
       "equip_sac": "Boxningssäck",
       "equip_corde": "Hopprep",
+      "equip_exterieur": "Utomhus",
+      "equip_piscine": "Bassäng",
+      "equip_velo": "Cykel",
+      "equip_accessoire": "Litet redskap",
       "pf2_step": "Steg {{n}} av {{total}}",
       "pf2_next": "Fortsätt",
       "pf2_back": "Tillbaka",
@@ -6185,6 +6837,7 @@
       "prog_level": "Nivå {{n}} av {{m}}",
       "prog_nextKg": "Nästa steg: +{{kg}} kg",
       "prog_nextSecs": "Nästa steg: +{{n}} s",
+      "prog_nextDuree": "Nästa steg: +{{duree}}",
       "prog_nextReps": "Nästa steg: en repetition till",
       "prog_weekRamp": "Uppbyggnadsvecka {{n}}",
       "prog_weekDeload": "Lättare vecka",
@@ -6452,6 +7105,7 @@
       "mp_rapSeance": "Dagens pass",
       "mp_rapSeanceAide": "På träningsdagar, före din vanliga tid",
       "mp_reposAide": "Auto: rekommenderad vila för varje övning. Vila som är inställd på en övning i programmet går före.",
+      "mp_animGrp": "Animationer",
       "mp_reposGrp": "Standardvila",
       "mp_reposIso": "Isolationsövningar",
       "mp_reposPoly": "Flerledsövningar",

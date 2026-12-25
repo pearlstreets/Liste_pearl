@@ -8,6 +8,8 @@ import { useMuscu } from './MuscuContext';
 import { Sheet, BlackButton, TextLink, A, TYPE } from './kit';
 import { MODELES, modeleDispo } from '../../../lib/menus/muscuModeles';
 import { estimateMinutes } from '../../../lib/menus/muscuTraining';
+import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { plageDuree } from '../../../lib/menus/muscuDuree';
 import { RAYON, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -81,7 +83,7 @@ export default function ModelesSheet({ visible, onClose }) {
                     <Text style={s.exNom} numberOfLines={1}>
                       {exName(x.exId)}
                     </Text>
-                    <Text style={s.series}>{`${x.sets} x ${x.repsMin === x.repsMax ? x.repsMin : `${x.repsMin}-${x.repsMax}`}`}</Text>
+                    <Text style={s.series}>{`${x.sets} x ${(exerciseById(x.exId) || {}).unit === 'sec' ? plageDuree(t, x.repsMin, x.repsMax) : x.repsMin === x.repsMax ? x.repsMin : `${x.repsMin}-${x.repsMax}`}`}</Text>
                   </View>
                 ))}
               </View>

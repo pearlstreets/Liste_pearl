@@ -1,4 +1,4 @@
-// Animation 3D d'un exercice (lib/menus/muscuAnim.js) : vignette fixe (poster, dans le paquet) pour les listes,
+// Animation 3D d'un exercice (lib/menus/muscuAnim.js) : vignette fixe (affiche, en ligne) pour les listes,
 // boucle d'images en ligne pour la fiche, l'écran de séance et le lecteur. Le poster s'affiche tout de suite ; les
 // images sont préchargées et la boucle ne démarre qu'une fois toutes prêtes. Échec ou hors ligne : le poster reste,
 // sans erreur. Images empilées, seule la courante est visible : aucun clignotement au changement d'image.
@@ -27,7 +27,7 @@ export function AnimPoster({ anim, width = 64, height = 36, radius = 10, resizeM
 }
 
 /**
- * Boucle d'images. Props : anim { id, poster, count, fps } ; playing (vrai par défaut) ; repMs : durée d'une
+ * Boucle d'images. Props : anim { id, perso, poster, count, fps } ; playing (vrai par défaut) ; repMs : durée d'une
  * boucle complète (une répétition), sinon count / fps ; frame : index imposé (le lecteur cale l'image sur son
  * horloge de répétitions) ; style, radius, resizeMode. Hors lecture (playing faux et pas d'index imposé) : ni
  * préchargement ni minuteur. L'image suit l'heure (aucune dérive) et la pause garde la position dans la boucle.
@@ -42,16 +42,17 @@ export default function AnimLoop({
   resizeMode = 'cover',
 }) {
   const id = anim && anim.id;
+  const perso = anim && anim.perso;
   const n = (anim && anim.count) || 0;
   const uris = useMemo(() => {
     const out = [];
     for (let k = 0; k < n; k++) {
-      const u = frameUri(id, k);
+      const u = frameUri(id, k, perso);
       if (!u) return [];
       out.push(u);
     }
     return out;
-  }, [id, n]);
+  }, [id, n, perso]);
   const key = uris[0] || null;
   const controlled = typeof frame === 'number';
   const active = controlled || playing;

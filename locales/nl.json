@@ -5462,6 +5462,654 @@
         "yoga-salutation-lune": {
           "name": "Maangroet",
           "tip": "Vloei rustig door zijbuigingen, godin, driehoek en uitvallen, eerst de ene dan de andere kant. Traag, zonder veren."
+        },
+        "course-footing": {
+          "name": "Rustige duurloop",
+          "tip": "Loop in een tempo waarbij u kunt praten zonder buiten adem te raken. Maak uw passen korter in plaats van te versnellen."
+        },
+        "course-recuperation": {
+          "name": "Herstelloop",
+          "tip": "Jog heel rustig, de dag na een zware training. Wandel zodra u buiten adem raakt."
+        },
+        "course-sortie-longue": {
+          "name": "Lange duurloop",
+          "tip": "Houd van begin tot eind een rustig tempo aan en drink regelmatig. Verleng met hooguit tien minuten per week."
+        },
+        "course-marche": {
+          "name": "Afwisselend wandelen en hardlopen",
+          "tip": "Jog rustig en wandel tijdens de rust. Dit is de beste manier om met hardlopen te beginnen."
+        },
+        "course-tempo": {
+          "name": "Tempoloop",
+          "tip": "Houd een stevig maar gelijkmatig tempo aan, waarbij u maar een paar woorden kunt zeggen. Warm eerst tien minuten op."
+        },
+        "course-seuil": {
+          "name": "Drempelintervallen",
+          "tip": "Loop snel zonder uitgeput te eindigen en jog tijdens de rust. Houd bij elk blok hetzelfde tempo aan."
+        },
+        "course-progressive": {
+          "name": "Progressieve duurloop",
+          "tip": "Start heel rustig en versnel elke tien minuten een beetje. Begin niet te snel."
+        },
+        "course-fartlek": {
+          "name": "Fartlek",
+          "tip": "Speel met het tempo: versnel tot aan een boom of bocht en vertraag dan. Blijf soepel en ontspannen."
+        },
+        "course-30-30": {
+          "name": "30/30-intervallen",
+          "tip": "Loop dertig seconden snel en jog dan dertig seconden. Kies een starttempo dat u tot het einde volhoudt."
+        },
+        "course-fractionne-court": {
+          "name": "Minuutintervallen",
+          "tip": "Loop een minuut snel en herstel al joggend. Houd de romp rechtop als u moe wordt."
+        },
+        "course-fractionne-long": {
+          "name": "Lange intervallen",
+          "tip": "Loop in een stevig maar gelijkmatig tempo en jog dan twee minuten. Ga op de eerste niet te snel van start."
+        },
+        "course-pyramide": {
+          "name": "Piramide-intervallen",
+          "tip": "Loop 1, 2, 3, 2 en 1 minuut snel, met telkens even lang joggen ertussen. Bewaar energie voor het einde."
+        },
+        "course-allure-10k": {
+          "name": "10 km-wedstrijdtempo",
+          "tip": "Loop in uw streeftempo voor de 10 km, met gelijkmatige pas en lage schouders. Herstel al joggend."
+        },
+        "course-allure-semi": {
+          "name": "Halvemarathontempo",
+          "tip": "Zoek uw streeftempo voor de halve marathon en houd het vast. Jog drie minuten tussen de twee blokken."
+        },
+        "course-allure-marathon": {
+          "name": "Marathontempo",
+          "tip": "Loop in uw streeftempo voor de marathon, zonder ooit te forceren. Oefen ook drinken tijdens het lopen."
+        },
+        "course-lignes-droites": {
+          "name": "Versnellingslopen",
+          "tip": "Versnel geleidelijk tot een hoog tempo en laat u dan uitlopen. Blijf lang en ontspannen."
+        },
+        "course-cotes-courtes": {
+          "name": "Korte heuvellopen",
+          "tip": "Loop snel omhoog met hoge knieën en actieve armen en wandel terug. Leun met het hele lichaam, niet alleen met de romp."
+        },
+        "course-cotes-longues": {
+          "name": "Lange heuvellopen",
+          "tip": "Loop met gelijkmatige inspanning en korte pas omhoog. Daal rustig af om te herstellen."
+        },
+        "course-sprint-cote": {
+          "name": "Heuvelsprints",
+          "tip": "Ga voluit op een steile helling met krachtige armen en herstel dan volledig. Zorg dat u goed opgewarmd bent."
+        },
+        "course-descente": {
+          "name": "Bergaf hardlopen",
+          "tip": "Verkort de pas en zet de voet onder u neer. Rem niet af met de hiel ver voor u."
+        },
+        "course-trail": {
+          "name": "Trailrunning",
+          "tip": "Kijk drie passen vooruit en til uw voeten goed op. Wandelen op steile klimmen is normaal."
+        },
+        "course-sable": {
+          "name": "Hardlopen op zand",
+          "tip": "Loop met kleine passen dicht bij het water, waar het zand hard is. Begin kort, de kuiten werken hard."
+        },
+        "course-orientation": {
+          "name": "Oriëntatieloop",
+          "tip": "Lees de kaart al joggend en vertraag voor elke post. Neem water en uw telefoon mee."
+        },
+        "course-chien": {
+          "name": "Hardlopen met uw hond (canicross)",
+          "tip": "Draag een losse lijn om uw middel en laat uw hond de pauzes bepalen. Vermijd de warme uren."
+        },
+        "course-tours-piste": {
+          "name": "Baanrondjes",
+          "tip": "Loop elke ronde in dezelfde tijd en herstel al wandelend. Blijf in de bochten aan de binnenkant."
+        },
+        "course-arriere": {
+          "name": "Achteruit hardlopen",
+          "tip": "Loop met kleine passen achteruit, romp licht voorover. Kies een vlakke ondergrond en kijk over uw schouder."
+        },
+        "course-pas-chasses": {
+          "name": "Zijwaartse aansluitpas",
+          "tip": "Verplaats u zijwaarts zonder de voeten te kruisen, heupen laag. Wissel elke set van richting."
+        },
+        "course-pas-croises": {
+          "name": "Kruispas (carioca)",
+          "tip": "Ga zijwaarts en kruis één voet eerst voorlangs, dan achterlangs. Draai de heupen en houd de schouders recht."
+        },
+        "course-foulees-bondissantes": {
+          "name": "Loopsprongen",
+          "tip": "Spring van het ene been op het andere, met hoge knie en lange zweeffase. Land op de hele voet, onder u."
+        },
+        "course-pas-sautes": {
+          "name": "Huppelpas",
+          "tip": "Huppel en hef bij elke pas een knie, met de tegenovergestelde arm naar voren. Veer op de voorvoet."
+        },
+        "course-griffe": {
+          "name": "Grijppassen",
+          "tip": "Hef de knie, strek het been en breng de voet achterwaarts naar de grond. Zoek een felle, lichte landing."
+        },
+        "course-jambes-tendues": {
+          "name": "Lopen met gestrekte benen",
+          "tip": "Ga vooruit met bijna gestrekte benen en trek de grond naar achteren. Houd de romp rechtop."
+        },
+        "course-cloche-pied": {
+          "name": "Hinkelen",
+          "tip": "Ga met kleine sprongetjes op één been vooruit en wissel dan van kant. Vang op met een soepele knie."
+        },
+        "course-slalom": {
+          "name": "Slalom tussen pionnen",
+          "tip": "Loop om de markeringen met korte, snelle passen, heupen laag. Zet af met de buitenste voet."
+        },
+        "echelle-agilite": {
+          "name": "Loopladder",
+          "tip": "Zet snel beide voeten in elk vak, op de voorvoet. Een met krijt getekende ladder kan ook."
+        },
+        "course-sur-place": {
+          "name": "Hardlopen op de plaats",
+          "tip": "Loop op de plaats met lichte voeten en actieve armen. Houd de romp rechtop en adem regelmatig."
+        },
+        "tapis-fractionne": {
+          "name": "Intervallen op de loopband",
+          "tip": "Verhoog een minuut de snelheid en ga terug naar een rustige jog. Wacht tot de band vertraagt voor u ontspant."
+        },
+        "tapis-cote": {
+          "name": "Heuveltraining op de loopband",
+          "tip": "Zet de band op 4 tot 6 % helling en loop met kleine passen. Verlaag de helling om te herstellen."
+        },
+        "tapis-marche": {
+          "name": "Wandelen op de loopband",
+          "tip": "Wandel stevig door, blik vooruit en armen vrij. Houd u niet vast aan de stangen."
+        },
+        "tapis-incurve": {
+          "name": "Curved loopband",
+          "tip": "Ga hoger op de ronding lopen om te versnellen, naar achteren om te vertragen. Begin wandelend."
+        },
+        "marche-tranquille": {
+          "name": "Rustig wandelen",
+          "tip": "Wandel in uw eigen tempo, schouders los en blik ver vooruit. Ideaal op rustdagen."
+        },
+        "marche-rapide": {
+          "name": "Stevig wandelen",
+          "tip": "Wandel alsof u te laat bent, met gebogen, zwaaiende armen. U moet kunnen praten, licht buiten adem."
+        },
+        "marche-fractionnee": {
+          "name": "Intervalwandelen",
+          "tip": "Wandel drie minuten heel snel en dan drie minuten langzaam. Vergroot eerst de armzwaai, dan pas de pas."
+        },
+        "marche-digestive": {
+          "name": "Wandeling na de maaltijd",
+          "tip": "Wandel tien tot vijftien minuten met lichte pas, direct na het eten. Probeer niet snel te gaan."
+        },
+        "marche-nordique": {
+          "name": "Nordic walking",
+          "tip": "Plant de stokken achter u en duw door tot de hand opengaat. Houd de romp licht voorover."
+        },
+        "marche-randonnee": {
+          "name": "Wandeltocht",
+          "tip": "Vertrek rustig en houd een gelijkmatige pas aan, ook bergop. Neem water, een tussendoortje en goede schoenen mee."
+        },
+        "marche-lestee": {
+          "name": "Rucking (wandelen met gewicht)",
+          "tip": "Draag een goed aangesnoerde rugzak, in het begin gevuld tot hooguit 10 % van uw gewicht. Houd de rug recht."
+        },
+        "marche-cotes": {
+          "name": "Bergop wandelen",
+          "tip": "Verkort de pas en zet de hele voet neer. Duw met de bilspieren zonder dubbel te klappen."
+        },
+        "marche-athletique": {
+          "name": "Snelwandelen",
+          "tip": "Houd altijd één voet aan de grond en het voorste been gestrekt. Laat de heupen meerollen."
+        },
+        "marche-afghane": {
+          "name": "Afghaans wandelen",
+          "tip": "Adem drie passen in, houd één pas vast, adem drie passen uit, houd één pas vast. Adem door de neus."
+        },
+        "marche-meditative": {
+          "name": "Loopmeditatie",
+          "tip": "Wandel heel langzaam en voel elke stap, van hiel tot tenen. Ga terug naar uw adem als u afdwaalt."
+        },
+        "marche-arriere": {
+          "name": "Achteruit wandelen",
+          "tip": "Wandel achteruit op een vlakke, vrije ondergrond, tenen eerst. Kijk regelmatig achter u."
+        },
+        "marche-sable": {
+          "name": "Wandelen op zand",
+          "tip": "Wandel blootsvoets op nat zand en daarna op los zand voor meer inspanning. Begin met twintig minuten."
+        },
+        "marche-raquettes": {
+          "name": "Sneeuwschoenwandelen",
+          "tip": "Zet de voeten iets uit elkaar en til de knieën goed op. Blijf op de gemarkeerde paden."
+        },
+        "marche-longe-cote": {
+          "name": "Zeewandelen",
+          "tip": "Wandel in zee met het water tot boven uw middel en duw met uw armen. Ga nooit alleen."
+        },
+        "marche-sur-place": {
+          "name": "Wandelen op de plaats",
+          "tip": "Stap op de plaats, hef de knieën en zwaai de armen mee. Perfect voor de televisie."
+        },
+        "marche-genoux-hauts": {
+          "name": "Marcheren met hoge knieën",
+          "tip": "Hef elke knie tot heuphoogte zonder te springen, romp rechtop. Tik de knie aan met de tegenovergestelde hand."
+        },
+        "corde-pieds-alternes": {
+          "name": "Touwtjespringen met wisselpas",
+          "tip": "Wissel van de ene voet op de andere, alsof u op de plaats loopt. Houd de ellebogen dicht bij het lichaam."
+        },
+        "corde-un-pied": {
+          "name": "Touwtjespringen op één been",
+          "tip": "Spring op één been, de andere voet net van de grond, en wissel dan. Maak kleine, soepele sprongetjes."
+        },
+        "corde-boxeur": {
+          "name": "Bokserspas met springtouw",
+          "tip": "Verplaats uw gewicht met een kleine vering van de ene voet op de andere. Blijf los, deze pas vermoeit het minst."
+        },
+        "corde-laterale": {
+          "name": "Zijwaartse sprongen met touw",
+          "tip": "Spring met gesloten voeten rechts en links van een lijn. Houd de schouders recht."
+        },
+        "corde-avant-arriere": {
+          "name": "Voor-achtersprongen met touw",
+          "tip": "Spring met gesloten voeten een klein stukje naar voren en dan naar achteren. Niet verder dan een voetlengte."
+        },
+        "corde-ecart": {
+          "name": "Spreidsprongen met touw",
+          "tip": "Zet bij de ene slag de voeten op schouderbreedte en sluit ze bij de volgende. Spreid niet te ver."
+        },
+        "corde-ciseaux": {
+          "name": "Schaarsprongen met touw",
+          "tip": "Eén voet voor, de andere achter, en wissel bij elke slag. Houd de afstand tussen de voeten klein."
+        },
+        "corde-twist": {
+          "name": "Twistsprongen met touw",
+          "tip": "Draai bij elke sprong de heupen om en om naar links en rechts, schouders recht. Blijf op de voorvoet."
+        },
+        "corde-croisee": {
+          "name": "Criss cross met springtouw",
+          "tip": "Kruis bij de ene slag de onderarmen voor uw buik en open dan weer. Houd de handen laag."
+        },
+        "corde-balancier": {
+          "name": "Side swing met springtouw",
+          "tip": "Zwaai het touw langs de ene en dan de andere kant voor u weer springt. Houd beide handen bij elkaar."
+        },
+        "corde-arriere": {
+          "name": "Achterwaarts touwtjespringen",
+          "tip": "Draai het touw met de polsen naar achteren en spring laag. Houd de handen iets voor u."
+        },
+        "corde-talons-fesses": {
+          "name": "Hakken-billen met springtouw",
+          "tip": "Breng bij elke slag een hiel naar de billen. Houd de knieën omlaag gericht."
+        },
+        "corde-coups-pied": {
+          "name": "Touwtjespringen met beenzwaai",
+          "tip": "Zwaai bij elke sprong een gestrekt been naar voren zonder met de romp te leunen. Voet tot kniehoogte."
+        },
+        "corde-talon-pointe": {
+          "name": "Hak-teen met springtouw",
+          "tip": "Zet bij elke slag eerst een hiel voor en dan een teen achter. Ga langzaam om het ritme te vinden."
+        },
+        "corde-accroupie": {
+          "name": "Touwtjespringen in lage houding",
+          "tip": "Spring met gebogen knieën en rechte rug en blijf laag. Stop zodra uw bovenbenen het niet meer houden."
+        },
+        "corde-course": {
+          "name": "Hardlopen met springtouw",
+          "tip": "Loop vooruit met één slag per twee passen. Kies een vlakke, vrije ondergrond."
+        },
+        "corde-triple-tour": {
+          "name": "Triple unders",
+          "tip": "Spring hoog met aangespannen romp en draai het touw drie keer rond. Beheers eerst lange reeksen double unders."
+        },
+        "corde-lestee": {
+          "name": "Verzwaard springtouw",
+          "tip": "Draai een zwaar touw met schouders en polsen in een traag ritme. Spring laag."
+        },
+        "corde-30-30": {
+          "name": "30/30 touwtjespringen",
+          "tip": "Spring dertig seconden snel en kom dan dertig seconden op adem. Houd hetzelfde ritme tot het einde."
+        },
+        "corde-endurance": {
+          "name": "Duurtraining met springtouw",
+          "tip": "Spring in een rustig ritme en wissel van pas om uit te rusten. Stop even als het touw blijft haken."
+        },
+        "corde-invisible": {
+          "name": "Touwtjespringen zonder touw",
+          "tip": "Spring laag en draai uw polsen als met een echt touw. Ideaal in een appartement."
+        },
+        "velo-balade": {
+          "name": "Fietstochtje",
+          "tip": "Fiets zonder te forceren in een lichte versnelling. Draag een helm en blijf zichtbaar."
+        },
+        "velo-route": {
+          "name": "Wielrennen",
+          "tip": "Trap rond, ongeveer 80 tot 90 omwentelingen per minuut, ellebogen soepel. Drink voor u dorst krijgt."
+        },
+        "velo-vtt": {
+          "name": "Mountainbiken",
+          "tip": "Kom in de afdalingen uit het zadel, armen en knieën soepel. Kijk ver voor uw wiel."
+        },
+        "velo-cotes": {
+          "name": "Klimmen op de fiets",
+          "tip": "Klim zittend, in een gelijkmatig ritme en een lichte versnelling. Herstel tijdens een rustige afdaling."
+        },
+        "velo-electrique": {
+          "name": "Elektrische fiets",
+          "tip": "Zet de ondersteuning op de laagste stand voor een echte inspanning. Rem eerder, de fiets is zwaar."
+        },
+        "velo-bmx": {
+          "name": "BMX op de baan",
+          "tip": "Duw in de kuilen en ontlast op de bulten, armen en benen soepel. Draag een helm en handschoenen."
+        },
+        "trottinette": {
+          "name": "Steppen",
+          "tip": "Zet ver naar achteren af en wissel elke tien duwen van been. Houd het standbeen soepel."
+        },
+        "velo-spinning": {
+          "name": "Spinning",
+          "tip": "Volg de muziek en varieer de weerstand. Houd altijd wat weerstand, zodat u niet in het luchtledige trapt."
+        },
+        "velo-fractionne": {
+          "name": "Fietsintervallen",
+          "tip": "Trap een minuut hard en draai dan de benen los. Blijf zitten, rug lang."
+        },
+        "velo-sprint": {
+          "name": "Fietssprints",
+          "tip": "Trap voluit met flinke weerstand en herstel dan echt. Warm eerst tien minuten op."
+        },
+        "velo-tabata": {
+          "name": "Tabata op de fiets",
+          "tip": "Trap twintig seconden voluit, rust tien seconden, acht keer. Bewaar dit voor dagen dat u fit bent."
+        },
+        "velo-danseuse": {
+          "name": "Staand fietsen",
+          "tip": "Kom uit het zadel, heupen boven de pedalen en handen licht. Verhoog eerst de weerstand."
+        },
+        "velo-couche": {
+          "name": "Ligfietstrainer",
+          "tip": "Druk de rug tegen de leuning en duw met de hiel. Houd de knie aan het einde licht gebogen."
+        },
+        "velo-bras": {
+          "name": "Armfiets",
+          "tip": "Draai de hendels en houd de romp stil. Wissel halverwege van richting."
+        },
+        "rameur-endurance": {
+          "name": "Duurroeien op de roeimachine",
+          "tip": "Houd 18 tot 22 slagen per minuut aan en duw vooral met de benen. Kom twee keer zo langzaam terug."
+        },
+        "rameur-fractionne": {
+          "name": "Roei-intervallen",
+          "tip": "Roei een minuut hard en dan een minuut heel rustig. Houd de rug lang, ook als u moe bent."
+        },
+        "rameur-500": {
+          "name": "Blokken van 500 meter roeien",
+          "tip": "Roei 500 meter in een stevig en gelijkmatig tempo. Noteer uw tijd om die de volgende keer te verbeteren."
+        },
+        "rameur-sprint": {
+          "name": "Roeisprints",
+          "tip": "Trek vanaf de start snel en krachtig, benen eerst. Herstel door rustig te roeien."
+        },
+        "elliptique-arriere": {
+          "name": "Achteruit op de crosstrainer",
+          "tip": "Trap achteruit, knieën licht gebogen en romp rechtop. Verlaag de weerstand om te beginnen."
+        },
+        "elliptique-fractionne": {
+          "name": "Intervallen op de crosstrainer",
+          "tip": "Versnel een minuut en duw mee met de armen, ontspan dan. Houd de hielen op de pedalen."
+        },
+        "escalier-fractionne": {
+          "name": "Intervallen op de stairmaster",
+          "tip": "Klim snel zonder op de stangen te steunen en vertraag dan. Zet de hele voet op de trede."
+        },
+        "ski-ergometre-fractionne": {
+          "name": "SkiErg-intervallen",
+          "tip": "Trek hard terwijl u in de heupen buigt en ontspan dan. Laat de armen zonder schokken omhoogkomen."
+        },
+        "grimpeur-vertical": {
+          "name": "Verticale klimmachine",
+          "tip": "Klim met tegenovergestelde arm en been in grote, gelijkmatige bewegingen. Houd de romp dicht bij het toestel."
+        },
+        "velo-air-fractionne": {
+          "name": "Air bike-intervallen",
+          "tip": "Duw, trek en trap voluit en draai dan rustig uit. Begin de eerste op 80 %."
+        },
+        "mini-stepper": {
+          "name": "Ministepper",
+          "tip": "Duw met de hele voet, romp rechtop, zonder de knie op slot te zetten. Houd een gelijkmatig ritme."
+        },
+        "step-base": {
+          "name": "Step: basispas",
+          "tip": "Stap met de ene en dan de andere voet op en in dezelfde volgorde af. Zet de hele voet op de step."
+        },
+        "step-genou": {
+          "name": "Step: knieheffen",
+          "tip": "Stap op de step en hef de andere knie tot heuphoogte. Wissel halverwege van been."
+        },
+        "step-lateral": {
+          "name": "Step: zijwaarts oversteken",
+          "tip": "Stap zijwaarts over de step, de ene voet na de andere. Houd de knieën soepel."
+        },
+        "step-rapide": {
+          "name": "Step: snel op en af",
+          "tip": "Stap met kleine, snelle passen op en af, armen actief. Kijk naar de step om niet te missen."
+        },
+        "step-touches": {
+          "name": "Step: toe taps",
+          "tip": "Tik al huppelend de rand van de step aan met de ene teen en dan de andere. Blijf licht."
+        },
+        "trampoline-rebonds": {
+          "name": "Veren op de minitrampoline",
+          "tip": "Duw de voeten omlaag in plaats van hoog te springen. Houd de knieën soepel en de buik aangespannen."
+        },
+        "trampoline-course": {
+          "name": "Hardlopen op de minitrampoline",
+          "tip": "Loop op de plaats in het midden van het springdoek, knieën omhoog. Kijk recht vooruit."
+        },
+        "hula-hoop": {
+          "name": "Hoelahoepen",
+          "tip": "Zet één voet voor de andere en beweeg het bekken van voor naar achter. Wissel elke set van richting."
+        },
+        "danse-cardio": {
+          "name": "Cardiodance",
+          "tip": "Zet uw muziek op en combineer zijpassen, draaien en armen omhoog. Blijf bewegen tussen twee nummers."
+        },
+        "danse-latine": {
+          "name": "Latin dance",
+          "tip": "Wissel salsa- en merenguepassen af, met losse heupen en levendige armen. Buig de knieën altijd een beetje."
+        },
+        "pas-touches": {
+          "name": "Zijwaartse tikpas (step touch)",
+          "tip": "Zet een stap opzij, sluit de andere voet aan en ga terug. Zwaai de armen mee om het tempo op te voeren."
+        },
+        "jacks-sans-saut": {
+          "name": "Jumping jacks zonder sprong",
+          "tip": "Zet één been tegelijk opzij terwijl u de armen heft. Zacht voor de knieën en stil voor de buren."
+        },
+        "jacks-avant": {
+          "name": "Jumping jacks met armen voor",
+          "tip": "Spring in spreidstand, open de armen op schouderhoogte en sluit ze dan voor u."
+        },
+        "jacks-croises": {
+          "name": "Gekruiste jumping jacks",
+          "tip": "Spring open en kruis dan armen en benen. Wissel telkens welke voet voor komt."
+        },
+        "jacks-squat": {
+          "name": "Squat jacks",
+          "tip": "Spring in spreidstand en zak in een squat, kom dan weer rechtop. Houd de knieën naar buiten."
+        },
+        "petits-pas-rapides": {
+          "name": "Snelle voetjes (fast feet)",
+          "tip": "Trappel zo snel mogelijk, knieën gebogen en heupen laag. Blijf op de voorvoet."
+        },
+        "sauts-ski": {
+          "name": "Skiërssprongen",
+          "tip": "Spring met gesloten voeten van de ene kant naar de andere, knieën gebogen. Vang geluidloos op."
+        },
+        "sauts-avant-arriere": {
+          "name": "Voor-achtersprongen",
+          "tip": "Spring met gesloten voeten voor en achter een lijn. Maak kleine, snelle sprongen."
+        },
+        "sauts-genoux-poitrine": {
+          "name": "Tuck jumps",
+          "tip": "Spring, trek de knieën naar de borst en land zacht. Stop als u zwaar neerkomt."
+        },
+        "sauts-demi-tour": {
+          "name": "180 graden-sprongen",
+          "tip": "Buig, spring en draai 180 graden, en dan terug de andere kant op. Stabiliseer elke landing."
+        },
+        "sauts-ciseaux": {
+          "name": "Schaarsprongen",
+          "tip": "Zet al huppelend om en om een voet voor en een voet achter, armen tegengesteld. Houd de knieën soepel."
+        },
+        "sauts-grenouille": {
+          "name": "Kikkersprongen",
+          "tip": "Zak met de handen naar de grond en spring dan naar voren. Land met de hielen op de grond, rug lang."
+        },
+        "sprawl": {
+          "name": "Sprawl",
+          "tip": "Zet de handen neer, werp de voeten naar achteren in plank en kom overeind zonder push-up. Houd de buik aangespannen."
+        },
+        "genou-tire": {
+          "name": "Staande knee drive",
+          "tip": "Stap achteruit in een lunge, armen gestrekt omhoog, trek dan knie en handen naar elkaar. Wissel halverwege van kant."
+        },
+        "genou-coude-debout": {
+          "name": "Staand knie naar elleboog",
+          "tip": "Breng een knie naar de tegenovergestelde elleboog en draai de romp mee. Houd de rug recht."
+        },
+        "toucher-pied-sautille": {
+          "name": "Huppelende voettikken",
+          "tip": "Huppel en tik voor u uw voet aan met de tegenovergestelde hand. Breng de voet omhoog in plaats van te bukken."
+        },
+        "talons-devant": {
+          "name": "Hakken voor",
+          "tip": "Zet een hiel voor, dan de andere, en duw de armen mee. Houd de romp rechtop en lach op het ritme."
+        },
+        "patineur-sans-saut": {
+          "name": "Schaatspas zonder sprong",
+          "tip": "Zet een grote stap opzij en kruis het andere been erachter. Zwaai de armen als een schaatser."
+        },
+        "squat-coups-poing": {
+          "name": "Squat met stoten",
+          "tip": "Zak in een squat, kom omhoog en stoot rechts-links voor u. Houd de ellebogen soepel."
+        },
+        "uppercuts": {
+          "name": "Snelle uppercuts",
+          "tip": "Stoot van onder naar boven en draai de heupen mee, knieën soepel. Houd de andere hand bij de kin."
+        },
+        "esquives-boxe": {
+          "name": "Ontwijken bij het boksen",
+          "tip": "Buig de benen en breng het hoofd van rechts naar links onder een denkbeeldig touw door. Houd de handen hoog."
+        },
+        "kick-boxing-vide": {
+          "name": "Schaduwkickboksen",
+          "tip": "Rijg twee stoten en een trap aaneen en neem weer positie in. Beheers elke slag, zonder het gewricht te laten klappen."
+        },
+        "coups-pied-avant": {
+          "name": "Front kicks",
+          "tip": "Hef de knie en strek het been voor u, dekking hoog. Wissel van been zonder achterover te leunen."
+        },
+        "nage-crawl": {
+          "name": "Borstcrawl",
+          "tip": "Strek de arm ver naar voren en draai het lichaam om te ademen. Blaas doorlopend uit in het water."
+        },
+        "nage-brasse": {
+          "name": "Schoolslag",
+          "tip": "Trek, adem, stoot met de benen en glijd dan. Breng het hoofd in het water om de nek te sparen."
+        },
+        "nage-dos": {
+          "name": "Rugcrawl",
+          "tip": "Houd de heupen hoog en kijk naar het plafond. Laat de hand met de pink eerst in het water gaan."
+        },
+        "nage-papillon": {
+          "name": "Vlinderslag",
+          "tip": "Golf vanuit de borst, twee beenslagen per armslag. Zwem korte, goed uitgevoerde baantjes."
+        },
+        "nage-quatre-nages": {
+          "name": "Wisselslag",
+          "tip": "Zwem na elkaar vlinderslag, rugslag, schoolslag en crawl, elk één baan. Spaar krachten voor de crawl."
+        },
+        "nage-fractionne": {
+          "name": "Zwemintervallen",
+          "tip": "Zwem een of twee baantjes in stevig tempo en rust aan de kant. Houd een mooie techniek."
+        },
+        "nage-battements-planche": {
+          "name": "Beenslag met zwemplankje",
+          "tip": "Houd het plankje met gestrekte armen vast en sla vanuit de heupen, enkels soepel. Buig de knieën niet te veel."
+        },
+        "nage-pull-buoy": {
+          "name": "Crawl met pullbuoy",
+          "tip": "Klem de drijver tussen de dijen en zwem alleen met de armen. Trek het water door tot aan de heup."
+        },
+        "nage-palmes": {
+          "name": "Crawl met zwemvliezen",
+          "tip": "Sla met kleine, gelijkmatige bewegingen vanuit de heupen. Beperk de duur om de enkels te sparen."
+        },
+        "nage-ondulations": {
+          "name": "Dolfijnbeenslag onder water",
+          "tip": "Armen gestrekt vooruit, golf van het bekken tot de gesloten voeten. Kom boven om te ademen zodra het nodig is."
+        },
+        "nage-sur-place": {
+          "name": "Watertrappelen",
+          "tip": "Blijf verticaal, hoofd boven water, met schoolslagbenen en wrikkende armen. Blijf dicht bij de kant."
+        },
+        "nage-eau-libre": {
+          "name": "Openwaterzwemmen",
+          "tip": "Kijk om de zes ademhalingen op om u te oriënteren. Vertrek nooit alleen en neem een zichtbare boei mee."
+        },
+        "aqua-course": {
+          "name": "Aquajoggen",
+          "tip": "Loop in diep water met een gordel, romp rechtop. Ideaal om fit te blijven zonder schokken."
+        },
+        "aqua-marche": {
+          "name": "Wandelen in water",
+          "tip": "Wandel met grote passen in water tot borsthoogte. Duw het water weg met open handen."
+        },
+        "aqua-jacks": {
+          "name": "Jumping jacks in het water",
+          "tip": "Open en sluit armen en benen onder water, tegen de weerstand in. Houd de schouders onder water."
+        },
+        "aqua-genoux": {
+          "name": "Knieheffen in het water",
+          "tip": "Hef de knieën om en om, rug recht, en duw het water weg met uw handen."
+        },
+        "aqua-battements-bord": {
+          "name": "Beenslag aan de kant",
+          "tip": "Houd de kant vast, lichaam gestrekt, en sla met bijna gestrekte benen. Houd de buik aangespannen."
+        },
+        "aqua-velo": {
+          "name": "Aquabiken",
+          "tip": "Fiets in het water, rug recht en handen licht op het stuur. Versnel om de weerstand te verhogen."
+        },
+        "roller": {
+          "name": "Skeeleren",
+          "tip": "Zet zijwaarts af met gebogen knieën en glijd op één voet. Draag een helm en beschermers."
+        },
+        "patin-glace": {
+          "name": "Schaatsen",
+          "tip": "Buig de knieën en zet met het ijzer naar buiten af. Houd de armen voor u voor het evenwicht."
+        },
+        "ski-fond-classique": {
+          "name": "Langlaufen klassieke stijl",
+          "tip": "Zet af met één been en de tegenovergestelde stok en glijd dan. Houd enkels en knieën gebogen."
+        },
+        "ski-fond-patinage": {
+          "name": "Langlaufen schaatsstijl",
+          "tip": "Zet af met de ski's in V-vorm en plant beide stokken tegelijk. Glijd lang op elke ski."
+        },
+        "ski-randonnee": {
+          "name": "Toerskiën",
+          "tip": "Schuif de ski vooruit zonder hem op te tillen, in een tempo waarbij u kunt praten. Controleer altijd het lawinegevaar."
+        },
+        "aviron": {
+          "name": "Roeien op het water",
+          "tip": "Duw met de benen, open de rug en trek dan met de armen. Kom langzaam terug naar voren."
+        },
+        "kayak": {
+          "name": "Kajakken",
+          "tip": "Steek de peddel bij de voeten in en draai de romp in plaats van met de armen te trekken. Draag een zwemvest."
+        },
+        "paddle": {
+          "name": "Suppen",
+          "tip": "Houd de knieën soepel en de blik op de horizon. Trek met buik en rug, armen bijna gestrekt."
         }
       },
       "muscle_pectoraux": "Borst",
@@ -5743,6 +6391,10 @@
       "equip_elastique": "Weerstandsband(en)",
       "equip_sac": "Bokszak",
       "equip_corde": "Springtouw",
+      "equip_exterieur": "Buiten",
+      "equip_piscine": "Zwembad",
+      "equip_velo": "Fiets",
+      "equip_accessoire": "Klein materiaal",
       "pf2_step": "Stap {{n}} van {{total}}",
       "pf2_next": "Doorgaan",
       "pf2_back": "Terug",
@@ -6185,6 +6837,7 @@
       "prog_level": "Niveau {{n}} van {{m}}",
       "prog_nextKg": "Volgende stap: +{{kg}} kg",
       "prog_nextSecs": "Volgende stap: +{{n}} s",
+      "prog_nextDuree": "Volgende stap: +{{duree}}",
       "prog_nextReps": "Volgende stap: één herhaling meer",
       "prog_weekRamp": "Opbouwweek {{n}}",
       "prog_weekDeload": "Lichte week",
@@ -6452,6 +7105,7 @@
       "mp_rapSeance": "Training van vandaag",
       "mp_rapSeanceAide": "Op trainingsdagen, voor uw gebruikelijke tijd",
       "mp_reposAide": "Auto: de aanbevolen rust per oefening. Rust die bij een oefening in het programma is ingesteld, gaat voor.",
+      "mp_animGrp": "Animaties",
       "mp_reposGrp": "Standaardrust",
       "mp_reposIso": "Isolatieoefeningen",
       "mp_reposPoly": "Samengestelde oefeningen",

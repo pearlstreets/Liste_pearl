@@ -258,7 +258,7 @@ export default function ExercisePicker({
                 <ExerciseTile
                   exId={x.ex.id}
                   nom={x.name}
-                  detail={t(`muscu.equip_${x.ex.equip}`)}
+                  detail={t(`muscu.equip_${x.ex.lieu || x.ex.equip}`)}
                   onVoir={() => setFiche(x.ex.id)}
                   action={{
                     ton: fait ? 'fait' : 'ajouter',
@@ -283,7 +283,7 @@ export default function ExercisePicker({
             ex={x.ex}
             name={x.name}
             muscle={muscleName(x.ex.muscle)}
-            equip={t(`muscu.equip_${x.ex.equip}`)}
+            equip={t(`muscu.equip_${x.ex.lieu || x.ex.equip}`)}
             onPress={pick}
             browse={browse}
           />

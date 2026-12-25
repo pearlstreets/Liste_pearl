@@ -9,6 +9,7 @@ import Bouton from './Bouton';
 import { useMuscu } from '../muscu/MuscuContext';
 import useT from '../useT';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
+import { dureeLongue, texteDuree } from '../../../lib/menus/muscuDuree';
 import { creerAnnulationFermeture } from '../../../lib/menus/muscuAnnulerFermeture';
 import {
   addToProgram,
@@ -308,10 +309,12 @@ export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
                         {nom(x.exerciceId)}
                       </Text>
                       <Text style={[s.meta, { flexShrink: 0, fontVariant: ['tabular-nums'] }]} numberOfLines={1}>
-                        {t(ex.unit === 'sec' ? 'demander.seriesSec' : 'demander.series', {
-                          series: x.series,
-                          reps: x.reps,
-                        })}
+                        {ex.unit === 'sec' && dureeLongue(x.reps)
+                          ? `${x.series} x ${texteDuree(t, x.reps)}`
+                          : t(ex.unit === 'sec' ? 'demander.seriesSec' : 'demander.series', {
+                              series: x.series,
+                              reps: x.reps,
+                            })}
                       </Text>
                     </TouchableOpacity>
                   );
@@ -335,7 +338,7 @@ export default function LignesMuscu({ actions, fait, marquerFait, onVoir }) {
         if (!ex) return null;
         const cle = `${a.type}|${a.ancienId || ''}|${id}`;
         const ok = !!fait[cle];
-        const sousTitre = [mu.muscleName(ex.muscle), t(`muscu.equip_${ex.equip}`)]
+        const sousTitre = [mu.muscleName(ex.muscle), t(`muscu.equip_${ex.lieu || ex.equip}`)]
           .filter(Boolean)
           .join(' · ');
         const jourFixe =

@@ -5718,6 +5718,654 @@
         "yoga-salutation-lune": {
           "name": "Salutation à la lune",
           "tip": "Enchaînez doucement étirements latéraux, déesse, triangle et fentes d'un côté puis de l'autre. Gardez un rythme lent, sans rebonds."
+        },
+        "course-footing": {
+          "name": "Footing en endurance",
+          "tip": "Courez à une allure où vous pouvez parler sans être essoufflé. Raccourcissez la foulée plutôt que d'accélérer."
+        },
+        "course-recuperation": {
+          "name": "Footing de récupération",
+          "tip": "Trottinez très lentement, le lendemain d'une séance dure. Marchez dès que vous vous sentez essoufflé."
+        },
+        "course-sortie-longue": {
+          "name": "Sortie longue",
+          "tip": "Gardez une allure facile du début à la fin et buvez régulièrement. Allongez de dix minutes par semaine au plus."
+        },
+        "course-marche": {
+          "name": "Marche et course alternées",
+          "tip": "Trottinez doucement, puis marchez pendant le repos. C'est la meilleure façon de débuter la course."
+        },
+        "course-tempo": {
+          "name": "Course tempo",
+          "tip": "Tenez une allure soutenue mais régulière, où vous ne dites que quelques mots. Échauffez-vous dix minutes avant."
+        },
+        "course-seuil": {
+          "name": "Fractionné au seuil",
+          "tip": "Courez vite sans finir épuisé, puis trottinez pendant le repos. Gardez la même allure sur chaque bloc."
+        },
+        "course-progressive": {
+          "name": "Course progressive",
+          "tip": "Partez très tranquillement et accélérez un peu toutes les dix minutes. Ne démarrez pas trop vite."
+        },
+        "course-fartlek": {
+          "name": "Fartlek",
+          "tip": "Jouez avec l'allure : accélérez jusqu'à un arbre ou un virage, puis ralentissez. Restez souple et relâché."
+        },
+        "course-30-30": {
+          "name": "Fractionné 30/30",
+          "tip": "Courez vite trente secondes, puis trottinez trente secondes. Partez à une allure que vous tiendrez jusqu'au bout."
+        },
+        "course-fractionne-court": {
+          "name": "Fractionné une minute",
+          "tip": "Courez vite une minute, puis récupérez en trottinant. Gardez le buste droit quand la fatigue arrive."
+        },
+        "course-fractionne-long": {
+          "name": "Fractionné long",
+          "tip": "Courez à une allure forte mais régulière, puis trottinez deux minutes. Ne partez pas trop vite sur le premier."
+        },
+        "course-pyramide": {
+          "name": "Fractionné en pyramide",
+          "tip": "Courez vite 1, 2, 3, 2 puis 1 minute, avec autant de trot entre chaque. Gardez de l'énergie pour la fin."
+        },
+        "course-allure-10k": {
+          "name": "Allure 10 km",
+          "tip": "Courez à l'allure visée sur 10 km, foulée régulière et épaules basses. Récupérez en trottinant."
+        },
+        "course-allure-semi": {
+          "name": "Allure semi-marathon",
+          "tip": "Installez-vous à l'allure visée le jour du semi et tenez-la. Trottinez trois minutes entre les deux blocs."
+        },
+        "course-allure-marathon": {
+          "name": "Allure marathon",
+          "tip": "Courez à l'allure visée sur marathon, sans jamais forcer. Entraînez-vous aussi à boire en courant."
+        },
+        "course-lignes-droites": {
+          "name": "Lignes droites en accélération",
+          "tip": "Accélérez peu à peu jusqu'à une allure rapide, puis laissez-vous ralentir. Restez grand et relâché."
+        },
+        "course-cotes-courtes": {
+          "name": "Côtes courtes",
+          "tip": "Montez vite, genoux hauts et bras actifs, puis redescendez en marchant. Penchez tout le corps, pas seulement le buste."
+        },
+        "course-cotes-longues": {
+          "name": "Côtes longues",
+          "tip": "Montez à un effort régulier avec une foulée courte. Redescendez doucement pour récupérer."
+        },
+        "course-sprint-cote": {
+          "name": "Sprint en côte",
+          "tip": "Poussez à fond sur une pente raide, bras puissants, puis récupérez complètement. Soyez bien échauffé."
+        },
+        "course-descente": {
+          "name": "Course en descente",
+          "tip": "Raccourcissez la foulée et posez le pied sous vous. Évitez de freiner avec le talon loin devant."
+        },
+        "course-trail": {
+          "name": "Trail en nature",
+          "tip": "Regardez trois pas devant vous et levez bien les pieds. Marchez dans les montées raides, c'est normal."
+        },
+        "course-sable": {
+          "name": "Course sur sable",
+          "tip": "Courez à petits pas près de l'eau, là où le sable est dur. Commencez court, les mollets travaillent beaucoup."
+        },
+        "course-orientation": {
+          "name": "Course d'orientation",
+          "tip": "Lisez la carte en trottinant et ralentissez avant chaque balise. Emportez de l'eau et votre téléphone."
+        },
+        "course-chien": {
+          "name": "Course avec votre chien",
+          "tip": "Gardez une laisse souple à la taille et laissez votre chien fixer des pauses. Évitez les heures chaudes."
+        },
+        "course-tours-piste": {
+          "name": "Tours de piste",
+          "tip": "Courez chaque tour dans le même temps, puis récupérez en marchant. Restez à la corde dans les virages."
+        },
+        "course-arriere": {
+          "name": "Course arrière",
+          "tip": "Courez en arrière à petits pas, buste un peu penché en avant. Choisissez un sol plat et regardez par-dessus l'épaule."
+        },
+        "course-pas-chasses": {
+          "name": "Pas chassés",
+          "tip": "Déplacez-vous de côté sans croiser les pieds, hanches basses. Changez de sens à chaque série."
+        },
+        "course-pas-croises": {
+          "name": "Pas croisés (carioca)",
+          "tip": "Avancez de côté en croisant un pied devant, puis derrière. Tournez les hanches et gardez les épaules de face."
+        },
+        "course-foulees-bondissantes": {
+          "name": "Foulées bondissantes",
+          "tip": "Bondissez d'une jambe sur l'autre, genou haut et grande suspension. Atterrissez pied à plat, sous vous."
+        },
+        "course-pas-sautes": {
+          "name": "Pas sautillés",
+          "tip": "Sautillez en montant un genou à chaque pas, bras opposé en avant. Rebondissez sur l'avant du pied."
+        },
+        "course-griffe": {
+          "name": "Griffés",
+          "tip": "Montez le genou, dépliez la jambe, puis ramenez le pied au sol vers l'arrière. Cherchez un appui vif et léger."
+        },
+        "course-jambes-tendues": {
+          "name": "Course jambes tendues",
+          "tip": "Avancez jambes presque tendues en tirant le sol vers l'arrière. Gardez le buste droit."
+        },
+        "course-cloche-pied": {
+          "name": "Cloche-pied",
+          "tip": "Avancez sur une seule jambe par petits bonds, puis changez de côté. Amortissez genou souple."
+        },
+        "course-slalom": {
+          "name": "Slalom entre des plots",
+          "tip": "Contournez les repères à petits appuis rapides, hanches basses. Poussez sur le pied extérieur."
+        },
+        "echelle-agilite": {
+          "name": "Échelle d'agilité",
+          "tip": "Posez vite les deux pieds dans chaque case, sur l'avant du pied. Une échelle dessinée à la craie convient aussi."
+        },
+        "course-sur-place": {
+          "name": "Course sur place",
+          "tip": "Courez sur place, pieds légers et bras actifs. Gardez le buste droit et respirez régulièrement."
+        },
+        "tapis-fractionne": {
+          "name": "Fractionné sur tapis",
+          "tip": "Montez la vitesse une minute, puis redescendez à un trot facile. Attendez que le tapis ralentisse avant de vous relâcher."
+        },
+        "tapis-cote": {
+          "name": "Course en côte sur tapis",
+          "tip": "Inclinez le tapis de 4 à 6 % et courez à petites foulées. Baissez la pente pour récupérer."
+        },
+        "tapis-marche": {
+          "name": "Marche sur tapis",
+          "tip": "Marchez d'un bon pas, regard devant vous et bras libres. Ne vous tenez pas aux barres."
+        },
+        "tapis-incurve": {
+          "name": "Tapis incurvé",
+          "tip": "Avancez vers le haut de la courbe pour accélérer, reculez pour ralentir. Commencez en marchant."
+        },
+        "marche-tranquille": {
+          "name": "Marche tranquille",
+          "tip": "Marchez à votre rythme, épaules relâchées et regard loin devant. Idéal les jours de repos."
+        },
+        "marche-rapide": {
+          "name": "Marche rapide",
+          "tip": "Marchez comme si vous étiez en retard, bras pliés qui balancent. Vous devez parler avec un léger essoufflement."
+        },
+        "marche-fractionnee": {
+          "name": "Marche fractionnée",
+          "tip": "Marchez très vite trois minutes, puis lentement trois minutes. Allongez les bras avant d'allonger le pas."
+        },
+        "marche-digestive": {
+          "name": "Marche après le repas",
+          "tip": "Marchez dix à quinze minutes, d'un pas léger, juste après avoir mangé. Ne cherchez pas à aller vite."
+        },
+        "marche-nordique": {
+          "name": "Marche nordique",
+          "tip": "Plantez les bâtons derrière vous et poussez jusqu'à la main ouverte. Gardez le buste légèrement penché."
+        },
+        "marche-randonnee": {
+          "name": "Randonnée",
+          "tip": "Partez doucement et gardez un pas régulier, même en montée. Prenez de l'eau, un en-cas et de bonnes chaussures."
+        },
+        "marche-lestee": {
+          "name": "Marche lestée (rucking)",
+          "tip": "Portez un sac bien serré, chargé à 10 % de votre poids au plus au début. Gardez le dos droit."
+        },
+        "marche-cotes": {
+          "name": "Marche en côte",
+          "tip": "Raccourcissez le pas et posez tout le pied. Poussez avec les fessiers sans vous plier en deux."
+        },
+        "marche-athletique": {
+          "name": "Marche athlétique",
+          "tip": "Gardez toujours un pied au sol et la jambe avant tendue. Laissez les hanches rouler."
+        },
+        "marche-afghane": {
+          "name": "Marche afghane",
+          "tip": "Inspirez sur trois pas, retenez un pas, expirez sur trois pas, retenez un pas. Respirez par le nez."
+        },
+        "marche-meditative": {
+          "name": "Marche méditative",
+          "tip": "Marchez très lentement en sentant chaque appui, du talon aux orteils. Revenez à la respiration quand l'esprit part."
+        },
+        "marche-arriere": {
+          "name": "Marche arrière",
+          "tip": "Marchez en arrière sur un sol plat et dégagé, orteils d'abord. Regardez régulièrement derrière vous."
+        },
+        "marche-sable": {
+          "name": "Marche sur sable",
+          "tip": "Marchez pieds nus sur le sable humide, puis sur le sable mou pour plus d'effort. Commencez par vingt minutes."
+        },
+        "marche-raquettes": {
+          "name": "Raquettes à neige",
+          "tip": "Écartez un peu les pieds et levez bien les genoux. Restez sur les sentiers balisés."
+        },
+        "marche-longe-cote": {
+          "name": "Longe-côte",
+          "tip": "Marchez dans la mer, de l'eau jusqu'au-dessus de la taille, en poussant avec les bras. N'y allez jamais seul."
+        },
+        "marche-sur-place": {
+          "name": "Marche sur place",
+          "tip": "Marchez sur place en montant les genoux et en balançant les bras. Parfait devant la télévision."
+        },
+        "marche-genoux-hauts": {
+          "name": "Marche genoux hauts",
+          "tip": "Montez chaque genou à hauteur de hanche sans sauter, buste droit. Touchez le genou avec la main opposée."
+        },
+        "corde-pieds-alternes": {
+          "name": "Corde pieds alternés",
+          "tip": "Passez d'un pied à l'autre comme en courant sur place. Gardez les coudes près du corps."
+        },
+        "corde-un-pied": {
+          "name": "Corde sur un pied",
+          "tip": "Sautez sur une jambe, l'autre pied juste décollé, puis changez. Faites de petits sauts souples."
+        },
+        "corde-boxeur": {
+          "name": "Pas du boxeur à la corde",
+          "tip": "Passez le poids d'un pied à l'autre avec un petit rebond. Restez relâché, c'est le pas qui fatigue le moins."
+        },
+        "corde-laterale": {
+          "name": "Corde sauts latéraux",
+          "tip": "Sautez à droite puis à gauche d'une ligne, pieds joints. Gardez les épaules de face."
+        },
+        "corde-avant-arriere": {
+          "name": "Corde avant-arrière",
+          "tip": "Sautez un petit pas en avant, puis en arrière, pieds joints. Ne dépassez pas une longueur de pied."
+        },
+        "corde-ecart": {
+          "name": "Corde jambes écartées",
+          "tip": "Ouvrez les pieds à largeur d'épaules sur un tour, refermez sur le suivant. Ne les écartez pas trop."
+        },
+        "corde-ciseaux": {
+          "name": "Corde en ciseaux",
+          "tip": "Un pied devant, l'autre derrière, et inversez à chaque tour. Gardez un petit écart entre les pieds."
+        },
+        "corde-twist": {
+          "name": "Corde en twist",
+          "tip": "Tournez les hanches d'un côté puis de l'autre à chaque saut, épaules de face. Restez sur l'avant du pied."
+        },
+        "corde-croisee": {
+          "name": "Corde bras croisés",
+          "tip": "Croisez les avant-bras devant le ventre sur un tour, puis ouvrez. Gardez les mains basses."
+        },
+        "corde-balancier": {
+          "name": "Corde balancier latéral",
+          "tip": "Faites passer la corde d'un côté, puis de l'autre, avant de resauter. Gardez les deux mains ensemble."
+        },
+        "corde-arriere": {
+          "name": "Corde en arrière",
+          "tip": "Tournez la corde vers l'arrière avec les poignets, sauts bas. Gardez les mains un peu devant vous."
+        },
+        "corde-talons-fesses": {
+          "name": "Corde talons-fesses",
+          "tip": "Ramenez un talon vers les fesses à chaque tour. Gardez les genoux vers le bas."
+        },
+        "corde-coups-pied": {
+          "name": "Corde coups de pied avant",
+          "tip": "Lancez une jambe tendue devant à chaque saut, sans pencher le buste. Montez le pied à hauteur de genou."
+        },
+        "corde-talon-pointe": {
+          "name": "Corde talon-pointe",
+          "tip": "Posez un talon devant, puis une pointe derrière, à chaque tour. Allez lentement pour trouver le rythme."
+        },
+        "corde-accroupie": {
+          "name": "Corde en position basse",
+          "tip": "Sautez genoux fléchis, dos droit, en restant bas. Arrêtez dès que les cuisses ne tiennent plus."
+        },
+        "corde-course": {
+          "name": "Course à la corde",
+          "tip": "Avancez en courant, un tour de corde toutes les deux foulées. Choisissez un sol plat et dégagé."
+        },
+        "corde-triple-tour": {
+          "name": "Triple under à la corde",
+          "tip": "Sautez haut, corps gainé, et passez la corde trois fois. Maîtrisez d'abord de longues séries de doubles."
+        },
+        "corde-lestee": {
+          "name": "Corde lestée",
+          "tip": "Tournez une corde lourde avec les épaules et les poignets, à un rythme lent. Gardez les sauts bas."
+        },
+        "corde-30-30": {
+          "name": "Corde 30/30",
+          "tip": "Sautez vite trente secondes, puis soufflez trente secondes. Gardez le même rythme jusqu'à la fin."
+        },
+        "corde-endurance": {
+          "name": "Corde en endurance",
+          "tip": "Sautez à un rythme facile et changez de pas pour vous reposer. Arrêtez-vous un instant si la corde accroche."
+        },
+        "corde-invisible": {
+          "name": "Corde à sauter sans corde",
+          "tip": "Sautez bas et tournez les poignets comme avec une vraie corde. Idéal en appartement."
+        },
+        "velo-balade": {
+          "name": "Balade à vélo",
+          "tip": "Roulez sans forcer, sur un petit braquet. Mettez un casque et restez visible."
+        },
+        "velo-route": {
+          "name": "Vélo de route",
+          "tip": "Pédalez rond, autour de 80 à 90 tours par minute, coudes souples. Buvez avant d'avoir soif."
+        },
+        "velo-vtt": {
+          "name": "VTT",
+          "tip": "Levez-vous de la selle dans les descentes, bras et genoux souples. Regardez loin devant la roue."
+        },
+        "velo-cotes": {
+          "name": "Côtes à vélo",
+          "tip": "Montez assis, à un rythme régulier, sur un braquet facile. Récupérez en descendant doucement."
+        },
+        "velo-electrique": {
+          "name": "Vélo électrique",
+          "tip": "Réglez l'assistance au plus bas pour garder un vrai effort. Freinez plus tôt, le vélo est lourd."
+        },
+        "velo-bmx": {
+          "name": "BMX sur piste",
+          "tip": "Poussez dans les creux et allégez-vous sur les bosses, bras et jambes souples. Portez casque et gants."
+        },
+        "trottinette": {
+          "name": "Trottinette sans moteur",
+          "tip": "Poussez loin derrière vous et changez de jambe toutes les dix poussées. Gardez le genou d'appui souple."
+        },
+        "velo-spinning": {
+          "name": "Vélo de spinning",
+          "tip": "Suivez la musique et variez la résistance. Gardez toujours un peu de charge pour ne pas tourner à vide."
+        },
+        "velo-fractionne": {
+          "name": "Fractionné à vélo",
+          "tip": "Pédalez fort une minute, puis tournez les jambes sans forcer. Restez assis, dos long."
+        },
+        "velo-sprint": {
+          "name": "Sprints à vélo",
+          "tip": "Pédalez à fond avec une bonne résistance, puis récupérez vraiment. Échauffez-vous dix minutes avant."
+        },
+        "velo-tabata": {
+          "name": "Tabata à vélo",
+          "tip": "Pédalez à fond vingt secondes, soufflez dix secondes, huit fois. Réservez-le aux jours où vous êtes en forme."
+        },
+        "velo-danseuse": {
+          "name": "Vélo en danseuse",
+          "tip": "Levez-vous de la selle, hanches au-dessus des pédales et mains légères. Augmentez la résistance avant."
+        },
+        "velo-couche": {
+          "name": "Vélo semi-allongé",
+          "tip": "Calez le dos au dossier et poussez par le talon. Gardez le genou un peu plié en bout de course."
+        },
+        "velo-bras": {
+          "name": "Vélo à bras",
+          "tip": "Tournez les manivelles en gardant le buste immobile. Changez de sens à mi-temps."
+        },
+        "rameur-endurance": {
+          "name": "Rameur en endurance",
+          "tip": "Gardez 18 à 22 coups par minute et poussez surtout avec les jambes. Revenez deux fois plus lentement."
+        },
+        "rameur-fractionne": {
+          "name": "Fractionné au rameur",
+          "tip": "Ramez fort une minute, puis très doucement une minute. Gardez le dos long même fatigué."
+        },
+        "rameur-500": {
+          "name": "Blocs de 500 mètres au rameur",
+          "tip": "Ramez 500 mètres à une allure forte et égale. Notez votre temps pour le battre la fois suivante."
+        },
+        "rameur-sprint": {
+          "name": "Sprints au rameur",
+          "tip": "Tirez vite et fort dès le départ, jambes d'abord. Récupérez en ramant sans forcer."
+        },
+        "elliptique-arriere": {
+          "name": "Elliptique en arrière",
+          "tip": "Pédalez en arrière, genoux un peu fléchis et buste droit. Baissez la résistance pour commencer."
+        },
+        "elliptique-fractionne": {
+          "name": "Fractionné à l'elliptique",
+          "tip": "Accélérez une minute en poussant avec les bras, puis relâchez. Gardez les talons posés."
+        },
+        "escalier-fractionne": {
+          "name": "Fractionné au simulateur d'escalier",
+          "tip": "Montez vite sans vous appuyer sur les barres, puis ralentissez. Posez tout le pied sur la marche."
+        },
+        "ski-ergometre-fractionne": {
+          "name": "Fractionné au SkiErg",
+          "tip": "Tirez fort en pliant les hanches, puis relâchez. Laissez les bras remonter sans à-coup."
+        },
+        "grimpeur-vertical": {
+          "name": "Grimpeur vertical",
+          "tip": "Montez bras et jambe opposés en grands mouvements réguliers. Gardez le buste près de la machine."
+        },
+        "velo-air-fractionne": {
+          "name": "Fractionné au vélo à air",
+          "tip": "Poussez, tirez et pédalez à fond, puis tournez doucement. Partez à 80 % sur le premier."
+        },
+        "mini-stepper": {
+          "name": "Mini-stepper",
+          "tip": "Appuyez avec tout le pied, buste droit, sans verrouiller le genou. Gardez un rythme régulier."
+        },
+        "step-base": {
+          "name": "Step : pas de base",
+          "tip": "Montez un pied puis l'autre, redescendez dans le même ordre. Posez tout le pied sur la marche."
+        },
+        "step-genou": {
+          "name": "Step : montée de genou",
+          "tip": "Montez sur la marche et levez l'autre genou à hauteur de hanche. Changez de jambe à mi-temps."
+        },
+        "step-lateral": {
+          "name": "Step : passage latéral",
+          "tip": "Passez par-dessus la marche de côté, un pied après l'autre. Gardez les genoux souples."
+        },
+        "step-rapide": {
+          "name": "Step : montées rapides",
+          "tip": "Montez et descendez à petits pas rapides, bras actifs. Regardez la marche pour ne pas la rater."
+        },
+        "step-touches": {
+          "name": "Step : touches de pointe",
+          "tip": "Touchez le bord de la marche avec une pointe, puis l'autre, en sautillant. Restez léger."
+        },
+        "trampoline-rebonds": {
+          "name": "Rebonds au mini-trampoline",
+          "tip": "Poussez les pieds vers le bas plutôt que de sauter haut. Gardez les genoux souples et le ventre serré."
+        },
+        "trampoline-course": {
+          "name": "Course au mini-trampoline",
+          "tip": "Courez sur place au centre de la toile, genoux montés. Gardez le regard droit devant."
+        },
+        "hula-hoop": {
+          "name": "Hula hoop",
+          "tip": "Un pied devant l'autre, poussez le bassin d'avant en arrière. Changez de sens à chaque série."
+        },
+        "danse-cardio": {
+          "name": "Danse cardio",
+          "tip": "Mettez votre musique et enchaînez pas de côté, tours et bras levés. Restez en mouvement entre deux morceaux."
+        },
+        "danse-latine": {
+          "name": "Danse latine",
+          "tip": "Alternez pas de salsa et de merengue, hanches mobiles et bras vivants. Pliez toujours un peu les genoux."
+        },
+        "pas-touches": {
+          "name": "Pas touchés de côté",
+          "tip": "Faites un pas de côté, ramenez l'autre pied, puis repartez. Balancez les bras pour monter le rythme."
+        },
+        "jacks-sans-saut": {
+          "name": "Jumping jack sans saut",
+          "tip": "Ouvrez une jambe à la fois en levant les bras. Doux pour les genoux et sans bruit pour les voisins."
+        },
+        "jacks-avant": {
+          "name": "Jacks bras devant",
+          "tip": "Sautez jambes écartées en ouvrant les bras à hauteur d'épaules, puis refermez-les devant vous."
+        },
+        "jacks-croises": {
+          "name": "Jacks croisés",
+          "tip": "Sautez en ouvrant, puis croisez bras et jambes. Changez le pied qui passe devant à chaque fois."
+        },
+        "jacks-squat": {
+          "name": "Jacks en squat",
+          "tip": "Sautez pieds écartés en descendant en squat, puis revenez debout. Gardez les genoux vers l'extérieur."
+        },
+        "petits-pas-rapides": {
+          "name": "Petits pas rapides",
+          "tip": "Piétinez le plus vite possible, genoux fléchis et hanches basses. Restez sur l'avant du pied."
+        },
+        "sauts-ski": {
+          "name": "Sauts du skieur",
+          "tip": "Sautez pieds joints d'un côté à l'autre, genoux fléchis. Amortissez sans bruit."
+        },
+        "sauts-avant-arriere": {
+          "name": "Sauts avant-arrière",
+          "tip": "Sautez pieds joints devant puis derrière une ligne. Faites des sauts petits et rapides."
+        },
+        "sauts-genoux-poitrine": {
+          "name": "Sauts genoux-poitrine",
+          "tip": "Sautez en ramenant les genoux vers la poitrine, puis atterrissez souplement. Arrêtez si vous retombez lourdement."
+        },
+        "sauts-demi-tour": {
+          "name": "Sauts demi-tour",
+          "tip": "Fléchissez, sautez et tournez de 180 degrés, puis revenez dans l'autre sens. Stabilisez chaque réception."
+        },
+        "sauts-ciseaux": {
+          "name": "Sauts en ciseaux",
+          "tip": "Alternez un pied devant et un pied derrière en sautillant, bras opposés. Gardez les genoux souples."
+        },
+        "sauts-grenouille": {
+          "name": "Sauts de grenouille",
+          "tip": "Descendez mains vers le sol, puis bondissez vers l'avant. Atterrissez talons au sol, dos long."
+        },
+        "sprawl": {
+          "name": "Sprawl",
+          "tip": "Posez les mains, lancez les pieds en arrière en planche, puis revenez debout sans pompe. Gardez le ventre serré."
+        },
+        "genou-tire": {
+          "name": "Genou tiré debout",
+          "tip": "Fente arrière, bras tendus en haut, puis tirez le genou et les mains l'un vers l'autre. Changez de côté à mi-temps."
+        },
+        "genou-coude-debout": {
+          "name": "Genou-coude debout",
+          "tip": "Montez un genou vers le coude opposé en tournant le buste. Gardez le dos droit."
+        },
+        "toucher-pied-sautille": {
+          "name": "Touchers de pied sautillés",
+          "tip": "Sautillez et touchez votre pied avec la main opposée, devant vous. Montez le pied plutôt que de vous pencher."
+        },
+        "talons-devant": {
+          "name": "Talons devant",
+          "tip": "Posez un talon devant, puis l'autre, en poussant les bras. Gardez le buste droit et souriez au rythme."
+        },
+        "patineur-sans-saut": {
+          "name": "Patineur sans saut",
+          "tip": "Faites un grand pas de côté et croisez l'autre jambe derrière. Balancez les bras comme un patineur."
+        },
+        "squat-coups-poing": {
+          "name": "Squat et coups de poing",
+          "tip": "Descendez en squat, remontez et frappez droite-gauche devant vous. Gardez les coudes souples."
+        },
+        "uppercuts": {
+          "name": "Uppercuts rapides",
+          "tip": "Frappez de bas en haut en tournant les hanches, genoux souples. Gardez l'autre main au menton."
+        },
+        "esquives-boxe": {
+          "name": "Esquives de boxe",
+          "tip": "Fléchissez les jambes et passez la tête sous un fil imaginaire, de droite à gauche. Gardez les mains hautes."
+        },
+        "kick-boxing-vide": {
+          "name": "Kick-boxing dans le vide",
+          "tip": "Enchaînez deux coups de poing et un coup de pied, puis replacez-vous. Contrôlez chaque coup, sans claquer l'articulation."
+        },
+        "coups-pied-avant": {
+          "name": "Coups de pied avant",
+          "tip": "Montez le genou, puis tendez la jambe devant vous, garde haute. Alternez les jambes sans vous pencher en arrière."
+        },
+        "nage-crawl": {
+          "name": "Crawl",
+          "tip": "Allongez le bras loin devant et tournez le corps pour respirer. Soufflez dans l'eau en continu."
+        },
+        "nage-brasse": {
+          "name": "Brasse",
+          "tip": "Tirez, respirez, poussez les jambes, puis glissez. Rentrez la tête dans l'eau pour protéger la nuque."
+        },
+        "nage-dos": {
+          "name": "Dos crawlé",
+          "tip": "Gardez les hanches hautes et le regard au plafond. Entrez la main dans l'eau par le petit doigt."
+        },
+        "nage-papillon": {
+          "name": "Nage papillon",
+          "tip": "Ondulez depuis la poitrine, deux battements par mouvement de bras. Nagez de courtes longueurs bien faites."
+        },
+        "nage-quatre-nages": {
+          "name": "Quatre nages",
+          "tip": "Enchaînez papillon, dos, brasse et crawl, une longueur chacun. Gardez des forces pour le crawl."
+        },
+        "nage-fractionne": {
+          "name": "Fractionné en natation",
+          "tip": "Nagez une longueur ou deux à vive allure, puis soufflez au bord. Gardez une belle technique."
+        },
+        "nage-battements-planche": {
+          "name": "Battements avec planche",
+          "tip": "Tenez la planche bras tendus et battez depuis les hanches, chevilles souples. Évitez de plier trop les genoux."
+        },
+        "nage-pull-buoy": {
+          "name": "Crawl avec pull-buoy",
+          "tip": "Serrez le flotteur entre les cuisses et nagez seulement avec les bras. Tirez l'eau jusqu'à la hanche."
+        },
+        "nage-palmes": {
+          "name": "Crawl avec palmes",
+          "tip": "Battez avec de petits mouvements réguliers depuis les hanches. Limitez la durée pour ménager les chevilles."
+        },
+        "nage-ondulations": {
+          "name": "Ondulations sous l'eau",
+          "tip": "Bras tendus devant, ondulez du bassin aux pieds joints. Remontez respirer dès que vous en avez besoin."
+        },
+        "nage-sur-place": {
+          "name": "Nage sur place",
+          "tip": "Restez à la verticale, tête hors de l'eau, avec des jambes de brasse et des bras qui godillent. Restez près du bord."
+        },
+        "nage-eau-libre": {
+          "name": "Nage en eau libre",
+          "tip": "Levez les yeux toutes les six respirations pour vous repérer. Ne partez jamais seul et portez une bouée visible."
+        },
+        "aqua-course": {
+          "name": "Course dans l'eau",
+          "tip": "Courez dans l'eau profonde avec une ceinture, buste droit. Idéal pour garder la forme sans impact."
+        },
+        "aqua-marche": {
+          "name": "Marche dans l'eau",
+          "tip": "Marchez dans l'eau à hauteur de poitrine, à grands pas. Poussez l'eau avec les mains ouvertes."
+        },
+        "aqua-jacks": {
+          "name": "Jumping jacks dans l'eau",
+          "tip": "Ouvrez et fermez bras et jambes sous l'eau, contre la résistance. Gardez les épaules immergées."
+        },
+        "aqua-genoux": {
+          "name": "Montées de genoux dans l'eau",
+          "tip": "Montez les genoux l'un après l'autre, dos droit, en repoussant l'eau avec les mains."
+        },
+        "aqua-battements-bord": {
+          "name": "Battements au bord",
+          "tip": "Tenez le bord, corps allongé, et battez des jambes presque tendues. Gardez le ventre serré."
+        },
+        "aqua-velo": {
+          "name": "Aquabike",
+          "tip": "Pédalez dans l'eau, dos droit et mains légères sur le guidon. Accélérez pour augmenter la résistance."
+        },
+        "roller": {
+          "name": "Roller",
+          "tip": "Poussez sur le côté, genoux fléchis, et glissez sur un pied. Portez casque et protections."
+        },
+        "patin-glace": {
+          "name": "Patin à glace",
+          "tip": "Fléchissez les genoux et poussez vers l'extérieur avec la lame. Gardez les bras devant pour l'équilibre."
+        },
+        "ski-fond-classique": {
+          "name": "Ski de fond classique",
+          "tip": "Poussez une jambe et le bâton opposé, puis glissez. Gardez les chevilles et les genoux fléchis."
+        },
+        "ski-fond-patinage": {
+          "name": "Ski de fond en pas de patineur",
+          "tip": "Poussez les skis en V et plantez les deux bâtons ensemble. Glissez longtemps sur chaque ski."
+        },
+        "ski-randonnee": {
+          "name": "Ski de randonnée",
+          "tip": "Faites glisser le ski sans le soulever, à un rythme où vous pouvez parler. Vérifiez toujours le risque d'avalanche."
+        },
+        "aviron": {
+          "name": "Aviron sur l'eau",
+          "tip": "Poussez les jambes, ouvrez le dos, puis tirez les bras. Revenez lentement vers l'avant."
+        },
+        "kayak": {
+          "name": "Kayak",
+          "tip": "Plantez la pagaie près des pieds et tournez le buste plutôt que de tirer avec les bras. Portez un gilet."
+        },
+        "paddle": {
+          "name": "Stand-up paddle",
+          "tip": "Gardez les genoux souples et le regard à l'horizon. Tirez avec le ventre et le dos, bras presque tendus."
         }
       },
       "muscle_pectoraux": "Pectoraux",
@@ -5743,6 +6391,10 @@
       "equip_elastique": "Élastique(s)",
       "equip_sac": "Sac de frappe",
       "equip_corde": "Corde à sauter",
+      "equip_exterieur": "Extérieur",
+      "equip_piscine": "Piscine",
+      "equip_velo": "Vélo",
+      "equip_accessoire": "Petit accessoire",
       "pf2_step": "Étape {{n}} sur {{total}}",
       "pf2_next": "Continuer",
       "pf2_back": "Retour",
@@ -6185,6 +6837,7 @@
       "prog_level": "Niveau {{n}} sur {{m}}",
       "prog_nextKg": "Prochaine étape : +{{kg}} kg",
       "prog_nextSecs": "Prochaine étape : +{{n}} s",
+      "prog_nextDuree": "Prochaine étape : +{{duree}}",
       "prog_nextReps": "Prochaine étape : une répétition de plus",
       "prog_weekRamp": "Semaine {{n}} de montée",
       "prog_weekDeload": "Semaine allégée",
@@ -6455,6 +7108,7 @@
       "mp_rapSeance": "Séance du jour",
       "mp_rapSeanceAide": "Les jours d'entraînement, avant votre heure habituelle",
       "mp_reposAide": "Auto : le repos conseillé pour chaque exercice. Un repos réglé sur un exercice du programme reste prioritaire.",
+      "mp_animGrp": "Animations",
       "mp_reposGrp": "Repos par défaut",
       "mp_reposIso": "Exercices d'isolation",
       "mp_reposPoly": "Exercices polyarticulaires",

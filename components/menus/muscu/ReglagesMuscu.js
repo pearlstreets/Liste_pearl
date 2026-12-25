@@ -11,6 +11,7 @@ import { Stepper } from '../ui';
 import { RAYON, ESPACE, MARCHE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
+import { persoDe } from '../../../lib/menus/muscuAnim';
 import { snapshotsOf } from '../../../lib/menus/muscuProgramme';
 import { reposApres } from '../../../lib/menus/muscuSeanceReglages';
 import { cleanReminders, SEANCE_AVANCES } from '../../../lib/menus/reminders';
@@ -32,6 +33,37 @@ export function Groupe({ titre, children }) {
       <Text style={s.grp}>{titre}</Text>
       <View style={s.list}>{children}</View>
     </View>
+  );
+}
+
+/* ----------------------------------------- animations femme ou homme ---------------------------------------- */
+
+/** Personnage des animations : femme ou homme (au départ, celui du sexe de la fiche). */
+export function PersonnageAnimations() {
+  const { t, profile, patchProfile } = useMuscu();
+  const perso = persoDe(profile);
+  const choix = (v, label) => (
+    <ChipToggle
+      key={v}
+      label={label}
+      on={perso === v}
+      onPress={() => {
+        try {
+          patchProfile({ animPerso: v });
+        } catch {
+          // réglage non enregistré : l'ancien reste
+        }
+      }}
+      style={s.choix}
+    />
+  );
+  return (
+    <Groupe titre={t('muscu.mp_animGrp', 'Animations')}>
+      <View style={[s.row, s.deux]}>
+        {choix('f', t('muscu.av_hub_female', 'Femme'))}
+        {choix('m', t('muscu.av_hub_male', 'Homme'))}
+      </View>
+    </Groupe>
   );
 }
 
@@ -388,6 +420,8 @@ const s = creerStyles(() => ({
     paddingVertical: ESPACE.m,
     paddingHorizontal: ESPACE.l,
   },
+  deux: { gap: ESPACE.s },
+  choix: { flex: 1 },
   prev: { flexDirection: 'row', alignItems: 'center', paddingVertical: ESPACE.m },
   sep: { borderTopWidth: 1, borderTopColor: A.line },
   rowT: { ...TYPE.title },

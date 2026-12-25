@@ -78,7 +78,7 @@ describe('bibliothèque étendue', () => {
     expect(iconeExercice(exerciseById('yoga-lotus'))).toBe('body-outline');
     expect(iconeExercice(exerciseById('squat'))).toBe('barbell-outline');
     expect(animFor('tractions-lestees')).toBe(animFor('tractions'));
-    expect(animFor('yoga-lotus')).toBeNull();
+    expect(animFor('yoga-lotus').id).toBe('yoga-lotus');
   });
 
   test('demander : une séance courte ne prend que des classiques', () => {

@@ -54,7 +54,8 @@ import {
 } from '../../../lib/menus/muscuProgramme';
 import { movedWeekPlan } from '../../../lib/menus/muscuMoves';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
-import { animFor } from '../../../lib/menus/muscuAnim';
+import { pasDuree, plageDuree, secMax, texteDuree } from '../../../lib/menus/muscuDuree';
+import { useAnimFor } from './AnimPerso';
 import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -67,12 +68,12 @@ const MAX_EXERCICES = 15;
 /** Plage de répétitions lisible : « 8-12 » ou « 30-60 s » pour un exercice tenu. */
 const repsRange = (x, ex, t) => {
   const r = x.repsMin === x.repsMax ? `${x.repsMin}` : `${x.repsMin}-${x.repsMax}`;
-  return ex && ex.unit === 'sec' ? t('muscu.pg_seconds', { n: r }) : r;
+  return ex && ex.unit === 'sec' ? plageDuree(t, x.repsMin, x.repsMax) : r;
 };
 
 /** Image de l'exercice, ou une icône sobre (exercice personnel, sans animation). */
 const Vignette = memo(function Vignette({ exId, style }) {
-  const anim = animFor(exId);
+  const anim = useAnimFor()(exId);
   if (anim && anim.poster) return <AnimPoster anim={anim} style={[s.poster, style]} />;
   const ex = exerciseById(exId);
   return (
@@ -279,9 +280,8 @@ export default function ProgramPanel({ onReinitialiser }) {
   const editEx = editItem ? exerciseById(editItem.exId) : null;
   const isSec = editEx && editEx.unit === 'sec';
   const repMin = isSec ? 10 : 1;
-  const repMax = isSec ? 300 : 30;
-  const repStep = isSec ? 5 : 1;
-  const fmtRep = (v) => (isSec ? t('muscu.pg_seconds', { n: v }) : String(v));
+  const repMax = isSec ? (editEx.muscle === 'cardio' ? secMax(editEx) : 300) : 30;
+  const fmtRep = (v) => (isSec ? texteDuree(t, v) : String(v));
 
   const patch = (p) => {
     if (!edit) return;
@@ -727,7 +727,7 @@ export default function ProgramPanel({ onReinitialiser }) {
                 value={editItem.repsMin}
                 min={repMin}
                 max={repMax}
-                step={repStep}
+                step={isSec ? pasDuree : 1}
                 format={fmtRep}
                 onChange={setRepsMin}
                 label={isSec ? t('muscu.pg_holdMin') : t('muscu.pg_repsMin')}
@@ -741,7 +741,7 @@ export default function ProgramPanel({ onReinitialiser }) {
                 value={editItem.repsMax}
                 min={repMin}
                 max={repMax}
-                step={repStep}
+                step={isSec ? pasDuree : 1}
                 format={fmtRep}
                 onChange={setRepsMax}
                 label={isSec ? t('muscu.pg_holdMax') : t('muscu.pg_repsMax')}
@@ -751,9 +751,9 @@ export default function ProgramPanel({ onReinitialiser }) {
               <Text style={s.settingLabel}>{t('muscu.pg_rest')}</Text>
               <Stepper
                 value={editPlan ? editPlan.rest : editItem.rest}
-                min={15}
+                min={10}
                 max={300}
-                step={15}
+                step={(v, d) => (d > 0 ? 15 - (v % 15) : v % 15 || 15)}
                 format={clock}
                 onChange={setRest}
                 label={t('muscu.pg_rest')}

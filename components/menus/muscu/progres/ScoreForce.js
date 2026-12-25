@@ -9,6 +9,7 @@ import { A, Card, Bar, Sheet, TextLink } from '../kit';
 import { shortDate } from '../ExerciseDetail';
 import { scoreForce, recordsDetail, niveauScore } from '../../../../lib/menus/muscuStats';
 import { currentWeight } from '../../../../lib/menus/muscu';
+import { dureeLongue, texteDuree } from '../../../../lib/menus/muscuDuree';
 import { ETATS, ESPACE, RAYON } from '../../../ui/marche';
 import { creerStyles } from '../../../ui/apparence';
 import TexteEquilibre from '../../../ui/TexteEquilibre';
@@ -64,7 +65,9 @@ function ScoreForce({ onOuvrir, journal }) {
   const kg = (n) => t('muscu.kg', { n: fmt(n) });
   const serie = (r, unit) =>
     unit === 'sec'
-      ? t('muscu.pr_setSec', { s: r.reps })
+      ? dureeLongue(r.reps)
+        ? texteDuree(t, r.reps)
+        : t('muscu.pr_setSec', { s: r.reps })
       : r.kg > 0
         ? t('muscu.pr_setKg', { kg: fmt(r.kg), reps: r.reps })
         : t('muscu.pr_setBw', { reps: r.reps });

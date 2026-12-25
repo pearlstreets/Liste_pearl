@@ -4,8 +4,10 @@
 import React, { useMemo } from 'react';
 import { View, Text } from 'react-native';
 import { useMuscu } from './MuscuContext';
+import { exerciseById } from '../../../lib/menus/muscuExercises';
 import { A, TYPE, Card, TextLink, ask, RingTimer, MARCHE, MAX_FONT, useRangeeSens } from './kit';
 import { ESPACE } from '../../ui/marche';
+import { dureeCourte } from '../../../lib/menus/muscuDuree';
 import { extraSessionAdvice, stepFor } from '../../../lib/menus/muscuMontee';
 import { musclesDeLaSemaine } from '../../../lib/menus/muscuStats';
 import { Ligne } from './progres/VolumeSemaine';
@@ -17,7 +19,10 @@ export function stepLabel(t, fmt, step) {
   if (!step) return '';
   if (step.kind === 'level') return t('muscu.prog_level', { n: step.n, m: step.m });
   if (step.kind === 'kg') return t('muscu.prog_nextKg', { kg: fmt(step.kg, 2) });
-  if (step.kind === 'secs') return t('muscu.prog_nextSecs', { n: step.n });
+  if (step.kind === 'secs')
+    return step.n < 60
+      ? t('muscu.prog_nextSecs', { n: step.n })
+      : t('muscu.prog_nextDuree', { duree: dureeCourte(t, step.n) });
   return t('muscu.prog_nextReps');
 }
 
@@ -65,7 +70,9 @@ export function IntensityNotes({ ex, partner, lastSet }) {
         <TexteEquilibre style={TYPE.small}>{t('muscu.prog_restHint', { s: ex.rest })}</TexteEquilibre>
       ) : null}
       {ex.dropLast && lastSet ? <TexteEquilibre style={TYPE.small}>{t('muscu.prog_dropLast')}</TexteEquilibre> : null}
-      <TexteEquilibre style={TYPE.small}>{t('muscu.prog_rir')}</TexteEquilibre>
+      {(exerciseById(ex.exId) || {}).unit !== 'sec' ? (
+        <TexteEquilibre style={TYPE.small}>{t('muscu.prog_rir')}</TexteEquilibre>
+      ) : null}
     </View>
   );
 }

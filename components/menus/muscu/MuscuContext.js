@@ -50,6 +50,8 @@ import {
   suiviEnMemoire,
   ficheMuscuAvecSuivi,
 } from '../../../lib/menus/suivi';
+import { persoDe } from '../../../lib/menus/muscuAnim';
+import { AnimPersoContext } from './AnimPerso';
 import { prenomDe } from '../../../lib/menus/personnes';
 import {
   ownedAt,
@@ -1141,7 +1143,11 @@ export function MuscuProvider({
       clearUndo,
     ]
   );
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={value}>
+      <AnimPersoContext.Provider value={persoDe(ficheBrute)}>{children}</AnimPersoContext.Provider>
+    </Ctx.Provider>
+  );
 }
 
 export const useMuscu = () => useContext(Ctx);

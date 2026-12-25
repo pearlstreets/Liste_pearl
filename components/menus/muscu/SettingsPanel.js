@@ -17,7 +17,7 @@ import { ouvrirAbonnement } from '../personnes/usePersonnes';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { exporterCsv, lireSuivi } from '../../../lib/menus/suivi';
-import { ReposDefaut, ProgrammesPrecedents, RappelsMuscu } from './ReglagesMuscu';
+import { PersonnageAnimations, ReposDefaut, ProgrammesPrecedents, RappelsMuscu } from './ReglagesMuscu';
 
 // Rangées : clé, rubrique de ProfileForm, partie des champs.
 const GROUPS = [
@@ -223,6 +223,7 @@ export default function SettingsPanel({ onBack, bottomPad = 60, p, personnes }) 
       ))}
       <TexteEquilibre style={s.note}>{t('muscu.av_hub_optional')}</TexteEquilibre>
 
+      <PersonnageAnimations />
       <ReposDefaut />
       <ProgrammesPrecedents />
       {/* Rappels : ceux de la personne principale (fiche et journal lus par les notifications). */}

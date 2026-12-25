@@ -142,7 +142,7 @@ jest.mock('../services/menusSync', () => ({
   onMenusRemoteChange: () => () => {},
   lireMoiDuCompte: async () => null,
 }));
-jest.mock('../lib/menus/muscuAnim', () => ({ animFor: () => null }));
+jest.mock('../lib/menus/muscuAnim', () => ({ animFor: () => null, persoDe: () => 'f', PERSO_DEFAUT: 'f' }));
 
 let mockCtx = {};
 jest.mock('../components/menus/muscu/MuscuContext', () => ({ useMuscu: () => mockCtx }));

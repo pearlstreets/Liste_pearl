@@ -370,7 +370,7 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(pay).toContain('setStageDim({ w: Math.round(l.width), h: Math.round(l.height) });');
     expect(pay).not.toContain('s.sousTitre');
     expect(pay).toContain('t(\'muscu.av_wk_p_ex\', { n: cur.i + 1, total: exs.length })');
-    expect(pay).toContain('valeur: `${Math.max(0, Math.min(count, target))} s / ${target} s`,');
+    expect(pay).toContain('`${Math.max(0, Math.min(count, target))} s / ${target} s`,');
     expect(pay).toContain('enPause={paused}');
     expect(pay).toContain("repos={phase === 'rest' ? rest : null}");
     expect(pay).toContain('<ChronoRepos rest={rest} size={chronoGrand} texte t={t} />');

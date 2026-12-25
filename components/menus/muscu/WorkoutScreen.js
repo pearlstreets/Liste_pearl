@@ -60,7 +60,7 @@ import ExercisePicker from './ExercisePicker';
 import FeuilleQuitter, { avanceeExercices } from './FeuilleQuitter';
 import AnimLoop, { FOND_ANIM } from './AnimLoop';
 import TempoControl, { useTempo } from './TempoControl';
-import { animFor } from '../../../lib/menus/muscuAnim';
+import { useAnimFor } from './AnimPerso';
 import {
   muscuAudioAvailable,
   useSoundPrefs,
@@ -145,6 +145,7 @@ import {
 } from '../../../lib/menus/muscuFeedback';
 import ExerciseDetail from './ExerciseDetail';
 import { exerciseById, alternativesOf, iconeExercice } from '../../../lib/menus/muscuExercises';
+import { chronoDuree, dureeLongue, minutesEnSecondes, secMax, texteDuree } from '../../../lib/menus/muscuDuree';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
 import { marquerSeanceAffichee } from '../../../lib/menus/muscuResume';
@@ -208,7 +209,7 @@ const MUSIC = [
 ];
 /** « 24 kg x 10 » : une série pour le texte « Dernière fois » et le bilan. */
 const setLine = (t, fmt, st, ex) => {
-  const r = ex && ex.unit === 'sec' ? t('muscu.wk_sec', { n: st.reps }) : `${st.reps}`;
+  const r = ex && ex.unit === 'sec' ? texteDuree(t, st.reps) : `${st.reps}`;
   if (st.kg > 0) return `${fmt(st.kg)} kg x ${r}`;
   return ex && ex.unit === 'sec' ? r : `${t('muscu.wk_bw')} x ${r}`;
 };
@@ -395,7 +396,7 @@ function Summary({ result, onClose, insets }) {
     p.unit === 'kg'
       ? `${fmt(v, 2)} kg`
       : p.unit === 'sec'
-        ? t('muscu.wk_sec', { n: v })
+        ? texteDuree(t, v)
         : t('muscu.seance_reps_n', { n: v });
   const best = prs[0];
   // Record battu : le partage est proposé une seule fois pour cette séance.
@@ -602,6 +603,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     prenom,
     personneId,
   } = useMuscu();
+  const animFor = useAnimFor();
   // Réglages de l'écran (échauffement, compteur automatique, notes par exercice), gardés sur l'appareil.
   const reg = useSeanceReglages(personneId);
   const [rest, setRest] = useState(null); // { end, total, fromI, at, warm, gel (ms restantes, en pause) }
@@ -969,6 +971,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const repKey = cursor ? (inWarm ? `w${wCount}-${cursor.i}` : `${cursor.i}-${cursor.j}`) : 'fin';
   const repTarget = inWarm && wCur ? wCur.reps : cx && cst ? targetOf(cx, cst) : 0;
   const repMs = cSec ? 1000 : tempo;
+  // Longue durée (course, vélo...) : le temps continue écran éteint, compté en minutes.
+  const longue = cSec && !inWarm && dureeLongue(repTarget);
   const cAnim = cx ? animFor(cx.exId) : null;
   const animN = (cAnim && cAnim.count) || 0;
   const [reps, setReps] = useState({ key: null, n: 0 });
@@ -999,7 +1003,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     const id = setInterval(() => {
       const t0 = Date.now();
       // Minuterie suspendue (écran verrouillé) : le temps passé hors de l'app ne compte aucune répétition.
-      if (t0 - lastTick > Math.max(1500, step * 4)) c.start += t0 - lastTick - step;
+      if (!longue && t0 - lastTick > Math.max(1500, step * 4)) c.start += t0 - lastTick - step;
       lastTick = t0;
       // Pas de bip aigu après le dernier retour : la série est finie (pasSerie).
       const r = pasSerie({
@@ -1029,17 +1033,17 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       clearInterval(id);
       c.frac = Math.min(0.999, Math.max(0, (Date.now() - c.start) / repMs));
     };
-  }, [repRunning, repKey, repMs, cSec, animN, repTarget]);
+  }, [repRunning, repKey, repMs, cSec, animN, repTarget, longue]);
   // App quittée ou écran verrouillé pendant une série : pause.
   useEffect(() => {
-    if (!repRunning) return undefined;
+    if (!repRunning || longue) return undefined;
     const sub = AppState.addEventListener('change', (st) => {
       if (st !== 'active') setPaused(true);
     });
     return () => {
       if (sub && sub.remove) sub.remove();
     };
-  }, [repRunning]);
+  }, [repRunning, longue]);
   /** Répétition faite : compte tout de suite (sans dépasser la cible) et recale l'horloge. */
   const onRepDone = () => {
     if (!repRunning || cSec) return;
@@ -1238,13 +1242,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const typeKgAt = (i, j, v) => update((c) => setKgAt(c, i, j, v));
   const repMaxOf = (x) => {
     const ex = x && exerciseById(x.exId);
-    return ex && ex.unit === 'sec' ? 600 : 100;
+    return ex && ex.unit === 'sec' ? secMax(ex) : 100;
   };
   const stepRepsAt = (i, j, dir) => {
     const x = ref.current && ref.current.exercises[i];
     if (!x || !x.sets[j]) return;
-    const sec = repMaxOf(x) === 600;
-    update((c) => setRepsAt(c, i, j, stepReps(targetOf(x, x.sets[j]), dir, sec), repMaxOf(x)));
+    const max = repMaxOf(x);
+    update((c) => setRepsAt(c, i, j, stepReps(targetOf(x, x.sets[j]), dir, max > 100, max), max));
   };
   const typeRepsAt = (i, j, v) => {
     const x = ref.current && ref.current.exercises[i];
@@ -1670,7 +1674,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const cibleLect = !cursor || !cx || !cst
     ? ''
     : sec
-      ? t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })
+      ? longue
+        ? texteDuree(t, repTarget)
+        : t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })
       : repTarget === 1
         ? t('muscu.sx.col_une_rep', '1 répétition')
         : t('muscu.sx.col_n_reps', { defaultValue: '{{n}} répétitions', n: repTarget });
@@ -1715,6 +1721,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     const isSec = !!ex && ex.unit === 'sec';
     const kgOn = !!ex && !isSec && (!(ex.bw || ex.equip === 'elastique') || inheritedKg(x, j) > 0);
     const r = targetOf(x, st);
+    // Longue durée : réglée et saisie en minutes.
+    const enMin = isSec && dureeLongue(r);
     return (
       <View style={s.rowEdit}>
         <View style={s.steppers}>
@@ -1732,10 +1740,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           ) : null}
           {kgOn ? <View style={{ width: ESPACE.l }} /> : null}
           <Stepper
-            label={t(isSec ? 'muscu.av_wk_field_secs' : 'muscu.av_wk_field_reps')}
+            label={t(enMin ? 'muscu.pr_minLabel' : isSec ? 'muscu.av_wk_field_secs' : 'muscu.av_wk_field_reps')}
             value={r}
-            display={String(r)}
-            parse={(v) => parseReps(v, isSec ? 600 : 100)}
+            display={enMin ? fmt(r / 60, 2) : String(r)}
+            decimal={enMin}
+            parse={(v) => (enMin ? minutesEnSecondes(v, secMax(ex)) : parseReps(v, isSec ? secMax(ex) : 100))}
             onStep={(d) => stepRepsAt(i, j, d)}
             onSubmit={(v) => typeRepsAt(i, j, v)}
             t={t}
@@ -1934,11 +1943,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   lisse={anneauV}
                 >
                   <Fondu cle="serie" entree style={s.compteurFondu}>
-                  <Text style={s.compteurNb} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                    {Math.min(clockOn ? repCount : 0, repTarget)}
+                  <Text style={[s.compteurNb, longue && s.compteurLong]} numberOfLines={1} maxFontSizeMultiplier={1.1}>
+                    {longue
+                      ? chronoDuree(Math.min(clockOn ? repCount : 0, repTarget))
+                      : Math.min(clockOn ? repCount : 0, repTarget)}
                   </Text>
                   <Text style={s.compteurSur} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                    {sec
+                    {longue
+                      ? `/ ${chronoDuree(repTarget)}`
+                      : sec
                       ? `/ ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
                       : `/ ${repTarget}`}
                   </Text>
@@ -2479,7 +2492,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     key={alt.id}
                     icon={iconeExercice(alt)}
                     title={exName(alt.id)}
-                    subtitle={t(`muscu.equip_${alt.equip}`)}
+                    subtitle={t(`muscu.equip_${alt.lieu || alt.equip}`)}
                     onPress={() => replaceAt(sheet.i, alt.id)}
                   />
                 ))}
@@ -2771,6 +2784,7 @@ const s = creerStyles(() => ({
     backgroundColor: 'rgba(255,255,255,0.92)',
   },
   compteurNb: { fontSize: 26, lineHeight: 30, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
+  compteurLong: { fontSize: 18, lineHeight: 22 },
   compteurSur: { fontSize: 11, lineHeight: 13, color: A.muted, fontVariant: ['tabular-nums'] },
   ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
