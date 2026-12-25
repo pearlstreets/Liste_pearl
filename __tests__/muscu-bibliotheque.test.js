@@ -77,7 +77,8 @@ describe('bibliothèque étendue', () => {
   test('icône sans image et mouvements proches', () => {
     expect(iconeExercice(exerciseById('yoga-lotus'))).toBe('body-outline');
     expect(iconeExercice(exerciseById('squat'))).toBe('barbell-outline');
-    expect(animFor('tractions-lestees')).toBe(animFor('tractions'));
+    expect(animFor('tractions-negatives')).toBe(animFor('tractions'));
+    expect(animFor('tractions-lestees').id).toBe('tractions-lestees');
     expect(animFor('yoga-lotus').id).toBe('yoga-lotus');
   });
 

@@ -146,17 +146,18 @@ describe('prefetchAll', () => {
 });
 
 describe('animation du mouvement le plus proche', () => {
-  test('tractions avec élastique et négatives : image des tractions', () => {
-    expect(animFor('tractions-elastique')).toBe(animFor('tractions'));
+  test('tractions négatives : image des tractions', () => {
     expect(animFor('tractions-negatives')).toBe(animFor('tractions'));
-    expect(hasAnim('tractions-elastique')).toBe(true);
-    expect(frameUri('tractions-elastique', 0)).toBe(frameUri('tractions', 0));
-    expect(ANIM_IDS).not.toContain('tractions-elastique');
+    expect(hasAnim('tractions-negatives')).toBe(true);
+    expect(frameUri('tractions-negatives', 0)).toBe(frameUri('tractions', 0));
+    expect(ANIM_IDS).not.toContain('tractions-negatives');
   });
 
   test('un exercice qui a sa propre animation ne prend pas celle du voisin', () => {
     expect(animFor('curl-inverse-barre').id).toBe('curl-inverse-barre');
     expect(animFor('shrug-barre').id).toBe('shrug-barre');
-    expect(animFor('pompes-genoux')).toBe(animFor('pompes'));
+    expect(animFor('pompes-genoux').id).toBe('pompes-genoux');
+    expect(animFor('tractions-elastique').id).toBe('tractions-elastique');
+    expect(animFor('squat-bulgare-poids-corps').id).toBe('squat-bulgare-poids-corps');
   });
 });

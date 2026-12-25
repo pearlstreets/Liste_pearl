@@ -1,6 +1,8 @@
 // Choix d'un exercice : recherche (sans accents), filtre par muscle, matériel du lieu ou bibliothèque entière.
 // Utilisé par la séance en cours, l'éditeur de programme et la bibliothèque d'exercices.
 // exclude : exercices déjà là (séance ou journée), retirés de la liste pour ne pas les ajouter deux fois.
+// Deux rangées de puces : les muscles, puis le matériel présent dans la liste. La recherche lit aussi le matériel
+// et les muscles aidants.
 // browse : bibliothèque, un appui ouvre la fiche (flèche au lieu du « + »).
 // galerie : grandes images sur deux colonnes, plusieurs ajouts sans fermer. choisis = exercices déjà pris (coche
 // verte, un nouvel appui les retire) ; onPick(id) est appelé dans les deux cas ; plein = plus de place ; pied =
@@ -16,11 +18,13 @@ import { RAYON, TAILLES, ESPACE } from '../../ui/marche';
 import { useMuscu } from './MuscuContext';
 import {
   MUSCLES,
+  EQUIPS,
   exerciseById,
   exercisesFor,
   allExercises,
   customExercises,
   iconeExercice,
+  materielAffiche,
 } from '../../../lib/menus/muscuExercises';
 import CreerExercice from './CreerExercice';
 import ExerciseDetail from './ExerciseDetail';
@@ -68,6 +72,8 @@ const PAQUET = 16;
 const PAQUET_LIGNES = 40;
 // Puces : yoga et cardio d'abord, puis les muscles.
 const PUCES = ['yoga', 'cardio', ...MUSCLES];
+// Matériel puis lieux du cardio, dans cet ordre.
+const MATERIELS = [...EQUIPS, 'exterieur', 'piscine', 'velo', 'accessoire'];
 
 export default function ExercisePicker({
   visible,
@@ -88,6 +94,7 @@ export default function ExercisePicker({
   const [query, setQuery] = useState('');
   const [muscle, setMuscle] = useState(null);
   const [mine, setMine] = useState(true);
+  const [equip, setEquip] = useState(null);
   const [creer, setCreer] = useState(false);
   const [fiche, setFiche] = useState(null);
   const paquet = galerie ? PAQUET : PAQUET_LIGNES;
@@ -103,12 +110,13 @@ export default function ExercisePicker({
       setQuery('');
       setMuscle(muscleDepart);
       setMine(true);
+      setEquip(null);
       setCreer(false);
       setFiche(null);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- muscleDepart : lu à l'ouverture seulement
   }, [visible]);
-  useEffect(() => setMontrees(paquet), [visible, query, muscle, mine, paquet]);
+  useEffect(() => setMontrees(paquet), [visible, query, muscle, mine, equip, paquet]);
 
   const named = useMemo(
     () =>
@@ -116,13 +124,21 @@ export default function ExercisePicker({
         .map((ex) => ({
           ex,
           name: exName(ex.id),
-          key: norm(`${exName(ex.id)} ${muscleName(ex.muscle)}`),
+          key: norm(
+            [exName(ex.id), ...[ex.muscle, ...(ex.also || [])].map(muscleName), t(`muscu.equip_${materielAffiche(ex)}`)].join(' ')
+          ),
         }))
         // Les classiques d'abord, puis la bibliothèque étendue.
         .sort((a, b) => (a.ex.biblio ? 1 : 0) - (b.ex.biblio ? 1 : 0) || a.name.localeCompare(b.name)),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- version : relecture après une création
-    [mine, place, exName, muscleName, version]
+    [mine, place, exName, muscleName, t, version]
   );
+
+  // Puces de matériel : seulement ce que la liste contient pour ce muscle (et la puce choisie, pour la retirer).
+  const materiels = useMemo(() => {
+    const la = new Set(named.filter((x) => !muscle || x.ex.muscle === muscle).map((x) => materielAffiche(x.ex)));
+    return MATERIELS.filter((e) => la.has(e) || e === equip);
+  }, [named, muscle, equip]);
 
   const list = useMemo(() => {
     const q = norm(query).trim();
@@ -132,9 +148,10 @@ export default function ExercisePicker({
       (x) =>
         !deja.has(x.ex.id) &&
         (!muscle || x.ex.muscle === muscle) &&
+        (!equip || materielAffiche(x.ex) === equip) &&
         mots.every((m) => x.key.includes(m))
     );
-  }, [named, query, muscle, exclude]);
+  }, [named, query, muscle, equip, exclude]);
 
   const pick = (id) => {
     onPick(id);
@@ -148,6 +165,7 @@ export default function ExercisePicker({
     if (browse) {
       setMine(false);
       setQuery('');
+      setEquip(null);
     } else pick(id);
   };
 
@@ -229,10 +247,11 @@ export default function ExercisePicker({
         <View style={s.sep} />
         <ChipToggle
           label={t('muscu.wk_pick_all')}
-          on={!muscle && !mine}
+          on={!muscle && !mine && !equip}
           onPress={() => {
             setMuscle(null);
             setMine(false);
+            setEquip(null);
           }}
         />
         {(remplace && muscleDepart
@@ -247,6 +266,23 @@ export default function ExercisePicker({
           />
         ))}
       </ScrollView>
+      {materiels.length > 1 || equip ? (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={[s.chips, s.chipsMateriel]}
+        >
+          {materiels.map((e) => (
+            <ChipToggle
+              key={e}
+              label={t(`muscu.equip_${e}`)}
+              on={equip === e}
+              onPress={() => setEquip((cur) => (cur === e ? null : e))}
+            />
+          ))}
+        </ScrollView>
+      ) : null}
       {galerie ? null : creerRow}
       {list.length && galerie ? (
         <View style={GRILLE}>
@@ -257,7 +293,7 @@ export default function ExercisePicker({
                 <ExerciseTile
                   exId={x.ex.id}
                   nom={x.name}
-                  detail={t(`muscu.equip_${x.ex.lieu || x.ex.equip}`)}
+                  detail={t(`muscu.equip_${materielAffiche(x.ex)}`)}
                   onVoir={() => setFiche(x.ex.id)}
                   action={{
                     ton: fait ? 'fait' : 'ajouter',
@@ -282,7 +318,7 @@ export default function ExercisePicker({
             ex={x.ex}
             name={x.name}
             muscle={muscleName(x.ex.muscle)}
-            equip={t(`muscu.equip_${x.ex.lieu || x.ex.equip}`)}
+            equip={t(`muscu.equip_${materielAffiche(x.ex)}`)}
             onPress={pick}
             browse={browse}
           />
@@ -331,6 +367,7 @@ const s = creerStyles(() => ({
     borderColor: A.line,
   },
   chips: { paddingVertical: ESPACE.m, gap: ESPACE.s, alignItems: 'center' },
+  chipsMateriel: { paddingTop: 0 },
   sep: { width: 1, height: 22, backgroundColor: A.line, marginHorizontal: 2 },
   row: {
     flexDirection: 'row',

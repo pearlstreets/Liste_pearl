@@ -1,16 +1,17 @@
-// Fiche d'un exercice de la section Muscu : muscles, matériel, conseil, record, courbe du meilleur 1RM
-// estimé par séance et dernières séances. Feuille du bas (kit Sheet).
-import React, { useMemo } from 'react';
-import { View, Text } from 'react-native';
+// Fiche d'un exercice de la section Muscu : muscles, matériel, conseil, zones à ménager, record, courbe du
+// meilleur 1RM estimé par séance, dernières séances et exercices proches (un appui montre leur fiche ici même). Feuille du bas (kit Sheet).
+import React, { useEffect, useMemo, useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
-import { Sheet, MuscleTag, MUSCLE_TINT, Stat, muscleColor, A, TYPE } from './kit';
+import { Sheet, MuscleTag, MUSCLE_TINT, Stat, muscleColor, A, TYPE, MAX_FONT } from './kit';
 import { RAYON, ESPACE } from '../../ui/marche';
 import { exerciseHistory, records } from '../../../lib/menus/muscuTraining';
-import { exerciseById, iconeExercice } from '../../../lib/menus/muscuExercises';
+import { exerciseById, iconeExercice, materielAffiche, similairesA } from '../../../lib/menus/muscuExercises';
+import { zonesDe } from '../../../lib/menus/demander';
 import { dureeLongue, texteDuree } from '../../../lib/menus/muscuDuree';
 import { useAnimFor } from './AnimPerso';
-import AnimLoop from './AnimLoop';
+import AnimLoop, { AnimPoster } from './AnimLoop';
 import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
@@ -22,9 +23,17 @@ export const shortDate = (key, lang, numeric) => {
     : d.toLocaleDateString(lang, { day: 'numeric', month: numeric ? 'numeric' : 'short' });
 };
 
-/** footer : action facultative en bas de la fiche (ajouter à un jour, changer d'exercice). */
-export default function ExerciseDetail({ exId, visible, onClose, footer }) {
-  const { t, log, exName, exTip, muscleName, fmt, lang } = useMuscu();
+/**
+ * footer : action facultative en bas de la fiche (ajouter à un jour, changer d'exercice). Elle vise l'exercice
+ * demandé : dans ce cas, pas d'exercices proches (la galerie est déjà derrière).
+ */
+export default function ExerciseDetail({ exId: demande, visible, onClose, footer }) {
+  const { t, log, exName, exTip, muscleName, fmt, lang, ownedFor } = useMuscu();
+  // Exercices proches ouverts depuis cette fiche, dans l'ordre ; le dernier est affiché.
+  const [suite, setSuite] = useState([]);
+  useEffect(() => setSuite([]), [demande, visible]);
+  const exId = suite.length ? suite[suite.length - 1] : demande;
+  const avant = suite.length ? suite[suite.length - 2] || demande : null;
   const ex = exId ? exerciseById(exId) : null;
   const isSec = ex && ex.unit === 'sec';
   const history = useMemo(() => (exId ? exerciseHistory(log, exId) : []), [log, exId]);
@@ -49,13 +58,38 @@ export default function ExerciseDetail({ exId, visible, onClose, footer }) {
   const anim = ex ? animFor(ex.id) : null;
   // Conseil : absent pour un exercice personnel (aucune carte vide).
   const tip = ex ? exTip(ex.id) : '';
+  const zones = zonesDe(ex);
+  const proches = useMemo(
+    () => (visible && exId && !footer ? similairesA(exId, ownedFor()) : []),
+    [visible, exId, footer, ownedFor]
+  );
 
   return (
-    <Sheet visible={visible && !!ex} onClose={onClose} title={ex ? exName(ex.id) : ''} full footer={footer}>
+    <Sheet
+      visible={visible && !!ex}
+      onClose={onClose}
+      title={ex ? exName(ex.id) : ''}
+      full
+      footer={footer}
+      cle={exId}
+    >
       {ex ? (
         <View style={{ paddingBottom: 16 }}>
+          {avant ? (
+            <TouchableOpacity
+              onPress={() => setSuite((l) => l.slice(0, -1))}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              style={s.retour}
+            >
+              <Ionicons name="chevron-back" size={18} color={A.greenText} />
+              <Text maxFontSizeMultiplier={MAX_FONT} style={s.retourTxt} numberOfLines={1}>
+                {exName(avant)}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
           {anim ? (
-            <AnimLoop anim={anim} playing={visible} radius={22} style={s.anim} />
+            <AnimLoop key={ex.id} anim={anim} playing={visible} radius={22} style={s.anim} />
           ) : (
             // Pas d'animation : une icône sobre à la place.
             <View style={[s.persoIcone, { backgroundColor: (MUSCLE_TINT[ex.muscle] || [A.greenPale])[0] }]}>
@@ -74,7 +108,7 @@ export default function ExerciseDetail({ exId, visible, onClose, footer }) {
               <Ionicons name="barbell-outline" size={18} color={A.greenText} />
               <Text style={s.factLabel}>{t('muscu.ed_equipment')}</Text>
               <Text style={s.factValue} numberOfLines={1}>
-                {t(`muscu.equip_${ex.lieu || ex.equip}`)}
+                {t(`muscu.equip_${materielAffiche(ex)}`)}
               </Text>
             </View>
             <View style={s.fact}>
@@ -93,6 +127,15 @@ export default function ExerciseDetail({ exId, visible, onClose, footer }) {
                 <Text style={s.tipTitle}>{t('muscu.ed_tip')}</Text>
               </View>
               <TexteEquilibre style={s.tipTxt}>{tip}</TexteEquilibre>
+            </View>
+          ) : null}
+
+          {zones.length ? (
+            <View style={s.zones}>
+              <Ionicons name="alert-circle-outline" size={18} color={A.muted} style={s.zonesIcone} />
+              <Text style={s.zonesTxt}>
+                {t('muscu.ed_zones', { zones: zones.map((z) => t(`muscu.zone_${z}`)).join(', ') })}
+              </Text>
             </View>
           ) : null}
 
@@ -193,6 +236,40 @@ export default function ExerciseDetail({ exId, visible, onClose, footer }) {
               ))}
             </>
           )}
+
+          {proches.length ? (
+            <>
+              <Text style={s.section}>{t('muscu.ed_similaires')}</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.proches}>
+                {proches.map((x) => {
+                  const a = animFor(x.id);
+                  return (
+                    <TouchableOpacity
+                      key={x.id}
+                      onPress={() => setSuite((l) => [...l, x.id])}
+                      activeOpacity={0.8}
+                      accessibilityRole="button"
+                      style={s.proche}
+                    >
+                      {a ? (
+                        <AnimPoster anim={a} width={160} height={90} radius={16} />
+                      ) : (
+                        <View style={s.procheIcone}>
+                          <Ionicons name={iconeExercice(x)} size={30} color={muscleColor(x.muscle)} />
+                        </View>
+                      )}
+                      <Text maxFontSizeMultiplier={MAX_FONT} style={s.procheNom} numberOfLines={2}>
+                        {exName(x.id)}
+                      </Text>
+                      <Text maxFontSizeMultiplier={MAX_FONT} style={s.procheMat} numberOfLines={1}>
+                        {t(`muscu.equip_${materielAffiche(x)}`)}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </ScrollView>
+            </>
+          ) : null}
         </View>
       ) : null}
     </Sheet>
@@ -223,6 +300,29 @@ const s = creerStyles(() => ({
   tipHead: { flexDirection: 'row', alignItems: 'center', marginBottom: ESPACE.s },
   tipTitle: { fontSize: 14, fontWeight: '800', color: A.greenText, marginLeft: ESPACE.s },
   tipTxt: { fontSize: 15, color: A.ink, lineHeight: 22 },
+  retour: { flexDirection: 'row', alignItems: 'center', minHeight: 44, alignSelf: 'flex-start', maxWidth: '100%' },
+  retourTxt: { fontSize: 15, fontWeight: '700', color: A.greenText, marginLeft: 2, flexShrink: 1 },
+  zones: {
+    flexDirection: 'row',
+    backgroundColor: A.card,
+    borderRadius: RAYON.carte,
+    padding: ESPACE.l,
+    marginTop: ESPACE.m,
+  },
+  zonesIcone: { marginRight: ESPACE.s, marginTop: 1 },
+  zonesTxt: { flex: 1, fontSize: 14, lineHeight: 20, color: A.ink },
+  proches: { gap: ESPACE.m },
+  proche: { width: 160 },
+  procheIcone: {
+    width: 160,
+    height: 90,
+    borderRadius: 16,
+    backgroundColor: A.greenPale,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  procheNom: { fontSize: 14, lineHeight: 18, fontWeight: '700', color: A.ink, marginTop: ESPACE.s },
+  procheMat: { fontSize: 13, color: A.muted, marginTop: 1 },
   section: { ...TYPE.title, marginTop: ESPACE.xl, marginBottom: ESPACE.m },
   statRow: {
     flexDirection: 'row',

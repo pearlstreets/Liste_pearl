@@ -133,6 +133,7 @@ jest.mock('../components/menus/muscu/MonteeCard', () => ({
 }));
 jest.mock('../components/menus/muscu/ExerciseDetail', () => () => null);
 jest.mock('../components/menus/muscu/CoachsPearl', () => () => null);
+jest.mock('../components/menus/muscu/SallesPearl', () => () => null);
 jest.mock('../components/menus/muscu/AnimLoop', () => ({ AnimPoster: () => null }));
 jest.mock('../components/menus/muscu/progres/AlerteFatigue', () => () => null);
 jest.mock('../components/menus/muscu/progres/CarteRecup', () => () => null);

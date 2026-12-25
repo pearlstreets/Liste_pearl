@@ -358,7 +358,7 @@ export const Row = memo(function Row({ icon, title, subtitle, right, onPress, ti
 // cache : feuille gardée ouverte (rien n'est perdu) mais invisible, quand une autre feuille la remplace
 // (résultats d'une demande) : un seul voile à l'écran.
 // defilement : réglages de la liste (onScroll...), pour une longue galerie affichée au fur et à mesure.
-export function Sheet({ visible, onClose, title, children, footer, full, cache, sombre, surtitre, defilement, entiere }) {
+export function Sheet({ visible, onClose, title, children, footer, full, cache, sombre, surtitre, defilement, entiere, cle }) {
   const insets = useSafeAreaInsets();
   const t = useT();
   const closeLabel = t('common.close');
@@ -435,6 +435,8 @@ export function Sheet({ visible, onClose, title, children, footer, full, cache, 
             </View>
           )}
           <ScrollView
+            // `cle` : quand elle change, le contenu repart du haut (exercice similaire ouvert dans la même feuille).
+            key={cle}
             // `entiere` : toute la hauteur utile, rien de coupé tant que l'écran suffit.
             style={full ? { flex: 1 } : entiere ? { flexGrow: 0, flexShrink: 1 } : { maxHeight: 520, flexGrow: 0 }}
             keyboardShouldPersistTaps="handled"
