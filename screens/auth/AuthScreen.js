@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView, Animated, Linking } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Image, ScrollView, Platform, KeyboardAvoidingView, Animated, Linking } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from 'react-i18next';
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -8,15 +8,11 @@ import Modal from "../../components/DeuxEcrans";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { MARCHE, SERIF, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
-import { loginUser, registerUser, checkEmailAvailable, checkUsernameAvailable } from "../../services/auth";
-import { createAddress } from "../../services/addresses";
+import { loginUser, inscrireParEmail, etatEmail } from "../../services/auth";
 import { LEGAL_URLS } from "../../services/config";
-import { COUNTRIES, findCountry } from "../../lib/countries";
 import { LANGUAGES } from "../../lib/constants";
-import { fetchPhotonSuggestions } from "../../lib/photon";
-import { EMAIL_RE, PASSWORD_RE, PHONE_RE, USERNAME_MIN, normalizeDob, caracteresRefuses, AGE_MIN, ageDepuisDob, cleMessageServeur } from "./validation";
+import { EMAIL_RE, PASSWORD_INSCRIPTION_RE, cleMessageServeur, cleRefusInscription } from "./validation";
 import { KEY_RESTER_CONNECTE } from "./session";
-import WheelDatePicker from "./WheelDatePicker";
 import MotDePasseOublie from "./MotDePasseOublie";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
 import { BoutonRessort } from "../../components/ui/anim";
@@ -87,37 +83,10 @@ const authStyles = creerStyles(() => ({
   toggleTxt: { color: THEME.muted, fontSize: 15, fontWeight: '600' },
   toggleTxtBrand: { color: THEME.terraDark, fontWeight: '600', fontSize: 15 },
 
-  // Progress steps (inscription 2 étapes)
-  stepRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'center', marginHorizontal: 24, marginBottom: 24, marginTop: 4 },
-  stepItem: { alignItems: 'center', width: 120 },
-  stepDot: { width: 30, height: 30, flexShrink: 0, borderRadius: 15, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: THEME.border },
-  stepDotActive: { backgroundColor: THEME.card, borderColor: MARCHE.vert },
-  stepDotTxt: { fontSize: 14, fontWeight: '600', color: THEME.muted },
-  stepDotTxtActive: { color: THEME.ink },
-  stepLabel: { fontSize: 12, fontWeight: '700', color: THEME.faint, marginTop: 6, textAlign: 'center' },
-  stepLabelActive: { color: THEME.ink },
-  stepLine: { flex: 0, width: 40, height: 1.5, backgroundColor: THEME.border, marginTop: 15 },
-
-  // Genre (segmented)
-  genderRow: { flexDirection: 'row', gap: 8 },
-  genderChip: { flex: 1, height: TAILLES.champ, borderRadius: RAYON.bouton, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, alignItems: 'center', justifyContent: 'center' },
-  genderChipActive: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  genderChipTxt: { ...TYPO.boutonPetit, color: THEME.muted },
-  genderChipTxtActive: { color: MARCHE.blanc },
-
-  // Téléphone + indicatif
-  phoneRow: { flexDirection: 'row', alignItems: 'center' },
-  dialBtn: { flexDirection: 'row', alignItems: 'center', height: TAILLES.champ, paddingHorizontal: 16, borderRadius: RAYON.champ, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, gap: 6 },
-  dialFlag: { fontSize: 18 },
-  dialTxt: { fontSize: 15, fontWeight: '700', color: THEME.ink },
-
-  // Pays (adresse)
-  countryBtn: { flexDirection: 'row', alignItems: 'center', height: TAILLES.champ, paddingHorizontal: 16, borderRadius: RAYON.champ, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border, gap: 8 },
-  countryBtnTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: THEME.ink },
-
-  // Dropdown de suggestions d'adresse (autocomplétion Photon)
-  suggestBox: { marginTop: 8, backgroundColor: THEME.card, borderRadius: RAYON.carte, borderWidth: 1, borderColor: THEME.border, overflow: 'hidden' },
-  suggestRow: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 12, paddingVertical: 12 },
+  // Inscription, 2e page : l'adresse saisie, qu'on touche pour la corriger.
+  emailChoisi: { flexDirection: 'row', alignItems: 'center', minHeight: TAILLES.champ, backgroundColor: THEME.subtle, borderRadius: RAYON.champ, paddingHorizontal: 16, marginBottom: 16 },
+  emailChoisiTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: THEME.ink, marginRight: 10 },
+  regleMdp: { fontSize: 12, color: THEME.faint, marginTop: 6, lineHeight: 17 },
 
   // Language picker button
   langBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginHorizontal: 24, marginTop: 16, marginBottom: 24, height: TAILLES.boutonPetit, borderRadius: RAYON.bouton, backgroundColor: THEME.card, borderWidth: 1, borderColor: THEME.border },
@@ -160,9 +129,6 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   useEcran(isLogin ? 'connexion' : 'inscription');
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
-  const [pseudo, setPseudo] = React.useState('');
-  const [prenom, setPrenom] = React.useState('');
-  const [nom, setNom] = React.useState('');
   const [error, setError] = React.useState('');
   // Mot de passe oublié : 0 = fermé, 1 e-mail, 2 code, 3 nouveau mot de passe.
   const [oubli, setOubli] = React.useState(0);
@@ -198,23 +164,11 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     setLangVisible(false);
   }, [i18nAuth]);
   const stylesLangueAuth = { row: authStyles.langRow, rowOn: authStyles.langRowActive, flag: authStyles.langFlag, label: authStyles.langLabel, labelOn: authStyles.langLabelActive };
-  // Inscription en 2 étapes (comme AppUser)
-  const [step, setStep] = React.useState(1);            // 1 = Authentification, 2 = Détails personnels
+  // Inscription : 1 = adresse e-mail, 2 = mot de passe. Rien d'autre n'est demandé
+  // (comme l'app client) : nom et téléphone sont saisis avec l'adresse de livraison.
+  const [step, setStep] = React.useState(1);
   const [confirmPwd, setConfirmPwd] = React.useState('');
-  const [gender, setGender] = React.useState('');       // 'male' | 'female' | 'other'
-  const [dob, setDob] = React.useState('');             // AAAA-MM-JJ
-  const [dialCode, setDialCode] = React.useState('+33');
-  const [dialCountryCode, setDialCountryCode] = React.useState('FR'); // ISO du pays choisi (désambigüe +1 US/CA)
-  const [phone, setPhone] = React.useState('');
-  const [addrCountry, setAddrCountry] = React.useState('France');
-  const [addrLine, setAddrLine] = React.useState('');
-  const [addrCity, setAddrCity] = React.useState('');
-  const [addrPostal, setAddrPostal] = React.useState('');
-  const [addrLat, setAddrLat] = React.useState(null);
-  const [addrLng, setAddrLng] = React.useState(null);
-  const [countryPickerFor, setCountryPickerFor] = React.useState(null); // 'phone' | 'address' | null
-  // Feuilles Pays et Langue : toucher le haut ou glisser vers le bas les ferme (même geste partout).
-  const glisserPays = useGlisserPourFermer(() => setCountryPickerFor(null));
+  // Feuille Langue : toucher le haut ou glisser vers le bas la ferme (même geste partout).
   const glisserLangue = useGlisserPourFermer(() => setLangVisible(false));
   // Page ouverte par-dessus l'app : poignée entre la flèche et la croix, la toucher ou la glisser
   // vers le bas ferme la page (comme la croix). Sans croix (onClose absent) : rien ne change.
@@ -224,36 +178,10 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   const insetsAuth = useSafeAreaInsets();
   const hautBarre = { paddingTop: insetsAuth.top + 8 };
   const basFeuille = { paddingBottom: Math.max(36, insetsAuth.bottom + 12) };
-  const [dobPickerOpen, setDobPickerOpen] = React.useState(false);
-  const [addrSuggestions, setAddrSuggestions] = React.useState([]);
-  const addrDebounce = React.useRef(null);
   // Enchaînement des champs au clavier (touche « Suivant » puis « OK »).
   const mdpRef = React.useRef(null);
   const inscMdpRef = React.useRef(null);
   const inscConfirmRef = React.useRef(null);
-
-  // Autocomplétion d'adresse (Photon) — comme AppUser, filtrée sur le pays choisi.
-  const onAddrLineChange = (text) => {
-    setAddrLine(text);
-    clearFE('address');
-    if (addrDebounce.current) clearTimeout(addrDebounce.current);
-    const q = (text || '').trim();
-    if (q.length < 2) { setAddrSuggestions([]); return; }
-    const cc = (COUNTRIES.find(c => c.name === addrCountry)?.code || '').toUpperCase();
-    addrDebounce.current = setTimeout(async () => {
-      const s = await fetchPhotonSuggestions(q, cc, i18nAuth.language);
-      setAddrSuggestions(s);
-    }, 300);
-  };
-  const pickAddrSuggestion = (s) => {
-    if (addrDebounce.current) clearTimeout(addrDebounce.current);
-    setAddrLine(s.address || s.label);
-    if (s.postcode) setAddrPostal(s.postcode);
-    if (s.city) setAddrCity(s.city);
-    if (s.lat != null) setAddrLat(s.lat);
-    if (s.lng != null) setAddrLng(s.lng);
-    setAddrSuggestions([]);
-  };
 
   const handleLogin = async () => {
     setError(''); setSucces('');
@@ -297,66 +225,47 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     setLoading(false);
   };
 
-  // Étape 1 (Authentification) -> étape 2 (Détails personnels)
-  const goToStep2 = async () => {
-    setError('');
-    // On valide TOUS les champs d'un coup pour signaler chaque erreur sous son
-    // champ, au lieu de s'arrêter à la première.
+  // Adresse e-mail -> mot de passe. Adresse déjà connue : on passe à la connexion,
+  // e-mail rempli (même enchaînement que l'app client).
+  const continuerAvecEmail = async () => {
+    if (loading) return;
+    setError(''); setSucces('');
+    const adresse = (email || '').trim();
     const fe = {};
-    if (!EMAIL_RE.test((email || '').trim())) fe.email = t('auth.errorInvalidEmail', 'Adresse e-mail invalide');
-    if (!PASSWORD_RE.test((password || '').trim())) {
-      // Règle identique au serveur : si des caractères spéciaux non acceptés
-      // sont présents (# - _ . etc.), on le dit clairement.
-      const refuses = caracteresRefuses((password || '').trim());
-      fe.password = refuses.length
-        ? t('auth.errorPasswordChars', { chars: refuses.join(' '), defaultValue: 'Caractères non acceptés : {{chars}}. Caractères spéciaux possibles : @ $ ! % * ? &' })
-        : t('auth.errorPasswordRule', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).');
-    }
-    if (!confirmPwd) fe.confirmPwd = t('auth.errorConfirmRequired', 'Confirmez votre mot de passe');
-    else if (password !== confirmPwd) fe.confirmPwd = t('auth.errorPwdMismatch', 'Les mots de passe ne correspondent pas');
-    setFieldErr(fe);
-    if (Object.keys(fe).length) return;
-
-    // Disponibilité de l'email, comme l'inscription marketplace.
-    setLoading(true);
-    const free = await checkEmailAvailable(email.trim());
-    setLoading(false);
-    if (!free) { setFieldErr({ email: t('auth.errorEmailTaken', 'Cette adresse e-mail est déjà utilisée.') }); return; }
-    noterEtape('inscription_commencee');
-    setStep(2);
-  };
-
-  const handleSignup = async () => {
-    setError('');
-    // Mêmes règles que l'inscription marketplace (AppUser SignupTwo), chaque
-    // erreur affichée sous son champ.
-    const fe = {};
-    if (!gender) fe.gender = t('auth.errorGender', 'Sélectionnez votre genre');
-    if (pseudo.trim().length < USERNAME_MIN) fe.pseudo = t('auth.errorUsernameMin', 'Le pseudo doit contenir au moins 4 caractères');
-    if (!prenom.trim()) fe.prenom = t('auth.errorFirstName', 'Renseignez votre prénom');
-    if (!nom.trim()) fe.nom = t('auth.errorLastName', 'Renseignez votre nom');
-    const dobIso = normalizeDob(dob);
-    if (!dob.trim()) fe.dob = t('auth.errorDob', 'Renseignez votre date de naissance');
-    else if (!dobIso) fe.dob = t('auth.errorDobFormat', 'Date de naissance invalide (ex : 1990-05-12)');
-    else {
-      const age = ageDepuisDob(dobIso);
-      if (age === null || age < 0) fe.dob = t('auth.errorDobFuture', 'La date de naissance ne peut pas être dans le futur.');
-      else if (age < AGE_MIN) fe.dob = t('auth.errorDobTooYoung', { age: AGE_MIN, defaultValue: 'Vous devez avoir au moins {{age}} ans pour créer un compte.' });
-    }
-    if (!PHONE_RE.test((phone || '').trim())) fe.phone = t('auth.errorPhone', 'Numéro de téléphone invalide (5 à 16 chiffres)');
-    if (!addrLine.trim() || !addrCity.trim()) fe.address = t('auth.errorAddress', 'Renseignez votre adresse (rue et ville)');
+    if (!EMAIL_RE.test(adresse)) fe.email = t('auth.errorInvalidEmail', 'Adresse e-mail invalide');
     if (!cguAcceptees) fe.cgu = t('auth.cguErreur', "Pour créer votre compte, acceptez les Conditions d'utilisation et la Politique de confidentialité.");
     setFieldErr(fe);
     if (Object.keys(fe).length) return;
 
     setLoading(true);
-    // Disponibilité du pseudo, comme l'inscription marketplace.
-    const nameFree = await checkUsernameAvailable(pseudo.trim());
-    if (!nameFree) { setLoading(false); setFieldErr({ pseudo: t('auth.errorUsernameTaken', 'Ce pseudo est déjà pris.') }); return; }
-    // Inscription marketplace UNIQUEMENT — compte partagé avec l'app AppUser.
-    const address = { address1: addrLine.trim(), address2: '', postalCode: addrPostal.trim(), city: addrCity.trim(), country: addrCountry, lat: addrLat ?? '', lang: addrLng ?? '' };
+    const { etat, methode } = await etatEmail(adresse);
+    setLoading(false);
+    if (etat === 'compte') {
+      setPassword(''); setConfirmPwd(''); setStep(1); setIsLogin(true);
+      setSucces(methode
+        ? t('auth.compteSocial', { methode: methode === 'apple' ? 'Apple' : 'Google', defaultValue: 'Ce compte a été créé avec {{methode}}. Pour vous connecter ici, choisissez un mot de passe avec « Mot de passe oublié ? ».' })
+        : t('auth.compteExiste', 'Vous avez déjà un compte avec cette adresse. Saisissez votre mot de passe.'));
+      return;
+    }
+    // Adresse d'un compte pro : le serveur refuse l'inscription client.
+    if (etat === 'pris') { setFieldErr({ email: t('auth.errorEmailTaken', 'Cette adresse e-mail est déjà utilisée.') }); return; }
+    noterEtape('inscription_commencee');
+    setStep(2);
+  };
+
+  const handleSignup = async () => {
+    if (loading) return;
+    setError('');
+    const fe = {};
+    if (!PASSWORD_INSCRIPTION_RE.test(password)) fe.password = t('auth.errorPasswordRule', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).');
+    if (!confirmPwd) fe.confirmPwd = t('auth.errorConfirmRequired', 'Confirmez votre mot de passe');
+    else if (password !== confirmPwd) fe.confirmPwd = t('auth.errorPwdMismatch', 'Les mots de passe ne correspondent pas');
+    setFieldErr(fe);
+    if (Object.keys(fe).length) return;
+
+    setLoading(true);
     // Suite d'une inscription réussie (directe, rattrapée par connexion, ou arrivée en retard).
-    // `fini` : jamais deux fois (adresse créée une seule fois).
+    // `fini` : jamais deux fois.
     // `delaiDepasse` : dès le délai dépassé, toute réponse réussie arrivant ensuite
     // (inscription ou connexion de rattrapage, dans n'importe quel ordre) termine l'inscription.
     let fini = false;
@@ -365,29 +274,11 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
       if (fini) return;
       fini = true;
       noterEtape('inscription_finie');
-      // Enregistre l'adresse saisie dans le carnet -> devient l'adresse de
-      // livraison affichée directement dans le profil (best-effort, non bloquant).
-      try {
-        await createAddress({
-          first_name: prenom.trim(), last_name: nom.trim(),
-          phone_code: dialCode, phone_number: phone.trim(),
-          house_building: addrLine.trim(), road_area_colony: '',
-          pincode: addrPostal.trim(), city: addrCity.trim(), state: '',
-          address_type: 'home',
-          countryFlag: (COUNTRIES.find(c => c.name === addrCountry)?.code || 'FR'),
-          lat: addrLat ?? null, lang: addrLng ?? null,
-        });
-      } catch (_) {}
       setLoading(false); setError(''); onLogin();
     };
     let apiPromise;
     try {
-      apiPromise = registerUser({
-        username: pseudo.trim(), email: email.trim(), password,
-        firstName: prenom.trim(), lastName: nom.trim(),
-        phone: phone.trim(), countryCode: dialCode, dob: dobIso, gender, address,
-        termCondition: cguAcceptees === true,
-      });
+      apiPromise = inscrireParEmail({ email: email.trim(), password, termCondition: cguAcceptees === true, langue: i18nAuth.language });
       // Compte créé après le délai (pendant la connexion de rattrapage ou après le message
       // d'erreur) : la session est enregistrée, on termine donc l'inscription au lieu de la laisser cachée.
       apiPromise.then((r) => { if (delaiDepasse && r && r.success) finirInscription(); }, () => {});
@@ -395,7 +286,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
       const result = await Promise.race([apiPromise, timeoutPromise]);
       if (result && result.success) { await finirInscription(); return; }
       // Message serveur connu -> texte traduit ; inconnu -> message générique traduit (jamais brut).
-      const connu = cleMessageServeur(result && result.message);
+      const connu = cleRefusInscription(result);
       setError(connu ? t(connu[0], connu[1]) : t('auth.errorSignupGeneric', 'Impossible de créer le compte. Réessayez dans un instant.'));
     } catch (e) {
       if (e && e.message === 'timeout') {
@@ -423,7 +314,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
     setLoading(false);
   };
 
-  // Touche retour d'Android : meme effet que la fleche en haut (etape 1, puis
+  // Touche retour d'Android : meme effet que la fleche en haut (e-mail, puis
   // connexion) ; en connexion, la page se ferme.
   if (retourRef) {
     retourRef.current = () => {
@@ -540,138 +431,13 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
           </>
         ) : (
           <>
-            {/* ---------- Inscription en 2 étapes (comme AppUser) ---------- */}
-            <View style={authStyles.stepRow}>
-              <View style={authStyles.stepItem}>
-                <View style={[authStyles.stepDot, step >= 1 && authStyles.stepDotActive]}>
-                  {step > 1 ? <Ionicons name="checkmark" size={14} color={MARCHE.surAccent} /> : <Text style={[authStyles.stepDotTxt, step >= 1 && authStyles.stepDotTxtActive]}>1</Text>}
-                </View>
-                <Text numberOfLines={1} style={[authStyles.stepLabel, step === 1 && authStyles.stepLabelActive]}>{t('auth.stepAuth', 'Authentification')}</Text>
-              </View>
-              <View style={authStyles.stepLine} />
-              <View style={authStyles.stepItem}>
-                <View style={[authStyles.stepDot, step >= 2 && authStyles.stepDotActive]}>
-                  <Text style={[authStyles.stepDotTxt, step >= 2 && authStyles.stepDotTxtActive]}>2</Text>
-                </View>
-                <Text numberOfLines={1} style={[authStyles.stepLabel, step === 2 && authStyles.stepLabelActive]}>{t('auth.stepDetails', 'Détails personnels')}</Text>
-              </View>
-            </View>
-
+            {/* ---------- Inscription : e-mail, puis mot de passe (comme l'app client) ---------- */}
             {step === 1 ? (
               <>
                 <View style={authStyles.fieldGroup}>
                   <Text style={authStyles.fieldLabel}>{t('profile.email', 'Adresse e-mail')}</Text>
-                  <TextInput value={email} onChangeText={(v) => { setEmail(v); clearFE('email'); }} placeholder={t('auth.emailPlaceholder')} placeholderTextColor={THEME.faint} keyboardType="email-address" autoComplete="email" textContentType="emailAddress" autoCapitalize="none" returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => inscMdpRef.current?.focus()} style={[authStyles.field, fieldErr.email && authStyles.fieldInvalid]} />
+                  <TextInput value={email} onChangeText={(v) => { setEmail(v); clearFE('email'); }} placeholder={t('auth.emailPlaceholder')} placeholderTextColor={THEME.faint} keyboardType="email-address" autoComplete="email" textContentType="emailAddress" autoCapitalize="none" returnKeyType="go" onSubmitEditing={continuerAvecEmail} style={[authStyles.field, fieldErr.email && authStyles.fieldInvalid]} />
                   {fieldErr.email ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.email}</TexteEquilibre> : null}
-                </View>
-                <View style={authStyles.fieldGroup}>
-                  <Text style={authStyles.fieldLabel}>{t('auth.password', 'Mot de passe')}</Text>
-                  <View style={[authStyles.pwdRow, fieldErr.password && authStyles.fieldInvalid]}>
-                    <TextInput ref={inscMdpRef} returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => inscConfirmRef.current?.focus()} value={password} onChangeText={(v) => { setPassword(v); clearFE('password'); }} placeholder={t('auth.passwordPlaceholder')} placeholderTextColor={THEME.faint} secureTextEntry={!showPwd} style={authStyles.pwdInput} />
-                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={showPwd ? t('auth.hidePassword', 'Masquer le mot de passe') : t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowPwd(!showPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
-                      <Ionicons name={showPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
-                    </TouchableOpacity>
-                  </View>
-                  {fieldErr.password ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.password}</TexteEquilibre> : null}
-                </View>
-                <View style={authStyles.fieldGroup}>
-                  <Text style={authStyles.fieldLabel}>{t('auth.confirmPassword', 'Confirmer le mot de passe')}</Text>
-                  <View style={[authStyles.pwdRow, fieldErr.confirmPwd && authStyles.fieldInvalid]}>
-                    <TextInput ref={inscConfirmRef} returnKeyType="go" onSubmitEditing={goToStep2} value={confirmPwd} onChangeText={(v) => { setConfirmPwd(v); clearFE('confirmPwd'); }} placeholder={t('auth.confirmPasswordPlaceholder', 'Retapez votre mot de passe')} placeholderTextColor={THEME.faint} secureTextEntry={!showConfirmPwd} style={authStyles.pwdInput} />
-                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={showConfirmPwd ? t('auth.hidePassword', 'Masquer le mot de passe') : t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowConfirmPwd(!showConfirmPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
-                      <Ionicons name={showConfirmPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
-                    </TouchableOpacity>
-                  </View>
-                  {fieldErr.confirmPwd ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.confirmPwd}</TexteEquilibre> : null}
-                </View>
-                {/* Rappel de la règle : masqué si l'erreur rouge dit déjà la même chose. */}
-                {!fieldErr.password ? (
-                  <TexteEquilibre numberOfLines={2} style={{ fontSize: 12, color: THEME.faint, marginTop: -4, marginBottom: 12, lineHeight: 17 }}>
-                    {t('auth.passwordRuleHint', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).')}
-                  </TexteEquilibre>
-                ) : null}
-                <BoutonRessort onPress={goToStep2} disabled={loading} vibrer="leger" style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
-                  {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.continue', 'Continuer')}</Text>}
-                </BoutonRessort>
-              </>
-            ) : (
-              <>
-                <View style={authStyles.fieldGroup}>
-                  <Text style={authStyles.fieldLabel}>{t('profile.gender', 'Genre')}</Text>
-                  <View style={authStyles.genderRow}>
-                    {[
-                      { key: 'male', label: t('auth.genderMale', 'Homme') },
-                      { key: 'female', label: t('auth.genderFemale', 'Femme') },
-                      { key: 'other', label: t('auth.genderOther', 'Autre') },
-                    ].map(g => (
-                      <TouchableOpacity key={g.key} accessibilityRole="radio" accessibilityState={{ checked: gender === g.key }} onPress={() => { setGender(g.key); clearFE('gender'); }} activeOpacity={0.8} style={[authStyles.genderChip, gender === g.key && authStyles.genderChipActive]}>
-                        <Text numberOfLines={1} style={[authStyles.genderChipTxt, gender === g.key && authStyles.genderChipTxtActive]}>{g.label}</Text>
-                      </TouchableOpacity>
-                    ))}
-                  </View>
-                  {fieldErr.gender ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.gender}</TexteEquilibre> : null}
-                </View>
-                <View style={authStyles.fieldGroup}>
-                  <Text style={authStyles.fieldLabel}>{t('profile.pseudo', 'Pseudo utilisateur')}</Text>
-                  <TextInput value={pseudo} onChangeText={(v) => { setPseudo(v); clearFE('pseudo'); }} placeholder={t('profile.pseudoPlaceholder')} placeholderTextColor={THEME.faint} autoCapitalize="none" style={[authStyles.field, fieldErr.pseudo && authStyles.fieldInvalid]} />
-                  {fieldErr.pseudo ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.pseudo}</TexteEquilibre> : null}
-                </View>
-                <View style={authStyles.fieldGroup}>
-                  <Text style={authStyles.fieldLabel}>{t('profile.firstName', 'Prénom')}</Text>
-                  <TextInput value={prenom} onChangeText={(v) => { setPrenom(v); clearFE('prenom'); }} placeholder={t('profile.firstNamePlaceholder')} placeholderTextColor={THEME.faint} style={[authStyles.field, fieldErr.prenom && authStyles.fieldInvalid]} />
-                  {fieldErr.prenom ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.prenom}</TexteEquilibre> : null}
-                </View>
-                <View style={authStyles.fieldGroup}>
-                  <Text style={authStyles.fieldLabel}>{t('profile.lastName', 'Nom')}</Text>
-                  <TextInput value={nom} onChangeText={(v) => { setNom(v); clearFE('nom'); }} placeholder={t('profile.lastNamePlaceholder')} placeholderTextColor={THEME.faint} style={[authStyles.field, fieldErr.nom && authStyles.fieldInvalid]} />
-                  {fieldErr.nom ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.nom}</TexteEquilibre> : null}
-                </View>
-                <View style={authStyles.fieldGroup}>
-                  <Text style={authStyles.fieldLabel}>{t('auth.dob', 'Date de naissance')}</Text>
-                  <TouchableOpacity onPress={() => setDobPickerOpen(true)} activeOpacity={0.8} style={[authStyles.field, { justifyContent: 'center', flexDirection: 'row', alignItems: 'center' }, fieldErr.dob && authStyles.fieldInvalid]}>
-                    <Text style={{ flex: 1, fontSize: 15, color: dob ? THEME.ink : THEME.faint }}>
-                      {dob ? dob.split('-').reverse().join('/') : t('auth.dobPlaceholder', 'JJ/MM/AAAA')}
-                    </Text>
-                    <Ionicons name="calendar-outline" size={18} color={THEME.muted} />
-                  </TouchableOpacity>
-                  {fieldErr.dob ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.dob}</TexteEquilibre> : null}
-                </View>
-                <View style={authStyles.fieldGroup}>
-                  <Text style={authStyles.fieldLabel}>{t('auth.phone', 'Téléphone')}</Text>
-                  <View style={authStyles.phoneRow}>
-                    <TouchableOpacity onPress={() => setCountryPickerFor('phone')} activeOpacity={0.8} style={authStyles.dialBtn}>
-                      <Text style={authStyles.dialFlag}>{findCountry(dialCountryCode).flag}</Text>
-                      <Text numberOfLines={1} style={authStyles.dialTxt}>{dialCode}</Text>
-                      <Ionicons name="chevron-down" size={14} color={THEME.muted} />
-                    </TouchableOpacity>
-                    <TextInput value={phone} onChangeText={(v) => { setPhone(v); clearFE('phone'); }} placeholder={t('auth.phonePlaceholder', 'Numéro de téléphone')} placeholderTextColor={THEME.faint} keyboardType="phone-pad" style={[authStyles.field, { flex: 1, marginLeft: 8 }, fieldErr.phone && authStyles.fieldInvalid]} />
-                  </View>
-                  {fieldErr.phone ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.phone}</TexteEquilibre> : null}
-                </View>
-                <View style={authStyles.fieldGroup}>
-                  <Text style={authStyles.fieldLabel}>{t('auth.address', 'Adresse')}</Text>
-                  <TouchableOpacity onPress={() => setCountryPickerFor('address')} activeOpacity={0.8} style={authStyles.countryBtn}>
-                    <Text style={authStyles.dialFlag}>{(COUNTRIES.find(c => c.name === addrCountry) || COUNTRIES[0]).flag}</Text>
-                    <Text numberOfLines={1} style={authStyles.countryBtnTxt}>{t('countries.' + (COUNTRIES.find(c => c.name === addrCountry)?.code || ''), { defaultValue: addrCountry })}</Text>
-                    <Ionicons name="chevron-down" size={14} color={THEME.muted} />
-                  </TouchableOpacity>
-                  <TextInput value={addrLine} onChangeText={onAddrLineChange} placeholder={t('auth.addressAutoPlaceholder', 'Commencez à taper votre adresse…')} placeholderTextColor={THEME.faint} style={[authStyles.field, { marginTop: 8 }]} />
-                  {addrSuggestions.length > 0 && (
-                    <View style={authStyles.suggestBox}>
-                      {addrSuggestions.map((s, i) => (
-                        <TouchableOpacity key={i} onPress={() => pickAddrSuggestion(s)} activeOpacity={0.7}
-                          style={[authStyles.suggestRow, i < addrSuggestions.length - 1 && { borderBottomWidth: 1, borderBottomColor: THEME.border }]}>
-                          <Ionicons name="location-outline" size={16} color={THEME.brandDark} style={{ marginRight: 8, marginTop: 2 }} />
-                          <Text style={{ flex: 1, fontSize: 13, color: THEME.ink }} numberOfLines={2}>{s.label}</Text>
-                        </TouchableOpacity>
-                      ))}
-                    </View>
-                  )}
-                  <View style={{ flexDirection: 'row', marginTop: 8 }}>
-                    <TextInput value={addrPostal} onChangeText={setAddrPostal} placeholder={t('auth.postalCode', 'Code postal')} placeholderTextColor={THEME.faint} style={[authStyles.field, { width: 120, marginRight: 8 }]} />
-                    <TextInput value={addrCity} onChangeText={(v) => { setAddrCity(v); clearFE('address'); }} placeholder={t('auth.city', 'Ville')} placeholderTextColor={THEME.faint} style={[authStyles.field, { flex: 1 }, fieldErr.address && authStyles.fieldInvalid]} />
-                  </View>
-                  {fieldErr.address ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.address}</TexteEquilibre> : null}
                 </View>
                 {/* Acceptation des CGU et de la politique de confidentialité (case non cochée par défaut). */}
                 <View style={authStyles.fieldGroup}>
@@ -697,6 +463,40 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
                   </View>
                   {fieldErr.cgu ? <TexteEquilibre numberOfLines={3} style={authStyles.fieldError}>{fieldErr.cgu}</TexteEquilibre> : null}
                 </View>
+                <BoutonRessort onPress={continuerAvecEmail} disabled={loading} vibrer="leger" style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
+                  {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.continue', 'Continuer')}</Text>}
+                </BoutonRessort>
+              </>
+            ) : (
+              <>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('profile.email', 'Adresse e-mail') + ' : ' + email.trim()} onPress={() => { setStep(1); setFieldErr({}); setError(''); }} style={authStyles.emailChoisi} activeOpacity={0.7}>
+                  <Text numberOfLines={1} style={authStyles.emailChoisiTxt}>{email.trim()}</Text>
+                  <Ionicons name="pencil" size={16} color={THEME.muted} />
+                </TouchableOpacity>
+                <View style={authStyles.fieldGroup}>
+                  <Text style={authStyles.fieldLabel}>{t('auth.password', 'Mot de passe')}</Text>
+                  <View style={[authStyles.pwdRow, fieldErr.password && authStyles.fieldInvalid]}>
+                    <TextInput ref={inscMdpRef} autoFocus returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => inscConfirmRef.current?.focus()} value={password} onChangeText={(v) => { setPassword(v); clearFE('password'); }} placeholder={t('auth.passwordPlaceholder')} placeholderTextColor={THEME.faint} secureTextEntry={!showPwd} style={authStyles.pwdInput} />
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={showPwd ? t('auth.hidePassword', 'Masquer le mot de passe') : t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowPwd(!showPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
+                      <Ionicons name={showPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
+                    </TouchableOpacity>
+                  </View>
+                  {fieldErr.password ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.password}</TexteEquilibre> : (
+                    <TexteEquilibre numberOfLines={2} style={authStyles.regleMdp}>
+                      {t('auth.passwordRuleHint', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).')}
+                    </TexteEquilibre>
+                  )}
+                </View>
+                <View style={authStyles.fieldGroup}>
+                  <Text style={authStyles.fieldLabel}>{t('auth.confirmPassword', 'Confirmer le mot de passe')}</Text>
+                  <View style={[authStyles.pwdRow, fieldErr.confirmPwd && authStyles.fieldInvalid]}>
+                    <TextInput ref={inscConfirmRef} returnKeyType="go" onSubmitEditing={handleSignup} value={confirmPwd} onChangeText={(v) => { setConfirmPwd(v); clearFE('confirmPwd'); }} placeholder={t('auth.confirmPasswordPlaceholder', 'Retapez votre mot de passe')} placeholderTextColor={THEME.faint} secureTextEntry={!showConfirmPwd} style={authStyles.pwdInput} />
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={showConfirmPwd ? t('auth.hidePassword', 'Masquer le mot de passe') : t('auth.showPassword', 'Afficher le mot de passe')} onPress={() => setShowConfirmPwd(!showConfirmPwd)} style={authStyles.pwdEye} activeOpacity={0.7}>
+                      <Ionicons name={showConfirmPwd ? "eye-off-outline" : "eye-outline"} size={20} color={THEME.faint} />
+                    </TouchableOpacity>
+                  </View>
+                  {fieldErr.confirmPwd ? <TexteEquilibre numberOfLines={2} style={authStyles.fieldError}>{fieldErr.confirmPwd}</TexteEquilibre> : null}
+                </View>
                 <BoutonRessort onPress={handleSignup} disabled={loading} vibrer="leger" style={[authStyles.primaryBtn, loading && authStyles.primaryBtnDisabled]}>
                   {loading ? <ActivityIndicator color={MARCHE.blanc} /> : <Text numberOfLines={1} style={authStyles.primaryBtnTxt}>{t('auth.signupBtn')}</Text>}
                 </BoutonRessort>
@@ -708,9 +508,7 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
         {!(isLogin && oubli) ? <TouchableOpacity onPress={() => {
             setIsLogin(!isLogin); setError(''); setSucces(''); setStep(1); setFieldErr({});
             // Repart d'un formulaire propre (pas d'état d'inscription périmé).
-            setConfirmPwd(''); setGender(''); setDob(''); setPhone(''); setCguAcceptees(false);
-            setDialCode('+33'); setDialCountryCode('FR');
-            setAddrCountry('France'); setAddrLine(''); setAddrCity(''); setAddrPostal('');
+            setConfirmPwd(''); setCguAcceptees(false);
           }} style={authStyles.toggleLink} activeOpacity={0.7}>
           <Text style={authStyles.toggleTxt}>
             {isLogin ? (t('auth.noAccountPearl', 'Pas de compte ? ')) : (t('auth.hasAccountPearl', 'Déjà un compte ? '))}
@@ -731,54 +529,6 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
           </TouchableOpacity>
         </View>
       )}
-
-      {/* Roulette de date de naissance */}
-      <WheelDatePicker
-        visible={dobPickerOpen}
-        value={dob}
-        onCancel={() => setDobPickerOpen(false)}
-        onConfirm={(iso) => { setDob(iso); setDobPickerOpen(false); }}
-        t={t}
-      />
-
-      {/* Country / dial-code Picker Modal (inscription étape 2) */}
-      <Modal onRequestClose={() => setCountryPickerFor(null)} visible={countryPickerFor !== null} animationType="none" transparent={true}>
-        <View style={authStyles.langBackdrop}>
-          <Animated.View style={[authStyles.langSheet, basFeuille, glisserPays.style]}>
-            <ZoneFermer glisser={glisserPays} label={t('common.close')} poigneeStyle={authStyles.langHandle} style={authStyles.zoneFermer} />
-            <View style={authStyles.langHeadRow}>
-              <Text numberOfLines={1} style={authStyles.langHeadTitle}>{countryPickerFor === 'phone' ? t('auth.selectDialCode', 'Indicatif téléphonique') : t('auth.selectCountry', 'Pays')}</Text>
-              <TouchableOpacity onPress={() => setCountryPickerFor(null)} style={authStyles.langClose} activeOpacity={0.7}>
-                <Ionicons name="close" size={20} color={THEME.muted} />
-              </TouchableOpacity>
-            </View>
-            <FlatList
-              data={COUNTRIES}
-              keyExtractor={(item) => item.code}
-              contentContainerStyle={{paddingHorizontal:14, paddingVertical:10}}
-              renderItem={({item: c}) => {
-                const selected = countryPickerFor === 'phone' ? c.code === dialCountryCode : c.name === addrCountry;
-                return (
-                  <TouchableOpacity
-                    onPress={() => {
-                      if (countryPickerFor === 'phone') { setDialCode(c.dial); setDialCountryCode(c.code); }
-                      else setAddrCountry(c.name);
-                      setCountryPickerFor(null);
-                    }}
-                    activeOpacity={0.7}
-                    style={[authStyles.langRow, selected && authStyles.langRowActive]}
-                  >
-                    <Text style={authStyles.langFlag}>{c.flag}</Text>
-                    <Text numberOfLines={1} style={[authStyles.langLabel, selected && authStyles.langLabelActive]}>{t('countries.' + c.code, { defaultValue: c.name })}</Text>
-                    {countryPickerFor === 'phone' && <Text numberOfLines={1} style={authStyles.dialTxt}>{c.dial}</Text>}
-                    {selected && <Ionicons name="checkmark-circle" size={20} color={THEME.terra} style={{ marginLeft: 8 }} />}
-                  </TouchableOpacity>
-                );
-              }}
-            />
-          </Animated.View>
-        </View>
-      </Modal>
 
       {/* Language Picker Modal */}
       <Modal onRequestClose={() => setLangVisible(false)} visible={langVisible} animationType="none" transparent={true}>
