@@ -18,6 +18,7 @@ import {
   foyerAvecMoi,
   joursComposes,
   joursSport,
+  mosaique,
   niveauSuivant,
   niveauxFoyer,
   pageApres,
@@ -286,8 +287,21 @@ describe('animation de composition', () => {
         { day: 4, slot: 'matin', recipeId: 'c' },
       ],
     };
-    expect(joursComposes(plan)).toEqual([{ day: 0, recipeId: 'b' }, { day: 4, recipeId: 'c' }]);
+    expect(joursComposes(plan)).toEqual([{ day: 0, recipeId: 'b', soir: true }, { day: 4, recipeId: 'c', soir: false }]);
     expect(joursComposes(null)).toEqual([]);
+  });
+  test('mosaïque : de 0 à 7 plats, cases dans le cadre et sans chevauchement', () => {
+    for (let n = 0; n <= 7; n++) {
+      const c = mosaique(n, 360, 460, 8);
+      expect(c).toHaveLength(n);
+      c.forEach((a, i) => {
+        expect(Math.abs(a.x) + a.w / 2).toBeLessThanOrEqual(180.01);
+        expect(Math.abs(a.y) + a.h / 2).toBeLessThanOrEqual(230.01);
+        for (const b of c.slice(i + 1))
+          expect(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2).toBe(true);
+      });
+      if (n) expect(c[n - 1].w).toBe(360);
+    }
   });
   test('le parcours vit au-dessus de l’écran, et aucune animation ne retarde le calcul', () => {
     const semaine = lire('components/menus/WeekScreen.js');

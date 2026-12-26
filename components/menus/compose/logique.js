@@ -267,12 +267,30 @@ export function alimentsAssiette({ niveaux, verrous, chez, ingredients, max = 10
   return [...out].slice(0, max).map(([emoji, cle]) => ({ cle, emoji }));
 }
 
-/** Jours de la semaine composée qui ont une recette : [{ day, recipeId }], le plat du soir d'abord. */
+/** Jours de la semaine composée qui ont une recette : [{ day, recipeId, soir }], le plat du soir d'abord. */
 export function joursComposes(plan) {
   return mealsByDay(plan)
     .map((j) => {
       const m = [j.soir, j.midi, j.matin].find((x) => x && x.recipeId && !x.free);
-      return m ? { day: j.day, recipeId: m.recipeId } : null;
+      return m ? { day: j.day, recipeId: m.recipeId, soir: m === j.soir } : null;
     })
     .filter(Boolean);
+}
+
+/**
+ * Mosaïque de n plats dans un cadre W x H : [{ x, y, w, h }], centres repérés depuis le centre du cadre. Le dernier est
+ * le grand, en haut sur toute la largeur ; les autres dessous, en rangées de trois au plus, toujours pleines.
+ */
+export function mosaique(n, W, H, ecart = 8) {
+  if (n < 1) return [];
+  const rangs = { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [3, 2], 6: [3, 3] }[n - 1] || [];
+  const haut = rangs.length ? Math.round(H * (rangs.length > 1 ? 0.42 : 0.6)) : H;
+  const h = rangs.length ? (H - haut - ecart * rangs.length) / rangs.length : 0;
+  const cases = [];
+  rangs.forEach((c, r) => {
+    const w = (W - ecart * (c - 1)) / c;
+    for (let i = 0; i < c; i++)
+      cases.push({ x: (i - (c - 1) / 2) * (w + ecart), y: haut + ecart + r * (h + ecart) + h / 2 - H / 2, w, h });
+  });
+  return [...cases, { x: 0, y: haut / 2 - H / 2, w: W, h: haut }];
 }
