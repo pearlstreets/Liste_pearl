@@ -7151,6 +7151,8 @@
       "hero_showExercises": "عرض التمارين ({{n}})",
       "hero_hideExercises": "إخفاء التمارين",
       "hero_backToday": "العودة إلى اليوم",
+      "semaine_avant": "الأسبوع السابق",
+      "semaine_apres": "الأسبوع التالي",
       "hero_noProgramSub": "ثلاثة أسئلة وبرنامجك جاهز.",
       "hero_walk": "المشي",
       "hero_customTitle": "إنشاء حصة مخصصة",

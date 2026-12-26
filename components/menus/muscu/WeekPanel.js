@@ -52,6 +52,11 @@ import {
   movePairAt,
   SKIP,
 } from '../../../lib/menus/muscuMoves';
+import {
+  semainesDefilables,
+  SEMAINES_AVANT,
+  SEMAINES_APRES,
+} from '../../../lib/menus/muscuSemaines';
 import { resumeAccueil, objectifAFeter, musclesSeance } from '../../../lib/menus/muscuAccueil';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
@@ -61,6 +66,7 @@ import { leger } from '../../../lib/natif/haptique';
 import { serieEnDanger, totalSeries } from '../../../lib/menus/muscuSerie';
 import CarteEau from './CarteEau';
 import CarteSemaine from './CarteSemaine';
+import BandeSemaines from './BandeSemaines';
 import { FeteMedaille } from './MedaillesSerie';
 import { ecouterFetes, jourDerniereFete } from '../../../services/muscuFetes';
 import SectionAccueil from './SectionAccueil';
@@ -81,6 +87,20 @@ function weekBase(today) {
   const todayIdx = (now.getDay() + 6) % 7;
   const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - todayIdx, 12);
   return { todayIdx, monday: monday.getTime() };
+}
+
+/** « 4 janvier », ou « lundi 4 janvier » avec le jour, dans la langue de l'app. */
+function jourDate(lang, cle, avecJour) {
+  const [y, mo, d] = String(cle).split('-').map(Number);
+  try {
+    return new Date(y, mo - 1, d, 12).toLocaleDateString(lang || undefined, {
+      ...(avecJour ? { weekday: 'long' } : null),
+      day: 'numeric',
+      month: 'long',
+    });
+  } catch {
+    return String(cle);
+  }
 }
 
 /** Vibration légère sans jamais bloquer l'action (module absent, réglage coupé). */
@@ -311,11 +331,15 @@ export default function WeekPanel({
     lecture,
     plan,
     patchProfile,
+    lang,
   } = useMuscu();
   const animFor = useAnimFor();
   // Recalculé à minuit et au retour dans l'app (today vient du contexte).
   const { todayIdx, monday } = useMemo(() => weekBase(today), [today]);
   const [sel, setSel] = useState(todayIdx);
+  // Semaines défilables de l'accueil (0 = en cours) : celle affichée dans la carte, et celle du jour choisi.
+  const [semVue, setSemVue] = useState(0);
+  const [semSel, setSemSel] = useState(0);
   // Pilules touchées (même la pilule déjà choisie) : le suivi du jour revient au jour de la pilule.
   const [appuiJour, setAppuiJour] = useState(0);
   const [detail, setDetail] = useState(null);
@@ -353,38 +377,53 @@ export default function WeekPanel({
 
   useEffect(() => {
     setSel(todayIdx);
+    setSemVue(0);
+    setSemSel(0);
   }, [todayIdx, monday]);
+
+  const semaines = useMemo(
+    () =>
+      compact && hasProgram
+        ? semainesDefilables({ program, log, weekdays, todayIdx, moves, monday })
+        : null,
+    [compact, hasProgram, program, log, weekdays, todayIdx, moves, monday]
+  );
+  // Jour choisi dans une autre semaine : sa semaine (sinon null, tout se lit dans la semaine en cours).
+  const autre = (semSel !== 0 && semaines && semaines[semSel]) || null;
+  const dateSel = autre ? autre.dates[sel] : dates[sel];
 
   // Séance passée (« Passer ») ce jour-là : laquelle, pour la remettre (annulable).
   const skipped = useMemo(() => {
     const date = dates[sel];
-    if (doneByDay[sel] || !moves || moves[date] !== SKIP) return null;
+    if (autre || doneByDay[sel] || !moves || moves[date] !== SKIP) return null;
     const rest = { ...moves };
     delete rest[date];
     return movedWeekPlan(program, log, weekdays, todayIdx, doneByDay, rest, monday)[sel] || null;
-  }, [sel, dates, moves, program, log, weekdays, todayIdx, doneByDay, monday]);
+  }, [autre, sel, dates, moves, program, log, weekdays, todayIdx, doneByDay, monday]);
 
   // Séance déplacée qui touche ce jour (origine ou jour qui la reçoit), pour la remettre (annulable).
   const pair = useMemo(() => {
-    if (!moves) return null;
+    if (autre || !moves) return null;
     const base = movedWeekPlan(program, log, weekdays, todayIdx, doneByDay, null, monday);
     const pr = movePairAt(moves, base, dates, sel);
     return pr && !doneByDay[pr.to] && !(active && pr.to === todayIdx) ? pr : null;
-  }, [sel, dates, moves, program, log, weekdays, todayIdx, doneByDay, monday, active]);
+  }, [autre, sel, dates, moves, program, log, weekdays, todayIdx, doneByDay, monday, active]);
   const unmove = () => {
     unmoveSession(dates[pair.from], dates[pair.to]);
     setSel(pair.from);
   };
 
-  const isToday = sel === todayIdx;
-  const isPast = sel < todayIdx;
-  const done = doneByDay[sel] || null;
+  const isToday = !autre && sel === todayIdx;
+  const isPast = autre ? semSel < 0 : sel < todayIdx;
+  const done = (autre ? autre.done : doneByDay)[sel] || null;
   // Séance de la semaine : séries ajustées à la montée, variante du jour, repos et supersets.
-  const session = adaptDay(planned[sel]) || null;
+  const session = adaptDay((autre ? autre.plan : planned)[sel]) || null;
   // Séance manquée (jour passé, prévue, pas faite) : la faire aujourd'hui, ou la passer.
   const missed = isPast && !done && !!session;
+  // Déplacer ou passer une séance manquée : semaine en cours seulement.
+  const rattrapable = missed && !autre;
   // Nutrition et journée heure par heure : jour de repos si la séance est manquée, passée ou déplacée.
-  const isTrainDay = !!done || (trainAt(sel) && !missed);
+  const isTrainDay = !!done || ((autre ? !!session : trainAt(sel)) && !missed);
   const dayLabel = t(`days.long.${sel}`);
 
   // Séries prescrites de la séance prévue (charges calées sur le matériel du lieu).
@@ -411,7 +450,7 @@ export default function WeekPanel({
 
   // Aujourd'hui libre seulement sans séance déjà prévue : sinon elle serait écrasée et perdue.
   const todayFree = !active && !doneByDay[todayIdx] && !planned[todayIdx];
-  const freeIdx = missed ? nextFreeDay(planned, doneByDay, todayIdx) : -1;
+  const freeIdx = rattrapable ? nextFreeDay(planned, doneByDay, todayIdx) : -1;
   const moveTo = (i) => {
     moveSession(dates[sel], dates[i], session.id);
     setSel(i);
@@ -444,7 +483,7 @@ export default function WeekPanel({
   };
 
   // Eau du jour (verres de 25 cl) vers l'objectif du jour (séance ou repos), même règle que le suivi du jour.
-  const waterGoal = eauViseeLe(profile, log, dates[sel]);
+  const waterGoal = eauViseeLe(profile, log, dateSel);
   // Une source pour l'eau : le suivi du jour d'abord (MENUS_SUIVI), sinon la fiche Muscu ; addWaterGlass écrit
   // dans le suivi du jour, une seule fois par appui.
   const eauSuivi = suiviJour && Number.isFinite(suiviJour.eau) ? suiviJour.eau : null;
@@ -455,12 +494,17 @@ export default function WeekPanel({
     if (delta > 0 && compact) tapoter();
   };
 
+  const choisirJour = (k, i) => {
+    setSemSel(k);
+    setSel(i);
+    setAppuiJour((n) => n + 1);
+  };
   const pills = Array.from({ length: 7 }, (_, i) => (
     <JourSemaine
       key={i}
       label={t(`days.short.${i}`)}
       a11y={`${t(`days.long.${i}`)}${!doneByDay[i] && i < todayIdx && planned[i] ? `, ${t('muscu.wk_missed')}` : ''}`}
-      selected={i === sel}
+      selected={!autre && i === sel}
       today={i === todayIdx}
       enCours={i === todayIdx && !!active && !doneByDay[i]}
       state={
@@ -473,16 +517,33 @@ export default function WeekPanel({
               : 'rest'
       }
       onPress={() => {
-        setSel(i);
-        setAppuiJour((n) => n + 1);
+        choisirJour(0, i);
       }}
     />
   ));
+  // Semaine d'avant ou d'après : mêmes jours (fait, manqué, prévu, repos), jamais « aujourd'hui ».
+  const joursDe = (k) => {
+    const w = k !== 0 && semaines ? semaines[k] : null;
+    if (!w) return pills;
+    return Array.from({ length: 7 }, (_, i) => {
+      const etat = w.done[i] ? 'done' : !w.plan[i] ? 'rest' : k < 0 ? 'missed' : 'train';
+      return (
+        <JourSemaine
+          key={i}
+          label={t(`days.short.${i}`)}
+          a11y={`${jourDate(lang, w.dates[i], true)}${etat === 'missed' ? `, ${t('muscu.wk_missed')}` : ''}`}
+          selected={semSel === k && i === sel}
+          state={etat}
+          onPress={() => choisirJour(k, i)}
+        />
+      );
+    });
+  };
 
   // Suivi du jour : « appui » transmis au volet (même pilule retouchée = retour à son jour), que le parent
   // le relaie ou non.
   const suiviRendu =
-    compact && typeof renderSuivi === 'function' && sel <= todayIdx ? renderSuivi(dates[sel], appuiJour) : null;
+    compact && typeof renderSuivi === 'function' && dateSel <= today ? renderSuivi(dateSel, appuiJour) : null;
   // Une fête a eu lieu aujourd'hui : la demande d'avis attend un autre jour.
   const [jourFete, setJourFete] = useState(jourDerniereFete);
   useEffect(() => ecouterFetes(setJourFete), []);
@@ -558,9 +619,9 @@ export default function WeekPanel({
   const [voirExos, setVoirExos] = useState(false);
   useEffect(() => {
     setVoirExos(false);
-  }, [sel]);
+  }, [sel, semSel]);
   const listeOuverte = !compact || !isToday || voirExos;
-  const jourLbl = isToday ? t('muscu.v2_today') : dayLabel;
+  const jourLbl = isToday ? t('muscu.v2_today') : autre ? jourDate(lang, dateSel, true) : dayLabel;
   // Accueil : entrée en cascade des blocs, une fois par jour (décidée après la lecture du réglage).
   const entree = useJouerUneFois(`${today}:entree`, reduit, compact);
 
@@ -762,7 +823,7 @@ export default function WeekPanel({
           <BlackButton label={t('muscu.wk_start')} icon="play" onPress={go} style={s.btnHero} />
         ) : null}
         {listePrevue}
-        {missed && (todayFree || freeIdx >= 0) ? (
+        {rattrapable && (todayFree || freeIdx >= 0) ? (
           <BlackButton
             label={
               todayFree
@@ -884,8 +945,8 @@ export default function WeekPanel({
       <LienHeros
         label={t('muscu.hero_backToday', "Revenir à aujourd'hui")}
         onPress={() => {
-          setSel(todayIdx);
-          setAppuiJour((n) => n + 1);
+          setSemVue(0);
+          choisirJour(0, todayIdx);
         }}
         chevron="arrow-undo-outline"
       />
@@ -993,7 +1054,7 @@ export default function WeekPanel({
             ))}
           </View>
           {muscles.length ? (
-            <TagsCascade key={`tags-${sel}`} cle={`${today}:tags:${sel}`} reduit={reduitEnfants}>
+            <TagsCascade key={`tags-${dateSel}`} cle={`${today}:tags:${dateSel}`} reduit={reduitEnfants}>
               {muscles.map((m) => (
                 <MuscleTag key={m} muscle={m} label={muscleName(m)} small />
               ))}
@@ -1011,7 +1072,7 @@ export default function WeekPanel({
           {isToday && !lecture ? (
             <BoutonHeros actif={anime} label={t('muscu.wk_start')} onPress={go} />
           ) : null}
-          {missed && !lecture && (todayFree || freeIdx >= 0) ? (
+          {rattrapable && !lecture && (todayFree || freeIdx >= 0) ? (
             <BoutonHeros
               actif={false}
               icon="calendar-outline"
@@ -1024,7 +1085,7 @@ export default function WeekPanel({
             />
           ) : null}
           {bascule(lines.length)}
-          {missed && !lecture ? (
+          {rattrapable && !lecture ? (
             <LienHeros
               label={t('muscu.planning_skip')}
               onPress={() => skipSession(dates[sel])}
@@ -1164,7 +1225,26 @@ export default function WeekPanel({
               reduit={reduitEnfants}
               lecture={!!lecture}
               avecSerie={vitrineSerie}
-              pills={hasProgram ? pills : null}
+              vue={semVue !== 0 && semaines ? semaines[semVue].seances : null}
+              pills={
+                hasProgram ? (
+                  <BandeSemaines
+                    semaine={semVue}
+                    min={-SEMAINES_AVANT}
+                    max={SEMAINES_APRES}
+                    onChange={setSemVue}
+                    rendreJours={joursDe}
+                    titre={
+                      semVue === 0
+                        ? t('week.thisWeek')
+                        : t('week.weekOf', { date: jourDate(lang, semaines[semVue].lundi) })
+                    }
+                    retourLabel={t('muscu.hero_backToday', "Revenir à aujourd'hui")}
+                    avantLabel={t('muscu.semaine_avant', 'Semaine précédente')}
+                    apresLabel={t('muscu.semaine_apres', 'Semaine suivante')}
+                  />
+                ) : null
+              }
               partageLabel={t('muscu.serie_partager')}
               partageMessage={messagePartage}
             />

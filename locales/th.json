@@ -6899,6 +6899,8 @@
       "hero_showExercises": "ดูท่าออกกำลังกาย ({{n}})",
       "hero_hideExercises": "ซ่อนท่าออกกำลังกาย",
       "hero_backToday": "กลับไปวันนี้",
+      "semaine_avant": "สัปดาห์ก่อน",
+      "semaine_apres": "สัปดาห์ถัดไป",
       "hero_noProgramSub": "ตอบสามคำถาม แล้วโปรแกรมของคุณก็พร้อม",
       "hero_walk": "เดิน",
       "hero_customTitle": "สร้างการฝึกตามใจคุณ",

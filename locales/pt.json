@@ -6901,6 +6901,8 @@
       "hero_showExercises": "Ver exercícios ({{n}})",
       "hero_hideExercises": "Ocultar exercícios",
       "hero_backToday": "Voltar para hoje",
+      "semaine_avant": "Semana anterior",
+      "semaine_apres": "Semana seguinte",
       "hero_noProgramSub": "Três perguntas e o seu programa fica pronto.",
       "hero_walk": "Caminhada",
       "hero_customTitle": "Criar um treino sob medida",

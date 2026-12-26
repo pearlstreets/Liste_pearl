@@ -6899,6 +6899,8 @@
       "hero_showExercises": "See exercises ({{n}})",
       "hero_hideExercises": "Hide exercises",
       "hero_backToday": "Back to today",
+      "semaine_avant": "Previous week",
+      "semaine_apres": "Next week",
       "hero_noProgramSub": "Three questions and your program is ready.",
       "hero_walk": "Walk",
       "hero_customTitle": "Create a custom workout",

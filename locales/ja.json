@@ -6899,6 +6899,8 @@
       "hero_showExercises": "エクササイズを見る（{{n}}）",
       "hero_hideExercises": "エクササイズを隠す",
       "hero_backToday": "今日に戻る",
+      "semaine_avant": "前の週",
+      "semaine_apres": "次の週",
       "hero_noProgramSub": "3つの質問でプログラムが完成します。",
       "hero_walk": "ウォーキング",
       "hero_customTitle": "オーダーメイドのトレーニングを作る",

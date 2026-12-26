@@ -6899,6 +6899,8 @@
       "hero_showExercises": "Übungen ansehen ({{n}})",
       "hero_hideExercises": "Übungen ausblenden",
       "hero_backToday": "Zurück zu heute",
+      "semaine_avant": "Vorherige Woche",
+      "semaine_apres": "Nächste Woche",
       "hero_noProgramSub": "Drei Fragen und Ihr Programm ist fertig.",
       "hero_walk": "Gehen",
       "hero_customTitle": "Training nach Maß erstellen",
