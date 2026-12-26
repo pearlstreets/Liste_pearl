@@ -150,6 +150,7 @@ import {
   supprimerCarnet,
 } from '../../lib/menus/carnets';
 import { noterRetraitsExclus } from '../../lib/menus/registreExclus';
+import { creneauxApresFiches } from './compose/logique';
 import { dateDe, dateDuRepas, ecouterSuivi, lireSuivi, repasMange } from '../../lib/menus/suivi';
 import { clesARecomposer, joursEntre, marquerNonCuisines, reporterMarqueursPlan } from '../../lib/menus/reprise';
 import {
@@ -418,9 +419,27 @@ export function MenusProvider({ children }) {
     return () => sub.remove();
   }, [ready, flushPhotos]);
 
+  // Portions du plan courant (persons, cookPersons) recalculées pour ce profil ; écrit seulement si elles changent.
+  const recalculerPortions = useCallback(async (prof) => {
+    const cur = planRef.current;
+    if (!cur || !Array.isArray(cur.meals)) return;
+    const meals = recomputeCooking(mealsForProfile(cur.meals, prof));
+    const changed = meals.some(
+      (m, i) =>
+        m &&
+        cur.meals[i] &&
+        (m.persons !== cur.meals[i].persons || m.cookPersons !== cur.meals[i].cookPersons)
+    );
+    if (!changed) return;
+    const next = { ...cur, meals };
+    planRef.current = next;
+    setPlan(next);
+    await savePlan(next);
+  }, []);
+
   // Fiche Muscu ou programme modifiés (pesée, objectif, jours d'entraînement) : la fiche « Moi » et les
-  // besoins sportifs du profil sont relus, pour les menus suivants. Les écritures des menus eux-mêmes
-  // (source 'profile') sont ignorées : le profil en mémoire est déjà à jour.
+  // besoins sportifs du profil sont relus, et les portions du plan courant suivent. Les écritures des menus
+  // eux-mêmes (source 'profile') sont ignorées : le profil en mémoire est déjà à jour.
   useEffect(() => {
     let seq = 0;
     const off = onMenusLocalWrite((names, info) => {
@@ -435,6 +454,17 @@ export function MenusProvider({ children }) {
           if (!mounted.current || mien !== seq || edit !== editSeq.current) return;
           profileRef.current = normalizeProfile(pr);
           setProfile(profileRef.current);
+          // composition en cours : portions revues une fois le nouveau plan posé
+          const revoir = () => {
+            if (!mounted.current || mien !== seq) return undefined;
+            if (genBusy.current) {
+              setTimeout(revoir, 300);
+              return undefined;
+            }
+            noteEdit();
+            return recalculerPortions(profileRef.current);
+          };
+          return revoir();
         })
         .catch(() => {});
     });
@@ -696,6 +726,7 @@ export function MenusProvider({ children }) {
     holdOnboarding.current = true;
   }, []);
 
+  const creneauxEteints = useRef(new Set()); // créneaux éteints par un repas retiré : remis s'il revient
   const updateProfile = useCallback(async (patch0) => {
     noteEdit();
     // Exclusion retirée volontairement : notée (date) pour qu'un autre appareil ne la ramène pas (sync.js).
@@ -709,7 +740,19 @@ export function MenusProvider({ children }) {
               profileRef.current.excludedRemoved
             ),
           }
-        : patch0;
+        : { ...patch0 };
+    // Repas pris changés sur une fiche : les créneaux suivent (sauf quand l'écran les donne lui-même).
+    if ((patch.members || patch.mode) && !patch.slots) {
+      const r = creneauxApresFiches(
+        profileRef.current,
+        normalizeProfile({ ...profileRef.current, ...patch }),
+        creneauxEteints.current
+      );
+      if (r) {
+        patch.slots = r.slots;
+        creneauxEteints.current = r.eteints;
+      }
+    }
     const merged = normalizeProfile({ ...profileRef.current, ...patch });
     profileRef.current = merged;
     setProfile(merged);
@@ -721,22 +764,7 @@ export function MenusProvider({ children }) {
     }
     // Mode (simple, personnalisé) ou foyer changé : portions du plan recalculées, convives choisis gardés sur
     // chaque repas (repris au retour en personnalisé). Courses, budget et cartes suivent le foyer actuel.
-    const cur = planRef.current;
-    if (cur && Array.isArray(cur.meals)) {
-      const meals = recomputeCooking(mealsForProfile(cur.meals, profileRef.current));
-      const changed = meals.some(
-        (m, i) =>
-          m &&
-          cur.meals[i] &&
-          (m.persons !== cur.meals[i].persons || m.cookPersons !== cur.meals[i].cookPersons)
-      );
-      if (changed) {
-        const next = { ...cur, meals };
-        planRef.current = next;
-        setPlan(next);
-        await savePlan(next);
-      }
-    }
+    await recalculerPortions(profileRef.current);
     if (planRef.current) setDirty(true);
   }, []);
 
