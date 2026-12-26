@@ -89,7 +89,7 @@ import {
 } from '../../lib/menus';
 import { prepareElig, okForSig, recipeConflicts, unsuitableMeals } from '../../lib/menus/pool';
 import { isMondeId } from '../../lib/menus/catalog';
-import { prefetchPlanSteps } from '../../lib/menus/mondePacks';
+import { prefetchPlanSteps, forgetMondeFailures } from '../../lib/menus/mondePacks';
 
 import { mondayISO, weekTarget, isPastWeek, toISO, depuisAujourdhui } from '../../lib/menus/weeks';
 import { besoinsDuPlan, portionsAuPlan } from '../../lib/menus/envois';
@@ -411,6 +411,7 @@ export function MenusProvider({ children }) {
     let enCours = false;
     let timer = null;
     const delais = [5000, 35000, 60000];
+    let rang = 0; // seuls les essais programmés avancent dans la liste, pas les retours dans l'app
     const essayer = async () => {
       if (off || fini || enCours) return;
       enCours = true;
@@ -421,11 +422,19 @@ export function MenusProvider({ children }) {
       if (ok) {
         fini = true;
         setTitresMonde((n) => n + 1);
-      } else if (delais.length) timer = setTimeout(essayer, delais.shift());
+      } else if (rang < delais.length)
+        timer = setTimeout(() => {
+          rang += 1;
+          reessayer();
+        }, delais[rang]);
+    };
+    const reessayer = () => {
+      forgetMondeFailures(); // sinon l'échec récent empêcherait toute requête pendant 30 s
+      essayer();
     };
     essayer();
     const sub = AppState.addEventListener('change', (st) => {
-      if (st === 'active') essayer();
+      if (st === 'active' && !fini) reessayer();
     });
     return () => {
       off = true;
