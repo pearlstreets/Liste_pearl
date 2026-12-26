@@ -1701,20 +1701,20 @@ const s = creerStyles(() => ({
   stepTxt: { flex: 1, fontSize: 16, color: T.ink, lineHeight: 24 },
   bar: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: TAILLES.marge,
+    gap: 8,
+    paddingHorizontal: 8,
     paddingTop: 12,
     paddingBottom: 8,
     borderTopWidth: 1,
     borderTopColor: T.border,
     backgroundColor: T.bg,
   },
-  // Bouton du milieu « Commencer la recette » : même hauteur (44), à la largeur de son texte (demande du user 26/12).
+  // Bouton du milieu « Commencer la recette » : même hauteur (44), il remplit la place entre les deux carrés posés aux bords (demande du user 26/12).
   // Libellé sur 2 lignes au besoin : la hauteur ne grandit qu'avec un texte agrandi.
   barBtn: {
-    flexShrink: 1,
+    flex: 1,
     minWidth: 0,
     height: 'auto',
     minHeight: TAILLES.boutonPetit,
