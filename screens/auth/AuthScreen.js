@@ -15,6 +15,7 @@ import { EMAIL_RE, PASSWORD_INSCRIPTION_RE, cleMessageServeur, cleRefusInscripti
 import { KEY_RESTER_CONNECTE } from "./session";
 import MotDePasseOublie from "./MotDePasseOublie";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
+import BoutonsSociaux, { sociauxDisponibles } from "../../components/auth/BoutonsSociaux";
 import { BoutonRessort } from "../../components/ui/anim";
 import SelecteurLangue, { estLangueCourante } from "../../components/commun/SelecteurLangue";
 import { creerStyles } from '../../components/ui/apparence';
@@ -152,6 +153,9 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
   const [fieldErr, setFieldErr] = React.useState({});
   const clearFE = (k) => setFieldErr((p) => (p[k] ? { ...p, [k]: '' } : p));
   const [loading, setLoading] = React.useState(false);
+  // Google et Apple : présents seulement dans les versions de l'app qui les embarquent.
+  const [sociaux] = React.useState(sociauxDisponibles);
+  const avecSociaux = sociaux.apple || sociaux.google;
   const [langVisible, setLangVisible] = React.useState(false);
   // Sélecteur de langue partagé avec le Profil (components/commun/SelecteurLangue) :
   // choix immédiat ici, comme avant.
@@ -223,6 +227,12 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
       setError(t('auth.errorNetwork', 'Connexion au serveur impossible. Vérifiez votre connexion et réessayez.'));
     }
     setLoading(false);
+  };
+
+  const connexionSocialeFinie = async (r) => {
+    if (r.nouveau) { noterEtape('inscription_commencee'); noterEtape('inscription_finie'); }
+    try { await AsyncStorage.setItem(KEY_RESTER_CONNECTE, resterConnecte ? 'true' : 'false'); } catch (_) {}
+    onLogin();
   };
 
   // Adresse e-mail -> mot de passe. Adresse déjà connue : on passe à la connexion,
@@ -372,9 +382,10 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
             <TexteEquilibre style={authStyles.successTxt}>{succes}</TexteEquilibre>
           </View>
         ) : null}
-        {isLogin && !oubli ? (
+        {(isLogin && !oubli) || (!isLogin && step === 1 && avecSociaux) ? (
           <>
-            <BoutonPearlStreets />
+            {isLogin ? <BoutonPearlStreets style={avecSociaux ? { marginBottom: 12 } : null} /> : null}
+            <BoutonsSociaux disponibles={sociaux} onConnecte={connexionSocialeFinie} />
             <View style={authStyles.psSeparateur}>
               <View style={authStyles.psTrait} />
               <Text style={authStyles.psOu}>{t('auth.psOu', 'ou avec votre e-mail')}</Text>
