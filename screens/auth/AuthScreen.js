@@ -336,8 +336,13 @@ export default function AuthScreen({ onLogin, onClose, retourRef }) {
       </View>
       <ScrollView contentContainerStyle={[authStyles.scrollBody, { paddingBottom: 24 + insetsAuth.bottom }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <View style={authStyles.videHaut} />
-        <Image source={require('../../assets/icon.png')} style={authStyles.logo} resizeMode="cover" accessibilityLabel="Pearl List" />
-        <View style={authStyles.videLogo} />
+        {/* Deux mots de passe à saisir : pas de logo, tout reste visible au-dessus du clavier. */}
+        {vue === 'inscription' ? null : (
+          <>
+            <Image source={require('../../assets/icon.png')} style={authStyles.logo} resizeMode="cover" accessibilityLabel="Pearl List" />
+            <View style={authStyles.videLogo} />
+          </>
+        )}
         <TexteEquilibre accessibilityRole="header" style={authStyles.titre}>{titre}</TexteEquilibre>
         {phrase ? <TexteEquilibre style={authStyles.phrase}>{phrase}</TexteEquilibre> : null}
         <View style={authStyles.sousEntete} />

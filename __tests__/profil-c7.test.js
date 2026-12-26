@@ -155,7 +155,6 @@ describe('aucune fonction perdue (sources)', () => {
   const profil = lire('screens/profile/ProfileScreen.js');
   const langue = lire('screens/profile/modales/ModaleLangue.js');
   const adresses = lire('screens/profile/modales/ModaleAdresses.js');
-  const auth = lire('screens/auth/AuthScreen.js');
 
   test('déconnexion : alerte des données non sauvegardées et évènements gardés', () => {
     expect(profil).toContain('listerDonneesNonSauvegardees');
@@ -185,7 +184,7 @@ describe('aucune fonction perdue (sources)', () => {
     expect(langue).toContain("AsyncStorage.setItem('APP_LANGUAGE'");
     expect(adresses).toContain('fetchPhotonSuggestions');
     expect(adresses).toContain('reverseGeocodeAsync');
-    expect(auth).toContain('<SelecteurLangue');
+    expect(langue).toContain('<SelecteurLangue');
   });
 
   test('groupes dans l ordre : Mes achats, Mon compte, Préférences, Plus', () => {

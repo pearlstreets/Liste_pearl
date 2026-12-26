@@ -1,5 +1,4 @@
-// Liste des 13 langues de l'app, partagée par le Profil (Langue, avec Confirmer)
-// et la page de connexion (choix immédiat). Chaque écran garde son apparence :
+// Liste des 13 langues de l'app (Profil > Langue, avec Confirmer). L'écran garde son apparence :
 // il passe ses styles de ligne. Aucune couleur figée au chargement du module.
 import React, { memo, useCallback } from 'react';
 import { FlatList, Text, TouchableOpacity } from 'react-native';
