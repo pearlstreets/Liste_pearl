@@ -169,6 +169,20 @@ export const MenusContexte = Ctx;
 // Durée maximale d'attente du préchargement des recettes avant d'afficher les Menus (les textes se chargent à la demande).
 const DATA_READY_MAX_MS = 1500;
 
+/** Lance fn après les interactions, au plus tard après DATA_READY_MAX_MS : une animation sans fin ne bloque jamais le calcul. */
+function apresInteractions(fn) {
+  let fait = false;
+  let garde = null;
+  const lancer = () => {
+    if (fait) return;
+    fait = true;
+    clearTimeout(garde);
+    fn();
+  };
+  garde = setTimeout(lancer, DATA_READY_MAX_MS);
+  InteractionManager.runAfterInteractions(lancer);
+}
+
 export { mondayISO };
 
 /** Empreinte des paquets à envoyer (change dès qu'une quantité change). */
@@ -627,7 +641,7 @@ export function MenusProvider({ children }) {
         genBusy.current = true;
         setBusy(true);
         setGenError(false);
-        InteractionManager.runAfterInteractions(() => {
+        apresInteractions(() => {
           setTimeout(async () => {
             try {
               const cur = planRef.current;
@@ -1557,7 +1571,7 @@ export function MenusProvider({ children }) {
   const expressDraft = useCallback(
     (req) =>
       new Promise((resolve) => {
-        InteractionManager.runAfterInteractions(() => {
+        apresInteractions(() => {
           setTimeout(() => {
             try {
               const plan = generatePlan({
