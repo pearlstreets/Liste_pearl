@@ -1,6 +1,6 @@
-// Étape « Vos repas » : les repas que VOUS prenez (member.repas) avec ce que chacun représente, puis les jours et
-// créneaux à prévoir. Un créneau que plus personne ne prend s'éteint ; le petit-déjeuner ne s'allume que s'il vient
-// d'être choisi. Ton neutre : aucun nombre de repas n'est conseillé.
+// Étape « Vos repas » : les repas que VOUS mangez (member.repas), avec ou sans l'app, et ce que chacun représente ;
+// puis ceux que l'app prépare (créneaux). Les quantités suivent les repas mangés, jamais le nombre de créneaux : un
+// seul repas préparé garde sa part normale. Un créneau que plus personne ne prend s'éteint. Ton neutre : aucun nombre de repas n'est conseillé.
 import React, { useRef } from 'react';
 import { Text, View } from 'react-native';
 import { MARCHE, ESPACE } from '../../ui/marche';
@@ -22,13 +22,10 @@ export default function EtapeRepas({ profile, updateProfile, moiEtat, valider })
   const adulte = modifiable && !estMineur(moi);
   const repas = repasMontres(moi);
   const b = besoinsDuJour(profilVu, moi, null);
-  // Repas déjà choisis à l'ouverture : les remettre ne fait que défaire un toucher d'ici.
-  const depart = useRef(null);
-  if (!depart.current) depart.current = { repas, explicite: !!repasDe(moi) };
   const eteints = useRef(new Set());
   const grilleTouchee = useRef(false);
 
-  // Repas pris mais sans aucun créneau dans la semaine : dit clairement, la grille est juste dessous.
+  // Repas mangé sans créneau (sans l'app), ou créneau d'un repas que seule une autre personne prend : dit clairement.
   const prevu = (slot) => [0, 1, 2, 3, 4, 5, 6].some((d) => profile.slots && profile.slots[`${d}-${slot}`]);
 
   const basculer = (slot) => {
@@ -40,11 +37,7 @@ export default function EtapeRepas({ profile, updateProfile, moiEtat, valider })
     modifier({ repas: suite }, (foyer) => {
       const r = creneauxApresRepas(
         { ...profile, ...foyer },
-        {
-          ajoute,
-          allumer: !depart.current.explicite || !depart.current.repas.includes(slot),
-          eteints: eteints.current,
-        }
+        { ajoute, eteints: eteints.current }
       );
       eteints.current = r.eteints;
       return { slots: r.slots };
@@ -73,8 +66,15 @@ export default function EtapeRepas({ profile, updateProfile, moiEtat, valider })
                 titre={nomRepas(t, slot)}
                 sous={
                   on && r
-                    ? `${t('composer.repasKcal', { kcal: r.kcal, protein: r.protein })}${prevu(slot) ? '' : `\n${t('composer.nonPrevu')}`}`
-                    : null
+                    ? [
+                        t('composer.repasKcal', { kcal: r.kcal, protein: r.protein }),
+                        prevu(slot) ? null : t('composer.nonPrevu'),
+                      ]
+                        .filter(Boolean)
+                        .join('\n')
+                    : !on && prevu(slot)
+                      ? t('composer.prevuAutre')
+                      : null
                 }
                 on={on}
                 onPress={() => basculer(slot)}
@@ -90,6 +90,7 @@ export default function EtapeRepas({ profile, updateProfile, moiEtat, valider })
         </>
       ) : null}
       <Text style={s.section} accessibilityRole="header">{t('composer.joursTitre')}</Text>
+      {adulte ? <TexteEquilibre style={s.sectionSous}>{t('composer.joursSous')}</TexteEquilibre> : null}
       <MealsSection
         profile={profile}
         onChange={(patch) => {
@@ -105,4 +106,5 @@ const s = creerStyles(() => ({
   reste: { fontSize: 15, lineHeight: 21, fontWeight: '600', color: MARCHE.ink, marginTop: ESPACE.l },
   mention: { fontSize: 13, lineHeight: 18, color: MARCHE.muted, marginTop: ESPACE.xs },
   section: { fontSize: 20, lineHeight: 28, fontWeight: '800', color: MARCHE.ink, marginTop: ESPACE.xl, marginBottom: ESPACE.m },
+  sectionSous: { fontSize: 15, lineHeight: 21, color: MARCHE.muted, marginTop: -ESPACE.s, marginBottom: ESPACE.m },
 }));

@@ -156,7 +156,7 @@ describe('repas pris', () => {
     );
     expect(retour.slots).toEqual(slots);
   });
-  test('petit-déjeuner : allumé seulement s’il vient d’être choisi', () => {
+  test('repas mangé sans l’app : jamais allumé tout seul, sauf si la semaine se retrouvait vide', () => {
     const p = {
       mode: 'perso',
       members: [{ ...adulte, repas: ['matin', 'soir'] }],
@@ -165,7 +165,13 @@ describe('repas pris', () => {
       slots: creneaux('soir'),
     };
     expect(allumes(creneauxApresRepas(p).slots, 'matin')).toBe(0);
-    expect(allumes(creneauxApresRepas(p, { ajoute: 'matin', allumer: true }).slots, 'matin')).toBe(7);
+    const r = creneauxApresRepas(p, { ajoute: 'matin' });
+    expect(allumes(r.slots, 'matin')).toBe(0);
+    expect(allumes(r.slots, 'soir')).toBe(7);
+    // le seul repas préparé n'est plus mangé : celui qui reste prend sa place, la semaine n'est jamais vide
+    const autre = creneauxApresRepas({ ...p, members: [{ ...adulte, repas: ['matin'] }] });
+    expect(allumes(autre.slots, 'matin')).toBe(7);
+    expect(allumes(autre.slots, 'soir')).toBe(0);
   });
 });
 

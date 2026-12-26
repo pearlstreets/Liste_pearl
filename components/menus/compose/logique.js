@@ -181,10 +181,11 @@ export function basculerRepas(repas, slot) {
 
 /**
  * Créneaux après un changement de repas pris : ceux que plus personne ne prend s'éteignent. Repas ajouté :
- * les créneaux éteints par ce parcours reviennent (`eteints`, Set) ; `allumer` : aucun créneau de ce repas et
- * l'utilisateur vient de le choisir, toute la semaine s'allume. -> { slots, eteints }.
+ * les créneaux éteints par ce parcours reviennent (`eteints`, Set). Manger un repas ne le fait pas préparer par
+ * l'app : rien d'autre ne s'allume, sauf si la semaine se retrouvait vide (dernier repas remplacé par un autre) :
+ * les repas pris s'allument alors toute la semaine. -> { slots, eteints }.
  */
-export function creneauxApresRepas(profile, { ajoute, allumer, eteints } = {}) {
+export function creneauxApresRepas(profile, { ajoute, eteints } = {}) {
   const slots = { ...(profile && profile.slots) };
   const memo = new Set(eteints || []);
   if (ajoute)
@@ -195,9 +196,12 @@ export function creneauxApresRepas(profile, { ajoute, allumer, eteints } = {}) {
         memo.delete(k);
       }
     }
-  if (ajoute && allumer && ![0, 1, 2, 3, 4, 5, 6].some((d) => slots[`${d}-${ajoute}`]))
-    for (let d = 0; d < 7; d++) slots[`${d}-${ajoute}`] = true;
-  const suite = creneauxPourRepas({ ...profile, slots });
+  let suite = creneauxPourRepas({ ...profile, slots });
+  if (Object.values(slots).some(Boolean) && !Object.values(suite).some(Boolean)) {
+    const pris = REPAS_PRIS.filter((x) => activeMembers(profile).some((m) => (repasDe(m) || REPAS_PRIS).includes(x)));
+    for (const x of pris) for (let d = 0; d < 7; d++) suite[`${d}-${x}`] = true;
+    suite = creneauxPourRepas({ ...profile, slots: suite });
+  }
   for (const k of Object.keys(slots)) if (slots[k] && !suite[k]) memo.add(k);
   return { slots: suite, eteints: memo };
 }
@@ -217,7 +221,7 @@ export function creneauxApresFiches(avant, apres, eteints) {
   );
   let r = { slots: (apres && apres.slots) || {}, eteints: new Set(eteints || []) };
   for (const ajoute of ajoutes.length ? ajoutes : [null])
-    r = creneauxApresRepas({ ...apres, slots: r.slots }, { ajoute, allumer: true, eteints: r.eteints });
+    r = creneauxApresRepas({ ...apres, slots: r.slots }, { ajoute, eteints: r.eteints });
   const cles = Object.keys(r.slots);
   return cles.some((k) => !!r.slots[k] !== !!(apres.slots || {})[k]) ? r : null;
 }

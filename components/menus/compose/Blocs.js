@@ -64,7 +64,7 @@ export const Choix = memo(function Choix({ icone, titre, sous, on, onPress, role
       onPress={onPress}
       accessibilityRole={role}
       accessibilityState={{ checked: !!on }}
-      accessibilityLabel={[titre, sous].filter(Boolean).join('. ')}
+      accessibilityLabel={[titre, sous && sous.replace(/\n/g, '. ')].filter(Boolean).join('. ')}
       style={[s.choix, rangee, on && s.choixOn, style]}
     >
       <View style={[s.rond, on && s.rondOn]}>

@@ -303,3 +303,24 @@ describe('courses, goûts', () => {
     expect(de(['lea', 'tom'])).toEqual(['lea', 'tom']);
   });
 });
+
+describe('trois repas mangés, un seul préparé avec l’app', () => {
+  const soirs = Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((d) => [`${d}-soir`, true]));
+  const tous = { ...soirs };
+  for (let d = 0; d < 7; d++) tous[`${d}-midi`] = true;
+  test('la part du soir ne dépend pas du nombre de repas préparés', () => {
+    for (const membre of [TOM, avec(TOM, 'matin', 'midi', 'soir'), avec(TOM, 'midi', 'soir')]) {
+      const seul = householdMealNeeds(perso([membre], { slots: soirs }), 2, 'soir');
+      const complet = householdMealNeeds(perso([membre], { slots: tous }), 2, 'soir');
+      expect(seul).toEqual(complet);
+      expect(personsFor(perso([membre], { slots: soirs }), 2, 'soir')).toBe(
+        personsFor(perso([membre], { slots: tous }), 2, 'soir')
+      );
+    }
+  });
+  test('seul un repas vraiment unique est agrandi', () => {
+    const kcal = (m) => householdMealNeeds(perso([m], { slots: soirs }), 2, 'soir').kcal;
+    expect(kcal(avec(TOM, 'soir'))).toBeGreaterThan(kcal(avec(TOM, 'midi', 'soir')));
+    expect(kcal(avec(TOM, 'matin', 'midi', 'soir'))).toBe(kcal(TOM));
+  });
+});
