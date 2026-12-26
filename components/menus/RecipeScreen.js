@@ -1701,9 +1701,9 @@ const s = creerStyles(() => ({
   stepTxt: { flex: 1, fontSize: 16, color: T.ink, lineHeight: 24 },
   bar: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,
     paddingBottom: 8,
