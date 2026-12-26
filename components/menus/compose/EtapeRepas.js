@@ -18,10 +18,10 @@ export const nomRepas = (t, slot) => t(slot === 'matin' ? 'meals.breakfast' : `s
 
 export default function EtapeRepas({ profile, updateProfile, moiEtat, valider }) {
   const t = useT();
-  const { moi, membre, modifiable, modifier } = moiEtat;
+  const { moi, membre, modifiable, modifier, profilVu } = moiEtat;
   const adulte = modifiable && !estMineur(moi);
   const repas = repasMontres(moi);
-  const b = besoinsDuJour(profile, moi, null);
+  const b = besoinsDuJour(profilVu, moi, null);
   // Repas déjà choisis à l'ouverture : les remettre ne fait que défaire un toucher d'ici.
   const depart = useRef(null);
   if (!depart.current) depart.current = { repas, explicite: !!repasDe(moi) };

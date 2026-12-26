@@ -8,8 +8,8 @@ import TexteEquilibre from '../../ui/TexteEquilibre';
 import useT from '../useT';
 import { Chip } from '../ui';
 import { HouseholdModeChips, NumField } from '../ProfileForms';
-import { loadMuscu } from '../../../lib/menus/storage';
-import { moiFromMuscu } from '../../../lib/menus/muscu';
+import { loadMuscu, loadMuscuProgram } from '../../../lib/menus/storage';
+import { moiFromMuscu, sportFromMuscu } from '../../../lib/menus/muscu';
 import { nouvelIdMembre } from '../../../lib/menus/personnes';
 import {
   ACTIVITIES,
@@ -33,15 +33,15 @@ export function useMoi(profile, updateProfile) {
     if (!sansFiche) return undefined;
     let vivant = true;
     Promise.resolve()
-      .then(() => loadMuscu())
-      .then((f) => vivant && f && setSport(moiFromMuscu(f)))
+      .then(() => Promise.all([loadMuscu(), loadMuscuProgram()]))
+      .then(([fiche, programme]) => vivant && fiche && setSport({ fiche, programme }))
       .catch(() => {});
     return () => {
       vivant = false;
     };
   }, [sansFiche]);
   const propose = useMemo(
-    () => (sansFiche ? foyerAvecMoi(profile, sport, nouvelIdMembre) : null),
+    () => (sansFiche ? foyerAvecMoi(profile, sport && moiFromMuscu(sport.fiche), nouvelIdMembre) : null),
     [sansFiche, profile, sport]
   );
   const moi =
@@ -51,24 +51,33 @@ export function useMoi(profile, updateProfile) {
   /** Écrit un changement ({} : enregistre la fiche proposée telle quelle). `autres(patch du foyer)` : à joindre. */
   const modifier = (patch, autres) => {
     const foyer = membre ? { members: profile.members } : propose;
-    if (!foyer) return;
+    if (!foyer) return Promise.resolve();
     const suite = { ...(membre ? null : foyer), ...changerPersonne(foyer.members, moi.id, patch) };
-    Promise.resolve(updateProfile({ ...suite, ...(autres ? autres(suite) : null) })).catch(() => {});
+    return Promise.resolve(updateProfile({ ...suite, ...(autres ? autres(suite) : null) })).catch(() => {});
   };
-  return { moi, membre, propose, modifiable: !!(membre || propose), modifier };
+  // Mode simple choisi avec des fiches mises de côté : jamais repris sans un vrai changement.
+  const misDeCote = sansFiche && isSimpleMode(profile) && (profile.dormant || []).length > 0;
+  const aGarder = sansFiche && !!propose && !misDeCote && personneRenseignee(moi);
+  // Profil tel qu'il sera après « Continuer » ou « Composer » : besoins et jours de sport affichés avant d'écrire.
+  const profilVu = useMemo(
+    () =>
+      aGarder
+        ? { ...profile, ...propose, sport: sport ? sportFromMuscu(sport.fiche, sport.programme, moi.id) : null }
+        : profile,
+    [aGarder, profile, propose, sport, moi.id]
+  );
+  /** Écrit la fiche proposée si elle est connue et pas encore gardée (Promise, tenue une fois enregistrée). */
+  const garder = () => (aGarder ? modifier({}) : Promise.resolve());
+  return { moi, membre, propose, profilVu, misDeCote, garder, modifiable: !!(membre || propose), modifier };
 }
 
 export default function EtapeVous({ profile, updateProfile, moiEtat, onFoyer, valider }) {
   const t = useT();
-  const { moi, membre, modifiable, modifier } = moiEtat;
-  const b = besoinsDuJour(profile, moi, null);
+  const { moi, membre, modifiable, modifier, profilVu, garder } = moiEtat;
+  const b = besoinsDuJour(profilVu, moi, null);
   const mineur = estMineur(moi);
   // Continuer : les informations déjà connues par Sport et montrées ici sont gardées.
-  // Mode simple choisi avec des fiches mises de côté : jamais repris sans un vrai changement.
-  const misDeCote = isSimpleMode(profile) && (profile.dormant || []).length > 0;
-  valider.current = () => {
-    if (!membre && !misDeCote && modifiable && personneRenseignee(moi)) modifier({});
-  };
+  valider.current = garder;
   return (
     <View>
       <TitreEtape titre={t('composer.vousTitre')} sous={t('composer.vousSous')} />

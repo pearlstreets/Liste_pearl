@@ -9,7 +9,7 @@ import useT from '../useT';
 import { useMenus } from '../MenusContext';
 import { nombreDeRepas } from '../../../lib/menus/accueil';
 import { gardeManger } from '../../../lib/menus/dejaChezVous';
-import { besoinsDuJour, repasDe } from '../../../lib/menus/needs';
+import { besoinsDuJour, cleanMember, repasDe } from '../../../lib/menus/needs';
 import { formatEur } from '../../../lib/menus/pricing';
 import { Bloc, HerosBesoins, Ligne, TitreEtape } from './Blocs';
 import { nomRepas } from './EtapeRepas';
@@ -18,14 +18,16 @@ import { alimentsAllergie, compteGouts, joursSport, niveauxFoyer, personneRensei
 export default function Recapitulatif({ moiEtat, gardes, onOuvrir, onSport }) {
   const t = useT();
   const { profile, gouts, fridge, ingredients, lang } = useMenus();
-  const { moi } = moiEtat;
-  const b = besoinsDuJour(profile, moi, null);
+  // Fiches mises de côté (mode simple) : pas utilisées pour composer, donc pas annoncées ici.
+  const { profilVu, misDeCote } = moiEtat;
+  const moi = misDeCote ? cleanMember({ id: 'moi', name: '', child: false }) : moiEtat.moi;
+  const b = besoinsDuJour(profilVu, moi, null);
   const renseigne = personneRenseignee(moi);
   const pris = repasDe(moi);
   const prevus = t('composer.repasPrevus', { n: nombreDeRepas(profile, null) });
   const c = compteGouts(niveauxFoyer(gouts, profile), alimentsAllergie(profile, ingredients));
   const chez = gardeManger(fridge, profile.pantry).length;
-  const jours = joursSport(profile);
+  const jours = joursSport(profilVu);
   return (
     <View>
       <TitreEtape titre={t('composer.recapTitre')} sous={t('composer.recapSous')} />

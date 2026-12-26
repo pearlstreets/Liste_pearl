@@ -63,6 +63,7 @@ export default function ComposerSemaine({ onComposer, onFermer, onSport, gardes 
   const [page, setPage] = useState(() => (dejaRegle(profile, gouts) ? RECAP : null));
   // Ce que « Continuer » enregistre en plus des choix déjà écrits (posé par l'étape affichée).
   const valider = useRef(null);
+  const envoi = useRef(false); // un seul lancement, même en touchant deux fois
 
   // Rien de réglé : étapes guidées, sauf si le parcours a déjà été vu ici.
   const aDecider = page === null;
@@ -189,8 +190,11 @@ export default function ComposerSemaine({ onComposer, onFermer, onSport, gardes 
                 label={t('week.compose')}
                 disabled={nombreDeRepas(profile, null) <= 0}
                 onPress={() => {
+                  if (envoi.current) return;
+                  envoi.current = true;
                   leger();
-                  onComposer();
+                  // profil connu de Sport enregistré d'abord : la semaine est composée avec
+                  moiEtat.garder().then(onComposer);
                 }}
               />
             ) : (
