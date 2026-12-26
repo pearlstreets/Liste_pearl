@@ -12,6 +12,16 @@ const BLANC_DOUX = 'rgba(255,255,255,0.72)';
 const ENCRE = '#14160A';
 const ROND = 54;
 
+/** Taille du chiffre selon sa longueur : un montant (« 62,07 € », « 102,50 € ») tient dans le rond sans être coupé. */
+export function tailleValeur(valeur) {
+  const n = String(valeur == null ? '' : valeur).replace(/[\u200e\u200f\u2066-\u2069]/g, '').length;
+  if (n >= 9) return 9.5;
+  if (n === 8) return 10.5;
+  if (n === 7) return 12;
+  if (n === 6) return 13.5;
+  return 17;
+}
+
 /** items = [{ cle, valeur, label, a11y, avant (n'importe plus : tous les ronds sont vert fluo, 16/12), onPress }] */
 export default memo(function BandeSemaine({ items, style }) {
   const rangee = useRangeeSens();
@@ -33,7 +43,7 @@ export default memo(function BandeSemaine({ items, style }) {
           >
             <View style={[s.rond, s.rondAvant]}>
               <Text
-                style={[s.valeur, { color: ENCRE }]}
+                style={[s.valeur, { color: ENCRE, fontSize: tailleValeur(it.valeur) }]}
                 numberOfLines={1}
                 adjustsFontSizeToFit
                 minimumFontScale={0.75}
@@ -77,7 +87,7 @@ const s = creerStyles(() => ({
     flexShrink: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 6,
+    paddingHorizontal: 3,
     backgroundColor: 'rgba(255,255,255,0.10)',
   },
   rondAvant: { backgroundColor: MARCHE.accent },
