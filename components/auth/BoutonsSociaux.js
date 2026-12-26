@@ -83,6 +83,6 @@ const styles = creerStyles(() => ({
   icone: { marginRight: 8 },
   texte: { ...TYPO.bouton, color: MARCHE.surAccent, flexShrink: 1 },
   erreur: { color: THEME.danger, fontSize: 13, fontWeight: '600', textAlign: 'center', marginBottom: 12 },
-  accord: { color: THEME.muted, fontSize: 12, lineHeight: 17, textAlign: 'center' },
+  accord: { color: THEME.muted, fontSize: 12, lineHeight: 17, textAlign: 'center', paddingHorizontal: 24 },
   lien: { color: THEME.terraDark, fontWeight: '600' },
 }));

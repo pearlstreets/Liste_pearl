@@ -363,8 +363,8 @@ export default function AuthScreen({ onLogin, onClose, initialIsLogin = true, re
         ) : null}
       </View>
       <ScrollView contentContainerStyle={[authStyles.scrollBody, !isLogin && authStyles.scrollBodySignup, isLogin && { paddingBottom: 40 + insetsAuth.bottom }]} keyboardShouldPersistTaps="handled">
-        <View style={[authStyles.brandHeader, !isLogin && authStyles.brandHeaderSignup]}>
-          <Image source={require('../../assets/icon.png')} style={[authStyles.brandLogo, !isLogin && authStyles.brandLogoSignup]} resizeMode="cover" />
+        <View style={[authStyles.brandHeader, (!isLogin || (avecSociaux && !oubli)) && authStyles.brandHeaderSignup]}>
+          <Image source={require('../../assets/icon.png')} style={[authStyles.brandLogo, (!isLogin || (avecSociaux && !oubli)) && authStyles.brandLogoSignup]} resizeMode="cover" />
           <Text numberOfLines={1} style={authStyles.brandTitle}>Pearl List</Text>
           <TexteEquilibre style={authStyles.brandSubtitle}>
             {isLogin && oubli ? t('auth.forgotTitle', 'Réinitialiser votre mot de passe') : isLogin ? (t('auth.pearlLoginHint', 'Connectez-vous avec votre compte Pearl Streets ou Marketplace')) : (t('auth.pearlSignupHint', 'Créez un compte, utilisable sur l\'app et le site Marketplace'))}
