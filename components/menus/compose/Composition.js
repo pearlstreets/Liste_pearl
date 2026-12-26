@@ -233,7 +233,7 @@ const Jour = memo(function Jour({ v, grand, place, heros, jour, titre, recipe })
         accessible
         accessibilityLabel={`${jour}. ${titre}`}
       >
-        <Image source={OMBRE} style={s.voile} resizeMode="stretch" fadeDuration={0} />
+        <Image source={OMBRE} style={[s.voile, { width: w }]} resizeMode="stretch" fadeDuration={0} />
         <Text style={[s.puce, heros && s.puceHeros]} numberOfLines={1} maxFontSizeMultiplier={1.15}>{jour}</Text>
         <Text style={[s.plat, heros && s.platHeros]} numberOfLines={2} maxFontSizeMultiplier={1.15}>{titre}</Text>
       </Animated.View>
@@ -547,7 +547,7 @@ const s = creerStyles(() => ({
     borderColor: '#E4E7E0',
   },
   legende: { alignItems: 'flex-start', justifyContent: 'space-between', borderRadius: RAYON.champ, overflow: 'hidden', padding: ESPACE.s },
-  voile: { position: 'absolute', left: 0, bottom: 0, width: '100%', height: '62%' },
+  voile: { position: 'absolute', left: 0, bottom: 0, height: '62%' },
   puce: {
     maxWidth: '100%',
     borderRadius: 8,

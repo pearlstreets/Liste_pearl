@@ -8446,15 +8446,15 @@
     },
     "prep": {
       "surtitre": "Preparando seus menus",
-      "titre": "Sua semana está sendo montada…",
+      "titre": "A sua semana está a ser preparada…",
       "recettes": "receitas analisadas",
       "l_gouts": "Seus gostos e alergias",
       "l_saison": "Receitas da estação",
       "l_equilibre": "Refeições equilibradas",
       "l_courses": "Sua lista de compras",
-      "pret": "Sua semana está pronta",
+      "pret": "A sua semana está pronta",
       "pretSous": "7 dias de refeições e a lista de compras certa.",
-      "voir": "Ver meus menus",
+      "voir": "Ver os meus menus",
       "nPers": "{{n}} pess.",
       "nRepas": "{{n}} refeições"
     },
