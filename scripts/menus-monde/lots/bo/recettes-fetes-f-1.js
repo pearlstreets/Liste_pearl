@@ -72,7 +72,7 @@ module.exports = [
         "Picana, Boliviaanse kerststoofpot met drie soorten vlees",
         "Braad stukken rund- en varkensvlees bruin met ui, knoflook, wortel en tomaat.",
         "Voeg wijn, bier en 1,5 liter water toe, plus komijn, oregano, chili, zout en peper, en stoof 1 h 30.",
-        "Voeg kip, stukken maiskolf, rozijnen en pruimen toe en gaar 1 uur.",
+        "Voeg kip, stukken maïskolf, rozijnen en pruimen toe en gaar 1 uur.",
         "Voeg de aardappelen 30 minuten voor het einde toe en serveer in diepe borden met bouillon."
       ],
       "sv": [

@@ -171,10 +171,10 @@ module.exports = [
         "Juntar o abacate em cubos e o coentro picado, temperar com o molho e servir de imediato."
       ],
       "nl": [
-        "Mexicaanse salade met kip, mais, kidneybonen en avocado",
+        "Mexicaanse salade met kip, maïs, kidneybonen en avocado",
         "De kip 12 minuten pocheren in zachtjes kokend gezouten water, laten uitlekken en uit elkaar trekken.",
         "De olijfolie, het limoensap, de komijn, zout en peper mengen tot een dressing.",
-        "In een grote kom de gesneden sla, de tomatenblokjes, de gesneden rode ui, de mais, de uitgelekte kidneybonen en de kip combineren.",
+        "In een grote kom de gesneden sla, de tomatenblokjes, de gesneden rode ui, de maïs, de uitgelekte kidneybonen en de kip combineren.",
         "De avocadoblokjes en de gehakte koriander toevoegen, de dressing erover gieten en meteen serveren."
       ],
       "sv": [

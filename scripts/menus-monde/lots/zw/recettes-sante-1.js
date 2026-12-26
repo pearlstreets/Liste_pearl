@@ -81,7 +81,7 @@ module.exports = [
         "De in stukken gesneden kip 8 minuten in de olie bruinen, dan de gesneden ui en de gehakte knoflook toevoegen en 4 minuten garen.",
         "De in blokjes gesneden tomaten, het zout, de peper en 100 ml water toevoegen en 15 minuten met deksel op laag vuur garen.",
         "De gesneden boerenkool erdoor roeren en nog 10 minuten garen tot hij zacht is.",
-        "Voor de sadza 500 ml gezouten water aan de kook brengen, het maismeel erin laten regenen en 8 minuten flink roerend garen tot een stevige massa, en serveren met de kip."
+        "Voor de sadza 500 ml gezouten water aan de kook brengen, het maïsmeel erin laten regenen en 8 minuten flink roerend garen tot een stevige massa, en serveren met de kip."
       ],
       "sv": [
         "Huku nemuriwo, zimbabwisk kyckling med grönkål och tomat, sadza",

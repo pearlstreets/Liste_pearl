@@ -392,7 +392,7 @@ module.exports = [
         "Añadir la col en tiras y las salchichas y cocer tapado otros 45 minutos."
       ],
       "it": [
-        "Cassoeula milanese",
+        "Cassoeula, stufato milanese di maiale e verza",
         "Lessare i piedini di maiale in acqua per 45 minuti e scolarli.",
         "Soffriggere cipolla, carota e sedano nel burro, rosolare le puntine e sfumare col vino bianco.",
         "Aggiungere i piedini, il concentrato di pomodoro e un po' d'acqua, salare, pepare e cuocere 1 ora e 15.",

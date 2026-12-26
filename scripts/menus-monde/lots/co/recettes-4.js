@@ -333,7 +333,7 @@ module.exports = [
         'Formar 12 bolinhas ou pequenas roscas e dispô-las num tabuleiro forrado com papel vegetal.',
         'Cozer 15 a 18 minutos até ficarem inchados e levemente dourados, e saborear mornos ao pequeno-almoço.'],
       nl: ['Pandebono, Colombiaanse kaasbroodjes met tapioca',
-        'Verwarm de oven voor op 200 °C. Verkruimel de feta heel fijn en meng met het tapiocazetmeel, het voorgekookte maismeel, de suiker en het bakpoeder.',
+        "Verwarm de oven voor op 200 °C. Verkruimel de feta heel fijn en meng met het tapiocazetmeel, het voorgekookte maïsmeel, de suiker en het bakpoeder.",
         'Voeg het losgeklopte ei en daarna beetje bij beetje de melk toe en kneed tot een soepel deeg dat niet meer aan je vingers plakt.',
         'Vorm 12 balletjes of kleine kransjes en leg ze op een bakplaat met bakpapier.',
         'Bak 15 tot 18 minuten tot ze gerezen en lichtgoudbruin zijn en eet ze lauw bij het ontbijt.'],

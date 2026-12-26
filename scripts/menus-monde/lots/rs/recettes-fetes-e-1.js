@@ -317,7 +317,7 @@ module.exports = [
       ],
       "sv": [
         "Pečenica, serbisk julfläskstek med potatis",
-        "Gnid in fläskkarrén med pressad vitlök, paprika, salt, peppar och olja.",
+        "Gnid in fläskkarrén med pressad vitlök, paprikapulver, salt, peppar och olja.",
         "Lägg den på löken, häll på ölet, täck och stek 2 timmar i 170 °C, ta sedan av locket.",
         "Lägg i potatisklyftor och stek 1 timme till under ösning tills brunt.",
         "Låt vila 15 minuter, skiva och servera med potatisen."

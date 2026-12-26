@@ -69,10 +69,10 @@ module.exports = [
         "Servir com a restante cebola picada, coentros e limas."
       ],
       "nl": [
-        "Menudo, Mexicaanse pensoep met rode chili en mais",
+        "Menudo, Mexicaanse pensoep met rode chili en maïs",
         "Spoel de pens, snijd in stukken en laat 2 uur zachtjes koken met de varkenspoot, de helft van de ui, knoflook en zout in 3 liter water.",
         "Week de ontpitte chilipepers in heet water, mix met wat bouillon en zeef.",
-        "Voeg saus, mais en oregano toe en laat nog 1 uur sudderen tot de pens heel zacht is.",
+        "Voeg saus, maïs en oregano toe en laat nog 1 uur sudderen tot de pens heel zacht is.",
         "Serveer met de rest van de gesnipperde ui, koriander en limoen."
       ],
       "sv": [

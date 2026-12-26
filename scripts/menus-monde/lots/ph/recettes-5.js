@@ -201,7 +201,7 @@ module.exports = [
       nl: ['Nilagang baka, Filipijnse runderstoof met kool en paksoi',
         'Het rundvlees in grote stukken snijden, met koud water bedekken, 10 minuten koken, het water weggieten en het vlees afspoelen.',
         'Het vlees terug in 2,5 liter water doen met de ui in parten, de peperkorrels en het zout en 2 uur zacht laten trekken, afschuimen.',
-        'De aardappelen in parten en de uitgelekte mais toevoegen en 20 minuten koken.',
+        "De aardappelen in parten en de uitgelekte maïs toevoegen en 20 minuten koken.",
         'De koolparten en dan de paksoi toevoegen, 5 minuten koken, op zout brengen en de gloeiend hete bouillon met de gekookte rijst serveren.'],
       sv: ['Nilagang baka, filippinsk kokt nötkött med kål och pak choi',
         'Skär köttet i stora bitar, täck med kallt vatten, koka i 10 minuter, häll bort vattnet och skölj köttet.',

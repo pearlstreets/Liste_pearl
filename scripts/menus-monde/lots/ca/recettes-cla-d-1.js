@@ -193,7 +193,7 @@ module.exports = [
       ],
       "sv": [
         "Halifax donair, kryddig köttfärs med söt sås i pita",
-        "Knåda färsen länge med oregano, paprika, chili, salt, peppar och 2 rivna vitlöksklyftor till en slät smet.",
+        "Knåda färsen länge med oregano, paprikapulver, chili, salt, peppar och 2 rivna vitlöksklyftor till en slät smet.",
         "Forma en fast limpa, grädda 1 timme vid 170 °C, låt svalna och skiva mycket tunt.",
         "Vispa den sötade kondenserade mjölken med resten av vitlöken och tillsätt vinägern lite i taget tills såsen tjocknar.",
         "Bryn skivorna i pannan och fyll varma pitabröd med kött, tomat, lök och sås."

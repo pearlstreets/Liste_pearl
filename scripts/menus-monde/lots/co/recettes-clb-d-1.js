@@ -67,7 +67,7 @@ module.exports = [
       "nl": [
         "Arepas de choclo, Colombiaanse koeken van verse maïs met kaas",
         "Snijd de korrels van de kolven en pureer met melk, suiker en zout.",
-        "Voeg het maismeel toe en vorm dikke koeken.",
+        "Voeg het maïsmeel toe en vorm dikke koeken.",
         "Bak de arepas in een beboterde pan, 3 minuten per kant op middelhoog vuur.",
         "Beleg met warme mozzarella en vouw dicht."
       ],

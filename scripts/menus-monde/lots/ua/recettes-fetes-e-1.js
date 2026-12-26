@@ -71,7 +71,7 @@ module.exports = [
         "Spoel de tarwe en kook 1,5 uur op laag vuur met het zout in ruim water, giet af.",
         "Overgiet het maanzaad met kokend water, laat 30 minuten wellen, giet af en maal fijn.",
         "Week de rozijnen in wat heet water en hak de droog geroosterde walnoten.",
-        "Meng tarwe, maanzaad, honing, rozijnen en noten, verdun met wat weekwater en serveer koel."
+        "Meng tarwe, maanzaad, honing, rozijnen en walnoten, verdun met wat weekwater en serveer koel."
       ],
       "sv": [
         "Kutja, vete med vallmo, honung och valnötter till julafton",

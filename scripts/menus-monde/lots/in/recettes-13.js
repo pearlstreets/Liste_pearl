@@ -118,7 +118,7 @@ module.exports = [
         'Meteen gloeiend heet serveren als bijgerecht.'],
       sv: ['Begun bhaja, kryddade stekta auberginskivor från Bengalen',
         'Skär auberginerna i 1 cm tjocka skivor.',
-        'Blanda gurkmeja, paprika, salt och socker, gnid in skivorna och låt vila i 10 minuter.',
+        "Blanda gurkmeja, paprikapulver, salt och socker, gnid in skivorna och låt vila i 10 minuter.",
         'Hetta upp oljan i en stor stekpanna och stek skivorna på medelvärme i 4 minuter per sida tills de är gyllene och mjuka.',
         'Servera genast, rykande het, som tillbehör.'],
       ru: ['Бегун бхаджа, пряные жареные ломтики баклажана по-бенгальски',

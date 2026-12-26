@@ -111,7 +111,7 @@ module.exports = [
         'Levar a ferver o leite com o leite condensado e a canela e verter a polenta desfeita, batendo.',
         'Cozinhar 15 minutos em lume brando, mexendo com frequência, até as papas engrossarem.',
         'Juntar a noz-moscada e o açúcar amarelo e servir bem quente.'],
-      nl: ['Maispap uit Saint Lucia met melk, nootmuskaat en kaneel',
+      nl: ["Maïspap uit Saint Lucia met melk, nootmuskaat en kaneel",
         'Roer de polenta glad met 30 cl koud water tot er geen klontjes meer zijn.',
         'Breng de melk aan de kook met de gezoete condensmelk en de kaneel en giet het polentamengsel er al kloppend bij.',
         'Kook 15 minuten op laag vuur en roer regelmatig, tot de pap indikt.',

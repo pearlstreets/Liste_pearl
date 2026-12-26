@@ -99,7 +99,7 @@ module.exports = [
         'Verter uma concha de massa numa frigideira quente untada, espalhá-la muito fina e cozinhar 2 minutos de cada lado; repetir com o resto da massa.',
         'Aquecer o leite e servir as panquecas com o leite quente e um fio de mel.'],
       nl: ['Kisra, dunne platte broodjes met warme melk en honing',
-        'De bloem, het voorgekookte maismeel, de gist en het zout mengen en met 50 cl lauw water tot een heel vloeibaar beslag roeren.',
+        "De bloem, het voorgekookte maïsmeel, de gist en het zout mengen en met 50 cl lauw water tot een heel vloeibaar beslag roeren.",
         'Het beslag 30 minuten afgedekt laten rusten op kamertemperatuur.',
         'Een scheut beslag in een hete, geoliede pan gieten, heel dun uitstrijken en 2 minuten aan elke kant bakken; herhalen met de rest van het beslag.',
         'De melk verwarmen en de broodjes serveren met de warme melk en een straal honing.'],

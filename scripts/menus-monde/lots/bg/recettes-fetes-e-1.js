@@ -194,7 +194,7 @@ module.exports = [
       ],
       "sv": [
         "Kapama från Bansko, bulgarisk festgryta med kött och surkål",
-        "Skölj surkålen om den är mycket salt och blanda med ris, paprika, peppar, lagerblad och olja.",
+        "Skölj surkålen om den är mycket salt och blanda med ris, paprikapulver, peppar, lagerblad och olja.",
         "Skär fläsk, kyckling, korv och blodpudding och varva med surkålen i en stor gryta.",
         "Häll på vin och vatten till halva höjden, lägg på lock och tillaga 4 timmar i 160 °C tills köttet är mört.",
         "Låt vila 20 minuter före servering."

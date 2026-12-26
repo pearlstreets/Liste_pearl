@@ -311,11 +311,11 @@ module.exports = [
         "Envolver com o pão de milho, 1 ovo e 300 ml de água quente com o caldo, deitar num tabuleiro e assar 30 minutos a 180 °C."
       ],
       "nl": [
-        "Cornbread stuffing, vulling van maisbrood",
+        "Cornbread stuffing, vulling van maïsbrood",
         "Meng polenta, bloem, bakpoeder, zout, melk, 2 eieren en 40 g gesmolten boter en bak 25 minuten op 200 °C.",
-        "Laat het maisbrood afkoelen en verkruimel het in grove stukken.",
+        "Laat het maïsbrood afkoelen en verkruimel het in grove stukken.",
         "Bak de verkruimelde worst, ui en bleekselderij in de rest van de boter en voeg fijngehakte salie en peper toe.",
-        "Meng met het maisbrood, 1 ei en 300 ml heet water met het bouillonblokje, schep in een schaal en bak 30 minuten op 180 °C."
+        "Meng met het maïsbrood, 1 ei en 300 ml heet water met het bouillonblokje, schep in een schaal en bak 30 minuten op 180 °C."
       ],
       "sv": [
         "Majsbrödsfyllning till Thanksgiving",

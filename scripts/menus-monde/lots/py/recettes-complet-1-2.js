@@ -113,7 +113,7 @@ module.exports = [
         `Distribuir por 4 taças e polvilhar com o resto da canela, para servir morna ou fria.`],
       nl: [`Paraguayaanse mazamorra, maïsdessert met melk, suiker en kaneel`,
         `Verwarm de melk met de suiker, de vanillesuiker en de helft van de kaneel 5 minuten tot het net begint te sudderen.`,
-        `Strooi het maismeel er al kloppend met de garde in, zodat er geen klontjes ontstaan.`,
+        "Strooi het maïsmeel er al kloppend met de garde in, zodat er geen klontjes ontstaan.",
         `Laat 20 minuten op zeer laag vuur garen en roer voortdurend tot het mengsel dikker wordt.`,
         `Verdeel over 4 kommen en bestrooi met de rest van de kaneel, lauw of koud te serveren.`],
       sv: [`Paraguayansk mazamorra, majsdessert med mjölk, socker och kanel`,

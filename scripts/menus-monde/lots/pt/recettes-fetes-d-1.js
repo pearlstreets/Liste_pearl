@@ -189,7 +189,7 @@ module.exports = [
       ],
       "sv": [
         "Cabrito assado, portugisisk påskstek av lamm eller killing",
-        "Mortla vitlök med salt, peppar, paprika, lagerblad, vitt vin och olivolja.",
+        "Mortla vitlök med salt, peppar, paprikapulver, lagerblad, vitt vin och olivolja.",
         "Vänd lamm- eller killingbitarna i marinaden och kyl 12 timmar.",
         "Lägg lök i en form och lägg på köttet och små potatisar med marinaden.",
         "Stek 1 timme 45 minuter i 180 °C, ös och vänd halvvägs, tills allt har fin färg."

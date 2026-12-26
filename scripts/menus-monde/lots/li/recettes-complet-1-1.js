@@ -378,7 +378,7 @@ module.exports = [
         'Derreter a manteiga na frigideira, desfazer a polenta com um garfo e dourá-la 10 minutos, mexendo, até ficar estaladiça.',
         'Entretanto, cozinhar as maçãs descascadas e cortadas em cubos com o açúcar, a canela e 3 colheres de sopa de água durante 15 minutos.',
         'Servir o ribel bem quente com a compota de maçã.'],
-      nl: ['Ribel, krokant geroosterde maisgries met appelcompote',
+      nl: ["Ribel, krokant geroosterde maïsgries met appelcompote",
         'Rooster de polenta 5 minuten droog in een grote pan onder regelmatig roeren tot hij nootachtig ruikt.',
         'Giet er 40 cl kokend gezouten water en de hete melk bij, dek af en laat 15 minuten op laag vuur garen.',
         'Smelt de boter in de pan, kruimel de polenta er met een vork in en bak 10 minuten onder roeren tot hij krokant is.',

@@ -181,10 +181,10 @@ module.exports = [
         "Formar 16 bolas achatadas afastadas num tabuleiro e assar 20 minutos a 180 °C."
       ],
       "nl": [
-        "Ballokume uit Elbasan, maiskoekjes van het zomerfeest",
-        "Rooster het maismeel 5 minuten in een droge pan en laat iets afkoelen.",
+        "Ballokume uit Elbasan, maïskoekjes van het zomerfeest",
+        "Rooster het maïsmeel 5 minuten in een droge pan en laat iets afkoelen.",
         "Klop de gesmolten boter met suiker bleek en voeg de eieren een voor een toe.",
-        "Spatel maismeel, bakpoeder en zout erdoor en laat 15 minuten rusten.",
+        "Spatel maïsmeel, bakpoeder en zout erdoor en laat 15 minuten rusten.",
         "Vorm 16 platte balletjes met ruimte ertussen op een plaat en bak 20 minuten op 180 °C."
       ],
       "sv": [
@@ -297,7 +297,7 @@ module.exports = [
         "Assar 40 minutos a 200 °C até dourar."
       ],
       "nl": [
-        "Pispili, Albanese maistaart met spinazie en feta",
+        "Pispili, Albanese maïstaart met spinazie en feta",
         "Hak spinazie en prei en laat 8 minuten slinken in 2 lepels olie.",
         "Meng de polenta met 250 ml kokend water en voeg eieren, yoghurt, zout en de rest van de olie toe.",
         "Spatel de groenten, verkruimelde feta en dille erdoor en giet in een ingevette schaal.",

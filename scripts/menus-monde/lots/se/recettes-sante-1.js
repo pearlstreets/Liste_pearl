@@ -51,7 +51,7 @@ module.exports = [
       ],
       "it": [
         "Biff Rydberg, dadini di manzo con patate e cipolle dorate, uovo al tegamino e cetriolini",
-        "Tagliare le patate sbucciate e il controfiletto a dadini di 1 cm e affettare le cipolle.",
+        "Tagliare le patate sbucciate e lo scamone a dadini di 1 cm e affettare le cipolle.",
         "Rosolare le patate 15 minuti in metà del burro in una padella ampia, salare e metterle da parte.",
         "Rosolare le cipolle 5 minuti nel resto del burro, aggiungere il manzo e scottarlo 5 minuti, poi rimettere le patate e pepare.",
         "Cuocere le uova all'occhio di bue in un'altra padella e servire la padellata con un uovo, la senape, i cetriolini e il prezzemolo tritato."
@@ -224,7 +224,7 @@ module.exports = [
       "th": [
         "สกาเกนโรรา ฉบับเบา สลัดกุ้งแบบสวีเดนกับสกีร์และผักชีลาว เสิร์ฟบนขนมปังปิ้ง",
         "สะเด็ดน้ำและซับกุ้งปอกเปลือกให้แห้ง แล้วหั่นเป็นชิ้นใหญ่",
-        "ผสมสกีร์กับผักชีลาวสับ น้ำมะนาว หอมแดงสับละเอียด เกลือ และพริกไทย แล้วใส่กุ้ง",
+        "ผสมสกีร์กับผักชีลาวสับ น้ำเลมอน หอมแดงสับละเอียด เกลือ และพริกไทย แล้วใส่กุ้ง",
         "ทาเนยบนขนมปังแล้วปิ้ง 3 นาทีใต้เตาย่างหรือในกระทะ",
         "ตักสลัดกุ้งวางบนขนมปังปิ้งแล้วเสิร์ฟทันที"
       ]

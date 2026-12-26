@@ -343,7 +343,7 @@ module.exports = [
       sv: ['Shrimp and grits, räkor på polenta med cheddar',
         'Koka upp mjölken och 5 dl saltat vatten, strö i polentan och koka i 10 minuter under omrörning, rör sedan ner smöret och den rivna cheddarn.',
         'Stek baconbitarna krispiga och lägg åt sidan, behåll fettet i pannan.',
-        'Fräs de skalade räkorna med hackad vitlök, paprika och chili i baconfettet i 3 minuter och ringla över citronsaften.',
+        "Fräs de skalade räkorna med hackad vitlök, paprikapulver och chili i baconfettet i 3 minuter och ringla över citronsaften.",
         'Servera räkorna på den krämiga polentan och strö över bacon och skivad salladslök.'],
       ru: ['Шримп энд гритс: креветки на полента с чеддером',
         'Доведите до кипения молоко и 500 мл подсоленной воды, всыпьте полента тонкой струйкой и варите 10 минут, помешивая, затем вмешайте сливочное масло и тёртый чеддер.',

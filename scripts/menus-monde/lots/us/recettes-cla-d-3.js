@@ -71,7 +71,7 @@ module.exports = [
       ],
       "sv": [
         "Kalua pork, hawaiiansk pulled pork i ugn",
-        "Gnid in fläskkarrén med salt, rökt paprika, krossad vitlök och sojasås.",
+        "Gnid in fläskkarrén med salt, rökt paprikapulver, krossad vitlök och sojasås.",
         "Slå in tätt i bakplåtspapper och folie och tillaga 4 timmar vid 160 °C.",
         "Dra isär köttet, lägg tillbaka det i formen med strimlad kål och skyn, täck och tillaga 40 minuter till."
       ],

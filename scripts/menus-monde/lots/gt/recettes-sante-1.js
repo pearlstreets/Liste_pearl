@@ -60,9 +60,9 @@ module.exports = [
         "Servir bem quente com o coentro picado e sumo de lima."
       ],
       "nl": [
-        "Caldo de pollo chapín, Guatemalteekse kippensoep met chayote en maiskolven",
+        "Caldo de pollo chapín, Guatemalteekse kippensoep met chayote en maïskolven",
         "1,5 liter water met de kip, de ui, de knoflook, het zout en de peper zachtjes aan de kook brengen en 15 minuten garen.",
-        "De wortelen in grote stukken, de aardappelen in stukken, de in vieren gesneden chayotes en de in 3 stukken gesneden maiskolven toevoegen en 20 minuten koken.",
+        "De wortelen in grote stukken, de aardappelen in stukken, de in vieren gesneden chayotes en de in 3 stukken gesneden maïskolven toevoegen en 20 minuten koken.",
         "De kip eruit halen, in repen snijden en terug in de soep doen.",
         "Zeer heet serveren met de gehakte koriander en limoensap."
       ],

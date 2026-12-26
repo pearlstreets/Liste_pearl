@@ -89,7 +89,7 @@ module.exports = [
         "Fräs löken och moroten 5 minuter i oljan, tillsätt kycklingen, saltet och pepparn, häll i 1,2 liter vatten och koka 20 minuter på medelvärme.",
         "Tillsätt det sköljda riset och koka ytterligare 10 minuter tills riset är mjukt. Låt soppan svalna 5 minuter utanför värmen.",
         "Vispa ägget med yoghurten, vispa ner en slev varm buljong lite i taget och rör ner blandningen i soppan.",
-        "Servera med paprika och hackad persilja."
+        "Servera med paprikapulver och hackad persilja."
       ],
       "ru": [
         "Пилешка супа: болгарский куриный суп с рисом, заправленный яйцом и йогуртом",
@@ -129,7 +129,7 @@ module.exports = [
         "ผัดหัวหอมและแครอทในน้ำมัน 5 นาที ใส่ไก่ เกลือ และพริกไทย เทน้ำ 1.2 ลิตร ต้มไฟกลาง 20 นาที",
         "ใส่ข้าวที่ล้างแล้ว ต้มต่ออีก 10 นาทีจนข้าวนุ่ม ยกลงจากเตาพักซุปให้อุ่น 5 นาที",
         "ตีไข่กับโยเกิร์ต ค่อยๆ ตักน้ำซุปร้อนใส่ทีละทัพพีพร้อมตีให้เข้ากัน แล้วเทส่วนผสมลงในซุป",
-        "เสิร์ฟโรยพาปริก้าและผักชีฝรั่งซอย"
+        "เสิร์ฟโรยพาปริก้าและพาร์สลีย์ซอย"
       ]
     }
   },
@@ -249,7 +249,7 @@ module.exports = [
         "สับหัวหอม หั่นแครอทและพริกหวานเป็นลูกเต๋าเล็ก",
         "ผัดหัวหอม แครอท และพริกหวานในน้ำมัน 5 นาที แล้วใส่พาปริก้าคน 30 วินาที",
         "ใส่ถั่วเลนทิลที่ล้างแล้ว มะเขือเทศสับ น้ำ 700 มล. เกลือ และพริกไทย เคี่ยวไฟอ่อน 30 นาที จนถั่วนุ่ม",
-        "โรยเฟตาที่บิเป็นชิ้นบนถั่วเลนทิล และโรยผักชีฝรั่งซอย"
+        "โรยเฟตาที่บิเป็นชิ้นบนถั่วเลนทิล และโรยพาร์สลีย์ซอย"
       ]
     }
   }

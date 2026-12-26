@@ -262,7 +262,7 @@ module.exports = [
         'Mergulhar os bollitos no molho, tapar e cozinhar 25 minutos virando-os a meio, e servir polvilhado com queijo ralado.'],
       nl: ['Bollitos pelones, maïsballetjes gevuld met rundvlees in tomatensaus',
         'Fruit de helft van de gehakte ui, paprika en knoflook in 1 eetlepel olie, voeg het gehakt, de komijn en de helft van het zout toe en bak 10 minuten tot een droge vulling.',
-        'Kneed het voorgekookte maismeel met 380 ml lauw water en de rest van het zout, vorm 16 balletjes, maak met je duim een kuiltje, vul met een lepel vulling en sluit ze.',
+        "Kneed het voorgekookte maïsmeel met 380 ml lauw water en de rest van het zout, vorm 16 balletjes, maak met je duim een kuiltje, vul met een lepel vulling en sluit ze.",
         'Fruit de rest van de ui, paprika en knoflook 5 minuten in de rest van de olie, voeg de tomatenblokjes, het paprikapoeder en 300 ml water toe en breng tegen de kook aan.',
         'Leg de bollitos in de saus, dek af en laat 25 minuten sudderen, keer ze halverwege om en serveer bestrooid met geraspte kaas.'],
       sv: ['Bollitos pelones, majsbollar fyllda med nötfärs i tomatsås',
