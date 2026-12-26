@@ -8,14 +8,15 @@ import { A, MAX_FONT } from './kit';
 /**
  * Jour de la semaine de Muscu (« capsule », demande du user du 23/12), onglets Aujourd'hui et Programme.
  * Aujourd'hui = capsule vert clair autour du nom et du rond ; autre jour touché = nom en gras, sans bande. Prévu = rond vert
- * fluo et haltère ; séance commencée mais pas finie = rond blanc et sablier ; fait = rond vert et coche ; repos ou
- * jour passé sans séance = petit point, et une lune sur rond blanc quand le repos est aujourd'hui.
+ * fluo et haltère ; séance commencée mais pas finie = rond blanc et sablier ; fait = rond vert et coche ; séance
+ * passée non faite = rond orange doux et croix (demande du user du 26/12) ; repos = petit point, et une lune sur rond blanc quand le repos est aujourd'hui.
  * cercle : anneau autour du jour affiché (Composer ma semaine) ; vide : séance encore sans exercice (« + »).
  * Sans onPress (repos dans Programme) : simple affichage, pas un bouton.
  */
 const JourSemaine = memo(function JourSemaine({ label, selected, today, state, onPress, a11y, enCours, coche, cercle, vide }) {
   const fait = state === 'done';
   const seance = enCours || state === 'train';
+  const manque = state === 'missed' && !enCours;
   const Zone = onPress ? TouchableOpacity : View;
   return (
     <Zone
@@ -36,7 +37,13 @@ const JourSemaine = memo(function JourSemaine({ label, selected, today, state, o
       >
         {label}
       </Text>
-      <View style={[s.disque, fait ? s.dFait : state === 'train' && !enCours ? s.dPrevu : today && s.dAuj]}>
+      <View
+        style={[
+          s.disque,
+          fait ? s.dFait : state === 'train' && !enCours ? s.dPrevu : today && s.dAuj,
+          manque && s.dManque,
+        ]}
+      >
         {fait ? (
           <Ionicons name="checkmark" size={20} color={SOMBRE ? MARCHE.surAccent : '#FFFFFF'} />
         ) : seance ? (
@@ -45,6 +52,8 @@ const JourSemaine = memo(function JourSemaine({ label, selected, today, state, o
             size={enCours ? 17 : 16}
             color={enCours ? A.ink : MARCHE.surAccent}
           />
+        ) : manque ? (
+          <Ionicons name="close" size={20} color={SOMBRE ? '#FFC88A' : '#7A4300'} />
         ) : today ? (
           <Ionicons name="moon-outline" size={16} color={A.ink} />
         ) : (
@@ -88,6 +97,7 @@ const s = creerStyles(() => ({
   dFait: { backgroundColor: A.green },
   dPrevu: { backgroundColor: MARCHE.accent },
   dAuj: { backgroundColor: A.card },
+  dManque: { backgroundColor: SOMBRE ? '#3A2A12' : '#FFEBD2' },
   cercle: {
     position: 'absolute',
     top: -4,

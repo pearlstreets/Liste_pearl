@@ -459,7 +459,7 @@ export default function WeekPanel({
     <JourSemaine
       key={i}
       label={t(`days.short.${i}`)}
-      a11y={t(`days.long.${i}`)}
+      a11y={`${t(`days.long.${i}`)}${!doneByDay[i] && i < todayIdx && planned[i] ? `, ${t('muscu.wk_missed')}` : ''}`}
       selected={i === sel}
       today={i === todayIdx}
       enCours={i === todayIdx && !!active && !doneByDay[i]}

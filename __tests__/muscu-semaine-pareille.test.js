@@ -12,6 +12,13 @@ test('le rond prévu (haltère) est réservé à « train »', () => {
   expect(lire('JourSemaine.js')).toMatch(/const seance = enCours \|\| state === 'train';/);
 });
 
+test('séance manquée : croix sur rond orange, pas le petit point du repos', () => {
+  const src = lire('JourSemaine.js');
+  expect(src).toMatch(/const manque = state === 'missed' && !enCours;/);
+  expect(src).toMatch(/\) : manque \? \(\s*<Ionicons name="close"/);
+  expect(src).toContain('manque && s.dManque');
+});
+
 test('Programme : chaque exercice de la séance montre son image', () => {
   const src = lire('ProgramPanel.js');
   expect(src).toMatch(/<Vignette exId=\{x\.exId\} style=\{s\.posterSeance\} \/>/);
