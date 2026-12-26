@@ -192,7 +192,7 @@ module.exports = [
         'Voeg de aardappels toe, dek af en laat 15 minuten op laag vuur sudderen tot de saus indikt. Bestrooi met garam masala en serveer met gekookte basmatirijst.'],
       sv: ['Kashmirisk dum aloo, potatis som puttrat i yoghurt och ingefära',
         'Koka den lilla potatisen hel i 12 minuter, skala, pricka med en gaffel och bryn i den heta oljan i 8 minuter, lägg sedan åt sidan.',
-        'Vispa yoghurten med paprika, chili, ingefärspulver och salt.',
+        "Vispa yoghurten med paprikapulver, chili, ingefärspulver och salt.",
         'Fräs kanel, kardemumma och spiskummin i samma olja i 30 sekunder, dra av från värmen och häll i yoghurten under omrörning, tillsätt sedan 250 ml vatten och låt försiktigt sjuda upp.',
         'Tillsätt potatisen, lägg på lock och låt puttra på svag värme i 15 minuter tills såsen tjocknar. Strö över garam masala och servera med kokt basmatiris.'],
       ru: ['Дум алу по-кашмирски, картофель, томлённый в йогурте с имбирём',

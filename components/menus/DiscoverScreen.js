@@ -56,6 +56,7 @@ import RECIPE_IMAGES from '../../lib/menus/recipeImages';
 import { distinctPhotoRecipes } from '../../lib/menus/photoUrls';
 import { remoteRecipePhotoUri } from '../../lib/menus/photoManifest';
 import FeuilleFiltres, { TEMPS } from './FeuilleFiltres';
+import { useRangeeSens } from './muscu/kit';
 import { DejaChezVousCarte, DejaChezVousFeuille } from './DejaChezVous';
 import { clesChezVous } from '../../lib/menus/dejaChezVous';
 import { lireStock } from '../../lib/menus/goutsModele';
@@ -337,6 +338,7 @@ export default function DiscoverScreen({
 }) {
   const t = useT();
   const m = useMenus();
+  const rangee = useRangeeSens();
   const { recipes, myRecipes, texts, ingredients, favorites, profile, fridge, history, lang } = m;
   const catalog = m.recipeById;
   const useCat = catalogActive(catalog);
@@ -1185,8 +1187,11 @@ export default function DiscoverScreen({
     return t(`discover.cuisines.${p.value}`);
   };
   const nFiltres = puces.length + (easy ? 1 : 0);
-  // Bouton « Filtres (N) » puis les filtres actifs en puces, une croix pour retirer chacun.
-  const filters = (
+  const libelleFiltres = nFiltres
+    ? t('discover.filters.button', { n: nFiltres, defaultValue: 'Filtres ({{n}})' })
+    : t('discover.filters.title', 'Filtres');
+  // Filtres actifs en puces, une croix pour retirer chacun (rien sans filtre) ; le bouton est dans le bloc sombre.
+  const filters = puces.length ? (
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
@@ -1194,17 +1199,6 @@ export default function DiscoverScreen({
       contentContainerStyle={s.filters}
       keyboardShouldPersistTaps="handled"
     >
-      <Chip
-        small
-        icon="options-outline"
-        label={
-          nFiltres
-            ? t('discover.filters.button', { n: nFiltres, defaultValue: 'Filtres ({{n}})' })
-            : t('discover.filters.title', 'Filtres')
-        }
-        on={nFiltres > 0}
-        onPress={() => setFiltresOuverts(true)}
-      />
       {puces.map((p) => (
         <Chip
           small
@@ -1216,7 +1210,7 @@ export default function DiscoverScreen({
         />
       ))}
     </ScrollView>
-  );
+  ) : null;
 
   // Modes rapides en ronds : « Adapté à mon profil », « Rapide » (20 min max), « Équilibré », « Facile ».
   const rondsModes = (
@@ -1417,22 +1411,45 @@ export default function DiscoverScreen({
 
   // Barre unique : la saisie filtre la liste (130 ms après la dernière frappe), la flèche pose la question.
   // Ses suggestions (« Recettes avec ce que j'ai »…) restent toujours affichées, filtre ou onglet choisi compris.
+  const filtrable = mode === 'ideas' || mode === 'favorites' || mode === 'season';
   const barre = (
     <View style={s.head}>
       {/* Carte héros sombre : surtitre, titre, puis la barre dans une pilule semi-transparente. */}
       <View style={s.hero}>
-        <Text style={s.heroSur} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-          {t('discover.countBadge')}
-        </Text>
-        <Text
-          style={s.heroTitre}
-          accessibilityRole="header"
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.75}
-        >
-          {t('discover.title')}
-        </Text>
+        <View style={[s.heroHaut, rangee]}>
+          <View style={s.heroTextes}>
+            <Text style={s.heroSur} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+              {t('discover.countBadge')}
+            </Text>
+            <Text
+              style={s.heroTitre}
+              accessibilityRole="header"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+            >
+              {t('discover.title')}
+            </Text>
+          </View>
+          {/* Filtres : l'icône seule, avec le nombre de filtres actifs. */}
+          {filtrable ? (
+            <TouchableOpacity
+              onPress={() => setFiltresOuverts(true)}
+              style={[s.heroFiltres, nFiltres > 0 && s.heroFiltresOn]}
+              accessibilityRole="button"
+              accessibilityLabel={libelleFiltres}
+            >
+              <Ionicons name="options-outline" size={22} color={nFiltres ? '#14181D' : '#FFFFFF'} />
+              {nFiltres ? (
+                <View style={s.heroFiltresN}>
+                  <Text style={s.heroFiltresNTxt} maxFontSizeMultiplier={1.2}>
+                    {nFiltres}
+                  </Text>
+                </View>
+              ) : null}
+            </TouchableOpacity>
+          ) : null}
+        </View>
         <View style={[s.heroChamp, { paddingBottom: 10 }]}>
           <BarreDemander
             domaine="recettes"
@@ -1561,6 +1578,30 @@ const s = creerStyles(() => ({
     letterSpacing: 0.6,
   },
   heroTitre: { fontSize: 24, fontWeight: '800', color: '#FFFFFF', marginTop: 4, marginBottom: 12 },
+  heroHaut: { flexDirection: 'row', alignItems: 'flex-start', columnGap: 12 },
+  heroTextes: { flex: 1 },
+  heroFiltres: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.12)',
+  },
+  heroFiltresOn: { backgroundColor: MARCHE.accent },
+  heroFiltresN: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    minWidth: 20,
+    height: 20,
+    borderRadius: 10,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+  },
+  heroFiltresNTxt: { fontSize: 12, fontWeight: '800', color: '#14181D' },
   heroChamp: { backgroundColor: 'rgba(255,255,255,0.10)', borderRadius: 999, padding: 5 },
   // Modes rapides : quatre ronds verrouillés (jamais d'ovale), libellé dessous.
   rondsModes: { flexDirection: 'row', marginTop: 8, marginBottom: 4, marginHorizontal: -4 },

@@ -159,7 +159,7 @@ module.exports = [
         'ต้มมันฝรั่งที่ปอกเปลือกแล้วในน้ำเกลือ 20 นาที',
         'คลุกหมูกับแป้ง ไข่ตี และเกล็ดขนมปังตามลำดับ แล้วทอดในน้ำมันร้อนด้านละ 3 นาที',
         'ผัดหอมใหญ่สับและเห็ดหั่นในเนย 8 นาที ใส่น้ำซุป 150 มล. และครีม แล้วเคี่ยวให้งวด 5 นาที',
-        'โรยผักชีฝรั่งสับบนซอส ราดบนหมูทอด เสิร์ฟพร้อมมันฝรั่ง'],
+        "โรยพาร์สลีย์สับบนซอส ราดบนหมูทอด เสิร์ฟพร้อมมันฝรั่ง"],
     },
   },
   {
@@ -207,7 +207,7 @@ module.exports = [
         'Schep de hete saus over de worst, bestuif met een snufje kerrie en serveer met de frietjes.'],
       sv: ['Berlinsk currywurst med ugnspommes',
         'Skär potatisen i pommes, blanda med 2 msk olja och saltet och baka i ugnen i 35 minuter på 220 °C, vänd halvvägs.',
-        'Fräs den hackade löken i 1 msk olja i 5 minuter, tillsätt curry och paprika, sedan ketchup, tomatpuré, socker, vinäger och 1 dl vatten och låt sjuda i 10 minuter.',
+        "Fräs den hackade löken i 1 msk olja i 5 minuter, tillsätt curry och paprikapulver, sedan ketchup, tomatpuré, socker, vinäger och 1 dl vatten och låt sjuda i 10 minuter.",
         'Bryn korvarna i stekpanna i resten av oljan i 10 minuter och skär dem i skivor.',
         'Häll den varma såsen över korven, pudra över en nypa curry och servera med pommesen.'],
       ru: ['Берлинская карривурст с картофелем фри из духовки',

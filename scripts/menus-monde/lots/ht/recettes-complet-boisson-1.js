@@ -31,7 +31,7 @@ module.exports = [
         'Dissolver a maisena em 20 cl de água fria, sem grumos.',
         'Levar o leite a lume brando com 20 cl de água, o açúcar, a canela e a baunilha, juntar a maisena dissolvida mexendo sempre e deixar engrossar 10 minutos em lume baixo.',
         'Servir bem quente em chávenas, com um pouco de canela por cima.'],
-      nl: ['Haïtiaanse akasan, warme maisdrank met melk, kaneel en vanille',
+      nl: ["Haïtiaanse akasan, warme maïsdrank met melk, kaneel en vanille",
         'Los het maizena zonder klontjes op in 200 ml koud water.',
         'Breng de melk met 200 ml water, de suiker, kaneel en vanille aan de kook, giet het opgeloste maizena al roerend erbij en laat 10 minuten op laag vuur indikken.',
         'Serveer zeer heet in kopjes met wat kaneel erover.'],

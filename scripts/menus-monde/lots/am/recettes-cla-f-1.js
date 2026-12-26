@@ -75,7 +75,7 @@ module.exports = [
         "Tjvjik, armenisk kycklinglever med tomat och lök",
         "Ansa levern och skär den i bitar.",
         "Mjukfräs löken i smöret och bryn sedan levern 4 minuter.",
-        "Tillsätt tärnad tomat, tomatpuré, paprika, salt och peppar, lägg på lock och sjud 15 minuter tills levern är genomstekt.",
+        "Tillsätt tärnad tomat, tomatpuré, paprikapulver, salt och peppar, lägg på lock och sjud 15 minuter tills levern är genomstekt.",
         "Strö över persilja och servera med bröd."
       ],
       "ru": [

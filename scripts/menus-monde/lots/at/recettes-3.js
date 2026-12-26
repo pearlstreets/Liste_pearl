@@ -265,7 +265,7 @@ module.exports = [
         'Voeg de paprikapoeder, het karwijzaad, de fijngehakte ui, augurken en kappertjes, de mosterd, zout en peper toe en meng goed.',
         'Laat 1 uur in de koelkast staan zodat de smaken zich ontwikkelen.',
         'Bestrooi met bieslook en serveer op sneetjes boerenbrood met de radijsjes.'],
-      sv: ['Liptauer, wiensk kvargröra med paprika',
+      sv: ["Liptauer, wiensk kvargröra med paprikapulver",
         'Rör det mjuka smöret krämigt och arbeta in den väl avrunna kvargen.',
         'Tillsätt paprikapulver, kummin, den finhackade löken, saltgurkan och kaprisen, senap, salt och peppar och blanda väl.',
         'Låt stå kallt i 1 timme så att smakerna utvecklas.',

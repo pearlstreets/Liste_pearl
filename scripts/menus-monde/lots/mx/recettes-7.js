@@ -191,7 +191,7 @@ module.exports = [
         "Escalfar o frango 15 minutos em água salgada a fervilhar e desfiá-lo.",
         "Misturar a masa harina com o resto do sal e cerca de 380 ml de água morna, formar 12 bolas e achatá-las em discos finos. Cozer cada disco 1 minuto de cada lado numa frigideira seca muito quente, até inchar.",
         "Abrir cada tortilha pela borda para formar uma bolsa, recheá-la com uma camada fina de feijão, alourá-la 2 minutos de cada lado no óleo e cobri-la com frango, alface cortada, tomate, abacate e cebola marinada."],
-      nl: ["Panuchos, maistortilla's gevuld met zwarte bonen, met kip en gemarineerde ui",
+      nl: ["Panuchos, maïstortilla's gevuld met zwarte bonen, met kip en gemarineerde ui",
         "Week de zwarte bonen een nacht, kook ze daarna 1,5 uur in water met 1 theelepel zout, giet af en prak tot een dikke puree.",
         "Snijd de rode ui in dunne ringen, bedek met het sap van de sinaasappel en limoenen, de oregano en een snufje zout en laat 30 minuten marineren.",
         "Pocheer de kip 15 minuten in zacht kokend gezouten water en trek ze uit elkaar.",

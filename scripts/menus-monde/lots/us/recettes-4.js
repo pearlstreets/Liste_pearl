@@ -301,7 +301,7 @@ module.exports = [
         'Garneer de nacho\'s met tomaat, ui, chilipeper, guacamole, crème fraîche en koriander.'],
       sv: ['Tex-mex-nachos med nötfärs, cheddar och guacamole',
         'Skär tortillorna i trianglar, pensla med 1 msk olja, salta och grädda dem i ugnen i 8 minuter på 200 °C tills de är krispiga.',
-        'Bryn färsen i resten av oljan med spiskummin och paprika i 6 minuter och tillsätt de avrunna kidneybönorna.',
+        "Bryn färsen i resten av oljan med spiskummin och paprikapulver i 6 minuter och tillsätt de avrunna kidneybönorna.",
         'Bred ut chipsen på en plåt, toppa med köttet och riven cheddar och gratinera i ugnen i 5 minuter.',
         'Mosa avokadorna med limesaften och en nypa salt och tärna tomaterna, rödlöken och chilin fint.',
         'Toppa nachosen med tomat, lök, chili, guacamole, crème fraîche och koriander.'],

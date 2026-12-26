@@ -11,6 +11,8 @@ import {
   lowBmi,
   ACTIVITIES,
   GOALS,
+  REPAS_PRIS,
+  repasDe,
   ADULT_AGE,
   MEMBERS_MAX,
 } from '../../lib/menus/needs';
@@ -60,7 +62,7 @@ const parseNum = (txt, min, max) => {
   const v = Number(brut);
   return Number.isFinite(v) && v >= min && v <= max ? v : undefined;
 };
-const NumField = ({ value, onCommit, min, max, decimals }) => {
+export const NumField = ({ value, onCommit, min, max, decimals, label }) => {
   const [txt, setTxt] = useState(value == null ? '' : String(value));
   useEffect(() => {
     setTxt((cur) => (parseNum(cur, min, max) === value ? cur : value == null ? '' : String(value)));
@@ -69,6 +71,7 @@ const NumField = ({ value, onCommit, min, max, decimals }) => {
     <Field
       value={txt}
       keyboardType={decimals ? 'decimal-pad' : 'number-pad'}
+      accessibilityLabel={label}
       maxLength={5}
       style={s.numField}
       onChangeText={(v) => {
@@ -92,6 +95,7 @@ const MemberCard = ({ m, index, needs, onPatch, onRemove }) => {
   const t = useT();
   const n = needs || memberNeeds(m);
   const mineur = m.age !== null ? m.age < ADULT_AGE : m.child;
+  const repas = repasDe(m) || REPAS_PRIS;
   return (
     <Card style={{ marginTop: 12 }}>
       <Text style={s.rowTitle}>{m.name.trim() || t('nutri.person', { n: index + 1 })}</Text>
@@ -165,6 +169,25 @@ const MemberCard = ({ m, index, needs, onPatch, onRemove }) => {
             />
           ))}
         </View>
+      )}
+      {/* Repas pris d'habitude : sans réponse, les trois comptent ; toujours au moins un. */}
+      {mineur ? null : (
+        <>
+          <Text style={s.fieldLabel}>{t('composer.repasPris')}</Text>
+          <View style={s.wrap}>
+            {REPAS_PRIS.map((x) => (
+              <Chip
+                key={x}
+                label={t(x === 'matin' ? 'meals.breakfast' : `slot.${x}`)}
+                on={repas.includes(x)}
+                onPress={() => {
+                  const suite = REPAS_PRIS.filter((y) => (y === x ? !repas.includes(y) : repas.includes(y)));
+                  if (suite.length) onPatch({ repas: suite });
+                }}
+              />
+            ))}
+          </View>
+        </>
       )}
       <View style={s.sep} />
       <TexteEquilibre style={s.needs}>{t('nutri.needs', { kcal: n.kcal, protein: n.protein })}</TexteEquilibre>

@@ -64,7 +64,7 @@ module.exports = [
         "Voeg de tomaat en paprika in blokjes toe en stoof 1 uur en 50 minuten met deksel op heel laag vuur; voeg alleen indien nodig wat water toe."
       ],
       "sv": [
-        "Pörkölt, ungersk nötgryta med lök och paprika",
+        "Pörkölt, ungersk nötgryta med lök och paprikapulver",
         "Finhacka löken och fräs den i ister i 15 minuter på svag värme tills den är gyllene.",
         "Dra kastrullen från värmen och rör ner paprikapulver, köttet i tärningar, krossad vitlök, kummin och salt.",
         "Tillsätt tärnad tomat och paprika, lägg på lock och låt puttra i 1 timme och 50 minuter på mycket svag värme. Späd med lite vatten bara vid behov."

@@ -282,8 +282,8 @@ module.exports = [
         "Servir quente ou fria, polvilhada com canela."
       ],
       "nl": [
-        "Canjica, Braziliaanse maispudding van de junifeesten",
-        "Giet de mais af en pureer hem licht, zodat er hele korrels overblijven.",
+        "Canjica, Braziliaanse maïspudding van de junifeesten",
+        "Giet de maïs af en pureer hem licht, zodat er hele korrels overblijven.",
         "Laat 40 minuten zachtjes koken met melk, kaneel en kruidnagel, vaak roeren.",
         "Voeg kokosmelk, gecondenseerde melk en kokosrasp toe en kook 10 minuten tot het bindt.",
         "Serveer warm of koud, bestrooid met kaneel."
@@ -404,7 +404,7 @@ module.exports = [
       "nl": [
         "Empadão de frango, Braziliaanse kippastei",
         "Pocheer de kip 15 minuten in gezouten water, pluis hem en bewaar een glas bouillon.",
-        "Fruit ui en knoflook in de olie en voeg tomaat, kip, mais, erwten, olijven, peterselie en peper toe.",
+        "Fruit ui en knoflook in de olie en voeg tomaat, kip, maïs, erwten, olijven, peterselie en peper toe.",
         "Voeg de in bouillon aangelengde maizena en de room toe, laat binden en afkoelen.",
         "Bekleed een vorm met een deegvel, vul, dek af met het tweede, bestrijk met ei en bak 35 minuten op 190 °C."
       ],

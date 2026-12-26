@@ -34,7 +34,7 @@ module.exports = [
       nl: ['Georgische matsoni met honing en geroosterde walnoten',
         'De walnoten 3 minuten in een droge koekenpan roosteren en grof hakken.',
         'De goed gekoelde yoghurt in kommen scheppen, zoals Georgische matsoni.',
-        'Besprenkelen met honing, bestrooien met de noten en meteen serveren.'],
+        "Besprenkelen met honing, bestrooien met de walnoten en meteen serveren."],
       sv: ['Georgisk matsoni med honung och rostade valnötter',
         'Rosta valnötterna i en torr stekpanna i 3 minuter och hacka dem grovt.',
         'Fördela den väl kylda yoghurten i skålar, som georgisk matsoni.',

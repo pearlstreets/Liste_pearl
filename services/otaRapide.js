@@ -10,10 +10,13 @@
 // Tout est protégé : aucun plantage, aucun message, une seule vérification à la fois et au plus
 // une toutes les 30 min. Sans expo-updates (web, développement), la fonction est sans effet.
 import { Keyboard, Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { cookScreenOpen } from './cookAlerts';
 
 export const DELAI_MAX_MS = 5000;
 export const INTERVALLE_MIN_MS = 30 * 60 * 1000;
+/** Heure du dernier rechargement : l'ouverture animée ne se rejoue pas juste après. */
+export const CLE_RECHARGEMENT = 'OTA_RECHARGEMENT';
 
 /* ------------------------------ paiement en cours ------------------------------ */
 
@@ -98,6 +101,7 @@ export async function verifierEtRecharger() {
     const issue = await Promise.race([travail, delai]);
     if (issue !== 'prete') return issue;
     if (!rechargementPossible()) return 'bloque';
+    await AsyncStorage.setItem(CLE_RECHARGEMENT, String(Date.now())).catch(() => {});
     await U.reloadAsync();
     return 'recharge';
   } catch {

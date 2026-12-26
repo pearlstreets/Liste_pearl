@@ -158,7 +158,7 @@ module.exports = [
         'ผัดเนื้อแกะหั่นชิ้นใหญ่กับหัวหอมหั่นบางในน้ำมันจนเป็นสีน้ำตาล ประมาณ 10 นาที',
         'เติมน้ำ 1.5 ลิตร ปรุงด้วยเกลือและพริกไทย เคี่ยวด้วยไฟอ่อนนาน 1 ชั่วโมง พร้อมช้อนฟองออก',
         'ใส่มันฝรั่งและแครอทหั่นลูกเต๋าใหญ่ แล้วใส่มะเขือเทศหั่นเสี้ยว ต้มต่ออีก 30 นาที',
-        'โรยด้วยผักชีฝรั่งสับ แล้วเสิร์ฟซุปร้อนๆ พร้อมเนื้อ'],
+        "โรยด้วยพาร์สลีย์สับ แล้วเสิร์ฟซุปร้อนๆ พร้อมเนื้อ"],
     },
   },
   {
@@ -389,7 +389,7 @@ module.exports = [
         'Hacka lammköttet fint med kniv och blanda med den smått tärnade löken, 1 tsk salt och peppar.',
         'Kavla ut degen mycket tunt, skär i 8 cm stora rutor, fyll var och en med fyllning och vik hörnen mot mitten och nyp ihop dem.',
         'Ångkoka manty i 40 minuter i en lätt oljad ångkorg.',
-        'Servera med yoghurten blandad med den krossade vitlöken och lite paprika.'],
+        "Servera med yoghurten blandad med den krossade vitlöken och lite paprikapulver."],
       ru: ['Туркменские манты на пару с бараниной и луком',
         'Замесите гладкое тесто из муки, 200 мл тёплой воды и 1 ч. л. соли и оставьте на 30 минут под полотенцем.',
         'Мелко порубите баранину ножом и смешайте с луком, нарезанным мелкими кубиками, 1 ч. л. соли и перцем.',

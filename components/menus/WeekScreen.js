@@ -63,8 +63,8 @@ import { nearbyShops } from '../../lib/menus/pearl';
 import { promosReperees, nombreDeRepas } from '../../lib/menus/accueil';
 import { usePearlShops, useKnownPlace, openShopFromMenus } from './usePearl';
 import { dayTotals, mealSide, needsSide, sideIdOf } from '../../lib/menus/sides';
-import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
-import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_MENUS } from '../../app/onglets';
+import { activeMembers, portionTarget, recipePortionScale, repasDe } from '../../lib/menus/needs';
+import { allerA, ROUTE_ACHETER, ROUTE_MUSCU, SEGMENT_COMPARER, SOURCE_MENUS } from '../../app/onglets';
 import { acheterIngredients, choisirPourAchat, messageAchat } from '../../lib/menus/acheterIngredients';
 import ToastAnnuler from './courses/ToastAnnuler';
 import { SettingsBar, SettingsSheet, ComposingScreen } from './Parcours';
@@ -206,7 +206,41 @@ export function headcountFor(profile, day, slot) {
   return Math.max(1, adults + (cantine ? 0 : children));
 }
 
-export default function WeekScreen({
+/**
+ * Ma semaine et, au-dessus, le parcours « Composer ma semaine ». Le parcours est posé ici, hors de l'écran : celui-ci
+ * change entièrement quand la première semaine arrive, ce qui couperait l'animation de composition.
+ */
+export default function WeekScreen(props) {
+  // Parcours : null, 'vide', 'recomposer' ou 'suivante' (semaine prochaine).
+  const [flux, setFlux] = useState(null);
+  // Posés par l'écran à chaque rendu : { composer, partager }.
+  const lien = useRef({});
+  const fermer = useCallback(() => setFlux(null), []);
+  // Chargé à l'ouverture seulement.
+  const ComposerSemaine = flux ? require('./compose/ComposerSemaine').default : null;
+  return (
+    <>
+      <EcranSemaine {...props} flux={flux} setFlux={setFlux} lien={lien} />
+      {ComposerSemaine ? (
+        <ComposerSemaine
+          gardes={flux === 'recomposer'}
+          onFermer={fermer}
+          onSport={() => {
+            fermer();
+            allerA(props.navigation, ROUTE_MUSCU);
+          }}
+          onComposer={() => lien.current.composer()}
+          onPartager={() => lien.current.partager && lien.current.partager()}
+        />
+      ) : null}
+    </>
+  );
+}
+
+function EcranSemaine({
+  flux,
+  setFlux,
+  lien,
   navigation,
   onOpenRecipe,
   onOpenShop,
@@ -286,10 +320,11 @@ export default function WeekScreen({
     });
   }, []);
   useEffect(() => {
-    if (!undo) return undefined;
+    // compté seulement une fois l'animation de composition fermée
+    if (!undo || flux) return undefined;
     const id = setTimeout(() => setUndo(null), UNDO_MS);
     return () => clearTimeout(id);
-  }, [undo]);
+  }, [undo, flux]);
   const onUndo = useCallback(async () => {
     const prev = undo && undo.prev;
     const annuler = undo && undo.annuler;
@@ -321,6 +356,7 @@ export default function WeekScreen({
     const next = await m.generate();
     if (next && prev && next.weekStart === prev.weekStart)
       offerUndo(prev, 'recettesPlus.undo.recomposed');
+    return next;
   }, [m, offerUndo]);
   const openSwap = useCallback(
     (key) => {
@@ -525,6 +561,11 @@ export default function WeekScreen({
   const totals = useMemo(
     () => (plan ? dayTotals(plan, recipeById, m.profile) : []),
     [plan, recipeById, m.profile]
+  );
+  // Personnes qui ont dit quels repas elles prennent : « reste environ X kcal » pour elles seules.
+  const avecRepas = useMemo(
+    () => activeMembers(m.profile).filter((x) => repasDe(x)).map((x) => x.id),
+    [m.profile]
   );
   // Suggestion d'accompagnement sur la carte : seulement si la personne l'a demandé (prefs.sides).
   const sidesOn = !!(m.profile && m.profile.prefs && m.profile.prefs.sides === true);
@@ -820,17 +861,14 @@ export default function WeekScreen({
     setChezVousOpen(false);
     setAAcheterOpen(false);
     setAntiGaspiOpen(false);
-  }, [focused]);
+    setFlux(null);
+  }, [focused, setFlux]);
 
-  const askRegenerate = () =>
-    Alert.alert(
-      t('week.regenerate'),
-      t('week.regenerateConfirm', 'Les repas non gardés seront remplacés par de nouvelles idées.'),
-      [
-        { text: t('common.cancel'), style: 'cancel' },
-        { text: t('week.regenerate'), onPress: regenerate },
-      ]
-    );
+  // Parcours « Composer ma semaine » (choix déjà enregistrés) ; `composer` garde les options de chaque entrée.
+  const parcours = (composer) => {
+    lien.current.composer = composer;
+    return null;
+  };
 
   // Menu « ⋯ » de l'en-tête : les actions rares, en libellés texte (clés existantes).
   const hasMealsMenu = !!plan && plan.meals.some((x) => x && (x.recipeId || x.free));
@@ -863,7 +901,7 @@ export default function WeekScreen({
     settings: onOpenSettings
       ? { icon: 'settings-outline', label: t('settings.title'), onPress: () => onOpenSettings('foyer') }
       : { icon: 'settings-outline', label: t('parcours.sheet.foyer'), onPress: () => setSettingsKind('foyer') },
-    regenerate: { icon: 'refresh', label: t('week.regenerate'), onPress: askRegenerate, aPart: true },
+    regenerate: { icon: 'refresh', label: t('week.regenerate'), onPress: () => setFlux('recomposer'), aPart: true },
   };
   const menuActions = menuSemaineCles({
     plan: !!plan,
@@ -932,8 +970,8 @@ export default function WeekScreen({
                   action={{
                     icon: 'sparkles',
                     label: t('week.compose'),
-                    disabled: max <= 0 || busy,
-                    onPress: () => m.generate({ fresh: true, count: n }),
+                    disabled: busy,
+                    onPress: () => setFlux('vide'),
                   }}
                 >
                   <View style={s.herosCompte}>
@@ -985,6 +1023,7 @@ export default function WeekScreen({
           ) : null}
           {budgetOpen ? <BudgetSheet onClose={() => setBudgetOpen(false)} /> : null}
           {waiting ? <ComposingScreen profile={m.profile} /> : null}
+          {parcours(() => m.generate({ fresh: true, count: n }))}
         </View>
       );
     }
@@ -1000,7 +1039,7 @@ export default function WeekScreen({
               icon="sparkles"
               label={t('week.compose')}
               loading={busy}
-              onPress={() => m.generate({ fresh: true })}
+              onPress={() => setFlux('vide')}
               style={[s.btn, s.btnNoir]}
             />
           }
@@ -1024,6 +1063,7 @@ export default function WeekScreen({
             />
           </View>
         ) : null}
+        {parcours(() => m.generate({ fresh: true }))}
       </View>
     );
   }
@@ -1108,6 +1148,7 @@ export default function WeekScreen({
     }
   };
   shareRef.current = shareWeek;
+  lien.current.partager = shareWeek;
 
   // Feuille « ⋯ » de la carte repas : convives, garder, accompagnement de légumes, retirer (avec confirmation).
   const mealMenu = (() => {
@@ -1542,7 +1583,7 @@ export default function WeekScreen({
                   icon="sparkles"
                   label={t('week.composeNext')}
                   loading={busy}
-                  onPress={() => m.generate({ fresh: true, weekStart: target0.next })}
+                  onPress={() => setFlux('suivante')}
                   style={[s.btn, s.btnCarte, s.btnNoir]}
                 />
               </View>
@@ -1572,7 +1613,7 @@ export default function WeekScreen({
                 );
               })}
             </View>
-            <ApportsJour titre={t(`days.long.${day}`)} jour={totals[day]} t={t} />
+            <ApportsJour titre={t(`days.long.${day}`)} jour={totals[day]} t={t} avecRepas={avecRepas} />
 
             {busy ? <TexteEquilibre style={s.composing}>{t('week.composing')}</TexteEquilibre> : null}
             {repasAffiches()}
@@ -1845,6 +1886,7 @@ export default function WeekScreen({
         />
       ) : null}
       {waiting ? <ComposingScreen profile={m.profile} /> : null}
+      {parcours(flux === 'suivante' ? () => m.generate({ fresh: true, weekStart: target0.next }) : regenerate)}
       {guestsKey ? <GuestsSheet mealKey={guestsKey} onClose={() => setGuestsKey(null)} /> : null}
       {budgetOpen ? <BudgetSheet onClose={() => setBudgetOpen(false)} /> : null}
       {economieInfo ? (

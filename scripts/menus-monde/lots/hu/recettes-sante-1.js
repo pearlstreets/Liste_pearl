@@ -72,7 +72,7 @@ module.exports = [
         "Serveer heet, naar wens met extra crème fraîche."
       ],
       "sv": [
-        "Székelygulyás, ungersk fläskgulasch med surkål, paprika och crème fraîche",
+        "Székelygulyás, ungersk fläskgulasch med surkål, paprikapulver och crème fraîche",
         "Bryn den skivade löken 5 minuter i oljan i en gryta, tillsätt det tärnade fläsket och bryn det 8 minuter, rör sedan av värmen ner den pressade vitlöken, paprikan, kumminet, saltet och pepparn.",
         "Tillsätt den sköljda och urkramade surkålen och 300 ml vatten och låt sjuda 50 minuter under lock på låg värme.",
         "Rör ner crème fraîchen och värm ytterligare 5 minuter utan att koka.",
@@ -192,7 +192,7 @@ module.exports = [
         "Serveer de linzen met de gehalveerde hardgekookte eieren."
       ],
       "sv": [
-        "Lencsefőzelék, ungersk linsgryta med paprika, hårdkokta ägg och vinäger",
+        "Lencsefőzelék, ungersk linsgryta med paprikapulver, hårdkokta ägg och vinäger",
         "Koka linserna med morotstärningarna, lagerbladet och saltet i 1 liter vatten i 25 minuter, och koka äggen 10 minuter och skala dem.",
         "Fräs den hackade löken i oljan i 5 minuter, tillsätt mjölet och paprikan, rör i 1 minut och häll allt över linserna.",
         "Tillsätt vinägern och pepparn, ta bort lagerbladet och låt tjockna 5 minuter under omrörning.",
@@ -308,7 +308,7 @@ module.exports = [
         "Serveer bestrooid met gehakte peterselie."
       ],
       "sv": [
-        "Gombaleves, ungersk champinjonsoppa med paprika, crème fraîche och persilja",
+        "Gombaleves, ungersk champinjonsoppa med paprikapulver, crème fraîche och persilja",
         "Smält smöret i en kastrull, fräs den hackade löken i det 5 minuter och sedan de skivade champinjonerna 8 minuter tills vätskan har avdunstat.",
         "Tillsätt mjölet och paprikan, rör i 1 minut, häll sedan i 1 liter vatten med buljongtärningen, saltet och pepparn och koka 20 minuter.",
         "Rör ner crème fraîchen och värm 2 minuter utan att koka.",

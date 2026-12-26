@@ -33,6 +33,20 @@ export function apportsDuJour(jour) {
   };
 }
 
+/**
+ * « Reste environ X kcal » : [{ nom, kcal }], pour les personnes qui ont dit quels repas elles prennent
+ * (`avecRepas` : leurs identifiants), arrondi à 10 et seulement au-dessus de 0. `nom` vide pour une seule
+ * personne ; rien au-delà de 4 personnes (total du foyer).
+ */
+export function restesDuJour(jour, avecRepas) {
+  const membres = jour && jour.meals > 0 && Array.isArray(jour.members) ? jour.members : [];
+  if (membres.length > 4 || !Array.isArray(avecRepas)) return [];
+  return membres
+    .filter((p) => avecRepas.includes(p.id))
+    .map((p) => ({ n: p.n, nom: membres.length > 1 ? (p.name || '').trim() || null : '', kcal: Math.round((Number(p.reste) || 0) / 10) * 10 }))
+    .filter((x) => x.kcal > 0);
+}
+
 // Un chiffre du jour : icône et valeur, avec l'objectif en gris quand il est connu (« 880 / 1200 kcal »).
 const Repere = memo(function Repere({ icone, valeur, a11y }) {
   const rangee = useRangeeSens();
@@ -62,9 +76,10 @@ const Mesure = memo(function Mesure({ valeur, cible }) {
 });
 
 /** Ligne du jour choisi : son nom, puis calories et protéines. */
-export default memo(function ApportsJour({ titre, jour, t }) {
+export default memo(function ApportsJour({ titre, jour, t, avecRepas }) {
   const rangee = useRangeeSens();
   const a = apportsDuJour(jour);
+  const restes = restesDuJour(jour, avecRepas);
   const kcal = (n) => `${n} ${t('kcal')}`;
   const gram = (n) => t('fiche.nutri.gram', { n });
   const sur = (n, cible, unite) => (cible ? `${n} / ${unite(cible)}` : unite(n));
@@ -90,6 +105,14 @@ export default memo(function ApportsJour({ titre, jour, t }) {
           </View>
         ) : null}
       </View>
+      {jour && jour.entrainement === true ? (
+        <View style={[s.sport, rangee]}>
+          <Ionicons name="fitness-outline" size={16} color={MARCHE.terra} />
+          <Text style={s.sportTxt} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+            {t('muscu.trainDay')}
+          </Text>
+        </View>
+      ) : null}
       {a && a.lignes ? (
         <View style={s.liste}>
           {a.lignes.map((p, i) => (
@@ -106,6 +129,13 @@ export default memo(function ApportsJour({ titre, jour, t }) {
           ))}
         </View>
       ) : null}
+      {restes.map((r) => (
+        <Text key={r.n} style={s.reste} maxFontSizeMultiplier={MAX_FONT}>
+          {r.nom === ''
+            ? t('composer.resteCourt', { kcal: r.kcal })
+            : t('composer.resteNom', { nom: r.nom || t('nutri.person', { n: r.n }), kcal: r.kcal })}
+        </Text>
+      ))}
     </View>
   );
 });
@@ -130,4 +160,7 @@ const s = creerStyles(() => ({
   trait: { borderTopWidth: 1, borderTopColor: A.line },
   personne: { flex: 1, minWidth: 0, fontSize: 14, fontWeight: '700', color: A.ink },
   mesure: { flex: 1.2, minWidth: 0 },
+  sport: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
+  sportTxt: { flexShrink: 1, fontSize: 13, fontWeight: '700', color: MARCHE.terra },
+  reste: { fontSize: 13, lineHeight: 18, color: A.muted, marginTop: 6 },
 }));

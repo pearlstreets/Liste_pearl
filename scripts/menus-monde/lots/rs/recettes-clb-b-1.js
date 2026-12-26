@@ -60,7 +60,7 @@ module.exports = [
         "Verter numa forma untada e assar 30 minutos a 200 °C até dourar."
       ],
       "nl": [
-        "Proja, Servisch maisbrood met feta",
+        "Proja, Servisch maïsbrood met feta",
         "Klop de eieren met yoghurt en olie.",
         "Voeg polenta, bloem, bakpoeder, zout en verkruimelde feta toe.",
         "Giet in een ingevette vorm en bak 30 minuten op 200 °C goudbruin."

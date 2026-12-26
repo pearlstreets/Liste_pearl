@@ -43,7 +43,7 @@ module.exports = [
         `Deixar arrefecer por completo, juntar o açúcar e o iogurte e bater bem.`,
         `Tapar e deixar fermentar 8 horas à temperatura ambiente, até o sabor ficar ligeiramente ácido.`,
         `Mexer bem, refrigerar e servir bem fresco em copos.`],
-      nl: [`Mahleu, licht zurige maisdrank`,
+      nl: ["Mahleu, licht zurige maïsdrank",
         `Roer de polenta aan met 25 cl koud water.`,
         `Breng 1 liter water aan de kook, giet de aangeroerde polenta er al kloppend bij en kook 15 minuten op laag vuur, onder roeren, tot een vloeibare pap ontstaat.`,
         `Laat volledig afkoelen, voeg dan de suiker en de yoghurt toe en klop goed.`,

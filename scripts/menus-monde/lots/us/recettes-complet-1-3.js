@@ -173,7 +173,7 @@ module.exports = [
         `Secar bem as salsichas com papel absorvente e espetar cada uma num pau de madeira.`,
         `Aquecer o óleo a 180 °C, mergulhar cada salsicha na massa rodando-a para cobrir, colocá-la no óleo e fritar 3 minutos virando, até ficar bem dourada.`,
         `Escorrer os corn dogs em papel absorvente e servir com a mostarda e o ketchup.`],
-      nl: [`Zelfgemaakte corn dogs, worstjes in maisbeslag`,
+      nl: ["Zelfgemaakte corn dogs, worstjes in maïsbeslag",
         `Meng de bloem, de polenta, de suiker, het bakpoeder en het zout, voeg het ei en de melk toe tot een dik beslag en giet het in een hoog glas.`,
         `Dep de worstjes goed droog met keukenpapier en prik elk worstje aan een houten stokje.`,
         `Verhit de olie tot 180 °C, wentel elk worstje door het beslag, laat het in de olie zakken en frituur 3 minuten onder keren tot ze diep goudbruin zijn.`,

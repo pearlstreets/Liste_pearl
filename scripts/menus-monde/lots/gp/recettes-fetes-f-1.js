@@ -164,8 +164,8 @@ module.exports = [
         "Pour in 60 cl water, cover and cook for 20 minutes over low heat, then scatter with spring onion."
       ],
       "de": [
-        "Matoutou, antillischer Krabbenreis",
-        "Das Krabbenfleisch 30 Minuten mit Limettensaft, zerdrücktem Knoblauch, gehackter Chili, Salz und Pfeffer marinieren.",
+        "Matoutou, antillischer Krebsreis",
+        "Das Krebsfleisch 30 Minuten mit Limettensaft, zerdrücktem Knoblauch, gehackter Chili, Salz und Pfeffer marinieren.",
         "Die Zwiebel im Öl anbraten, Tomate, Thymian und Petersilie zugeben, dann Krabben samt Marinade.",
         "Den Reis zugeben und gut unterrühren.",
         "600 ml Wasser angießen, zudecken und 20 Minuten bei kleiner Hitze garen, mit Frühlingszwiebel bestreuen."

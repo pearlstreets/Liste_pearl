@@ -76,7 +76,7 @@ module.exports = [
         "Zambiaanse nkhuku, gestoofde kip met knoflook en tomaat, nshima",
         "De in stukken gesneden kip 8 minuten in de olie bruinen, dan de gesneden ui, de gehakte knoflook en chilipeper toevoegen en 4 minuten garen.",
         "De in blokjes gesneden tomaten, het zout, de peper en 100 ml water toevoegen en 20 minuten met deksel op laag vuur smoren.",
-        "Voor de nshima 500 ml gezouten water aan de kook brengen, het maismeel erin laten regenen en 8 minuten flink roerend garen tot een stevige massa.",
+        "Voor de nshima 500 ml gezouten water aan de kook brengen, het maïsmeel erin laten regenen en 8 minuten flink roerend garen tot een stevige massa.",
         "De kip met de saus en de nshima serveren; die eet je met je vingertoppen."
       ],
       "sv": [

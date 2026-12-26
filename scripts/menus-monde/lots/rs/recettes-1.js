@@ -299,7 +299,7 @@ module.exports = [
         "Leg in een ovenschaal afwisselend lagen bonen en uien, breng op smaak met zout en peper, steek de laurier ertussen en eindig met een laag uien.",
         "Giet er 250 ml water bij en bak 45 minuten op 180 °C, tot de bovenkant goudbruin is en het vocht bijna is opgenomen.",
         "Bestrooi met gehakte peterselie en serveer warm of lauw."],
-      sv: ["Prebranac, ugnsbakade vita bönor med lök och paprika",
+      sv: ["Prebranac, ugnsbakade vita bönor med lök och paprikapulver",
         "Låt de vita bönorna rinna av och skölj dem.",
         "Fräs den skivade löken i oljan i 15 minuter på svag värme tills den är gyllene och tillsätt sedan hackad vitlök, paprikapulver och chili.",
         "Varva bönor och lök i en ugnsform, krydda med salt och peppar, stick ner lagerbladen och avsluta med ett lager lök.",
@@ -334,7 +334,7 @@ module.exports = [
         "ผัดหัวหอมซอยในน้ำมันด้วยไฟอ่อน 15 นาทีจนเป็นสีทอง แล้วใส่กระเทียมสับ ปาปริกา และพริก",
         "ในถาดอบ เรียงถั่วและหัวหอมสลับเป็นชั้น โรยเกลือและพริกไทย สอดใบกระวาน แล้วปิดด้วยชั้นหัวหอม",
         "เทน้ำ 250 มล. อบที่ 180 °C 45 นาที จนหน้าเป็นสีทองและน้ำเกือบแห้ง",
-        "โรยผักชีฝรั่งสับ เสิร์ฟร้อนหรืออุ่น"],
+        "โรยพาร์สลีย์สับ เสิร์ฟร้อนหรืออุ่น"],
     },
   },
   {

@@ -58,7 +58,7 @@ module.exports = [
       ],
       "nl": [
         "Australische corn fritters met gepocheerde eieren, feta en avocado",
-        "De uitgelekte mais, de bloem, 4 losgeklopte eieren, de verkruimelde feta, de gesneden bosui, de gehakte koriander, het zout en de peper mengen.",
+        "De uitgelekte maïs, de bloem, 4 losgeklopte eieren, de verkruimelde feta, de gesneden bosui, de gehakte koriander, het zout en de peper mengen.",
         "Lepels beslag 3 minuten per kant bakken in de olie op middelhoog vuur tot 8 kleine gouden koekjes.",
         "De overige 4 eieren 3 minuten pocheren in zacht kokend water.",
         "De koekjes serveren met de avocadoschijfjes en de gepocheerde eieren."

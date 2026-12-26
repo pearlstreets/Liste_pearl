@@ -63,7 +63,7 @@ module.exports = [
       "nl": [
         "Har gow, gestoomde Kantonese garnalendumplings",
         "Hak de garnalen grof met de bamboe en gember, meng met sesamolie, suiker en de helft van het zout en zet koud.",
-        "Giet 180 ml kokend gezouten water op het maiszetmeel en tapiocazetmeel, voeg de zonnebloemolie toe en kneed tot een glad deeg.",
+        "Giet 180 ml kokend gezouten water op het maïszetmeel en tapiocazetmeel, voeg de zonnebloemolie toe en kneed tot een glad deeg.",
         "Rol 16 heel dunne rondjes uit, vul ze en vouw ze geplooid dicht tot halve maantjes.",
         "Stoom 7 minuten op bakpapier en serveer meteen."
       ],
@@ -602,9 +602,9 @@ module.exports = [
         "ก๋วยเตี๋ยวเนื้อหลานโจว",
         "ลวกเนื้อและกระดูก 10 นาที แล้วล้าง",
         "ใส่น้ำ 3 ลิตร ขิง โป๊ยกั๊ก อบเชย เมล็ดผักชี พริกหอมเสฉวน และเกลือ เคี่ยว 2 ชั่วโมง 30 นาที",
-        "ตักเนื้อขึ้นหั่นชิ้น กรองน้ำซุป แล้วต้มหัวไชเท้าหั่นบาง 10 นาที",
+        "ตักเนื้อขึ้นหั่นชิ้น กรองน้ำซุป แล้วต้มแรดิชหั่นบาง 10 นาที",
         "ราดน้ำมันร้อนลงบนพริกแห้งบด",
-        "ลวกเส้นแยก เสิร์ฟกับน้ำซุป หัวไชเท้า เนื้อ ผักโรย และน้ำมันพริก"
+        "ลวกเส้นแยก เสิร์ฟกับน้ำซุป แรดิช เนื้อ ผักโรย และน้ำมันพริก"
       ]
     }
   }

@@ -285,7 +285,7 @@ module.exports = [
         'Verwarm de gochujang, ketchup, honing, sojasaus en de rest van de gehakte knoflook 3 minuten zachtjes tot de saus glanst.',
         'Schep de nog warme kip door de saus en bestrooi met sesamzaad.'],
       sv: ['Koreansk friterad kyckling med yangnyeomsås',
-        'Dela kycklingklubborna i bitar, krydda med salt, peppar, riven ingefära och 2 krossade vitlöksklyftor och låt vila i 15 minuter.',
+        "Dela kycklinglåren i bitar, krydda med salt, peppar, riven ingefära och 2 krossade vitlöksklyftor och låt vila i 15 minuter.",
         'Blanda majsstärkelsen och mjölet med 1,5 dl kallt vatten till en tunn smet och vänd kycklingbitarna i den.',
         'Fritera kycklingen i 10 minuter i oljan på 170 °C, låt rinna av i 5 minuter och fritera sedan igen i 5 minuter på 180 °C tills den är riktigt krispig.',
         'Värm försiktigt gochujang, ketchup, honung, soja och resten av den hackade vitlöken i 3 minuter tills såsen blir blank.',

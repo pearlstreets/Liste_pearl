@@ -207,7 +207,7 @@ module.exports = [
         "Garneer met de rest van de ui en bieslook en serveer met pretzels of brood."
       ],
       "sv": [
-        "Obatzda, bayersk camembertröra med paprika",
+        "Obatzda, bayersk camembertröra med paprikapulver",
         "Ta fram camembert och smör 15 minuter innan så att de mjuknar.",
         "Mosa camemberten med smöret och färskosten med en gaffel.",
         "Rör ner ölet, paprikapulver, kummin, peppar och hälften av den hackade rödlöken.",

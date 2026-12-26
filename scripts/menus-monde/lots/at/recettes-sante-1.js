@@ -56,7 +56,7 @@ module.exports = [
       "it": [
         "Tiroler Gröstl, padellata tirolese di manzo, patate e cipolle con uovo al tegamino",
         "Cuocere le patate sbucciate 20 minuti in acqua bollente salata, lasciarle intiepidire e affettarle.",
-        "Tagliare il controfiletto a strisce sottili e rosolarle 4 minuti in una padella ampia con 1 cucchiaio di olio, poi metterle da parte.",
+        "Tagliare lo scamone a strisce sottili e rosolarle 4 minuti in una padella ampia con 1 cucchiaio di olio, poi metterle da parte.",
         "Rosolare le patate e le cipolle affettate per 12 minuti nell'olio rimasto, poi rimettere la carne con le erbe, il pepe e il resto del sale.",
         "Cuocere le uova all'occhio di bue in un'altra padella e servire la padellata con un uovo e l'erba cipollina tagliata."
       ],

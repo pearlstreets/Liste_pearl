@@ -68,7 +68,7 @@ module.exports = [
         "Deviled eggs, amerikanska fyllda ägg",
         "Koka äggen 10 minuter, kyl dem och skala.",
         "Dela dem och mosa gulorna med majonnäs, senap, vinäger, salt och peppar.",
-        "Fyll vitorna med krämen, strö över paprika och hackad gräslök och servera kalla."
+        "Fyll vitorna med krämen, strö över paprikapulver och hackad gräslök och servera kalla."
       ],
       "ru": [
         "Фаршированные яйца по-американски",

@@ -185,9 +185,9 @@ module.exports = [
         "Assar 45 minutos a 180 °C."
       ],
       "nl": [
-        "Christopsomo, Grieks kerstbrood met noten en rozijnen",
+        "Christopsomo, Grieks kerstbrood met walnoten en rozijnen",
         "Kneed bloem, gist in circa 180 ml lauw water, sinaasappelsap, honing, olie, specerijen en zout.",
-        "Voeg noten en rozijnen toe en laat 1,5 uur rijzen.",
+        "Voeg walnoten en rozijnen toe en laat 1,5 uur rijzen.",
         "Vorm een brood, leg er een kruis van deeg op, bestrooi met sesam en laat 30 minuten rijzen.",
         "Bak 45 minuten op 180 °C."
       ],
@@ -425,7 +425,7 @@ module.exports = [
         "Kneed bloem, eieren, sinaasappelsap en zout tot stevig deeg en laat 30 minuten rusten.",
         "Rol heel dun uit en snijd in lange repen.",
         "Frituur elke reep in hete olie en rol hem met twee vorken op, ca. 1 minuut, laat uitlekken.",
-        "Verwarm de honing met wat water, giet erover en strooi noten en kaneel."
+        "Verwarm de honing met wat water, giet erover en strooi walnoten en kaneel."
       ],
       "sv": [
         "Diples, grekiska friterade degrullar med honung",

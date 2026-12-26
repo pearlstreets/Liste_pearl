@@ -163,9 +163,9 @@ module.exports = [
         "Juntar os espinafres e cozinhar 2 minutos. Servir logo, bem quente."
       ],
       "nl": [
-        "Sayur bening, heldere soep met spinazie, mais en wortel",
+        "Sayur bening, heldere soep met spinazie, maïs en wortel",
         "1,2 liter water aan de kook brengen met de gesneden ui en de geplette knoflook, dan de wortelschijfjes toevoegen en 8 minuten koken.",
-        "De uitgelekte mais en de tomaat in partjes toevoegen, op smaak brengen met zout en peper en 4 minuten koken.",
+        "De uitgelekte maïs en de tomaat in partjes toevoegen, op smaak brengen met zout en peper en 4 minuten koken.",
         "De spinazie toevoegen en 2 minuten koken. Meteen heet serveren."
       ],
       "sv": [

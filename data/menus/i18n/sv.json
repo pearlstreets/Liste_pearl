@@ -4,7 +4,7 @@
       "title": "Ugnsstekt kyckling med citron och gyllene potatis",
       "steps": [
         "Sätt ugnen på 200 °C.",
-        "Lägg kycklingklubbor och klyftad potatis i en form tillsammans med krossad vitlök.",
+        "Lägg kycklinglår och klyftad potatis i en form tillsammans med krossad vitlök.",
         "Ringla över citronsaft och olja, strö över örter, salt och peppar och blanda.",
         "Ugnsbaka i 50 minuter, vänd halvvägs, tills skinnet är gyllene."
       ]
@@ -37,7 +37,7 @@
       ]
     },
     "escalope-dinde-creme-champignons": {
-      "title": "Schnitzel av kalkon med svampkräm",
+      "title": "Kalkonschnitzel med champinjonsås",
       "steps": [
         "Skala potatisen, skär i bitar och koka 20 minuter i saltat vatten.",
         "Stek schnitzeln i smör 4 minuter på varje sida, lägg åt sidan.",
@@ -118,7 +118,7 @@
       ]
     },
     "hachis-parmentier-classique": {
-      "title": "Gratinerad kött- och potatismos i ugn",
+      "title": "Gratinerad köttfärs med potatismos i ugn",
       "steps": [
         "Koka potatisarna skalade i 20 minuter i saltat vatten, mosa dem sedan med smör och mjölk.",
         "Fräs löken, lägg i köttfärs, salta, peppra och stek i 8 minuter.",
@@ -145,7 +145,7 @@
       ]
     },
     "boeuf-saute-nouilles-legumes": {
-      "title": "Stekta nudlar med köttfärs och grönsaker",
+      "title": "Stekta nudlar med nötkött och grönsaker",
       "steps": [
         "Koka nudlarna enligt paketet och häll av vattnet.",
         "Bryn köttfärsen i olja med vitlök och ingefära.",
@@ -174,7 +174,7 @@
     "tacos-mexicains-maison": {
       "title": "Mexikanska tacos att fylla själv",
       "steps": [
-        "Bryn köttfärsen i olja med spiskummin, paprika och salt.",
+        "Bryn köttfärsen i olja med spiskummin, paprikapulver och salt.",
         "Tillsätt avrunna bönor och majs, värm i 5 minuter.",
         "Värm tortillabröden och förbered sallad, tärnad tomat och ost.",
         "Var och en fyller sin tortilla och viker ihop den."
@@ -226,7 +226,7 @@
       ]
     },
     "croque-monsieur-maison": {
-      "title": "Smörgås med ost och skinka, serverad med sallad",
+      "title": "Krämig croque-monsieur med sallad",
       "steps": [
         "Sätt ugnen på 200 °C. Smöra brödskivorna lätt.",
         "Lägg skinka och ost på 4 skivor, lägg ihop med de andra brödskivorna.",
@@ -316,7 +316,7 @@
       ]
     },
     "fish-and-chips-four": {
-      "title": "Ugnspanerad fisk och pommes frites, ärtor",
+      "title": "Panerad fisk och pommes frites i ugn med ärtor",
       "steps": [
         "Baka oljade och saltade pommes i 35 minuter på 210 °C.",
         "Vänd fisken i mjöl, doppa i uppvispat ägg, sedan ströbröd.",
@@ -460,7 +460,7 @@
       ]
     },
     "pizza-maison-margherita": {
-      "title": "Hemlagad margherita pizza",
+      "title": "Hemlagad margheritapizza",
       "steps": [
         "Blanda mjöl, jäst, salt, olja och 180 ml ljummet vatten, knåda i 5 minuter.",
         "Låt jäsa i 20 minuter, kavla ut degen.",
@@ -478,7 +478,7 @@
       ]
     },
     "curry-patate-douce-pois-chiches": {
-      "title": "Currysötpotatis och kikärter",
+      "title": "Curry med sötpotatis och kikärtor",
       "steps": [
         "Fräs lök och curry i olja.",
         "Tillsätt tärnad sötpotatis och kokosmjölk, sjud 20 minuter.",
@@ -775,7 +775,7 @@
       ]
     },
     "rougail-saucisses": {
-      "title": "Rougail korv",
+      "title": "Rougail med korv",
       "steps": [
         "Stick och bryn korvarna i olja.",
         "Lägg i lök, vitlök och ingefära.",
@@ -1099,7 +1099,7 @@
       ]
     },
     "granola-maison-miel": {
-      "title": "Knaprigt hemgjort granola",
+      "title": "Knaprig hemgjord granola",
       "steps": [
         "Värm ugnen till 160 °C.",
         "Blanda flingor, hackade nötter, olja, honung och kanel.",
@@ -1108,7 +1108,7 @@
       ]
     },
     "oeufs-brouilles-toasts": {
-      "title": "Krämiga äggröra med toast",
+      "title": "Krämig äggröra med toast",
       "steps": [
         "Rosta brödskivorna.",
         "Vispa äggen med salt.",
@@ -1157,7 +1157,7 @@
       "steps": [
         "Skär biffen i stora tärningar, morötterna i skivor och strimla löken.",
         "Bryn köttet i en gryta med olivolja, tillsätt sedan lök och hackad vitlök.",
-        "Strö över mjöl, rör om, tillsätt sedan krossade tomater, smulad buljong (tärning), torkad timjan, lagerblad och 60 cl vatten.",
+        "Strö över mjöl, rör om, tillsätt sedan tomaterna, smulad buljongtärning, timjan, lagerblad och 60 cl vatten.",
         "Lägg på lock och låt sjuda 1 h på låg värme.",
         "Tillsätt morötterna och fortsätt koka 1 h 30, tills köttet är riktigt mört. Ta bort lagerbladet."
       ]
@@ -1185,7 +1185,7 @@
     "blanquette-veau-riz": {
       "title": "Kalvgryta med ris",
       "steps": [
-        "Lägg kalvgryta i tärningar i en gryta, täck med kallt vatten och buljong (tärning), koka upp och skumma av.",
+        "Lägg det tärnade kalvköttet i en gryta, täck med kallt vatten och tillsätt buljongtärningen, koka upp och skumma av.",
         "Tillsätt morötter i skivor, purjolök, lök och lagerblad, låt sjuda 1 h 15 på låg värme.",
         "Stek skivade champinjoner i lite smör och koka riset separat.",
         "Smält resten av smöret, tillsätt mjöl och sedan 50 cl kokspad under vispning tills det tjocknar.",
@@ -1195,7 +1195,7 @@
     "veau-marengo": {
       "title": "Kalvgryta Marengo",
       "steps": [
-        "Skär kalvgryta i tärningar, strimla löken och skiva champinjonerna.",
+        "Skär kalvköttet i tärningar, strimla löken och skiva champinjonerna.",
         "Bryn köttet i en gryta med olivolja, tillsätt lök och hackad vitlök, strö över mjöl.",
         "Häll på torrt vitt vin, tillsätt krossade tomater, provencalska örter, lagerblad och 20 cl vatten.",
         "Lägg på lock och låt sjuda 1 h 15 på låg värme.",
@@ -1205,7 +1205,7 @@
     "veau-olives-carottes": {
       "title": "Kalvgryta med oliver och morötter",
       "steps": [
-        "Skär kalvgryta i tärningar, morötterna i skivor och strimla löken.",
+        "Skär kalvköttet i tärningar och morötterna i skivor och strimla löken.",
         "Bryn köttet i en gryta med olivolja, tillsätt lök och hackad vitlök.",
         "Tillsätt morötter, krossade tomater, torkad timjan och 25 cl vatten.",
         "Lägg på lock och låt sjuda 1 h 30 på låg värme.",
@@ -1215,7 +1215,7 @@
     "navarin-agneau-printanier": {
       "title": "Lammgryta med primörgrönsaker",
       "steps": [
-        "Skär lammstek (bog) i bitar. Bryn i en gryta med olivolja, tillsätt sedan strimlad lök och hackad vitlök.",
+        "Skär lammbogen i bitar. Bryn i en gryta med olivolja, tillsätt sedan strimlad lök och hackad vitlök.",
         "Strö över mjöl, tillsätt tomatpuré, torkad timjan, lagerblad och 80 cl vatten.",
         "Lägg på lock och låt sjuda 1 h på låg värme.",
         "Tillsätt morötter, majrovor och potatis i bitar, koka 30 minuter.",
@@ -1223,9 +1223,9 @@
       ]
     },
     "agneau-haricots-blancs": {
-      "title": "Lammstek (bog) med vita bönor",
+      "title": "Lammbog med vita bönor",
       "steps": [
-        "Skär lammstek (bog) i bitar. Strimla löken och hacka vitlöken.",
+        "Skär lammbogen i bitar. Strimla löken och hacka vitlöken.",
         "Bryn köttet i en gryta med olivolja, tillsätt lök och vitlök.",
         "Tillsätt krossade tomater, torkad timjan, lagerblad och 30 cl vatten.",
         "Lägg på lock och låt sjuda 1 h 45 på låg värme.",
@@ -1235,7 +1235,7 @@
     "poulet-chasseur": {
       "title": "Kyckling chasseur",
       "steps": [
-        "Bryn kycklinglår i en gryta med olivolja, ta upp dem.",
+        "Bryn kycklinglåren i en gryta med olivolja och ta sedan upp dem.",
         "Fräs strimlad schalottenlök och champinjoner i skivor, tillsätt hackad vitlök.",
         "Häll på torrt vitt vin, låt reducera i 3 minuter, tillsätt sedan krossade tomater och torkad timjan.",
         "Lägg tillbaka kycklingen, lägg på lock och låt sjuda 45 minuter på låg värme."
@@ -1271,7 +1271,7 @@
       ]
     },
     "poule-au-pot-simple": {
-      "title": "Förenklad kycklinglår i gryta",
+      "title": "Förenklad poule au pot med kycklinglår",
       "steps": [
         "Lägg kycklinglåren och hela löken i en stor gryta, täck med 2,5 liter vatten tillsammans med buljong, torkad timjan och lagerblad.",
         "Koka upp, skumma av och låt sjuda i 30 minuter.",
@@ -1349,16 +1349,16 @@
       "steps": [
         "Bryn anklåren med skinnsidan nedåt i en torr gryta i 10 minuter, ta sedan upp dem.",
         "Häll bort nästan allt fett, fräs hackad lök och majrova i bitar tillsammans med socker.",
-        "Lägg tillbaka anklåren, tillsätt torkad timjan, buljong (tärning) och 30 cl vatten.",
+        "Lägg tillbaka anklåren, tillsätt timjan, buljongtärningen och 30 cl vatten.",
         "Täck över och låt sjuda i 50 minuter på låg värme."
       ]
     },
     "canard-petits-pois": {
-      "title": "Anklår med frysta ärtor",
+      "title": "Anklår med gröna ärtor",
       "steps": [
         "Bryn anklåren med skinnsidan nedåt i en torr gryta i 10 minuter, ta sedan upp dem.",
         "Häll bort nästan allt fett, fräs bacontärningar, hackad lök och morötter i skivor.",
-        "Lägg tillbaka anklåren, tillsätt torkad timjan, buljong (tärning) och 25 cl vatten, täck över och låt sjuda i 35 minuter.",
+        "Lägg tillbaka anklåren, tillsätt timjan, buljongtärningen och 25 cl vatten, täck över och låt sjuda i 35 minuter.",
         "Tillsätt frysta ärtor och koka i 12 minuter."
       ]
     },
@@ -1384,7 +1384,7 @@
     "choucroute-garnie-simple": {
       "title": "Förenklad choucroute garnie",
       "steps": [
-        "Skölj rå surkål och låt rinna av. Skiva löken.",
+        "Skölj surkålen och låt den rinna av. Skiva löken.",
         "Fräs löken i en stor gryta, tillsätt hälften av surkålen, saltat sidfläsk och lagerblad, sedan resten av surkålen.",
         "Häll i det torra vita vinet och 20 cl vatten, lägg på lock och låt sjuda 1 h på låg värme.",
         "Tillsätt korvarna och de skalade potatisarna, koka ytterligare 35 minuter.",
@@ -1405,7 +1405,7 @@
       "steps": [
         "Skär fläskkarrén i tärningar och skiva löken.",
         "Bryn köttet i en gryta med olivolja, tillsätt löken.",
-        "Tillsätt buljong (tärning), torkad timjan och 30 cl vatten, lägg på lock och låt sjuda 50 minuter.",
+        "Tillsätt buljongtärningen, timjan och 30 cl vatten, lägg på lock och låt sjuda i 50 minuter.",
         "Tillsätt senap och flytande grädde, låt reducera 5 minuter."
       ]
     },
@@ -1433,7 +1433,7 @@
         "Sätt ugnen på 180 °C. Förväll 12 stora savoykålsblad 5 minuter i kokande vatten och låt rinna av.",
         "Blanda nötfärs, fläskkorv, hackad lök och vitlök, ägg och persilja.",
         "Lägg fyllning på varje blad och rulla ihop till paket.",
-        "Lägg i en form, tillsätt krossade tomater, smulad buljong (tärning) och 20 cl vatten.",
+        "Lägg i en form och tillsätt tomaterna, smulad buljongtärning och 20 cl vatten.",
         "Täck över och baka i ugnen 1 h 15."
       ]
     },
@@ -1474,10 +1474,10 @@
       ]
     },
     "courgettes-farcies-boeuf": {
-      "title": "Fyllda zucchinis med nötfärs",
+      "title": "Fyllda zucchini med nötfärs",
       "steps": [
         "Sätt ugnen på 180 °C. Dela zucchinin på längden och gröp ur.",
-        "Fräs lök, vitlök, nötfärs och hackad zucchini i olivolja i 10 minuter. Tillsätt provencalska örter.",
+        "Fräs lök, vitlök, nötfärs och det hackade innanmätet från zucchinin i olivolja i 10 minuter. Tillsätt örterna.",
         "Fyll zucchinin och lägg dem i en form ovanpå tomater.",
         "Strö över riven ost och baka i ugnen 40 minuter."
       ]
@@ -1512,7 +1512,7 @@
     "poulet-riz-supreme": {
       "title": "Kyckling med ris och suprêmesås",
       "steps": [
-        "Lägg kycklinglår, morot i skivor, lök och buljong (tärning) i en gryta, täck med vatten och sjud i 35 minuter.",
+        "Lägg kycklingen, morötterna i skivor, löken och buljongtärningen i en gryta, täck med vatten och låt sjuda i 35 minuter.",
         "Koka riset enligt anvisningarna på paketet.",
         "Smält smör, tillsätt mjöl och skivade champinjoner, vispa ner 30 cl av kokbuljongen.",
         "Tillsätt flytande grädde, låt tjockna i 3 minuter och servera över kycklingen och riset."
@@ -1549,7 +1549,7 @@
       "title": "Paj med kokt skinka och comtéost",
       "steps": [
         "Sätt ugnen på 180 °C och tryck ut pajdegen i en form.",
-        "Lägg ut skivad kokt skinka i bitar och comtéost i tärningar.",
+        "Lägg i skinkan i bitar och comtéosten i tärningar.",
         "Vispa ihop ägg med flytande grädde och malen muskotnöt, häll över fyllningen.",
         "Grädda i 35 minuter tills pajen är gyllene."
       ]
@@ -1619,29 +1619,29 @@
       ]
     },
     "colin-meuniere-epinards": {
-      "title": "Koljafilé meunière med spenat",
+      "title": "Kummelfilé meunière med spenat",
       "steps": [
         "Värm den frysta spenaten i stekpanna med hackad vitlök i 10 minuter.",
-        "Mjöla koljafiléerna lätt.",
+        "Mjöla kummelfiléerna lätt.",
         "Stek dem 3 minuter på varje sida i smör.",
         "Pressa över citronsaft och servera med spenaten."
       ]
     },
     "colin-sauce-tomate-olives": {
-      "title": "Koljafilé med tomatsås och oliver",
+      "title": "Kummelfilé med tomatsås och oliver",
       "steps": [
         "Koka riset enligt anvisningarna på paketet.",
         "Fräs den skivade löken och hackad vitlök i olivolja, tillsätt krossade tomater och provencalska örter och låt sjuda i 10 minuter.",
-        "Lägg koljafilén i såsen tillsammans med oliverna, täck över och sjud på låg värme i 10 minuter.",
+        "Lägg kummelfilén i såsen tillsammans med oliverna, täck över och sjud på låg värme i 10 minuter.",
         "Servera med riset."
       ]
     },
     "colin-provencale-four": {
-      "title": "Koljafilé provençale i ugn",
+      "title": "Kummelfilé provençale i ugn",
       "steps": [
         "Sätt ugnen på 200 °C. Skiva tomater och zucchini tunt.",
         "Lägg grönsakerna i en ugnsform, tillsätt hackad vitlök, provencalska örter och 2 matskedar olivolja, och baka i ugnen i 15 minuter.",
-        "Lägg koljafilén ovanpå, strö över ströbröd och ringla över resten av olivoljan.",
+        "Lägg kummelfilén ovanpå, strö över ströbröd och ringla över resten av olivoljan.",
         "Baka i ugnen i 15 minuter."
       ]
     },
@@ -1696,7 +1696,7 @@
       "steps": [
         "Fräs bacontärningar och skivad lök i en kastrull.",
         "Tillsätt tärnad potatis, mjölk, 30 cl vatten och torkad timjan och koka i 15 minuter.",
-        "Lägg i koljafilé i bitar, avrunnen majs och flytande grädde.",
+        "Lägg i kummelfilé i bitar, avrunnen majs och flytande grädde.",
         "Låt sjuda i 6 minuter och servera."
       ]
     },
@@ -1822,7 +1822,7 @@
       "steps": [
         "Sätt ugnen på 200 °C. Koka purjolöken i bitar i saltat vatten i 15 minuter och låt den rinna av ordentligt.",
         "Gör en béchamelsås med smör, mjöl och mjölk, tillsätt malen muskotnöt.",
-        "Lägg purjolök och skivad kokt skinka i bitar i en ugnsform och häll över béchamelsåsen.",
+        "Lägg purjolöken och skinkan i bitar i en ugnsform och häll över béchamelsåsen.",
         "Strö över riven ost och grädda i 25 minuter."
       ]
     },
@@ -1943,7 +1943,7 @@
       ]
     },
     "courgettes-farcies-quinoa-chevre": {
-      "title": "Fyllda zucchinis med quinoa och getost",
+      "title": "Fyllda zucchini med quinoa och getost",
       "steps": [
         "Sätt ugnen på 190 °C. Koka quinoan enligt anvisningarna på paketet.",
         "Dela zucchinin på längden, gröp ur och hacka innanmätet.",
@@ -2045,7 +2045,7 @@
     "risotto-butternut": {
       "title": "Risotto med butternutpumpa",
       "steps": [
-        "Värm 1,2 liter vatten med buljong (tärning).",
+        "Värm 1,2 liter vatten med en grönsaksbuljongtärning.",
         "Fräs den hackade löken och butternutpumpan i små tärningar i smör, 5 minuter.",
         "Tillsätt riset och fräs i 2 minuter, häll sedan på buljongen slev för slev under omrörning i 20 minuter.",
         "Ta av från värmen, tillsätt parmesan och servera."
@@ -2054,7 +2054,7 @@
     "haricots-blancs-tomate-oeufs": {
       "title": "Vita bönor med tomat och ägg",
       "steps": [
-        "Fräs den hackade löken och vitlöken i olivolja med paprika.",
+        "Fräs den hackade löken och vitlöken i olivolja med paprikapulver.",
         "Tillsätt krossade tomater och avrunna konserverade vita bönor, låt sjuda i 12 minuter.",
         "Gör 4 gropar, knäck ett ägg i varje, lägg på lock och koka i 6 minuter."
       ]
@@ -2081,7 +2081,7 @@
     "pot-au-feu-legumes-bouillon": {
       "title": "Grönsakspot-au-feu med kikärtor",
       "steps": [
-        "Koka upp 2 liter vatten med buljong (tärning), torkad timjan och lagerblad.",
+        "Koka upp 2 liter vatten med grönsaksbuljongtärningen, timjan och lagerblad.",
         "Tillsätt morötter, majrovor och purjolök i bitar, koka i 20 minuter.",
         "Tillsätt vitkål i klyftor och potatis, koka i 20 minuter till.",
         "Tillsätt avrunna kikärtor, värm i 5 minuter, ta bort lagerbladet och servera med senap."
@@ -2125,7 +2125,7 @@
       "title": "Soppa med pistou",
       "steps": [
         "Skär alla grönsaker i små tärningar.",
-        "Lägg dem i 2 liter vatten, utom konserverade vita bönor, och koka i 30 minuter.",
+        "Lägg dem i 2 liter vatten, alla utom de vita bönorna, och koka i 30 minuter.",
         "Tillsätt avrunna konserverade vita bönor och pasta, koka i 10 minuter.",
         "Mixa basilika, vitlök, parmesan och olivolja till pistou.",
         "Tillsätt pistou när soppan är klar och servera."
@@ -2185,7 +2185,7 @@
       ]
     },
     "veloute-cresson-oeuf-mollet": {
-      "title": "Krassesoppa med krämigt ägg",
+      "title": "Krassesoppa med löskokt ägg",
       "steps": [
         "Fräs den skivade löken i smör, tillsätt potatis i tärningar, 1 liter vatten och grönsaksbuljong, koka i 20 minuter.",
         "Tillsätt krasse, koka i 3 minuter och mixa med flytande grädde.",
@@ -2205,7 +2205,7 @@
     "soupe-boeuf-legumes-pates": {
       "title": "Köttsoppa med grönsaker och småpasta",
       "steps": [
-        "Lägg biff (grytbitar) i tärningar i 2,5 liter vatten med lök, buljong, timjan och lagerblad. Koka upp och skumma av.",
+        "Lägg det tärnade nötköttet i 2,5 liter vatten med löken, buljongtärningen, timjan och lagerblad. Koka upp och skumma av.",
         "Låt sjuda i 1 h 15.",
         "Tillsätt grönsaker i tärningar och koka i 30 minuter.",
         "Tillsätt pastan, koka enligt paketet och ta bort lagerbladet."
@@ -2256,12 +2256,12 @@
       ]
     },
     "soupe-legumes-vermicelles-poulet": {
-      "title": "Grönsakssoppa med risbandsnudlar och kyckling",
+      "title": "Grönsakssoppa med risvermicelli och kyckling",
       "steps": [
-        "Koka upp 1,8 liter vatten med buljong (tärning).",
+        "Koka upp 1,8 liter vatten med buljongtärningen.",
         "Tillsätt grönsaker i tärningar och hel kycklingfilé, låt sjuda i 15 minuter.",
         "Ta upp kycklingen, dra isär den och lägg tillbaka i soppan.",
-        "Tillsätt risbandsnudlar, koka 3 minuter och strö över persilja."
+        "Tillsätt risvermicellin, koka i 3 minuter och strö över persilja."
       ]
     },
     "potage-tomate-riz-oeuf-poche": {
@@ -2284,18 +2284,18 @@
     "boeuf-miroton-oignons": {
       "title": "Biffgryta med lök (Miroton)",
       "steps": [
-        "Skär biff (grytbitar) i tärningar och bryn dem i olivolja i en gryta, ta sedan upp köttet.",
+        "Skär nötköttet i tärningar och bryn det i olivolja i en gryta, ta sedan upp köttet.",
         "Mjukstek hackad lök i 10 minuter, strö över mjöl och tillsätt vinäger.",
-        "Lägg tillbaka köttet tillsammans med tomatpuré, buljong (tärning), lagerblad och 50 cl vatten, täck över och låt sjuda i 1 h 30.",
+        "Lägg tillbaka köttet tillsammans med tomatpuré, buljongtärning, lagerblad och 50 cl vatten, täck över och låt sjuda i 1 h 30.",
         "Tillsätt potatis i bitar och koka 25 minuter. Ta bort lagerbladet."
       ]
     },
     "gratin-colin-chou-fleur": {
-      "title": "Gratäng med koljafilé och blomkål",
+      "title": "Gratäng med kummelfilé och blomkål",
       "steps": [
         "Sätt ugnen på 200 °C. Koka blomkålsbuketter i saltat vatten i 12 minuter och låt rinna av.",
         "Gör en béchamelsås med smör, mjöl och mjölk, tillsätt malen muskotnöt.",
-        "Lägg blomkål och koljafilé i bitar i en ugnsform, häll över béchamelsåsen.",
+        "Lägg blomkål och kummelfilé i bitar i en ugnsform, häll över béchamelsåsen.",
         "Strö över riven ost och gratinera i 20 minuter."
       ]
     },
@@ -2329,7 +2329,7 @@
     "harira-agneau-lentilles": {
       "title": "Harira med lamm och linser",
       "steps": [
-        "Bryn lammstek (bog) i små tärningar med hackad lök i olivolja, tillsätt riven färsk ingefära, gurkmeja och kanel.",
+        "Bryn lammet i små tärningar med hackad lök i olivolja, tillsätt sedan riven ingefära, gurkmeja och kanel.",
         "Tillsätt krossade tomater, sköljda linser, 1,5 liter vatten och salt, täck över och låt sjuda i 45 minuter.",
         "Tillsätt avrunna kikärtor, hackad färsk koriander och persilja, koka ytterligare 10 minuter.",
         "Rör ut majsstärkelse i lite kallt vatten, häll i under omrörning och låt tjockna i 2 minuter.",
@@ -2340,7 +2340,7 @@
       "title": "Loubia, långkokta vita bönor i tomatsås",
       "steps": [
         "Fräs hackad lök och pressad vitlök i olivolja.",
-        "Tillsätt paprika, spiskummin, chili, krossade tomater, 20 cl vatten och salt, låt sjuda i 10 minuter.",
+        "Tillsätt paprikapulver, spiskummin, chili, krossade tomater, 20 cl vatten och salt, låt sjuda i 10 minuter.",
         "Tillsätt avrunna och sköljda konserverade vita bönor och koka ytterligare 10 minuter på låg värme.",
         "Strö över hackad persilja och servera."
       ]
@@ -2348,7 +2348,7 @@
     "tajine-boeuf-abricots-amandes": {
       "title": "Bifftajine med torkade aprikoser och mandel",
       "steps": [
-        "Bryn biff (grytbitar) i stora tärningar i olivolja med hackad lök, riven färsk ingefära och kanel.",
+        "Bryn nötköttet i stora tärningar i olivolja med hackad lök, riven ingefära och kanel.",
         "Täck med vatten så det precis täcker, salta, täck över och låt sjuda i 1 timme 30 minuter.",
         "Tillsätt torkade aprikoser och honung, koka ytterligare 20 minuter utan lock.",
         "Rosta skivade mandlar i en torr stekpanna.",
@@ -2361,15 +2361,15 @@
         "Koka kycklingen med hackad lök, färsk ingefära, gurkmeja, salt och 30 cl vatten i 20 minuter, dra sedan isär köttet.",
         "Låt kokspadet reducera, tillsätt de uppvispade äggen och rör runt som till äggröra, tillsätt sedan kycklingen och hackad färsk koriander.",
         "Rosta mandelmjölet torrt i en stekpanna, blanda sedan med socker och kanel och spara 1 sked av blandningen.",
-        "Sätt ugnen på 180 °C, smält smöret och klä en rund form med 6 smörpenslade filodegsark så att de hänger över kanten.",
+        "Sätt ugnen på 180 °C, smält smöret och klä en rund form med 6 smörpenslade brickdegsark så att de hänger över kanten.",
         "Fördela mandelblandningen, sedan fyllningen, vik över arken och täck med de 2 sista smörpenslade arken.",
         "Grädda i 25 minuter tills pastillan är gyllene och strö över den sparade blandningen."
       ]
     },
     "colin-chermoula-pommes-de-terre": {
-      "title": "Koljafilé med chermoula och potatis",
+      "title": "Kummelfilé med chermoula och potatis",
       "steps": [
-        "Sätt ugnen på 200 °C och mixa färsk koriander, vitlök, paprika, spiskummin, citronsaft, olivolja och salt.",
+        "Sätt ugnen på 200 °C och mixa färsk koriander, vitlök, paprikapulver, spiskummin, citronsaft, olivolja och salt.",
         "Blanda potatisen i tunna skivor med hälften av chermoulan i en ugnsform och baka i 25 minuter.",
         "Lägg på tomatklyftor och fisken, skeda över resten av chermoulan.",
         "Baka i ytterligare 15 minuter, tills fisken lätt faller isär."
@@ -2387,7 +2387,7 @@
     "chich-taouk-poulet-riz": {
       "title": "Chich taouk, libanesiskt marinerad kyckling och ris",
       "steps": [
-        "Blanda naturell yoghurt, citronsaft, pressad vitlök, tomatpuré, paprika, 1 matsked olivolja och salt.",
+        "Blanda naturell yoghurt, citronsaft, pressad vitlök, tomatpuré, paprikapulver, 1 matsked olivolja och salt.",
         "Skär kycklingen i kuber, täck dem med marinaden och låt stå kallt i 30 minuter.",
         "Koka riset.",
         "Stek kycklingen i resten av oljan på hög värme i 10 minuter, vänd runt, tills den är genomstekt och gyllene.",
@@ -2395,7 +2395,7 @@
       ]
     },
     "colin-sauce-tahini-riz": {
-      "title": "Ugnsbakad koljafilé med tahinisås och ris",
+      "title": "Ugnsbakad kummelfilé med tahinisås och ris",
       "steps": [
         "Sätt ugnen på 200 °C och koka riset.",
         "Lägg fisken i en form, ringla över olivolja, salta, strö över spiskummin och baka i 15 minuter.",
@@ -2471,29 +2471,29 @@
     "pad-thai-crevettes": {
       "title": "Pad thai med räkor",
       "steps": [
-        "Lägg risbandsnudlarna i blöt i varmt vatten enligt anvisningarna på paketet, häll sedan av vattnet.",
+        "Lägg risvermicellin i blöt i varmt vatten enligt anvisningarna på paketet och häll sedan av den.",
         "Blanda tamari, fisksås, socker och saften från en lime.",
         "Stek de skalade räkorna och pressad vitlök i solrosolja på hög värme, skjut åt sidan och rör ner äggen tills de är lätt krämiga.",
-        "Tillsätt risbandsnudlarna och såsen, blanda i 3 minuter, tillsätt sedan mungböngroddar och finstrimlad salladslök.",
+        "Tillsätt risvermicellin och såsen, blanda i 3 minuter och tillsätt sedan mungböngroddarna och den finstrimlade salladslöken.",
         "Servera med krossade jordnötter och den andra limen i klyftor."
       ]
     },
     "bibimbap-boeuf-legumes": {
       "title": "Bibimbap med nötkött och grönsaker",
       "steps": [
-        "Koka riset och skär rostbiff av nötkött i tunna strimlor, blanda sedan med sojasås, socker och pressad vitlök.",
+        "Koka riset och skär nötköttet i tunna strimlor, blanda sedan med sojasås, socker och pressad vitlök.",
         "Fräs morötter i stavar, skivade champinjoner och färsk spenat var för sig i lite sesamolja.",
         "Stek nötköttet 2 minuter på hög värme.",
-        "Stek ägg till stekta ägg.",
+        "Stek äggen som vanliga stekta ägg.",
         "Fördela riset i skålar, lägg på grönsaker, kött och ägg, toppa med sesamfrön och chili."
       ]
     },
     "porc-caramel-vietnamien-oeufs": {
-      "title": "Vietnamesisk karamelliserad fläsk med ägg",
+      "title": "Vietnamesiskt karamelliserat fläsk med ägg",
       "steps": [
         "Koka äggen i 9 minuter, skala dem och koka riset.",
-        "Smält socker torrt i en gryta tills det blir bärnstensfärgat karamell, häll sedan försiktigt på 30 cl hett vatten.",
-        "Bryn fläskytterfilé i tärningar i olja med finhackad schalottenlök och pressad vitlök, tillsätt sedan karamellen och fisksåsen.",
+        "Smält sockret torrt i en gryta tills det blir en bärnstensfärgad karamell och häll sedan försiktigt på 30 cl hett vatten.",
+        "Bryn fläsket i tärningar i olja med finhackad schalottenlök och pressad vitlök, tillsätt sedan karamellen och fisksåsen.",
         "Låt sjuda utan lock i 25 minuter, lägg i äggen och låt sjuda ytterligare 5 minuter tills såsen är sirapsliknande.",
         "Peppra och servera med riset."
       ]
@@ -2539,7 +2539,7 @@
       "title": "Rendang med biff och kokosmjölk",
       "steps": [
         "Mixa lök, vitlök, färsk ingefära, gurkmeja, chili och kanel till en pasta.",
-        "Fräs pastan i olja i 5 minuter, bryn sedan biff (grytbitar) i tärningar.",
+        "Fräs pastan i olja i 5 minuter, bryn sedan nötköttet i tärningar.",
         "Rosta riven kokos torrt, tillsätt den tillsammans med kokosmjölk, 20 cl vatten och salt.",
         "Låt sjuda utan lock i 2 timmar på låg värme, rör om då och då tills såsen nästan kokat in.",
         "Pressa över limesaft och servera med riset."
@@ -2549,7 +2549,7 @@
       "title": "Wokad biff med broccoli",
       "steps": [
         "Koka riset och blanchera broccolibuketter i kokande vatten i 3 minuter.",
-        "Skär rostbiff av nötkött i tunna strimlor och blanda med majsstärkelse och 1 matsked sojasås.",
+        "Skär nötköttet i tunna strimlor och blanda med majsstärkelse och 1 matsked sojasås.",
         "Stek köttet i 2 minuter på hög värme i olja med vitlök och riven färsk ingefära.",
         "Tillsätt broccoli, resten av sojasåsen, socker och 5 cl vatten, blanda i 2 minuter och servera med riset."
       ]
@@ -2559,7 +2559,7 @@
       "steps": [
         "Koka kycklingfilé i sjudande saltat vatten i 15 minuter, dra isär den i strimlor.",
         "Värm ugnen till 200 °C och baka tortillabröd i 6 minuter tills de är krispiga.",
-        "Fräs hackad lök och vitlök i olja, tillsätt paprika, chili och krossade tomater, koka i 10 minuter.",
+        "Fräs hackad lök och vitlök i olja, tillsätt paprikapulver, chili och krossade tomater, koka i 10 minuter.",
         "Tillsätt kycklingen och blanda i 3 minuter.",
         "Toppa tostadas med tinga, skivad avokado och lite crème fraîche."
       ]
@@ -2567,7 +2567,7 @@
     "enchiladas-haricots-rouges-four": {
       "title": "Gratinerade enchiladas med röda bönor",
       "steps": [
-        "Värm ugnen till 200 °C och fräs hackad lök och vitlök i olja med spiskummin och paprika.",
+        "Värm ugnen till 200 °C och fräs hackad lök och vitlök i olja med spiskummin och paprikapulver.",
         "Tillsätt krossade tomater och salt, koka i 10 minuter, blanda sedan en tredjedel av såsen med röda bönor och avrunnen majs.",
         "Fyll och rulla tortillabröden, lägg dem tätt i en form.",
         "Täck med resten av såsen, strö över riven ost och grädda i 20 minuter."
@@ -2640,7 +2640,7 @@
     "mafe-boeuf-cacahuete": {
       "title": "Mafé med biff och jordnötssmör",
       "steps": [
-        "Bryn biff (grytbitar) i olja med skivad lök.",
+        "Bryn nötköttet i tärningar i olja med skivad lök.",
         "Tillsätt krossade tomater, tomatpuré, chili, salt och 50 cl vatten, låt sedan sjuda i 45 minuter.",
         "Rör ut jordnötssmöret i lite av såsen, tillsätt det tillsammans med morot och sötpotatis i stora bitar.",
         "Låt sjuda i 30 minuter på låg värme, rör om så att såsen inte bränner fast.",
@@ -2662,7 +2662,7 @@
       "title": "Misir wat, etiopiska röda linser",
       "steps": [
         "Fräs hackad lök i olja i 10 minuter, tillsätt sedan vitlök och riven färsk ingefära.",
-        "Tillsätt paprika, chili, gurkmeja och tomatpuré och rör i 2 minuter.",
+        "Tillsätt paprikapulver, chili, gurkmeja och tomatpuré och rör i 2 minuter.",
         "Tillsätt sköljda röda linser, 80 cl vatten och salt, låt sjuda i 20 minuter under omrörning.",
         "Koka riset och servera med linserna."
       ]
@@ -2681,7 +2681,7 @@
       "title": "Brik med tonfisk och ägg",
       "steps": [
         "Blanda avrunnen tonfisk och hackad persilja, salta.",
-        "Fördela blandningen i mitten av varje filodegsark, gör en grop och knäck ett ägg i den.",
+        "Fördela blandningen i mitten av varje brickdegsark, gör en grop och knäck ett ägg i den.",
         "Vik ihop arket till en triangel utan att ägget går sönder.",
         "Stek gyllene i het olja, 2 minuter på varje sida, låt rinna av på hushållspapper.",
         "Servera genast med citron i klyftor."
@@ -2744,7 +2744,7 @@
       "steps": [
         "Koka potatisen i små tärningar 10 minuter i saltat vatten, häll sedan av vattnet.",
         "Fräs hackad lök i 1 matsked olja med garam masala, tillsätt potatis, frysta ärtor och hackad koriander.",
-        "Värm ugnen till 200 °C och dela varje filodegsark på mitten.",
+        "Värm ugnen till 200 °C och dela varje brickdegsark på mitten.",
         "Vik varje halva till en triangel runt en sked fyllning, lägg på en plåt och pensla med resten av oljan.",
         "Baka i ugnen 15 minuter tills samosas är gyllene."
       ]
@@ -2761,7 +2761,7 @@
     "rouleaux-printemps-crevettes": {
       "title": "Vårrullar med räkor",
       "steps": [
-        "Koka de skalade räkorna 3 minuter i kokande vatten, häll av och blötlägg risbandsnudlar enligt anvisning.",
+        "Koka räkorna 3 minuter i kokande vatten och häll av, och blötlägg risvermicellin enligt anvisningarna på paketet.",
         "Riv morötterna och strimla salladen.",
         "Blöt ett rispapper några sekunder i ljummet vatten och lägg på en fuktig kökshandduk.",
         "Fyll med sallad, nudlar, morot, örter och räkor, rulla ihop tätt och vik in kanterna.",
@@ -2799,7 +2799,7 @@
       "title": "Esquites, stekt majs med lime",
       "steps": [
         "Stek avrunnen majs i smör 6 minuter på hög värme.",
-        "Ta från värmen, tillsätt crème fraîche, limesaft, paprika och salt.",
+        "Ta från värmen, tillsätt crème fraîche, limesaft, paprikapulver och salt.",
         "Fördela i små skålar, smula över feta och strö över hackad koriander."
       ]
     },
@@ -2876,7 +2876,7 @@
       "title": "Ghribas med riven kokos",
       "steps": [
         "Sätt ugnen på 170 °C.",
-        "Blanda riven kokos, gryn, socker, vaniljsocker, bakpulver och ägg, låt vila i 10 minuter.",
+        "Blanda riven kokos, mannagryn, socker, vaniljsocker, bakpulver och ägg, låt vila i 10 minuter.",
         "Forma bollar, lägg dem på en plåt med bakplåtspapper och platta till dem lätt.",
         "Grädda i 15 minuter tills de är lätt gyllene och låt svalna på plåten."
       ]
@@ -2885,7 +2885,7 @@
       "title": "Baklava med nötter och honung",
       "steps": [
         "Sätt ugnen på 180 °C, mixa nötter grovt med socker och kanel, smält smöret.",
-        "Skär filodegen i storlek för en liten form, varva smörpenslade degark och nötter, avsluta med ett degark.",
+        "Skär brickdegen i storlek för en liten form, varva smörpenslade ark och nötter och avsluta med ett ark.",
         "Skär i rutor och grädda i 25 minuter tills ytan är gyllene.",
         "Värm honung med citronsaft och 5 cl vatten, häll över den varma baklavan.",
         "Låt stå flera timmar innan servering."
@@ -2952,7 +2952,7 @@
         "Lös upp snabbkaffet i 25 cl hett vatten och låt svalna.",
         "Vispa äggulorna med sockret tills det blir ljust, rör sedan ner mascarpone.",
         "Vispa äggvitorna till hårt skum och vänd försiktigt ner dem.",
-        "Doppa snabbt mördegskakorna i kaffet och varva med krämen i en form.",
+        "Doppa kexen snabbt i kaffet och varva dem med krämen i en form.",
         "Ställ kallt i 4 timmar och pudra över kakao före servering."
       ]
     },
@@ -2993,7 +2993,7 @@
     "baghrir-crepes-mille-trous": {
       "title": "Baghrir, marockanska tusenhålspannkakor",
       "steps": [
-        "Mixa gryn, mjöl, socker, salt, båda jästerna och 45 cl ljummet vatten i 1 minut.",
+        "Mixa mannagryn, mjöl, socker, salt, båda jästerna och 45 cl ljummet vatten i 1 minut.",
         "Låt smeten vila i 30 minuter i rumstemperatur tills den bubblar.",
         "Häll en liten slev i en het nonstick-panna och stek utan att vända tills ovansidan är torr och täckt av hål.",
         "Smält smör med honung och ringla över pannkakorna."
@@ -3016,7 +3016,7 @@
       ]
     },
     "upma-semoule-legumes": {
-      "title": "Upma, saltad gryn med grönsaker",
+      "title": "Upma, matiga mannagryn med grönsaker",
       "steps": [
         "Rosta grynen torra i en stekpanna i 3 minuter, ställ åt sidan.",
         "Fräs spiskummin, hackad lök, morot i små tärningar och riven färsk ingefära i solrosolja.",
@@ -3098,7 +3098,7 @@
       "title": "Scramblad tofu med tomat och gurkmeja",
       "steps": [
         "Smula fast tofu med en gaffel.",
-        "Fräs strimlad salladslök i olja, tillsätt gurkmeja och paprika.",
+        "Fräs strimlad salladslök i olja, tillsätt gurkmeja och paprikapulver.",
         "Tillsätt tofu, tomat i tärningar och salt, stek i 6 minuter under omrörning."
       ]
     },
@@ -3115,7 +3115,7 @@
       "steps": [
         "Blanda mjöl, socker, torrjäst, salt och 20 cl ljummet vatten till en tjock och kladdig deg.",
         "Täck över och låt jäsa i 1 timme på en varm plats.",
-        "Värm olja till 3 cm djup i en kastrull.",
+        "Häll 3 cm olja i en djup kastrull och värm den.",
         "Klicka ner degen med en sked och fritera i 5 minuter, vänd runt tills de är gyllene.",
         "Låt rinna av på hushållspapper och servera ljumma."
       ]
@@ -3125,7 +3125,7 @@
       "steps": [
         "Koka potatisarna hela i lättsaltat vatten, skala dem sedan och skär i tjocka skivor.",
         "Stek bacontärningarna torra i en stekpanna, tillsätt skivor av lantbröd och rosta dem på båda sidor.",
-        "Poacha äggen i lätt sjudande vatten tillsatt vinäger i 3 minuter, låt dem sedan rinna av.",
+        "Pochera äggen i lätt sjudande vatten med vinäger i 3 minuter och låt dem sedan rinna av.",
         "Gör vinägretten med finhackad schalottenlök, senap, vinäger, olivolja, salt och peppar. Lägg upp salladen med potatis, bacontärningar, krutonger och ägg, och ringla över vinägretten."
       ]
     },
@@ -3134,7 +3134,7 @@
       "steps": [
         "Fräs bacontärningar, skivad lök och finhackad schalottenlök i smör i 5 minuter.",
         "Häll i rödvin, tillsätt krossad vitlök, lagerblad, torkad timjan och champinjoner i klyftor, låt sedan sjuda i 20 minuter.",
-        "Poacha äggen i lätt sjudande vinägervatten i 3 minuter och låt dem rinna av.",
+        "Pochera äggen i lätt sjudande vinägervatten i 3 minuter och låt dem rinna av.",
         "Rosta skivor av lantbröd, lägg dem på tallrikar, placera äggen ovanpå, häll över såsen, salta, peppra och servera."
       ]
     },
@@ -3169,10 +3169,10 @@
       "title": "Saltimbocca av kalkon med skinka och vitt vin",
       "steps": [
         "Banka ut skivor av kalkonfilé mellan två bakplåtspapper, salta och peppra dem.",
-        "Lägg en skiva kokt skinka på varje escalope och strö över provencalska örter.",
-        "Hetta upp olivolja och 15 g smör, bryn escaloperna med skinksidan nedåt i 3 minuter, vänd och stek ytterligare 2 minuter.",
-        "Ta bort escaloperna, deglacera pannan med vitt vin och reducera till hälften under 4 minuter.",
-        "Lägg tillbaka escaloperna i såsen, tillsätt resterande smör, justera kryddningen och servera genast."
+        "Lägg en skiva kokt skinka på varje kalkonskiva och strö över örterna.",
+        "Hetta upp olivolja och 15 g smör, bryn kalkonskivorna med skinksidan nedåt i 3 minuter, vänd och stek ytterligare 2 minuter.",
+        "Ta upp kalkonskivorna, avglasa pannan med vitt vin och reducera till hälften i 4 minuter.",
+        "Lägg tillbaka kalkonskivorna i såsen, tillsätt resten av smöret, justera kryddningen och servera genast."
       ]
     },
     "osso-buco-veau-gremolata": {
@@ -3181,7 +3181,7 @@
         "Vänd kalvköttsbitarna i mjöl, salta och peppra.",
         "Bryn bitarna i het olivolja i 8 minuter, lägg dem sedan åt sidan.",
         "Fräs lök, morot och en finhackad vitlök i samma gryta i 5 minuter.",
-        "Avglasa med torrt vitt vin, tillsätt krossade tomater och upplöst buljong, lägg tillbaka köttbitarna, täck och sjud på låg värme i 1 h 30 min.",
+        "Avglasa med vitt vin, tillsätt krossade tomater och smulad buljongtärning, lägg tillbaka kalvköttet, lägg på lock och sjud på låg värme i 1 h 30.",
         "Hacka persilja med citronskalet och den andra vitlöksklyftan och strö över rätten före servering."
       ]
     },
@@ -3189,9 +3189,9 @@
       "title": "Arancini med skivad kokt skinka och mozzarella",
       "steps": [
         "Fräs finhackad lök i smör, tillsätt riset och låt det bli blankt i 2 minuter.",
-        "Häll i det varma buljongen lite i taget och koka riset 18 minuter under omrörning tills det är mjukt.",
+        "Häll i den varma buljongen lite i taget och koka riset i 18 minuter under omrörning tills det är mjukt.",
         "Låt riset svalna, rör sedan ner parmesan, ett uppvispat ägg och saltet.",
-        "Forma risbollar runt en tärning mozzarella och skivad kokt skinka, vänd dem i mjöl, det återstående uppvispade ägget och ströbröd.",
+        "Forma risbollar runt en tärning mozzarella och skinka och vänd dem sedan i mjöl, resten av det uppvispade ägget och ströbröd.",
         "Fritera arancini i het solrosolja i 4 minuter tills de är väl gyllene, låt dem rinna av på hushållspapper."
       ]
     },
@@ -3207,10 +3207,10 @@
     "pollo-al-ajillo": {
       "title": "Kyckling med vitlök (pollo al ajillo)",
       "steps": [
-        "Salta och peppra kycklinglår, bryn dem i olivolja i 8 min.",
+        "Salta och peppra kycklinglåren och bryn dem i olivolja i 8 min.",
         "Tillsätt vitlök i skivor och chili, fräs 1 min utan att låta vitlöken brännas.",
         "Avglasa med torrt vitt vin, täck och låt sjuda 25 min på låg värme.",
-        "Strö över paprika och hackad persilja och servera medan det är varmt."
+        "Strö över paprikapulver och hackad persilja och servera medan det är varmt."
       ]
     },
     "gambas-al-ajillo": {
@@ -3226,7 +3226,7 @@
       "steps": [
         "Fräs finhackad lök och vitlök i olivolja i 5 min.",
         "Tillsätt saltat sidfläsk, chorizo och rökt fläskkorv skurna i bitar och bryn i 4 min.",
-        "Häll i 1 liter buljong beredd med tärningar, lägg i lagerblad och paprika, koka på svag värme i 30 min.",
+        "Häll i 1 liter buljong beredd med tärningar, lägg i lagerblad och paprikapulver, koka på svag värme i 30 min.",
         "Tillsätt avrunna vita bönor, fortsätt koka 15 min på svag värme och servera."
       ]
     },
@@ -3243,9 +3243,9 @@
     "cocido-madrileno": {
       "title": "Förenklad cocido madrileño",
       "steps": [
-        "Lägg biff, lök, vitlök och lagerblad i 2 liter buljong beredd med tärningarna och koka på svag värme 90 min.",
+        "Lägg nötköttet, löken, vitlöken och lagerbladet i 2 liter buljong gjord på tärningarna och låt sjuda i 90 min.",
         "Tillsätt morötter, purjolök och potatis skurna i bitar och koka 30 min.",
-        "Tillsätt hela chorizo, avrunna kikärtor och savoykål i bitar och koka 20 min.",
+        "Tillsätt den hela chorizon, avrunna kikärtor och savoykål i bitar och koka i 20 min.",
         "Servera buljongen, köttet och grönsakerna skurna på ett stort fat, gärna med senap vid sidan av."
       ]
     },
@@ -3259,36 +3259,36 @@
       ]
     },
     "migas-extremenas": {
-      "title": "Migas extremenñas med chorizo",
+      "title": "Migas extremeñas med chorizo",
       "steps": [
         "Smula lantbröd, häll över buljong utspädd med tärningen och låt vila 15 min.",
         "Stek bacontärningar och chorizo skuren i tärningar i olivolja i 4 min tills de fått färg.",
-        "Tillsätt krossad vitlök, paprika i tärningar och paprika och stek 3 min.",
-        "Tillsätt den avrunna brödmassan och rör i 10 min tills den blir krispig och gyllene."
+        "Tillsätt krossad vitlök, tärnad paprika och paprikapulver och stek i 3 min.",
+        "Tillsätt det avrunna brödet och rör i 10 min tills det blir krispigt och gyllene."
       ]
     },
     "empanada-galicienne-au-thon": {
       "title": "Galicisk empanada med tonfisk",
       "steps": [
         "Fräs lök och paprika skivade i olivolja i 10 min på svag värme.",
-        "Tillsätt krossad vitlök, tärnad tomat och paprika och koka 10 min tills det reducerats.",
-        "Ta från värmen, blanda i tonfisk på burk avrunnen och låt fyllningen svalna.",
+        "Tillsätt krossad vitlök, tärnad tomat och paprikapulver och koka 10 min tills det reducerats.",
+        "Ta från värmen, blanda i den avrunna tonfisken och låt fyllningen svalna.",
         "Kavla ut en deg på en plåt, fyll, täck med den andra degen, förslut kanterna, pensla med uppvispat ägg och grädda 30 min."
       ]
     },
     "agneau-asado-espagnol": {
-      "title": "Ugnstekt lammstek à la Spanien (cordero asado)",
+      "title": "Ugnsstekt lammbog på spanskt vis (cordero asado)",
       "steps": [
-        "Gnid lammsteken med krossad vitlök, paprika, provencalska örter, salt och olivolja och låt marinera 30 min.",
-        "Lägg lammsteken i en form tillsammans med potatis i klyftor, skivad lök och torrt vitt vin och täck över.",
+        "Gnid in lammet med krossad vitlök, paprikapulver, örter, salt och olivolja och låt marinera i 30 min.",
+        "Lägg lammet i en form med potatis i klyftor, skivad lök och vitt vin och täck över.",
         "Sätt in i ugnen på 160 °C och baka 2 h 30 min, ös då och då.",
-        "Skär upp lammsteken och servera med potatisen och stekskyn."
+        "Skär upp lammet och servera med potatisen och stekskyn."
       ]
     },
     "porc-adobado-pommes-de-terre-roties": {
-      "title": "Adoberat fläskytterfilé med rostade potatisar",
+      "title": "Adoberad fläskytterfilé med rostad potatis",
       "steps": [
-        "Blanda paprika, krossad vitlök, vinäger, olivolja, oregano och salt och täck fläskytterfilén med blandningen, låt vila 1 h.",
+        "Blanda paprikapulver, krossad vitlök, vinäger, olivolja, oregano och salt och täck fläskytterfilén med blandningen, låt vila 1 h.",
         "Bryn fläskfilén runtom i en het panna i 8 min.",
         "Skär potatisen i klyftor, lägg dem runt fläskfilén i en ugnsform och ugnsbaka i 25 min vid 200 °C."
       ]
@@ -3306,7 +3306,7 @@
       "title": "Ugnsris med chorizo och kikärtor",
       "steps": [
         "Fräs strimlad lök, krossad vitlök och tärnad chorizo i olivolja i 6 min.",
-        "Tillsätt riset, tomatpuré och paprika och rör om i 1 min.",
+        "Tillsätt riset, tomatpuré och paprikapulver och rör om i 1 min.",
         "Häll i den varma buljongen beredd med de 2 tärningarna (cirka 600 ml), tillsätt avrunna kikärtor och frysta ärtor, häll allt i en ugnsform och baka i 25 min vid 200 °C.",
         "Låt vila 5 min utanför ugnen före servering."
       ]
@@ -3323,7 +3323,7 @@
     "makloubeh-au-poulet-riz-renverse": {
       "title": "Makloubeh med kyckling och upp-och-ner-vänt ris",
       "steps": [
-        "Brynt kycklinglåren tillsammans med skivad lök, tillsätt krossade tomater, gurkmeja, spiskummin, kanel, salt och peppar och låt sjuda.",
+        "Bryn kycklinglåren tillsammans med den skivade löken, tillsätt krossade tomater, gurkmeja, spiskummin, kanel, salt och peppar och låt sjuda.",
         "Fritera aubergine, potatisskivor och blomkålsbuketter separat i olja tills de får färg.",
         "Skölj riset, fördela det i grytan ovanpå kycklingen, häll i varm buljong så att det täcker och koka på låg värme under lock.",
         "Lägg de friterade grönsakerna ovanpå riset, vänd grytan upp och ned på ett varmt fat och låt vila före uppläggning."
@@ -3343,23 +3343,23 @@
       "steps": [
         "Fräs den hackade löken i olivolja, tillsätt nötfärs, kanel, ras el hanout, salt och peppar och stek tills den är torr.",
         "Blanda fyllningen med skivade mandlar, hackad persilja och hackad färsk koriander och låt svalna.",
-        "Skär filodeg i halvor, fyll varje halva, vik ihop till en triangel och försegla kanten med uppvispat ägg, pensla sedan med smält smör.",
-        "Baka filodegspaketen i 190 °C i 20 minuter tills de är gyllene och krispiga."
+        "Dela brickdegsarken på mitten, fyll varje halva, vik ihop till en triangel och försegla kanten med uppvispat ägg, pensla sedan med smält smör.",
+        "Grädda briouaterna i 190 °C i 20 minuter tills de är gyllene och krispiga."
       ]
     },
     "shawarma-de-dinde-en-assiette-sauce-tahini": {
-      "title": "Skivad kalkonfilé shawarma med tahinisås",
+      "title": "Kalkonshawarma på tallrik med tahinisås",
       "steps": [
-        "Skär kalkonfilén i tunna remsor och marinera i 30 minuter med olivolja, paprika, spiskummin, gurkmeja, en krossad vitlöksklyfta, citronsaft, salt och peppar.",
+        "Skär kalkonfilén i tunna remsor och marinera i 30 minuter med olivolja, paprikapulver, spiskummin, gurkmeja, en krossad vitlöksklyfta, citronsaft, salt och peppar.",
         "Stek kalkonen i en het panna i 8 minuter tills den får färg på alla sidor.",
         "Blanda naturell yoghurt, sesampasta, saften från en halv citron och den andra krossade vitlöksklyftan till en krämig sås.",
         "Värm pitabröden, lägg upp kalkon med skivad tomat, gurka och sallad och ringla över tahinisåsen."
       ]
     },
     "poulet-tandoori-riz-cumin": {
-      "title": "Ugnstandoori på kyckling och ris med spiskummin",
+      "title": "Ugnsbakad tandoorikyckling med spiskumminris",
       "steps": [
-        "Blanda naturell yoghurt, citronsaft, krossad vitlök, riven färsk ingefära, paprika, garam masala, spiskummin, salt och olja i en skål.",
+        "Blanda naturell yoghurt, citronsaft, krossad vitlök, riven färsk ingefära, paprikapulver, garam masala, spiskummin, salt och olja i en skål.",
         "Skär snitt i kycklinglåren, täck dem med marinaden och låt marinera i kylskåp.",
         "Lägg låren på en plåt med bakpapper och baka i ugnen tills de är gyllene och genomstekta.",
         "Skölj riset och koka det i saltat vatten med spiskummin i 12 minuter, häll av vattnet.",
@@ -3369,7 +3369,7 @@
     "butter-chicken-maison": {
       "title": "Krämig butter chicken med kryddor",
       "steps": [
-        "Blanda naturell yoghurt, hälften av garam masala, paprika, salt och krossad vitlök och täck kycklingen skuren i bitar med blandningen.",
+        "Blanda naturell yoghurt, hälften av garam masala, paprikapulver, salt och krossad vitlök och täck kycklingen skuren i bitar med blandningen.",
         "Stek kycklingen i 20 g smör i 6 minuter, lägg åt sidan.",
         "Smält resten av smöret, fräs skivad lök och riven färsk ingefära och tillsätt krossade tomater och resten av garam masala, låt sjuda i 15 minuter.",
         "Häll i flytande grädde, lägg tillbaka kycklingen och låt småkoka i 10 minuter på låg värme.",
@@ -3416,7 +3416,7 @@
     "sundubu-jjigae-tofu": {
       "title": "Kryddig koreansk soppa med fast tofu och ägg",
       "steps": [
-        "Fräs lök, vitlök och färsk ingefära hackade i sesamolja i 3 minuter.",
+        "Fräs hackad lök, vitlök och färsk ingefära i sesamolja i 3 minuter.",
         "Tillsätt chili och skivade champinjoner, häll på 1,2 liter vatten med upplöst buljong och sojasås. Låt sjuda i 10 minuter.",
         "Tillsätt fast tofu skuren i kuber och låt sjuda i 3 minuter.",
         "Knäck äggen i den sjudande soppan, täck över i 2 minuter, garnera med skivad salladslök och servera."
@@ -3426,7 +3426,7 @@
       "title": "Tortillasoppa med kyckling och avokado",
       "steps": [
         "Skär tortillabröd i remsor och stek dem gyllene i het olja i 3 minuter. Lägg åt sidan.",
-        "I samma olja, fräs lök och vitlök finhackade, tillsätt kycklingfilé i tärningar, spiskummin och paprika. Stek 5 minuter.",
+        "Fräs finhackad lök och vitlök i samma olja och tillsätt sedan kycklingen i tärningar, spiskummin och paprikapulver. Stek i 5 minuter.",
         "Häll i krossade tomater, smulad buljong och 1 liter vatten. Låt sjuda 15 minuter på medelvärme.",
         "Smaka av med salt och servera i skålar med tortillaremsorna, avokado i tärningar, riven ost, färsk koriander och en skvätt lime."
       ]
@@ -3435,7 +3435,7 @@
       "title": "Förenklad mole poblano med kyckling och ris",
       "steps": [
         "Salta och peppra kycklinglåren, bryn dem i het olja i 8 minuter. Lägg åt sidan.",
-        "Fräs lök och vitlök skivade i samma gryta, tillsätt sesamfrön, mandelmjöl, kanel, chili, kakao, tomatpuré och krossade tomater. Koka 5 minuter.",
+        "Fräs skivad lök och vitlök i samma gryta och tillsätt sedan sesamfrön, mandelmjöl, kanel, chili, kakao, tomatpuré och krossade tomater. Koka i 5 minuter.",
         "Mixa såsen, häll tillbaka i grytan med buljong utspädd i 500 ml vatten och hackad mörk choklad. Tillsätt kycklingen och sjud under lock 35 minuter.",
         "Under tiden, koka riset i saltat vatten i 15 minuter.",
         "Servera kycklingen täckt av mole med riset."
@@ -3444,7 +3444,7 @@
     "cochinita-pibil-simplifiee": {
       "title": "Förenklad cochinita pibil med tortillabröd och rädisor",
       "steps": [
-        "Mixa vitlök, paprika, spiskummin, oregano, peppar, salt, olivolja, apelsinjuice och saft från lime.",
+        "Mixa vitlök, paprikapulver, spiskummin, oregano, peppar, salt, olja, apelsinjuice och saft från lime.",
         "Gnid in fläskkarrén med marinaden, täck och låt vila 1 timme i kylen.",
         "Lägg upp fläsket med skivad lök och apelsinskivor i en form, täck med aluminiumfolie och laga i ugnen på 150 °C.",
         "Riv isär köttet med en gaffel och blanda med skyn.",
@@ -3456,7 +3456,7 @@
       "title": "Röd pozole med fläskkarré, majs och rädisor",
       "steps": [
         "Fräs den finhackade löken och den finhackade vitlöken i olja i 4 minuter.",
-        "Tillsätt fläskkarré i bitar, paprika, spiskummin, chili och tomatpuré. Bryn i 5 minuter.",
+        "Tillsätt fläskkarré i bitar, paprikapulver, spiskummin, chili och tomatpuré. Bryn i 5 minuter.",
         "Häll i 1,5 liter vatten, buljong, avrunnen majs på burk och oregano. Koka under lock på svag värme i 1 timme 30 minuter.",
         "Smaka av med salt. Servera varm med tunt skivad vitkål, skivade rädisor, färsk koriander, lite oregano och limeklyftor."
       ]
@@ -3465,7 +3465,7 @@
       "title": "Picadillo med nötfärs, oliver och russin, ris",
       "steps": [
         "Fräs tärnad lök, tärnad vitlök och tärnad paprika i olja i 5 minuter.",
-        "Tillsätt nötfärs, spiskummin, kanel och paprika och bryn i 5 minuter.",
+        "Tillsätt nötfärs, spiskummin, kanel och paprikapulver och bryn i 5 minuter.",
         "Tillsätt potatis i små tärningar, krossade tomater, 150 ml vatten och salt. Koka under lock i 25 minuter.",
         "Rör i skivade oliver och russin och koka 5 minuter utan lock.",
         "Koka riset i 2 gånger volymen saltat vatten i 15 minuter och servera med picadillo."
@@ -3517,32 +3517,32 @@
         "Koka pastan i en stor kastrull med kokande saltat vatten enligt tiden på förpackningen.",
         "Skiva zucchinin i tunna skivor och stek dem i olivolja med krossad vitlök i 6 minuter tills de får färg.",
         "Blanda ricotta med citronskal och citronsaft, riven parmesan, salt och peppar.",
-        "Häll av pastan och spara lite av kokvattnet, blanda den sedan med zucchinin, ricottakräm och hackad basilika och tillsätt lite av kokvattnet för att binda såsen."
+        "Häll av pastan och spara lite av kokvattnet, blanda den sedan med zucchinin, ricottakrämen och hackad basilika och tillsätt lite av kokvattnet för att binda såsen."
       ]
     },
     "bricks-epinards-feta": {
-      "title": "Filodegspaket med färsk spenat och feta",
+      "title": "Brik med färsk spenat och feta",
       "steps": [
         "Skiva löken och finhacka vitlöken. Fräs dem i olivolja i en stekpanna i 3 minuter, tillsätt sedan färsk spenat tills den vissnar.",
         "Krama ur spenaten väl och blanda den med smulad feta, hackad persilja, ett uppvispat ägg, salt och peppar.",
-        "Dela varje filodegsark i två, lägg en sked fyllning i mitten av varje halva, vik ihop och förslut med det andra uppvispade ägget.",
+        "Dela varje brickdegsark i två, lägg en sked fyllning i mitten av varje halva, vik ihop och förslut med det andra uppvispade ägget.",
         "Lägg paketen på en plåt täckt med bakplåtspapper, pensla dem med olivolja och baka i ugnen på 200 °C i 15 minuter tills de är gyllene."
       ]
     },
     "boulettes-haricots-blancs-sauce-tomate": {
-      "title": "Bollar av konserverade vita bönor i örtig tomatsås",
+      "title": "Vita bönbullar med örter i tomatsås",
       "steps": [
-        "Häll av konserverade vita bönor och mosa dem grovt med en gaffel i en skål.",
+        "Häll av de vita bönorna och mosa dem grovt med en gaffel i en skål.",
         "Hacka lök och vitlök och fräs dem i halva mängden olivolja i 5 minuter. Tillsätt i bönsmeten tillsammans med hackad persilja, provencalska örter, riven parmesan, ströbröd, ett ägg, salt och peppar.",
         "Forma 16 bollar med fuktade händer, rulla dem i lite ströbröd och bryn dem i resten av olivoljan i 8 minuter.",
         "Häll krossade tomater och tomatpuré i pannan, salta, peppra, tillsätt söndersliten basilika och låt sjuda i 10 minuter tillsammans med bollarna."
       ]
     },
     "chou-vert-braise-pommes-de-terre-paprika": {
-      "title": "Savoykål bräserad med potatis och paprika",
+      "title": "Savoykål bräserad med potatis och paprikapulver",
       "steps": [
         "Ta bort stammen från savoykålen och strimla den. Skala potatisarna och skär dem i tärningar. Skiva löken och finhacka vitlöken.",
-        "Fräs lök och vitlök i olivolja i 5 minuter, tillsätt paprika och den strimlade kålen.",
+        "Fräs lök och vitlök i olivolja i 5 minuter, tillsätt paprikapulver och den strimlade kålen.",
         "Tillsätt potatisarna, lagerblad och buljong utblandad i 500 ml varmt vatten, täck över.",
         "Låt sjuda under lock på låg värme i 30 minuter. Ta bort lagerbladet, rör i crème fraîche, salta och peppra."
       ]
@@ -3551,7 +3551,7 @@
       "title": "Pitabröd med rödbönsbiffar och tahinisås",
       "steps": [
         "Blanda chiafrön med 120 ml sojadryck och låt svälla.",
-        "Mixa avrunna röda bönor, lök, vitlök, havregryn, det svällda chiafröet, spiskummin, paprika, salt och peppar och forma 8 biffar.",
+        "Mixa avrunna röda bönor, lök, vitlök, havregryn, de svällda chiafröna, spiskummin, paprikapulver, salt och peppar och forma 8 biffar.",
         "Stek biffarna i het olivolja i 4 minuter på varje sida tills de får färg.",
         "Blanda sesampasta med citronsaft, hackad persilja och resten av sojadrycken tills du får en slät sås.",
         "Fyll varma pitabröd med biffar, skivad tomat, strimlad sallad och tahinisås."
@@ -3563,7 +3563,7 @@
         "Blanda kikärtsmjöl, sojadryck, hälften av oljan, salt, peppar och spiskummin och låt smeten vila.",
         "Fräs lök, paprika och finhackad vitlök i resten av oljan tills de blir mjuka.",
         "Häll smeten i en smord form, fördela grönsakerna ovanpå och grädda i ugnen tills ytan är gyllene.",
-        "Strö över hackad persilja och paprika och skär i bitar. Pressa över lite citron vid servering."
+        "Strö över hackad persilja och paprikapulver och skär i bitar. Pressa över lite citron vid servering."
       ]
     },
     "ramen-tofu-champignons": {
@@ -3571,8 +3571,8 @@
       "steps": [
         "Skär fast tofu i kuber och bryn dem i sesamolja i 8 minuter.",
         "Fräs vitlök, riven färsk ingefära och skivade champinjoner i 5 minuter, tillsätt sedan sojasås.",
-        "Koka upp vatten med buljongtärningar och koka äggnudlarna i 4 minuter.",
-        "Fördela äggnudlar och färsk spenat i skålar, häll över buljongen och toppa med tofu, champinjoner, skivad salladslök och sesamfrön."
+        "Koka upp vatten med buljongtärningar och koka sedan nudlarna i 4 minuter.",
+        "Fördela nudlar och färsk spenat i skålar, häll över buljongen och toppa med tofu, champinjoner, skivad salladslök och sesamfrön."
       ]
     },
     "bibimbap-legumes-tofu-croustillant": {
@@ -3581,7 +3581,7 @@
         "Skölj riset och koka det under lock i 15 minuter.",
         "Skär morot och zucchini i julienne och stek dem var för sig i en skvätt sesamolja i 3 minuter vardera.",
         "Blanchera mungböngroddar och färsk spenat i 1 minut och smaksätt sedan med hälften av sojasåsen, pressad vitlök och sesamfrön.",
-        "Tärna tofubitarna och bryn dem tillsammans med skivade champinjoner, chili och resten av sojasåsen i 6 minuter.",
+        "Bryn tofutärningarna och de skivade champinjonerna med chili och resten av sojasåsen i 6 minuter.",
         "Lägg upp ris i skålar med grönsaker, tofu och skivad salladslök."
       ]
     },
@@ -3595,7 +3595,7 @@
       ]
     },
     "brochettes-crevettes-harissa": {
-      "title": "Räkbitar på spett med harissa, zucchini och paprika",
+      "title": "Räkspett med harissa, zucchini och paprika",
       "steps": [
         "Blanda harissa, olivolja, pressad vitlök, citronsaft och salt i en skål.",
         "Tillsätt skalade räkor, zucchini och paprika skurna i bitar och marinera i 10 minuter.",
@@ -3609,7 +3609,7 @@
         "Skala morötterna och skiva dem tunt, skiva sedan löken i tunna skivor.",
         "Fräs lök, pressad vitlök och morötter i olivolja i 8 minuter.",
         "Tillsätt vinäger, torrt vitt vin, lagerblad, salt och peppar och låt sjuda i 10 minuter.",
-        "Lägg makrillfiléer i marinaden och koka i 5 minuter på svag värme utan kraftigt kokande.",
+        "Lägg makrillfiléerna i marinaden och låt sjuda försiktigt i 5 minuter utan att det bubblar.",
         "Låt svalna i marinaden utanför spisen och ställ kallt i minst 1 timme innan servering."
       ]
     },
@@ -3618,7 +3618,7 @@
       "steps": [
         "Koka pasta i en stor kastrull med saltat vatten tills den är al dente, häll av och spara lite av kokvattnet.",
         "Värm hälften av olivoljan och rosta ströbrödet med hälften av den pressade vitlöken i 3 minuter, lägg åt sidan.",
-        "Smält ansjovisarna i resten av olivoljan med chili och resten av vitlöken och mosa med en spatel i 2 minuter.",
+        "Smält ansjovisfiléerna i resten av olivoljan med chilin och resten av vitlöken och mosa dem med en spatel i 2 minuter.",
         "Tillsätt den avrunna pastan, lite av kokvattnet, hackad persilja och riven parmesan och blanda.",
         "Servera med det rostade ströbrödet ovanpå."
       ]
@@ -3653,9 +3653,9 @@
       ]
     },
     "tortillas-saumon-fume-fromage-blanc": {
-      "title": "Tortillabröd rullade med rökt lax och färskost",
+      "title": "Tortillabröd rullade med rökt lax och kvarg",
       "steps": [
-        "Blanda färskost med citronsaft, finhackad gräslök och peppar.",
+        "Blanda kvarg med citronsaft, finhackad gräslök och peppar.",
         "Bred såsen på varje tortillabröd och lägg på skivor av rökt lax och avokadoskivor.",
         "Tillsätt några salladsblad och rulla tortillorna tätt.",
         "Skär varje rulle på snedden i två delar och servera genast."
@@ -3665,13 +3665,13 @@
       "title": "Tonfiskröra med gräslök och formfransktoast",
       "steps": [
         "Låt tonfisken rinna av och mosa den med en gaffel tillsammans med det rumstempererade smöret.",
-        "Tillsätt crème fraîche, citronsaft, finhackad gräslök och peppar och blanda tills röra är jämn.",
+        "Tillsätt crème fraîche, citronsaft, finhackad gräslök och peppar och blanda tills röran är jämn.",
         "Skär formfranskan i trianglar.",
         "Skiva rädisor och gurka tunt och lägg upp tillsammans med röran och toasten."
       ]
     },
     "pates-saumon-fume-petits-pois": {
-      "title": "Krämig pasta med rökt lax och frysta ärtor",
+      "title": "Krämig pasta med rökt lax och gröna ärtor",
       "steps": [
         "Koka pastan i en stor kastrull med saltat vatten i 10 minuter och häll av men behåll lite av kokvattnet.",
         "Smält smöret och fräs finhackad schalottenlök i 3 minuter.",
@@ -3691,7 +3691,7 @@
     "pitas-cabillaud-croustillant-citron": {
       "title": "Pitabröd med krispig torskrygg, sallad och citronsås",
       "steps": [
-        "Skär torskryggen i stavar, vänd dem först i mjöl, sedan i uppvispat ägg och till sist i ströbröd blandat med paprika.",
+        "Skär torskryggen i stavar, vänd dem först i mjöl, sedan i uppvispat ägg och till sist i ströbröd blandat med paprikapulver.",
         "Hetta upp solrosolja i en stekpanna och bryn stavarna 3 minuter på varje sida.",
         "Blanda naturell yoghurt, citronsaft, krossad vitlök, salt och peppar till en sås.",
         "Värm pitabröden 2 minuter i ugnen, öppna dem och fyll med sallad, de krispiga stavarna och sås."
@@ -3708,11 +3708,11 @@
       ]
     },
     "goulasch-hongrois-boeuf-paprika": {
-      "title": "Ungersk gulasch med biff och paprika",
+      "title": "Ungersk gulasch med biff och paprikapulver",
       "steps": [
         "Skär köttet i stora bitar, skiva löken och skär paprikan i strimlor.",
         "Bryn köttet i olja 5 minuter, tillsätt sedan lök och vitlök och stek 5 minuter.",
-        "Tillsätt paprika, avglasa med rödvin och rör ner tomatpuré och buljong utspädd i 1 l vatten, lagerblad, salt och peppar. Låt sjuda under lock i 75 minuter.",
+        "Tillsätt paprikapulver, avglasa med rödvin och rör ner tomatpuré och buljong utspädd i 1 l vatten, lagerblad, salt och peppar. Låt sjuda under lock i 75 minuter.",
         "Tillsätt potatis i tärningar och paprikan, förläng tillagningen 25 minuter under lock.",
         "Ta från värmen, rör ner crème fraîche och servera riktigt varmt."
       ]
@@ -3728,9 +3728,9 @@
       ]
     },
     "salade-thai-vermicelles-poulet-cacahuetes": {
-      "title": "Thailändsk risbandsnudelsallad med kyckling och jordnötter",
+      "title": "Thailändsk risvermicellisallad med kyckling och jordnötter",
       "steps": [
-        "Lägg risbandsnudlarna i en stor kastrull med kokande vatten utanför plattan i 5 minuter, sila av och skölj i kallt vatten.",
+        "Lägg risvermicellin i en stor kastrull med kokande vatten utanför plattan i 5 minuter, sila av och skölj i kallt vatten.",
         "Skär kycklingfilén i tunna strimlor och bryn dem i solrosolja på hög värme i 6 minuter.",
         "Skala och riv moroten, skär gurkan i tunna remsor och hacka koriandern.",
         "Blanda saften från lime, fisksås, socker och chili för att göra dressingen.",
@@ -3754,7 +3754,7 @@
         "Skär kycklingfilé i tärningar och bryn i olivolja med curry i 8 minuter på medelvärme.",
         "Låt russin ligga i blöt i en skål med ljummet vatten i 10 minuter och häll av dem.",
         "Skala äpplet, tärna det fint och ringla över citronsaft så att det inte mörknar.",
-        "Blanda naturell yoghurt, crème fraîche, salt och peppar, montera sedan pastan med kyckling, äpple, russin och finstrimlad gräslök."
+        "Blanda naturell yoghurt, crème fraîche, salt och peppar och blanda sedan ihop det med pastan, kycklingen, äpplet, russinen och finhackad gräslök."
       ]
     },
     "salade-endives-poire-noix-comte-lardons": {
@@ -3768,9 +3768,9 @@
       ]
     },
     "salade-rumsteck-saisi-radis-tomates-cerises": {
-      "title": "Sallad med rumstek, rädisor och körsbärstomater",
+      "title": "Sallad med rumpstek, rädisor och körsbärstomater",
       "steps": [
-        "Salta och peppra rumstek, bryn i mycket het olivolja i 3 minuter på varje sida.",
+        "Salta och peppra rumpsteken och bryn den i mycket het olivolja i 3 minuter på varje sida.",
         "Låt köttet vila utanför värmen täckt med aluminiumfolie i 5 minuter.",
         "Tvätta och skär rädisor i klyftor, halvera körsbärstomater och skiva salladslök tunt.",
         "Gör vinägretten med senap, vinäger, återstående olivolja och finhackad persilja.",
@@ -3778,12 +3778,12 @@
       ]
     },
     "soupe-crevettes-lait-coco-nouilles-riz": {
-      "title": "Räk­soppa med kokosmjölk och risnudlar",
+      "title": "Räksoppa med kokosmjölk och risnudlar",
       "steps": [
         "Skala moroten och skiva tunt, skiva lök, hacka vitlök och riv färsk ingefära.",
         "Fräs lök, vitlök, ingefära och morot i olja i 5 minuter på medelvärme.",
         "Häll i kokosmjölk, 1 liter vatten, buljong, sojasås och chili, låt sjuda i 10 minuter.",
-        "Tillsätt skalade räkor, risbandsnudlar och mungböngroddar, koka i 3 minuter och pressa över limejuice.",
+        "Tillsätt skalade räkor, risnudlar och mungböngroddar, koka i 3 minuter och pressa över limejuice.",
         "Servera riktigt varm, strö över färsk koriander och lägg limeklyftor vid sidan."
       ]
     },
@@ -3791,8 +3791,8 @@
       "title": "Spansk soppa med chorizo, kikärtor och färsk spenat",
       "steps": [
         "Skiva chorizo, finhacka lök, skär paprika och potatis i tärningar och hacka vitlök.",
-        "Fräs chorizo i olivolja i 2 minuter, tillsätt lök, vitlök och paprika och svett i 5 minuter.",
-        "Tillsätt paprika, potatis, krossade tomater, buljong upplöst i 1,5 liter vatten och låt sjuda täckt i 20 minuter.",
+        "Fräs chorizon i olivolja i 2 minuter, tillsätt sedan lök, vitlök och paprika och fräs mjukt i 5 minuter.",
+        "Tillsätt paprikapulver, potatis, krossade tomater och buljongtärningen upplöst i 1,5 liter vatten och låt sjuda under lock i 20 minuter.",
         "Tillsätt avrunna kikärtor och färsk spenat, koka i 5 minuter och salta och peppra.",
         "Servera med finhackad persilja."
       ]
@@ -3800,9 +3800,9 @@
     "soupe-boulettes-dinde-boulgour": {
       "title": "Soppa med kalkonfärsbullar, bulgur och grönsaker",
       "steps": [
-        "Finhacka skivad kalkonfilé, skiva löken, skär moroten och zucchinin i små tärningar. Låt bulguren svälla i en skål med varmt vatten.",
-        "Blanda den finhackade kalkonen, det avrunna bulguret, ägg, ströbröd, hälften av den hackade persiljan, salt och peppar, och forma små bollar.",
-        "Koka upp 1,5 liter vatten med buljongarna, tomatpuré, moroten och löken tills det sjuder, tillsätt sedan köttbullarna och koka i 10 minuter.",
+        "Finhacka kalkonfilén, skiva löken och skär moroten och zucchinin i små tärningar. Låt bulguren svälla i en skål med varmt vatten.",
+        "Blanda den finhackade kalkonen, den avrunna bulgurn, ägget, ströbrödet, hälften av den hackade persiljan, salt och peppar och forma små bollar.",
+        "Koka upp 1,5 liter vatten med buljongtärningarna, tomatpurén, moroten och löken så att det sjuder, tillsätt sedan bollarna och koka i 10 minuter.",
         "Tillsätt zucchinin och provencalska örter, låt sjuda i 5 minuter.",
         "Servera strödd med resten av den hackade persiljan."
       ]
@@ -3811,8 +3811,8 @@
       "title": "Tortillasoppa med kyckling, majs och avokado",
       "steps": [
         "Skär kycklingfilén i tunna strimlor, skiva löken, hacka vitlöken och skär tortillabröden i remsor.",
-        "Bryn kycklingstrimlorna i olja tillsammans med löken och vitlöken i 5 minuter, tillsätt sedan spiskummin och paprika.",
-        "Häll i krossade tomater, avrunnen majs och buljongarna upplösta i 1,5 liter vatten, salta och låt sjuda i 15 minuter.",
+        "Bryn kycklingstrimlorna i olja tillsammans med löken och vitlöken i 5 minuter, tillsätt sedan spiskummin och paprikapulver.",
+        "Häll i krossade tomater, avrunnen majs och buljongtärningarna upplösta i 1,5 liter vatten, salta och låt sjuda i 15 minuter.",
         "Lägg tortillaremsorna på en plåt och rosta dem i ugnen i 8 minuter.",
         "Skär avokadon i tärningar och pressa över limejuice. Servera soppan med tortillaremsorna, avokadon, hackad färsk koriander och riven ost."
       ]
@@ -3822,7 +3822,7 @@
       "steps": [
         "Koka äggen i kokande vatten i 6 minuter, kyl dem sedan i kallt vatten och skala dem.",
         "Fräs hackad vitlök, riven färsk ingefära och skivade champinjoner i sesamolja i 5 minuter.",
-        "Häll i 1,5 liter vatten, buljongarna och sojasåsen, koka upp, tillsätt tunt skuren salladslök och färsk spenat, låt koka i 3 minuter.",
+        "Häll i 1,5 liter vatten, buljongtärningarna och sojasåsen, koka upp, tillsätt skivad salladslök och färsk spenat och koka i 3 minuter.",
         "Tillsätt nudlarna och koka i cirka 4 minuter enligt anvisningarna på paketet.",
         "Halvera äggen, fördela dem i skålarna med soppan och strö över sesamfrön."
       ]
@@ -3832,7 +3832,7 @@
       "steps": [
         "Skiva löken, skär zucchinin i tärningar, dela de gröna bönorna i bitar och halvera körsbärstomaterna.",
         "Fräs löken och hackad vitlök i olivolja i 4 minuter.",
-        "Häll i 1,5 liter vatten med buljongarna, koka upp, tillsätt de gröna bönorna och zucchinin och koka i 8 minuter.",
+        "Häll i 1,5 liter vatten med buljongtärningarna, koka upp, tillsätt de gröna bönorna och zucchinin och koka i 8 minuter.",
         "Tillsätt gnocchi och körsbärstomater och koka i 3 minuter, tills gnocchin flyter upp till ytan.",
         "Ta av från värmen, rör i pesto, salta, peppra och servera med riven parmesan."
       ]
@@ -3841,8 +3841,8 @@
       "title": "Ärtsoppa med mynta",
       "steps": [
         "Fräs skivad lök i olivolja tills den blir genomskinlig.",
-        "Tillsätt potatisen skuren i tärningar, den smulade buljongen och 1 liter varmt vatten, låt sedan koka under lock.",
-        "Tillsätt frysta ärtorna och fortsätt koka i 5 minuter.",
+        "Tillsätt potatisen i tärningar, den smulade buljongtärningen och 1 liter varmt vatten och låt sedan koka under lock.",
+        "Tillsätt de frysta ärtorna och fortsätt koka i 5 minuter.",
         "Mixa slätt tillsammans med myntablad, smaka av med salt och peppar och servera varm."
       ]
     },
@@ -3865,7 +3865,7 @@
       ]
     },
     "courgettes-dorees-feta-menthe": {
-      "title": "Gyldna zucchini med feta och mynta",
+      "title": "Gyllene zucchini med feta och mynta",
       "steps": [
         "Skär zucchinin i skivor på 5 mm och bryn dem i olivolja i stekpanna, 3 minuter per sida.",
         "Lägg zucchinin i ett fat, ringla över citronsaft, salta och peppra.",
@@ -3877,7 +3877,7 @@
       "title": "Smördegsbitar med körsbärstomat och mozzarella",
       "steps": [
         "Sätt ugnen på 200 °C och rulla ut smördegen på en plåt täckt med bakpapper.",
-        "Bred senap på degen, lägg på tomaterna halverade och smulad mozzarella, krydda med salt, peppar och provencalska örter. Skär degen i 8 kvadrater.",
+        "Bred senap på degen, lägg på de halverade tomaterna och den smulade mozzarellan och krydda med salt, peppar och provencalska örter. Skär degen i 8 kvadrater.",
         "Sätt in i ugnen och grädda tills kanterna är väl gyllene.",
         "Låt svalna 5 minuter, strö över hackad basilika och servera."
       ]
@@ -3901,7 +3901,7 @@
       ]
     },
     "choux-bruxelles-roties-miel-noix": {
-      "title": "Rostade brysselkål med honung och nötter",
+      "title": "Rostad brysselkål med honung och nötter",
       "steps": [
         "Sätt ugnen på 200 °C, halvera brysselkålen och lägg dem på en plåt med olja, salt och peppar.",
         "Sätt in i ugnen och rosta tills de är väl gyllene och mjuka.",
@@ -3915,7 +3915,7 @@
         "Smält smöret i en stekpanna, strö över sockret och fräs endivhalvorna i 5 minuter.",
         "Tillsätt apelsinjuice, skalade apelsinklyftor, salt och peppar, täck över och brässera på svag värme.",
         "Ta av locket och låt vätskan karamellisera i 5 minuter.",
-        "Servera varm, ringla över sin sky."
+        "Servera varma med skyn hälld över."
       ]
     },
     "poireaux-vinaigrette-oeufs-durs": {
@@ -3938,7 +3938,7 @@
       ]
     },
     "tartelettes-epinards-ciboulette": {
-      "title": "Vårliga pajer med färsk spenat och gräslök",
+      "title": "Vårliga småpajer med färsk spenat och gräslök",
       "steps": [
         "Fräs den färska spenaten i en het stekpanna i 3 minuter, låt den rinna av och hacka den.",
         "Sätt ugnen på 180 °C och klä fyra små formar med pajdeg.",
@@ -3956,17 +3956,17 @@
       ]
     },
     "tartinade-haricots-blancs-citron-persil": {
-      "title": "Kräm på konserverade vita bönor med citron och persilja",
+      "title": "Vit bönröra med citron och persilja",
       "steps": [
-        "Låt de konserverade vita bönorna rinna av och skölj dem, mixa dem sedan med skalad vitlök, citronsaft, olivolja och spiskummin.",
+        "Låt de vita bönorna rinna av och skölj dem, mixa dem sedan med skalad vitlök, citronsaft, olivolja och spiskummin.",
         "Salta, peppra och mixa vidare tills du får en krämig konsistens.",
         "Tillsätt hackad persilja, blanda och servera väl kyld."
       ]
     },
     "rillettes-sardines-citron-ciboulette": {
-      "title": "Sardiner på burk med citron och gräslök",
+      "title": "Sardinröra med citron och gräslök",
       "steps": [
-        "Mosa avrunna sardiner på burk med mjukt smör och citronsaft med en gaffel.",
+        "Mosa de avrunna sardinerna med det mjuka smöret och citronsaften med en gaffel.",
         "Tillsätt finhackad gräslök, salta lätt, peppra och blanda.",
         "Ställ kallt för att låta smakerna utvecklas.",
         "Servera på tunna skivor eller i en skål med en citronskiva."
@@ -4008,10 +4008,10 @@
       ]
     },
     "tartines-olives-anchois-toasts": {
-      "title": "Oliver och ansjovisröra på toasts",
+      "title": "Oliv- och ansjovisröra på toast",
       "steps": [
         "Sätt ugnen på 200 °C och skär baguetten i sneda skivor.",
-        "Mixa urkärnade oliver, ansjovisfiléer som är avrunna, skalad vitlök och olivolja till en grov pasta.",
+        "Mixa urkärnade oliver, avrunna ansjovisfiléer, skalad vitlök och olivolja till en grov pasta.",
         "Tillsätt oregano och en nypa peppar och blanda.",
         "Lägg baguetteskivorna på en plåt och grilla i 5 minuter i ugnen.",
         "Bred röran på toastsen medan de fortfarande är varma och servera genast."
@@ -4031,12 +4031,12 @@
       "steps": [
         "Sätt ugnen på 200 °C, dela sötpotatisarna på längden, pensla med 1 msk olivolja och lägg med snittytan nedåt.",
         "Baka i 40 minuter tills köttet är mjukt, skrapa sedan ur det med en sked.",
-        "Mixa sötpotatisköttet med sesampasta, citronsaft, skalad vitlök, paprika, salt, peppar och den andra matskeden olivolja.",
+        "Mixa sötpotatisköttet med sesampasta, citronsaft, skalad vitlök, paprikapulver, salt, peppar och den andra matskeden olivolja.",
         "Servera ljummen eller kall."
       ]
     },
     "beignets-crevettes-coco-citron-vert": {
-      "title": "Räkbiffar med riven kokos och lime",
+      "title": "Räkfritters med riven kokos och lime",
       "steps": [
         "Hacka grovt skalade räkor och skär i små bitar.",
         "Blanda mjöl, ägg, mjölk, rivet skal och saft från lime, riven kokos, riven färsk ingefära, chili, salt och räkorna.",
@@ -4047,7 +4047,7 @@
     "tartinade-feves-menthe-citron": {
       "title": "Bondbönsröra med mynta och citron",
       "steps": [
-        "Skölj konserverade bondbönor och mixa med skalad vitlök, citronsaft, hälften av myntabladen och olivolja.",
+        "Skölj de avrunna bondbönorna och mixa dem med skalad vitlök, citronsaft, hälften av myntabladen och olivolja.",
         "Tillsätt spiskummin, salta, peppra och mixa till en len konsistens.",
         "Rosta skivor av lantbröd i en torr panna, 2 minuter per sida.",
         "Bred röran på brödet och toppa med resterande fintskuren mynta."
@@ -4068,7 +4068,7 @@
         "Sätt ugnen på 180 °C och smörj en pajform.",
         "Vispa äggen med socker, tillsätt mjöl och vaniljsocker och rör sedan i mjölken lite i taget.",
         "Sprid ut urkärnade katrinplommon i formen, häll smeten över och grädda.",
-        "Låt svalna något innan du stjälper upp eller serverar ljum."
+        "Låt svalna något innan du stjälper upp den eller serverar den ljummen."
       ]
     },
     "creme-citron-legere": {
@@ -4133,7 +4133,7 @@
         "Tillsätt ägg och mjölk tills du får en slät smet, låt den sedan vila.",
         "Skala äpplena, skär dem i tunna skivor och doppa dem i smeten.",
         "Fritera skivorna i olja uppvärmd till cirka 170 °C, 3 minuter per sida.",
-        "Låt rinna av på hushållspapper och rulla fritters i resten av sockret."
+        "Låt rinna av på hushållspapper och rulla fritterna i resten av sockret."
       ]
     },
     "tarte-chocolat-framboises": {
@@ -4215,7 +4215,7 @@
         "Mixa de tinade hallonen med 30 g socker och passera purén genom en sil för att ta bort kärnorna.",
         "Vispa den kalla flytande grädden med mascarpone, resterande socker och vaniljsocker tills den håller formen.",
         "Vänd försiktigt in hallonpurén i grädden så att det bildas marmorerade mönster.",
-        "Häll smeten i en filmad brödform och frys minst 6 timmar före urtagning."
+        "Häll smeten i en brödform klädd med plastfolie och frys i minst 6 timmar innan du tar ur den."
       ]
     },
     "sorbet-mangue-citron-vert": {
@@ -4252,7 +4252,7 @@
         "Vispa mascarpone med kvarg, 60 g socker och citronsaft tills du får en slät kräm.",
         "Vispa den kalla flytande grädden till vispgrädde med resten av sockret och vänd försiktigt ner den i smeten.",
         "Häll krämen över kexbotten, jämna till och kyl i 4 timmar.",
-        "Värm upp de upptinade bären med lite socker i 5 minuter, låt svalna och häll kompott över cheesecaken vid servering."
+        "Värm upp de upptinade bären med lite socker i 5 minuter, låt svalna och häll dem över cheesecaken vid servering."
       ]
     },
     "nice-cream-banane-cacao": {
@@ -4277,7 +4277,7 @@
         "Skala äpplena, tärna dem och fräs dem i en panna med smör, socker och kanel i 8 minuter.",
         "Låt fyllningen svalna 10 minuter, rulla sedan ut smördegen och skär den i fyra kvadrater.",
         "Lägg en sked fyllning i mitten av varje kvadrat, vik ihop till en triangel och förslut kanterna med en gaffel.",
-        "Pensla med uppvispat ägg och grädda i 200 °C i 20 minuter tills flarnen är gyllenbruna."
+        "Pensla med uppvispad äggula och grädda i 200 °C i 20 minuter tills fickorna är gyllenbruna."
       ]
     },
     "wraps-oeuf-epinards-fromage": {
@@ -4320,7 +4320,7 @@
     "galettes-patate-douce-oeuf": {
       "title": "Sötpotatisbiffar med stekt ägg",
       "steps": [
-        "Riv sötpotatisen och löken, pressa ur överflödig vätska och blanda med paprika, salt och peppar.",
+        "Riv sötpotatisen och löken, pressa ur överflödig vätska och blanda med paprikapulver, salt och peppar.",
         "Forma fyra biffar och pressa ihop dem ordentligt, stek dem sedan 5 minuter per sida i het olja.",
         "Knäck ett ägg på varje biff, täck och stek i 4 minuter tills äggvitan är klar.",
         "Strö över finhackad gräslök och servera genast."
@@ -4579,15 +4579,15 @@
         "Skär fläskkarrén och sidfläsket i tärningar, låt dem ligga 30 minuter i frysen så att de blir mycket kalla och mal dem med en mellangrov skiva.",
         "Blanda köttfärsen med salt, peppar, muskot och den skalade, krossade vitlöken och knåda för hand tills smeten är jämn och klibbig.",
         "Låt vila 1 timme i kylen och smaka av en liten stekt kula för att justera kryddningen.",
-        "Skölj grisbenet under kallt vatten, trä det på korvstoppningens pip, fyll utan att packa för hårt och snurra av var 12:e cm för att forma korvarna.",
+        "Skölj svinfjälstret under kallt vatten, trä det på korvstoppningens pip, fyll utan att packa för hårt och snurra av var 12:e cm för att forma korvarna.",
         "Sticka hål på luftbubblor med en nål, förvara 3 dagar i kylen eller frys in och stek igenom till 70 °C innan servering."
       ]
     },
     "merguez-maison": {
       "title": "Hemgjord merguez med lamm och harissa",
       "steps": [
-        "Skär lammbogen och nötkötten i tärningar, låt dem ligga 30 minuter i frysen och mal dem med en mellangrov skiva.",
-        "Krossa korianderfröna och blanda dem med köttet tillsammans med harissa, spiskummin, paprika, skalad och krossad vitlök och salt. Knåda tills smeten är jämn och låt vila 1 timme i kylen.",
+        "Skär lammbogen och nötbogen i tärningar, låt dem ligga 30 minuter i frysen och mal dem med en mellangrov skiva.",
+        "Krossa korianderfröna och blanda dem med köttet tillsammans med harissa, spiskummin, paprikapulver, skalad och krossad vitlök och salt. Knåda tills smeten är jämn och låt vila 1 timme i kylen.",
         "Skölj fårtarmen under kallt vatten, trä den på korvstoppningens pip, fyll utan att packa för hårt och snurra av var 12:e cm för att forma merguezen.",
         "Sticka hål på luftbubblor och förvara 3 dagar i kylen eller frys in.",
         "Stek i panna eller på grillen i 10 till 12 minuter och vänd dem tills de är genomstekta (70 °C)."
@@ -4596,7 +4596,7 @@
     "steak-hache-maison": {
       "title": "Hemgjorda hamburgare av nötkött",
       "steps": [
-        "Skär nötkötten i mycket kalla tärningar och mal dem med en mellangrov skiva, mixa inte så att strukturen bevaras.",
+        "Skär nötbogen i mycket kalla tärningar och mal dem med en mellangrov skiva, mixa inte så att strukturen bevaras.",
         "Tillsätt saltet och blanda lätt med fingertopparna utan att arbeta köttet för mycket.",
         "Forma 4 biffar på cirka 2 cm tjocklek och låt dem vila 15 minuter i kylen så att de håller ihop.",
         "Peppra precis före tillagning och stek i en mycket het panna 3 till 4 minuter på varje sida tills de är genomstekta (70 °C)."
@@ -4704,7 +4704,7 @@
       ]
     },
     "pate-a-gyoza-maison": {
-      "title": "Hemgjort gyozadeg",
+      "title": "Hemgjord gyozadeg",
       "steps": [
         "Blanda mjöl och salt, häll i 1,5 dl hett vatten och knåda i 8 minuter till en len och smidig deg.",
         "Täck degen och låt den vila i 30 minuter.",
@@ -4734,7 +4734,7 @@
       "title": "Hemgjord naturlig surdegsstartare",
       "steps": [
         "Dag 1: blanda 50 g fullkornsmjöl med 5 cl klorfritt vatten i en stor ren burk, täck utan att stänga helt och låt stå i 24 timmar på 24-26 °C. För en livligare start, byt ut hälften av fullkornsmjölet mot rågmjöl den första dagen.",
-        "Dag 2 till 7: slänga varje dag hälften av blandningen, tillsätt sedan 50 g fullkornsmjöl och 5 cl vatten, rör om och täck igen.",
+        "Dag 2 till 7: släng varje dag hälften av blandningen, tillsätt sedan 50 g fullkornsmjöl och 5 cl vatten, rör om och täck igen.",
         "Startaren är klar när den fördubblas i volym 4 till 8 timmar efter matningen, med många bubblor och en behaglig syrlig doft. Om mögel syns på ytan eller doften är härsken ska du slänga den och börja om.",
         "Förvara startaren i kylskåp i en löst stängd burk och mata den en gång i veckan."
       ]
@@ -4763,7 +4763,7 @@
     "pain-sans-gluten-maison": {
       "title": "Hemgjort glutenfritt bröd",
       "steps": [
-        "Blanda risjmjöl, tapiokastärkelse, psyllium, jäst, socker och salt i en bunke.",
+        "Blanda rismjöl, tapiokastärkelse, psyllium, jäst, socker och salt i en bunke.",
         "Tillsätt olivolja och 4 dl ljummet vatten, blanda i 3 minuter till en tjock, kladdig smet och låt stå i 10 minuter så att psylliumet sväller.",
         "Häll smeten i en smord brödform, jämna till ytan med en blöt slickepott och låt jäsa i 1 timme under duk tills den har vuxit en tredjedel.",
         "Grädda i 45 minuter i ugnen på 200 °C och låt sedan svalna helt på ett galler innan du skär upp brödet."
@@ -4776,7 +4776,7 @@
         "Tillsätt mjöl och salt, knåda i 8 minuter, täck över och låt jäsa i 1 timme tills degen har dubblats i volym.",
         "Kavla ut degen till 2 cm tjocklek, stansa ut 8 rundlar på 8 cm, rulla dem i polentan och låt jäsa i 30 minuter.",
         "Stek muffinsen i en torr stekpanna på låg värme, cirka 5 minuter på varje sida, tills de är gyllene.",
-        "Grädda klart i 8 minuter i ugnen på 180 °C så att insidan blir genomstekt, öppna sedan med en gaffel och rosta före servering."
+        "Grädda klart i 8 minuter i ugnen på 180 °C så att insidan blir genomgräddad, öppna sedan med en gaffel och rosta före servering."
       ]
     },
     "chapelure-maison": {
@@ -6019,7 +6019,7 @@
       "title": "Fransk taco med kyckling och ostsås",
       "steps": [
         "Skär potatisen i tunna pommes frites, blanda med 2 skedar olja och lite salt och baka i 25 minuter i ugnen på 220 °C.",
-        "Skär kycklingen i strimlor, krydda med paprika, spiskummin, salt och peppar och stek i 8 minuter i pannan med resten av oljan.",
+        "Skär kycklingen i strimlor, krydda med paprikapulver, spiskummin, salt och peppar och stek i 8 minuter i pannan med resten av oljan.",
         "Värm grädde och mjölk, tillsätt riven cheddar och emmentaler och rör i 4 minuter tills såsen är slät.",
         "Bred lite sås mitt på varje stor tortilla, lägg på kyckling, pommes frites och mer sås och vik in kanterna till ett slutet paket.",
         "Stek tacon med vikningen nedåt i en torr panna i 3 minuter per sida och tryck till med en stekspade. Servera direkt."
@@ -6029,7 +6029,7 @@
       "title": "Hemgjorda kycklingtenders",
       "steps": [
         "Skär kycklingen i långa strimlor och marinera dem i 20 minuter i mjölken med saften från en halv citron och en nypa salt.",
-        "Ställ fram tre tallrikar: mjöl med paprika, salt och peppar, uppvispade ägg och ströbröd blandat med krossade majsflingor.",
+        "Ställ fram tre tallrikar: mjöl med paprikapulver, salt och peppar, uppvispade ägg och ströbröd blandat med krossade majsflingor.",
         "Låt strimlorna rinna av och vänd dem i mjöl, sedan ägg och sist strömixen, tryck till ordentligt.",
         "Hetta upp oljan till 170 °C och fritera tendersen i omgångar i 4 till 5 minuter tills de är gyllene och genomstekta.",
         "Låt rinna av på hushållspapper och servera med pommes frites och valfri sås."
@@ -6039,7 +6039,7 @@
       "title": "Krispig kyckling i snackbarstil med ris och ostsås",
       "steps": [
         "Koka riset i 12 minuter i en stor kastrull med saltat vatten och häll av.",
-        "Skär kycklingen i munsbitar, vänd dem i mjöl blandat med majsstärkelse, paprika, salt och peppar, sedan i uppvispat ägg och ströbröd.",
+        "Skär kycklingen i munsbitar, vänd dem i mjöl blandat med majsstärkelse, paprikapulver, salt och peppar, sedan i uppvispat ägg och ströbröd.",
         "Fritera bitarna i omgångar i olja på 175 °C i 5 minuter tills de är riktigt krispiga och låt rinna av.",
         "Smält cheddarn i grädden i 4 minuter på låg värme under omrörning. Blanda majonnäs och harissa till den starka såsen.",
         "Servera i skålar: ris, kycklingbitar, varm ostsås och en ringel stark sås."
@@ -6070,7 +6070,7 @@
       "steps": [
         "Tvätta potatisen utan att skala och skär varje potatis i 8 klyftor på längden.",
         "Förkoka i 5 minuter i saltat kokande vatten, häll av och torka på en handduk.",
-        "Blanda mjöl, paprika, chili, örter, salt och peppar och vänd klyftorna i blandningen.",
+        "Blanda mjöl, paprikapulver, chili, örter, salt och peppar och vänd klyftorna i blandningen.",
         "Fritera i olja på 170 °C i 6 till 7 minuter tills de är gyllene och krispiga.",
         "Låt rinna av på hushållspapper och servera varma med en dippsås."
       ]
@@ -6126,7 +6126,7 @@
     "pizza-kebab-sauce-blanche": {
       "title": "Kebabpizza med vit sås",
       "steps": [
-        "Skär kycklingen i tunna strimlor och blanda med en halv yoghurt, paprika, spiskummin, en pressad vitlöksklyfta, salt och peppar. Marinera i 20 minuter.",
+        "Skär kycklingen i tunna strimlor och blanda med en halv yoghurt, paprikapulver, spiskummin, en pressad vitlöksklyfta, salt och peppar. Marinera i 20 minuter.",
         "Bryn kycklingen på hög värme i oljan i 6 minuter tills den är väl stekt.",
         "Bred tomatcoulisen på bottnarna och lägg på mozzarella, kyckling och tunt skivad rödlök.",
         "Grädda i 10 till 12 minuter i ugnen på 250 °C.",
@@ -6147,7 +6147,7 @@
     "fricadelles-maison": {
       "title": "Hemgjorda frikadeller",
       "steps": [
-        "Blanda ströbröd och mjölk och tillsätt köttfärsen, ägget, mycket finhackad lök, muskot, paprika, salt och peppar. Arbeta till en jämn smet.",
+        "Blanda ströbröd och mjölk och tillsätt köttfärsen, ägget, mycket finhackad lök, muskot, paprikapulver, salt och peppar. Arbeta till en jämn smet.",
         "Forma med blöta händer 8 rullar som är 2 cm tjocka och cirka 18 cm långa.",
         "Pochera dem i 10 minuter i en stor kastrull med sjudande vatten utan att det kokar.",
         "Låt rinna av och svalna i 10 minuter på ett galler så att de stelnar.",
@@ -6166,7 +6166,7 @@
     "ailes-poulet-epicees-maison": {
       "title": "Kryddiga kycklingvingar i ugn",
       "steps": [
-        "Blanda vingarna med paprika, pressad vitlök, salt, peppar och olja och låt stå i 20 minuter.",
+        "Blanda vingarna med paprikapulver, pressad vitlök, salt, peppar och olja och låt stå i 20 minuter.",
         "Lägg dem på en plåt med bakplåtspapper och baka i 30 minuter på 220 °C, vänd efter halva tiden.",
         "Blanda under tiden ketchup, honung, sojasås och harissa i en stor skål.",
         "Vänd vingarna i såsen, lägg tillbaka dem på plåten och baka 10 minuter till så att de blir glaserade.",
@@ -6174,7 +6174,7 @@
       ]
     },
     "hot-dog-maison": {
-      "title": "Hemgjorda varmkorvar med smörfrästa lökar",
+      "title": "Hemgjorda varmkorvar med smörfräst lök",
       "steps": [
         "Skiva löken och fräs den långsamt i smöret med en nypa salt i 15 minuter tills den är gyllene.",
         "Stick hål på korvarna och bryn dem på medelvärme i oljan i en annan panna i 12 minuter, vänd ofta.",
@@ -6197,7 +6197,7 @@
       "title": "Lökringar",
       "steps": [
         "Skär löken i 1 cm tjocka skivor och dela upp ringarna. Vänd dem i 2 skedar mjöl.",
-        "Vispa resten av mjölet med majsstärkelse, bakpulver, paprika, salt och iskallt kolsyrat vatten till en tjock smet.",
+        "Vispa resten av mjölet med majsstärkelse, bakpulver, paprikapulver, salt och iskallt kolsyrat vatten till en tjock smet.",
         "Doppa ringarna i smeten, låt rinna av och vänd dem i ströbröd.",
         "Fritera i olja på 180 °C i omgångar i 2 till 3 minuter tills de är gyllene.",
         "Låt rinna av på hushållspapper, salta lätt och servera direkt med en sås."
@@ -6225,7 +6225,7 @@
       "title": "Hemgjord ketchup",
       "steps": [
         "Skär tomaterna i bitar och hacka löken och vitlöken.",
-        "Lägg dem i en kastrull med tomatpuré, paprika, kanel, kryddnejlika och salt och låt sjuda i 40 minuter, rör om då och då.",
+        "Lägg dem i en kastrull med tomatpuré, paprikapulver, kanel, kryddnejlika och salt och låt sjuda i 40 minuter, rör om då och då.",
         "Ta bort kryddnejlikorna, mixa slätt och passera genom en sil för att få bort skal och kärnor.",
         "Häll tillbaka i kastrullen med farinsocker, vinäger och peppar och reducera i 25 minuter på låg värme under omrörning tills den är tjock.",
         "Häll het på rena burkar, låt svalna och förvara i kylen i 2 veckor."
@@ -6235,7 +6235,7 @@
       "title": "Hemgjord barbecuesås",
       "steps": [
         "Finhacka löken och vitlöken och fräs dem i oljan i 5 minuter utan att de får färg.",
-        "Tillsätt ketchup, vinäger, farinsocker, honung, sojasås, senap, paprika och peppar.",
+        "Tillsätt ketchup, vinäger, farinsocker, honung, sojasås, senap, paprikapulver och peppar.",
         "Låt sjuda i 20 minuter på låg värme under omrörning tills såsen är tjock och blank.",
         "Mixa till en slät sås, låt svalna och förvara i en burk i kylen i 2 veckor."
       ]
@@ -6273,7 +6273,7 @@
       ]
     },
     "croquembouche-choux-caramel": {
-      "title": "Croquembouche, petit-chou-torn med karamell",
+      "title": "Croquembouche, petit-choux-torn med karamell",
       "steps": [
         "Sätt ugnen på 180 °C. Koka upp 160 ml vatten med smöret och saltet, tillsätt allt mjöl på en gång och rör tills degen släpper från kastrullen.",
         "Ta från värmen, rör ner 3 ägg ett i taget, spritsa 24 små petit-chouer på 3 cm på en plåt och grädda i 25 minuter utan att öppna ugnen.",
@@ -6406,7 +6406,7 @@
       ]
     },
     "pains-suisses-maison": {
-      "title": "Hemgjorda pains suisses (wienerbröd med vaniljkräm och chokladbitar)",
+      "title": "Hemgjorda pains suisses (schweiziska brioches med vaniljkräm och chokladbitar)",
       "steps": [
         "Värm mjölken med vaniljen. Vispa 2 ägg med sockret och majsstärkelsen, häll i den varma mjölken, koka i 2 minuter under vispning tills den tjocknar, täck med plastfolie mot ytan och låt svalna.",
         "Kavla ut croissantdegen till en rektangel på 30 gånger 48 cm och skär den i 12 remsor på 8 gånger 15 cm.",
@@ -6497,7 +6497,7 @@
       ]
     },
     "parfait-glace-au-cafe": {
-      "title": "Glaserad kaffeparfait",
+      "title": "Fryst kaffeparfait",
       "steps": [
         "Lös upp snabbkaffet i en matsked varmt vatten och låt svalna.",
         "Koka sockret med 40 ml vatten i en liten kastrull till 118 °C, cirka 5 minuter.",
@@ -6530,7 +6530,7 @@
         "Lägg försiktigt ner äggen i en kastrull med kokande vatten och koka dem i 10 minuter.",
         "Kyl dem i isvatten, skala dem och dela dem på längden.",
         "Lägg några salladsblad på varje tallrik och placera 4 äggahalvor ovanpå med snittytan nedåt. Salta lätt.",
-        "Täck varje äggahalva med majonnäs, pudra över en nypa paprika och strö över klippt gräslök."
+        "Täck varje äggahalva med majonnäs, pudra över en nypa paprikapulver och strö över klippt gräslök."
       ]
     },
     "terrine-de-legumes": {
@@ -6765,7 +6765,7 @@
       ]
     },
     "saumon-a-l-oseille": {
-      "title": "Lax med syrsås",
+      "title": "Lax med ängssyrasås",
       "steps": [
         "Koka riset i 18 minuter i saltat vatten. Skölj syran, ta bort stjälkarna och skär den i tunna strimlor. Hacka schalottenlöken.",
         "Skär laxen i 4 bitar eller skivor, salta och peppra.",
@@ -7970,7 +7970,7 @@
       ]
     },
     "salade-fruits-fromage-blanc-vanille": {
-      "title": "Fruktsallad med vaniljfärskost",
+      "title": "Fruktsallad med vaniljkvarg",
       "steps": [
         "Skala päronen och kiwifrukterna och skär dem i små tärningar.",
         "Skär jordgubbarna i bitar och blanda dem med päron och kiwi.",
@@ -8024,7 +8024,7 @@
       ]
     },
     "salade-fruits-sirop-the-vert-miel": {
-      "title": "Fruktsallad med grönt tésirap och honung",
+      "title": "Fruktsallad med sirap på grönt te och honung",
       "steps": [
         "Låt det gröna tét dra i 3 minuter i 300 ml varmt, inte kokande, vatten, sila och lös upp honungen i det.",
         "Låt sirapen svalna i 30 minuter i rumstemperatur och ställ den sedan kallt.",
@@ -8159,7 +8159,7 @@
       ]
     },
     "salade-fruits-rouges-pasteque": {
-      "title": "Fruktsallad med röda frukter och vattenmelon",
+      "title": "Fruktsallad med röda bär och vattenmelon",
       "steps": [
         "Skär vattenmelonen i kuber och ta bort kärnorna.",
         "Dela jordgubbarna i fjärdedelar.",
@@ -8218,18 +8218,18 @@
     "poulet-filet": "Kycklingfilé",
     "cuisse-poulet": "Kycklinglår",
     "boeuf-hache": "Nötfärs",
-    "boeuf-paleron": "Biff (grytbitar)",
+    "boeuf-paleron": "Grytbitar av nötkött",
     "porc-filet": "Fläskytterfilé",
     "saucisse": "Fläskkorv",
     "lardons": "Bacontärningar",
     "jambon-blanc": "Skivad kokt skinka",
     "chorizo": "Chorizo",
     "dinde-escalope": "Skivad kalkonfilé",
-    "agneau": "Lammstek (bog)",
+    "agneau": "Lammbog",
     "saumon": "Laxfilé",
     "saumon-fume": "Rökt lax",
     "cabillaud": "Torskrygg",
-    "colin": "Koljafilé",
+    "colin": "Kummelfilé",
     "thon-conserve": "Tonfisk på burk",
     "sardine": "Sardiner på burk",
     "oeuf": "Ägg",
@@ -8252,7 +8252,7 @@
     "riz": "Ris",
     "pates": "Pasta",
     "pates-lasagne": "Lasagneplattor",
-    "semoule": "Gryn",
+    "semoule": "Mannagryn",
     "boulgour": "Bulgur",
     "quinoa": "Quinoa",
     "lentilles": "Linser",
@@ -8271,7 +8271,7 @@
     "noix": "Nötter",
     "cacahuete": "Jordnötter",
     "nouilles": "Äggnudlar",
-    "nouilles-riz": "Risbandsnudlar",
+    "nouilles-riz": "Risvermicelli",
     "gnocchi": "Gnocchi",
     "chapelure": "Ströbröd",
     "tahini": "Sesampasta",
@@ -8285,7 +8285,7 @@
     "bouillon": "Buljong (tärning)",
     "sel": "Salt",
     "poivre": "Peppar",
-    "paprika": "Paprika",
+    "paprika": "Paprikapulver",
     "cumin": "Spiskummin",
     "curry": "Curry",
     "cannelle": "Kanel",
@@ -8310,7 +8310,7 @@
     "ananas": "Ananas",
     "oignon-nouveau": "Salladslök",
     "germes-soja": "Mungböngroddar",
-    "boeuf-rumsteck": "Rostbiff av nötkött",
+    "boeuf-rumsteck": "Rumpstek av nötkött",
     "abricot-sec": "Torkade aprikoser",
     "raisins-secs": "Russin",
     "amande-poudre": "Mandelmjöl",
@@ -8318,7 +8318,7 @@
     "pistache": "Pistagenötter",
     "noix-coco-rapee": "Riven kokos",
     "beurre-cacahuete": "Jordnötssmör",
-    "feuille-brick": "Filodeg",
+    "feuille-brick": "Brickdeg",
     "galette-riz": "Rispapper",
     "haricots-blancs": "Konserverade vita bönor",
     "feves": "Konserverade bondbönor",
@@ -8346,7 +8346,7 @@
     "vin-rouge": "Rödvin",
     "biere": "Ljus öl",
     "cidre": "Torr cider",
-    "veau": "Kalvgryta",
+    "veau": "Grytbitar av kalv",
     "lapin": "Kanin i bitar",
     "cuisse-canard": "Anklår",
     "porc-echine": "Fläskkarré",
@@ -8418,8 +8418,8 @@
     "figue": "Fikon",
     "filet-bar": "Havsabborrfilé",
     "dorade": "Havsbrasefilé",
-    "lieu-noir": "Kolja (sejfilé)",
-    "merlu": "Kolmulefilé",
+    "lieu-noir": "Sejfilé",
+    "merlu": "Kummelfilé",
     "sole": "Tungfilé",
     "framboise": "Hallon",
     "fruit-passion": "Passionsfrukt",
@@ -8688,7 +8688,7 @@
     "graisse-canard": "Ankfett",
     "homard": "Hummer",
     "lotte": "Marulk (stjärt)",
-    "oseille": "Syra",
+    "oseille": "Ängssyra",
     "rognons-veau": "Kalvnjure",
     "andouillette": "Andouillette (fransk innanmätskorv)",
     "crozets": "Crozets (små fyrkantiga pastabitar från Savojen)",

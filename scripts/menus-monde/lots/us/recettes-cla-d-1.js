@@ -82,7 +82,7 @@ module.exports = [
         "Chicken and waffles, friterad kyckling på våfflor med lönnsirap",
         "Skär kycklingen i strimlor och marinera 30 minuter i kylen i 2 dl mjölk med citronsaften och hälften av saltet.",
         "Vispa en våffelsmet av 250 g mjöl, bakpulver, socker, ägg, resten av mjölken och smält smör.",
-        "Vänd den avrunna kycklingen i resten av mjölet med paprika, peppar och resten av saltet och fritera 8 minuter i oljan vid 170 °C tills den är genomstekt.",
+        "Vänd den avrunna kycklingen i resten av mjölet med paprikapulver, peppar och resten av saltet och fritera 8 minuter i oljan vid 170 °C tills den är genomstekt.",
         "Grädda våfflorna i våffeljärnet, cirka 5 minuter styck, och servera kycklingen ovanpå med lönnsirap."
       ],
       "ru": [
@@ -187,14 +187,14 @@ module.exports = [
       ],
       "nl": [
         "Po’ boy met gefrituurde garnalen uit New Orleans",
-        "Pel de garnalen en meng het maismeel, paprikapoeder, chili en zout.",
-        "Haal de garnalen door de bloem, dan door het geklopte ei en ten slotte door het maismengsel.",
+        "Pel de garnalen en meng het maïsmeel, paprikapoeder, chili en zout.",
+        "Haal de garnalen door de bloem, dan door het geklopte ei en ten slotte door het maïsmengsel.",
         "Frituur ze 3 minuten in de olie op 180 °C en laat uitlekken op keukenpapier.",
         "Snijd de stokbroden open, besmeer met mayonaise en beleg met sla, plakjes tomaat, augurken en garnalen. Snijd in 4."
       ],
       "sv": [
         "Po’ boy med friterade räkor från New Orleans",
-        "Skala räkorna och blanda majsmjöl, paprika, chili och salt.",
+        "Skala räkorna och blanda majsmjöl, paprikapulver, chili och salt.",
         "Vänd räkorna i mjöl, sedan i uppvispat ägg och sist i majsblandningen.",
         "Fritera dem 3 minuter i oljan vid 180 °C och låt rinna av på papper.",
         "Dela baguetterna, bred på majonnäs och fyll med sallad, tomatskivor, saltgurka och räkor. Skär i 4 bitar."

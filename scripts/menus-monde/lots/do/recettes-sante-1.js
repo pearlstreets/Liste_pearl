@@ -154,8 +154,8 @@ module.exports = [
         "Devolver la carne a las cebollas, añadir el zumo de la segunda lima y servir con el arroz, las habichuelas y el perejil picado."
       ],
       "it": [
-        "Bistec encebollado dominicano, controfiletto con cipolle stufate, riso e fagioli rossi",
-        "Tagliare il controfiletto a fettine sottili e marinarlo 15 minuti con l'aglio schiacciato, il succo di un lime, l'origano, il sale e il pepe.",
+        "Bistec encebollado dominicano, scamone con cipolle stufate, riso e fagioli rossi",
+        "Tagliare lo scamone a fettine sottili e marinarlo 15 minuti con l'aglio schiacciato, il succo di un lime, l'origano, il sale e il pepe.",
         "Cuocere il riso 12 minuti in acqua bollente salata e scolarlo. Scaldare i fagioli rossi con un po' d'acqua.",
         "Rosolare la carne 4 minuti a fuoco vivo nell'olio d'oliva e metterla da parte. Nella stessa padella stufare la cipolla affettata 10 minuti a fuoco dolce con l'aceto.",
         "Rimettere la carne con le cipolle, aggiungere il succo del secondo lime e servire con il riso, i fagioli e il prezzemolo tritato."

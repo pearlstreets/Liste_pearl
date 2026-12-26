@@ -260,7 +260,7 @@ module.exports = [
         'Juntar a manteiga derretida, o leite e a baunilha e misturar até obter uma massa espessa.',
         'Colocar 2 colheradas de massa no centro de quadrados de papel vegetal ou folha de bananeira, dobrar em embrulhos e envolver em papel de alumínio.',
         'Cozer os embrulhos a vapor durante 1 hora, até a massa estar firme, e servir morno.'],
-      nl: ['Barbadiaanse conkies, gestoomde pakketjes van maismeel, pompoen en kokos',
+      nl: ["Barbadiaanse conkies, gestoomde pakketjes van maïsmeel, pompoen en kokos",
         'Rasp de geschilde pompoen en zoete aardappel fijn en meng met de kokos, polenta, bloem, suiker, rozijnen, nootmuskaat, kaneel en zout.',
         'Voeg de gesmolten boter, melk en vanille toe en meng tot een dik beslag.',
         'Leg 2 lepels beslag in het midden van vierkantjes bakpapier of bananenblad, vouw er pakketjes van en wikkel ze in aluminiumfolie.',

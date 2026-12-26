@@ -209,7 +209,7 @@ module.exports = [
         'Koka den skalade potatisen i saltat vatten i 20 minuter och mosa med smöret och 1,5 dl varm mjölk.',
         'Bryn färsen med hackad lök i oljan i 8 minuter och smaka av med salt och peppar.',
         'Mixa hälften av den avrunna majsen grovt med 50 ml mjölk och blanda med resten av majsen.',
-        'Bred ut köttet, sedan majsen och sist moset i en ugnsform, strö över paprika och grädda i 25 minuter på 200 °C.'],
+        "Bred ut köttet, sedan majsen och sist moset i en ugnsform, strö över paprikapulver och grädda i 25 minuter på 200 °C."],
       ru: ['Квебекский пате шинуа с говядиной, кукурузой и запечённым пюре',
         'Отварите очищенный картофель в подсоленной воде 20 минут и разомните со сливочным маслом и 150 мл горячего молока.',
         'Обжарьте фарш с рубленым луком в масле 8 минут, посолите и поперчите.',

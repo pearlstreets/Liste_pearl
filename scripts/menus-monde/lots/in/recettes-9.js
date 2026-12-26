@@ -117,7 +117,7 @@ module.exports = [
         'Voeg het lamsvlees met de marinade, de komijn en de gehalveerde aardappels toe en bak 20 minuten op middelhoog vuur, vaak roerend, tot de saus donker wordt en de olie zich afscheidt.',
         'Giet er 300 ml heet water bij, dek af en laat 50 minuten sudderen tot het vlees heel mals is. Bestrooi met garam masala en serveer met gekookte basmatirijst.'],
       sv: ['Kosha mangsho, långkokt lamm på bengaliskt vis',
-        'Skär lammet i bitar och marinera minst 1 timme med yoghurt, hackad vitlök och ingefära, gurkmeja, chili, paprika och salt.',
+        "Skär lammet i bitar och marinera minst 1 timme med yoghurt, hackad vitlök och ingefära, gurkmeja, chili, paprikapulver och salt.",
         'Hetta upp oljan med sockret och lagerbladen tills sockret karamelliseras lätt, tillsätt den skivade löken och bryn i 15 minuter.',
         'Tillsätt lammet med marinaden, spiskumminen och de halverade potatisarna och fräs på medelvärme i 20 minuter under flitig omrörning, tills såsen mörknar och oljan skiljer sig.',
         'Häll i 300 ml hett vatten, lägg på lock och låt puttra 50 minuter tills köttet är mört. Strö över garam masala och servera med kokt basmatiris.'],

@@ -59,10 +59,10 @@ module.exports = [
         "Servir sobre o arroz com um fio de sumo de lima."
       ],
       "nl": [
-        "Pollo con rajas, kip met paprikarepen, mais en rijst",
+        "Pollo con rajas, kip met paprikarepen, maïs en rijst",
         "De rijst 12 minuten koken in een grote pan kokend gezouten water en laten uitlekken.",
         "De kip in repen snijden, kruiden met de komijn, het zout en de peper en 6 minuten op hoog vuur bruinen in de olie. Opzij zetten.",
-        "In dezelfde pan de gesneden ui, de paprikarepen en de geplette knoflook 10 minuten bakken. De mais en de kip toevoegen en 3 minuten verwarmen.",
+        "In dezelfde pan de gesneden ui, de paprikarepen en de geplette knoflook 10 minuten bakken. De maïs en de kip toevoegen en 3 minuten verwarmen.",
         "Serveren op de rijst met een scheutje limoensap."
       ],
       "sv": [

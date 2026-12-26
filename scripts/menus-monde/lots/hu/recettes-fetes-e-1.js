@@ -71,7 +71,7 @@ module.exports = [
       "nl": [
         "Beigli, Hongaarse kerstrollen met maanzaad en walnoot",
         "Kneed bloem, boter, 40 g suiker, een ei, gist opgelost in 100 ml melk en zout en leg 1 uur koel.",
-        "Kook de gehakte noten en gemalen maanzaad apart, elk met de helft van de resterende melk, suiker en citroenrasp; voeg rozijnen toe en laat afkoelen.",
+        "Kook de gehakte walnoten en gemalen maanzaad apart, elk met de helft van de resterende melk, suiker en citroenrasp; voeg rozijnen toe en laat afkoelen.",
         "Rol twee rechthoeken uit, vul, rol strak op, bestrijk met het tweede ei en prik in.",
         "Bak 35 minuten op 180 °C."
       ],

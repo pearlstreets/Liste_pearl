@@ -49,7 +49,7 @@ module.exports = [
         'Voeg het vlees, de geplette knoflook, de karwij en 1,5 liter water toe, breng aan de kook en laat afgedekt 1 uur 10 minuten zachtjes sudderen.',
         'Voeg de aardappelblokjes en wortelblokjes, de in stukken gesneden paprika en tomaat toe en kook nog 20 minuten.',
         'Breng op smaak met zout en serveer de soep zeer heet.'],
-      sv: ['Ungersk gulyásleves, nötköttssoppa med paprika och potatis',
+      sv: ["Ungersk gulyásleves, nötköttssoppa med paprikapulver och potatis",
         'Skär högrevet i 2 cm stora tärningar och salta och peppra.',
         'Fräs den skivade löken i oljan i 10 minuter på medelvärme tills den är gyllene, ta av från värmen och rör ner paprikan så att den inte bränns.',
         'Tillsätt köttet, den krossade vitlöken, kummin och 1,5 liter vatten, koka upp och låt sjuda under lock i 1 timme 10 minuter på låg värme.',

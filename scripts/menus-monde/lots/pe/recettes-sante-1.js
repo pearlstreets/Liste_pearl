@@ -280,11 +280,11 @@ module.exports = [
         "Servir os camarões com o seu suco, as rodelas de batata-doce e o milho."
       ],
       "nl": [
-        "Peruaanse cebiche de camarones, garnalen met limoen, mais en zoete aardappel",
+        "Peruaanse cebiche de camarones, garnalen met limoen, maïs en zoete aardappel",
         "De zoete aardappel 15 minuten koken in kokend water, daarna schillen en in plakken snijden.",
         "De gekookte garnalen zo nodig pellen en mengen met het limoensap, het zout en de peper.",
         "De dun gesneden rode ui, de ontzaadde en gehakte peper en de gehakte koriander toevoegen en 10 minuten in de koelkast laten marineren.",
-        "De garnalen serveren met hun sap, de plakken zoete aardappel en de mais."
+        "De garnalen serveren met hun sap, de plakken zoete aardappel en de maïs."
       ],
       "sv": [
         "Peruansk cebiche de camarones, räkor med lime, majs och sötpotatis",

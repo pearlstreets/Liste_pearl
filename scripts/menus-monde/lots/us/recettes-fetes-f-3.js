@@ -160,7 +160,7 @@ module.exports = [
       ],
       "de": [
         "Crab Cakes aus Maryland",
-        "Das abgetropfte Krabbenfleisch vorsichtig mit Mayonnaise, Senf, Ei, Semmelbröseln, Petersilie, Paprika und Worcestershiresauce mischen.",
+        "Das abgetropfte Krebsfleisch vorsichtig mit Mayonnaise, Senf, Ei, Semmelbröseln, Petersilie, Paprika und Worcestershiresauce mischen.",
         "8 Frikadellen formen und 30 Minuten kalt stellen, damit sie zusammenhalten.",
         "In Butter und Öl bei mittlerer Hitze je 4 Minuten pro Seite goldbraun braten.",
         "Sofort mit Zitronenspalten servieren."

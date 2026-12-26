@@ -28,7 +28,7 @@ import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON } from '../ui/marche';
 import { PrimaryButton, GhostButton, Empty, Stepper } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
-import { portionTarget, recipePortionScale } from '../../lib/menus/needs';
+import { membersAt, portionTarget, recipePortionScale } from '../../lib/menus/needs';
 import { BudgetCard } from './ProfileForms';
 import { PRIX_REPAS_DEHORS_PAR_PERS, PLAFOND_SEMAINE } from '../../lib/menus/economie';
 import { useMenus, conflictList } from './MenusContext';
@@ -971,9 +971,12 @@ export const GuestsSheet = memo(function GuestsSheet({ mealKey, onClose }) {
   const [chaque, setChaque] = useState(dejaChaque);
   const members = useMemo(() => cleanMembers(profile && profile.members), [profile]);
   const have = meal ? guestsOf(profile, meal) : null;
-  const [sel, setSel] = useState(() =>
-    have && have.eaters ? have.eaters : members.map((m) => m.id)
-  );
+  // Sans choix : les présents habituels (repas pris, cantine), sinon tout le foyer.
+  const [sel, setSel] = useState(() => {
+    if (have && have.eaters) return have.eaters;
+    const presents = meal ? membersAt(profile, meal.day, meal.slot) : [];
+    return (presents.length ? presents : members).map((m) => m.id);
+  });
   const [heads, setHeads] = useState(() =>
     have && have.heads ? have.heads : meal ? headsFor(profile, meal.day, meal.slot).heads : 2
   );

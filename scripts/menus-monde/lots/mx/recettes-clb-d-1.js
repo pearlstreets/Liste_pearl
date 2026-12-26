@@ -72,7 +72,7 @@ module.exports = [
         "Cobrir com carne, molho, cebola, coentros e queijo fresco."
       ],
       "nl": [
-        "Huaraches, langwerpige gevulde maiskoeken uit Mexico-Stad",
+        "Huaraches, langwerpige gevulde maïskoeken uit Mexico-Stad",
         "Kneed de masa harina met 300 ml lauw water en zout.",
         "Prak de uitgelekte bonen met knoflook, vul deegrollen en druk plat tot sandaalvormige ovalen.",
         "Bak ze in een ingevette pan 5 minuten per kant.",
@@ -203,7 +203,7 @@ module.exports = [
         "Cobrir com nopal em cubos, tomate, cebola, malagueta, coentros e queijo fresco."
       ],
       "nl": [
-        "Tlacoyos, maiskoeken met bonen en cactussalade",
+        "Tlacoyos, maïskoeken met bonen en cactussalade",
         "Kook de zwarte bonen met knoflook gaar, giet af en prak met de helft van het zout.",
         "Kneed de masa harina met 300 ml lauw water en de rest van het zout.",
         "Vul deegbollen met bonenpuree en vorm dikke ruiten.",

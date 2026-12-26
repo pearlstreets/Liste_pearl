@@ -33,7 +33,7 @@ module.exports = [
         'Juntar o leite e o açúcar, aquecer 3 minutos a mexer e servir a papa bem quente.'],
       nl: ['Bogobe, Botswaanse pap met gezoete melk',
         'Breng 500 ml water met het zout aan de kook.',
-        'Roer het maismeel aan met 200 ml koud water, giet het al kloppend in het kokende water en kook 15 minuten op laag vuur onder roeren.',
+        "Roer het maïsmeel aan met 200 ml koud water, giet het al kloppend in het kokende water en kook 15 minuten op laag vuur onder roeren.",
         'Voeg de melk en de suiker toe, verwarm 3 minuten onder roeren en serveer de pap kokend heet.'],
       sv: ['Bogobe, botswansk gröt med sötad mjölk',
         'Koka upp 5 dl vatten med saltet.',

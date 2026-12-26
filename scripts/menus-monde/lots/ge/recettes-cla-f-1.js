@@ -75,7 +75,7 @@ module.exports = [
         "Ostri, georgisk köttgryta med tomat och chili",
         "Skär köttet i små tärningar och bryn det i smöret.",
         "Tillsätt skivad lök och låt mjukna 10 minuter.",
-        "Lägg i tomat, hackad chili, malda korianderfrön, paprika, bockhornsklöver, lagerblad, salt, peppar och 3 dl vatten, lägg på lock och sjud 1 tim 30.",
+        "Lägg i tomat, hackad chili, malda korianderfrön, paprikapulver, bockhornsklöver, lagerblad, salt, peppar och 3 dl vatten, lägg på lock och sjud 1 tim 30.",
         "Tillsätt pressad vitlök och färsk koriander, koka 5 minuter till och servera."
       ],
       "ru": [
@@ -180,8 +180,8 @@ module.exports = [
         "Servir quentes, por exemplo com queijo ou feijão."
       ],
       "nl": [
-        "Mchadi, Georgische maiskoeken",
-        "Meng het maismeel met zout en 300 ml lauw water en laat 5 minuten wellen.",
+        "Mchadi, Georgische maïskoeken",
+        "Meng het maïsmeel met zout en 300 ml lauw water en laat 5 minuten wellen.",
         "Vorm met natte handen 8 dikke koeken.",
         "Bak ze afgedekt in olie op laag vuur, 6 minuten per kant.",
         "Serveer warm, bijvoorbeeld met kaas of bonen."
@@ -301,7 +301,7 @@ module.exports = [
         "Pelamushi, Georgische druivensappudding met walnoten",
         "Plet de druiven en wrijf ze door een fijne zeef tot ongeveer 800 ml sap.",
         "Breng het sap met de suiker aan de kook en laat 15 minuten inkoken.",
-        "Roer het maismeel los in een glas koud water, klop door het sap en kook 10 minuten tot het dik is.",
+        "Roer het maïsmeel los in een glas koud water, klop door het sap en kook 10 minuten tot het dik is.",
         "Giet in 6 kommetjes, laat 2 uur opstijven in de koelkast en bestrooi met walnoten."
       ],
       "sv": [

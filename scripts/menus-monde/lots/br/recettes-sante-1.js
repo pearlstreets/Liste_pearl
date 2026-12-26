@@ -46,7 +46,7 @@ module.exports = [
       ],
       "it": [
         "Bife acebolado, bistecca con cipolle, riso e fagioli neri",
-        "Salare e pepare il controfiletto. Rosolarlo 2 minuti per lato in una padella molto calda con metà dell'olio, poi metterlo da parte.",
+        "Salare e pepare lo scamone. Rosolarlo 2 minuti per lato in una padella molto calda con metà dell'olio, poi metterlo da parte.",
         "Nella stessa padella, fare appassire le cipolle affettate con l'aglio tritato nel resto dell'olio per 10 minuti a fuoco medio.",
         "Cuocere il riso 12 minuti in due volte il suo volume di acqua salata, scaldare i fagioli neri 5 minuti a fuoco dolce e cuocere il broccolo 5 minuti al vapore.",
         "Irrorare la bistecca con il succo di limone e servire con le cipolle, il riso, i fagioli e il broccolo."
@@ -105,7 +105,7 @@ module.exports = [
         "ปรุงเนื้อสันนอกด้วยเกลือและพริกไทย ย่างในกระทะที่ร้อนจัดกับน้ำมันครึ่งหนึ่งด้านละ 2 นาที แล้วพักไว้",
         "ในกระทะเดียวกัน ใส่น้ำมันที่เหลือ ผัดหัวหอมหั่นบางกับกระเทียมสับ 10 นาทีด้วยไฟกลางจนนุ่ม",
         "หุงข้าว 12 นาทีในน้ำเกลือปริมาณ 2 เท่า อุ่นถั่วดำ 5 นาทีด้วยไฟอ่อน และนึ่งบร็อกโคลี 5 นาที",
-        "บีบน้ำมะนาวลงบนสเต็ก เสิร์ฟพร้อมหัวหอม ข้าว ถั่วดำ และบร็อกโคลี"
+        "บีบน้ำเลมอนลงบนสเต็ก เสิร์ฟพร้อมหัวหอม ข้าว ถั่วดำ และบร็อกโคลี"
       ]
     }
   },
