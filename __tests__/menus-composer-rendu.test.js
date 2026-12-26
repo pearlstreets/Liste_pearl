@@ -167,3 +167,7 @@ test('composition : aliments qui tombent, sans boutons tant que la semaine se ca
   // animations réduites : aucun aliment ne tombe
   expect(rendre(<Composition {...props} reduit onVoir={() => {}} onPartager={() => {}} />)).not.toContain('🥕');
 });
+test('Vous : taper son âge chiffre par chiffre ne fait jamais de « Moi » un enfant', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../components/menus/compose/EtapeVous.js'), 'utf8');
+  expect(src).toMatch(/value=\{moi\.age\}[\s\S]{0,160}min=\{CHILD_AGE\}/);
+});

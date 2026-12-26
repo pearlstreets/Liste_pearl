@@ -13,6 +13,7 @@ import { moiFromMuscu, sportFromMuscu } from '../../../lib/menus/muscu';
 import { nouvelIdMembre } from '../../../lib/menus/personnes';
 import {
   ACTIVITIES,
+  CHILD_AGE,
   GOALS,
   activeMembers,
   besoinsDuJour,
@@ -109,7 +110,8 @@ export default function EtapeVous({ profile, updateProfile, moiEtat, onFoyer, va
                 <Text style={s.label} numberOfLines={1} adjustsFontSizeToFit>{t('nutri.age')}</Text>
                 <NumField
                   value={moi.age}
-                  min={0}
+                  // chaque frappe s'enregistre : le « 3 » de « 35 » ferait de « Moi » un enfant, donc une autre fiche
+                  min={CHILD_AGE}
                   max={110}
                   label={t('nutri.age')}
                   onCommit={(v) => modifier({ age: v })}
