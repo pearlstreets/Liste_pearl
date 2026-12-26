@@ -1353,29 +1353,27 @@ export default function RecipeScreen({
       {/* Une seule rangée (44 pt + marges) : la photo et les ingrédients restent visibles ; les autres actions
           sont dans le menu ⋯ (au-dessus de la barre d'onglets, qui garde déjà la zone du bas). */}
       <View style={s.bar}>
-        {weekMeal ? (
-          <PrimaryButton
-            icon="play"
-            label={t('recipe.cook')}
-            lignes={2}
-            loading={stepsSt.status === 'loading'}
-            onPress={() => cuisiner()}
-            style={s.barBtn}
-          />
-        ) : (
-          <PrimaryButton
-            icon="calendar-outline"
-            label={t('parcours.recipe.addToMenu')}
-            lignes={2}
-            onPress={addToMenu}
-            style={s.barBtn}
-          />
-        )}
-        <View style={s.barGap} />
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={addToMenu}
+          style={s.barCarre}
+          accessibilityRole="button"
+          accessibilityLabel={t('parcours.recipe.addToMenu')}
+        >
+          <Ionicons name="calendar-outline" size={22} color="#FFFFFF" />
+        </TouchableOpacity>
+        <PrimaryButton
+          icon="play"
+          label={t('recipe.startRecipe')}
+          lignes={2}
+          loading={stepsSt.status === 'loading'}
+          onPress={() => cuisiner()}
+          style={s.barBtn}
+        />
         <TouchableOpacity
           activeOpacity={0.85}
           onPress={adding ? undefined : openPick}
-          style={s.barPanier}
+          style={s.barCarre}
           accessibilityRole="button"
           accessibilityLabel={t('recipe.addToList')}
           accessibilityState={{ busy: !!adding }}
@@ -1703,8 +1701,9 @@ const s = creerStyles(() => ({
   stepTxt: { flex: 1, fontSize: 16, color: T.ink, lineHeight: 24 },
   bar: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     alignItems: 'center',
+    gap: 10,
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,
     paddingBottom: 8,
@@ -1712,7 +1711,7 @@ const s = creerStyles(() => ({
     borderTopColor: T.border,
     backgroundColor: T.bg,
   },
-  // Boutons du bas : même hauteur (44), à la largeur de leur texte et centrés ensemble (demande du user 26/12).
+  // Bouton du milieu « Commencer la recette » : même hauteur (44), à la largeur de son texte (demande du user 26/12).
   // Libellé sur 2 lignes au besoin : la hauteur ne grandit qu'avec un texte agrandi.
   barBtn: {
     flexShrink: 1,
@@ -1723,9 +1722,8 @@ const s = creerStyles(() => ({
     paddingHorizontal: 20,
     paddingVertical: 4,
   },
-  barGap: { width: 10 },
-  // Liste de courses : carré sombre aux coins arrondis, verrouillé, à côté du gros bouton.
-  barPanier: {
+  // Ajouter au menu (à gauche) et liste de courses (à droite) : deux carrés sombres de même taille.
+  barCarre: {
     width: TAILLES.boutonPetit,
     height: TAILLES.boutonPetit,
     minWidth: TAILLES.boutonPetit,
