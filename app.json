@@ -8,7 +8,7 @@
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./assets/splash-vide.png",
       "resizeMode": "contain",
       "backgroundColor": "#D7F25C"
     },
@@ -127,7 +127,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/splash.png",
+          "image": "./assets/splash-vide.png",
           "resizeMode": "contain",
           "backgroundColor": "#D7F25C",
           "imageWidth": 200,
@@ -149,6 +149,7 @@
         }
       ],
       "./plugins/withSecuriteReseau",
+      "./plugins/withLancementAnime",
       "./plugins/withUIScene",
       "./plugins/withConfigChanges",
       "./plugins/withOrientationGrandEcran",

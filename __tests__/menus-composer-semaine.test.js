@@ -347,13 +347,4 @@ describe('ouverture « La perle qui court »', () => {
     const ota = lire('services/otaRapide.js');
     expect(ota.indexOf('setItem(CLE_RECHARGEMENT')).toBeLessThan(ota.indexOf('await U.reloadAsync()'));
   });
-  test('un seul logo : celui du lancement reste affiché, rien ne le redessine ni ne le cache', () => {
-    const src = lire('components/ui/OuverturePerle.js');
-    // Seuls la perle, les aliments et l'ensemble bougent : le « p » est fait de vues fixes, à l'encre dès la première image.
-    expect(src).not.toMatch(/<Animated\.View[^>]*(s\.encre|ENCRE)/);
-    expect(src).toMatch(/translateY: suivre\(\[DEPART, PIED, ARC\], \[0,/);
-    const app = JSON.parse(lire('app.json')).expo;
-    const [, natif] = app.plugins.find((x) => Array.isArray(x) && x[0] === 'expo-splash-screen');
-    expect(src).toContain(`const LARGEUR_ANDROID = ${natif.imageWidth};`);
-  });
 });
