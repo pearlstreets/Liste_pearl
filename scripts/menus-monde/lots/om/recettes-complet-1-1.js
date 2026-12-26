@@ -219,7 +219,7 @@ module.exports = [
         "Verwarm de pitabroden en serveer de spiesjes met uitgeperste citroen."],
       sv: ["Omansk mishkak, nötköttsspett med tamarind- och kryddmarinad",
         "Skär nötköttet i 3 cm stora tärningar.",
-        "Blanda tamarind, pressad vitlök, riven ingefära, ättika, olja, spiskummin, krossade korianderfrön, paprika, gurkmeja, chili, salt och peppar, vänd köttet i marinaden och låt marinera 4 timmar i kylen.",
+        "Blanda tamarind, pressad vitlök, riven ingefära, ättika, olja, spiskummin, krossade korianderfrön, paprikapulver, gurkmeja, chili, salt och peppar, vänd köttet i marinaden och låt marinera 4 timmar i kylen.",
         "Trä köttet på spett och grilla 10 minuter i grillpanna eller på grillen, vänd regelbundet.",
         "Värm pitabröden och servera spetten med pressad citron."],
       ru: ["Оманский мишкак, шашлычки из говядины в маринаде из тамаринда и специй",

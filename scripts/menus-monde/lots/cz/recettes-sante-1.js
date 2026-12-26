@@ -179,7 +179,7 @@ module.exports = [
       "it": [
         "Znojemská hovězí pečeně, manzo alla maniera di Znojmo con salsa di senape e cetriolini e patate",
         "Cuocere le patate sbucciate 20 minuti in acqua bollente salata e scolarle.",
-        "Salare e pepare il controfiletto, spalmarlo di senape, scottarlo 3 minuti per lato nell'olio in un tegame e metterlo da parte.",
+        "Salare e pepare lo scamone, spalmarlo di senape, scottarlo 3 minuti per lato nell'olio in un tegame e metterlo da parte.",
         "Rosolare la cipolla tritata e l'aglio schiacciato 5 minuti nello stesso tegame, cospargere di farina, poi aggiungere 250 ml d'acqua, il dado e i cetriolini a dadini e far ridurre 10 minuti.",
         "Incorporare la panna acida, rimettere la carne nella salsa per 3 minuti e poi affettarla.",
         "Servire il manzo affettato con la salsa e le patate."

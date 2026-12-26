@@ -4,7 +4,14 @@ import fs from 'fs';
 import path from 'path';
 import { setGenSource, resetGenSource } from '../lib/menus/genSource';
 import { getCore } from '../lib/menus/catalog';
-import { getTexts, resetMenusCache } from '../lib/menus/recipes';
+import {
+  getTexts,
+  resetMenusCache,
+  preloadMenusData,
+  chargerTitresMonde,
+  titresMondeEnAttente,
+} from '../lib/menus/recipes';
+import { buildTitleIndex, buildSearchIndex } from '../lib/menus/searchIndex';
 import {
   setMondeIO,
   resetMondePacks,
@@ -114,6 +121,48 @@ test('titres d une langue non embarquee : CDN puis repli anglais tant qu ils man
   expect(getTexts('de').recipeTitle('w-0')).not.toBe(en);
   expect(getTexts('de').recipeTitle('w-0')).toMatch(/Spaghetti/);
   expect(await ensureMondeTitles('fr')).toBe(true); // embarquee : rien a telecharger
+});
+
+test('titres arrives apres l affichage : textes renouveles et recherche refaite dans la langue', async () => {
+  setMondeIO({ fetch: horsLigne(), fs: disque });
+  const blob = (idx) => idx.blocks.slice(getCore().mondeBlock0).map((b) => b.blob).join('');
+  const avant = getTexts('de');
+  const index = buildTitleIndex('de');
+  expect(blob(index)).not.toMatch(/kartoffeln/);
+  expect(titresMondeEnAttente('de')).toBe(true);
+  expect(await chargerTitresMonde('de')).toBe(false);
+  expect(getTexts('de')).toBe(avant); // echec : rien ne change, l'index en repli reste utilisable
+  expect(buildTitleIndex('de')).toBe(index);
+  forgetMondeFailures();
+  setMondeIO({ fetch: fauxCdn(), fs: disque });
+  expect(await chargerTitresMonde('de')).toBe(true);
+  expect(titresMondeEnAttente('de')).toBe(false);
+  expect(getTexts('de')).not.toBe(avant); // nouvel objet : les ecrans se redessinent
+  const refait = buildTitleIndex('de');
+  expect(blob(refait)).toMatch(/kartoffeln/);
+  expect(refait.blocks[0]).toBe(index.blocks[0]); // le reste de l'index n'est pas recalcule
+  expect(await buildSearchIndex('de')).toBe(refait);
+});
+
+test('demarrage : titres deja sur le telephone prets avant le premier affichage, meme sans reseau', async () => {
+  setMondeIO({ fetch: fauxCdn(), fs: disque });
+  await ensureMondeTitles('de');
+  resetMondePacks();
+  resetMenusCache();
+  setGenSource(src());
+  setMondeIO({ fetch: horsLigne(), fs: disque });
+  await preloadMenusData('de');
+  expect(titresMondeEnAttente('de')).toBe(false);
+  expect(getTexts('de').recipeTitle('w-0')).toMatch(/mit Pecorino/);
+});
+
+test('demarrage : un reseau qui ne repond pas ne bloque pas le premier affichage', async () => {
+  setMondeIO({ fetch: () => new Promise(() => {}), fs: disque });
+  const t0 = Date.now();
+  const r = await preloadMenusData('de');
+  expect(r.status).toBe('ready');
+  expect(Date.now() - t0).toBeLessThan(5000);
+  expect(getTexts('de').recipeTitle('w-0')).toBeTruthy();
 });
 
 test('HASH faux ou fichier tronque : ignore, rien en cache', async () => {

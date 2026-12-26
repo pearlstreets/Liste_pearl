@@ -85,7 +85,7 @@ module.exports = [
         "Skär kycklingen i stora tärningar, skiva löken och skär paprikan i remsor.",
         "Fräs löken 10 minuter i oljan på svag värme tills den är mjuk, tillsätt paprikapulvret utanför värmen, sedan kycklingen, paprikan, tomaterna, saltet, pepparn och 2 dl vatten.",
         "Koka 25 minuter med lock på svag värme, rör sedan ner crème fraîchen och värm 2 minuter utan att koka.",
-        "Koka nudlarna 8 minuter i saltat vatten, låt rinna av och servera med paprikašen."
+        "Koka nudlarna 8 minuter i saltat vatten, låt rinna av och servera med paprikapulveršen."
       ],
       "ru": [
         "Пилечи паприкаш: сербское рагу из курицы с паприкой, сметаной и лапшой",
@@ -233,9 +233,9 @@ module.exports = [
       ],
       "th": [
         "พิเลชี ราจนิชิ ไก่เสียบไม้สไตล์เซอร์เบียกับพริกหวานและสลัดเซอร์เบีย",
-        "หั่นไก่เป็นลูกเต๋าขนาด 3 ซม. คลุกกับน้ำมัน พาปริก้า น้ำมะนาวครึ่งหนึ่ง เกลือ 1 ช้อนชา และพริกไทย หมักไว้ 15 นาที",
+        "หั่นไก่เป็นลูกเต๋าขนาด 3 ซม. คลุกกับน้ำมัน พาปริก้า น้ำเลมอนครึ่งหนึ่ง เกลือ 1 ช้อนชา และพริกไทย หมักไว้ 15 นาที",
         "หั่นพริกหวานและหอมแดงเป็นชิ้นใหญ่ แล้วเสียบไม้สลับไก่ พริกหวาน และหัวหอม",
-        "ทำสลัดเซอร์เบีย: หั่นมะเขือเทศและแตงกวาเป็นลูกเต๋า ใส่ผักชีฝรั่งซอย น้ำมะนาวและเกลือที่เหลือ",
+        "ทำสลัดเซอร์เบีย: หั่นมะเขือเทศและแตงกวาเป็นลูกเต๋า ใส่พาร์สลีย์ซอย น้ำเลมอนและเกลือที่เหลือ",
         "ย่างไม้เสียบบนกระทะย่างที่ร้อนจัด 12 นาที พลิกกลับ แล้วเสิร์ฟพร้อมสลัด"
       ]
     }

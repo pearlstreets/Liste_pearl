@@ -31,7 +31,7 @@ module.exports = [
         'Desfazer a polenta em 250 ml de água fria e juntá-la, batendo, a 500 ml de água a ferver com sal.',
         'Juntar o leite de coco, a canela e a noz-moscada e cozinhar 15 minutos em lume brando, mexendo frequentemente, até ficar liso e espesso.',
         'Fora do lume, incorporar a baunilha e o leite condensado e servir quente.'],
-      nl: ['Jamaicaanse maismeelpap met kokosmelk, nootmuskaat en gecondenseerde melk',
+      nl: ["Jamaicaanse maïsmeelpap met kokosmelk, nootmuskaat en gecondenseerde melk",
         'Roer de polenta los in 250 ml koud water en klop hem door 500 ml kokend gezouten water.',
         'Voeg de kokosmelk, kaneel en nootmuskaat toe en laat 15 minuten op laag vuur garen, regelmatig roerend, tot de pap glad en dik is.',
         'Roer er van het vuur af de vanille en de gezoete gecondenseerde melk door en serveer warm.'],

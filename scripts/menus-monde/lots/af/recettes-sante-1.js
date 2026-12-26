@@ -73,7 +73,7 @@ module.exports = [
       ],
       "sv": [
         "Kabab-e murgh, afghanska kycklingspett med yoghurt, citron och kummin",
-        "Blanda yoghurt, citronsaft, krossad vitlök, kummin, krossade korianderfrön, peppar, paprika, olja och salt. Vänd den tärnade kycklingen i marinaden och låt stå i 20 minuter.",
+        "Blanda yoghurt, citronsaft, krossad vitlök, kummin, krossade korianderfrön, peppar, paprikapulver, olja och salt. Vänd den tärnade kycklingen i marinaden och låt stå i 20 minuter.",
         "Trä kycklingen på spett.",
         "Grilla spetten i 10 minuter i en mycket het grillpanna eller under ugnens grill och vänd dem regelbundet.",
         "Servera med skivad tomat och lök och hackad koriander."
@@ -107,8 +107,8 @@ module.exports = [
         "قدميها مع شرائح الطماطم والبصل والكزبرة المفرومة."
       ],
       "th": [
-        "กาบับ มูร์ก ไก่เสียบไม้อัฟกานิสถานกับโยเกิร์ต มะนาว และยี่หร่า",
-        "ผสมโยเกิร์ต น้ำมะนาว กระเทียมทุบ ยี่หร่า เมล็ดผักชีทุบ พริกไทย ปาปริกา น้ำมัน และเกลือ คลุกกับไก่หั่นเต๋า หมักไว้ 20 นาที",
+        "กาบับ มูร์ก ไก่เสียบไม้อัฟกานิสถานกับโยเกิร์ต เลมอน และยี่หร่า",
+        "ผสมโยเกิร์ต น้ำเลมอน กระเทียมทุบ ยี่หร่า เมล็ดผักชีทุบ พริกไทย ปาปริกา น้ำมัน และเกลือ คลุกกับไก่หั่นเต๋า หมักไว้ 20 นาที",
         "เสียบไก่กับไม้เสียบ",
         "ย่างไม้เสียบ 10 นาทีบนกระทะย่างที่ร้อนจัดหรือใต้เตาย่างของเตาอบ พลิกบ่อยๆ",
         "เสิร์ฟกับมะเขือเทศและหอมใหญ่หั่นแว่น และผักชีสับ"

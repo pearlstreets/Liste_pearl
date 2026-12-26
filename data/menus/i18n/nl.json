@@ -95,7 +95,7 @@
       "steps": [
         "Fruit de ui en de paprika in blokjes 5 minuten in olie.",
         "Voeg het gehakt toe en bak rul.",
-        "Voeg de tomaten, uitgelekte rode bonen, mais en de specerijen toe, zout.",
+        "Voeg de tomaten, uitgelekte rode bonen, maïs en de specerijen toe, zout.",
         "Laat 25 minuten zachtjes sudderen, kook de rijst en serveer samen."
       ]
     },
@@ -226,7 +226,7 @@
       ]
     },
     "croque-monsieur-maison": {
-      "title": "Krokante croque-monsieur en salade",
+      "title": "Smeuïge croque-monsieur en salade",
       "steps": [
         "Verwarm de oven voor op 200 °C. Besmeer het casinobrood licht met boter.",
         "Beleg 4 sneetjes met ham en kaas, dek af met de overige sneetjes.",
@@ -253,7 +253,7 @@
       ]
     },
     "colin-creme-poireaux-pommes-de-terre": {
-      "title": "Koolvis met preiroom",
+      "title": "Heek met preiroom",
       "steps": [
         "Kook de aardappelen 20 minuten in gezouten water.",
         "Stoof de fijngesneden prei 10 minuten in boter.",
@@ -550,7 +550,7 @@
       ]
     },
     "pommes-de-terre-farcies-fromage-blanc": {
-      "title": "Gepofte aardappelen gevuld met plattekaas",
+      "title": "Gepofte aardappelen gevuld met kwark",
       "steps": [
         "Bak de hele aardappelen 45 minuten op 200 °C.",
         "Snijd ze open en plet het vruchtvlees met de plattekaas, bieslook en zout.",
@@ -613,7 +613,7 @@
       ]
     },
     "riz-cantonais-maison": {
-      "title": "Zelfgemaakte Chinese rijst",
+      "title": "Zelfgemaakte Kantonese rijst",
       "steps": [
         "Kook de rijst en laat afkoelen.",
         "Bak de wortelblokjes en erwtjes 5 minuten in olie.",
@@ -832,7 +832,7 @@
       "title": "Salade met rode biet, appel en feta",
       "steps": [
         "Snijd de rode biet en appel in blokjes.",
-        "Verkruimel de feta en hak de noten grof.",
+        "Verkruimel de feta en hak de walnoten grof.",
         "Meng alles door elkaar.",
         "Breng op smaak met olie en azijn."
       ]
@@ -1009,11 +1009,11 @@
       ]
     },
     "fromage-blanc-miel-noix": {
-      "title": "Kwark met honing en noten",
+      "title": "Kwark met honing en walnoten",
       "steps": [
         "Verdeel de kwark over 4 kommen.",
         "Besprenkel met honing.",
-        "Bestrooi met gehakte noten.",
+        "Bestrooi met gehakte walnoten.",
         "Koel serveren."
       ]
     },
@@ -1036,7 +1036,7 @@
       ]
     },
     "tiramisu-fraises-speculoos": {
-      "title": "Tiramisu met aardbeien en koekjes",
+      "title": "Tiramisu met aardbeien en zandkoekjes",
       "steps": [
         "Scheidt de eiwitten en dooiers.",
         "Klop dooiers en suiker, voeg daarna de mascarpone toe.",
@@ -1102,13 +1102,13 @@
       "title": "Krokante huisgemaakte granola",
       "steps": [
         "De oven voorverwarmen op 160 °C.",
-        "Havervlokken, gehakte noten, olie, honing en kaneel mengen.",
+        "Havervlokken, gehakte walnoten, olie, honing en kaneel mengen.",
         "Verspreiden op een bakplaat.",
         "20 minuten bakken en halverwege omscheppen."
       ]
     },
     "oeufs-brouilles-toasts": {
-      "title": "Romige roerei met toast",
+      "title": "Romig roerei met toast",
       "steps": [
         "Brood roosteren.",
         "Eieren loskloppen met zout.",
@@ -1117,7 +1117,7 @@
       ]
     },
     "bol-yaourt-fruits-granola": {
-      "title": "Kommen yoghurt met rood fruit en havervlokken",
+      "title": "Kom yoghurt met rood fruit en havervlokken",
       "steps": [
         "De yoghurt over 4 kommen verdelen.",
         "Banaan in plakjes en het rode fruit toevoegen.",
@@ -1135,7 +1135,7 @@
       ]
     },
     "smoothie-banane-fraise": {
-      "title": "Romige banaan-aardbei smoothie",
+      "title": "Romige banaan-aardbeiensmoothie",
       "steps": [
         "Banaan in plakjes snijden.",
         "Alle ingrediënten in een blender doen.",
@@ -1156,8 +1156,8 @@
       "title": "Gestoofd rundvlees met wortel",
       "steps": [
         "Snijd het rundvlees om te stoven in grote blokken, de wortel in plakjes en snijd de ui fijn.",
-        "Bak het vlees bruin in een braadpan met olijfolie, voeg vervolgens de ui en de fijngehakte knoflook (teen) toe.",
-        "Bestrooi met bloem, meng, voeg dan de tomatenblokjes, het verkruimelde bouillon (blokje), de gedroogde tijm, het laurierblad en 60 cl water toe.",
+        "Bak het vlees bruin in een braadpan met de olie, voeg vervolgens de ui en de fijngehakte knoflook toe.",
+        "Bestrooi met bloem, meng, voeg dan de tomaten, het verkruimelde bouillonblokje, de tijm, de laurier en 60 cl water toe.",
         "Dek af en laat 1 h zachtjes sudderen.",
         "Voeg de wortel toe en laat nog 1 h 30 koken tot het vlees zacht is. Verwijder het laurierblad."
       ]
@@ -1176,7 +1176,7 @@
       "title": "Provençaalse rundstoofpot",
       "steps": [
         "Snijd het rundvlees om te stoven in blokken, de wortel in plakjes en snijd de ui fijn. Haal een reepje sinaasappelschil af.",
-        "Bak het vlees bruin in een braadpan met olijfolie, voeg de ui en de fijngehakte knoflook (teen) toe.",
+        "Bak het vlees bruin in een braadpan met de olie, voeg de ui en de fijngehakte knoflook toe.",
         "Schenk de rode wijn erbij, breng 5 minuten aan de kook, voeg dan de wortel, de tomatenblokjes, de Provençaalse kruiden, het laurierblad en de sinaasappelschil toe.",
         "Dek af en laat 2 h 45 op zeer laag vuur sudderen.",
         "Voeg de olijven 15 minuten voor het einde toe, verwijder dan het laurierblad en de sinaasappelschil."
@@ -1185,7 +1185,7 @@
     "blanquette-veau-riz": {
       "title": "Blanquette van kalfsvlees met rijst",
       "steps": [
-        "Doe het gebakken kalfsvlees in blokjes in een braadpan, overgiet met koud water en voeg het bouillon (blokje) toe, breng aan de kook en schuim af.",
+        "Doe het kalfsvlees in blokjes in een braadpan, zet onder koud water met het bouillonblokje, breng aan de kook en schuim af.",
         "Voeg de wortel in plakjes, de prei, de ui en het laurierblad toe en laat 1 h 15 zachtjes sudderen.",
         "Bak de witte champignon in plakjes in wat boter en kook de rijst apart.",
         "Smelt de rest van de boter, voeg de bloem toe en vervolgens 50 cl kookbouillon, klop tot het mengsel bindt.",
@@ -1193,20 +1193,20 @@
       ]
     },
     "veau-marengo": {
-      "title": "Gebakken kalfsvlees Marengo",
+      "title": "Gestoofd kalfsvlees Marengo",
       "steps": [
-        "Snijd het gebakken kalfsvlees in blokjes, snijd de ui en de witte champignon fijn.",
-        "Bak het vlees bruin in een braadpan met olijfolie, voeg de ui en de fijngehakte knoflook (teen) toe, bestrooi met bloem.",
+        "Snijd het kalfsvlees in blokjes en snijd de uien en champignons in dunne plakjes.",
+        "Bak het vlees bruin in een braadpan met de olie, voeg de ui en de fijngehakte knoflook toe en bestrooi dan met bloem.",
         "Schenk de droge witte wijn erbij, voeg de tomatenblokjes, de Provençaalse kruiden, het laurierblad en 20 cl water toe.",
         "Dek af en laat 1 h 15 zachtjes sudderen.",
         "Voeg de champignons toe en laat nog 20 minuten koken. Verwijder het laurierblad."
       ]
     },
     "veau-olives-carottes": {
-      "title": "Gebakken kalfsvlees met olijven en wortel",
+      "title": "Gestoofd kalfsvlees met olijven en wortel",
       "steps": [
-        "Snijd het gebakken kalfsvlees in blokjes, de wortel in plakjes en snijd de ui fijn.",
-        "Bak het vlees bruin in een braadpan met olijfolie, voeg de ui en de fijngehakte knoflook (teen) toe.",
+        "Snijd het kalfsvlees in blokjes, de wortels in plakjes en snipper de ui.",
+        "Bak het vlees bruin in een braadpan met de olie en voeg de ui en de fijngehakte knoflook toe.",
         "Voeg de wortel, de tomatenblokjes, de gedroogde tijm en 25 cl water toe.",
         "Dek af en laat 1 h 30 zachtjes sudderen.",
         "Voeg de olijven toe, verwarm 5 minuten en serveer."
@@ -1215,7 +1215,7 @@
     "navarin-agneau-printanier": {
       "title": "Lamsnavarin met lentegroenten",
       "steps": [
-        "Snijd de lamschouder in stukken. Bak bruin in een braadpan met olijfolie, voeg de fijngesneden ui en de fijngehakte knoflook (teen) toe.",
+        "Snijd het lamsvlees in stukken. Bak ze bruin in een braadpan met de olie en voeg dan de fijngesneden ui en de fijngehakte knoflook toe.",
         "Bestrooi met bloem, voeg de tomatenpuree, de gedroogde tijm, het laurierblad en 80 cl water toe.",
         "Dek af en laat 1 h zachtjes sudderen.",
         "Voeg de wortel, de raap en de aardappel in stukken toe en kook 30 minuten.",
@@ -1225,18 +1225,18 @@
     "agneau-haricots-blancs": {
       "title": "Lamschouder met witte bonen",
       "steps": [
-        "Snijd de lamschouder in stukken. Snijd de ui fijn en hak de knoflook (teen).",
+        "Snijd het lamsvlees in stukken. Snijd de ui fijn en hak de knoflook.",
         "Bak het vlees bruin in een braadpan met olijfolie, voeg de ui en de knoflook toe.",
         "Voeg de tomatenblokjes, de gedroogde tijm, het laurierblad en 30 cl water toe.",
         "Dek af en laat 1 h 45 zachtjes sudderen.",
-        "Voeg de uitgelekte witte bonen uit blik toe, kook nog 15 minuten en verwijder het laurierblad."
+        "Voeg de uitgelekte witte bonen toe, kook nog 15 minuten en verwijder het laurierblad."
       ]
     },
     "poulet-chasseur": {
       "title": "Kip chasseur",
       "steps": [
-        "Bak de kippenbout bruin in een braadpan met olijfolie en haal ze eruit.",
-        "Bak de fijngesneden sjalot en de witte champignon in plakjes, voeg de fijngehakte knoflook (teen) toe.",
+        "Bak de kippenbouten bruin in een braadpan met olijfolie en haal ze eruit.",
+        "Bak de fijngesneden sjalotten en de champignons in plakjes en voeg de fijngehakte knoflook toe.",
         "Schenk de droge witte wijn erbij, laat 3 minuten inkoken, voeg dan de tomatenblokjes en de gedroogde tijm toe.",
         "Doe de kip terug, dek af en laat 45 minuten zachtjes sudderen."
       ]
@@ -1244,21 +1244,21 @@
     "coq-au-vin-cuisses": {
       "title": "Coq au vin met kippenbout",
       "steps": [
-        "Bak de kippenbout bruin in een braadpan met olijfolie en haal ze eruit.",
-        "Bak de spekblokjes, de fijngesneden ui, de wortel in plakjes en de fijngehakte knoflook (teen). Bestrooi met bloem.",
+        "Bak de kippenbouten bruin in een braadpan met olijfolie en haal ze eruit.",
+        "Bak de spekblokjes, de fijngesneden ui, de wortels in plakjes en de fijngehakte knoflook. Bestrooi met bloem.",
         "Doe de kip terug, schenk de rode wijn erbij, voeg de gedroogde tijm en het laurierblad toe.",
         "Dek af en laat 1 h zachtjes sudderen.",
-        "Voeg de fijngesneden witte champignon toe, kook 15 minuten en verwijder het laurierblad."
+        "Voeg de fijngesneden champignons toe, kook 15 minuten en verwijder het laurierblad."
       ]
     },
     "poulet-vallee-auge": {
       "title": "Kip met cider en room",
       "steps": [
-        "Bak de kippenbout bruin in een braadpan met boter en haal ze eruit.",
-        "Bak de fijngesneden ui en de witte champignon in plakjes.",
+        "Bak de kippenbouten bruin in een braadpan met boter en haal ze eruit.",
+        "Fruit de gesnipperde ui en de champignons in plakjes.",
         "Doe de kip terug, schenk de droge cider erbij, dek af en kook 35 minuten op laag vuur.",
-        "Voeg de appel in partjes toe en kook 10 minuten.",
-        "Haal de kip en de appel eruit, voeg de vloeibare room toe, laat 3 minuten inkoken en schenk eroverheen."
+        "Voeg de appels in partjes toe en kook 10 minuten.",
+        "Haal de kip en de appels eruit, voeg de vloeibare room toe, laat 3 minuten inkoken en schenk eroverheen."
       ]
     },
     "poulet-estragon-creme": {
@@ -1273,7 +1273,7 @@
     "poule-au-pot-simple": {
       "title": "Vereenvoudigde poule au pot met kippenbouten",
       "steps": [
-        "Doe de kippenbout en de hele ui in een grote pan, overgiet met 2,5 liter water samen met het bouillonblokje, de gedroogde tijm en het laurierblad.",
+        "Doe de kippenbouten en de hele ui in een grote pan, overgiet met 2,5 liter water en voeg het bouillonblokje, de gedroogde tijm en het laurierblad toe.",
         "Breng aan de kook, schuim af en laat 30 minuten zachtjes koken.",
         "Voeg de wortels, prei en rapen in stukken toe en kook 25 minuten.",
         "Voeg de aardappelen in stukken toe en kook nog 25 minuten.",
@@ -1310,7 +1310,7 @@
     "saute-dinde-carottes-curry": {
       "title": "Kalkoensauté met wortel en milde kerrie",
       "steps": [
-        "Snijd de kalkoenschnitzel in stukken, de wortels in plakjes en snipper de ui.",
+        "Snijd de kalkoen in stukken, de wortels in plakjes en snipper de ui.",
         "Bak de kalkoen goudbruin in een braadpan met de olijfolie, voeg de ui en de kerrie toe.",
         "Voeg de wortels en 30 cl water toe, dek af en laat 30 minuten sudderen.",
         "Voeg de vloeibare room toe, laat 3 minuten indikken en serveer."
@@ -1335,13 +1335,13 @@
       ]
     },
     "lapin-pruneaux": {
-      "title": "Konijn met pruimen",
+      "title": "Konijn met gedroogde pruimen",
       "steps": [
         "Bak de stukken konijn goudbruin in een braadpan met de olijfolie en zet apart.",
         "Fruit de gesnipperde ui en de wortels in plakjes.",
         "Leg het konijn terug, giet de rode wijn erbij, voeg de gedroogde tijm, het laurierblad en 10 cl water toe.",
         "Dek af en laat 45 minuten sudderen.",
-        "Voeg de ontpitte pruimen toe en kook nog 20 minuten. Verwijder het laurierblad."
+        "Voeg de gedroogde pruimen toe en kook nog 20 minuten. Verwijder het laurierblad."
       ]
     },
     "canard-navets": {
@@ -1354,12 +1354,12 @@
       ]
     },
     "canard-petits-pois": {
-      "title": "Eendenbouten met diepvrieserwten",
+      "title": "Eendenbouten met doperwten",
       "steps": [
         "Bak de eendenbouten op de velkant in een droge braadpan 10 minuten en zet apart.",
         "Giet bijna al het vet weg, fruit de spekblokjes, de gesnipperde ui en de wortels in plakjes.",
         "Leg de eendenbouten terug, voeg de gedroogde tijm, het bouillonblokje en 25 cl water toe, dek af en laat 35 minuten sudderen.",
-        "Voeg de diepvrieserwten toe en kook 12 minuten."
+        "Voeg de doperwten toe en kook 12 minuten."
       ]
     },
     "cassoulet-simple": {
@@ -1368,12 +1368,12 @@
         "Verwarm de oven voor op 160 °C.",
         "Bak de eendenbouten op de velkant in een braadpan, bak daarna de varkensworsten. Zet apart.",
         "Fruit de spekblokjes, de gesnipperde ui en de gehakte knoflook, voeg de tomatenblokjes, de gedroogde tijm en het laurierblad toe.",
-        "Voeg de uitgelekte witte bonen uit blik, de in stukken gesneden eendenbout en de worsten toe, samen met 30 cl water.",
+        "Voeg de uitgelekte witte bonen, de in stukken gesneden eendenbouten en de worsten toe, samen met 30 cl water.",
         "Bestrooi met paneermeel en bak 1 h onafgedekt in de oven. Verwijder het laurierblad."
       ]
     },
     "potee-auvergnate": {
-      "title": "Auvergne-pot",
+      "title": "Stoofpot uit de Auvergne",
       "steps": [
         "Ontzout het gezouten varkensvlees 30 minuten in koud water, doe het daarna in een grote pan met 3 liter water.",
         "Breng aan de kook, schuim af, voeg de ui en het laurierblad toe en laat 1 h zachtjes koken.",
@@ -1384,8 +1384,8 @@
     "choucroute-garnie-simple": {
       "title": "Vereenvoudigde zuurkoolschotel",
       "steps": [
-        "Spoel de rauwe zuurkool en laat uitlekken. Snijd de ui in dunne plakjes.",
-        "Fruit de ui in een grote braadpan, voeg de helft van de rauwe zuurkool toe, het gezouten varkensvlees en het laurierblad, daarna de rest van de rauwe zuurkool.",
+        "Spoel de zuurkool en laat uitlekken. Snijd de ui in dunne plakjes.",
+        "Fruit de ui in een grote braadpan, voeg de helft van de zuurkool, het gezouten varkensvlees en het laurierblad toe en daarna de rest van de zuurkool.",
         "Schenk de droge witte wijn en 20 cl water erbij, dek af en laat 1 h zachtjes sudderen.",
         "Voeg de worsten en de geschilde aardappelen toe, kook nog 35 minuten.",
         "Verwijder het laurierblad en serveer."
@@ -1419,12 +1419,12 @@
       ]
     },
     "saute-porc-pruneaux": {
-      "title": "Varkensstoofpot met pruimen",
+      "title": "Varkensstoofpot met gedroogde pruimen",
       "steps": [
         "Snijd het varkensvlees in blokjes, de wortels in plakjes en snijd de uien in dunne plakjes.",
         "Bak het vlees goudbruin in een braadpan met de olijfolie, voeg de uien en de wortels toe.",
         "Giet de droge witte wijn en 20 cl water erbij, voeg de gedroogde tijm toe, dek af en laat 50 minuten sudderen.",
-        "Voeg de ontpitte pruimen toe en kook nog 20 minuten."
+        "Voeg de gedroogde pruimen toe en kook nog 20 minuten."
       ]
     },
     "chou-farci-familial": {
@@ -1460,7 +1460,7 @@
       "steps": [
         "Kook de hele witlof 25 minuten in gezouten water, druk ze daarna goed uit.",
         "Maak een bechamelsaus: smelt de boter, voeg de bloem toe en daarna de melk al kloppend tot het dik wordt, samen met de gemalen nootmuskaat.",
-        "Verwarm de oven voor op 200 °C. Rol elke witlof in een plak witte ham en leg ze in een ovenschaal.",
+        "Verwarm de oven voor op 200 °C. Rol elk stronkje witlof in een plak gekookte ham en leg ze in een ovenschaal.",
         "Bedek met bechamel, bestrooi met geraspte kaas en bak 25 minuten in de oven."
       ]
     },
@@ -1468,7 +1468,7 @@
       "title": "Gevulde tomaten met rijst",
       "steps": [
         "Verwarm de oven voor op 180 °C. Snijd de kapjes van de tomaten, hol ze uit en bewaar het vruchtvlees.",
-        "Meng het gehakt rundvlees, het varkensworstvlees, de ui, de knoflook en de peterselie (alles fijngehakt) met het paneermeel.",
+        "Meng het rundergehakt, het worstvlees, de ui, de knoflook en de peterselie (alles fijngehakt) met het paneermeel.",
         "Vul de tomaten en zet ze in een ovenschaal, met het vruchtvlees eromheen en de rauwe rijst in het sap.",
         "Voeg 30 cl water toe, zet de kapjes erop en bak 50 minuten in de oven."
       ]
@@ -1512,7 +1512,7 @@
     "poulet-riz-supreme": {
       "title": "Kip met rijst en suprêmesaus",
       "steps": [
-        "Doe de kippenbout, de wortels in plakjes, de ui en het bouillonblokje in een braadpan, voeg water toe tot alles net onder staat en laat 35 minuten zachtjes koken.",
+        "Doe de kippenbouten, de wortels in plakjes, de ui en het bouillonblokje in een braadpan, voeg water toe tot alles net onder staat en laat 35 minuten zachtjes koken.",
         "Kook de rijst volgens de aanwijzingen op de verpakking.",
         "Smelt de boter, voeg de bloem en de in plakjes gesneden witte champignons toe, giet er al kloppend 30 cl van de kookbouillon bij.",
         "Voeg de vloeibare room toe, laat 3 minuten indikken en serveer over de kip en de rijst."
@@ -1521,7 +1521,7 @@
     "parmentier-canard-simple": {
       "title": "Eendenparmentier",
       "steps": [
-        "Doe de eendenbout in een pan met de ui, gedroogde tijm en laurierblad, voeg water toe tot alles net onder staat en laat 45 minuten zachtjes koken. Giet af en trek het vlees zonder vel uit elkaar.",
+        "Doe de eendenbouten in een pan met de ui, gedroogde tijm en laurierblad, voeg water toe tot alles net onder staat en laat 45 minuten zachtjes koken. Giet af en trek het vlees zonder vel uit elkaar.",
         "Kook de aardappelen 20 minuten in gezouten water en stamp ze met de warme melk en de boter.",
         "Verwarm de oven voor op 200 °C. Leg het eendenvlees in een ovenschaal en dek af met de puree.",
         "Bestrooi met paneermeel en bak 25 minuten in de oven."
@@ -1540,16 +1540,16 @@
       "title": "Pasta met worst en broccoli",
       "steps": [
         "Kook de pasta samen met de broccoliroosjes volgens de tijd op de verpakking.",
-        "Bak het uitgehaalde varkensworstvlees rul in een pan met olijfolie en fijngehakte knoflook, 8 minuten.",
+        "Bak het verkruimelde worstvlees 8 minuten rul in een pan met olijfolie en fijngehakte knoflook.",
         "Giet de pasta en broccoli af en meng met het worstvlees.",
         "Bestrooi met Parmezaanse kaas en serveer."
       ]
     },
     "tarte-jambon-comte": {
-      "title": "Quiche met witte ham en comtékaas",
+      "title": "Quiche met ham en comtékaas",
       "steps": [
-        "Verwarm de oven voor op 180 °C en bekleed een taartvorm met het deeg voor quiche.",
-        "Verdeel de witte ham in stukjes en de comtékaas in blokjes over de bodem.",
+        "Verwarm de oven voor op 180 °C en bekleed een taartvorm met het kruimeldeeg.",
+        "Verdeel de gekookte ham in stukjes en de comtékaas in blokjes over de bodem.",
         "Klop de eieren los met de vloeibare room en de gemalen nootmuskaat, giet over de vulling.",
         "Bak 35 minuten in de oven tot de quiche goudbruin is."
       ]
@@ -1601,7 +1601,7 @@
       ]
     },
     "truite-amandes-haricots-verts": {
-      "title": "Forelfilet met geschaafde amandelen en prinsessenbonen",
+      "title": "Forel met amandelen en prinsessenbonen",
       "steps": [
         "Kook de prinsessenbonen 10 minuten in gezouten water.",
         "Bestuif de forelfilets licht met bloem en bak ze 3 minuten per kant in de helft van de boter.",
@@ -1610,7 +1610,7 @@
       ]
     },
     "maquereaux-moutarde-pommes-de-terre": {
-      "title": "Makreelfilet met mosterd en aardappelen",
+      "title": "Makreel met mosterd en aardappelen",
       "steps": [
         "Verwarm de oven voor op 200 °C. Snijd de aardappelen in plakjes, meng ze met olijfolie en gedroogde tijm en bak 20 minuten in de oven.",
         "Bestrijk de makreelfilets met mosterd.",
@@ -1619,9 +1619,9 @@
       ]
     },
     "colin-meuniere-epinards": {
-      "title": "Heekfilet meunière met diepvries spinazie",
+      "title": "Heek meunière met spinazie",
       "steps": [
-        "Verwarm de diepvries spinazie 10 minuten in een pan met de gehakte knoflook.",
+        "Verwarm de spinazie 10 minuten in een pan met de gehakte knoflook.",
         "Bestuif de heekfilets licht met bloem.",
         "Bak ze 3 minuten per kant in boter.",
         "Besprenkel met citroensap en serveer met de spinazie."
@@ -1657,7 +1657,7 @@
     "tarte-thon-tomates-moutarde": {
       "title": "Hartige taart met tonijn, tomaat en mosterd",
       "steps": [
-        "Verwarm de oven voor op 180 °C en bekleed een taartvorm met het deeg voor quiche.",
+        "Verwarm de oven voor op 180 °C en bekleed een taartvorm met het kruimeldeeg.",
         "Bestrijk de bodem met mosterd en verdeel de verkruimelde tonijn erover.",
         "Bedek met plakjes tomaat, voeg Provençaalse kruiden en geraspte kaas toe.",
         "Bak 35 minuten in de oven."
@@ -1666,7 +1666,7 @@
     "quiche-saumon-poireaux": {
       "title": "Quiche met zalm en prei",
       "steps": [
-        "Verwarm de oven voor op 180 °C en bekleed een taartvorm met het deeg voor quiche.",
+        "Verwarm de oven voor op 180 °C en bekleed een taartvorm met het kruimeldeeg.",
         "Stoof de gesneden prei 10 minuten met boter.",
         "Snijd de zalmfilet in blokjes en verdeel samen met de prei over het deeg.",
         "Klop de eieren en de vloeibare room, giet erover en bak 35 minuten in de oven."
@@ -1696,12 +1696,12 @@
       "steps": [
         "Bak de spekblokjes en gesnipperde ui in een pan.",
         "Voeg de aardappelen in blokjes, melk, 30 cl water en gedroogde tijm toe en kook 15 minuten.",
-        "Voeg de heekfilet in stukken, uitgelekte maïs in blik en vloeibare room toe.",
+        "Voeg de heekfilet in stukken, de uitgelekte maïs en de vloeibare room toe.",
         "Laat 6 minuten zachtjes trekken en serveer."
       ]
     },
     "gratin-crevettes-poireaux": {
-      "title": "Gratin van gepelde garnalen en prei",
+      "title": "Gratin van garnalen en prei",
       "steps": [
         "Verwarm de oven voor op 200 °C. Stoof de gesneden prei 10 minuten met een beetje boter.",
         "Maak een bechamelsaus met de rest van de boter, bloem en melk, voeg gemalen nootmuskaat toe.",
@@ -1713,8 +1713,8 @@
       "title": "Gepocheerde gerookte schelvis, spinazie en aardappelen",
       "steps": [
         "Kook de aardappelen 20 minuten in water.",
-        "Verwarm de diepvries spinazie met de boter, 8 minuten.",
-        "Breng de melk met het laurierblad aan de kook tot het net niet kookt, pocheer hierin de gerookte schelvis 8 minuten zonder te laten koken.",
+        "Verwarm de spinazie 8 minuten met de boter.",
+        "Verwarm de melk met het laurierblad tot net tegen de kook aan en pocheer de gerookte schelvis hierin 8 minuten zonder te laten koken.",
         "Laat de gerookte schelvis uitlekken en serveer met de spinazie en de aardappelen. Breng op smaak met peper."
       ]
     },
@@ -1722,7 +1722,7 @@
       "title": "Parmentier van zalm met spinazie",
       "steps": [
         "Kook de aardappelen 20 minuten in gezouten water en stamp ze met de warme melk, de boter en de gemalen nootmuskaat.",
-        "Verwarm de diepvries spinazie 8 minuten en laat uitlekken.",
+        "Verwarm de spinazie 8 minuten en laat uitlekken.",
         "Verwarm de oven voor op 200 °C. Verdeel de zalm in blokjes en de spinazie in een ovenschaal, dek af met de puree.",
         "Bak 25 minuten in de oven."
       ]
@@ -1758,7 +1758,7 @@
       "title": "Kroketten van tonijn en aardappelen",
       "steps": [
         "Kook de aardappelen 20 minuten in gezouten water en stamp ze.",
-        "Verwarm de oven voor op 200 °C. Meng de puree, de uitgelekte tonijn, 1 ei en de fijngehakte peterselie.",
+        "Verwarm de oven voor op 200 °C. Meng de puree, de verkruimelde tonijn, 1 ei en de fijngehakte peterselie.",
         "Vorm kroketten, haal ze door het andere losgeklopte ei en daarna door het paneermeel.",
         "Leg ze op een bakplaat, besprenkel met 2 eetlepels olijfolie en bak 15 minuten in de oven.",
         "Serveer met citroen en de groene salade aangemaakt met de rest van de olijfolie en azijn."
@@ -1779,7 +1779,7 @@
         "Kook de aardappelen 20 minuten in gezouten water, de prinsessenbonen 10 minuten en de eieren 9 minuten.",
         "Snijd de aardappelen en de tomaten in stukken, pel de eieren.",
         "Meng de olijfolie, de azijn en de mosterd.",
-        "Verdeel alles met de uitgelekte tonijn en de olijven, besprenkel met de vinaigrette."
+        "Verdeel alles met de verkruimelde tonijn en de olijven en besprenkel met de vinaigrette."
       ]
     },
     "gratin-dauphinois-salade": {
@@ -1796,7 +1796,7 @@
       "steps": [
         "Verwarm de oven voor op 180 °C. Snijd de aardappelen in dunne plakjes en snijd de uien in ringen.",
         "Leg in een beboterde ovenschaal laagjes aardappelen, uien en geraspte comtékaas, met wat gemalen nootmuskaat.",
-        "Giet 40 cl heet water met het bouillonblokje erbij.",
+        "Giet 40 cl heet water met het groentebouillonblokje erbij.",
         "Bak 1 h in de oven tot de bovenkant goudbruin is."
       ]
     },
@@ -1818,7 +1818,7 @@
       ]
     },
     "gratin-poireaux-jambon": {
-      "title": "Preigratin met witte ham",
+      "title": "Preigratin met ham",
       "steps": [
         "Verwarm de oven voor op 200 °C. Kook de prei in stukken 15 minuten in gezouten water en laat goed uitlekken.",
         "Maak een bechamelsaus met de boter, de bloem en de melk, voeg de nootmuskaat toe.",
@@ -1979,7 +1979,7 @@
       ]
     },
     "souffle-fromage-salade": {
-      "title": "Kaas-soufflé met groene salade",
+      "title": "Kaassoufflé met groene salade",
       "steps": [
         "Verwarm de oven voor op 190 °C en vet een souffléschaal in met boter. Maak een dikke bechamelsaus van boter, bloem en melk.",
         "Splits de eieren. Haal van het vuur en voeg de eidooiers toe aan de bechamel, samen met de geraspte comtékaas en de gemalen nootmuskaat.",
@@ -1991,9 +1991,9 @@
     "oeufs-cocotte-epinards-creme": {
       "title": "Eieren uit de oven met spinazie en broodstaafjes",
       "steps": [
-        "Verwarm de oven voor op 180 °C. Verwarm de diepvries spinazie met de gemalen nootmuskaat en laat uitlekken.",
-        "Verdeel de diepvries spinazie en de vloeibare room over 4 kleine ovenschaaltjes, breek 2 eieren in elk schaaltje.",
-        "Bak au bain-marie in de oven gedurende 12 min.",
+        "Verwarm de oven voor op 180 °C. Verwarm de spinazie met de gemalen nootmuskaat en laat uitlekken.",
+        "Verdeel de spinazie en de vloeibare room over 4 kleine ovenschaaltjes, breek 2 eieren in elk schaaltje.",
+        "Gaar 12 minuten au bain-marie in de oven.",
         "Serveer met het stokbrood in reepjes."
       ]
     },
@@ -2010,7 +2010,7 @@
       "title": "Gegratineerde crêpes met spinazie en ricotta",
       "steps": [
         "Meng de bloem, eieren en melk, bak vervolgens 8 crêpes in een beboterde pan.",
-        "Verwarm de diepvries spinazie, druk goed uit en meng met de ricotta en de gemalen nootmuskaat.",
+        "Verwarm de spinazie, druk goed uit en meng met de ricotta en de gemalen nootmuskaat.",
         "Verwarm de oven voor op 200 °C. Vul en rol de crêpes, leg ze in een ovenschaal.",
         "Bestrooi met geraspte kaas en bak 15 minuten in de oven."
       ]
@@ -2045,7 +2045,7 @@
     "risotto-butternut": {
       "title": "Risotto met flespompoen",
       "steps": [
-        "Verwarm 1,2 liter water met het bouillonblokje.",
+        "Verwarm 1,2 liter water met het groentebouillonblokje.",
         "Fruit de ui in ringen en de flespompoen in kleine blokjes 5 minuten in de boter.",
         "Voeg de rijst toe en bak 2 minuten tot de korrels glanzen, voeg dan soeplepel voor soeplepel de bouillon toe en roer 20 minuten.",
         "Voeg van het vuur af de Parmezaanse kaas toe en serveer."
@@ -2075,13 +2075,13 @@
         "Fruit de ui in ringen, de wortel in plakjes en de fijngehakte knoflook. Bestrooi met bloem.",
         "Voeg de rode wijn, tomatenpuree, linzen, gedroogde tijm, laurierblad en 50 cl water toe.",
         "Dek af en laat 40 minuten sudderen.",
-        "Voeg de champignons terug toe, kook nog 10 minuten en verwijder het laurierblad."
+        "Doe de champignons terug, kook nog 10 minuten en verwijder het laurierblad."
       ]
     },
     "pot-au-feu-legumes-bouillon": {
       "title": "Groentepot-au-feu met kikkererwten",
       "steps": [
-        "Breng 2 liter water aan de kook met het bouillonblokje, de gedroogde tijm en het laurierblad.",
+        "Breng 2 liter water aan de kook met het groentebouillonblokje, de gedroogde tijm en het laurierblad.",
         "Voeg de wortel, raap en prei in stukken toe en kook 20 minuten.",
         "Voeg de witte kool in parten en de aardappelen toe, kook nog 20 minuten.",
         "Voeg de uitgelekte kikkererwten toe, verwarm 5 minuten, verwijder het laurierblad en serveer met mosterd."
@@ -2144,15 +2144,15 @@
       "title": "Gegratineerde uiensoep",
       "steps": [
         "Laat de gesneden ui 25 minuten zachtjes smelten in de boter tot deze goudbruin is.",
-        "Bestrooi met bloem, voeg 1,5 liter water en het bouillon (blokje) toe en laat 15 minuten zachtjes koken.",
+        "Bestrooi met bloem, voeg 1,5 liter water met het groentebouillonblokje toe en laat 15 minuten zachtjes koken.",
         "Verwarm de oven voor op 220 °C. Verdeel de soep over ovenvaste kommen en leg de sneetjes stokbrood erop.",
         "Bestrooi met geraspte Comtékaas en bak 10 minuten in de oven."
       ]
     },
     "soupe-pois-casses-lardons": {
-      "title": "Gespleten erwtensoep met spekblokjes",
+      "title": "Spliterwtensoep met spekblokjes",
       "steps": [
-        "Spoel de gespleten erwten. Bak de spekblokjes en de gesneden ui in een soeppan.",
+        "Spoel de spliterwten. Bak de spekblokjes en de gesneden ui in een soeppan.",
         "Voeg de erwten, de wortels en de prei in plakjes, de gedroogde tijm, het laurierblad en 2 liter water toe.",
         "Laat 50 minuten zachtjes koken.",
         "Verwijder het laurierblad en pureer een deel van de soep. Proef voor u zout toevoegt."
@@ -2168,10 +2168,10 @@
       ]
     },
     "soupe-haricots-blancs-chou": {
-      "title": "Witte bonensoep met kool",
+      "title": "Wittebonensoep met kool",
       "steps": [
         "Fruit de gesneden ui en de gehakte knoflook in olijfolie.",
-        "Voeg de wortels in blokjes, de gesneden witte kool, de tomatenblokjes, de gedroogde tijm, 1,5 liter water en het bouillon (blokje) toe.",
+        "Voeg de wortels in blokjes, de gesneden kool, de tomaten, de tijm, 1,5 liter water en het groentebouillonblokje toe.",
         "Laat 30 minuten zachtjes koken.",
         "Voeg de uitgelekte witte bonen toe, kook 5 minuten en serveer."
       ]
@@ -2187,7 +2187,7 @@
     "veloute-cresson-oeuf-mollet": {
       "title": "Waterkersvelouté met zachtgekookt ei",
       "steps": [
-        "Laat de gesneden ui smelten in de boter, voeg de aardappel in blokjes, 1 liter water en het bouillon (blokje) toe en kook 20 minuten.",
+        "Laat de gesneden ui smelten in de boter, voeg de aardappelen in blokjes, 1 liter water en het groentebouillonblokje toe en kook 20 minuten.",
         "Voeg de waterkers toe, kook 3 minuten en pureer met de vloeibare room.",
         "Kook de eieren 6 minuten, koel ze af en pel ze.",
         "Serveer de velouté met een ei in elk bord en stokbrood erbij."
@@ -2196,7 +2196,7 @@
     "soupe-poulet-riz-citron": {
       "title": "Kippensoep met rijst en citroen",
       "steps": [
-        "Leg de kippenbout in 2 liter water met het bouillon (blokje) en laat 30 minuten zachtjes koken.",
+        "Leg de kip in 2 liter water met het bouillonblokje en laat 30 minuten zachtjes koken.",
         "Haal de kip eruit, voeg de wortels en de prei in plakjes en de rijst toe, kook 15 minuten.",
         "Pluk de kip en doe terug in de soep.",
         "Voeg het citroensap en de gehakte peterselie toe."
@@ -2205,7 +2205,7 @@
     "soupe-boeuf-legumes-pates": {
       "title": "Rundvleessoep met groenten en kleine pasta",
       "steps": [
-        "Doe het rundvlees om te stoven in blokjes in 2,5 liter water met de ui, het bouillon (blokje), de gedroogde tijm en het laurierblad. Breng aan de kook en schuim af.",
+        "Doe het rundvlees in blokjes in 2,5 liter water met de ui, het bouillonblokje, de tijm en de laurier. Breng aan de kook en schuim af.",
         "Laat 1 h 15 zachtjes koken.",
         "Voeg de groenten in blokjes toe en kook 30 minuten.",
         "Voeg de pasta toe, kook volgens de aanwijzingen op de verpakking en verwijder het laurierblad."
@@ -2224,7 +2224,7 @@
       "title": "Kikkererwtensoep met kleine pasta",
       "steps": [
         "Fruit de gesneden ui en de gehakte knoflook in olijfolie.",
-        "Voeg de tomatenblokjes, de uitgelekte kikkererwten, de Provençaalse kruiden, het bouillon (blokje) en 1,2 liter water toe en laat 15 minuten zachtjes koken.",
+        "Voeg de tomaten, de uitgelekte kikkererwten, de kruiden, het groentebouillonblokje en 1,2 liter water toe en laat 15 minuten zachtjes koken.",
         "Voeg de pasta toe en kook volgens de aanwijzingen op de verpakking."
       ]
     },
@@ -2247,11 +2247,11 @@
       ]
     },
     "soupe-lentilles-corail-epinards-citron": {
-      "title": "Soep van rode linzen, diepvries spinazie en citroen",
+      "title": "Soep van rode linzen, spinazie en citroen",
       "steps": [
         "Fruit de gesnipperde ui in de olijfolie met de komijn en de kurkuma.",
         "Voeg de afgespoelde rode linzen, de tomatenblokjes en 1 liter water toe, kook 15 minuten.",
-        "Voeg de diepvries spinazie toe en kook 5 minuten.",
+        "Voeg de spinazie toe en kook 5 minuten.",
         "Voeg het citroensap toe, breng op smaak met zout en peper en serveer."
       ]
     },
@@ -2261,7 +2261,7 @@
         "Breng 1,8 liter water aan de kook met het bouillonblokje.",
         "Voeg de groenten in blokjes en de hele kipfilet toe, laat 15 minuten zachtjes koken.",
         "Haal de kipfilet eruit, trek uit elkaar en doe terug in de soep.",
-        "Voeg de rijstvermicelli toe, kook 3 minuten en bestrooi met peterselie."
+        "Voeg de vermicelli toe, kook 3 minuten en bestrooi met peterselie."
       ]
     },
     "potage-tomate-riz-oeuf-poche": {
@@ -2284,7 +2284,7 @@
     "boeuf-miroton-oignons": {
       "title": "Rundvlees miroton met ui",
       "steps": [
-        "Snijd het rundvlees om te stoven in blokjes en bak goudbruin in een braadpan met olijfolie, haal uit de pan.",
+        "Snijd het rundvlees in blokjes, bak het goudbruin in een braadpan met olijfolie en haal het uit de pan.",
         "Laat de gesnipperde ui 10 minuten zacht worden, bestrooi met bloem en voeg de azijn toe.",
         "Doe het vlees terug met de tomatenpuree, het bouillonblokje, het laurierblad en 50 cl water, dek af en laat 1 h 30 sudderen.",
         "Voeg de aardappelen in stukken toe en kook 25 minuten. Verwijder het laurierblad."
@@ -2340,8 +2340,8 @@
       "title": "Loubia, gestoofde witte bonen met tomaat",
       "steps": [
         "Fruit de gesnipperde ui en de geperste knoflook in de olijfolie.",
-        "Voeg het paprikapoeder, de komijn, de peper, de tomatenblokjes, 20 cl water en zout toe, laat 10 minuten sudderen.",
-        "Voeg de uitgelekte en afgespoelde witte bonen uit blik toe en laat nog 10 minuten zachtjes koken.",
+        "Voeg het paprikapoeder, de komijn, de chilipeper, de tomatenblokjes, 20 cl water en zout toe, laat 10 minuten sudderen.",
+        "Voeg de uitgelekte en afgespoelde witte bonen toe en laat nog 10 minuten zachtjes koken.",
         "Bestrooi met fijngehakte peterselie en serveer."
       ]
     },
@@ -2351,7 +2351,7 @@
         "Bak het rundvlees in grote blokken goudbruin in de olijfolie met de gesnipperde ui, de geraspte verse gember en de kaneel.",
         "Voeg water toe tot het vlees net onder staat, breng op smaak met zout, dek af en laat 1 uur 30 sudderen.",
         "Voeg de gedroogde abrikozen en de honing toe, laat 20 minuten zonder deksel verder garen.",
-        "Rooster de geschaafde amandelen in een droge pan.",
+        "Rooster de amandelen in een droge pan.",
         "Laat het griesmeel wellen met hetzelfde volume kokend gezouten water, serveer de tajine bestrooid met amandelen."
       ]
     },
@@ -2408,7 +2408,7 @@
       "title": "Maghmour, aubergine en kikkererwten in tomaat",
       "steps": [
         "Verwarm de oven voor op 220 °C, snijd de aubergine in blokjes, meng met 3 lepels olijfolie en bak 25 minuten.",
-        "Fruit de gesnipperde ui en de geperste knoflook in de rest van de olijfolie met de komijn en de peper.",
+        "Fruit de gesnipperde ui en de geperste knoflook in de rest van de olijfolie met de komijn en de chilipeper.",
         "Voeg de tomatenblokjes, de uitgelekte kikkererwten, de aubergine en het zout toe en laat 20 minuten sudderen.",
         "Bestrooi met fijngesneden munt en serveer warm of lauwwarm."
       ]
@@ -2418,7 +2418,7 @@
       "steps": [
         "Kook de rijst en bak de tofu in blokjes goudbruin in 1 lepel olie, zet apart.",
         "Fruit de gesnipperde ui, de knoflook en de geraspte verse gember in de rest van de olie met de specerijen.",
-        "Voeg de diepvries spinazie en het zout toe en kook 10 minuten.",
+        "Voeg de spinazie en het zout toe en kook 10 minuten.",
         "Pureer met de kokosmelk, voeg de tofu toe en verwarm nog 5 minuten voor het serveren met de rijst."
       ]
     },
@@ -2432,7 +2432,7 @@
       ]
     },
     "biryani-poulet-epices": {
-      "title": "Kip biryani met specerijen",
+      "title": "Kipbiryani met specerijen",
       "steps": [
         "Meng de kipfilet in stukken met de natuuryoghurt, de geperste knoflook, de geraspte verse gember, de specerijen en de helft van het zout, laat 20 minuten in de koelkast marineren.",
         "Bak de gesnipperde ui in de olie, houd de helft apart, bak de kip in de pan gedurende 10 minuten.",
@@ -2442,7 +2442,7 @@
       ]
     },
     "poulet-korma-amandes": {
-      "title": "Kip korma met amandelen",
+      "title": "Kipkorma met amandelen",
       "steps": [
         "Kook de rijst en fruit de gesnipperde ui in de olie met de knoflook en de geraspte verse gember.",
         "Voeg de kip in stukken en de specerijen toe en bak 5 minuten goudbruin.",
@@ -2456,11 +2456,11 @@
         "Kook de rijst en fruit de gesnipperde ui in de olie met de knoflook en de geraspte verse gember.",
         "Voeg het gehakt rundvlees en de specerijen toe en bak tot het vlees mooi bruin is.",
         "Voeg de tomaten en het zout toe en laat 10 minuten sudderen.",
-        "Voeg de diepvrieserwten toe, kook nog 5 minuten en serveer met de rijst."
+        "Voeg de doperwten toe, kook nog 5 minuten en serveer met de rijst."
       ]
     },
     "crevettes-masala-tomate-riz": {
-      "title": "Masala garnalen met tomaat en rijst",
+      "title": "Masalagarnalen met tomaat en rijst",
       "steps": [
         "Kook de rijst en ontdooi de gepelde garnalen, laat goed uitlekken.",
         "Fruit de gesnipperde ui in de olie met de knoflook, de geraspte verse gember en de specerijen.",
@@ -2473,7 +2473,7 @@
       "steps": [
         "Week de rijstvermicelli in heet water volgens de aanwijzingen op de verpakking en laat ze daarna uitlekken.",
         "Meng de tamari, vissaus, suiker en het sap van 1 limoen.",
-        "Bak de gepelde garnalen en de geperste knoflook (teen) kort op hoog vuur in de zonnebloemolie, schuif opzij en roerbak het ei.",
+        "Schroei de garnalen en de geperste knoflook op hoog vuur in de olie, schuif ze opzij en roerbak de eieren.",
         "Voeg de rijstvermicelli en de saus toe, meng 3 minuten, voeg dan de taugé en de fijngesneden lente-ui toe.",
         "Serveer met de grofgehakte pinda's en de resterende limoen in partjes."
       ]
@@ -2481,19 +2481,19 @@
     "bibimbap-boeuf-legumes": {
       "title": "Bibimbap met rundvlees en groenten",
       "steps": [
-        "Kook de rijst en snijd de runderbiefstuk in dunne reepjes, meng deze met de sojasaus, suiker en geperste knoflook (teen).",
-        "Roerbak de wortel in reepjes, de in plakjes gesneden witte champignon en vervolgens de verse spinazie elk apart in wat sesamolie.",
+        "Kook de rijst en snijd het rundvlees in dunne reepjes, meng deze daarna met de sojasaus, de suiker en de geperste knoflook.",
+        "Roerbak de wortel in reepjes, de champignons in plakjes en daarna de spinazie, elk apart, in wat sesamolie.",
         "Bak het rundvlees 2 minuten op hoog vuur.",
-        "Bak het ei als spiegelei.",
-        "Verdeel de rijst over de kommen, leg de groenten, het rundvlees en het ei erop en bestrooi met sesamzaad en peper."
+        "Bak spiegeleieren.",
+        "Verdeel de rijst over de kommen, leg de groenten, het rundvlees en het ei erop en bestrooi met sesamzaad en chilipeper."
       ]
     },
     "porc-caramel-vietnamien-oeufs": {
-      "title": "Vietnamese gekarameliseerde varkenshaas met ei",
+      "title": "Vietnamees karamelvarkensvlees met eieren",
       "steps": [
-        "Kook het ei 9 minuten, pel ze en kook de rijst.",
-        "Smelt de suiker droog in een pan tot een amberkleurig karamelsaus ontstaat, voeg voorzichtig 30 cl heet water toe.",
-        "Bak de varkenshaas in blokjes in zonnebloemolie met de fijngesneden sjalot en geperste knoflook (teen), voeg daarna de karamelsaus en de vissaus toe.",
+        "Kook de eieren 9 minuten, pel ze en kook de rijst.",
+        "Smelt de suiker droog in een braadpan tot een amberkleurige karamel ontstaat en voeg voorzichtig 30 cl heet water toe.",
+        "Bak het varkensvlees in blokjes bruin in de olie met de fijngesneden sjalot en de geperste knoflook, voeg daarna de karamel en de vissaus toe.",
         "Laat 25 minuten onafgedekt sudderen, voeg de eieren toe en laat nog 5 minuten koken tot de saus stroperig is.",
         "Breng op smaak met peper en serveer met de rijst."
       ]
@@ -2504,7 +2504,7 @@
         "Kook de rijst en meng de kipfilet in blokjes met de maïzena en 1 lepel sojasaus.",
         "Meng de rest van de sojasaus, de azijn, de suiker en 5 cl water.",
         "Bak de kipfilet op hoog vuur in zonnebloemolie gedurende 5 minuten, haal uit de pan.",
-        "Roerbak de paprika in blokjes, knoflook, geraspte verse gember en peper 3 minuten.",
+        "Roerbak de paprika in blokjes, de knoflook, de geraspte verse gember en de chilipeper 3 minuten.",
         "Voeg de kipfilet weer toe, doe de saus, de pinda's en de fijngesneden lente-ui erbij en serveer met de rijst."
       ]
     },
@@ -2512,7 +2512,7 @@
       "title": "Mapo tofu met rundvlees",
       "steps": [
         "Kook de rijst en snijd de stevige tofu in blokjes.",
-        "Bak het gehakt rundvlees in zonnebloemolie met geperste knoflook (teen), geraspte verse gember en peper.",
+        "Bak het rundvlees bruin in de olie met de geperste knoflook, de geraspte gember en de chilipeper.",
         "Voeg de sojasaus en 25 cl water toe, daarna de tofu, en laat 5 minuten zachtjes koken.",
         "Los de maïzena op in een beetje koud water, voeg toe terwijl u zachtjes roert en bestrooi met fijngesneden lente-ui voor het serveren met de rijst."
       ]
@@ -2521,9 +2521,9 @@
       "title": "Thaise gebakken rijst met ananas en garnalen",
       "steps": [
         "Kook de rijst, spreid uit op een bakplaat en laat afkoelen.",
-        "Bak de gepelde garnalen op hoog vuur in zonnebloemolie, schuif opzij en roerbak het ei.",
+        "Bak de gepelde garnalen op hoog vuur in zonnebloemolie, schuif opzij en roerbak de eieren.",
         "Voeg de rijst, kerrie, tamari en vissaus toe en bak 5 minuten.",
-        "Voeg de ananas in kleine stukjes, diepvrieserwten en fijngesneden lente-ui toe, bak nog 3 minuten en serveer direct."
+        "Voeg de ananas in kleine stukjes, de doperwten en de fijngesneden lente-ui toe, bak nog 3 minuten en serveer direct."
       ]
     },
     "okonomiyaki-chou": {
@@ -2538,19 +2538,19 @@
     "rendang-boeuf-coco": {
       "title": "Rendang van rundvlees met kokosmelk",
       "steps": [
-        "Pureer de ui, knoflook (teen), verse gember, kurkuma, peper en kaneel tot een pasta.",
-        "Bak deze pasta 5 minuten in zonnebloemolie, bak daarna de rundvlees om te stoven in blokjes bruin.",
+        "Pureer de ui, knoflook, gember, kurkuma, chilipeper en kaneel tot een pasta.",
+        "Bak deze pasta 5 minuten in zonnebloemolie en bak daarna het rundvlees in blokjes bruin.",
         "Rooster de geraspte kokos droog en voeg toe met de kokosmelk, 20 cl water en het zout.",
         "Laat 2 uur onafgedekt op laag vuur sudderen, af en toe roeren, tot de saus bijna is ingekookt.",
         "Besprenkel met limoensap en serveer met de rijst."
       ]
     },
     "saute-boeuf-brocoli": {
-      "title": "Roerbak rundvlees met broccoli",
+      "title": "Geroerbakt rundvlees met broccoli",
       "steps": [
         "Kook de rijst en blancheer de broccoli in roosjes 3 minuten in kokend water.",
         "Snijd het rundvlees in dunne reepjes en meng met de maïzena en 1 lepel sojasaus.",
-        "Bak het rundvlees 2 minuten op hoog vuur in zonnebloemolie met knoflook (teen) en geraspte verse gember.",
+        "Schroei het rundvlees 2 minuten op hoog vuur in de olie met de knoflook en de geraspte gember.",
         "Voeg de broccoli, de rest van de sojasaus, suiker en 5 cl water toe, meng 2 minuten en serveer met de rijst."
       ]
     },
@@ -2559,7 +2559,7 @@
       "steps": [
         "Pocheer de kipfilet 15 minuten in zacht kokend gezouten water en trek uit elkaar.",
         "Verwarm de oven voor op 200 °C en bak de tortillawraps 6 minuten tot ze krokant zijn.",
-        "Fruit de gesnipperde ui en knoflook (teen) in olijfolie, voeg paprikapoeder, peper en tomatenblokjes toe en bak 10 minuten.",
+        "Fruit de gesnipperde ui en de knoflook in de olie, voeg paprikapoeder, chilipeper en tomaten toe en laat 10 minuten koken.",
         "Voeg de kip toe en meng 3 minuten.",
         "Beleg de tostada's met tinga, plakjes avocado en wat dikke crème fraîche."
       ]
@@ -2567,8 +2567,8 @@
     "enchiladas-haricots-rouges-four": {
       "title": "Gegratineerde enchilada's met rode bonen",
       "steps": [
-        "Verwarm de oven voor op 200 °C en fruit de gesnipperde ui en knoflook (teen) in olijfolie met komijn en paprikapoeder.",
-        "Voeg de tomatenblokjes en het zout toe, bak 10 minuten, meng dan een derde van deze saus met de rode bonen en de uitgelekte maïs.",
+        "Verwarm de oven voor op 200 °C en fruit de gesnipperde ui en de knoflook in de olie met komijn en paprikapoeder.",
+        "Voeg de tomatenblokjes en het zout toe, laat 10 minuten koken en meng dan een derde van deze saus met de rode bonen en de uitgelekte maïs.",
         "Vul en rol de tortillawraps, leg ze strak in een ovenschaal.",
         "Bedek met de rest van de saus, strooi er geraspte kaas over en bak 20 minuten in de oven."
       ]
@@ -2585,18 +2585,18 @@
     "arroz-rojo-poulet": {
       "title": "Arroz rojo met kip",
       "steps": [
-        "Braad de kippenbout aan in de zonnebloemolie in een braadpan en zet opzij.",
-        "Fruit de ui, de knoflook (teen) en de rijst 3 minuten in dezelfde pan.",
-        "Voeg de tomatenblokjes, de specerijen, het zout, de wortel in kleine blokjes, 50 cl water en de kippenbout toe.",
+        "Braad de kippenbouten aan in de zonnebloemolie in een braadpan en zet opzij.",
+        "Fruit de gesnipperde ui, de knoflook en de rijst 3 minuten in dezelfde braadpan.",
+        "Voeg de tomatenblokjes, de specerijen, het zout, de wortel in kleine blokjes, 50 cl water en de kippenbouten toe.",
         "Dek af en laat 25 minuten zachtjes koken, voeg indien nodig wat water toe.",
-        "Voeg de diepvrieserwten toe, laat nog 5 minuten garen en serveer."
+        "Voeg de doperwten toe, laat nog 5 minuten garen en serveer."
       ]
     },
     "pasta-alla-norma-aubergines-ricotta": {
       "title": "Pasta alla norma met aubergine en ricotta",
       "steps": [
         "Snijd de aubergine in blokjes en bak ze 15 minuten in 3 eetlepels olijfolie goudbruin.",
-        "Fruit de knoflook (teen) in de rest van de olijfolie, voeg de tomatenblokjes en het zout toe en laat 15 minuten sudderen.",
+        "Fruit de knoflook in de rest van de olie, voeg de tomaten en het zout toe en laat 15 minuten sudderen.",
         "Kook de pasta en voeg de aubergine toe aan de saus.",
         "Meng de pasta met de saus en serveer met verkruimelde ricotta en basilicum."
       ]
@@ -2604,16 +2604,16 @@
     "pasta-e-fagioli-haricots-blancs": {
       "title": "Pasta e fagioli met witte bonen",
       "steps": [
-        "Fruit de ui en de wortel in kleine blokjes in olijfolie met de geperste knoflook (teen).",
+        "Fruit de ui en de wortel in kleine blokjes in de olie met de geperste knoflook.",
         "Voeg de tomatenblokjes, oregano, zout en 1 liter water toe en kook 10 minuten.",
-        "Voeg de uitgelekte witte bonen uit blik en de pasta toe en kook zolang als aangegeven op de verpakking, regelmatig roeren.",
+        "Voeg de uitgelekte witte bonen en de pasta toe en kook zolang als aangegeven op de verpakking, regelmatig roeren.",
         "Laat 2 minuten rusten en serveer goed heet."
       ]
     },
     "polenta-champignons-tomate": {
-      "title": "Romige polenta met witte champignons en tomaat",
+      "title": "Romige polenta met champignons en tomaat",
       "steps": [
-        "Fruit de gesnipperde ui in 2 eetlepels olijfolie, voeg de in plakjes gesneden witte champignons en de knoflook (teen) toe en bak 8 minuten.",
+        "Fruit de gesnipperde ui in 2 eetlepels olie, voeg dan de gesneden champignons en de knoflook toe en bak 8 minuten.",
         "Voeg de tomatenblokjes, oregano en de helft van het zout toe en laat 10 minuten sudderen.",
         "Breng 1,2 liter water met de rest van het zout aan de kook, strooi de polenta erin en kook al roerend zolang als aangegeven op de verpakking.",
         "Voeg de rest van de olijfolie toe en serveer de polenta met de saus erover."
@@ -2631,7 +2631,7 @@
     "penne-arrabbiata": {
       "title": "Penne all'arrabbiata",
       "steps": [
-        "Verwarm de olijfolie zachtjes met de gesneden knoflook (teen) en de peper.",
+        "Verwarm de olie zachtjes met de gesneden knoflook en de chilipeper.",
         "Voeg de tomatenblokjes en het zout toe en laat 12 minuten sudderen.",
         "Kook de pasta, giet af en meng met de saus.",
         "Bestrooi met gesneden peterselie en serveer."
@@ -2640,8 +2640,8 @@
     "mafe-boeuf-cacahuete": {
       "title": "Mafé van rundvlees met pindakaas",
       "steps": [
-        "Braad het rundvlees om te stoven in blokjes aan in zonnebloemolie met de gesnipperde ui.",
-        "Voeg de tomatenblokjes, tomatenpuree, peper, zout en 50 cl water toe en laat 45 minuten sudderen.",
+        "Braad het rundvlees in blokjes aan in zonnebloemolie met de gesnipperde ui.",
+        "Voeg de tomatenblokjes, tomatenpuree, chilipeper, zout en 50 cl water toe en laat 45 minuten sudderen.",
         "Roer de pindakaas los met wat saus, voeg toe samen met de wortel en de zoete aardappel in grove stukken.",
         "Laat 30 minuten zachtjes sudderen en roer om aanbranden te voorkomen.",
         "Kook de rijst en serveer met de mafé."
@@ -2650,10 +2650,10 @@
     "thieboudienne-cabillaud-riz": {
       "title": "Thieboudienne met kabeljauw en tomatenrijst",
       "steps": [
-        "Maal de peterselie, knoflook (teen), peper en de helft van het zout fijn en wrijf de stukken kabeljauwhaasje hiermee in.",
+        "Maal de peterselie, knoflook, chilipeper en de helft van het zout fijn en wrijf de stukken vis met dit mengsel in.",
         "Fruit de gesnipperde ui in zonnebloemolie, voeg de tomatenpuree toe en bak 5 minuten al roerend.",
         "Voeg 1 liter water toe, de wortel, witte kool en aubergine in grove stukken en de rest van het zout, kook 20 minuten.",
-        "Voeg de kabeljauwhaasje toe, kook 10 minuten en houd vis en groenten warm.",
+        "Voeg de vis toe, kook 10 minuten en houd vis en groenten warm.",
         "Voeg de gewassen rijst toe aan de bouillon, dek af en kook 20 minuten op laag vuur.",
         "Serveer de rijst met de vis, de groenten en partjes citroen."
       ]
@@ -2661,8 +2661,8 @@
     "misir-wat-lentilles-corail": {
       "title": "Misir wat, Ethiopische rode linzen",
       "steps": [
-        "Fruit de gesnipperde ui 10 minuten in zonnebloemolie, voeg dan de knoflook (teen) en geraspte verse gember toe.",
-        "Voeg paprikapoeder, peper, kurkuma en tomatenpuree toe en meng 2 minuten.",
+        "Fruit de gesnipperde ui 10 minuten in de olie en voeg dan de knoflook en de geraspte gember toe.",
+        "Voeg paprikapoeder, chilipeper, kurkuma en tomatenpuree toe en meng 2 minuten.",
         "Voeg de gewassen rode linzen, 80 cl water en zout toe en laat 20 minuten sudderen, regelmatig roeren.",
         "Kook de rijst en serveer met de linzen."
       ]
@@ -2670,17 +2670,17 @@
     "jollof-riz-poulet": {
       "title": "Jollof, tomatenrijst met kip",
       "steps": [
-        "Braad de kippenbout aan in zonnebloemolie in een braadpan en zet opzij.",
-        "Pureer de tomaat, paprika, ui, knoflook (teen) en verse gember.",
-        "Doe dit mengsel in de pan met tomatenpuree, kerrie, peper en zout en laat 10 minuten koken.",
-        "Voeg de gewassen rijst, de kippenbout en 40 cl water toe, dek af en kook 25 minuten op laag vuur, één keer roeren.",
+        "Braad de kippenbouten aan in zonnebloemolie in een braadpan en zet opzij.",
+        "Pureer de tomaten, paprika, ui, knoflook en gember.",
+        "Doe dit mengsel in de pan met tomatenpuree, kerrie, chilipeper en zout en laat 10 minuten koken.",
+        "Voeg de gewassen rijst, de kippenbouten en 40 cl water toe, dek af en kook 25 minuten op laag vuur, één keer roeren.",
         "Laat 5 minuten rusten met deksel en serveer."
       ]
     },
     "bricks-thon-oeuf-persil": {
-      "title": "Bricks met tonijn en ei",
+      "title": "Brickflapjes met tonijn en ei",
       "steps": [
-        "Meng de uitgelekte tonijn in blik met gesneden peterselie en voeg zout toe.",
+        "Meng de uitgelekte tonijn met de gesneden peterselie en voeg zout toe.",
         "Verdeel dit mengsel in het midden van elk brickdeegvel, maak een kuiltje en breek er een ei in.",
         "Vouw het brickdeeg in een driehoek zonder het ei te breken.",
         "Bak goudbruin in hete zonnebloemolie, 2 minuten per kant, en laat uitlekken op keukenpapier.",
@@ -2688,11 +2688,11 @@
       ]
     },
     "salade-mechouia-poivrons-tomates": {
-      "title": "Mechouia salade, gegrilde paprika en tomaat",
+      "title": "Mechouiasalade, gegrilde paprika en tomaat",
       "steps": [
         "Verwarm de oven voor op 230 °C en rooster de hele paprika's en tomaten 35 minuten, regelmatig draaien.",
         "Laat afgedekt afkoelen, pel en verwijder de zaadjes.",
-        "Hak de groenten fijn met een mes samen met de knoflook (teen).",
+        "Hak de groenten met een mes fijn samen met de knoflook.",
         "Breng op smaak met komijn, het sap van de citroen, olijfolie en zout, garneer met olijven en serveer koud."
       ]
     },
@@ -2723,10 +2723,10 @@
       ]
     },
     "mouhammara-poivrons-noix": {
-      "title": "Mouhammara, paprikaspread met noten",
+      "title": "Mouhammara, paprikaspread met walnoten",
       "steps": [
         "Verwarm de oven voor op 230 °C en bak de paprika's in hun geheel 30 minuten, pel ze daarna en verwijder de zaadlijsten.",
-        "Pureer de paprika's met de noten, het paneermeel, de tomatenpuree, de knoflook, de komijn, de peper en het zout.",
+        "Pureer de paprika's met de walnoten, het paneermeel, de tomatenpuree, de knoflook, de komijn, de chilipeper en het zout.",
         "Voeg het sap van de citroen en de olie toe, mix opnieuw en serveer koud."
       ]
     },
@@ -2743,9 +2743,9 @@
       "title": "Samosa's met groenten uit de oven",
       "steps": [
         "Kook de aardappelen in kleine blokjes 10 minuten in gezouten water, giet ze daarna af.",
-        "Fruit de gesnipperde ui in 1 lepel olie met de garam masala, voeg dan de aardappelen, de diepvrieserwten en de fijngesneden koriander toe.",
+        "Fruit de gesnipperde ui in 1 lepel olie met de garam masala, voeg dan de aardappelen, de doperwten en de fijngesneden koriander toe.",
         "Verwarm de oven voor op 200 °C en snijd elk vel in tweeën.",
-        "Vouw elke halve vel in een driehoek rond een lepel vulling, leg op een bakplaat en bestrijk met de rest van de olie.",
+        "Vouw elk half vel in een driehoek rond een lepel vulling, leg op een bakplaat en bestrijk met de rest van de olie.",
         "Bak 15 minuten, tot de samosa's goudbruin zijn."
       ]
     },
@@ -2773,14 +2773,14 @@
       "steps": [
         "Bak de garnalen 3 minuten in de olie, laat ze daarna afkoelen.",
         "Snijd de mango en de komkommer in blokjes.",
-        "Meng het sap van de limoenen, de vissaus en de peper.",
+        "Meng het sap van de limoenen, de vissaus en de chilipeper.",
         "Meng alles met de fijngesneden koriander en serveer koud."
       ]
     },
     "soupe-coco-poulet-citron-vert": {
       "title": "Thaise soep met kip, kokos en limoen",
       "steps": [
-        "Breng de kokosmelk met 50 cl water, de verse gember in plakjes en de peper aan de kook.",
+        "Breng de kokosmelk met 50 cl water, de verse gember in plakjes en de chilipeper aan de kook.",
         "Voeg de kip in dunne plakjes en de gesneden witte champignons toe, kook 10 minuten.",
         "Voeg de vissaus, de suiker en het sap van de limoenen toe.",
         "Bestrooi met fijngesneden koriander en serveer."
@@ -2834,7 +2834,7 @@
       "title": "Komkommersalade met sesam",
       "steps": [
         "Druk de komkommers lichtjes plat en snijd ze in onregelmatige stukken.",
-        "Meng de tamari, de azijn, de sesamolie, de suiker, de geperste knoflook en de peper.",
+        "Meng de tamari, de azijn, de sesamolie, de suiker, de geperste knoflook en de chilipeper.",
         "Meng met de komkommers, bestrooi met sesamzaad en serveer koud."
       ]
     },
@@ -2843,14 +2843,14 @@
       "steps": [
         "Snijd de ui zeer fijn en laat 5 minuten marineren in het limoensap met het zout.",
         "Snijd de tomaten en de komkommer in kleine blokjes.",
-        "Meng alles met de fijngesneden koriander en de peper en serveer koud."
+        "Meng alles met de fijngesneden koriander en de chilipeper en serveer koud."
       ]
     },
     "soupe-arachide-patate-douce": {
       "title": "West-Afrikaanse soep met pindakaas en zoete aardappel",
       "steps": [
         "Fruit de gesnipperde ui in de olie met de knoflook en de geraspte verse gember.",
-        "Voeg de blokjes zoete aardappel, de tomatenblokjes, de peper, het zout en 1 liter water toe en kook 20 minuten.",
+        "Voeg de blokjes zoete aardappel, de tomatenblokjes, de chilipeper, het zout en 1 liter water toe en kook 20 minuten.",
         "Voeg de pindakaas toe en mix tot een gladde soep.",
         "Verwarm nog 2 minuten al roerend en serveer."
       ]
@@ -2882,10 +2882,10 @@
       ]
     },
     "baklava-noix-miel": {
-      "title": "Baklava met noten en honing",
+      "title": "Baklava met walnoten en honing",
       "steps": [
-        "Verwarm de oven voor op 180 °C, hak de noten grof met de suiker en de kaneel en smelt de boter.",
-        "Snijd het brickdeeg op maat van een kleine ovenschaal en leg afwisselend beboterde vellen en noten, eindig met een vel.",
+        "Verwarm de oven voor op 180 °C, hak de walnoten grof met de suiker en de kaneel en smelt de boter.",
+        "Snijd het brickdeeg op maat van een kleine ovenschaal en leg afwisselend beboterde vellen en walnoten, eindig met een vel.",
         "Snijd in ruitjes en bak 25 minuten tot de bovenkant goudbruin is.",
         "Verwarm de honing met het citroensap en 5 cl water en giet over de warme baklava.",
         "Laat enkele uren rusten voor het serveren."
@@ -2943,7 +2943,7 @@
         "Meng de vloeibare room, melk, 40 g suiker, vanillesuiker en agar-agar koud.",
         "Breng aan de kook en laat 2 minuten doorkoken onder voortdurend roeren.",
         "Verdeel over glaasjes, laat afkoelen en zet 2 uur in de koelkast.",
-        "Kook het diepvries rood fruit 5 minuten met de rest van de suiker, laat afkoelen en schep over de panna cotta."
+        "Kook het rode fruit 5 minuten met de rest van de suiker, laat afkoelen en schep over de panna cotta."
       ]
     },
     "tiramisu-cafe-classique": {
@@ -2952,7 +2952,7 @@
         "Los de oploskoffie op in 25 cl heet water en laat afkoelen.",
         "Klop de eidooiers met de suiker tot het mengsel lichter wordt, voeg dan de mascarpone toe.",
         "Klop de eiwitten stijf en spatel ze voorzichtig door het mengsel.",
-        "Dompel de knapperige koekjes kort in de koffie en leg ze om en om met de crème in een schaal.",
+        "Dompel de zandkoekjes kort in de koffie en leg ze om en om met de crème in een schaal.",
         "Zet 4 uur in de koelkast en bestrooi met cacaopoeder voor het serveren."
       ]
     },
@@ -3016,11 +3016,11 @@
       ]
     },
     "upma-semoule-legumes": {
-      "title": "Upma, hartige griesmeel met groenten",
+      "title": "Upma, hartig griesmeel met groenten",
       "steps": [
         "Rooster het griesmeel 3 minuten droog in een pan en zet apart.",
         "Fruit in de zonnebloemolie de komijn, de fijngehakte ui, de wortel in kleine blokjes en de geraspte verse gember.",
-        "Voeg de diepvrieserwten, de kurkuma, het zout en 55 cl water toe en breng aan de kook.",
+        "Voeg de doperwten, de kurkuma, het zout en 55 cl water toe en breng aan de kook.",
         "Strooi het griesmeel erin, roer 2 minuten, dek af van het vuur en laat 3 minuten staan. Besprenkel met citroensap."
       ]
     },
@@ -3053,7 +3053,7 @@
     "huevos-rancheros-haricots": {
       "title": "Huevos rancheros met rode bonen",
       "steps": [
-        "Fruit de fijngehakte ui en knoflook in olijfolie, voeg de tomatenblokjes, komijn, peper en zout toe en bak 8 minuten.",
+        "Fruit de fijngehakte ui en knoflook in olijfolie, voeg de tomatenblokjes, komijn, chilipeper en zout toe en kook 8 minuten.",
         "Voeg de uitgelekte rode bonen toe en verwarm.",
         "Maak 4 kuiltjes in de saus, breek de eieren erin, dek af en bak 5 minuten.",
         "Verwarm de tortillawraps in een pan, beleg met saus en een ei, en bestrooi met fijngehakte koriander."
@@ -3077,7 +3077,7 @@
       ]
     },
     "porridge-arachide-banane": {
-      "title": "Pindakaas-banaan havermoutpap",
+      "title": "Havermoutpap met pindakaas en banaan",
       "steps": [
         "Breng de sojadrank met kaneel aan de kook.",
         "Voeg de havervlokken toe en kook 5 minuten al roerend.",
@@ -3135,7 +3135,7 @@
         "Bak de spekblokjes, de fijngesneden ui en de fijngesnipperde sjalot 5 minuten in de boter.",
         "Schenk de rode wijn erbij, voeg de geplette knoflook, het laurierblad, de tijm en de in parten gesneden champignons toe en laat 20 minuten sudderen.",
         "Pocheer de eieren 3 minuten in zacht kokend water met azijn en laat ze uitlekken.",
-        "Rooster de sneetjes boerenbrood, leg ze op de borden, leg de eieren erop, schep de saus erover, zout, peper en serveer."
+        "Rooster de sneetjes boerenbrood, leg ze op de borden, leg de eieren erop, schep de saus erover, breng op smaak met zout en peper en serveer."
       ]
     },
     "poireaux-vinaigrette-jambon": {
@@ -3153,7 +3153,7 @@
         "Schil de aardappelen, snijd ze in stukken en kook ze 25 minuten in gezouten water met de hele knoflookteentjes.",
         "Bak de worstjes 15 minuten in de koekenpan op matig vuur en keer ze regelmatig.",
         "Stamp de aardappelen en de gare knoflook fijn en voeg boter en room toe tot een gladde puree.",
-        "Voeg de geraspte comté geleidelijk toe aan de hete puree en roer op laag vuur tot er draadjes ontstaan. Zout, peper en serveer met de worstjes."
+        "Voeg de geraspte comté geleidelijk toe aan de hete puree en roer op laag vuur tot er draadjes ontstaan. Breng op smaak met zout en peper en serveer met de worstjes."
       ]
     },
     "pommes-sarladaises-cuisse-canard": {
@@ -3169,7 +3169,7 @@
       "title": "Kalkoensaltimbocca met ham en witte wijn",
       "steps": [
         "Plet de kalkoenschnitzels tussen twee vellen bakpapier en bestrooi ze met zout en peper.",
-        "Leg op elke schnitzel een plak witte ham en bestrooi met kruiden.",
+        "Leg op elke schnitzel een plak gekookte ham en bestrooi met kruiden.",
         "Verhit de olijfolie en 15 g boter en bak de schnitzels met de hamkant 3 minuten, draai om en bak nog 2 minuten.",
         "Haal de schnitzels eruit, blus de pan met de witte wijn en laat 4 minuten inkoken tot de saus tot de helft is gereduceerd.",
         "Leg de schnitzels terug in de saus, voeg de resterende boter toe, proef en breng zonodig op smaak en serveer meteen."
@@ -3214,9 +3214,9 @@
       ]
     },
     "gambas-al-ajillo": {
-      "title": "Gambas al ajillo (gepelde garnalen met knoflook en peper)",
+      "title": "Gamba's met knoflook en chilipeper (gambas al ajillo)",
       "steps": [
-        "Verwarm de olijfolie met de fijngehakte knoflook en de peper 2 min op laag vuur.",
+        "Verwarm de olijfolie met de fijngehakte knoflook en de chilipeper 2 min op laag vuur.",
         "Voeg de gepelde garnalen toe en bak ze 3 min op hoog vuur tot ze roze zijn.",
         "Breng op smaak met zout, strooi er gehakte peterselie over en serveer meteen met het in plakken gesneden stokbrood."
       ]
@@ -3227,14 +3227,14 @@
         "Bak de gesnipperde ui en de knoflook 5 min in de olijfolie.",
         "Voeg het gezouten varkensvlees, de chorizo en de gerookte varkensworst in stukken toe en bak 4 min.",
         "Giet 1 liter bouillon bereid met de blokjes erbij, voeg het laurierblad en het paprikapoeder toe en laat 30 min zachtjes koken.",
-        "Voeg de uitgelekte witte bonen uit blik toe, laat nog 15 min op laag vuur doorgaren en serveer."
+        "Voeg de uitgelekte witte bonen toe, laat nog 15 min op laag vuur doorgaren en serveer."
       ]
     },
     "croquetas-de-jambon": {
-      "title": "Croquetas met witte ham à la espagnole",
+      "title": "Spaanse croquetas met ham",
       "steps": [
         "Laat de boter smelten, voeg de bloem toe en bak 2 min onder voortdurend roeren.",
-        "Giet beetje bij beetje de melk erbij terwijl u klopt, voeg de fijngehakte witte ham en gemalen nootmuskaat toe en kook 5 min tot een dikke romige massa.",
+        "Giet beetje bij beetje de melk erbij terwijl u klopt, voeg de fijngehakte gekookte ham en gemalen nootmuskaat toe en kook 5 min tot een dikke romige massa.",
         "Spreid het mengsel uit op een ingevette schaal en laat minstens 2 h in de koelkast afkoelen.",
         "Vorm kleine langwerpige balletjes, haal ze door het losgeklopte ei en daarna door het paneermeel.",
         "Bak de croquetas 3 min in goed hete zonnebloemolie tot ze goudbruin zijn en laat uitlekken."
@@ -3243,10 +3243,10 @@
     "cocido-madrileno": {
       "title": "Vereenvoudigde cocido madrileño",
       "steps": [
-        "Doe het rundvlees om te stoven, de ui, de knoflook en het laurierblad in 2 liter bouillon bereid met de bouillonblokjes en laat 90 min op zacht vuur sudderen.",
+        "Doe het rundvlees, de ui, de knoflook en het laurierblad in 2 liter bouillon bereid met de bouillonblokjes en laat 90 min op zacht vuur sudderen.",
         "Voeg de wortels, de prei en de aardappelen in stukjes toe en kook 30 min.",
         "Voeg de hele chorizo, de uitgelekte kikkererwten en de groene savooiekool in stukken toe en kook 20 min.",
-        "Serveer de bouillon, de vleeswaren en de groenten gesneden op een grote schaal, eventueel met mosterd erbij."
+        "Serveer de bouillon, het vlees en de gesneden groenten op een grote schaal, eventueel met mosterd erbij."
       ]
     },
     "pisto-manchego-aux-oeufs": {
@@ -3261,18 +3261,18 @@
     "migas-extremenas": {
       "title": "Migas extremeñas met chorizo",
       "steps": [
-        "Verkruimel het boerenbrood, overgiet met het met water verdunde bouillon bereid met het blokje en laat 15 min weken.",
+        "Verkruimel het boerenbrood, overgiet het met bouillon van het blokje en laat 15 min weken.",
         "Bak de spekblokjes en de in blokjes gesneden chorizo 4 min in de olijfolie tot ze kleuren.",
         "Voeg de geplette knoflook, de in blokjes gesneden paprika en het paprikapoeder toe en bak 3 min.",
         "Voeg het uitgelekte broodkruim toe en roer 10 min tot het krokant en goudbruin wordt."
       ]
     },
     "empanada-galicienne-au-thon": {
-      "title": "Galicische empanada met tonijn in blik",
+      "title": "Galicische empanada met tonijn",
       "steps": [
         "Bak de gesnipperde ui en gesneden paprika 10 min zachtjes in de olijfolie.",
         "Voeg de geplette knoflook, de in blokjes gesneden tomaat en het paprikapoeder toe en kook 10 min tot het ingekookt is.",
-        "Haal van het vuur, voeg de uitgelekte tonijn in blik toe en laat de vulling afkoelen.",
+        "Haal van het vuur, roer de uitgelekte tonijn erdoor en laat de vulling afkoelen.",
         "Rol een deeg uit op een bakplaat, beleg, dek af met de tweede deeglaag, sluit de randen, bestrijk met losgeklopt ei en bak 30 min."
       ]
     },
@@ -3286,7 +3286,7 @@
       ]
     },
     "porc-adobado-pommes-de-terre-roties": {
-      "title": "Gekruide varkenshaas en geroosterde aardappelen",
+      "title": "Gemarineerd varkensvlees (adobado) en geroosterde aardappelen",
       "steps": [
         "Meng het paprikapoeder, de geperste knoflook, de azijn, de olijfolie, de oregano en het zout, bestrijk daarmee de varkenshaas en laat 1 uur marineren.",
         "Schroei de varkenshaas aan alle kanten dicht in een hete pan gedurende 8 min.",
@@ -3297,8 +3297,8 @@
       "title": "Kabeljauw al pil-pil met aardappelen",
       "steps": [
         "Stoom de geschilde aardappelen 20 min en houd ze daarna warm.",
-        "Laat de fijngehakte knoflook en de peper op zeer laag vuur 5 min zachtjes konfijten in de olijfolie.",
-        "Leg de gezouten kabeljauwhaasje met de huid naar boven in de olie en bak 4 min aan elke kant op laag vuur.",
+        "Laat de fijngehakte knoflook en de chilipeper op zeer laag vuur 5 min zachtjes konfijten in de olijfolie.",
+        "Leg het gezouten kabeljauwhaasje met de huid naar boven in de olie en bak 4 min aan elke kant op laag vuur.",
         "Haal de vis eruit, emulgeer de braadolie door deze buiten het vuur te schudden, voeg de gehakte peterselie toe, bedek de vis ermee en serveer met de aardappelen."
       ]
     },
@@ -3307,7 +3307,7 @@
       "steps": [
         "Fruit de gesnipperde ui, de geperste knoflook en de in blokjes gesneden chorizo 6 min in de olijfolie.",
         "Voeg de rijst, de tomatenpuree en het paprikapoeder toe en meng 1 min.",
-        "Giet de hete bouillon bereid met de 2 blokjes (ongeveer 600 ml), voeg de uitgelekte kikkererwten en de diepvrieserwten toe, doe over in een ovenschaal en bak 25 min in de oven op 200 °C.",
+        "Giet de hete bouillon bereid met de 2 blokjes (ongeveer 600 ml) erbij, voeg de uitgelekte kikkererwten en de doperwten toe, doe over in een ovenschaal en bak 25 min in de oven op 200 °C.",
         "Laat 5 min buiten de oven rusten voordat u opdient."
       ]
     },
@@ -3316,7 +3316,7 @@
       "steps": [
         "Laat de bulgur 20 minuten in koud water weken en knijp hem daarna goed uit.",
         "Fruit de gesnipperde ui in de helft van de olijfolie, voeg het gehakt, de kaneel, de gemalen nootmuskaat, het zout en de peper toe en bak tot het goed gaar is.",
-        "Bestrijk de bodem van een ingevette schaal met de helft van de bulgur, verdeel het vlees erop en dek af met de rest van de bulgur, strijk die glad en kerf met een mes.",
+        "Verdeel de helft van de bulgur over de bodem van een ingevette schaal, leg het vlees erop en dek af met de rest van de bulgur, strijk die glad en kerf met een mes.",
         "Bestrooi met de geschaafde amandelen, besprenkel met de rest van de olie en bak 30 min in de oven op 190 °C tot de bovenkant goudbruin is."
       ]
     },
@@ -3325,7 +3325,7 @@
       "steps": [
         "Laat de kippenbouten met de gesnipperde uien kleuren, voeg de tomatenblokjes, de kurkuma, de komijn, de kaneel, het zout en de peper toe en laat sudderen.",
         "Bak apart de plakken aubergine, de schijfjes aardappel en de bloemkoolroosjes in de olie tot ze kleur krijgen.",
-        "Spoel de rijst, verdeel deze in de stoofpan bovenop de kip en schenk de hete bouillon erbij tot net onder de rijst, laat zachtjes koken met het deksel op de pan.",
+        "Spoel de rijst, verdeel deze in de stoofpan bovenop de kip, schenk de hete bouillon erbij tot de rijst net onder staat en laat zachtjes koken met het deksel op de pan.",
         "Leg de gefrituurde groenten op de rijst, keer de pan om op een warm bord en laat rusten voordat u aansnijdt."
       ]
     },
@@ -3335,24 +3335,24 @@
         "Laat de gesnipperde uien 20 min in de olijfolie op middelhoog vuur karamelliseren en houd de helft apart.",
         "Rooster de geschaafde amandelen 3 min droog in een pan tot ze goudbruin zijn.",
         "Kook de kabeljauwhaasjes 10 min in de hete bouillon met de komijn, de kurkuma, het zout en de peper en houd ze daarna warm.",
-        "Kook de rijst in de gearomatiseerde kookbouillon met de deksel op de pan tot alle vocht is opgenomen, schik de rijst met de vis, de overgebleven uien en de amandelen en serveer met in partjes gesneden citroen."
+        "Kook de rijst in de gearomatiseerde kookbouillon met het deksel op de pan tot al het vocht is opgenomen, schik de rijst met de vis, de overgebleven uien en de amandelen en serveer met in partjes gesneden citroen."
       ]
     },
     "briouates-a-la-viande-et-aux-amandes": {
-      "title": "Briouates met gehakt rundvlees en geschaafde amandelen",
+      "title": "Briouates met vlees en amandelen",
       "steps": [
-        "Fruit de ui fijngehakt in de olijfolie, voeg het gehakt rundvlees, de kaneel, het ras el hanout, het zout en de peper toe en bak totdat het vlees droog is.",
-        "Meng het vulling met de geschaafde amandelen, de fijngehakte peterselie en de fijngehakte verse koriander en laat afkoelen.",
+        "Fruit de fijngehakte ui in de olijfolie, voeg het gehakt rundvlees, de kaneel, de ras el hanout, het zout en de peper toe en bak totdat het vlees droog is.",
+        "Meng de vulling met de geschaafde amandelen, de fijngehakte peterselie en de fijngehakte verse koriander en laat afkoelen.",
         "Snijd het brickdeeg in tweeën, vul elke helft, vouw tot een driehoek en plak de rand dicht met het geklopte ei, bestrijk daarna met gesmolten boter.",
         "Bak de briouates 20 minuten in de oven op 190 °C totdat ze goudbruin en knapperig zijn."
       ]
     },
     "shawarma-de-dinde-en-assiette-sauce-tahini": {
-      "title": "Shawarma van kalkoenschnitzel op een bord met sesamsaus",
+      "title": "Shawarma van kalkoen op een bord met tahinisaus",
       "steps": [
-        "Snijd de kalkoenschnitzel in fijne reepjes en marineer 30 minuten met olijfolie, paprikapoeder, komijn, kurkuma, een geperste knoflook, het citroensap, het zout en de peper.",
+        "Snijd de kalkoen in fijne reepjes en marineer 30 minuten met olijfolie, paprikapoeder, komijn, kurkuma, een geperst teentje knoflook, het citroensap, het zout en de peper.",
         "Bak de kalkoen in een goed hete pan 8 minuten zodat de reepjes aan alle kanten kleuren.",
-        "Meng de natuuryoghurt, de sesampasta, het sap van een halve citroen en de andere geperste knoflook tot een romige saus.",
+        "Meng de natuuryoghurt, de sesampasta, het sap van een halve citroen en het andere geperste teentje knoflook tot een romige saus.",
         "Verwarm de pitabroodjes, schik de kalkoen met de tomaat, de komkommer en de groene salade en werk af met de sesamsaus."
       ]
     },
@@ -3360,7 +3360,7 @@
       "title": "Tandoorikip uit de oven en rijst met komijn",
       "steps": [
         "Meng de natuuryoghurt, het citroensap, de geperste knoflook, de geraspte verse gember, het paprikapoeder, de garam masala, de komijn, het zout en de olie in een kom.",
-        "Maak inkepingen in de kippenbout, bestrijk met de marinade en laat afgedekt marineren in de koelkast.",
+        "Maak inkepingen in de kippenbouten, bestrijk ze met de marinade en laat afgedekt marineren in de koelkast.",
         "Leg de kippenbouten op een met bakpapier beklede bakplaat en bak in de oven totdat ze goudbruin zijn en gaar van binnen.",
         "Spoel de rijst, kook deze 12 minuten in gezouten water met de komijn en giet af.",
         "Bestrooi met verse koriander en serveer de kippenbouten met de rijst."
@@ -3380,8 +3380,8 @@
       "title": "Gebakken rundvlees met Thaise basilicum en spiegelei",
       "steps": [
         "Kook de rijst 15 minuten in een grote pan met gezouten water en houd warm.",
-        "Hak de knoflook en de peper fijn, snijd de ui in ringen, snijd de paprika in reepjes en snijd de prinsessenbonen in stukken.",
-        "Verhit de zonnebloemolie en bak het gehakt rundvlees met de ui, de knoflook en de peper 5 minuten op hoog vuur.",
+        "Hak de knoflook en de chilipeper fijn, snijd de ui in ringen, snijd de paprika in reepjes en snijd de prinsessenbonen in stukken.",
+        "Verhit de zonnebloemolie en bak het gehakt rundvlees met de ui, de knoflook en de chilipeper 5 minuten op hoog vuur.",
         "Voeg de paprika en de prinsessenbonen toe, giet de vissaus, de sojasaus en de suiker erbij, bak 4 minuten, haal van het vuur en roer de basilicum erdoor.",
         "Bak de eieren in een ingevette pan totdat het eiwit stevig is en de dooier loopt, en serveer ze op het vleesgerecht met de rijst."
       ]
@@ -3396,16 +3396,16 @@
       ]
     },
     "bulgogi-boeuf-poire": {
-      "title": "Bulgogi van runderbiefstuk met peer en ui, rijst en komkommer",
+      "title": "Rundvleesbulgogi met peer en ui, rijst en komkommer",
       "steps": [
         "Pureer de peer, de ui, de knoflook en de verse gember en meng daarna met de sojasaus, de suiker en de sesamolie.",
-        "Snijd de runderbiefstuk in zeer dunne reepjes, meng ze met de marinade en laat ze in de koelkast rusten.",
+        "Snijd het rundvlees in zeer dunne reepjes, meng ze met de marinade en laat ze in de koelkast rusten.",
         "Bak het vlees 3 minuten op hoog vuur in een goed hete pan, eventueel in porties.",
         "Kook de rijst, snijd de lente-ui en de komkommer in dunne plakjes en serveer het vlees op de rijst, bestrooid met sesamzaad."
       ]
     },
     "tonkatsu-porc-chou": {
-      "title": "Knapperige tonkatsu van varkensfilet met gesneden witte kool",
+      "title": "Knapperige varkenstonkatsu met fijngesneden kool",
       "steps": [
         "Sla de varkensfilets tussen twee vellen bakpapier plat en bestrooi met zout en peper.",
         "Haal elk varkenslapje eerst door de bloem, daarna door het losgeklopte ei en tenslotte door het paneermeel, druk licht aan.",
@@ -3414,10 +3414,10 @@
       ]
     },
     "sundubu-jjigae-tofu": {
-      "title": "Kruidige Koreaanse soep met stevige tofu en ei",
+      "title": "Kruidige Koreaanse soep met tofu en ei",
       "steps": [
         "Fruit de gesnipperde ui, de knoflook en de verse gember 3 minuten in de sesamolie.",
-        "Voeg de peper en de in plakjes gesneden witte champignon toe en giet 1,2 liter water met het verkruimelde bouillonblokje en de sojasaus erbij. Laat 10 minuten zachtjes koken.",
+        "Voeg de chilipeper en de in plakjes gesneden champignons toe en giet 1,2 liter water met de verkruimelde bouillonblokjes en de sojasaus erbij. Laat 10 minuten zachtjes koken.",
         "Voeg de in blokjes gesneden stevige tofu toe en laat 3 minuten zachtjes koken.",
         "Breek de eieren in de pruttelende soep, dek 2 minuten af en garneer met fijngesneden lente-ui voordat u serveert."
       ]
@@ -3425,7 +3425,7 @@
     "sopa-tortilla-poulet-avocat": {
       "title": "Tortillasoep met kip en avocado",
       "steps": [
-        "Snijd de tortillawraps in reepjes en bak ze 3 minuten in hete olie tot ze goudbruin. Bewaar ze apart.",
+        "Snijd de tortillawraps in reepjes en bak ze 3 minuten in hete olie tot ze goudbruin zijn. Bewaar ze apart.",
         "Bak in dezelfde olie de gesnipperde ui en knoflook, voeg de in blokjes gesneden kipfilet, de komijn en het paprikapoeder toe en bak 5 minuten.",
         "Voeg de tomatenblokjes, het verkruimelde bouillonblokje en 1 liter water toe. Laat 15 minuten zachtjes sudderen op middelhoog vuur.",
         "Breng op smaak met zout en serveer in kommen met de tortillareepjes, de in blokjes gesneden avocado, de geraspte kaas, de fijngehakte verse koriander en een scheutje limoensap."
@@ -3435,19 +3435,19 @@
       "title": "Vereenvoudigde mole poblano met kip en rijst",
       "steps": [
         "Bestrooi de kippenbouten met zout en peper en bak ze 8 minuten in hete olie om ze te kleuren. Zet ze apart.",
-        "Fruit in dezelfde pan de gesnipperde ui en knoflook, voeg het sesamzaad, het amandelpoeder, de kaneel, de peper, het cacaopoeder, de tomatenpuree en de tomatenblokjes toe. Bak 5 minuten.",
+        "Fruit in dezelfde pan de gesnipperde ui en knoflook, voeg het sesamzaad, het amandelpoeder, de kaneel, de chilipeper, het cacaopoeder, de tomatenpuree en de tomatenblokjes toe. Bak 5 minuten.",
         "Pureer de saus, doe deze terug in de pan met het bouillonblokje opgelost in 500 ml water en de gehakte pure chocolade. Voeg de kip toe en laat met de deksel op 35 minuten sudderen.",
         "Kook ondertussen de rijst 15 minuten in gezouten water.",
-        "Serveer de kip met de mole over de rijst."
+        "Serveer de kip, overgoten met de mole, met de rijst."
       ]
     },
     "cochinita-pibil-simplifiee": {
-      "title": "Vereenvoudigde cochinita pibil met tortillawraps en radijs",
+      "title": "Vereenvoudigde cochinita pibil met tortilla's en radijs",
       "steps": [
         "Mix de knoflook, het paprikapoeder, de komijn, de oregano, de peper, het zout, de olie, het sinaasappelsap en het limoensap.",
         "Wrijf de varkensschouder in met de marinade, dek af en laat 1 uur in de koelkast rusten.",
         "Leg het varkensvlees met de in ringen gesneden ui en de sinaasappelschijven in een braadslee, dek af met aluminiumfolie en bak in de oven op 150 °C.",
-        "Pluk het vlees met twee vorken uit elkaar en meng het met het braadvocht.",
+        "Pluk het vlees met een vork uit elkaar en meng het met het braadvocht.",
         "Warm de tortillawraps 2 minuten op in een droge koekenpan.",
         "Vul de tortillawraps met het varkensvlees, de in dunne plakjes gesneden radijs en de fijngehakte verse koriander en serveer."
       ]
@@ -3456,9 +3456,9 @@
       "title": "Pozole rojo met varkensvlees, maïs en radijs",
       "steps": [
         "Bak de ui en de fijngehakte knoflook 4 minuten in de olie.",
-        "Voeg het in stukjes gesneden varkensvlees, paprikapoeder, komijn, peper en tomatenpuree toe. Schroei 5 minuten aan.",
-        "Giet 1,5 liter water erbij, voeg de bouillon, het uitgelekte maïs in blik en oregano toe. Laat 1 uur 30 met deksel op zacht vuur koken.",
-        "Breng op smaak met zout. Serveer heet met fijn gesneden witte kool, in plakjes gesneden radijs, verse koriander, wat oregano en partjes limoen."
+        "Voeg het in stukjes gesneden varkensvlees, paprikapoeder, komijn, chilipeper en tomatenpuree toe. Schroei 5 minuten aan.",
+        "Giet 1,5 liter water erbij, voeg de bouillon, de uitgelekte maïs en de oregano toe. Laat 1 uur 30 met deksel op zacht vuur koken.",
+        "Breng op smaak met zout. Serveer heet met fijngesneden witte kool, in plakjes gesneden radijs, verse koriander, wat oregano en partjes limoen."
       ]
     },
     "picadillo-boeuf-olives-raisins": {
@@ -3494,7 +3494,7 @@
     "aubergines-roties-yaourt-pois-chiches": {
       "title": "Geroosterde aubergines met yoghurt, kikkererwten en za'atar",
       "steps": [
-        "Verwarm de oven voor op 220 °C. Halveer de aubergines in de lengte, kruisraster de binnenkant en bestrijk met olijfolie, zout en komijn.",
+        "Verwarm de oven voor op 220 °C. Halveer de aubergines in de lengte, kerf het vruchtvlees kruiselings in en bestrijk met olijfolie, zout en komijn.",
         "Leg de aubergines met de snijkant naar boven in de oven en rooster 30 minuten tot ze zacht zijn.",
         "Meng de yoghurt met de fijn geraspte knoflook, het citroensap, zout en peper. Hak de peterselie fijn.",
         "Laat de kikkererwten uitlekken en bak ze 8 minuten in een koekenpan met een scheutje olijfolie tot ze goudbruin zijn.",
@@ -3521,18 +3521,18 @@
       ]
     },
     "bricks-epinards-feta": {
-      "title": "Brickdeeg met verse spinazie en feta",
+      "title": "Brickflapjes met spinazie en feta",
       "steps": [
         "Snijd de ui en hak de knoflook fijn. Fruit ze 3 minuten in de olijfolie in een koekenpan en voeg vervolgens de verse spinazie toe tot deze geslonken is.",
         "Knijp de spinazie uit om het vocht te verwijderen en meng met de verkruimelde feta, de gehakte peterselie, een geklopt ei, het zout en de peper.",
-        "Snijd elk vel brickdeeg doormidden, leg op ieder halve vel een lepel vulling, vouw dicht en bestrijk de rand met het tweede geklopte ei om te sluiten.",
+        "Snijd elk vel brickdeeg doormidden, leg op elk half vel een lepel vulling, vouw dicht en bestrijk de rand met het tweede geklopte ei om te sluiten.",
         "Leg de bricks op een met bakpapier beklede bakplaat, bestrijk met olijfolie en bak 15 minuten op 200 °C tot ze goudbruin zijn."
       ]
     },
     "boulettes-haricots-blancs-sauce-tomate": {
       "title": "Wittebonenballetjes met kruiden in tomatensaus",
       "steps": [
-        "Giet de witte bonen uit blik af en prak ze grof met een vork in een kom.",
+        "Laat de witte bonen uitlekken en prak ze grof met een vork in een kom.",
         "Hak de ui en de knoflook, fruit ze 5 minuten in de helft van de olijfolie en voeg dit bij de bonen met de gehakte peterselie, de provençaalse kruiden, de geraspte parmezaanse kaas, het paneermeel, het ei, het zout en de peper.",
         "Vorm 16 balletjes met vochtige handen, rol ze door wat paneermeel en bak ze 8 minuten in de rest van de olie tot ze bruin zijn.",
         "Giet de tomatenblokjes en de tomatenpuree in de pan, breng op smaak met zout en peper, voeg het gescheurde basilicum toe en laat 10 minuten sudderen met de balletjes."
@@ -3563,7 +3563,7 @@
         "Meng het kikkererwtenmeel met de sojadrank, de helft van de olie, het zout, de peper en de komijn en laat het beslag rusten.",
         "Bak de gesneden ui, de paprika en de knoflook in de rest van de olie tot ze zacht zijn.",
         "Giet het beslag in een ingevette schaal, verdeel de groenten erover en bak in de oven tot de bovenkant goudbruin is.",
-        "Strooi de gehakte peterselie en wat paprikapoeder erover en snijd in punten en serveer met een beetje citroen."
+        "Strooi de gehakte peterselie en wat paprikapoeder erover, snijd in punten en serveer met een beetje citroen."
       ]
     },
     "ramen-tofu-champignons": {
@@ -3571,7 +3571,7 @@
       "steps": [
         "Snijd de tofu in blokjes en bak ze in de sesamolie gedurende 8 minuten.",
         "Bak de knoflook, de geraspte verse gember en de in plakjes gesneden champignons 5 minuten, voeg dan de sojasaus toe.",
-        "Breng water met de bouillonblokjes aan de kook en kook de chinese noedels 4 minuten.",
+        "Breng water met de bouillonblokjes aan de kook en kook de noedels 4 minuten.",
         "Verdeel de noedels en de verse spinazie over de kommen, giet de bouillon erbij en garneer met de tofu, de champignons, fijngesneden lente-ui en sesamzaad."
       ]
     },
@@ -3581,7 +3581,7 @@
         "Spoel de rijst en kook deze met de deksel op de pan gedurende 15 minuten.",
         "Snijd de wortel en de courgette in julienne en bak ze apart in een scheut sesamolie 3 minuten per portie.",
         "Blancheer de taugé en de spinazie 1 minuut en breng ze op smaak met de helft van de sojasaus, de geplette knoflook en het sesamzaad.",
-        "Bak de in blokjes gesneden stevige tofu en de in plakjes gesneden champignons met de peper en de rest van de sojasaus 6 minuten tot ze goudbruin zijn.",
+        "Bak de in blokjes gesneden stevige tofu en de in plakjes gesneden champignons met de chilipeper en de rest van de sojasaus 6 minuten tot ze goudbruin zijn.",
         "Schep de rijst in kommen met de groenten, de tofu en fijngesneden lente-ui."
       ]
     },
@@ -3618,7 +3618,7 @@
       "steps": [
         "Kook de pasta in een grote pan met gezouten water tot ze al dente zijn, giet af en bewaar wat van het kookwater.",
         "Verhit de helft van de olijfolie en bak het paneermeel met de helft van de geplette knoflook 3 minuten tot het goudbruin is, zet apart.",
-        "Laat de ansjovis smelten in de resterende olie met de peper en de rest van de knoflook en plet ze met een spatel 2 minuten.",
+        "Laat de ansjovis smelten in de resterende olie met de chilipeper en de rest van de knoflook en plet ze met een spatel 2 minuten.",
         "Voeg de uitgelekte pasta, wat kookwater, de gehakte peterselie en de geraspte parmezaanse kaas toe en meng goed.",
         "Serveer met het goudbruine paneermeel erover."
       ]
@@ -3633,7 +3633,7 @@
       ]
     },
     "cabillaud-wok-gingembre-germes-soja": {
-      "title": "Wok van kabeljauw met verse gember en taugé",
+      "title": "Wok van kabeljauw met gember en taugé",
       "steps": [
         "Kook de rijst in tweemaal het volume water met zout tot het volledig is opgenomen, dek af en zet apart.",
         "Snijd de kabeljauw in grote stukken, snijd de lente-ui en de verse gember fijn en plet de knoflook.",
@@ -3646,10 +3646,10 @@
       "title": "Zalmburgers met komkommer en yoghurtsaus",
       "steps": [
         "Hak de zalm fijn met een mes en meng met het ei, het paneermeel, de fijngehakte bieslook, zout en peper.",
-        "Vorm vier pasteitjes en laat ze 15 minuten koud rusten.",
-        "Bak de pasteitjes 8 minuten in hete zonnebloemolie en keer ze tot ze goudbruin en gaar zijn.",
-        "Rasp de komkommer, meng met de natuuryoghurt en het citroensap en breng op smaak met zout en peper.",
-        "Rooster de hamburgerbroodjes, beleg met groene salade, plakken tomaat, een pasteitje en de saus en sluit de broodjes."
+        "Vorm vier burgers en laat ze 15 minuten koud rusten.",
+        "Bak de burgers 8 minuten in hete zonnebloemolie en keer ze tot ze goudbruin en gaar zijn.",
+        "Rasp de komkommer, meng met de natuuryoghurt en het citroensap en breng de saus op smaak.",
+        "Rooster de hamburgerbroodjes, beleg met groene salade, plakken tomaat, een burger en de saus en sluit de broodjes."
       ]
     },
     "tortillas-saumon-fume-fromage-blanc": {
@@ -3664,32 +3664,32 @@
     "rillettes-thon-ciboulette-toasts": {
       "title": "Tonijnrillettes met bieslook en witbroodtoasts",
       "steps": [
-        "Laat de tonijn uitlekken en stamp met de zachte boter tot een smeuïge massa.",
+        "Laat de tonijn uitlekken en prak hem met een vork samen met de zachte boter.",
         "Voeg de crème fraîche, het citroensap, de fijngehakte bieslook en peper toe en meng tot een homogeen geheel.",
         "Snijd de sneetjes witbrood in driehoeken.",
         "Snijd de radijs en de komkommer in dunne plakjes en schik ze bij de rillettes en de toasts."
       ]
     },
     "pates-saumon-fume-petits-pois": {
-      "title": "Romige pasta met gerookte zalm en diepvrieserwten",
+      "title": "Romige pasta met gerookte zalm en doperwten",
       "steps": [
         "Kook de pasta 10 minuten in ruim gezouten water en giet af, waarbij u wat kookwater bewaart.",
         "Laat de boter smelten en bak de fijngesnipperde sjalot 3 minuten.",
-        "Giet de vloeibare room erbij, voeg de diepvrieserwten toe en laat 5 minuten sudderen.",
+        "Giet de vloeibare room erbij, voeg de doperwten toe en laat 5 minuten sudderen.",
         "Haal van het vuur, voeg de gerookte zalm in reepjes, het citroensap, de fijngehakte peterselie, de geraspte parmezaanse kaas en peper toe en meng met de pasta."
       ]
     },
     "crevettes-chorizo-tomates-persil": {
-      "title": "Gepelde garnalen met chorizo, kerstomaatjes en peterselie",
+      "title": "Gebakken garnalen met chorizo, kerstomaatjes en peterselie",
       "steps": [
         "Snijd de chorizo in plakjes en bak ze 3 minuten in de olijfolie om de smaken vrij te laten komen.",
-        "Voeg de geperste knoflook, de peper en de in tweeën gedeelde kerstomaatjes toe en bak 4 minuten.",
+        "Voeg de geperste knoflook, de chilipeper en de in tweeën gedeelde kerstomaatjes toe en bak 4 minuten.",
         "Voeg de gepelde garnalen toe, bestrooi met zout en peper en bak 3 minuten tot ze roze worden.",
         "Strooi de gehakte peterselie erover en serveer met in plakjes gesneden stokbrood om te soppen."
       ]
     },
     "pitas-cabillaud-croustillant-citron": {
-      "title": "Pitabroodjes met krokant kabeljauwhaasje, groene salade en citroensaus",
+      "title": "Pitabroodjes met krokante kabeljauw, sla en citroensaus",
       "steps": [
         "Snijd het kabeljauwhaasje in staafjes en haal ze door de bloem, het losgeklopte ei en het paneermeel gemengd met paprikapoeder.",
         "Verhit de zonnebloemolie in een koekenpan en bak de staafjes 3 minuten aan elke kant tot ze goudbruin zijn.",
@@ -3702,7 +3702,7 @@
       "steps": [
         "Snijd de kip in stukken, snipper de uien en snijd de wortels en de aardappelen in grove blokken.",
         "Verhit de olie met de boter, bak de kip 5 minuten goudbruin en voeg dan de uien en de groenten toe en bak nog 5 minuten.",
-        "Strooi de kerrie en de bloem erover, roer door en schenk 1 l heet water met de bouillons, de sojasaus en de honing erbij. Laat 20 minuten met het deksel op de pan sudderen.",
+        "Strooi de kerrie en de bloem erover, roer door en schenk 1 l heet water met de bouillonblokjes, de sojasaus en de honing erbij. Laat 20 minuten met het deksel op de pan sudderen.",
         "Kook de rijst in gezouten water gedurende 12 minuten.",
         "Breng op smaak met zout en peper en serveer de curry met de rijst."
       ]
@@ -3710,9 +3710,9 @@
     "goulasch-hongrois-boeuf-paprika": {
       "title": "Hongaarse goulash met rundvlees en paprikapoeder",
       "steps": [
-        "Snijd het rundvlees om te stoven in grove stukken, snipper de uien en snijd de paprika in reepjes.",
+        "Snijd het vlees in grove stukken, snipper de uien en snijd de paprika in reepjes.",
         "Bak het vlees 5 minuten in de olie, voeg dan de uien en de knoflook toe en bak 5 minuten mee.",
-        "Voeg het paprikapoeder toe, blus af met de rode wijn en voeg de tomatenpuree, de in 1 l water opgeloste bouillons, het laurierblad, het zout en de peper toe. Laat 75 minuten met het deksel op de pan sudderen.",
+        "Voeg het paprikapoeder toe, blus af met de rode wijn en voeg de tomatenpuree, de in 1 l water opgeloste bouillonblokjes, het laurierblad, het zout en de peper toe. Laat 75 minuten met het deksel op de pan sudderen.",
         "Voeg de in blokjes gesneden aardappelen en de paprika toe en laat nog 25 minuten met het deksel op de pan garen.",
         "Haal van het vuur, roer de crème fraîche erdoor en serveer heet."
       ]
@@ -3720,7 +3720,7 @@
     "salade-boulgour-saumon-fume-concombre": {
       "title": "Bulgursalade met gerookte zalm, komkommer en bieslook",
       "steps": [
-        "Giet kokend gezouten water over de bulgur, dek af en laat het vocht volledig opnemen.",
+        "Giet kokend gezouten water over de bulgur, dek af en laat wellen tot al het vocht is opgenomen.",
         "Snijd de komkommer en de kerstomaatjes in blokjes en snijd de bieslook fijn.",
         "Snijd de gerookte zalm in dunne reepjes.",
         "Meng het citroensap, de olijfolie, het zout en de peper en breng de afgekoelde bulgur op smaak.",
@@ -3733,7 +3733,7 @@
         "Leg de rijstvermicelli 5 minuten in een grote pan met kokend water buiten het vuur, giet af en spoel met koud water.",
         "Snijd de kipfilet in dunne reepjes en bak ze 6 minuten op hoog vuur in de zonnebloemolie tot ze goudbruin zijn.",
         "Schil en rasp de wortel, snijd de komkommer in dunne reepjes en hak de verse koriander fijn.",
-        "Meng het sap van de limoenen, de vissaus, de suiker en de chili om de saus te maken.",
+        "Meng het sap van de limoenen, de vissaus, de suiker en de chilipeper om de saus te maken.",
         "Meng de vermicelli, de warme kip en de groenten, giet de saus erover en bestrooi met fijngehakte pinda's en koriander."
       ]
     },
@@ -3758,13 +3758,13 @@
       ]
     },
     "salade-endives-poire-noix-comte-lardons": {
-      "title": "Salade van witlof, peer, noten en comté met spekblokjes",
+      "title": "Salade van witlof, peer, walnoten en comté met spekblokjes",
       "steps": [
         "Bak de spekblokjes 5 minuten in een droge pan tot ze goudbruin en krokant zijn.",
-        "Hak de noten grof en snijd de comtékaas in fijne plakjes.",
+        "Hak de walnoten grof en snijd de comtékaas in fijne plakjes.",
         "Snijd de witlof in stukken en de peer in dunne plakjes.",
         "Maak de dressing van mosterd, azijn, honing, olijfolie, zout en peper.",
-        "Rangschik de witlof, de peer, de comtékaas, de noten en de warme spekblokjes en besprenkel met de dressing."
+        "Rangschik de witlof, de peer, de comtékaas, de walnoten en de warme spekblokjes en besprenkel met de dressing."
       ]
     },
     "salade-rumsteck-saisi-radis-tomates-cerises": {
@@ -3782,7 +3782,7 @@
       "steps": [
         "Schil de wortel en snijd in fijne plakjes, snipper de ui, hak de knoflook en rasp de verse gember.",
         "Bak de ui, knoflook, gember en de wortel 5 minuten in de olie op middelhoog vuur.",
-        "Giet de kokosmelk, 1 liter water, het bouillon, de sojasaus en de peper erbij en laat 10 minuten zachtjes pruttelen.",
+        "Giet de kokosmelk, 1 liter water, de bouillon, de sojasaus en de chilipeper erbij en laat 10 minuten zachtjes pruttelen.",
         "Voeg de gepelde garnalen, de rijstvermicelli en de taugé toe, kook 3 minuten en besprenkel met het sap van de limoen.",
         "Serveer goed heet en bestrooi met de verse koriander en partjes limoen."
       ]
@@ -3792,16 +3792,16 @@
       "steps": [
         "Snijd de chorizo in plakjes, snipper de ui, snijd de paprika en de aardappelen in blokjes en hak de knoflook.",
         "Bak de chorizo 2 minuten in de olijfolie, voeg dan de ui, knoflook en paprika toe en laat 5 minuten zacht worden.",
-        "Voeg het paprikapoeder, de aardappelen, de tomatenblokjes en het bouillon opgelost in 1,5 liter water toe en laat 20 minuten zachtjes sudderen met de deksel op de pan.",
+        "Voeg het paprikapoeder, de aardappelen, de tomatenblokjes en de in 1,5 liter water opgeloste bouillon toe en laat 20 minuten zachtjes sudderen met de deksel op de pan.",
         "Voeg de uitgelekte kikkererwten en de verse spinazie toe, kook 5 minuten en breng op smaak met zout en peper.",
         "Serveer met de fijngehakte peterselie."
       ]
     },
     "soupe-boulettes-dinde-boulgour": {
-      "title": "Soep met kalkoenschnitzelballetjes, bulgur en groenten",
+      "title": "Soep met kalkoenballetjes, bulgur en groenten",
       "steps": [
-        "Hak de kalkoenschnitzel fijn, snipper de ui, snijd de wortel en de courgette in kleine blokjes. Laat de bulgur wellen in een kom met heet water.",
-        "Meng het fijngemalen kalkoenvlees, de uitgeknepen bulgur, het ei, het paneermeel, de helft van de fijngehakte peterselie, het zout en de peper en vorm kleine balletjes.",
+        "Hak de kalkoen fijn, snipper de ui, snijd de wortel en de courgette in kleine blokjes. Laat de bulgur wellen in een kom met heet water.",
+        "Meng de gehakte kalkoen, de uitgelekte bulgur, het ei, het paneermeel, de helft van de fijngehakte peterselie, het zout en de peper en vorm kleine balletjes.",
         "Breng 1,5 liter water met de bouillon, de tomatenpuree, de wortel en de ui aan de kook en voeg vervolgens de balletjes toe; kook 10 minuten.",
         "Voeg de courgette en de provençaalse kruiden toe en kook 5 minuten op zacht vuur.",
         "Serveer bestrooid met de resterende fijngehakte peterselie."
@@ -3812,28 +3812,28 @@
       "steps": [
         "Snijd de kipfilet in fijne reepjes, snipper de ui, hak de knoflook en snijd de tortillawraps in repen.",
         "Bak de kipreepjes goudbruin in de olie met de ui en de knoflook gedurende 5 minuten, voeg dan de komijn en het paprikapoeder toe.",
-        "Voeg de tomatenblokjes en het uitgelekte maïs toe aan 1,5 liter water waaraan de bouillon is opgelost, breng op smaak met zout en laat 15 minuten sudderen.",
+        "Voeg de tomatenblokjes, de uitgelekte maïs en de in 1,5 liter water opgeloste bouillonblokjes toe, breng op smaak met zout en laat 15 minuten sudderen.",
         "Leg de tortillarepen op een bakplaat en bak ze 8 minuten in de oven tot ze krokant zijn.",
         "Snijd de avocado in blokjes en besprenkel met limoensap. Serveer de soep met de tortillarepen, de avocado, de fijngesneden verse koriander en de geraspte kaas."
       ]
     },
     "soupe-nouilles-oeuf-champignons": {
-      "title": "Soep met Chinese noedels, zachtgekookte eieren en witte champignons",
+      "title": "Noedelsoep met zachtgekookte eieren en champignons",
       "steps": [
         "Laat de eieren 6 minuten in kokend water garen, koel ze af onder koud water en pel ze.",
         "Fruit de gehakte knoflook, de geraspte verse gember en de in plakjes gesneden witte champignons 5 minuten in de sesamolie.",
         "Giet 1,5 liter water in de pan, voeg de bouillon en de sojasaus toe, breng aan de kook en voeg de in ringen gesneden lente-ui en de verse spinazie toe; kook 3 minuten.",
-        "Voeg de Chinese noedels toe en kook ongeveer 4 minuten volgens de tijd op de verpakking.",
+        "Voeg de noedels toe en kook ongeveer 4 minuten volgens de tijd op de verpakking.",
         "Halveer de eieren, verdeel ze over de kommen met de soep en bestrooi met sesamzaad."
       ]
     },
     "soupe-gnocchi-pesto-haricots-verts": {
       "title": "Gnocchisoep met pesto, prinsessenbonen en kerstomaat",
       "steps": [
-        "Snipper de ui, snijd de courgette in blokjes, hak de prinsessenbonen in stukjes en halveer de kerstomaat.",
+        "Snipper de ui, snijd de courgette in blokjes, snijd de prinsessenbonen in stukjes en halveer de kerstomaatjes.",
         "Bak de ui en de gehakte knoflook 4 minuten in de olijfolie.",
         "Giet 1,5 liter water met de bouillon in de pan, breng aan de kook, voeg de prinsessenbonen en de courgette toe en kook 8 minuten.",
-        "Voeg de gnocchi en de kerstomaat toe en kook 3 minuten, tot de gnocchi naar de oppervlakte komen.",
+        "Voeg de gnocchi en de kerstomaatjes toe en kook 3 minuten, tot de gnocchi naar de oppervlakte komen.",
         "Haal van het vuur, roer de pesto erdoor, breng op smaak met zout en peper en serveer met de geraspte parmezaanse kaas."
       ]
     },
@@ -3841,7 +3841,7 @@
       "title": "Romige erwtensoep met munt",
       "steps": [
         "Bak de gesnipperde ui in de olijfolie tot hij glazig wordt.",
-        "Voeg de in blokjes gesneden aardappel, de verkruimelde bouillon en 1 liter heet water toe en laat met de deksel op de pan koken.",
+        "Voeg de in blokjes gesneden aardappel, het verkruimelde bouillonblokje en 1 liter heet water toe en laat met de deksel op de pan koken.",
         "Voeg de diepvrieserwten toe en laat nog 5 minuten doorkoken.",
         "Pureer fijn met de muntblaadjes, breng op smaak met zout en peper en serveer goed heet."
       ]
@@ -3887,26 +3887,26 @@
       "steps": [
         "Snijd de biet en de peer zeer dun, met een scherp mes of een mandoline.",
         "Maak de vinaigrette door de azijn, de mosterd, de olijfolie, het zout en de peper te kloppen.",
-        "Leg de plakjes biet en peer in een rozet op de borden, verkruimel de geitenkaas en hak de noten grof en strooi ze erover.",
+        "Leg de plakjes biet en peer in een rozet op de borden, verkruimel de geitenkaas en hak de walnoten grof en strooi ze erover.",
         "Besprenkel met de vinaigrette en serveer op kamertemperatuur."
       ]
     },
     "champignons-sautes-ail-persil": {
       "title": "Witte champignons gebakken met knoflook en peterselie",
       "steps": [
-        "Verhit de boter en de olijfolie in een grote koekenpan en bak de in plakjes gesneden witte champignon op hoog vuur gedurende 8 minuten.",
+        "Verhit de boter en de olijfolie in een grote koekenpan en bak de in plakjes gesneden champignons op hoog vuur gedurende 8 minuten.",
         "Voeg de gehakte knoflook en de fijngesneden peterselie toe en bak nog 1 minuut al roerend.",
         "Breng op smaak met zout en peper.",
         "Gril de sneetjes boerenbrood en beleg ze met de champignons voordat u ze warm serveert."
       ]
     },
     "choux-bruxelles-roties-miel-noix": {
-      "title": "Spruitjes geroosterd met honing en noten",
+      "title": "Spruitjes geroosterd met honing en walnoten",
       "steps": [
         "Verwarm de oven voor op 200 °C, halveer de spruitjes en leg ze op een bakplaat met de olijfolie, het zout en de peper.",
         "Schuif in de oven en rooster tot ze mooi goudbruin en zacht zijn.",
-        "Rooster de grof gehakte noten in een droge koekenpan gedurende 3 minuten.",
-        "Besprenkel de spruitjes met honing, strooi de noten erover en serveer warm."
+        "Rooster de grof gehakte walnoten in een droge koekenpan gedurende 3 minuten.",
+        "Besprenkel de spruitjes met honing, strooi de walnoten erover en serveer warm."
       ]
     },
     "endives-braisees-orange": {
@@ -3931,34 +3931,34 @@
     "tartinade-feves-menthe-pitas": {
       "title": "Tuinbonenpasta met munt en gegrilde pitabroodjes",
       "steps": [
-        "Laat de tuinbonen uit blik uitlekken en spoel ze af, mix ze vervolgens met de knoflookteen, het citroensap, de olijfolie, de komijn en het zout.",
+        "Laat de tuinbonen uitlekken en spoel ze af, mix ze vervolgens met de knoflookteen, het citroensap, de olijfolie, de komijn en het zout.",
         "Voeg de fijngesneden munt toe en mix tot een gladde textuur.",
         "Snijd de pitabroodjes in driehoeken en rooster ze droog in een hete pan.",
         "Serveer de pasta met de gegrilde pitadriehoeken."
       ]
     },
     "tartelettes-epinards-ciboulette": {
-      "title": "Lente-tartelettes met verse spinazie en bieslook",
+      "title": "Lente-tartelettes met spinazie en bieslook",
       "steps": [
         "Laat de verse spinazie in een hete pan 3 minuten slinken, giet af en hak fijn.",
-        "Verwarm de oven voor op 180°C en bekleed vier kleine vormpjes met het zanddeeg.",
+        "Verwarm de oven voor op 180 °C en bekleed vier kleine vormpjes met het kruimeldeeg.",
         "Klop de eieren met de room, de gemalen nootmuskaat, het zout, de peper en de fijngesneden bieslook en voeg de spinazie en de geraspte kaas toe.",
         "Verdeel het mengsel over de vormpjes, bak 30 minuten en laat 10 minuten afkoelen voordat u uit de vorm haalt."
       ]
     },
     "tartinade-betterave-chevre-noix": {
-      "title": "Bietentapenade met geitenkaas en noten",
+      "title": "Bietentapenade met geitenkaas en walnoten",
       "steps": [
         "Mix de gekookte biet in stukken met de geitenkaas, de gepelde knoflook, de olijfolie en de azijn.",
         "Breng op smaak met zout en peper en mix tot een gladde textuur.",
-        "Hak de noten grof met een mes.",
-        "Serveer de tapenade in een kom en strooi de gehakte noten erover."
+        "Hak de walnoten grof met een mes.",
+        "Serveer de tapenade in een kom en strooi de gehakte walnoten erover."
       ]
     },
     "tartinade-haricots-blancs-citron-persil": {
       "title": "Wittebonenpasta met citroen en peterselie",
       "steps": [
-        "Laat de witte bonen uit blik uitlekken en spoel ze af, mix ze vervolgens met de gepelde knoflook, het citroensap, de olijfolie en komijn.",
+        "Laat de witte bonen uitlekken en spoel ze af, mix ze vervolgens met de gepelde knoflook, het citroensap, de olijfolie en komijn.",
         "Breng op smaak met zout en peper en mix nogmaals tot een romige crème.",
         "Voeg de fijngehakte peterselie toe, meng en serveer goed gekoeld."
       ]
@@ -3973,24 +3973,24 @@
       ]
     },
     "bouchees-feuilletees-jambon-moutarde-comte": {
-      "title": "Bladerdeeghapjes met witte ham, mosterd en comtékaas",
+      "title": "Bladerdeeghapjes met ham, mosterd en comtékaas",
       "steps": [
         "Verwarm de oven voor op 200 °C en snijd het bladerdeeg in vierkantjes van ongeveer 8 cm.",
-        "Besmeer elk vierkantje met mosterd, beleg met gescheurde witte ham en geraspte comtékaas, vouw vervolgens dicht om hapjes te vormen.",
+        "Besmeer elk vierkantje met mosterd, beleg met gescheurde gekookte ham en geraspte comtékaas, vouw vervolgens dicht om hapjes te vormen.",
         "Klop het ei met een snufje zout, bestrijk de hapjes en bak 15 minuten tot ze goudbruin zijn.",
         "Laat enkele minuten afkoelen voor het serveren."
       ]
     },
     "tartinade-saumon-fume-fromage-blanc": {
-      "title": "Tartinade van gerookte zalm met fromage blanc",
+      "title": "Tartinade van gerookte zalm met kwark",
       "steps": [
         "Snijd de gerookte zalm fijn met een mes.",
-        "Meng de zalm met de fromage blanc, het sap van de citroen, de fijngesneden bieslook en peper.",
+        "Meng de zalm met de kwark, het sap van de citroen, de fijngesneden bieslook en peper.",
         "Serveer direct of bewaar gekoeld tot het aperitief."
       ]
     },
     "batons-polenta-parmesan-herbes": {
-      "title": "Knapperige polentasticks met parmezaanse kaas",
+      "title": "Knapperige polentasticks met Parmezaanse kaas",
       "steps": [
         "Breng 1 liter water met het bouillonblokje aan de kook en giet de polenta er geleidelijk bij terwijl u met een garde klopt.",
         "Kook 5 minuten op middelhoog vuur terwijl u voortdurend roert, voeg daarna de geraspte parmezaanse kaas, de provençaalse kruiden, zout en peper toe.",
@@ -4011,7 +4011,7 @@
       "title": "Olijven-ansjovispasta op toast",
       "steps": [
         "Verwarm de oven voor op 200 °C en snijd het stokbrood in schuine sneetjes.",
-        "Mix de ontpitte olijven, de uitgelekte ansjovisfilets, de geperste knoflook en de olijfolie tot een grove pasta.",
+        "Mix de ontpitte olijven, de uitgelekte ansjovisfilets, de gepelde knoflook en de olijfolie tot een grove pasta.",
         "Voeg oregano en een snufje peper toe en meng door.",
         "Leg de sneetjes stokbrood op een bakplaat en rooster 5 minuten in de oven.",
         "Besmeer de nog warme sneetjes en serveer onmiddellijk."
@@ -4027,7 +4027,7 @@
       ]
     },
     "tartinade-patate-douce-tahini": {
-      "title": "Zoete-aardappelpuree met sesampasta",
+      "title": "Spread van geroosterde zoete aardappel met tahin",
       "steps": [
         "Verwarm de oven voor op 200 °C, halveer de zoete aardappels, bestrijk ze met 1 el olijfolie en leg ze met de snijkant naar beneden.",
         "Bak 40 minuten tot het vruchtvlees zacht is, en schep het vruchtvlees er daarna uit met een lepel.",
@@ -4039,7 +4039,7 @@
       "title": "Garnalenbeignets met kokos en limoen",
       "steps": [
         "Hak de gepelde garnalen grof en snijd ze in kleine stukjes.",
-        "Meng de bloem, het ei, de melk, de rasp en het sap van de limoen, de geraspte kokos, de geraspte verse gember, de peper, het zout en de garnalen.",
+        "Meng de bloem, het ei, de melk, de rasp en het sap van de limoen, de geraspte kokos, de geraspte verse gember, de chilipeper, het zout en de garnalen.",
         "Schep met een lepel kleine platte koekjes en bak ze 2 minuten aan elke kant in hete zonnebloemolie.",
         "Laat uitlekken op keukenpapier en serveer direct."
       ]
@@ -4047,7 +4047,7 @@
     "tartinade-feves-menthe-citron": {
       "title": "Tuinbonenpasta met munt en citroen",
       "steps": [
-        "Spoel de tuinbonen uit blik af en pureer ze met de gepelde knoflook, het sap van de citroen, de helft van de muntblaadjes en de olijfolie.",
+        "Spoel de uitgelekte tuinbonen af en pureer ze met de gepelde knoflook, het sap van de citroen, de helft van de muntblaadjes en de olijfolie.",
         "Voeg de komijn toe, breng op smaak met zout en peper en pureer tot een smeuïge textuur.",
         "Rooster de sneetjes boerenbrood 2 minuten per kant in een droge koekenpan.",
         "Besmeer de sneetjes en garneer met de resterende fijngesneden munt."
@@ -4063,11 +4063,11 @@
       ]
     },
     "far-breton-pruneaux": {
-      "title": "Far breton met ontpitte pruimen",
+      "title": "Far breton met gedroogde pruimen",
       "steps": [
         "Verwarm de oven voor op 180 °C en beboter een ovenschaal.",
         "Klop de eieren met de suiker, voeg de bloem en de vanillesuiker toe en schenk geleidelijk de melk erbij terwijl u roert.",
-        "Verdeel de ontpitte pruimen in de schaal, giet het beslag erover en zet in de oven.",
+        "Verdeel de gedroogde pruimen in de schaal, giet het beslag erover en zet in de oven.",
         "Laat iets afkoelen voordat u hem uit de vorm haalt of lauwwarm serveert."
       ]
     },
@@ -4090,11 +4090,11 @@
       ]
     },
     "brownies-aux-noix": {
-      "title": "Brownies met noten",
+      "title": "Brownies met walnoten",
       "steps": [
         "Verwarm de oven voor op 170 °C en bekleed een vierkante bakvorm.",
         "Smelt de pure chocolade en de boter au bain-marie en laat iets afkoelen.",
-        "Voeg de suiker en de eieren één voor één toe, vervolgens de bloem, het cacaopoeder en de gehakte noten.",
+        "Voeg de suiker en de eieren één voor één toe, vervolgens de bloem, het cacaopoeder en de gehakte walnoten.",
         "Giet het beslag in de vorm en bak 25 minuten, tot het midden nog licht vochtig is. Laat afkoelen voordat u in vierkantjes snijdt."
       ]
     },
@@ -4113,7 +4113,7 @@
         "Schei de eiwitten van de eierdooiers.",
         "Klop de eiwitten stijf met 90 g suiker en vorm met een lepel bolletjes.",
         "Laat de melk in een ruime pan bijna koken en pocheer de meringuebolletjes 1 minuut aan elke kant. Haal ze eruit en zet apart.",
-        "Klop de dooiers met de overige suiker en de vanillesuiker, giet de warme melk erbij en verwarm op laag vuur terwijl u roert tot de crème de lepel bedekt.",
+        "Klop de dooiers met de overige suiker en de vanillesuiker, giet de lauwwarme kookmelk erbij en verwarm op laag vuur terwijl u roert tot de crème de lepel bedekt.",
         "Schenk de crème anglaise in coupes, leg de eilanden erop en zet koud weg."
       ]
     },
@@ -4139,7 +4139,7 @@
     "tarte-chocolat-framboises": {
       "title": "Chocoladetaart met frambozen",
       "steps": [
-        "Verwarm de oven voor op 180 °C en bekleed een vorm met zanddeeg.",
+        "Verwarm de oven voor op 180 °C en bekleed een vorm met kruimeldeeg.",
         "Verdeel de diepvriesframbozen over de bodem van de taart.",
         "Verwarm de vloeibare room, giet deze over de fijngehakte pure chocolade en roer er daarna de losgeklopte eieren en de suiker door.",
         "Giet de vulling over de frambozen en bak tot de crème gestold is. Laat lauw worden voor het serveren."
@@ -4213,7 +4213,7 @@
       "title": "Semifreddo met framboos en mascarpone",
       "steps": [
         "Mix de ontdooide frambozen met 30 g suiker en zeef de puree om de pitjes te verwijderen.",
-        "Klop de vloeibare room koud met de mascarpone, de resterende suiker en de vanillesuiker totdat hij stevigheid heeft.",
+        "Klop de koude vloeibare room met de mascarpone, de resterende suiker en de vanillesuiker tot het mengsel stevig is.",
         "Spatel de frambozenpuree voorzichtig door de room zodat er marmeringen ontstaan.",
         "Giet het mengsel in een met folie beklede cakevorm en vries minimaal 6 uur voordat u het uitvormt."
       ]
@@ -4237,16 +4237,16 @@
       ]
     },
     "ecorces-chocolat-fruits-secs": {
-      "title": "Chocoladeschilfers van pure chocolade met gedroogd fruit",
+      "title": "Pure breekchocolade met gedroogd fruit",
       "steps": [
         "Smelt de pure chocolade in stukjes au bain-marie op laag vuur.",
         "Strijk de gesmolten chocolade in een laag van ongeveer 5 mm op een bakplaat bekleed met bakpapier.",
-        "Hak de gedroogde abrikozen en de gepelde pistachenoten grof en strooi ze met de geschaafde amandelen en rozijnen over de chocolade.",
+        "Hak de gedroogde abrikozen en de pistachenoten grof en strooi ze met de geschaafde amandelen en rozijnen over de chocolade.",
         "Laat de repen 30 minuten in de koelkast opstijven voordat u ze in stukken breekt."
       ]
     },
     "cheesecake-sans-cuisson-framboises": {
-      "title": "No-bake cheesecake met rood fruit",
+      "title": "No-bake cheesecake met coulis van rood fruit",
       "steps": [
         "Verkruimel de speculoos, smelt de boter en meng beide, druk het mengsel vervolgens op de bodem van een springvorm.",
         "Klop de mascarpone met de kwark, 60 g suiker en het citroensap tot een gladde crème.",
@@ -4281,7 +4281,7 @@
       ]
     },
     "wraps-oeuf-epinards-fromage": {
-      "title": "Wraps met roerei, spinazie en geraspte kaas",
+      "title": "Wraps met roerei, spinazie en kaas",
       "steps": [
         "Verwarm de olijfolie in een pan, voeg de spinazie toe en laat 3 minuten slinken op middelhoog vuur.",
         "Klop de eieren met het zout en de peper, giet ze in de pan en roer zachtjes 3 minuten tot roerei.",
@@ -4290,11 +4290,11 @@
       ]
     },
     "muffins-carotte-noix": {
-      "title": "Wortel- en notenmuffins",
+      "title": "Muffins met wortel en walnoten",
       "steps": [
-        "Verwarm de oven voor op 180 °C, rasp de wortels fijn en verkruimel de noten grof.",
+        "Verwarm de oven voor op 180 °C, rasp de wortels fijn en verkruimel de walnoten grof.",
         "Klop de eieren met de suiker, voeg de zonnebloemolie toe en daarna de geraspte wortel.",
-        "Spatel de bloem, het bakpoeder en de kaneel erdoor, voeg de noten toe en meng net zo veel als nodig.",
+        "Spatel de bloem, het bakpoeder en de kaneel erdoor, voeg de walnoten toe en meng net zo veel als nodig.",
         "Verdeel het beslag over muffinvormpjes en bak 25 minuten op 180 °C tot een prikker er droog uitkomt."
       ]
     },
@@ -4303,12 +4303,12 @@
       "steps": [
         "Was en snijd de radijsjes heel fijn.",
         "Meng de kwark met de fijngesneden bieslook, voeg zout en peper toe.",
-        "Bak de sneetjes brood in een droge pan 3 minuten per kant en besprenkel ze daarna met een beetje olijfolie.",
+        "Rooster de sneetjes brood in een droge pan 3 minuten per kant en besprenkel ze daarna met een beetje olijfolie.",
         "Besmeer elke snee met de kwark, beleg met de radijsjes en serveer direct."
       ]
     },
     "gaufres-yaourt-fruits-rouges": {
-      "title": "Wafels met natuuryoghurt en diepvries rood fruit",
+      "title": "Yoghurtwafels met rood fruit",
       "steps": [
         "Smelt de boter, meng in een kom de bloem, het bakpoeder en 30 g suiker.",
         "Voeg de eieren, de natuuryoghurt, de melk en het vanille-extract toe en roer tot een glad beslag.",
@@ -4318,11 +4318,11 @@
       ]
     },
     "galettes-patate-douce-oeuf": {
-      "title": "Zoete aardappelpannenkoekjes met spiegelei",
+      "title": "Zoete-aardappelkoekjes met spiegeleieren",
       "steps": [
         "Rasp de zoete aardappel en de ui, knijp het overtollige vocht eruit en meng met het paprikapoeder, zout en peper.",
-        "Vorm vier pannenkoekjes en druk ze goed aan, bak ze daarna 5 minuten per kant in hete olie tot ze goudbruin zijn.",
-        "Breek op elk pannenkoekje een ei, dek af en bak 4 minuten totdat het eiwit volledig gestold is.",
+        "Vorm vier koekjes en druk ze goed aan, bak ze daarna 5 minuten per kant in hete olie tot ze goudbruin zijn.",
+        "Breek op elk koekje een ei, dek af en bak 4 minuten totdat het eiwit volledig gestold is.",
         "Bestrooi met fijngesneden bieslook en serveer direct."
       ]
     },
@@ -4403,7 +4403,7 @@
         "Pocheer de vis 8 minuten in gezouten water, pluk hem uit elkaar en meng met de helft van de ui, de gehakte knoflook en peterselie, peper en citroensap.",
         "Rol het deeg dun uit, steek rondjes van 8 cm uit, leg op elk een lepel vulling, vouw dicht en druk de randen aan met een vork.",
         "Frituur de pastels 4 minuten in hete olie tot ze goudbruin zijn en laat ze uitlekken.",
-        "Laat de rest van de ui 10 minuten pruttelen met de tomatenpuree, de chili en 150 ml water en serveer deze saus bij de pastels."
+        "Laat de rest van de ui 10 minuten pruttelen met de tomatenpuree, de chilipeper en 150 ml water en serveer deze saus bij de pastels."
       ]
     },
     "accras-niebe-sauce-piment": {
@@ -4439,7 +4439,7 @@
       "title": "Fatayas met gehakt",
       "steps": [
         "Meng de bloem, gist, zout, 3 eetlepels olie en ongeveer 220 ml lauw water, kneed 5 minuten en laat 1 uur rijzen.",
-        "Fruit de gesnipperde ui en knoflook in een beetje olie, voeg het gehakt, de tomatenpuree, chili, zout en peper toe, bak 10 minuten en roer de gehakte peterselie erdoor.",
+        "Fruit de gesnipperde ui en knoflook in een beetje olie, voeg het gehakt, de tomatenpuree, chilipeper, zout en peper toe, bak 10 minuten en roer de gehakte peterselie erdoor.",
         "Rol het deeg dun uit, steek rondjes van 10 cm uit, vul ze, vouw ze tot halve manen en druk de randen goed dicht.",
         "Frituur de fatayas 5 minuten in hete olie, keer ze om en laat ze uitlekken op keukenpapier."
       ]
@@ -4447,7 +4447,7 @@
     "dibi-agneau-oignons-moutarde": {
       "title": "Gegrilde lams-dibi met mosterduien",
       "steps": [
-        "Wrijf de koteletten in met zout, peper en chili en laat ze 30 minuten rusten.",
+        "Wrijf de koteletten in met zout, peper en chilipeper en laat ze 30 minuten rusten.",
         "Gril de koteletten 4 tot 5 minuten per kant op een zeer hete bakplaat of barbecue.",
         "Meng de flinterdun gesneden uien met de mosterd, het limoensap, de olie en een snufje zout.",
         "Serveer het goed gegrilde lamsvlees met de mosterduien en het stokbrood."
@@ -4520,7 +4520,7 @@
     "fromage-frais-ail-fines-herbes-maison": {
       "title": "Zelfgemaakte verse kaas met knoflook en kruiden",
       "steps": [
-        "Schep de verse kaas in een schone doek boven een vergiet en laat hem 12 uur in de koelkast uitlekken, tot hij dik en smeerbaar is.",
+        "Schep de kwark in een schone doek boven een vergiet en laat hem 12 uur in de koelkast uitlekken, tot hij dik en smeerbaar is.",
         "Hak de knoflook, bieslook en peterselie heel fijn.",
         "Meng de uitgelekte kaas met de knoflook, de kruiden, het zout en de peper.",
         "Laat 2 uur in de koelkast rusten zodat de smaken zich ontwikkelen en bewaar de kaas daarna in een afgesloten bakje."
@@ -4690,7 +4690,7 @@
         "Kneed de bloem, de eieren en het zout 10 minuten tot het deeg stevig en glad is.",
         "Wikkel het deeg in folie en laat 30 minuten rusten op kamertemperatuur.",
         "Rol het deeg meerdere keren door de pastamachine en maak het elke keer dunner tot 1 mm, licht bestoven met bloem.",
-        "Rol elke bebloemde baan los op en snijd ze in linten van 6 mm voor tagliatelle.",
+        "Rol elke bebloemde baan losjes op en snijd ze in linten van 6 mm voor tagliatelle.",
         "Leg de tagliatelle als nestjes op een met bloem bestoven doek, laat 30 minuten drogen en kook ze 2 tot 3 minuten in een grote pan kokend gezouten water."
       ]
     },
@@ -4715,7 +4715,7 @@
     "feuilles-brick-maison": {
       "title": "Zelfgemaakte bricksheets",
       "steps": [
-        "Mix de bloem, maïzena, het zout, de olijfolie en 300 ml water tot een gladde, vloeibare beslag zonder klontjes.",
+        "Mix de bloem, de maïzena, het zout, de olijfolie en 300 ml water tot een glad, vloeibaar beslag zonder klontjes.",
         "Laat het beslag 30 minuten rusten op kamertemperatuur.",
         "Breng een pan water aan de kook tot het zacht pruttelt en zet er een omgekeerde koekenpan met antiaanbaklaag op. Smeer met een kwast een hele dunne laag beslag over de bodem, bak 30 seconden tot de randen loskomen en trek het vel eraf zonder het om te draaien.",
         "Stapel de vellen met bakpapier ertussen, wikkel ze in plasticfolie en bewaar ze in de koelkast."
@@ -4763,7 +4763,7 @@
     "pain-sans-gluten-maison": {
       "title": "Zelfgemaakt glutenvrij brood",
       "steps": [
-        "Meng in een kom de rijstmeel, het tapiocazetmeel, de psyllium, de gist, de suiker en het zout.",
+        "Meng in een kom het rijstmeel, het tapiocazetmeel, de psyllium, de gist, de suiker en het zout.",
         "Voeg de olijfolie en 400 ml lauwwarm water toe, meng 3 minuten tot een dik, plakkerig beslag en laat 10 minuten staan zodat de psyllium kan zwellen.",
         "Schep het beslag in een ingevette cakevorm, strijk glad met een natte spatel en laat afgedekt 1 uur rijzen tot het een derde is gegroeid.",
         "Bak 45 minuten in de oven op 200 °C en laat volledig afkoelen op een rooster voor je het snijdt."
@@ -4795,7 +4795,7 @@
         "Voeg het stremsel verdund in 50 ml koud water toe, roer 30 seconden, dek af en laat 1 uur stollen tot de wrongel schoon breekt.",
         "Snijd de wrongel in blokjes van 2 cm, laat 10 minuten rusten en giet ze voorzichtig in een vergiet met een schone doek; laat 6 uur uitlekken en keer ze één keer om.",
         "Snijd de kaas in grote blokken, wrijf alle zijden in met 20 g zout en laat 12 uur in de koelkast rusten.",
-        "Los 60 g zout op in 600 ml water, leg de blokken in een schone pot met het pekel en laat 3 dagen in de koelkast rijpen voor je ze eet."
+        "Los 60 g zout op in 600 ml water, leg de blokken in een schone pot met deze pekel en laat 3 dagen in de koelkast rijpen voor je ze eet."
       ]
     },
     "halloumi-maison": {
@@ -5141,7 +5141,7 @@
       ]
     },
     "choucroute-crue-maison": {
-      "title": "Zelfgemaakte rauwe zuurkool, melkzuur gefermenteerd",
+      "title": "Zelfgemaakte rauwe zuurkool, melkzuurgefermenteerd",
       "steps": [
         "Verwijder de beschadigde bladeren en de kern van de kool, snijd de kool zeer fijn en weeg haar.",
         "Meng haar met het zout (2 % van het gewicht van de kool) en het karwijzaad en kneed 10 minuten met de hand tot er veel vocht vrijkomt.",
@@ -5448,7 +5448,7 @@
       ]
     },
     "cafe-dalgona-fouette-lait-froid": {
-      "title": "Dalgona koffie",
+      "title": "Dalgonakoffie",
       "steps": [
         "Doe de oploskoffie, de suiker en 4 eetlepels kokend water in een kom.",
         "Klop met de mixer 3 tot 4 minuten tot een dik, licht en stevig schuim.",
@@ -5521,8 +5521,8 @@
     "popcorn-maison-sucre": {
       "title": "Zelfgemaakte zoete popcorn",
       "steps": [
-        "Verhit de olie op middelhoog vuur in een grote pan met dikke bodem met 3 maiskorrels, tot ze openspringen.",
-        "Doe de rest van de mais erbij in één laag, dek af en schud de pan af en toe tot het nog maar om de 2 seconden knalt.",
+        "Verhit de olie op middelhoog vuur in een grote pan met dikke bodem met 3 maïskorrels, tot ze openspringen.",
+        "Doe de rest van de maïs erbij in één laag, dek af en schud de pan af en toe tot het nog maar om de 2 seconden knalt.",
         "Haal van het vuur, bestrooi meteen met suiker, dek af en schud goed om alles te bedekken.",
         "Doe in een schaal en laat de niet-gepofte korrels achter."
       ]
@@ -5847,7 +5847,7 @@
       ]
     },
     "sauce-algerienne-maison": {
-      "title": "Zelfgemaakte algerijnse saus",
+      "title": "Zelfgemaakte Algerijnse saus",
       "steps": [
         "Rasp de ui of hak hem heel fijn.",
         "Meng de mayonaise met de tomatenpuree, de harissa en de paprikapoeder.",
@@ -6036,7 +6036,7 @@
       ]
     },
     "poulet-croustillant-riz-sauce-fromagere": {
-      "title": "Krokante kip snackbarstijl met rijst en kaassaus",
+      "title": "Krokante kip in snackbarstijl met rijst en kaassaus",
       "steps": [
         "Kook de rijst 12 minuten in een grote pan gezouten water en giet af.",
         "Snijd de kip in hapklare stukjes, wentel ze door de bloem gemengd met maizena, paprikapoeder, zout en peper, dan door losgeklopt ei en paneermeel.",
@@ -6115,7 +6115,7 @@
       ]
     },
     "pizza-quatre-fromages": {
-      "title": "Pizza vier kazen",
+      "title": "Vierkazenpizza",
       "steps": [
         "Rol de pizzadeeg uit op twee met bakpapier beklede bakplaten en smeer de room erover met een rand van 2 cm.",
         "Verdeel de gescheurde mozzarella, verkruimelde gorgonzola en plakjes geitenkaas en bestrooi met geraspte parmezaan, oregano en peper.",
@@ -6516,7 +6516,7 @@
       ]
     },
     "celeri-remoulade": {
-      "title": "Knolselderij rémoulade",
+      "title": "Knolselderijremoulade",
       "steps": [
         "Schil de knolselderij, snijd hem in vieren en rasp hem op de fijne kant van de rasp of snijd hem in dunne reepjes.",
         "Besprenkel hem meteen met het sap van een halve citroen zodat hij niet verkleurt, zout licht en meng.",
@@ -6858,7 +6858,7 @@
       ]
     },
     "haggis-neeps-tatties": {
-      "title": "Haggis uit de terrine met neeps and tatties",
+      "title": "Haggis als terrine met neeps and tatties",
       "steps": [
         "Rooster de havervlokken 5 minuten in een droge pan. Hak de lamsschouder en de kippenlevertjes fijn en fruit de gesnipperde ui 5 minuten in 30 g boter.",
         "Meng het vlees, de levertjes, de ui, de havervlokken, het bouillonblokje opgelost in 250 ml heet water, de nootmuskaat, 1 theelepel peper en het zout, druk alles in een beboterde terrine en dek af met aluminiumfolie.",
@@ -6897,7 +6897,7 @@
       ]
     },
     "gorditas-chorizo-pomme-de-terre": {
-      "title": "Gorditas, maiskoekjes gevuld met chorizo en aardappel",
+      "title": "Gorditas, maïskoekjes gevuld met chorizo en aardappel",
       "steps": [
         "Kook de geschilde aardappelblokjes 15 minuten in gezouten water en giet af.",
         "Bak de chorizoblokjes en de helft van de gesnipperde ui 5 minuten in een koekenpan, voeg de aardappelen toe en prak ze grof. Maak ondertussen de salsa door de fijngesneden tomaten, de rest van de ui, de chili, de helft van de koriander, het limoensap en een snufje zout te mengen.",
@@ -7021,7 +7021,7 @@
       ]
     },
     "samgyetang-cuisses": {
-      "title": "Samgyetang aangepast, Koreaanse kippensoep met kleefrijst en dadels",
+      "title": "Aangepaste samgyetang, Koreaanse kippensoep met kleefrijst en dadels",
       "steps": [
         "Laat de kleefrijst 1 uur weken in koud water en giet af.",
         "Verwijder het overtollige vel en vet van de kippenbouten en doe ze in een grote pan met de kleefrijst, de hele gepelde knoflookteentjes, de gember in plakjes en de ontpitte dadels.",
@@ -7360,7 +7360,7 @@
       ]
     },
     "pate-en-croute-maison": {
-      "title": "Zelfgemaakte pâté en croûte met varkens, kalfsvlees en pistache",
+      "title": "Zelfgemaakte pâté en croûte met varkens-, kalfsvlees en pistache",
       "steps": [
         "Wrijf de bloem, 1 theelepel zout en de boter in stukjes met je vingertoppen kruimelig, voeg een ei en 60 ml koud water toe, vorm een bal en laat 1 uur in de koelkast rusten.",
         "Hak de varkensnek en het kalfsvlees grof, snijd de kippenlevertjes in blokjes en meng met de cognac, pistachenoten, nootmuskaat, de rest van het zout en de peper.",
@@ -7525,8 +7525,8 @@
       "steps": [
         "Verwarm de oven voor op 180 °C. Bekleed een taartvorm van 24 cm met het kruimeldeeg en zet hem koel terwijl je de vulling maakt.",
         "Smelt de boter. Klop in een kom de eieren met de bruine suiker, de glucosestroop, de gesmolten boter, de vanille en het zout, zonder dat het gaat schuimen.",
-        "Hak de helft van de pecannoten grof en verdeel ze over de bodem. Giet de vulling erover en leg de hele noten in een krans bovenop.",
-        "Bak 50 minuten, tot de rand gestold is en het midden nog licht trilt. Dek halverwege af met aluminiumfolie als de noten te donker worden.",
+        "Hak de helft van de pecannoten grof en verdeel ze over de bodem. Giet de vulling erover en leg de hele walnoten in een krans bovenop.",
+        "Bak 50 minuten, tot de rand gestold is en het midden nog licht trilt. Dek halverwege af met aluminiumfolie als de walnoten te donker worden.",
         "Laat minstens 2 uur afkoelen voor het aansnijden, de vulling wordt verder stevig tijdens het afkoelen."
       ]
     },
@@ -7610,7 +7610,7 @@
       ]
     },
     "pate-d-amande-maison": {
-      "title": "Zelfgemaakte amandelspijs voor marsepein",
+      "title": "Zelfgemaakte marsepein",
       "steps": [
         "Maal de amandelmeel 30 seconden met de poedersuiker om hem fijner te maken en zeef het mengsel in een kom.",
         "Splits het ei en voeg alleen het eiwit toe aan het mengsel, roer met een lepel tot de massa een bal vormt.",
@@ -7970,7 +7970,7 @@
       ]
     },
     "salade-fruits-fromage-blanc-vanille": {
-      "title": "Fruitsalade met vanille-verse kaas",
+      "title": "Fruitsalade met vanillekwark",
       "steps": [
         "Schil de peren en de kiwi’s en snijd ze in kleine blokjes.",
         "Snijd de aardbeien in stukjes en meng ze met de peren en de kiwi’s.",
@@ -7979,7 +7979,7 @@
       ]
     },
     "salade-tiede-fruits-poeles-miel": {
-      "title": "Lauwe gebakken fruitsalade met honing",
+      "title": "Lauwwarme salade van gebakken fruit met honing",
       "steps": [
         "Schil de appels, de peren en de ananas en snijd ze in blokjes.",
         "Verhit een antiaanbakpan op middelhoog vuur en bak het fruit 8 minuten goudbruin, onder regelmatig roeren.",
@@ -8222,7 +8222,7 @@
     "porc-filet": "Varkenshaas",
     "saucisse": "Varkensworst",
     "lardons": "Spekblokjes",
-    "jambon-blanc": "Witte ham",
+    "jambon-blanc": "Gekookte ham",
     "chorizo": "Chorizo",
     "dinde-escalope": "Kalkoenschnitzel",
     "agneau": "Lamschouder",
@@ -8248,7 +8248,7 @@
     "ricotta": "Ricotta",
     "tofu": "Stevige tofu",
     "pate-feuilletee": "Bladerdeeg",
-    "pate-brisee": "Deeg voor quiche",
+    "pate-brisee": "Kruimeldeeg",
     "riz": "Rijst",
     "pates": "Pasta",
     "pates-lasagne": "Lasagnebladen",
@@ -8268,7 +8268,7 @@
     "tomate-concassee": "Tomatenblokjes",
     "concentre-tomate": "Tomatenpuree",
     "lait-coco": "Kokosmelk",
-    "noix": "Noten",
+    "noix": "Walnoten",
     "cacahuete": "Pinda's",
     "nouilles": "Chinese noedels",
     "nouilles-riz": "Rijstvermicelli",
@@ -8277,7 +8277,7 @@
     "tahini": "Sesampasta",
     "olives": "Olijven",
     "pesto": "Pesto",
-    "speculoos": "Knapperige koekjes",
+    "speculoos": "Zandkoekjes",
     "sauce-soja": "Sojasaus",
     "huile-olive": "Olijfolie",
     "vinaigre": "Azijn",
@@ -8289,7 +8289,7 @@
     "cumin": "Komijn",
     "curry": "Kerrie",
     "cannelle": "Kaneel",
-    "piment": "Peper",
+    "piment": "Chilipeper",
     "curcuma": "Kurkuma",
     "herbes": "Provençaalse kruiden",
     "harissa": "Harissa",
@@ -8346,7 +8346,7 @@
     "vin-rouge": "Rode wijn",
     "biere": "Blond bier",
     "cidre": "Droge cider",
-    "veau": "Gebakken kalfsvlees",
+    "veau": "Kalfsvlees om te stoven",
     "lapin": "Konijn in stukken",
     "cuisse-canard": "Eendenbout",
     "porc-echine": "Varkensschouder",
@@ -8368,9 +8368,9 @@
     "cresson": "Waterkers",
     "choucroute": "Rauwe zuurkool",
     "flageolets": "Flageoletbonen",
-    "pois-casses": "Gespleten erwten",
+    "pois-casses": "Spliterwten",
     "sarrasin": "Boekweitmeel",
-    "pruneau": "Ontpitte pruimen",
+    "pruneau": "Gedroogde pruimen zonder pit",
     "comte": "Comtékaas",
     "pain-campagne": "Boerenbrood (sneetje)",
     "laurier": "Laurierblad",
@@ -8569,7 +8569,7 @@
     "pate-campagne": "Boerenpaté",
     "moghrabieh": "Moghrabieh (grote tarweparels)",
     "feuilles-vigne": "Wijnbladeren op pekel",
-    "kefir": "Kefir",
+    "kefir": "Melkkefir",
     "orge-perle": "Parelgort",
     "hareng-marine": "Gemarineerde haringfilets",
     "pain-seigle": "Roggebrood (snee)",

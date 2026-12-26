@@ -15,6 +15,8 @@ import {
   getRecipes,
   getRecipeIndex,
   preloadMenusData,
+  chargerTitresMonde,
+  titresMondeEnAttente,
   genHealthAsync,
   getCatalogStatus,
   getIngredients,
@@ -87,7 +89,7 @@ import {
 } from '../../lib/menus';
 import { prepareElig, okForSig, recipeConflicts, unsuitableMeals } from '../../lib/menus/pool';
 import { isMondeId } from '../../lib/menus/catalog';
-import { prefetchPlanSteps } from '../../lib/menus/mondePacks';
+import { prefetchPlanSteps, forgetMondeFailures } from '../../lib/menus/mondePacks';
 
 import { mondayISO, weekTarget, isPastWeek, toISO, depuisAujourdhui } from '../../lib/menus/weeks';
 import { besoinsDuPlan, portionsAuPlan } from '../../lib/menus/envois';
@@ -150,6 +152,7 @@ import {
   supprimerCarnet,
 } from '../../lib/menus/carnets';
 import { noterRetraitsExclus } from '../../lib/menus/registreExclus';
+import { creneauxApresFiches } from './compose/logique';
 import { dateDe, dateDuRepas, ecouterSuivi, lireSuivi, repasMange } from '../../lib/menus/suivi';
 import { clesARecomposer, joursEntre, marquerNonCuisines, reporterMarqueursPlan } from '../../lib/menus/reprise';
 import {
@@ -199,7 +202,10 @@ export function MenusProvider({ children }) {
   const { i18n } = useTranslation();
   const lang = i18n && i18n.language;
   const [myRecipes, setMyRecipes] = useState([]);
-  const baseTexts = useMemo(() => getTexts(lang), [lang]);
+  // titresMonde change quand les titres du monde arrivent après le premier affichage : les textes sont alors relus.
+  const [titresMonde, setTitresMonde] = useState(0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const baseTexts = useMemo(() => getTexts(lang), [lang, titresMonde]);
   const texts = useMemo(() => withMyTexts(baseTexts, myRecipes), [baseTexts, myRecipes]);
   const catalog = useMemo(() => getRecipes(), []);
   // Liste fermée (écrites à la main + personnelles) pour les écrans qui parcourent ; les recettes générées
@@ -396,6 +402,47 @@ export function MenusProvider({ children }) {
     };
   }, [lang, ready]);
 
+  // Titres du monde pas encore arrivés (premier lancement, réseau lent ou absent) : chargés ici, puis les écrans
+  // passent de l'anglais à la langue. Quelques nouveaux essais, et un à chaque retour dans l'app.
+  useEffect(() => {
+    if (!dataReady || !titresMondeEnAttente(lang)) return undefined;
+    let off = false;
+    let fini = false;
+    let enCours = false;
+    let timer = null;
+    const delais = [5000, 35000, 60000];
+    let rang = 0; // seuls les essais programmés avancent dans la liste, pas les retours dans l'app
+    const essayer = async () => {
+      if (off || fini || enCours) return;
+      enCours = true;
+      clearTimeout(timer);
+      const ok = await chargerTitresMonde(lang);
+      enCours = false;
+      if (off) return;
+      if (ok) {
+        fini = true;
+        setTitresMonde((n) => n + 1);
+      } else if (rang < delais.length)
+        timer = setTimeout(() => {
+          rang += 1;
+          reessayer();
+        }, delais[rang]);
+    };
+    const reessayer = () => {
+      forgetMondeFailures(); // sinon l'échec récent empêcherait toute requête pendant 30 s
+      essayer();
+    };
+    essayer();
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active' && !fini) reessayer();
+    });
+    return () => {
+      off = true;
+      clearTimeout(timer);
+      if (sub && typeof sub.remove === 'function') sub.remove();
+    };
+  }, [dataReady, lang]);
+
   // Mesure d'usage anonyme : jamais bloquante, désactivable dans les réglages.
   useEffect(() => {
     if (!ready || !onboarded) return;
@@ -418,9 +465,27 @@ export function MenusProvider({ children }) {
     return () => sub.remove();
   }, [ready, flushPhotos]);
 
+  // Portions du plan courant (persons, cookPersons) recalculées pour ce profil ; écrit seulement si elles changent.
+  const recalculerPortions = useCallback(async (prof) => {
+    const cur = planRef.current;
+    if (!cur || !Array.isArray(cur.meals)) return;
+    const meals = recomputeCooking(mealsForProfile(cur.meals, prof));
+    const changed = meals.some(
+      (m, i) =>
+        m &&
+        cur.meals[i] &&
+        (m.persons !== cur.meals[i].persons || m.cookPersons !== cur.meals[i].cookPersons)
+    );
+    if (!changed) return;
+    const next = { ...cur, meals };
+    planRef.current = next;
+    setPlan(next);
+    await savePlan(next);
+  }, []);
+
   // Fiche Muscu ou programme modifiés (pesée, objectif, jours d'entraînement) : la fiche « Moi » et les
-  // besoins sportifs du profil sont relus, pour les menus suivants. Les écritures des menus eux-mêmes
-  // (source 'profile') sont ignorées : le profil en mémoire est déjà à jour.
+  // besoins sportifs du profil sont relus, et les portions du plan courant suivent. Les écritures des menus
+  // eux-mêmes (source 'profile') sont ignorées : le profil en mémoire est déjà à jour.
   useEffect(() => {
     let seq = 0;
     const off = onMenusLocalWrite((names, info) => {
@@ -435,6 +500,17 @@ export function MenusProvider({ children }) {
           if (!mounted.current || mien !== seq || edit !== editSeq.current) return;
           profileRef.current = normalizeProfile(pr);
           setProfile(profileRef.current);
+          // composition en cours : portions revues une fois le nouveau plan posé
+          const revoir = () => {
+            if (!mounted.current || mien !== seq) return undefined;
+            if (genBusy.current) {
+              setTimeout(revoir, 300);
+              return undefined;
+            }
+            noteEdit();
+            return recalculerPortions(profileRef.current);
+          };
+          return revoir();
         })
         .catch(() => {});
     });
@@ -696,6 +772,7 @@ export function MenusProvider({ children }) {
     holdOnboarding.current = true;
   }, []);
 
+  const creneauxEteints = useRef(new Set()); // créneaux éteints par un repas retiré : remis s'il revient
   const updateProfile = useCallback(async (patch0) => {
     noteEdit();
     // Exclusion retirée volontairement : notée (date) pour qu'un autre appareil ne la ramène pas (sync.js).
@@ -709,7 +786,19 @@ export function MenusProvider({ children }) {
               profileRef.current.excludedRemoved
             ),
           }
-        : patch0;
+        : { ...patch0 };
+    // Repas pris changés sur une fiche : les créneaux suivent (sauf quand l'écran les donne lui-même).
+    if ((patch.members || patch.mode) && !patch.slots) {
+      const r = creneauxApresFiches(
+        profileRef.current,
+        normalizeProfile({ ...profileRef.current, ...patch }),
+        creneauxEteints.current
+      );
+      if (r) {
+        patch.slots = r.slots;
+        creneauxEteints.current = r.eteints;
+      }
+    }
     const merged = normalizeProfile({ ...profileRef.current, ...patch });
     profileRef.current = merged;
     setProfile(merged);
@@ -721,22 +810,7 @@ export function MenusProvider({ children }) {
     }
     // Mode (simple, personnalisé) ou foyer changé : portions du plan recalculées, convives choisis gardés sur
     // chaque repas (repris au retour en personnalisé). Courses, budget et cartes suivent le foyer actuel.
-    const cur = planRef.current;
-    if (cur && Array.isArray(cur.meals)) {
-      const meals = recomputeCooking(mealsForProfile(cur.meals, profileRef.current));
-      const changed = meals.some(
-        (m, i) =>
-          m &&
-          cur.meals[i] &&
-          (m.persons !== cur.meals[i].persons || m.cookPersons !== cur.meals[i].cookPersons)
-      );
-      if (changed) {
-        const next = { ...cur, meals };
-        planRef.current = next;
-        setPlan(next);
-        await savePlan(next);
-      }
-    }
+    await recalculerPortions(profileRef.current);
     if (planRef.current) setDirty(true);
   }, []);
 

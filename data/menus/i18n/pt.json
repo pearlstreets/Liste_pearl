@@ -183,7 +183,7 @@
     "porc-miel-soja-haricots-verts": {
       "title": "Porco com mel e soja, feijão-verde crocante",
       "steps": [
-        "Cozer o arroz. Fatiar o lombo de porco.",
+        "Cozer o arroz. Cortar o lombinho de porco em fatias.",
         "Dourar as fatias no óleo com o alho durante 6 minutos.",
         "Adicionar o mel e o molho de soja, deixar caramelizar 3 minutos.",
         "Cozer o feijão-verde 8 minutos em água a ferver e servir com o arroz."
@@ -217,12 +217,12 @@
       ]
     },
     "filet-mignon-pommes-oignons": {
-      "title": "Lombo de porco com maçã e cebola",
+      "title": "Lombinho de porco com maçã e cebola",
       "steps": [
         "Cozer as batatas descascadas durante 20 minutos em água com sal.",
-        "Alourar o lombo de porco inteiro na manteiga durante 10 minutos, virando todos os lados.",
+        "Alourar o lombinho de porco inteiro na manteiga durante 10 minutos, virando todos os lados.",
         "Adicionar a cebola e as maçãs em quartos, cozinhar por 10 minutos.",
-        "Juntar as natas, aquecer 3 minutos, fatiar o lombo e servir."
+        "Juntar as natas, aquecer 3 minutos, fatiar o lombinho e servir."
       ]
     },
     "croque-monsieur-maison": {
@@ -244,7 +244,7 @@
       ]
     },
     "papillote-cabillaud-legumes": {
-      "title": "Papillote de bacalhau e legumes mediterrânicos",
+      "title": "Papelotes de bacalhau fresco e legumes mediterrânicos",
       "steps": [
         "Pré-aquecer o forno a 200 °C. Cortar os legumes em rodelas finas.",
         "Dispor em 4 folhas de papel vegetal os legumes, o peixe, limão e ervas.",
@@ -289,7 +289,7 @@
       ]
     },
     "curry-cabillaud-coco-riz": {
-      "title": "Caril de bacalhau com leite de coco",
+      "title": "Caril de bacalhau fresco com leite de coco",
       "steps": [
         "Cozer o arroz. Refogar o pimento em tiras com gengibre e caril.",
         "Juntar o leite de coco e deixar ferver suavemente 5 minutos.",
@@ -424,7 +424,7 @@
       ]
     },
     "gnocchi-poeles-tomates-mozzarella": {
-      "title": "Nhoque salteado com tomate-cereja e mozzarella",
+      "title": "Gnocchi salteados com tomate-cereja e mozzarella",
       "steps": [
         "Dourar o nhoque no azeite durante 8 minutos.",
         "Adicionar o alho e os tomates-cereja cortados ao meio.",
@@ -753,7 +753,7 @@
         "Cozer a massa.",
         "Cozinhar o salmão em cubos durante 4 minutos numa frigideira.",
         "Juntar as natas e o sumo de limão, aquecer 2 minutos.",
-        "Misturar com a massa e a cebolinho."
+        "Misturar com a massa e o cebolinho."
       ]
     },
     "tortilla-espagnole": {
@@ -1153,11 +1153,11 @@
       ]
     },
     "boeuf-carottes-mijote": {
-      "title": "Carne de vaca para estufar com cenouras estufadas",
+      "title": "Carne de vaca estufada com cenouras",
       "steps": [
         "Cortar a carne de vaca para estufar em cubos grandes, a cenoura em rodelas e picar a cebola.",
         "Alourar a carne numa panela com azeite, depois juntar a cebola e o alho picado.",
-        "Polvilhar com farinha, misturar, depois juntar o tomate pelado picado, o caldo (cubo) esfarelado, o tomilho seco, o louro (folha) e 60 cl de água.",
+        "Polvilhar com farinha, misturar, depois juntar o tomate, o caldo esfarelado, o tomilho, o louro e 60 cl de água.",
         "Tapar e deixar estufar 1 h em lume brando.",
         "Juntar as cenouras e continuar a cozedura por mais 1 h 30, até a carne ficar tenra. Retirar o louro."
       ]
@@ -1167,7 +1167,7 @@
       "steps": [
         "Cortar a carne de vaca para estufar em pedaços e picar a cebola.",
         "Alourar a carne numa panela com manteiga, reservar, depois refogar a cebola com o açúcar durante 10 minutos.",
-        "Voltar a colocar a carne, deitar a cerveja loira, juntar o tomilho seco e o louro (folha).",
+        "Voltar a colocar a carne, deitar a cerveja, juntar o tomilho e o louro.",
         "Barrar as fatias de pão de mistura com mostarda e colocar por cima.",
         "Tapar e deixar estufar 2 h 30 em lume brando, mexendo de vez em quando. Retirar o louro."
       ]
@@ -1177,7 +1177,7 @@
       "steps": [
         "Cortar a carne de vaca para estufar em cubos, a cenoura em rodelas e picar a cebola. Retirar uma tira de casca de laranja.",
         "Alourar a carne numa panela com azeite, juntar a cebola e o alho picado.",
-        "Deitar o vinho tinto, deixar ferver 5 minutos, depois juntar a cenoura, o tomate pelado picado, as ervas da Provença, o louro (folha) e a casca de laranja.",
+        "Deitar o vinho, deixar ferver 5 minutos, depois juntar as cenouras, o tomate, as ervas, o louro e a raspa.",
         "Tapar e deixar estufar 2 h 45 em lume muito brando.",
         "Juntar as azeitonas 15 minutos antes do fim, depois retirar o louro e a casca de laranja."
       ]
@@ -1185,8 +1185,8 @@
     "blanquette-veau-riz": {
       "title": "Blanquette de vitela com arroz",
       "steps": [
-        "Colocar a carne de vitela salteada em cubos numa panela, cobrir com água fria e o caldo (cubo), levar a ferver e retirar a espuma.",
-        "Juntar a cenoura em rodelas, o alho-francês, a cebola e o louro (folha), depois deixar estufar 1 h 15 em lume brando.",
+        "Colocar a vitela em cubos numa panela, cobrir com água fria, juntar o caldo, levar a ferver e retirar a espuma.",
+        "Juntar as cenouras em rodelas, o alho-francês, a cebola e o louro, depois deixar estufar 1 h 15 em lume brando.",
         "Saltear os cogumelos de Paris fatiados com um pouco de manteiga e cozer o arroz à parte.",
         "Derreter o resto da manteiga, juntar a farinha e depois 50 cl do caldo da cozedura, batendo até engrossar.",
         "Fora do lume, juntar as natas espessas e o sumo de limão, depois a carne, as cenouras e os cogumelos. Servir com o arroz."
@@ -1195,9 +1195,9 @@
     "veau-marengo": {
       "title": "Carne de vitela salteada Marengo",
       "steps": [
-        "Cortar a carne de vitela salteada em cubos, picar a cebola e os cogumelos de Paris.",
+        "Cortar a carne de vitela em cubos, fatiar as cebolas e os cogumelos.",
         "Alourar a carne numa panela com azeite, juntar a cebola e o alho picado, depois polvilhar com farinha.",
-        "Deitar o vinho branco seco, juntar o tomate pelado picado, as ervas da Provença, o louro (folha) e 20 cl de água.",
+        "Deitar o vinho, juntar o tomate, as ervas, o louro e 20 cl de água.",
         "Tapar e deixar estufar 1 h 15 em lume brando.",
         "Juntar os cogumelos e continuar a cozedura mais 20 minutos. Retirar o louro."
       ]
@@ -1205,7 +1205,7 @@
     "veau-olives-carottes": {
       "title": "Carne de vitela salteada com azeitonas e cenouras",
       "steps": [
-        "Cortar a carne de vitela salteada em cubos, a cenoura em rodelas e picar a cebola.",
+        "Cortar a carne de vitela em cubos, as cenouras em rodelas e fatiar a cebola.",
         "Alourar a carne numa panela com azeite, juntar a cebola e o alho picado.",
         "Juntar a cenoura, o tomate pelado picado, o tomilho seco e 25 cl de água.",
         "Tapar e deixar estufar 1 h 30 em lume brando.",
@@ -1216,7 +1216,7 @@
       "title": "Navarin de borrego primaveril",
       "steps": [
         "Cortar a pá de borrego em pedaços. Alourar numa panela com azeite, depois juntar a cebola picada e o alho picado.",
-        "Polvilhar com farinha, juntar o concentrado de tomate, o tomilho seco, o louro (folha) e 80 cl de água.",
+        "Polvilhar com farinha, juntar o concentrado de tomate, o tomilho, o louro e 80 cl de água.",
         "Tapar e deixar estufar 1 h em lume brando.",
         "Juntar a cenoura, o nabo e a batata em pedaços, depois cozer 30 minutos.",
         "Juntar as ervilhas congeladas, cozer 10 minutos e retirar o louro."
@@ -1225,9 +1225,9 @@
     "agneau-haricots-blancs": {
       "title": "Pá de borrego com feijão branco",
       "steps": [
-        "Cortar a pá de borrego em pedaços. Picar a cebola e picar o alho.",
+        "Cortar o borrego em pedaços. Fatiar a cebola e picar o alho.",
         "Alourar a carne numa panela com azeite, juntar a cebola e o alho.",
-        "Juntar o tomate pelado picado, o tomilho seco, o louro (folha) e 30 cl de água.",
+        "Juntar o tomate, o tomilho, o louro e 30 cl de água.",
         "Tapar e deixar estufar 1 h 45 em lume brando.",
         "Juntar o feijão branco de conserva escorrido, cozer mais 15 minutos e retirar o louro."
       ]
@@ -1246,17 +1246,17 @@
       "steps": [
         "Alourar as pernas numa panela com azeite, depois reservar.",
         "Refogar o bacon em cubos, a cebola picada, a cenoura em rodelas e o alho picado. Polvilhar com farinha.",
-        "Voltar a colocar o frango, deitar o vinho tinto, juntar o tomilho seco e o louro (folha).",
+        "Voltar a colocar o frango, deitar o vinho, juntar o tomilho e o louro.",
         "Tapar e deixar estufar 1 h em lume brando.",
-        "Juntar os cogumelos de Paris picados, cozer 15 minutos e retirar o louro."
+        "Juntar os cogumelos laminados, cozer 15 minutos e retirar o louro."
       ]
     },
     "poulet-vallee-auge": {
-      "title": "Frango com cidrão bruto e natas",
+      "title": "Frango com sidra e natas",
       "steps": [
         "Alourar as pernas numa panela com manteiga, depois reservar.",
         "Refogar a cebola picada e os cogumelos de Paris laminados.",
-        "Voltar a colocar o frango, deitar o cidrão bruto, tapar e cozer 35 minutos em lume brando.",
+        "Voltar a colocar o frango, deitar a sidra, tapar e cozer 35 minutos em lume brando.",
         "Juntar as maçãs em quartos e cozer 10 minutos.",
         "Retirar o frango e as maçãs, juntar as natas líquidas, deixar reduzir 3 minutos e regar."
       ]
@@ -1271,19 +1271,19 @@
       ]
     },
     "poule-au-pot-simple": {
-      "title": "Poule ao pote simplificada com perna de frango",
+      "title": "Poule au pot simplificada com pernas de frango",
       "steps": [
-        "Colocar a perna de frango e a cebola inteira numa panela grande, cobrir com 2,5 litros de água, juntar o caldo, o tomilho seco e o louro (folha).",
+        "Colocar o frango e a cebola inteira numa panela grande, cobrir com 2,5 litros de água e juntar o caldo, o tomilho e o louro.",
         "Levar a ferver, retirar a espuma e deixar cozinhar em lume brando durante 30 minutos.",
         "Adicionar as cenouras, os alhos-franceses e os nabos cortados em pedaços, depois cozinhar durante 25 minutos.",
         "Juntar as batatas em pedaços e cozinhar mais 25 minutos.",
-        "Servir a perna de frango e os legumes com um pouco de caldo. Retirar o louro (folha)."
+        "Servir o frango e os legumes com um pouco de caldo. Retirar o louro."
       ]
     },
     "poulet-vinaigre-lyonnais": {
       "title": "Frango com vinagre à moda de Lyon",
       "steps": [
-        "Dourar as pernas de frango numa sauteuse com manteiga, 10 minutos de cada lado.",
+        "Dourar as pernas de frango numa frigideira funda com manteiga, 10 minutos de cada lado.",
         "Adicionar as chalotas laminadas e o alho picado, depois refogar durante 3 minutos.",
         "Juntar o vinagre, deixar reduzir, depois adicionar o tomate pelado picado e 10 cl de água.",
         "Tapar e cozinhar 25 minutos em lume brando, depois juntar as natas líquidas e deixar engrossar 3 minutos."
@@ -1294,7 +1294,7 @@
       "steps": [
         "Cozer as batatas em pedaços durante 20 minutos em água com sal.",
         "Cortar o peito de frango em pedaços e laminar os alhos-franceses.",
-        "Dourar o frango numa sauteuse com manteiga, juntar o alho-francês e cozinhar durante 10 minutos.",
+        "Dourar o frango numa frigideira funda com manteiga, juntar o alho-francês e cozinhar durante 10 minutos.",
         "Adicionar as natas líquidas e a mostarda, deixar cozinhar em lume brando durante 5 minutos e servir com as batatas."
       ]
     },
@@ -1335,30 +1335,30 @@
       ]
     },
     "lapin-pruneaux": {
-      "title": "Coelho com ameixas secas sem caroço",
+      "title": "Coelho com ameixas secas",
       "steps": [
         "Dourar os pedaços de coelho numa panela com azeite, depois reservar.",
         "Refogar a cebola laminada e as cenouras em rodelas.",
-        "Voltar a colocar o coelho, juntar o vinho tinto, o tomilho seco, o louro (folha) e 10 cl de água.",
+        "Voltar a colocar o coelho, deitar o vinho, juntar o tomilho, o louro e 10 cl de água.",
         "Tapar e deixar cozinhar em lume brando durante 45 minutos.",
-        "Adicionar as ameixas secas sem caroço e cozinhar mais 20 minutos. Retirar o louro (folha)."
+        "Juntar as ameixas secas e cozinhar mais 20 minutos. Retirar o louro."
       ]
     },
     "canard-navets": {
-      "title": "Coxa de pato com nabos",
+      "title": "Coxas de pato com nabos",
       "steps": [
         "Dourar as coxas de pato com a pele para baixo numa panela sem gordura, durante 10 minutos, depois reservar.",
         "Retirar quase toda a gordura, refogar a cebola laminada e os nabos em pedaços com o açúcar.",
-        "Voltar a colocar o pato, juntar o tomilho seco, o caldo (cubo) e 30 cl de água.",
+        "Voltar a colocar o pato, juntar o tomilho, o caldo e 30 cl de água.",
         "Tapar e deixar cozinhar em lume brando durante 50 minutos."
       ]
     },
     "canard-petits-pois": {
-      "title": "Coxa de pato com ervilhas congeladas",
+      "title": "Coxas de pato com ervilhas",
       "steps": [
         "Dourar as coxas de pato com a pele para baixo numa panela sem gordura, durante 10 minutos, depois reservar.",
         "Retirar quase toda a gordura, refogar o bacon em cubos, a cebola laminada e as cenouras em rodelas.",
-        "Voltar a colocar o pato, juntar o tomilho seco, o caldo (cubo) e 25 cl de água, tapar e deixar cozinhar em lume brando durante 35 minutos.",
+        "Voltar a colocar o pato, juntar o tomilho, o caldo e 25 cl de água, tapar e deixar cozinhar em lume brando durante 35 minutos.",
         "Adicionar as ervilhas congeladas e cozinhar 12 minutos."
       ]
     },
@@ -1367,24 +1367,24 @@
       "steps": [
         "Pré-aquecer o forno a 160 °C.",
         "Dourar a coxa de pato com a pele para baixo numa panela, depois as salsichas. Reservar.",
-        "Refogar o bacon em cubos, a cebola laminada e o alho picado, juntar o tomate pelado picado, o tomilho seco e o louro (folha).",
+        "Refogar o bacon em cubos, a cebola laminada e o alho picado, juntar o tomate, o tomilho e o louro.",
         "Adicionar o feijão branco de conserva escorrido, o pato cortado em pedaços e as salsichas, depois 30 cl de água.",
-        "Polvilhar com pão ralado e levar ao forno durante 1 h sem tapar. Retirar o louro (folha)."
+        "Polvilhar com pão ralado e levar ao forno durante 1 h sem tapar. Retirar o louro."
       ]
     },
     "potee-auvergnate": {
       "title": "Cozido à auvernhata",
       "steps": [
         "Dessalgar a entremeada de porco salgada durante 30 minutos em água fria, depois colocar numa panela grande com 3 litros de água.",
-        "Levar a ferver, retirar a espuma, juntar a cebola e o louro (folha), depois deixar cozinhar em lume brando durante 1 h.",
+        "Levar a ferver, retirar a espuma, juntar a cebola e o louro, depois deixar cozinhar em lume brando durante 1 h.",
         "Adicionar a couve frisada em quartos, as cenouras, os nabos, os alhos-franceses e a salsicha de porco, depois cozinhar durante 30 minutos.",
-        "Juntar as batatas e cozinhar mais 30 minutos. Retirar o louro (folha), provar antes de temperar com sal."
+        "Juntar as batatas e cozinhar mais 30 minutos. Retirar o louro e provar antes de temperar com sal."
       ]
     },
     "choucroute-garnie-simple": {
       "title": "Chucrute guarnecida simplificada",
       "steps": [
-        "Lavar a chucrute cru e escorrer. Cortar a cebola em rodelas finas.",
+        "Lavar a chucrute crua e escorrer. Cortar a cebola em rodelas finas.",
         "Refogar a cebola numa panela grande, adicionar metade da chucrute, a entremeada de porco salgada e o louro, depois o resto da chucrute.",
         "Deitar o vinho branco seco e 20 cl de água, tapar e deixar estufar 1 h em lume brando.",
         "Juntar as salsichas e as batatas descascadas, depois cozinhar mais 35 minutos.",
@@ -1405,16 +1405,16 @@
       "steps": [
         "Cortar o cachaço de porco em cubos e fatiar as cebolas.",
         "Dourar a carne numa panela com o azeite, juntar as cebolas.",
-        "Adicionar o caldo (cubo), o tomilho seco e 30 cl de água, tapar e deixar estufar 50 minutos.",
+        "Juntar o caldo, o tomilho e 30 cl de água, tapar e deixar estufar 50 minutos.",
         "Juntar a mostarda e as natas líquidas, deixar reduzir 5 minutos."
       ]
     },
     "porc-pommes-cidre": {
-      "title": "Guisado de porco com maçã e cidrão",
+      "title": "Guisado de porco com maçã e sidra",
       "steps": [
         "Cortar o cachaço de porco em cubos, fatiar as cebolas.",
         "Dourar a carne numa panela com o azeite, juntar as cebolas, depois polvilhar com farinha.",
-        "Deitar o cidrão bruto, juntar o tomilho seco, tapar e deixar estufar 1 h.",
+        "Deitar a sidra, juntar o tomilho, tapar e deixar estufar 1 h.",
         "Adicionar as maçãs em quartos e cozinhar 15 minutos."
       ]
     },
@@ -1431,9 +1431,9 @@
       "title": "Couve recheada familiar",
       "steps": [
         "Pré-aquecer o forno a 180 °C. Escaldar 12 folhas grandes de couve frisada durante 5 minutos em água a ferver e escorrer.",
-        "Misturar a carne de vaca picada, a carne de salsicha, a cebola e o alho (dente) picados, o ovo e a salsa.",
+        "Misturar a carne de vaca, a carne de salsicha, a cebola e o alho picados, o ovo e a salsa.",
         "Colocar recheio em cada folha e enrolar em pequenos pacotes.",
-        "Dispor num tabuleiro, juntar o tomate pelado picado, o caldo (cubo) esfarelado e 20 cl de água.",
+        "Dispor num tabuleiro, juntar o tomate, o caldo esfarelado e 20 cl de água.",
         "Tapar e levar ao forno 1 h 15."
       ]
     },
@@ -1468,7 +1468,7 @@
       "title": "Tomates recheados com carne e arroz",
       "steps": [
         "Pré-aquecer o forno a 180 °C. Cortar a parte de cima dos tomates, retirar o interior e reservar a polpa.",
-        "Misturar a carne de vaca picada, a carne de salsicha, a cebola, o alho (dente) e a salsa picados com o pão ralado.",
+        "Misturar a carne de vaca, a carne de salsicha, a cebola, o alho e a salsa picados com o pão ralado.",
         "Rechear os tomates e dispor num tabuleiro, com a polpa à volta e o arroz cru no molho.",
         "Adicionar 30 cl de água, colocar as tampas e levar ao forno 50 minutos."
       ]
@@ -1477,7 +1477,7 @@
       "title": "Curgetes recheadas com carne de vaca",
       "steps": [
         "Pré-aquecer o forno a 180 °C. Cortar as curgetes ao meio e retirar o interior.",
-        "Refogar no azeite a cebola, o alho (dente), a carne de vaca picada e a polpa das curgetes picada, durante 10 minutos. Juntar as ervas da Provença.",
+        "Refogar no óleo a cebola, o alho, a carne de vaca e a polpa das curgetes picada, durante 10 minutos. Juntar as ervas.",
         "Rechear as curgetes e dispor num tabuleiro sobre o tomate pelado picado.",
         "Polvilhar com queijo ralado e levar ao forno 40 minutos."
       ]
@@ -1512,7 +1512,7 @@
     "poulet-riz-supreme": {
       "title": "Frango com arroz e molho supremo",
       "steps": [
-        "Colocar a perna de frango, as cenouras em rodelas, a cebola e o caldo (cubo) numa panela, cobrir com água e deixar ferver suavemente durante 35 minutos.",
+        "Colocar o frango, as cenouras em rodelas, a cebola e o caldo numa panela, cobrir com água e deixar ferver suavemente durante 35 minutos.",
         "Cozinhar o arroz conforme a embalagem.",
         "Derreter a manteiga, juntar a farinha e os cogumelos de Paris laminados, depois 30 cl do caldo de cozedura, mexendo com uma vara de arames.",
         "Adicionar as natas líquidas, deixar engrossar durante 3 minutos e servir sobre o frango e o arroz."
@@ -1521,7 +1521,7 @@
     "parmentier-canard-simple": {
       "title": "Parmentier de pato",
       "steps": [
-        "Colocar a coxa de pato numa panela com a cebola, o tomilho seco e o louro (folha), cobrir com água e deixar ferver suavemente durante 45 minutos. Escorrer e desfiar a carne sem pele.",
+        "Colocar o pato numa panela com a cebola, o tomilho e o louro, cobrir com água e deixar ferver suavemente durante 45 minutos. Escorrer e desfiar a carne sem a pele.",
         "Cozinhar as batatas durante 20 minutos em água com sal e esmagar com o leite quente e a manteiga.",
         "Pré-aquecer o forno a 200 °C. Dispor o pato num tabuleiro e cobrir com o puré.",
         "Polvilhar com pão ralado e levar ao forno durante 25 minutos."
@@ -1585,7 +1585,7 @@
     "cabillaud-lentilles-carottes": {
       "title": "Lombo de bacalhau fresco com lentilhas e cenouras",
       "steps": [
-        "Cozinhar as lentilhas lavadas durante 30 minutos em água com as cenouras em cubos, a cebola laminada, o tomilho seco e o louro (folha).",
+        "Cozinhar as lentilhas lavadas durante 30 minutos em água com as cenouras em cubos, a cebola laminada, o tomilho e o louro.",
         "Escorrer, retirar o louro, temperar com o vinagre e 1 colher de azeite.",
         "Cozinhar o lombo de bacalhau fresco durante 4 minutos de cada lado numa frigideira com o resto do azeite.",
         "Servir o peixe sobre as lentilhas."
@@ -1595,7 +1595,7 @@
       "title": "Papelotes de lombo de salmão com alho-francês",
       "steps": [
         "Cozinhar as batatas durante 20 minutos em água com sal. Pré-aquecer o forno a 200 °C.",
-        "Laminhar o alho-francês e saltear durante 5 minutos numa frigideira com um pouco de água, depois juntar as natas líquidas.",
+        "Laminar o alho-francês e saltear durante 5 minutos numa frigideira com um pouco de água, depois juntar as natas.",
         "Distribuir o alho-francês por 4 folhas de papel vegetal, colocar o lombo de salmão e o sumo de limão, temperar com sal e pimenta e fechar.",
         "Levar ao forno durante 15 minutos e servir com as batatas."
       ]
@@ -1676,7 +1676,7 @@
       "title": "Blanquette de peixe e arroz",
       "steps": [
         "Cozinhar o arroz conforme as instruções da embalagem.",
-        "Cozinhar as cenouras, o alho-francês cortado em pedaços e os cogumelos de Paris laminados durante 15 minutos em 50 cl de água com o caldo (cubo).",
+        "Cozinhar as cenouras, o alho-francês em pedaços e os cogumelos laminados durante 15 minutos em 50 cl de água com o caldo.",
         "Escalfar o peixe cortado em pedaços neste caldo durante 5 minutos, depois escorrer juntamente com os legumes.",
         "Derreter a manteiga, juntar a farinha, depois 30 cl do caldo mexendo com uma vara de arames e as natas líquidas.",
         "Adicionar o sumo de limão, o peixe e os legumes, aquecer suavemente e servir com o arroz."
@@ -1686,7 +1686,7 @@
       "title": "Cotriade, sopa de peixe da Bretanha",
       "steps": [
         "Refogar a cebola e o alho-francês laminados na manteiga, no fundo de uma panela grande.",
-        "Adicionar as batatas cortadas em pedaços, 1,5 litro de água, o tomilho seco e o louro (folha), depois cozinhar durante 20 minutos.",
+        "Juntar as batatas em pedaços, 1,5 litros de água, o tomilho e o louro, depois cozinhar durante 20 minutos.",
         "Juntar o peixe cortado em pedaços grandes e deixar ferver suavemente durante 8 minutos sem deixar levantar fervura.",
         "Retirar o louro e servir o peixe e as batatas no caldo."
       ]
@@ -1710,12 +1710,12 @@
       ]
     },
     "haddock-poche-epinards": {
-      "title": "Haddock fumado escalfado, espinafres e batatas",
+      "title": "Arinca fumada escalfada, espinafres e batatas",
       "steps": [
         "Cozinhar as batatas 20 minutos em água.",
         "Aquecer os espinafres com a manteiga, durante 8 minutos.",
-        "Aquecer o leite com o louro até levantar fervura, escalfar o haddock 8 minutos sem ferver.",
-        "Escorrer o haddock e servir com os espinafres e as batatas. Temperar com pimenta."
+        "Aquecer o leite com o louro até fervilhar e escalfar a arinca fumada 8 minutos sem deixar ferver.",
+        "Escorrer a arinca fumada e servir com os espinafres e as batatas. Temperar com pimenta."
       ]
     },
     "parmentier-saumon-epinards": {
@@ -1792,16 +1792,16 @@
       ]
     },
     "gratin-savoyard-comte": {
-      "title": "Gratin savoyard com queijo Comté",
+      "title": "Gratinado saboiano com queijo Comté",
       "steps": [
         "Pré-aquecer o forno a 180 °C. Cortar as batatas em rodelas finas e cortar as cebolas em meias-luas.",
         "Num prato untado com manteiga, alternar camadas de batata, cebola e queijo Comté ralado, com um pouco de noz-moscada moída.",
-        "Verter 40 cl de água quente com o caldo (cubo) de legumes.",
+        "Deitar 40 cl de água quente com o caldo de legumes.",
         "Levar ao forno 1 h, até dourar por cima."
       ]
     },
     "gratin-butternut-creme": {
-      "title": "Gratin de abóbora butternut com natas",
+      "title": "Gratinado de abóbora butternut com natas",
       "steps": [
         "Pré-aquecer o forno a 180 °C. Descascar a abóbora butternut e cortar em fatias finas.",
         "Dispor num prato esfregado com alho, verter as natas líquidas com noz-moscada moída, sal e pimenta.",
@@ -1809,7 +1809,7 @@
       ]
     },
     "gratin-brocoli-pates": {
-      "title": "Gratin de massa com brócolo",
+      "title": "Gratinado de massa com brócolo",
       "steps": [
         "Pré-aquecer o forno a 200 °C. Cozinhar a massa e o brócolo em raminhos juntos, conforme indicado na embalagem.",
         "Preparar um molho bechamel: derreter a manteiga, juntar a farinha e depois o leite, mexendo com vara de arames, com noz-moscada moída e metade do queijo ralado.",
@@ -1839,8 +1839,8 @@
       "title": "Gratinado de beringela à parmesã",
       "steps": [
         "Pré-aquecer o forno a 200 °C. Cortar as beringelas em fatias, pincelar com azeite e assar durante 20 minutos num tabuleiro.",
-        "Deixar a tomate pelado picado cozinhar com o alho picado durante 15 minutos, depois juntar o manjericão.",
-        "Alternar num prato a molho, as beringelas, a mozzarella e o parmesão.",
+        "Deixar cozinhar o tomate pelado picado com o alho picado durante 15 minutos, depois juntar o manjericão.",
+        "Alternar num prato o molho, as beringelas, a mozzarella e o parmesão.",
         "Levar ao forno durante 30 minutos a 180 °C e deixar repousar 10 minutos."
       ]
     },
@@ -1916,10 +1916,10 @@
       ]
     },
     "lentilles-vigneronnes-oeuf": {
-      "title": "Lentilhas à vigneronne com ovo escalfado",
+      "title": "Lentilhas à vinhateira com ovo cozido mole",
       "steps": [
         "Refogar a cebola fatiada e as cenouras em cubos no azeite.",
-        "Adicionar as lentilhas lavadas, o vinho tinto, o tomilho seco, o louro (folha) e 60 cl de água, depois cozinhar durante 35 minutos.",
+        "Juntar as lentilhas lavadas, o vinho, o tomilho, o louro e 60 cl de água, depois cozinhar durante 35 minutos.",
         "Cozinhar os ovos durante 6 minutos, arrefecer e descascar.",
         "Retirar o louro, servir as lentilhas com um ovo em cada prato."
       ]
@@ -1937,8 +1937,8 @@
       "title": "Tomate recheado com arroz e feta",
       "steps": [
         "Pré-aquecer o forno a 180 °C. Cozinhar o arroz 10 minutos em água salgada e escorrer.",
-        "Cortar a parte de cima das tomates, retirar o interior e picar a polpa.",
-        "Misturar o arroz, a feta, as ervas picadas, a polpa e 2 colheres de azeite, depois rechear as tomates.",
+        "Cortar a parte de cima dos tomates, retirar o interior e picar a polpa.",
+        "Misturar o arroz, a feta, as ervas picadas, a polpa e 2 colheres de azeite, depois rechear os tomates.",
         "Regar com o restante azeite e levar ao forno durante 35 minutos."
       ]
     },
@@ -1961,7 +1961,7 @@
       ]
     },
     "champignons-farcis-riz": {
-      "title": "Cogumelo de Paris recheado e arroz com ervas",
+      "title": "Cogumelos de Paris recheados e arroz com ervas",
       "steps": [
         "Pré-aquecer o forno a 200 °C. Cozinhar o arroz conforme as instruções da embalagem.",
         "Separar os pés dos cogumelos e picar juntamente com o alho, a salsa e as chalotas.",
@@ -1989,12 +1989,12 @@
       ]
     },
     "oeufs-cocotte-epinards-creme": {
-      "title": "Ovos cocotte com espinafres e mouillettes",
+      "title": "Ovos cocotte com espinafres e tiras de pão",
       "steps": [
         "Pré-aquecer o forno a 180 °C. Aquecer os espinafres congelados com noz-moscada moída e escorrer.",
         "Distribuir os espinafres e as natas líquidas por 4 pequenos recipientes, partir 2 ovos em cada um.",
         "Cozinhar em banho-maria no forno durante 12 min.",
-        "Servir com a baguete cortada em mouillettes."
+        "Servir com a baguete cortada em tiras para molhar."
       ]
     },
     "omelette-fines-herbes-salade": {
@@ -2073,7 +2073,7 @@
       "steps": [
         "Dourar os cogumelos de Paris em quartos numa panela com azeite, depois reservar.",
         "Refogar a cebola picada, as cenouras em rodelas e o alho picado. Polvilhar com farinha.",
-        "Juntar o vinho tinto, o concentrado de tomate, as lentilhas, o tomilho seco, o louro (folha) e 50 cl de água.",
+        "Juntar o vinho, o concentrado de tomate, as lentilhas, o tomilho, o louro e 50 cl de água.",
         "Tapar e deixar cozinhar em lume brando 40 minutos.",
         "Juntar novamente os cogumelos, cozinhar 10 minutos e retirar o louro."
       ]
@@ -2081,7 +2081,7 @@
     "pot-au-feu-legumes-bouillon": {
       "title": "Cozido de legumes e grão-de-bico",
       "steps": [
-        "Levar 2 litros de água a ferver com o caldo de legumes, o tomilho seco e o louro (folha).",
+        "Levar 2 litros de água a ferver com o caldo de legumes, o tomilho e o louro.",
         "Juntar as cenouras, os nabos e o alho-francês em pedaços, depois cozinhar 20 minutos.",
         "Adicionar o repolho branco em quartos e as batatas, depois cozinhar 20 minutos.",
         "Juntar o grão-de-bico escorrido, aquecer 5 minutos, retirar o louro e servir com mostarda."
@@ -2134,7 +2134,7 @@
     "garbure-bearnaise-simple": {
       "title": "Garbure bearnesa simplificada",
       "steps": [
-        "Colocar a coxa de pato numa panela grande com 2,5 litros de água, o alho, o tomilho seco e o louro (folha), depois deixar ferver suavemente 45 minutos.",
+        "Colocar o pato numa panela grande com 2,5 litros de água, o alho, o tomilho e o louro, depois deixar ferver suavemente durante 45 minutos.",
         "Adicionar a couve frisada em juliana, as cenouras, os nabos e o alho-francês em pedaços, depois cozinhar 30 minutos.",
         "Juntar as batatas e o feijão branco de conserva escorrido, depois cozinhar 20 minutos.",
         "Desfiar a coxa de pato, voltar a colocar na sopa e retirar o louro."
@@ -2185,7 +2185,7 @@
       ]
     },
     "veloute-cresson-oeuf-mollet": {
-      "title": "Creme de agrião com ovo escalfado",
+      "title": "Creme de agrião com ovo cozido mole",
       "steps": [
         "Refogar a cebola fatiada na manteiga, juntar as batatas em cubos, 1 litro de água e o caldo de legumes, depois cozinhar durante 20 minutos.",
         "Adicionar o agrião, cozinhar 3 minutos e triturar com as natas líquidas.",
@@ -2212,11 +2212,11 @@
       ]
     },
     "potage-poireaux-haddock": {
-      "title": "Sopa de alho-francês e haddock fumado",
+      "title": "Sopa de alho-francês e arinca fumada",
       "steps": [
         "Cozinhar o alho-francês fatiado e as batatas em cubos durante 20 minutos em 70 cl de água.",
-        "Adicionar o leite e o haddock fumado, depois escalfar durante 8 minutos sem ferver.",
-        "Retirar o haddock e desfiar.",
+        "Adicionar o leite e a arinca fumada, depois escalfar durante 8 minutos sem ferver.",
+        "Retirar a arinca fumada e desfiar.",
         "Triturar a sopa com as natas líquidas, juntar o peixe e temperar com pimenta. Provar antes de temperar com sal."
       ]
     },
@@ -2258,7 +2258,7 @@
     "soupe-legumes-vermicelles-poulet": {
       "title": "Sopa de legumes com massa de arroz e frango",
       "steps": [
-        "Levar 1,8 litro de água a ferver com o caldo (cubo).",
+        "Levar 1,8 litros de água a ferver com o caldo.",
         "Adicionar os legumes em cubos e o peito de frango inteiro, depois deixar ferver suavemente 15 minutos.",
         "Retirar o frango, desfiar e voltar a colocar na sopa.",
         "Juntar a massa de arroz, cozinhar 3 minutos e polvilhar com salsa."
@@ -2267,7 +2267,7 @@
     "potage-tomate-riz-oeuf-poche": {
       "title": "Sopa de tomate com arroz e ovo escalfado",
       "steps": [
-        "Refogar a cebola picada e o alho (dente) picado no azeite, juntar o tomate pelado picado, as ervas da Provença e 80 cl de água.",
+        "Refogar a cebola laminada e o alho picado no óleo, juntar o tomate, as ervas e 80 cl de água.",
         "Adicionar o arroz e deixar ferver suavemente 15 minutos.",
         "Escalfar os ovos 3 minutos em água a ferver com vinagre.",
         "Servir a sopa com um ovo em cada prato."
@@ -2276,17 +2276,17 @@
     "soupe-fenouil-tomate-cabillaud": {
       "title": "Sopa de tomate com funcho e lombo de bacalhau fresco",
       "steps": [
-        "Refogar a cebola e o funcho picados no azeite, juntar o alho (dente) picado.",
-        "Adicionar o tomate pelado picado, as batatas em cubos e 70 cl de água, depois deixar ferver suavemente 20 minutes.",
+        "Refogar a cebola e o funcho laminados no óleo, juntar o alho picado.",
+        "Adicionar o tomate pelado picado, as batatas em cubos e 70 cl de água, depois deixar ferver suavemente 20 minutos.",
         "Juntar o lombo de bacalhau fresco em pedaços e cozinhar 6 minutos em lume brando."
       ]
     },
     "boeuf-miroton-oignons": {
-      "title": "Carne de vaca para estufar com cebolas",
+      "title": "Carne de vaca miroton com cebola",
       "steps": [
         "Cortar a carne de vaca para estufar em cubos e dourar numa panela com azeite, depois reservar.",
         "Refogar as cebolas picadas 10 minutos, polvilhar com farinha e juntar o vinagre.",
-        "Voltar a colocar a carne com o concentrado de tomate, o caldo (cubo), o louro (folha) e 50 cl de água, tapar e deixar estufar 1 h 30.",
+        "Voltar a colocar a carne de vaca com o concentrado de tomate, o caldo, o louro e 50 cl de água, tapar e deixar estufar 1 h 30.",
         "Adicionar as batatas em pedaços e cozinhar 25 minutos. Retirar o louro."
       ]
     },
@@ -2303,7 +2303,7 @@
       "title": "Gratinado de arroz com curgete e tomate",
       "steps": [
         "Pré-aquecer o forno a 190 °C. Cozinhar o arroz 10 minutos em água com sal e escorrer.",
-        "Refogar a cebola picada, o alho (dente) picado e a curgete em cubos no azeite, 10 minutos.",
+        "Refogar a cebola laminada, o alho picado e as curgetes em cubos no óleo, durante 10 minutos.",
         "Adicionar o tomate pelado picado e as ervas da Provença, depois misturar com o arroz num tabuleiro.",
         "Polvilhar com queijo ralado e levar ao forno 25 minutos."
       ]
@@ -2311,7 +2311,7 @@
     "tajine-poulet-citron-olives": {
       "title": "Tajine de frango com limão e azeitonas",
       "steps": [
-        "Dourar as pernas de frango no azeite com a cebola picada, o alho (dente) esmagado, o gengibre fresco ralado e o açafrão-da-Índia.",
+        "Dourar as pernas de frango no óleo com a cebola laminada, o alho esmagado, o gengibre ralado e a curcuma.",
         "Juntar 30 cl de água, temperar com sal e pimenta, tapar e deixar estufar 25 minutos.",
         "Adicionar as batatas em quartos e o limão em rodelas finas, depois cozinhar mais 25 minutos tapado.",
         "Juntar as azeitonas e os coentros frescos picados, deixar reduzir o molho destapado e servir."
@@ -2337,9 +2337,9 @@
       ]
     },
     "loubia-haricots-blancs-tomate": {
-      "title": "Feijão branco de conserva guisado com tomate",
+      "title": "Loubia, feijão branco guisado com tomate",
       "steps": [
-        "Refogar a cebola picada e o alho (dente) esmagado no azeite.",
+        "Refogar a cebola laminada e o alho esmagado no óleo.",
         "Adicionar o pimentão doce, os cominhos, a malagueta, o tomate pelado picado, 20 cl de água e sal, depois cozinhar 10 minutos.",
         "Juntar o feijão branco de conserva escorrido e passado por água e cozinhar mais 10 minutos em lume brando.",
         "Polvilhar com salsa picada e servir."
@@ -2349,14 +2349,14 @@
       "title": "Tajine de vaca com alperces secos e amêndoas",
       "steps": [
         "Dourar a carne de vaca para estufar em cubos grandes no azeite com a cebola picada, o gengibre fresco ralado e a canela.",
-        "Cobrir com água até cobrir a carne, temperar com sal, tapar e deixar estufar 1 hora 30.",
+        "Juntar água até cobrir a carne, temperar com sal, tapar e deixar estufar 1 hora e 30.",
         "Adicionar os alperces secos e o mel, depois cozinhar mais 20 minutos destapado.",
         "Torrar as amêndoas laminadas numa frigideira sem gordura.",
         "Hidratar a sêmola com o mesmo volume de água a ferver com sal, depois servir o tajine polvilhado com as amêndoas."
       ]
     },
     "pastilla-poulet-amandes": {
-      "title": "Pastilla de peito de frango e amêndoas",
+      "title": "Pastilla de frango e amêndoas",
       "steps": [
         "Cozinhar o peito de frango com a cebola picada, o gengibre fresco, o açafrão-da-Índia, o sal e 30 cl de água durante 20 minutos, depois desfiar a carne.",
         "Deixar reduzir o molho da cozedura, cozinhar aí os ovos batidos mexendo como ovos mexidos, depois juntar o frango e os coentros frescos picados.",
@@ -2385,7 +2385,7 @@
       ]
     },
     "chich-taouk-poulet-riz": {
-      "title": "Chich taouk, peito de frango marinado à libanesa e arroz",
+      "title": "Chich taouk, frango marinado à libanesa e arroz",
       "steps": [
         "Misturar o iogurte natural, o sumo do limão, o alho esmagado, o concentrado de tomate, o pimentão doce, 1 colher de azeite e o sal.",
         "Cortar o peito de frango em cubos, envolver nesta marinada e deixar 30 minutos no frio.",
@@ -2432,7 +2432,7 @@
       ]
     },
     "biryani-poulet-epices": {
-      "title": "Biryani de peito de frango com especiarias",
+      "title": "Biryani de frango com especiarias",
       "steps": [
         "Misturar o peito de frango em pedaços com o iogurte natural, o alho esmagado, o gengibre fresco ralado, as especiarias e metade do sal, depois deixar 20 minutos no frio.",
         "Dourar a cebola picada no azeite, reservar metade, depois saltear o frango na frigideira durante 10 minutos.",
@@ -2442,7 +2442,7 @@
       ]
     },
     "poulet-korma-amandes": {
-      "title": "Peito de frango korma com amêndoas",
+      "title": "Frango korma com amêndoas",
       "steps": [
         "Cozinhar o arroz e refogar a cebola picada no azeite com o alho e o gengibre fresco ralado.",
         "Adicionar o peito de frango em pedaços e as especiarias, depois dourar durante 5 minutos.",
@@ -2473,16 +2473,16 @@
       "steps": [
         "Demolhar a massa de arroz em água quente conforme indicado na embalagem e escorrer.",
         "Misturar o tamari, o nuoc-mâm, o açúcar e o sumo de uma lima.",
-        "Saltear os camarões descascados e o alho (dente) esmagado no óleo a lume forte, empurrar para o lado e mexer os ovos.",
-        "Adicionar a massa de arroz e o molho, misturar durante 3 minutos, depois juntar os germes de feijão mungo e o cebolinho fatiado.",
+        "Saltear os camarões e o alho esmagado no óleo em lume forte, depois empurrar para o lado e mexer os ovos.",
+        "Adicionar a massa de arroz e o molho, misturar durante 3 minutos, depois juntar os germes de feijão mungo e a cebola nova fatiada.",
         "Servir com amendoins picados e a outra lima em quartos."
       ]
     },
     "bibimbap-boeuf-legumes": {
       "title": "Bibimbap de vaca e legumes",
       "steps": [
-        "Cozinhar o arroz e cortar o rumsteak de vaca em tiras finas, depois misturar com o molho de soja, o açúcar e o alho (dente) esmagado.",
-        "Saltear separadamente em um pouco de óleo de sésamo as cenouras em palitos, os cogumelos de Paris fatiados e depois o espinafre fresco.",
+        "Cozer o arroz e cortar a carne de vaca em tiras finas, depois misturá-la com o molho de soja, o açúcar e o alho esmagado.",
+        "Saltear separadamente num pouco de óleo de sésamo as cenouras em palitos, os cogumelos fatiados e depois os espinafres.",
         "Saltear a carne de vaca durante 2 minutos a lume forte.",
         "Estrelar os ovos.",
         "Distribuir o arroz nas tigelas, dispor os legumes, a carne e o ovo, depois polvilhar com sementes de sésamo e malagueta."
@@ -2493,7 +2493,7 @@
       "steps": [
         "Cozinhar os ovos durante 9 minutos, descascar e cozinhar o arroz.",
         "Derreter o açúcar a seco numa panela até obter um caramelo dourado, depois deitar cuidadosamente 30 cl de água quente.",
-        "Dourar o lombo de porco em cubos no óleo com a chalota fatiada e o alho (dente) esmagado, depois juntar o caramelo e o nuoc-mâm.",
+        "Dourar a carne de porco em cubos no óleo com a chalota laminada e o alho esmagado, depois juntar o caramelo e o nuoc-mâm.",
         "Deixar cozinhar em lume brando, destapado, durante 25 minutos, juntar os ovos e cozinhar mais 5 minutos até o molho ficar xaroposo.",
         "Temperar com pimenta e servir com o arroz."
       ]
@@ -2505,16 +2505,16 @@
         "Misturar o restante molho de soja, o vinagre, o açúcar e 5 cl de água.",
         "Saltear o frango a lume forte no óleo durante 5 minutos e reservar.",
         "Saltear o pimento em cubos, o alho, o gengibre fresco ralado e a malagueta durante 3 minutos.",
-        "Juntar o frango, adicionar o molho, os amendoins e o cebolinho fatiado, depois servir com o arroz."
+        "Juntar o frango, adicionar o molho, os amendoins e a cebola nova fatiada, depois servir com o arroz."
       ]
     },
     "mapo-tofu-boeuf": {
       "title": "Mapo tofu com carne de vaca",
       "steps": [
         "Cozinhar o arroz e cortar o tofu firme em cubos.",
-        "Dourar a carne de vaca picada no óleo com o alho (dente) esmagado, o gengibre fresco ralado e a malagueta.",
+        "Dourar a carne de vaca no óleo com o alho esmagado, o gengibre ralado e a malagueta.",
         "Adicionar o molho de soja e 25 cl de água, depois o tofu, e deixar ferver suavemente durante 5 minutos.",
-        "Dissolver o amido de milho em um pouco de água fria, verter mexendo suavemente e polvilhar com cebolinho fatiado antes de servir com o arroz."
+        "Dissolver o amido de milho num pouco de água fria, verter mexendo suavemente e polvilhar com cebola nova fatiada antes de servir com o arroz."
       ]
     },
     "riz-saute-ananas-crevettes": {
@@ -2523,14 +2523,14 @@
         "Cozinhar o arroz, espalhar num tabuleiro e deixar arrefecer.",
         "Saltear os camarões descascados no óleo a lume forte, empurrar para o lado e mexer os ovos.",
         "Adicionar o arroz, o caril, o tamari e o nuoc-mâm e saltear durante 5 minutos.",
-        "Juntar o ananás em pedaços pequenos, as ervilhas congeladas e o cebolinho fatiado, cozinhar mais 3 minutos e servir de imediato."
+        "Juntar o ananás em pedaços pequenos, as ervilhas e a cebola nova fatiada, cozinhar mais 3 minutos e servir de imediato."
       ]
     },
     "okonomiyaki-chou": {
       "title": "Okonomiyaki, panqueca japonesa de repolho",
       "steps": [
-        "Fatiar muito finamente o repolho branco e o cebolinho.",
-        "Bater a farinha, os ovos e 12 cl de água, depois juntar o repolho e o cebolinho.",
+        "Fatiar muito finamente o repolho e a cebola nova.",
+        "Bater a farinha, os ovos e 12 cl de água, depois juntar o repolho e a cebola nova.",
         "Cozinhar 2 panquecas grandes no óleo a lume médio, 6 minutos de cada lado, tapadas.",
         "Regar com molho de soja, polvilhar com sementes de sésamo e servir de imediato."
       ]
@@ -2538,7 +2538,7 @@
     "rendang-boeuf-coco": {
       "title": "Rendang de vaca com leite de coco",
       "steps": [
-        "Triturar a cebola, o alho (dente), o gengibre fresco, o açafrão-da-Índia, a malagueta e a canela até obter uma pasta.",
+        "Triturar a cebola, o alho, o gengibre, a curcuma, a malagueta e a canela até obter uma pasta.",
         "Refogar esta pasta durante 5 minutos no óleo, depois dourar a carne de vaca para estufar em cubos.",
         "Torrar o coco ralado a seco, depois juntar com o leite de coco, 20 cl de água e o sal.",
         "Deixar cozinhar em lume brando, destapado, durante 2 horas, mexendo de vez em quando, até o molho estar quase absorvido.",
@@ -2549,8 +2549,8 @@
       "title": "Salteado de vaca com brócolo",
       "steps": [
         "Cozinhar o arroz e escaldar o brócolo em raminhos durante 3 minutos em água a ferver.",
-        "Cortar o rumsteak de vaca em tiras finas e envolver com o amido de milho e 1 colher de molho de soja.",
-        "Saltear a carne de vaca durante 2 minutos a lume forte no óleo com o alho (dente) e o gengibre fresco ralado.",
+        "Cortar a carne de vaca em tiras finas e envolver com o amido de milho e 1 colher de molho de soja.",
+        "Saltear a carne de vaca durante 2 minutos em lume forte no óleo com o alho e o gengibre ralado.",
         "Adicionar o brócolo, o restante molho de soja, o açúcar e 5 cl de água, misturar durante 2 minutos e servir com o arroz."
       ]
     },
@@ -2559,15 +2559,15 @@
       "steps": [
         "Cozer o peito de frango durante 15 minutos em água fervente com sal e desfiar.",
         "Pré-aquecer o forno a 200 °C e levar as tortilhas ao forno durante 6 minutos até ficarem crocantes.",
-        "Refogar a cebola fatiada e o alho (dente) no azeite, juntar o pimentão doce, a malagueta e o tomate, depois cozinhar durante 10 minutos.",
+        "Refogar a cebola laminada e o alho no óleo, juntar o pimentão doce, a malagueta e o tomate, depois cozinhar durante 10 minutos.",
         "Adicionar o frango e misturar durante 3 minutos.",
-        "Rechear as tostadas com a tinga, fatias de abacate e um pouco de natas espessas."
+        "Cobrir as tostadas com a tinga, fatias de abacate e um pouco de natas."
       ]
     },
     "enchiladas-haricots-rouges-four": {
       "title": "Enchiladas gratinadas com feijão encarnado",
       "steps": [
-        "Pré-aquecer o forno a 200 °C e refogar a cebola fatiada e o alho (dente) no azeite com os cominhos e o pimentão doce.",
+        "Pré-aquecer o forno a 200 °C e refogar a cebola laminada e o alho no óleo com os cominhos e o pimentão doce.",
         "Adicionar o tomate e o sal, cozinhar durante 10 minutos, depois misturar um terço deste molho com o feijão encarnado e o milho enlatado escorrido.",
         "Rechear e enrolar as tortilhas, depois dispor num tabuleiro.",
         "Cobrir com o restante molho, polvilhar com queijo ralado e levar ao forno durante 20 minutos."
@@ -2583,7 +2583,7 @@
       ]
     },
     "arroz-rojo-poulet": {
-      "title": "Arroz vermelho com perna de frango",
+      "title": "Arroz vermelho com frango",
       "steps": [
         "Dourar a perna de frango no óleo numa panela, depois reservar.",
         "Refogar a cebola picada, o alho e o arroz durante 3 minutos na mesma panela.",
@@ -2602,7 +2602,7 @@
       ]
     },
     "pasta-e-fagioli-haricots-blancs": {
-      "title": "Pasta e fagioli com feijão branco de conserva",
+      "title": "Pasta e fagioli com feijão branco",
       "steps": [
         "Refogar a cebola e a cenoura em cubos pequenos no azeite com o alho esmagado.",
         "Adicionar o tomate pelado picado, os orégãos, o sal e 1 litro de água, depois cozinhar 10 minutos.",
@@ -2620,7 +2620,7 @@
       ]
     },
     "piccata-dinde-citron-pates": {
-      "title": "Piccata de bife de peru com limão e massa",
+      "title": "Piccata de peru com limão e massa",
       "steps": [
         "Cozinhar a massa e passar ligeiramente os bifes de peru salgados por farinha.",
         "Dourar os bifes de peru 4 minutos de cada lado no azeite e metade da manteiga, depois reservar.",
@@ -2638,7 +2638,7 @@
       ]
     },
     "mafe-boeuf-cacahuete": {
-      "title": "Mafé de carne de vaca para estufar com manteiga de amendoim",
+      "title": "Mafé de carne de vaca com amendoim",
       "steps": [
         "Dourar a carne de vaca para estufar em cubos no óleo com a cebola picada.",
         "Adicionar o tomate pelado picado, o concentrado de tomate, a malagueta, o sal e 50 cl de água, depois deixar cozinhar em lume brando durante 45 minutos.",
@@ -2668,7 +2668,7 @@
       ]
     },
     "jollof-riz-poulet": {
-      "title": "Jollof, arroz de tomate e perna de frango",
+      "title": "Jollof, arroz de tomate e frango",
       "steps": [
         "Dourar a perna de frango no óleo numa panela, depois reservar.",
         "Triturar o tomate pelado picado, o pimento, a cebola, o alho e o gengibre fresco.",
@@ -2678,7 +2678,7 @@
       ]
     },
     "bricks-thon-oeuf-persil": {
-      "title": "Bricks de atum em conserva e ovo",
+      "title": "Bricks de atum e ovo",
       "steps": [
         "Misturar o atum em conserva escorrido e a salsa picada, depois temperar com sal.",
         "Distribuir esta mistura no centro de cada folha de brick, formando uma cavidade, e aí partir um ovo.",
@@ -3038,13 +3038,13 @@
         "Levar o arroz lavado a ferver com 2 litros de água, o gengibre fresco em lâminas, o sal e o peito de frango inteiro.",
         "Deixar ferver suavemente durante 15 minutos, retirar o frango e desfiar.",
         "Continuar a cozedura do arroz durante 35 minutos em lume brando, mexendo, até obter uma papa.",
-        "Juntar novamente o frango e servir com tamari, óleo de sésamo e cebolinho fatiado."
+        "Juntar novamente o frango e servir com tamari, óleo de sésamo e cebola nova fatiada."
       ]
     },
     "tamagoyaki-omelette-roulee": {
       "title": "Tamagoyaki, omelete japonesa enrolada",
       "steps": [
-        "Bater os ovos com o açúcar, o tamari e o cebolinho fatiado.",
+        "Bater os ovos com o açúcar, o tamari e a cebola nova fatiada.",
         "Deitar uma camada fina numa frigideira untada com óleo em lume médio, depois enrolar a omelete para um dos lados quando estiver firme.",
         "Deitar uma nova camada por baixo do rolo e repetir até terminar.",
         "Deixar arrefecer um pouco e cortar em fatias."
@@ -3053,7 +3053,7 @@
     "huevos-rancheros-haricots": {
       "title": "Huevos rancheros com feijão encarnado",
       "steps": [
-        "Refogar a cebola picada e o alho (dente) em azeite, juntar o tomate, os cominhos, a malagueta e o sal, depois cozinhar durante 8 minutos.",
+        "Refogar a cebola picada e o alho no óleo, juntar o tomate, os cominhos, a malagueta e o sal, depois cozinhar durante 8 minutos.",
         "Adicionar o feijão encarnado escorrido e aquecer.",
         "Abrir 4 cavidades no molho, partir os ovos para dentro, tapar e cozinhar durante 5 minutos.",
         "Aquecer as tortilhas na frigideira, rechear com o molho e um ovo, depois polvilhar com coentros frescos picados."
@@ -3098,7 +3098,7 @@
       "title": "Tofu mexido com tomate e açafrão-da-Índia",
       "steps": [
         "Esmigalhar o tofu firme com um garfo.",
-        "Refogar o cebolinho fatiado em óleo, juntar o açafrão-da-Índia e o pimentão doce.",
+        "Refogar a cebola nova fatiada em óleo, juntar o açafrão-da-Índia e o pimentão doce.",
         "Adicionar o tofu, o tomate em cubos e o sal, depois cozinhar durante 6 minutos, mexendo."
       ]
     },
@@ -3124,27 +3124,27 @@
       "title": "Salada lyonnaise completa",
       "steps": [
         "Cozinhar as batatas inteiras em água a ferver com sal, depois descascá-las e cortá-las em fatias espessas.",
-        "Dourar os lardons em seco numa frigideira, adicionar as fatias de pão de campanha e grelhar dos dois lados.",
+        "Dourar o bacon em cubos numa frigideira sem gordura, juntar as fatias de pão de campanha e tostar dos dois lados.",
         "Ferver água com vinagre e escalfar os ovos durante 3 minutos, depois escorrer.",
-        "Preparar a vinagrete com a chalota picada, a mostarda, o vinagre, o azeite, o sal e a pimenta. Dispor a salada com as batatas, os lardons, os croutons e os ovos, depois regar com a vinagrete."
+        "Preparar a vinagrete com a chalota picada, a mostarda, o vinagre, o azeite, o sal e a pimenta. Dispor a salada com as batatas, o bacon, os croutons e os ovos, depois regar com a vinagrete."
       ]
     },
     "oeufs-en-meurette": {
       "title": "Ovos em meurette",
       "steps": [
-        "Dourar os lardons, a cebola em meias-luas e a chalota picada na manteiga durante 5 minutos.",
+        "Dourar o bacon em cubos, a cebola em meias-luas e a chalota picada na manteiga durante 5 minutos.",
         "Verter o vinho tinto, acrescentar o alho esmagado, o louro, o tomilho e os cogumelos de Paris cortados em quartos, depois deixar cozinhar em lume brando 20 minutos.",
-        "Escalfar os ovos em água frémissante com vinagre durante 3 minutos e escorrer.",
+        "Escalfar os ovos em água a ferver suavemente com vinagre durante 3 minutos e escorrer.",
         "Grelhar as fatias de pão de campanha, colocá-las nos pratos, pôr os ovos por cima, cobrir com o molho, salgar, apimentar e servir."
       ]
     },
     "poireaux-vinaigrette-jambon": {
       "title": "Alho-francês vinagrete com fiambre",
       "steps": [
-        "Limpar os alho-franceses, cortá-los ao meio no sentido do comprimento e cozer em água salgada durante 20 minutos.",
+        "Limpar os alhos-franceses, cortá-los ao meio no sentido do comprimento e cozer em água salgada durante 20 minutos.",
         "Cozinhar os ovos em água a ferver durante 9 minutos, depois descascá-los.",
         "Preparar a vinagrete com a mostarda, o vinagre, o azeite, o sal, a pimenta e a salsa picada.",
-        "Escorrer os alho-franceses, dispor num prato, regar com a vinagrete, adicionar o fiambre em fatias e os ovos cortados em quartos."
+        "Escorrer os alhos-franceses, dispor num prato, regar com a vinagrete, adicionar o fiambre em fatias e os ovos cortados em quartos."
       ]
     },
     "aligot-saucisse-comte": {
@@ -3196,11 +3196,11 @@
       ]
     },
     "cannelloni-poulet-poivrons": {
-      "title": "Cannelloni com peito de frango e pimentos",
+      "title": "Cannelloni com frango e pimentos",
       "steps": [
         "Cozinhar as placas de lasanha 8 minutos numa grande panela com água a ferver e sal, depois escorrer.",
         "Refogar a cebola e o alho fatiados no azeite durante 4 minutos, acrescentar o peito de frango e os pimentos em cubos, depois cozinhar mais 10 minutos.",
-        "Fora do lume, misturar o preparado com a ricotta, metade do parmesão, o sal e a pimenta. Rechear cada placa com a mistura e enrolar. Espalhar a tomate pelado picado no fundo de um tabuleiro e dispor os cannelloni.",
+        "Fora do lume, misturar o preparado com a ricotta, metade do parmesão, o sal e a pimenta. Rechear cada placa com a mistura e enrolar. Espalhar o tomate pelado picado no fundo de um tabuleiro e dispor os cannelloni.",
         "Polvilhar com a mozzarella e o restante parmesão, depois levar ao forno a 190°C durante 25 minutos."
       ]
     },
@@ -3216,7 +3216,7 @@
     "gambas-al-ajillo": {
       "title": "Camarões ao alho e malagueta (gambas al ajillo)",
       "steps": [
-        "Aqueçer o azeite com o alho fatiado e a malagueta em lume brando durante 2 min.",
+        "Aquecer o azeite com o alho fatiado e a malagueta em lume brando durante 2 min.",
         "Acrescentar os camarões e selar em lume vivo durante 3 min até ficarem rosas.",
         "Temperar com sal, polvilhar com salsa picada e servir de imediato com a baguete cortada em fatias."
       ]
@@ -3231,7 +3231,7 @@
       ]
     },
     "croquetas-de-jambon": {
-      "title": "Croquetas de fiambre à la espagnhola",
+      "title": "Croquetas de fiambre à espanhola",
       "steps": [
         "Derreter a manteiga, acrescentar a farinha e cozer 2 min mexendo.",
         "Deitar o leite aos poucos batendo com um batedor, acrescentar o fiambre picado e a noz-moscada moída, depois cozer 5 min até obter um creme espesso.",
@@ -3254,7 +3254,7 @@
       "steps": [
         "Alourar a cebola fatiada e o alho no azeite durante 5 min.",
         "Acrescentar o pimento, a beringela e a curgete cortados em cubos, depois cozer 15 min em lume médio.",
-        "Adicione os tomates cortados em cubos e o sal, tape e deixe cozinhar 20 min.",
+        "Adicionar os tomates cortados em cubos e o sal, tapar e deixar cozinhar 20 min.",
         "Abrir 4 cavidades no pisto, partir um ovo em cada uma, cobrir e cozer 6 min até as claras ficarem firmes."
       ]
     },
@@ -3264,14 +3264,14 @@
         "Esfarelar o pão de mistura, regar com caldo diluído com o cubo e deixar repousar 15 min.",
         "Dourar o bacon em cubos e o chouriço cortado em cubos no azeite durante 4 min.",
         "Acrescentar o alho esmagado, o pimento em cubos e o pimentão doce, depois cozer 3 min.",
-        "Juntar a miolo escorrido e mexer durante 10 min até ficar crocante e dourado."
+        "Juntar o miolo escorrido e mexer durante 10 min até ficar crocante e dourado."
       ]
     },
     "empanada-galicienne-au-thon": {
-      "title": "Empanada galega com atum em conserva",
+      "title": "Empanada galega de atum",
       "steps": [
         "Refogar a cebola e o pimento fatiados no azeite durante 10 min em lume brando.",
-        "Acrescentar o alho esmagado, a tomate em cubos e o pimentão doce, depois cozer 10 min até reduzir.",
+        "Acrescentar o alho esmagado, o tomate em cubos e o pimentão doce, depois cozer 10 min até reduzir.",
         "Fora do lume, incorporar o atum em conserva escorrido e deixar arrefecer o recheio.",
         "Estender uma massa numa assadeira, rechear, cobrir com a segunda massa, selar as bordas, pincelar com ovo batido e levar ao forno 30 min."
       ]
@@ -3279,7 +3279,7 @@
     "agneau-asado-espagnol": {
       "title": "Pá de borrego assada à espanhola",
       "steps": [
-        "Fregar a pá de borrego com o alho esmagado, o pimentão doce, as ervas da Provença, o sal e o azeite, depois deixar marinar 30 min.",
+        "Esfregar a pá de borrego com o alho esmagado, o pimentão doce, as ervas da Provença, o sal e o azeite, depois deixar marinar 30 min.",
         "Dispor a pá de borrego num prato com as batatas em quartos, a cebola fatiada e o vinho branco seco, depois cobrir.",
         "Levar ao forno a 160 °C e cozer 2 h 30 regando de vez em quando.",
         "Fatiar a pá de borrego, servir com as batatas e o molho da cozedura."
@@ -3288,16 +3288,16 @@
     "porc-adobado-pommes-de-terre-roties": {
       "title": "Lombo de porco adobado e batatas assadas",
       "steps": [
-        "Misturar o pimentão doce, o alho esmagado, o vinagre, o azeite, os orégãos e o sal, depois cobrir o lombo de porco com a mistura e deixar repousar 1 h.",
-        "Selar o lombo de porco em todos os lados numa frigideira quente durante 8 min.",
-        "Cortar as batatas em quartos, dispor à volta do lombo de porco num tabuleiro e levar ao forno a 200 °C durante 25 min."
+        "Misturar o pimentão doce, o alho esmagado, o vinagre, o azeite, os orégãos e o sal, depois cobrir o lombinho de porco com a mistura e deixar repousar 1 h.",
+        "Selar o lombinho de porco em todos os lados numa frigideira quente durante 8 min.",
+        "Cortar as batatas em quartos, dispor à volta do lombinho de porco num tabuleiro e levar ao forno a 200 °C durante 25 min."
       ]
     },
     "bacalao-al-pil-pil": {
       "title": "Lombo de bacalhau salgado ao pil-pil e batatas",
       "steps": [
         "Cozinhar as batatas descascadas a vapor durante 20 min e mantê-las quentes.",
-        "Confiturar o alho fatiado e a malagueta no azeite em lume muito brando durante 5 min.",
+        "Confitar o alho fatiado e a malagueta no azeite em lume muito brando durante 5 min.",
         "Colocar o lombo de bacalhau salgado no azeite, com a pele virada para cima, e cozinhar 4 min de cada lado em lume brando.",
         "Retirar o peixe, emulsificar o óleo de cozedura agitando fora do lume, juntar a salsa picada, depois cobrir o peixe e servir com as batatas."
       ]
@@ -3324,13 +3324,13 @@
       "title": "Makloubeh de frango, arroz virado",
       "steps": [
         "Dourar as pernas de frango com as cebolas fatiadas, depois adicionar o tomate pelado picado, o açafrão-da-Índia, os cominhos, a canela, o sal e a pimenta, e deixar cozinhar em lume brando.",
-        "Fritar à parte as fatias de beringela, as rodelas de batata e as flores de couve-flor no óleo até ganharem cor.",
-        "Lavar o arroz, dispor na caçarola sobre o frango, verter o caldo quente até ao nível e cozinhar em lume brando com tampa.",
+        "Fritar à parte as fatias de beringela, as rodelas de batata e os raminhos de couve-flor no óleo até ganharem cor.",
+        "Lavar o arroz, dispor na caçarola sobre o frango, verter o caldo quente até cobrir e cozinhar em lume brando com tampa.",
         "Colocar os legumes fritos sobre o arroz, virar a caçarola sobre um prato quente e deixar repousar antes de cortar."
       ]
     },
     "sayadieh-au-cabillaud-riz-aux-oignons": {
-      "title": "Sayadieh com lombo de bacalhau, arroz com cebolas",
+      "title": "Sayadieh com lombo de bacalhau fresco, arroz com cebolas",
       "steps": [
         "Caramelizar as cebolas fatiadas no azeite em lume médio durante 20 minutos e reservar metade.",
         "Tostar as amêndoas laminadas em seco numa frigideira durante 3 minutos até ficarem douradas.",
@@ -3341,7 +3341,7 @@
     "briouates-a-la-viande-et-aux-amandes": {
       "title": "Briouates com carne e amêndoas",
       "steps": [
-        "Fazer refogar a cebola picada no azeite, acrescentar a carne de vaca picada, a canela, o ras el hanout, o sal e a pimenta, e cozinhar até a carne ficar seca.",
+        "Refogar a cebola picada no azeite, acrescentar a carne de vaca picada, a canela, o ras el hanout, o sal e a pimenta, e cozinhar até a carne ficar seca.",
         "Misturar o recheio com as amêndoas laminadas, a salsa e os coentros frescos picados, e deixar arrefecer.",
         "Cortar as folhas de brick ao meio, rechear cada meia-folha, dobrar em triângulo selando a borda com o ovo batido, e pincelar com manteiga derretida.",
         "Levar ao forno a 190 °C durante 20 minutos até ficarem bem dourados e crocantes."
@@ -3380,9 +3380,9 @@
       "title": "Carne de vaca salteada com manjericão tailandês e ovo estrelado",
       "steps": [
         "Cozinhar o arroz numa panela grande com água salgada durante 15 minutos e manter aquecido.",
-        "Picar finamente o alho e a malagueta, fatiar a cebola, cortar o pimento em tiras e os feijões-verdes em pedaços.",
+        "Picar finamente o alho e a malagueta, fatiar a cebola, cortar o pimento em tiras e o feijão-verde em pedaços.",
         "Aquecer o óleo de girassol e saltear a carne de vaca picada com a cebola, o alho e a malagueta durante 5 minutos em lume forte.",
-        "Acrescentar o pimento e os feijões-verdes, depois o nuoc-mâm, o molho de soja e o açúcar. Cozinhar 4 minutos, retirar do lume e incorporar o manjericão.",
+        "Acrescentar o pimento e o feijão-verde, depois o nuoc-mâm, o molho de soja e o açúcar. Cozinhar 4 minutos, retirar do lume e incorporar o manjericão.",
         "Fritar os ovos numa frigideira com óleo até que a clara esteja firme e a gema mole, e servir sobre o salteado com o arroz."
       ]
     },
@@ -3401,13 +3401,13 @@
         "Triturar a pêra, a cebola, o alho e o gengibre, depois misturar com o molho de soja, o açúcar e o óleo de sésamo.",
         "Cortar a carne de vaca em fatias finas, misturá-las com a marinada e deixar repousar no frio.",
         "Saltear a carne 3 minutos em lume forte numa frigideira bem quente, em várias vezes se necessário.",
-        "Cozinhar o arroz, cortar o cebolinho e o pepino em rodelas finas, depois servir a carne sobre o arroz polvilhada com sementes de sésamo."
+        "Cozinhar o arroz, cortar a cebola nova e o pepino em rodelas finas, depois servir a carne sobre o arroz polvilhada com sementes de sésamo."
       ]
     },
     "tonkatsu-porc-chou": {
       "title": "Tonkatsu de porco crocante e repolho fatiado",
       "steps": [
-        "Abrir os lombos de porco entre duas folhas de papel, depois temperar com sal e pimenta.",
+        "Achatar os lombinhos de porco entre duas folhas de papel, depois temperar com sal e pimenta.",
         "Passar cada escalope pela farinha, depois pelo ovo batido e finalmente pelo pão ralado, pressionando ligeiramente.",
         "Fritar os escalopes no óleo de girassol quente durante 8 minutos no total, virando, até a carne não ficar rosada.",
         "Secar em papel absorvente. Fatiar finamente o repolho, misturar o molho de soja, o vinagre e o açúcar, depois servir os escalopes cortados em tiras sobre o repolho com este molho."
@@ -3419,11 +3419,11 @@
         "Dourar a cebola, o alho e o gengibre picados no óleo de sésamo durante 3 minutos.",
         "Adicionar a malagueta e os cogumelos de Paris laminados, depois verter 1,2 litro de água com o caldo dissolvido e o molho de soja. Deixar ferver lentamente 10 minutos.",
         "Juntar o tofu firme cortado em cubos e deixar ferver 3 minutos.",
-        "Partir os ovos na sopa a ferver, tapar 2 minutos, depois guarnecer com o cebolinho fatiado e servir."
+        "Partir os ovos na sopa a ferver, tapar 2 minutos, depois guarnecer com a cebola nova fatiada e servir."
       ]
     },
     "sopa-tortilla-poulet-avocat": {
-      "title": "Sopa de tortilha com peito de frango e abacate",
+      "title": "Sopa de tortilha com frango e abacate",
       "steps": [
         "Cortar as tortilhas em tiras, depois dourá‑las no óleo quente durante 3 minutos. Reservar.",
         "No mesmo óleo, saltear a cebola e o alho fatiados, depois adicionar o peito de frango em cubos, os cominhos e o pimentão doce. Cozinhar 5 minutos.",
@@ -3445,10 +3445,10 @@
       "title": "Cochinita pibil simplificada, tortilhas e rabanete",
       "steps": [
         "Triturar o alho, o pimentão doce, os cominhos, os orégãos, a pimenta, o sal, o azeite, o sumo de laranja e o sumo das limas.",
-        "Fregar o cachaço de porco com a marinada, cobrir e deixar repousar 1 hora no frio.",
+        "Esfregar o cachaço de porco com a marinada, cobrir e deixar repousar 1 hora no frio.",
         "Dispor o porco, a cebola fatiada e as rodelas de laranja num tabuleiro, cobrir com folha de alumínio e cozer no forno a 150 °C.",
         "Desfiar a carne com um garfo e misturar com o molho do assado.",
-        "Aqueçer as tortilhas numa frigideira seca durante 2 minutos.",
+        "Aquecer as tortilhas numa frigideira seca durante 2 minutos.",
         "Rechear as tortilhas com o porco, o rabanete fatiado e os coentros frescos picados, depois servir."
       ]
     },
@@ -3462,9 +3462,9 @@
       ]
     },
     "picadillo-boeuf-olives-raisins": {
-      "title": "Picadillo de carne de vaca picada com azeitonas e uvas passas, arroz",
+      "title": "Picadillo de carne de vaca com azeitonas e uvas passas, arroz",
       "steps": [
-        "Fazer refogado a cebola, o alho e o pimento cortados em cubos no azeite durante 5 minutos.",
+        "Refogar a cebola, o alho e o pimento cortados em cubos no azeite durante 5 minutos.",
         "Adicionar a carne de vaca picada, os cominhos, a canela e o pimentão doce, depois dourar durante 5 minutos.",
         "Adicionar as batatas em pequenos cubos, o tomate pelado picado, 150 ml de água e o sal. Cozinhar tapado 25 minutos.",
         "Incorporar as azeitonas fatiadas e as uvas passas, depois cozinhar 5 minutos sem tampa.",
@@ -3472,13 +3472,13 @@
       ]
     },
     "galettes-quinoa-courgette-feta": {
-      "title": "Rissóis de quinoa com curgete e feta",
+      "title": "Bolinhos achatados de quinoa com curgete e feta",
       "steps": [
-        "Cozinhar o quinoa em duas vezes o seu volume de água salgada durante 15 minutos, depois deixar arrefecer.",
+        "Cozinhar a quinoa em duas vezes o seu volume de água salgada durante 15 minutos, depois deixar arrefecer.",
         "Ralar as curgetes, salá-las, deixá-las a perder água e depois espremer num pano. Cortar finamente a cebola, picar o alho e a salsa.",
-        "Misturar o quinoa, as curgetes, a cebola, o alho, a salsa, os ovos, a farinha e a feta esfarelada. Temperar com sal e pimenta.",
-        "Formar rissóis com as mãos, dispor num tabuleiro forrado com papel vegetal e pincelar com azeite.",
-        "Levar ao forno a 200 °C durante 25 minutos, virando os rissóis a meio da cozedura, até ficarem bem dourados."
+        "Misturar a quinoa, as curgetes, a cebola, o alho, a salsa, os ovos, a farinha e a feta esfarelada. Temperar com sal e pimenta.",
+        "Formar bolinhos achatados com as mãos, dispor num tabuleiro forrado com papel vegetal e pincelar com azeite.",
+        "Levar ao forno a 200 °C durante 25 minutos, virando os bolinhos a meio da cozedura, até ficarem bem dourados."
       ]
     },
     "chou-fleur-roti-tahini-pois-chiches": {
@@ -3521,7 +3521,7 @@
       ]
     },
     "bricks-epinards-feta": {
-      "title": "Folhas de brick com espinafre e feta",
+      "title": "Bricks de espinafres e feta",
       "steps": [
         "Cortar a cebola em meias‑luas e picar o alho. Refogá‑los no azeite numa frigideira durante 3 minutos, depois acrescentar o espinafre até murchar.",
         "Escorrer o espinafre e espremê‑lo, misturá‑lo com a feta esfarelada, a salsa picada, um ovo batido, o sal e a pimenta.",
@@ -3548,13 +3548,13 @@
       ]
     },
     "pitas-galettes-haricots-rouges-tahini": {
-      "title": "Pitas com galettes de feijão vermelho e molho tahini",
+      "title": "Pitas com hambúrgueres de feijão vermelho e molho tahini",
       "steps": [
         "Misturar as sementes de chia com 120 ml de bebida de soja e deixar hidratar.",
-        "Triturar os feijões vermelhos escorridos, a cebola, o alho, os flocos de aveia, as sementes de chia hidratadas, os cominhos, o pimentão doce, o sal e a pimenta, depois formar 8 galettes.",
-        "Dourar as galettes no azeite quente durante 4 minutos de cada lado.",
+        "Triturar os feijões vermelhos escorridos, a cebola, o alho, os flocos de aveia, as sementes de chia hidratadas, os cominhos, o pimentão doce, o sal e a pimenta, depois formar 8 hambúrgueres.",
+        "Dourar os hambúrgueres no azeite quente durante 4 minutos de cada lado.",
         "Misturar o tahini, o sumo do limão, a salsa picada e o resto da bebida de soja até obter um molho homogéneo.",
-        "Rechear as pitas mornas com as galettes, o tomate cortado, a alface fatiada e o molho tahini."
+        "Rechear as pitas mornas com os hambúrgueres, o tomate cortado, a alface fatiada e o molho tahini."
       ]
     },
     "socca-poivrons-oignons": {
@@ -3572,7 +3572,7 @@
         "Cortar o tofu em cubos e dourá‑lo no óleo de sésamo durante 8 minutos.",
         "Saltear o alho, o gengibre fresco ralado e os cogumelos de Paris fatiados durante 5 minutos, depois adicionar o molho de soja.",
         "Levar a água a ferver com os cubos de caldo, depois cozinhar a massa chinesa durante 4 minutos.",
-        "Distribuir a massa e o espinafre fresco nas tigelas, verter o caldo e decorar com o tofu, os cogumelos, o cebolinho fatiado e as sementes de sésamo."
+        "Distribuir a massa e os espinafres nas tigelas, verter o caldo e decorar com o tofu, os cogumelos, a cebola nova fatiada e as sementes de sésamo."
       ]
     },
     "bibimbap-legumes-tofu-croustillant": {
@@ -3582,7 +3582,7 @@
         "Cortar a cenoura e a curgete em juliana e salteá‑las separadamente num fio de óleo de sésamo durante 3 minutos cada.",
         "Branquear os germes de feijão mungo e o espinafre fresco durante 1 minuto, depois temperá‑los com metade do molho de soja, o alho esmagado e as sementes de sésamo.",
         "Dourar o tofu em cubos e os cogumelos de Paris fatiados com a malagueta e o resto do molho de soja durante 6 minutos.",
-        "Dispor o arroz nas tigelas com os legumes, o tofu e o cebolinho fatiado."
+        "Dispor o arroz nas tigelas com os legumes, o tofu e a cebola nova fatiada."
       ]
     },
     "spaghettis-lentilles-corail-basilic": {
@@ -3599,7 +3599,7 @@
       "steps": [
         "Misturar a harissa, o azeite, o alho esmagado, o sumo do limão e o sal numa tigela.",
         "Adicionar os camarões, a curgete e os pimentos cortados em pedaços, depois marinar 10 minutos.",
-        "Enferrar os ingredientes alternadamente nas espetadas e dispor na placa do forno.",
+        "Enfiar os ingredientes alternadamente em espetos e dispor no tabuleiro do forno.",
         "Levar ao forno durante 8 minutos, virando as espetadas a meio da cozedura, até os camarões ficarem rosados."
       ]
     },
@@ -3633,7 +3633,7 @@
       ]
     },
     "cabillaud-wok-gingembre-germes-soja": {
-      "title": "Wok de bacalhau com gengibre fresco e germes de feijão mungo",
+      "title": "Wok de bacalhau fresco com gengibre fresco e germes de feijão mungo",
       "steps": [
         "Cozinhar o arroz em duas vezes o seu volume de água salgada até absorção completa, depois cobrir e reservar.",
         "Cortar o lombo de bacalhau fresco em pedaços grandes, fatiar a cebola nova e o gengibre fresco, esmagar o alho.",
@@ -3646,10 +3646,10 @@
       "title": "Hambúrgueres de salmão, pepino e molho de iogurte",
       "steps": [
         "Picar finamente o salmão à faca, depois misturá‑lo com o ovo batido, o pão ralado, o cebolinho picado, o sal e a pimenta.",
-        "Formar quatro galettes e deixá‑las repousar no frio durante 15 minutos.",
-        "Cozinhar as galettes em óleo de girassol quente durante 8 minutos virando‑as, até ficarem douradas e bem cozinhadas por dentro.",
+        "Formar quatro hambúrgueres e deixá-los repousar no frio durante 15 minutos.",
+        "Cozinhar os hambúrgueres em óleo de girassol quente durante 8 minutos, virando-os, até ficarem dourados e bem cozinhados por dentro.",
         "Ralar o pepino, misturá‑lo ao iogurte natural com o sumo do limão e temperar o molho.",
-        "Tostar os pães de hambúrguer, recheá‑los com alface, rodelas de tomate, uma galette e o molho, depois fechar."
+        "Tostar os pães de hambúrguer, recheá-los com alface, rodelas de tomate, um hambúrguer de salmão e o molho, depois fechar."
       ]
     },
     "tortillas-saumon-fume-fromage-blanc": {
@@ -3662,7 +3662,7 @@
       ]
     },
     "rillettes-thon-ciboulette-toasts": {
-      "title": "Rillettes de atum em conserva com cebolinho e tostas de pão de forma",
+      "title": "Rillettes de atum com cebolinho e tostas de pão de forma",
       "steps": [
         "Escorrer o atum em conserva e esmagá-lo com um garfo com a manteiga amolecida.",
         "Adicionar as natas espessas, o sumo do limão, o cebolinho picado e a pimenta, depois misturar até obter uma textura homogénea.",
@@ -3683,13 +3683,13 @@
       "title": "Camarões salteados com chouriço, tomate cereja e salsa",
       "steps": [
         "Cortar o chouriço em rodelas e saltear no azeite durante 3 minutos para libertar os aromas.",
-        "Adicionar o alho esmagado, a malagueta e as tomates cereja cortadas ao meio, depois cozinhar 4 minutos.",
+        "Adicionar o alho esmagado, a malagueta e os tomates cereja cortados ao meio, depois cozinhar 4 minutos.",
         "Adicionar os camarões, salgar e apimentar, depois cozinhar 3 minutos até ficarem rosados.",
         "Polvilhar com salsa picada e servir com a baguete cortada em fatias para molhar."
       ]
     },
     "pitas-cabillaud-croustillant-citron": {
-      "title": "Pães pita com bacalhau crocante, alface e molho de limão",
+      "title": "Pães pita com bacalhau fresco crocante, alface e molho de limão",
       "steps": [
         "Cortar o bacalhau em palitos, depois passá‑los pela farinha, pelo ovo batido e pelo pão ralado misturado com o pimentão doce.",
         "Aquecer o óleo de girassol numa frigideira e dourar os palitos 3 minutos de cada lado.",
@@ -3708,7 +3708,7 @@
       ]
     },
     "goulasch-hongrois-boeuf-paprika": {
-      "title": "Goulash húngaro de carne de vaca para estufar e pimentão doce",
+      "title": "Goulash húngaro de carne de vaca com pimentão doce",
       "steps": [
         "Cortar a carne de vaca para estufar em cubos grandes, fatiar as cebolas e cortar o pimento em tiras.",
         "Dourar a carne no azeite 5 min, depois adicionar as cebolas e o alho e cozinhar 5 min.",
@@ -3721,14 +3721,14 @@
       "title": "Salada de bulgur com salmão fumado, pepino e cebolinho",
       "steps": [
         "Verter água a ferver temperada com sal sobre o bulgur, cobrir e deixar hidratar até absorver completamente.",
-        "Cortar o pepino e as tomates cereja em cubos, depois picar finamente o cebolinho.",
+        "Cortar o pepino e os tomates cereja em cubos, depois picar finamente o cebolinho.",
         "Cortar o salmão fumado em tiras finas.",
         "Misturar o sumo do limão, o azeite, o sal e a pimenta, depois temperar o bulgur já frio.",
         "Adicionar os legumes, o salmão e o cebolinho ao bulgur, misturar delicadamente e servir fresco."
       ]
     },
     "salade-thai-vermicelles-poulet-cacahuetes": {
-      "title": "Salada tailandesa de massa de arroz com peito de frango e amendoins",
+      "title": "Salada tailandesa de massa de arroz com frango e amendoins",
       "steps": [
         "Mergulhar a massa de arroz numa panela grande com água a ferver fora do lume durante 5 minutos, depois escorrer e enxaguar com água fria.",
         "Cortar o peito de frango em tiras finas e dourar no óleo de girassol em lume forte durante 6 minutos.",
@@ -3748,7 +3748,7 @@
       ]
     },
     "salade-pates-poulet-curry-pomme-raisins": {
-      "title": "Salada de massa com peito de frango, caril, maçã e uvas passas",
+      "title": "Salada de massa com frango, caril, maçã e uvas passas",
       "steps": [
         "Cozinhe a massa numa panela grande com água a ferver e sal pelo tempo indicado na embalagem, depois enxague-a com água fria.",
         "Corte o peito de frango em cubos e sele-o no azeite com o caril durante 8 minutos em lume médio.",
@@ -3762,7 +3762,7 @@
       "steps": [
         "Salteie o bacon em cubos numa frigideira seca durante 5 minutos, até ficar dourado e crocante.",
         "Parta grosseiramente as nozes e corte o queijo Comté em lâminas finas.",
-        "Corte as endívias em troncos e a pêra em fatias finas.",
+        "Corte as endívias em pedaços e a pêra em fatias finas.",
         "Prepare a vinagreta com a mostarda, o vinagre, o mel, o azeite, o sal e a pimenta.",
         "Monte as endívias, a pêra, o queijo Comté, as nozes e o bacon ainda morno e regue com a vinagreta."
       ]
@@ -3772,7 +3772,7 @@
       "steps": [
         "Tempere o rumsteak com sal e pimenta e sele-o em azeite bem quente durante 3 minutos de cada lado.",
         "Deixe a carne repousar fora do lume, coberta com papel de alumínio, durante 5 minutos.",
-        "Lave e corte os rabanetes em quartos, corte as tomates cereja ao meio e fatie o cebolinho.",
+        "Lave os rabanetes e corte-os em quartos, corte os tomates cereja ao meio e fatie a cebola nova.",
         "Prepare a vinagreta com a mostarda, o vinagre, o restante azeite e a salsa picada.",
         "Separe as folhas de alface, disponha-as nos pratos com os legumes, fatie finamente a carne e regue com a vinagreta."
       ]
@@ -3798,9 +3798,9 @@
       ]
     },
     "soupe-boulettes-dinde-boulgour": {
-      "title": "Sopa de almôndegas de bife de peru com bulgur e legumes",
+      "title": "Sopa de almôndegas de peru com bulgur e legumes",
       "steps": [
-        "Picar finamente o bife de peru, fatiar a cebola, cortar a cenoura e a curgete em pequenos cubos. Fazer inchar o bulgur numa taça com água quente.",
+        "Picar finamente o bife de peru, fatiar a cebola, cortar a cenoura e a curgete em pequenos cubos. Deixar o bulgur hidratar numa taça com água quente.",
         "Misturar a carne de peru picada, o bulgur escorrido, o ovo, o pão ralado, metade da salsa picada, o sal e a pimenta, depois formar pequenas almôndegas.",
         "Levar a ferver suavemente 1,5 litro de água com os caldos, o concentrado de tomate, a cenoura e a cebola, depois adicionar as almôndegas e cozer 10 minutos.",
         "Adicionar a curgete e as ervas da Provença, cozer 5 minutos em lume brando.",
@@ -3808,7 +3808,7 @@
       ]
     },
     "soupe-tortilla-poulet-mais-avocat": {
-      "title": "Sopa de tortilha com peito de frango, milho e abacate",
+      "title": "Sopa de tortilha com frango, milho e abacate",
       "steps": [
         "Cortar o peito de frango em tiras finas, fatiar a cebola, picar o alho e cortar as tortilhas em tiras.",
         "Dourar as tiras de frango no óleo com a cebola e o alho durante 5 minutos, depois adicionar os cominhos e o pimentão doce.",
@@ -3822,7 +3822,7 @@
       "steps": [
         "Mergulhar os ovos em água a ferver durante 6 minutos, depois arrefecer em água fria e descascar.",
         "Saltear o alho picado, o gengibre ralado e os cogumelos fatiados no óleo de sésamo durante 5 minutos.",
-        "Verter 1,5 litro de água, os caldos e o molho de soja, levar a ferver, adicionar o cebolinho fatiado e o espinafre, cozer 3 minutos.",
+        "Verter 1,5 litro de água, os caldos e o molho de soja, levar a ferver, adicionar a cebola nova fatiada e os espinafres, cozer 3 minutos.",
         "Adicionar a massa chinesa e cozer cerca de 4 minutos conforme o tempo indicado na embalagem.",
         "Cortar os ovos ao meio, distribuir pelas tigelas com a sopa e polvilhar com sementes de sésamo."
       ]
@@ -3830,9 +3830,9 @@
     "soupe-gnocchi-pesto-haricots-verts": {
       "title": "Sopa de gnocchi com pesto, feijão-verde e tomate cereja",
       "steps": [
-        "Fatiar a cebola, cortar a curgete em cubos, cortar os feijões-verdes em pedaços e cortar os tomates-cereja ao meio.",
+        "Fatiar a cebola, cortar a curgete em cubos, o feijão-verde em pedaços e os tomates-cereja ao meio.",
         "Refogar a cebola e o alho picado no azeite durante 4 minutos.",
-        "Verter 1,5 litro de água com os caldos, levar a ferver, adicionar os feijões-verdes e a curgete e cozer 8 minutos.",
+        "Verter 1,5 litro de água com os caldos, levar a ferver, adicionar o feijão-verde e a curgete e cozer 8 minutos.",
         "Adicionar os gnocchi e os tomates-cereja e cozer 3 minutos, até os gnocchi subirem à superfície.",
         "Retirar do lume, incorporar o pesto, temperar com sal e pimenta e servir com o parmesão ralado."
       ]
@@ -3967,7 +3967,7 @@
       "title": "Rillettes de sardinhas com limão e cebolinho",
       "steps": [
         "Esmague com um garfo as sardinhas em conserva escorridas com a manteiga amolecida e o sumo do limão.",
-        "Adicione o cebolinho picado, salgue ligeiramente, pimente e misture.",
+        "Adicione o cebolinho picado, salgue ligeiramente, tempere com pimenta e misture.",
         "Reserve no frio para deixar os sabores desenvolverem-se.",
         "Sirva sobre fatias finas ou numa tigela com uma ponta de limão."
       ]
@@ -4002,7 +4002,7 @@
       "title": "Panquecas de curgetes, feta e hortelã",
       "steps": [
         "Rale as curgetes, salgue-as e deixe-as desidratar 10 minutos numa peneira.",
-        "Esprema as curgetes num pano, depois misture com os ovos, a farinha, o fermento em pó, a hortelã picada e a feta esfarelada. Pimente.",
+        "Esprema as curgetes num pano, depois misture com os ovos, a farinha, o fermento em pó, a hortelã picada e a feta esfarelada. Tempere com pimenta.",
         "Frite colheradas da massa no óleo de girassol quente, 3 minutos de cada lado.",
         "Escorra sobre papel absorvente e sirva morno."
       ]
@@ -4020,8 +4020,8 @@
     "bouchees-quinoa-chevre-carotte": {
       "title": "Bolinhos de quinoa, cenoura e queijo de cabra no forno",
       "steps": [
-        "Cozinhar o quinoa em 300 ml de água salgada durante 15 minutos, depois escorrer.",
-        "Ralar as cenouras e misturar com o quinoa morno juntamente com os ovos batidos, o queijo de cabra esfarelado, o pão ralado, os cominhos e a pimenta.",
+        "Cozinhar a quinoa em 300 ml de água salgada durante 15 minutos, depois escorrer.",
+        "Ralar as cenouras e misturar com a quinoa morna juntamente com os ovos batidos, o queijo de cabra esfarelado, o pão ralado, os cominhos e a pimenta.",
         "Formar 16 bolas, pincelar com azeite e dispor numa assadeira forrada com papel vegetal.",
         "Levar ao forno a 200 °C durante 20 minutos, virando os bolinhos a meio do tempo de cozedura."
       ]
@@ -4029,7 +4029,7 @@
     "tartinade-patate-douce-tahini": {
       "title": "Pasta de batata-doce assada com tahini",
       "steps": [
-        "Pré-aquecer o forno a 200 °C, cortar as batatas-doce ao meio, untá-las com 1 cs de azeite e colocar com a polpa virada para baixo.",
+        "Pré-aquecer o forno a 200 °C, cortar as batatas-doces ao meio, untá-las com 1 colher de sopa de azeite e colocar com a polpa virada para baixo.",
         "Assar durante 40 minutos até a polpa ficar macia, depois retirar a polpa com uma colher.",
         "Triturar a polpa com o tahini, o sumo do limão, o alho descascado, o pimentão doce, o sal, a pimenta e a segunda colher de azeite.",
         "Servir morna ou fria."
@@ -4040,7 +4040,7 @@
       "steps": [
         "Picar grosseiramente os camarões descascados e cortá-los em pedaços pequenos.",
         "Misturar a farinha, o ovo, o leite, a raspa e o sumo da lima, o coco ralado, o gengibre fresco ralado, a malagueta, o sal e os camarões.",
-        "Formar pequenas bolinhas com a colher e fritá-las em óleo de girassol quente, 2 minutos por cada lado.",
+        "Formar pequenos bolinhos achatados com a colher e fritá-los em óleo de girassol quente, 2 minutos por cada lado.",
         "Escorrer sobre papel absorvente e servir de imediato."
       ]
     },
@@ -4063,7 +4063,7 @@
       ]
     },
     "far-breton-pruneaux": {
-      "title": "Far breton com ameixas secas sem caroço",
+      "title": "Far breton com ameixas secas",
       "steps": [
         "Pré-aquecer o forno a 180 °C e untar um prato de tarte com manteiga.",
         "Bater os ovos com o açúcar, adicionar a farinha e o açúcar baunilhado, depois verter o leite aos poucos, mexendo.",
@@ -4092,7 +4092,7 @@
     "brownies-aux-noix": {
       "title": "Brownies com nozes",
       "steps": [
-        "Pré-aqueça o forno a 170 °C e unte uma forma quadrada.",
+        "Pré-aqueça o forno a 170 °C e forre uma forma quadrada.",
         "Derreta o chocolate e a manteiga em banho-maria, depois deixe arrefecer um pouco.",
         "Adicione o açúcar e os ovos um a um, depois a farinha, o cacau em pó e as nozes picadas.",
         "Verta a massa na forma e cozinhe 25 minutos, até o centro ficar ainda ligeiramente húmido. Deixe arrefecer antes de cortar em quadrados."
@@ -4103,7 +4103,7 @@
       "steps": [
         "Aqueça o leite com a manteiga e o açúcar em lume médio.",
         "Verta a sêmola em chuva mexendo, junte as uvas passas e deixe engrossar.",
-        "Retire do fogo e aromatize com a água de flor de laranjeira.",
+        "Fora do lume, aromatize com a água de flor de laranjeira.",
         "Distribua em taças e deixe arrefecer no frio."
       ]
     },
@@ -4112,7 +4112,7 @@
       "steps": [
         "Separe as claras das gemas de ovo.",
         "Bata as claras em castelo com 90 g de açúcar, depois molde bolas com a ajuda de uma colher.",
-        "Aqueça o leite numa panela grande até ferver ligeiramente e poche as bolas de suspiro 1 minuto de cada lado. Retire e reserve.",
+        "Aqueça o leite numa panela grande até ferver ligeiramente e escalfe as bolas de suspiro 1 minuto de cada lado. Retire e reserve.",
         "Bata as gemas com o resto do açúcar e o açúcar baunilhado, verta o leite de cozedura morno e cozinhe em lume brando mexendo até o creme cobrir a colher.",
         "Verta o creme inglês nas taças, coloque as ilhas e reserve no frio."
       ]
@@ -4133,7 +4133,7 @@
         "Juntar os ovos e o leite até obter uma massa lisa, depois deixá-la repousar.",
         "Descascar as maçãs, cortá-las em rodelas finas e mergulhá-las na massa.",
         "Fritar as rodelas em óleo aquecido a 170 °C aproximadamente, 3 minutos por lado.",
-        "Escorrer sobre papel absorvente e envolver os bolinhos no restante do açúcar."
+        "Escorrer sobre papel absorvente e envolver as rodelas no restante açúcar."
       ]
     },
     "tarte-chocolat-framboises": {
@@ -4194,7 +4194,7 @@
     "carpaccio-ananas-citron-vert-menthe": {
       "title": "Carpaccio de ananás com lima e hortelã",
       "steps": [
-        "Descasque o ananás, retire o coração e corte a polpa em lâminas muito finas.",
+        "Descasque o ananás, retire o centro e corte a polpa em lâminas muito finas.",
         "Esprema as limas para obter o sumo.",
         "Disponha as fatias de ananás em círculo num grande prato, polvilhe com o açúcar e regue com o sumo de lima.",
         "Pique a hortelã, espalhe sobre o carpaccio e deixe marinar 30 minutos no frigorífico."
@@ -4240,8 +4240,8 @@
       "title": "Casquinhas de chocolate preto com frutos secos",
       "steps": [
         "Derreter o chocolate preto partido em pedaços em banho-maria em lume brando.",
-        "Espalhar o chocolate derretido em camada de cerca de 5 mm sobre uma folha forrada com papel vegetal.",
-        "Picar grosseiramente os alperces secos e os pistácios descascados, depois polvilhar com as amêndoas laminadas e as uvas passas.",
+        "Espalhar o chocolate derretido numa camada de cerca de 5 mm sobre um tabuleiro forrado com papel vegetal.",
+        "Picar grosseiramente os alperces secos e os pistácios e espalhá-los sobre o chocolate com as amêndoas laminadas e as uvas passas.",
         "Deixar as casquinhas solidificarem no frio durante 30 minutos antes de as quebrar em pedaços."
       ]
     },
@@ -4258,7 +4258,7 @@
     "nice-cream-banane-cacao": {
       "title": "Nice cream de banana, cacau e manteiga de amendoim",
       "steps": [
-        "Descascar as bananas, cortá-las em rodelas e congelá-las 2 horas sobre uma folha forrada com papel vegetal.",
+        "Descascar as bananas, cortá-las em rodelas e congelá-las 2 horas num tabuleiro forrado com papel vegetal.",
         "Triturar as rodelas de banana congeladas com o cacau, o mel e o leite de coco até obter uma textura de gelado.",
         "Servir imediatamente acrescentando uma colher de manteiga de amendoim em cada porção."
       ]
@@ -4372,7 +4372,7 @@
         "Cortar a carne em cubos e cozê-la em lume brando 40 minutos em 1 litro de água com sal, com a cebola fatiada e o alho.",
         "Aparar os quiabos, cortar metade em rodelas e picar finamente o resto.",
         "Juntar os quiabos, a malagueta inteira e o peixe em pedaços e cozinhar 15 minutos, mexendo até o molho ficar espesso.",
-        "Deitar o azeite de dendê e deixar cozinhar mais 10 minutos em lume brando.",
+        "Deitar o óleo de palma e deixar cozinhar mais 10 minutos em lume brando.",
         "Cozer o arroz e servir com o molho bem quente."
       ]
     },
@@ -4445,12 +4445,12 @@
       ]
     },
     "dibi-agneau-oignons-moutarde": {
-      "title": "Dibi de borrego grelhado com cebola de mostarda",
+      "title": "Dibi de borrego grelhado com cebola com mostarda",
       "steps": [
         "Esfregar as costeletas com o sal, a pimenta e a malagueta e deixá-las repousar 30 minutos.",
         "Grelhar as costeletas 4 a 5 minutos de cada lado numa chapa muito quente ou no churrasco.",
         "Misturar a cebola cortada muito fina com a mostarda, o sumo da lima, o óleo e uma pitada de sal.",
-        "Servir o borrego bem grelhado com a cebola de mostarda e a baguete."
+        "Servir o borrego bem grelhado com a cebola com mostarda e a baguete."
       ]
     },
     "poisson-braise-senegalais-sauce-oignon": {
@@ -4521,7 +4521,7 @@
       "title": "Queijo fresco caseiro com alho e ervas aromáticas",
       "steps": [
         "Verter o queijo fresco batido num pano limpo colocado sobre um passador e deixá-lo escorrer 12 horas no frigorífico, até ficar espesso e fácil de barrar.",
-        "Picar muito finamente o alho, a cebolinha e a salsa.",
+        "Picar muito finamente o alho, o cebolinho e a salsa.",
         "Misturar o queijo escorrido com o alho, as ervas, o sal e a pimenta.",
         "Deixar repousar 2 horas no frigorífico para os aromas se desenvolverem e conservar depois num recipiente fechado."
       ]
@@ -4539,7 +4539,7 @@
     "ricotta-maison": {
       "title": "Ricota caseira",
       "steps": [
-        "Aquecer o leite, o natas e o sal num tacho de fundo grosso até 85 °C, mexendo de vez em quando para o leite não pegar.",
+        "Aquecer o leite, as natas e o sal num tacho de fundo grosso até 85 °C, mexendo de vez em quando para o leite não pegar.",
         "Retirar do lume, juntar o vinagre, mexer uma única vez com cuidado e deixar repousar 10 minutos sem mexer: formam-se flocos à superfície.",
         "Retirar os flocos com uma escumadeira e colocá-los num escorredor forrado com um pano limpo; escorrer 20 minutos consoante a firmeza desejada.",
         "Deixar arrefecer e conservar no frigorífico num recipiente fechado."
@@ -4577,8 +4577,8 @@
       "title": "Salsichas de porco caseiras enchidas em tripa",
       "steps": [
         "Cortar em cubos o pescoço e a barriga de porco, deixá-los 30 minutos no congelador para ficarem bem frios e picá-los com um disco médio.",
-        "Misturar a carne picada com o sal, a pimenta, a noz-moscada e o alho descascado e esmagado, amassando à mão até a massa ficar homogénea e pegajosa.",
-        "Deixar repousar 1 hora no frigorífico e provar uma bolinha de massa frita na frigideira para acertar o tempero.",
+        "Misturar a carne picada com o sal, a pimenta, a noz-moscada e o alho descascado e esmagado, amassando à mão até o preparado ficar homogéneo e pegajoso.",
+        "Deixar repousar 1 hora no frigorífico e provar uma bolinha do preparado, frita na frigideira, para acertar o tempero.",
         "Enxaguar a tripa de porco em água fria, enfiá-la no bico do enchedor, encher sem apertar demasiado e torcer a cada 12 cm para formar as salsichas.",
         "Picar as bolhas de ar com uma agulha, conservar 3 dias no frigorífico ou congelar e cozinhar até 70 °C no centro antes de servir."
       ]
@@ -4605,7 +4605,7 @@
     "foie-gras-mi-cuit-maison": {
       "title": "Foie gras mi-cuit caseiro em terrina",
       "steps": [
-        "Retirar o foie gras do frigorífico 1 hora antes para o temperar e separar com cuidado os dois lóbulos.",
+        "Retirar o foie gras do frigorífico 1 hora antes, para ficar à temperatura ambiente, e separar com cuidado os dois lóbulos.",
         "Retirar as veias afastando-as com a ponta de uma faca e temperar com o sal, a pimenta e o açúcar.",
         "Comprimir os lóbulos numa terrina, pressionando bem para evitar bolsas de ar.",
         "Cozinhar em banho-maria no forno a 100 °C durante 30 a 40 minutos, até atingir 55 °C no centro, medidos com uma sonda.",
@@ -4615,7 +4615,7 @@
     "terrine-campagne-maison": {
       "title": "Terrine de campo caseira",
       "steps": [
-        "Picar grosseiramente a pá de porco, a barriga e os fígados de aves com a cebola e o alho e misturar com o ovo, o sal, a pimenta, a noz-moscada e o tomilho.",
+        "Picar grosseiramente o cachaço de porco, a barriga e os fígados de aves com a cebola e o alho e misturar com o ovo, o sal, a pimenta, a noz-moscada e o tomilho.",
         "Comprimir a mistura numa forma de terrine, colocar o louro por cima e tapar.",
         "Cozer em banho-maria no forno a 160 °C durante 1 hora e 30 minutos, até o centro atingir 72 °C.",
         "Deixar arrefecer, prensar com um peso leve e reservar 24 horas no frigorífico antes de servir."
@@ -4658,7 +4658,7 @@
       ]
     },
     "pate-a-beignets-maison": {
-      "title": "Massa de sonhos e beignets caseira",
+      "title": "Massa de sonhos caseira",
       "steps": [
         "Misturar a farinha, o fermento em pó, o açúcar e o sal, fazer uma cova, partir os ovos e desfazer com o leite até obter uma massa lisa e sem grumos.",
         "Deixar a massa repousar 30 minutos à temperatura ambiente.",
@@ -4695,12 +4695,12 @@
       ]
     },
     "gnocchi-pommes-de-terre-maison": {
-      "title": "Nhoque de batata caseiro",
+      "title": "Gnocchi de batata caseiros",
       "steps": [
         "Cozer as batatas inteiras com a casca durante cerca de 35 minutos em água a ferver, até ficarem tenras.",
         "Descascá-las ainda quentes, passá-las pelo passador, deixar arrefecer 10 minutos e juntar a farinha, o ovo e metade do sal; misturar rapidamente até obter uma massa macia.",
         "Enrolar a massa em cordões de 2 cm de diâmetro, cortá-los em pedaços de 2 cm e marcá-los ligeiramente com um garfo.",
-        "Escaldar o nhoque em pequenas porções numa panela grande com água a ferver e o resto do sal e retirá-lo assim que subir à superfície, após cerca de 2 a 3 minutos."
+        "Escalfar os gnocchi em pequenas porções numa panela grande com água a ferver e o resto do sal e retirá-los assim que subirem à superfície, após cerca de 2 a 3 minutos."
       ]
     },
     "pate-a-gyoza-maison": {
@@ -4969,7 +4969,7 @@
       ]
     },
     "miso-maison": {
-      "title": "Missô caseiro fermentado durante vários meses",
+      "title": "Miso caseiro fermentado durante vários meses",
       "steps": [
         "Deixar 300 g de soja seca de molho durante 12 horas em água fria e escorrer.",
         "Cozer a soja 3 horas tapada em água a ferver suavemente (ou 1 hora na panela de pressão) até se esmagar facilmente entre dois dedos, escorrer guardando 150 ml da água de cozedura.",
@@ -6160,7 +6160,7 @@
         "Cortar as batatas em palitos, envolvê-las com o óleo, o colorau e o sal e assá-las 30 minutos a 220 °C virando a meio.",
         "Entretanto, fritar o bacon 4 minutos na frigideira e cortá-lo em pedaços.",
         "Juntar as batatas num prato de forno, polvilhar com cheddar ralado e bacon e voltar ao forno 3 minutos para derreter o queijo.",
-        "Guarnecer com colheradas de natas ácidas e cebolinho fatiado. Servir de imediato."
+        "Guarnecer com colheradas de natas ácidas e cebola nova fatiada. Servir de imediato."
       ]
     },
     "ailes-poulet-epicees-maison": {
@@ -6584,7 +6584,7 @@
       "title": "Vichyssoise (creme frio de alho-francês)",
       "steps": [
         "Usar só a parte branca e a verde tenra do alho-francês, lavá-lo bem e cortá-lo às rodelas. Descascar e picar a cebola, descascar as batatas e cortá-las em cubos.",
-        "Derreter a manteiga num tacho e alourar o alho-francês e a cebola 10 minutos em lume brando, sem ganharem cor.",
+        "Derreter a manteiga num tacho e suar o alho-francês e a cebola 10 minutos em lume brando, sem ganharem cor.",
         "Juntar as batatas, cobrir com 1 litro de água, esfarelar o cubo de caldo e cozer 25 minutos em lume brando.",
         "Triturar muito bem, juntar as natas, temperar com sal e pimenta e refrigerar pelo menos 3 horas.",
         "Servir bem frio em tigelas, polvilhado com cebolinho picado."
@@ -6897,7 +6897,7 @@
       ]
     },
     "gorditas-chorizo-pomme-de-terre": {
-      "title": "Gorditas, broas de milho recheadas com chouriço e batata",
+      "title": "Gorditas, tortilhas grossas de milho recheadas com chouriço e batata",
       "steps": [
         "Cozer as batatas descascadas e em cubos 15 minutos em água com sal e escorrê-las.",
         "Alourar o chouriço em cubinhos e metade da cebola picada 5 minutos numa frigideira, juntar as batatas e esmagá-las grosseiramente. Entretanto, preparar a salsa misturando o tomate em cubinhos, o resto da cebola, o piri-piri, metade dos coentros, o sumo da lima e uma pitada de sal.",
@@ -6969,7 +6969,7 @@
         "Cortar o frango em tiras finas e misturá-lo com 1 colher de sopa de molho de soja e o amido de milho.",
         "Cozer a massa 4 minutos em água a ferver, escorrê-la e passá-la por água fria. Misturar o resto do molho de soja com o molho de ostra, o açúcar e o óleo de sésamo.",
         "Aquecer o óleo de girassol num wok em lume forte e saltear o frango 3 minutos, depois retirá-lo. Saltear 1 minuto o alho e o gengibre picados com a cenoura em palitos.",
-        "Juntar a couve chinesa às tiras e saltear 2 minutos, voltar a pôr o frango, juntar a massa e o molho e saltear mais 2 minutos envolvendo bem. Servir de imediato polvilhado com cebolinho às rodelas."
+        "Juntar a couve chinesa às tiras e saltear 2 minutos, voltar a pôr o frango, juntar a massa e o molho e saltear mais 2 minutos envolvendo bem. Servir de imediato polvilhado com cebola nova picada."
       ]
     },
     "poulet-general-tso": {
@@ -6978,7 +6978,7 @@
         "Cozer o arroz. Desossar as coxas de frango, tirar a pele e cortar a carne em pedaços de 3 cm, depois misturá-los com o ovo, o sal e 3 colheres de sopa de amido de milho.",
         "Misturar o molho de soja, o vinagre preto, o vinho de Shaoxing, o molho hoisin, o açúcar, 1 colher de sopa de amido e 100 ml de água para preparar o molho.",
         "Aquecer o óleo a 175 °C, passar os pedaços de frango no resto do amido e fritá-los 5 minutos por fornada, até ficarem estaladiços. Escorrer.",
-        "Num wok com 2 colheres de sopa do óleo da fritura, saltear 30 segundos o alho e o gengibre picados com as malaguetas secas, deitar o molho e deixar engrossar 1 minuto. Juntar o frango, envolver rapidamente e servir sobre o arroz, polvilhado com cebolinho."
+        "Num wok com 2 colheres de sopa do óleo da fritura, saltear 30 segundos o alho e o gengibre picados com as malaguetas secas, deitar o molho e deixar engrossar 1 minuto. Juntar o frango, envolver rapidamente e servir sobre o arroz, polvilhado com cebola nova."
       ]
     },
     "xiaolongbao": {
@@ -7017,7 +7017,7 @@
         "Num tacho, aquecer o óleo de sésamo e alourar a carne de porco picada 3 minutos com o alho picado e a cebola às tiras. Juntar a malagueta coreana e o molho de soja e mexer 30 segundos sem deixar queimar.",
         "Deitar 800 ml de água e o dashi, levar a ferver e juntar a curgete em meias-luas e as amêijoas.",
         "Juntar o tofu, o mais macio possível, em pedaços grandes com uma colher e deixar ferver 8 minutos até as amêijoas abrirem. Provar e temperar com sal se necessário.",
-        "Partir os ovos à superfície do guisado, tapar 1 minuto fora do lume, polvilhar com cebolinho e servir bem quente, com o arroz à parte."
+        "Partir os ovos à superfície do guisado, tapar 1 minuto fora do lume, polvilhar com cebola nova e servir bem quente, com o arroz à parte."
       ]
     },
     "samgyetang-cuisses": {
@@ -7026,7 +7026,7 @@
         "Demolhar o arroz glutinoso 1 hora em água fria e escorrê-lo.",
         "Retirar o excesso de pele e gordura das coxas de frango e pô-las numa panela com o arroz glutinoso, os dentes de alho inteiros descascados, o gengibre às rodelas e as tâmaras sem caroço.",
         "Cobrir com 2,5 litros de água fria, levar a ferver escumando e cozinhar tapado em lume brando 1 hora e 10 minutos, até a carne se soltar do osso e o arroz engrossar ligeiramente o caldo.",
-        "Servir uma coxa por taça com o caldo, o arroz, o alho macio e as tâmaras, e pôr à parte o sal, a pimenta e o cebolinho picado para cada um temperar a gosto."
+        "Servir uma coxa por taça com o caldo, o arroz, o alho macio e as tâmaras, e pôr à parte o sal, a pimenta e a cebola nova picada para cada um temperar a gosto."
       ]
     },
     "bo-bun": {
@@ -7619,7 +7619,7 @@
       ]
     },
     "sirop-de-grenadine-maison": {
-      "title": "Xarope de groselha de romã caseiro (grenadine)",
+      "title": "Xarope de romã caseiro (grenadine)",
       "steps": [
         "Cortar as romãs ao meio e debulhá-las sobre uma taça batendo na casca com uma colher de pau, depois retirar as peles brancas.",
         "Triturar rapidamente os bagos e espremê-los num passador fino para recolher todo o sumo.",
@@ -8141,7 +8141,7 @@
       ]
     },
     "salade-mirabelles-prunes-figues": {
-      "title": "Salada de ameixas mirabelle, ameixas e figos",
+      "title": "Salada de ameixas mirabela, ameixas e figos",
       "steps": [
         "Lavar as ameixas mirabelle e as ameixas, tirar os caroços e cortar as ameixas em quartos.",
         "Cortar os figos em quartos.",
@@ -8159,7 +8159,7 @@
       ]
     },
     "salade-fruits-rouges-pasteque": {
-      "title": "Salada de frutas vermelhas e melancia",
+      "title": "Salada de frutos vermelhos e melancia",
       "steps": [
         "Cortar a melancia em cubos retirando as sementes.",
         "Cortar os morangos em quartos.",
@@ -8219,7 +8219,7 @@
     "cuisse-poulet": "Perna de frango",
     "boeuf-hache": "Carne de vaca picada",
     "boeuf-paleron": "Carne de vaca para estufar",
-    "porc-filet": "Lombo de porco",
+    "porc-filet": "Lombinho de porco",
     "saucisse": "Salsicha de porco",
     "lardons": "Bacon em cubos",
     "jambon-blanc": "Fiambre",
@@ -8308,7 +8308,7 @@
     "jus-orange": "Sumo de laranja",
     "citron-vert": "Lima",
     "ananas": "Ananás",
-    "oignon-nouveau": "Cebolinho",
+    "oignon-nouveau": "Cebola nova",
     "germes-soja": "Germes de feijão mungo",
     "boeuf-rumsteck": "Rumsteak de vaca",
     "abricot-sec": "Alperces secos",
@@ -8345,8 +8345,8 @@
     "vin-blanc": "Vinho branco seco",
     "vin-rouge": "Vinho tinto",
     "biere": "Cerveja loira",
-    "cidre": "Cidrão bruto",
-    "veau": "Carne de vitela salteada",
+    "cidre": "Sidra bruta",
+    "veau": "Carne de vitela para estufar",
     "lapin": "Coelho em pedaços",
     "cuisse-canard": "Coxa de pato",
     "porc-echine": "Cachaço de porco",
@@ -8356,7 +8356,7 @@
     "anchois": "Filetes de anchova",
     "truite": "Filete de truta",
     "maquereau": "Filete de cavala",
-    "haddock": "Haddock fumado",
+    "haddock": "Arinca fumada",
     "navet": "Nabo",
     "panais": "Cherovia",
     "fenouil": "Funcho",
@@ -8383,7 +8383,7 @@
     "artichaut": "Alcachofra",
     "asperge-verte": "Espargo verde",
     "bacon": "Bacon",
-    "boeuf-bavette": "Ponta de vaca",
+    "boeuf-bavette": "Aba de vaca",
     "beurre-demi-sel": "Manteiga meio-sal",
     "brie": "Queijo brie",
     "burrata": "Burrata",
@@ -8493,7 +8493,7 @@
     "tofu-fume": "Tofu fumado",
     "tomate-sechee": "Tomates secos",
     "vinaigre-balsamique": "Vinagre balsâmico",
-    "vinaigre-cidre": "Vinagre de cidra",
+    "vinaigre-cidre": "Vinagre de sidra",
     "yaourt-grec": "Iogurte grego",
     "gombo": "Quiabo",
     "niebe": "Feijão-frade",
@@ -8526,7 +8526,7 @@
     "pois-angole": "Feijão-guandu (em conserva)",
     "bicarbonate": "Bicarbonato de sódio",
     "frik": "Freekeh (trigo verde partido)",
-    "safran": "Açafrão (estigmas)",
+    "safran": "Açafrão (estigmas ou em pó)",
     "poulpe": "Polvo",
     "encre-seiche": "Tinta de choco",
     "pimientos-padron": "Pimentos de Padrón",
@@ -8553,10 +8553,10 @@
     "sumac": "Sumagre",
     "nori": "Folhas de nori",
     "mirin": "Mirin",
-    "pate-miso": "Pasta de missô",
+    "pate-miso": "Pasta de miso",
     "dashi": "Dashi em pó (caldo japonês)",
-    "udon": "Macarrão udon",
-    "soba": "Macarrão soba (trigo-sarraceno)",
+    "udon": "Massa udon",
+    "soba": "Massa soba (trigo-sarraceno)",
     "farine-riz-gluant": "Farinha de arroz glutinoso",
     "pate-azuki": "Pasta doce de feijão azuki (anko)",
     "kimchi": "Kimchi de couve",
@@ -8683,7 +8683,7 @@
     "pate-amande": "Maçapão",
     "pate-levee-feuilletee": "Massa folhada levedada (massa de croissant)",
     "cognac": "Conhaque",
-    "entrecote": "Entrecosto de vaca",
+    "entrecote": "Entrecôte de vaca",
     "escargots": "Caracóis em conserva (com conchas)",
     "graisse-canard": "Gordura de pato",
     "homard": "Lavagante",
@@ -8723,7 +8723,7 @@
     "oeufs-saumon": "Ovas de salmão",
     "boudin-blanc": "Salsicha branca",
     "cotechino": "Cotechino (enchido para cozer)",
-    "jambon-a-cuire": "Pernil curado para assar",
+    "jambon-a-cuire": "Presunto cru meio-sal para cozer",
     "jarret-porc": "Joelho de porco",
     "pied-porc": "Pé de porco",
     "tripes": "Dobrada de vaca",
@@ -8774,7 +8774,7 @@
     "cuisse-grenouille": "Coxa de rã",
     "saindoux": "Banha de porco",
     "urad-dal": "Urad dal descascado",
-    "mais-hominy": "Milho para canjica",
+    "mais-hominy": "Milho hominy",
     "chataigne-eau": "Castanha-d'água",
     "jacquier-vert": "Jaca verde",
     "fruit-a-pain": "Fruta-pão",

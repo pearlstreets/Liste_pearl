@@ -73,7 +73,7 @@ module.exports = [
         "Servir de imediato na frigideira, no centro da mesa, com pão rústico para molhar."
       ],
       "nl": [
-        "Kuymak, maisfondue met boter en draderige kaas van de Zwarte Zee",
+        "Kuymak, maïsfondue met boter en draderige kaas van de Zwarte Zee",
         "Smelt de boter in een hoge koekenpan en rooster de polenta er 3 minuten in op laag vuur, al roerend.",
         "Klop er beetje bij beetje 500 ml heet gezouten water door en laat 10 minuten op laag vuur garen, regelmatig roerend.",
         "Voeg de mozzarella in stukjes toe en roer 5 minuten onafgebroken tot de kaas gesmolten en draderig is en de boter naar boven komt.",

@@ -200,7 +200,7 @@ module.exports = [
       sv: ['Gumbo från Louisiana med kyckling, rökt korv och okra',
         'Fräs mjölet i oljan på medelsvag värme i 20 minuter under ständig omrörning tills du får en mörkbrun redning.',
         'Tillsätt hackad lök, paprika och selleri med vitlöken och fräs i 5 minuter.',
-        'Häll i 15 dl hett vatten med de smulade buljongtärningarna, tillsätt kycklingklubborna, den skivade korven, timjan, lagerbladen och chilin och låt sjuda i 45 minuter.',
+        "Häll i 15 dl hett vatten med de smulade buljongtärningarna, tillsätt kycklinglåren, den skivade korven, timjan, lagerbladen och chilin och låt sjuda i 45 minuter.",
         'Ta upp kycklingen, plocka köttet från benen, dra isär det och lägg tillbaka det i grytan med den skivade okran och koka i 15 minuter.',
         'Salta och servera gumbon över det kokta riset.'],
       ru: ['Гамбо по-луизиански с курицей, копчёной колбасой и бамией',

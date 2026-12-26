@@ -280,7 +280,7 @@ module.exports = [
       ],
       "nl": [
         "Colombiaanse arepa's gevuld met zwarte bonen, ei en kaas",
-        "Het voorgekookte maismeel mengen met het zout en 50 cl lauw water, 3 minuten kneden, 5 minuten laten rusten en 4 koeken van 1,5 cm dik vormen.",
+        "Het voorgekookte maïsmeel mengen met het zout en 50 cl lauw water, 3 minuten kneden, 5 minuten laten rusten en 4 koeken van 1,5 cm dik vormen.",
         "De arepa's 6 minuten per kant bakken in een ingevette pan op middelhoog vuur, tot ze goudbruin zijn en hol klinken.",
         "De eieren 3 minuten bakken in de rest van de olie en de zwarte bonen opwarmen met de tomaat in blokjes, de peper en de gehakte koriander.",
         "Elke arepa openen, vullen met bonen, een ei, plakjes mozzarella en avocado en meteen serveren."

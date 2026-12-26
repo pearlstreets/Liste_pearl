@@ -59,8 +59,8 @@ module.exports = [
         "Deitar colheradas de massa no óleo a 180 °C, fritar 4 minutos virando e escorrer."
       ],
       "nl": [
-        "Hush puppies, maisbeignets uit het zuiden van de VS",
-        "Meng maismeel, bloem, bakpoeder, suiker en zout.",
+        "Hush puppies, maïsbeignets uit het zuiden van de VS",
+        "Meng maïsmeel, bloem, bakpoeder, suiker en zout.",
         "Voeg ei, melk en zeer fijn gesnipperde ui toe en laat 10 minuten rusten.",
         "Schep lepels beslag in de olie van 180 °C, frituur 4 minuten onder keren en laat uitlekken."
       ],

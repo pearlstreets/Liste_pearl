@@ -82,7 +82,7 @@ module.exports = [
       ],
       "sv": [
         "Hackbraten, tysk köttfärslimpa med potatis och gröna bönor",
-        "Blanda nötfärs, ägg, hackad lök, ströbröd, senap, paprika, 1 tesked salt och peppar och forma en limpa på cirka 20 cm.",
+        "Blanda nötfärs, ägg, hackad lök, ströbröd, senap, paprikapulver, 1 tesked salt och peppar och forma en limpa på cirka 20 cm.",
         "Lägg köttfärslimpan i en form, ringla över oljan och grädda 45 minuter i 180 °C.",
         "Skala potatisen, skär den i bitar och koka den 20 minuter i kokande vatten med resten av saltet.",
         "Koka de gröna bönorna 8 minuter i kokande vatten och servera med skivad köttfärslimpa och potatisen."
@@ -355,7 +355,7 @@ module.exports = [
         "ต้มมันฝรั่งที่ปอกเปลือกในน้ำเดือดใส่เกลือ 20 นาที แล้วสะเด็ดน้ำ",
         "ปรุงเนื้อปลาเทราต์ด้วยเกลือและพริกไทย แล้วคลุกแป้งบาง ๆ",
         "ละลายเนยในกระทะ ทอดปลาเทราต์ด้านละ 3 นาที ระหว่างนั้นต้มถั่วแขกในน้ำเดือด 6 นาที",
-        "บีบน้ำมะนาวราดบนปลา โรยด้วยพาร์สลีย์สับ แล้วเสิร์ฟกับถั่วแขกและมันฝรั่ง"
+        "บีบน้ำเลมอนราดบนปลา โรยด้วยพาร์สลีย์สับ แล้วเสิร์ฟกับถั่วแขกและมันฝรั่ง"
       ]
     }
   },
@@ -470,7 +470,7 @@ module.exports = [
         "ชปาร์เกิลซุปเป ซุปหน่อไม้ฝรั่งเขียวกับมันฝรั่ง",
         "ตัดโคนหน่อไม้ฝรั่งทิ้ง เก็บปลายยอดไว้ แล้วผัดหัวหอมหั่นบางกับเนย 5 นาที",
         "ใส่ท่อนหน่อไม้ฝรั่ง มันฝรั่งหั่นเต๋า ก้อนซุป เกลือ และน้ำ 1 ลิตร ต้ม 20 นาที",
-        "ปั่นซุปกับครีมเฟรช ลูกจันทน์เทศ พริกไทย และน้ำมะนาวครึ่งผล",
+        "ปั่นซุปกับครีมเฟรช ลูกจันทน์เทศ พริกไทย และน้ำเลมอนครึ่งผล",
         "ใส่ปลายยอดที่เก็บไว้ ต้มอีก 4 นาที แล้วเสิร์ฟร้อน ๆ"
       ]
     }

@@ -68,7 +68,7 @@ module.exports = [
       "sv": [
         "Beans on toast, bönor i tomatsås på rostat bröd",
         "Fräs den hackade löken i olivoljan.",
-        "Tillsätt passerade tomater, farinsocker, worcestershiresås, paprika, salt och kokta vita bönor och låt sjuda i 15 minuter.",
+        "Tillsätt passerade tomater, farinsocker, worcestershiresås, paprikapulver, salt och kokta vita bönor och låt sjuda i 15 minuter.",
         "Rosta brödet, bred på smör och lägg på de varma bönorna."
       ],
       "ru": [

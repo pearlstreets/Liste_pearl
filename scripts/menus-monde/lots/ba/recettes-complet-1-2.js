@@ -63,7 +63,7 @@ module.exports = [
         'Kavla ut degen, skär den i rutor på 8 cm, fyll varje ruta, lyft hörnen så att det blir öppna små båtar och lägg dem i en form med 2 matskedar olja.',
         'Grädda i 20 minuter i 220 °C tills de är gyllene.',
         'Häll 3 dl hett saltat vatten i formen och grädda 10 minuter till.',
-        'Blanda yoghurten med den krossade vitlöken, bred över mantije och strö över paprika.'],
+        "Blanda yoghurten med den krossade vitlöken, bred över mantije och strö över paprikapulver."],
       ru: ['Мантие, запечённые пирожки с говядиной и йогуртом',
         'Замесите муку с яйцом, 1 чайной ложкой соли и примерно 150 мл воды в эластичное тесто и оставьте на 30 минут.',
         'Мелко нарубите лук и смешайте его с фаршем, оставшейся солью и перцем.',

@@ -186,7 +186,7 @@ module.exports = [
       "nl": [
         "Humitas, pakketjes van verse maïs met kaas",
         "Haal de bladeren van de kolven en bewaar ze, rasp of pureer de korrels.",
-        "Meng de maïs met gesmolten boter, eieren, maismeel, suiker, zout, bakpoeder en lente-ui.",
+        "Meng de maïs met gesmolten boter, eieren, maïsmeel, suiker, zout, bakpoeder en lente-ui.",
         "Vul de bladeren met het beslag en een staafje mozzarella en vouw dicht.",
         "Stoom de humitas 40 minuten."
       ],

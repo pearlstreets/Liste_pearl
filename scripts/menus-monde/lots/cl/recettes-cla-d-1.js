@@ -73,7 +73,7 @@ module.exports = [
       "sv": [
         "Curanto en olla, chilensk gryta med skaldjur och kött",
         "Skrubba blåmusslorna och skölj vongolen; kasta öppna skal som inte stänger sig.",
-        "Bryn kyckling och fläsk med lök, vitlök, paprika, salt och peppar.",
+        "Bryn kyckling och fläsk med lök, vitlök, paprikapulver, salt och peppar.",
         "Tillsätt korv, potatis, musslor och vitt vin, täck med kålblad och låt koka 50 minuter på svag värme under lock.",
         "Kontrollera att kycklingen är genomstekt, kasta oöppnade musslor och servera med buljongen."
       ],
@@ -192,7 +192,7 @@ module.exports = [
         "Chorrillana, chilensk pommestallrik med nötkött, korv, lök och ägg",
         "Skär potatisen till pommes, fritera cirka 15 minuter i oljan och salta.",
         "Fräs den skivade löken gyllene i lite olja i 15 minuter.",
-        "Stek strimlat nötkött och korvskivor på hög värme med oregano, paprika och peppar.",
+        "Stek strimlat nötkött och korvskivor på hög värme med oregano, paprikapulver och peppar.",
         "Stek äggen och lägg upp pommes, kött, lök och ägg på ett stort fat att dela."
       ],
       "ru": [

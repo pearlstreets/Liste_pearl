@@ -302,9 +302,9 @@ module.exports = [
         "Cobrir com o resto do cheddar, levar ao forno 25 minutos e polvilhar com coentros picados."
       ],
       "nl": [
-        "Southwest gevulde paprika met quinoa, zwarte bonen, mais en cheddar",
+        "Southwest gevulde paprika met quinoa, zwarte bonen, maïs en cheddar",
         "Kook de quinoa 15 minuten in 25 cl gezouten water en maak hem los met een vork. Verwarm de oven voor op 190 °C.",
-        "Fruit de gehakte ui 5 minuten in de olie, voeg de tomaten, de komijn, het paprikapoeder, de peper, de zwarte bonen en de mais toe en kook 5 minuten.",
+        "Fruit de gehakte ui 5 minuten in de olie, voeg de tomaten, de komijn, het paprikapoeder, de peper, de zwarte bonen en de maïs toe en kook 5 minuten.",
         "Meng met de quinoa en de helft van de geraspte cheddar, leg de gehalveerde en ontzaadde paprika in een schaal en vul ze met de vulling.",
         "Bedek met de rest van de cheddar, bak 25 minuten in de oven en bestrooi met gehakte koriander."
       ],

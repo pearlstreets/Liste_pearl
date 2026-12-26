@@ -60,10 +60,10 @@ module.exports = [
         "Servir em taças com o resto da cebola às rodelas, os rabanetes em fatias finas e o sumo de lima."
       ],
       "nl": [
-        "Groene pozole met kip, mais en pompoenpitten (lichte versie)",
+        "Groene pozole met kip, maïs en pompoenpitten (lichte versie)",
         "1,5 liter water met de kip, de helft van de ui, 2 teentjes knoflook en het zout zachtjes aan de kook brengen en 20 minuten garen. De kip eruit halen en uit elkaar trekken.",
         "De spinazie mixen met de pompoenpitten, de chilipeper, de koriander en 25 cl bouillon tot een groene saus.",
-        "De groene saus in de bouillon gieten, de mais en de uitgetrokken kip toevoegen en 20 minuten op laag vuur laten sudderen.",
+        "De groene saus in de bouillon gieten, de maïs en de uitgetrokken kip toevoegen en 20 minuten op laag vuur laten sudderen.",
         "Serveren in kommen met de rest van de gesneden ui, de dun gesneden radijsjes en het limoensap."
       ],
       "sv": [

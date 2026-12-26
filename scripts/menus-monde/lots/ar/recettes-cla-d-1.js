@@ -151,7 +151,7 @@ module.exports = [
         "Je zwei Kekse mit Dulce de Leche zusammensetzen und den Rand in Kokos wälzen."
       ],
       "es": [
-        "Alfajores de maicena argentinos",
+        "Alfajores argentinos de maicena con dulce de leche",
         "Batir la mantequilla y el azúcar, añadir los huevos y la ralladura de limón, y después la maicena, la harina y la levadura sin amasar demasiado.",
         "Envolver la masa y dejar reposar 30 minutos en la nevera.",
         "Estirar a 1 cm, cortar 36 discos de 4 cm y hornear 8 minutos a 180 °C sin que se doren.",
@@ -200,7 +200,7 @@ module.exports = [
         "两片一组夹入焦糖牛奶酱，边缘滚上椰蓉。"
       ],
       "ja": [
-        "アルフォホール（アルゼンチンのコーンスターチクッキーサンド）",
+        "アルファホール（アルゼンチンのコーンスターチクッキーサンド）",
         "バターと砂糖を混ぜ、卵とレモンの皮を加え、コーンスターチ、小麦粉、ベーキングパウダーをこねすぎずに混ぜます。",
         "生地を包んで冷蔵庫で30分休ませます。",
         "1cm厚に伸ばして直径4cmの円を36枚抜き、色づけずに180 °Cで8分焼きます。",

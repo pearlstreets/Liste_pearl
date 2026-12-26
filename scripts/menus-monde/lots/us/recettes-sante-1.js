@@ -410,7 +410,7 @@ module.exports = [
         "Abrir las patatas y servirlas con el filete y el brócoli."
       ],
       "it": [
-        "Steak house: controfiletto alla griglia, patata al forno e broccoli",
+        "Steak house: scamone alla griglia, patata al forno e broccoli",
         "Preriscaldare il forno a 200 °C, bucherellare le patate lavate, strofinarle con olio e metà del sale e cuocerle per 45 minuti.",
         "Tirare fuori la carne dal frigorifero 15 minuti prima e salarla con il resto del sale e il pepe.",
         "Cuocere le cimette di broccoli per 6 minuti a vapore o in acqua bollente e scolarle.",
@@ -562,8 +562,8 @@ module.exports = [
         "Tex-Mex gevulde zoete aardappelen met zwarte bonen, cheddar en skyr",
         "Verwarm de oven voor op 200 °C, prik de gewassen zoete aardappelen in en bak ze 45 minuten op een bakplaat tot ze zacht zijn.",
         "Meng de skyr met het limoensap en een snufje zout tot een frisse crème.",
-        "Verwarm de uitgelekte zwarte bonen en de mais 5 minuten in een pan met de komijn, het paprikapoeder, de rest van het zout en de peper.",
-        "Snijd de zoete aardappelen open, vul ze met bonen en mais, bestrooi met geraspte cheddar en bak 5 minuten om de kaas te laten smelten.",
+        "Verwarm de uitgelekte zwarte bonen en de maïs 5 minuten in een pan met de komijn, het paprikapoeder, de rest van het zout en de peper.",
+        "Snijd de zoete aardappelen open, vul ze met bonen en maïs, bestrooi met geraspte cheddar en bak 5 minuten om de kaas te laten smelten.",
         "Serveer met de skyrcrème en gehakte koriander."
       ],
       "sv": [

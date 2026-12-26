@@ -37,7 +37,7 @@ module.exports = [
         'Escorrê-los, abrir uma pequena fenda na borda com uma faca pontiaguda e introduzir com cuidado um ovo cru levemente salgado.',
         'Fechar a fenda com um pouco da massa reservada e voltar a fritar 3 minutos até o ovo coalhar, escorrer e servir de imediato.'],
       nl: ['Arepa de huevo, gefrituurde arepa gevuld met ei van de Caribische kust',
-        'Meng het voorgekookte maismeel met het zout, de suiker en ongeveer 380 ml lauw water, kneed tot een glad deeg en houd 2 eetlepels deeg apart.',
+        "Meng het voorgekookte maïsmeel met het zout, de suiker en ongeveer 380 ml lauw water, kneed tot een glad deeg en houd 2 eetlepels deeg apart.",
         'Vorm 4 schijven van 12 cm breed en 5 mm dik en frituur ze 3 tot 4 minuten in hete olie tot ze opzwellen en licht goudbruin zijn.',
         'Laat uitlekken, snijd met een puntig mes een kleine opening in de rand en laat er voorzichtig een rauw, licht gezouten ei in glijden.',
         'Sluit de opening met wat apart gehouden deeg en frituur nog 3 minuten tot het ei gestold is, laat uitlekken en serveer meteen.'],
@@ -144,7 +144,7 @@ module.exports = [
         'ปอกเปลือกมันยัม หั่นเต๋า ต้มในน้ำเกลือ 1.5 ลิตร 25 นาทีจนนุ่มมาก',
         'ผัดหอมใหญ่ ต้นหอม และกระเทียมสับกับน้ำมัน 6 นาที แล้วใส่ลงในซุป',
         'บดมันยัมบางส่วนในหม้อให้ซุปข้นขึ้น ใส่เฟต้าหั่นเต๋า คนและอุ่น 5 นาทีจนชีสเริ่มละลาย',
-        'บีบน้ำมะนาวเล็กน้อยแล้วเสิร์ฟร้อนๆ'],
+        "บีบน้ำเลมอนเล็กน้อยแล้วเสิร์ฟร้อนๆ"],
     },
   },
   {

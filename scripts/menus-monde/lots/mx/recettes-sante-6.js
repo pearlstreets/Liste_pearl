@@ -59,7 +59,7 @@ module.exports = [
         "Servir os ovos sobre as tortilhas com o coentro picado."
       ],
       "nl": [
-        "Huevos con chorizo, roerei met chorizo, tomaat en maistortilla's",
+        "Huevos con chorizo, roerei met chorizo, tomaat en maïstortilla's",
         "De chorizo in kleine blokjes snijden en 4 minuten bakken in een pan met de olie. De gesneden ui, de gehakte chilipeper en de tomatenblokjes toevoegen en 5 minuten bakken.",
         "De eieren losklopen met het zout, in de pan gieten en 3 minuten op laag vuur roeren tot ze romig zijn.",
         "De tortilla's droog verwarmen in een hete pan.",

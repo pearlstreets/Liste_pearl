@@ -103,8 +103,8 @@ module.exports = [
       ],
       "th": [
         "เมเนสตรา เด เบร์ดูรัส สตูว์ผักฤดูใบไม้ผลิกับแฮมดิบ",
-        "หั่นหัวหอมเป็นเส้น แครอทเป็นแว่น ถั่วฝักยาวเป็นท่อน แล้วหั่นกระเทียมและแฮมดิบละเอียด",
-        "ผัดหัวหอม กระเทียม และแฮมในน้ำมัน 5 นาที แล้วใส่แครอท ถั่วฝักยาว และหัวใจอาร์ติโชก",
+        "หั่นหัวหอมเป็นเส้น แครอทเป็นแว่น ถั่วแขกเป็นท่อน แล้วหั่นกระเทียมและแฮมดิบละเอียด",
+        "ผัดหัวหอม กระเทียม และแฮมในน้ำมัน 5 นาที แล้วใส่แครอท ถั่วแขก และหัวใจอาร์ติโชก",
         "เทไวน์ขาวและน้ำ 20 เซนติลิตร ปรุงเกลือและพริกไทย ปิดฝาเคี่ยว 20 นาที",
         "ใส่ถั่วลันเตา ต้มต่ออีก 8 นาที เสิร์ฟร้อนๆ"
       ]
@@ -399,7 +399,7 @@ module.exports = [
         "Op smaak brengen met zout en peper, het laurierblad verwijderen en heel heet serveren."
       ],
       "sv": [
-        "Lentejas estofadas, stuvade linser med grönsaker och paprika",
+        "Lentejas estofadas, stuvade linser med grönsaker och paprikapulver",
         "Skär löken, moroten och paprikan i små tärningar och pressa vitlöken.",
         "Fräs grönsakerna i 8 minuter i oljan med lagerbladet och tillsätt sedan paprikapulvret och tomaterna.",
         "Tillsätt de sköljda linserna och 1 liter vatten och låt sjuda i 30 minuter på låg värme tills linserna är mjuka.",
