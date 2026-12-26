@@ -10,19 +10,18 @@ final class LancementAnime: UIViewController {
   private let vert = UIColor(red: 0, green: 166 / 255, blue: 134 / 255, alpha: 1)
 
   // Déroulé (s).
-  private let depart = 0.12
-  private let trace = 1.15
-  private let bond = 0.28
-  private let fin = 2.15
+  private let trace = 0.85
+  private let bond = 0.24
+  private let fin = 1.45
   private let attenteMax = 12.0
 
   // Aliments : image, départ (s), place depuis le centre de l'anneau (part de la largeur libre et du rayon).
   private let aliments: [(String, Double, CGFloat, CGFloat)] = [
-    ("OuvertureCarotte", 0.38, -1.42, 1.1),
-    ("OuvertureTomate", 0.72, -1.12, -0.98),
-    ("OuvertureHaltere", 0.88, 0.12, -1.5),
-    ("OuvertureAvocat", 1.02, 1.22, -0.72),
-    ("OuvertureAubergine", 1.16, 1.12, 0.92),
+    ("OuvertureCarotte", 0.22, -1.42, 1.1),
+    ("OuvertureTomate", 0.44, -1.12, -0.98),
+    ("OuvertureHaltere", 0.58, 0.12, -1.5),
+    ("OuvertureAvocat", 0.72, 1.22, -0.72),
+    ("OuvertureAubergine", 0.86, 1.12, 0.92),
   ]
 
   private let logo = UIView()
@@ -83,7 +82,7 @@ final class LancementAnime: UIViewController {
     let pied = 488 * k
     let bout = 81 * k
     let centre = CGPoint(x: 29 * k, y: -120 * k)
-    let debut = CACurrentMediaTime() + depart
+    let debut = CACurrentMediaTime()
 
     let cadre = CALayer()
     cadre.position = centre
@@ -144,7 +143,7 @@ final class LancementAnime: UIViewController {
     cadre.addSublayer(perle)
     guard anime else { return }
 
-    let allure = CAMediaTimingFunction(controlPoints: 0.45, 0.1, 0.45, 1)
+    let allure = CAMediaTimingFunction(controlPoints: 0.25, 0.4, 0.45, 1)
     let encrage = CABasicAnimation(keyPath: "strokeEnd")
     encrage.fromValue = 0
     encrage.toValue = 1
@@ -162,15 +161,15 @@ final class LancementAnime: UIViewController {
     retour.duration = bond
     retour.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
     perle.add(retour, forKey: "retour")
-    let total = depart + trace + bond + 0.3
+    let total = trace + bond + 0.3
     let ici = { (s: Double) in NSNumber(value: s / total) }
     let rebond = CAKeyframeAnimation(keyPath: "transform.scale")
-    rebond.values = [0, 1.15, 0.8, 0.8, 1.35, 1, 0.84, 1.08, 1]
-    let p = depart + trace
+    rebond.values = [1, 0.8, 0.8, 1.35, 1, 0.84, 1.08, 1]
+    let p = trace
     rebond.keyTimes = [
-      0, ici(0.12), ici(0.24), ici(p), ici(p + bond / 2), ici(p + bond), ici(p + bond + 0.09), ici(p + bond + 0.19), 1,
+      0, ici(0.12), ici(p), ici(p + bond / 2), ici(p + bond), ici(p + bond + 0.09), ici(p + bond + 0.19), 1,
     ]
-    lancer(rebond, sur: perle, duree: total, a: debut - depart, allure: CAMediaTimingFunction(name: .linear))
+    lancer(rebond, sur: perle, duree: total, a: debut, allure: CAMediaTimingFunction(name: .linear))
     // Chargement plus long que le dessin : la perle respire en attendant.
     let souffle = CABasicAnimation(keyPath: "transform.scale")
     souffle.fromValue = 1
