@@ -1695,6 +1695,7 @@
       "title": "Min vecka",
       "thisWeek": "Denna vecka",
       "weekOf": "Vecka från {{date}}",
+      "mealsMissed": "måltider inte gjorda",
       "composing": "Sätter ihop din vecka...",
       "emptyTitle": "Din vecka väntar",
       "emptyText": "Vi sätter ihop varierade måltider utifrån ditt hushåll, budget och smak.",

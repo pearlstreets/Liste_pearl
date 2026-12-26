@@ -1695,6 +1695,7 @@
       "title": "我的一周",
       "thisWeek": "本周",
       "weekOf": "{{date}} 这一周",
+      "mealsMissed": "餐食未完成",
       "composing": "正在为您制定本周计划...",
       "emptyTitle": "您的周计划已准备好",
       "emptyText": "我们根据您的家庭、预算和口味制定多样化的餐食。",

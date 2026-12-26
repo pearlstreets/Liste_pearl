@@ -1695,6 +1695,7 @@
       "title": "Mijn week",
       "thisWeek": "Deze week",
       "weekOf": "Week van {{date}}",
+      "mealsMissed": "maaltijden niet gedaan",
       "composing": "Uw week wordt samengesteld...",
       "emptyTitle": "Uw week wacht op u",
       "emptyText": "We stellen gevarieerde maaltijden samen volgens uw gezin, budget en smaak.",

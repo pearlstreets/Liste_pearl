@@ -4,7 +4,7 @@ jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: 'Ionicons' }));
 jest.mock('../components/ui/marche', () => ({ MARCHE: {}, RAYON: {} }));
 jest.mock('../components/ui/apparence', () => ({ creerStyles: (f) => f() }));
 jest.mock('../components/menus/muscu/kit', () => ({ A: {}, MAX_FONT: 1.3, useRangeeSens: () => null }));
-const { repasDesCreneaux, rangeesRepas, repasTousFaits } = require('../lib/menus/bandeRepas');
+const { repasDesCreneaux, rangeesRepas, repasTousFaits, repasManques } = require('../lib/menus/bandeRepas');
 const { apportsDuJour } = require('../components/menus/semaine/ApportsJour');
 
 const midi = { key: '3-midi', recipeId: 'a' };
@@ -37,6 +37,18 @@ test('coche : seulement quand tous les repas cuisinés du jour sont faits', () =
   expect(repasTousFaits([libre], suivi(), d)).toBe(false);
   expect(repasTousFaits([midi], null, d)).toBe(false);
   expect(repasTousFaits([midi], suivi('menu:3-midi'), null)).toBe(false);
+});
+
+test('croix : jour passé dont les repas ne sont pas tous faits, jamais aujourd hui, à venir ou repas libre seul', () => {
+  const d = '2026-12-24';
+  expect(repasManques([midi, soir], suivi(), d, '2026-12-26')).toBe(true);
+  expect(repasManques([midi, soir], suivi('menu:3-midi'), d, '2026-12-26')).toBe(true);
+  expect(repasManques([midi, soir], suivi('menu:3-midi', 'menu:3-soir'), d, '2026-12-26')).toBe(false);
+  expect(repasManques([midi], suivi(), d, d)).toBe(false);
+  expect(repasManques([midi], suivi(), d, '2026-12-23')).toBe(false);
+  expect(repasManques([libre], suivi(), d, '2026-12-26')).toBe(false);
+  expect(repasManques([], suivi(), d, '2026-12-26')).toBe(false);
+  expect(repasManques([midi], null, d, '2026-12-26')).toBe(false);
 });
 
 test('apports : par personne, avec objectif, une ligne chacun jusqu a 4, total du foyer au-dela', () => {

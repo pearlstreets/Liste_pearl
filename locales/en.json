@@ -1695,6 +1695,7 @@
       "title": "My week",
       "thisWeek": "This week",
       "weekOf": "Week of {{date}}",
+      "mealsMissed": "meals not done",
       "composing": "Composing your week...",
       "emptyTitle": "Your week awaits",
       "emptyText": "We create varied meals according to your household, budget, and preferences.",

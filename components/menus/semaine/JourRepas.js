@@ -1,6 +1,7 @@
 // Jour de « Mes repas », même style que les jours de Sport (muscu/JourSemaine, demande du user du 24/12) :
 // capsule vert clair sur aujourd'hui seulement, rond vert fluo et couverts quand des repas sont prévus, coche quand
-// ils sont tous faits, petit point sans repas ; le nombre de repas est écrit dessous. Autre jour choisi = anneau.
+// ils sont tous faits, croix sur rond orange doux quand le jour est passé sans qu'ils le soient (demande du user du
+// 26/12), petit point sans repas ; le nombre de repas est écrit dessous. Autre jour choisi = anneau.
 import React, { memo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -8,7 +9,7 @@ import { MARCHE } from '../../ui/marche';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import { A, MAX_FONT } from '../muscu/kit';
 
-export default memo(function JourRepas({ d, label, nombre, a11y, fait, selected, today, alert, onPress }) {
+export default memo(function JourRepas({ d, label, nombre, a11y, fait, manque, selected, today, alert, onPress }) {
   const actif = selected || today;
   return (
     <TouchableOpacity
@@ -23,9 +24,11 @@ export default memo(function JourRepas({ d, label, nombre, a11y, fait, selected,
       <Text style={[s.nom, actif && s.nomActif]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
         {label}
       </Text>
-      <View style={[s.disque, fait ? s.fait : nombre > 0 ? s.prevu : null]}>
+      <View style={[s.disque, fait ? s.fait : manque ? s.manque : nombre > 0 ? s.prevu : null]}>
         {fait ? (
           <Ionicons name="checkmark" size={20} color={SOMBRE ? MARCHE.surAccent : '#FFFFFF'} />
+        ) : manque ? (
+          <Ionicons name="close" size={20} color={SOMBRE ? '#FFC88A' : '#7A4300'} />
         ) : nombre > 0 ? (
           <Ionicons name="restaurant" size={16} color={MARCHE.surAccent} />
         ) : (
@@ -56,6 +59,7 @@ const s = creerStyles(() => ({
   },
   prevu: { backgroundColor: MARCHE.accent },
   fait: { backgroundColor: A.green },
+  manque: { backgroundColor: SOMBRE ? '#3A2A12' : '#FFEBD2' },
   point: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: A.ring },
   anneau: {
     position: 'absolute',
