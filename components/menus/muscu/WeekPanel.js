@@ -499,6 +499,10 @@ export default function WeekPanel({
     setSel(i);
     setAppuiJour((n) => n + 1);
   };
+  const revenirAujourdhui = () => {
+    setSemVue(0);
+    choisirJour(0, todayIdx);
+  };
   const pills = Array.from({ length: 7 }, (_, i) => (
     <JourSemaine
       key={i}
@@ -944,10 +948,7 @@ export default function WeekPanel({
     const retour = !isToday ? (
       <LienHeros
         label={t('muscu.hero_backToday', "Revenir à aujourd'hui")}
-        onPress={() => {
-          setSemVue(0);
-          choisirJour(0, todayIdx);
-        }}
+        onPress={revenirAujourdhui}
         chevron="arrow-undo-outline"
       />
     ) : null;
@@ -1233,6 +1234,7 @@ export default function WeekPanel({
                     min={-SEMAINES_AVANT}
                     max={SEMAINES_APRES}
                     onChange={setSemVue}
+                    onRetour={revenirAujourdhui}
                     rendreJours={joursDe}
                     titre={
                       semVue === 0

@@ -50,7 +50,9 @@ test('accueil : bande défilable, compteur de la semaine affichée, retour à la
   expect(src).toContain('rendreJours={joursDe}');
   expect(src).toContain('const rattrapable = missed && !autre;');
   expect(src).toContain('const isToday = !autre && sel === todayIdx;');
+  expect(src).toContain('onRetour={revenirAujourdhui}');
   expect(lire('BandeSemaines.js')).toContain('pagingEnabled');
+  expect(lire('BandeSemaines.js')).toContain('if (!doigt.current) return;');
   expect(lire('CarteSemaine.js')).toContain('const compte = vue === null ? seances : vue;');
   expect(typeof exerciseById).toBe('function');
 });

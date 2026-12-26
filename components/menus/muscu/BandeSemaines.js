@@ -8,7 +8,7 @@ const ZONE = { top: 8, bottom: 8, left: 8, right: 8 };
 
 /**
  * Semaines de l'accueil Muscu, une par page (demande du user du 26/12) : on glisse les jours vers la gauche ou la
- * droite, ou on touche une flèche. Le titre dit la semaine affichée ; touché, il ramène à la semaine en cours.
+ * droite, ou on touche une flèche. Le titre dit la semaine affichée ; touché, il ramène à aujourd'hui (onRetour).
  * min, max : première et dernière semaine (0 = en cours) ; semaine : celle affichée ; rendreJours(k) : ses 7 jours.
  */
 export default function BandeSemaines({
@@ -16,6 +16,7 @@ export default function BandeSemaines({
   min,
   max,
   onChange,
+  onRetour,
   rendreJours,
   titre,
   retourLabel,
@@ -28,6 +29,8 @@ export default function BandeSemaines({
   const defile = useRef(null);
   // Page réellement à l'écran : évite de redéfiler vers la semaine que le doigt vient d'amener.
   const posee = useRef(semaine);
+  // Vrai pendant un glissement au doigt : l'arrêt d'un défilement lancé par une flèche ne change pas la semaine.
+  const doigt = useRef(false);
   const n = max - min + 1;
   const xDe = (k) => (inverse ? n - 1 - (k - min) : k - min) * largeur;
 
@@ -35,6 +38,7 @@ export default function BandeSemaines({
     if (!largeur || posee.current === semaine) return;
     const loin = Math.abs(posee.current - semaine) > 1;
     posee.current = semaine;
+    doigt.current = false;
     if (defile.current) defile.current.scrollTo({ x: xDe(semaine), y: 0, animated: !loin });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [semaine, largeur]);
@@ -43,6 +47,8 @@ export default function BandeSemaines({
     if (defile.current) defile.current.scrollTo({ x: xDe(semaine), y: 0, animated: false });
   };
   const arret = (e) => {
+    if (!doigt.current) return;
+    doigt.current = false;
     const p = Math.round(e.nativeEvent.contentOffset.x / Math.max(1, largeur));
     const k = Math.max(min, Math.min(max, min + (inverse ? n - 1 - p : p)));
     posee.current = k;
@@ -72,7 +78,7 @@ export default function BandeSemaines({
       <View style={[s.tete, rangee]}>
         {fleche(-1, 'chevron-back', avantLabel)}
         <TouchableOpacity
-          onPress={() => onChange(0)}
+          onPress={onRetour}
           disabled={semaine === 0}
           activeOpacity={0.7}
           hitSlop={ZONE}
@@ -99,6 +105,9 @@ export default function BandeSemaines({
             showsHorizontalScrollIndicator={false}
             contentOffset={{ x: xDe(semaine), y: 0 }}
             onContentSizeChange={poser}
+            onScrollBeginDrag={() => {
+              doigt.current = true;
+            }}
             onMomentumScrollEnd={arret}
             contentContainerStyle={rangee}
           >
