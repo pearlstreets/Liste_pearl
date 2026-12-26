@@ -1,0 +1,17 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "O Pearl List utiliza a câmara para fotografar a sua lista de compras escrita à mão ou ler o código de barras de um produto, por exemplo para o adicionar à sua lista ou consultar as suas calorias.",
+    "NSPhotoLibraryUsageDescription": "O Pearl List acede às suas fotos para importar uma imagem da galeria, por exemplo uma foto da sua lista de compras, de um produto a adicionar à lista ou uma foto de perfil.",
+    "NSLocationWhenInUseUsageDescription": "O Pearl List utiliza a sua localização para mostrar as lojas próximas e estimar os custos de entrega, por exemplo para encontrar lojas que entregam na sua morada.",
+    "NSMicrophoneUsageDescription": "O Pearl List utiliza o microfone apenas quando toca no botão de ditado, para adicionar artigos à sua lista por voz, por exemplo «2 maçãs e leite».",
+    "NSSpeechRecognitionUsageDescription": "O Pearl List transforma a sua voz em texto para adicionar artigos à sua lista de compras: por exemplo, dizer «2 maçãs e leite» adiciona dois artigos.",
+    "NSHealthShareUsageDescription": "O Pearl List lê no Apple Saúde os seus passos, sono, peso, gordura corporal, frequência cardíaca em repouso, treinos, distância percorrida a pé, água bebida e as calorias gastas registadas pelo seu relógio, para preencher automaticamente o seu acompanhamento do dia e ajustar as suas necessidades. Estes dados ficam no seu telefone e nunca são partilhados.",
+    "NSHealthUpdateUsageDescription": "O Pearl List adiciona ao Apple Saúde os seus treinos de musculação terminados (início, fim, duração), apenas se ativar esta opção.",
+    "NSCalendarsUsageDescription": "O Pearl List adiciona as refeições da sua semana a um calendário «Pearl List», por exemplo o almoço de segunda-feira às 12h30, e atualiza-as se alterar os seus menus.",
+    "NSCalendarsFullAccessUsageDescription": "O Pearl List adiciona as refeições da sua semana a um calendário «Pearl List», por exemplo o almoço de segunda-feira às 12h30, e atualiza-as se alterar os seus menus.",
+    "NSRemindersUsageDescription": "O Pearl List não utiliza os seus lembretes. Esta autorização nunca é pedida.",
+    "NSRemindersFullAccessUsageDescription": "O Pearl List não utiliza os seus lembretes. Esta autorização nunca é pedida.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "O Pearl List utiliza a sua localização para mostrar as lojas próximas e estimar os custos de entrega, por exemplo para encontrar lojas que entregam na sua morada.",
+    "NSLocationAlwaysUsageDescription": "O Pearl List utiliza a sua localização para mostrar as lojas próximas e estimar os custos de entrega, por exemplo para encontrar lojas que entregam na sua morada."
+  }
+}

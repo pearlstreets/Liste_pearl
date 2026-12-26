@@ -1,0 +1,17 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Pearl List usa la cámara para fotografiar su lista de la compra escrita a mano o escanear el código de barras de un producto, por ejemplo para añadirlo a su lista o consultar sus calorías.",
+    "NSPhotoLibraryUsageDescription": "Pearl List accede a sus fotos para importar una imagen de su galería, por ejemplo una foto de su lista de la compra, de un producto que quiera añadir a su lista o una foto de perfil.",
+    "NSLocationWhenInUseUsageDescription": "Pearl List usa su ubicación para mostrar las tiendas cercanas y calcular los gastos de envío, por ejemplo para encontrar tiendas que entregan en su dirección.",
+    "NSMicrophoneUsageDescription": "Pearl List usa el micrófono solo cuando toca el botón de dictado, para añadir artículos a su lista con la voz, por ejemplo «2 manzanas y leche».",
+    "NSSpeechRecognitionUsageDescription": "Pearl List convierte su voz en texto para añadir artículos a su lista de la compra: por ejemplo, decir «2 manzanas y leche» añade dos artículos.",
+    "NSHealthShareUsageDescription": "Pearl List lee en Apple Salud sus pasos, su sueño, su peso, su grasa corporal, su frecuencia cardíaca en reposo, sus entrenamientos, la distancia recorrida a pie, el agua que bebe y las calorías quemadas registradas por su reloj, para completar automáticamente su seguimiento del día y ajustar sus necesidades. Estos datos permanecen en su teléfono y nunca se comparten.",
+    "NSHealthUpdateUsageDescription": "Pearl List añade a Apple Salud sus entrenamientos de fuerza terminados (inicio, fin, duración), solo si usted lo activa.",
+    "NSCalendarsUsageDescription": "Pearl List añade las comidas de su semana a un calendario «Pearl List», por ejemplo el almuerzo del lunes a las 12:30, y las actualiza si cambia sus menús.",
+    "NSCalendarsFullAccessUsageDescription": "Pearl List añade las comidas de su semana a un calendario «Pearl List», por ejemplo el almuerzo del lunes a las 12:30, y las actualiza si cambia sus menús.",
+    "NSRemindersUsageDescription": "Pearl List no usa sus recordatorios. Este permiso nunca se solicita.",
+    "NSRemindersFullAccessUsageDescription": "Pearl List no usa sus recordatorios. Este permiso nunca se solicita.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Pearl List usa su ubicación para mostrar las tiendas cercanas y calcular los gastos de envío, por ejemplo para encontrar tiendas que entregan en su dirección.",
+    "NSLocationAlwaysUsageDescription": "Pearl List usa su ubicación para mostrar las tiendas cercanas y calcular los gastos de envío, por ejemplo para encontrar tiendas que entregan en su dirección."
+  }
+}
