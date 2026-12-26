@@ -1,7 +1,7 @@
 
 // Lancement : fond vert, et le « p » de Pearl List se dessine dès la première image, pendant que l'app se charge
 // dessous (animation confiée au système : le chargement ne la saccade pas). L'app apparaît dès que le dessin est fini
-// (moins d'une seconde) et son premier écran prêt. Toucher l'écran passe l'ouverture. Ajouté par plugins/withLancementAnime.js.
+// (1,3 s) et son premier écran prêt. Toucher l'écran passe l'ouverture. Ajouté par plugins/withLancementAnime.js.
 final class LancementAnime: UIViewController {
   private static var actuel: UIWindow?
 
@@ -14,6 +14,7 @@ final class LancementAnime: UIViewController {
   private let trace = 0.65
   private let bond = 0.16
   private let fin = 0.95
+  private let tenue = 0.4 // le « p » terminé reste à l'écran avant l'app
   private let attenteMax = 12.0
 
   // Aliments : image, départ (s), place depuis le centre de l'anneau (part de la largeur libre et du rayon).
@@ -57,7 +58,7 @@ final class LancementAnime: UIViewController {
     NotificationCenter.default.addObserver(
       self, selector: #selector(premierEcran), name: Notification.Name("RCTContentDidAppearNotification"), object: nil)
     let reduites = UIAccessibility.isReduceMotionEnabled
-    DispatchQueue.main.asyncAfter(deadline: .now() + (reduites ? 0 : fin - avance)) { [weak self] in
+    DispatchQueue.main.asyncAfter(deadline: .now() + (reduites ? 0 : fin - avance + tenue)) { [weak self] in
       self?.dessinFini = true
       self?.partirSiPret()
     }
@@ -171,7 +172,7 @@ final class LancementAnime: UIViewController {
       0, ici(0.05), ici(p), ici(p + bond / 2), ici(p + bond), ici(p + bond + 0.06), ici(p + bond + 0.13), 1,
     ]
     lancer(rebond, sur: perle, duree: total, a: debut, allure: CAMediaTimingFunction(name: .linear))
-    // Chargement plus long que le dessin : la perle respire en attendant.
+    // Dessin fini : la perle respire jusqu'à l'arrivée de l'app.
     let souffle = CABasicAnimation(keyPath: "transform.scale")
     souffle.fromValue = 1
     souffle.toValue = 1.12

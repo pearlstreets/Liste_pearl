@@ -17,13 +17,13 @@ const ENCRE = '#14160B';
 const PERLE = '#00A686';
 
 // Déroulé (ms).
-const DUREE = 1100;
+const DUREE = 1500;
 const DEPART = 50;
 const PIED = 170;
 const ARC = 330;
 const SAUT = 640;
 const POSE = 780;
-const SORTIE = 940;
+const SORTIE = 1340;
 const RECHARGEMENT_MS = 20000;
 
 // Logo : carré de 1024, centre de l'anneau en (541, 392), rayon 283, trait 138.
