@@ -27,6 +27,7 @@ const RECHARGEMENT_MS = 20000;
 const COTE = 1024;
 const RAYON = 283;
 const TRAIT = 138;
+const APLATI = 278 / 283; // l'anneau du logo est un peu moins haut que large
 // Android affiche le logo de lancement sur 200 points de large (app.json, imageWidth), l'iPhone sur toute la largeur.
 const LARGEUR_ANDROID = 200;
 
@@ -158,12 +159,13 @@ export default function OuverturePerle() {
             },
           ]}
         />
-        {/* Anneau : trois quarts */}
-        {quart(0, { left: -R, top: -R }, { left: 0, top: 0 })}
-        {quart(1, { left: 0, top: -R }, { left: -R, top: 0 })}
-        {quart(2, { left: 0, top: 0 }, { left: -R, top: -R })}
-        {/* Fin du trait */}
-        <View style={[s.abs, s.encre, { left: -px(81 * k), top: R - E, width: px(81 * k), height: E }]} />
+        {/* Anneau (trois quarts) et fin du trait */}
+        <View style={[s.abs, { transform: [{ scaleY: APLATI }] }]}>
+          {quart(0, { left: -R, top: -R }, { left: 0, top: 0 })}
+          {quart(1, { left: 0, top: -R }, { left: -R, top: 0 })}
+          {quart(2, { left: 0, top: 0 }, { left: -R, top: -R })}
+          <View style={[s.abs, s.encre, { left: -px(81 * k), top: R - E, width: px(81 * k), height: E }]} />
+        </View>
         {/* La perle saute au pied du montant, le remonte, suit l'anneau, puis revient au centre */}
         <Animated.View
           style={[
