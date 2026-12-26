@@ -1,6 +1,6 @@
 // Accueil Muscu, carte unique « Cette semaine » sous le héros : remplace le ruban d'élan, la section semaine et le
 // carrousel de médailles. En haut : flamme et série (semaines d'affilée), compteur des séances sur l'objectif ;
-// barre en segments (un par séance de l'objectif) ; les 7 jours en ronds (pills, rendus par WeekPanel) ; un seul
+// barre en segments (un par séance de l'objectif) ; les 7 jours en ronds (pills : BandeSemaines, défilables) ; un seul
 // message (messageElan) ; bandeau du prochain palier (masqué sans série). Touchée (hors jours), elle ouvre Progrès.
 // Objectif atteint : or, rebond, vibration et son une fois par semaine (claimProposal), bouton de partage.
 import React, { memo, useEffect, useRef } from 'react';
@@ -56,6 +56,8 @@ export default memo(function CarteSemaine({
   reduit = true,
   lecture = false,
   avecSerie = true,
+  // Séances de la semaine affichée quand ce n'est pas celle en cours (compteur et barre seulement), sinon null.
+  vue = null,
   pills,
   partageLabel,
   partageMessage,
@@ -69,6 +71,8 @@ export default memo(function CarteSemaine({
   // message, ni partage, ni fête.
   const atteint = avecSerie && aFeter && seances >= objectif;
   const msg = avecSerie ? messageElan({ semaines, seances, objectif, danger, repos, fete: aFeter }) : null;
+  const compte = vue === null ? seances : vue;
+  const plein = vue === null ? atteint : vue >= objectif;
   const enDanger = !!msg && msg.cle === 'muscu.serie_danger';
   const texteMsg = msg
     ? msg.cle === 'muscu.serie_danger'
@@ -131,7 +135,7 @@ export default memo(function CarteSemaine({
             {...ouvrir}
             accessibilityLabel={t('muscu.serie_a11y', {
               count: semaines,
-              n: seances,
+              n: compte,
               goal: objectif,
             })}
           >
@@ -149,15 +153,15 @@ export default memo(function CarteSemaine({
                 </Text>
               </View>
               <Text style={[s.compte, NUM]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
-                {`${seances}/${objectif}`}
+                {`${compte}/${objectif}`}
                 <Text style={s.compteUnite}>{` ${t('muscu.serie_unite_seances')}`}</Text>
               </Text>
             </View>
-            <BarreSemaine seances={seances} objectif={objectif} atteint={atteint} />
+            <BarreSemaine seances={compte} objectif={objectif} atteint={plein} />
           </TouchableOpacity>
         ) : null}
         {pills ? (
-          <View style={[s.jours, rangee, !avecSerie && { marginTop: 0 }]}>{pills}</View>
+          <View style={!avecSerie && { marginTop: -12 }}>{pills}</View>
         ) : null}
         {texteMsg ? (
           <Text
@@ -210,7 +214,6 @@ const s = creerStyles(() => ({
     borderRadius: 4,
     backgroundColor: SOMBRE ? 'rgba(255,255,255,0.10)' : '#DADDD6',
   },
-  jours: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 },
   message: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: A.muted, marginTop: 10 },
   medaille: {
     flexDirection: 'row',

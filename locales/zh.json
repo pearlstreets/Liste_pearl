@@ -6899,6 +6899,8 @@
       "hero_showExercises": "查看动作（{{n}}）",
       "hero_hideExercises": "隐藏动作",
       "hero_backToday": "回到今天",
+      "semaine_avant": "上一周",
+      "semaine_apres": "下一周",
       "hero_noProgramSub": "回答三个问题，您的计划就准备好了。",
       "hero_walk": "散步",
       "hero_customTitle": "创建定制训练",

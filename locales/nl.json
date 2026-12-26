@@ -6899,6 +6899,8 @@
       "hero_showExercises": "Oefeningen bekijken ({{n}})",
       "hero_hideExercises": "Oefeningen verbergen",
       "hero_backToday": "Terug naar vandaag",
+      "semaine_avant": "Vorige week",
+      "semaine_apres": "Volgende week",
       "hero_noProgramSub": "Drie vragen en je programma staat klaar.",
       "hero_walk": "Wandelen",
       "hero_customTitle": "Training op maat maken",

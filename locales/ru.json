@@ -7014,6 +7014,8 @@
       "hero_showExercises": "Упражнения ({{n}})",
       "hero_hideExercises": "Скрыть упражнения",
       "hero_backToday": "Вернуться к сегодня",
+      "semaine_avant": "Предыдущая неделя",
+      "semaine_apres": "Следующая неделя",
       "hero_noProgramSub": "Три вопроса, и ваша программа готова.",
       "hero_walk": "Прогулка",
       "hero_customTitle": "Создать тренировку под себя",
