@@ -9,7 +9,7 @@ import { RAYON, ESPACE } from '../../ui/marche';
 import { exerciseHistory, records } from '../../../lib/menus/muscuTraining';
 import { exerciseById, iconeExercice, materielAffiche, similairesA } from '../../../lib/menus/muscuExercises';
 import { zonesDe } from '../../../lib/menus/demander';
-import { dureeLongue, texteDuree } from '../../../lib/menus/muscuDuree';
+import { chronoDuree, dureeLongue, texteDuree } from '../../../lib/menus/muscuDuree';
 import { useAnimFor } from './AnimPerso';
 import AnimLoop, { AnimPoster } from './AnimLoop';
 import { creerStyles } from '../../ui/apparence';
@@ -194,8 +194,15 @@ export default function ExerciseDetail({ exId: demande, visible, onClose, footer
                             style={[s.barVal, last && { color: A.ink }]}
                             numberOfLines={1}
                             maxFontSizeMultiplier={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.6}
                           >
-                            {fmt(h.oneRm, 0)}
+                            {/* Longue durée : minutes (45′) ou minutes et secondes (2:30), jamais « 2 700 ». */}
+                            {!isSec || !dureeLongue(h.oneRm)
+                              ? fmt(h.oneRm, 0)
+                              : h.oneRm % 60 === 0
+                                ? `${h.oneRm / 60}′`
+                                : chronoDuree(h.oneRm)}
                           </Text>
                           <View style={s.barTrack}>
                             <View

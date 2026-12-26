@@ -48,12 +48,14 @@ export default function IconesCotes({ icones, hauteur }) {
               duration: PLACES[i].d,
               easing: Easing.inOut(Easing.sin),
               useNativeDriver: true,
+              isInteraction: false,
             }),
             Animated.timing(v, {
               toValue: 0,
               duration: PLACES[i].d,
               easing: Easing.inOut(Easing.sin),
               useNativeDriver: true,
+              isInteraction: false,
             }),
           ])
         )

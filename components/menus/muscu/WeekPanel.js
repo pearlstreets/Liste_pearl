@@ -50,6 +50,7 @@ import {
   weekDates,
   nextFreeDay,
   movePairAt,
+  planDepuisDebut,
   SKIP,
 } from '../../../lib/menus/muscuMoves';
 import {
@@ -363,8 +364,14 @@ export default function WeekPanel({
   const moves = profile.moves;
   const dates = useMemo(() => weekDates(monday), [monday]);
   const planned = useMemo(
-    () => movedWeekPlan(program, log, weekdays, todayIdx, doneByDay, moves, monday),
-    [program, log, weekdays, todayIdx, doneByDay, moves, monday]
+    () =>
+      planDepuisDebut(
+        movedWeekPlan(program, log, weekdays, todayIdx, doneByDay, moves, monday),
+        dates,
+        log,
+        todayIdx
+      ),
+    [program, log, weekdays, todayIdx, doneByDay, moves, monday, dates]
   );
   // Jour d'entraînement : séance prévue ce jour-là (plan avec déplacements) ; sans programme, jour choisi
   // sauf séance passée ou déplacée.

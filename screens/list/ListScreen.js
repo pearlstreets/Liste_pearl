@@ -352,8 +352,8 @@ export default function ListScreen() {
     setSharedLists(reappliquerFile(gardees, lots));
   }, []);
 
-  // Charge les listes partagées avec moi (si connecté), au focus de l'écran.
-  useFocusEffect(React.useCallback(() => {
+  // Charge les listes partagées avec moi (si connecté), au focus de l'écran et après une connexion faite par-dessus.
+  const chargerCompte = React.useCallback(() => {
     let alive = true;
     (async () => {
       try {
@@ -373,7 +373,13 @@ export default function ListScreen() {
       } catch {}
     })();
     return () => { alive = false; };
-  }, []));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useFocusEffect(chargerCompte);
+  useEffect(() => {
+    let fin = null;
+    const sub = DeviceEventEmitter.addListener('AUTH_OK', () => { if (fin) fin(); fin = chargerCompte(); });
+    return () => { sub.remove(); if (fin) fin(); };
+  }, [chargerCompte]);
 
   // Rafraîchissement en direct : toutes les 15 s, écran affiché ET app au premier plan, la liste
   // reçue (modifications de son propriétaire et des autres invités) et « Ma liste » (celles de
@@ -409,6 +415,8 @@ export default function ListScreen() {
       tic += 1;
       const pas = Math.min(4, 2 ** Math.min(2, echecsSynchroRef.current));
       if (tic % pas !== 0) return;
+      // Modification gardée après une erreur passagère du serveur (réseau resté actif) : renvoyée ici.
+      if (opsEnAttenteRef.current) rejouerEnvoisRef.current(false);
       rafraichirPartages();
       // « Ma liste » du serveur pas encore lue (reprise refusée) : la reprise est retentée.
       if (serveurLuRef.current) synchroRef.current();
@@ -1054,8 +1062,13 @@ export default function ListScreen() {
   // --- Liste reçue modifiable : opérations envoyées au serveur, affichées tout de suite ---
   const envoyerOpsPartage = async (ops, liste = activeShared) => {
     if (!partageModifiable(liste) || !liste.owner || liste.owner.id == null || !ops || ops.length === 0) return;
+    // Le serveur prend MAX_OPS opérations à la fois : le reste part à la suite, dans l'ordre.
+    if (ops.length > MAX_OPS) {
+      for (let i = 0; i < ops.length; i += MAX_OPS) await envoyerOpsPartage(ops.slice(i, i + MAX_OPS), liste);
+      return;
+    }
     const shareId = String(liste.share_id);
-    const lot = ops.slice(0, MAX_OPS);
+    const lot = ops;
     const majListe = (fn) => setSharedLists(prev => prev.map(x => (String(x.share_id) === shareId ? fn(x) : x)));
     majListe(x => ({ ...x, items: appliquerOps(x.items, lot) }));
     // Des opérations attendent déjà le réseau : celle-ci passe derrière elles, dans l'ordre.
@@ -1077,8 +1090,10 @@ export default function ListScreen() {
         majListe(aJour);
         if (recuesRef.current) garderRecues(recuesRef.current.map(x => (String(x.share_id) === shareId ? aJour(x) : x)));
       } else if (r && r.status === 403) refus = true;
+      // Erreur passagère (serveur occupé, session à renouveler) : gardée et renvoyée, jamais perdue.
+      else if (r && !r.ok && (!r.status || [401, 408, 429].includes(r.status) || r.status >= 500)) throw new Error('passager');
     } catch {
-      // Pas de réponse (hors connexion) : l'opération est gardée et renvoyée au retour du réseau.
+      // Pas de réponse (hors connexion) ou erreur passagère : l'opération est gardée et renvoyée au retour du réseau.
       horsLigne = true;
       opsEnAttenteRef.current = true;
       await mettreOpsEnAttente(liste.owner.id, lot);

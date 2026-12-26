@@ -1008,9 +1008,9 @@ export default function RecipeScreen({
               activeOpacity={0.7}
               onPress={() =>
                 setHave(
-                  lines.every((l) => have[l.key])
+                  shownLines.every((l) => have[l.key])
                     ? {}
-                    : Object.fromEntries(lines.map((l) => [l.key, true]))
+                    : Object.fromEntries(shownLines.map((l) => [l.key, true]))
                 )
               }
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -1018,7 +1018,7 @@ export default function RecipeScreen({
               style={{ alignSelf: 'flex-end', marginTop: 8 }}
             >
               <Text style={s.h2Link} numberOfLines={1}>
-                {t(lines.every((l) => have[l.key]) ? 'recipe.selectNone' : 'recipe.selectAll')}
+                {t(shownLines.every((l) => have[l.key]) ? 'recipe.selectNone' : 'recipe.selectAll')}
               </Text>
             </TouchableOpacity>
           ) : null}

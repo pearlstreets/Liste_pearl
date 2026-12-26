@@ -518,12 +518,14 @@ export default function PlayerLandscape({
           duration: repMs / 2,
           easing: Easing.inOut(Easing.quad),
           useNativeDriver: true,
+          isInteraction: false,
         }),
         Animated.timing(bob, {
           toValue: 0,
           duration: repMs / 2,
           easing: Easing.inOut(Easing.quad),
           useNativeDriver: true,
+          isInteraction: false,
         }),
       ])
     );

@@ -233,12 +233,14 @@ export function usePulsation(actif, { haut = 1.08, periode = 1600, bas = 1 } = {
           duration: demi,
           easing: Easing.inOut(Easing.quad),
           useNativeDriver: true,
+          isInteraction: false,
         }),
         Animated.timing(v, {
           toValue: bas,
           duration: demi,
           easing: Easing.inOut(Easing.quad),
           useNativeDriver: true,
+          isInteraction: false,
         }),
       ])
     );

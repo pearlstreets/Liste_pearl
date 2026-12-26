@@ -35,8 +35,8 @@ function usePulsationDemarrage() {
       const natif = Platform.OS !== 'web';
       boucle = Animated.loop(
         Animated.sequence([
-          Animated.timing(pulsation, { toValue: 1, duration: 650, useNativeDriver: natif }),
-          Animated.timing(pulsation, { toValue: 0.55, duration: 650, useNativeDriver: natif }),
+          Animated.timing(pulsation, { toValue: 1, duration: 650, useNativeDriver: natif, isInteraction: false }),
+          Animated.timing(pulsation, { toValue: 0.55, duration: 650, useNativeDriver: natif, isInteraction: false }),
         ])
       );
       boucle.start();

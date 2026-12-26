@@ -16,7 +16,9 @@ config.transformer.getTransformOptions = async (...args) => {
     ...de,
     transform: {
       ...(de && de.transform),
-      inlineRequires: true,
+      // Pas sur le web : react-native-worklets y lit sa plateforme avant de l'avoir fixée,
+      // et l'app s'arrêtait sur « Un problème est survenu ».
+      inlineRequires: !(args[1] && args[1].platform === 'web'),
     },
   };
 };
