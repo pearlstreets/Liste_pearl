@@ -50,9 +50,9 @@ export default function BoutonsSociaux({ disponibles, onConnecte, style }) {
       accessibilityRole="button"
       style={[styles.bouton, enCours && styles.attente]}
     >
-      {enCours === fournisseur ? <ActivityIndicator color={THEME.ink} /> : (
+      {enCours === fournisseur ? <ActivityIndicator color={MARCHE.surAccent} /> : (
         <>
-          <Ionicons name={icone} size={20} color={THEME.ink} style={styles.icone} />
+          <Ionicons name={icone} size={20} color={MARCHE.surAccent} style={styles.icone} />
           <Text style={styles.texte} numberOfLines={1}>{texte}</Text>
         </>
       )}
@@ -76,13 +76,12 @@ export default function BoutonsSociaux({ disponibles, onConnecte, style }) {
 
 const styles = creerStyles(() => ({
   bouton: {
-    height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: THEME.card,
-    borderWidth: 1, borderColor: THEME.border, marginBottom: 12,
+    height: TAILLES.bouton, borderRadius: RAYON.bouton, backgroundColor: MARCHE.accent, marginBottom: 12,
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16,
   },
   attente: { opacity: 0.6 },
   icone: { marginRight: 8 },
-  texte: { ...TYPO.bouton, color: THEME.ink, flexShrink: 1 },
+  texte: { ...TYPO.bouton, color: MARCHE.surAccent, flexShrink: 1 },
   erreur: { color: THEME.danger, fontSize: 13, fontWeight: '600', textAlign: 'center', marginBottom: 12 },
   accord: { color: THEME.muted, fontSize: 12, lineHeight: 17, textAlign: 'center' },
   lien: { color: THEME.terraDark, fontWeight: '600' },
