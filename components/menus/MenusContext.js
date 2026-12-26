@@ -1893,12 +1893,13 @@ export function MenusProvider({ children }) {
       recipeListLines({
         recipe: recipeById.get(recipeId),
         persons,
-        recipes: recipeIndex,
+        // ingrédient remplacé sur la fiche : c'est lui qu'on achète, comme dans les courses de la semaine
+        recipes: indexAvecSubstitutions(recipeIndex, substitutions),
         ingredients,
         profile: profileRef.current,
         faitMaison,
       }).lines,
-    [recipeById, recipeIndex, ingredients, faitMaison]
+    [recipeById, recipeIndex, ingredients, faitMaison, substitutions]
   );
 
   // Lignes que le menu prévoit pour une recette, d'aujourd'hui à la fin de la semaine (null : pas au menu).
@@ -1939,7 +1940,7 @@ export function MenusProvider({ children }) {
         const { lines, fingerprint } = recipeListLines({
           recipe,
           persons,
-          recipes: recipeIndex,
+          recipes: indexAvecSubstitutions(recipeIndex, substitutions),
           ingredients,
           profile: profileRef.current,
           keys,

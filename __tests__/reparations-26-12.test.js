@@ -1,0 +1,75 @@
+// Pannes trouvées le 26/12 : exercice de cardio créé à la main, ingrédient remplacé (courses et cuisine),
+// arabe (bande des semaines, présentation des Menus), listes reçues, connexion par-dessus « Ma liste ».
+const fs = require('fs');
+const path = require('path');
+const { cleanCustomExercise } = require('../lib/menus/muscuExercises');
+const { recipeListLines } = require('../lib/menus/recipeList');
+const { indexAvecSubstitutions } = require('../lib/menus/coursesFoyer');
+const { appliquerSubstitutions } = require('../lib/menus/substitutions');
+const { lignesDeCles } = require('../lib/menus/cuisineVue');
+const ingredients = require('../data/menus/ingredients.json');
+
+const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').replace(/\r\n/g, '\n');
+
+test('un exercice de cardio créé à la main reste du cardio', () => {
+  const x = cleanCustomExercise({ id: 'perso-velo', name: 'Elliptique', muscle: 'cardio', unit: 'sec' });
+  expect(x.muscle).toBe('cardio');
+  expect(cleanCustomExercise({ id: 'perso-b', name: 'B', muscle: 'zzz' }).muscle).toBe('abdos');
+});
+
+describe('ingrédient remplacé', () => {
+  const recette = {
+    id: 'r1',
+    baseServings: 2,
+    ingredients: [
+      { key: 'creme-fraiche', qty: 200, unit: 'g' },
+      { key: 'carotte', qty: 300, unit: 'g' },
+    ],
+    steps: [],
+  };
+  const index = new Map([['r1', recette]]);
+  const subs = { r1: { 'creme-fraiche': 'yaourt-grec' } };
+  test('la liste reçoit le remplaçant, jamais l’ingrédient d’origine', () => {
+    const { lines } = recipeListLines({
+      recipe: recette,
+      persons: 2,
+      recipes: indexAvecSubstitutions(index, subs),
+      ingredients,
+      profile: {},
+    });
+    const cles = lines.map((l) => l.key);
+    expect(cles).toContain('yaourt-grec');
+    expect(cles).not.toContain('creme-fraiche');
+    expect(lire('components/menus/MenusContext.js').match(/recipes: indexAvecSubstitutions\(/g)).toHaveLength(2);
+  });
+  test('les étapes de cuisine retrouvent le remplaçant par la clé d’origine', () => {
+    const lignes = appliquerSubstitutions(recette.ingredients, subs.r1, { lang: 'fr' });
+    expect(lignesDeCles(['creme-fraiche', 'carotte'], lignes).map((l) => l.key)).toEqual([
+      'yaourt-grec',
+      'carotte',
+    ]);
+    for (const f of ['KitchenMode', 'CookMode'])
+      expect(lire(`components/menus/${f}.js`)).toContain('substitutions && substitutions[id]');
+  });
+});
+
+test('listes reçues : erreur passagère gardée, plus de 50 ajouts envoyés par lots', () => {
+  const src = lire('screens/list/ListScreen.js');
+  expect(src).toContain('[401, 408, 429].includes(r.status) || r.status >= 500');
+  expect(src).toContain('if (opsEnAttenteRef.current) rejouerEnvoisRef.current(false);');
+  expect(src).toContain('ops.slice(i, i + MAX_OPS)');
+});
+
+test('connexion par-dessus un onglet : « Ma liste » se recharge', () => {
+  expect(lire('app/Racine.js')).toContain("if (etaitInvite.current) DeviceEventEmitter.emit('AUTH_OK')");
+  expect(lire('screens/list/ListScreen.js')).toContain("addListener('AUTH_OK'");
+});
+
+test('version navigateur : pas de chargement différé des modules', () => {
+  const config = require('../metro.config');
+  return Promise.all(
+    ['web', 'ios', 'android'].map((platform) =>
+      config.transformer.getTransformOptions([], { dev: false, platform }, async () => [])
+    )
+  ).then((r) => expect(r.map((x) => x.transform.inlineRequires)).toEqual([false, true, true]));
+});

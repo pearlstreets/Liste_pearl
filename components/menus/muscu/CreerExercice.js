@@ -37,7 +37,7 @@ export default function CreerExercice({ nom = '', muscle = null, onCreated, onCa
   const [name, setName] = useState(nom);
   const [mu, setMu] = useState(muscle || 'pectoraux');
   const [equip, setEquip] = useState('halteres');
-  const [unit, setUnit] = useState('kg');
+  const [unit, setUnit] = useState(muscle === 'cardio' ? 'sec' : 'kg');
   const [plein, setPlein] = useState(false);
   const ok = name.trim().length > 0;
 
@@ -70,7 +70,7 @@ export default function CreerExercice({ nom = '', muscle = null, onCreated, onCa
         style={s.field}
       />
       <Text style={s.label}>{t('muscu.mp_crMuscle', 'Muscle travaillé')}</Text>
-      <Choix items={[...MUSCLES, 'yoga']} value={mu} onChange={setMu} label={muscleName} />
+      <Choix items={[...MUSCLES, 'cardio', 'yoga']} value={mu} onChange={setMu} label={muscleName} />
       <Text style={s.label}>{t('muscu.mp_crMateriel', 'Matériel')}</Text>
       <Choix items={EQUIPS} value={equip} onChange={setEquip} label={(x) => t(`muscu.equip_${x}`)} />
       <Text style={s.label}>{t('muscu.mp_crUnite', 'On note')}</Text>

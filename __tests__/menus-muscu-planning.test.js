@@ -154,9 +154,9 @@ describe('séances manquées', () => {
     const full = { 3: {}, 4: {}, 5: {}, 6: {} };
     expect(nextFreeDay(full, {}, 2)).toBe(-1);
   });
-  test('déplacements de plus de 14 jours retirés, rien d autre', () => {
-    const m = pruneMoves({ '2026-11-01': 'j1', '2026-11-20': 'rest' }, '2026-11-25');
-    expect(m).toEqual({ '2026-11-20': 'rest' });
+  test('déplacements de plus de 13 semaines retirés, rien d autre', () => {
+    const m = pruneMoves({ '2026-08-01': 'j1', '2026-09-07': 'skip', '2026-11-20': 'rest' }, '2026-11-25');
+    expect(m).toEqual({ '2026-09-07': 'skip', '2026-11-20': 'rest' });
   });
 });
 

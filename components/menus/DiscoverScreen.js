@@ -825,7 +825,13 @@ export default function DiscoverScreen({
       setFridgeAdded((a) => (a[id] === 'busy' ? a : { ...a, [id]: 'busy' }));
       let st = 'error';
       try {
-        const r = await m.sendRecipeToList(item.recipe.id, personsFor(profile, null, null), item.missing);
+        // ingrédient remplacé sur la fiche : la liste porte la clé du remplaçant
+        const choix = (m.substitutions && m.substitutions[item.recipe.id]) || {};
+        const r = await m.sendRecipeToList(
+          item.recipe.id,
+          personsFor(profile, null, null),
+          item.missing.map((k) => choix[k] || k)
+        );
         st = r && (r.status === 'ok' || r.status === 'already' || r.status === 'empty') ? 'ok' : 'error';
       } catch {
         st = 'error';

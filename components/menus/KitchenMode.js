@@ -16,6 +16,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../ui/IoniconsSens';
 import { scaleIngredients, normalizeLang } from '../../lib/menus';
+import { appliquerSubstitutions } from '../../lib/menus/substitutions';
 import { getTexts } from '../../lib/menus/recipes';
 import { buildCookPlan } from '../../lib/menus/cookPlan';
 import { isMondeId } from '../../lib/menus/catalog';
@@ -125,6 +126,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     markCooked,
     profile,
     plan: planSemaine,
+    substitutions,
   } = useMenus();
   const bas = useBas();
   // Écran étroit (320 px, ou texte agrandi) : icônes du bas à 48 (zone tactile >= 44), libellé entier.
@@ -196,8 +198,14 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   // quantités, dans la langue et pour le nombre de personnes choisi
   const lines = useMemo(
     () =>
-      recipe ? scaleIngredients(recipe, persons, { lang: normalizeLang(lang), ingredients }) : [],
-    [recipe, persons, lang, ingredients]
+      recipe
+        ? appliquerSubstitutions(
+            scaleIngredients(recipe, persons, { lang: normalizeLang(lang), ingredients }),
+            substitutions && substitutions[id],
+            { lang: normalizeLang(lang) }
+          )
+        : [],
+    [recipe, persons, lang, ingredients, substitutions, id]
   );
   const unitLabel = useCallback(
     (u) => {

@@ -419,16 +419,20 @@ export default function App() {
   // notification touchée avant la fin du chargement s'ouvre ici. Déconnexion :
   // la destination en attente n'est plus pour ce compte.
   const etaitConnecte = React.useRef(false);
+  const etaitInvite = React.useRef(false);
   React.useEffect(() => {
     definirConnexion(isAuth === true);
     if (isAuth === true) {
       enregistrerAppareil().catch(() => {});
       consommerDestination();
       synchroniser({ reessayer: true });
+      // Connexion faite par-dessus un onglet : il ne reprend pas le focus, « Ma liste » se charge ici.
+      if (etaitInvite.current) DeviceEventEmitter.emit('AUTH_OK');
     } else if (isAuth === false && etaitConnecte.current) {
       oublierDestination();
     }
     etaitConnecte.current = isAuth === true;
+    etaitInvite.current = isAuth === false;
     if (isAuth !== true) return undefined;
     // Retour au premier plan (autorisation accordée dans les réglages, envoi
     // précédent échoué, ligne révoquée par le serveur) : nouvel enregistrement.

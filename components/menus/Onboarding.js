@@ -3,6 +3,7 @@
 // aussitôt). Le marqueur `onboarded` est posé par « Composer ma semaine », qui lance la génération.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  I18nManager,
   View,
   ScrollView,
   useWindowDimensions,
@@ -89,9 +90,11 @@ function Intro({ onStart }) {
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        onMomentumScrollEnd={(e) =>
-          setPage(Math.round(e.nativeEvent.contentOffset.x / Math.max(1, width)))
-        }
+        onMomentumScrollEnd={(e) => {
+          // Arabe : la première diapo est à droite, la position se compte depuis la gauche.
+          const p = Math.round(e.nativeEvent.contentOffset.x / Math.max(1, width));
+          setPage(I18nManager.isRTL ? SLIDES.length - 1 - p : p);
+        }}
         onLayout={(e) => setZoneH(e.nativeEvent.layout.height)}
         style={{ flex: 1 }}
       >

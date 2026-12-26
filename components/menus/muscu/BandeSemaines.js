@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { I18nManager, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { I18nManager, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import { A, MAX_FONT, useRangeeSens } from './kit';
@@ -103,7 +103,11 @@ export default function BandeSemaines({
             nestedScrollEnabled
             directionalLockEnabled
             showsHorizontalScrollIndicator={false}
-            contentOffset={{ x: xDe(semaine), y: 0 }}
+            // iPhone en arabe : cette position n'est pas retournée par le système (scrollTo l'est) et amenait
+            // une page vide ; `poser` suffit alors.
+            contentOffset={
+              Platform.OS === 'ios' && I18nManager.isRTL ? undefined : { x: xDe(semaine), y: 0 }
+            }
             onContentSizeChange={poser}
             onScrollBeginDrag={() => {
               doigt.current = true;

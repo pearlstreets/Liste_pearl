@@ -18,6 +18,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../ui/IoniconsSens';
 import { scaleIngredients, normalizeLang } from '../../lib/menus';
+import { appliquerSubstitutions } from '../../lib/menus/substitutions';
 import { getTexts } from '../../lib/menus/recipes';
 import { buildCookPlan } from '../../lib/menus/cookPlan';
 import { isMondeId } from '../../lib/menus/catalog';
@@ -113,7 +114,7 @@ export default function CookMode({ id, persons, onClose, guided, pasAPas, mealKe
 function StepCook({ id, persons, onClose, guided, mealKey }) {
   const t = useT();
   const bas = useBas();
-  const { recipeById, texts, ingredients, lang, markCooked, plan: planSemaine } = useMenus();
+  const { recipeById, texts, ingredients, lang, markCooked, plan: planSemaine, substitutions } = useMenus();
   const noterMange = useCuisineFinie(id, mealKey);
   const recipe = recipeById.get(id);
   const seq = guided ? guided.steps : null;
@@ -341,8 +342,14 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
 
   const lines = useMemo(
     () =>
-      recipe ? scaleIngredients(recipe, persons, { lang: normalizeLang(lang), ingredients }) : [],
-    [recipe, persons, lang, ingredients]
+      recipe
+        ? appliquerSubstitutions(
+            scaleIngredients(recipe, persons, { lang: normalizeLang(lang), ingredients }),
+            substitutions && substitutions[id],
+            { lang: normalizeLang(lang) }
+          )
+        : [],
+    [recipe, persons, lang, ingredients, substitutions, id]
   );
   const labels = useMemo(
     () => ({
