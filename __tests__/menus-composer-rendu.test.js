@@ -65,6 +65,7 @@ jest.mock('react-native', () => {
     useColorScheme: () => 'light',
   };
 });
+jest.mock('../components/menus/RecipeVisual', () => () => null);
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null, MaterialCommunityIcons: () => null }));
 jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: () => null }));
 jest.mock('../components/ui/TexteEquilibre', () => ({
