@@ -65,7 +65,8 @@ const POSES = [
   [-0.3, -0.5, -10],
   [0.36, -0.5, 12],
 ];
-const VOILE = [0.01, 0.03, 0.07, 0.12, 0.18, 0.25, 0.33, 0.42, 0.51, 0.6, 0.68, 0.75]; // dégradé sous le nom du plat
+// Dégradé sous le nom du plat : couches superposées, chacune jusqu'en bas (aucun joint visible entre deux bandes).
+const VOILE = [0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.1, 0.11, 0.11, 0.12, 0.12];
 const RAYONS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 const temps = (v, toValue, duration, easing, delay = 0) =>
@@ -230,7 +231,7 @@ const Jour = memo(function Jour({ v, grand, place, heros, jour, titre, recipe })
         accessibilityLabel={`${jour}. ${titre}`}
       >
         <View style={s.voile}>
-          {VOILE.map((o) => <View key={o} style={[s.voileTrait, { opacity: o }]} />)}
+          {VOILE.map((o, i) => <View key={i} style={[s.voileTrait, { top: `${(i * 100) / VOILE.length}%`, opacity: o }]} />)}
         </View>
         <Text style={[s.puce, heros && s.puceHeros]} numberOfLines={1} maxFontSizeMultiplier={1.15}>{jour}</Text>
         <Text style={[s.plat, heros && s.platHeros]} numberOfLines={2} maxFontSizeMultiplier={1.15}>{titre}</Text>
@@ -281,7 +282,7 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
   const pret = phase === 'pret';
 
   useEffect(() => {
-    if (reduit) return undefined;
+    if (reduit || pret) return undefined; // résultat affiché : plus de coche ni de boucle en route
     const ids = COCHES_MS.slice(0, etapes.length).map((ms, i) =>
       setTimeout(() => {
         leger();
@@ -303,7 +304,7 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
     };
     // Une seule fois par composition.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [pret]);
 
   // Semaine calculée et pluie finie : l'assiette éclate, les plats sortent.
   useEffect(() => {
@@ -374,8 +375,8 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
       <Animated.View pointerEvents="none" style={[s.fondClair, { opacity: clair }]} />
       <ScrollView
         scrollEnabled={pret}
-        showsVerticalScrollIndicator={false}
-        style={s.defile}
+        showsVerticalScrollIndicator={pret}
+        style={pret ? null : s.defile}
         contentContainerStyle={[s.contenu, { paddingTop: insets.top + ESPACE.l }]}
       >
         <Animated.View style={[s.tete, { transform: [{ scale: rebond }] }]} accessibilityLiveRegion="polite">
@@ -546,7 +547,7 @@ const s = creerStyles(() => ({
   },
   legende: { alignItems: 'flex-start', justifyContent: 'space-between', borderRadius: RAYON.champ, overflow: 'hidden', padding: ESPACE.s },
   voile: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '62%' },
-  voileTrait: { flex: 1, backgroundColor: '#000000' },
+  voileTrait: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#000000' },
   puce: {
     maxWidth: '100%',
     borderRadius: 8,
@@ -563,7 +564,7 @@ const s = creerStyles(() => ({
   plat: { alignSelf: 'stretch', fontSize: 13, lineHeight: 16, fontWeight: '700', color: '#FFFFFF' },
   platHeros: { fontSize: 20, lineHeight: 25, fontWeight: '800', padding: ESPACE.xs },
   chiffres: { flexDirection: 'row', minHeight: 68 },
-  chiffre: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: ESPACE.xs },
+  chiffre: { flex: 1, alignItems: 'center', paddingHorizontal: ESPACE.xs },
   trait: { borderStartWidth: 1, borderStartColor: MARCHE.border },
   nombre: { fontSize: 22, lineHeight: 28, fontWeight: '800', letterSpacing: -0.5, color: MARCHE.ink },
   chiffreTxt: { fontSize: 13, lineHeight: 17, fontWeight: '500', color: MARCHE.muted, textAlign: 'center' },

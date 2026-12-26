@@ -1,7 +1,7 @@
 // Étape « Vos repas » : les repas que VOUS mangez (member.repas), avec ou sans l'app, et ce que chacun représente ;
 // puis ceux que l'app prépare (créneaux). Les quantités suivent les repas mangés, jamais le nombre de créneaux : un
 // seul repas préparé garde sa part normale. Un créneau que plus personne ne prend s'éteint. Ton neutre : aucun nombre de repas n'est conseillé.
-import React, { useRef } from 'react';
+import React from 'react';
 import { Text, View } from 'react-native';
 import { MARCHE, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
@@ -16,14 +16,14 @@ import { basculerRepas, creneauxApresRepas, estMineur, repasMontres } from './lo
 const ICONES = { matin: 'cafe-outline', midi: 'sunny-outline', soir: 'moon-outline' };
 export const nomRepas = (t, slot) => t(slot === 'matin' ? 'meals.breakfast' : `slot.${slot}`);
 
-export default function EtapeRepas({ profile, updateProfile, moiEtat, valider }) {
+export default function EtapeRepas({ profile, updateProfile, moiEtat, valider, memoire }) {
   const t = useT();
   const { moi, membre, modifiable, modifier, profilVu } = moiEtat;
   const adulte = modifiable && !estMineur(moi);
   const repas = repasMontres(moi);
   const b = besoinsDuJour(profilVu, moi, null);
-  const eteints = useRef(new Set());
-  const grilleTouchee = useRef(false);
+  // Gardés par le parcours : l'étape est démontée à chaque changement de page.
+  const { eteints, grilleTouchee } = memoire;
 
   // Repas mangé sans créneau (sans l'app), ou créneau d'un repas que seule une autre personne prend : dit clairement.
   const prevu = (slot) => [0, 1, 2, 3, 4, 5, 6].some((d) => profile.slots && profile.slots[`${d}-${slot}`]);

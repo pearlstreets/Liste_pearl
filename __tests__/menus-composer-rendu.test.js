@@ -108,7 +108,7 @@ const base = { mode: 'perso', members: [moi], adults: 1, children: 0, budget: 60
 const Etape = ({ C }) => {
   const { profile, updateProfile } = mockCtx;
   const moiEtat = useMoi(profile, updateProfile);
-  return <C profile={profile} updateProfile={updateProfile} moiEtat={moiEtat} valider={{ current: null }} />;
+  return <C profile={profile} updateProfile={updateProfile} moiEtat={moiEtat} valider={{ current: null }} memoire={{ eteints: { current: new Set() }, grilleTouchee: { current: false } }} />;
 };
 const rendre = (x) => renderToStaticMarkup(x).replace(/&#x27;/g, "'");
 

@@ -14,7 +14,7 @@ import { creerStyles } from '../../ui/apparence';
 import { leger } from '../../../lib/natif/haptique';
 import { nombreDeRepas } from '../../../lib/menus/accueil';
 import { clesChezVous } from '../../../lib/menus/dejaChezVous';
-import { besoinsDuJour } from '../../../lib/menus/needs';
+import { besoinsDuJour, cleanMember } from '../../../lib/menus/needs';
 import { formatEur } from '../../../lib/menus/pricing';
 import useMouvementReduit from '../muscu/useMouvementReduit';
 import { MAX_FONT, ProgressSegments, useRangeeSens } from '../muscu/kit';
@@ -78,6 +78,9 @@ export default function ComposerSemaine({ onComposer, onFermer, onSport, onParta
   const [page, setPage] = useState(() => (dejaRegle(profile, gouts) ? RECAP : null));
   // Ce que « Continuer » enregistre en plus des choix déjà écrits (posé par l'étape affichée).
   const valider = useRef(null);
+  // Créneaux éteints par un repas retiré (remis s'il revient) et grille retouchée à la main.
+  const eteints = useRef(new Set());
+  const grilleTouchee = useRef(false);
   const envoi = useRef(false); // un seul lancement, même en touchant deux fois
   // Composition lancée : { plan (null pendant le calcul), etapes, aliments }.
   const [compo, setCompo] = useState(null);
@@ -92,7 +95,9 @@ export default function ComposerSemaine({ onComposer, onFermer, onSport, onParta
     if (envoi.current) return;
     envoi.current = true;
     leger();
-    const { moi, profilVu, garder } = moiEtat;
+    const { profilVu, misDeCote, garder } = moiEtat;
+    // Fiches mises de côté : pas utilisées pour composer, même repère que le récapitulatif.
+    const moi = misDeCote ? cleanMember({ id: 'moi', name: '', child: false }) : moiEtat.moi;
     setCompo({
       plan: null,
       etapes: [
@@ -169,7 +174,7 @@ export default function ComposerSemaine({ onComposer, onFermer, onSport, onParta
   const contenu = {
     vous: () => <EtapeVous {...communs} onFoyer={() => aller(PAGE_FOYER)} />,
     [PAGE_FOYER]: () => <PageFoyer profile={profile} updateProfile={updateProfile} />,
-    repas: () => <EtapeRepas {...communs} />,
+    repas: () => <EtapeRepas {...communs} memoire={{ eteints, grilleTouchee }} />,
     budget: () => (
       <View>
         <TitreEtape titre={t('composer.budgetTitre')} sous={t('composer.budgetSous')} />
