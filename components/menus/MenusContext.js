@@ -15,6 +15,8 @@ import {
   getRecipes,
   getRecipeIndex,
   preloadMenusData,
+  chargerTitresMonde,
+  titresMondeEnAttente,
   genHealthAsync,
   getCatalogStatus,
   getIngredients,
@@ -200,7 +202,10 @@ export function MenusProvider({ children }) {
   const { i18n } = useTranslation();
   const lang = i18n && i18n.language;
   const [myRecipes, setMyRecipes] = useState([]);
-  const baseTexts = useMemo(() => getTexts(lang), [lang]);
+  // titresMonde change quand les titres du monde arrivent après le premier affichage : les textes sont alors relus.
+  const [titresMonde, setTitresMonde] = useState(0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const baseTexts = useMemo(() => getTexts(lang), [lang, titresMonde]);
   const texts = useMemo(() => withMyTexts(baseTexts, myRecipes), [baseTexts, myRecipes]);
   const catalog = useMemo(() => getRecipes(), []);
   // Liste fermée (écrites à la main + personnelles) pour les écrans qui parcourent ; les recettes générées
@@ -396,6 +401,38 @@ export function MenusProvider({ children }) {
       if (task && typeof task.cancel === 'function') task.cancel();
     };
   }, [lang, ready]);
+
+  // Titres du monde pas encore arrivés (premier lancement, réseau lent ou absent) : chargés ici, puis les écrans
+  // passent de l'anglais à la langue. Quelques nouveaux essais, et un à chaque retour dans l'app.
+  useEffect(() => {
+    if (!dataReady || !titresMondeEnAttente(lang)) return undefined;
+    let off = false;
+    let fini = false;
+    let enCours = false;
+    let timer = null;
+    const delais = [5000, 35000, 60000];
+    const essayer = async () => {
+      if (off || fini || enCours) return;
+      enCours = true;
+      clearTimeout(timer);
+      const ok = await chargerTitresMonde(lang);
+      enCours = false;
+      if (off) return;
+      if (ok) {
+        fini = true;
+        setTitresMonde((n) => n + 1);
+      } else if (delais.length) timer = setTimeout(essayer, delais.shift());
+    };
+    essayer();
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') essayer();
+    });
+    return () => {
+      off = true;
+      clearTimeout(timer);
+      if (sub && typeof sub.remove === 'function') sub.remove();
+    };
+  }, [dataReady, lang]);
 
   // Mesure d'usage anonyme : jamais bloquante, désactivable dans les réglages.
   useEffect(() => {
