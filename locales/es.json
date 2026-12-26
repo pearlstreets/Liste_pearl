@@ -627,6 +627,9 @@
     "forgotBackToLogin": "Volver al inicio de sesión",
     "forgotEmailNotFound": "Esta dirección de correo electrónico no está vinculada a ninguna cuenta.",
     "psContinuer": "Continuar con Pearl Streets",
+    "googleContinuer": "Continuar con Google",
+    "appleContinuer": "Continuar con Apple",
+    "socialEchec": "No se pudo iniciar sesión. Inténtelo de nuevo o use su correo electrónico.",
     "psOu": "o con su correo electrónico",
     "psInstaller": "Instale la app Pearl Streets o inicie sesión con su correo electrónico.",
     "psTelecharger": "Descargar la app Pearl Streets",
@@ -647,7 +650,16 @@
     "hidePassword": "Ocultar contraseña",
     "errorSignupGeneric": "No se pudo crear la cuenta. Inténtalo de nuevo en un momento.",
     "compteExiste": "Ya tiene una cuenta con esta dirección. Introduzca su contraseña.",
-    "compteSocial": "Esta cuenta se creó con {{methode}}. Para iniciar sesión aquí, elija una contraseña con «¿Ha olvidado su contraseña?»."
+    "compteSocial": "Esta cuenta se creó con {{methode}}. Para iniciar sesión aquí, elija una contraseña con «¿Ha olvidado su contraseña?».",
+    "accueilTitre": "Bienvenido a Pearl List",
+    "accueilPhrase": "Inicie sesión o cree su cuenta.",
+    "emailContinuer": "Continuar con el correo",
+    "emailTitre": "Su correo electrónico",
+    "emailPhrase": "Para iniciar sesión o registrarse.",
+    "inscriptionTitre": "Cree su cuenta",
+    "inscriptionPhrase": "No hay ninguna cuenta con esta dirección. Elija una contraseña para crear la suya.",
+    "retourTitre": "Bienvenido de nuevo",
+    "creerCompte": "Crear mi cuenta"
   },
   "cart": {
     "today": "Hoy",

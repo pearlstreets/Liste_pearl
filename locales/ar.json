@@ -637,6 +637,9 @@
     "forgotBackToLogin": "العودة إلى تسجيل الدخول",
     "forgotEmailNotFound": "عنوان البريد الإلكتروني هذا غير مرتبط بأي حساب.",
     "psContinuer": "المتابعة باستخدام Pearl Streets",
+    "googleContinuer": "المتابعة باستخدام Google",
+    "appleContinuer": "المتابعة باستخدام Apple",
+    "socialEchec": "تعذّر تسجيل الدخول. يُرجى المحاولة مجددًا أو استخدام بريدكم الإلكتروني.",
     "psOu": "أو ببريدكم الإلكتروني",
     "psInstaller": "ثبّتوا تطبيق Pearl Streets أو سجّلوا الدخول ببريدكم الإلكتروني.",
     "psTelecharger": "تنزيل تطبيق Pearl Streets",
@@ -657,7 +660,16 @@
     "hidePassword": "إخفاء كلمة المرور",
     "errorSignupGeneric": "تعذّر إنشاء الحساب. حاول مرة أخرى بعد لحظات.",
     "compteExiste": "لديك حساب بالفعل بهذا العنوان. أدخل كلمة المرور.",
-    "compteSocial": "تم إنشاء هذا الحساب عبر {{methode}}. لتسجيل الدخول هنا، اختر كلمة مرور من خلال «هل نسيت كلمة المرور؟»."
+    "compteSocial": "تم إنشاء هذا الحساب عبر {{methode}}. لتسجيل الدخول هنا، اختر كلمة مرور من خلال «هل نسيت كلمة المرور؟».",
+    "accueilTitre": "مرحبًا بك في Pearl List",
+    "accueilPhrase": "سجّل الدخول أو أنشئ حسابك.",
+    "emailContinuer": "المتابعة بالبريد الإلكتروني",
+    "emailTitre": "بريدك الإلكتروني",
+    "emailPhrase": "لتسجيل الدخول أو إنشاء حساب.",
+    "inscriptionTitre": "أنشئ حسابك",
+    "inscriptionPhrase": "لا يوجد حساب بهذا العنوان. اختر كلمة مرور لإنشاء حسابك.",
+    "retourTitre": "مرحبًا بعودتكم",
+    "creerCompte": "إنشاء حسابي"
   },
   "cart": {
     "today": "اليوم",

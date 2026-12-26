@@ -121,14 +121,14 @@ export async function inscrireParEmail({ email, password, termCondition, langue 
 // Adresse e-mail avant l'inscription, même route que l'app client.
 // 'compte' : compte client existant (`methode` : google ou apple s'il en vient) ;
 // 'pris' : adresse d'un compte pro ; 'libre' : on peut créer le compte.
-// Panne réseau : 'libre', le serveur tranche à la création.
+// Panne réseau : 'inconnu', on demande le mot de passe du compte.
 export async function etatEmail(email) {
   try {
     const d = (await apiPost('/users/check-email/', { email }, { timeoutMs: 4000 })) || {};
     if (d.email_exists) return { etat: 'compte', methode: d.methode_connexion || '' };
     return { etat: d.reason === 'email_taken' ? 'pris' : 'libre', methode: '' };
   } catch {
-    return { etat: 'libre', methode: '' };
+    return { etat: 'inconnu', methode: '' };
   }
 }
 

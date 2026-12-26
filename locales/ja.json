@@ -627,6 +627,9 @@
     "forgotBackToLogin": "ログインに戻る",
     "forgotEmailNotFound": "このメールアドレスはどのアカウントにも登録されていません。",
     "psContinuer": "Pearl Streets で続ける",
+    "googleContinuer": "Google で続ける",
+    "appleContinuer": "Apple で続ける",
+    "socialEchec": "ログインに失敗しました。もう一度お試しいただくか、メールアドレスをご利用ください。",
     "psOu": "またはメールアドレスで",
     "psInstaller": "Pearl Streets アプリをインストールするか、メールアドレスでログインしてください。",
     "psTelecharger": "Pearl Streets アプリをダウンロード",
@@ -647,7 +650,16 @@
     "hidePassword": "パスワードを隠す",
     "errorSignupGeneric": "アカウントを作成できませんでした。しばらくしてからもう一度お試しください。",
     "compteExiste": "このメールアドレスのアカウントは既にあります。パスワードを入力してください。",
-    "compteSocial": "このアカウントは{{methode}}で作成されました。ここでログインするには、「パスワードを忘れてしまいましたか？」からパスワードを設定してください。"
+    "compteSocial": "このアカウントは{{methode}}で作成されました。ここでログインするには、「パスワードを忘れてしまいましたか？」からパスワードを設定してください。",
+    "accueilTitre": "Pearl List へようこそ",
+    "accueilPhrase": "ログインまたはアカウントを作成してください。",
+    "emailContinuer": "メールで続ける",
+    "emailTitre": "メールアドレス",
+    "emailPhrase": "ログインまたは新規登録に使用します。",
+    "inscriptionTitre": "アカウントを作成",
+    "inscriptionPhrase": "このアドレスのアカウントはありません。パスワードを設定してアカウントを作成してください。",
+    "retourTitre": "おかえりなさい",
+    "creerCompte": "アカウントを作成"
   },
   "cart": {
     "today": "今日",

@@ -1,5 +1,5 @@
 // Profil > Langue : choix puis Confirmer (l'app se recharge et rouvre le Profil).
-// Liste partagée avec la page de connexion (components/commun/SelecteurLangue).
+// Liste des langues : components/commun/SelecteurLangue.
 import React from 'react';
 import { View, Text, TouchableOpacity, Animated } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';

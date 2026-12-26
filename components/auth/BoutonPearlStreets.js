@@ -12,6 +12,7 @@ import {
 } from '../../services/connexionPearlStreets';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
+import { BoutonChoix } from './BoutonsSociaux';
 
 export function messageErreurPearlStreets(t, erreur) {
   switch (erreur) {
@@ -24,7 +25,8 @@ export function messageErreurPearlStreets(t, erreur) {
   }
 }
 
-export default function BoutonPearlStreets({ style }) {
+// `blanc` : même bouton que l'e-mail, Google et Apple (page de connexion).
+export default function BoutonPearlStreets({ style, blanc, autoriser }) {
   const { t } = useTranslation();
   const [erreur, setErreur] = React.useState(null);
   const [attente, setAttente] = React.useState(echangeEnCours());
@@ -41,6 +43,7 @@ export default function BoutonPearlStreets({ style }) {
   }, []);
 
   const appuyer = async () => {
+    if (autoriser && !autoriser()) return;
     setErreur(null);
     const r = await demarrerConnexionPearlStreets();
     if (r && r.erreur) setErreur(r.erreur);
@@ -54,24 +57,33 @@ export default function BoutonPearlStreets({ style }) {
 
   return (
     <View style={style}>
-      <TouchableOpacity
-        onPress={appuyer}
-        disabled={attente}
-        activeOpacity={0.85}
-        accessibilityRole="button"
-        style={[styles.bouton, attente && styles.boutonAttente]}
-      >
-        {attente ? (
-          <ActivityIndicator color={MARCHE.blanc} />
-        ) : (
-          <>
-            <Image source={require('../../assets/pearl-streets-p.png')} style={styles.logo} resizeMode="cover" />
-            <Text style={styles.texte} numberOfLines={1}>{t('auth.psContinuer', 'Continuer avec Pearl Streets')}</Text>
-          </>
-        )}
-      </TouchableOpacity>
+      {blanc ? (
+        <BoutonChoix
+          icone={<Image source={require('../../assets/pearl-streets-p.png')} style={styles.logoBlanc} resizeMode="cover" />}
+          texte={t('auth.psContinuer', 'Continuer avec Pearl Streets')}
+          onPress={appuyer}
+          attente={attente}
+        />
+      ) : (
+        <TouchableOpacity
+          onPress={appuyer}
+          disabled={attente}
+          activeOpacity={0.85}
+          accessibilityRole="button"
+          style={[styles.bouton, attente && styles.boutonAttente]}
+        >
+          {attente ? (
+            <ActivityIndicator color={MARCHE.blanc} />
+          ) : (
+            <>
+              <Image source={require('../../assets/pearl-streets-p.png')} style={styles.logo} resizeMode="cover" />
+              <Text style={styles.texte} numberOfLines={1}>{t('auth.psContinuer', 'Continuer avec Pearl Streets')}</Text>
+            </>
+          )}
+        </TouchableOpacity>
+      )}
       {erreur ? (
-        <View style={styles.erreur}>
+        <View style={[styles.erreur, blanc && styles.erreurBlanc]}>
           <TexteEquilibre style={styles.erreurTxt}>{messageErreurPearlStreets(t, erreur)}</TexteEquilibre>
           {erreur === 'installer' ? (
             <TouchableOpacity onPress={() => Linking.openURL(store).catch(() => {})} activeOpacity={0.7} hitSlop={{ top: 6, bottom: 6, left: 8, right: 8 }}>
@@ -93,6 +105,8 @@ const styles = creerStyles(() => ({
   logo: { width: 26, height: 26, borderRadius: 7, marginRight: 8 },
   texte: { ...TYPO.bouton, color: MARCHE.blanc, flexShrink: 1 },
   erreur: { marginTop: 12, alignItems: 'center' },
+  logoBlanc: { width: 24, height: 24, borderRadius: 7 },
+  erreurBlanc: { marginTop: 0, marginBottom: 12 },
   erreurTxt: { color: THEME.danger, fontSize: 13, fontWeight: '600', textAlign: 'center' },
   lien: { color: THEME.terra, fontWeight: '600', fontSize: 14, marginTop: 8, textAlign: 'center' },
 }));
