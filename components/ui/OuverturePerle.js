@@ -1,6 +1,9 @@
-// Ouverture de l'app, une fois par lancement à froid : le logo de l'écran de lancement prend vie, sans disparaître ni se
-// redessiner. La perle en sort, court le long du « p », des aliments et un haltère sautent sur son passage, puis elle
-// revient à sa place et l'app apparaît. Toucher l'écran la passe.
+// Ouverture de l'app, une fois par lancement à froid. Trois cas, selon l'app installée :
+// - iPhone récent : tout est natif (plugins/lancement/LancementAnime.swift), rien ici ;
+// - Android récent : fond vert vide, le « p » se dessine derrière la perle ;
+// - app plus ancienne : son image de lancement porte déjà le logo, il reste affiché et la perle en sort.
+// Des aliments et un haltère sautent au passage de la perle, elle finit au centre et l'app apparaît. Toucher l'écran
+// passe l'ouverture.
 // L'app se charge dessous pendant ce temps : une seule valeur, jouée par le système, conduit tout (chargement du code
 // compris, rien ne saccade). Pas de SVG ni d'image pour le « p » : des vues, dessinées dès la première image, à la
 // taille et à la place exactes du logo de lancement.
@@ -42,7 +45,19 @@ const PASSAGES = [
 
 const px = (n) => PixelRatio.roundToNearestPixel(n);
 const part = (ms) => ms / DUREE;
-let jouee = false;
+const inverse = (d) => ({ left: -d.left, top: -d.top });
+
+// Derniers binaires dont l'image de lancement porte le logo.
+const DERNIER_AVEC_LOGO = { ios: 1046, android: 33 };
+const lancementVide = () => {
+  try {
+    return Number(require('expo-application').nativeBuildVersion) > DERNIER_AVEC_LOGO[Platform.OS];
+  } catch {
+    return false;
+  }
+};
+const VIDE = lancementVide();
+let jouee = VIDE && Platform.OS === 'ios';
 
 export default function OuverturePerle() {
   const { width, height } = useWindowDimensions();
@@ -84,14 +99,23 @@ export default function OuverturePerle() {
       setFinie(true)
     );
 
-  // Quart de l'anneau, vu par sa fenêtre.
-  const quart = (rang, fenetre, dedans) => (
-    <View key={rang} style={[s.coupe, { width: R, height: R }, fenetre]}>
-      <View style={[s.abs, dedans, { width: 2 * R, height: 2 * R, borderRadius: R, borderWidth: E, borderColor: ENCRE }]} />
-    </View>
-  );
+  // Quart de l'anneau, vu par sa fenêtre. Quand le « p » se dessine, il y tourne en suivant la perle.
+  const quart = (rang, fenetre, dedans) => {
+    const pas = (SAUT - ARC) / 3;
+    const t0 = ARC + rang * pas;
+    const tour = VIDE ? [{ transform: [{ rotate: suivre([t0, t0 + pas], ['-90deg', '0deg']) }] }] : null;
+    return (
+      <View key={rang} style={[s.coupe, { width: R, height: R }, fenetre]}>
+        <Animated.View style={[s.abs, { width: 2 * R, height: 2 * R }, dedans, tour]}>
+          <View style={[s.coupe, { width: R, height: R }, inverse(dedans)]}>
+            <View style={[s.abs, dedans, { width: 2 * R, height: 2 * R, borderRadius: R, borderWidth: E, borderColor: ENCRE }]} />
+          </View>
+        </Animated.View>
+      </View>
+    );
+  };
   // Départ à la taille du logo de lancement, centré sur l'écran comme lui.
-  const e = Platform.OS === 'android' ? LARGEUR_ANDROID / Math.min(width, height) : 1;
+  const e = Platform.OS === 'android' && !VIDE ? LARGEUR_ANDROID / Math.min(width, height) : 1;
   const aliment = Math.round(Math.min(64, R * 0.56));
   const libre = Math.min(width / 2 - aliment * 0.6, R * 1.42) / 1.42;
   return (
@@ -144,7 +168,11 @@ export default function OuverturePerle() {
           </Animated.View>
         ))}
         {/* Montant, puis son pied taillé en biais */}
-        <View style={[s.abs, s.encre, { left: -R, top: 0, width: E, height: H }]} />
+        <View style={[s.coupe, { left: -R, top: 0, width: E, height: H }]}>
+          <Animated.View
+            style={[s.encre, { width: E, height: H }, VIDE && { transform: [{ translateY: suivre([0, ARC], [H, 0]) }] }]}
+          />
+        </View>
         <View
           style={[
             s.abs,
@@ -164,7 +192,14 @@ export default function OuverturePerle() {
           {quart(0, { left: -R, top: -R }, { left: 0, top: 0 })}
           {quart(1, { left: 0, top: -R }, { left: -R, top: 0 })}
           {quart(2, { left: 0, top: 0 }, { left: -R, top: -R })}
-          <View style={[s.abs, s.encre, { left: -px(81 * k), top: R - E, width: px(81 * k), height: E }]} />
+          <Animated.View
+            style={[
+              s.abs,
+              s.encre,
+              { left: -px(81 * k), top: R - E, width: px(81 * k), height: E },
+              VIDE && { opacity: suivre([SAUT - 1, SAUT], [0, 1]) },
+            ]}
+          />
         </View>
         {/* La perle saute au pied du montant, le remonte, suit l'anneau, puis revient au centre */}
         <Animated.View
@@ -172,9 +207,9 @@ export default function OuverturePerle() {
             s.abs,
             {
               transform: [
-                { translateY: suivre([DEPART, PIED, ARC], [0, H * 0.72, 0]) },
+                { translateY: VIDE ? suivre([0, ARC], [H, 0]) : suivre([DEPART, PIED, ARC], [0, H * 0.72, 0]) },
                 { rotate: suivre([ARC, SAUT], ['0deg', '270deg']) },
-                { translateX: suivre([DEPART, PIED, SAUT, POSE], [0, -(R - E / 2), -(R - E / 2), 0]) },
+                { translateX: VIDE ? suivre([SAUT, POSE], [-(R - E / 2), 0]) : suivre([DEPART, PIED, SAUT, POSE], [0, -(R - E / 2), -(R - E / 2), 0]) },
               ],
             },
           ]}
@@ -192,7 +227,7 @@ export default function OuverturePerle() {
                 {
                   scale: suivre(
                     [DEPART, (DEPART + PIED) / 2, PIED, SAUT, (SAUT + POSE) / 2, POSE, POSE + 90, POSE + 190, POSE + 290],
-                    [1, 1.35, 0.8, 0.8, 1.35, 1, 0.84, 1.08, 1]
+                    [VIDE ? 0.8 : 1, VIDE ? 0.8 : 1.35, 0.8, 0.8, 1.35, 1, 0.84, 1.08, 1]
                   ),
                 },
               ],
