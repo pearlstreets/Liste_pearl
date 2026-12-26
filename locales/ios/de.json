@@ -1,0 +1,17 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Pearl List nutzt die Kamera, um Ihre handgeschriebene Einkaufsliste zu fotografieren oder den Barcode eines Produkts zu scannen, zum Beispiel um es zu Ihrer Liste hinzuzufügen oder seine Kalorien abzurufen.",
+    "NSPhotoLibraryUsageDescription": "Pearl List greift auf Ihre Fotos zu, um ein Bild aus Ihrer Galerie zu importieren, zum Beispiel ein Foto Ihrer Einkaufsliste, eines Produkts für Ihre Liste oder ein Profilfoto.",
+    "NSLocationWhenInUseUsageDescription": "Pearl List nutzt Ihren Standort, um Geschäfte in der Nähe anzuzeigen und die Lieferkosten zu schätzen, zum Beispiel um Geschäfte zu finden, die an Ihre Adresse liefern.",
+    "NSMicrophoneUsageDescription": "Pearl List nutzt das Mikrofon nur, wenn Sie auf die Diktiertaste tippen, um Artikel per Sprache zu Ihrer Liste hinzuzufügen, zum Beispiel „2 Äpfel und Milch“.",
+    "NSSpeechRecognitionUsageDescription": "Pearl List wandelt Ihre Stimme in Text um, um Artikel zu Ihrer Einkaufsliste hinzuzufügen: „2 Äpfel und Milch“ fügt zum Beispiel zwei Artikel hinzu.",
+    "NSHealthShareUsageDescription": "Pearl List liest aus Apple Health Ihre Schritte, Ihren Schlaf, Ihr Gewicht, Ihren Körperfettanteil, Ihren Ruhepuls, Ihre Trainings, die zu Fuß zurückgelegte Strecke, das getrunkene Wasser und die von Ihrer Uhr gemessenen verbrannten Kalorien, um Ihre Tagesübersicht automatisch auszufüllen und Ihren Bedarf anzupassen. Diese Daten bleiben auf Ihrem Telefon und werden nie weitergegeben.",
+    "NSHealthUpdateUsageDescription": "Pearl List fügt Ihre abgeschlossenen Krafttrainings (Beginn, Ende, Dauer) zu Apple Health hinzu, nur wenn Sie dies aktivieren.",
+    "NSCalendarsUsageDescription": "Pearl List trägt die Mahlzeiten Ihrer Woche in einen Kalender „Pearl List“ ein, zum Beispiel das Mittagessen am Montag um 12:30 Uhr, und aktualisiert sie, wenn Sie Ihre Menüs ändern.",
+    "NSCalendarsFullAccessUsageDescription": "Pearl List trägt die Mahlzeiten Ihrer Woche in einen Kalender „Pearl List“ ein, zum Beispiel das Mittagessen am Montag um 12:30 Uhr, und aktualisiert sie, wenn Sie Ihre Menüs ändern.",
+    "NSRemindersUsageDescription": "Pearl List verwendet Ihre Erinnerungen nicht. Diese Berechtigung wird nie angefragt.",
+    "NSRemindersFullAccessUsageDescription": "Pearl List verwendet Ihre Erinnerungen nicht. Diese Berechtigung wird nie angefragt.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Pearl List nutzt Ihren Standort, um Geschäfte in der Nähe anzuzeigen und die Lieferkosten zu schätzen, zum Beispiel um Geschäfte zu finden, die an Ihre Adresse liefern.",
+    "NSLocationAlwaysUsageDescription": "Pearl List nutzt Ihren Standort, um Geschäfte in der Nähe anzuzeigen und die Lieferkosten zu schätzen, zum Beispiel um Geschäfte zu finden, die an Ihre Adresse liefern."
+  }
+}

@@ -3,7 +3,7 @@
     "name": "Pearl List",
     "slug": "pearl-list",
     "scheme": "pearl-list",
-    "version": "1.0.22",
+    "version": "1.0.23",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
@@ -12,18 +12,35 @@
       "resizeMode": "contain",
       "backgroundColor": "#D7F25C"
     },
+    "locales": {
+      "fr": "./locales/ios/fr.json",
+      "en": "./locales/ios/en.json",
+      "de": "./locales/ios/de.json",
+      "es": "./locales/ios/es.json",
+      "it": "./locales/ios/it.json",
+      "nl": "./locales/ios/nl.json",
+      "pt": "./locales/ios/pt.json",
+      "ru": "./locales/ios/ru.json",
+      "ar": "./locales/ios/ar.json",
+      "ja": "./locales/ios/ja.json",
+      "zh-Hans": "./locales/ios/zh-Hans.json",
+      "sv": "./locales/ios/sv.json",
+      "th": "./locales/ios/th.json"
+    },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.pearlstreets.list",
-      "buildNumber": "1044",
+      "buildNumber": "1045",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Pearl List utilise l'appareil photo pour photographier votre liste de courses manuscrite ou scanner le code-barres d'un produit, par exemple pour l'ajouter à votre liste ou retrouver ses calories.",
         "NSPhotoLibraryUsageDescription": "Pearl List accède à vos photos pour importer une image depuis votre galerie, par exemple une photo de votre liste de courses ou d'un produit à ajouter à votre liste, ou une photo de profil.",
         "NSLocationWhenInUseUsageDescription": "Pearl List utilise votre position pour afficher les magasins proches et estimer les frais de livraison, par exemple trouver les enseignes qui livrent à votre adresse.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Pearl List utilise votre position pour afficher les magasins proches et estimer les frais de livraison, par exemple trouver les enseignes qui livrent à votre adresse.",
+        "NSLocationAlwaysUsageDescription": "Pearl List utilise votre position pour afficher les magasins proches et estimer les frais de livraison, par exemple trouver les enseignes qui livrent à votre adresse.",
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": false
         },
@@ -173,7 +190,7 @@
         "@kingstinct/react-native-healthkit",
         {
           "NSHealthShareUsageDescription": "Pearl List lit dans Apple Santé vos pas, votre sommeil, votre poids, votre masse grasse, votre fréquence cardiaque au repos, vos séances d'entraînement, la distance parcourue à pied, l'eau bue et les calories dépensées par votre montre, pour remplir automatiquement votre suivi du jour et ajuster vos besoins. Ces données restent sur votre téléphone et ne sont jamais partagées.",
-          "NSHealthUpdateUsageDescription": "Pearl List ne modifie jamais vos données Apple Santé. Cette autorisation n'est pas utilisée.",
+          "NSHealthUpdateUsageDescription": "Pearl List ajoute à Apple Santé vos séances de musculation terminées (début, fin, durée), seulement si vous l'activez.",
           "background": false
         }
       ],
