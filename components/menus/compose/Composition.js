@@ -66,8 +66,10 @@ const POSES = [
   [-0.3, -0.5, -10],
   [0.36, -0.5, 12],
 ];
-// Dégradé sous le nom du plat : une petite image étirée, sans marches visibles.
-const OMBRE = require('../../../assets/ombre-bas.png');
+// Dégradé sous le nom du plat : une petite image étirée, sans marches visibles, dans le code pour être là aussitôt.
+const OMBRE = {
+  uri: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAEACAYAAACUF9fcAAABy0lEQVR42p3IQxMeBgAG4Y3d2Elj27ZtozEbO43d2EZj2/pvvWb2vXyTnXkuC4VURH5nFJUCRjHJUVwKGCUkR0kpYJSSHKUlRxnJUVZylJMc5SVHBeEPyVFRclQSKkuOKpKjqlBNclQXakiOmkItobbkqCPUlRz1hPrCn5KjgdBQaCQ5GgtNhKZCM8nRXGghtBRaCa0lRxuhrdBOaC90EDpKjk5CZ6GL0FXoJnQXegg9hV6So7fQR+gr9BP6CwOEgcIgYbAwRBgqDBOGCyOEkZJjlDBaGCOMFcYJ44UJwkRhkjBZmCJMFaYJ04UZwkxhljBbmCPMFeYJ84W/hAXCQmGRsFhYIiwVlgnLhRXCSmGVsFr4W1gjOdYK64T1wgZho7BJ2CxsEbYK24Ttwg5hp/CPsEvYLewR9gr7JMd+4YBwUDgkHBaOCEeFY8K/wnHJcUI4KZwSTgtnhLPCOclxXrggXBQuCZclxxXhqnBNuC45bgg3hVvCbclxR/hPuCs57gn3JccD4aHwSHI8Fp5IjqfCM8nxXHK8EF5KjlfCa8nxRnK8lRzvJMd7yfFBcnyUHJ8kx2fJ8UUKGF8lxzcpYHyXAsYP+Z3x81f/A2eWeXDu7ccuAAAAAElFTkSuQmCC',
+};
 const RAYONS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 const temps = (v, toValue, duration, easing, delay = 0) =>
