@@ -1695,6 +1695,7 @@
       "title": "私の今週",
       "thisWeek": "今週",
       "weekOf": "{{date}}の週",
+      "mealsMissed": "未実施の食事",
       "composing": "今週のメニューを作成しています...",
       "emptyTitle": "今週のメニューをご用意しています",
       "emptyText": "ご家庭、ご予算、お好みに合わせて様々な食事を作成します。",

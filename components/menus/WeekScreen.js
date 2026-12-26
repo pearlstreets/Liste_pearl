@@ -40,7 +40,7 @@ import PastillesSemaine from './semaine/PastillesSemaine';
 import Entree from './semaine/Entree';
 import JourRepas from './semaine/JourRepas';
 import ApportsJour from './semaine/ApportsJour';
-import { repasDesCreneaux, rangeesRepas, repasTousFaits } from '../../lib/menus/bandeRepas';
+import { repasDesCreneaux, rangeesRepas, repasTousFaits, repasManques } from '../../lib/menus/bandeRepas';
 import { useRangeeSens } from './muscu/kit';
 import useElanMenus from './semaine/useElanMenus';
 import CarteReprise from './CarteReprise';
@@ -1554,18 +1554,20 @@ export default function WeekScreen({
               {days.map((dd) => {
                 const repas = repasDesCreneaux(dd);
                 const date = dateDuRepas(plan.weekStart, dd.day);
+                const manque = repasManques(repas, elan.suivi, date, elan.today);
                 return (
                   <JourRepas
                     key={dd.day}
                     d={dd.day}
                     nombre={repas.length}
                     fait={repasTousFaits(repas, elan.suivi, date)}
+                    manque={manque}
                     selected={dd.day === day}
                     today={dd.day === todayIdx}
                     alert={badDays.has(dd.day)}
                     onPress={setDay}
                     label={t(`days.short.${dd.day}`)}
-                    a11y={`${t(`days.long.${dd.day}`)}, ${t('history.meals', { count: repas.length })}`}
+                    a11y={`${t(`days.long.${dd.day}`)}, ${t('history.meals', { count: repas.length })}${manque ? `, ${t('week.mealsMissed')}` : ''}`}
                   />
                 );
               })}

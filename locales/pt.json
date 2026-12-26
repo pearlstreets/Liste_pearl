@@ -1695,6 +1695,7 @@
       "title": "A minha semana",
       "thisWeek": "Esta semana",
       "weekOf": "Semana de {{date}}",
+      "mealsMissed": "refeições não feitas",
       "composing": "A compor a sua semana...",
       "emptyTitle": "A sua semana está à espera",
       "emptyText": "Preparamos refeições variadas de acordo com o seu agregado, orçamento e preferências.",
