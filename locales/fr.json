@@ -629,7 +629,6 @@
     "psContinuer": "Continuer avec Pearl Streets",
     "googleContinuer": "Continuer avec Google",
     "appleContinuer": "Continuer avec Apple",
-    "socialAccordDebut": "En continuant, vous acceptez les ",
     "socialEchec": "La connexion a échoué. Réessayez ou utilisez votre e-mail.",
     "psOu": "ou avec votre e-mail",
     "psInstaller": "Installez l'app Pearl Streets ou connectez-vous avec votre e-mail.",
@@ -651,7 +650,16 @@
     "hidePassword": "Masquer le mot de passe",
     "errorSignupGeneric": "Impossible de créer le compte. Réessayez dans un instant.",
     "compteExiste": "Vous avez déjà un compte avec cette adresse. Saisissez votre mot de passe.",
-    "compteSocial": "Ce compte a été créé avec {{methode}}. Pour vous connecter ici, choisissez un mot de passe avec « Mot de passe oublié ? »."
+    "compteSocial": "Ce compte a été créé avec {{methode}}. Pour vous connecter ici, choisissez un mot de passe avec « Mot de passe oublié ? ».",
+    "accueilTitre": "Bienvenue sur Pearl List",
+    "accueilPhrase": "Connectez-vous ou créez votre compte.",
+    "emailContinuer": "Continuer avec l'e-mail",
+    "emailTitre": "Votre adresse e-mail",
+    "emailPhrase": "Pour vous connecter ou vous inscrire.",
+    "inscriptionTitre": "Créez votre compte",
+    "inscriptionPhrase": "Aucun compte avec cette adresse. Choisissez un mot de passe pour créer le vôtre.",
+    "retourTitre": "Bon retour parmi nous",
+    "creerCompte": "Créer mon compte"
   },
   "cart": {
     "today": "Aujourd'hui",

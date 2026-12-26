@@ -545,7 +545,6 @@ export default function App() {
       }}>
         <AuthScreen
           key={authSignup ? 'signup' : 'login'}
-          initialIsLogin={!authSignup}
           retourRef={authRetour}
           onLogin={() => { oublierModeAuth(); setIsAuth(true); setAuthVisible(false); }}
           onClose={() => { oublierModeAuth(); setAuthVisible(false); }}

@@ -629,7 +629,6 @@
     "psContinuer": "Doorgaan met Pearl Streets",
     "googleContinuer": "Doorgaan met Google",
     "appleContinuer": "Doorgaan met Apple",
-    "socialAccordDebut": "Door verder te gaan, gaat u akkoord met de ",
     "socialEchec": "Inloggen is mislukt. Probeer het opnieuw of gebruik uw e-mailadres.",
     "psOu": "of met uw e-mailadres",
     "psInstaller": "Installeer de Pearl Streets-app of log in met uw e-mailadres.",
@@ -651,7 +650,16 @@
     "hidePassword": "Wachtwoord verbergen",
     "errorSignupGeneric": "Het account kon niet worden aangemaakt. Probeer het zo opnieuw.",
     "compteExiste": "U hebt al een account met dit adres. Voer uw wachtwoord in.",
-    "compteSocial": "Dit account is aangemaakt met {{methode}}. Kies een wachtwoord via ‘Wachtwoord vergeten?’ om hier in te loggen."
+    "compteSocial": "Dit account is aangemaakt met {{methode}}. Kies een wachtwoord via ‘Wachtwoord vergeten?’ om hier in te loggen.",
+    "accueilTitre": "Welkom bij Pearl List",
+    "accueilPhrase": "Log in of maak uw account aan.",
+    "emailContinuer": "Doorgaan met e-mail",
+    "emailTitre": "Uw e-mailadres",
+    "emailPhrase": "Om in te loggen of u aan te melden.",
+    "inscriptionTitre": "Maak uw account aan",
+    "inscriptionPhrase": "Geen account met dit adres. Kies een wachtwoord om het uwe aan te maken.",
+    "retourTitre": "Welkom terug",
+    "creerCompte": "Mijn account aanmaken"
   },
   "cart": {
     "today": "Vandaag",

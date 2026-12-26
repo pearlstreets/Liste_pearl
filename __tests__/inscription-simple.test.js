@@ -90,7 +90,7 @@ test('etatEmail : compte, compte Google, adresse pro, libre, réseau coupé', as
   apiPost.mockResolvedValueOnce({ email_exists: false });
   expect((await etatEmail('a@b.fr')).etat).toBe('libre');
   apiPost.mockRejectedValueOnce(new Error('réseau'));
-  expect((await etatEmail('a@b.fr')).etat).toBe('libre');
+  expect((await etatEmail('a@b.fr')).etat).toBe('inconnu');
 });
 
 test('refus du serveur : toujours une phrase traduite', () => {
@@ -114,6 +114,16 @@ test('pseudo automatique : prénom sans accent, sinon « pearl »', () => {
 test('l’écran ne demande plus ni genre, ni naissance, ni téléphone, ni adresse', () => {
   const src = fs.readFileSync(path.join(__dirname, '../screens/auth/AuthScreen.js'), 'utf8');
   expect(src).not.toMatch(/setGender|setDob|setPhone|setAddrLine|setPseudo|setPrenom/);
-  expect(src).toContain('onPress={continuerAvecEmail}');
-  expect(src).toContain('onPress={handleSignup}');
+  expect(src).toContain('continuerAvecEmail)}');
+  expect(src).toContain('handleSignup)}');
+});
+
+test('page de connexion : conditions à accepter avant chaque bouton, sans trait en haut', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../screens/auth/AuthScreen.js'), 'utf8');
+  expect(src).toContain('if (accordDonne()) setVue(\'email\')');
+  expect(src.match(/autoriser=\{accordDonne\}/g)).toHaveLength(2);
+  expect(src).not.toContain('ZoneFermer');
+  for (const f of ['BoutonsSociaux', 'BoutonPearlStreets']) {
+    expect(fs.readFileSync(path.join(__dirname, `../components/auth/${f}.js`), 'utf8')).toContain('autoriser && !autoriser()');
+  }
 });

@@ -629,7 +629,6 @@
     "psContinuer": "使用 Pearl Streets 继续",
     "googleContinuer": "使用 Google 继续",
     "appleContinuer": "使用 Apple 继续",
-    "socialAccordDebut": "继续即表示您同意",
     "socialEchec": "登录失败，请重试或使用您的电子邮箱。",
     "psOu": "或使用您的电子邮箱",
     "psInstaller": "请安装 Pearl Streets 应用，或使用您的电子邮箱登录。",
@@ -651,7 +650,16 @@
     "hidePassword": "隐藏密码",
     "errorSignupGeneric": "无法创建账户。请稍后再试。",
     "compteExiste": "您已使用此邮箱注册过账户，请输入密码。",
-    "compteSocial": "此账户通过 {{methode}} 创建。如需在此登录，请通过“忘记密码？”设置密码。"
+    "compteSocial": "此账户通过 {{methode}} 创建。如需在此登录，请通过“忘记密码？”设置密码。",
+    "accueilTitre": "欢迎来到 Pearl List",
+    "accueilPhrase": "登录或创建您的账户。",
+    "emailContinuer": "使用邮箱继续",
+    "emailTitre": "您的电子邮箱",
+    "emailPhrase": "用于登录或注册。",
+    "inscriptionTitre": "创建您的账户",
+    "inscriptionPhrase": "此地址尚无账户。请设置密码以创建您的账户。",
+    "retourTitre": "欢迎回来",
+    "creerCompte": "创建我的账户"
   },
   "cart": {
     "today": "今天",

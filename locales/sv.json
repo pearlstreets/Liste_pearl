@@ -629,7 +629,6 @@
     "psContinuer": "Fortsätt med Pearl Streets",
     "googleContinuer": "Fortsätt med Google",
     "appleContinuer": "Fortsätt med Apple",
-    "socialAccordDebut": "Genom att fortsätta godkänner du ",
     "socialEchec": "Inloggningen misslyckades. Försök igen eller använd din e-post.",
     "psOu": "eller med din e-post",
     "psInstaller": "Installera appen Pearl Streets eller logga in med din e-post.",
@@ -651,7 +650,16 @@
     "hidePassword": "Dölj lösenord",
     "errorSignupGeneric": "Kontot kunde inte skapas. Försök igen om en stund.",
     "compteExiste": "Du har redan ett konto med den här adressen. Ange ditt lösenord.",
-    "compteSocial": "Kontot skapades med {{methode}}. Välj ett lösenord via ”Glömt lösenord?” för att logga in här."
+    "compteSocial": "Kontot skapades med {{methode}}. Välj ett lösenord via ”Glömt lösenord?” för att logga in här.",
+    "accueilTitre": "Välkommen till Pearl List",
+    "accueilPhrase": "Logga in eller skapa ditt konto.",
+    "emailContinuer": "Fortsätt med e-post",
+    "emailTitre": "Din e-postadress",
+    "emailPhrase": "För att logga in eller registrera dig.",
+    "inscriptionTitre": "Skapa ditt konto",
+    "inscriptionPhrase": "Inget konto med den här adressen. Välj ett lösenord för att skapa ditt.",
+    "retourTitre": "Välkommen tillbaka",
+    "creerCompte": "Skapa mitt konto"
   },
   "cart": {
     "today": "Idag",
