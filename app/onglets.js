@@ -87,7 +87,7 @@ export function routeDOnglet(nom, params) {
 }
 
 // Segments de l'onglet Menus (les recettes seulement) et anciens segments redirigés.
-export const SEGMENTS_MENUS = ['week', 'discover'];
+export const SEGMENTS_MENUS = ['discover', 'week'];
 export const VOLET_MUSCU_SUIVI = 'aujourdhui';
 
 /**

@@ -96,7 +96,7 @@ function Inner({ navigation, route }) {
   const [stack, setStack] = useState([]); // {type:'recipe',id,mealKey} | {type:'cook',id,persons} | {type:'settings'}
   // Onglets rangés au doigt (appui long puis glisser) ; l'écran s'ouvre toujours sur Ma semaine.
   const rangement = useOngletsDeplacables(CLE_ORDRE_ONGLETS, TABS);
-  const home = TABS[0];
+  const home = 'week';
   // Focus lu par l'écouteur d'événement (un ancien segment 'today' ne bascule vers Muscu que si Menus est affiché).
   const focusedRef = useRef(focused);
   focusedRef.current = focused;
@@ -390,7 +390,7 @@ function Inner({ navigation, route }) {
     return () => sub.remove();
   }, [focused, stack, tab, pop, home, fermerVersOrigine]);
 
-  // En-tête : les deux onglets (Ma semaine, Recettes) sur toute la largeur. Les réglages sont dans le menu « ⋯ » de Ma semaine.
+  // En-tête : les deux onglets (Recettes à gauche, Ma semaine à droite) sur toute la largeur. Les réglages sont dans le menu « ⋯ » de Ma semaine.
   // Ne dépend pas des données, affiché tel quel au-dessus du squelette.
   const entete = (
     <View style={s.header}>

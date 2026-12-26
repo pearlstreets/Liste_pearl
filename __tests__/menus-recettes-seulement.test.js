@@ -16,7 +16,7 @@ const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
 describe('destinationSegmentMenus', () => {
   test('Menus ne garde que Ma semaine et Recettes', () => {
-    expect(SEGMENTS_MENUS).toEqual(['week', 'discover']);
+    expect(SEGMENTS_MENUS).toEqual(['discover', 'week']);
     expect(destinationSegmentMenus('week')).toEqual({ menus: 'week' });
     expect(destinationSegmentMenus('discover')).toEqual({ menus: 'discover' });
   });
