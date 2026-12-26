@@ -14,7 +14,9 @@ import {
   creneauxApresFiches,
   creneauxApresRepas,
   dejaRegle,
+  emojisAssiette,
   foyerAvecMoi,
+  joursComposes,
   joursSport,
   niveauSuivant,
   niveauxFoyer,
@@ -255,6 +257,41 @@ describe('Ma semaine', () => {
     expect(src).toContain('onRetry={() => m.generate({ fresh: true, count: n })}');
     expect(src).toContain('onRetry={() => m.generate({ fresh: true })}');
     expect(src).toContain('onRetry={() => m.generate()}');
+  });
+});
+
+describe('animation de composition', () => {
+  test('assiette : aimés puis maison, sans aliment évité ni allergène, complétée par des fruits et légumes', () => {
+    const e = (k) => ingredients[k].emoji;
+    const niveaux = { riz: 'adore', oignon: 'evite', carotte: 'jamais' };
+    const verrous = new Set(['lait']);
+    const r = emojisAssiette({ niveaux, verrous, chez: ['lait', 'tomate'], ingredients });
+    expect(r.slice(0, 2)).toEqual([e('riz'), e('tomate')]);
+    for (const k of ['oignon', 'carotte', 'lait']) expect(r).not.toContain(e(k));
+    expect(r).toHaveLength(10);
+    expect(new Set(r).size).toBe(10);
+    // rien de connu : que des fruits et légumes, jamais de viande
+    const verts = new Set(Object.values(ingredients).filter((x) => x.aisle === 'fruits-legumes').map((x) => x.emoji));
+    expect(emojisAssiette({ ingredients }).every((x) => verts.has(x))).toBe(true);
+  });
+  test('jours : seulement ceux qui ont une recette, le soir d’abord', () => {
+    const plan = {
+      meals: [
+        { day: 0, slot: 'midi', recipeId: 'a' },
+        { day: 0, slot: 'soir', recipeId: 'b' },
+        { day: 2, slot: 'soir', free: true },
+        { day: 4, slot: 'matin', recipeId: 'c' },
+      ],
+    };
+    expect(joursComposes(plan)).toEqual([{ day: 0, recipeId: 'b' }, { day: 4, recipeId: 'c' }]);
+    expect(joursComposes(null)).toEqual([]);
+  });
+  test('le parcours vit au-dessus de l’écran, et aucune animation ne retarde le calcul', () => {
+    const semaine = lire('components/menus/WeekScreen.js');
+    expect(semaine.indexOf('<ComposerSemaine')).toBeLessThan(semaine.indexOf('function EcranSemaine('));
+    const src = lire('components/menus/compose/Composition.js');
+    const lancees = src.match(/Animated\.(timing|spring)\(|Animated\.loop\(/g).length;
+    expect(src.match(/isInteraction: false/g)).toHaveLength(lancees);
   });
 });
 

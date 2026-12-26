@@ -1,8 +1,9 @@
 // Parcours plein écran « Composer ma semaine ». Première fois : étapes guidées (barre de progression, Passer) puis
 // récapitulatif ; ensuite, directement le récapitulatif, où chaque ligne ouvre son étape puis y revient. Chaque
 // choix est enregistré au toucher : fermer (retour, autre onglet) ne perd rien.
-// onComposer() : lance la composition demandée par Ma semaine (mêmes options qu'avant) ; gardes : « Tout
-// recomposer », les repas gardés ne bougent pas.
+// onComposer() : lance la composition demandée par Ma semaine (mêmes options qu'avant) et rend la semaine, ou null en
+// cas d'échec ; la fenêtre joue alors Composition jusqu'à « Voir mes menus ». onPartager() : partage de la semaine.
+// gardes : « Tout recomposer », les repas gardés ne bougent pas.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Keyboard, Modal, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -12,6 +13,9 @@ import { MARCHE, ESPACE, TAILLES, ICONE_NAV, rondNav } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import { leger } from '../../../lib/natif/haptique';
 import { nombreDeRepas } from '../../../lib/menus/accueil';
+import { clesChezVous } from '../../../lib/menus/dejaChezVous';
+import { besoinsDuJour } from '../../../lib/menus/needs';
+import { formatEur } from '../../../lib/menus/pricing';
 import useMouvementReduit from '../muscu/useMouvementReduit';
 import { MAX_FONT, ProgressSegments, useRangeeSens } from '../muscu/kit';
 import useKeyboardLift from '../useKeyboardLift';
@@ -26,8 +30,19 @@ import EtapeRepas from './EtapeRepas';
 import EtapeGouts from './EtapeGouts';
 import EtapeChez from './EtapeChez';
 import Recapitulatif from './Recapitulatif';
+import Composition from './Composition';
 import { TitreEtape } from './Blocs';
-import { ETAPES, PAGE_FOYER, RECAP, dejaRegle, pageApres, pageAvant } from './logique';
+import {
+  ETAPES,
+  PAGE_FOYER,
+  RECAP,
+  alimentsAllergie,
+  dejaRegle,
+  emojisAssiette,
+  niveauxFoyer,
+  pageApres,
+  pageAvant,
+} from './logique';
 
 // Parcours déjà vu sur cet appareil : confort d'ouverture seulement, rien dans le compte.
 export const CLE_VU = 'menus.composer.vu';
@@ -49,11 +64,11 @@ function PageFoyer({ profile, updateProfile }) {
   );
 }
 
-export default function ComposerSemaine({ onComposer, onFermer, onSport, gardes }) {
+export default function ComposerSemaine({ onComposer, onFermer, onSport, onPartager, gardes }) {
   const t = useT();
   const insets = useSafeAreaInsets();
   const rangee = useRangeeSens();
-  const { profile, gouts, updateProfile } = useMenus();
+  const { profile, gouts, updateProfile, fridge, ingredients, lang } = useMenus();
   const reduit = useMouvementReduit();
   const racine = useRef(null);
   const levee = useKeyboardLift(racine, Platform.OS === 'android');
@@ -64,6 +79,47 @@ export default function ComposerSemaine({ onComposer, onFermer, onSport, gardes 
   // Ce que « Continuer » enregistre en plus des choix déjà écrits (posé par l'étape affichée).
   const valider = useRef(null);
   const envoi = useRef(false); // un seul lancement, même en touchant deux fois
+  // Composition lancée : { plan (null pendant le calcul), etapes, aliments }.
+  const [compo, setCompo] = useState(null);
+  const monte = useRef(true);
+  useEffect(() => {
+    monte.current = true;
+    return () => {
+      monte.current = false;
+    };
+  }, []);
+  const composer = () => {
+    if (envoi.current) return;
+    envoi.current = true;
+    leger();
+    const { moi, profilVu, garder } = moiEtat;
+    setCompo({
+      plan: null,
+      etapes: [
+        [t('composer.besoins'), `${besoinsDuJour(profilVu, moi, null).kcal} ${t('kcal')}`],
+        [t('composer.compoGouts'), null],
+        [t('composer.budgetTitre'), profile.budget != null ? formatEur(profile.budget, lang) : t('week.noBudget')],
+      ],
+      aliments: emojisAssiette({
+        niveaux: niveauxFoyer(gouts, profile),
+        verrous: alimentsAllergie(profile, ingredients),
+        chez: clesChezVous(fridge, profile.pantry),
+        ingredients,
+      }),
+    });
+    // L'animation est affichée avant le calcul ; profil connu de Sport enregistré d'abord, la semaine est composée avec.
+    setTimeout(() => {
+      garder()
+        .then(onComposer)
+        .catch(() => null)
+        .then((plan) => {
+          if (!monte.current) return;
+          // Échec : Ma semaine affiche son message et « Réessayer ».
+          if (plan && Array.isArray(plan.meals)) setCompo((c) => ({ ...c, plan }));
+          else onFermer();
+        });
+    }, 80);
+  };
 
   // Rien de réglé : étapes guidées, sauf si le parcours a déjà été vu ici.
   const aDecider = page === null;
@@ -125,6 +181,12 @@ export default function ComposerSemaine({ onComposer, onFermer, onSport, gardes 
     ),
   }[page];
 
+  if (compo)
+    return (
+      <Modal animationType={reduit ? 'none' : 'slide'} onRequestClose={onFermer} statusBarTranslucent>
+        <Composition {...compo} reduit={reduit !== false} onVoir={onFermer} onPartager={onPartager} />
+      </Modal>
+    );
   return (
     <Modal animationType={reduit ? 'none' : 'slide'} onRequestClose={retour} statusBarTranslucent>
       <View ref={racine} collapsable={false} style={[s.ecran, { paddingTop: insets.top, paddingBottom: levee }]}>
@@ -189,13 +251,7 @@ export default function ComposerSemaine({ onComposer, onFermer, onSport, gardes 
                 icon="sparkles"
                 label={t('week.compose')}
                 disabled={nombreDeRepas(profile, null) <= 0}
-                onPress={() => {
-                  if (envoi.current) return;
-                  envoi.current = true;
-                  leger();
-                  // profil connu de Sport enregistré d'abord : la semaine est composée avec
-                  moiEtat.garder().then(onComposer);
-                }}
+                onPress={composer}
               />
             ) : (
               <PrimaryButton

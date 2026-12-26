@@ -206,7 +206,41 @@ export function headcountFor(profile, day, slot) {
   return Math.max(1, adults + (cantine ? 0 : children));
 }
 
-export default function WeekScreen({
+/**
+ * Ma semaine et, au-dessus, le parcours « Composer ma semaine ». Le parcours est posé ici, hors de l'écran : celui-ci
+ * change entièrement quand la première semaine arrive, ce qui couperait l'animation de composition.
+ */
+export default function WeekScreen(props) {
+  // Parcours : null, 'vide', 'recomposer' ou 'suivante' (semaine prochaine).
+  const [flux, setFlux] = useState(null);
+  // Posés par l'écran à chaque rendu : { composer, partager }.
+  const lien = useRef({});
+  const fermer = useCallback(() => setFlux(null), []);
+  // Chargé à l'ouverture seulement.
+  const ComposerSemaine = flux ? require('./compose/ComposerSemaine').default : null;
+  return (
+    <>
+      <EcranSemaine {...props} flux={flux} setFlux={setFlux} lien={lien} />
+      {ComposerSemaine ? (
+        <ComposerSemaine
+          gardes={flux === 'recomposer'}
+          onFermer={fermer}
+          onSport={() => {
+            fermer();
+            allerA(props.navigation, ROUTE_MUSCU);
+          }}
+          onComposer={() => lien.current.composer()}
+          onPartager={() => lien.current.partager && lien.current.partager()}
+        />
+      ) : null}
+    </>
+  );
+}
+
+function EcranSemaine({
+  flux,
+  setFlux,
+  lien,
   navigation,
   onOpenRecipe,
   onOpenShop,
@@ -286,10 +320,11 @@ export default function WeekScreen({
     });
   }, []);
   useEffect(() => {
-    if (!undo) return undefined;
+    // compté seulement une fois l'animation de composition fermée
+    if (!undo || flux) return undefined;
     const id = setTimeout(() => setUndo(null), UNDO_MS);
     return () => clearTimeout(id);
-  }, [undo]);
+  }, [undo, flux]);
   const onUndo = useCallback(async () => {
     const prev = undo && undo.prev;
     const annuler = undo && undo.annuler;
@@ -321,6 +356,7 @@ export default function WeekScreen({
     const next = await m.generate();
     if (next && prev && next.weekStart === prev.weekStart)
       offerUndo(prev, 'recettesPlus.undo.recomposed');
+    return next;
   }, [m, offerUndo]);
   const openSwap = useCallback(
     (key) => {
@@ -356,8 +392,6 @@ export default function WeekScreen({
   // État vide (ouverture directe) : nombre de repas choisi avant de composer.
   const [nChoisi, setNChoisi] = useState(null);
   const [budgetOpen, setBudgetOpen] = useState(false);
-  // Parcours « Composer ma semaine » : null, 'vide', 'recomposer' ou 'suivante' (semaine prochaine).
-  const [flux, setFlux] = useState(null);
   // Budget changé dans la fenêtre : à la fermeture, proposer de recomposer la semaine pour qu'elle colle au budget.
   const budgetStart = useRef(undefined);
   const [budgetAsk, setBudgetAsk] = useState(false);
@@ -828,27 +862,12 @@ export default function WeekScreen({
     setAAcheterOpen(false);
     setAntiGaspiOpen(false);
     setFlux(null);
-  }, [focused]);
+  }, [focused, setFlux]);
 
   // Parcours « Composer ma semaine » (choix déjà enregistrés) ; `composer` garde les options de chaque entrée.
-  // Chargé à l'ouverture seulement.
   const parcours = (composer) => {
-    if (!flux || !focused) return null;
-    const ComposerSemaine = require('./compose/ComposerSemaine').default;
-    return (
-      <ComposerSemaine
-        gardes={flux === 'recomposer'}
-        onFermer={() => setFlux(null)}
-        onSport={() => {
-          setFlux(null);
-          allerA(navigation, ROUTE_MUSCU);
-        }}
-        onComposer={() => {
-          setFlux(null);
-          composer();
-        }}
-      />
-    );
+    lien.current.composer = composer;
+    return null;
   };
 
   // Menu « ⋯ » de l'en-tête : les actions rares, en libellés texte (clés existantes).
@@ -1129,6 +1148,7 @@ export default function WeekScreen({
     }
   };
   shareRef.current = shareWeek;
+  lien.current.partager = shareWeek;
 
   // Feuille « ⋯ » de la carte repas : convives, garder, accompagnement de légumes, retirer (avec confirmation).
   const mealMenu = (() => {

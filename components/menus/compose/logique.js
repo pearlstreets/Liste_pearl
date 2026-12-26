@@ -3,6 +3,8 @@
 import { ALLERGEN_CHOICES, expandExclusions } from '../../../lib/menus/allergens';
 import { AISLE_ORDER, norm } from '../../../lib/menus/util';
 import { FOYER } from '../../../lib/menus/goutsModele';
+import { ALIMENTS_FREQUENTS } from '../../../lib/menus/dejaChezVous';
+import { mealsByDay } from '../../../lib/menus/planner';
 import {
   REPAS_PRIS,
   MEMBERS_MAX,
@@ -242,4 +244,35 @@ export function dejaRegle(profile, gouts) {
   if (p.budget !== null && p.budget !== undefined) return true;
   if (estObjet(p.prefs) && p.prefs.courses) return true;
   return Object.keys(niveauxFoyer(gouts, p)).length > 0;
+}
+
+/**
+ * Émojis qui tombent dans l'assiette pendant la composition : aliments aimés, puis ceux de la maison, complétés par
+ * des fruits et légumes courants (jamais une viande qu'un régime écarte). Rien d'évité ni d'allergène.
+ */
+export function emojisAssiette({ niveaux, verrous, chez, ingredients, max = 10 }) {
+  const ing = ingredients || {};
+  const n = niveaux || {};
+  const exclu = (k) => n[k] === 'evite' || n[k] === 'jamais' || !!(verrous && verrous.has(k));
+  const cles = [
+    ...Object.keys(n).filter((k) => n[k] === 'adore'),
+    ...(chez || []),
+    ...[...ALIMENTS_FREQUENTS, ...Object.keys(ing)].filter((k) => ing[k] && ing[k].aisle === 'fruits-legumes'),
+  ];
+  const out = new Set();
+  for (const k of cles) {
+    if (out.size >= max) break;
+    if (ing[k] && ing[k].emoji && !exclu(k)) out.add(ing[k].emoji);
+  }
+  return [...out];
+}
+
+/** Jours de la semaine composée qui ont une recette : [{ day, recipeId }], le plat du soir d'abord. */
+export function joursComposes(plan) {
+  return mealsByDay(plan)
+    .map((j) => {
+      const m = [j.soir, j.midi, j.matin].find((x) => x && x.recipeId && !x.free);
+      return m ? { day: j.day, recipeId: m.recipeId } : null;
+    })
+    .filter(Boolean);
 }
