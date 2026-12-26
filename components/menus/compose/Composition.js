@@ -1,6 +1,7 @@
-// Composition animée de la semaine, dans la fenêtre du parcours : les aliments aimés et ceux de la maison tombent
-// dans l'assiette pendant que besoins, goûts et budget se cochent, puis les jours se retournent un à un sur la photo
-// du plat, et « Votre semaine est prête » propose de voir ou de partager. Un toucher va droit au résultat.
+// Composition animée de la semaine, dans la fenêtre du parcours : les photos des aliments aimés et de la maison tournent
+// en spirale autour de l'assiette, y plongent une à une et la remplissent pendant que besoins, goûts et budget se
+// cochent. Puis l'assiette éclate : chaque plat surgit en grand et file à sa place dans la semaine. « Votre semaine est
+// prête » propose de voir ou de partager. Un toucher va droit au résultat.
 // ⛔ aucune animation comptée comme interaction : generate() attend la fin des interactions, une boucle
 // comptée comme interaction l'empêcherait de démarrer.
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
@@ -8,6 +9,7 @@ import {
   AccessibilityInfo,
   Animated,
   Easing,
+  I18nManager,
   Pressable,
   ScrollView,
   StatusBar,
@@ -26,17 +28,22 @@ import { leger, succes } from '../../../lib/natif/haptique';
 import { jouerSon } from '../../../lib/natif/sons';
 import { MAX_FONT, useRangeeSens } from '../muscu/kit';
 import RecipeVisual from '../RecipeVisual';
+import PhotoAliment from './PhotoAliment';
 import { PrimaryButton } from '../ui';
 import useT from '../useT';
 import { useMenus } from '../MenusContext';
 import { joursComposes } from './logique';
 
 const FOND = '#14211A'; // même fond que la composition du programme Sport
-const ASSIETTE = 216;
-const COCHES_MS = [650, 1350, 2050];
-const PLUIE_MS = 2600; // durée minimale, même si la semaine est déjà calculée
-const PAS_JOUR_MS = 120;
-const RETOURNE_MS = 360;
+const ASSIETTE = 176;
+const COCHES_MS = [1100, 2300, 3500];
+const TOUR_MS = 2200; // un aliment : arrivée, tour de l'assiette, plongeon
+const ECART_MS = TOUR_MS / 10; // un plongeon à la fois, régulier
+const PLUIE_MS = 4300; // durée minimale, même si la semaine est déjà calculée
+const ECLAT_MS = 420;
+const PLAT_MS = 900; // un plat : surgit, se montre, file à sa place
+const PAS_PLAT_MS = 520;
+const ALIMENT = 66;
 
 // Où chaque aliment se pose dans l'assiette (part du rayon) et sa rotation finale.
 const POSES = [
@@ -51,36 +58,98 @@ const POSES = [
   [-0.3, -0.5, -10],
   [0.36, -0.5, 12],
 ];
+const RAYONS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 const temps = (v, toValue, duration, easing, delay = 0) =>
   Animated.timing(v, { toValue, duration, delay, easing, useNativeDriver: true, isInteraction: false });
+const enBoucle = (v, duration) => Animated.loop(temps(v, 1, duration, Easing.linear), { isInteraction: false });
 
-const Aliment = memo(function Aliment({ emoji, rang }) {
+/** Un aliment : il arrive de loin, tourne autour de l'assiette et plonge dedans, encore et encore ; il y reste posé. */
+const Aliment = memo(function Aliment({ aliment, rang, orbite }) {
+  const v = useRef(new Animated.Value(0)).current;
+  const pose = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const boucle = enBoucle(v, TOUR_MS);
+    const depart = setTimeout(() => boucle.start(), rang * ECART_MS);
+    const arrivee = Animated.spring(pose, {
+      ...RESSORT,
+      toValue: 1,
+      delay: rang * ECART_MS + TOUR_MS - 60,
+      useNativeDriver: true,
+      isInteraction: false,
+    });
+    arrivee.start();
+    return () => {
+      clearTimeout(depart);
+      boucle.stop();
+      arrivee.stop();
+    };
+  }, [v, pose, rang]);
+  const [x, y, angle] = POSES[rang];
+  const r = ASSIETTE * 0.34;
+  const debut = rang * 144; // places régulières autour de l'assiette quand tous tournent
+  const photo = <PhotoAliment cle={aliment.cle} emoji={aliment.emoji} taille={ALIMENT} />;
+  return (
+    <>
+      <Animated.View
+        style={[
+          s.centre,
+          {
+            opacity: pose.interpolate({ inputRange: [0, 0.1], outputRange: [0, 1], extrapolate: 'clamp' }),
+            transform: [{ translateX: x * r }, { translateY: y * r }, { rotate: `${angle}deg` }, { scale: pose }],
+          },
+        ]}
+      >
+        {photo}
+      </Animated.View>
+      <Animated.View
+        style={[
+          s.centre,
+          s.devant,
+          {
+            opacity: v.interpolate({ inputRange: [0, 0.001, 0.12, 0.94, 1], outputRange: [0, 0, 1, 1, 0] }),
+            transform: [
+              { rotate: v.interpolate({ inputRange: [0, 1], outputRange: [`${debut}deg`, `${debut + 360}deg`] }) },
+              {
+                translateX: v.interpolate({
+                  inputRange: [0, 0.14, 0.3, 0.7, 0.86, 1],
+                  outputRange: [orbite * 1.9, orbite * 1.25, orbite, orbite * 0.94, orbite * 0.62, 0],
+                }),
+              },
+              { rotate: v.interpolate({ inputRange: [0, 1], outputRange: [`${-debut}deg`, `${-debut - 360}deg`] }) },
+              { scale: v.interpolate({ inputRange: [0, 0.3, 0.75, 1], outputRange: [0.4, 1, 1.12, 0.6] }) },
+            ],
+          },
+        ]}
+      >
+        {photo}
+      </Animated.View>
+    </>
+  );
+});
+
+/** Onde qui part de l'assiette. */
+const Onde = memo(function Onde({ delai }) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    const a = temps(v, 1, 620, Easing.bounce, 120 + rang * 190);
-    a.start();
-    return () => a.stop();
-  }, [v, rang]);
-  const [x, y, angle] = POSES[rang];
-  const r = ASSIETTE * 0.36;
+    const boucle = enBoucle(v, 2200);
+    const depart = setTimeout(() => boucle.start(), delai);
+    return () => {
+      clearTimeout(depart);
+      boucle.stop();
+    };
+  }, [v, delai]);
   return (
-    <Animated.Text
-      allowFontScaling={false}
+    <Animated.View
       style={[
-        s.emoji,
+        s.centre,
+        s.onde,
         {
-          opacity: v.interpolate({ inputRange: [0, 0.08, 1], outputRange: [0, 1, 1] }),
-          transform: [
-            { translateX: x * r },
-            { translateY: v.interpolate({ inputRange: [0, 1], outputRange: [-ASSIETTE * 1.3, y * r] }) },
-            { rotate: v.interpolate({ inputRange: [0, 1], outputRange: [`${angle * 8}deg`, `${angle}deg`] }) },
-          ],
+          opacity: v.interpolate({ inputRange: [0, 0.05, 1], outputRange: [0, 0.6, 0] }),
+          transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [1, 2.1] }) }],
         },
       ]}
-    >
-      {emoji}
-    </Animated.Text>
+    />
   );
 });
 
@@ -109,36 +178,56 @@ const Etape = memo(function Etape({ label, valeur, fait }) {
   );
 });
 
-/** Un jour : dos uni, puis la photo du plat (retournement en largeur, identique sur iOS et Android). */
-const Jour = memo(function Jour({ v, taille, jour, titre, recipe }) {
+/** Un jour : son plat surgit en grand au centre, puis file à sa place (x, y) dans la semaine. */
+const Jour = memo(function Jour({ v, grand, taille, x, y, jour, titre, recipe }) {
+  const petit = taille / grand;
+  const place = (n) => v.interpolate({ inputRange: [0, 0.62, 1], outputRange: [0, 0, n] });
+  const enGrand = v.interpolate({ inputRange: [0, 0.2, 0.6, 0.72], outputRange: [0, 1, 1, 0], extrapolate: 'clamp' });
   return (
-    <View style={{ width: taille }} accessible accessibilityLabel={`${jour}. ${titre}`}>
+    <View style={[s.centre, { width: grand, height: grand }]} accessible accessibilityLabel={`${jour}. ${titre}`}>
       <Animated.View
-        style={{ transform: [{ scaleX: v.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0.02, 1] }) }] }}
+        style={{
+          opacity: v.interpolate({ inputRange: [0, 0.08], outputRange: [0, 1], extrapolate: 'clamp' }),
+          transform: [
+            { translateX: place(x) },
+            { translateY: place(y) },
+            { rotate: v.interpolate({ inputRange: [0, 0.24, 0.62, 0.82, 1], outputRange: ['-28deg', '3deg', '0deg', '9deg', '0deg'] }) },
+            { scale: v.interpolate({ inputRange: [0, 0.24, 0.36, 0.62, 0.92, 1], outputRange: [0.1, 1.08, 1, 1.03, petit * 0.9, petit] }) },
+          ],
+        }}
       >
-        <View style={[s.dos, { height: taille }]}>
-          <Ionicons name="restaurant" size={22} color={MARCHE.accent} />
-        </View>
-        <Animated.View
-          style={[s.face, { opacity: v.interpolate({ inputRange: [0, 0.49, 0.51, 1], outputRange: [0, 0, 1, 1] }) }]}
-        >
-          <RecipeVisual recipe={recipe} height={taille} radius={RAYON.champ} />
+        {/* Arrondi agrandi d'autant que la photo sera réduite : le même que partout une fois à sa place. */}
+        <RecipeVisual recipe={recipe} height={grand} radius={Math.min(RAYON.champ / petit, grand / 4)} />
+        <Animated.View style={[s.etiquette, { opacity: enGrand }]}>
+          <Text style={s.etiquetteJour} numberOfLines={1} allowFontScaling={false}>{jour}</Text>
+          <Text style={s.etiquetteTxt} numberOfLines={2} allowFontScaling={false}>{titre}</Text>
         </Animated.View>
       </Animated.View>
-      <Text style={s.jour} numberOfLines={1} maxFontSizeMultiplier={1.15}>{jour}</Text>
+      <Animated.View
+        style={[
+          s.centre,
+          {
+            width: taille,
+            opacity: v.interpolate({ inputRange: [0, 0.9, 1], outputRange: [0, 0, 1] }),
+            transform: [{ translateX: x }, { translateY: y + taille / 2 + 13 }],
+          },
+        ]}
+      >
+        <Text style={s.jour} numberOfLines={1} maxFontSizeMultiplier={1.15}>{jour}</Text>
+      </Animated.View>
     </View>
   );
 });
 
 /**
- * plan : null tant que la semaine se calcule ; etapes : [[libellé, valeur]] (trois) ; aliments : émojis à faire
- * tomber ; reduit : animations réduites ; onVoir() ferme, onPartager() ouvre le partage de la semaine.
+ * plan : null tant que la semaine se calcule ; etapes : [[libellé, valeur]] (trois) ; aliments : [{ cle, emoji }] à
+ * faire tourner ; reduit : animations réduites ; onVoir() ferme, onPartager() ouvre le partage de la semaine.
  */
 export default function Composition({ plan, etapes, aliments, reduit, onVoir, onPartager }) {
   const t = useT();
   const insets = useSafeAreaInsets();
   const rangee = useRangeeSens();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const { recipeById, texts } = useMenus();
   const [phase, setPhase] = useState('pluie'); // pluie, jours, pret
   const [faites, setFaites] = useState(reduit ? etapes.length : 0);
@@ -147,6 +236,8 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
   const cartes = useRef([0, 1, 2, 3, 4, 5, 6].map(() => new Animated.Value(0))).current;
   const assiette = useRef(new Animated.Value(1)).current;
   const souffle = useRef(new Animated.Value(0)).current;
+  const soleil = useRef(new Animated.Value(0)).current;
+  const eclat = useRef(new Animated.Value(0)).current;
   const rebond = useRef(new Animated.Value(1)).current;
   const pret = phase === 'pret';
 
@@ -164,15 +255,18 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
       isInteraction: false,
     });
     boucle.start();
+    const rayons = enBoucle(soleil, 16000);
+    rayons.start();
     return () => {
       ids.forEach(clearTimeout);
       boucle.stop();
+      rayons.stop();
     };
     // Une seule fois par composition.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Semaine calculée et pluie finie : les jours se retournent.
+  // Semaine calculée et pluie finie : l'assiette éclate, les plats sortent.
   useEffect(() => {
     if (phase !== 'pluie' || !plan || !mini) return;
     setFaites(etapes.length);
@@ -182,22 +276,25 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
   useEffect(() => {
     if (phase !== 'jours') return undefined;
     const sortie = Easing.out(Easing.cubic);
+    const depart = (i) => ECLAT_MS * 0.6 + i * PAS_PLAT_MS;
     const a = Animated.parallel([
-      temps(assiette, 0, 240, sortie),
-      ...jours.map((_, i) => temps(cartes[i], 1, RETOURNE_MS, Easing.inOut(Easing.quad), 260 + i * PAS_JOUR_MS)),
+      temps(assiette, 0, ECLAT_MS * 0.7, Easing.in(Easing.cubic)),
+      temps(eclat, 1, ECLAT_MS * 1.6, sortie, ECLAT_MS * 0.45),
+      ...jours.map((_, i) => temps(cartes[i], 1, PLAT_MS, Easing.linear, depart(i))),
     ]);
     a.start();
-    const ids = jours.map((_, i) => setTimeout(leger, 260 + i * PAS_JOUR_MS + RETOURNE_MS / 2));
-    ids.push(setTimeout(() => setPhase('pret'), 260 + jours.length * PAS_JOUR_MS + RETOURNE_MS));
+    const ids = jours.map((_, i) => setTimeout(leger, depart(i) + PLAT_MS * 0.2));
+    ids.push(setTimeout(() => setPhase('pret'), depart(jours.length - 1) + PLAT_MS));
     return () => {
       a.stop();
       ids.forEach(clearTimeout);
     };
-  }, [phase, jours, assiette, cartes]);
+  }, [phase, jours, assiette, eclat, cartes]);
 
   useEffect(() => {
     if (!pret) return undefined;
     assiette.setValue(0);
+    eclat.setValue(1);
     cartes.forEach((c) => c.setValue(1));
     succes();
     jouerSon('bravo');
@@ -220,6 +317,21 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
   };
 
   const taille = Math.floor(Math.min(96, (width - 2 * TAILLES.marge - 3 * ESPACE.s) / 4));
+  // Scène : toute la place entre le titre et les trois étapes, au moins les deux rangées de jours.
+  const rangs = Math.ceil(jours.length / 4);
+  const scene = Math.max(2 * (taille + 30) + ESPACE.m, Math.min(360, height - insets.top - insets.bottom - 440));
+  const orbite = Math.min(scene / 2 - ALIMENT * 0.45, width / 2 - ALIMENT * 0.62);
+  const grand = Math.min(250, scene - ESPACE.l, width * 0.66);
+  // Rangées de quatre, centrées ; en arabe le premier jour est à droite.
+  const sens = rangee || I18nManager.isRTL ? -1 : 1;
+  const placeDe = (i) => {
+    const rang = Math.floor(i / 4);
+    const n = Math.min(4, jours.length - rang * 4);
+    return {
+      x: sens * ((i % 4) - (n - 1) / 2) * (taille + ESPACE.s),
+      y: (rang - (rangs - 1) / 2) * (taille + 34) - 12,
+    };
+  };
   return (
     <Pressable accessible={false} onPress={passer} style={s.ecran}>
       <StatusBar barStyle="light-content" />
@@ -243,43 +355,80 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
             {pret ? t('parcours.recipes', { count: plan.meals.filter((x) => x && x.recipeId && !x.free).length }) : ' '}
           </Text>
         </Animated.View>
-        <View style={[s.scene, { minHeight: Math.max(ASSIETTE + ESPACE.xl, 2 * (taille + 30) + ESPACE.m) }]}>
-          {phase === 'pluie' || phase === 'jours' ? (
-            <Animated.View
+        <View style={[s.scene, { height: scene }]}>
+          {pret ? null : (
+            <View
               pointerEvents="none"
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
-              style={[
-                s.assietteZone,
-                {
-                  opacity: assiette,
-                  transform: [
-                    { scale: assiette.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) },
-                    { scale: souffle.interpolate({ inputRange: [0, 1], outputRange: [1, 1.03] }) },
-                  ],
-                },
-              ]}
+              style={s.centre}
             >
-              <View style={s.assiette}>
-                <View style={s.creux} />
-              </View>
-              {reduit ? null : aliments.slice(0, POSES.length).map((e, i) => <Aliment key={e} emoji={e} rang={i} />)}
-            </Animated.View>
-          ) : null}
-          {phase === 'pluie' ? null : (
-            <View style={[s.jours, rangee]}>
-              {jours.map((j, i) => (
-                <Jour
-                  key={j.day}
-                  v={cartes[i]}
-                  taille={taille}
-                  jour={t(`days.short.${j.day}`)}
-                  titre={texts.recipeTitle(j.recipeId)}
-                  recipe={recipeById.get(j.recipeId)}
-                />
-              ))}
+              {reduit ? null : (
+                <Animated.View
+                  style={[
+                    s.centre,
+                    { transform: [{ rotate: soleil.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] },
+                  ]}
+                >
+                  {RAYONS.map((i) => (
+                    <View key={i} style={[s.centre, s.rayon, { transform: [{ rotate: `${i * 30}deg` }, { translateY: -190 }] }]} />
+                  ))}
+                </Animated.View>
+              )}
+              <Animated.View
+                style={[
+                  s.centre,
+                  {
+                    opacity: assiette.interpolate({ inputRange: [0, 0.3], outputRange: [0, 1], extrapolate: 'clamp' }),
+                    transform: [
+                      { scale: assiette.interpolate({ inputRange: [0, 0.7, 1], outputRange: [0.1, 1.12, 1] }) },
+                      { rotate: assiette.interpolate({ inputRange: [0, 1], outputRange: ['200deg', '0deg'] }) },
+                      { scale: souffle.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) },
+                    ],
+                  },
+                ]}
+              >
+                {reduit ? null : [0, 1100].map((d) => <Onde key={d} delai={d} />)}
+                <View style={[s.centre, s.assiette]}>
+                  <View style={s.creux} />
+                </View>
+                {reduit
+                  ? null
+                  : aliments
+                      .slice(0, POSES.length)
+                      .map((a, i) => <Aliment key={a.cle} aliment={a} rang={i} orbite={orbite} />)}
+              </Animated.View>
+              <Animated.View
+                style={[
+                  s.centre,
+                  s.eclat,
+                  {
+                    opacity: eclat.interpolate({ inputRange: [0, 0.01, 0.3, 1], outputRange: [0, 0.95, 0.6, 0] }),
+                    transform: [{ scale: eclat.interpolate({ inputRange: [0, 1], outputRange: [0.2, 7] }) }],
+                  },
+                ]}
+              />
             </View>
           )}
+          {/* Plats montés dès que la semaine est calculée : leurs photos se chargent pendant que l'assiette se remplit. */}
+          <View
+            style={s.centre}
+            accessibilityElementsHidden={!pret}
+            importantForAccessibility={pret ? 'auto' : 'no-hide-descendants'}
+          >
+            {jours.map((j, i) => (
+              <Jour
+                key={j.day}
+                v={cartes[i]}
+                grand={grand}
+                taille={taille}
+                {...placeDe(i)}
+                jour={t(`days.short.${j.day}`)}
+                titre={texts.recipeTitle(j.recipeId)}
+                recipe={recipeById.get(j.recipeId)}
+              />
+            ))}
+          </View>
         </View>
         <View style={s.carte}>
           {etapes.map(([label, valeur], i) => (
@@ -318,15 +467,26 @@ const s = creerStyles(() => ({
   titre: { fontSize: 28, lineHeight: 34, fontWeight: '800', letterSpacing: -0.6, color: '#FFFFFF', textAlign: 'center' },
   sous: { fontSize: 15, lineHeight: 21, color: 'rgba(255,255,255,0.75)', textAlign: 'center', marginTop: ESPACE.xs },
   scene: { justifyContent: 'center', alignItems: 'center', marginVertical: ESPACE.l },
-  assietteZone: { position: 'absolute', width: ASSIETTE, height: ASSIETTE, alignItems: 'center', justifyContent: 'center' },
+  centre: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
+  devant: { zIndex: 1 }, // en vol : au-dessus des aliments déjà posés
   assiette: {
-    position: 'absolute',
     width: ASSIETTE,
     height: ASSIETTE,
     borderRadius: ASSIETTE / 2,
     backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
+  },
+  onde: { width: ASSIETTE, height: ASSIETTE, borderRadius: ASSIETTE / 2, borderWidth: 3, borderColor: '#D7F25C' },
+  eclat: { width: 120, height: 120, borderRadius: 60, backgroundColor: '#D7F25C' },
+  // Triangle dont la pointe est au centre
+  rayon: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: 46,
+    borderRightWidth: 46,
+    borderTopWidth: 380,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+    borderTopColor: 'rgba(215,242,92,0.07)',
   },
   creux: {
     width: ASSIETTE * 0.76,
@@ -336,16 +496,19 @@ const s = creerStyles(() => ({
     borderWidth: 2,
     borderColor: '#E4E7E0',
   },
-  emoji: { position: 'absolute', fontSize: 42, lineHeight: 52 },
-  jours: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: ESPACE.s },
-  dos: {
+  etiquette: {
+    position: 'absolute',
+    left: 12,
+    right: 12,
+    bottom: 12,
     borderRadius: RAYON.champ,
-    backgroundColor: 'rgba(255,255,255,0.1)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    paddingHorizontal: ESPACE.m,
+    paddingVertical: ESPACE.s,
+    backgroundColor: 'rgba(20,33,26,0.88)',
   },
-  face: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
-  jour: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: '#FFFFFF', textAlign: 'center', marginTop: ESPACE.xs },
+  etiquetteJour: { fontSize: 13, lineHeight: 17, fontWeight: '800', color: '#D7F25C' },
+  etiquetteTxt: { fontSize: 15, lineHeight: 19, fontWeight: '700', color: '#FFFFFF' },
+  jour: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: '#FFFFFF', textAlign: 'center' },
   carte: {
     borderRadius: RAYON.carte,
     backgroundColor: 'rgba(255,255,255,0.07)',

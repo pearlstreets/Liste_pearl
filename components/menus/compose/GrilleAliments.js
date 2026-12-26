@@ -8,12 +8,14 @@ import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { useRangeeSens } from '../muscu/kit';
 import { Chip, Field } from '../ui';
+import { IngredientThumb } from '../RecipeVisual';
 import useT from '../useT';
 import { useMenus } from '../MenusContext';
 import { ALIMENTS_FREQUENTS } from '../../../lib/menus/dejaChezVous';
 import { alimentsDe, rayonsDe } from './logique';
 
 const MES_CHOIX = 'choix';
+const IMAGE = 84;
 
 /** Allure de chaque état : couleur ET icône différentes (lisible sans distinguer les couleurs). Lue au rendu. */
 export const alluresEtats = () => ({
@@ -40,7 +42,11 @@ const CaseAliment = memo(function CaseAliment({ cle, nom, emoji, etat, mot, role
       }
       style={[s.case, a && { backgroundColor: a.case, borderColor: a.fond }]}
     >
-      <Text style={[s.emoji, fige && s.pale]} allowFontScaling={false}>{emoji}</Text>
+      {/* Émoji derrière : seul visible si l'aliment n'a pas de photo. */}
+      <View style={[s.image, fige && s.pale]}>
+        <Text style={s.emoji} allowFontScaling={false}>{emoji}</Text>
+        <IngredientThumb ingKey={cle} size={IMAGE} style={s.photo} />
+      </View>
       <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={1.15}>{nom}</Text>
       {a ? (
         <View style={[s.badge, { backgroundColor: a.fond }]}>
@@ -174,20 +180,27 @@ const s = creerStyles(() => ({
   case: {
     flex: 1,
     minWidth: 0,
-    minHeight: 104,
     alignItems: 'center',
-    paddingTop: ESPACE.m,
     paddingBottom: ESPACE.s,
-    paddingHorizontal: 6,
     borderRadius: RAYON.carte,
     borderWidth: 1.5,
     borderColor: MARCHE.border,
     backgroundColor: MARCHE.card,
   },
   trou: { flex: 1 },
-  emoji: { fontSize: 32, lineHeight: 40 },
+  image: {
+    width: '100%',
+    height: IMAGE,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    borderTopLeftRadius: RAYON.carte - 2,
+    borderTopRightRadius: RAYON.carte - 2,
+  },
+  photo: { position: 'absolute', top: 0, left: 0, width: '100%', borderRadius: 0 },
+  emoji: { fontSize: 40, lineHeight: 50 },
   pale: { opacity: 0.45 },
-  nom: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: MARCHE.ink, textAlign: 'center', marginTop: ESPACE.xs },
+  nom: { fontSize: 13, lineHeight: 17, fontWeight: '600', color: MARCHE.ink, textAlign: 'center', marginTop: 6, paddingHorizontal: 6 },
   badge: {
     position: 'absolute',
     top: 6,

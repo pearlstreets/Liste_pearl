@@ -38,7 +38,7 @@ import {
   RECAP,
   alimentsAllergie,
   dejaRegle,
-  emojisAssiette,
+  alimentsAssiette,
   niveauxFoyer,
   pageApres,
   pageAvant,
@@ -100,7 +100,7 @@ export default function ComposerSemaine({ onComposer, onFermer, onSport, onParta
         [t('composer.compoGouts'), null],
         [t('composer.budgetTitre'), profile.budget != null ? formatEur(profile.budget, lang) : t('week.noBudget')],
       ],
-      aliments: emojisAssiette({
+      aliments: alimentsAssiette({
         niveaux: niveauxFoyer(gouts, profile),
         verrous: alimentsAllergie(profile, ingredients),
         chez: clesChezVous(fridge, profile.pantry),

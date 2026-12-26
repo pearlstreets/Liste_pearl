@@ -11,6 +11,7 @@ import React from "react";
 import { View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import MargesCotes from "./app/MargesCotes";
+import OuverturePerle from "./components/ui/OuverturePerle";
 import SqueletteDemarrage from "./components/ui/squelettes/SqueletteDemarrage";
 import { SOMBRE } from "./components/ui/apparence";
 
@@ -70,15 +71,22 @@ export default function App() {
   if (charger) {
     // Filet : si le squelette n'a pas été mis en page, l'écran de lancement part ici.
     cacherLancement();
-    const RacineApp = racine();
-    return <RacineApp />;
   }
+  const RacineApp = charger ? racine() : null;
+  // L'ouverture reste montée au-dessus pendant que la racine remplace le squelette.
   return (
-    <MargesCotes>
-      <StatusBar style={SOMBRE ? "light" : "dark"} />
-      <View style={{ flex: 1 }} onLayout={cacherLancement}>
-        <SqueletteDemarrage />
-      </View>
-    </MargesCotes>
+    <View style={{ flex: 1 }}>
+      {RacineApp ? (
+        <RacineApp />
+      ) : (
+        <MargesCotes>
+          <StatusBar style={SOMBRE ? "light" : "dark"} />
+          <View style={{ flex: 1 }} onLayout={cacherLancement}>
+            <SqueletteDemarrage />
+          </View>
+        </MargesCotes>
+      )}
+      <OuverturePerle />
+    </View>
   );
 }

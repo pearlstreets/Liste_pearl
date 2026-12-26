@@ -247,11 +247,11 @@ export function dejaRegle(profile, gouts) {
 }
 
 /**
- * Émojis qui tombent dans l'assiette pendant la composition : aliments aimés, puis ceux de la maison, complétés par
+ * Aliments ({ cle, emoji }) qui rejoignent l'assiette pendant la composition : aliments aimés, puis ceux de la maison, complétés par
  * des fruits et légumes courants (jamais une viande qu'un régime écarte). Rien d'évité ni d'allergène, même sous
  * l'icône d'un aliment voisin (oignon et échalote ont la même), sauf si cet aliment voisin est aimé.
  */
-export function emojisAssiette({ niveaux, verrous, chez, ingredients, max = 10 }) {
+export function alimentsAssiette({ niveaux, verrous, chez, ingredients, max = 10 }) {
   const ing = ingredients || {};
   const n = niveaux || {};
   const exclu = (k) => n[k] === 'evite' || n[k] === 'jamais' || !!(verrous && verrous.has(k));
@@ -261,10 +261,10 @@ export function emojisAssiette({ niveaux, verrous, chez, ingredients, max = 10 }
     ...(chez || []),
     ...[...ALIMENTS_FREQUENTS, ...Object.keys(ing)].filter((k) => ing[k] && ing[k].aisle === 'fruits-legumes'),
   ];
-  const out = new Set();
-  for (const k of aimes) if (ing[k] && ing[k].emoji && !exclu(k)) out.add(ing[k].emoji);
-  for (const k of autres) if (ing[k] && ing[k].emoji && !caches.has(ing[k].emoji)) out.add(ing[k].emoji);
-  return [...out].slice(0, max);
+  const out = new Map(); // un seul aliment par émoji : des images variées
+  for (const k of aimes) if (ing[k] && ing[k].emoji && !exclu(k) && !out.has(ing[k].emoji)) out.set(ing[k].emoji, k);
+  for (const k of autres) if (ing[k] && ing[k].emoji && !caches.has(ing[k].emoji) && !out.has(ing[k].emoji)) out.set(ing[k].emoji, k);
+  return [...out].slice(0, max).map(([emoji, cle]) => ({ cle, emoji }));
 }
 
 /** Jours de la semaine composée qui ont une recette : [{ day, recipeId }], le plat du soir d'abord. */

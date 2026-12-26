@@ -65,7 +65,7 @@ jest.mock('react-native', () => {
     useColorScheme: () => 'light',
   };
 });
-jest.mock('../components/menus/RecipeVisual', () => () => null);
+jest.mock('../components/menus/RecipeVisual', () => ({ __esModule: true, default: () => null, IngredientThumb: () => null }));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null, MaterialCommunityIcons: () => null }));
 jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: () => null }));
 jest.mock('../components/ui/TexteEquilibre', () => ({
@@ -157,15 +157,15 @@ test('Chez vous : aliment coché, choix des courses', () => {
   expect(html).toContain('composer.acheterSous');
   expect(html).toContain('composer.peuSous');
 });
-test('composition : aliments qui tombent, sans boutons tant que la semaine se calcule', () => {
+test('composition : aliments autour de l’assiette, sans boutons tant que la semaine se calcule', () => {
   poser(base);
-  const props = { plan: null, etapes: [['Besoins', '2000 kcal'], ['Goûts', null]], aliments: ['🍅', '🥕'] };
+  const props = { plan: null, etapes: [['Besoins', '2000 kcal'], ['Goûts', null]], aliments: [{ cle: 'tomate', emoji: '🍅' }, { cle: 'carotte', emoji: '🥕' }] };
   const html = rendre(<Composition {...props} onVoir={() => {}} onPartager={() => {}} />);
   expect(html).toContain('prep.titre');
   expect(html).toContain('🥕');
   expect(html).toContain('aria-label="Besoins. 2000 kcal"');
   expect(html).not.toContain('prep.voir');
-  // animations réduites : aucun aliment ne tombe
+  // animations réduites : aucun aliment ne tourne
   expect(rendre(<Composition {...props} reduit onVoir={() => {}} onPartager={() => {}} />)).not.toContain('🥕');
 });
 test('Vous : taper son âge chiffre par chiffre ne fait jamais de « Moi » un enfant', () => {

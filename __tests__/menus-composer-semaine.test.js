@@ -14,7 +14,7 @@ import {
   creneauxApresFiches,
   creneauxApresRepas,
   dejaRegle,
-  emojisAssiette,
+  alimentsAssiette,
   foyerAvecMoi,
   joursComposes,
   joursSport,
@@ -265,14 +265,17 @@ describe('animation de composition', () => {
     const e = (k) => ingredients[k].emoji;
     const niveaux = { riz: 'adore', oignon: 'evite', carotte: 'jamais' };
     const verrous = new Set(['lait']);
-    const r = emojisAssiette({ niveaux, verrous, chez: ['lait', 'tomate'], ingredients });
+    const assiette = alimentsAssiette({ niveaux, verrous, chez: ['lait', 'tomate'], ingredients });
+    const r = assiette.map((x) => x.emoji);
+    expect(assiette.slice(0, 2).map((x) => x.cle)).toEqual(['riz', 'tomate']);
+    for (const x of assiette) expect(ingredients[x.cle].emoji).toBe(x.emoji);
     expect(r.slice(0, 2)).toEqual([e('riz'), e('tomate')]);
     for (const k of ['oignon', 'carotte', 'lait']) expect(r).not.toContain(e(k));
     expect(r).toHaveLength(10);
     expect(new Set(r).size).toBe(10);
     // rien de connu : que des fruits et légumes, jamais de viande
     const verts = new Set(Object.values(ingredients).filter((x) => x.aisle === 'fruits-legumes').map((x) => x.emoji));
-    expect(emojisAssiette({ ingredients }).every((x) => verts.has(x))).toBe(true);
+    expect(alimentsAssiette({ ingredients }).every((x) => verts.has(x.emoji))).toBe(true);
   });
   test('jours : seulement ceux qui ont une recette, le soir d’abord', () => {
     const plan = {
@@ -318,5 +321,16 @@ describe('textes', () => {
     const dir = path.join(RACINE, 'components/menus/compose');
     const src = fs.readdirSync(dir).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
     for (const [, k] of src.matchAll(/'composer\.(\w+)'/g)) expect(locales.fr.menus.composer).toHaveProperty(k);
+  });
+});
+
+describe('ouverture « La perle qui court »', () => {
+  test('une seule valeur native, jamais rejouée après une mise à jour, sans retarder le calcul', () => {
+    const src = lire('components/ui/OuverturePerle.js');
+    expect(src).toContain('if (jouee) return undefined;');
+    expect(src).toContain('CLE_RECHARGEMENT');
+    expect(src.match(/isInteraction: false/g)).toHaveLength(src.match(/Animated\.(timing|spring|loop)\(/g).length);
+    const ota = lire('services/otaRapide.js');
+    expect(ota.indexOf('setItem(CLE_RECHARGEMENT')).toBeLessThan(ota.indexOf('await U.reloadAsync()'));
   });
 });
