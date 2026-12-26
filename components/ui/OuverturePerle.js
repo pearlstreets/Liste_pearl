@@ -17,13 +17,13 @@ const ENCRE = '#14160B';
 const PERLE = '#00A686';
 
 // Déroulé (ms).
-const DUREE = 2650;
-const DEPART = 220;
-const PIED = 520;
-const ARC = 800;
-const SAUT = 1560;
-const POSE = 1820;
-const SORTIE = 2300;
+const DUREE = 800;
+const DEPART = 50;
+const PIED = 140;
+const ARC = 230;
+const SAUT = 420;
+const POSE = 520;
+const SORTIE = 640;
 const RECHARGEMENT_MS = 20000;
 
 // Logo : carré de 1024, centre de l'anneau en (541, 392), rayon 283, trait 138.
@@ -36,11 +36,11 @@ const LARGEUR_ANDROID = 200;
 
 // Aliments : image, départ (ms), place depuis le centre de l'anneau (part de la demi-largeur libre et du rayon).
 const PASSAGES = [
-  { image: require('../../assets/ouverture/carotte.png'), ms: 540, x: -1.42, y: 1.1 },
-  { image: require('../../assets/ouverture/tomate.png'), ms: 900, x: -1.12, y: -0.98 },
-  { image: require('../../assets/ouverture/haltere.png'), ms: 1080, x: 0.12, y: -1.5 },
-  { image: require('../../assets/ouverture/avocat.png'), ms: 1260, x: 1.22, y: -0.72 },
-  { image: require('../../assets/ouverture/aubergine.png'), ms: 1450, x: 1.12, y: 0.92 },
+  { image: require('../../assets/ouverture/carotte.png'), ms: 140, x: -1.42, y: 1.1 },
+  { image: require('../../assets/ouverture/tomate.png'), ms: 230, x: -1.12, y: -0.98 },
+  { image: require('../../assets/ouverture/haltere.png'), ms: 280, x: 0.12, y: -1.5 },
+  { image: require('../../assets/ouverture/avocat.png'), ms: 330, x: 1.22, y: -0.72 },
+  { image: require('../../assets/ouverture/aubergine.png'), ms: 380, x: 1.12, y: 0.92 },
 ];
 
 const px = (n) => PixelRatio.roundToNearestPixel(n);
@@ -155,11 +155,11 @@ export default function OuverturePerle() {
                 height: aliment,
                 left: p.x * libre - aliment / 2,
                 top: p.y * R - aliment / 2,
-                opacity: suivre([p.ms, p.ms + 60], [0, 1]),
+                opacity: suivre([p.ms, p.ms + 40], [0, 1]),
                 transform: [
-                  { translateY: suivre([p.ms, p.ms + 220, p.ms + 380], [R * 0.3, -R * 0.12, 0]) },
-                  { rotate: suivre([p.ms, p.ms + 380], ['-50deg', '-8deg']) },
-                  { scale: suivre([p.ms, p.ms + 220, p.ms + 380], [0.2, 1.2, 1]) },
+                  { translateY: suivre([p.ms, p.ms + 150, p.ms + 250], [R * 0.3, -R * 0.12, 0]) },
+                  { rotate: suivre([p.ms, p.ms + 250], ['-50deg', '-8deg']) },
+                  { scale: suivre([p.ms, p.ms + 150, p.ms + 250], [0.2, 1.2, 1]) },
                 ],
               },
             ]}
@@ -226,7 +226,7 @@ export default function OuverturePerle() {
               transform: [
                 {
                   scale: suivre(
-                    [DEPART, (DEPART + PIED) / 2, PIED, SAUT, (SAUT + POSE) / 2, POSE, POSE + 90, POSE + 190, POSE + 290],
+                    [DEPART, (DEPART + PIED) / 2, PIED, SAUT, (SAUT + POSE) / 2, POSE, POSE + 40, POSE + 80, POSE + 120],
                     [VIDE ? 0.8 : 1, VIDE ? 0.8 : 1.35, 0.8, 0.8, 1.35, 1, 0.84, 1.08, 1]
                   ),
                 },

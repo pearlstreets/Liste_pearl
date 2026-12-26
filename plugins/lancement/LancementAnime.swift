@@ -1,7 +1,7 @@
 
 // Lancement : fond vert, et le « p » de Pearl List se dessine dès la première image, pendant que l'app se charge
-// dessous (animation confiée au système : le chargement ne la saccade pas). L'app apparaît une fois le dessin fini et
-// son premier écran prêt. Toucher l'écran passe l'ouverture. Ajouté par plugins/withLancementAnime.js.
+// dessous (animation confiée au système : le chargement ne la saccade pas). L'app apparaît dès que son premier écran
+// est prêt, sans attendre la fin du dessin. Toucher l'écran passe l'ouverture. Ajouté par plugins/withLancementAnime.js.
 final class LancementAnime: UIViewController {
   private static var actuel: UIWindow?
 
@@ -10,25 +10,24 @@ final class LancementAnime: UIViewController {
   private let vert = UIColor(red: 0, green: 166 / 255, blue: 134 / 255, alpha: 1)
 
   // Déroulé (s).
-  private let trace = 0.85
-  private let bond = 0.24
-  private let fin = 1.45
+  private let avance = 0.06 // la première image montre déjà le début du trait
+  private let trace = 0.4
+  private let bond = 0.14
+  private let fin = 0.74
   private let attenteMax = 12.0
 
   // Aliments : image, départ (s), place depuis le centre de l'anneau (part de la largeur libre et du rayon).
   private let aliments: [(String, Double, CGFloat, CGFloat)] = [
-    ("OuvertureCarotte", 0.22, -1.42, 1.1),
-    ("OuvertureTomate", 0.44, -1.12, -0.98),
-    ("OuvertureHaltere", 0.58, 0.12, -1.5),
-    ("OuvertureAvocat", 0.72, 1.22, -0.72),
-    ("OuvertureAubergine", 0.86, 1.12, 0.92),
+    ("OuvertureCarotte", 0.08, -1.42, 1.1),
+    ("OuvertureTomate", 0.16, -1.12, -0.98),
+    ("OuvertureHaltere", 0.22, 0.12, -1.5),
+    ("OuvertureAvocat", 0.28, 1.22, -0.72),
+    ("OuvertureAubergine", 0.34, 1.12, 0.92),
   ]
 
   private let logo = UIView()
   private let perle = CALayer()
   private var dessine = false
-  private var dessinFini = false
-  private var appPrete = false
   private var partie = false
 
   static func montrer(dans scene: UIWindowScene) {
@@ -55,11 +54,6 @@ final class LancementAnime: UIViewController {
     view.addSubview(logo)
     NotificationCenter.default.addObserver(
       self, selector: #selector(premierEcran), name: Notification.Name("RCTContentDidAppearNotification"), object: nil)
-    let reduites = UIAccessibility.isReduceMotionEnabled
-    DispatchQueue.main.asyncAfter(deadline: .now() + (reduites ? 0.3 : fin)) { [weak self] in
-      self?.dessinFini = true
-      self?.partirSiPret()
-    }
     // Filet : l'ouverture ne reste jamais à l'écran, même si l'app ne signale rien.
     DispatchQueue.main.asyncAfter(deadline: .now() + attenteMax) { [weak self] in self?.partir() }
   }
@@ -82,7 +76,7 @@ final class LancementAnime: UIViewController {
     let pied = 488 * k
     let bout = 81 * k
     let centre = CGPoint(x: 29 * k, y: -120 * k)
-    let debut = CACurrentMediaTime()
+    let debut = CACurrentMediaTime() - avance
 
     let cadre = CALayer()
     cadre.position = centre
@@ -102,10 +96,10 @@ final class LancementAnime: UIViewController {
       guard anime else { continue }
       let t = debut + instant
       ajouter(calque, "opacity", [0, 1], [0, 1], 0.06, t)
-      ajouter(calque, "transform.scale", [0.2, 1.2, 1], [0, 0.58, 1], 0.38, t)
-      ajouter(calque, "transform.rotation.z", [-50 * CGFloat.pi / 180, -8 * CGFloat.pi / 180], [0, 1], 0.38, t)
+      ajouter(calque, "transform.scale", [0.2, 1.2, 1], [0, 0.58, 1], 0.26, t)
+      ajouter(calque, "transform.rotation.z", [-50 * CGFloat.pi / 180, -8 * CGFloat.pi / 180], [0, 1], 0.26, t)
       let y0 = calque.position.y
-      ajouter(calque, "position.y", [y0 + rayon * 0.3, y0 - rayon * 0.12, y0], [0, 0.58, 1], 0.38, t)
+      ajouter(calque, "position.y", [y0 + rayon * 0.3, y0 - rayon * 0.12, y0], [0, 0.58, 1], 0.26, t)
     }
 
     // Le trait : montant, trois quarts d'anneau, petit retour.
@@ -143,7 +137,7 @@ final class LancementAnime: UIViewController {
     cadre.addSublayer(perle)
     guard anime else { return }
 
-    let allure = CAMediaTimingFunction(controlPoints: 0.25, 0.4, 0.45, 1)
+    let allure = CAMediaTimingFunction(controlPoints: 0.2, 0.6, 0.45, 1)
     let encrage = CABasicAnimation(keyPath: "strokeEnd")
     encrage.fromValue = 0
     encrage.toValue = 1
@@ -161,13 +155,13 @@ final class LancementAnime: UIViewController {
     retour.duration = bond
     retour.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
     perle.add(retour, forKey: "retour")
-    let total = trace + bond + 0.3
+    let total = trace + bond + 0.2
     let ici = { (s: Double) in NSNumber(value: s / total) }
     let rebond = CAKeyframeAnimation(keyPath: "transform.scale")
     rebond.values = [1, 0.8, 0.8, 1.35, 1, 0.84, 1.08, 1]
     let p = trace
     rebond.keyTimes = [
-      0, ici(0.12), ici(p), ici(p + bond / 2), ici(p + bond), ici(p + bond + 0.09), ici(p + bond + 0.19), 1,
+      0, ici(0.05), ici(p), ici(p + bond / 2), ici(p + bond), ici(p + bond + 0.06), ici(p + bond + 0.13), 1,
     ]
     lancer(rebond, sur: perle, duree: total, a: debut, allure: CAMediaTimingFunction(name: .linear))
     // Chargement plus long que le dessin : la perle respire en attendant.
@@ -202,14 +196,7 @@ final class LancementAnime: UIViewController {
   }
 
   @objc private func premierEcran() {
-    DispatchQueue.main.async { [weak self] in
-      self?.appPrete = true
-      self?.partirSiPret()
-    }
-  }
-
-  private func partirSiPret() {
-    if dessinFini && appPrete { partir() }
+    DispatchQueue.main.async { [weak self] in self?.partir() }
   }
 
   @objc private func partir() {
@@ -218,7 +205,7 @@ final class LancementAnime: UIViewController {
     NotificationCenter.default.removeObserver(self)
     view.window?.isUserInteractionEnabled = false
     UIView.animate(
-      withDuration: 0.35, delay: 0, options: .curveEaseIn,
+      withDuration: 0.18, delay: 0, options: .curveEaseOut,
       animations: {
         self.view.alpha = 0
         if !UIAccessibility.isReduceMotionEnabled { self.logo.transform = CGAffineTransform(scaleX: 1.18, y: 1.18) }
