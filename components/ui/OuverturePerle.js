@@ -1,9 +1,11 @@
-// Ouverture de l'app, une fois par lancement à froid : la perle court et trace le « p » de Pearl List, des aliments et
-// un haltère sautent sur son passage, puis elle bondit au centre du logo et l'app apparaît. Toucher l'écran la passe.
+// Ouverture de l'app, une fois par lancement à froid : le logo de l'écran de lancement prend vie, sans disparaître ni se
+// redessiner. La perle en sort, court le long du « p », des aliments et un haltère sautent sur son passage, puis elle
+// revient à sa place et l'app apparaît. Toucher l'écran la passe.
 // L'app se charge dessous pendant ce temps : une seule valeur, jouée par le système, conduit tout (chargement du code
-// compris, rien ne saccade). Pas de SVG : le « p » est fait de vues, à la taille et à la place du logo de lancement.
+// compris, rien ne saccade). Pas de SVG ni d'image pour le « p » : des vues, dessinées dès la première image, à la
+// taille et à la place exactes du logo de lancement.
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, PixelRatio, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CLE_RECHARGEMENT } from '../../services/otaRapide';
 
@@ -12,29 +14,32 @@ const ENCRE = '#14160B';
 const PERLE = '#00A686';
 
 // Déroulé (ms).
-const DUREE = 2750;
-const DEPART = 250;
-const ARC = 700;
-const SAUT = 1620;
-const POSE = 1880;
-const SORTIE = 2400;
+const DUREE = 2650;
+const DEPART = 220;
+const PIED = 520;
+const ARC = 800;
+const SAUT = 1560;
+const POSE = 1820;
+const SORTIE = 2300;
 const RECHARGEMENT_MS = 20000;
 
 // Logo : carré de 1024, centre de l'anneau en (541, 392), rayon 283, trait 138.
 const COTE = 1024;
 const RAYON = 283;
 const TRAIT = 138;
+// Android affiche le logo de lancement sur 200 points de large (app.json, imageWidth), l'iPhone sur toute la largeur.
+const LARGEUR_ANDROID = 200;
 
 // Aliments : image, départ (ms), place depuis le centre de l'anneau (part de la demi-largeur libre et du rayon).
 const PASSAGES = [
-  { image: require('../../assets/ouverture/carotte.png'), ms: 480, x: -1.42, y: 1.1 },
-  { image: require('../../assets/ouverture/tomate.png'), ms: 860, x: -1.12, y: -0.98 },
+  { image: require('../../assets/ouverture/carotte.png'), ms: 540, x: -1.42, y: 1.1 },
+  { image: require('../../assets/ouverture/tomate.png'), ms: 900, x: -1.12, y: -0.98 },
   { image: require('../../assets/ouverture/haltere.png'), ms: 1080, x: 0.12, y: -1.5 },
-  { image: require('../../assets/ouverture/avocat.png'), ms: 1300, x: 1.22, y: -0.72 },
-  { image: require('../../assets/ouverture/aubergine.png'), ms: 1520, x: 1.12, y: 0.92 },
+  { image: require('../../assets/ouverture/avocat.png'), ms: 1260, x: 1.22, y: -0.72 },
+  { image: require('../../assets/ouverture/aubergine.png'), ms: 1450, x: 1.12, y: 0.92 },
 ];
 
-const inverse = (d) => ({ left: -d.left, top: -d.top });
+const px = (n) => PixelRatio.roundToNearestPixel(n);
 const part = (ms) => ms / DUREE;
 let jouee = false;
 
@@ -67,10 +72,10 @@ export default function OuverturePerle() {
   if (finie) return null;
 
   const k = Math.min(width, height) / COTE;
-  const R = Math.round(RAYON * k);
-  const E = Math.round(TRAIT * k);
-  const H = Math.round(488 * k); // hauteur du montant sous le centre
-  const perle = Math.round(93 * k) * 2;
+  const R = px(RAYON * k);
+  const E = px(TRAIT * k);
+  const H = px(488 * k); // hauteur du montant sous le centre
+  const perle = px(186 * k);
   const suivre = (ms, valeurs) =>
     v.interpolate({ inputRange: ms.map(part), outputRange: valeurs, extrapolate: 'clamp' });
   const passer = () =>
@@ -78,31 +83,14 @@ export default function OuverturePerle() {
       setFinie(true)
     );
 
-  // La perle part sous le montant : l'encre monte avec elle dès qu'elle l'atteint.
-  const bas = Math.round(H * 1.7);
-  const touche = DEPART + ((ARC - DEPART) * (bas - H)) / bas;
-  const angle = (de, a) => suivre([ARC, SAUT], [`${de}deg`, `${a}deg`]);
-  // Quart de l'anneau dans sa fenêtre : il y tourne en suivant la perle.
-  const quart = (rang, fenetre, dedans) => {
-    const pas = (SAUT - ARC) / 3;
-    const t0 = ARC + rang * pas;
-    return (
-      <View key={rang} style={[s.coupe, { width: R, height: R }, fenetre]}>
-        <Animated.View
-          style={[
-            s.abs,
-            { width: 2 * R, height: 2 * R },
-            dedans,
-            { transform: [{ rotate: suivre([t0, t0 + pas], ['-90deg', '0deg']) }] },
-          ]}
-        >
-          <View style={[s.coupe, { width: R, height: R }, inverse(dedans)]}>
-            <View style={[s.abs, dedans, { width: 2 * R, height: 2 * R, borderRadius: R, borderWidth: E, borderColor: ENCRE }]} />
-          </View>
-        </Animated.View>
-      </View>
-    );
-  };
+  // Quart de l'anneau, vu par sa fenêtre.
+  const quart = (rang, fenetre, dedans) => (
+    <View key={rang} style={[s.coupe, { width: R, height: R }, fenetre]}>
+      <View style={[s.abs, dedans, { width: 2 * R, height: 2 * R, borderRadius: R, borderWidth: E, borderColor: ENCRE }]} />
+    </View>
+  );
+  // Départ à la taille du logo de lancement, centré sur l'écran comme lui.
+  const e = Platform.OS === 'android' ? LARGEUR_ANDROID / Math.min(width, height) : 1;
   const aliment = Math.round(Math.min(64, R * 0.56));
   const libre = Math.min(width / 2 - aliment * 0.6, R * 1.42) / 1.42;
   return (
@@ -122,9 +110,13 @@ export default function OuverturePerle() {
         style={[
           s.abs,
           {
-            left: Math.round(width / 2 + 29 * k),
-            top: Math.round(height / 2 - 120 * k),
-            transform: [{ scale: suivre([0, SORTIE, DUREE], [1, 1, 1.18]) }],
+            left: px(width / 2 + 29 * k),
+            top: px(height / 2 - 120 * k),
+            transform: [
+              { translateX: suivre([0, DEPART], [29 * k * (e - 1), 0]) },
+              { translateY: suivre([0, DEPART], [-120 * k * (e - 1), 0]) },
+              { scale: suivre([0, DEPART, SORTIE, DUREE], [e, 1, 1, 1.18]) },
+            ],
           },
         ]}
       >
@@ -151,11 +143,7 @@ export default function OuverturePerle() {
           </Animated.View>
         ))}
         {/* Montant, puis son pied taillé en biais */}
-        <View style={[s.coupe, { left: -R, top: 0, width: E, height: H }]}>
-          <Animated.View
-            style={[s.encre, { width: E, height: H, transform: [{ translateY: suivre([touche, ARC], [H, 0]) }] }]}
-          />
-        </View>
+        <View style={[s.abs, s.encre, { left: -R, top: 0, width: E, height: H }]} />
         <View
           style={[
             s.abs,
@@ -170,31 +158,21 @@ export default function OuverturePerle() {
             },
           ]}
         />
-        {/* Anneau : trois quarts de tour */}
+        {/* Anneau : trois quarts */}
         {quart(0, { left: -R, top: -R }, { left: 0, top: 0 })}
         {quart(1, { left: 0, top: -R }, { left: -R, top: 0 })}
         {quart(2, { left: 0, top: 0 }, { left: -R, top: -R })}
         {/* Fin du trait */}
-        <View style={[s.coupe, { left: -Math.round(81 * k), top: R - E, width: Math.round(81 * k), height: E }]}>
-          <Animated.View
-            style={[
-              s.encre,
-              {
-                width: Math.round(81 * k),
-                height: E,
-                transform: [{ translateX: suivre([SAUT, SAUT + 110], [Math.round(81 * k), 0]) }],
-              },
-            ]}
-          />
-        </View>
+        <View style={[s.abs, s.encre, { left: -px(81 * k), top: R - E, width: px(81 * k), height: E }]} />
+        {/* La perle saute au pied du montant, le remonte, suit l'anneau, puis revient au centre */}
         <Animated.View
           style={[
             s.abs,
             {
               transform: [
-                { translateY: suivre([DEPART, ARC], [bas, 0]) },
-                { rotate: angle(0, 270) },
-                { translateX: suivre([SAUT, POSE], [-(R - E / 2), 0]) },
+                { translateY: suivre([DEPART, PIED, ARC], [0, H * 0.72, 0]) },
+                { rotate: suivre([ARC, SAUT], ['0deg', '270deg']) },
+                { translateX: suivre([DEPART, PIED, SAUT, POSE], [0, -(R - E / 2), -(R - E / 2), 0]) },
               ],
             },
           ]}
@@ -211,8 +189,8 @@ export default function OuverturePerle() {
               transform: [
                 {
                   scale: suivre(
-                    [SAUT, (SAUT + POSE) / 2, POSE, POSE + 90, POSE + 190, POSE + 290],
-                    [0.8, 1.35, 1, 0.84, 1.08, 1]
+                    [DEPART, (DEPART + PIED) / 2, PIED, SAUT, (SAUT + POSE) / 2, POSE, POSE + 90, POSE + 190, POSE + 290],
+                    [1, 1.35, 0.8, 0.8, 1.35, 1, 0.84, 1.08, 1]
                   ),
                 },
               ],
