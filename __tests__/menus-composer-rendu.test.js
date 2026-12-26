@@ -7,6 +7,7 @@ import EtapeVous, { useMoi } from '../components/menus/compose/EtapeVous';
 import EtapeRepas from '../components/menus/compose/EtapeRepas';
 import EtapeGouts from '../components/menus/compose/EtapeGouts';
 import EtapeChez from '../components/menus/compose/EtapeChez';
+import Composition from '../components/menus/compose/Composition';
 import { besoinsDuJour } from '../lib/menus/needs';
 import { normalizeProfile } from '../lib/menus/profile';
 
@@ -46,8 +47,10 @@ jest.mock('react-native', () => {
         p.ListHeaderComponent,
         p.data.map((item) => R.createElement(R.Fragment, { key: p.keyExtractor(item) }, p.renderItem({ item })))
       ),
-    Animated: { View: boite, Value, timing: () => ({ start() {}, stop() {} }) },
-    Easing: { out: () => null, cubic: null },
+    Animated: { View: boite, Text: (p) => R.createElement('i', null, p.children), Value, timing: () => ({ start() {}, stop() {} }) },
+    Easing: { in: () => null, out: () => null, inOut: () => null, cubic: null, quad: null, sin: null, bounce: null },
+    Pressable: boite,
+    StatusBar: () => null,
     Keyboard: { addListener: () => ({ remove() {} }), dismiss() {} },
     Alert: { alert() {} },
     AppState: { addEventListener: () => ({ remove() {} }) },
@@ -152,4 +155,15 @@ test('Chez vous : aliment coché, choix des courses', () => {
   expect(html).toContain('aria-label="carotte, composer.coche"');
   expect(html).toContain('composer.acheterSous');
   expect(html).toContain('composer.peuSous');
+});
+test('composition : aliments qui tombent, sans boutons tant que la semaine se calcule', () => {
+  poser(base);
+  const props = { plan: null, etapes: [['Besoins', '2000 kcal'], ['Goûts', null]], aliments: ['🍅', '🥕'] };
+  const html = rendre(<Composition {...props} onVoir={() => {}} onPartager={() => {}} />);
+  expect(html).toContain('prep.titre');
+  expect(html).toContain('🥕');
+  expect(html).toContain('aria-label="Besoins. 2000 kcal"');
+  expect(html).not.toContain('prep.voir');
+  // animations réduites : aucun aliment ne tombe
+  expect(rendre(<Composition {...props} reduit onVoir={() => {}} onPartager={() => {}} />)).not.toContain('🥕');
 });

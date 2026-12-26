@@ -228,8 +228,15 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[s.contenu, { paddingTop: insets.top + ESPACE.l }]}
       >
-        <Animated.View style={{ transform: [{ scale: rebond }] }} accessibilityLiveRegion="polite">
-          <Text style={s.titre} accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT}>
+        <Animated.View style={[s.tete, { transform: [{ scale: rebond }] }]} accessibilityLiveRegion="polite">
+          <Text
+            style={s.titre}
+            accessibilityRole="header"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+            maxFontSizeMultiplier={MAX_FONT}
+          >
             {t(pret ? 'prep.pret' : 'prep.titre')}
           </Text>
           <Text style={s.sous} maxFontSizeMultiplier={MAX_FONT}>
@@ -285,7 +292,12 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
         {pret ? (
           <>
             <PrimaryButton label={t('prep.voir')} onPress={onVoir} />
-            <TouchableOpacity onPress={onPartager} style={[s.partager, rangee]} accessibilityRole="button">
+            <TouchableOpacity
+              onPress={onPartager}
+              style={[s.partager, rangee]}
+              accessibilityRole="button"
+              accessibilityLabel={t('viral.shareWeek')}
+            >
               <Ionicons name="share-outline" size={20} color="#FFFFFF" />
               <Text style={s.partagerTxt} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
                 {t('viral.shareWeek')}
@@ -302,6 +314,7 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
 const s = creerStyles(() => ({
   ecran: { flex: 1, backgroundColor: FOND },
   contenu: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: ESPACE.l },
+  tete: { zIndex: 1 }, // les aliments tombent derrière le titre
   titre: { fontSize: 28, lineHeight: 34, fontWeight: '800', letterSpacing: -0.6, color: '#FFFFFF', textAlign: 'center' },
   sous: { fontSize: 15, lineHeight: 21, color: 'rgba(255,255,255,0.75)', textAlign: 'center', marginTop: ESPACE.xs },
   scene: { justifyContent: 'center', alignItems: 'center', marginVertical: ESPACE.l },
