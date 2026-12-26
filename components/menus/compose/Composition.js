@@ -11,6 +11,7 @@ import {
   Animated,
   Easing,
   I18nManager,
+  Image,
   Pressable,
   ScrollView,
   StatusBar,
@@ -65,8 +66,8 @@ const POSES = [
   [-0.3, -0.5, -10],
   [0.36, -0.5, 12],
 ];
-// Dégradé sous le nom du plat : couches superposées, chacune jusqu'en bas (aucun joint visible entre deux bandes).
-const VOILE = [0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.1, 0.11, 0.11, 0.12, 0.12];
+// Dégradé sous le nom du plat : une petite image étirée, sans marches visibles.
+const OMBRE = require('../../../assets/ombre-bas.png');
 const RAYONS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 const temps = (v, toValue, duration, easing, delay = 0) =>
@@ -230,9 +231,7 @@ const Jour = memo(function Jour({ v, grand, place, heros, jour, titre, recipe })
         accessible
         accessibilityLabel={`${jour}. ${titre}`}
       >
-        <View style={s.voile}>
-          {VOILE.map((o, i) => <View key={i} style={[s.voileTrait, { top: `${(i * 100) / VOILE.length}%`, opacity: o }]} />)}
-        </View>
+        <Image source={OMBRE} style={s.voile} resizeMode="stretch" fadeDuration={0} />
         <Text style={[s.puce, heros && s.puceHeros]} numberOfLines={1} maxFontSizeMultiplier={1.15}>{jour}</Text>
         <Text style={[s.plat, heros && s.platHeros]} numberOfLines={2} maxFontSizeMultiplier={1.15}>{titre}</Text>
       </Animated.View>
@@ -546,8 +545,7 @@ const s = creerStyles(() => ({
     borderColor: '#E4E7E0',
   },
   legende: { alignItems: 'flex-start', justifyContent: 'space-between', borderRadius: RAYON.champ, overflow: 'hidden', padding: ESPACE.s },
-  voile: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '62%' },
-  voileTrait: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#000000' },
+  voile: { position: 'absolute', left: 0, bottom: 0, width: '100%', height: '62%' },
   puce: {
     maxWidth: '100%',
     borderRadius: 8,
