@@ -233,6 +233,7 @@ const Jour = memo(function Jour({ v, grand, place, heros, jour, titre, recipe })
         accessible
         accessibilityLabel={`${jour}. ${titre}`}
       >
+        {/* image-taille-ok: ombre en dégradé, pas une photo ; largeur et hauteur imposées, étirement voulu */}
         <Image source={OMBRE} style={[s.voile, { width: w }]} resizeMode="stretch" fadeDuration={0} />
         <Text style={[s.puce, heros && s.puceHeros]} numberOfLines={1} maxFontSizeMultiplier={1.15}>{jour}</Text>
         <Text style={[s.plat, heros && s.platHeros]} numberOfLines={2} maxFontSizeMultiplier={1.15}>{titre}</Text>
