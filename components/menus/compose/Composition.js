@@ -44,6 +44,7 @@ const ECLAT_MS = 420;
 const PLAT_MS = 900; // un plat : surgit, se montre, file à sa place
 const PAS_PLAT_MS = 520;
 const ALIMENT = 66;
+const RAYON_PX = 700; // rayons de lumière : jusqu'aux bords de l'écran
 
 // Où chaque aliment se pose dans l'assiette (part du rayon) et sa rotation finale.
 const POSES = [
@@ -187,6 +188,8 @@ const Jour = memo(function Jour({ v, grand, taille, x, y, jour, titre, recipe })
     <View style={[s.centre, { width: grand, height: grand }]} accessible accessibilityLabel={`${jour}. ${titre}`}>
       <Animated.View
         style={{
+          width: grand,
+          height: grand,
           opacity: v.interpolate({ inputRange: [0, 0.08], outputRange: [0, 1], extrapolate: 'clamp' }),
           transform: [
             { translateX: place(x) },
@@ -338,6 +341,7 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
       <ScrollView
         scrollEnabled={pret}
         showsVerticalScrollIndicator={false}
+        style={s.defile}
         contentContainerStyle={[s.contenu, { paddingTop: insets.top + ESPACE.l }]}
       >
         <Animated.View style={[s.tete, { transform: [{ scale: rebond }] }]} accessibilityLiveRegion="polite">
@@ -371,7 +375,7 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
                   ]}
                 >
                   {RAYONS.map((i) => (
-                    <View key={i} style={[s.centre, s.rayon, { transform: [{ rotate: `${i * 30}deg` }, { translateY: -190 }] }]} />
+                    <View key={i} style={[s.centre, s.rayon, { transform: [{ rotate: `${i * 30}deg` }, { translateY: -RAYON_PX / 2 }] }]} />
                   ))}
                 </Animated.View>
               )}
@@ -404,7 +408,7 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
                   s.eclat,
                   {
                     opacity: eclat.interpolate({ inputRange: [0, 0.01, 0.3, 1], outputRange: [0, 0.95, 0.6, 0] }),
-                    transform: [{ scale: eclat.interpolate({ inputRange: [0, 1], outputRange: [0.2, 7] }) }],
+                    transform: [{ scale: eclat.interpolate({ inputRange: [0, 1], outputRange: [0.2, 10] }) }],
                   },
                 ]}
               />
@@ -462,6 +466,7 @@ export default function Composition({ plan, etapes, aliments, reduit, onVoir, on
 
 const s = creerStyles(() => ({
   ecran: { flex: 1, backgroundColor: FOND },
+  defile: { overflow: 'visible' }, // les rayons passent aussi derrière les boutons
   contenu: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: ESPACE.l },
   tete: { zIndex: 1 }, // les aliments tombent derrière le titre
   titre: { fontSize: 28, lineHeight: 34, fontWeight: '800', letterSpacing: -0.6, color: '#FFFFFF', textAlign: 'center' },
@@ -481,9 +486,9 @@ const s = creerStyles(() => ({
   rayon: {
     width: 0,
     height: 0,
-    borderLeftWidth: 46,
-    borderRightWidth: 46,
-    borderTopWidth: 380,
+    borderLeftWidth: RAYON_PX * 0.12,
+    borderRightWidth: RAYON_PX * 0.12,
+    borderTopWidth: RAYON_PX,
     borderLeftColor: 'transparent',
     borderRightColor: 'transparent',
     borderTopColor: 'rgba(215,242,92,0.07)',
