@@ -1704,7 +1704,7 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
-    paddingHorizontal: TAILLES.marge,
+    paddingHorizontal: 8,
     paddingTop: 12,
     paddingBottom: 8,
     borderTopWidth: 1,
