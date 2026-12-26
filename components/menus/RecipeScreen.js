@@ -1360,7 +1360,7 @@ export default function RecipeScreen({
           accessibilityRole="button"
           accessibilityLabel={t('parcours.recipe.addToMenu')}
         >
-          <Ionicons name="calendar-outline" size={22} color="#FFFFFF" />
+          <Ionicons name="calendar-outline" size={22} color="#14211A" />
         </TouchableOpacity>
         <PrimaryButton
           icon="play"
@@ -1378,7 +1378,7 @@ export default function RecipeScreen({
           accessibilityLabel={t('recipe.addToList')}
           accessibilityState={{ busy: !!adding }}
         >
-          {adding ? <ActivityIndicator color="#FFFFFF" /> : <Ionicons name="cart" size={22} color="#FFFFFF" />}
+          {adding ? <ActivityIndicator color="#14211A" /> : <Ionicons name="cart" size={22} color="#14211A" />}
         </TouchableOpacity>
       </View>
       {acheterToutFait ? (
@@ -1722,7 +1722,7 @@ const s = creerStyles(() => ({
     paddingHorizontal: 20,
     paddingVertical: 4,
   },
-  // Ajouter au menu (à gauche) et liste de courses (à droite) : deux carrés sombres de même taille.
+  // Ajouter au menu (à gauche) et liste de courses (à droite) : deux carrés blancs de même taille (demande du user 26/12).
   barCarre: {
     width: TAILLES.boutonPetit,
     height: TAILLES.boutonPetit,
@@ -1730,7 +1730,9 @@ const s = creerStyles(() => ({
     borderRadius: RAYON.bouton,
     flexShrink: 0,
     alignSelf: 'center',
-    backgroundColor: '#14211A',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: T.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
