@@ -73,3 +73,18 @@ test('version navigateur : pas de chargement différé des modules', () => {
     )
   ).then((r) => expect(r.map((x) => x.transform.inlineRequires)).toEqual([false, true, true]));
 });
+
+describe('semaine en cours : rien de « manqué » avant la première séance', () => {
+  const { planDepuisDebut } = require('../lib/menus/muscuMoves');
+  const dates = [21, 22, 23, 24, 25, 26, 27].map((j) => `2026-12-${j}`);
+  const plan = { 0: 'a', 1: 'b', 3: 'c', 4: 'd', 5: 'e' };
+  test('journal vide : jours passés retirés, aujourd’hui et la suite gardés', () => {
+    expect(planDepuisDebut(plan, dates, [], 5)).toEqual({ 5: 'e' });
+  });
+  test('à partir de la première séance, un jour non fait reste au plan', () => {
+    expect(planDepuisDebut(plan, dates, [{ date: '2026-12-22' }], 5)).toEqual({ 1: 'b', 3: 'c', 4: 'd', 5: 'e' });
+  });
+  test('habitué (séance d’une semaine passée) : rien ne change', () => {
+    expect(planDepuisDebut(plan, dates, [{ date: '2026-12-02' }], 5)).toEqual(plan);
+  });
+});

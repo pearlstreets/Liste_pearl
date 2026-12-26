@@ -52,7 +52,7 @@ import {
   activeOverride,
   cleanOverride,
 } from '../../../lib/menus/muscuProgramme';
-import { movedWeekPlan } from '../../../lib/menus/muscuMoves';
+import { movedWeekPlan, planDepuisDebut } from '../../../lib/menus/muscuMoves';
 import { exerciseById } from '../../../lib/menus/muscuExercises';
 import { pasDuree, plageDuree, secMax, texteDuree } from '../../../lib/menus/muscuDuree';
 import { useAnimFor } from './AnimPerso';
@@ -190,6 +190,13 @@ export default function ProgramPanel({ onReinitialiser }) {
     // Ordre des séances à venir (pas encore faites), à partir d'aujourd'hui. Un jour passé sans séance
     // faite est « Séance non faite », comme sur Aujourd'hui, jamais « Prochaine ».
     const upcoming = sorted.filter((w) => w >= todayIdx && !doneIdx[w]);
+    // Jours d'avant la première séance du journal : au programme, mais pas « non faits ».
+    const compte = planDepuisDebut(
+      wp,
+      Array.from({ length: 7 }, (_, w) => dateKey(whenOf(w).getTime())),
+      log,
+      todayIdx
+    );
     return Array.from({ length: 7 }, (_, w) => {
       const when = whenOf(w);
       const label = when.toLocaleDateString(lang, { weekday: 'short' }).replace('.', '');
@@ -201,7 +208,7 @@ export default function ProgramPanel({ onReinitialiser }) {
         label: label.charAt(0).toUpperCase() + label.slice(1),
         day: faitDay || wp[w] || null,
         done: !!fait,
-        missed: !fait && w < todayIdx && !!wp[w],
+        missed: !fait && w < todayIdx && !!compte[w],
         order: n >= 0 ? n : 99,
       };
     });
