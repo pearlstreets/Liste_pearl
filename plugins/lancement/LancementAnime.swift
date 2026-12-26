@@ -1,7 +1,7 @@
 
 // Lancement : fond vert, et le « p » de Pearl List se dessine dès la première image, pendant que l'app se charge
-// dessous (animation confiée au système : le chargement ne la saccade pas). L'app apparaît dès que son premier écran
-// est prêt, sans attendre la fin du dessin. Toucher l'écran passe l'ouverture. Ajouté par plugins/withLancementAnime.js.
+// dessous (animation confiée au système : le chargement ne la saccade pas). L'app apparaît dès que le dessin est fini
+// (moins d'une seconde) et son premier écran prêt. Toucher l'écran passe l'ouverture. Ajouté par plugins/withLancementAnime.js.
 final class LancementAnime: UIViewController {
   private static var actuel: UIWindow?
 
@@ -11,23 +11,25 @@ final class LancementAnime: UIViewController {
 
   // Déroulé (s).
   private let avance = 0.06 // la première image montre déjà le début du trait
-  private let trace = 0.4
-  private let bond = 0.14
-  private let fin = 0.74
+  private let trace = 0.65
+  private let bond = 0.16
+  private let fin = 0.95
   private let attenteMax = 12.0
 
   // Aliments : image, départ (s), place depuis le centre de l'anneau (part de la largeur libre et du rayon).
   private let aliments: [(String, Double, CGFloat, CGFloat)] = [
-    ("OuvertureCarotte", 0.08, -1.42, 1.1),
-    ("OuvertureTomate", 0.16, -1.12, -0.98),
-    ("OuvertureHaltere", 0.22, 0.12, -1.5),
-    ("OuvertureAvocat", 0.28, 1.22, -0.72),
-    ("OuvertureAubergine", 0.34, 1.12, 0.92),
+    ("OuvertureCarotte", 0.12, -1.42, 1.1),
+    ("OuvertureTomate", 0.25, -1.12, -0.98),
+    ("OuvertureHaltere", 0.36, 0.12, -1.5),
+    ("OuvertureAvocat", 0.47, 1.22, -0.72),
+    ("OuvertureAubergine", 0.58, 1.12, 0.92),
   ]
 
   private let logo = UIView()
   private let perle = CALayer()
   private var dessine = false
+  private var dessinFini = false
+  private var appPrete = false
   private var partie = false
 
   static func montrer(dans scene: UIWindowScene) {
@@ -54,6 +56,11 @@ final class LancementAnime: UIViewController {
     view.addSubview(logo)
     NotificationCenter.default.addObserver(
       self, selector: #selector(premierEcran), name: Notification.Name("RCTContentDidAppearNotification"), object: nil)
+    let reduites = UIAccessibility.isReduceMotionEnabled
+    DispatchQueue.main.asyncAfter(deadline: .now() + (reduites ? 0 : fin - avance)) { [weak self] in
+      self?.dessinFini = true
+      self?.partirSiPret()
+    }
     // Filet : l'ouverture ne reste jamais à l'écran, même si l'app ne signale rien.
     DispatchQueue.main.asyncAfter(deadline: .now() + attenteMax) { [weak self] in self?.partir() }
   }
@@ -137,7 +144,7 @@ final class LancementAnime: UIViewController {
     cadre.addSublayer(perle)
     guard anime else { return }
 
-    let allure = CAMediaTimingFunction(controlPoints: 0.2, 0.6, 0.45, 1)
+    let allure = CAMediaTimingFunction(controlPoints: 0.35, 0.35, 0.55, 1)
     let encrage = CABasicAnimation(keyPath: "strokeEnd")
     encrage.fromValue = 0
     encrage.toValue = 1
@@ -196,7 +203,14 @@ final class LancementAnime: UIViewController {
   }
 
   @objc private func premierEcran() {
-    DispatchQueue.main.async { [weak self] in self?.partir() }
+    DispatchQueue.main.async { [weak self] in
+      self?.appPrete = true
+      self?.partirSiPret()
+    }
+  }
+
+  private func partirSiPret() {
+    if dessinFini && appPrete { partir() }
   }
 
   @objc private func partir() {

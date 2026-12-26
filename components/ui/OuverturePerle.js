@@ -17,13 +17,13 @@ const ENCRE = '#14160B';
 const PERLE = '#00A686';
 
 // Déroulé (ms).
-const DUREE = 800;
+const DUREE = 1100;
 const DEPART = 50;
-const PIED = 140;
-const ARC = 230;
-const SAUT = 420;
-const POSE = 520;
-const SORTIE = 640;
+const PIED = 170;
+const ARC = 330;
+const SAUT = 640;
+const POSE = 780;
+const SORTIE = 940;
 const RECHARGEMENT_MS = 20000;
 
 // Logo : carré de 1024, centre de l'anneau en (541, 392), rayon 283, trait 138.
@@ -36,11 +36,11 @@ const LARGEUR_ANDROID = 200;
 
 // Aliments : image, départ (ms), place depuis le centre de l'anneau (part de la demi-largeur libre et du rayon).
 const PASSAGES = [
-  { image: require('../../assets/ouverture/carotte.png'), ms: 140, x: -1.42, y: 1.1 },
-  { image: require('../../assets/ouverture/tomate.png'), ms: 230, x: -1.12, y: -0.98 },
-  { image: require('../../assets/ouverture/haltere.png'), ms: 280, x: 0.12, y: -1.5 },
-  { image: require('../../assets/ouverture/avocat.png'), ms: 330, x: 1.22, y: -0.72 },
-  { image: require('../../assets/ouverture/aubergine.png'), ms: 380, x: 1.12, y: 0.92 },
+  { image: require('../../assets/ouverture/carotte.png'), ms: 190, x: -1.42, y: 1.1 },
+  { image: require('../../assets/ouverture/tomate.png'), ms: 340, x: -1.12, y: -0.98 },
+  { image: require('../../assets/ouverture/haltere.png'), ms: 430, x: 0.12, y: -1.5 },
+  { image: require('../../assets/ouverture/avocat.png'), ms: 530, x: 1.22, y: -0.72 },
+  { image: require('../../assets/ouverture/aubergine.png'), ms: 620, x: 1.12, y: 0.92 },
 ];
 
 const px = (n) => PixelRatio.roundToNearestPixel(n);
