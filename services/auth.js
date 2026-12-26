@@ -17,6 +17,7 @@ import {
   MENUS_KEY,
   compterPhotosSuiviPersonnes,
 } from '../lib/menus/storage';
+import { pseudoAutomatique } from '../lib/pseudoAuto';
 import { loadListItems, DEFAULT_LIST_ID } from '../lib/listStore';
 import { reconcilierListes } from '../lib/listesCompte';
 import { reconcilierFavoris, viderFavoris } from '../lib/favorisCompte';
@@ -51,67 +52,59 @@ async function preparerSauvegarde() {
   return { listes: l.ok, favoris: f.ok };
 }
 
-// Register a new user on the Marketplace backend
-export async function registerUser({
-  username,
-  email,
-  password,
-  firstName,
-  lastName,
-  phone,
-  countryCode,
-  dob,
-  gender,
-  address,
-  termCondition,
-}) {
-  // Le backend marketplace (app-prod) exige un compte complet en form-data :
-  // confirmPassword, login_type, termCondition, et les DEUX adresses
-  // (manualAddress + automatic_address) en JSON string. Pearl List n'a pas de
-  // champ adresse à l'inscription → placeholder, complété plus tard dans le
-  // profil / à la livraison. Contrat vérifié sur app-prod (201 Created).
-  const addr = address || {
-    address1: '',
-    address2: '',
-    postalCode: '',
-    city: '',
-    country: 'France',
-    lat: '',
-    lang: '',
-  };
-  const addrStr = JSON.stringify(addr);
-  const fd = new FormData();
-  fd.append('username', username);
-  fd.append('email', email);
-  fd.append('password', password);
-  fd.append('confirmPassword', password);
-  fd.append('firstName', firstName || '');
-  fd.append('lastName', lastName || '');
-  fd.append('login_type', 'email');
-  fd.append('phone', phone || '');
-  fd.append('countryCode', countryCode || '');
-  fd.append('dob', dob || '');
-  fd.append('gender', gender || '');
-  // Consentement réel : 'true' seulement si l'utilisateur a coché la case CGU / confidentialité.
-  fd.append('termCondition', termCondition === true ? 'true' : 'false');
-  fd.append('marketingReference', 'false');
-  fd.append('manualAddress', addrStr);
-  fd.append('automatic_address', addrStr);
+// Pays réglé sur le téléphone (« FR »), '' si inconnu. Chargé ici : `auth` reste
+// utilisable sans react-native (tests).
+function paysAppareil() {
+  try {
+    const [premiere] = require('expo-localization').getLocales();
+    return String((premiere && premiere.regionCode) || '').toUpperCase();
+  } catch {
+    return '';
+  }
+}
 
-  const data = await apiUpload('/users/register/', fd);
+// Inscription par e-mail, comme la fenêtre « Se connecter » de l'app client :
+// adresse + mot de passe seulement (`inscription_fenetre`), pseudo automatique.
+// Le compte est créé dans la base Pearl Streets, partagé avec l'app et le site.
+// Genre, date de naissance, nom et téléphone ne sont pas demandés ici.
+export async function inscrireParEmail({ email, password, termCondition, langue }) {
+  const corps = {
+    email: String(email || '').trim().toLowerCase(),
+    password,
+    confirmPassword: password,
+    login_type: 'email',
+    // Consentement réel : vrai seulement si la case CGU / confidentialité est cochée.
+    termCondition: termCondition === true,
+    marketingReference: false,
+    marketing_email: false,
+    marketing_sms: false,
+    marketing_push: false,
+    inscription_fenetre: true,
+  };
+  const pays = paysAppareil();
+  if (pays) corps.signupCountry = pays;
+  // Code de langue (« fr ») : le serveur le range sur le compte.
+  if (langue) corps.language = String(langue).toLowerCase().split(/[-_]/)[0];
+
+  let data = {};
+  for (let essai = 0; essai < 3; essai++) {
+    data = (await apiPost('/users/register/', { ...corps, username: pseudoAutomatique('') })) || {};
+    // Pseudo automatique déjà pris (rare) : un autre, sans rien demander.
+    if (data.access_token || !(data.username || (data.errors && data.errors.username))) break;
+  }
 
   if (data.status && data.access_token) {
     await saveTokens(data.access_token, data.refresh_token);
     const user = data.user || {};
     const authData = {
       id: user.id,
-      username: user.username || username,
-      email: user.email || email,
-      firstName: user.firstName || firstName,
-      lastName: user.lastName || lastName,
-      pseudo: user.username || username,
-      prenom: user.firstName || firstName,
-      nom: user.lastName || lastName,
+      username: user.username,
+      email: user.email || corps.email,
+      firstName: user.firstName || '',
+      lastName: user.lastName || '',
+      pseudo: user.username,
+      prenom: user.firstName || '',
+      nom: user.lastName || '',
       photo: user.profileImage || null,
       role: user.role || 'user',
     };
@@ -122,26 +115,20 @@ export async function registerUser({
     return { success: true, user: authData };
   }
 
-  return { success: false, message: data.message || 'Registration failed' };
+  return { success: false, message: data.message || '', refus: data };
 }
 
-// Disponibilité email / pseudo — mêmes endpoints que l'inscription AppUser,
-// pour que Pearl List rejette exactement les mêmes cas.
-export async function checkEmailAvailable(email) {
+// Adresse e-mail avant l'inscription, même route que l'app client.
+// 'compte' : compte client existant (`methode` : google ou apple s'il en vient) ;
+// 'pris' : adresse d'un compte pro ; 'libre' : on peut créer le compte.
+// Panne réseau : 'libre', le serveur tranche à la création.
+export async function etatEmail(email) {
   try {
-    const d = await apiPost('/users/check-email/', { email });
-    return !(d && d.email_exists); // true = disponible
+    const d = (await apiPost('/users/check-email/', { email }, { timeoutMs: 4000 })) || {};
+    if (d.email_exists) return { etat: 'compte', methode: d.methode_connexion || '' };
+    return { etat: d.reason === 'email_taken' ? 'pris' : 'libre', methode: '' };
   } catch {
-    return true; // en cas de panne réseau, on laisse le backend trancher au submit
-  }
-}
-
-export async function checkUsernameAvailable(username) {
-  try {
-    const d = await apiPost('/users/check-username/', { username });
-    return !!(d && d.status); // status=false => déjà pris
-  } catch {
-    return true;
+    return { etat: 'libre', methode: '' };
   }
 }
 

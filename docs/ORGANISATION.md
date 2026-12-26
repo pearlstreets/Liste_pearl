@@ -42,10 +42,9 @@ L'ancien App.js (environ 9 100 lignes) a été découpé en 4 étapes, sans chan
 
 | Fichier | Rôle |
 |---|---|
-| `screens/auth/AuthScreen.js` | Connexion et inscription (authStyles, mode mémorisé, oublierModeAuth). |
-| `screens/auth/WheelDatePicker.js` | Roulette de date de naissance (WheelColumn). |
+| `screens/auth/AuthScreen.js` | Connexion et inscription : e-mail, puis mot de passe (authStyles, mode mémorisé, oublierModeAuth). |
 | `screens/auth/FirstLaunchLanguage.js` | Choix de la langue au premier lancement. |
-| `screens/auth/validation.js` | Expressions de validation (e-mail, mot de passe, téléphone, pseudo) et normalizeDob. |
+| `screens/auth/validation.js` | Expressions de validation (e-mail, mot de passe) et messages du serveur traduits. |
 | `screens/auth/session.js` | Option « Rester connecté » et purge de session au démarrage. |
 
 ## screens/shop/ : produits, boutiques, favoris

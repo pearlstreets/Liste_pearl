@@ -72,9 +72,8 @@ test('photo refusée en JSON : alerte seulement pour un compte connecté', () =>
   expect(src).toMatch(/if \(!envoyee\) \{\s*Alert\.alert\([^;]*profile\.photoEnvoiErreur/);
 });
 
-test('inscription : genre et yeux annoncés au lecteur d’écran', () => {
+test('inscription : yeux annoncés au lecteur d’écran', () => {
   const auth = lire('screens/auth/AuthScreen.js');
-  expect(auth).toContain('accessibilityRole="radio" accessibilityState={{ checked: gender === g.key }}');
   for (const src of [auth, lire('screens/auth/MotDePasseOublie.js')]) {
     const yeux = src.split('\n').filter((l) => /TouchableOpacity.*style=\{\w+\.pwdEye\}/.test(l));
     expect(yeux.length).toBeGreaterThan(0);
