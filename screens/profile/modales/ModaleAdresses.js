@@ -115,7 +115,7 @@ export default function ModaleAdresses({
   const geolocaliser = async () => {
     try {
       setGeoEnCours(true);
-      const { status } = await Location.requestForegroundPermissionsAsync();
+      const { status, android } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
         if (vivant.current) setGeoEnCours(false);
         Alert.alert(t('profile.locationDenied'), t('profile.locationDeniedMsg'));
@@ -125,7 +125,12 @@ export default function ModaleAdresses({
       if (!vivant.current) return;
       // Coordonnées GPS exactes gardées telles quelles ; le géocodage inverse ne
       // remplit que l'adresse texte (rue seulement si elle est connue).
-      setForm((f) => ({ ...f, lat: loc.coords.latitude, lang: loc.coords.longitude }));
+      // Position approximative (Android) : elle peut tomber à plus d'un kilomètre,
+      // on ne garde donc ni le point ni la rue, à taper soi-même.
+      const approximative = android?.accuracy === 'coarse';
+      setForm((f) => (approximative
+        ? { ...f, house_building: '', lat: FORMULAIRE_ADRESSE_VIDE.lat, lang: FORMULAIRE_ADRESSE_VIDE.lang }
+        : { ...f, lat: loc.coords.latitude, lang: loc.coords.longitude }));
       let r = null;
       try {
         const results = await Location.reverseGeocodeAsync({ latitude: loc.coords.latitude, longitude: loc.coords.longitude });
@@ -137,7 +142,7 @@ export default function ModaleAdresses({
       if (r) {
         setForm((f) => ({
           ...f,
-          house_building: r.street ? ((r.streetNumber || '') + ' ' + r.street).trim() : f.house_building,
+          house_building: r.street && !approximative ? ((r.streetNumber || '') + ' ' + r.street).trim() : f.house_building,
           road_area_colony: r.district || r.subregion || f.road_area_colony,
           city: r.city || r.region || f.city,
           pincode: r.postalCode || f.pincode,
