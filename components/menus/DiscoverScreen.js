@@ -60,7 +60,8 @@ import { useRangeeSens } from './muscu/kit';
 import { DejaChezVousCarte, DejaChezVousFeuille } from './DejaChezVous';
 import { clesChezVous } from '../../lib/menus/dejaChezVous';
 import { lireStock } from '../../lib/menus/goutsModele';
-import { calculerPrixCatalogue, prixCatalogueEnMemoire } from '../../lib/menus/prixCatalogue';
+import { calculerPrixCatalogue, prixAvecRemplacements, prixCatalogueEnMemoire } from '../../lib/menus/prixCatalogue';
+import { eligiblesCuisinees } from '../../lib/menus/eligiblesCuisinees';
 import RecipeVisual from './RecipeVisual';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
@@ -477,23 +478,32 @@ export default function DiscoverScreen({
 
   // Ses propres recettes restent toujours visibles : leurs tags sont inconnus, l'écran avertit.
   // Catalogue complet : la partie écrite à la main (objets) et les cases admises (masque), jamais 12 000 objets.
+  const remplacements = m.substitutions; // ingrédients remplacés, par recette
   const base = useMemo(() => {
+    // « Adapté à mon profil » juge la recette telle qu'elle sera cuisinée
+    const cuisinees = (b) =>
+      eligiblesCuisinees(b, {
+        substitutions: remplacements,
+        recipeById: (id) => catalog.get(id),
+        ingredients,
+        profile,
+      });
     if (mode === 'myRecipes') return { legacy: myRecipes, allowed: null };
     // Favoris : tous, même ceux hors du profil actuel (un favori n'est jamais caché).
     const tout = !mine || mode === 'favorites';
     if (useCat) {
       if (tout) return { legacy: undefined, allowed: null };
       const el = eligibleCatalog(catalog, ingredients, profile);
-      return {
+      return cuisinees({
         legacy: [...el.legacyAll, ...myRecipes.filter((r) => !el.legacyAllIds.has(r.id))],
         allowed: el.gen.all,
-      };
+      });
     }
     if (tout) return { legacy: recipes, allowed: null };
     const all = eligibleRecipes({ recipes, ingredients, profile }).all;
     const vus = new Set(all.map((r) => r.id));
-    return { legacy: [...all, ...myRecipes.filter((r) => !vus.has(r.id))], allowed: null };
-  }, [mode, mine, useCat, catalog, recipes, myRecipes, ingredients, profile]);
+    return cuisinees({ legacy: [...all, ...myRecipes.filter((r) => !vus.has(r.id))], allowed: null });
+  }, [mode, mine, useCat, catalog, recipes, myRecipes, ingredients, profile, remplacements]);
   const month = new Date().getMonth();
   const seed = useMemo(feedSeed, []);
   const tl = texts.lang || lang;
@@ -573,6 +583,17 @@ export default function DiscoverScreen({
       if (tache && typeof tache.cancel === 'function') tache.cancel();
     };
   }, [prixManquent, ingredients, persFoyer, pantryProfil]);
+  // recettes avec un ingrédient remplacé : triées et filtrées au prix affiché sur leur carte
+  const prixCuisines = useMemo(
+    () =>
+      prixAvecRemplacements(prixAffiches, {
+        substitutions: remplacements,
+        ingredients,
+        persons: persFoyer,
+        pantry: pantryProfil,
+      }),
+    [prixAffiches, remplacements, ingredients, persFoyer, pantryProfil]
+  );
   const cols = useMemo(() => {
     if (!useCat || !catalog || typeof catalog.column !== 'function') return null;
     try {
@@ -580,12 +601,12 @@ export default function DiscoverScreen({
         cost: catalog.column('cost'),
         time: catalog.column('time'),
         prot: catalog.column('prot'),
-        prix: prixAffiches,
+        prix: prixCuisines,
       };
     } catch {
       return null;
     }
-  }, [useCat, catalog, prixAffiches]);
+  }, [useCat, catalog, prixCuisines]);
   const coutRecette = m.costOf;
   const infoLegacy = useCallback(
     (r) => {
