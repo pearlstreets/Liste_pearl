@@ -9060,5 +9060,21 @@
     "verification": "We konden uw bestelling bij {{boutique}} niet controleren. Er is niets nieuws afgeschreven. Probeer het zo opnieuw.",
     "dejaPayee": "Uw bestelling bij {{boutique}} is al betaald, u vindt deze in Mijn bestellingen. Controleer uw winkelwagen voordat u opnieuw bestelt.",
     "panierChange": "Uw winkelwagen bij {{boutique}} is zojuist bijgewerkt. Er is niets afgeschreven. Controleer hem en bevestig daarna."
+  },
+  "choixLangue": {
+    "titre": "Kies uw taal",
+    "en": "Engels",
+    "fr": "Frans",
+    "es": "Spaans",
+    "de": "Duits",
+    "it": "Italiaans",
+    "pt": "Portugees",
+    "nl": "Nederlands",
+    "zh": "Chinees",
+    "ja": "Japans",
+    "ru": "Russisch",
+    "ar": "Arabisch",
+    "sv": "Zweeds",
+    "th": "Thais"
   }
 }
