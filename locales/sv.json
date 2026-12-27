@@ -8002,6 +8002,7 @@
       "sub": {
         "button": "Ersätt",
         "replaced": "Ersatt",
+        "instead": "{{par}} i stället för: {{de}}",
         "a11y": "Ersätt {{name}}",
         "title": "Ersätt: {{name}}",
         "text": "Vanliga alternativ, mängden omräknad för det här receptet.",

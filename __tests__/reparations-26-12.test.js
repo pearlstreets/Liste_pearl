@@ -6,7 +6,7 @@ const { cleanCustomExercise } = require('../lib/menus/muscuExercises');
 const { recipeListLines } = require('../lib/menus/recipeList');
 const { indexAvecSubstitutions } = require('../lib/menus/coursesFoyer');
 const { appliquerSubstitutions } = require('../lib/menus/substitutions');
-const { lignesDeCles } = require('../lib/menus/cuisineVue');
+const { lignesDeCles, remplacementsParEtape } = require('../lib/menus/cuisineVue');
 const ingredients = require('../data/menus/ingredients.json');
 
 const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').replace(/\r\n/g, '\n');
@@ -40,7 +40,7 @@ describe('ingrédient remplacé', () => {
     const cles = lines.map((l) => l.key);
     expect(cles).toContain('yaourt-grec');
     expect(cles).not.toContain('creme-fraiche');
-    expect(lire('components/menus/MenusContext.js').match(/recipes: indexAvecSubstitutions\(/g)).toHaveLength(2);
+    expect(lire('components/menus/MenusContext.js').match(/recipes: indexAvecSubstitutions\(/g)).toHaveLength(3);
   });
   test('les étapes de cuisine retrouvent le remplaçant par la clé d’origine', () => {
     const lignes = appliquerSubstitutions(recette.ingredients, subs.r1, { lang: 'fr' });
@@ -86,5 +86,31 @@ describe('semaine en cours : rien de « manqué » avant la première séance', 
   });
   test('habitué (séance d’une semaine passée) : rien ne change', () => {
     expect(planDepuisDebut(plan, dates, [{ date: '2026-12-02' }], 5)).toEqual(plan);
+  });
+});
+
+describe('étapes : rappel de l’ingrédient remplacé', () => {
+  const nom = (k) => ({ creme: 'Crème', yaourt: 'Yaourt', riz: 'Riz', quinoa: 'Quinoa' })[k] || k;
+  const lignes = [{ key: 'yaourt', remplace: 'creme' }, { key: 'sel' }];
+  test('étape trouvée par le plan ou par le nom dans le texte', () => {
+    expect(remplacementsParEtape(lignes, ['Couper.', 'Verser la crème.', 'Napper.'], { 2: ['creme'] }, nom)).toEqual({
+      1: [{ de: 'creme', par: 'yaourt' }],
+      2: [{ de: 'creme', par: 'yaourt' }],
+    });
+  });
+  test('étape introuvable : rappel à la première', () => {
+    expect(remplacementsParEtape([{ key: 'quinoa', remplace: 'riz' }], ['Cuire.', 'Servir.'], {}, nom)).toEqual({
+      0: [{ de: 'riz', par: 'quinoa' }],
+    });
+  });
+  test('sans remplacement ou sans étape : rien', () => {
+    expect(remplacementsParEtape([{ key: 'sel' }], ['Saler.'], {}, nom)).toEqual({});
+    expect(remplacementsParEtape(lignes, [], {}, nom)).toEqual({});
+  });
+  test('cuisine en lot : courses et préparations avec les remplaçants', () => {
+    expect(lire('components/menus/BatchScreen.js')).toContain('recipes: recettes,');
+    expect(lire('components/menus/MenusContext.js')).toMatch(
+      /sessionLines\(\{\s*session: cur,\s*recipes: indexAvecSubstitutions\(/
+    );
   });
 });

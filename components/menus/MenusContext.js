@@ -1979,7 +1979,7 @@ export function MenusProvider({ children }) {
         return { status: 'error', count: 0 };
       }
     },
-    [recipeById, recipeIndex, ingredients, texts, faitMaison, besoinsCourses, lignesPrevues]
+    [recipeById, recipeIndex, substitutions, ingredients, texts, faitMaison, besoinsCourses, lignesPrevues]
   );
 
   const writeBatch = useCallback(async (next) => {
@@ -2036,7 +2036,7 @@ export function MenusProvider({ children }) {
       if (!cur) return { status: 'empty', count: 0 };
       const all = sessionLines({
         session: cur,
-        recipes: recipeIndex,
+        recipes: indexAvecSubstitutions(recipeIndex, substitutions),
         ingredients,
         profile: profileRef.current,
         faitMaison,
@@ -2068,7 +2068,7 @@ export function MenusProvider({ children }) {
     } catch {
       return { status: 'error', count: 0 };
     }
-  }, [recipeIndex, ingredients, texts, setBatchPrepared, faitMaison]);
+  }, [recipeIndex, substitutions, ingredients, texts, setBatchPrepared, faitMaison]);
 
   const costOf = useCallback(
     (recipe, persons) => {

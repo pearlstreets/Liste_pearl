@@ -8002,6 +8002,7 @@
       "sub": {
         "button": "Vervangen",
         "replaced": "Vervangen",
+        "instead": "{{par}} in plaats van: {{de}}",
         "a11y": "{{name}} vervangen",
         "title": "Vervangen: {{name}}",
         "text": "Gangbare alternatieven, hoeveelheid herberekend voor dit recept.",

@@ -8002,6 +8002,7 @@
       "sub": {
         "button": "Replace",
         "replaced": "Replaced",
+        "instead": "{{par}} instead of: {{de}}",
         "a11y": "Replace {{name}}",
         "title": "Replace: {{name}}",
         "text": "Common swaps, quantity recalculated for this recipe.",

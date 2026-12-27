@@ -20,6 +20,7 @@ import { appliquerSubstitutions } from '../../lib/menus/substitutions';
 import { getTexts } from '../../lib/menus/recipes';
 import { buildCookPlan } from '../../lib/menus/cookPlan';
 import { isMondeId } from '../../lib/menus/catalog';
+import { texteRemplacements } from './cuisine/remplacements';
 import useRecipeSteps, { StepsPending } from './useRecipeSteps';
 import NoteRapide from './gouts/NoteRapide';
 import useNotePrivee from './gouts/useNotePrivee';
@@ -72,7 +73,7 @@ import { plusUneMinuteCuisson, plusUneMinuteEtape } from '../../lib/menus/minute
 import useCuisineFinie from './useCuisineFinie';
 import { repasCuisineFinie } from '../../lib/menus/menusElan';
 import { dateDe } from '../../lib/menus/suivi';
-import { lignesDeCles, aPrevoir, dureeRecette } from '../../lib/menus/cuisineVue';
+import { lignesDeCles, clesParEtape, remplacementsParEtape, aPrevoir, dureeRecette } from '../../lib/menus/cuisineVue';
 import {
   PleinEcran,
   Entete,
@@ -80,6 +81,7 @@ import {
   BoutonIcone,
   Progression,
   IngredientsEtape,
+  RappelRemplacement,
   Feuille,
   Bandeau,
   toucher,
@@ -231,6 +233,23 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     [t, texts, unitLabel]
   );
   const toutes = useMemo(() => lines.map(ligneVue), [lines, ligneVue]);
+  // ingrédient remplacé : rappelé sous la tâche dont l'étape cite encore l'ancien
+  const rappels = useMemo(
+    () => remplacementsParEtape(lines, steps, clesParEtape(plan.tasks), texts.ingredientName),
+    [lines, steps, plan, texts]
+  );
+  const rappelDe = useCallback(
+    (task) => {
+      if (!task) return '';
+      const liste = [...(rappels[task.src] || [])];
+      // étape sans tâche à elle dans ce plan : son rappel passe sur la première tâche
+      if (task === plan.tasks[0])
+        for (const i of Object.keys(rappels))
+          if (!plan.tasks.some((x) => x.src === Number(i))) liste.push(...rappels[i]);
+      return texteRemplacements(liste, t, texts.ingredientName);
+    },
+    [rappels, plan, t, texts]
+  );
   const textOf = useCallback(
     (task) => {
       if (!task) return '';
@@ -580,11 +599,12 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
         return '';
       let c = current(plan, S);
       if (c < 0) c = stuck(plan, S);
-      return c >= 0 ? textOf(plan.tasks[c]) : '';
+      const x = c >= 0 ? plan.tasks[c] : null;
+      return x ? [textOf(x), rappelDe(x)].filter(Boolean).join('\n') : '';
     } catch {
       return '';
     }
-  }, [plan, S, textOf]);
+  }, [plan, S, textOf, rappelDe]);
   const voix = useLectureVoix(texteVoix, lang);
 
   /* ------------------------------ rendu ------------------------------ */
@@ -863,6 +883,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           <BoutonLectureVoix voix={voix} />
         </View>
         <TexteEquilibre style={s.nowTitle}>{textOf(x)}</TexteEquilibre>
+        <RappelRemplacement texte={rappelDe(x)} style={{ marginTop: 12 }} />
         <IngredientsEtape lignes={ings} style={{ marginTop: 14 }} />
         {st.s === 'todo' ? (
           <TexteEquilibre style={[s.nd, { marginTop: 14 }]}>

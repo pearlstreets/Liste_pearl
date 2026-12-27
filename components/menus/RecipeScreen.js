@@ -62,6 +62,8 @@ import { recettesMaisonDe, recetteChoisie } from '../../lib/menus/faitMaison';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
 import useKeyboardLift from './useKeyboardLift';
+import { texteRemplacements } from './cuisine/remplacements';
+import { substituerRecette } from '../../lib/menus/coursesFoyer';
 import useRecipeSteps, { StepsPending } from './useRecipeSteps';
 import { matchLines } from '../../lib/menus/pearl';
 import { getTexts } from '../../lib/menus/recipes';
@@ -391,6 +393,18 @@ export default function RecipeScreen({
     () => appliquerSubstitutions(lines, subs, { lang: normalizeLang(lang) }),
     [lines, subs, lang]
   );
+  // Rappel au-dessus des étapes : leur texte cite encore l'ingrédient d'origine.
+  const rappelSubs = useMemo(
+    () =>
+      texteRemplacements(
+        shownLines.filter((l) => l.remplace).map((l) => ({ de: l.remplace, par: l.key })),
+        t,
+        texts.ingredientName
+      ),
+    [shownLines, t, texts]
+  );
+  // Recette telle qu'elle sera cuisinée : allergènes, valeurs et prix suivent les remplacements.
+  const recetteCuisinee = useMemo(() => substituerRecette(recipe, subs), [recipe, subs]);
   // Recettes maison possibles par ingrédient (jamais la recette ouverte elle-même) et choix « je le fais ».
   const peutFaitMaison = typeof m.updateFaitMaison === 'function';
   const maisonDe = (key) => (peutFaitMaison ? recettesMaisonDe(key, recipeById, id) : []);
@@ -415,11 +429,11 @@ export default function RecipeScreen({
   const cost = useMemo(() => {
     if (!recipe) return null;
     // Portions non arrondies, comme la carte (sinon 3,27 € ici contre 3,26 € sur la carte).
-    const c = costOf(recipe, fitScale === 1 ? persons : persons * fitScale);
+    const c = costOf(recetteCuisinee, fitScale === 1 ? persons : persons * fitScale);
     return fitScale === 1 || !(persons > 0)
       ? c
       : { ...c, perPerson: Math.round((c.total / persons) * 100) / 100 };
-  }, [recipe, fitScale, persons, costOf]);
+  }, [recipe, recetteCuisinee, fitScale, persons, costOf]);
   const stepsSt = useRecipeSteps(recipe ? id : null, texts);
   // Notes et avis : recettes du catalogue seulement (une recette personnelle n'est vue que de son auteur).
   const avis = useAvisRecette(recipe && !recipe.custom ? id : null);
@@ -429,11 +443,11 @@ export default function RecipeScreen({
   const fiche = useMemo(() => {
     if (!recipe || recipe.custom) return null;
     try {
-      return ficheInfos(recipe, { ingredients, stepsFr: getTexts('fr').recipeSteps(id) });
+      return ficheInfos(recetteCuisinee, { ingredients, stepsFr: getTexts('fr').recipeSteps(id) });
     } catch {
       return null;
     }
-  }, [recipe, ingredients, id]);
+  }, [recipe, recetteCuisinee, ingredients, id]);
   // Minuteurs touchables des étapes : durée lue dans l'étape (même logique que le mode cuisine).
   const dureesMinuteurs = useMemo(() => {
     if (!recipe || !steps.length) return [];
@@ -645,6 +659,7 @@ export default function RecipeScreen({
         }),
       '',
       t('recipe.steps') + ' :',
+      ...(rappelSubs ? [rappelSubs] : []),
       ...steps.map((st, i) => `${i + 1}. ${st}`),
       '',
       t('share.signature'),
@@ -655,7 +670,7 @@ export default function RecipeScreen({
     try {
       await Share.share({ message, title: texts.recipeTitle(id) });
     } catch {}
-  }, [recipe, texts, id, heads, shownLines, steps, t]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [recipe, texts, id, heads, shownLines, steps, rappelSubs, t]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!recipe) {
     return (
@@ -1142,6 +1157,14 @@ export default function RecipeScreen({
           {stepsSt.status === 'ready' && !steps.length ? (
             <TexteEquilibre style={s.portionHint}>{texteSansEtapes}</TexteEquilibre>
           ) : null}
+          {rappelSubs && steps.length ? (
+            <View style={[s.subAide, { marginTop: 0, marginBottom: 14 }]}>
+              <View style={s.subAideIcone}>
+                <Ionicons name="swap-horizontal" size={12} color={T.ink} />
+              </View>
+              <Text style={s.subAideTxt}>{rappelSubs}</Text>
+            </View>
+          ) : null}
           {steps.map((st, i) => (
             <View key={i} style={s.etape}>
               <View style={s.etapeRond} accessibilityLabel={t('parcours.recipe.step', { n: i + 1 })}>
@@ -1151,7 +1174,7 @@ export default function RecipeScreen({
                 <Text style={s.etapeTxt}>{isolerUnitesLatines(st, lang)}</Text>
                 <PuceMinuteur index={i} sec={dureesMinuteurs[i] || 0} minuteurs={minuteurs} />
               </View>
-              {stepKeys[i] ? <IngredientThumb ingKey={stepKeys[i]} size={44} style={s.etapeImg} /> : null}
+              {stepKeys[i] ? <IngredientThumb ingKey={subs[stepKeys[i]] || stepKeys[i]} size={44} style={s.etapeImg} /> : null}
             </View>
           ))}
 

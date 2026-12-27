@@ -8002,6 +8002,7 @@
       "sub": {
         "button": "替换",
         "replaced": "已替换",
+        "instead": "用{{par}}代替：{{de}}",
         "a11y": "替换{{name}}",
         "title": "替换：{{name}}",
         "text": "常见替代食材，已为此食谱重新计算用量。",
