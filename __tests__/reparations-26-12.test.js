@@ -4,9 +4,9 @@ const fs = require('fs');
 const path = require('path');
 const { cleanCustomExercise } = require('../lib/menus/muscuExercises');
 const { recipeListLines } = require('../lib/menus/recipeList');
-const { indexAvecSubstitutions } = require('../lib/menus/coursesFoyer');
+const { indexAvecSubstitutions, recetteAvecSubstitutions } = require('../lib/menus/coursesFoyer');
 const { appliquerSubstitutions } = require('../lib/menus/substitutions');
-const { lignesDeCles, remplacementsParEtape } = require('../lib/menus/cuisineVue');
+const { lignesDeCles, remplacementsParEtape, citeMot } = require('../lib/menus/cuisineVue');
 const ingredients = require('../data/menus/ingredients.json');
 
 const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').replace(/\r\n/g, '\n');
@@ -112,5 +112,74 @@ describe('étapes : rappel de l’ingrédient remplacé', () => {
     expect(lire('components/menus/MenusContext.js')).toMatch(
       /sessionLines\(\{\s*session: cur,\s*recipes: indexAvecSubstitutions\(/
     );
+  });
+});
+
+describe('remplacements : mot entier, alerte et prix', () => {
+  test('« œuf » n’est pas dans « bœuf », les pluriels et mots composés sont trouvés', () => {
+    expect(citeMot('ajouter le bœuf haché', 'œuf')).toBe(false);
+    expect(citeMot('le bœuf, puis les œufs', 'œuf')).toBe(true);
+    expect(citeMot('dorer le chorizo', 'riz')).toBe(false);
+    expect(citeMot('laver la laitue', 'lait')).toBe(false);
+    expect(citeMot('mit einem löffel', 'ei')).toBe(false);
+    expect(citeMot('den zitronensaft zugeben', 'zitrone')).toBe(true);
+    expect(citeMot('с рисом', 'рис')).toBe(true);
+    expect(citeMot('米を炊く', '米')).toBe(true);
+  });
+  test('« lait de coco » n’est pas pris pour du lait', () => {
+    const nom = (k) => ({ lait: 'Lait', 'lait-coco': 'Lait de coco' })[k] || k;
+    const lignes = [{ key: 'boisson-soja', remplace: 'lait' }, { key: 'lait-coco' }];
+    expect(remplacementsParEtape(lignes, ['Verser le lait de coco.', 'Ajouter le lait.'], {}, nom)).toEqual({
+      1: [{ de: 'lait', par: 'boisson-soja' }],
+    });
+  });
+  test('l’allergène du remplaçant est signalé, jamais deux remplacements de suite', () => {
+    const { recipeConflicts, prepareElig } = require('../lib/menus/pool');
+    const r = { id: 'r', ingredients: [{ key: 'lait', qty: 200, unit: 'ml' }] };
+    const profil = prepareElig({ excludedIngredients: ['soja'] });
+    const x = recetteAvecSubstitutions(r, { r: { lait: 'boisson-soja' } });
+    expect(recipeConflicts(r, ingredients, profil)).toBe(null);
+    expect(recipeConflicts(x, ingredients, profil).allergens).toEqual(['soja']);
+    expect(recetteAvecSubstitutions(r, { autre: { lait: 'boisson-soja' } })).toBe(r);
+    const s = { r: { 'sucre-roux': 'sucre', sucre: 'miel' } };
+    const y = recetteAvecSubstitutions({ id: 'r', ingredients: [{ key: 'sucre-roux', qty: 10, unit: 'g' }] }, s);
+    expect(recetteAvecSubstitutions(y, s)).toBe(y);
+    expect(y.ingredients[0].key).toBe('sucre');
+  });
+  test('régime : un remplaçant interdit est signalé, un remplaçant permis ne l’est pas', () => {
+    const { recipeConflicts } = require('../lib/menus/pool');
+    const cas = [
+      ['sans-gluten', 'lait', 'boisson-avoine', true],
+      ['sans-gluten', 'lait', 'boisson-soja', false],
+      ['sans-fruits-a-coque', 'lait', 'lait-amande', true],
+      ['sans-lactose', 'lait-coco', 'creme', true],
+      ['vegan', 'sucre', 'miel', true],
+      ['vegan', 'sucre', 'sirop-erable', false],
+      ['vegetarien', 'tofu', 'dinde-escalope', true],
+    ];
+    for (const [regime, de, par, signale] of cas) {
+      const r = { id: 'r', tags: [regime], ingredients: [{ key: par, remplace: de, qty: 100, unit: 'g' }] };
+      const c = recipeConflicts(r, ingredients, { diets: [regime] });
+      expect([regime, par, c && c.diets]).toEqual([regime, par, signale ? [regime] : null]);
+    }
+  });
+  test('repas choisi à la main : signalé si un allergène arrive ensuite par un remplacement', () => {
+    const { unsuitableMeals, okForSig } = require('../lib/menus/pool');
+    const profile = { excludedIngredients: ['soja'] };
+    const r = { id: 'r', tags: [], ingredients: [{ key: 'lait', qty: 200, unit: 'ml' }] };
+    const x = recetteAvecSubstitutions(r, { r: { lait: 'boisson-soja' } });
+    const repas = (okFor) => ({ meals: [{ key: '0-soir', recipeId: 'r', manual: true, okFor }] });
+    const voir = (plan, rec) => unsuitableMeals(plan, { recipes: new Map([['r', rec]]), ingredients, profile });
+    const avant = repas(okForSig(profile, r, ingredients));
+    expect(voir(avant, r)).toEqual([]);
+    expect(voir(avant, x).map((m) => m.reason)).toEqual(['excluded']);
+    expect(voir(repas(okForSig(profile, x, ingredients)), x)).toEqual([]);
+  });
+  test('l’étiquette rendue fausse par le remplaçant n’est plus affichée', () => {
+    const { etiquettesRompues } = require('../lib/menus/pool');
+    const r = { id: 'r', ingredients: [{ key: 'lait', qty: 1, unit: 'ml' }] };
+    expect(etiquettesRompues(r, ingredients)).toEqual([]);
+    const x = recetteAvecSubstitutions(r, { r: { lait: 'boisson-avoine' } });
+    expect(etiquettesRompues(x, ingredients)).toEqual(['sans-gluten']);
   });
 });

@@ -72,6 +72,7 @@ import { isolerPrix } from './MealCard';
 import { usePearlShops } from './usePearl';
 import { requestOpenShop } from '../../lib/openShop';
 import { ficheInfos } from '../../lib/menus/ficheInfos';
+import { etiquettesRompues } from '../../lib/menus/pool';
 import { recipeLink, withLink } from '../../lib/menus/partage';
 import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_LISTE } from '../../app/onglets';
 import { acheterIngredients, messageAchat } from '../../lib/menus/acheterIngredients';
@@ -403,7 +404,7 @@ export default function RecipeScreen({
       ),
     [shownLines, t, texts]
   );
-  // Recette telle qu'elle sera cuisinée : allergènes, valeurs et prix suivent les remplacements.
+  // Recette telle qu'elle sera cuisinée : allergènes, alerte et prix suivent les remplacements.
   const recetteCuisinee = useMemo(() => substituerRecette(recipe, subs), [recipe, subs]);
   // Recettes maison possibles par ingrédient (jamais la recette ouverte elle-même) et choix « je le fais ».
   const peutFaitMaison = typeof m.updateFaitMaison === 'function';
@@ -443,7 +444,13 @@ export default function RecipeScreen({
   const fiche = useMemo(() => {
     if (!recipe || recipe.custom) return null;
     try {
-      return ficheInfos(recetteCuisinee, { ingredients, stepsFr: getTexts('fr').recipeSteps(id) });
+      const o = { ingredients, stepsFr: getTexts('fr').recipeSteps(id) };
+      const f = ficheInfos(recipe, o);
+      if (!f || recetteCuisinee === recipe) return f;
+      // Calories et valeurs nutritionnelles : celles de la recette d'origine, toutes ensemble. Seuls les
+      // allergènes, le placard et les légumes suivent les remplacements.
+      const { allergens, pantry, vegPerPortion } = ficheInfos(recetteCuisinee, o);
+      return { ...f, allergens, pantry, vegPerPortion };
     } catch {
       return null;
     }
@@ -691,9 +698,11 @@ export default function RecipeScreen({
   const mine = !!recipe.custom;
   const nut = mine ? null : recipeNutrition(recipe);
   // Allergie, régime ou ingrédient écarté : signalé sur toutes les recettes, pas seulement les recettes perso.
-  const warning = mine ? m.warningOf(recipe) : m.conflictOf(recipe);
+  const warning = mine ? m.warningOf(recetteCuisinee) : m.conflictOf(recetteCuisinee);
   const times = cooked[id] ? cooked[id].count : 0;
+  const rompues = etiquettesRompues(recetteCuisinee, ingredients);
   const shownTags = (recipe.tags || [])
+    .filter((t) => !rompues.includes(t))
     .filter((x) => !['hiver', 'printemps', 'ete', 'automne'].includes(x))
     .slice(0, 6);
 

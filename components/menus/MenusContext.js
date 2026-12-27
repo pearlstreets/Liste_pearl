@@ -106,7 +106,7 @@ import { arr } from '../../lib/menus/util';
 import { prefererFrigo, clesChezVous, datesAOublier, frigoAReconfirmer } from '../../lib/menus/dejaChezVous';
 import { lireStock, cleanDetailStock } from '../../lib/menus/goutsModele';
 import { lirePeremptions, definirPeremption } from './gouts/stockage';
-import { indexAvecSubstitutions, planASubstitutions } from '../../lib/menus/coursesFoyer';
+import { indexAvecSubstitutions, planASubstitutions, recetteAvecSubstitutions } from '../../lib/menus/coursesFoyer';
 import { choisirSubstitution } from '../../lib/menus/substitutions';
 import { choisirFaitMaison } from '../../lib/menus/faitMaison';
 import { ajusterRecettes } from '../../lib/menus/accueil';
@@ -846,6 +846,12 @@ export function MenusProvider({ children }) {
     await saveFamilyShare(next);
   }, []);
 
+  // Recettes telles qu'elles seront cuisinées (ingrédients remplacés) : l'alerte suit le remplaçant.
+  const indexCuisine = useMemo(
+    () => indexAvecSubstitutions(recipeIndex, substitutions),
+    [recipeIndex, substitutions]
+  );
+
   const swap = useCallback(
     async (mealKey, recipeId, opts = {}) => {
       const cur = planRef.current;
@@ -879,12 +885,14 @@ export function MenusProvider({ children }) {
         profile: planProfile(),
         seed: Math.floor(Math.random() * 1e9),
         // recette personnelle confirmée pour ces restrictions : pas signalée tant qu'elles ne changent pas
-        ...(opts.manual ? { okFor: okForSig(profileRef.current, recipeIndex.get(recipeId)) } : {}),
+        ...(opts.manual
+          ? { okFor: okForSig(profileRef.current, indexCuisine.get(recipeId), ingredients) }
+          : {}),
       });
       await persist(carryGuests(cur, carrySides(cur, next), planProfile()));
       return { misDeCote };
     },
-    [recipeIndex, ingredients, planProfile, persist]
+    [recipeIndex, indexCuisine, ingredients, planProfile, persist]
   );
 
   /** « Annuler » après un « Changer » : le plat remplacé retrouve son état d'avant (aucun refus de plus). */
@@ -906,9 +914,9 @@ export function MenusProvider({ children }) {
   const unsuitable = useMemo(
     () =>
       plan && dataReady
-        ? unsuitableMeals(plan, { recipes: recipeIndex, ingredients, profile, texts })
+        ? unsuitableMeals(plan, { recipes: indexCuisine, ingredients, profile, texts })
         : [],
-    [plan, dataReady, recipeIndex, ingredients, profile, texts]
+    [plan, dataReady, indexCuisine, ingredients, profile, texts]
   );
 
   // Recettes du monde du plan : etapes de la langue prechargees en tache de fond (CDN puis cache disque), pour
@@ -948,7 +956,7 @@ export function MenusProvider({ children }) {
     const cur = planRef.current;
     if (!cur) return 0;
     const bad = unsuitableMeals(cur, {
-      recipes: recipeIndex,
+      recipes: indexCuisine,
       ingredients,
       profile: profileRef.current,
       texts,
@@ -964,7 +972,7 @@ export function MenusProvider({ children }) {
     });
     await persist(carryGuests(cur, carrySides(cur, next), planProfile()));
     return bad.length;
-  }, [recipeIndex, ingredients, texts, planProfile, persist]);
+  }, [recipeIndex, indexCuisine, ingredients, texts, planProfile, persist]);
 
   /**
    * Reprise après une absence (« Reprendre à partir d'aujourd'hui ») : seuls les jours qui restent sont
@@ -1440,8 +1448,14 @@ export function MenusProvider({ children }) {
 
   /** Avertissement alimentaire d'une recette personnelle pour ce profil, sinon null. */
   const warningOf = useCallback(
-    (recipe) => recipeWarnings({ recipe, profile, ingredients, texts }),
-    [profile, ingredients, texts]
+    (recipe) =>
+      recipeWarnings({
+        recipe: recetteAvecSubstitutions(recipe, substitutions),
+        profile,
+        ingredients,
+        texts,
+      }),
+    [profile, ingredients, texts, substitutions]
   );
 
   /**
@@ -1451,8 +1465,9 @@ export function MenusProvider({ children }) {
    */
   const prepared = useMemo(() => prepareElig(profile), [profile]);
   const conflictOf = useCallback(
-    (recipe) => {
-      if (!recipe) return null;
+    (origine) => {
+      if (!origine) return null;
+      const recipe = recetteAvecSubstitutions(origine, substitutions);
       if (recipe.custom) return recipeWarnings({ recipe, profile, ingredients, texts });
       const c = recipeConflicts(recipe, ingredients, prepared);
       if (!c) return null;
@@ -1467,7 +1482,7 @@ export function MenusProvider({ children }) {
         }),
       };
     },
-    [profile, prepared, ingredients, texts]
+    [profile, prepared, ingredients, texts, substitutions]
   );
 
   // Contexte courant des goûts (raisons d'un repas, duels) : les écrans appellent lib/menus/gouts.js sans
@@ -2073,14 +2088,17 @@ export function MenusProvider({ children }) {
   const costOf = useCallback(
     (recipe, persons) => {
       try {
-        return estimateRecipeCost(recipe, ingredients, persons, {
-          pantry: profileRef.current.pantry,
-        });
+        return estimateRecipeCost(
+          recetteAvecSubstitutions(recipe, substitutions),
+          ingredients,
+          persons,
+          { pantry: profileRef.current.pantry }
+        );
       } catch {
         return { total: 0, perPerson: 0, unknown: 0, unpriced: 0 };
       }
     },
-    [ingredients]
+    [ingredients, substitutions]
   );
 
   const value = useMemo(
