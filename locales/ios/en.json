@@ -1,0 +1,17 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Pearl List uses the camera to photograph your handwritten shopping list or scan a product barcode, for example to add it to your list or look up its calories.",
+    "NSPhotoLibraryUsageDescription": "Pearl List accesses your photos to import an image from your library, for example a photo of your shopping list, of a product to add to your list, or a profile photo.",
+    "NSLocationWhenInUseUsageDescription": "Pearl List uses your location to show nearby shops and estimate delivery fees, for example to find shops that deliver to your address.",
+    "NSMicrophoneUsageDescription": "Pearl List uses the microphone only when you tap the dictation button, to add items to your list by voice, for example “2 apples and some milk”.",
+    "NSSpeechRecognitionUsageDescription": "Pearl List turns your voice into text to add items to your shopping list: for example, saying “2 apples and some milk” adds two items.",
+    "NSHealthShareUsageDescription": "Pearl List reads your steps, sleep, weight, body fat, resting heart rate, workouts, walking distance, water intake and the calories burned recorded by your watch from Apple Health, to fill in your daily tracking automatically and adjust your needs. This data stays on your phone and is never shared.",
+    "NSHealthUpdateUsageDescription": "Pearl List adds your completed strength workouts (start, end, duration) to Apple Health, only if you turn this on.",
+    "NSCalendarsUsageDescription": "Pearl List adds your week’s meals to a “Pearl List” calendar, for example Monday’s lunch at 12:30, and updates them if you change your menus.",
+    "NSCalendarsFullAccessUsageDescription": "Pearl List adds your week’s meals to a “Pearl List” calendar, for example Monday’s lunch at 12:30, and updates them if you change your menus.",
+    "NSRemindersUsageDescription": "Pearl List does not use your reminders. This permission is never requested.",
+    "NSRemindersFullAccessUsageDescription": "Pearl List does not use your reminders. This permission is never requested.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Pearl List uses your location to show nearby shops and estimate delivery fees, for example to find shops that deliver to your address.",
+    "NSLocationAlwaysUsageDescription": "Pearl List uses your location to show nearby shops and estimate delivery fees, for example to find shops that deliver to your address."
+  }
+}

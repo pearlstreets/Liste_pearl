@@ -1,0 +1,17 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Pearl List använder kameran för att fotografera din handskrivna inköpslista eller skanna en produkts streckkod, till exempel för att lägga till den i listan eller se dess kalorier.",
+    "NSPhotoLibraryUsageDescription": "Pearl List använder dina bilder för att importera en bild från ditt galleri, till exempel ett foto av din inköpslista, av en produkt till listan eller en profilbild.",
+    "NSLocationWhenInUseUsageDescription": "Pearl List använder din plats för att visa butiker i närheten och uppskatta leveranskostnaden, till exempel för att hitta butiker som levererar till din adress.",
+    "NSMicrophoneUsageDescription": "Pearl List använder mikrofonen bara när du trycker på dikteringsknappen, för att lägga till varor i listan med rösten, till exempel ”2 äpplen och mjölk”.",
+    "NSSpeechRecognitionUsageDescription": "Pearl List omvandlar din röst till text för att lägga till varor i inköpslistan: om du till exempel säger ”2 äpplen och mjölk” läggs två varor till.",
+    "NSHealthShareUsageDescription": "Pearl List läser dina steg, din sömn, din vikt, din kroppsfettprocent, din vilopuls, dina träningspass, din gångsträcka, vattnet du dricker och de kalorier som din klocka registrerar som förbrända från Apple Hälsa, för att automatiskt fylla i dagens uppföljning och anpassa dina behov. Uppgifterna stannar i din telefon och delas aldrig.",
+    "NSHealthUpdateUsageDescription": "Pearl List lägger till dina avslutade styrketräningspass (start, slut, längd) i Apple Hälsa, bara om du aktiverar det.",
+    "NSCalendarsUsageDescription": "Pearl List lägger till veckans måltider i kalendern ”Pearl List”, till exempel måndagens lunch kl. 12.30, och uppdaterar dem om du ändrar dina menyer.",
+    "NSCalendarsFullAccessUsageDescription": "Pearl List lägger till veckans måltider i kalendern ”Pearl List”, till exempel måndagens lunch kl. 12.30, och uppdaterar dem om du ändrar dina menyer.",
+    "NSRemindersUsageDescription": "Pearl List använder inte dina påminnelser. Den här behörigheten efterfrågas aldrig.",
+    "NSRemindersFullAccessUsageDescription": "Pearl List använder inte dina påminnelser. Den här behörigheten efterfrågas aldrig.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Pearl List använder din plats för att visa butiker i närheten och uppskatta leveranskostnaden, till exempel för att hitta butiker som levererar till din adress.",
+    "NSLocationAlwaysUsageDescription": "Pearl List använder din plats för att visa butiker i närheten och uppskatta leveranskostnaden, till exempel för att hitta butiker som levererar till din adress."
+  }
+}

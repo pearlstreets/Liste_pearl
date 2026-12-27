@@ -1,0 +1,17 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Pearl List 使用相机拍摄您的手写购物清单或扫描商品条形码，例如将商品添加到清单或查询其卡路里。",
+    "NSPhotoLibraryUsageDescription": "Pearl List 访问您的照片以从相册导入图片，例如购物清单的照片、要添加到清单的商品照片或头像。",
+    "NSLocationWhenInUseUsageDescription": "Pearl List 使用您的位置来显示附近的商店并估算配送费，例如查找可配送到您地址的商店。",
+    "NSMicrophoneUsageDescription": "Pearl List 仅在您点按听写按钮时使用麦克风，以便通过语音将商品添加到清单，例如“2个苹果和牛奶”。",
+    "NSSpeechRecognitionUsageDescription": "Pearl List 将您的语音转换为文字，以便将商品添加到购物清单，例如说“2个苹果和牛奶”会添加两件商品。",
+    "NSHealthShareUsageDescription": "Pearl List 从 Apple 健康读取您的步数、睡眠、体重、体脂率、静息心率、体能训练、步行距离、饮水量以及手表记录的消耗卡路里，以自动填写当天的记录并调整您的需求。这些数据保留在您的手机上，绝不会被分享。",
+    "NSHealthUpdateUsageDescription": "仅当您开启此功能时，Pearl List 才会将您已完成的力量训练（开始、结束、时长）添加到 Apple 健康。",
+    "NSCalendarsUsageDescription": "Pearl List 将您一周的餐食添加到名为“Pearl List”的日历中，例如周一12:30的午餐，并在您更改菜单时更新。",
+    "NSCalendarsFullAccessUsageDescription": "Pearl List 将您一周的餐食添加到名为“Pearl List”的日历中，例如周一12:30的午餐，并在您更改菜单时更新。",
+    "NSRemindersUsageDescription": "Pearl List 不使用您的提醒事项，也绝不会请求此权限。",
+    "NSRemindersFullAccessUsageDescription": "Pearl List 不使用您的提醒事项，也绝不会请求此权限。",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Pearl List 使用您的位置来显示附近的商店并估算配送费，例如查找可配送到您地址的商店。",
+    "NSLocationAlwaysUsageDescription": "Pearl List 使用您的位置来显示附近的商店并估算配送费，例如查找可配送到您地址的商店。"
+  }
+}

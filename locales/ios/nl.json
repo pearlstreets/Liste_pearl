@@ -1,0 +1,17 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Pearl List gebruikt de camera om je handgeschreven boodschappenlijst te fotograferen of de streepjescode van een product te scannen, bijvoorbeeld om het aan je lijst toe te voegen of de calorieën op te zoeken.",
+    "NSPhotoLibraryUsageDescription": "Pearl List opent je foto’s om een afbeelding uit je galerij te importeren, bijvoorbeeld een foto van je boodschappenlijst, van een product voor je lijst of een profielfoto.",
+    "NSLocationWhenInUseUsageDescription": "Pearl List gebruikt je locatie om winkels in de buurt te tonen en de bezorgkosten te schatten, bijvoorbeeld om winkels te vinden die op jouw adres bezorgen.",
+    "NSMicrophoneUsageDescription": "Pearl List gebruikt de microfoon alleen wanneer je op de dicteerknop tikt, om artikelen met je stem aan je lijst toe te voegen, bijvoorbeeld ‘2 appels en melk’.",
+    "NSSpeechRecognitionUsageDescription": "Pearl List zet je stem om in tekst om artikelen aan je boodschappenlijst toe te voegen: ‘2 appels en melk’ voegt bijvoorbeeld twee artikelen toe.",
+    "NSHealthShareUsageDescription": "Pearl List leest in Apple Gezondheid je stappen, slaap, gewicht, vetpercentage, rusthartslag, trainingen, loopafstand, gedronken water en de door je horloge gemeten verbrande calorieën, om je dagoverzicht automatisch in te vullen en je behoeften aan te passen. Deze gegevens blijven op je telefoon en worden nooit gedeeld.",
+    "NSHealthUpdateUsageDescription": "Pearl List voegt je voltooide krachttrainingen (begin, einde, duur) toe aan Apple Gezondheid, alleen als je dit inschakelt.",
+    "NSCalendarsUsageDescription": "Pearl List zet de maaltijden van je week in een agenda ‘Pearl List’, bijvoorbeeld de lunch van maandag om 12.30 uur, en werkt ze bij als je je menu’s wijzigt.",
+    "NSCalendarsFullAccessUsageDescription": "Pearl List zet de maaltijden van je week in een agenda ‘Pearl List’, bijvoorbeeld de lunch van maandag om 12.30 uur, en werkt ze bij als je je menu’s wijzigt.",
+    "NSRemindersUsageDescription": "Pearl List gebruikt je herinneringen niet. Deze toestemming wordt nooit gevraagd.",
+    "NSRemindersFullAccessUsageDescription": "Pearl List gebruikt je herinneringen niet. Deze toestemming wordt nooit gevraagd.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Pearl List gebruikt je locatie om winkels in de buurt te tonen en de bezorgkosten te schatten, bijvoorbeeld om winkels te vinden die op jouw adres bezorgen.",
+    "NSLocationAlwaysUsageDescription": "Pearl List gebruikt je locatie om winkels in de buurt te tonen en de bezorgkosten te schatten, bijvoorbeeld om winkels te vinden die op jouw adres bezorgen."
+  }
+}

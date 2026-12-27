@@ -1,0 +1,17 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Pearl Listは、手書きの買い物リストの撮影や商品のバーコードの読み取りにカメラを使用します。例えば、商品をリストに追加したり、カロリーを調べたりするためです。",
+    "NSPhotoLibraryUsageDescription": "Pearl Listは、ライブラリから画像を取り込むために写真にアクセスします。例えば、買い物リストの写真、リストに追加する商品の写真、プロフィール写真などです。",
+    "NSLocationWhenInUseUsageDescription": "Pearl Listは、近くのお店の表示と配送料の見積もりに位置情報を使用します。例えば、ご住所に配達できるお店を探すためです。",
+    "NSMicrophoneUsageDescription": "Pearl Listは、音声入力ボタンをタップしたときだけマイクを使用し、声でリストに商品を追加します。例：「りんご2個と牛乳」。",
+    "NSSpeechRecognitionUsageDescription": "Pearl Listは、声を文字に変換して買い物リストに商品を追加します。例えば「りんご2個と牛乳」と話すと、2つの商品が追加されます。",
+    "NSHealthShareUsageDescription": "Pearl Listは、Appleヘルスケアから歩数、睡眠、体重、体脂肪率、安静時心拍数、ワークアウト、歩行距離、飲んだ水の量、ウォッチが記録した消費カロリーを読み取り、その日の記録を自動入力し、必要量を調整します。これらのデータはお使いの電話内に保存され、共有されることはありません。",
+    "NSHealthUpdateUsageDescription": "Pearl Listは、オンにした場合のみ、完了した筋力トレーニング（開始、終了、時間）をAppleヘルスケアに追加します。",
+    "NSCalendarsUsageDescription": "Pearl Listは、1週間の食事を「Pearl List」カレンダーに追加します（例：月曜日12時30分の昼食）。献立を変更すると更新されます。",
+    "NSCalendarsFullAccessUsageDescription": "Pearl Listは、1週間の食事を「Pearl List」カレンダーに追加します（例：月曜日12時30分の昼食）。献立を変更すると更新されます。",
+    "NSRemindersUsageDescription": "Pearl Listはリマインダーを使用しません。この許可を求めることはありません。",
+    "NSRemindersFullAccessUsageDescription": "Pearl Listはリマインダーを使用しません。この許可を求めることはありません。",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Pearl Listは、近くのお店の表示と配送料の見積もりに位置情報を使用します。例えば、ご住所に配達できるお店を探すためです。",
+    "NSLocationAlwaysUsageDescription": "Pearl Listは、近くのお店の表示と配送料の見積もりに位置情報を使用します。例えば、ご住所に配達できるお店を探すためです。"
+  }
+}
