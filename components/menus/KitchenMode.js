@@ -255,12 +255,16 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
       if (!task) return '';
       if (task.label) {
         const o = { ...(task.label.opts || {}) };
-        if (o.key) o.name = texts.ingredientName(o.key);
+        if (o.key) {
+          // féculent remplacé : la tâche ajoutée nomme directement le remplaçant
+          const l = lines.find((x) => x.remplace === o.key);
+          o.name = texts.ingredientName(l ? l.key : o.key);
+        }
         return lierUnites(t(task.label.key, o));
       }
       return lierUnites(isolerUnitesLatines(task.text || '', lang));
     },
-    [t, texts, lang]
+    [t, texts, lang, lines]
   );
   const kindOf = (k) => {
     const j = cookTaskIndex(plan, k);
