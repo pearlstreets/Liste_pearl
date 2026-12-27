@@ -175,4 +175,11 @@ describe('remplacements : mot entier, alerte et prix', () => {
     expect(voir(avant, x).map((m) => m.reason)).toEqual(['excluded']);
     expect(voir(repas(okForSig(profile, x, ingredients)), x)).toEqual([]);
   });
+  test('l’étiquette rendue fausse par le remplaçant n’est plus affichée', () => {
+    const { etiquettesRompues } = require('../lib/menus/pool');
+    const r = { id: 'r', ingredients: [{ key: 'lait', qty: 1, unit: 'ml' }] };
+    expect(etiquettesRompues(r, ingredients)).toEqual([]);
+    const x = recetteAvecSubstitutions(r, { r: { lait: 'boisson-avoine' } });
+    expect(etiquettesRompues(x, ingredients)).toEqual(['sans-gluten']);
+  });
 });

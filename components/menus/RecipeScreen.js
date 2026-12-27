@@ -72,6 +72,7 @@ import { isolerPrix } from './MealCard';
 import { usePearlShops } from './usePearl';
 import { requestOpenShop } from '../../lib/openShop';
 import { ficheInfos } from '../../lib/menus/ficheInfos';
+import { etiquettesRompues } from '../../lib/menus/pool';
 import { recipeLink, withLink } from '../../lib/menus/partage';
 import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_LISTE } from '../../app/onglets';
 import { acheterIngredients, messageAchat } from '../../lib/menus/acheterIngredients';
@@ -699,7 +700,9 @@ export default function RecipeScreen({
   // Allergie, régime ou ingrédient écarté : signalé sur toutes les recettes, pas seulement les recettes perso.
   const warning = mine ? m.warningOf(recetteCuisinee) : m.conflictOf(recetteCuisinee);
   const times = cooked[id] ? cooked[id].count : 0;
+  const rompues = etiquettesRompues(recetteCuisinee, ingredients);
   const shownTags = (recipe.tags || [])
+    .filter((t) => !rompues.includes(t))
     .filter((x) => !['hiver', 'printemps', 'ete', 'automne'].includes(x))
     .slice(0, 6);
 
