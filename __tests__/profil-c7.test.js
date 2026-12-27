@@ -4,10 +4,15 @@ jest.mock('react-native', () => ({
   FlatList: 'FlatList',
   Text: 'Text',
   TouchableOpacity: 'TouchableOpacity',
+  Image: 'Image',
+  View: 'View',
+  StyleSheet: { create: (x) => x, hairlineWidth: 1 },
   DeviceEventEmitter: { emit: jest.fn(), addListener: jest.fn(() => ({ remove: jest.fn() })) },
 }));
 jest.mock('@react-native-async-storage/async-storage', () => ({ __esModule: true, default: { getItem: jest.fn(), setItem: jest.fn(), removeItem: jest.fn() } }));
+jest.mock('../assets/icon.png', () => 1);
 jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: 'Ionicons' }));
+jest.mock('../components/ui/marche', () => ({ MARCHE: {}, TAILLES: { marge: 20 } }));
 jest.mock('../components/commun/theme', () => ({ THEME: { terra: '#000' } }));
 
 const fs = require('fs');

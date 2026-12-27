@@ -9060,5 +9060,21 @@
     "verification": "Vi kunde inte kontrollera din beställning hos {{boutique}}. Inget nytt har dragits. Försök igen om en stund.",
     "dejaPayee": "Din beställning hos {{boutique}} är redan betald, du hittar den i Mina beställningar. Kontrollera varukorgen innan du beställer igen.",
     "panierChange": "Er varukorg hos {{boutique}} har just uppdaterats. Inget har debiterats. Kontrollera den och bekräfta sedan."
+  },
+  "choixLangue": {
+    "titre": "Välj ditt språk",
+    "en": "Engelska",
+    "fr": "Franska",
+    "es": "Spanska",
+    "de": "Tyska",
+    "it": "Italienska",
+    "pt": "Portugisiska",
+    "nl": "Nederländska",
+    "zh": "Kinesiska",
+    "ja": "Japanska",
+    "ru": "Ryska",
+    "ar": "Arabiska",
+    "sv": "Svenska",
+    "th": "Thailändska"
   }
 }

@@ -2,6 +2,7 @@
 // `glisser` (résultat de useGlisserPourFermer, la page applique `glisser.style`) ou
 // `onGlisserFermer` : poignée en haut ; la toucher ou glisser vers le bas ferme la page
 // (demande du user du 12/12/2026, même geste partout). La flèche et le titre restent inchangés.
+// `sansFilet` : pas de trait sous l'en-tête (page de langue, 27/12/2026).
 import React, { memo } from 'react';
 import { View, Text, TouchableOpacity, Platform, Animated } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,7 +12,7 @@ import { ZoneFermer, useGlisserPourFermer } from '../../../components/ui/Glisser
 import { THEME } from '../../../components/commun/theme';
 import { profStyles } from '../profStyles';
 
-function EnTeteModale({ titre, onRetour, glisser, onGlisserFermer }) {
+function EnTeteModale({ titre, onRetour, glisser, onGlisserFermer, sansFilet }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const interne = useGlisserPourFermer(onGlisserFermer);
@@ -30,7 +31,7 @@ function EnTeteModale({ titre, onRetour, glisser, onGlisserFermer }) {
   );
   if (!g) return <View style={[profStyles.modalHeader, { paddingTop: Math.max(56, haut + 12) }]}>{ligne}</View>;
   return (
-    <Animated.View style={[profStyles.modalHeader, profStyles.modalHeaderPoignee, { paddingTop: haut }, glisser ? null : interne.style]}>
+    <Animated.View style={[profStyles.modalHeader, profStyles.modalHeaderPoignee, { paddingTop: haut }, sansFilet && { borderBottomWidth: 0, paddingBottom: 0 }, glisser ? null : interne.style]}>
       <ZoneFermer glisser={g} label={t('common.close', 'Fermer')} style={profStyles.modalPoigneeZone} />
       <View style={profStyles.modalHeaderLigne}>{ligne}</View>
     </Animated.View>

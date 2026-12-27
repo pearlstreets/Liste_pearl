@@ -9060,5 +9060,21 @@
     "verification": "Wir konnten Ihre Bestellung bei {{boutique}} nicht prüfen. Es wurde nichts Neues abgebucht. Versuchen Sie es gleich noch einmal.",
     "dejaPayee": "Ihre Bestellung bei {{boutique}} ist bereits bezahlt, Sie finden sie unter Meine Bestellungen. Prüfen Sie Ihren Warenkorb, bevor Sie erneut bestellen.",
     "panierChange": "Ihr Warenkorb bei {{boutique}} wurde gerade aktualisiert. Es wurde nichts abgebucht. Prüfen Sie ihn und bestätigen Sie dann."
+  },
+  "choixLangue": {
+    "titre": "Wählen Sie Ihre Sprache",
+    "en": "Englisch",
+    "fr": "Französisch",
+    "es": "Spanisch",
+    "de": "Deutsch",
+    "it": "Italienisch",
+    "pt": "Portugiesisch",
+    "nl": "Niederländisch",
+    "zh": "Chinesisch",
+    "ja": "Japanisch",
+    "ru": "Russisch",
+    "ar": "Arabisch",
+    "sv": "Schwedisch",
+    "th": "Thailändisch"
   }
 }

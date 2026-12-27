@@ -9066,5 +9066,21 @@
     "verification": "Não conseguimos verificar a sua encomenda em {{boutique}}. Nada de novo foi cobrado. Tente novamente dentro de momentos.",
     "dejaPayee": "A sua encomenda em {{boutique}} já está paga, encontra-a em As minhas encomendas. Verifique o carrinho antes de encomendar de novo.",
     "panierChange": "O seu carrinho em {{boutique}} acabou de ser atualizado. Nada foi cobrado. Verifique-o e depois confirme."
+  },
+  "choixLangue": {
+    "titre": "Escolha o seu idioma",
+    "en": "Inglês",
+    "fr": "Francês",
+    "es": "Espanhol",
+    "de": "Alemão",
+    "it": "Italiano",
+    "pt": "Português",
+    "nl": "Neerlandês",
+    "zh": "Chinês",
+    "ja": "Japonês",
+    "ru": "Russo",
+    "ar": "Árabe",
+    "sv": "Sueco",
+    "th": "Tailandês"
   }
 }

@@ -9066,5 +9066,21 @@
     "verification": "No hemos podido comprobar su pedido en {{boutique}}. No se ha cobrado nada nuevo. Inténtelo de nuevo en un momento.",
     "dejaPayee": "Su pedido en {{boutique}} ya está pagado, lo encontrará en Mis pedidos. Revise su carrito antes de volver a pedir.",
     "panierChange": "Su cesta en {{boutique}} se acaba de actualizar. No se ha cobrado nada. Revísela y confirme."
+  },
+  "choixLangue": {
+    "titre": "Elija su idioma",
+    "en": "Inglés",
+    "fr": "Francés",
+    "es": "Español",
+    "de": "Alemán",
+    "it": "Italiano",
+    "pt": "Portugués",
+    "nl": "Neerlandés",
+    "zh": "Chino",
+    "ja": "Japonés",
+    "ru": "Ruso",
+    "ar": "Árabe",
+    "sv": "Sueco",
+    "th": "Tailandés"
   }
 }

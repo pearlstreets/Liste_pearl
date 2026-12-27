@@ -9060,5 +9060,21 @@
     "verification": "We couldn't check your order with {{boutique}}. Nothing new has been charged. Try again in a moment.",
     "dejaPayee": "Your order with {{boutique}} is already paid, you'll find it in My orders. Check your cart before ordering again.",
     "panierChange": "Your cart at {{boutique}} has just been updated. Nothing was charged. Check it, then confirm."
+  },
+  "choixLangue": {
+    "titre": "Choose your language",
+    "en": "English",
+    "fr": "French",
+    "es": "Spanish",
+    "de": "German",
+    "it": "Italian",
+    "pt": "Portuguese",
+    "nl": "Dutch",
+    "zh": "Chinese",
+    "ja": "Japanese",
+    "ru": "Russian",
+    "ar": "Arabic",
+    "sv": "Swedish",
+    "th": "Thai"
   }
 }

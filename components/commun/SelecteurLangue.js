@@ -1,10 +1,29 @@
-// Liste des 13 langues de l'app (Profil > Langue, avec Confirmer). L'écran garde son apparence :
-// il passe ses styles de ligne. Aucune couleur figée au chargement du module.
-import React, { memo, useCallback } from 'react';
-import { FlatList, Text, TouchableOpacity } from 'react-native';
+// Liste des 13 langues de l'app (premier lancement et Profil > Langue), design « liste claire »
+// commun aux 4 apps (27/12/2026) : drapeau rond, nom d'origine, nom traduit en gris, rond à cocher.
+// Aucune couleur figée au chargement du module.
+import React, { memo, useCallback, useMemo } from 'react';
+import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
+import { MARCHE, TAILLES } from '../ui/marche';
 import { THEME } from './theme';
 import { LANGUAGES } from '../../lib/constants';
+
+const DRAPEAUX = {
+  fr: require('../../assets/drapeaux/fr.webp'),
+  en: require('../../assets/drapeaux/gb.webp'),
+  es: require('../../assets/drapeaux/es.webp'),
+  zh: require('../../assets/drapeaux/cn.webp'),
+  ar: require('../../assets/drapeaux/sa.webp'),
+  de: require('../../assets/drapeaux/de.webp'),
+  nl: require('../../assets/drapeaux/nl.webp'),
+  it: require('../../assets/drapeaux/it.webp'),
+  pt: require('../../assets/drapeaux/pt.webp'),
+  ja: require('../../assets/drapeaux/jp.webp'),
+  th: require('../../assets/drapeaux/th.webp'),
+  sv: require('../../assets/drapeaux/se.webp'),
+  ru: require('../../assets/drapeaux/ru.webp'),
+};
+const LOGO = require('../../assets/icon.png');
 
 /** Nom de la langue dans sa propre langue (« Français », « 日本語 »), sinon le code. */
 export function nomLangue(code) {
@@ -28,48 +47,90 @@ export function estLangueCourante(courante, code, prefixe = false) {
   return c === code || (prefixe && c.startsWith(code));
 }
 
-const Ligne = memo(function Ligne({ langue, choisie, onChoisir, styles, couleurCoche, tailleCoche }) {
+/** Langue déjà active en tête de liste, les autres dans leur ordre habituel. */
+export function languesTriees(courante) {
+  const enTete = (l) => estLangueCourante(courante, l.code, true);
+  return [...LANGUAGES.filter(enTete), ...LANGUAGES.filter((l) => !enTete(l))];
+}
+
+/** Logo et titre centrés, au-dessus de la liste. */
+export function TitreLangue({ titre }) {
+  return (
+    <View style={styles.entete}>
+      <Image source={LOGO} style={styles.logo} accessibilityLabel="Pearl List" />
+      <Text accessibilityRole="header" style={[styles.titre, { color: THEME.ink }]}>{titre}</Text>
+    </View>
+  );
+}
+
+const Ligne = memo(function Ligne({ langue, traduit, choisie, derniere, onChoisir }) {
   const onPress = useCallback(() => onChoisir(langue.code), [onChoisir, langue.code]);
   return (
     <TouchableOpacity
-      activeOpacity={0.8}
+      activeOpacity={0.7}
       onPress={onPress}
-      style={[styles.row, choisie && styles.rowOn]}
+      style={[styles.ligne, { borderBottomColor: THEME.border }, derniere && styles.derniereLigne]}
       accessibilityRole="radio"
-      accessibilityState={{ selected: choisie }}
+      accessibilityState={{ selected: choisie, checked: choisie }}
       accessibilityLabel={langue.label}
     >
-      <Text style={styles.flag}>{langue.flag}</Text>
-      <Text numberOfLines={1} style={[styles.label, choisie && styles.labelOn, { flex: 1 }]}>{langue.label}</Text>
-      {choisie ? <Ionicons name="checkmark-circle" size={tailleCoche} color={couleurCoche || THEME.terra} /> : null}
+      <Image source={DRAPEAUX[langue.code]} style={styles.drapeau} />
+      <Text numberOfLines={1} style={[styles.nom, { color: THEME.ink }]}>{langue.label}</Text>
+      {/* Masqué quand il répète le nom d'origine. */}
+      <Text numberOfLines={1} style={[styles.nomTraduit, { color: THEME.muted }]}>{traduit !== langue.label ? traduit : ''}</Text>
+      {choisie
+        ? (
+          <View style={[styles.coche, { backgroundColor: MARCHE.accent }]}>
+            <Ionicons name="checkmark" size={17} color={MARCHE.surAccent} />
+          </View>
+        )
+        : <View style={[styles.rond, { borderColor: MARCHE.caseVide }]} />}
     </TouchableOpacity>
   );
 });
 
 /**
- * estChoisie(code) -> bool ; onChoisir(code). styles : { row, rowOn, flag, label, labelOn }.
+ * courante : langue active à l'ouverture (en tête, l'ordre ne bouge pas quand on en choisit une autre).
+ * estChoisie(code) -> bool ; onChoisir(code) ; t : textes dans la langue touchée.
  */
-function SelecteurLangue({ estChoisie, onChoisir, styles, couleurCoche, tailleCoche = 22, contentContainerStyle, style }) {
-  const st = styles || {};
+function SelecteurLangue({ courante, estChoisie, onChoisir, t, contentContainerStyle, style }) {
+  const langues = useMemo(() => languesTriees(courante), [courante]);
   return (
     <FlatList
       style={style}
-      data={LANGUAGES}
+      data={langues}
+      initialNumToRender={LANGUAGES.length}
       keyExtractor={(item) => item.code}
-      contentContainerStyle={contentContainerStyle}
+      contentContainerStyle={[styles.colonne, contentContainerStyle]}
       showsVerticalScrollIndicator={false}
-      renderItem={({ item }) => (
+      renderItem={({ item, index }) => (
         <Ligne
           langue={item}
-          choisie={!!(estChoisie && estChoisie(item.code))}
+          traduit={t(`choixLangue.${item.code}`, { defaultValue: '' })}
+          choisie={!!estChoisie(item.code)}
+          derniere={index === langues.length - 1}
           onChoisir={onChoisir}
-          styles={st}
-          couleurCoche={couleurCoche}
-          tailleCoche={tailleCoche}
         />
       )}
     />
   );
 }
+
+const styles = StyleSheet.create({
+  // La colonne suit la fenêtre et s'arrête à une largeur de lecture confortable (iPad, Mac).
+  colonne: { width: '100%', maxWidth: 440 + 2 * TAILLES.marge, alignSelf: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: 12 },
+  entete: { alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: 12 },
+  logo: { width: 64, height: 64, borderRadius: 18 },
+  titre: { fontSize: 24, lineHeight: 30, fontWeight: '800', letterSpacing: -0.4, textAlign: 'center', marginTop: 14 },
+  // Reste de gauche à droite même en arabe (drapeau à gauche, noms surtout latins).
+  ligne: { direction: 'ltr', flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingHorizontal: 4, borderBottomWidth: 1 },
+  derniereLigne: { borderBottomWidth: 0 },
+  drapeau: { width: 28, height: 28, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(0,0,0,0.12)', marginEnd: 14 },
+  nom: { fontSize: 16.5, fontWeight: '600' },
+  nomTraduit: { flex: 1, textAlign: 'right', fontSize: 14, marginHorizontal: 12 },
+  // Même vert vif que les boutons de l'app, en clair comme en sombre.
+  coche: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  rond: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, margin: 1 },
+});
 
 export default memo(SelecteurLangue);

@@ -9060,5 +9060,21 @@
     "verification": "Nous n'avons pas pu vérifier votre commande chez {{boutique}}. Rien de nouveau n'a été débité. Réessayez dans un instant.",
     "dejaPayee": "Votre commande chez {{boutique}} est déjà payée, elle est dans Mes commandes. Vérifiez votre panier avant de commander à nouveau.",
     "panierChange": "Votre panier chez {{boutique}} vient d'être mis à jour. Rien n'a été débité. Vérifiez-le, puis validez."
+  },
+  "choixLangue": {
+    "titre": "Choisissez votre langue",
+    "en": "Anglais",
+    "fr": "Français",
+    "es": "Espagnol",
+    "de": "Allemand",
+    "it": "Italien",
+    "pt": "Portugais",
+    "nl": "Néerlandais",
+    "zh": "Chinois",
+    "ja": "Japonais",
+    "ru": "Russe",
+    "ar": "Arabe",
+    "sv": "Suédois",
+    "th": "Thaï"
   }
 }

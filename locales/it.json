@@ -9066,5 +9066,21 @@
     "verification": "Non siamo riusciti a verificare il Suo ordine presso {{boutique}}. Non è stato addebitato nulla di nuovo. Riprovi tra un momento.",
     "dejaPayee": "Il Suo ordine presso {{boutique}} è già pagato, lo trova in I miei ordini. Controlli il carrello prima di ordinare di nuovo.",
     "panierChange": "Il Suo carrello da {{boutique}} è appena stato aggiornato. Non è stato addebitato nulla. Lo controlli, poi confermi."
+  },
+  "choixLangue": {
+    "titre": "Scelga la sua lingua",
+    "en": "Inglese",
+    "fr": "Francese",
+    "es": "Spagnolo",
+    "de": "Tedesco",
+    "it": "Italiano",
+    "pt": "Portoghese",
+    "nl": "Olandese",
+    "zh": "Cinese",
+    "ja": "Giapponese",
+    "ru": "Russo",
+    "ar": "Arabo",
+    "sv": "Svedese",
+    "th": "Thailandese"
   }
 }
