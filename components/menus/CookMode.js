@@ -19,9 +19,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../ui/IoniconsSens';
 import { scaleIngredients, normalizeLang } from '../../lib/menus';
 import { appliquerSubstitutions } from '../../lib/menus/substitutions';
-import { getTexts } from '../../lib/menus/recipes';
-import { buildCookPlan } from '../../lib/menus/cookPlan';
-import { isMondeId } from '../../lib/menus/catalog';
 import { TAILLES, RAYON } from './theme';
 import { MARCHE } from '../ui/marche';
 import { useMenus } from './MenusContext';
@@ -31,6 +28,7 @@ import { IngredientThumb } from './RecipeVisual';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import { lierUnites, lierQuantite } from '../../lib/menus/espacesInsecables';
 import KitchenMode from './KitchenMode';
+import { clesDesEtapes, texteRemplacements } from './cuisine/remplacements';
 import {
   feedback,
   keepScreenOn,
@@ -50,8 +48,8 @@ import useCuisineFinie from './useCuisineFinie';
 import { repasCuisineFinie } from '../../lib/menus/menusElan';
 import { dateDe } from '../../lib/menus/suivi';
 import {
-  clesParEtape,
   lignesDeCles,
+  remplacementsParEtape,
   aPrevoir,
   sensGlisse,
   gesteHorizontal,
@@ -65,6 +63,7 @@ import {
   Pilule,
   Progression,
   IngredientsEtape,
+  RappelRemplacement,
   Feuille,
   Bandeau,
   toucher,
@@ -379,24 +378,16 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
   );
   const toutes = useMemo(() => lines.map(ligneVue), [lines, ligneVue]);
   // ingrédients cités par chaque étape (plan du mode optimisé, sur le texte français quand il existe)
-  const clesEtapes = useMemo(() => {
-    if (seq || !recipe || !steps.length) return {};
-    try {
-      let fr = { recipeSteps: () => [], ingredientName: (k) => k };
-      try {
-        fr = getTexts('fr');
-      } catch {}
-      let frSteps = [];
-      try {
-        frSteps = isMondeId(id) ? (lang === 'fr' ? steps : []) : fr.recipeSteps(id);
-      } catch {}
-      return clesParEtape(
-        buildCookPlan({ recipe, steps, frSteps, ingredientName: fr.ingredientName }).tasks
-      );
-    } catch {
-      return {};
-    }
-  }, [seq, recipe, steps, id, lang]);
+  const clesEtapes = useMemo(
+    () => (seq ? {} : clesDesEtapes(recipe, steps, lang)),
+    [seq, recipe, steps, lang]
+  );
+  // ingrédient remplacé : rappelé sous l'étape qui cite encore l'ancien (cuisine en lot : préparé par BatchScreen)
+  const rappels = useMemo(() => {
+    if (seq) return seq.map((x) => x.rappel || '');
+    const r = remplacementsParEtape(lines, steps, clesEtapes, texts.ingredientName);
+    return steps.map((_, i) => texteRemplacements(r[i], t, texts.ingredientName));
+  }, [seq, lines, steps, clesEtapes, texts, t]);
 
   // glisser une étape (suivante / précédente), dans le sens de lecture ; l'étape suit le doigt
   const glisseDoigt = useRef(new Animated.Value(0)).current;
@@ -428,7 +419,11 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
   );
 
   // Lecture à voix haute : l'étape affichée, relue à chaque changement d'étape tant qu'elle est active.
-  const voix = useLectureVoix(steps.length ? steps[Math.min(idx, steps.length - 1)] : '', lang);
+  const iVoix = Math.min(idx, steps.length - 1);
+  const voix = useLectureVoix(
+    steps.length ? [steps[iVoix], rappels[iVoix]].filter(Boolean).join('\n') : '',
+    lang
+  );
 
   if (!pasPret)
     return (
@@ -663,6 +658,7 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
                 <BoutonLectureVoix voix={voix} style={{ marginStart: 12 }} />
               </View>
               <TexteEquilibre style={[s.stepTxt, long && s.stepTxtLong]}>{texte}</TexteEquilibre>
+              <RappelRemplacement texte={rappels[cur]} style={{ marginTop: 16 }} />
               <IngredientsEtape lignes={lignesEtape} style={{ marginTop: 20 }} />
               {tm ? (
                 <View style={[s.timer, fini && s.timerFini]}>

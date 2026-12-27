@@ -8002,6 +8002,7 @@
       "sub": {
         "button": "Remplacer",
         "replaced": "Remplacé",
+        "instead": "{{par}} à la place de : {{de}}",
         "a11y": "Remplacer {{name}}",
         "title": "Remplacer : {{name}}",
         "text": "Équivalences courantes, quantité recalculée pour cette recette.",

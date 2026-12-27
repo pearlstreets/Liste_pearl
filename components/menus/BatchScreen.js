@@ -20,6 +20,9 @@ import { MARCHE, rondNav, ICONE_NAV } from '../ui/marche';
 import { Empty, PrimaryButton, GhostButton, Stepper } from './ui';
 import { useMenus } from './MenusContext';
 import CookMode from './CookMode';
+import { clesDesEtapes, texteRemplacements } from './cuisine/remplacements';
+import { indexAvecSubstitutions } from '../../lib/menus/coursesFoyer';
+import { remplacementsParEtape } from '../../lib/menus/cuisineVue';
 import useT from './useT';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import { creerStyles } from '../ui/apparence';
@@ -175,19 +178,24 @@ function Session({ onClose, onOpenRecipe }) {
   const m = useMenus();
   // Rien n'est perdu en fermant : la session est enregistrée et se reprend.
   const glisser = useGlisserPourFermer(onClose);
-  const { batch, plan, recipeById, ingredients, profile, texts, lang } = m;
+  const { batch, plan, recipeById, ingredients, profile, texts, lang, substitutions } = m;
+  // recettes avec leurs ingrédients remplacés : préparations et rappels sous les étapes
+  const recettes = useMemo(
+    () => indexAvecSubstitutions(recipeById, substitutions),
+    [recipeById, substitutions]
+  );
   const today = toISO(new Date());
   const view = useMemo(
     () =>
       buildSession({
         session: batch,
-        recipes: recipeById,
+        recipes: recettes,
         ingredients,
         profile,
         stepsOf: (id) => texts.recipeSteps(id),
         today,
       }),
-    [batch, recipeById, ingredients, profile, texts, today]
+    [batch, recettes, ingredients, profile, texts, today]
   );
   const progress = sessionProgress(view, batch);
   const [following, setFollowing] = useState(null);
@@ -223,6 +231,23 @@ function Session({ onClose, onOpenRecipe }) {
       ),
     [texts, lang]
   );
+  const rappels = useMemo(() => {
+    const out = {};
+    for (const { recipeId } of view.items) {
+      const r = recettes.get(recipeId);
+      const lignes = ((r && r.ingredients) || []).filter((l) => l && l.remplace);
+      if (!lignes.length) continue;
+      const steps = texts.recipeSteps(recipeId);
+      const cles = clesDesEtapes(recipeById.get(recipeId), steps, normalizeLang(lang));
+      out[recipeId] = remplacementsParEtape(lignes, steps, cles, texts.ingredientName);
+    }
+    return out;
+  }, [view, recettes, recipeById, texts, lang]);
+  const rappelDe = useCallback(
+    (x) =>
+      texteRemplacements((rappels[x.recipeId] || {})[x.stepIndex], t, texts.ingredientName),
+    [rappels, t, texts]
+  );
   const seq = useMemo(
     () => [
       ...view.prep.map((g) => ({
@@ -234,11 +259,12 @@ function Session({ onClose, onOpenRecipe }) {
       ...view.steps.map((x) => ({
         id: x.id,
         text: stepText(x),
+        rappel: rappelDe(x),
         title: texts.recipeTitle(x.recipeId),
         timerSec: x.timerSec,
       })),
     ],
-    [view, t, prepTitle, stepText, texts]
+    [view, t, prepTitle, stepText, rappelDe, texts]
   );
   const ids = followIds(view);
   const dateText = (iso) => {
@@ -369,6 +395,7 @@ function Session({ onClose, onOpenRecipe }) {
             key={x.id}
             on={batch.done[x.id] === true}
             title={stepText(x)}
+            text={rappelDe(x) || undefined}
             meta={`${t('batch.at', { time: timeText(x.startMin) })} · ${texts.recipeTitle(x.recipeId)}`}
             icon={KIND_ICON[x.kind]}
             onPress={() => m.setBatchStep(x.id, batch.done[x.id] !== true)}

@@ -308,6 +308,17 @@ export function IngredientsEtape({ lignes, style }) {
   );
 }
 
+/** Rappel d'ingrédient remplacé sous une étape (texte vide : rien). */
+export function RappelRemplacement({ texte, style }) {
+  if (!texte) return null;
+  return (
+    <View style={[st.rappel, style]}>
+      <Ionicons name="swap-horizontal" size={18} color={ORANGE} style={{ marginEnd: 8 }} />
+      <Text style={st.rappelTxt}>{texte}</Text>
+    </View>
+  );
+}
+
 /** Feuille du bas sur voile sombre (ingrédients, étapes, quitter). Monte en douceur, touche du voile = fermer. */
 export function Feuille({ visible, onFermer, titre, children, labelFermer, defile = true }) {
   const bas = useBas();
@@ -463,6 +474,8 @@ export const st = creerStyles(() => ({
     maxWidth: '100%',
   },
   ingTxt: { fontSize: 15, color: CREME, flexShrink: 1 },
+  rappel: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  rappelTxt: { fontSize: 15, lineHeight: 21, color: CREME, flexShrink: 1 },
   ingQte: { fontWeight: '700', color: MARCHE.accent },
   feuilleRacine: {
     position: 'absolute',

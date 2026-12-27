@@ -8004,6 +8004,7 @@
       "sub": {
         "button": "Sostituire",
         "replaced": "Sostituito",
+        "instead": "{{par}} al posto di: {{de}}",
         "a11y": "Sostituire {{name}}",
         "title": "Sostituire: {{name}}",
         "text": "Equivalenze comuni, quantità ricalcolata per questa ricetta.",
