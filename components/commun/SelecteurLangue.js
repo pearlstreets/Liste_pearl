@@ -1,5 +1,5 @@
 // Liste des 13 langues de l'app (premier lancement et Profil > Langue), design « liste claire »
-// commun aux 4 apps (27/12/2026) : drapeau rond, nom d'origine, nom traduit en gris, rond à cocher.
+// commun aux 4 apps (27/12/2026) : drapeau rectangulaire, nom d'origine, nom traduit en gris, rond à cocher.
 // Aucune couleur figée au chargement du module.
 import React, { memo, useCallback, useMemo } from 'react';
 import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   // Reste de gauche à droite même en arabe (drapeau à gauche, noms surtout latins).
   ligne: { direction: 'ltr', flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingHorizontal: 4, borderBottomWidth: 1 },
   derniereLigne: { borderBottomWidth: 0 },
-  drapeau: { width: 28, height: 28, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(0,0,0,0.12)', marginEnd: 14 },
+  drapeau: { width: 30, height: 20, borderRadius: 3, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(0,0,0,0.12)', marginEnd: 14 },
   nom: { fontSize: 16.5, fontWeight: '600' },
   nomTraduit: { flex: 1, textAlign: 'right', fontSize: 14, marginHorizontal: 12 },
   // Même vert vif que les boutons de l'app, en clair comme en sombre.
