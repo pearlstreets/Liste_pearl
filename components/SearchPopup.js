@@ -224,9 +224,9 @@ function enrich(item, priceFmt) {
   if (!item || typeof item !== 'object') return item;
   const name = item.name || item.title || '';
   const price = Number.isFinite(item.price) ? item.price : parseFloat(item.price) || 0;
-  let subtitle =
+  // Sans détail, rien n'est affiché : jamais d'origine ni de poids inventés.
+  const subtitle =
     item.detail || item.subtitle || item.subTitle || item.description || item.info || '';
-  if (!subtitle) subtitle = 'Origine France – 1kg';
   let unitPrice =
     item.unitPrice || item.pricePerKg || item.price_per_kg || item.secondaryPrice || '';
   if (!unitPrice) unitPrice = unitPriceFromDetail(price, subtitle, priceFmt);
@@ -441,8 +441,10 @@ export default function SearchPopup({
     setQuery(initialQuery || '');
   }, [initialQuery]);
   useEffect(() => {
-    if (visible) setSelectedItems({});
-  }, [visible]);
+    if (!visible) return;
+    setSelectedItems({});
+    setQuery(initialQuery || ''); // autre boutique ou autre article : pas la recherche d'avant
+  }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const dataset = useMemo(() => {
     const base = Array.isArray(data) ? data : [];

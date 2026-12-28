@@ -542,7 +542,12 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     AsyncStorage.removeItem(saveKey).catch(() => {});
     cancelCookAlarms(alarmGroup);
   };
+  // Fermer l'écran de fin (croix, retour Android) enregistre la fin comme « Terminer » : la reprise est déjà
+  // effacée, on ne pourrait plus y revenir.
+  const enFin = useRef(false);
   const onFinish = async () => {
+    if (enFin.current) return;
+    enFin.current = true;
     try {
       await markCooked(id);
     } catch {}
@@ -709,7 +714,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           })
         : t('fix4menus.cuisineEn', { reel: minutes(S.t), defaultValue: 'Cuisiné en {{reel}} min' });
     return (
-      <PleinEcran onRetour={onClose}>
+      <PleinEcran onRetour={onFinish}>
         <Fin
           t={t}
           recipe={recipe}
@@ -720,7 +725,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           plan={planSemaine}
           mealKey={mealKey}
           onTerminer={onFinish}
-          onFermer={onClose}
+          onFermer={onFinish}
           note={
             noteFinOuverte && !recipe.custom ? (
               <NoteRapide

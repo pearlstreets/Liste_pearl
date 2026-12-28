@@ -148,7 +148,7 @@ import { exerciseById, alternativesOf, iconeExercice } from '../../../lib/menus/
 import { chronoDuree, dureeLongue, minutesEnSecondes, secMax, texteDuree } from '../../../lib/menus/muscuDuree';
 import { idealDay, hourLabel } from '../../../lib/menus/muscu';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
-import { marquerSeanceAffichee } from '../../../lib/menus/muscuResume';
+import { marquerSeanceAffichee, noterPlusTard, oublierPlusTard } from '../../../lib/menus/muscuResume';
 import { cleObjectif, objectifAFeter, resumeAccueil } from '../../../lib/menus/muscuAccueil';
 import { mondayISO } from '../../../lib/menus/weeks';
 import { claimProposal } from '../../../services/partageMenus';
@@ -581,6 +581,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
   useEffect(() => {
     marquerSeanceAffichee(true);
+    oublierPlusTard();
     return () => marquerSeanceAffichee(false);
   }, []);
   const {
@@ -1243,16 +1244,19 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // Longue série (course, vélo...) : son temps est gardé avec la séance en cours, pour le retrouver après
   // « Reprendre plus tard » ou un arrêt de l'app. En marche : heure de départ (le temps court écran éteint).
   const cleChrono = longue && cx ? `${cx.exId}:${cursor.j}` : '';
-  const palier = repRunning ? Math.floor(repCount / 10) : repCount;
+  // En plein écran, c'est le lecteur qui compte : la série court aussi.
+  const court =
+    repRunning || (player && enchainement && !paused && repCount > 0 && repCount < repTarget);
+  const palier = court ? Math.floor(repCount / 10) : repCount;
   useEffect(() => {
     if (!cleChrono || reps.key !== repKey) return;
     update((c) => {
-      if (!repRunning && !repCount) return sansChrono(c, cleChrono);
-      const depart = repRunning ? { depuis: Date.now() - repCount * 1000 } : {};
+      if (!court && !repCount) return sansChrono(c, cleChrono);
+      const depart = court ? { depuis: Date.now() - repCount * 1000 } : {};
       return { ...c, chrono: { k: cleChrono, sec: repCount, ...depart } };
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cleChrono, repRunning, palier, reps.key]);
+  }, [cleChrono, court, palier, reps.key]);
   // Retour sur cette série : le temps gardé revient, en pause (« Reprendre »). Jamais à la cible : rien n'est
   // validé tout seul à la réouverture. Après l'enchaînement ci-dessus : il ne doit pas repartir de zéro.
   useEffect(() => {
@@ -1557,6 +1561,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setQuitter(true);
   };
   const quitterPlusTard = () => {
+    noterPlusTard(active && active.id);
     setQuitter(false);
     onClose();
   };
@@ -1586,6 +1591,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     const x = r && r.fromJ !== undefined && ref.current ? ref.current.exercises[r.fromI] : null;
     if (x) setLastDone({ i: r.fromI, j: r.fromJ, exId: x.exId });
     setRest(r);
+    // Série commencée en plein écran : elle continue au retour, au même compte.
+    if (repCount > 0 && repCount < repTarget) setSerieLancee(repKey);
     setPlayer(false);
   };
   const playerCursor = useCallback((a) => findCursor(a, focusRef.current), []);

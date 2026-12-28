@@ -219,6 +219,17 @@ function Inner({ navigation, route }) {
   // Recette : Recettes, fiche ouverte par-dessus. Exercice : onglet Muscu du bas (Muscu a son propre onglet),
   // fiche de l'exercice demandée par les paramètres de sa route ({ exo, n }).
   const ficheGardee = useRef(0);
+  // Fiche demandée pendant le questionnaire de départ : gardée, ouverte une fois celui-ci fini (elle
+  // expirerait avant : DUREE_FICHE_MS).
+  const ficheApresAccueil = useRef(null);
+  useEffect(() => {
+    if (!ready || onboarded) return undefined;
+    const garder = () => {
+      ficheApresAccueil.current = prendreFiche() || ficheApresAccueil.current;
+    };
+    garder();
+    return surFicheDemandee(garder);
+  }, [ready, onboarded]);
   const ici = (route && route.name) || 'menus';
   const apresSaisie = useRef(false);
   useEffect(() => {
@@ -238,7 +249,8 @@ function Inner({ navigation, route }) {
     // depuisEvenement : demande reçue Menus déjà monté ; s'il était affiché, la fiche s'ouvre sur place
     // (focusedRef n'a pas encore vu le navigate de la demande, toujours synchrone avant l'événement).
     const ouvrir = (depuisEvenement) => {
-      const f = prendreFiche();
+      const f = prendreFiche() || ficheApresAccueil.current;
+      ficheApresAccueil.current = null;
       if (f && f.type === 'exercice') {
         ficheGardee.current = Date.now() + 1500;
         // Après le navigate('menus') de la recherche, qui suit sa demande de fiche.

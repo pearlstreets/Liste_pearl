@@ -54,7 +54,7 @@ async function finalisePaymentIntent(data, handleNextAction) {
 }
 
 // DESCENDANT de <StripeProvider> → useStripe() garanti initialisé.
-function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSuccess, onOrderPaid, onTentative, onCancel }) {
+function CardPaymentInner({ occupeRef, orders, totalLabel, montantExact, notices, t, onSuccess, onOrderPaid, onTentative, onCancel }) {
   const tr = (k, fb) => (typeof t === 'function' ? t(k, fb) : fb);
   const stripe = useStripe() || {};
   const [savedCards, setSavedCards] = React.useState([]);
@@ -63,7 +63,8 @@ function CardPaymentInner({ orders, totalLabel, montantExact, notices, t, onSucc
   const [cardDetails, setCardDetails] = React.useState(null);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
-  const busyRef = React.useRef(false);
+  // Partagé avec la fenêtre : le bouton retour d'Android ne la ferme pas pendant un débit.
+  const busyRef = occupeRef;
   // Toucher le haut de la feuille ou la glisser vers le bas la ferme, sauf paiement en cours (comme Annuler).
   const glisser = useGlisserPourFermer(() => { if (!busyRef.current) onCancel && onCancel(); });
   // Modal transparente en edge-to-edge : feuille sous la barre d'état et pied au-dessus de la
@@ -396,19 +397,20 @@ export default function CardPaymentModal({
   // Saisie ou liste de cartes : capture bloquée (Android). La modale ne
   // s'ouvre qu'une fois la protection posée (voir lib/useSecureScreen.js).
   const pret = useSecureScreen('paiement-carte', !!visible);
+  const occupeRef = React.useRef(false);
   // Paiement ouvert : aucune mise à jour OTA ne recharge l'app (services/otaRapide.js).
   React.useEffect(() => {
     marquerPaiement('paiement-carte', !!visible);
     return () => marquerPaiement('paiement-carte', false);
   }, [visible]);
   return (
-    <Modal figer visible={!!visible && pret} transparent animationType="slide" onRequestClose={() => onCancel && onCancel()}>
+    <Modal figer visible={!!visible && pret} transparent animationType="slide" onRequestClose={() => { if (!occupeRef.current && onCancel) onCancel(); }}>
       <StripeProvider
         publishableKey={STRIPE_PUBLISHABLE_KEY}
         urlScheme="pearl-list"
         merchantIdentifier="merchant.com.pearlstreets.list"
       >
-        <CardPaymentInner orders={orders} totalLabel={totalLabel} montantExact={montantExact} notices={notices} t={t} onSuccess={onSuccess} onOrderPaid={onOrderPaid} onTentative={onTentative} onCancel={onCancel} />
+        <CardPaymentInner occupeRef={occupeRef} orders={orders} totalLabel={totalLabel} montantExact={montantExact} notices={notices} t={t} onSuccess={onSuccess} onOrderPaid={onOrderPaid} onTentative={onTentative} onCancel={onCancel} />
       </StripeProvider>
     </Modal>
   );

@@ -179,6 +179,7 @@ test('session expirée : les droits Pearl One du compte sont oubliés', async ()
     poses: {
       'react-i18next': { useTranslation: () => ({ t, i18n: { language: 'fr', on: () => {}, off: () => {} } }) },
       '../lib/rates': { RATES_CACHE_MS: 1800000 },
+      '../lib/useFenetreLibre': { DELAI_FERMETURE: 0 },
     },
   });
   jest.doMock('../services/api', () => ({ apiGet: jest.fn(), getTokens: async () => null }));

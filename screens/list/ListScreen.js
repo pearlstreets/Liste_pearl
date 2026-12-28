@@ -73,6 +73,7 @@ import { produitDepuisCode } from '../../lib/codeBarres';
 import { articlesDictes } from '../../lib/dicteeTexte';
 import { peekShops, hydrateShops } from '../../lib/shopsCache';
 import { prendrePartage, onPartage, partageEnAttente } from '../../lib/partageEntrant';
+import { EVENEMENT_CHANGEMENT_COMPTE } from '../../lib/changementCompte';
 import { alerteApresFenetre } from '../../lib/natif/alerteApresFenetre';
 import { noterAchetes } from '../../lib/menus/listBridge';
 import { creerAchetesEffaces, sansAchetes } from './achetesEffaces';
@@ -577,26 +578,38 @@ export default function ListScreen() {
       const encore = await loadListItems(DEFAULT_LIST_ID, act);
       if (!encore.ok) return;
       const base = await loadSyncBase();
-      const fusion = fusionnerSynchro(encore.items, srv, base);
-      const payload = JSON.stringify(fusion);
-      if (payload !== JSON.stringify(encore.items)) {
+      let fusion = fusionnerSynchro(encore.items, srv, base);
+      // Résultat écrit sur l'appareil et à l'écran ; `avant` : la version dont il part.
+      const poser = async (avant) => {
+        const payload = JSON.stringify(fusion);
+        if (payload === JSON.stringify(avant)) return;
         await AsyncStorage.setItem(listItemsKey(DEFAULT_LIST_ID), payload);
         const actNow = (await AsyncStorage.getItem(KEY_ACTIVE_LIST)) || DEFAULT_LIST_ID;
         if (actNow === DEFAULT_LIST_ID) {
           await AsyncStorage.setItem(KEY_ITEMS, payload);
           if (activeListIdRef.current === DEFAULT_LIST_ID) {
             const depart = itemsRef.current;
+            const cible = fusion;
             setItems(prev => {
-              if (prev === depart && JSON.stringify(prev) === JSON.stringify(encore.items)) return fusion;
-              return fusionnerSynchro(prev, fusion, encore.items);
+              if (prev === depart && JSON.stringify(prev) === JSON.stringify(avant)) return cible;
+              return fusionnerSynchro(prev, cible, avant);
             });
           }
         }
-      }
-      if (payload !== JSON.stringify(srv)) {
-        const env = await syncMyList(fusion, '');
+      };
+      await poser(encore.items);
+      if (JSON.stringify(fusion) !== JSON.stringify(srv)) {
+        const envoyee = fusion;
+        let env = await syncMyList(fusion, '', lireVersion(r));
+        for (let essai = 0; essai < 2 && estConflitVersion(env); essai += 1) {
+          fusion = fusionConflit(fusion, env.data.items);
+          env = await syncMyList(fusion, '', lireVersion(env));
+        }
+        // Modifiée ailleurs en même temps : en attente, la reprise est refaite.
+        if (estConflitVersion(env)) { setEtatSynchro('attente'); noterSynchroEnAttente(); return; }
         // Envoi refusé : noté en attente, la reprise est refaite (retour du réseau, rafraîchissement, focus).
         if (!env || env.status === false) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; }
+        await poser(envoyee); // ajouts venus du compte pendant un conflit
       }
       await saveSyncBase(fusion);
       serveurLuRef.current = true;
@@ -697,6 +710,8 @@ export default function ListScreen() {
       // Liste illisible : rien n'est affiché ni écrit par-dessus (hydrated reste faux).
       lisible = ok;
       if (ok && (bascule || !externalReload.current)) setItems(parsed);
+      // Avec les articles, pas après : un ajout fait juste après l'affichage est enregistré.
+      if (ok) hydrated.current = true;
       setListeLue(true);
       if (ok && (bascule || !externalReload.current)) await AsyncStorage.setItem(KEY_ITEMS, JSON.stringify(parsed));
     } catch {}
@@ -730,6 +745,45 @@ export default function ListScreen() {
     });
     return () => sub.remove();
   }, []);
+  // Un autre compte s'est connecté après une session expirée : ses listes remplacent celles du précédent,
+  // déjà mises de côté sur l'appareil (lib/changementCompte.js).
+  useEffect(() => {
+    let minuteur = null;
+    const sub = DeviceEventEmitter.addListener(EVENEMENT_CHANGEMENT_COMPTE, async () => {
+      serveurLuRef.current = false;
+      hydrated.current = false;
+      persistanceRef.current.annuler();
+      shareCache.current.clear();
+      recuesRef.current = null;
+      let lists = null;
+      let active = DEFAULT_LIST_ID;
+      let lus = { ok: true, items: [] };
+      try {
+        lists = JSON.parse((await AsyncStorage.getItem(KEY_LISTS)) || 'null');
+        active = (await AsyncStorage.getItem(KEY_ACTIVE_LIST)) || DEFAULT_LIST_ID;
+        lus = await loadListItems(active, active);
+      } catch {}
+      if (!Array.isArray(lists) || !lists.some(l => l && l.id === active)) {
+        lists = [{ id: DEFAULT_LIST_ID, name: '' }];
+        active = DEFAULT_LIST_ID;
+        lus = { ok: true, items: [] };
+      }
+      setHistorique(await loadHistorique());
+      setEtatSynchro(null);
+      setSharedLists([]);
+      setListesPartagees(null);
+      setViewingShareId(null);
+      setGranted({ accepted: [], pending: [], count: 0 });
+      setMyLists(lists);
+      setActiveListId(active);
+      setItems(lus.items || []);
+      if (!lus.ok) return;
+      hydrated.current = true;
+      // Événement émis avant l'enregistrement des jetons : le compte est lu une fois la connexion finie.
+      minuteur = setTimeout(() => { if (!serveurLuRef.current) reprendreMaListe(); }, 1500);
+    });
+    return () => { sub.remove(); if (minuteur) clearTimeout(minuteur); };
+  }, [reprendreMaListe]);
   // Recharge la liste active depuis le stockage SEULEMENT si sa valeur diffère de celle
   // écrite en dernier par cet écran (et de l'état en mémoire).
   const dernierEcritRef = React.useRef(null);
@@ -917,6 +971,7 @@ export default function ListScreen() {
         if (partageEnAttente('liste')) setViewingShareId(null);
         return;
       }
+      if (!hydrated.current) return; // liste illisible : le texte reste en attente
       const d = prendrePartage('liste');
       if (!d || !d.texte) return;
       const ajouts = parseMulti(d.texte, langueListe);
@@ -1127,7 +1182,7 @@ export default function ListScreen() {
   const rejouerEnvois = React.useCallback((avecSynchro = true) => {
     rejouerFile({
       envoyerOps: editSharedList,
-      synchroniser: avecSynchro ? () => (serveurLuRef.current ? synchroRef.current() : reprendreMaListe()) : undefined,
+      synchroniser: avecSynchro ? () => (serveurLuRef.current && activeListIdRef.current === DEFAULT_LIST_ID ? synchroRef.current() : reprendreMaListe()) : undefined,
     }).then((r) => {
       opsEnAttenteRef.current = r.restants > 0;
       if (r.envoyes > 0 || r.abandonnes > 0) rafraichirPartages();

@@ -12,6 +12,7 @@ import React, {
 } from 'react';
 import { useIsFocused } from '@react-navigation/native';
 import {
+  BackHandler,
   View,
   Text,
   FlatList,
@@ -422,6 +423,18 @@ export default function DiscoverScreen({
     setFiltresOuverts(false);
     setFrigoOuvert(false);
   }, [focused]);
+  // Retour Android : ferme d'abord la feuille ouverte (le reste est géré par l'onglet Menus).
+  const feuilleOuverte = !!(addRecipe || filtresOuverts || frigoOuvert);
+  useEffect(() => {
+    if (!focused || !feuilleOuverte || !BackHandler || !BackHandler.addEventListener) return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setAddRecipe(null);
+      setFiltresOuverts(false);
+      setFrigoOuvert(false);
+      return true;
+    });
+    return () => sub && sub.remove && sub.remove();
+  }, [focused, feuilleOuverte]);
   const activeLinesMenus = m.activeLines;
   // Carte du garde-manger : tout ce qui est chez vous (« Cette semaine » et « Toujours »), sans les aliments
   // « Cette semaine » dont la date est passée (même règle que m.chezVous).

@@ -33,6 +33,7 @@ function PaymentMethodsInner({ t, onClose }) {
   const stripe = useStripe() || {};
   const [cards, setCards] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
+  const [cartesKo, setCartesKo] = React.useState(false); // lecture ratée : à ne pas prendre pour « aucune carte »
   const [adding, setAdding] = React.useState(false);
   const [cardDetails, setCardDetails] = React.useState(null);
   const [busy, setBusy] = React.useState(false);
@@ -45,11 +46,13 @@ function PaymentMethodsInner({ t, onClose }) {
 
   const load = React.useCallback(async () => {
     setLoading(true);
+    setCartesKo(false);
     try {
       const list = await getSavedCardsApi();
       setCards(Array.isArray(list) ? list : []);
     } catch (_) {
       setCards([]);
+      setCartesKo(true);
     }
     setLoading(false);
   }, []);
@@ -96,8 +99,12 @@ function PaymentMethodsInner({ t, onClose }) {
           style: 'destructive',
           onPress: async () => {
             const prev = cards;
+            setError('');
             setCards(cards.filter((c) => c.id !== card.id));
-            try { await deleteSavedCardApi(card.id); } catch (e) { setCards(prev); }
+            try { await deleteSavedCardApi(card.id); } catch (e) {
+              setCards(prev);
+              setError(e?.message || tr('cart.paymentError', 'Erreur.'));
+            }
           },
         },
       ],
@@ -126,6 +133,13 @@ function PaymentMethodsInner({ t, onClose }) {
           keyboardShouldPersistTaps="handled" onLayout={montrerSaisie}>
           {loading ? (
             <ActivityIndicator style={{ marginVertical: 24 }} color={MARCHE.terra} />
+          ) : cartesKo ? (
+            <View style={styles.cartesKo}>
+              <TexteEquilibre style={styles.empty}>{tr('cart.cartesIndisponibles', "Vos cartes enregistrées n'ont pas pu être chargées.")}</TexteEquilibre>
+              <TouchableOpacity onPress={load} accessibilityRole="button" hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                <Text style={styles.cartesKoBtn}>{tr('common.reessayer', 'Réessayer')}</Text>
+              </TouchableOpacity>
+            </View>
           ) : cards.length === 0 ? (
             <TexteEquilibre style={styles.empty}>{tr('cart.noCards', 'Aucune carte enregistrée.')}</TexteEquilibre>
           ) : (
@@ -221,6 +235,8 @@ const styles = creerStyles(() => ({
   closeBtn: { width: TAILLES.icone, height: TAILLES.icone, alignItems: 'center', justifyContent: 'center' },
   headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
   title: { fontSize: 20, fontWeight: '700', color: MARCHE.ink },
+  cartesKo: { alignItems: 'center', marginBottom: 16 },
+  cartesKoBtn: { fontSize: 13, fontWeight: '700', color: MARCHE.terra },
   empty: { color: MARCHE.muted, fontSize: 14, textAlign: 'center', marginVertical: 24 },
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 62, backgroundColor: MARCHE.card, borderRadius: RAYON.carte, paddingVertical: 12, paddingHorizontal: 16, marginBottom: 12, borderWidth: 1, borderColor: MARCHE.border },
   cardIcon: { width: 38, height: 38, borderRadius: 10, backgroundColor: MARCHE.subtle, alignItems: 'center', justifyContent: 'center' },

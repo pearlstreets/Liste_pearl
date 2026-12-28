@@ -823,7 +823,8 @@ function EcranSemaine({
     ceSoirOpen ||
     chezVousOpen ||
     aAcheterOpen ||
-    antiGaspiOpen
+    antiGaspiOpen ||
+    budgetAsk
   );
   useEffect(() => {
     if (!focused || !feuilleOuverte || !BackHandler || !BackHandler.addEventListener) return undefined;
@@ -841,6 +842,7 @@ function EcranSemaine({
       setChezVousOpen(false);
       setAAcheterOpen(false);
       setAntiGaspiOpen(false);
+      setBudgetAsk(false);
       return true;
     });
     return () => sub && sub.remove && sub.remove();

@@ -5,6 +5,7 @@ jest.mock('../services/api', () => ({
   apiPost: jest.fn(),
   apiPut: jest.fn(),
   apiDelete: jest.fn(),
+  apiDeleteWithStatus: jest.fn(),
   apiJsonWithStatus: jest.fn(),
 }));
 
@@ -116,12 +117,12 @@ describe('services/payment : cartes enregistrées', () => {
 
   it('enregistre et supprime une carte sur les bonnes routes', async () => {
     api.apiPost.mockResolvedValueOnce({});
-    api.apiDelete.mockResolvedValueOnce({});
+    api.apiDeleteWithStatus.mockResolvedValueOnce({ ok: true, status: 200, data: {} });
     await pay.saveCardApi('pm_9');
     await pay.deleteSavedCardApi(5);
     expect(api.apiPost).toHaveBeenCalledWith('/payment/user/save-card/', {
       stripe_payment_method_id: 'pm_9',
     });
-    expect(api.apiDelete).toHaveBeenCalledWith('/payment/user/saved-cards/5/');
+    expect(api.apiDeleteWithStatus).toHaveBeenCalledWith('/payment/user/saved-cards/5/');
   });
 });
