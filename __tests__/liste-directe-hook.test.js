@@ -18,7 +18,9 @@ const rep = (d) => ({ ok: true, status: 200, data: { status: true, data: { mine:
 let a;
 let occupe;
 const avancer = (ms) => jest.advanceTimersByTimeAsync(ms);
-const lancer = (actif = true) => useListeDirecte(actif, a);
+// React est simulé : le hook s'appelle ici comme une simple fonction.
+const demarrer = useListeDirecte;
+const lancer = (actif = true) => demarrer(actif, a);
 
 beforeEach(() => {
   jest.useFakeTimers();
