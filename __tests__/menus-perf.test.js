@@ -146,10 +146,15 @@ describe('performance avec le catalogue complet (474 + generees)', () => {
   });
 
   test('chargement : initCatalog, titres et etapes du premier acces', async () => {
-    resetMenusCache();
-    const a = performance.now();
-    initCatalog();
-    const init = performance.now() - a;
+    // Meilleure de trois : une pause isolée du runner (870 ms au lieu de 48, même code) ne dit rien de
+    // l'app, alors qu'un vrai ralentissement se voit sur les trois mesures.
+    let init = Infinity;
+    for (let i = 0; i < 3; i++) {
+      resetMenusCache();
+      const a = performance.now();
+      initCatalog();
+      init = Math.min(init, performance.now() - a);
+    }
     const b = performance.now();
     const t = getTexts('fr');
     t.recipeTitle('g-1');
