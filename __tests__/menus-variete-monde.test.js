@@ -1,7 +1,13 @@
 // Plats du monde : leurs légumes secs, féculents et viandes comptent dans les règles de variété.
 import { mealTraits, balancePenalty } from '../lib/menus/variety';
-import { getCatalog, getIngredients, getRecipe, preloadMenusData } from '../lib/menus/recipes';
+import { getCatalog, getIngredients, getRecipe, resetMenusCache } from '../lib/menus/recipes';
+import { setGenSource } from '../lib/menus/genSource';
 import { generatePlan } from '../lib/menus/planner';
+
+afterAll(() => {
+  setGenSource(null);
+  resetMenusCache();
+});
 
 const plat = (...l) => ({ id: 'x', ingredients: l.map(([key, qty]) => ({ key, qty, unit: 'g' })) });
 
@@ -28,16 +34,17 @@ describe('repères des ingrédients du monde', () => {
     expect(mealTraits(plat(['oeufs-saumon', 100])).protein).toBe('poisson');
   });
 
-  test('un repas sans viande garde ses légumes secs dans la semaine, pas deux fois le même jour', () => {
+  test('un menu végan garde ses légumes secs dans la semaine, pas deux fois le même jour', () => {
     const t = { base: null, protein: 'legumineuses' };
     const places = [0, 2, 4].map((day) => ({ day, traits: { ...t } }));
-    expect(balancePenalty(t, 6, places)).toBe(0);
-    expect(balancePenalty(t, 4, places)).toBeGreaterThanOrEqual(30);
+    expect(balancePenalty(t, 6, places, true)).toBe(0);
+    expect(balancePenalty(t, 4, places, true)).toBeGreaterThanOrEqual(30);
+    // autres régimes : la rotation ordinaire s'applique
+    expect(balancePenalty(t, 6, places)).toBeGreaterThan(9);
   });
 });
 
-test('semaine sans gluten : jamais des légumes secs midi et soir', async () => {
-  await preloadMenusData();
+test('semaine sans gluten : jamais des légumes secs midi et soir', () => {
   const recipes = getCatalog();
   const ingredients = getIngredients();
   const profile = { adults: 2, children: 0, budget: 70, diets: ['sans-gluten'] };
