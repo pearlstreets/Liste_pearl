@@ -12,7 +12,7 @@ import { RingTimer } from '../../components/menus/muscu/kit';
 import { demarrerDictee, arreterDictee, annulerDictee } from '../../lib/natif/dictee';
 
 // En-tête de Ma Liste : carte héros sombre.
-// Haut : surtitre « MA LISTE » ; Scanner, Partage (pastille des demandes reçues) et ⋯ dans des ronds.
+// Haut : surtitre « MA LISTE » ; Rechercher (recherche globale), Scanner, Partage (pastille des demandes reçues) et ⋯ dans des ronds.
 // Bas : sélecteur de liste (nom, « cochés sur total », « N articles » et l'état de synchro)
 // à gauche ; anneau « cochés/total » à droite, rempli en vert fluo au fil des coches.
 // Ligne 2 : champ « Ajouter un article ». Le texte du champ est local : la
@@ -31,7 +31,7 @@ export default function EnteteListe({
   onOuvrirListes, onScanner, scanBusy, onPartage, onMenu, onAjouter, inputRef,
   modeSelection, toutCoche, nbCoches, onToutSelectionner, onSupprimerSelection, onFinSelection,
   peutAjouter = !readOnly, libellePartage, suggestionsPour, onChoisirPuce, titreHabituels, libelleAjouterNom,
-  dicteePossible = false, langue, onDicteeFinie, onScanCode,
+  dicteePossible = false, langue, onDicteeFinie, onScanCode, onRechercher,
 }) {
   const [text, setText] = useState("");
   // Dictée : texte entendu (null = pas d'écoute en cours).
@@ -104,7 +104,13 @@ export default function EnteteListe({
     <View style={lstyles.header}>
       <View style={heros.carte}>
         <View style={heros.ligneHaut}>
-          <Text style={heros.surtitre} numberOfLines={1}>{t('tabs.myList')}</Text>
+          <Text style={heros.surtitre} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{t('tabs.myList')}</Text>
+          {onRechercher && (
+            <TouchableOpacity onPress={onRechercher} activeOpacity={0.8} style={heros.icone}
+              accessibilityRole="button" accessibilityLabel={t('accueil.rechercher')}>
+              <Ionicons name="search" size={20} color={MARCHE.accent} />
+            </TouchableOpacity>
+          )}
           {!readOnly && (
             <TouchableOpacity onPress={onScanner} disabled={scanBusy} activeOpacity={0.8} style={heros.icone}
               accessibilityRole="button" accessibilityLabel={t('listScreen.videScanner')} accessibilityState={{ busy: !!scanBusy }}>
@@ -248,7 +254,7 @@ const CENTRE_ANNEAU = ROND_ANNEAU - TRAIT_ANNEAU * 2;
 const heros = creerStyles(() => ({
   carte: { backgroundColor: '#3A4048', borderRadius: 20, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16 },
   ligneHaut: { flexDirection: 'row', alignItems: 'center' },
-  surtitre: { flex: 1, minWidth: 0, color: MARCHE.accent, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
+  surtitre: { flex: 1, minWidth: 0, color: MARCHE.accent, fontSize: 12, lineHeight: 15, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
   icone: { width: 40, height: 40, minWidth: 40, borderRadius: 20, flexShrink: 0, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
   ligneBas: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   nom: { fontSize: 26, fontWeight: '800', color: '#FFFFFF', letterSpacing: -0.5, lineHeight: 32, flexShrink: 1 },

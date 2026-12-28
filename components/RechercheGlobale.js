@@ -1,7 +1,9 @@
-// Recherche globale (accueil) : une seule barre qui cherche à la fois dans les articles des boutiques
+// Recherche globale (loupe de Ma Liste) : une seule barre qui cherche à la fois dans les articles des boutiques
 // en cache (ajout à Ma liste en un toucher), les boutiques, les recettes et les exercices Muscu.
 // Fenêtre plein écran ; résultats groupés par section (4 au plus, puis « Voir tout ») ;
-// recherches récentes gardées sur le téléphone. Contrat : RechercheGlobale({ visible, onClose }).
+// recherches récentes gardées sur le téléphone. Contrat : RechercheGlobale({ visible, onClose, onAjouter }).
+// onAjouter(nom) -> 'ok' | 'partagee' | autre : ajout fait par l'écran qui l'ouvre (liste en mémoire) ; sans lui,
+// l'ajout passe par le stockage (ajouterALaListe).
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
@@ -17,7 +19,8 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from './ui/IoniconsSens';
+import { DELAI_FERMETURE } from '../lib/useFenetreLibre';
 import Modal from './DeuxEcrans';
 import { MARCHE, TYPO, RAYON, ESPACE, TAILLES, rondNav, ICONE_NAV } from './ui/marche';
 import { creerStyles } from './ui/apparence';
@@ -51,7 +54,15 @@ import {
 import { dureeTexte } from '../lib/menus/duree';
 
 const SLUG = 'product_purchase';
-const MAX_VOIR_TOUT = 40;
+// « Voir tout » : résultats montrés par tranches ; la suite arrive en bas de la liste.
+const TRANCHE = 40;
+const SEUIL_BAS = 600;
+// iPhone : une fenêtre ouverte pendant que celle-ci se ferme n'apparaît jamais ; la fiche ou la boutique
+// demandée attend donc la fin de la fermeture.
+const apresFermeture = (fn) => {
+  if (Platform.OS === 'ios') setTimeout(fn, DELAI_FERMETURE);
+  else fn();
+};
 const ICONES = {
   produits: 'basket-outline',
   boutiques: 'storefront-outline',
@@ -60,7 +71,7 @@ const ICONES = {
 };
 
 /** Recettes qui correspondent : catalogue complet une fois l'index prêt, sinon recettes écrites à la main. */
-function chercherRecettes(requete, lang, indexPret) {
+function chercherRecettes(requete, lang, indexPret, limite) {
   try {
     const texts = getTexts(lang);
     const opts = {
@@ -74,7 +85,7 @@ function chercherRecettes(requete, lang, indexPret) {
     if (indexPret) {
       try {
         const cat = getRecipeIndex();
-        const r = searchCatalog({ ...opts, catalog: cat, lang: texts.lang, limit: MAX_VOIR_TOUT });
+        const r = searchCatalog({ ...opts, catalog: cat, lang: texts.lang, limit: limite });
         liste = resultRecipes(r, cat);
         total = r.total;
       } catch {
@@ -84,7 +95,7 @@ function chercherRecettes(requete, lang, indexPret) {
     if (!liste) {
       const tout = searchRecipes(getRecipes(), opts);
       total = tout.length;
-      liste = tout.slice(0, MAX_VOIR_TOUT);
+      liste = tout.slice(0, limite);
     }
     return {
       liste: liste.map((r) => ({ id: r.id, titre: texts.recipeTitle(r.id), minutes: r.timeMin })),
@@ -95,7 +106,7 @@ function chercherRecettes(requete, lang, indexPret) {
   }
 }
 
-export default function RechercheGlobale({ visible, onClose }) {
+export default function RechercheGlobale({ visible, onClose, onAjouter }) {
   const { t, i18n } = useTranslation();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
@@ -107,9 +118,12 @@ export default function RechercheGlobale({ visible, onClose }) {
   const [boutiques, setBoutiques] = useState(() => peekShops(SLUG) || []);
   const [recents, setRecents] = useState([]);
   const [section, setSection] = useState(null); // « Voir tout » d'une section
+  const [limite, setLimite] = useState(TRANCHE); // résultats montrés dans « Voir tout »
   const [ajoutes, setAjoutes] = useState({}); // nom de l'article -> true
   const [indexPret, setIndexPret] = useState(false);
   const champ = useRef(null);
+  const defile = useRef(null);
+  const hauteurTranche = useRef(0);
 
   // Ouverture : saisie vide, recherches récentes relues, boutiques du cache (puis réseau si ancien).
   useEffect(() => {
@@ -175,7 +189,7 @@ export default function RechercheGlobale({ visible, onClose }) {
         if (corrige && corrige !== dq) produits = chercherArticles(boutiques, corrige);
       } catch {}
     }
-    const recettes = chercherRecettes(dq, lang, indexPret);
+    const recettes = chercherRecettes(dq, lang, indexPret, TRANCHE);
     const tout = {
       produits,
       boutiques: chercherBoutiques(boutiques, dq),
@@ -193,6 +207,25 @@ export default function RechercheGlobale({ visible, onClose }) {
       totalRecettes: recettes.total,
     };
   }, [dq, boutiques, lang, indexPret, t]);
+
+  // Recettes au-delà de la première tranche : relues seulement dans « Voir tout ».
+  const recettesSuite = useMemo(
+    () =>
+      section === 'recettes' && dq && limite > TRANCHE
+        ? chercherRecettes(dq, lang, indexPret, limite).liste
+        : null,
+    [section, dq, limite, lang, indexPret]
+  );
+  const listeSection = section && dq ? recettesSuite || resultats.tout[section] || [] : [];
+  const totalSection = section === 'recettes' ? resultats.totalRecettes || 0 : listeSection.length;
+  const surDefilement = (e) => {
+    if (!section || limite >= totalSection) return;
+    const { contentOffset: o, layoutMeasurement: l, contentSize: c } = e.nativeEvent;
+    // Une tranche à la fois : la suivante attend que la liste affichée ait grandi.
+    if (o.y + l.height < c.height - SEUIL_BAS || c.height === hauteurTranche.current) return;
+    hauteurTranche.current = c.height;
+    setLimite((n) => n + TRANCHE);
+  };
 
   const memoriser = useCallback((texte) => {
     const v = String(texte || '').trim();
@@ -212,7 +245,7 @@ export default function RechercheGlobale({ visible, onClose }) {
   const ajouter = useCallback(
     async (p) => {
       memoriser(dq);
-      const etat = await ajouterALaListe(p.name);
+      const etat = onAjouter ? onAjouter(p.name) : await ajouterALaListe(p.name);
       if (etat === 'ok') {
         setAjoutes((a) => ({ ...a, [p.name]: true }));
         return;
@@ -224,39 +257,53 @@ export default function RechercheGlobale({ visible, onClose }) {
           : t('rechercheGlobale.erreurAutre')
       );
     },
-    [dq, memoriser, t]
+    [dq, memoriser, t, onAjouter]
   );
 
   const ouvrirBoutique = useCallback(
     (b) => {
       memoriser(dq);
-      if (!requestOpenShop(b)) return;
+      if (!b || b.id === undefined || b.id === null) return;
       fermer();
-      try {
-        navigation.navigate('acheter', { segment: 'boutiques', n: Date.now() });
-      } catch {}
+      apresFermeture(() => {
+        if (!requestOpenShop(b)) return;
+        try {
+          navigation.navigate('acheter', { segment: 'boutiques', n: Date.now() });
+        } catch {}
+      });
     },
     [dq, memoriser, fermer, navigation]
   );
 
-  // Recette ou exercice : onglet Menus, segment Recettes ou Muscu, fiche demandée (lib/rechercheGlobale).
+  // Exercice : sa fiche dans l'onglet Muscu, directement. Recette : onglet Menus, segment Recettes, fiche
+  // demandée (lib/rechercheGlobale).
   const ouvrirDansMenus = useCallback(
     (type, id) => {
       memoriser(dq);
-      demanderFiche(type, id);
+      if (type === 'exercice') {
+        fermer();
+        apresFermeture(() => {
+          try {
+            navigation.navigate('muscu', { exo: id, n: Date.now() });
+          } catch {}
+        });
+        return;
+      }
       fermer();
-      const tab = type === 'recette' ? 'discover' : 'muscu';
-      try {
-        navigation.navigate('menus');
-      } catch {}
-      const segment = () => {
+      apresFermeture(() => {
+        demanderFiche(type, id);
         try {
-          DeviceEventEmitter.emit(OUVRIR_SEGMENT, { tab });
+          navigation.navigate('menus');
         } catch {}
-      };
-      segment();
-      // Onglet Menus pas encore monté : son écoute arrive au rendu suivant.
-      setTimeout(segment, 400);
+        const segment = () => {
+          try {
+            DeviceEventEmitter.emit(OUVRIR_SEGMENT, { tab: 'discover' });
+          } catch {}
+        };
+        segment();
+        // Onglet Menus pas encore monté : son écoute arrive au rendu suivant.
+        setTimeout(segment, 400);
+      });
     },
     [dq, memoriser, fermer, navigation]
   );
@@ -355,7 +402,7 @@ export default function RechercheGlobale({ visible, onClose }) {
 
   let corps;
   if (section && dq) {
-    const liste = (resultats.tout[section] || []).slice(0, MAX_VOIR_TOUT);
+    const liste = listeSection.slice(0, limite);
     corps = (
       <View>
         <TouchableOpacity
@@ -406,7 +453,12 @@ export default function RechercheGlobale({ visible, onClose }) {
         total={g.total}
         plus={g.plus}
         libelleVoirTout={t('rechercheGlobale.voirTout', { n: g.total })}
-        onVoirTout={() => setSection(g.cle)}
+        onVoirTout={() => {
+          hauteurTranche.current = 0;
+          setLimite(TRANCHE);
+          setSection(g.cle);
+          defile.current?.scrollTo?.({ y: 0, animated: false });
+        }}
       >
         {g.items.map((x, i) => rendreLigne(g.cle, x, i, g.items.length))}
       </SectionResultats>
@@ -466,7 +518,10 @@ export default function RechercheGlobale({ visible, onClose }) {
           </TouchableOpacity>
         </View>
         <ScrollView
+          ref={defile}
           style={s.fill}
+          onScroll={surDefilement}
+          scrollEventThrottle={100}
           contentContainerStyle={[
             s.contenu,
             centre && s.contenuCentre,
