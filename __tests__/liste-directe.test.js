@@ -1,5 +1,7 @@
 // Liste en direct : fusion champ par champ, article confié, versions lues, conflit entre deux comptes.
-import { fusionnerSynchro, memeContenuListe } from '../lib/fusionListe';
+import { toListItems } from '../lib/menus/shopping';
+import { ajouterArticle } from '../lib/rechercheGlobale';
+import { fusionnerArticles, fusionnerSynchro, memeContenuListe } from '../lib/fusionListe';
 import {
   annulerEdition, appliquerOps, changementsDirect, confier, estConflitVersion, fusionConflit, lireVersion, nomPersonne, personnesListe,
 } from '../screens/list/logiqueListe';
@@ -74,6 +76,32 @@ describe('opération assign', () => {
   test('même nom dans deux unités : confiés ensemble, comme le serveur', () => {
     const deux = [art('a', 'Lait', { unit: 'L' }), art('b', 'Lait')];
     expect(appliquerOps(deux, [{ op: 'assign', name: 'lait', to: 7 }]).map((x) => x.assigne)).toEqual([7, 7]);
+  });
+  test('même nom dans deux unités : `unit` les départage ; article seul : confié même si son unité a changé', () => {
+    const deux = [art('a', 'Lait', { unit: 'L', assigne: 8 }), art('b', 'Lait')];
+    expect(appliquerOps(deux, [{ op: 'assign', name: 'lait', unit: 'u', to: 7 }]).map((x) => x.assigne)).toEqual([8, 7]);
+    expect(appliquerOps(deux.slice(0, 1), [{ op: 'assign', name: 'lait', unit: 'u', to: 7 }])[0].assigne).toBe(7);
+  });
+  test('acheté puis remis : plus confié ; encore à acheter : inchangé', () => {
+    const add = [{ op: 'add', item: { name: 'Lait', qty: 2, unit: 'u' } }];
+    expect('assigne' in appliquerOps([art('a', 'Lait', { crossed: true, assigne: 7 })], add)[0]).toBe(false);
+    expect(appliquerOps([art('a', 'Lait', { assigne: 7 })], add)[0].assigne).toBe(7);
+    const ajout = [{ name: 'Lait', qty: 2, unit: 'u' }];
+    expect('assigne' in fusionnerArticles([art('a', 'Lait', { crossed: true, assigne: 7 })], ajout)[0]).toBe(false);
+    expect(fusionnerArticles([art('a', 'Lait', { assigne: 7 })], ajout)[0].assigne).toBe(7);
+  });
+  test('remis par la recherche ou par Menus : plus confié s\'il était acheté, sinon inchangé', () => {
+    const ligne = [{ key: 'ail', name: 'Ail', buyQty: 1, unit: 'u' }];
+    for (const crossed of [true, false]) {
+      const items = [art('a', 'Ail', { crossed, assigne: 7 })];
+      const attendu = crossed ? undefined : 7;
+      expect(ajouterArticle(items, 'ail').items[0].assigne).toBe(attendu);
+      const r = toListItems(ligne, () => 'Ail', items);
+      const l = Array.isArray(r) ? r : r.items;
+      expect(l).toHaveLength(1);
+      expect(l[0].crossed).toBe(false);
+      expect(l[0].assigne).toBe(attendu);
+    }
   });
   test('« Annuler » ne remet que ce qui a été changé dans la feuille', () => {
     const avant = { id: 'a', qty: 1, unit: 'u', assigne: null };

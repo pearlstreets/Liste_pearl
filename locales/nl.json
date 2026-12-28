@@ -9082,6 +9082,7 @@
     "qui": "Wie zorgt hiervoor?",
     "personne": "Niemand",
     "moi": "Ik",
-    "confieA": "Toegewezen aan {{nom}}"
+    "confieA": "Toegewezen aan {{nom}}",
+    "confieAMoi": "Aan mij toegewezen"
   }
 }

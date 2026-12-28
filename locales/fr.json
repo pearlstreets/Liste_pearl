@@ -9082,6 +9082,7 @@
     "qui": "Qui s'en occupe ?",
     "personne": "Personne",
     "moi": "Moi",
-    "confieA": "Confié à {{nom}}"
+    "confieA": "Confié à {{nom}}",
+    "confieAMoi": "Confié à moi"
   }
 }

@@ -9088,6 +9088,7 @@
     "qui": "¿Quién se encarga?",
     "personne": "Nadie",
     "moi": "Yo",
-    "confieA": "Asignado a {{nom}}"
+    "confieA": "Asignado a {{nom}}",
+    "confieAMoi": "Asignado a mí"
   }
 }

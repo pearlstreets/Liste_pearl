@@ -23,6 +23,9 @@ export function useListeDirecte(actif, actions) {
     let minuterie = null;
     let enCours = false;
     let echecs = 0;
+    // Relectures des listes reçues ratées de suite : attente doublée à part, une lecture de versions réussie ne la remet pas à zéro.
+    let echecsRecues = 0;
+    let repriseRecues = 0;
     let intervalle = INTERVALLE_MS;
     let signature = null;
     let acces = null;
@@ -53,7 +56,15 @@ export function useListeDirecte(actif, actions) {
         if (c.signature === signature || actionsRef.current.occupe()) return;
         signature = c.signature;
         if (c.maListe) actionsRef.current.onMaListe();
-        if (c.recues && (await actionsRef.current.onRecues()) === false) signature = null;
+        if (!c.recues) { echecsRecues = 0; repriseRecues = 0; return; }
+        if (Date.now() < repriseRecues) { signature = null; return; }
+        if ((await actionsRef.current.onRecues()) !== false) { echecsRecues = 0; repriseRecues = 0; return; }
+        signature = null;
+        // Refus pour modification en cours : ce n'est pas un échec, réessayé au passage suivant.
+        if (!actionsRef.current.occupe()) {
+          echecsRecues += 1;
+          repriseRecues = Date.now() + Math.min(INTERVALLE_MAX_MS, intervalle * 2 ** Math.min(5, echecsRecues - 1));
+        }
       } catch {
         echecs += 1;
       } finally {

@@ -470,6 +470,8 @@ export default function ListScreen() {
     const l = (recuesRef.current || []).find(x => x && x.owner && String(x.owner.id) === owner);
     if (!l) return;
     oublierListeConfiee();
+    // Feuille d'un article de la liste quittée : fermée, elle agirait sur la mauvaise liste.
+    if (String(viewingShareIdRef.current) !== String(l.share_id) && ['edition', 'confier'].includes(feuilleActiveRef.current)) fermerFeuille();
     setViewingShareId(l.share_id);
   }, [monId]);
   useEffect(() => { if (ecranVisible) ouvrirListeConfiee(); }, [ecranVisible, sharedLists, ouvrirListeConfiee]);
@@ -1306,7 +1308,7 @@ export default function ListScreen() {
         envoyerOpsPartage([
           { op: 'add', item: { name: item.name, qty: Number(item.qty) || 1, unit: item.unit || 'u' } },
           ...(item.crossed ? [{ op: 'toggle', name: item.name, crossed: true }] : []),
-          ...(item.assigne != null && liste.members ? [{ op: 'assign', name: item.name, to: item.assigne }] : []),
+          ...(item.assigne != null && liste.members ? [{ op: 'assign', name: item.name, unit: item.unit || 'u', to: item.assigne }] : []),
         ], liste);
       },
     });
@@ -1319,7 +1321,7 @@ export default function ListScreen() {
   }, [partageEditable, activeShared, readOnly, isLoggedIn, activeListId, membres]);
   const moi = personnes.length === 0 ? null : partageEditable ? activeShared.me : personnes[0].id;
   const personneDe = (item) => (item.assigne == null ? undefined : personnes.find(m => m.id === item.assigne));
-  const libelleConfie = (m) => (m ? t('listeDirect.confieA', { nom: m.id === moi ? t('listeDirect.moi') : nomPersonne(m) }) : undefined);
+  const libelleConfie = (m) => (m ? (m.id === moi ? t('listeDirect.confieAMoi') : t('listeDirect.confieA', { nom: nomPersonne(m) })) : undefined);
   const confierArticle = (id, qui) => setItems(prev => prev.map(it => (it && it.id === id && (it.assigne ?? null) !== qui ? confier(it, qui) : it)));
   // Liste reçue : l'appui sur le nom d'un article ouvre « Qui s'en occupe ? ».
   const [aConfier, setAConfier] = useState(null);
@@ -1542,8 +1544,9 @@ export default function ListScreen() {
   }, [cleEstimation, produits, readOnly]);
 
   // Champs changés dans « Modifier l'article » : seuls ceux-là sont remis par « Annuler ».
+  // Même valeur choisie de nouveau : rien n'est noté, la valeur vient peut-être d'une autre personne.
   const editTouchesRef = React.useRef(new Set());
-  const noterTouche = (champ, f) => (...a) => { editTouchesRef.current.add(champ); return f(...a); };
+  const noterTouche = (champ, f, change) => (...a) => { if (editItem && change(editItem, ...a)) editTouchesRef.current.add(champ); return f(...a); };
   const openEdit = React.useCallback((it, focusQte) => {
     if (!it) return;
     editTouchesRef.current = new Set();
@@ -2023,8 +2026,8 @@ export default function ListScreen() {
       return (
         <FeuilleEdition t={t} item={editItem} focusQuantite={editFocusQte} editText={editText} setEditText={setEditText} editInputRef={editInputRef}
           closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
-          onMinus={noterTouche('qty', onMinus)} onPlus={noterTouche('qty', onPlus)} setQty={noterTouche('qty', setQty)} setUnit={noterTouche('unit', setUnit)}
-          dicteePossible={dicteePossible} langue={langueListe} personnes={personnes} moi={moi} onConfier={noterTouche('assigne', confierArticle)} />
+          onMinus={noterTouche('qty', onMinus, it => (it.qty || 1) > 1)} onPlus={noterTouche('qty', onPlus, () => true)} setQty={noterTouche('qty', setQty, (it, id, q) => q !== (it.qty || 1))} setUnit={noterTouche('unit', setUnit, (it, id, u) => u !== (it.unit || 'u'))}
+          dicteePossible={dicteePossible} langue={langueListe} personnes={personnes} moi={moi} onConfier={noterTouche('assigne', confierArticle, (it, id, qui) => qui !== (it.assigne ?? null))} />
       );
     }
     if (f === 'confier' && aConfier) {
@@ -2034,7 +2037,7 @@ export default function ListScreen() {
         <FeuilleConfier t={t} nom={nomAffiche(aConfier, langueListe)} personnes={personnes} moi={moi} choisie={actuel.assigne ?? null}
           onFermer={fermerFeuille}
           onChoisir={(qui) => {
-            if ((actuel.assigne ?? null) !== qui) envoyerOpsPartage([{ op: 'assign', name: actuel.name, to: qui }]);
+            if ((actuel.assigne ?? null) !== qui) envoyerOpsPartage([{ op: 'assign', name: actuel.name, unit: actuel.unit || 'u', to: qui }]);
             fermerFeuille();
           }} />
       );

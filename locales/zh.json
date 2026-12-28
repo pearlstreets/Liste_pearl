@@ -9082,6 +9082,7 @@
     "qui": "谁来负责？",
     "personne": "无人",
     "moi": "我",
-    "confieA": "已交给{{nom}}"
+    "confieA": "已交给{{nom}}",
+    "confieAMoi": "已交给我"
   }
 }

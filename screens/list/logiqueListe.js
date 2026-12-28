@@ -391,7 +391,8 @@ export function appliquerOps(items, ops, maintenant = Date.now()) {
         out = out.map((it) => {
           if (nomNormalise(it.name) !== nom) return it;
           const maj = { ...it, qty, unit, crossed: false };
-          return it.crossed ? { ...maj, selected: true, crossedAt: maintenant } : maj;
+          // Acheté puis remis : nouvel achat, plus confié à la personne de la fois d'avant.
+          return it.crossed ? confier({ ...maj, selected: true, crossedAt: maintenant }, null) : maj;
         });
       else
         out.push({
@@ -418,9 +419,11 @@ export function appliquerOps(items, ops, maintenant = Date.now()) {
       const i = trouver(o.name);
       if (i >= 0) out[i] = { ...out[i], qty: Math.max(1, Number(o.qty) || 1) };
     } else if (o.op === 'assign') {
-      // Même nom dans deux unités : confiés ensemble, comme le serveur.
+      // Même nom dans deux unités : `unit` les départage ; sans elle, confiés ensemble, comme le serveur.
       const nom = nomNormalise(o.name);
-      out = out.map((it) => (nomNormalise(it.name) === nom ? confier(it, o.to) : it));
+      const memes = out.filter((it) => nomNormalise(it.name) === nom);
+      const vises = o.unit != null && memes.length > 1 ? memes.filter((it) => (it.unit || 'u') === (o.unit || 'u')) : memes;
+      out = out.map((it) => (vises.includes(it) ? confier(it, o.to) : it));
     }
   }
   return out;

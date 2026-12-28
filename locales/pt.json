@@ -9088,6 +9088,7 @@
     "qui": "Quem trata disto?",
     "personne": "Ninguém",
     "moi": "Eu",
-    "confieA": "Atribuído a {{nom}}"
+    "confieA": "Atribuído a {{nom}}",
+    "confieAMoi": "Atribuído a mim"
   }
 }

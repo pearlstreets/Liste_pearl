@@ -9082,6 +9082,7 @@
     "qui": "Wer kümmert sich darum?",
     "personne": "Niemand",
     "moi": "Ich",
-    "confieA": "Zugeteilt an {{nom}}"
+    "confieA": "Zugeteilt an {{nom}}",
+    "confieAMoi": "Mir zugeteilt"
   }
 }

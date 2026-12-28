@@ -62,6 +62,14 @@ test('relecture des listes reçues ratée : refaite', async () => {
   await avancer(9000);
   expect(a.onRecues).toHaveBeenCalledTimes(2);
 });
+test('relecture des listes reçues toujours ratée : attente doublée', async () => {
+  a.onRecues.mockResolvedValue(false);
+  mockVersions.mockResolvedValue(rep({ lists: { 9: 2 } }));
+  lancer();
+  await avancer(12500);
+  expect(a.onRecues).toHaveBeenCalledTimes(3); // 3, 6 et 12 s
+  expect(mockVersions).toHaveBeenCalledTimes(4); // les versions restent lues
+});
 test('modification en cours : on attend, puis le changement est vu', async () => {
   occupe = true;
   mockVersions.mockResolvedValue(rep({ mine: 2 }));

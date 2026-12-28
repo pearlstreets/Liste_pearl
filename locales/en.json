@@ -9082,6 +9082,7 @@
     "qui": "Who's getting this?",
     "personne": "No one",
     "moi": "Me",
-    "confieA": "Assigned to {{nom}}"
+    "confieA": "Assigned to {{nom}}",
+    "confieAMoi": "Assigned to me"
   }
 }

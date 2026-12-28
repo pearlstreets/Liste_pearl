@@ -57,7 +57,8 @@ test('textes traduits dans les 13 langues', () => {
   const avec = fichiers.map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).listeDirect).filter(Boolean);
   expect(avec).toHaveLength(13);
   avec.forEach((d) => {
-    expect(Object.keys(d).sort()).toEqual(['confieA', 'moi', 'personne', 'qui']);
+    expect(Object.keys(d).sort()).toEqual(['confieA', 'confieAMoi', 'moi', 'personne', 'qui']);
     expect(d.confieA).toMatch(/\{\{\s*nom\s*\}\}/);
+    expect(d.confieAMoi).toBeTruthy();
   });
 });
