@@ -6,12 +6,13 @@ import useT from '../useT';
 import { useMenus } from '../MenusContext';
 import { cleanPrefs } from '../../../lib/menus/profile';
 import { ETAT_SEMAINE, etatAliment, gardeManger, poserEtat } from '../../../lib/menus/dejaChezVous';
+import { supposeChezSoi } from '../../../lib/menus/placard';
 import { selection } from '../../../lib/natif/haptique';
 import GrilleAliments from './GrilleAliments';
 import { Choix, TitreEtape } from './Blocs';
 
 // Sel, poivre, huile... : supposés déjà là, jamais proposés (même règle que « Ce que j'ai déjà »).
-const garder = (cle, ing) => !ing.pantry;
+const garder = (cle, ing) => !supposeChezSoi(cle, ing);
 
 export default function EtapeChez() {
   const t = useT();
@@ -22,20 +23,27 @@ export default function EtapeChez() {
   const depart = useRef(null);
   if (!depart.current)
     depart.current = new Map(
-      gardeManger(fridge, profile.pantry).map((x) => [x.cle, { etat: x.etat, detail: (fridgeDetails || {})[x.cle] }])
+      gardeManger(fridge, profile.pantry).map((x) => [
+        x.cle,
+        { etat: x.etat, detail: (fridgeDetails || {})[x.cle] },
+      ])
     );
 
   const toucher = useCallback(
     (cle) => {
       const avant = vif.current;
       const d = depart.current.get(cle);
-      const pose = etatAliment(avant.frigo, avant.basiques, cle) ? null : (d && d.etat) || ETAT_SEMAINE;
+      const pose = etatAliment(avant.frigo, avant.basiques, cle)
+        ? null
+        : (d && d.etat) || ETAT_SEMAINE;
       const next = poserEtat(avant.frigo, avant.basiques, cle, pose);
       vif.current = next;
       selection();
       setEtat(next);
       if (pose === ETAT_SEMAINE || avant.frigo.includes(cle)) {
-        const liste = next.frigo.map((k) => (k === cle && d && d.detail ? { ...d.detail, key: k } : k));
+        const liste = next.frigo.map((k) =>
+          k === cle && d && d.detail ? { ...d.detail, key: k } : k
+        );
         Promise.resolve(setFridge(liste, pose ? { rajoutes: [cle] } : undefined)).catch(() => {});
       }
       if (next.basiques.includes(cle) || avant.basiques.includes(cle))
@@ -51,7 +59,8 @@ export default function EtapeChez() {
   const prefs = cleanPrefs(profile.prefs);
   const courses = (v) => {
     selection();
-    if (prefs.courses !== v) Promise.resolve(updateProfile({ prefs: { ...prefs, courses: v } })).catch(() => {});
+    if (prefs.courses !== v)
+      Promise.resolve(updateProfile({ prefs: { ...prefs, courses: v } })).catch(() => {});
   };
   return (
     <GrilleAliments

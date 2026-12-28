@@ -73,7 +73,13 @@ import { plusUneMinuteCuisson, plusUneMinuteEtape } from '../../lib/menus/minute
 import useCuisineFinie from './useCuisineFinie';
 import { repasCuisineFinie } from '../../lib/menus/menusElan';
 import { dateDe } from '../../lib/menus/suivi';
-import { lignesDeCles, clesParEtape, remplacementsParEtape, aPrevoir, dureeRecette } from '../../lib/menus/cuisineVue';
+import {
+  lignesDeCles,
+  clesParEtape,
+  remplacementsParEtape,
+  aPrevoir,
+  dureeRecette,
+} from '../../lib/menus/cuisineVue';
 import {
   PleinEcran,
   Entete,
@@ -445,7 +451,9 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
             .map((c) => ({ cle: c.k, finA: maintenant + c.r * 1000 })),
           ...S.st
             .map((x, i) => ({ x, i }))
-            .filter(({ x, i }) => x.s === 'run' && !x.pz && x.r > 0 && plan.tasks[i] && !plan.tasks[i].est)
+            .filter(
+              ({ x, i }) => x.s === 'run' && !x.pz && x.r > 0 && plan.tasks[i] && !plan.tasks[i].est
+            )
             .map(({ x, i }) => ({ cle: `etape-${i}`, finA: maintenant + x.r * 1000 })),
         ]
   );
@@ -675,7 +683,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           recipe={recipe}
           titre={titre}
           personnes={persons}
-          dureeMin={best > 0 ? minutes(best) : dureeRecette(recipe)}
+          dureeMin={Math.max(dureeRecette(recipe), minutes(best))}
           nEtapes={N}
           lignes={toutes}
           prevoir={aPrevoir(recipe)}
@@ -897,7 +905,9 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
                   ? t('cook.k.heatSelf', { min: minutes(x.d) })
                   : phraseDuree(t, 'cook.k.cookSelf', 'duree.seul', { min: minutes(x.d) })
                 : x.sync
-                  ? phraseDuree(t, 'cook.k.aboutSync', 'duree.environEnsemble', { min: minutes(x.d) })
+                  ? phraseDuree(t, 'cook.k.aboutSync', 'duree.environEnsemble', {
+                      min: minutes(x.d),
+                    })
                   : phraseDuree(t, 'cook.k.about', 'duree.environ', { min: minutes(x.d) })
             )}
           </TexteEquilibre>
@@ -1106,7 +1116,10 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
               />
               <TexteEquilibre style={s.optTxt}>
                 {lierUnites(
-                  phraseDuree(t, 'cook.k.optimized', 'duree.optimise', { opt: minutes(best), seq: minutes(plan.seqSec) })
+                  phraseDuree(t, 'cook.k.optimized', 'duree.optimise', {
+                    opt: minutes(best),
+                    seq: minutes(plan.seqSec),
+                  })
                 )}
               </TexteEquilibre>
             </View>
