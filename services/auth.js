@@ -64,6 +64,18 @@ function paysAppareil() {
   }
 }
 
+// Téléphone plein : les données du compte précédent n'ont pas pu être mises de côté. Aucune session n'est
+// ouverte, sinon elles partiraient sur le nouveau compte (message traduit : screens/auth/validation.js).
+const REFUS_STOCKAGE = { success: false, message: 'stockage_plein' };
+async function comptePret(id) {
+  try {
+    await preparerCompte(id);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // Inscription par e-mail, comme la fenêtre « Se connecter » de l'app client :
 // adresse + mot de passe seulement (`inscription_fenetre`), pseudo automatique.
 // Le compte est créé dans la base Pearl Streets, partagé avec l'app et le site.
@@ -97,7 +109,7 @@ export async function inscrireParEmail({ email, password, termCondition, langue 
   if (data.status && data.access_token) {
     const user = data.user || {};
     // Avant les jetons : les données d'un autre compte ne doivent jamais partir sur celui-ci.
-    await preparerCompte(user.id);
+    if (!(await comptePret(user.id))) return REFUS_STOCKAGE;
     await saveTokens(data.access_token, data.refresh_token);
     const authData = {
       id: user.id,
@@ -151,7 +163,7 @@ export async function finaliserConnexion(data) {
   if (data && data.status && data.access_token) {
     const user = data.user || {};
     // Avant les jetons : les données d'un autre compte ne doivent jamais partir sur celui-ci.
-    await preparerCompte(user.id);
+    if (!(await comptePret(user.id))) return REFUS_STOCKAGE;
     await saveTokens(data.access_token, data.refresh_token);
     const authData = {
       id: user.id,
@@ -559,7 +571,7 @@ export async function registerProfessional({
   if (data.status && data.access_token) {
     const user = data.user || {};
     // Avant les jetons : les données d'un autre compte ne doivent jamais partir sur celui-ci.
-    await preparerCompte(user.id);
+    if (!(await comptePret(user.id))) return REFUS_STOCKAGE;
     await saveTokens(data.access_token, data.refresh_token);
     const authData = {
       id: user.id,

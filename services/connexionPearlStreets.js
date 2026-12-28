@@ -50,7 +50,7 @@ const ecouteurs = new Set();
 let resultatNonLu = null;
 let nbBoutons = 0;
 
-// Résultat : { ok: true } ou { erreur: 'installer' | 'refus' | 'echec' | 'code_invalide' | 'expire' | 'timeout' },
+// Résultat : { ok: true } ou { erreur: 'installer' | 'refus' | 'echec' | 'code_invalide' | 'expire' | 'timeout' | 'stockage_plein' },
 // plus { enCours: true|false } pendant l'échange du code.
 function publier(r) {
   if (!r.enCours && r.enCours !== false && !ecouteurs.size) resultatNonLu = r;
@@ -226,7 +226,8 @@ export async function traiterLienPearlStreets(url) {
       // d'un autre compte que le sien se voit tout de suite.
       const u = (r && r.user) || {};
       const compte = u.email || u.username || null;
-      resultat = r && r.success ? (compte ? { ok: true, compte } : { ok: true }) : { erreur: 'echec' };
+      resultat = r && r.success ? (compte ? { ok: true, compte } : { ok: true })
+        : { erreur: r && r.message === 'stockage_plein' ? r.message : 'echec' };
     }
   } catch (e) {
     resultat = { erreur: e && e.name === 'AbortError' ? 'timeout' : 'echec' };

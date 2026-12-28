@@ -9,6 +9,7 @@ let mockPendantLecture = null;
 const mockEmis = [];
 const mockApi = {
   getTokens: jest.fn(async () => ({ access: 'jeton' })),
+  saveTokens: jest.fn(),
   apiGet: jest.fn(),
   apiPost: jest.fn(),
   apiPut: jest.fn(),
@@ -57,6 +58,11 @@ jest.mock('../lib/menus/storage', () => ({
   },
 }));
 jest.mock('../services/api', () => mockApi);
+jest.mock('../services/menusSync', () => ({
+  flushMenusSync: jest.fn(async () => {}),
+  resetMenusSyncSession: jest.fn(),
+  requestMenusSync: jest.fn(),
+}));
 jest.mock('../services/config', () => ({ CONFIG: { API_URL: 'https://api.test/api/v1' } }));
 
 const lire = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8').replace(/\r\n/g, '\n');
@@ -134,7 +140,7 @@ describe('un autre compte se connecte sans déconnexion', () => {
           return vraies[i](...a);
         };
       });
-      await C.preparerCompte(8);
+      await C.preparerCompte(8).catch(() => {});
       ecritures.forEach((m, i) => {
         AS[m] = vraies[i];
       });
@@ -148,6 +154,36 @@ describe('un autre compte se connecte sans déconnexion', () => {
     }
   );
 
+  test('téléphone plein : la connexion est refusée et les listes du précédent restent en place', async () => {
+    const AS = require('@react-native-async-storage/async-storage');
+    const { finaliserConnexion } = require('../services/auth');
+    await C.preparerCompte(7);
+    poser(KEY_ITEMS, 'Lait');
+    const vrai = AS.setItem;
+    AS.setItem = async (k, v) => {
+      if (k.startsWith(C.PREFIXE_ARCHIVE)) throw new Error('disque plein');
+      return vrai(k, v);
+    };
+    const reponse = { status: true, access_token: 'a', refresh_token: 'b', user: { id: 8 } };
+    const refus = await finaliserConnexion(reponse);
+    AS.setItem = vrai;
+    expect(refus).toEqual({ success: false, message: 'stockage_plein' });
+    expect(mockApi.saveTokens).not.toHaveBeenCalled();
+    expect(noms(KEY_ITEMS)).toEqual(['Lait']);
+    expect(mockStore.get(C.KEY_PROPRIETAIRE)).toBe('7');
+
+    const { cleMessageServeur, cleRefusInscription } = require('../screens/auth/validation');
+    const [cle] = cleMessageServeur(refus.message);
+    expect(cleRefusInscription(refus)[0]).toBe(cle);
+    for (const l of ['fr', 'en', 'ar', 'zh'])
+      expect(cle.split('.').reduce((o, k) => o[k], require(`../locales/${l}.json`))).toBeTruthy();
+
+    // De la place est faite : la connexion passe et rien n'est mélangé.
+    expect((await finaliserConnexion(reponse)).success).toBe(true);
+    expect(mockApi.saveTokens).toHaveBeenCalledTimes(1);
+    expect(mockStore.has(KEY_ITEMS)).toBe(false);
+  });
+
   test('le panier et les favoris restent à leurs modules', async () => {
     const { KEY_CART_FILE } = require('../lib/constants');
     await C.preparerCompte(7);
@@ -158,7 +194,7 @@ describe('un autre compte se connecte sans déconnexion', () => {
 
   test('préparé avant les jetons dans toutes les connexions, effacé à la déconnexion', () => {
     const src = lire('services/auth.js');
-    expect(src.match(/await preparerCompte\(user\.id\);\n\s*await saveTokens\(/g)).toHaveLength(3);
+    expect(src.match(/if \(!\(await comptePret\(user\.id\)\)\) return REFUS_STOCKAGE;\n\s*await saveTokens\(/g)).toHaveLength(3);
     // Le changement de mot de passe garde le même compte.
     expect(src.split('await saveTokens(').length - 1).toBe(4);
     expect(src).toContain('PREFIXE_ARCHIVE');
@@ -336,7 +372,7 @@ describe('séance de sport remise à plus tard', () => {
   });
   test('l’écran de séance note le choix et l’oublie à la réouverture', () => {
     const src = lire('components/menus/muscu/WorkoutScreen.js');
-    expect(src).toMatch(/quitterPlusTard = \(\) => \{\s*noterPlusTard\(active && active\.id\)/);
-    expect(src).toMatch(/marquerSeanceAffichee\(true\);\s*oublierPlusTard\(\)/);
+    expect(src).toMatch(/quitterPlusTard = \(\) => \{\s*if \(!personneId\) noterPlusTard\(active && active\.id\)/);
+    expect(src).toMatch(/if \(!personneId\) oublierPlusTard\(\)/);
   });
 });

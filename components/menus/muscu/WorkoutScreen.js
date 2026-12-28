@@ -581,7 +581,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // Séance à l'écran : la notification de fin du repos n'a rien à rouvrir.
   useEffect(() => {
     marquerSeanceAffichee(true);
-    oublierPlusTard();
     return () => marquerSeanceAffichee(false);
   }, []);
   const {
@@ -604,6 +603,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     prenom,
     personneId,
   } = useMuscu();
+  // « Reprendre plus tard » ne vaut que pour la personne principale, seule rouverte au lancement.
+  useEffect(() => {
+    if (!personneId) oublierPlusTard();
+  }, [personneId]);
   const animFor = useAnimFor();
   // Réglages de l'écran (échauffement, compteur automatique, notes par exercice), gardés sur l'appareil.
   const reg = useSeanceReglages(personneId);
@@ -1561,7 +1564,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setQuitter(true);
   };
   const quitterPlusTard = () => {
-    noterPlusTard(active && active.id);
+    if (!personneId) noterPlusTard(active && active.id);
     setQuitter(false);
     onClose();
   };

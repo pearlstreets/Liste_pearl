@@ -13,6 +13,7 @@ import {
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { BoutonChoix } from './BoutonsSociaux';
+import { cleMessageServeur } from '../../screens/auth/validation';
 
 export function messageErreurPearlStreets(t, erreur) {
   switch (erreur) {
@@ -20,6 +21,7 @@ export function messageErreurPearlStreets(t, erreur) {
     case 'refus': return t('auth.psRefus', "Connexion refusée dans l'app Pearl Streets.");
     case 'code_invalide': return t('auth.psCodeInvalide', 'Ce lien de connexion a expiré ou a déjà servi. Réessayez.');
     case 'expire': return t('auth.psExpire', 'La demande de connexion a expiré. Réessayez.');
+    case 'stockage_plein': return t(...cleMessageServeur(erreur));
     case 'timeout': return t('auth.psTimeout', 'Pearl Streets ne répond pas. Vérifiez votre connexion et réessayez.');
     default: return t('auth.psEchec', 'La connexion avec Pearl Streets a échoué. Réessayez.');
   }

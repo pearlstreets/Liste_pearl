@@ -13,6 +13,8 @@ export const PASSWORD_INSCRIPTION_RE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-
 const MESSAGES_SERVEUR = {
   'email already registered!': ['auth.errorEmailTaken', 'Cette adresse e-mail est déjà utilisée.'],
   'username already exists!': ['auth.errorUsernameTaken', 'Ce pseudo est déjà pris.'],
+  // Refus de l'app elle-même (services/auth.js) : téléphone plein.
+  stockage_plein: ['menus.muscu.planning_saveFailed', "Sauvegarde impossible, libérez de l'espace sur l'appareil."],
   'invalid credentials': ['auth.errorWrongPassword', 'Email ou mot de passe incorrect'],
 };
 export function cleMessageServeur(message) {

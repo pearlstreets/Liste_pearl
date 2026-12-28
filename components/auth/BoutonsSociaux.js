@@ -10,6 +10,7 @@ import { THEME } from '../commun/theme';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { appleDisponible, googleDisponible, connecterAvec } from '../../services/connexionSociale';
+import { cleMessageServeur } from '../../screens/auth/validation';
 
 export const sociauxDisponibles = () => ({ apple: appleDisponible(), google: googleDisponible() });
 
@@ -45,6 +46,7 @@ export default function BoutonsSociaux({ disponibles, autoriser, onConnecte }) {
       if (!r.annule) {
         setErreur(r.accountStatus === 'suspended' ? t('auth.errorAccountSuspended', 'Ce compte est suspendu.')
           : r.accountStatus === 'banned' ? t('auth.errorAccountBanned', 'Ce compte est banni.')
+          : r.message === 'stockage_plein' ? t(...cleMessageServeur(r.message))
           : t('auth.socialEchec', 'La connexion a échoué. Réessayez ou utilisez votre e-mail.'));
       }
     } catch {
