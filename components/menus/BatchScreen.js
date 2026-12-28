@@ -92,14 +92,14 @@ function Chooser({ onClose }) {
   const t = useT();
   const m = useMenus();
   const glisser = useGlisserPourFermer(onClose);
-  const { plan, ingredients, profile, recipeById, texts } = m;
+  const { plan, ingredients, profile, recipeById, recettesCuisinees, texts } = m;
   const fromWeek = useMemo(() => planBatchMeals(plan, recipeById), [plan, recipeById]);
   const proposed = useMemo(() => {
     const week = new Set(fromWeek.map((x) => x.recipeId));
-    return proposeBatch({ recipes: recipeById, ingredients, profile, count: MAX_RECIPES }).filter(
+    return proposeBatch({ recipes: recettesCuisinees, ingredients, profile, count: MAX_RECIPES }).filter(
       (id) => !week.has(id)
     );
-  }, [fromWeek, recipeById, ingredients, profile]);
+  }, [fromWeek, recettesCuisinees, ingredients, profile]);
   const basePersons = Math.max(1, Math.ceil(Number(m.persons(0, 'soir')) || 1));
   const [picked, setPicked] = useState({});
   const [saving, setSaving] = useState(false);

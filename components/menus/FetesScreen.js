@@ -126,12 +126,12 @@ const LigneRecette = memo(function LigneRecette({
 
 function Fete({ fete, onOpenRecipe }) {
   const t = useT();
-  const { recipeById, ingredients, profile, texts, lang } = useMenus();
+  const { recettesCuisinees, ingredients, profile, texts, lang } = useMenus();
   const [tirage, setTirage] = useState(TIRAGES[fete] || 0);
   const [ajout, setAjout] = useState(null);
   // Régimes et allergies du foyer respectés ; le temps maximal de la semaine ne compte pas un jour de fête.
   const sections = useMemo(() => {
-    const toutes = recettesDeFete(fete, (id) => recipeById.get(id));
+    const toutes = recettesDeFete(fete, (id) => recettesCuisinees.get(id));
     const liste = toutes.flatMap((x) => x.recettes);
     const ok = new Set(
       eligibleRecipes({
@@ -149,7 +149,7 @@ function Fete({ fete, onOpenRecipe }) {
         ),
       }))
       .filter((x) => x.recettes.length);
-  }, [fete, recipeById, ingredients, profile, lang]);
+  }, [fete, recettesCuisinees, ingredients, profile, lang]);
   const repas = useMemo(() => repasDeFete(sections, tirage), [sections, tirage]);
   const changeable = sections.some((x) => ROLES_REPAS.includes(x.role) && x.recettes.length > 1);
   const changer = useCallback(() => {
