@@ -39,6 +39,7 @@ export async function resolveCategoryId(slug) {
         const id = c?.id ?? c?.category_id ?? c?.pk;
         if (s != null && id != null) map[String(s).toLowerCase()] = id;
       });
+      if (Object.keys(map).length === 0) return null; // réponse d'erreur : relue au prochain essai
       _categoryIdBySlug = map;
     } catch (e) {
       _categoryIdBySlug = null;

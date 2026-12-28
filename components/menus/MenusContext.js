@@ -1273,7 +1273,11 @@ export function MenusProvider({ children }) {
     for (const h of hist) if (h && h.weekStart === weekStart && hasRecipes(h)) entry = h;
     if (!entry) return null;
     if (cur && cur.weekStart && hasRecipes(cur) && !(await pushHistory(cur))) return null;
-    const next = { ...entry };
+    // Foyer ou allergies changés depuis : mêmes règles que le plan du jour.
+    const next = {
+      ...entry,
+      meals: recomputeCooking(mealsForProfile(entry.meals, profileRef.current)),
+    };
     delete next.savedAt;
     noteEdit();
     await savePlan(next);

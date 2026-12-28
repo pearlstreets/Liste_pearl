@@ -169,8 +169,9 @@ export default function ModaleAdresses({
     const nouvelle = !editionId;
     try {
       const corps = corpsAdresse(form);
-      if (editionId) await updateAddress(editionId, corps);
-      else await createAddress(corps);
+      const r = editionId ? await updateAddress(editionId, corps) : await createAddress(corps);
+      // Refus du serveur (réponse lue, pas d'exception) : le formulaire reste ouvert.
+      if (!r || r.status !== true) throw new Error('adresse');
       if (onRecharger) { try { await onRecharger(); } catch {} }
       if (!vivant.current) return;
       setEnregistrement(false);

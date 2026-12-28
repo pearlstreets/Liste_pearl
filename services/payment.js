@@ -2,7 +2,13 @@
 // Une commande payée (is_paid=True) devient visible dans le dashboard du PRO.
 // Endpoints IDENTIQUES à ceux d'AppUser (flux prod éprouvé). BASE_URL inclut déjà
 // /api/v1, donc les chemins commencent à /users et /payment.
-import { apiGet, apiPost, apiPut, apiDelete, apiJsonWithStatus } from './api';
+import { apiGet, apiPost, apiPut, apiDeleteWithStatus, apiJsonWithStatus } from './api';
+
+// Message du serveur s'il y en a un, sinon vide (l'écran met le sien).
+const texteErreur = (d) => {
+  const m = d && (d.message || d.error || d.detail);
+  return typeof m === 'string' ? m : '';
+};
 
 // ===== Cartes enregistrées (UserSaveCard) — mêmes endpoints qu'AppUser =====
 // Une carte = { id, stripe_payment_method_id, brand, last4, exp_month, exp_year }.
@@ -11,6 +17,9 @@ import { apiGet, apiPost, apiPut, apiDelete, apiJsonWithStatus } from './api';
 export async function getSavedCardsApi() {
   const data = await apiGet('/payment/user/saved-cards/');
   if (Array.isArray(data)) return data;
+  // Refus du serveur : jamais pris pour « aucune carte ».
+  if (data && (data.success === false || data.status === false || data.error || data.detail))
+    throw new Error(texteErreur(data));
   if (data && Array.isArray(data.data)) return data.data;
   if (data && Array.isArray(data.results)) return data.results;
   if (data && Array.isArray(data.cards)) return data.cards;
@@ -24,8 +33,10 @@ export function saveCardApi(stripePaymentMethodId) {
 }
 
 // Supprime une carte enregistrée (détache de Stripe + retire la ligne).
-export function deleteSavedCardApi(cardId) {
-  return apiDelete(`/payment/user/saved-cards/${cardId}/`);
+export async function deleteSavedCardApi(cardId) {
+  const r = await apiDeleteWithStatus(`/payment/user/saved-cards/${cardId}/`);
+  if (!r.ok) throw new Error(texteErreur(r.data));
+  return r.data;
 }
 
 // 1) Ajoute un produit au panier serveur du user.

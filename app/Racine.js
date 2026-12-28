@@ -14,7 +14,8 @@ import { getSecureItem } from "../services/secureStorage";
 
 import i18nApi, { CLE_ONGLET_APRES_RECHARGEMENT } from '../i18n';
 import { useTranslation } from 'react-i18next';
-import { DeviceEventEmitter, AppState } from 'react-native';
+import { DeviceEventEmitter, AppState, Platform } from 'react-native';
+import { DELAI_FERMETURE } from '../lib/useFenetreLibre';
 // Modal de react-native, sauf sur l'ecran deplie d'un pliable Android :
 // liste a gauche, page ouverte a droite (voir le fichier).
 import Modal, { DeuxEcrans, AuMilieu } from '../components/DeuxEcrans';
@@ -303,14 +304,43 @@ export default function App() {
   // Séance de muscu reprise au lancement seulement, pas à chaque arbre redessiné (changement de mode).
   const navPreteUneFois = React.useRef(false);
 
+  // Fenêtre de connexion. iOS n'affiche jamais une fenêtre ouverte pendant qu'une autre se referme, et la
+  // croit ouverte : `apresFermeture` attend la fin de l'autre ; jamais affichée, elle est remontée à la
+  // demande suivante.
+  const [authNumero, setAuthNumero] = React.useState(0);
+  const [authPrevue, setAuthPrevue] = React.useState(false);
+  const authEtat = React.useRef({ visible: false, montree: false, depuis: 0, minuteur: null });
+  React.useEffect(() => {
+    authEtat.current.visible = authVisible;
+    // Sur tablette, « affichée » est noté avant cet effet : effacé à la fermeture seulement.
+    if (!authVisible) authEtat.current.montree = false;
+    else authEtat.current.depuis = Date.now();
+  }, [authVisible]);
+  const ouvrirAuth = React.useCallback((signup, apresFermeture) => {
+    const e = authEtat.current;
+    if (e.minuteur) clearTimeout(e.minuteur);
+    e.minuteur = null;
+    const ouvrir = () => {
+      e.minuteur = null;
+      setAuthPrevue(false);
+      oublierModeAuth();
+      setAuthSignup(signup);
+      if (e.visible && !e.montree && Date.now() - e.depuis > 1500) setAuthNumero((n) => n + 1);
+      setAuthVisible(true);
+    };
+    if (apresFermeture && Platform.OS === 'ios') {
+      setAuthPrevue(true);
+      e.minuteur = setTimeout(ouvrir, DELAI_FERMETURE + 100);
+    } else ouvrir();
+  }, []);
+  React.useEffect(() => () => { if (authEtat.current.minuteur) clearTimeout(authEtat.current.minuteur); }, []);
+
   React.useEffect(() => {
     const sub = DeviceEventEmitter.addListener('OPEN_AUTH', (params) => {
-      oublierModeAuth();
-      setAuthSignup(params && params.signup === true);
-      setAuthVisible(true);
+      ouvrirAuth(!!params && params.signup === true);
     });
     return () => sub.remove();
-  }, []);
+  }, [ouvrirAuth]);
 
   // Session expirée (jetons refusés par le serveur, services/api.js) : retour à l'état non connecté
   // et connexion proposée. Les données locales ne sont pas effacées, seuls les droits Pearl One sont oubliés.
@@ -320,13 +350,12 @@ export default function App() {
       sessionExpiree.current = true;
       oublierPearlOne();
       setIsAuth(false);
-      oublierModeAuth();
-      setAuthSignup(false);
-      setAuthVisible(true);
+      // Les fenêtres du compte (Profil) se ferment avec la session : la connexion s'ouvre après elles.
+      ouvrirAuth(false, true);
       Alert.alert(i18nApi.t('auth.sessionExpiree', { defaultValue: 'Votre session a expiré, reconnectez-vous.' }));
     });
     return () => sub.remove();
-  }, []);
+  }, [ouvrirAuth]);
 
   // Connexion avec l'app Pearl Streets : même suite que la connexion par
   // e-mail (onLogin). Erreur sans bouton visible pour l'afficher : alerte.
@@ -539,7 +568,7 @@ export default function App() {
       </NavigationContainer>
       </FiletErreur>
       </MargesCotes>
-      <Modal figer visible={authVisible} animationType="slide" onRequestClose={() => {
+      <Modal key={authNumero} figer visible={authVisible} animationType="slide" onShow={() => { authEtat.current.montree = true; }} onRequestClose={() => {
         if (authRetour.current && authRetour.current()) return;
         oublierModeAuth(); setAuthVisible(false);
       }}>
@@ -552,8 +581,8 @@ export default function App() {
       </Modal>
       {/* Sans compte, au premier lancement : « Continuer avec Pearl Streets » (components/auth/PopupPearlStreets.js). */}
       <PopupPearlStreets
-        actif={isAuth === false && !authVisible}
-        onEmail={() => { oublierModeAuth(); setAuthSignup(false); setAuthVisible(true); }}
+        actif={isAuth === false && !authVisible && !authPrevue}
+        onEmail={() => ouvrirAuth(false, true)}
       />
       </DeuxEcrans>
       {/* Hors connexion : bandeau discret en haut, sous la barre d'état (lib/natif/reseau.js). */}

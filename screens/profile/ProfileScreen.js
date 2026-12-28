@@ -241,7 +241,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   React.useEffect(() => {
     dernierChargement.current = 0;
     if (isAuth) chargerTout({ force: true });
-    else { setProfilConnu(false); setErreurProfil(false); }
+    // Session finie : ses fenêtres se ferment, sinon celle de connexion ne s'affiche pas (iOS).
+    else { setProfilConnu(false); setErreurProfil(false); fermerFeuille(); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuth]);
 

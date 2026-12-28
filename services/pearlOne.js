@@ -102,7 +102,9 @@ export async function lireDroitsPearlOne({ forcer = false } = {}) {
       return { ...DROITS_GRATUIT };
     }
     const res = await apiGet('/users/pearl-one/status/');
-    const droits = droitsDepuisStatut(res && res.data);
+    // Réponse d'erreur du serveur : ce n'est pas « gratuit », les derniers droits connus restent.
+    if (!res || !res.data || typeof res.data.is_member !== 'boolean') throw new Error('statut');
+    const droits = droitsDepuisStatut(res.data);
     if (sess !== session) return { ...DROITS_GRATUIT };
     await ecrireCache(droits);
     return droits;

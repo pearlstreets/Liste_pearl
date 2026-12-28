@@ -22,6 +22,7 @@ import { loadListItems, DEFAULT_LIST_ID } from '../lib/listStore';
 import { reconcilierListes } from '../lib/listesCompte';
 import { reconcilierFavoris, viderFavoris } from '../lib/favorisCompte';
 import { lireFile } from '../lib/fileEnvois';
+import { preparerCompte, PREFIXE_ARCHIVE } from '../lib/changementCompte';
 import { KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from '../lib/constants';
 import { setSecureItem, removeSecureItem, removeSecureItems, SECURE_KEYS } from './secureStorage';
 import { flushMenusSync, resetMenusSyncSession, requestMenusSync } from './menusSync';
@@ -63,6 +64,18 @@ function paysAppareil() {
   }
 }
 
+// Téléphone plein : les données du compte précédent n'ont pas pu être mises de côté. Aucune session n'est
+// ouverte, sinon elles partiraient sur le nouveau compte (message traduit : screens/auth/validation.js).
+const REFUS_STOCKAGE = { success: false, message: 'stockage_plein' };
+async function comptePret(id) {
+  try {
+    await preparerCompte(id);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // Inscription par e-mail, comme la fenêtre « Se connecter » de l'app client :
 // adresse + mot de passe seulement (`inscription_fenetre`), pseudo automatique.
 // Le compte est créé dans la base Pearl Streets, partagé avec l'app et le site.
@@ -94,8 +107,10 @@ export async function inscrireParEmail({ email, password, termCondition, langue 
   }
 
   if (data.status && data.access_token) {
-    await saveTokens(data.access_token, data.refresh_token);
     const user = data.user || {};
+    // Avant les jetons : les données d'un autre compte ne doivent jamais partir sur celui-ci.
+    if (!(await comptePret(user.id))) return REFUS_STOCKAGE;
+    await saveTokens(data.access_token, data.refresh_token);
     const authData = {
       id: user.id,
       username: user.username,
@@ -146,8 +161,10 @@ export async function loginUser(identifier, password) {
 // Pearl Streets (même réponse serveur : jetons + `user`).
 export async function finaliserConnexion(data) {
   if (data && data.status && data.access_token) {
-    await saveTokens(data.access_token, data.refresh_token);
     const user = data.user || {};
+    // Avant les jetons : les données d'un autre compte ne doivent jamais partir sur celui-ci.
+    if (!(await comptePret(user.id))) return REFUS_STOCKAGE;
+    await saveTokens(data.access_token, data.refresh_token);
     const authData = {
       id: user.id,
       username: user.username,
@@ -247,6 +264,7 @@ const USER_KEYS_TO_EMPTY = [
 const isUserScopedKey = (k) =>
   typeof k === 'string' &&
   (k.startsWith('SG_ITEMS__') || // listes nommées
+    k.startsWith(PREFIXE_ARCHIVE) || // listes d'un compte précédent, mises de côté
     (k.startsWith('USER_') && k.endsWith('_DATA')) || // anciennes copies par compte
     k.startsWith('__SECURE__') ||
     k.startsWith('menus.cuisineEnCours.') || // cuisine en cours, une sauvegarde par recette (KitchenMode)
@@ -551,8 +569,10 @@ export async function registerProfessional({
   const data = await apiUpload('/userprofessional/register/', formData);
 
   if (data.status && data.access_token) {
-    await saveTokens(data.access_token, data.refresh_token);
     const user = data.user || {};
+    // Avant les jetons : les données d'un autre compte ne doivent jamais partir sur celui-ci.
+    if (!(await comptePret(user.id))) return REFUS_STOCKAGE;
+    await saveTokens(data.access_token, data.refresh_token);
     const authData = {
       id: user.id,
       email: user.email || email,
