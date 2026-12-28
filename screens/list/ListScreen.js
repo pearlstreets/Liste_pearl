@@ -864,6 +864,20 @@ export default function ListScreen() {
   useEffect(() => { if (scanCodeOuvert) setScanDejaOuvert(true); }, [scanCodeOuvert]);
   const ajouterArticlesRef = React.useRef(ajouterArticles);
   ajouterArticlesRef.current = ajouterArticles;
+  // Recherche globale (loupe de l'en-tête) : chargée à la première ouverture seulement (elle tire les recettes
+  // et les exercices), puis gardée pour sa fermeture animée.
+  const [rechercheOuverte, setRechercheOuverte] = useState(false);
+  const rechercheRef = React.useRef(null);
+  if (rechercheOuverte && !rechercheRef.current) rechercheRef.current = require('../../components/RechercheGlobale').default;
+  const RechercheGlobale = rechercheRef.current;
+  // Article touché dans la recherche : ajouté à la liste affichée (jamais par le stockage, qu'une écriture
+  // différée ou la synchro de cet écran pourrait recouvrir).
+  const ajouterDepuisRecherche = (nom) => {
+    if (!peutAjouter) return 'partagee';
+    if (!hydrated.current) return 'illisible';
+    ajouterArticles([{ name: nom, qty: 1, unit: 'u' }]);
+    return 'ok';
+  };
   // Produit reconnu : catalogue des boutiques en cache, sinon Open Food Facts, sinon saisie du nom.
   const surCodeBarres = async (code) => {
     let boutiques = peekShops('product_purchase');
@@ -1792,6 +1806,7 @@ export default function ListScreen() {
       onOuvrirListes={() => setFeuilleActive('listes')} onScanner={ouvrirScan} scanBusy={scanBusy}
       onPartage={(activeListId === DEFAULT_LIST_ID || isLoggedIn || activeItems.length > 0) ? () => ouvrirPartage(activeListId === DEFAULT_LIST_ID && isLoggedIn && shareRequests.length === 0) : null}
       onMenu={() => setFeuilleActive('menu')} onAjouter={addFromInput} inputRef={enteteInputRef}
+      onRechercher={() => { Keyboard.dismiss(); setRechercheOuverte(true); }}
       dicteePossible={dicteePossible} langue={langueListe} onDicteeFinie={surDicteeFinie}
       onScanCode={scanCodePossible ? () => setScanCodeOuvert(true) : undefined}
       peutAjouter={peutAjouter} libellePartage={partageEditable ? t('listeAvancee.partageModifiable')
@@ -2000,6 +2015,10 @@ export default function ListScreen() {
       {scanCodePossible && (scanCodeOuvert || scanDejaOuvert) && (
         <ScannerCodeBarres visible={scanCodeOuvert} onClose={() => setScanCodeOuvert(false)} onCode={surCodeBarres} avecQr />
       )}
+
+      {RechercheGlobale ? (
+        <RechercheGlobale visible={rechercheOuverte} onClose={() => setRechercheOuverte(false)} onAjouter={ajouterDepuisRecherche} />
+      ) : null}
 
       {/* Fenêtre unique de Ma Liste : une feuille à la fois. */}
       <Modal visible={feuilleActive !== null} transparent animationType="fade" onRequestClose={retourFeuille} onDismiss={lancerApresFermeture}>

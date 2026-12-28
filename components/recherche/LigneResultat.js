@@ -35,7 +35,7 @@ function LigneResultat({
           </View>
         )}
         <View style={s.textes}>
-          <Text style={s.titre} numberOfLines={1}>
+          <Text style={s.titre} numberOfLines={2}>
             {titre}
           </Text>
           {detail ? (
