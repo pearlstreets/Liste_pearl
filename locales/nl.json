@@ -9077,5 +9077,11 @@
     "ar": "Arabisch",
     "sv": "Zweeds",
     "th": "Thais"
+  },
+  "listeDirect": {
+    "qui": "Wie zorgt hiervoor?",
+    "personne": "Niemand",
+    "moi": "Ik",
+    "confieA": "Toegewezen aan {{nom}}"
   }
 }

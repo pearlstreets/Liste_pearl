@@ -26,7 +26,7 @@ import { openCamera } from "../../utils/openCamera";
 import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
-import { fusionnerArticles, fusionnerSynchro, majusculeInitiale } from "../../lib/fusionListe";
+import { fusionnerArticles, fusionnerSynchro, memeContenuListe, majusculeInitiale } from "../../lib/fusionListe";
 import { reconcilierListes, restaurerListe } from "../../lib/listesCompte";
 import { onMenusRemoteChange } from "../../services/menusRemoteRegistre";
 import { flushMenusSync } from "../../services/menusSync";
@@ -36,7 +36,7 @@ import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { DragWrap } from "../../components/commun/DragWrap";
 import { KEY_ITEMS, KEY_LISTS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED } from "../../lib/constants";
-import { EVENEMENT_PARTAGE, prendrePartageAOuvrir } from "../../services/pushToucher";
+import { EVENEMENT_PARTAGE, EVENEMENT_LISTE_CONFIEE, prendrePartageAOuvrir, listeConfieeAOuvrir, oublierListeConfiee } from "../../services/pushToucher";
 import { useDemandesPartage } from "./DemandesPartage";
 import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER } from '../../app/onglets';
 import SqueletteListe from "../../components/ui/squelettes/SqueletteListe";
@@ -48,6 +48,8 @@ import { messageServeur } from '../../lib/messageServeur';
 import FeuilleListes from "./FeuilleListes";
 import FeuillePartage from "./FeuillePartage";
 import FeuilleEdition from "./FeuilleEdition";
+import { FeuilleConfier } from "./Personnes";
+import { useListeDirecte } from "./useListeDirecte";
 import FeuilleScan from "./FeuilleScan";
 import FeuilleChoixScan from "./FeuilleChoixScan";
 import MenuListe from "./MenuListe";
@@ -80,7 +82,7 @@ import { creerAchetesEffaces, sansAchetes } from './achetesEffaces';
 import {
   articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
-  estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, partageModifiable, MAX_OPS,
+  estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, confier, personnesListe, nomPersonne, partageModifiable, MAX_OPS,
   creerRayonSecours, RAYON_ESSENTIELS, indexArticle, renommerArticle, achetesVisibles, texteListe,
   cleAjout, lotAjouts, listesRecues, origineListeRecue, articlesAComparer,
   opsAjout, reappliquerFile,
@@ -206,6 +208,12 @@ export default function ListScreen() {
   // Mes listes nommées visibles par ces personnes : ids lus sur le compte (null = pas encore lus).
   const [listesPartagees, setListesPartagees] = useState(null);
   const [partageListeOccupe, setPartageListeOccupe] = useState(false);
+  // Personnes de « Ma liste » (moi d'abord), à qui un article peut être confié ; vide sur un ancien serveur.
+  const [membres, setMembres] = useState([]);
+  const noterMembres = React.useCallback((rep) => {
+    const l = personnesListe(rep && rep.data && rep.data.members);
+    setMembres(prev => (JSON.stringify(prev) === JSON.stringify(l) ? prev : l));
+  }, []);
   const [repasPartages, setRepasPartages] = useState(false); // semaine partagée avec elles (réglage des Menus)
   const chargerListesPartagees = async () => {
     loadFamilyShare().then((f) => setRepasPartages(!!(f && f.enabled))).catch(() => {});
@@ -363,7 +371,7 @@ export default function ListScreen() {
       try {
         const tok = await getTokens();
         if (alive) setIsLoggedIn(!!tok);
-        if (!tok) { recuesRef.current = null; effacerListesRecues(); if (alive) { setSharedLists([]); setViewingShareId(null); } return; }
+        if (!tok) { recuesRef.current = null; effacerListesRecues(); maVersionRef.current = null; if (alive) { setSharedLists([]); setViewingShareId(null); setMembres([]); setGranted({ accepted: [], pending: [], count: 0 }); } return; }
         // Connexion faite depuis un autre écran : « Ma liste » du serveur est lue
         // avant tout envoi (reprendreMaListe).
         if (alive && hydrated.current && !serveurLuRef.current) reprendreMaListe();
@@ -397,16 +405,22 @@ export default function ListScreen() {
   // Opérations de listes reçues gardées hors connexion (lib/fileEnvois.js) : tant qu'il en reste, les
   // nouvelles passent derrière elles (ordre gardé) et l'affichage immédiat n'est pas écrasé.
   const opsEnAttenteRef = React.useRef(false);
+  // Numéro de la dernière modification faite ici : une lecture partie avant elle est ignorée.
+  const numeroOpsRef = React.useRef(0);
+  // false : réponse ignorée ou illisible, à relire.
   const rafraichirPartages = React.useCallback(async () => {
     try {
+      const numero = numeroOpsRef.current;
       const res = await getSharedWithMe();
-      if (opsPartageEnCoursRef.current > 0 || opsEnAttenteRef.current) return;
+      if (opsPartageEnCoursRef.current > 0 || opsEnAttenteRef.current || numero !== numeroOpsRef.current) return false;
       if (res && res.status) {
         const lists = res.data?.lists || [];
         garderRecues(lists);
         setSharedLists(prev => (JSON.stringify(prev) === JSON.stringify(lists) ? prev : lists));
+        return true;
       }
     } catch {}
+    return false;
   }, [garderRecues]);
   useEffect(() => {
     if (!ecranVisible || !isLoggedIn) return undefined;
@@ -429,6 +443,33 @@ export default function ListScreen() {
     const sub = AppState.addEventListener('change', (e) => { etat = e; });
     return () => { clearInterval(iv); sub.remove(); };
   }, [ecranVisible, isLoggedIn, rafraichirPartages]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Liste en direct : ce que les autres cochent, ajoutent ou se confient apparaît en 3 s environ.
+  // Dernière version de « Ma liste » lue ou écrite ici (null = pas encore lue).
+  const maVersionRef = React.useRef(null);
+  const noterMaVersion = (rep) => { const v = lireVersion(rep); if (v !== undefined) maVersionRef.current = v; };
+  useListeDirecte(ecranVisible && isLoggedIn && (sharedLists.length > 0 || granted.accepted.length > 0), {
+    occupe: () => opsPartageEnCoursRef.current > 0 || opsEnAttenteRef.current,
+    lireConnu: () => ({ mine: serveurLuRef.current && activeListIdRef.current === DEFAULT_LIST_ID ? maVersionRef.current : null, listes: recuesRef.current || [] }),
+    onMaListe: () => synchroRef.current(),
+    onRecues: rafraichirPartages,
+    onAcces: () => { rechargerAcces(); synchroRef.current(); },
+  });
+
+  // Notification « un article vous est confié » touchée : la liste de cette personne s'ouvre dès qu'elle est lue.
+  const ouvrirListeConfiee = React.useCallback(() => {
+    const owner = listeConfieeAOuvrir();
+    if (owner == null) return;
+    const l = (recuesRef.current || []).find(x => x && x.owner && String(x.owner.id) === owner);
+    if (!l) return;
+    oublierListeConfiee();
+    setViewingShareId(l.share_id);
+  }, []);
+  useEffect(() => { if (ecranVisible) ouvrirListeConfiee(); }, [ecranVisible, sharedLists, ouvrirListeConfiee]);
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener(EVENEMENT_LISTE_CONFIEE, ouvrirListeConfiee);
+    return () => sub.remove();
+  }, [ouvrirListeConfiee]);
 
   // Fenêtre « Partage de listes » refermée : une liste acceptée apparaît tout de suite.
   const demandesOuvertes = partage.shareRequestsVisible;
@@ -526,13 +567,17 @@ export default function ListScreen() {
       // Liste modifiée ou changée pendant la lecture : refaite juste après.
       if (activeListIdRef.current !== DEFAULT_LIST_ID) return;
       if (itemsRef.current !== instantane) { synchroARefaireRef.current = true; return; }
+      noterMembres(r);
+      noterMaVersion(r);
       const base = await loadSyncBase();
       let fusion = fusionnerSynchro(instantane, srv, base);
-      if (JSON.stringify(fusion) !== JSON.stringify(srv)) {
+      let vueServeur = srv;
+      if (!memeContenuListe(fusion, srv)) {
         setEtatSynchro('envoi');
         let env = await syncMyList(fusion, '', lireVersion(r));
         for (let essai = 0; essai < 2 && estConflitVersion(env); essai += 1) {
-          fusion = fusionConflit(fusion, env.data.items);
+          fusion = fusionConflit(fusion, env.data.items, vueServeur);
+          vueServeur = env.data.items;
           env = await syncMyList(fusion, '', lireVersion(env));
         }
         // Encore en conflit (liste modifiée en même temps ailleurs) : en attente, nouvel essai dans 5 s.
@@ -544,6 +589,7 @@ export default function ListScreen() {
         }
         // Envoi refusé : noté en attente, refait au retour du réseau ou au prochain rafraîchissement.
         if (!env || env.status === false) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; }
+        noterMaVersion(env);
       }
       await saveSyncBase(fusion);
       setEtatSynchro('ok');
@@ -579,6 +625,9 @@ export default function ListScreen() {
       if (!encore.ok) return;
       const base = await loadSyncBase();
       let fusion = fusionnerSynchro(encore.items, srv, base);
+      let vueServeur = srv;
+      noterMembres(r);
+      noterMaVersion(r);
       // Résultat écrit sur l'appareil et à l'écran ; `avant` : la version dont il part.
       const poser = async (avant) => {
         const payload = JSON.stringify(fusion);
@@ -598,17 +647,19 @@ export default function ListScreen() {
         }
       };
       await poser(encore.items);
-      if (JSON.stringify(fusion) !== JSON.stringify(srv)) {
+      if (!memeContenuListe(fusion, srv)) {
         const envoyee = fusion;
         let env = await syncMyList(fusion, '', lireVersion(r));
         for (let essai = 0; essai < 2 && estConflitVersion(env); essai += 1) {
-          fusion = fusionConflit(fusion, env.data.items);
+          fusion = fusionConflit(fusion, env.data.items, vueServeur);
+          vueServeur = env.data.items;
           env = await syncMyList(fusion, '', lireVersion(env));
         }
         // Modifiée ailleurs en même temps : en attente, la reprise est refaite.
         if (estConflitVersion(env)) { setEtatSynchro('attente'); noterSynchroEnAttente(); return; }
         // Envoi refusé : noté en attente, la reprise est refaite (retour du réseau, rafraîchissement, focus).
         if (!env || env.status === false) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; }
+        noterMaVersion(env);
         await poser(envoyee); // ajouts venus du compte pendant un conflit
       }
       await saveSyncBase(fusion);
@@ -1145,6 +1196,7 @@ export default function ListScreen() {
     }
     const shareId = String(liste.share_id);
     const lot = ops;
+    numeroOpsRef.current += 1;
     const majListe = (fn) => setSharedLists(prev => prev.map(x => (String(x.share_id) === shareId ? fn(x) : x)));
     majListe(x => ({ ...x, items: appliquerOps(x.items, lot) }));
     // Des opérations attendent déjà le réseau : celle-ci passe derrière elles, dans l'ordre.
@@ -1217,6 +1269,7 @@ export default function ListScreen() {
     const q = Math.max(1, Number(qty) || 1);
     const shareId = String(liste.share_id);
     const op = { op: 'qty', name: item.name, qty: q };
+    numeroOpsRef.current += 1;
     setSharedLists(prev => prev.map(x => (String(x.share_id) === shareId ? { ...x, items: appliquerOps(x.items, [op]) } : x)));
     const cle = shareId + '|' + nomNormalise(item.name);
     const enCours = qtePartageRef.current.get(cle);
@@ -1241,10 +1294,28 @@ export default function ListScreen() {
         envoyerOpsPartage([
           { op: 'add', item: { name: item.name, qty: Number(item.qty) || 1, unit: item.unit || 'u' } },
           ...(item.crossed ? [{ op: 'toggle', name: item.name, crossed: true }] : []),
+          ...(item.assigne != null && liste.members ? [{ op: 'assign', name: item.name, to: item.assigne }] : []),
         ], liste);
       },
     });
   };
+
+  // Personnes de la liste affichée : « Ma liste » partagée, ou liste reçue modifiable. Vide ailleurs.
+  const personnes = useMemo(() => {
+    if (partageEditable) return personnesListe(activeShared.members);
+    return !readOnly && isLoggedIn && activeListId === DEFAULT_LIST_ID ? membres : [];
+  }, [partageEditable, activeShared, readOnly, isLoggedIn, activeListId, membres]);
+  const moi = personnes.length === 0 ? null : partageEditable ? activeShared.me : personnes[0].id;
+  const personneDe = (item) => (item.assigne == null ? undefined : personnes.find(m => m.id === item.assigne));
+  const libelleConfie = (m) => (m ? t('listeDirect.confieA', { nom: m.id === moi ? t('listeDirect.moi') : nomPersonne(m) }) : undefined);
+  const confierArticle = (id, qui) => setItems(prev => prev.map(it => (it && it.id === id && (it.assigne ?? null) !== qui ? confier(it, qui) : it)));
+  // Liste reçue : l'appui sur le nom d'un article ouvre « Qui s'en occupe ? ».
+  const [aConfier, setAConfier] = useState(null);
+  const ouvrirConfier = React.useCallback((it) => { if (it) { setAConfier(it); setFeuilleActive('confier'); } }, []);
+  // Liste retirée ou quittée pendant le choix : feuille fermée.
+  useEffect(() => {
+    if (feuilleActive === 'confier' && (!partageEditable || personnes.length === 0)) setFeuilleActive(null);
+  }, [feuilleActive, partageEditable, personnes]);
 
   // Les articles barrés descendent TOUJOURS en bas de liste, sans perdre leur
   // ordre relatif (tri stable) ni celui des articles restants. L'ordre manuel
@@ -1460,7 +1531,7 @@ export default function ListScreen() {
 
   const openEdit = React.useCallback((it, focusQte) => {
     if (!it) return;
-    editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit };
+    editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit, assigne: it.assigne ?? null };
     setEditId(it.id); setEditText(nomAffiche(it, langueListe)); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
   }, [langueListe]);
   const closeEdit = () => { setFeuilleActive(null); setEditText(""); };
@@ -1471,7 +1542,7 @@ export default function ListScreen() {
   }, [feuilleActive, editItem]);
   const annulerEdit = () => {
     const o = editOrigRef.current;
-    if (o) setItems(prev => prev.map(it => (it && it.id === o.id && (it.qty !== o.qty || it.unit !== o.unit) ? { ...it, qty: o.qty, unit: o.unit } : it)));
+    if (o) setItems(prev => prev.map(it => (it && it.id === o.id && (it.qty !== o.qty || it.unit !== o.unit || (it.assigne ?? null) !== o.assigne) ? confier({ ...it, qty: o.qty, unit: o.unit }, o.assigne) : it)));
     closeEdit();
   };
   const saveEdit = () => {
@@ -1751,11 +1822,13 @@ export default function ListScreen() {
     <LigneAjoutee lot={ajoutsRecents} cle={cleAjout(item)} reduit={mouvementReduit}>{ligneArticle(item, drag)}</LigneAjoutee>
   );
   const ligneArticle = (item, drag) => {
+    const confie = personneDe(item);
     if (partageEditable) {
       // Liste reçue modifiable : cocher, quantité −/+, glisser pour cocher ou supprimer.
       return (
         <LigneGlissable barre={!!item.crossed} onCocher={() => basculerPartage(item)} onSupprimer={() => supprimerPartage(item)} {...libellesGlisser}>
-          <LigneArticle item={item} readOnly={false} modeSelection={false} selectionne={false}
+          <LigneArticle item={item} confie={confie} libelleConfie={libelleConfie(confie)}
+            onOpenEdit={personnes.length > 0 ? ouvrirConfier : undefined} libelleNom={t('listeDirect.qui')} readOnly={false} modeSelection={false} selectionne={false}
             t={t} langue={langueListe} tMenus={tMenus} optsPaquet={optsPaquet}
             onToggleCrossed={(id, it) => { vibrerCoche(!!it.crossed, basculerPartage(it)); }} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
         </LigneGlissable>
@@ -1764,7 +1837,7 @@ export default function ListScreen() {
     return (
       <LigneGlissable enabled={!readOnly && !modeSelection} barre={!!item.crossed}
         onCocher={() => { const son = noterCoche((x) => x.id === item.id); toggleCrossed(item.id); return son; }} onSupprimer={() => supprimerLigne(item.id)} {...libellesGlisser}>
-        <LigneArticle item={item} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
+        <LigneArticle item={item} confie={confie} libelleConfie={libelleConfie(confie)} drag={drag} readOnly={readOnly} modeSelection={modeSelection} selectionne={modeSelection && selection.has(item.id)}
           t={t} langue={langueListe} tMenus={tMenus} optsPaquet={optsPaquet}
           onToggleSelected={toggleSelected} onOpenEdit={openEdit} onToggleCrossed={cocherLigne} onQte={changerQteLigne} />
       </LigneGlissable>
@@ -1934,7 +2007,18 @@ export default function ListScreen() {
         <FeuilleEdition t={t} item={editItem} focusQuantite={editFocusQte} editText={editText} setEditText={setEditText} editInputRef={editInputRef}
           closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
           onMinus={onMinus} onPlus={onPlus} setQty={setQty} setUnit={setUnit}
-          dicteePossible={dicteePossible} langue={langueListe} />
+          dicteePossible={dicteePossible} langue={langueListe} personnes={personnes} moi={moi} onConfier={confierArticle} />
+      );
+    }
+    if (f === 'confier' && aConfier) {
+      const actuel = sourceItems.find(it => it && nomNormalise(it.name) === nomNormalise(aConfier.name)) || aConfier;
+      return (
+        <FeuilleConfier t={t} nom={nomAffiche(aConfier, langueListe)} personnes={personnes} moi={moi} choisie={actuel.assigne ?? null}
+          onFermer={fermerFeuille}
+          onChoisir={(qui) => {
+            if ((actuel.assigne ?? null) !== qui) envoyerOpsPartage([{ op: 'assign', name: actuel.name, to: qui }]);
+            fermerFeuille();
+          }} />
       );
     }
     if (f === 'choixScan') {

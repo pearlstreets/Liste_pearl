@@ -4,7 +4,7 @@
 // Aucune dépendance React : testées dans __tests__/liste-avancee.test.js et list-logique.test.js.
 import { normaliserTexte, grouperParRayon } from '../../lib/rayons';
 import { matchProduct } from '../../lib/matchProduct';
-import { majusculeInitiale, nomComparable } from '../../lib/fusionListe';
+import { fusionnerSynchro, majusculeInitiale, nomComparable } from '../../lib/fusionListe';
 import { champsCorrespondance, nomAffiche } from '../../lib/nomArticle';
 import { idListeRecue } from '../../lib/provenanceAchat';
 
@@ -265,8 +265,11 @@ const quandBarre = (it) => Number(it.crossedAt) || 0;
 /**
  * Fusion après un refus 409 : union par nom normalisé. Pour un article présent des deux côtés,
  * la version locale est gardée, sauf l'état barré : le plus récent (crossedAt) gagne.
+ * `avant` : la liste du serveur dont part `local`. Connue, la fusion se fait article par article et
+ * champ par champ (ce que l'autre a supprimé, coché ou confié entre-temps est gardé).
  */
-export function fusionConflit(local, serveur) {
+export function fusionConflit(local, serveur, avant) {
+  if (Array.isArray(avant)) return fusionnerSynchro(local, serveur, avant);
   const L = (Array.isArray(local) ? local : []).filter(estArticle);
   const S = (Array.isArray(serveur) ? serveur : []).filter(estArticle);
   const parNom = new Map();
@@ -318,6 +321,43 @@ export function estConflitVersion(rep) {
 
 export const MAX_OPS = 50;
 
+/** L'article confié à la personne `qui` (identifiant de compte), ou à personne (null). */
+export function confier(item, qui) {
+  const { assigne: _avant, ...reste } = item;
+  return qui == null ? reste : { ...reste, assigne: qui };
+}
+
+/** Personnes à qui un article peut être confié ; vide si le serveur ne le permet pas ou s'il n'y a que moi. */
+export function personnesListe(members) {
+  const l = (Array.isArray(members) ? members : []).filter((m) => m && typeof m === 'object' && m.id != null);
+  return l.length > 1 ? l : [];
+}
+
+/** Nom affiché d'une personne de la liste. */
+export const nomPersonne = (m) => (m && (m.display_name || m.name || m.username)) || '';
+
+/**
+ * Ce qui a changé au serveur d'après la lecture des versions (/users/list-share/versions/).
+ * `connu` : { mine (null = pas encore lue), listes: [{ share_id, version }] }.
+ * Renvoie null si la réponse est illisible.
+ */
+export function changementsDirect(rep, connu) {
+  const d = rep && rep.status !== false ? rep.data : null;
+  if (!d || typeof d.lists !== 'object' || !d.lists || !Number.isFinite(d.mine)) return null;
+  const vues = new Map(
+    (connu.listes || []).filter((l) => l && l.share_id != null).map((l) => [String(l.share_id), Number(l.version) || 0])
+  );
+  const ids = Object.keys(d.lists);
+  return {
+    maListe: connu.mine != null && d.mine !== connu.mine,
+    recues: ids.length !== vues.size || ids.some((id) => vues.get(id) !== d.lists[id]),
+    donnees: Number(d.granted) || 0,
+    partage: ids.length > 0 || Number(d.granted) > 0,
+    intervalle: Number.isFinite(d.interval_ms) ? d.interval_ms : 0,
+    signature: `${d.mine}|${ids.sort().map((id) => `${id}:${d.lists[id]}`).join(',')}`,
+  };
+}
+
 /**
  * Applique des opérations d'édition (contrat /users/list-share/edit/) à des articles, pour
  * l'affichage immédiat avant la réponse du serveur. Renvoie une NOUVELLE liste.
@@ -362,6 +402,9 @@ export function appliquerOps(items, ops, maintenant = Date.now()) {
     } else if (o.op === 'qty') {
       const i = trouver(o.name);
       if (i >= 0) out[i] = { ...out[i], qty: Math.max(1, Number(o.qty) || 1) };
+    } else if (o.op === 'assign') {
+      const i = trouver(o.name);
+      if (i >= 0) out[i] = confier(out[i], o.to);
     }
   }
   return out;

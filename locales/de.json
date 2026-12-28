@@ -9077,5 +9077,11 @@
     "ar": "Arabisch",
     "sv": "Schwedisch",
     "th": "Thailändisch"
+  },
+  "listeDirect": {
+    "qui": "Wer kümmert sich darum?",
+    "personne": "Niemand",
+    "moi": "Ich",
+    "confieA": "Zugeteilt an {{nom}}"
   }
 }

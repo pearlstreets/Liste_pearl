@@ -9083,5 +9083,11 @@
     "ar": "Árabe",
     "sv": "Sueco",
     "th": "Tailandés"
+  },
+  "listeDirect": {
+    "qui": "¿Quién se encarga?",
+    "personne": "Nadie",
+    "moi": "Yo",
+    "confieA": "Asignado a {{nom}}"
   }
 }

@@ -9077,5 +9077,11 @@
     "ar": "Arabic",
     "sv": "Swedish",
     "th": "Thai"
+  },
+  "listeDirect": {
+    "qui": "Who's getting this?",
+    "personne": "No one",
+    "moi": "Me",
+    "confieA": "Assigned to {{nom}}"
   }
 }

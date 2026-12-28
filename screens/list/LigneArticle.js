@@ -8,6 +8,7 @@ import { lstyles } from "../../components/commun/lstyles";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { creerStyles } from "../../components/ui/apparence";
 import { libelleQuantite, quantiteVisible, auMinimum } from "./logiqueListe";
+import { PastillePersonne } from "./Personnes";
 import { usePop, useMouvementReduit, DUREES, SORTIE } from "../../components/ui/anim";
 
 const ZONE = { top: 9, bottom: 9, left: 9, right: 9 };
@@ -30,7 +31,9 @@ const COCHE_RECENTE_MS = 800;
 // `drag` n'est fourni que pour les articles actifs de la liste déplaçable.
 // `onQte(item, sens)` absent = pas de −/+ ; `onOpenEdit` absent = nom non modifiable
 // (liste partagée modifiable : cocher, quantité, glisser seulement).
-function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, langue, t, tMenus, optsPaquet, onToggleSelected, onOpenEdit, onToggleCrossed, onQte }) {
+// `confie` : personne à qui l'article est confié (sa photo ou son initiale avant « − + »),
+// `libelleConfie` : la même chose pour le lecteur d'écran. `libelleNom` : rôle de l'appui sur le nom.
+function LigneArticle({ item, confie, libelleConfie, libelleNom, drag, readOnly, modeSelection, selectionne, langue, t, tMenus, optsPaquet, onToggleSelected, onOpenEdit, onToggleCrossed, onQte }) {
   const isCrossed = !!item.crossed;
   // Nom dans la langue de l'app (essentiels, ingrédients de Menus) ; le nom enregistré ne change pas.
   const nomLangue = nomAffiche(item, langue);
@@ -99,6 +102,7 @@ function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, langue
     );
   }
 
+  const lu = `${paquet.name}, ${qteTexte}${confie && libelleConfie ? `, ${libelleConfie}` : ''}`;
   const minimum = auMinimum(item);
   const pas = (onQte && !isCrossed) ? (
     <View style={styles.pas}>
@@ -130,21 +134,23 @@ function LigneArticle({ item, drag, readOnly, modeSelection, selectionne, langue
 
       {onOpenEdit ? (
         <TouchableOpacity onPress={() => onOpenEdit(item, false)} onLongPress={drag} delayLongPress={220} activeOpacity={0.7} style={{ flex: 1, marginLeft: 12, minHeight: 36, justifyContent: 'center' }}
-          accessibilityRole="button" accessibilityLabel={`${t('listScreen.editItem')}, ${paquet.name}, ${qteTexte}`}>
+          accessibilityRole="button" accessibilityLabel={`${libelleNom || t('listScreen.editItem')}, ${lu}`}>
           {nom}
         </TouchableOpacity>
       ) : (
-        <View style={{ flex: 1, marginLeft: 12, minHeight: 36, justifyContent: 'center' }} accessible accessibilityLabel={`${paquet.name}, ${qteTexte}`}>
+        <View style={{ flex: 1, marginLeft: 12, minHeight: 36, justifyContent: 'center' }} accessible accessibilityLabel={lu}>
           {nom}
         </View>
       )}
 
+      {confie ? <View style={styles.confie}><PastillePersonne personne={confie} petite /></View> : null}
       {pas}
     </Pressable>
   );
 }
 
 const styles = creerStyles(() => ({
+  confie: { marginLeft: 8, flexShrink: 0 },
   pas: { flexDirection: 'row', alignItems: 'center', marginLeft: 8, flexShrink: 0 },
   pasBtn: { width: 32, height: 32, minWidth: 32, borderRadius: 16, flexShrink: 0, backgroundColor: THEME.subtle, alignItems: 'center', justifyContent: 'center' },
   pasBtnOff: { opacity: 0.35 },
