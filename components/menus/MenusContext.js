@@ -54,6 +54,7 @@ import {
   loadMeta,
   setMeta,
   pendingLines,
+  pendingBatchLines,
   envoyerSemaine,
   envoyerRecette,
   retirerInutiles,
@@ -75,6 +76,7 @@ import {
   setStepDone,
   sessionLines,
   linkedMealKeys,
+  batchLinkedMeals,
   setMealsPrepared,
   cleanReminders,
   defaultReminders,
@@ -125,6 +127,8 @@ import {
   loadFridgeDetails,
   loadFridgeWeek,
   saveFridgeWeek,
+  loadCoursesCochees,
+  saveCoursesCochees,
   setFridgeDetail as storeFridgeDetail,
   loadSubstitutions,
   updateSubstitutions as storeUpdateSubstitutions,
@@ -249,6 +253,11 @@ export function MenusProvider({ children }) {
   const [fridgeWeek, setFridgeWeek] = useState(null);
   // Ingrédients remplacés par recette (« Remplacer » de la fiche) : appliqués aux courses de la semaine.
   const [substitutions, setSubstitutions] = useState({});
+  // Recettes telles que le foyer les cuisine : le menu automatique, les échanges et les idées choisissent d'après elles.
+  const indexCuisine = useMemo(
+    () => indexAvecSubstitutions(recipeIndex, substitutions),
+    [recipeIndex, substitutions]
+  );
   // « Je le fais » : { <clé d'ingrédient>: <recette maison> } (lib/menus/faitMaison.js), sur l'appareil.
   const [faitMaison, setFaitMaison] = useState({});
   // Goûts du foyer (lib/menus/gouts.js) : notes, refus, préférences, semaine type. Lus par le générateur.
@@ -316,7 +325,7 @@ export function MenusProvider({ children }) {
     // goûts relus aussi (compte changé, retour d'arrière-plan) : jamais bloquant
     chargerGouts({ force: true }).catch(() => null);
     try {
-      const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs, ca, fd, su, fm, fw] = await Promise.all([
+      const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs, ca, fd, su, fm, fw, cc] = await Promise.all([
         // Fiche « Moi » : sexe et âge encore vides préremplis depuis le compte.
         lireMoiDuCompte().then((compte) => loadProfile({ compte })),
         loadPlan(),
@@ -336,6 +345,7 @@ export function MenusProvider({ children }) {
         loadSubstitutions().catch(() => null),
         loadFaitMaison().catch(() => null),
         loadFridgeWeek().catch(() => null),
+        loadCoursesCochees().catch(() => null),
       ]);
       if (opts.remote && seq !== editSeq.current) return false;
       let plan0 = pl || null;
@@ -346,6 +356,15 @@ export function MenusProvider({ children }) {
           await clearPlan();
           hist = await loadHistory();
           plan0 = null;
+          // Semaine préparée à l'avance pour ce lundi (gardée dans l'historique) : reprise.
+          const lundi = mondayISO();
+          let prete = null;
+          for (const h of arr(hist)) if (h && h.weekStart === lundi && hasRecipes(h)) prete = h;
+          if (prete) {
+            const next = { ...prete, meals: recomputeCooking(mealsForProfile(prete.meals, pr)) };
+            delete next.savedAt;
+            if (await savePlan(next)) plan0 = next;
+          }
         }
       } else if (plan0 && Array.isArray(plan0.meals)) {
         // Portions du foyer actuel (mode, personnes) : Courses, budget et cartes suivent le profil enregistré.
@@ -363,6 +382,14 @@ export function MenusProvider({ children }) {
       setFridgeWeek(fw || null);
       if (su && typeof su === 'object') setSubstitutions(su);
       if (fm && typeof fm === 'object') setFaitMaison(fm);
+      // « Vous avez déjà ? » : autre semaine que celle en mémoire (ou première lecture), ses réponses gardées
+      // ou rien. Même semaine : l'écran fait foi (une réponse en cours d'écriture n'est pas défaite).
+      const semaine = plan0 ? plan0.weekStart : null;
+      if (!planRef.current || planRef.current.weekStart !== semaine) {
+        const gardees = cc && cc.weekStart === semaine ? cc : null;
+        setRemoved(gardees ? gardees.removed : []);
+        setPantryOn(!!gardees && gardees.pantryOn);
+      }
       setMyRecipes(Array.isArray(my) ? my : []);
       remindersRef.current = cleanReminders(rm);
       setReminders(remindersRef.current);
@@ -676,7 +703,7 @@ export function MenusProvider({ children }) {
                   ? lockedFromPlan(cur)
                   : recLocks);
               const gen = generatePlan({
-                recipes: recipeIndex,
+                recipes: indexCuisine,
                 ingredients,
                 profile: planProfile({ fresh: opts.fresh, weekStart }),
                 seed: opts.seed != null ? opts.seed : Math.floor(Math.random() * 1e9),
@@ -701,7 +728,7 @@ export function MenusProvider({ children }) {
                         plan: p,
                         mealKey,
                         free,
-                        recipes: recipeIndex,
+                        recipes: indexCuisine,
                         ingredients,
                         profile: planProfile({ fresh: opts.fresh, weekStart }),
                       })
@@ -750,7 +777,7 @@ export function MenusProvider({ children }) {
           }, 40);
         });
       }),
-    [recipeIndex, ingredients, planProfile]
+    [indexCuisine, ingredients, planProfile]
   );
   generateRef.current = generate;
 
@@ -847,10 +874,6 @@ export function MenusProvider({ children }) {
   }, []);
 
   // Recettes telles qu'elles seront cuisinées (ingrédients remplacés) : l'alerte suit le remplaçant.
-  const indexCuisine = useMemo(
-    () => indexAvecSubstitutions(recipeIndex, substitutions),
-    [recipeIndex, substitutions]
-  );
 
   const swap = useCallback(
     async (mealKey, recipeId, opts = {}) => {
@@ -880,7 +903,7 @@ export function MenusProvider({ children }) {
         mealKey,
         recipeId,
         manual: !!opts.manual,
-        recipes: recipeIndex,
+        recipes: indexCuisine,
         ingredients,
         profile: planProfile(),
         seed: Math.floor(Math.random() * 1e9),
@@ -892,7 +915,7 @@ export function MenusProvider({ children }) {
       await persist(carryGuests(cur, carrySides(cur, next), planProfile()));
       return { misDeCote };
     },
-    [recipeIndex, indexCuisine, ingredients, planProfile, persist]
+    [indexCuisine, ingredients, planProfile, persist]
   );
 
   /** « Annuler » après un « Changer » : le plat remplacé retrouve son état d'avant (aucun refus de plus). */
@@ -965,14 +988,14 @@ export function MenusProvider({ children }) {
     const next = replaceMeals({
       plan: cur,
       keys: bad.map((b) => b.key),
-      recipes: recipeIndex,
+      recipes: indexCuisine,
       ingredients,
       profile: planProfile(),
       seed: Math.floor(Math.random() * 1e9),
     });
     await persist(carryGuests(cur, carrySides(cur, next), planProfile()));
     return bad.length;
-  }, [recipeIndex, indexCuisine, ingredients, texts, planProfile, persist]);
+  }, [indexCuisine, ingredients, texts, planProfile, persist]);
 
   /**
    * Reprise après une absence (« Reprendre à partir d'aujourd'hui ») : seuls les jours qui restent sont
@@ -1010,7 +1033,7 @@ export function MenusProvider({ children }) {
         const rep = replaceMeals({
           plan: cur,
           keys,
-          recipes: recipeIndex,
+          recipes: indexCuisine,
           ingredients,
           profile: planProfile(),
           seed: Math.floor(Math.random() * 1e9),
@@ -1020,7 +1043,7 @@ export function MenusProvider({ children }) {
       await persist({ ...next, ...(cur.express ? { express: cur.express } : {}), repriseDu: today });
       return keys.length;
     },
-    [generate, persist, recipeIndex, ingredients, planProfile]
+    [generate, persist, indexCuisine, ingredients, planProfile]
   );
 
   /**
@@ -1064,13 +1087,13 @@ export function MenusProvider({ children }) {
         plan: cur,
         mealKey,
         free,
-        recipes: recipeIndex,
+        recipes: indexCuisine,
         ingredients,
         profile: planProfile(),
       });
       await persist(carryGuests(cur, carrySides(cur, next), planProfile()));
     },
-    [recipeIndex, ingredients, planProfile, persist]
+    [indexCuisine, ingredients, planProfile, persist]
   );
 
   /** Qui mange ce repas : ids de personnes (profile.members) ou, sans personnes, un nombre. Persisté et synchronisé. */
@@ -1087,7 +1110,7 @@ export function MenusProvider({ children }) {
         mealKey,
         eaters: g.eaters,
         heads: g.heads,
-        recipes: recipeIndex,
+        recipes: indexCuisine,
         ingredients,
       });
       await persist(next);
@@ -1113,7 +1136,7 @@ export function MenusProvider({ children }) {
         /* semaine type inchangée */
       }
     },
-    [planProfile, persist, recipeIndex, ingredients]
+    [planProfile, persist, indexCuisine, ingredients]
   );
 
   /** Semaine type : pose ou efface (null) les convives et/ou le repas gardé d'un moment (« 1-soir »). */
@@ -1159,16 +1182,16 @@ export function MenusProvider({ children }) {
       if (!dataReady || !recipe) return [];
       const used = planSideIds(planRef.current);
       const prof = planProfile();
-      let out = sideCandidates(recipeIndex, ingredients, prof, {
+      let out = sideCandidates(indexCuisine, ingredients, prof, {
         forId: recipe.id,
         exclude: used,
         n,
       });
       if (out.length < 2)
-        out = sideCandidates(recipeIndex, ingredients, prof, { forId: recipe.id, n });
+        out = sideCandidates(indexCuisine, ingredients, prof, { forId: recipe.id, n });
       return out;
     },
-    [dataReady, recipeIndex, ingredients, planProfile]
+    [dataReady, indexCuisine, ingredients, planProfile]
   );
 
   /**
@@ -1188,7 +1211,7 @@ export function MenusProvider({ children }) {
         const ideas = slotIdeas({
           plan: cur,
           mealKey,
-          recipes: recipeIndex,
+          recipes: indexCuisine,
           ingredients,
           profile: prof,
           n,
@@ -1198,9 +1221,9 @@ export function MenusProvider({ children }) {
       }
       const used = new Set(((cur && cur.meals) || []).map((m) => m.recipeId).filter(Boolean));
       // Catalogue généré : tirage par réservoir sur les colonnes, aucune copie du catalogue.
-      if (catalogActive(recipeIndex))
+      if (catalogActive(indexCuisine))
         return prefererFrigo(
-          sampleMains(eligibleCatalog(recipeIndex, ingredients, prof), {
+          sampleMains(eligibleCatalog(indexCuisine, ingredients, prof), {
             // tirage plus large avec un frigo : ceux qui l'utilisent passent devant
             n: arr(fridgeRef.current).length ? n * 4 : n,
             exclude: used,
@@ -1209,7 +1232,7 @@ export function MenusProvider({ children }) {
           fridgeRef.current,
           n
         );
-      const { mains } = eligibleRecipes({ recipes: recipeIndex, ingredients, profile: prof });
+      const { mains } = eligibleRecipes({ recipes: indexCuisine, ingredients, profile: prof });
       let pool = mains.filter((r) => !used.has(r.id));
       const seasonal = pool.filter((r) => inSeason(r, prof.month));
       if (seasonal.length >= n) pool = seasonal;
@@ -1220,7 +1243,7 @@ export function MenusProvider({ children }) {
       }
       return prefererFrigo(a, fridgeRef.current, n);
     },
-    [recipeIndex, ingredients, planProfile]
+    [indexCuisine, ingredients, planProfile]
   );
 
   const refaire = useCallback(
@@ -1518,13 +1541,13 @@ export function MenusProvider({ children }) {
     (meal) => {
       try {
         if (!meal || !meal.recipeId) return [];
-        const r = recipeIndex.get(meal.recipeId);
+        const r = indexCuisine.get(meal.recipeId);
         return r ? raisonsRepas(r, { meal, plan: planRef.current, gouts: goutsRef.current }) : [];
       } catch {
         return [];
       }
     },
-    [recipeIndex]
+    [indexCuisine]
   );
 
   const forget = useCallback(() => {
@@ -1553,6 +1576,7 @@ export function MenusProvider({ children }) {
     setBatch(null);
     setOnboarded(false);
     setRemoved([]);
+    setPantryOn(false);
     setDirty(false);
   }, []);
 
@@ -1590,7 +1614,7 @@ export function MenusProvider({ children }) {
           setTimeout(() => {
             try {
               const plan = generatePlan({
-                recipes: recipeIndex,
+                recipes: indexCuisine,
                 ingredients,
                 profile: expressProfileOf(req),
                 seed: Math.floor(Math.random() * 1e9),
@@ -1603,7 +1627,7 @@ export function MenusProvider({ children }) {
           }, 40);
         });
       }),
-    [recipeIndex, ingredients, expressProfileOf]
+    [indexCuisine, ingredients, expressProfileOf]
   );
 
   /** « Remplacer » : une autre recette pour ce repas du brouillon, portions gardées. */
@@ -1614,7 +1638,7 @@ export function MenusProvider({ children }) {
         const next = swapMeal({
           plan: draft,
           mealKey,
-          recipes: recipeIndex,
+          recipes: indexCuisine,
           ingredients,
           profile: prof,
           seed: Math.floor(Math.random() * 1e9),
@@ -1624,7 +1648,7 @@ export function MenusProvider({ children }) {
         return draft;
       }
     },
-    [recipeIndex, ingredients, expressProfileOf]
+    [indexCuisine, ingredients, expressProfileOf]
   );
 
   /** Portions d'un repas du brouillon (sans personnes détaillées dans le profil). */
@@ -1635,10 +1659,10 @@ export function MenusProvider({ children }) {
         profile: expressProfileOf(req),
         mealKey,
         heads,
-        recipes: recipeIndex,
+        recipes: indexCuisine,
         ingredients,
       }),
-    [expressProfileOf, recipeIndex, ingredients]
+    [expressProfileOf, indexCuisine, ingredients]
   );
 
   const expressDrop = useCallback((draft, mealKey) => dropDraftMeal(draft, mealKey), []);
@@ -1652,7 +1676,7 @@ export function MenusProvider({ children }) {
       try {
         const sh = buildShoppingList({
           plan: draft,
-          recipes: recipeIndex,
+          recipes: indexCuisine,
           ingredients,
           profile: profileRef.current,
           includePantry: true,
@@ -1670,7 +1694,7 @@ export function MenusProvider({ children }) {
         return [];
       }
     },
-    [recipeIndex, ingredients, faitMaison]
+    [indexCuisine, ingredients, faitMaison]
   );
 
   /**
@@ -1724,6 +1748,11 @@ export function MenusProvider({ children }) {
       clearTimeout(id);
     };
   }, [jour]);
+  // App restée en mémoire d'une semaine à l'autre : l'ancienne est archivée comme à l'ouverture.
+  useEffect(() => {
+    const p = planRef.current;
+    if (p && isPastWeek(p.weekStart)) load({ remote: true });
+  }, [jour, load]);
   const planWeek = (plan && plan.weekStart) || null;
   const depuisCourses = useMemo(
     () => (planWeek && jour ? depuisAujourdhui(planWeek) : 0),
@@ -1829,6 +1858,12 @@ export function MenusProvider({ children }) {
     (key) => setRemoved((r) => (r.includes(key) ? r.filter((k) => k !== key) : [...r, key])),
     []
   );
+
+  // Réponses « déjà chez vous » gardées avec leur semaine : relues si l'app est fermée avant les courses.
+  useEffect(() => {
+    if (ready && planWeek)
+      saveCoursesCochees({ weekStart: planWeek, removed, pantryOn }).catch(() => null);
+  }, [ready, planWeek, removed, pantryOn]);
 
   const activeLines = useMemo(
     () => (shopping ? shopping.lines.filter((l) => !removedSet.has(l.key)) : []),
@@ -2062,7 +2097,24 @@ export function MenusProvider({ children }) {
       const matchOf = (l) => ingredientQueries(l.key, getTexts('fr').ingredientName(l.key));
       const linked = linkedMealKeys(planRef.current, cur).length > 0;
       const week = (planRef.current && planRef.current.weekStart) || null;
-      const lines = linked ? await pendingLines(id, all, nameOf, week) : all;
+      const recettes = indexAvecSubstitutions(recipeIndex, substitutions);
+      // Seule la part déjà partie pour les repas liés est déduite : les autres plats de la semaine ne la couvrent pas.
+      const lines = linked
+        ? await pendingBatchLines(
+            id,
+            all,
+            buildShoppingList({
+              plan: { meals: batchLinkedMeals(planRef.current, cur) },
+              recipes: recettes,
+              ingredients,
+              profile: profileRef.current,
+              faitMaison,
+              fitNeeds: true,
+            }).lines,
+            nameOf,
+            week
+          )
+        : all;
       if (lines.length === 0) {
         await setBatchPrepared(true);
         return { status: 'already', count: 0, listId: id };
@@ -2117,6 +2169,7 @@ export function MenusProvider({ children }) {
       recipes,
       ingredients,
       recipeById,
+      recettesCuisinees: indexCuisine,
       myRecipes,
       saveMyRecipe,
       removeMyRecipe,
@@ -2220,6 +2273,7 @@ export function MenusProvider({ children }) {
       recipes,
       ingredients,
       recipeById,
+      indexCuisine,
       myRecipes,
       saveMyRecipe,
       removeMyRecipe,

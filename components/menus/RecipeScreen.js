@@ -14,6 +14,7 @@ import {
   Alert,
   Platform,
   ActivityIndicator,
+  AppState,
 } from 'react-native';
 import { prefillProducts } from '../../lib/menus/listBridge';
 import { Ionicons } from '../ui/IoniconsSens';
@@ -309,6 +310,23 @@ export default function RecipeScreen({
   const [acheterToutFait, setAcheterToutFait] = useState(false);
   const [note, setNoteTxt] = useState(notes[id] || '');
   const noteFocused = useRef(false);
+  // Note tapée mais pas encore enregistrée : écrite aussi en quittant la fiche ou l'app (sans « blur »).
+  const noteAEnregistrer = useRef(null);
+  const enregistrerNote = m.setNote;
+  useEffect(() => {
+    const ecrire = () => {
+      if (noteAEnregistrer.current == null) return;
+      enregistrerNote(id, noteAEnregistrer.current);
+      noteAEnregistrer.current = null;
+    };
+    const sub = AppState.addEventListener('change', (etat) => {
+      if (etat !== 'active') ecrire();
+    });
+    return () => {
+      sub.remove();
+      ecrire();
+    };
+  }, [id, enregistrerNote]);
   // Android (bord à bord, la fenêtre ne rétrécit pas) : la page remonte au-dessus du clavier (champ de note).
   const racine = useRef(null);
   const leveeClavier = useKeyboardLift(racine, Platform.OS === 'android');
@@ -646,6 +664,7 @@ export default function RecipeScreen({
         text: t('myRecipes.delete'),
         style: 'destructive',
         onPress: async () => {
+          noteAEnregistrer.current = null; // pas de note orpheline
           if (await m.removeMyRecipe(id)) onClose();
         },
       },
@@ -807,12 +826,16 @@ export default function RecipeScreen({
   const noteField = (
     <Field
       value={note}
-      onChangeText={setNoteTxt}
+      onChangeText={(v) => {
+        noteAEnregistrer.current = v;
+        setNoteTxt(v);
+      }}
       onFocus={() => {
         noteFocused.current = true;
       }}
       onBlur={() => {
         noteFocused.current = false;
+        noteAEnregistrer.current = null;
         m.setNote(id, note);
       }}
       placeholder={t('recipe.notePlaceholder')}

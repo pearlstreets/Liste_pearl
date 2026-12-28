@@ -52,22 +52,27 @@ export default function ImportCsv({ visible, onClose, onImporte, journal }) {
     onClose();
   }, [avance, remettre, onClose]);
 
-  const analyser = useCallback(() => {
-    if (!texte.current.trim() || calcul) return;
-    setCalcul(true);
-    // Laisse s'afficher l'indicateur avant le calcul (gros fichiers).
-    setTimeout(() => {
-      try {
-        const r = analyserCsv(texte.current, { nomsConnus: tableNoms(exName) });
-        const nouvelles = nouvellesSeances(log, r.seances);
-        setAnalyse({ ...r, nouvelles });
-      } catch {
-        setAnalyse({ format: null, erreur: 'format', seances: [], nouvelles: [], inconnus: [] });
-      } finally {
-        setCalcul(false);
-      }
-    }, 30);
-  }, [calcul, exName, log]);
+  // Fichier sans unité : kg par défaut, « lb » relance l'aperçu.
+  const analyser = useCallback(
+    (livres) => {
+      const enLivres = livres === true;
+      if (!texte.current.trim() || calcul) return;
+      setCalcul(true);
+      // Laisse s'afficher l'indicateur avant le calcul (gros fichiers).
+      setTimeout(() => {
+        try {
+          const r = analyserCsv(texte.current, { nomsConnus: tableNoms(exName), enLivres });
+          const nouvelles = nouvellesSeances(log, r.seances);
+          setAnalyse({ ...r, nouvelles, enLivres });
+        } catch {
+          setAnalyse({ format: null, erreur: 'format', seances: [], nouvelles: [], inconnus: [] });
+        } finally {
+          setCalcul(false);
+        }
+      }, 30);
+    },
+    [calcul, exName, log]
+  );
 
   // Journal écrit : remis au contexte (tous les volets le voient aussitôt), puis signalé au parent.
   const publier = useCallback(
@@ -255,6 +260,33 @@ export default function ImportCsv({ visible, onClose, onImporte, journal }) {
                 })}
               />
             ) : null}
+            {analyse.tronque ? (
+              <Ligne
+                icone="warning-outline"
+                txt={t(
+                  'muscu.pg_impTronque',
+                  'Fichier trop grand : une partie des séances n’a pas été lue. Importez-le en plusieurs fois, en gardant la ligne d’en-tête.'
+                )}
+              />
+            ) : null}
+            {analyse.sansUnite && !avance ? (
+              <View style={s.unites}>
+                {[false, true].map((lb) => {
+                  const actif = analyse.enLivres === lb;
+                  return (
+                    <TouchableOpacity
+                      key={String(lb)}
+                      onPress={() => (actif ? null : analyser(lb))}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: actif }}
+                      style={[s.unite, actif && s.uniteActive]}
+                    >
+                      <Text style={s.uniteTxt}>{lb ? 'lb' : t('muscu.wk_col_kg')}</Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            ) : null}
             {!analyse.nouvelles.length ? (
               <TexteEquilibre style={s.rien}>
                 {t('muscu.pg_impRien', 'Rien de nouveau à importer.')}
@@ -330,6 +362,17 @@ const s = creerStyles(() => ({
   apTitre: { fontSize: 15, fontWeight: '700', color: A.ink, marginBottom: ESPACE.xs },
   ligne: { flexDirection: 'row', alignItems: 'flex-start', marginTop: ESPACE.xs },
   ligneTxt: { flex: 1, fontSize: 14, lineHeight: 19, color: A.ink },
+  unites: { flexDirection: 'row', marginTop: ESPACE.s },
+  unite: {
+    borderWidth: 1,
+    borderColor: A.line,
+    borderRadius: RAYON.petit,
+    paddingHorizontal: ESPACE.l,
+    paddingVertical: ESPACE.s,
+    marginEnd: ESPACE.s,
+  },
+  uniteActive: { borderColor: A.greenText, borderWidth: 2 },
+  uniteTxt: { fontSize: 14, fontWeight: '700', color: A.ink },
   rien: { fontSize: 13, color: A.muted, marginTop: ESPACE.s },
   effacer: { alignSelf: 'center', marginTop: ESPACE.m, paddingVertical: ESPACE.xs },
   effacerTxt: { fontSize: 14, fontWeight: '600', color: A.muted, textDecorationLine: 'underline' },

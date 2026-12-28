@@ -160,6 +160,12 @@ function Inner({ navigation, route }) {
     []
   );
 
+  // Saisie d'une recette ouverte (« Ma recette ») : rappel, fiche, lien ou partage reçu attendent sa fermeture,
+  // la pile n'est jamais remplacée sous elle (le brouillon serait perdu sans confirmation).
+  const saisieOuverte = stack.length > 0 && stack[stack.length - 1].type === 'recipeEdit';
+  const saisieRef = useRef(false); // lue par ouvrirSegment, sans le recréer (sa demande serait rejouée)
+  saisieRef.current = saisieOuverte;
+
   // Notification de rappel touchée : on arrive sur le bon écran, sans calque par-dessus.
   const { ready, onboarded, recipeById } = m;
   // Compteurs anonymes : segment affiché, puis page ouverte par-dessus.
@@ -189,7 +195,7 @@ function Inner({ navigation, route }) {
   }, [ready]);
   usePhotoManifestRefresh(focused); // photos en ligne : manifeste au démarrage, puis toutes les 30 min
   useEffect(() => {
-    if (!ready || !onboarded) return undefined;
+    if (!ready || !onboarded || saisieOuverte) return undefined;
     const ouvrir = () => {
       const c = takePendingMenuReminder();
       if (!c) return;
@@ -207,15 +213,20 @@ function Inner({ navigation, route }) {
     };
     ouvrir();
     return onMenuReminderOpen(ouvrir);
-  }, [ready, onboarded, recipeById, goShop]);
+  }, [ready, onboarded, recipeById, goShop, saisieOuverte]);
 
   // Fiche demandée par la recherche globale (recette ou exercice) ou par un lien pearl-list://recette/<id>.
   // Recette : Recettes, fiche ouverte par-dessus. Exercice : onglet Muscu du bas (Muscu a son propre onglet),
   // fiche de l'exercice demandée par les paramètres de sa route ({ exo, n }).
   const ficheGardee = useRef(0);
   const ici = (route && route.name) || 'menus';
+  const apresSaisie = useRef(false);
   useEffect(() => {
     if (!ready || !onboarded) return undefined;
+    if (saisieOuverte) {
+      apresSaisie.current = true;
+      return undefined;
+    }
     const idRecette = (id) => {
       if (id === undefined || id === null) return null;
       if (recipeById.has(id)) return id;
@@ -254,18 +265,16 @@ function Inner({ navigation, route }) {
       setTab('discover');
       setStack([origine ? { type: 'recipe', id, origine, segment } : { type: 'recipe', id }]);
     };
-    ouvrir(false);
+    // Demande gardée pendant une saisie : Menus est déjà affiché, la fiche s'ouvre sur place.
+    ouvrir(apresSaisie.current);
+    apresSaisie.current = false;
     const fin = surFicheDemandee(() => ouvrir(true));
     const sub = DeviceEventEmitter.addListener(EVENEMENT_RECETTE, () => ouvrir(true));
     return () => {
       fin();
       sub.remove();
     };
-  }, [ready, onboarded, recipeById, navigation, ici]);
-
-  // Saisie d'une recette ouverte (« Ma recette ») : un lien ou un partage reçu attend sa fermeture, la pile
-  // n'est jamais remplacée sous elle (le brouillon serait perdu sans confirmation).
-  const saisieOuverte = stack.length > 0 && stack[stack.length - 1].type === 'recipeEdit';
+  }, [ready, onboarded, recipeById, navigation, ici, saisieOuverte]);
 
   // Lien universel (https://pearlstreets.com/list/...) : la recette s'ouvre ; une semaine reçue s'ouvre en
   // lecture ; une invitation ouvre la semaine partagée en famille.
@@ -347,6 +356,7 @@ function Inner({ navigation, route }) {
       allerA(navigation, d.name, { ...d.params, n: Date.now() });
       return;
     }
+    if (saisieRef.current) return; // la recette en cours de saisie reste ouverte
     setStack([]);
     setDiscoverGroup(null);
     setTab(d.menus);

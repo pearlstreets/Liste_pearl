@@ -26,7 +26,7 @@ import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
 import { fusionnerArticles, fusionnerSynchro, majusculeInitiale } from "../../lib/fusionListe";
-import { reconcilierListes } from "../../lib/listesCompte";
+import { reconcilierListes, restaurerListe } from "../../lib/listesCompte";
 import { onMenusRemoteChange } from "../../services/menusRemoteRegistre";
 import { flushMenusSync } from "../../services/menusSync";
 import { scanListPhoto, SCAN_TAILLE_MAX } from "../../services/listScan";
@@ -1494,6 +1494,7 @@ export default function ListScreen() {
           // Copie gardée en mémoire pour « Annuler » (5 s) : registre et articles réécrits.
           const position = myLists.findIndex(l => l.id === id);
           const entree = position >= 0 ? myLists[position] : null;
+          const etaitActive = activeListId === id;
           let articles = null;
           try { articles = await lireArticlesListe(id); } catch {}
           try {
@@ -1513,14 +1514,9 @@ export default function ListScreen() {
             n: Date.now(),
             restaurer: async () => {
               try {
-                await AsyncStorage.setItem(listItemsKey(id), JSON.stringify(articles));
-                const brut = JSON.parse((await AsyncStorage.getItem(KEY_LISTS)) || 'null');
-                const reg = Array.isArray(brut) ? brut : myListsRef.current;
-                if (reg.some(l => l && l.id === id)) return;
-                const remis = [...reg];
-                remis.splice(Math.min(position, remis.length), 0, entree);
-                await AsyncStorage.setItem(KEY_LISTS, JSON.stringify(remis));
-                setMyLists(remis);
+                const r = await restaurerListe({ entree, articles, position, registre: myListsRef.current });
+                setMyLists(r.registre);
+                if (etaitActive) await switchOwnListRef.current(r.id);
               } catch {
                 Alert.alert(t('listScreen.erreurEnregistrement'));
               }

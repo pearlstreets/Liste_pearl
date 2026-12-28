@@ -7149,6 +7149,7 @@
       "pg_impEnCours": "正在导入… {{fait}} / {{total}}",
       "pg_impFermer": "完成",
       "pg_impFormat": "无法识别格式。请使用 Strong 或 Hevy 的 CSV 导出。",
+      "pg_impTronque": "文件过大：部分训练未读取。请保留表头行，分几次导入。",
       "pg_impRien": "没有可导入的新内容。",
       "pg_impSous": "应用导出的 CSV 文件",
       "pg_impTitre": "从 Strong 或 Hevy 导入",

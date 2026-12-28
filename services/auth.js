@@ -372,6 +372,13 @@ export async function clearLocalUserData(opts = {}) {
     await viderFavoris(clearAllMenus);
   } catch {}
   try {
+    // Photos avant / après du suivi (components/menus/suivi/photosSuivi.js) : leurs références viennent
+    // d'être effacées, et l'alerte de déconnexion annonce leur effacement.
+    const fs = require('expo-file-system/legacy');
+    if (fs.documentDirectory)
+      await fs.deleteAsync(`${fs.documentDirectory}suivi-photos/`, { idempotent: true });
+  } catch {}
+  try {
     await require('./pearlOne').oublierPearlOne();
   } catch {}
   try {
@@ -436,6 +443,10 @@ export async function deleteAccount() {
   if (res && res.ok && data && data.status === true) {
     await clearTokens();
     await clearLocalUserData();
+    // Digicodes et accès des adresses : gardés à la déconnexion, effacés avec le compte.
+    try {
+      await AsyncStorage.removeItem('PL_INSTRUCTIONS_ADRESSE');
+    } catch {}
     return { success: true, message: data.message };
   }
   await reEnregistrer();

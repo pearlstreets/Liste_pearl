@@ -8,7 +8,7 @@ import { compteConnecte } from "../../../lib/panierServeur";
 import { fusionnerHistorique } from "../../../lib/historiqueServeur";
 import { lireDriveCommande, idInterneCommande, driveDetailCommande } from "../../../lib/drive";
 import { cancelDelivery, getDeliveryStatus, addDeliveryTip, reportDeliveryProblem, rateDelivery, DELIVERY_STATUS, getDeliveryStatusInfo } from "../../../services/delivery";
-import { Alert, Platform, AppState } from "react-native";
+import { Alert, Platform, AppState, DeviceEventEmitter } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { livraisonsASuivre, retraitsASuivre } from "../parcours/logique";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -107,9 +107,13 @@ export function useCommandes(t) {
   const [commandesChargees, setCommandesChargees] = React.useState(false);
   // Compte connecté mais commandes illisibles (réseau, serveur) : « Mes commandes » ne dit pas « Aucune commande ».
   const [lectureEchouee, setLectureEchouee] = React.useState(false);
+  // Avance à chaque déconnexion : une lecture lancée avant ne réécrit plus rien.
+  const generation = React.useRef(0);
   const loadOrders = React.useCallback(async () => {
+    const g = generation.current;
     try {
       const raw = await AsyncStorage.getItem(KEY_ORDER_HISTORY);
+      if (g !== generation.current) return;
       if (raw) {
         const lues = JSON.parse(raw);
         const liste = Array.isArray(lues) ? lues.filter(Boolean) : [];
@@ -123,18 +127,42 @@ export function useCommandes(t) {
     // un autre téléphone). Silencieux si KO : l'historique local reste.
     try {
       const srv = await getMarketplaceOrdersCompte();
+      if (g !== generation.current) return;
       setLectureEchouee(!srv && !!(await compteConnecte()));
+      if (g !== generation.current) return;
       if (srv) {
         setMarketplaceStatuses((prev) => (memeContenu(prev, srv.statuts) ? prev : srv.statuts));
         const fusion = await modifierHistorique((hist) => {
+          if (g !== generation.current) return null;
           const r = fusionnerHistorique(hist, srv.commandes, MAX_HISTORIQUE);
           return r.change ? r.liste : null;
         });
-        if (Array.isArray(fusion)) setOrders(fusion);
+        if (Array.isArray(fusion) && g === generation.current) setOrders(fusion);
       }
     } catch(e) {}
     setCommandesChargees(true);
   }, []);
+  // Déconnexion, compte supprimé : plus rien de l'ancien compte en mémoire.
+  React.useEffect(() => {
+    const sub = DeviceEventEmitter && DeviceEventEmitter.addListener('USER_DATA_CLEARED', () => {
+      generation.current += 1;
+      setOrders([]);
+      setMarketplaceStatuses({});
+      setDeliveryStatuses({});
+      setEtatsRetrait({});
+      setMessagesAnnulation({});
+      setAnnulation({});
+      setArrivee({});
+      setAllOrdersVisible(false);
+      setDetailOrder(null);
+      setReorderVisible(false);
+      setReorderItems([]);
+      setMerci(null);
+      setLectureEchouee(false);
+    });
+    return () => { if (sub) sub.remove(); };
+  }, []);
+
   // Track delivery status from API for delivery orders
   const [deliveryStatuses, setDeliveryStatuses] = React.useState({});
 

@@ -104,10 +104,24 @@ export function creerStyles(fabrique) {
   });
 }
 
+// Saisies ouvertes : changer de mode redessine tout l'arbre et perdrait le brouillon, le changement attend.
+let retenues = 0;
+/** Retient le mode automatique ; renvoie la fonction qui le libère (et l'applique s'il a changé). */
+export function retenirTheme() {
+  retenues += 1;
+  let libre = false;
+  return () => {
+    if (libre) return;
+    libre = true;
+    retenues -= 1;
+    if (!retenues && PREFERENCE_APPARENCE === 'auto') appliquerMode(modeSysteme());
+  };
+}
+
 // Mode Automatique : suit le téléphone en direct.
 try {
   Appearance.addChangeListener(({ colorScheme }) => {
-    if (PREFERENCE_APPARENCE === 'auto') appliquerMode(colorScheme === 'dark' ? 'sombre' : 'clair');
+    if (PREFERENCE_APPARENCE === 'auto' && !retenues) appliquerMode(colorScheme === 'dark' ? 'sombre' : 'clair');
   });
 } catch {}
 

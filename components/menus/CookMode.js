@@ -43,7 +43,7 @@ import TexteEquilibre from '../ui/TexteEquilibre';
 import MinuteursLibres, { oublierMinuteursLibres } from './MinuteursLibres';
 import useLectureVoix from './useLectureVoix';
 import BoutonLectureVoix from './BoutonLectureVoix';
-import { plusUneMinute } from '../../lib/menus/minuteurs';
+import { plusUneMinute, clesCuisson, CUISSON_LOT } from '../../lib/menus/minuteurs';
 import useCuisineFinie from './useCuisineFinie';
 import { repasCuisineFinie } from '../../lib/menus/menusElan';
 import { dateDe } from '../../lib/menus/suivi';
@@ -79,12 +79,8 @@ import {
 import Prep from './cuisine/Prep';
 import Fin from './cuisine/Fin';
 
-// minuteurs de la cuisine en lot : alarmes à part de celles des recettes, fins gardées si l'app est tuée
-const LOT_GROUP = 'lot';
-const LOT_KEY = 'menus.cuisineLotMinuteurs';
+// minuteurs et étape reprise : gardés si l'app est tuée, 12 h au plus
 const LOT_MAX_MS = 12 * 3600 * 1000;
-// minuteurs libres (« + Minuteur ») de la cuisine en lot
-const LOT_LIBRES_KEY = 'menus.cuisineLotMinuteursLibres';
 // pas à pas d'une recette : étape en cours gardée par recette (reprise après fermeture, 12 h au plus)
 const PAS_KEY = 'menus.pasAPas';
 const pasKeyOf = (id) => `${PAS_KEY}.${id}`;
@@ -115,6 +111,7 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
   const bas = useBas();
   const { recipeById, texts, ingredients, lang, markCooked, plan: planSemaine, substitutions } = useMenus();
   const noterMange = useCuisineFinie(id, mealKey);
+  const { cle, groupe, cleLibres } = clesCuisson(!!guided, id);
   const recipe = recipeById.get(id);
   const seq = guided ? guided.steps : null;
   const stepsSt = useRecipeSteps(!seq && recipe ? id : null, texts);
@@ -195,10 +192,22 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
 
   // reprise des minuteurs après fermeture de l'écran ou de l'application
   useEffect(() => {
+    // étapes pas encore arrivées (recette du monde) : rien à comparer, rien à effacer
+    if (!steps.length) return undefined;
     let vivant = true;
     (async () => {
       try {
-        const raw = await AsyncStorage.getItem(LOT_KEY);
+        let raw = await AsyncStorage.getItem(cle);
+        // pas à pas lancé avant la mise à jour : ses minuteurs étaient sous les clés de la cuisine en lot
+        if (!raw && !guided) {
+          const ancien = await AsyncStorage.getItem(CUISSON_LOT.cle);
+          if (ancien && JSON.parse(ancien).sig === sig) {
+            raw = ancien;
+            await AsyncStorage.setItem(cle, ancien);
+            await AsyncStorage.removeItem(CUISSON_LOT.cle);
+            cancelCookAlarms(CUISSON_LOT.groupe);
+          }
+        }
         const v = raw ? JSON.parse(raw) : null;
         if (v && v.sig === sig && Date.now() - v.at < LOT_MAX_MS && v.timers && vivant) {
           // fini pendant l'absence : l'alarme a déjà sonné, il reste affiché à zéro
@@ -213,11 +222,11 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
     return () => {
       vivant = false;
     };
-  }, [sig]);
+  }, [sig, cle]);
 
   // sauvegarde et alarmes à chaque changement de minuteur (lancé, en pause, remis, terminé)
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || !steps.length) return;
     const list = [];
     for (const [k, v] of Object.entries(timers)) {
       if (!v.endAt) continue;
@@ -228,15 +237,15 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
         body: steps[Number(k)] || '',
       });
     }
-    scheduleCookAlarms(list, t('cook.k.channel'), LOT_GROUP);
+    scheduleCookAlarms(list, t('cook.k.channel'), groupe);
     try {
       if (Object.keys(timers).length)
-        AsyncStorage.setItem(LOT_KEY, JSON.stringify({ sig, at: Date.now(), timers })).catch(
+        AsyncStorage.setItem(cle, JSON.stringify({ sig, at: Date.now(), timers })).catch(
           () => {}
         );
-      else AsyncStorage.removeItem(LOT_KEY).catch(() => {});
+      else AsyncStorage.removeItem(cle).catch(() => {});
     } catch {}
-  }, [timers, loaded, sig, steps, t]);
+  }, [timers, loaded, sig, steps, t, cle, groupe]);
 
   const running = Object.values(timers).some((x) => x.endAt);
   // tic-tac des minuteurs qui tournent, écran ouvert (lib/natif/sonsMinuteur.js)
@@ -463,10 +472,10 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
   const finish = async () => {
     if (enFin.current) return;
     enFin.current = true;
-    cancelCookAlarms(LOT_GROUP);
-    AsyncStorage.removeItem(LOT_KEY).catch(() => {});
+    cancelCookAlarms(groupe);
+    AsyncStorage.removeItem(cle).catch(() => {});
     if (!guided && id) AsyncStorage.removeItem(pasKeyOf(id)).catch(() => {});
-    oublierMinuteursLibres(LOT_LIBRES_KEY, LOT_GROUP);
+    oublierMinuteursLibres(cleLibres, groupe);
     // Un échec d'enregistrement ne doit pas laisser l'écran bloqué ouvert.
     try {
       if (guided) {
@@ -718,7 +727,7 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
                 </View>
               ) : null}
               <View style={{ marginTop: 24 }}>
-                <MinuteursLibres storageKey={LOT_LIBRES_KEY} group={LOT_GROUP} />
+                <MinuteursLibres storageKey={cleLibres} group={groupe} />
               </View>
             </ScrollView>
           </Animated.View>
