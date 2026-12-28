@@ -7149,6 +7149,7 @@
       "pg_impEnCours": "インポート中… {{fait}} / {{total}}",
       "pg_impFermer": "完了",
       "pg_impFormat": "形式を認識できません。Strong または Hevy の CSV エクスポートを使ってください。",
+      "pg_impTronque": "ファイルが大きすぎるため、一部のトレーニングは読み込まれませんでした。見出し行を残したまま、何回かに分けてインポートしてください。",
       "pg_impRien": "新しくインポートするものはありません。",
       "pg_impSous": "アプリが書き出した CSV ファイル",
       "pg_impTitre": "Strong・Hevy からインポート",

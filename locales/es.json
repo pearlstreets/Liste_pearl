@@ -7155,6 +7155,7 @@
       "pg_impEnCours": "Importando… {{fait}} / {{total}}",
       "pg_impFermer": "Listo",
       "pg_impFormat": "Formato no reconocido. Use la exportación CSV de Strong o Hevy.",
+      "pg_impTronque": "Archivo demasiado grande: no se han leído algunos entrenamientos. Impórtalo en varias partes, conservando la línea de encabezado.",
       "pg_impRien": "No hay nada nuevo que importar.",
       "pg_impSous": "Archivo CSV exportado por la app",
       "pg_impTitre": "Importar desde Strong o Hevy",

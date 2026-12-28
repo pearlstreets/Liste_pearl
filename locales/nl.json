@@ -7149,6 +7149,7 @@
       "pg_impEnCours": "Importeren… {{fait}} / {{total}}",
       "pg_impFermer": "Klaar",
       "pg_impFormat": "Formaat niet herkend. Gebruik de CSV-export van Strong of Hevy.",
+      "pg_impTronque": "Bestand te groot: een deel van de trainingen is niet gelezen. Importeer het in meerdere delen en houd de kopregel erbij.",
       "pg_impRien": "Niets nieuws om te importeren.",
       "pg_impSous": "CSV-bestand geëxporteerd door de app",
       "pg_impTitre": "Importeren uit Strong of Hevy",

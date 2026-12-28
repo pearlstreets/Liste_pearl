@@ -280,7 +280,7 @@ for (const e of CORRESP) {
   const viande =
     fiche.aisle === 'viandes-poissons' || declares.has('poisson') || declares.has('crustaces') || declares.has('porc') ||
     lex.has('viande') || lex.has('poisson') || lex.has('crustaces') || lex.has('porc') || DOUTE_VIANDE_NOM.has(e.nom) ||
-    CLES_VIANDE_DOUTE.has(e.cle) || eff.has('crustaces') || eff.has('porc');
+    CLES_VIANDE_DOUTE.has(e.cle) || eff.has('viande') || eff.has('crustaces') || eff.has('porc');
   ATTR.set(e.nom, { cle: e.cle, fiche, declares, eff, alcool, viande, nom: e.nom });
 }
 

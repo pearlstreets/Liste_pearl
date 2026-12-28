@@ -172,6 +172,9 @@ const CLES_VIANDE_DOUTE = new Set(['sauce-huitre', 'gelatine', 'nuoc-mam']); // 
 const CLES_ALCOOL = new Set(['vin-blanc', 'vin-rouge', 'biere', 'cidre', 'rhum', 'vanille']);
 const CLES_VEGAN_INTERDIT = new Set(['vin-blanc', 'vin-rouge', 'biere', 'cidre']); // collage au poisson ou a la gelatine possible
 
+// Alcools de cuisine : exclus du halal, sans retirer « vegan » (meme liste que lib/menus/allergens.js).
+const ALCOOL_DE_CUISINE = new Set(['mirin', 'cognac', 'madere', 'vin-shaoxing']);
+
 /** Mots d'etape que les ingredients de la recette expliquent (Set). */
 function motsExpliques(cles, ings) {
   const out = new Set();
@@ -198,11 +201,15 @@ function regimesDe({ cles, ings, derives, textes = [], extra = null }) {
   let viande = false;
   let alcool = false;
   let veganNon = false;
+  let alcoolCuisine = false;
   for (const c of cles) {
     const f = ings[c];
     if (!f) continue;
     for (const a of f.allergens || []) eff.add(a);
-    for (const a of doutesDeCle(c, derives)) eff.add(a);
+    for (const a of doutesDeCle(c, derives)) {
+      if (a === 'alcool' && ALCOOL_DE_CUISINE.has(c)) alcoolCuisine = true;
+      else eff.add(a);
+    }
     if (f.aisle === 'viandes-poissons' || CLES_VIANDE_DOUTE.has(c)) viande = true;
     if (CLES_ALCOOL.has(c)) alcool = true;
     if (CLES_VEGAN_INTERDIT.has(c)) veganNon = true;
@@ -214,6 +221,7 @@ function regimesDe({ cles, ings, derives, textes = [], extra = null }) {
     if (extra.veganNon) veganNon = true;
   }
   if (eff.has('alcool')) { alcool = true; eff.delete('alcool'); }
+  if (eff.has('viande')) { viande = true; eff.delete('viande'); } // derive hors rayon viandes-poissons (khlii...)
   const expliques = motsExpliques(cles, ings);
   let douteTexte = false;
   for (const t of textes) {
@@ -230,9 +238,9 @@ function regimesDe({ cles, ings, derives, textes = [], extra = null }) {
   if (!eff.has('gluten')) tags.add('sans-gluten');
   if (!eff.has('lait')) tags.add('sans-lactose');
   if (!eff.has('porc')) tags.add('sans-porc');
-  if (tags.has('sans-porc') && !alcool) tags.add('halal-possible');
+  if (tags.has('sans-porc') && !alcool && !alcoolCuisine) tags.add('halal-possible');
   if (!eff.has('fruits-a-coque')) tags.add('sans-fruits-a-coque');
-  return { tags, eff, viande: viande || marin, alcool, douteTexte };
+  return { tags, eff, viande: viande || marin, alcool: alcool || alcoolCuisine, douteTexte };
 }
 
 module.exports = {

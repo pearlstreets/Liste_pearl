@@ -7149,6 +7149,7 @@
       "pg_impEnCours": "Importerar… {{fait}} / {{total}}",
       "pg_impFermer": "Klar",
       "pg_impFormat": "Formatet känns inte igen. Använd CSV-exporten från Strong eller Hevy.",
+      "pg_impTronque": "Filen är för stor: en del pass lästes inte in. Importera den i flera delar och behåll rubrikraden.",
       "pg_impRien": "Inget nytt att importera.",
       "pg_impSous": "CSV-fil exporterad av appen",
       "pg_impTitre": "Importera från Strong eller Hevy",

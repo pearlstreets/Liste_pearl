@@ -7153,6 +7153,7 @@
       "pg_impEnCours": "Import… {{fait}} / {{total}}",
       "pg_impFermer": "Terminé",
       "pg_impFormat": "Format non reconnu. Utilisez l’export CSV de Strong ou de Hevy.",
+      "pg_impTronque": "Fichier trop grand : une partie des séances n’a pas été lue. Importez-le en plusieurs fois, en gardant la ligne d’en-tête.",
       "pg_impRien": "Rien de nouveau à importer.",
       "pg_impSous": "Fichier CSV exporté par l’app",
       "pg_impTitre": "Importer depuis Strong ou Hevy",
