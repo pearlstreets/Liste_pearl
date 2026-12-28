@@ -2,7 +2,7 @@
 import React, { memo } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import ImageCache from '../ui/ImageCache';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '../ui/IoniconsSens';
 import { MARCHE, TYPO, RAYON, ESPACE, TAILLES } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 

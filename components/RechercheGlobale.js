@@ -19,7 +19,8 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from './ui/IoniconsSens';
+import { DELAI_FERMETURE } from '../lib/useFenetreLibre';
 import Modal from './DeuxEcrans';
 import { MARCHE, TYPO, RAYON, ESPACE, TAILLES, rondNav, ICONE_NAV } from './ui/marche';
 import { creerStyles } from './ui/apparence';
@@ -58,7 +59,6 @@ const TRANCHE = 40;
 const SEUIL_BAS = 600;
 // iPhone : une fenêtre ouverte pendant que celle-ci se ferme n'apparaît jamais ; la fiche ou la boutique
 // demandée attend donc la fin de la fermeture.
-const DELAI_FERMETURE = 450;
 const apresFermeture = (fn) => {
   if (Platform.OS === 'ios') setTimeout(fn, DELAI_FERMETURE);
   else fn();

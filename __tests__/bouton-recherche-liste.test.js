@@ -60,3 +60,68 @@ test('iPhone : fiche, boutique et recette attendent la fermeture de la recherche
   expect(src).toMatch(/Platform\.OS === 'ios'\) setTimeout\(fn, DELAI_FERMETURE\)/);
   expect(src.match(/fermer\(\);\s+apresFermeture\(/g)).toHaveLength(3);
 });
+
+test('une feuille de Ma Liste attend que la recherche soit refermée, puis s affiche', () => {
+  jest.useFakeTimers();
+  const scenario = (os, attente) => {
+    // Petit moteur d'état (pas de moteur de rendu dans le projet) : le vrai code du hook est exécuté.
+    let etat;
+    let deps;
+    let fin;
+    let effet = null;
+    const react = {
+      useState: (v) => {
+        if (etat === undefined) etat = v;
+        return [etat, (x) => (etat = x)];
+      },
+      useEffect: (fn, d) => {
+        if (!deps || deps[0] !== d[0]) effet = fn;
+        deps = d;
+      },
+    };
+    let mod;
+    jest.isolateModules(() => {
+      jest.doMock('react', () => react);
+      jest.doMock('react-native', () => ({ Platform: { OS: os } }));
+      mod = require('../lib/useFenetreLibre');
+    });
+    jest.dontMock('react');
+    jest.dontMock('react-native');
+    const rendre = (ouverte) => {
+      mod.useFenetreLibre(ouverte);
+      if (effet) {
+        if (fin) fin();
+        fin = effet();
+        effet = null;
+      }
+      return mod.useFenetreLibre(ouverte);
+    };
+    expect(rendre(false)).toBe(true);
+    expect(rendre(true)).toBe(false);
+    expect(rendre(false)).toBe(!attente);
+    // Rouverte pendant l'attente : la feuille ne s'affiche pas par-dessus.
+    expect(rendre(true)).toBe(false);
+    jest.advanceTimersByTime(mod.DELAI_FERMETURE);
+    expect(rendre(true)).toBe(false);
+    rendre(false);
+    jest.advanceTimersByTime(mod.DELAI_FERMETURE);
+    expect(rendre(false)).toBe(true);
+  };
+  try {
+    scenario('ios', true);
+    scenario('android', false);
+  } finally {
+    jest.useRealTimers();
+  }
+  expect(liste).toContain('visible={feuilleActive !== null && feuillePossible}');
+  expect(liste).toContain('useFenetreLibre(rechercheOuverte || scanCodeOuvert)');
+  expect(liste).toMatch(
+    /setRechercheOuverte\(false\); setScanCodeOuvert\(false\);\s+setFeuilleActive\('partage'\)/
+  );
+});
+
+test('arabe : chevrons de la recherche retournés', () => {
+  [recherche, lire('components/recherche/LigneResultat.js')].forEach((src) => {
+    expect(src).toMatch(/import \{ Ionicons \} from '\.\.?\/ui\/IoniconsSens'/);
+  });
+});
