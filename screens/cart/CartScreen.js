@@ -49,7 +49,7 @@ import { messageRefusCode } from "../../lib/messageServeur";
 import { DeviceEventEmitter } from "react-native";
 import SearchPopup from "../../components/SearchPopup";
 import Modal from "../../components/DeuxEcrans";
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, FlatList, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, Animated } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, FlatList, Alert, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, Animated, AppState } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -73,7 +73,7 @@ import { SquelettePanier } from "../../components/ui/squelettes/Panier";
 import { prendreCommandeAOuvrir, trouverCommande, EVENEMENT_OUVRIR } from "../../services/pushToucher";
 import { sousCategorie } from "../../lib/sousCategorie";
 import { getAvailableCouponsApi, validateCouponApi } from "../../services/coupons";
-import { etatMinimum, boutiquesSousMinimum, dateIso, choisirCreneaux, libelleJourLong, fusionnerInstructions, etageNumerique, compterArticles, restrictionsModes, modeImpose, selectionConservee, heureDebutComplete, retirerArticle, changerQuantite, prixCatalogueAppliques } from "./parcours/logique";
+import { etatMinimum, boutiquesSousMinimum, dateIso, choisirCreneaux, libelleJourLong, fusionnerInstructions, etageNumerique, compterArticles, restrictionsModes, modeImpose, selectionConservee, heureDebutComplete, retirerArticle, changerQuantite, prixCatalogueAppliques, cleJours, premierCreneauDuJour } from "./parcours/logique";
 import { useInfosBoutiques, useSuggestions, useCreneauxApi, useEstimationLivraison, lireCatalogue, prochainJourAvecCreneaux } from "./parcours/hooks";
 import BandeauMinimum from "./parcours/BandeauMinimum";
 import LigneProduit from "./parcours/LigneProduit";
@@ -226,6 +226,14 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
   const mesCommandes = useCommandes(t);
   const { setDetailOrder, loadOrders } = mesCommandes;
 
+  // Retour au premier plan : nouveau rendu, pour que les jours suivent la date et l'heure.
+  const [, rafraichirJours] = React.useReducer((x) => x + 1, 0);
+  React.useEffect(() => {
+    const sub = AppState.addEventListener('change', (etat) => { if (etat === 'active') rafraichirJours(); });
+    return () => sub.remove();
+  }, []);
+  const cleJour = cleJours(new Date());
+
   // Générer les 7 prochains jours (exclure aujourd'hui si aucun créneau dispo)
   const deliveryDays = React.useMemo(() => {
     const days = [];
@@ -236,11 +244,7 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
       d.setDate(d.getDate() + i);
       // Vérifier si aujourd'hui a des créneaux
       if (i === 0) {
-        const now = new Date();
-        const earliest = new Date(now.getTime() + 2 * 60 * 60 * 1000);
-        let sH = earliest.getHours();
-        if (earliest.getMinutes() > 30) sH++;
-        if (sH >= 22) continue; // Pas de créneau aujourd'hui, on skip
+        if (!premierCreneauDuJour(new Date())) continue; // Pas de créneau aujourd'hui, on skip
       }
       days.push({
         date: d,
@@ -251,7 +255,7 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
       });
     }
     return days;
-  }, [t, i18n.language]);
+  }, [t, i18n.language, cleJour]);
 
   // Générer créneaux de 30 min (de 8h à 22h, en partant de maintenant+2h si aujourd'hui)
   const deliverySlots = React.useMemo(() => {
@@ -263,10 +267,10 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
     let startHour = 8;
     let startMin = 0;
     if (isToday) {
-      const earliest = new Date(now.getTime() + 2 * 60 * 60 * 1000);
-      startHour = earliest.getHours();
-      startMin = earliest.getMinutes() >= 30 ? 30 : 0;
-      if (earliest.getMinutes() > 30) { startHour++; startMin = 0; }
+      const premier = premierCreneauDuJour(now);
+      if (!premier) return slots;
+      startHour = premier.h;
+      startMin = premier.m;
     }
     for (let h = startHour; h < 22; h++) {
       for (let m = (h === startHour ? startMin : 0); m < 60; m += 30) {
@@ -1065,6 +1069,20 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
   const modeDemandeN = route && route.params ? route.params.n : undefined;
   const cardModalVisibleRef = React.useRef(false);
   cardModalVisibleRef.current = cardModalVisible;
+  // Le premier jour proposé a changé (minuit, plus de créneau ce soir) : le jour choisi est
+  // retrouvé par sa date ; disparu, retour au premier jour, créneau à rechoisir.
+  const joursAffichesRef = React.useRef(deliveryDays);
+  React.useEffect(() => {
+    const avant = joursAffichesRef.current;
+    const jourDe = (j) => j && j.date.toDateString();
+    if (jourDe(avant[0]) === jourDe(deliveryDays[0]) || placingRef.current || cardModalVisibleRef.current) return;
+    joursAffichesRef.current = deliveryDays;
+    const choisi = jourDe(avant[selectedDateIndex]);
+    const i = deliveryDays.findIndex((j) => jourDe(j) === choisi);
+    setSelectedDateIndex(Math.max(i, 0));
+    // Créneau gardé si le jour choisi reste proposé et n'est pas devenu aujourd'hui.
+    if (i < 0 || choisi === new Date().toDateString()) { setSelectedSlot(null); jourAutoRef.current = false; }
+  }, [deliveryDays, selectedDateIndex, cardModalVisible]);
   React.useEffect(() => {
     if (modeDemande !== 'collect' && modeDemande !== 'delivery') return;
     if (cardModalVisibleRef.current || placingRef.current) return;
@@ -1154,6 +1172,10 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
     const sub = DeviceEventEmitter.addListener('USER_DATA_CLEARED', () => {
       setPendingPayment(null);
       AsyncStorage.multiRemove([KEY_PENDING_PAYMENT, KEY_PAIEMENTS_SUSPENS]).catch(() => {});
+      // Digicodes en mémoire : ceux encore gardés (aucun après une suppression de compte).
+      AsyncStorage.getItem(KEY_INSTRUCTIONS_ADRESSE)
+        .then((brut) => setInstructionsParAdresse((brut && JSON.parse(brut)) || {}))
+        .catch(() => {});
     });
     return () => sub.remove();
   }, []);

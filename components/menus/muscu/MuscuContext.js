@@ -897,6 +897,7 @@ export function MuscuProvider({
     const oubliee = Date.now() - cur.startedAt > SEANCE_OUBLIEE_MS;
     const session = cleanSession({
       ...cur,
+      chrono: undefined, // temps d'une série en cours : jamais au journal
       endedAt: finSeanceBornee(cur, Date.now()),
       exercises: cur.exercises
         .map((x) => ({ ...x, sets: x.sets.filter((s) => s.done && s.reps > 0) }))

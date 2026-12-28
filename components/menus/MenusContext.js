@@ -54,6 +54,7 @@ import {
   loadMeta,
   setMeta,
   pendingLines,
+  pendingBatchLines,
   envoyerSemaine,
   envoyerRecette,
   retirerInutiles,
@@ -75,6 +76,7 @@ import {
   setStepDone,
   sessionLines,
   linkedMealKeys,
+  batchLinkedMeals,
   setMealsPrepared,
   cleanReminders,
   defaultReminders,
@@ -125,6 +127,8 @@ import {
   loadFridgeDetails,
   loadFridgeWeek,
   saveFridgeWeek,
+  loadCoursesCochees,
+  saveCoursesCochees,
   setFridgeDetail as storeFridgeDetail,
   loadSubstitutions,
   updateSubstitutions as storeUpdateSubstitutions,
@@ -321,7 +325,7 @@ export function MenusProvider({ children }) {
     // goûts relus aussi (compte changé, retour d'arrière-plan) : jamais bloquant
     chargerGouts({ force: true }).catch(() => null);
     try {
-      const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs, ca, fd, su, fm, fw] = await Promise.all([
+      const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs, ca, fd, su, fm, fw, cc] = await Promise.all([
         // Fiche « Moi » : sexe et âge encore vides préremplis depuis le compte.
         lireMoiDuCompte().then((compte) => loadProfile({ compte })),
         loadPlan(),
@@ -341,6 +345,7 @@ export function MenusProvider({ children }) {
         loadSubstitutions().catch(() => null),
         loadFaitMaison().catch(() => null),
         loadFridgeWeek().catch(() => null),
+        loadCoursesCochees().catch(() => null),
       ]);
       if (opts.remote && seq !== editSeq.current) return false;
       let plan0 = pl || null;
@@ -351,6 +356,15 @@ export function MenusProvider({ children }) {
           await clearPlan();
           hist = await loadHistory();
           plan0 = null;
+          // Semaine préparée à l'avance pour ce lundi (gardée dans l'historique) : reprise.
+          const lundi = mondayISO();
+          let prete = null;
+          for (const h of arr(hist)) if (h && h.weekStart === lundi && hasRecipes(h)) prete = h;
+          if (prete) {
+            const next = { ...prete, meals: recomputeCooking(mealsForProfile(prete.meals, pr)) };
+            delete next.savedAt;
+            if (await savePlan(next)) plan0 = next;
+          }
         }
       } else if (plan0 && Array.isArray(plan0.meals)) {
         // Portions du foyer actuel (mode, personnes) : Courses, budget et cartes suivent le profil enregistré.
@@ -368,6 +382,14 @@ export function MenusProvider({ children }) {
       setFridgeWeek(fw || null);
       if (su && typeof su === 'object') setSubstitutions(su);
       if (fm && typeof fm === 'object') setFaitMaison(fm);
+      // « Vous avez déjà ? » : autre semaine que celle en mémoire (ou première lecture), ses réponses gardées
+      // ou rien. Même semaine : l'écran fait foi (une réponse en cours d'écriture n'est pas défaite).
+      const semaine = plan0 ? plan0.weekStart : null;
+      if (!planRef.current || planRef.current.weekStart !== semaine) {
+        const gardees = cc && cc.weekStart === semaine ? cc : null;
+        setRemoved(gardees ? gardees.removed : []);
+        setPantryOn(!!gardees && gardees.pantryOn);
+      }
       setMyRecipes(Array.isArray(my) ? my : []);
       remindersRef.current = cleanReminders(rm);
       setReminders(remindersRef.current);
@@ -1554,6 +1576,7 @@ export function MenusProvider({ children }) {
     setBatch(null);
     setOnboarded(false);
     setRemoved([]);
+    setPantryOn(false);
     setDirty(false);
   }, []);
 
@@ -1725,6 +1748,11 @@ export function MenusProvider({ children }) {
       clearTimeout(id);
     };
   }, [jour]);
+  // App restée en mémoire d'une semaine à l'autre : l'ancienne est archivée comme à l'ouverture.
+  useEffect(() => {
+    const p = planRef.current;
+    if (p && isPastWeek(p.weekStart)) load({ remote: true });
+  }, [jour, load]);
   const planWeek = (plan && plan.weekStart) || null;
   const depuisCourses = useMemo(
     () => (planWeek && jour ? depuisAujourdhui(planWeek) : 0),
@@ -1830,6 +1858,12 @@ export function MenusProvider({ children }) {
     (key) => setRemoved((r) => (r.includes(key) ? r.filter((k) => k !== key) : [...r, key])),
     []
   );
+
+  // Réponses « déjà chez vous » gardées avec leur semaine : relues si l'app est fermée avant les courses.
+  useEffect(() => {
+    if (ready && planWeek)
+      saveCoursesCochees({ weekStart: planWeek, removed, pantryOn }).catch(() => null);
+  }, [ready, planWeek, removed, pantryOn]);
 
   const activeLines = useMemo(
     () => (shopping ? shopping.lines.filter((l) => !removedSet.has(l.key)) : []),
@@ -2063,7 +2097,24 @@ export function MenusProvider({ children }) {
       const matchOf = (l) => ingredientQueries(l.key, getTexts('fr').ingredientName(l.key));
       const linked = linkedMealKeys(planRef.current, cur).length > 0;
       const week = (planRef.current && planRef.current.weekStart) || null;
-      const lines = linked ? await pendingLines(id, all, nameOf, week) : all;
+      const recettes = indexAvecSubstitutions(recipeIndex, substitutions);
+      // Seule la part déjà partie pour les repas liés est déduite : les autres plats de la semaine ne la couvrent pas.
+      const lines = linked
+        ? await pendingBatchLines(
+            id,
+            all,
+            buildShoppingList({
+              plan: { meals: batchLinkedMeals(planRef.current, cur) },
+              recipes: recettes,
+              ingredients,
+              profile: profileRef.current,
+              faitMaison,
+              fitNeeds: true,
+            }).lines,
+            nameOf,
+            week
+          )
+        : all;
       if (lines.length === 0) {
         await setBatchPrepared(true);
         return { status: 'already', count: 0, listId: id };

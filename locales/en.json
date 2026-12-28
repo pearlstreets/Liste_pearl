@@ -7149,6 +7149,7 @@
       "pg_impEnCours": "Importing… {{fait}} / {{total}}",
       "pg_impFermer": "Done",
       "pg_impFormat": "Format not recognised. Use the CSV export from Strong or Hevy.",
+      "pg_impTronque": "File too large: some workouts were not read. Import it in several parts, keeping the header line each time.",
       "pg_impRien": "Nothing new to import.",
       "pg_impSous": "CSV file exported by the app",
       "pg_impTitre": "Import from Strong or Hevy",

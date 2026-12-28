@@ -7427,6 +7427,7 @@
       "pg_impEnCours": "جارٍ الاستيراد… {{fait}} / {{total}}",
       "pg_impFermer": "تم",
       "pg_impFormat": "صيغة غير معروفة. استخدموا تصدير CSV من Strong أو Hevy.",
+      "pg_impTronque": "الملف كبير جدًا: لم تتم قراءة بعض التمارين. استورده على عدة دفعات مع الإبقاء على سطر العناوين.",
       "pg_impRien": "لا يوجد جديد للاستيراد.",
       "pg_impSous": "ملف CSV مصدَّر من التطبيق",
       "pg_impTitre": "استيراد من Strong أو Hevy",

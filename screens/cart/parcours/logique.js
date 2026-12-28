@@ -188,6 +188,23 @@ export function dateIso(date) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+// Premier créneau encore possible aujourd'hui : dans 2 h, entre 8 h et 22 h. null : plus rien ce soir
+// (dans 2 h, ce sera demain ou après 22 h).
+export function premierCreneauDuJour(maintenant) {
+  const d = new Date(maintenant.getTime() + 2 * 60 * 60 * 1000);
+  if (d.toDateString() !== maintenant.toDateString()) return null;
+  const min = d.getMinutes();
+  const h = d.getHours() + (min > 30 ? 1 : 0);
+  if (h >= 22) return null;
+  return h < 8 ? { h: 8, m: 0 } : { h, m: min === 30 ? 30 : 0 };
+}
+
+// Change quand la liste des jours proposés peut changer : autre date, ou autre demi-heure
+// (ce soir sort de la liste quand il n'a plus de créneau).
+export function cleJours(maintenant) {
+  return `${maintenant.toDateString()}#${maintenant.getHours()}#${maintenant.getMinutes() > 30}`;
+}
+
 // Réponse de /delivery/slots/ : libellés « 09:00 - 10:00 » des créneaux
 // disponibles, dans l'ordre. Réponse illisible = [].
 export function creneauxDepuisApi(res) {

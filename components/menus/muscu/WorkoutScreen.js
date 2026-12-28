@@ -1114,14 +1114,29 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     []
   );
 
-  /** Valide la série (i, j) avec ses valeurs (réglées avec − / +), puis repos ou fin de séance. */
-  const validate = (i, j) => {
+  /** Séance sans le temps gardé de la série `cle` (validée, rouverte ou remise à zéro). */
+  const sansChrono = (c, cle) => {
+    if (!c.chrono || c.chrono.k !== cle) return c;
+    const { chrono: _oublie, ...reste } = c;
+    return reste;
+  };
+
+  /**
+   * Valide la série (i, j) avec ses valeurs (réglées avec − / +), puis repos ou fin de séance.
+   * `faites` : répétitions ou secondes réellement comptées d'une série arrêtée avant la cible.
+   */
+  const validate = (i, j, faites) => {
     const cur = ref.current;
     const x = cur && cur.exercises[i];
     const st = x && x.sets[j];
     if (!st || st.done) return;
-    const sonSerie = feedback(cur, i, j, inheritedKg(x, j), targetOf(x, st));
-    update((c) => validateSet(c, i, j));
+    const sonSerie = feedback(cur, i, j, inheritedKg(x, j), faites || targetOf(x, st));
+    update((c) =>
+      sansChrono(
+        validateSet(faites ? setRepsAt(c, i, j, faites, repMaxOf(x)) : c, i, j),
+        `${x.exId}:${j}`
+      )
+    );
     setSerieLancee(null);
     setLastDone({ i, j, exId: x.exId });
     setOpenRow(null);
@@ -1138,7 +1153,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setTimeout(() => scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: true }), 80);
   };
 
-  const onDonePress = () => {
+  const onDonePress = (faites) => {
     // Double appui sur « Valider » : le second (juste après la série validée) est ignoré (seanceRegles.js).
     const action = actionValider({ cursor, busy, rest, inWarm });
     if (action === 'rien') return;
@@ -1156,7 +1171,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       const filled = fillLoads(ref.current, profile, snap);
       if (filled !== ref.current) update(() => filled);
     }
-    validate(cursor.i, cursor.j);
+    // Appelé aussi par un bouton (événement en argument) : seul un nombre est un compte partiel.
+    validate(cursor.i, cursor.j, typeof faites === 'number' ? faites : undefined);
   };
   const skipWarm = () => setWDone(noterEchauffements(wKey, wSets.length));
   // Bouton principal : validation manuelle (« Valider la série », finir plus tôt) ; le départ est sur la vidéo.
@@ -1224,6 +1240,36 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   useEffect(() => {
     if (lanceSeule) lancerRef.current(false);
   }, [lanceSeule, repKey]);
+  // Longue série (course, vélo...) : son temps est gardé avec la séance en cours, pour le retrouver après
+  // « Reprendre plus tard » ou un arrêt de l'app. En marche : heure de départ (le temps court écran éteint).
+  const cleChrono = longue && cx ? `${cx.exId}:${cursor.j}` : '';
+  const palier = repRunning ? Math.floor(repCount / 10) : repCount;
+  useEffect(() => {
+    if (!cleChrono || reps.key !== repKey) return;
+    update((c) => {
+      if (!repRunning && !repCount) return sansChrono(c, cleChrono);
+      const depart = repRunning ? { depuis: Date.now() - repCount * 1000 } : {};
+      return { ...c, chrono: { k: cleChrono, sec: repCount, ...depart } };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cleChrono, repRunning, palier, reps.key]);
+  // Retour sur cette série : le temps gardé revient, en pause (« Reprendre »). Jamais à la cible : rien n'est
+  // validé tout seul à la réouverture. Après l'enchaînement ci-dessus : il ne doit pas repartir de zéro.
+  useEffect(() => {
+    const ch = active && active.chrono;
+    if (!cleChrono || !ch || ch.k !== cleChrono || reps.key === repKey) return;
+    const ecoule = ch.depuis ? Math.floor((Date.now() - ch.depuis) / 1000) : 0;
+    const n = Math.min(Math.max(ch.sec, ecoule), repTarget - 1);
+    if (!(n > 0)) return;
+    clockRef.current = { start: 0, frac: 0, key: repKey };
+    repCountRef.current = n;
+    setReps({ key: repKey, n });
+    setSerieLancee(repKey);
+    pausedRef.current = true;
+    setPaused(true);
+    setEnchainement(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cleChrono, repKey]);
   // Série lancée : la dernière répétition comptée la valide seule (même chemin que « Valider la série »).
   const onDoneRef = useRef(onDonePress);
   onDoneRef.current = onDonePress;
@@ -1327,7 +1373,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   };
   /** « Refaire la série » : une série faite redevient à faire ; en pause, elle attend « Reprendre » ou « Commencer ». */
   const refaireSerie = (i, j) => {
-    update((c) => reopenSet(c, i, j));
+    const x = ref.current && ref.current.exercises[i];
+    update((c) => sansChrono(reopenSet(c, i, j), `${x && x.exId}:${j}`));
     setRest(null);
     setSerieLancee(null);
     // Compte de la première fois oublié (même clé de série) : elle repart de zéro.
@@ -1478,14 +1525,26 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     ]);
   };
 
-  // Croix, poignée du haut et retour Android. Aucune série notée : la séance est fermée et oubliée, sans
-  // question (rien à perdre, plus de « Séance en cours » fantôme). Séries notées : feuille du bas
+  // Croix, poignée du haut et retour Android. Séance pas entamée : fermée et oubliée, sans question (rien à
+  // perdre, plus de « Séance en cours » fantôme). Entamée ou séries notées : feuille du bas
   // FeuilleQuitter, « Reprendre plus tard » (la séance reste enregistrée sur l'appareil), « Abandonner la
   // séance » (seul choix qui efface) ou « Continuer la séance » (ferme la feuille).
   const onQuit = () => {
     Keyboard.dismiss();
     if (summary || !active) {
       onClose();
+      return;
+    }
+    // Série lancée, temps ou échauffement noté, séance ouverte depuis plus de 2 minutes : on demande avant.
+    const entamee =
+      serieLancee !== null ||
+      repCount > 0 ||
+      wCount > 0 ||
+      !!active.chrono ||
+      (startedAt > 0 && Date.now() - startedAt > 120000);
+    if (!done && entamee) {
+      setSheet(null);
+      setQuitter(true);
       return;
     }
     if (!done) {
@@ -2299,6 +2358,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   </View>
                 )}
               </Animated.View>
+              {/* Série arrêtée avant la cible (en pause) : elle se note avec le compte réel. */}
+              {clockOn && paused && !inWarm && repCount > 0 && repCount < repTarget ? (
+                <TextLink
+                  label={t('muscu.sx.validate', 'Valider la série')}
+                  onPress={() => onDonePress(repCount)}
+                  style={{ marginTop: ESPACE.s }}
+                />
+              ) : null}
               {ensuiteLect ? (
                 <Text style={s.ensuite} numberOfLines={1} maxFontSizeMultiplier={1.2}>
                   {`${t('muscu.av_wk_p_then')}${deuxPoints(lang)}${ensuiteLect}`}

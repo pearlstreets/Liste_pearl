@@ -23,13 +23,14 @@ import {
 } from '../../lib/menus/myRecipes';
 import { importRecipe } from '../../services/myRecipesApi';
 import { pickPhoto, photoSources } from '../../services/recipePhotos';
+import { marquerPaiement } from '../../services/otaRapide';
 import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON } from '../ui/marche';
 import { Chip, Field, PrimaryButton, GhostButton, RoundIcon, Stepper } from './ui';
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import useKeyboardLift from './useKeyboardLift';
-import { creerStyles } from '../ui/apparence';
+import { creerStyles, retenirTheme } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 
 const IMPORT_MSG = {
@@ -40,6 +41,27 @@ const IMPORT_MSG = {
   login: 'importLogin',
   unavailable: 'importUnavailable',
 };
+
+/**
+ * Import sur un brouillon déjà rempli : un champ saisi à la main est gardé. Un champ vide, ou laissé tel que
+ * l'import précédent (`dernier`) l'avait posé, prend la valeur importée.
+ */
+export function garderSaisie(avant, importe, dernier) {
+  const vide = emptyDraft();
+  const out = { ...importe };
+  const rempli = {
+    title: (d) => !!d.title.trim(),
+    servings: (d) => d.servings !== vide.servings,
+    timeMin: (d) => d.timeMin !== vide.timeMin,
+    ingredients: (d) => d.ingredients.some((i) => i.name.trim()),
+    steps: (d) => d.steps.some((x) => x.trim()),
+  };
+  const saisi = (k) => JSON.stringify(avant[k]) !== JSON.stringify(dernier[k]);
+  for (const [k, plein] of Object.entries(rempli)) if (plein(avant) && saisi(k)) out[k] = avant[k];
+  const photos = ['photoTemp', 'photoFile', 'photoUrl'];
+  if (photos.some((k) => avant[k]) && photos.some(saisi)) for (const k of photos) out[k] = avant[k];
+  return out;
+}
 
 export default function RecipeEditScreen({ id, onClose, urlInitiale }) {
   const t = useT();
@@ -55,6 +77,14 @@ export default function RecipeEditScreen({ id, onClose, urlInitiale }) {
     existing && existing.custom ? draftFromRecipe(existing, m.texts) : emptyDraft()
   );
   const initial = useRef(JSON.stringify(draft));
+  const dernierImport = useRef(emptyDraft());
+  // Saisie ouverte : le mode clair/sombre automatique attend (il redessinerait l'arbre)...
+  useEffect(() => retenirTheme(), []);
+  // ... et une mise à jour ne relance pas l'app sur un brouillon modifié (même drapeau que les paiements).
+  useEffect(() => {
+    marquerPaiement('saisie-recette', JSON.stringify(draft) !== initial.current);
+    return () => marquerPaiement('saisie-recette', false);
+  }, [draft]);
   // Lien reçu par le partage du téléphone (page web partagée vers Pearl List) : pré-rempli, import lancé.
   const [url, setUrl] = useState(() => (typeof urlInitiale === 'string' ? urlInitiale : ''));
   const [importing, setImporting] = useState(false);
@@ -85,7 +115,10 @@ export default function RecipeEditScreen({ id, onClose, urlInitiale }) {
     const r = await importRecipe(adresse);
     setImporting(false);
     if (r.status === 'ok') {
-      setDraft((d) => draftFromImport(r.data, d));
+      const precedent = dernierImport.current;
+      // champ absent de cet import : la valeur du précédent reste « non tapée »
+      dernierImport.current = draftFromImport(r.data, precedent);
+      setDraft((d) => garderSaisie(d, draftFromImport(r.data, d), precedent));
       setErrors([]);
       setImportMsg({ ok: true, text: tr('importDone') });
     } else setImportMsg({ ok: false, text: tr(IMPORT_MSG[r.status] || 'importUnavailable') });
