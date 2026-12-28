@@ -82,7 +82,7 @@ import { creerAchetesEffaces, sansAchetes } from './achetesEffaces';
 import {
   articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
   nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
-  estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, confier, personnesListe, nomPersonne, partageModifiable, MAX_OPS,
+  estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, annulerEdition, confier, personnesListe, nomPersonne, partageModifiable, MAX_OPS,
   creerRayonSecours, RAYON_ESSENTIELS, indexArticle, renommerArticle, achetesVisibles, texteListe,
   cleAjout, lotAjouts, listesRecues, origineListeRecue, articlesAComparer,
   opsAjout, reappliquerFile,
@@ -448,7 +448,7 @@ export default function ListScreen() {
   // Dernière version de « Ma liste » lue ou écrite ici (null = pas encore lue).
   const maVersionRef = React.useRef(null);
   const noterMaVersion = (rep) => { const v = lireVersion(rep); if (v !== undefined) maVersionRef.current = v; };
-  useListeDirecte(ecranVisible && isLoggedIn && (sharedLists.length > 0 || granted.accepted.length > 0), {
+  useListeDirecte(ecranVisible && isLoggedIn && (sharedLists.length > 0 || granted.accepted.length > 0 || membres.length > 0), {
     occupe: () => opsPartageEnCoursRef.current > 0 || opsEnAttenteRef.current,
     lireConnu: () => ({ mine: serveurLuRef.current && activeListIdRef.current === DEFAULT_LIST_ID ? maVersionRef.current : null, listes: recuesRef.current || [] }),
     onMaListe: () => synchroRef.current(),
@@ -457,14 +457,21 @@ export default function ListScreen() {
   });
 
   // Notification « un article vous est confié » touchée : la liste de cette personne s'ouvre dès qu'elle est lue.
+  const monId = membres.length > 0 ? membres[0].id : sharedLists[0]?.me;
   const ouvrirListeConfiee = React.useCallback(() => {
     const owner = listeConfieeAOuvrir();
     if (owner == null) return;
+    // Article confié par un invité dans ma propre liste : « Ma liste » s'affiche.
+    if (monId != null && String(monId) === owner) {
+      oublierListeConfiee();
+      switchOwnListRef.current(DEFAULT_LIST_ID);
+      return;
+    }
     const l = (recuesRef.current || []).find(x => x && x.owner && String(x.owner.id) === owner);
     if (!l) return;
     oublierListeConfiee();
     setViewingShareId(l.share_id);
-  }, []);
+  }, [monId]);
   useEffect(() => { if (ecranVisible) ouvrirListeConfiee(); }, [ecranVisible, sharedLists, ouvrirListeConfiee]);
   useEffect(() => {
     const sub = DeviceEventEmitter.addListener(EVENEMENT_LISTE_CONFIEE, ouvrirListeConfiee);
@@ -791,6 +798,8 @@ export default function ListScreen() {
       setListesPartagees(null);
       setViewingShareId(null);
       setGranted({ accepted: [], pending: [], count: 0 });
+      setMembres([]);
+      maVersionRef.current = null;
       setIsLoggedIn(false);
       shareCache.current.clear();
     });
@@ -806,6 +815,9 @@ export default function ListScreen() {
       persistanceRef.current.annuler();
       shareCache.current.clear();
       recuesRef.current = null;
+      maVersionRef.current = null;
+      setMembres([]);
+      oublierListeConfiee();
       let lists = null;
       let active = DEFAULT_LIST_ID;
       let lus = { ok: true, items: [] };
@@ -1529,8 +1541,12 @@ export default function ListScreen() {
     return () => { vivant = false; clearTimeout(tm); };
   }, [cleEstimation, produits, readOnly]);
 
+  // Champs changés dans « Modifier l'article » : seuls ceux-là sont remis par « Annuler ».
+  const editTouchesRef = React.useRef(new Set());
+  const noterTouche = (champ, f) => (...a) => { editTouchesRef.current.add(champ); return f(...a); };
   const openEdit = React.useCallback((it, focusQte) => {
     if (!it) return;
+    editTouchesRef.current = new Set();
     editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit, assigne: it.assigne ?? null };
     setEditId(it.id); setEditText(nomAffiche(it, langueListe)); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
   }, [langueListe]);
@@ -1542,7 +1558,8 @@ export default function ListScreen() {
   }, [feuilleActive, editItem]);
   const annulerEdit = () => {
     const o = editOrigRef.current;
-    if (o) setItems(prev => prev.map(it => (it && it.id === o.id && (it.qty !== o.qty || it.unit !== o.unit || (it.assigne ?? null) !== o.assigne) ? confier({ ...it, qty: o.qty, unit: o.unit }, o.assigne) : it)));
+    const touches = editTouchesRef.current;
+    if (o && touches.size > 0) setItems(prev => annulerEdition(prev, o, touches));
     closeEdit();
   };
   const saveEdit = () => {
@@ -2006,12 +2023,13 @@ export default function ListScreen() {
       return (
         <FeuilleEdition t={t} item={editItem} focusQuantite={editFocusQte} editText={editText} setEditText={setEditText} editInputRef={editInputRef}
           closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
-          onMinus={onMinus} onPlus={onPlus} setQty={setQty} setUnit={setUnit}
-          dicteePossible={dicteePossible} langue={langueListe} personnes={personnes} moi={moi} onConfier={confierArticle} />
+          onMinus={noterTouche('qty', onMinus)} onPlus={noterTouche('qty', onPlus)} setQty={noterTouche('qty', setQty)} setUnit={noterTouche('unit', setUnit)}
+          dicteePossible={dicteePossible} langue={langueListe} personnes={personnes} moi={moi} onConfier={noterTouche('assigne', confierArticle)} />
       );
     }
     if (f === 'confier' && aConfier) {
-      const actuel = sourceItems.find(it => it && nomNormalise(it.name) === nomNormalise(aConfier.name)) || aConfier;
+      const actuel = sourceItems.find(it => it && aConfier.id != null && it.id === aConfier.id)
+        || sourceItems.find(it => it && nomNormalise(it.name) === nomNormalise(aConfier.name)) || aConfier;
       return (
         <FeuilleConfier t={t} nom={nomAffiche(aConfier, langueListe)} personnes={personnes} moi={moi} choisie={actuel.assigne ?? null}
           onFermer={fermerFeuille}

@@ -1,7 +1,7 @@
 // Liste en direct : fusion champ par champ, article confié, versions lues, conflit entre deux comptes.
 import { fusionnerSynchro, memeContenuListe } from '../lib/fusionListe';
 import {
-  appliquerOps, changementsDirect, confier, estConflitVersion, fusionConflit, lireVersion, nomPersonne, personnesListe,
+  annulerEdition, appliquerOps, changementsDirect, confier, estConflitVersion, fusionConflit, lireVersion, nomPersonne, personnesListe,
 } from '../screens/list/logiqueListe';
 
 const art = (id, name, plus) => ({ id, name, qty: 1, unit: 'u', crossed: false, selected: true, ...plus });
@@ -70,6 +70,22 @@ describe('opération assign', () => {
     expect(un[0].assigne).toBe(7);
     expect(appliquerOps(un, [{ op: 'assign', name: 'Lait', to: 8 }])[0].assigne).toBe(8);
     expect('assigne' in appliquerOps(un, [{ op: 'assign', name: 'Lait', to: null }])[0]).toBe(false);
+  });
+  test('même nom dans deux unités : confiés ensemble, comme le serveur', () => {
+    const deux = [art('a', 'Lait', { unit: 'L' }), art('b', 'Lait')];
+    expect(appliquerOps(deux, [{ op: 'assign', name: 'lait', to: 7 }]).map((x) => x.assigne)).toEqual([7, 7]);
+  });
+  test('« Annuler » ne remet que ce qui a été changé dans la feuille', () => {
+    const avant = { id: 'a', qty: 1, unit: 'u', assigne: null };
+    // Une autre personne a changé la quantité et confié l'article pendant ce temps.
+    const recu = [art('a', 'Lait', { qty: 5, unit: 'L', assigne: 7 }), art('b', 'Pain')];
+    expect(annulerEdition(recu, avant, new Set())).toBe(recu);
+    expect(annulerEdition(recu, avant, new Set(['unit']))[0]).toMatchObject({ qty: 5, unit: 'u', assigne: 7 });
+    expect(annulerEdition(recu, avant, new Set(['qty']))[0]).toMatchObject({ qty: 1, unit: 'L', assigne: 7 });
+    const r = annulerEdition(recu, avant, new Set(['assigne']));
+    expect('assigne' in r[0]).toBe(false);
+    expect(r[0].qty).toBe(5);
+    expect(r[1]).toBe(recu[1]);
   });
   test('article absent : rien ; article confié : le reste ne bouge pas', () => {
     expect(appliquerOps([], [{ op: 'assign', name: 'Lait', to: 7 }])).toEqual([]);
@@ -173,5 +189,25 @@ describe('conflit 409', () => {
   test('reconnu seulement sur une réponse de conflit', () => {
     expect(estConflitVersion({ status: true, data: { items: [], version: 2 } })).toBe(false);
     expect(estConflitVersion(null)).toBeFalsy();
+  });
+});
+
+describe('branchements de l écran Ma liste', () => {
+  const src = require('fs').readFileSync(`${__dirname}/../screens/list/ListScreen.js`, 'utf8').replace(/\r/g, '');
+  test('direct actif dès que l invité accepte, sans quitter l écran', () => {
+    expect(src).toMatch(/useListeDirecte\(ecranVisible && isLoggedIn && \([^\n]*\|\| membres\.length > 0\)/);
+  });
+  test('article confié par un invité dans ma liste : « Ma liste » s ouvre', () => {
+    const f = src.slice(src.indexOf('const ouvrirListeConfiee ='), src.indexOf('}, [monId]);'));
+    expect(f).toMatch(/String\(monId\) === owner\) \{\s*oublierListeConfiee\(\);\s*switchOwnListRef\.current\(DEFAULT_LIST_ID\)/);
+  });
+  test('déconnexion et changement de compte : personnes et version oubliées', () => {
+    for (const ev of ["addListener('USER_DATA_CLEARED'", 'addListener(EVENEMENT_CHANGEMENT_COMPTE']) {
+      const i = src.indexOf(ev);
+      expect(i).toBeGreaterThan(0);
+      const f = src.slice(i, src.indexOf('return () =>', i));
+      expect(f).toContain('setMembres([])');
+      expect(f).toContain('maVersionRef.current = null');
+    }
   });
 });

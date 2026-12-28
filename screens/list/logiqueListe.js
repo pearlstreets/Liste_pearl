@@ -337,6 +337,21 @@ export function personnesListe(members) {
 export const nomPersonne = (m) => (m && (m.display_name || m.name || m.username)) || '';
 
 /**
+ * « Annuler » dans « Modifier l'article » : seuls les champs changés dans la feuille (`touches`) reprennent
+ * leur valeur d'ouverture ; ce qu'une autre personne a changé entre-temps est gardé.
+ */
+export function annulerEdition(items, avant, touches) {
+  if (!avant || !touches || !touches.size) return items;
+  return items.map((it) => {
+    if (!it || it.id !== avant.id) return it;
+    const r = { ...it };
+    if (touches.has('qty')) r.qty = avant.qty;
+    if (touches.has('unit')) r.unit = avant.unit;
+    return touches.has('assigne') ? confier(r, avant.assigne ?? null) : r;
+  });
+}
+
+/**
  * Ce qui a changé au serveur d'après la lecture des versions (/users/list-share/versions/).
  * `connu` : { mine (null = pas encore lue), listes: [{ share_id, version }] }.
  * Renvoie null si la réponse est illisible.
@@ -403,8 +418,9 @@ export function appliquerOps(items, ops, maintenant = Date.now()) {
       const i = trouver(o.name);
       if (i >= 0) out[i] = { ...out[i], qty: Math.max(1, Number(o.qty) || 1) };
     } else if (o.op === 'assign') {
-      const i = trouver(o.name);
-      if (i >= 0) out[i] = confier(out[i], o.to);
+      // Même nom dans deux unités : confiés ensemble, comme le serveur.
+      const nom = nomNormalise(o.name);
+      out = out.map((it) => (nomNormalise(it.name) === nom ? confier(it, o.to) : it));
     }
   }
   return out;
