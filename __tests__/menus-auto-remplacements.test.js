@@ -126,12 +126,16 @@ describe('choix automatiques', () => {
   });
 
   test('accompagnement généré remplacé : proposé une seule fois', () => {
-    const id = sideCandidates(cat, ing, {}, { forId: poulet.id, n: 50 }).find(
+    const { id } = sideCandidates(cat, ing, {}, { forId: poulet.id, n: 50 }).find(
       (r) => r.generated
-    ).id;
+    );
     const cote = cat.get(id);
     expect(cote).toBeTruthy();
-    const x = indexAvecSubstitutions(cat, { [id]: { [cote.ingredients[0].key]: 'aubergine' } });
+    // aucun remplacement permis ne touche ces accompagnements aujourd'hui : recette cuisinée posée directement
+    const x = cat.withCooked([id], (r) => ({
+      ...r,
+      ingredients: r.ingredients.map((l, k) => (k === 0 ? { ...l, key: 'aubergine' } : l)),
+    }));
     expect(x.get(id)).not.toBe(cote);
     const out = sideCandidates(x, ing, {}, { forId: poulet.id, n: 5000 }).map((r) => r.id);
     expect(out.length).toBe(new Set(out).size);
