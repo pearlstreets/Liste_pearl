@@ -25,7 +25,7 @@ describe('Quitter la séance : feuille du bas', () => {
     expect(q).toMatch(/if \(!done\) \{\s*setRest\(null\);\s*discard\(\);\s*onClose\(\);\s*return;/);
     expect(q).toMatch(/setSheet\(null\);\s*setQuitter\(true\);/);
     // Reprendre plus tard = fermer sans effacer ; Abandonner = effacer puis fermer.
-    expect(q).toMatch(/const quitterPlusTard = \(\) => \{\s*setQuitter\(false\);\s*onClose\(\);\s*\}/);
+    expect(q).toMatch(/const quitterPlusTard = \(\) => \{\s*noterPlusTard\(active && active\.id\);\s*setQuitter\(false\);\s*onClose\(\);\s*\}/);
     expect(q).toMatch(/const quitterAbandon = \(\) => \{\s*setQuitter\(false\);\s*setRest\(null\);\s*discard\(\);\s*onClose\(\);/);
   });
 
