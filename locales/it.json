@@ -9083,5 +9083,12 @@
     "ar": "Arabo",
     "sv": "Svedese",
     "th": "Thailandese"
+  },
+  "listeDirect": {
+    "qui": "Chi se ne occupa?",
+    "personne": "Nessuno",
+    "moi": "Io",
+    "confieA": "Affidato a {{nom}}",
+    "confieAMoi": "Affidato a me"
   }
 }

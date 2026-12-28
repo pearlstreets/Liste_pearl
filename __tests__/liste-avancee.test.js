@@ -242,9 +242,14 @@ describe('services/sharedLists', () => {
       items: [{ name: 'a' }],
       title: '',
       base_version: 42,
+      gere_assigne: true,
     });
     await syncMyList([], '');
-    expect(apiPost).toHaveBeenLastCalledWith('/users/my-list/', { items: [], title: '' });
+    expect(apiPost).toHaveBeenLastCalledWith('/users/my-list/', {
+      items: [],
+      title: '',
+      gere_assigne: true,
+    });
   });
   test('editSharedList : POST /users/list-share/edit/ avec owner_id et ops', async () => {
     const ops = [{ op: 'toggle', name: 'lait', crossed: true }];

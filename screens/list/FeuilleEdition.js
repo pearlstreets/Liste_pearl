@@ -9,6 +9,7 @@ import { lstyles } from "../../components/commun/lstyles";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { useFocusDiffere } from "./FeuilleListes";
+import { ChoixPersonne } from "./Personnes";
 import { demarrerDictee, arreterDictee, annulerDictee } from "../../lib/natif/dictee";
 
 const UNITES = ['u','g','kg','mL','cL','L','mg'];
@@ -21,7 +22,7 @@ const UNITES = ['u','g','kg','mL','cL','L','mg'];
 // les boutons restent dans la carte, en bas, toujours visibles. Hauteur bornée aussi
 // explicitement (fenêtre moins zones sûres et marges du Modal de ListScreen), sans compter
 // sur le seul rétrécissement des parents.
-export default function FeuilleEdition({ t, item, focusQuantite, editText, setEditText, editInputRef, closeEdit, saveEdit, deleteEditedItem, onMinus, onPlus, setQty, setUnit, dicteePossible = false, langue }) {
+export default function FeuilleEdition({ t, item, focusQuantite, editText, setEditText, editInputRef, closeEdit, saveEdit, deleteEditedItem, onMinus, onPlus, setQty, setUnit, dicteePossible = false, langue, personnes, moi, onConfier }) {
   useFocusDiffere(editInputRef, !focusQuantite);
   // Dictée du nom : texte entendu (null = pas d'écoute). `cle` remonte le champ
   // (non contrôlé) pour qu'il affiche le nom dicté.
@@ -116,6 +117,13 @@ export default function FeuilleEdition({ t, item, focusQuantite, editText, setEd
             <Ionicons name="add" size={16} color={THEME.ink} />
           </RepeatButton>
         </View>
+        {/* Liste partagée : qui achète cet article (appliqué tout de suite, comme la quantité). */}
+        {personnes && personnes.length > 1 && onConfier ? (
+          <>
+            <Text style={[lstyles.sectionTitre, { marginTop: 16 }]}>{t('listeDirect.qui')}</Text>
+            <ChoixPersonne t={t} personnes={personnes} moi={moi} choisie={item.assigne ?? null} onChoisir={(qui) => onConfier(item.id, qui)} />
+          </>
+        ) : null}
       </ScrollView>
       <View style={lstyles.modalRow}>
         <Pressable onPress={closeEdit} style={lstyles.modalCancel}>

@@ -9077,5 +9077,12 @@
     "ar": "Arabiska",
     "sv": "Svenska",
     "th": "Thailändska"
+  },
+  "listeDirect": {
+    "qui": "Vem tar hand om det?",
+    "personne": "Ingen",
+    "moi": "Jag",
+    "confieA": "Tilldelad {{nom}}",
+    "confieAMoi": "Tilldelad mig"
   }
 }

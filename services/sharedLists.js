@@ -11,10 +11,18 @@ export const syncMyList = (items, title = '', baseVersion) =>
   apiPost('/users/my-list/', {
     items,
     title,
+    // Cette app connaît `assigne` (article confié) : le serveur prend sa valeur telle quelle.
+    gere_assigne: true,
     ...(typeof baseVersion === 'number' && Number.isFinite(baseVersion) ? { base_version: baseVersion } : {}),
   });
 
 export const getMyList = () => apiGet('/users/my-list/');
+
+// Versions seules de ma liste et des listes reçues (liste en direct).
+// -> { ok, status, data } (data : { status, data: { mine, lists: { [share_id]: version }, granted, interval_ms } } ;
+// 404 : serveur plus ancien).
+export const getVersionsListes = () =>
+  apiJsonWithStatus('GET', '/users/list-share/versions/', undefined, { timeoutMs: 10000 });
 
 // --- Partage ---
 // Envoyer une demande de partage de MA liste à un user (email ou pseudo).
@@ -38,7 +46,7 @@ export const getSharedWithMe = () => apiGet('/users/list-share/shared-with-me/')
 
 // Modifier la liste partagée par `ownerId` (can_edit). ops (50 au plus) :
 // { op:'add', item:{ name, qty, unit } } | { op:'toggle', name, crossed } | { op:'remove', name }
-// | { op:'qty', name, qty } ; articles identifiés par leur nom normalisé.
+// | { op:'qty', name, qty } | { op:'assign', name, to: id|null } (seulement si la liste porte `members`) ; articles identifiés par leur nom normalisé.
 // -> { ok, status, data } (data : { status, data:{ items, version } } ; 403 : plus de partage).
 export const editSharedList = (ownerId, ops) =>
   apiJsonWithStatus('POST', '/users/list-share/edit/', { owner_id: ownerId, ops });
