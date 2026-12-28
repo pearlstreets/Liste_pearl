@@ -221,6 +221,44 @@ describe('toucher', () => {
   });
 });
 
+describe('article confié dans une liste reçue', () => {
+  const confie = (extra = {}) =>
+    reponse({ content: { data: { app: 'liste', type: 'list_item_assigned', screen: 'liste', list_owner_id: '42', ...extra } } });
+  const evenements = () =>
+    mockRN.DeviceEventEmitter.emit.mock.calls.filter((c) => c[0] === toucher.EVENEMENT_LISTE_CONFIEE);
+
+  test('Ma Liste ouverte, propriétaire gardé jusqu à la lecture des listes', async () => {
+    await toucher.traiterReponse(confie());
+    expect(evenements()).toHaveLength(1);
+    expect(navRef.navigate).toHaveBeenCalled();
+    expect(JSON.stringify(navRef.navigate.mock.calls)).toContain('myList');
+    expect(toucher.listeConfieeAOuvrir()).toBe('42');
+    expect(toucher.listeConfieeAOuvrir()).toBe('42');
+    toucher.oublierListeConfiee();
+    expect(toucher.listeConfieeAOuvrir()).toBeNull();
+  });
+
+  test('sans propriétaire ou autre notification : rien à ouvrir', async () => {
+    await toucher.traiterReponse(confie({ list_owner_id: undefined }));
+    expect(toucher.listeConfieeAOuvrir()).toBeNull();
+    expect(evenements()).toHaveLength(0);
+  });
+
+  test('oubliée après 120 s et à la déconnexion', async () => {
+    await toucher.traiterReponse(confie());
+    const maintenant = Date.now();
+    const horloge = jest.spyOn(Date, 'now').mockReturnValue(maintenant + 121000);
+    expect(toucher.listeConfieeAOuvrir()).toBeNull();
+    horloge.mockRestore();
+    await toucher.traiterReponse(
+      { ...confie(), notification: { ...confie().notification, request: { ...confie().notification.request, identifier: 'id-2' } } },
+    );
+    expect(toucher.listeConfieeAOuvrir()).toBe('42');
+    mockRN.DeviceEventEmitter.emit('USER_DATA_CLEARED');
+    expect(toucher.listeConfieeAOuvrir()).toBeNull();
+  });
+});
+
 describe('recherche de la commande locale', () => {
   const historique = [
     { id: 'local-1', marketplaceOrderIds: ['ORD-1', 'ORD-2'] },
@@ -336,5 +374,36 @@ describe('liens profonds', () => {
     );
     expect(navRef.navigate).toHaveBeenCalledWith('cart');
     expect(navRef.navigate).not.toHaveBeenCalledWith('myList');
+  });
+});
+
+describe('article confié dans une liste reçue', () => {
+  const push = (plus) => reponse({ content: { data: { app: 'liste', type: 'list_item_assigned', screen: 'liste', list_owner_id: 42, notification_id: 'c1', ...plus } } });
+  beforeEach(() => toucher.oublierListeConfiee());
+  test('ouvre Ma Liste et garde la liste concernée jusqu\'à son ouverture', async () => {
+    toucher.brancherNavigation(navRef);
+    toucher.definirConnexion(true);
+    navPret = true;
+    await toucher.traiterReponse(push());
+    expect(navRef.navigate).toHaveBeenCalledWith('myList');
+    expect(mockRN.DeviceEventEmitter.emit).toHaveBeenCalledWith(toucher.EVENEMENT_LISTE_CONFIEE);
+    expect(toucher.listeConfieeAOuvrir()).toBe('42');
+    expect(toucher.listeConfieeAOuvrir()).toBe('42');
+    toucher.oublierListeConfiee();
+    expect(toucher.listeConfieeAOuvrir()).toBeNull();
+  });
+  test('oubliée après 120 s et à la déconnexion', async () => {
+    await toucher.traiterReponse(push({ notification_id: 'c2' }));
+    const maintenant = Date.now();
+    const horloge = jest.spyOn(Date, 'now').mockReturnValue(maintenant + toucher.DUREE_DESTINATION + 1);
+    expect(toucher.listeConfieeAOuvrir()).toBeNull();
+    horloge.mockRestore();
+    await toucher.traiterReponse(push({ notification_id: 'c3' }));
+    toucher.oublierDestination();
+    expect(toucher.listeConfieeAOuvrir()).toBeNull();
+  });
+  test('sans propriétaire : aucune liste à ouvrir', async () => {
+    await toucher.traiterReponse(push({ notification_id: 'c4', list_owner_id: undefined }));
+    expect(toucher.listeConfieeAOuvrir()).toBeNull();
   });
 });

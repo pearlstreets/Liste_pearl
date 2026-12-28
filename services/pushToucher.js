@@ -362,6 +362,7 @@ export function oublierDestination() {
   _destination = null;
   _commandeAOuvrir = null;
   _partageAOuvrir = false;
+  _listeConfiee = null;
   _recetteAOuvrir = null;
 }
 
@@ -445,6 +446,7 @@ export function _resetPushToucherForTests() {
   _destination = null;
   _commandeAOuvrir = null;
   _partageAOuvrir = false;
+  _listeConfiee = null;
   _recetteAOuvrir = null;
   _vus.clear();
   demarrer();
