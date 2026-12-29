@@ -8,6 +8,9 @@ import {
   loadHistorique,
   saveHistorique,
   KEY_HISTORIQUE,
+  clearSyncBase,
+  loadSyncBase,
+  saveSyncBase,
 } from '../lib/listStore';
 import {
   nomNormalise,
@@ -182,6 +185,25 @@ describe('prix estimé', () => {
     expect(estimerPrixListe([], produits)).toBeNull();
     expect(estimerPrixListe([{ name: 'pommes', crossed: true }], produits)).toBeNull();
   });
+  // Produits par boutique et produits trouvés gardés par catalogue : même résultat qu'à neuf.
+  test('catalogue déjà lu : coche, quantité et noms venus de Menus toujours pris en compte', () => {
+    const neuf = (l) => estimerPrixListe(l, produits.map((p) => ({ ...p })));
+    const pommes = { name: 'pommes', qty: 1, unit: 'u' };
+    const lait = { name: 'lait', qty: 1, unit: 'u' };
+    const listes = [
+      [pommes, lait],
+      [{ ...pommes, qty: 4 }, lait],
+      [pommes, { ...lait, crossed: true }],
+      [{ name: 'apples', qty: 1, unit: 'u' }],
+      [{ name: 'apples', qty: 1, unit: 'u', matchFor: 'apples', matchNames: ['pommes'] }],
+    ];
+    for (const l of [...listes, ...listes]) expect(estimerPrixListe(l, produits)).toStrictEqual(neuf(l));
+    expect(estimerPrixListe(listes[1], produits).total).toBe(9);
+    expect(estimerPrixListe(listes[3], produits)).toBeNull();
+    expect(estimerPrixListe(listes[4], produits).total).toBe(1);
+    // Nouveau catalogue (prix changés) : rien de l'ancien n'est repris.
+    expect(estimerPrixListe([pommes], produits.map((p) => ({ ...p, price: p.price * 10 }))).total).toBe(10);
+  });
 });
 
 describe('conflit de synchro (409)', () => {
@@ -326,5 +348,24 @@ describe('historique des articles', () => {
     expect(await loadHistorique()).toEqual(['Lait', 'Pain']);
     AsyncStorage.__store.set(KEY_HISTORIQUE, '{pas du json');
     expect(await loadHistorique()).toEqual([]);
+  });
+});
+
+describe('base de synchro de Ma Liste', () => {
+  test('réécrite seulement si elle change (relue toutes les 15 s)', async () => {
+    await clearSyncBase();
+    const lait = { id: 'a', name: 'Lait', qty: 1 };
+    // Jamais écrite : une liste vide est quand même enregistrée (elle vaut « déjà synchronisée »).
+    await saveSyncBase([], await loadSyncBase());
+    expect(await loadSyncBase()).toEqual([]);
+    await saveSyncBase([lait], await loadSyncBase());
+    expect(await loadSyncBase()).toEqual([lait]);
+    const espion = jest.spyOn(AsyncStorage, 'setItem');
+    const avant = espion.mock.calls.length;
+    await saveSyncBase([{ ...lait }], await loadSyncBase());
+    expect(espion.mock.calls.length).toBe(avant);
+    await saveSyncBase([{ ...lait, crossed: true }], await loadSyncBase());
+    expect(espion.mock.calls.length).toBe(avant + 1);
+    expect(await loadSyncBase()).toEqual([{ ...lait, crossed: true }]);
   });
 });

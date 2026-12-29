@@ -600,7 +600,7 @@ export default function ListScreen() {
         if (!env || env.status === false) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; }
         noterMaVersion(env);
       }
-      await saveSyncBase(fusion);
+      await saveSyncBase(fusion, base);
       setEtatSynchro('ok');
       effacerSynchroEnAttente();
       appliquerFusion(instantane, fusion);
