@@ -52,6 +52,18 @@ export function decouperSaisie(texte) {
   return { avant, qty: 1, nom: m ? '' : dernier };
 }
 
+// Nom -> nom normalisé : les sources sont relues en entier à chaque lettre tapée.
+const cacheNormalise = new Map();
+function normaliserSource(name) {
+  let n = cacheNormalise.get(name);
+  if (n === undefined) {
+    n = normaliserTexte(name);
+    if (cacheNormalise.size > 10000) cacheNormalise.clear();
+    cacheNormalise.set(name, n);
+  }
+  return n;
+}
+
 const nomDe = (x) => String((x && typeof x === 'object' ? x.name : x) || '').trim();
 
 /**
@@ -86,7 +98,7 @@ export function suggestionsSaisie({
     const dedans = [];
     for (const x of Array.isArray(liste) ? liste : []) {
       const name = nomDe(x);
-      const n = normaliserTexte(name);
+      const n = normaliserSource(name);
       if (!n || vus.has(n) || exclus.has(n)) continue;
       if (n.startsWith(q)) debut.push({ n, name });
       else if (n.includes(q)) dedans.push({ n, name });
@@ -222,6 +234,40 @@ export function rangerParRayon(items, produits, cache, secours) {
 // Quantité comptée au prix d'un produit : le nombre de pièces, sinon un produit.
 const facteurQte = (it) => (!it.unit || it.unit === 'u' ? Math.max(1, Number(it.qty) || 1) : 1);
 
+// Catalogue (tableau `produits`) -> produits par boutique et produit déjà trouvé pour chaque nom :
+// cocher un article ou changer une quantité ne refait qu'une somme.
+const cacheCatalogue = new WeakMap();
+function catalogueParBoutique(produits) {
+  const liste = Array.isArray(produits) ? produits : [];
+  let c = cacheCatalogue.get(liste);
+  if (c) return c;
+  const parBoutique = new Map();
+  liste.forEach((p) => {
+    if (!p || p.shopId == null || !(Number(p.price) > 0)) return;
+    const k = String(p.shopId);
+    if (!parBoutique.has(k)) parBoutique.set(k, []);
+    parBoutique.get(k).push(p);
+  });
+  c = { parBoutique, trouves: new Map() };
+  cacheCatalogue.set(liste, c);
+  return c;
+}
+// Produit retenu dans chaque boutique pour ces noms : Map shopId -> produit (absent : aucun).
+function produitsTrouves({ parBoutique, trouves }, noms) {
+  const cle = JSON.stringify(noms);
+  let r = trouves.get(cle);
+  if (!r) {
+    r = new Map();
+    parBoutique.forEach((liste, shopId) => {
+      const p = matchProduct(noms, liste);
+      if (p) r.set(shopId, p);
+    });
+    if (trouves.size > 500) trouves.clear();
+    trouves.set(cle, r);
+  }
+  return r;
+}
+
 /**
  * Prix estimé des articles non barrés : boutique qui couvre le plus d'articles, à égalité la moins
  * chère. `produits` = produits à plat (lib/rayons aplatirProduits : shopId, price).
@@ -232,19 +278,14 @@ export function estimerPrixListe(items, produits) {
     (it) => estArticle(it) && !it.crossed && nomsDeCorrespondance(it).length
   );
   if (!articles.length) return null;
-  const parBoutique = new Map();
-  (Array.isArray(produits) ? produits : []).forEach((p) => {
-    if (!p || p.shopId == null || !(Number(p.price) > 0)) return;
-    const k = String(p.shopId);
-    if (!parBoutique.has(k)) parBoutique.set(k, []);
-    parBoutique.get(k).push(p);
-  });
+  const catalogue = catalogueParBoutique(produits);
+  const reconnus = articles.map((it) => ({ it, trouves: produitsTrouves(catalogue, nomsDeCorrespondance(it)) }));
   let best = null;
-  parBoutique.forEach((liste, shopId) => {
+  catalogue.parBoutique.forEach((liste, shopId) => {
     let couverts = 0;
     let total = 0;
-    for (const it of articles) {
-      const p = matchProduct(nomsDeCorrespondance(it), liste);
+    for (const { it, trouves } of reconnus) {
+      const p = trouves.get(shopId);
       if (!p) continue;
       couverts += 1;
       total += Number(p.price) * facteurQte(it);
