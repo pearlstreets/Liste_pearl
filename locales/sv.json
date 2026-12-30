@@ -7455,6 +7455,12 @@
       "retires_other": "{{count}} ingredienser borttagna från er lista: menyn har ändrats",
       "retires_many": "{{count}} ingredienser borttagna från er lista: menyn har ändrats"
     },
+    "ici": {
+      "titre": "Lokal mat · {{pays}}",
+      "midiSoir": "Lunch och middag",
+      "unRepas": "1 måltid per dag",
+      "quels": "Vilka måltider ska lagas?"
+    },
     "parcours": {
       "diet": {
         "pesco": "Pescetarian"

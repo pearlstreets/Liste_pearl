@@ -7455,6 +7455,12 @@
       "retires_one": "献立が変わったため、{{count}} 件の材料をリストから外しました",
       "retires_many": "献立が変わったため、{{count}} 件の材料をリストから外しました"
     },
+    "ici": {
+      "titre": "地元の料理 · {{pays}}",
+      "midiSoir": "昼と夜",
+      "unRepas": "1日1食",
+      "quels": "どの食事を作りますか？"
+    },
     "parcours": {
       "diet": {
         "pesco": "ペスコベジタリアン"

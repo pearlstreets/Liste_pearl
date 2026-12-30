@@ -7455,6 +7455,12 @@
       "retires_other": "{{count}} ingrediënten van uw lijst gehaald: het menu is gewijzigd",
       "retires_many": "{{count}} ingrediënten van uw lijst gehaald: het menu is gewijzigd"
     },
+    "ici": {
+      "titre": "Lokale keuken · {{pays}}",
+      "midiSoir": "Middag en avond",
+      "unRepas": "1 maaltijd per dag",
+      "quels": "Welke maaltijden bereiden?"
+    },
     "parcours": {
       "diet": {
         "pesco": "Pescotariër"

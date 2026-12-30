@@ -702,7 +702,7 @@ export function MenusProvider({ children }) {
                 (!opts.fresh && cur && cur.weekStart === weekStart
                   ? lockedFromPlan(cur)
                   : recLocks);
-              const gen = generatePlan({
+              const brut = generatePlan({
                 recipes: indexCuisine,
                 ingredients,
                 profile: planProfile({ fresh: opts.fresh, weekStart }),
@@ -711,6 +711,20 @@ export function MenusProvider({ children }) {
                 weekStart,
                 eaters: cur && cur.weekStart === weekStart ? cur : recGuests,
               });
+              // Repas gardés pour cette fois (repas de la journée changés) : chacun reprend son vrai cadenas.
+              const cadenas =
+                opts.garder && cur && Array.isArray(cur.meals)
+                  ? new Set(cur.meals.filter((x) => x && x.locked).map((x) => x.key))
+                  : null;
+              const gen =
+                cadenas && brut && Array.isArray(brut.meals)
+                  ? {
+                      ...brut,
+                      meals: brut.meals.map((x) =>
+                        x && x.locked && !cadenas.has(x.key) ? { ...x, locked: false } : x
+                      ),
+                    }
+                  : brut;
               // accompagnements gardés sur les repas qui restent les mêmes (même semaine)
               const same = cur && cur.weekStart === weekStart;
               const carried = same
