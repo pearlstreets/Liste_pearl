@@ -1752,6 +1752,7 @@
       "persons_other": "{{count}} 人",
       "alreadyCooked": "已做过",
       "perPerson": "每人 {{price}}",
+      "perPersonShort": "每人 {{price}}",
       "composeNext": "规划下周",
       "nextBanner": "周末将至，请提前准备下一周: {{date}}。",
       "unavailable": "此食谱已不可用",

@@ -1752,6 +1752,7 @@
       "persons_other": "{{count}}人分",
       "alreadyCooked": "すでに調理済み",
       "perPerson": "1人あたり{{price}}",
+      "perPersonShort": "1人 {{price}}",
       "composeNext": "来週の献立を作る",
       "nextBanner": "週末が近づいています。次の週の準備をしましょう: {{date}}。",
       "unavailable": "このレシピは利用できなくなりました",

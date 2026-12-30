@@ -1752,6 +1752,7 @@
       "persons_other": "{{count}} ท่าน",
       "alreadyCooked": "เคยทำไปแล้ว",
       "perPerson": "{{price}} ต่อท่าน",
+      "perPersonShort": "{{price}}/คน",
       "composeNext": "วางแผนสัปดาห์หน้า",
       "nextBanner": "ใกล้สุดสัปดาห์แล้ว เตรียมสัปดาห์ถัดไปได้เลย: {{date}}",
       "unavailable": "สูตรอาหารนี้ไม่พร้อมใช้งานแล้ว",
