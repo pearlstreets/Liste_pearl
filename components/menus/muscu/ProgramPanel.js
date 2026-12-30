@@ -39,6 +39,8 @@ import {
   estimateMinutes,
   dateKey,
   cleanProgram,
+  activiteDe,
+  estSeanceYoga,
 } from '../../../lib/menus/muscuTraining';
 import { ordonnerSeance, ordreApres } from '../../../lib/menus/muscuOrdre';
 import {
@@ -440,6 +442,7 @@ export default function ProgramPanel({ onReinitialiser }) {
     plan.state &&
     !plan.state.deload &&
     choisi > 0 &&
+    activiteDe(program) !== 'yoga' &&
     plan.minutes.length > 0 &&
     Math.max(...plan.minutes) <= choisi - 10;
   const groupe = (list) => list.map((m) => muscleName(m)).join(', ');
@@ -492,6 +495,7 @@ export default function ProgramPanel({ onReinitialiser }) {
               today={jour}
               enCours={jour && !!active && !r.done}
               coche={!!r.done}
+              yoga={estSeanceYoga(r.day)}
               state={r.done ? 'done' : r.missed ? 'missed' : r.day ? 'train' : 'rest'}
               onPress={r.day ? () => setOpenW(r.w) : undefined}
             />

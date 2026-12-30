@@ -501,7 +501,12 @@
     "olderOrdersOnAccount": "Hier worden alleen je laatste {{count}} bestellingen getoond. Oudere bestellingen blijven beschikbaar in je account.",
     "unsavedSharedChanges": "Uw laatste wijzigingen in de gedeelde lijsten",
     "aideSujet": "Pearl List: vraag om hulp",
-    "emailDoubleSecurite": "Dit account is beveiligd met een beveiligingscode. Wijzig het e-mailadres in de app of op de website van Pearl Streets."
+    "emailDoubleSecurite": "Dit account is beveiligd met een beveiligingscode. Wijzig het e-mailadres in de app of op de website van Pearl Streets.",
+    "sportProfil": "Mijn sportprofiel",
+    "sportProfilAide": "Lengte, gewicht, leeftijd: trainingen en menu's passen zich aan",
+    "sportBesoins": "Ongeveer {{kcal}} kcal en {{prot}} g eiwit per dag. Uw trainingen en menu's volgen.",
+    "sportAide": "Uw trainingen en menu's passen zich hieraan aan.",
+    "sportErreur": "Uw profiel kon niet worden opgeslagen. Probeer het opnieuw."
   },
   "auth": {
     "login": "Inloggen",
@@ -7399,7 +7404,13 @@
       "co_jourVide": "{{jour}}: voeg oefeningen toe",
       "co_undo": "Week opgeslagen",
       "co_prev": "Voor uw samengestelde week",
-      "pg_pasSemaine": "Niet deze week"
+      "pg_pasSemaine": "Niet deze week",
+      "ac_titre": "Wat wilt u doen?",
+      "ac_muscu": "Kracht",
+      "ac_yoga": "Yoga",
+      "ac_deux": "Allebei",
+      "ac_partYoga": "Mijn yogaprogramma",
+      "ac_partDeux": "Mijn kracht- en yogaprogramma"
     },
     "courses": {
       "byAisle": "Per schap",

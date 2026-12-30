@@ -233,6 +233,7 @@ export default function ComposerSheet({
                 a11y={`${long(i)}, ${d.actif ? t(`muscu.split_${themeDe(d.split)}`) : t('muscu.v2_rest')}`}
                 state={d.actif ? 'train' : 'rest'}
                 vide={!d.exercises.length}
+                yoga={themeDe(d.split) === 'yoga'}
                 today={i === auj}
                 selected={i === w}
                 cercle={i === w}

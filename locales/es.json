@@ -501,7 +501,12 @@
     "olderOrdersOnAccount": "Aquí solo se muestran los últimos {{count}} pedidos. Los más antiguos siguen disponibles en tu cuenta.",
     "unsavedSharedChanges": "Sus últimos cambios en las listas compartidas",
     "aideSujet": "Pearl List: solicitud de ayuda",
-    "emailDoubleSecurite": "Esta cuenta está protegida por un código de seguridad. Para cambiar su correo, usa la app o la web de Pearl Streets."
+    "emailDoubleSecurite": "Esta cuenta está protegida por un código de seguridad. Para cambiar su correo, usa la app o la web de Pearl Streets.",
+    "sportProfil": "Mi perfil deportivo",
+    "sportProfilAide": "Altura, peso, edad: sesiones y menús se adaptan",
+    "sportBesoins": "Unas {{kcal}} kcal y {{prot}} g de proteínas al día. Sus sesiones y menús se ajustan.",
+    "sportAide": "Sus sesiones y menús se adaptan a estos ajustes.",
+    "sportErreur": "No se ha podido guardar su perfil. Inténtelo de nuevo."
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -7401,7 +7406,13 @@
       "co_jourVide": "{{jour}}: añada ejercicios",
       "co_undo": "Semana guardada",
       "co_prev": "Antes de su semana personalizada",
-      "pg_pasSemaine": "Esta semana no"
+      "pg_pasSemaine": "Esta semana no",
+      "ac_titre": "¿Qué quiere hacer?",
+      "ac_muscu": "Fuerza",
+      "ac_yoga": "Yoga",
+      "ac_deux": "Ambos",
+      "ac_partYoga": "Mi programa de yoga",
+      "ac_partDeux": "Mi programa de fuerza y yoga"
     },
     "courses": {
       "byAisle": "Por pasillo",

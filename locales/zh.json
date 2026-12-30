@@ -501,7 +501,12 @@
     "olderOrdersOnAccount": "这里只显示最近的 {{count}} 个订单。更早的订单仍可在您的账户中查看。",
     "unsavedSharedChanges": "您在共享清单中的最新更改",
     "aideSujet": "Pearl List：请求帮助",
-    "emailDoubleSecurite": "此账户受安全码保护。如需更改邮箱，请使用 Pearl Streets 应用或网站。"
+    "emailDoubleSecurite": "此账户受安全码保护。如需更改邮箱，请使用 Pearl Streets 应用或网站。",
+    "sportProfil": "我的运动档案",
+    "sportProfilAide": "身高、体重、年龄：训练和菜单随之调整",
+    "sportBesoins": "每天约 {{kcal}} 千卡、{{prot}} 克蛋白质。训练和菜单会随之调整。",
+    "sportAide": "训练和菜单会根据这些设置调整。",
+    "sportErreur": "无法保存您的档案，请重试。"
   },
   "auth": {
     "login": "登录",
@@ -7399,7 +7404,13 @@
       "co_jourVide": "{{jour}}：请添加动作",
       "co_undo": "本周已保存",
       "co_prev": "编排您的一周之前",
-      "pg_pasSemaine": "本周不做"
+      "pg_pasSemaine": "本周不做",
+      "ac_titre": "您想做什么？",
+      "ac_muscu": "力量训练",
+      "ac_yoga": "瑜伽",
+      "ac_deux": "两者都要",
+      "ac_partYoga": "我的瑜伽计划",
+      "ac_partDeux": "我的力量与瑜伽计划"
     },
     "courses": {
       "byAisle": "按货架",

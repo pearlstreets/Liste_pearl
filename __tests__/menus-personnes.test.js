@@ -223,7 +223,7 @@ describe('personnes : stockage', () => {
     expect(await loadMuscuActive()).toBe(null);
     expect((await loadMuscuActive('p2')).id).toBe('act');
     // la séance en cours reste sur l'appareil : jamais dans la clé sauvegardée
-    expect(mockStore.get(MENUS_KEY.personnes)).not.toMatch(/act/);
+    expect(mockStore.get(MENUS_KEY.personnes)).not.toMatch(/"id":"act"/);
   });
 
   test("l'identifiant de la personne principale reste sur les clés d'avant ; un id illisible ne l'écrase jamais", async () => {

@@ -22,6 +22,8 @@ import { A, AskHost, KeyboardDoneBar, SegmentTabs, Sheet, TextLink, ask } from '
 import { GhostButton } from './ui';
 import Raccourcis from './muscu/Raccourcis';
 import Onboarding from './muscu/Onboarding';
+import { ChoixActivite } from './muscu/ChampsVous';
+import { activiteAffichee } from '../../lib/menus/muscuActivite';
 import SettingsPanel from './muscu/SettingsPanel';
 import ProgramPanel from './muscu/ProgramPanel';
 import WeekPanel from './muscu/WeekPanel';
@@ -48,7 +50,7 @@ import { useEcran } from '../../services/ecransUsage';
 // Volets du segment : trois, pour comprendre l'onglet d'un coup d'œil. Nutrition reste un volet (paramètre de
 // route, « Composer ») mais s'ouvre depuis Aujourd'hui, en page avec retour.
 // Réponses du questionnaire qui décident du programme (rendues par « Annuler »).
-const REPONSES = ['goal', 'goalChosen', 'place', 'trainDays', 'trainWeekdays', 'gymDays', 'level'];
+const REPONSES = ['goal', 'goalChosen', 'place', 'trainDays', 'trainWeekdays', 'gymDays', 'level', 'activite'];
 const TABS = ['aujourdhui', 'programme', 'progres'];
 const CLE_ORDRE_VOLETS = 'pearl_list_muscu_ordre_volets';
 const VOLETS = [...TABS, 'nutrition'];
@@ -104,7 +106,7 @@ function Squelette() {
 }
 
 function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
-  const { lang, ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe, effacerPeriode } =
+  const { lang, ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe, effacerPeriode, changerActivite } =
     useMuscu();
   // Section commencée : mesures renseignées (anciennes fiches) ou programme déjà créé (le démarrage ne
   // demande plus sexe, âge, taille ni poids).
@@ -480,6 +482,15 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
         </View>
         <View style={s.body}>
           <SaveBanner />
+          {/* Muscu, yoga ou les deux : toujours visible, le programme suit (« Annuler » le rend). */}
+          {(tab === 'aujourdhui' || tab === 'programme') && program && !p.lecture ? (
+            <ChoixActivite
+              value={activiteAffichee(profile, program)}
+              onChange={changerActivite}
+              t={t}
+              style={s.activite}
+            />
+          ) : null}
           {tab === 'aujourdhui' ? (
             <WeekPanel
               vue="aujourdhui"
@@ -681,6 +692,7 @@ const s = creerStyles(() => ({
   },
   bannerTxt: { flex: 1, fontSize: 13, color: A.ink, lineHeight: 18 },
   bannerBtn: { marginLeft: 12 },
+  activite: { marginBottom: ESPACE.m },
   reinit: { marginTop: ESPACE.l },
   toutSuivi: { alignSelf: 'center', marginTop: ESPACE.m },
   demander: { paddingBottom: ESPACE.m },

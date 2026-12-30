@@ -1,4 +1,5 @@
 // Démarrage de la section Muscu en un seul écran, plus un second facultatif.
+// 0. En tête : muscu, yoga ou les deux (yoga : ni objectif ni lieu, seulement les séances par semaine).
 // 1. Objectif, lieu et séances par semaine, déjà pré-choisis (ceux de la fiche, sinon Prendre du muscle, En
 //    salle, 4 séances) : « Voir mon programme » compose tout de suite, un lien ouvre l'écran facultatif.
 // 2. Facultatif, « Vous », tout sur un écran et sans clavier : sexe, âge, taille et poids avec − et + (rester
@@ -19,13 +20,25 @@ import {
 import { Ionicons } from '../../ui/IoniconsSens';
 import { useMuscu } from './MuscuContext';
 import { A, ScreenTitle, RoundChoice, BlackButton, TextLink, a11yLabel } from './kit';
-import RepeatButton from '../../ui/RepeatButton';
+import {
+  BORNES,
+  ChoixActivite,
+  ChoixSexe,
+  DEPART,
+  Mesures,
+  mesureAffichee,
+  mesureSuivante,
+  vousAffiche,
+} from './ChampsVous';
 import CompositionProgramme from './CompositionProgramme';
-import { SEXES, LEVELS, currentWeight } from '../../../lib/menus/muscu';
+import { SEXES, LEVELS, champsActivite, currentWeight } from '../../../lib/menus/muscu';
 import { LIEUX, COUT_LIEU, lieuAffiche, choisirLieu } from '../../../lib/menus/sport';
+import { activiteAffichee } from '../../../lib/menus/muscuActivite';
 import { useSportPrefs } from './MaterielManquant';
 import { MARCHE, RAYON, TAILLES, ESPACE, rondNav, ICONE_NAV } from '../../ui/marche';
 import { creerStyles, selonMode } from '../../ui/apparence';
+
+export { BORNES, DEPART, mesureAffichee, mesureSuivante, vousAffiche };
 
 const GOALS = ['masse', 'seche', 'recompo', 'maintien'];
 // 1 à 7 séances : 7 ronds de 42 pt tiennent sur une ligne à 375 pt (335 pt utiles, environ 7 pt entre deux).
@@ -36,9 +49,8 @@ export const ETAPES = ['base', 'vous', 'compo'];
 /** Étape précédente (jamais avant la première). */
 export const etapePrecedente = (i) => Math.max(0, (Number(i) || 0) - 1);
 
-/** Bornes des mesures, les mêmes que la fiche (ProfileForm). */
-export const BORNES = { age: [14, 100], heightCm: [120, 230], weightKg: [30, 300] };
-const dansBornes = (n, [min, max]) => typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max;
+const dansBornes = (n, [min, max]) =>
+  typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max;
 
 /**
  * Fiche à créer : celle de la première étape, plus le niveau et chaque mesure valide de l'étape « Vous »
@@ -73,35 +85,6 @@ export function vousDepuisFiche(profile) {
     level: LEVELS.includes(p.level) ? p.level : 'debutant',
   };
 }
-
-/** Valeurs affichées tant que la personne n'a rien réglé (elles sont enregistrées si elle compose ainsi). */
-export const DEPART = { age: 30, heightCm: 175, weightKg: 70 };
-
-/** Mesure affichée : celle de la personne, sinon la valeur de départ. */
-export const mesureAffichee = (vous, cle) => (vous && vous[cle] != null ? vous[cle] : DEPART[cle]);
-
-/** Mesure après un appui sur − (sens -1) ou + (sens 1) : un de plus ou de moins, jamais hors bornes.
- *  Les décimales de la fiche restent (62,5 puis 63,5) : + suivi de − rend toujours la valeur de départ. */
-export function mesureSuivante(vous, cle, sens) {
-  const n = mesureAffichee(vous, cle);
-  const [min, max] = BORNES[cle];
-  return Math.min(max, Math.max(min, Math.round((n + sens) * 10) / 10));
-}
-
-/** Tout ce qui est à l'écran, valeurs de départ comprises (« Composer mon programme »). */
-export function vousAffiche(vous) {
-  const v = { ...(vous || {}) };
-  Object.keys(DEPART).forEach((k) => {
-    v[k] = mesureAffichee(v, k);
-  });
-  return v;
-}
-
-const MESURES = [
-  ['age', 'muscu.compo_age', 'muscu.compo_unitAns'],
-  ['heightCm', 'muscu.compo_taille', 'muscu.compo_unitCm'],
-  ['weightKg', 'muscu.compo_poids', 'muscu.compo_unitKg'],
-];
 
 /**
  * Carte de choix compacte (deux par ligne) : titre, sous-titre et, pour le lieu, son coût. Fond vert quand
@@ -169,6 +152,9 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
   const mu = useMuscu();
   const { profile, t } = mu;
   const [etape, setEtape] = useState(0);
+  const [activite, setActivite] = useState(() => activiteAffichee(profile, mu.program));
+  // Yoga seul : ni lieu ni objectif à demander, une seule question (les séances par semaine).
+  const yoga = activite === 'yoga';
   const [goal, setGoal] = useState(profile.goal || 'masse');
   const [sport, patchSport] = useSportPrefs();
   // Lieu touché ; sinon celui de la fiche (l'extérieur se lit dans les préférences sport).
@@ -195,7 +181,14 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
     // « Réinitialiser » avec autant de séances : les jours déjà choisis restent (aucune question ne les change).
     const jours = Array.isArray(profile.trainWeekdays) ? profile.trainWeekdays : null;
     const trainWeekdays = reprise && jours && jours.length === days ? jours : null;
-    const patch = { goal, goalChosen: true, place, trainDays: days, trainWeekdays };
+    // Yoga : objectif déjà choisi et lieu gardés tels quels (retrouvés en revenant à la muscu).
+    if (yoga)
+      return {
+        ...champsActivite(profile, activite),
+        trainDays: days,
+        trainWeekdays,
+      };
+    const patch = { activite, goal, goalChosen: true, place, trainDays: days, trainWeekdays };
     if (place === 'mixte') patch.gymDays = Math.max(1, Math.min(profile.gymDays || 2, days));
     return patch;
   };
@@ -217,7 +210,7 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
     if (fini.current || !patchFinal) return;
     fini.current = true;
     const lieuAvant = sport.lieu;
-    patchSport({ lieu: choisirLieu(lieu).lieu });
+    if (!yoga) patchSport({ lieu: choisirLieu(lieu).lieu });
     const pesees = Array.isArray(profile.weights) ? profile.weights : [];
     const avant = vousDepuisFiche(profile).weightKg;
     if (
@@ -228,7 +221,7 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
     ) {
       mu.addWeighIn(patchFinal.weightKg);
     }
-    onFinish(patchFinal, () => patchSport({ lieu: lieuAvant }));
+    onFinish(patchFinal, yoga ? null : () => patchSport({ lieu: lieuAvant }));
   };
 
   if (ETAPES[etape] === 'compo' && patchFinal) {
@@ -236,7 +229,13 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
       <CompositionProgramme
         patch={patchFinal}
         profile={profile}
-        lieuLabel={t(lieu === 'exterieur' ? 'muscu.sp_lieu_exterieurCourt' : `muscu.av_hub_place_${lieu}`)}
+        lieuLabel={t(
+          yoga
+            ? 'muscu.av_hub_place_maison'
+            : lieu === 'exterieur'
+              ? 'muscu.sp_lieu_exterieurCourt'
+              : `muscu.av_hub_place_${lieu}`
+        )}
         t={t}
         onFinish={terminer}
       />
@@ -280,36 +279,52 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
             contentContainerStyle={s.scroll}
             showsVerticalScrollIndicator={false}
           >
-            <ScreenTitle small style={s.title} title={t('muscu.av_hub_goalTitle')} />
-            <View style={s.grid}>
-              {GOALS.map((g) => (
-                <OnbChoice
-                  key={g}
-                  title={t(`muscu.av_hub_goal_${g}`)}
-                  subtitle={t(`muscu.av_hub_goalSub_${g}`)}
-                  selected={goal === g}
-                  onPress={() => setGoal(g)}
-                />
-              ))}
-            </View>
+            <ScreenTitle small style={s.title} title={t('muscu.ac_titre')} />
+            <ChoixActivite
+              value={activite}
+              onChange={setActivite}
+              t={t}
+              style={{ marginTop: ESPACE.m }}
+            />
 
-            <Text style={[s.lbl, { marginTop: ESPACE.m }]}>{t('muscu.av_hub_whereTitle')}</Text>
-            <View style={s.grid}>
-              {LIEUX.map((p) => (
-                <OnbChoice
-                  key={p}
-                  title={t(
-                    p === 'exterieur' ? 'muscu.sp_lieu_exterieurCourt' : `muscu.av_hub_place_${p}`
-                  )}
-                  subtitle={t(
-                    p === 'exterieur' ? 'muscu.sp_lieu_exterieurSub' : `muscu.av_hub_placeSub_${p}`
-                  )}
-                  tag={t(`muscu.sp_cout_${COUT_LIEU[p]}`)}
-                  selected={lieu === p}
-                  onPress={() => setLieu(p)}
-                />
-              ))}
-            </View>
+            {yoga ? null : (
+              <>
+                <Text style={[s.lbl, { marginTop: ESPACE.m }]}>{t('muscu.av_hub_goalTitle')}</Text>
+                <View style={s.grid}>
+                  {GOALS.map((g) => (
+                    <OnbChoice
+                      key={g}
+                      title={t(`muscu.av_hub_goal_${g}`)}
+                      subtitle={t(`muscu.av_hub_goalSub_${g}`)}
+                      selected={goal === g}
+                      onPress={() => setGoal(g)}
+                    />
+                  ))}
+                </View>
+
+                <Text style={[s.lbl, { marginTop: ESPACE.m }]}>{t('muscu.av_hub_whereTitle')}</Text>
+                <View style={s.grid}>
+                  {LIEUX.map((p) => (
+                    <OnbChoice
+                      key={p}
+                      title={t(
+                        p === 'exterieur'
+                          ? 'muscu.sp_lieu_exterieurCourt'
+                          : `muscu.av_hub_place_${p}`
+                      )}
+                      subtitle={t(
+                        p === 'exterieur'
+                          ? 'muscu.sp_lieu_exterieurSub'
+                          : `muscu.av_hub_placeSub_${p}`
+                      )}
+                      tag={t(`muscu.sp_cout_${COUT_LIEU[p]}`)}
+                      selected={lieu === p}
+                      onPress={() => setLieu(p)}
+                    />
+                  ))}
+                </View>
+              </>
+            )}
 
             <Text style={[s.lbl, { marginTop: ESPACE.m }]}>{t('muscu.av_hub_perWeek')}</Text>
             <View style={s.nums}>
@@ -361,70 +376,8 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
               subtitle={petit ? undefined : t('muscu.compo_vousSous')}
             />
 
-            <View style={s.sexes} accessibilityRole="radiogroup" accessibilityLabel={t('nutri.sex')}>
-              {SEXES.map((x) => {
-                const on = vous.sex === x;
-                return (
-                  <Pressable
-                    key={x}
-                    onPress={() => patchVous({ sex: x })}
-                    accessibilityRole="radio"
-                    accessibilityState={{ selected: on }}
-                    style={[s.sexe, on && s.sexeOn]}
-                  >
-                    <Text style={[s.sexeT, on && { color: MARCHE.surAccent }]} numberOfLines={1}>
-                      {t(x === 'f' ? 'nutri.female' : 'nutri.male')}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-
-            <View style={s.mesures}>
-              {MESURES.map(([cle, label, unite], i) => {
-                const nom = t(label);
-                const valeur = String(mesureAffichee(vous, cle));
-                const lu = { text: `${valeur} ${t(unite)}` };
-                return (
-                  <View key={cle} style={[s.mesure, petit && s.mesurePetit, i > 0 && s.mesureTrait]}>
-                    <Text style={s.mesureNom} numberOfLines={1} maxFontSizeMultiplier={1.3}>
-                      {nom}
-                    </Text>
-                    <RepeatButton
-                      onPress={() => regler(cle, -1)}
-                      onLongAction={() => regler(cle, -1)}
-                      accessibilityLabel={`${nom}, ${t('muscu.sx.less', 'Moins')}`}
-                      accessibilityValue={lu}
-                      hitSlop={HIT}
-                      style={s.pas}
-                    >
-                      <Ionicons name="remove" size={20} color={A.ink} />
-                    </RepeatButton>
-                    <Text
-                      style={s.valeur}
-                      numberOfLines={1}
-                      adjustsFontSizeToFit
-                      minimumFontScale={0.7}
-                      maxFontSizeMultiplier={1.2}
-                      accessibilityLiveRegion="polite"
-                    >
-                      {valeur}
-                      <Text style={s.unite}> {t(unite)}</Text>
-                    </Text>
-                    <RepeatButton
-                      onPress={() => regler(cle, 1)}
-                      onLongAction={() => regler(cle, 1)}
-                      accessibilityLabel={`${nom}, ${t('muscu.sx.more', 'Plus')}`}
-                      accessibilityValue={lu}
-                      hitSlop={HIT}
-                      style={s.pas}
-                    >
-                      <Ionicons name="add" size={20} color={A.ink} />
-                    </RepeatButton>
-                  </View>
-                );
-              })}
-            </View>
+            <ChoixSexe value={vous.sex} onChange={(sex) => patchVous({ sex })} t={t} />
+            <Mesures vous={vous} onRegler={regler} t={t} petit={petit} />
 
             <Text style={[s.lbl, { marginTop: ESPACE.m }]}>{t('muscu.level')}</Text>
             <View style={s.niveaux} accessibilityRole="radiogroup">
@@ -457,7 +410,11 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
           </ScrollView>
 
           <View style={s.foot}>
-            <BlackButton label={t('muscu.compo_composer')} icon="sparkles" onPress={composerAffiche} />
+            <BlackButton
+              label={t('muscu.compo_composer')}
+              icon="sparkles"
+              onPress={composerAffiche}
+            />
           </View>
         </>
       )}
@@ -467,9 +424,6 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
 
 // Espace sous le bouton du bas (la barre d'onglets est en dessous, hors de l'écran Muscu).
 const FOOT_PAD = 12;
-
-// Zone de toucher des boutons − et + : 44 points sans déborder sur la ligne voisine.
-const HIT = { top: 6, bottom: 6, left: 6, right: 6 };
 
 const s = creerStyles(() => ({
   fill: { flex: 1 },
@@ -545,53 +499,6 @@ const s = creerStyles(() => ({
   // Choisi (14/12) : rond plein noir, coche vert citron (lisible sur le fond vert citron, clair et sombre).
   dotOn: { backgroundColor: '#141610', borderColor: '#141610' },
   lbl: { fontSize: 16, fontWeight: '600', letterSpacing: -0.2, color: A.ink },
-  // Sexe : une seule barre à deux choix.
-  sexes: {
-    flexDirection: 'row',
-    backgroundColor: MARCHE.subtle,
-    borderRadius: RAYON.bouton,
-    padding: 4,
-    marginTop: ESPACE.m,
-  },
-  sexe: {
-    flex: 1,
-    minHeight: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: RAYON.bouton - 3,
-  },
-  sexeOn: { backgroundColor: MARCHE.accent },
-  sexeT: { fontSize: 16, fontWeight: '600', color: A.ink },
-  // Âge, taille, poids : une carte, une ligne chacun, − valeur +.
-  mesures: {
-    marginTop: ESPACE.m,
-    borderWidth: 1,
-    borderColor: MARCHE.border,
-    borderRadius: RAYON.carte,
-    backgroundColor: MARCHE.card,
-    paddingHorizontal: ESPACE.m,
-  },
-  mesure: { flexDirection: 'row', alignItems: 'center', minHeight: 58 },
-  mesurePetit: { minHeight: 46 },
-  mesureTrait: { borderTopWidth: 1, borderTopColor: MARCHE.border },
-  mesureNom: { flex: 1, fontSize: 16, fontWeight: '600', color: A.ink, marginRight: ESPACE.s },
-  pas: {
-    width: 40,
-    height: 40,
-    borderRadius: RAYON.bouton,
-    backgroundColor: MARCHE.subtle,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  valeur: {
-    width: 92,
-    textAlign: 'center',
-    fontSize: 20,
-    fontWeight: '700',
-    color: A.ink,
-    fontVariant: ['tabular-nums'],
-  },
-  unite: { fontSize: 14, fontWeight: '500', color: selonMode('#5C6058', MARCHE.muted) },
   // Niveau : trois cartes côte à côte, l'explication du niveau choisi en dessous.
   niveaux: { flexDirection: 'row', marginTop: ESPACE.s, marginHorizontal: -4 },
   niveau: {

@@ -11,9 +11,10 @@ import { A, MAX_FONT } from './kit';
  * fluo et haltère ; séance commencée mais pas finie = rond blanc et sablier ; fait = rond vert et coche ; séance
  * passée non faite = rond orange doux et croix (demande du user du 26/12) ; repos = petit point, et une lune sur rond blanc quand le repos est aujourd'hui.
  * cercle : anneau autour du jour affiché (Composer ma semaine) ; vide : séance encore sans exercice (« + »).
+ * yoga : séance de yoga (silhouette au lieu de l'haltère).
  * Sans onPress (repos dans Programme) : simple affichage, pas un bouton.
  */
-const JourSemaine = memo(function JourSemaine({ label, selected, today, state, onPress, a11y, enCours, coche, cercle, vide }) {
+const JourSemaine = memo(function JourSemaine({ label, selected, today, state, onPress, a11y, enCours, coche, cercle, vide, yoga }) {
   const fait = state === 'done';
   const seance = enCours || state === 'train';
   const manque = state === 'missed' && !enCours;
@@ -48,7 +49,7 @@ const JourSemaine = memo(function JourSemaine({ label, selected, today, state, o
           <Ionicons name="checkmark" size={20} color={SOMBRE ? MARCHE.surAccent : '#FFFFFF'} />
         ) : seance ? (
           <Ionicons
-            name={enCours ? 'hourglass-outline' : vide ? 'add' : 'barbell-outline'}
+            name={enCours ? 'hourglass-outline' : vide ? 'add' : yoga ? 'body-outline' : 'barbell-outline'}
             size={enCours ? 17 : 16}
             color={enCours ? A.ink : MARCHE.surAccent}
           />

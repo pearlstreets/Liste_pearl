@@ -285,6 +285,9 @@ export const profStyles = creerStyles(() => ({
   modalContenuLong: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 40 },
   modalContenuForm: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 20 },
   modalContenuListe: { paddingHorizontal: TAILLES.marge, paddingTop: 16, paddingBottom: 20 },
+  // Mon profil sport : phrase des besoins, puis bouton fixe en bas.
+  sportAide: { fontSize: 14, lineHeight: 20, color: THEME.muted, textAlign: 'center', marginTop: 16 },
+  sportBas: { paddingHorizontal: TAILLES.marge, paddingTop: 12 },
   modalCentre: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   pickerIcone: { marginRight: 12 },
   pickerCorps: { flex: 1, minWidth: 0 },
