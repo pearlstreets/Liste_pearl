@@ -7535,5 +7535,52 @@
    "moutarde",
    "sulfites"
   ]
+ },
+ "dinde-fumee": {
+  "emoji": "🦃",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 150,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "saucisse-volaille": {
+  "emoji": "🌭",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 11,
+  "pack": {
+   "qty": 300,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "os-moelle": {
+  "emoji": "🦴",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 600,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "tomme-fraiche": {
+  "emoji": "🧀",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 15,
+  "pack": {
+   "qty": 400,
+   "unit": "g",
+   "label": "pièce"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
  }
 }

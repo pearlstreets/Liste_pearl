@@ -120,7 +120,7 @@ const MOTS_EXPLIQUES_ALLERGENE = { poisson: ['rillettes'] };
 
 // Charcuterie de volaille dont le nom contient un mot du porc : lue comme sa vraie viande, donc sans porc mais toujours
 // « viande ». Meme regle dans lib/menus/allergens.js (JAMBON_DE_DINDE), pour les 13 langues.
-const FAUX_PORC = [['jambon de dinde', 'dinde']];
+const FAUX_PORC = [['jambon de dinde', 'dinde'], ['saucisses de volaille', 'volaille'], ['saucisse de volaille', 'volaille']];
 
 /** Allergenes, viande et alcool evoques par un texte : Set de cles de LEX. texte = true pour les etapes. */
 function lexique(texte, { etape = false, expliques = null } = {}) {
@@ -153,7 +153,7 @@ function derivesAllergene(racine) {
 }
 
 // Doutes par cle d'ingredient (tags seulement, jamais la colonne alg ni les fiches).
-const CHARCUTERIES_CLES = ['jambon-blanc', 'jambon-cru', 'lardons', 'bacon', 'chorizo', 'guanciale', 'merguez', 'saucisse', 'saucisse-fumee', 'chipolata', 'petit-sale', 'boudin-noir', 'dinde-jambon', 'boeuf-seche', 'rosette'];
+const CHARCUTERIES_CLES = ['jambon-blanc', 'jambon-cru', 'lardons', 'bacon', 'chorizo', 'guanciale', 'merguez', 'saucisse', 'saucisse-fumee', 'chipolata', 'petit-sale', 'boudin-noir', 'dinde-jambon', 'boeuf-seche', 'rosette', 'dinde-fumee', 'saucisse-volaille'];
 const DOUTES_CLES = {
   gnocchi: ['oeuf'], // gnocchis du commerce souvent aux oeufs
   nouilles: ['oeuf'], // nouilles aux oeufs frequentes

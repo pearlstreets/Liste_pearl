@@ -846,6 +846,11 @@ const MESTIM = {
   'boeuf-seche': E(180, 4, 1.6, 1, 0.8, 0, 35, 4.5),
   rosette: E(398, 31, 12, 1.5, 1.2, 0, 28, 4.6),
   'oignon-vinaigre': E(30, 0.2, 0, 5.5, 4.5, 1.5, 0.9, 1.5),
+  // 31/12/2026, grands classiques, lot 2 (os a moelle : partie mangee rapportee au poids de l'os)
+  'dinde-fumee': E(115, 3, 1, 1.5, 1, 0, 20.5, 2.1),
+  'saucisse-volaille': E(210, 15, 4.5, 2, 1, 0, 16.5, 1.9),
+  'os-moelle': E(110, 11.5, 5, 0, 0, 0, 1, 0.1),
+  'tomme-fraiche': E(320, 26, 17, 1, 0.5, 0, 21, 0.3),
 };
 const fs = require('fs');
 const path = require('path');

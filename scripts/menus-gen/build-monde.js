@@ -101,7 +101,7 @@ const numero = (f) => Number((/(\d+)/.exec(f) || [0, 0])[1]);
 const paysCodes = fs
   .readdirSync(LOTS)
   // classiques : lot sans pays, fusionne dans recipes.json par scripts/menus-monde/fusionner-lot.js
-  .filter((d) => d !== 'classiques' && fs.statSync(path.join(LOTS, d)).isDirectory())
+  .filter((d) => !d.startsWith('classiques') && fs.statSync(path.join(LOTS, d)).isDirectory())
   .sort();
 const lots = []; // { pays, fichier, x }
 const lotIngs = []; // { pays, cle, e }
