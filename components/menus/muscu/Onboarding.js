@@ -31,7 +31,7 @@ import {
   vousAffiche,
 } from './ChampsVous';
 import CompositionProgramme from './CompositionProgramme';
-import { SEXES, LEVELS, currentWeight } from '../../../lib/menus/muscu';
+import { SEXES, LEVELS, champsActivite, currentWeight } from '../../../lib/menus/muscu';
 import { LIEUX, COUT_LIEU, lieuAffiche, choisirLieu } from '../../../lib/menus/sport';
 import { activiteAffichee } from '../../../lib/menus/muscuActivite';
 import { useSportPrefs } from './MaterielManquant';
@@ -155,7 +155,7 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
   const [activite, setActivite] = useState(() => activiteAffichee(profile, mu.program));
   // Yoga seul : ni lieu ni objectif à demander, une seule question (les séances par semaine).
   const yoga = activite === 'yoga';
-  const [goal, setGoal] = useState((profile.goalChosen && profile.goal) || 'masse');
+  const [goal, setGoal] = useState(profile.goal || 'masse');
   const [sport, patchSport] = useSportPrefs();
   // Lieu touché ; sinon celui de la fiche (l'extérieur se lit dans les préférences sport).
   const [lieuChoisi, setLieu] = useState(null);
@@ -184,8 +184,7 @@ export default function Onboarding({ onFinish, reprise = false, onRetour, focuse
     // Yoga : objectif déjà choisi et lieu gardés tels quels (retrouvés en revenant à la muscu).
     if (yoga)
       return {
-        activite,
-        goal: profile.goalChosen ? profile.goal : 'maintien',
+        ...champsActivite(profile, activite),
         trainDays: days,
         trainWeekdays,
       };
@@ -472,20 +471,12 @@ const s = creerStyles(() => ({
   // Cartes de choix (14/12) : la bordure est prise sur la marge intérieure, la carte garde sa taille.
   choiceClip: { flex: 1, borderRadius: RAYON.carte, overflow: 'hidden' },
   // Non choisie : fond blanc (carte), fin contour 1 px.
-  choiceClipOff: {
-    backgroundColor: MARCHE.card,
-    borderWidth: 1,
-    borderColor: selonMode('#ECECE8', MARCHE.border),
-  },
+  choiceClipOff: { backgroundColor: MARCHE.card, borderWidth: 1, borderColor: selonMode('#ECECE8', MARCHE.border) },
   // Choisie : fond vert citron (contour de la même couleur, même taille).
   choiceClipOn: { backgroundColor: MARCHE.accent, borderWidth: 1, borderColor: MARCHE.accent },
   choiceAppui: { transform: [{ scale: 0.98 }] },
   choiceIn: { minHeight: 78 },
-  choiceInBord: {
-    minHeight: 78 - 2,
-    paddingHorizontal: ESPACE.m - 1,
-    paddingVertical: ESPACE.m - 1,
-  },
+  choiceInBord: { minHeight: 78 - 2, paddingHorizontal: ESPACE.m - 1, paddingVertical: ESPACE.m - 1 },
   choiceTop: { flexDirection: 'row', alignItems: 'center' },
   choiceT: {
     flex: 1,
@@ -494,13 +485,7 @@ const s = creerStyles(() => ({
     letterSpacing: -0.4,
     color: selonMode('#141610', MARCHE.ink),
   },
-  choiceSub: {
-    fontSize: 13,
-    lineHeight: 17,
-    fontWeight: '500',
-    color: selonMode('#5C6058', MARCHE.muted),
-    marginTop: 3,
-  },
+  choiceSub: { fontSize: 13, lineHeight: 17, fontWeight: '500', color: selonMode('#5C6058', MARCHE.muted), marginTop: 3 },
   dot: {
     width: 22,
     height: 22,

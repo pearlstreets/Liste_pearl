@@ -607,10 +607,11 @@ export const RepereSemaine = ({ v, t, style }) => {
         focus: v.focus,
         trainMin: v.trainMin,
         gymDays: v.gymDays,
+        activite: v.activite,
         // Même matériel que le programme généré (MuscuContext) : salle complète, maison selon l'inventaire.
         owned: { salle: ownedAt('salle'), maison: ownedAt('maison', v.home) },
       }),
-    [v.trainDays, v.place, v.level, v.goal, v.focus, v.trainMin, v.gymDays, v.home]
+    [v.trainDays, v.place, v.level, v.goal, v.focus, v.trainMin, v.gymDays, v.activite, v.home]
   );
   const d = delaiProgres({ level: v.level, goal: v.goal });
   if (!tps.seances) return null;
@@ -626,11 +627,14 @@ export const RepereSemaine = ({ v, t, style }) => {
       <TexteEquilibre style={s.repereS}>
         {t('muscu.sp_temps_detail', { s: tps.seances, n: tps.parSeance })}
       </TexteEquilibre>
-      <TexteEquilibre style={[s.repereS, { marginTop: 8 }]}>
-        {d.visible
-          ? t('muscu.sp_delai', { a: d.force[0], b: d.force[1], c: d.visible[0], d: d.visible[1] })
-          : t('muscu.sp_delai_maintien', { a: d.force[0], b: d.force[1] })}
-      </TexteEquilibre>
+      {/* Délai des premiers résultats : musculation seulement. */}
+      {v.activite === 'yoga' ? null : (
+        <TexteEquilibre style={[s.repereS, { marginTop: 8 }]}>
+          {d.visible
+            ? t('muscu.sp_delai', { a: d.force[0], b: d.force[1], c: d.visible[0], d: d.visible[1] })
+            : t('muscu.sp_delai_maintien', { a: d.force[0], b: d.force[1] })}
+        </TexteEquilibre>
+      )}
     </View>
   );
 };

@@ -102,14 +102,15 @@ export function ChoixSexe({ value, onChange, t }) {
   );
 }
 
-/** Âge, taille et poids : une ligne chacun, − valeur +. onRegler(cle, sens). */
-export function Mesures({ vous, onRegler, t, petit = false }) {
+/** Âge, taille et poids : une ligne chacun, − valeur +. onRegler(cle, sens). vides : « – » tant que rien n'est connu. */
+export function Mesures({ vous, onRegler, t, petit = false, vides = false }) {
   return (
     <View style={s.mesures}>
       {MESURES.map(([cle, label, unite], i) => {
         const nom = t(label);
-        const valeur = String(mesureAffichee(vous, cle));
-        const lu = { text: `${valeur} ${t(unite)}` };
+        const inconnue = vides && !(vous && vous[cle] != null);
+        const valeur = inconnue ? '–' : String(mesureAffichee(vous, cle));
+        const lu = { text: inconnue ? valeur : `${valeur} ${t(unite)}` };
         return (
           <View key={cle} style={[s.mesure, petit && s.mesurePetit, i > 0 && s.mesureTrait]}>
             <Text style={s.mesureNom} numberOfLines={1} maxFontSizeMultiplier={1.3}>
@@ -134,7 +135,7 @@ export function Mesures({ vous, onRegler, t, petit = false }) {
               accessibilityLiveRegion="polite"
             >
               {valeur}
-              <Text style={s.unite}> {t(unite)}</Text>
+              {inconnue ? null : <Text style={s.unite}> {t(unite)}</Text>}
             </Text>
             <RepeatButton
               onPress={() => onRegler(cle, 1)}

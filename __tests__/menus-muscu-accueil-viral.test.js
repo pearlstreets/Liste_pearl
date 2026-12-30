@@ -426,7 +426,7 @@ describe('accueil Aujourd’hui v2', () => {
     const src = lire('WeekPanel.js');
     const jour = lire('JourSemaine.js');
     expect(jour).toContain(
-      "name={enCours ? 'hourglass-outline' : vide ? 'add' : 'barbell-outline'}"
+      "name={enCours ? 'hourglass-outline' : vide ? 'add' : yoga ? 'body-outline' : 'barbell-outline'}"
     );
     expect(src).toContain('enCours={i === todayIdx && !!active && !doneByDay[i]}');
     expect(jour).toContain('style={[s.jour, today && s.jourAuj]}');

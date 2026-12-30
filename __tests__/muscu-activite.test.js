@@ -73,7 +73,12 @@ describe('fiche', () => {
   });
   test('objectif jamais choisi : maintien en yoga ; objectif choisi : gardé', () => {
     expect(champsActivite({}, 'yoga')).toEqual({ activite: 'yoga', goal: 'maintien' });
-    expect(champsActivite({ goal: 'maintien' }, 'muscu').goal).toBe('masse');
+    expect(champsActivite({ activite: 'muscu', goal: 'maintien' }, 'muscu')).toEqual({
+      activite: 'muscu',
+    });
+    // fiche remplie, objectif venu des Menus : jamais remplacé
+    expect(champsActivite({ ...base, goal: 'seche' }, 'yoga')).toEqual({ activite: 'yoga' });
+    expect(champsActivite({ ...base, goal: 'seche' }, 'muscu')).toEqual({ activite: 'muscu' });
     expect(champsActivite({ goal: 'seche', goalChosen: true }, 'yoga')).toEqual({
       activite: 'yoga',
     });
@@ -101,6 +106,55 @@ describe('changer d’activité', () => {
     expect(deux).toEqual(p);
     expect(activiteAffichee({ activite: 'deux' }, deux)).toBe('deux');
   });
+  test('une séance de yoga puis « les deux » : la séance de musculation revient', () => {
+    const une = { ...base, trainDays: 1 };
+    const yoga = programmeActivite({ ...une, activite: 'yoga' }, programmePour(une));
+    expect(T.activiteDe(programmeActivite({ ...une, activite: 'deux' }, yoga))).toBe('muscu');
+  });
+  test('programme retouché (séance retirée) : rendu tel quel', () => {
+    const p = T.cleanProgram(programmePour(base));
+    const court = T.cleanProgram({ ...p, days: p.days.slice(0, 2) });
+    const yoga = programmeActivite({ ...base, activite: 'yoga' }, court);
+    expect(programmeActivite({ ...base, activite: 'muscu' }, yoga).days).toEqual(court.days);
+  });
+  test('yoga : ni montée ni semaine allégée, même après des semaines', () => {
+    const { progressiveProgram } = require('../lib/menus/muscuMontee');
+    const p = T.cleanProgram(programmePour({ ...base, activite: 'yoga' }));
+    const log = [];
+    for (let i = 60; i > 0; i -= 2) {
+      const at = Date.UTC(2026, 11, 30, 12) - i * 864e5;
+      const d = p.days[(i / 2) % p.days.length];
+      log.push(
+        T.cleanSession({
+          id: `s${i}`,
+          date: new Date(at).toISOString().slice(0, 10),
+          dayId: d.id,
+          split: d.split,
+          startedAt: at,
+          endedAt: at + 12e5,
+          exercises: d.exercises.map((x) => ({
+            exId: x.exId,
+            rest: 15,
+            sets: [{ kg: 0, reps: 45, done: true }],
+          })),
+        })
+      );
+    }
+    const plan = progressiveProgram(p, {
+      log,
+      profile: cleanMuscu({ ...base, activite: 'yoga' }),
+      today: '2026-12-30',
+    });
+    expect(plan.state.deload).toBe(false);
+  });
+  test('durée comptée pour le yoga proche des séances composées', () => {
+    const { YOGA_MIN } = require('../lib/menus/muscu');
+    for (const level of Object.keys(YOGA_MIN)) {
+      const p = programmePour({ ...base, level, activite: 'yoga' });
+      const moy = p.days.reduce((s, d) => s + T.estimateMinutes(d), 0) / p.days.length;
+      expect(Math.abs(moy - YOGA_MIN[level])).toBeLessThanOrEqual(6);
+    }
+  });
   test('même activité : programme inchangé', () => {
     const p = T.cleanProgram(programmePour(base));
     expect(programmeActivite(base, p)).toEqual(p);
@@ -108,7 +162,21 @@ describe('changer d’activité', () => {
 });
 
 describe('Profil : une seule fiche pour toute l’app', () => {
+  test('mesure jamais réglée : jamais inventée ni enregistrée', async () => {
+    const { ecrireProfilSport, besoinsAffiches } = require('../screens/profile/profilSport');
+    const vous = { sex: null, age: null, heightCm: null, weightKg: null, activite: 'yoga' };
+    expect(besoinsAffiches({}, vous)).toBeNull();
+    expect(await ecrireProfilSport({ ecrit: { activite: 'muscu' } }, vous)).toBe(true);
+    expect(await S.loadMuscu()).toMatchObject({
+      age: null,
+      heightCm: null,
+      weightKg: null,
+      activite: 'yoga',
+      goal: 'maintien',
+    });
+  });
   test('mesures et activité écrites, programme de yoga créé, onglet Sport prévenu, menus accordés', async () => {
+    await require('@react-native-async-storage/async-storage').default.clear();
     const vus = [];
     const off = S.onMenusLocalWrite((noms, info) => vus.push([noms, info && info.source]));
     const f = await S.modifierProfilSport({ ...base, trainDays: undefined, activite: 'yoga' });

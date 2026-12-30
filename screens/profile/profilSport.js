@@ -7,7 +7,7 @@ const muscuLib = () => require('../../lib/menus/muscu');
 
 /** Fiche affichée : { sex, age, heightCm, weightKg, activite, fiche, pesees }. Ne lève jamais. */
 export async function lireProfilSport() {
-  const { currentWeight, cleanMuscu } = muscuLib();
+  const { currentWeight, cleanMuscu, muscuComplete, muscuWithMoi } = muscuLib();
   try {
     const { loadProfile, loadMuscu, loadMuscuProgram } = stockage();
     const { principalMember, moiFromAccount } = require('../../lib/menus/needs');
@@ -23,8 +23,10 @@ export async function lireProfilSport() {
         .lireSuivi()
         .catch(() => null),
     ]);
-    const fiche = suiviLib().ficheMuscuAvecSuivi(cleanMuscu(brute), suivi);
+    let fiche = suiviLib().ficheMuscuAvecSuivi(cleanMuscu(brute), suivi);
     const moi = principalMember(foyer && (foyer.members || foyer.dormant)) || {};
+    // Fiche encore vide : l'objectif déjà donné dans les Menus la suit (même règle que modifierProfilSport).
+    if (!fiche.goalChosen && !muscuComplete(fiche)) fiche = muscuWithMoi(fiche, { goal: moi.goal });
     const duCompte = moiFromAccount(compte) || {};
     return {
       sex: fiche.sex || moi.sex || duCompte.sex || null,
@@ -33,6 +35,14 @@ export async function lireProfilSport() {
       weightKg: currentWeight(fiche) ?? moi.weightKg ?? null,
       activite: activiteAffichee(fiche, program),
       fiche,
+      // Ce que la fiche contient déjà : le reste de l'écran (connu du foyer ou du compte) y sera écrit.
+      ecrit: {
+        sex: fiche.sex,
+        age: fiche.age,
+        heightCm: fiche.heightCm,
+        weightKg: currentWeight(fiche),
+        activite: activiteAffichee(fiche, program),
+      },
       pesees: Array.isArray(fiche.weights) && fiche.weights.length > 0,
     };
   } catch {
@@ -41,13 +51,15 @@ export async function lireProfilSport() {
 }
 
 /**
- * Enregistre { sex, age, heightCm, weightKg, activite }. Seuls les champs changés partent ; un poids changé alors
+ * Enregistre { sex, age, heightCm, weightKg, activite }. Seuls les champs connus et changés partent (une mesure
+ * jamais réglée reste vide) ; un poids changé alors
  * que des pesées existent devient la pesée du jour, comme dans Sport. Rend true si tout est écrit.
  */
 export async function ecrireProfilSport(avant, champs) {
   const change = {};
+  const ecrit = (avant && avant.ecrit) || {};
   for (const k of ['sex', 'age', 'heightCm', 'weightKg', 'activite'])
-    if (champs[k] !== null && champs[k] !== undefined && champs[k] !== (avant && avant[k]))
+    if (champs[k] !== null && champs[k] !== undefined && champs[k] !== ecrit[k])
       change[k] = champs[k];
   if (!Object.keys(change).length) return true;
   try {

@@ -9,6 +9,7 @@ import { A, TYPE, Card, TextLink, ask, RingTimer, MARCHE, MAX_FONT, useRangeeSen
 import { ESPACE } from '../../ui/marche';
 import { dureeCourte } from '../../../lib/menus/muscuDuree';
 import { extraSessionAdvice, stepFor } from '../../../lib/menus/muscuMontee';
+import { activiteDe } from '../../../lib/menus/muscuTraining';
 import { musclesDeLaSemaine } from '../../../lib/menus/muscuStats';
 import { Ligne } from './progres/VolumeSemaine';
 import { creerStyles } from '../../ui/apparence';
@@ -34,8 +35,8 @@ export function weekLabel(t, state) {
 
 /** Une ligne sobre : semaine de montée (ou allégée avec sa raison). */
 export function WeekLine({ style }) {
-  const { t, plan } = useMuscu();
-  if (!plan) return null;
+  const { t, plan, program } = useMuscu();
+  if (!plan || activiteDe(program) === 'yoga') return null;
   const st = plan.state;
   return (
     <View style={style}>
@@ -136,6 +137,9 @@ export default function MonteeCard({ compact = false }) {
     [log, profile.trainDays, today]
   );
   if (!plan) return null;
+  // Yoga : pas de montée ni de séries par muscle, seulement la séance de plus proposée.
+  const yoga = activiteDe(program) === 'yoga';
+  if (yoga && (!extra.suggest || lecture)) return null;
   const addSession = () =>
     ask(t('muscu.prog_extraTitle'), t('muscu.prog_extraConfirm', { n: extra.days }), [
       { text: t('muscu.wk_cancel'), style: 'cancel' },
@@ -147,6 +151,13 @@ export default function MonteeCard({ compact = false }) {
         },
       },
     ]);
+  if (yoga)
+    return (
+      <Card style={s.card}>
+        <TexteEquilibre style={TYPE.small}>{t('muscu.prog_extraText', { n: extra.days })}</TexteEquilibre>
+        <TextLink label={t('muscu.prog_extraYes')} onPress={addSession} style={s.link} />
+      </Card>
+    );
   if (compact) {
     return (
       <Card style={s.cCarte}>

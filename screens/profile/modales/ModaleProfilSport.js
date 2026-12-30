@@ -26,7 +26,7 @@ const champsVous = () => require('../../../components/menus/muscu/ChampsVous');
 function Contenu({ onClose, onEnregistre }) {
   const { t } = useTranslation();
   const tm = require('../../../components/menus/useT').default();
-  const { ChoixActivite, ChoixSexe, Mesures, mesureSuivante, vousAffiche } = champsVous();
+  const { ChoixActivite, ChoixSexe, Mesures, mesureSuivante, mesureAffichee } = champsVous();
   const zones = useSafeAreaInsets();
   const [avant, setAvant] = React.useState(null);
   const [vous, setVous] = React.useState(null);
@@ -36,18 +36,26 @@ function Contenu({ onClose, onEnregistre }) {
     vivant.current = true;
     lireProfilSport().then((p) => {
       if (!vivant.current) return;
-      setAvant(p || {});
+      // Lecture impossible : rien à montrer ni à enregistrer (jamais par-dessus la vraie fiche).
+      if (!p) {
+        Alert.alert(t('common.erreurTitre', 'Un problème est survenu'));
+        onClose();
+        return;
+      }
+      setAvant(p);
       setVous({
-        sex: (p && p.sex) || null,
-        age: p ? p.age : null,
-        heightCm: p ? p.heightCm : null,
-        weightKg: p ? p.weightKg : null,
-        activite: (p && p.activite) || 'muscu',
+        sex: p.sex,
+        age: p.age,
+        heightCm: p.heightCm,
+        weightKg: p.weightKg,
+        activite: p.activite,
       });
     });
     return () => {
       vivant.current = false;
     };
+    // Une seule lecture, à l'ouverture.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   if (!vous) {
     return (
@@ -57,12 +65,18 @@ function Contenu({ onClose, onEnregistre }) {
     );
   }
   const poser = (x) => setVous((v) => ({ ...v, ...x }));
-  const affiche = vousAffiche(vous);
-  const besoins = vous.sex ? besoinsAffiches(avant.fiche, affiche) : null;
+  // null tant qu'une mesure manque : aucun calcul sur des valeurs inventées.
+  const besoins = besoinsAffiches(avant.fiche, vous);
+  // Mesure encore inconnue (« – ») : le premier appui pose une valeur de départ, à ajuster.
+  const regler = (cle, sens) =>
+    setVous((v) => ({
+      ...v,
+      [cle]: v[cle] == null ? mesureAffichee(v, cle) : mesureSuivante(v, cle, sens),
+    }));
   const enregistrer = async () => {
     if (envoi) return;
     setEnvoi(true);
-    const ok = await ecrireProfilSport(avant, affiche);
+    const ok = await ecrireProfilSport(avant, vous);
     if (!vivant.current) return;
     setEnvoi(false);
     if (!ok) {
@@ -81,11 +95,7 @@ function Contenu({ onClose, onEnregistre }) {
       >
         <ChoixActivite value={vous.activite} onChange={(activite) => poser({ activite })} t={tm} />
         <ChoixSexe value={vous.sex} onChange={(sex) => poser({ sex })} t={tm} />
-        <Mesures
-          vous={vous}
-          t={tm}
-          onRegler={(cle, sens) => setVous((v) => ({ ...v, [cle]: mesureSuivante(v, cle, sens) }))}
-        />
+        <Mesures vous={vous} t={tm} vides onRegler={regler} />
         <TexteEquilibre style={profStyles.sportAide}>
           {besoins
             ? t('profile.sportBesoins', { kcal: besoins.kcal, prot: besoins.protein })
