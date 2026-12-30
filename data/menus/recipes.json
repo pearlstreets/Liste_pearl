@@ -62555,5 +62555,348 @@
   "stepKinds": {
    "3": "repos"
   }
+ },
+ {
+  "id": "raclette-complete",
+  "image": false,
+  "course": "plat",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-fruits-a-coque",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 1325,
+  "protein": 88,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme-de-terre",
+    "qty": 1200,
+    "unit": "g"
+   },
+   {
+    "key": "fromage-raclette",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "jambon-blanc",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "key": "jambon-cru",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "rosette",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "boeuf-seche",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "key": "cornichon",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "oignon-vinaigre",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "tomate",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "champignon",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "salade",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "ciboulette",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "persil",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 1500
+  },
+  "stepKinds": {
+   "0": "feu"
+  }
+ },
+ {
+  "id": "raclette-halal",
+  "image": false,
+  "course": "plat",
+  "timeMin": 50,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 1220,
+  "protein": 87,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme-de-terre",
+    "qty": 1200,
+    "unit": "g"
+   },
+   {
+    "key": "fromage-raclette",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "dinde-jambon",
+    "qty": 320,
+    "unit": "g"
+   },
+   {
+    "key": "boeuf-seche",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "cornichon",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "oignon-vinaigre",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "tomate",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "champignon",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "key": "oignon",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "salade",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "ciboulette",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "persil",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 2,
+    "unit": "cs"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 1500
+  },
+  "stepKinds": {
+   "0": "feu"
+  }
+ },
+ {
+  "id": "raclette-casher",
+  "image": false,
+  "course": "plat",
+  "timeMin": 55,
+  "difficulty": 1,
+  "servings": 4,
+  "tags": [
+   "vegetarien",
+   "sans-gluten",
+   "sans-porc",
+   "halal-possible",
+   "sans-fruits-a-coque",
+   "hiver",
+   "automne"
+  ],
+  "kcal": 1250,
+  "protein": 68,
+  "leftoverOk": false,
+  "keepDays": 1,
+  "freezable": false,
+  "ingredients": [
+   {
+    "key": "pomme-de-terre",
+    "qty": 1200,
+    "unit": "g"
+   },
+   {
+    "key": "fromage-raclette",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "key": "oeuf",
+    "qty": 4,
+    "unit": "u"
+   },
+   {
+    "key": "champignon",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "key": "poivron",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "key": "courgette",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "tomate",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "key": "oignon-rouge",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "key": "cornichon",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "key": "oignon-vinaigre",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "key": "salade",
+    "qty": 1,
+    "unit": "u"
+   },
+   {
+    "key": "ciboulette",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "persil",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "key": "huile-olive",
+    "qty": 3,
+    "unit": "cs"
+   },
+   {
+    "key": "citron",
+    "qty": 0.5,
+    "unit": "u"
+   },
+   {
+    "key": "sel",
+    "qty": 1,
+    "unit": "cc"
+   },
+   {
+    "key": "poivre",
+    "qty": 0.5,
+    "unit": "cc"
+   }
+  ],
+  "stepTimers": {
+   "0": 1500,
+   "1": 600,
+   "2": 600
+  },
+  "stepKinds": {
+   "0": "feu",
+   "1": "feu",
+   "2": "feu"
+  }
  }
 ]

@@ -8175,6 +8175,39 @@
         "Öppna granatäpplet och lossa kärnorna över en skål.",
         "Lägg frukten på ett fat, strö över granatäpple, ringla över honung och ställ kallt i 10 minuter."
       ]
+    },
+    "raclette-complete": {
+      "title": "Klassisk raclette med alla tillbehör",
+      "steps": [
+        "Tvätta potatisen utan att skala den, lägg den i en stor kastrull med kallt vatten och saltet och koka i 25 minuter från det att vattnet kokar, tills en knivspets lätt glider in.",
+        "Skär osten i 5 mm tjocka skivor. Lägg upp den kokta och den lufttorkade skinkan i rullar på ett stort fat, tillsammans med rosetten och det torkade nötköttet i tunna skivor.",
+        "Skiva löken och champinjonerna tunt, skär tomaterna i skivor och finhacka gräslöken och persiljan. Låt cornichonerna och syltlöken rinna av.",
+        "Blanda salladen med olivoljan, citronsaften och lite peppar. Förvärm raclettejärnet i 10 minuter och håll potatisen varm i en kökshandduk.",
+        "Lägg vid bordet en skiva ost i varje liten panna med lite lök, champinjoner eller tomat och låt smälta under grillen i 3 till 5 minuter, tills osten bubblar.",
+        "Dela potatisen på mitten, låt den smälta osten rinna över, strö över örterna och peppar och ät med charkuterierna, cornichonerna, syltlöken och salladen."
+      ]
+    },
+    "raclette-halal": {
+      "title": "Halalraclette med kalkonskinka och lufttorkat nötkött",
+      "steps": [
+        "Tvätta potatisen utan att skala den, lägg den i en stor kastrull med kallt vatten och saltet och koka i 25 minuter från det att vattnet kokar, tills en knivspets lätt glider in.",
+        "Skär osten i 5 mm tjocka skivor. Lägg upp halalkalkonskinkan i rullar på ett stort fat, tillsammans med det lufttorkade halalnötköttet i tunna skivor.",
+        "Skiva löken och champinjonerna tunt, skär tomaterna i skivor och finhacka gräslöken och persiljan. Låt cornichonerna och syltlöken rinna av.",
+        "Blanda salladen med olivoljan, citronsaften och lite peppar. Förvärm raclettejärnet i 10 minuter och håll potatisen varm i en kökshandduk.",
+        "Lägg vid bordet en skiva ost i varje liten panna med lite lök, champinjoner eller tomat och låt smälta under grillen i 3 till 5 minuter, tills osten bubblar.",
+        "Dela potatisen på mitten, låt den smälta osten rinna över, strö över örterna och peppar och ät med kalkonskinkan, nötköttet, cornichonerna, syltlöken och salladen."
+      ]
+    },
+    "raclette-casher": {
+      "title": "Kosher raclette med stekta grönsaker och ägg",
+      "steps": [
+        "Tvätta potatisen utan att skala den, lägg den i en stor kastrull med kallt vatten och saltet och koka i 25 minuter från det att vattnet kokar, tills en knivspets lätt glider in.",
+        "Skär den koshercertifierade racletteosten i 5 mm tjocka skivor. Koka äggen i 10 minuter, kyl dem under kallt vatten, skala dem och skär dem i klyftor.",
+        "Strimla paprikorna, skiva zucchinin och champinjonerna och stek dem gyllene i en stekpanna i 10 minuter i två skedar av olivoljan.",
+        "Skiva rödlöken tunt, skär tomaterna i skivor, finhacka gräslöken och persiljan och låt koshermärkta cornichoner och syltlök rinna av.",
+        "Blanda salladen med olivoljan, citronsaften och lite peppar. Förvärm raclettejärnet i 10 minuter och håll potatisen varm i en kökshandduk.",
+        "Smält vid bordet en skiva ost per liten panna under grillen i 3 till 5 minuter. Dela potatisen, låt osten rinna över, strö över örterna och peppar och ät med grönsakerna, äggen, inläggningarna och salladen."
+      ]
     }
   },
   "ingredients": {
@@ -8782,6 +8815,10 @@
     "nopal": "Nopalkaktus",
     "kinako": "Kinako (rostat sojamjöl)",
     "marsala": "Marsala",
-    "porto": "Portvin"
+    "porto": "Portvin",
+    "dinde-jambon": "Kalkonskinka",
+    "boeuf-seche": "Lufttorkat nötkött",
+    "rosette": "Rosette (lufttorkad fläskkorv)",
+    "oignon-vinaigre": "Syltlök"
   }
 }

@@ -8175,6 +8175,39 @@
         "Open the pomegranate and deseed it over a bowl to collect the seeds.",
         "Arrange the fruit on a dish, scatter with pomegranate, drizzle with honey and chill for 10 minutes."
       ]
+    },
+    "raclette-complete": {
+      "title": "Traditional raclette with all the trimmings",
+      "steps": [
+        "Wash the potatoes without peeling them, put them in a large pan of cold water with the salt and cook for 25 minutes from the boil, until the tip of a knife slides in easily.",
+        "Cut the cheese into 5 mm slices. Arrange the rolled cooked ham and cured ham on a large platter with the rosette sausage and air-dried beef, thinly sliced.",
+        "Thinly slice the onion and mushrooms, cut the tomatoes into rounds and finely chop the chives and parsley. Drain the gherkins and pickled pearl onions.",
+        "Dress the salad with the olive oil, the lemon juice and a little pepper. Preheat the raclette grill for 10 minutes and keep the potatoes warm in a tea towel.",
+        "At the table, put a slice of cheese in each small pan with a little onion, mushroom or tomato and leave to melt under the grill for 3 to 5 minutes, until the cheese bubbles.",
+        "Split the potatoes in half, pour the melted cheese over them, sprinkle with the herbs and pepper, and enjoy with the cold meats, gherkins, pearl onions and salad."
+      ]
+    },
+    "raclette-halal": {
+      "title": "Halal raclette with turkey ham and air-dried beef",
+      "steps": [
+        "Wash the potatoes without peeling them, put them in a large pan of cold water with the salt and cook for 25 minutes from the boil, until the tip of a knife slides in easily.",
+        "Cut the cheese into 5 mm slices. Arrange the rolled halal turkey ham on a large platter with the halal air-dried beef, thinly sliced.",
+        "Thinly slice the onion and mushrooms, cut the tomatoes into rounds and finely chop the chives and parsley. Drain the gherkins and pickled pearl onions.",
+        "Dress the salad with the olive oil, the lemon juice and a little pepper. Preheat the raclette grill for 10 minutes and keep the potatoes warm in a tea towel.",
+        "At the table, put a slice of cheese in each small pan with a little onion, mushroom or tomato and leave to melt under the grill for 3 to 5 minutes, until the cheese bubbles.",
+        "Split the potatoes in half, pour the melted cheese over them, sprinkle with the herbs and pepper, and enjoy with the turkey ham, dried beef, gherkins, pearl onions and salad."
+      ]
+    },
+    "raclette-casher": {
+      "title": "Kosher raclette with pan-fried vegetables and eggs",
+      "steps": [
+        "Wash the potatoes without peeling them, put them in a large pan of cold water with the salt and cook for 25 minutes from the boil, until the tip of a knife slides in easily.",
+        "Cut the certified kosher raclette cheese into 5 mm slices. Boil the eggs for 10 minutes, cool them under cold water, peel them and cut them into quarters.",
+        "Cut the peppers into strips, the courgettes into rounds and the mushrooms into slices, then brown them in a frying pan for 10 minutes in two spoonfuls of the olive oil.",
+        "Thinly slice the red onion, cut the tomatoes into rounds, finely chop the chives and parsley, and drain the gherkins and pickled pearl onions, chosen with a kosher label.",
+        "Dress the salad with the olive oil, the lemon juice and a little pepper. Preheat the raclette grill for 10 minutes and keep the potatoes warm in a tea towel.",
+        "At the table, melt one slice of cheese per small pan under the grill for 3 to 5 minutes. Split the potatoes open, pour the cheese over them, sprinkle with the herbs and pepper and enjoy with the vegetables, eggs, pickles and salad."
+      ]
     }
   },
   "ingredients": {
@@ -8782,6 +8815,10 @@
     "nopal": "Nopal cactus",
     "kinako": "Kinako roasted soybean flour",
     "marsala": "Marsala wine",
-    "porto": "Ruby port"
+    "porto": "Ruby port",
+    "dinde-jambon": "Turkey ham",
+    "boeuf-seche": "Air-dried beef",
+    "rosette": "Rosette (dry-cured pork sausage)",
+    "oignon-vinaigre": "Pickled pearl onions"
   }
 }

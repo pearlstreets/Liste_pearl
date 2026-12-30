@@ -3,7 +3,7 @@
 // generees : l'ingredient est ajoute) et a validate-menus.js (recettes ecrites a la main : erreur).
 // Ajouts au format du generateur [nom de correspondance-ingredients.json, quantite, unite] pour 4 personnes.
 'use strict';
-const { norm } = require('./regimes');
+const { norm, FAUX_PORC } = require('./regimes');
 
 const aPorc = (k, ings) => ((ings[k] && ings[k].allergens) || []).includes('porc');
 
@@ -37,7 +37,7 @@ const REGLES = [
   { id: 'poivre', re: /\b(poivre|poivrer|poivrez)\b/, ok: (k) => k === 'poivre', ajout: () => ['poivre', 0, 'qs'] },
   { id: 'moutarde', re: /\bmoutarde\b/, ok: (k) => k === 'moutarde' || k === 'mayonnaise', ajout: () => ['moutarde', 1, 'cs'] },
   // porc cite sans ingredient porc : jamais ajoute en silence, toujours une erreur
-  { id: 'porc', re: /\b(lardons?|jambon|bacon|chorizo|saucisses?|chipolatas?|porc)\b/, ok: aPorc, ajout: null },
+  { id: 'porc', re: /\b(lardons?|jambon|bacon|chorizo|saucisses?|chipolatas?|porc)\b/, sauf: FAUX_PORC.map(([f]) => f), ok: aPorc, ajout: null },
 ];
 
 /**

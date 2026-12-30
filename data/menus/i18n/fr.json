@@ -8175,6 +8175,39 @@
         "Ouvrir la grenade et l'égrener au-dessus d'un bol pour récupérer les graines.",
         "Disposer les fruits dans un plat, parsemer de grenade, arroser de miel et réserver 10 minutes au frais."
       ]
+    },
+    "raclette-complete": {
+      "title": "Raclette traditionnelle complète",
+      "steps": [
+        "Laver les pommes de terre sans les éplucher, les mettre dans une grande casserole d'eau froide avec le sel et les cuire 25 minutes à partir de l'ébullition, jusqu'à ce que la pointe d'un couteau y entre sans résister.",
+        "Couper le fromage en tranches de 5 mm. Dresser sur un grand plat le jambon blanc et le jambon cru roulés, la rosette et la viande de bœuf séchée en tranches fines.",
+        "Émincer l'oignon et les champignons, couper les tomates en rondelles, ciseler la ciboulette et le persil. Égoutter les cornichons et les petits oignons au vinaigre.",
+        "Assaisonner la salade avec l'huile d'olive, le jus du citron et un peu de poivre. Préchauffer l'appareil à raclette 10 minutes et garder les pommes de terre au chaud dans un torchon.",
+        "À table, poser une tranche de fromage dans chaque poêlon avec un peu d'oignon, de champignons ou de tomate, et laisser fondre 3 à 5 minutes sous le gril, jusqu'à ce que le fromage bouillonne.",
+        "Ouvrir les pommes de terre en deux, y faire couler le fromage fondu, parsemer d'herbes et de poivre, puis déguster avec la charcuterie, les cornichons, les petits oignons et la salade."
+      ]
+    },
+    "raclette-halal": {
+      "title": "Raclette halal au jambon de dinde et au bœuf séché",
+      "steps": [
+        "Laver les pommes de terre sans les éplucher, les mettre dans une grande casserole d'eau froide avec le sel et les cuire 25 minutes à partir de l'ébullition, jusqu'à ce que la pointe d'un couteau y entre sans résister.",
+        "Couper le fromage en tranches de 5 mm. Dresser sur un grand plat le jambon de dinde halal roulé et la viande de bœuf séchée halal en tranches fines.",
+        "Émincer l'oignon et les champignons, couper les tomates en rondelles, ciseler la ciboulette et le persil. Égoutter les cornichons et les petits oignons au vinaigre.",
+        "Assaisonner la salade avec l'huile d'olive, le jus du citron et un peu de poivre. Préchauffer l'appareil à raclette 10 minutes et garder les pommes de terre au chaud dans un torchon.",
+        "À table, poser une tranche de fromage dans chaque poêlon avec un peu d'oignon, de champignons ou de tomate, et laisser fondre 3 à 5 minutes sous le gril, jusqu'à ce que le fromage bouillonne.",
+        "Ouvrir les pommes de terre en deux, y faire couler le fromage fondu, parsemer d'herbes et de poivre, puis déguster avec le jambon de dinde, la viande séchée, les cornichons, les petits oignons et la salade."
+      ]
+    },
+    "raclette-casher": {
+      "title": "Raclette casher aux légumes poêlés et aux œufs",
+      "steps": [
+        "Laver les pommes de terre sans les éplucher, les mettre dans une grande casserole d'eau froide avec le sel et les cuire 25 minutes à partir de l'ébullition, jusqu'à ce que la pointe d'un couteau y entre sans résister.",
+        "Couper le fromage à raclette certifié casher en tranches de 5 mm. Cuire les œufs 10 minutes à l'eau bouillante, les passer sous l'eau froide, les écaler et les couper en quartiers.",
+        "Couper les poivrons en lanières, les courgettes en rondelles et les champignons en lamelles, puis les faire dorer 10 minutes à la poêle dans deux cuillerées d'huile d'olive.",
+        "Émincer l'oignon rouge, couper les tomates en rondelles, ciseler la ciboulette et le persil, égoutter les cornichons et les petits oignons au vinaigre, choisis avec un label casher.",
+        "Assaisonner la salade avec l'huile d'olive, le jus du citron et un peu de poivre. Préchauffer l'appareil à raclette 10 minutes et garder les pommes de terre au chaud dans un torchon.",
+        "À table, faire fondre une tranche de fromage par poêlon 3 à 5 minutes sous le gril. Ouvrir les pommes de terre, y faire couler le fromage, parsemer d'herbes et de poivre et déguster avec les légumes, les œufs, les condiments et la salade."
+      ]
     }
   },
   "ingredients": {
@@ -8782,6 +8815,10 @@
     "nopal": "Nopal (feuille de cactus)",
     "kinako": "Kinako (farine de soja grillé)",
     "marsala": "Marsala",
-    "porto": "Porto rouge"
+    "porto": "Porto rouge",
+    "dinde-jambon": "Jambon de dinde",
+    "boeuf-seche": "Viande de bœuf séchée",
+    "rosette": "Rosette de porc",
+    "oignon-vinaigre": "Petits oignons au vinaigre"
   }
 }

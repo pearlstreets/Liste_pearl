@@ -118,10 +118,15 @@ const MOTS_IGNORES_TEXTE = new Set(['moule', 'moules', 'pate']);
 const MOTS_EXPLIQUES = { 'farine-pois-chiches': ['farine', 'farines'], sarrasin: ['farine', 'farines'] };
 const MOTS_EXPLIQUES_ALLERGENE = { poisson: ['rillettes'] };
 
+// Charcuterie de volaille dont le nom contient un mot du porc : lue comme sa vraie viande, donc sans porc mais toujours
+// « viande ». Meme regle dans lib/menus/allergens.js (JAMBON_DE_DINDE), pour les 13 langues.
+const FAUX_PORC = [['jambon de dinde', 'dinde']];
+
 /** Allergenes, viande et alcool evoques par un texte : Set de cles de LEX. texte = true pour les etapes. */
 function lexique(texte, { etape = false, expliques = null } = {}) {
   let t = ` ${norm(texte)} `;
   for (const f of FAUX_AMIS) t = t.split(` ${f} `).join(' ');
+  for (const [f, vrai] of FAUX_PORC) t = t.split(` ${f} `).join(` ${vrai} `);
   if (etape) for (const f of FAUX_AMIS_TEXTE) t = t.split(` ${f} `).join(' ');
   let mots = t.split(' ').filter(Boolean);
   if (etape) mots = mots.filter((m) => !MOTS_IGNORES_TEXTE.has(m) && !(expliques && expliques.has(m)));
@@ -148,7 +153,7 @@ function derivesAllergene(racine) {
 }
 
 // Doutes par cle d'ingredient (tags seulement, jamais la colonne alg ni les fiches).
-const CHARCUTERIES_CLES = ['jambon-blanc', 'jambon-cru', 'lardons', 'bacon', 'chorizo', 'guanciale', 'merguez', 'saucisse', 'saucisse-fumee', 'chipolata', 'petit-sale', 'boudin-noir'];
+const CHARCUTERIES_CLES = ['jambon-blanc', 'jambon-cru', 'lardons', 'bacon', 'chorizo', 'guanciale', 'merguez', 'saucisse', 'saucisse-fumee', 'chipolata', 'petit-sale', 'boudin-noir', 'dinde-jambon', 'boeuf-seche', 'rosette'];
 const DOUTES_CLES = {
   gnocchi: ['oeuf'], // gnocchis du commerce souvent aux oeufs
   nouilles: ['oeuf'], // nouilles aux oeufs frequentes
@@ -244,6 +249,6 @@ function regimesDe({ cles, ings, derives, textes = [], extra = null }) {
 }
 
 module.exports = {
-  norm, ALG_KEYS, ALLERGENES_MINIMUM, REGIMES, LEX, LEX_MOTS, LEX_EXPR, FAUX_AMIS, lexique, derivesAllergene, DOUTES_CLES, CHARCUTERIES_CLES,
+  norm, ALG_KEYS, ALLERGENES_MINIMUM, REGIMES, LEX, LEX_MOTS, LEX_EXPR, FAUX_AMIS, FAUX_PORC, lexique, derivesAllergene, DOUTES_CLES, CHARCUTERIES_CLES,
   CLES_VIANDE_DOUTE, CLES_ALCOOL, CLES_VEGAN_INTERDIT, doutesDeCle, motsExpliques, regimesDe,
 };

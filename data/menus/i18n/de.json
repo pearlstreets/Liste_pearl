@@ -8175,6 +8175,39 @@
         "Den Granatapfel öffnen und die Kerne über einer Schüssel herauslösen.",
         "Das Obst auf einer Platte anrichten, mit Granatapfelkernen bestreuen, mit Honig beträufeln und 10 Minuten kalt stellen."
       ]
+    },
+    "raclette-complete": {
+      "title": "Klassisches Raclette mit allem Drum und Dran",
+      "steps": [
+        "Die Kartoffeln waschen, aber nicht schälen, mit dem Salz in einem großen Topf mit kaltem Wasser aufsetzen und ab dem Aufkochen 25 Minuten garen, bis eine Messerspitze leicht hineingleitet.",
+        "Den Käse in 5 mm dicke Scheiben schneiden. Gekochten und rohen Schinken aufrollen und mit der Rosette und dem getrockneten Rindfleisch in dünnen Scheiben auf einer großen Platte anrichten.",
+        "Zwiebel und Champignons in feine Scheiben schneiden, die Tomaten in Scheiben schneiden, Schnittlauch und Petersilie fein hacken. Essiggurken und Silberzwiebeln abtropfen lassen.",
+        "Den Salat mit Olivenöl, Zitronensaft und etwas Pfeffer anmachen. Das Raclettegerät 10 Minuten vorheizen und die Kartoffeln in einem Küchentuch warm halten.",
+        "Am Tisch je eine Scheibe Käse mit etwas Zwiebel, Champignons oder Tomate in die Pfännchen legen und 3 bis 5 Minuten unter dem Grill schmelzen lassen, bis der Käse Blasen wirft.",
+        "Die Kartoffeln aufschneiden, den geschmolzenen Käse darüberfließen lassen, mit Kräutern und Pfeffer bestreuen und mit Aufschnitt, Essiggurken, Silberzwiebeln und Salat genießen."
+      ]
+    },
+    "raclette-halal": {
+      "title": "Halal-Raclette mit Putenschinken und getrocknetem Rindfleisch",
+      "steps": [
+        "Die Kartoffeln waschen, aber nicht schälen, mit dem Salz in einem großen Topf mit kaltem Wasser aufsetzen und ab dem Aufkochen 25 Minuten garen, bis eine Messerspitze leicht hineingleitet.",
+        "Den Käse in 5 mm dicke Scheiben schneiden. Den Halal-Putenschinken aufrollen und mit dem getrockneten Halal-Rindfleisch in dünnen Scheiben auf einer großen Platte anrichten.",
+        "Zwiebel und Champignons in feine Scheiben schneiden, die Tomaten in Scheiben schneiden, Schnittlauch und Petersilie fein hacken. Essiggurken und Silberzwiebeln abtropfen lassen.",
+        "Den Salat mit Olivenöl, Zitronensaft und etwas Pfeffer anmachen. Das Raclettegerät 10 Minuten vorheizen und die Kartoffeln in einem Küchentuch warm halten.",
+        "Am Tisch je eine Scheibe Käse mit etwas Zwiebel, Champignons oder Tomate in die Pfännchen legen und 3 bis 5 Minuten unter dem Grill schmelzen lassen, bis der Käse Blasen wirft.",
+        "Die Kartoffeln aufschneiden, den geschmolzenen Käse darüberfließen lassen, mit Kräutern und Pfeffer bestreuen und mit Putenschinken, Rindfleisch, Essiggurken, Silberzwiebeln und Salat genießen."
+      ]
+    },
+    "raclette-casher": {
+      "title": "Koscheres Raclette mit gebratenem Gemüse und Eiern",
+      "steps": [
+        "Die Kartoffeln waschen, aber nicht schälen, mit dem Salz in einem großen Topf mit kaltem Wasser aufsetzen und ab dem Aufkochen 25 Minuten garen, bis eine Messerspitze leicht hineingleitet.",
+        "Den koscher zertifizierten Raclettekäse in 5 mm dicke Scheiben schneiden. Die Eier 10 Minuten in kochendem Wasser garen, kalt abschrecken, pellen und vierteln.",
+        "Die Paprika in Streifen, die Zucchini und die Champignons in Scheiben schneiden und in einer Pfanne in zwei Löffeln Olivenöl 10 Minuten goldbraun braten.",
+        "Die rote Zwiebel in feine Ringe und die Tomaten in Scheiben schneiden, Schnittlauch und Petersilie fein hacken. Essiggurken und Silberzwiebeln mit Koscher-Siegel abtropfen lassen.",
+        "Den Salat mit Olivenöl, Zitronensaft und etwas Pfeffer anmachen. Das Raclettegerät 10 Minuten vorheizen und die Kartoffeln in einem Küchentuch warm halten.",
+        "Am Tisch je Pfännchen eine Scheibe Käse 3 bis 5 Minuten unter dem Grill schmelzen. Die Kartoffeln aufschneiden, den Käse darüberfließen lassen, mit Kräutern und Pfeffer bestreuen und mit Gemüse, Eiern, Eingelegtem und Salat genießen."
+      ]
     }
   },
   "ingredients": {
@@ -8782,6 +8815,10 @@
     "nopal": "Nopal-Kaktus",
     "kinako": "Kinako (geröstetes Sojamehl)",
     "marsala": "Marsala",
-    "porto": "Portwein"
+    "porto": "Portwein",
+    "dinde-jambon": "Putenschinken",
+    "boeuf-seche": "Getrocknetes Rindfleisch",
+    "rosette": "Rosette (luftgetrocknete Schweinesalami)",
+    "oignon-vinaigre": "Silberzwiebeln"
   }
 }

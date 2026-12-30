@@ -8175,6 +8175,39 @@
         "Aprire il melograno e sgranarlo sopra una ciotola per raccogliere i chicchi.",
         "Disporre la frutta su un piatto, cospargere di melograno, irrorare con il miele e lasciare 10 minuti in frigorifero."
       ]
+    },
+    "raclette-complete": {
+      "title": "Raclette tradizionale completa",
+      "steps": [
+        "Lavare le patate senza sbucciarle, metterle in una pentola grande con acqua fredda e il sale e cuocerle per 25 minuti dal bollore, finché la punta di un coltello entra senza resistenza.",
+        "Tagliare il formaggio a fette di 5 mm. Disporre su un grande piatto da portata il prosciutto cotto e il prosciutto crudo arrotolati, la rosette e la bresaola a fette sottili.",
+        "Affettare sottilmente la cipolla e gli champignon, tagliare i pomodori a rondelle, tritare l'erba cipollina e il prezzemolo. Scolare i cetriolini e le cipolline sott'aceto.",
+        "Condire l'insalata con l'olio d'oliva, il succo di limone e un po' di pepe. Preriscaldare la piastra per raclette per 10 minuti e tenere le patate al caldo in un canovaccio.",
+        "A tavola, mettere una fetta di formaggio in ogni padellina con un po' di cipolla, champignon o pomodoro e far fondere da 3 a 5 minuti sotto il grill, finché il formaggio fa le bolle.",
+        "Aprire le patate a metà, farvi colare sopra il formaggio fuso, cospargere con le erbe e il pepe e gustare con i salumi, i cetriolini, le cipolline e l'insalata."
+      ]
+    },
+    "raclette-halal": {
+      "title": "Raclette halal con prosciutto di tacchino e bresaola di manzo",
+      "steps": [
+        "Lavare le patate senza sbucciarle, metterle in una pentola grande con acqua fredda e il sale e cuocerle per 25 minuti dal bollore, finché la punta di un coltello entra senza resistenza.",
+        "Tagliare il formaggio a fette di 5 mm. Disporre su un grande piatto da portata il prosciutto di tacchino halal arrotolato e la bresaola di manzo halal a fette sottili.",
+        "Affettare sottilmente la cipolla e gli champignon, tagliare i pomodori a rondelle, tritare l'erba cipollina e il prezzemolo. Scolare i cetriolini e le cipolline sott'aceto.",
+        "Condire l'insalata con l'olio d'oliva, il succo di limone e un po' di pepe. Preriscaldare la piastra per raclette per 10 minuti e tenere le patate al caldo in un canovaccio.",
+        "A tavola, mettere una fetta di formaggio in ogni padellina con un po' di cipolla, champignon o pomodoro e far fondere da 3 a 5 minuti sotto il grill, finché il formaggio fa le bolle.",
+        "Aprire le patate a metà, farvi colare sopra il formaggio fuso, cospargere con le erbe e il pepe e gustare con il prosciutto di tacchino, la bresaola, i cetriolini, le cipolline e l'insalata."
+      ]
+    },
+    "raclette-casher": {
+      "title": "Raclette kosher con verdure in padella e uova",
+      "steps": [
+        "Lavare le patate senza sbucciarle, metterle in una pentola grande con acqua fredda e il sale e cuocerle per 25 minuti dal bollore, finché la punta di un coltello entra senza resistenza.",
+        "Tagliare il formaggio per raclette certificato kosher a fette di 5 mm. Cuocere le uova per 10 minuti in acqua bollente, raffreddarle sotto l'acqua fredda, sgusciarle e tagliarle in quarti.",
+        "Tagliare i peperoni a listarelle, le zucchine a rondelle e gli champignon a fettine, poi farli dorare in padella per 10 minuti in due cucchiai dell'olio d'oliva.",
+        "Affettare sottilmente la cipolla rossa, tagliare i pomodori a rondelle, tritare l'erba cipollina e il prezzemolo e scolare i cetriolini e le cipolline sott'aceto, scelti con marchio kosher.",
+        "Condire l'insalata con l'olio d'oliva, il succo di limone e un po' di pepe. Preriscaldare la piastra per raclette per 10 minuti e tenere le patate al caldo in un canovaccio.",
+        "A tavola, far fondere una fetta di formaggio per padellina da 3 a 5 minuti sotto il grill. Aprire le patate, farvi colare il formaggio, cospargere con le erbe e il pepe e gustare con le verdure, le uova, i sottaceti e l'insalata."
+      ]
     }
   },
   "ingredients": {
@@ -8782,6 +8815,10 @@
     "nopal": "Nopal",
     "kinako": "Kinako (farina di soia tostata)",
     "marsala": "Marsala",
-    "porto": "Porto"
+    "porto": "Porto",
+    "dinde-jambon": "Prosciutto di tacchino",
+    "boeuf-seche": "Bresaola di manzo",
+    "rosette": "Rosette (salame di maiale)",
+    "oignon-vinaigre": "Cipolline sott'aceto"
   }
 }

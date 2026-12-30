@@ -841,6 +841,11 @@ const MESTIM = {
   croissant: E(408, 21, 13, 45, 9, 2.5, 8.5, 1.1),
   camembert: E(280, 22, 14.5, 0.5, 0.5, 0, 20, 1.5),
   'mont-dor': E(307, 25, 17, 1, 0.5, 0, 19.5, 1.5),
+  // 30/12/2026, grands classiques (raclette)
+  'dinde-jambon': E(107, 2, 0.7, 1.5, 1, 0, 20.5, 2),
+  'boeuf-seche': E(180, 4, 1.6, 1, 0.8, 0, 35, 4.5),
+  rosette: E(398, 31, 12, 1.5, 1.2, 0, 28, 4.6),
+  'oignon-vinaigre': E(30, 0.2, 0, 5.5, 4.5, 1.5, 0.9, 1.5),
 };
 const fs = require('fs');
 const path = require('path');

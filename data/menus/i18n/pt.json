@@ -8175,6 +8175,39 @@
         "Abrir a romã e desgranar sobre uma tigela para recolher os grãos.",
         "Dispor a fruta num prato, espalhar a romã, regar com mel e deixar 10 minutos no frigorífico."
       ]
+    },
+    "raclette-complete": {
+      "title": "Raclette tradicional completa",
+      "steps": [
+        "Lavar as batatas sem as descascar, colocá-las numa panela grande com água fria e o sal e cozê-las 25 minutos a partir da fervura, até a ponta de uma faca entrar sem resistência.",
+        "Cortar o queijo em fatias de 5 mm. Dispor numa travessa grande o fiambre e o presunto enrolados, a rosette e a carne de vaca curada em fatias finas.",
+        "Cortar a cebola e os cogumelos em fatias finas e os tomates às rodelas; picar o cebolinho e a salsa. Escorrer os pepininhos e as cebolinhas em vinagre.",
+        "Temperar a alface com o azeite, o sumo de limão e um pouco de pimenta. Pré-aquecer o aparelho de raclette 10 minutos e manter as batatas quentes num pano.",
+        "À mesa, pôr uma fatia de queijo em cada frigideirinha com um pouco de cebola, cogumelos ou tomate e deixar derreter 3 a 5 minutos sob o grelhador, até o queijo borbulhar.",
+        "Abrir as batatas ao meio, deitar por cima o queijo derretido, polvilhar com as ervas e pimenta e saborear com os enchidos, os pepininhos, as cebolinhas e a alface."
+      ]
+    },
+    "raclette-halal": {
+      "title": "Raclette halal com fiambre de peru e carne de vaca curada",
+      "steps": [
+        "Lavar as batatas sem as descascar, colocá-las numa panela grande com água fria e o sal e cozê-las 25 minutos a partir da fervura, até a ponta de uma faca entrar sem resistência.",
+        "Cortar o queijo em fatias de 5 mm. Dispor numa travessa grande o fiambre de peru halal enrolado e a carne de vaca curada halal em fatias finas.",
+        "Cortar a cebola e os cogumelos em fatias finas e os tomates às rodelas; picar o cebolinho e a salsa. Escorrer os pepininhos e as cebolinhas em vinagre.",
+        "Temperar a alface com o azeite, o sumo de limão e um pouco de pimenta. Pré-aquecer o aparelho de raclette 10 minutos e manter as batatas quentes num pano.",
+        "À mesa, pôr uma fatia de queijo em cada frigideirinha com um pouco de cebola, cogumelos ou tomate e deixar derreter 3 a 5 minutos sob o grelhador, até o queijo borbulhar.",
+        "Abrir as batatas ao meio, deitar por cima o queijo derretido, polvilhar com as ervas e pimenta e saborear com o fiambre de peru, a carne curada, os pepininhos, as cebolinhas e a alface."
+      ]
+    },
+    "raclette-casher": {
+      "title": "Raclette kosher com legumes salteados e ovos",
+      "steps": [
+        "Lavar as batatas sem as descascar, colocá-las numa panela grande com água fria e o sal e cozê-las 25 minutos a partir da fervura, até a ponta de uma faca entrar sem resistência.",
+        "Cortar o queijo para raclette com certificação kosher em fatias de 5 mm. Cozer os ovos 10 minutos em água a ferver, passá-los por água fria, descascá-los e cortá-los em quartos.",
+        "Cortar os pimentos em tiras, as curgetes às rodelas e os cogumelos em lâminas e alourá-los 10 minutos na frigideira com duas colheres do azeite.",
+        "Cortar a cebola roxa em fatias finas e os tomates às rodelas, picar o cebolinho e a salsa e escorrer os pepininhos e as cebolinhas em vinagre, escolhidos com selo kosher.",
+        "Temperar a alface com o azeite, o sumo de limão e um pouco de pimenta. Pré-aquecer o aparelho de raclette 10 minutos e manter as batatas quentes num pano.",
+        "À mesa, derreter uma fatia de queijo por frigideirinha 3 a 5 minutos sob o grelhador. Abrir as batatas, deitar o queijo por cima, polvilhar com as ervas e pimenta e saborear com os legumes, os ovos, os picles e a alface."
+      ]
     }
   },
   "ingredients": {
@@ -8782,6 +8815,10 @@
     "nopal": "Nopal",
     "kinako": "Kinako (farinha de soja torrada)",
     "marsala": "Marsala",
-    "porto": "Vinho do Porto"
+    "porto": "Vinho do Porto",
+    "dinde-jambon": "Fiambre de peru",
+    "boeuf-seche": "Carne de vaca curada",
+    "rosette": "Rosette (salame de porco)",
+    "oignon-vinaigre": "Cebolinhas em vinagre"
   }
 }

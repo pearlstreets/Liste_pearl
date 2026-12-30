@@ -7484,5 +7484,56 @@
   "allergens": [
    "sulfites"
   ]
+ },
+ "dinde-jambon": {
+  "emoji": "🦃",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 16,
+  "pack": {
+   "qty": 160,
+   "unit": "g",
+   "label": "4 tranches"
+  },
+  "pantry": false
+ },
+ "boeuf-seche": {
+  "emoji": "🥩",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 45,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "rosette": {
+  "emoji": "🥓",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 20,
+  "pack": {
+   "qty": 100,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false,
+  "allergens": [
+   "porc"
+  ]
+ },
+ "oignon-vinaigre": {
+  "emoji": "🧅",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 9,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "bocal"
+  },
+  "pantry": false,
+  "allergens": [
+   "moutarde",
+   "sulfites"
+  ]
  }
 }

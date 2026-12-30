@@ -8175,6 +8175,39 @@
         "Abrir la granada y desgranarla sobre un bol para recoger los granos.",
         "Disponer la fruta en una fuente, esparcir la granada, rociar con miel y reservar 10 minutos en la nevera."
       ]
+    },
+    "raclette-complete": {
+      "title": "Raclette tradicional completa",
+      "steps": [
+        "Lavar las patatas sin pelarlas, ponerlas en una olla grande con agua fría y la sal y cocerlas 25 minutos desde que rompa a hervir, hasta que la punta de un cuchillo entre sin resistencia.",
+        "Cortar el queso en lonchas de 5 mm. Disponer en una fuente grande el jamón cocido y el jamón curado enrollados, junto con la rosette y la cecina en lonchas finas.",
+        "Cortar la cebolla y los champiñones en láminas finas y los tomates en rodajas; picar el cebollino y el perejil. Escurrir los pepinillos y las cebollitas en vinagre.",
+        "Aliñar la lechuga con el aceite de oliva, el zumo de limón y un poco de pimienta. Precalentar la raclette 10 minutos y mantener las patatas calientes envueltas en un paño.",
+        "En la mesa, poner una loncha de queso en cada sartencita con un poco de cebolla, champiñones o tomate y dejar fundir de 3 a 5 minutos bajo el grill, hasta que el queso burbujee.",
+        "Abrir las patatas por la mitad, verter encima el queso fundido, espolvorear con las hierbas y pimienta y disfrutar con los embutidos, los pepinillos, las cebollitas y la lechuga."
+      ]
+    },
+    "raclette-halal": {
+      "title": "Raclette halal con jamón de pavo y cecina de vaca",
+      "steps": [
+        "Lavar las patatas sin pelarlas, ponerlas en una olla grande con agua fría y la sal y cocerlas 25 minutos desde que rompa a hervir, hasta que la punta de un cuchillo entre sin resistencia.",
+        "Cortar el queso en lonchas de 5 mm. Disponer en una fuente grande el jamón de pavo halal enrollado y la cecina de vaca halal en lonchas finas.",
+        "Cortar la cebolla y los champiñones en láminas finas y los tomates en rodajas; picar el cebollino y el perejil. Escurrir los pepinillos y las cebollitas en vinagre.",
+        "Aliñar la lechuga con el aceite de oliva, el zumo de limón y un poco de pimienta. Precalentar la raclette 10 minutos y mantener las patatas calientes envueltas en un paño.",
+        "En la mesa, poner una loncha de queso en cada sartencita con un poco de cebolla, champiñones o tomate y dejar fundir de 3 a 5 minutos bajo el grill, hasta que el queso burbujee.",
+        "Abrir las patatas por la mitad, verter encima el queso fundido, espolvorear con las hierbas y pimienta y disfrutar con el jamón de pavo, la cecina, los pepinillos, las cebollitas y la lechuga."
+      ]
+    },
+    "raclette-casher": {
+      "title": "Raclette kosher con verduras salteadas y huevos",
+      "steps": [
+        "Lavar las patatas sin pelarlas, ponerlas en una olla grande con agua fría y la sal y cocerlas 25 minutos desde que rompa a hervir, hasta que la punta de un cuchillo entre sin resistencia.",
+        "Cortar el queso para raclette con certificado kosher en lonchas de 5 mm. Cocer los huevos 10 minutos en agua hirviendo, pasarlos por agua fría, pelarlos y cortarlos en cuartos.",
+        "Cortar los pimientos en tiras, los calabacines en rodajas y los champiñones en láminas, y dorarlos 10 minutos en una sartén con dos cucharadas del aceite de oliva.",
+        "Cortar la cebolla roja en láminas finas y los tomates en rodajas, picar el cebollino y el perejil y escurrir los pepinillos y las cebollitas en vinagre, elegidos con sello kosher.",
+        "Aliñar la lechuga con el aceite de oliva, el zumo de limón y un poco de pimienta. Precalentar la raclette 10 minutos y mantener las patatas calientes envueltas en un paño.",
+        "En la mesa, fundir una loncha de queso por sartencita de 3 a 5 minutos bajo el grill. Abrir las patatas, verter el queso, espolvorear con las hierbas y pimienta y disfrutar con las verduras, los huevos, los encurtidos y la lechuga."
+      ]
     }
   },
   "ingredients": {
@@ -8782,6 +8815,10 @@
     "nopal": "Nopal",
     "kinako": "Kinako (harina de soja tostada)",
     "marsala": "Marsala",
-    "porto": "Vino de Oporto"
+    "porto": "Vino de Oporto",
+    "dinde-jambon": "Jamón de pavo",
+    "boeuf-seche": "Cecina de vaca",
+    "rosette": "Rosette (salchichón de cerdo)",
+    "oignon-vinaigre": "Cebollitas en vinagre"
   }
 }

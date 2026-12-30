@@ -8175,6 +8175,39 @@
         "Open de granaatappel en pel de pitjes boven een kom los.",
         "Schik het fruit op een schaal, strooi de granaatappel erover, besprenkel met honing en zet 10 minuten koud."
       ]
+    },
+    "raclette-complete": {
+      "title": "Traditionele raclette met alles erop en eraan",
+      "steps": [
+        "Was de aardappelen zonder ze te schillen, zet ze in een grote pan koud water met het zout en kook ze vanaf het kookpunt 25 minuten, tot de punt van een mes er makkelijk in glijdt.",
+        "Snijd de kaas in plakken van 5 mm. Schik de opgerolde gekookte en rauwe ham op een grote schaal, met de rosette en het gedroogde rundvlees in dunne plakjes.",
+        "Snijd de ui en de champignons in dunne plakjes en de tomaten in schijven; hak de bieslook en peterselie fijn. Laat de augurken en zilveruitjes uitlekken.",
+        "Maak de salade aan met de olijfolie, het citroensap en wat peper. Verwarm het raclettestel 10 minuten voor en houd de aardappelen warm in een theedoek.",
+        "Leg aan tafel een plak kaas in elk pannetje met wat ui, champignons of tomaat en laat 3 tot 5 minuten smelten onder de grill, tot de kaas bubbelt.",
+        "Halveer de aardappelen, laat de gesmolten kaas erover lopen, bestrooi met de kruiden en peper en geniet ervan met de vleeswaren, augurken, zilveruitjes en salade."
+      ]
+    },
+    "raclette-halal": {
+      "title": "Halal raclette met kalkoenham en gedroogd rundvlees",
+      "steps": [
+        "Was de aardappelen zonder ze te schillen, zet ze in een grote pan koud water met het zout en kook ze vanaf het kookpunt 25 minuten, tot de punt van een mes er makkelijk in glijdt.",
+        "Snijd de kaas in plakken van 5 mm. Schik de opgerolde halal kalkoenham op een grote schaal, met het gedroogde halal rundvlees in dunne plakjes.",
+        "Snijd de ui en de champignons in dunne plakjes en de tomaten in schijven; hak de bieslook en peterselie fijn. Laat de augurken en zilveruitjes uitlekken.",
+        "Maak de salade aan met de olijfolie, het citroensap en wat peper. Verwarm het raclettestel 10 minuten voor en houd de aardappelen warm in een theedoek.",
+        "Leg aan tafel een plak kaas in elk pannetje met wat ui, champignons of tomaat en laat 3 tot 5 minuten smelten onder de grill, tot de kaas bubbelt.",
+        "Halveer de aardappelen, laat de gesmolten kaas erover lopen, bestrooi met de kruiden en peper en geniet ervan met de kalkoenham, het rundvlees, de augurken, de zilveruitjes en de salade."
+      ]
+    },
+    "raclette-casher": {
+      "title": "Koosjere raclette met gebakken groenten en eieren",
+      "steps": [
+        "Was de aardappelen zonder ze te schillen, zet ze in een grote pan koud water met het zout en kook ze vanaf het kookpunt 25 minuten, tot de punt van een mes er makkelijk in glijdt.",
+        "Snijd de koosjer gecertificeerde raclettekaas in plakken van 5 mm. Kook de eieren 10 minuten in kokend water, laat ze schrikken onder koud water, pel ze en snijd ze in vieren.",
+        "Snijd de paprika's in reepjes en de courgettes en champignons in plakjes en bak ze in een koekenpan in twee lepels van de olijfolie in 10 minuten goudbruin.",
+        "Snijd de rode ui in dunne ringen en de tomaten in schijven, hak de bieslook en peterselie fijn en laat de augurken en zilveruitjes met koosjer keurmerk uitlekken.",
+        "Maak de salade aan met de olijfolie, het citroensap en wat peper. Verwarm het raclettestel 10 minuten voor en houd de aardappelen warm in een theedoek.",
+        "Smelt aan tafel per pannetje een plak kaas 3 tot 5 minuten onder de grill. Snijd de aardappelen open, laat de kaas erover lopen, bestrooi met de kruiden en peper en geniet ervan met de groenten, eieren, het tafelzuur en de salade."
+      ]
     }
   },
   "ingredients": {
@@ -8782,6 +8815,10 @@
     "nopal": "Nopalcactus",
     "kinako": "Kinako (geroosterd sojameel)",
     "marsala": "Marsala",
-    "porto": "Rode port"
+    "porto": "Rode port",
+    "dinde-jambon": "Kalkoenham",
+    "boeuf-seche": "Gedroogd rundvlees",
+    "rosette": "Rosette (gedroogde varkensworst)",
+    "oignon-vinaigre": "Zilveruitjes"
   }
 }
