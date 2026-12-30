@@ -78,6 +78,7 @@ import { MARCHE, RAYON, TYPO, rondNav, ICONE_NAV } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { dureeTexte } from '../../lib/menus/duree';
+import { connusEnPremier } from '../../lib/menus/paysConnus';
 import { paysIci, nomPays, REPAS_PAYS, repasDeLHeure } from '../../lib/menus/paysIci';
 
 // Vues visibles : 4 au plus. « De saison » et « Dans mon frigo » restent des vues, ouvertes par leur carte
@@ -733,7 +734,7 @@ export default function DiscoverScreen({
           diversify: true,
         });
         const refs = affinerResultats(
-          r.refs,
+          filtres.pays && !dq ? connusEnPremier(r.refs, r.legacy, filtres.pays, idFromRow) : r.refs,
           r.legacy,
           { maxCost, maxKcal, minProtein, tri: triEffectif },
           cols,
@@ -1039,9 +1040,10 @@ export default function DiscoverScreen({
           allowedRows: base.allowed,
           shuffleSeed: seed,
         });
+        const refs = connusEnPremier(r.refs, r.legacy, codePays, idFromRow);
         const l = [];
-        for (let p = 0; p < r.total && l.length < SUGGEST_N; p++) {
-          const x = recipeOf(r, r.refs[p], catalog);
+        for (let p = 0; p < refs.length && l.length < SUGGEST_N; p++) {
+          const x = recipeOf(r, refs[p], catalog);
           if (x) l.push(x);
         }
         if (l.length) out[cle] = l;

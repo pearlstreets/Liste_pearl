@@ -1,9 +1,11 @@
 // Recettes du pays où se trouve la personne, repas de la journée (petit-déjeuner, midi, soir) et « N repas par jour ».
 import { choisirPays, paysConnu, nomPays, repasDeLHeure, REPAS_PAYS } from '../lib/menus/paysIci';
 import { CODES, NOMS } from '../lib/menus/paysDonnees';
+import { connusEnPremier, estClassique, vraiPays } from '../lib/menus/paysConnus';
+import { CONNUS } from '../lib/menus/paysConnusDonnees';
 import { creneauxDuRepas, repasParJour, repasPrevu, repasGardes } from '../lib/menus/accueil';
 import { normalizeProfile, defaultSlots } from '../lib/menus/profile';
-import { getCore } from '../lib/menus/catalog';
+import { getCore, rowFromId, idFromRow } from '../lib/menus/catalog';
 import { GROUPS, groupColumn } from '../lib/menus/groups';
 import { filterMask } from '../lib/menus/searchIndex';
 import { filterRecipes } from '../lib/menus/search';
@@ -61,6 +63,27 @@ describe('recettes du pays par repas', () => {
   test('recettes écrites à la main : même filtre', () => {
     const r = (id, pays) => ({ id, pays, course: 'plat', tags: [], ingredients: [] });
     expect(filterRecipes([r('a', 'fr'), r('b', 'it'), r('c')], { pays: 'it' }).map((x) => x.id)).toEqual(['b']);
+  });
+  test('les plats les plus connus d’abord, identifiants tous valides', () => {
+    const c = getCore();
+    const { getCatalog } = require('../lib/menus/recipes');
+    const cat = getCatalog();
+    expect(Object.keys(CONNUS).sort()).toEqual(CODES.split(' ').sort());
+    for (const [pays, listes] of Object.entries(CONNUS)) {
+      expect(listes.split('|')).toHaveLength(3);
+      for (const id of listes.split(/[ |]/).filter(Boolean)) {
+        if (id.startsWith('w-')) expect(vraiPays(id) || c.PAYS[c.cols.pays[rowFromId(id)] - 1]).toBe(pays);
+        else expect([id, !!cat.get(id)]).toEqual([id, true]);
+      }
+    }
+    const [premier, second] = CONNUS.fr.split('|')[0].split(' ');
+    const legacy = [{ id: 'inconnue' }];
+    const refs = [-1, rowFromId(second), rowFromId(premier)];
+    expect(connusEnPremier(refs, legacy, 'fr', idFromRow)).toEqual([rowFromId(premier), rowFromId(second), -1]);
+    expect(estClassique('fr', premier)).toBe(true);
+    // plat afghan rangé sous le Bangladesh dans le catalogue
+    expect(filterMask(c, { pays: 'af' })[rowFromId('w-33')]).toBe(1);
+    expect(filterMask(c, { pays: 'bd' })[rowFromId('w-33')]).toBe(0);
   });
   test('puces retirables', () => {
     const f = { ...filtresInitiaux(null), pays: 'fr', repas: 'matin' };
