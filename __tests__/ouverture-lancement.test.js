@@ -74,6 +74,119 @@ test('app plus ancienne, ou version illisible : le « p » du lancement reste en
   }
 });
 
+// Joue le composant avec ses effets : mêmes états et mêmes rappels, sans écran.
+const jouer = async (os, build, { reduites = false, recharge = null } = {}) => {
+  let mod;
+  const etats = [];
+  const anciens = [];
+  const parties = [];
+  let rang;
+  let file;
+  jest.isolateModules(() => {
+    const React = jest.requireActual('react');
+    jest.doMock('react', () => ({
+      ...React,
+      memo: (f) => f,
+      useRef: (x) => (etats[rang] ? etats[rang++] : (etats[rang++] = { current: x })),
+      useState: (x) => {
+        const i = rang++;
+        if (!etats[i]) etats[i] = { x };
+        return [etats[i].x, (y) => { etats[i].x = y; }];
+      },
+      useEffect: (f, deps) => {
+        const i = rang++;
+        if (!anciens[i] || deps.some((d, k) => d !== anciens[i][k])) file.push(f);
+        anciens[i] = deps;
+      },
+    }));
+    class Value {
+      interpolate(x) {
+        return x;
+      }
+    }
+    jest.doMock('react-native', () => ({
+      View: 'vue',
+      Image: 'image',
+      Pressable: 'appui',
+      AccessibilityInfo: { isReduceMotionEnabled: async () => reduites },
+      Animated: {
+        View: 'vue',
+        Value,
+        multiply: (x, y) => y,
+        timing: (v, r) => ({ start: (fin) => parties.push({ ...r, fin }), stop() {} }),
+      },
+      Easing: {},
+      PixelRatio: { roundToNearestPixel: (n) => n },
+      Platform: { OS: os },
+      StyleSheet: { create: (x) => x, absoluteFill: {} },
+      useWindowDimensions: () => ({ width: 390, height: 844 }),
+    }));
+    jest.doMock('@react-native-async-storage/async-storage', () => ({ getItem: async () => recharge }));
+    jest.doMock('../services/otaRapide', () => ({ CLE_RECHARGEMENT: 'x' }));
+    jest.doMock('expo-application', () => ({ nativeBuildVersion: build }));
+    mod = require('../components/ui/OuverturePerle');
+  });
+  const rendu = () => {
+    rang = 0;
+    file = [];
+    const r = mod.default({});
+    file.forEach((f) => f());
+    return r;
+  };
+  let partie = false;
+  mod.ouverturePartie.then(() => { partie = true; });
+  const avant = mod.avantMontage();
+  rendu();
+  await new Promise((r) => setTimeout(r, 20));
+  const vu = rendu();
+  await new Promise((r) => setTimeout(r, 0));
+  jest.dontMock('react');
+  return { vu: JSON.stringify(vu), parties, partie, avant, reste: mod.avantMontage(), rendu };
+};
+
+describe('le logo animé se voit au lancement', () => {
+  test("rien ne bouge tant que l'image de lancement s'efface, et l'app est montée une fois le logo dessiné", async () => {
+    const fondu = Number(lire('App.js').match(/fade: true, duration: (\d+)/)[1]);
+    const r = await jouer('ios', '1046');
+    expect(r.parties).toHaveLength(1);
+    expect(r.parties[0]).toMatchObject({ duration: 1750, useNativeDriver: true });
+    const premiers = [...r.vu.matchAll(/"inputRange":\[([\d.e-]+)/g)].map((m) => Number(m[1]) * r.parties[0].duration);
+    expect(Math.min(...premiers)).toBeGreaterThanOrEqual(fondu);
+    expect(r.partie).toBe(true);
+    expect(r.avant).toBe(0);
+    expect(r.reste).toBeGreaterThan(900);
+    expect(r.reste).toBeLessThan(1340);
+    r.parties[0].fin();
+    expect(r.rendu()).toBeNull();
+  });
+
+  test('animations réduites : version douce, jamais annulée', async () => {
+    for (const [os, build] of [['ios', '1046'], ['android', '34']]) {
+      const r = await jouer(os, build, { reduites: true });
+      expect(r.parties).toHaveLength(1);
+      expect(r.vu).not.toMatch(/270deg|-90deg|-50deg|1\.18/);
+      expect(r.vu).toContain('1.14');
+    }
+    expect((await jouer('ios', '1046')).vu).toContain('270deg');
+  });
+
+  test("rechargée par une mise à jour, ou ouverture native : rien de rejoué, l'app se charge aussitôt", async () => {
+    for (const r of [await jouer('ios', '1046', { recharge: String(Date.now()) }), await jouer('ios', '1047')]) {
+      expect(r.parties).toHaveLength(0);
+      expect(r.partie).toBe(true);
+      expect(r.reste).toBe(0);
+      expect(r.vu).toBe('null');
+    }
+  });
+
+  test("App.js : code chargé après le départ de l'animation, écrans montés après le dessin", () => {
+    const src = lire('App.js');
+    const ordre = ['ouverturePartie.then', 'try { racine(); }', 'setCharger(true), avantMontage()'].map((x) => src.indexOf(x));
+    expect(ordre[0]).toBeGreaterThan(0);
+    expect(ordre).toEqual([...ordre].sort((x, y) => x - y));
+  });
+});
+
 describe('plugin iPhone', () => {
   const { ajouterLancement } = require('../plugins/withLancementAnime');
   const source = lire('plugins/withUIScene.js');

@@ -11,7 +11,7 @@ import React from "react";
 import { View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import MargesCotes from "./app/MargesCotes";
-import OuverturePerle from "./components/ui/OuverturePerle";
+import OuverturePerle, { ouverturePartie, avantMontage } from "./components/ui/OuverturePerle";
 import SqueletteDemarrage from "./components/ui/squelettes/SqueletteDemarrage";
 import { SOMBRE } from "./components/ui/apparence";
 
@@ -57,13 +57,23 @@ export default function App() {
   const [charger, setCharger] = React.useState(Racine !== null);
   React.useEffect(() => {
     if (charger) return undefined;
-    // Image suivante : le squelette est déjà dessiné quand le chargement commence.
+    // Image suivante : le squelette est déjà dessiné et l'ouverture partie quand le chargement commence.
+    let annule = false;
+    let image = null;
     let minuterie = null;
-    const image = requestAnimationFrame(() => {
-      minuterie = setTimeout(() => setCharger(true), 0);
+    ouverturePartie.then(() => {
+      if (annule) return;
+      image = requestAnimationFrame(() => {
+        minuterie = setTimeout(() => {
+          try { racine(); } catch { /* relancée au rendu, voir racine() */ }
+          // Code prêt ; les écrans sont montés une fois le logo dessiné, avant qu'il s'efface.
+          minuterie = setTimeout(() => setCharger(true), avantMontage());
+        }, 0);
+      });
     });
     return () => {
-      cancelAnimationFrame(image);
+      annule = true;
+      if (image) cancelAnimationFrame(image);
       if (minuterie) clearTimeout(minuterie);
     };
   }, [charger]);
