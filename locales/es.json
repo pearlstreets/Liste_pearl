@@ -7457,6 +7457,12 @@
       "retires_other": "{{count}} ingredientes retirados de su lista: el menú ha cambiado",
       "retires_many": "{{count}} ingredientes retirados de su lista: el menú ha cambiado"
     },
+    "ici": {
+      "titre": "Cocina local · {{pays}}",
+      "midiSoir": "Comida y cena",
+      "unRepas": "1 comida al día",
+      "quels": "¿Qué comidas preparar?"
+    },
     "parcours": {
       "diet": {
         "pesco": "Pescetariano"

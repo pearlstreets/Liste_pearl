@@ -24,7 +24,8 @@ import {
   personnesAuRepas,
 } from '../../lib/menus';
 import { T, SERIF, TAILLES as TAILLES_THEME } from './theme';
-import { PrimaryButton, Empty, ErrorBox, Stepper, EnTete } from './ui';
+import { PrimaryButton, Empty, ErrorBox, EnTete } from './ui';
+import ChoixRepas, { texteRepasParJour } from './ChoixRepas';
 import MealCard, { isolerPrix } from './MealCard';
 import { CeSoirSheet } from './CeSoir';
 import { repasCeSoir, peutEchanger } from '../../lib/menus/ceSoir';
@@ -60,7 +61,7 @@ import { useMenus } from './MenusContext';
 import useT from './useT';
 import { weekTarget, parseISO, dayIndexIn } from '../../lib/menus/weeks';
 import { nearbyShops } from '../../lib/menus/pearl';
-import { promosReperees, nombreDeRepas } from '../../lib/menus/accueil';
+import { promosReperees, nombreDeRepas, repasParJour, repasGardes } from '../../lib/menus/accueil';
 import { usePearlShops, useKnownPlace, openShopFromMenus } from './usePearl';
 import { dayTotals, mealSide, needsSide, sideIdOf } from '../../lib/menus/sides';
 import { activeMembers, portionTarget, recipePortionScale, repasDe } from '../../lib/menus/needs';
@@ -350,6 +351,30 @@ function EcranSemaine({
     },
     [annulerMiseDeCote, offrirAnnuler, offerUndo, t]
   );
+  // Repas de la journée changés (petit-déjeuner, midi, soir) : la semaine affichée suit. Les plats déjà choisis
+  // restent, seuls les repas ajoutés sont composés et ceux retirés s'en vont ; « Annuler » remet tout.
+  const repasEnCours = useRef(false);
+  const changerRepas = useCallback(
+    async (patch) => {
+      if (repasEnCours.current) return;
+      repasEnCours.current = true;
+      const prev = m.plan;
+      const avant = {};
+      for (const k of Object.keys(patch)) avant[k] = m.profile[k];
+      try {
+        await m.updateProfile(patch);
+        const next = await m.generate({
+          locked: repasGardes(prev, { ...m.profile, ...patch }),
+          garder: true,
+        });
+        if (next) offrirAnnuler(t('recettesPlus.undo.recomposed'), prev, () => m.updateProfile(avant));
+        else await m.updateProfile(avant);
+      } finally {
+        repasEnCours.current = false;
+      }
+    },
+    [m, offrirAnnuler, t]
+  );
   // Recomposer la même semaine, avec « Annuler ».
   const regenerate = useCallback(async () => {
     const prev = m.plan;
@@ -390,7 +415,6 @@ function EcranSemaine({
   const [mealMenuKey, setMealMenuKey] = useState(null);
   const [sideKey, setSideKey] = useState(null);
   // État vide (ouverture directe) : nombre de repas choisi avant de composer.
-  const [nChoisi, setNChoisi] = useState(null);
   const [budgetOpen, setBudgetOpen] = useState(false);
   // Budget changé dans la fenêtre : à la fermeture, proposer de recomposer la semaine pour qu'elle colle au budget.
   const budgetStart = useRef(undefined);
@@ -942,8 +966,7 @@ function EcranSemaine({
   if (!plan) {
     if (directe) {
       // Ouverture directe : l'état vide reprend l'ancien Accueil (nombre de repas, composition, budget).
-      const max = nombreDeRepas(m.profile, null);
-      const n = Math.max(1, Math.min(Math.max(1, max), nChoisi == null ? max || 1 : nChoisi));
+      const n = Math.max(1, nombreDeRepas(m.profile, null));
       return (
         <View style={{ flex: 1 }}>
           <ScrollView
@@ -961,13 +984,13 @@ function EcranSemaine({
             />
             {carteReprise}
             <View style={s.videCentre}>
-              {/* Semaine vide : le héros sombre porte la seule action pleine, « Composer ma semaine », avec le
-                  nombre de recettes juste au-dessus. */}
+              {/* Semaine vide : le héros sombre porte la seule action pleine, « Composer ma semaine », avec les
+                  repas à préparer juste au-dessus. */}
               <View style={carteReprise ? s.herosApresReprise : null}>
                 <HerosCeSoir
                   kicker={t('accueilSemaine.section_ceSoir')}
                   titre={t('accueilSemaine.heros_vide')}
-                  sous={t('accueil.howMany')}
+                  sous={t('ici.quels')}
                   anime={anime}
                   action={{
                     icon: 'sparkles',
@@ -977,14 +1000,7 @@ function EcranSemaine({
                   }}
                 >
                   <View style={s.herosCompte}>
-                    <Stepper
-                      value={n}
-                      min={1}
-                      max={Math.max(1, max)}
-                      onChange={setNChoisi}
-                      format={(v) => t('parcours.recipes', { count: v })}
-                      label={t('parcours.recipes', { count: n })}
-                    />
+                    <ChoixRepas profile={m.profile} onChange={m.updateProfile} t={t} disabled={busy} />
                   </View>
                 </HerosCeSoir>
               </View>
@@ -1095,17 +1111,6 @@ function EcranSemaine({
   const ordre = (a, b) => a.day - b.day || (SLOT_RANK[a.slot] || 0) - (SLOT_RANK[b.slot] || 0);
   const recipeMeals = plan.meals.filter((x) => x && x.recipeId && !x.free).sort(ordre);
   const openMeals = plan.meals.filter((x) => x && !(x.recipeId && !x.free)).sort(ordre);
-  // Stepper « N recettes » : moins = le dernier repas non verrouillé devient libre, plus = le premier repas
-  // libre reçoit un plat (mêmes gestes que les cartes).
-  const onCount = (v) => {
-    if (busy) return;
-    if (v < recipeMeals.length) {
-      const last = [...recipeMeals].reverse().find((x) => !x.locked);
-      if (last) m.setFree(last.key, true);
-    } else if (v > recipeMeals.length && openMeals.length) {
-      m.setFree(openMeals[0].key, false);
-    }
-  };
   // Ajouter : choisir le plat du premier repas libre ; sans repas libre, régler les repas de la semaine.
   const onAdd = () => {
     if (openMeals.length) setSwapKey(openMeals[0].key);
@@ -1499,9 +1504,9 @@ function EcranSemaine({
     },
     {
       cle: 'recettes',
-      valeur: String(recipeMeals.length),
-      label: t('navCourt.discover'),
-      a11y: t('parcours.recipes', { count: recipeMeals.length }),
+      valeur: repasParJour(m.profile, recipeMeals),
+      label: t('muscu.meals'),
+      a11y: texteRepasParJour(t, repasParJour(m.profile, recipeMeals)),
     },
     {
       cle: 'faits',
@@ -1593,6 +1598,8 @@ function EcranSemaine({
             {warn && warn.code !== 'over_budget' ? (
               <ErrorBox text={t(`week.warn.${warn.code}`)} />
             ) : null}
+            {/* Petit-déjeuner, midi, soir : un appui règle toute la semaine. */}
+            <ChoixRepas profile={m.profile} onChange={changerRepas} t={t} disabled={busy} style={s.choixRepas} />
             <View style={[s.pills, rangee]}>
               {days.map((dd) => {
                 const repas = repasDesCreneaux(dd);
@@ -1645,7 +1652,7 @@ function EcranSemaine({
         </View>
 
         {/* Raccourcis (design B, 16/12) : sous les repas du jour, les deux tuiles Mes courses et Idée express, puis les
-            pastilles ; « Régler ma semaine » déplie foyer, régime, goûts, équipement et nombre de recettes. */}
+            pastilles ; « Régler ma semaine » déplie foyer, régime, goûts, équipement et repas jour par jour. */}
         <Entree index={1} jouer={entree}>
           <View style={s.raccourcis}>
             {tuiles.length ? <Raccourcis items={tuiles} /> : null}
@@ -1654,18 +1661,10 @@ function EcranSemaine({
               <View style={s.reglages}>
                 <SettingsBar profile={m.profile} onOpen={setSettingsKind} compact />
 
-                {/* Nombre de recettes (le chiffre n'apparaît qu'une fois, dans le compteur). Le libellé dit ce que fait le
+                {/* Repas de la semaine, jour par jour. Le libellé dit ce que fait le
                     bouton : « Choisir un plat » (plat du premier repas libre) s'il en reste un, sinon « Repas de la
                     semaine » (même titre que la fenêtre ouverte). Bouton secondaire : un seul bouton plein par écran. */}
                 <View style={s.countRow}>
-                  <Stepper
-                    value={recipeMeals.length}
-                    min={0}
-                    max={plan.meals.length}
-                    onChange={onCount}
-                    format={(v) => t('parcours.recipes', { count: v })}
-                    label={t('parcours.recipes', { count: recipeMeals.length })}
-                  />
                   <TouchableOpacity
                     activeOpacity={0.85}
                     onPress={onAdd}
@@ -2019,11 +2018,8 @@ const s = creerStyles(() => ({
     ...OMBRE_CARTE,
   },
   herosCompte: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
     marginTop: 12,
-    paddingVertical: 8,
+    padding: 10,
     borderRadius: 14,
     backgroundColor: MARCHE.card,
   },
@@ -2138,6 +2134,7 @@ const s = creerStyles(() => ({
   },
   badHeadTxt: { flex: 1, marginLeft: 8, fontSize: 13, fontWeight: '600', color: T.danger },
   composing: { fontSize: 13, color: T.muted, marginBottom: 8, fontWeight: '600' },
+  choixRepas: { marginBottom: 12 },
   countRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',

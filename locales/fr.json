@@ -7455,6 +7455,12 @@
       "retires_other": "{{count}} ingrédients retirés de votre liste : le menu a changé",
       "retires_many": "{{count}} ingrédients retirés de votre liste : le menu a changé"
     },
+    "ici": {
+      "titre": "Cuisine locale · {{pays}}",
+      "midiSoir": "Midi et soir",
+      "unRepas": "1 repas par jour",
+      "quels": "Quels repas préparer ?"
+    },
     "parcours": {
       "diet": {
         "pesco": "Pesco-végétarien"

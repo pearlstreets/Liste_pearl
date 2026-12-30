@@ -20,6 +20,7 @@ import {
   TouchableOpacity,
   Platform,
   InteractionManager,
+  AppState,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -77,6 +78,8 @@ import { MARCHE, RAYON, TYPO, rondNav, ICONE_NAV } from '../ui/marche';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { dureeTexte } from '../../lib/menus/duree';
+import { connusEnPremier } from '../../lib/menus/paysConnus';
+import { paysIci, nomPays, REPAS_PAYS, repasDeLHeure } from '../../lib/menus/paysIci';
 
 // Vues visibles : 4 au plus. « De saison » et « Dans mon frigo » restent des vues, ouvertes par leur carte
 // en tête d'Idées (retour par la flèche ou « Idées ») ; « Cuisine en lot » ouvre son écran.
@@ -484,7 +487,7 @@ export default function DiscoverScreen({
       listRef.current.scrollToOffset({ offset: hautRef.current, animated: false });
       offsetRef.current = hautRef.current;
     }
-  }, [mode, dq, group, tags, balanced, maxTime, easy, plentyVeg, cuisine, maxCost, maxKcal, minProtein, tri]);
+  }, [mode, dq, group, filtres.pays, filtres.repas, tags, balanced, maxTime, easy, plentyVeg, cuisine, maxCost, maxKcal, minProtein, tri]);
   const onScrollEnd = useCallback((e) => {
     offsetRef.current = e.nativeEvent.contentOffset.y;
   }, []);
@@ -663,6 +666,8 @@ export default function DiscoverScreen({
       filters: {
         ...(exact ? exact.filters : null),
         group: group || undefined,
+        pays: filtres.pays || undefined,
+        groups: REPAS_PAYS[filtres.repas],
         // une boisson n'est pas une idée de repas : elle reste dans le groupe Boissons, la recherche et les favoris
         sansBoissons: (mode === 'ideas' || mode === 'season') && !group && !dq.trim(),
         tags,
@@ -729,7 +734,7 @@ export default function DiscoverScreen({
           diversify: true,
         });
         const refs = affinerResultats(
-          r.refs,
+          filtres.pays && !dq ? connusEnPremier(r.refs, r.legacy, filtres.pays, idFromRow) : r.refs,
           r.legacy,
           { maxCost, maxKcal, minProtein, tri: triEffectif },
           cols,
@@ -755,6 +760,8 @@ export default function DiscoverScreen({
     dq,
     exact,
     group,
+    filtres.pays,
+    filtres.repas,
     tags,
     balanced,
     maxTime,
@@ -790,6 +797,8 @@ export default function DiscoverScreen({
       base,
       dq,
       group,
+      filtres.pays,
+      filtres.repas,
       tags,
       balanced,
       maxTime,
@@ -992,6 +1001,107 @@ export default function DiscoverScreen({
     },
     [costOf, profile, t, lang]
   );
+
+  // Cuisine du pays où se trouve la personne, en premier : petit-déjeuner, midi et soir ou dessert selon l'heure.
+  const pays = useMemo(() => (focused ? paysIci(lang) : null), [focused, lang]);
+  const paysGarde = useRef(pays);
+  if (pays) paysGarde.current = pays;
+  const [repasIci, setRepasIci] = useState(() => repasDeLHeure(new Date().getHours()));
+  // Retour sur l'écran à un autre moment de la journée : le repas suit l'heure (sinon le choix touché reste).
+  const momentVu = useRef(repasDeLHeure(new Date().getHours()));
+  useEffect(() => {
+    const suivre = () => {
+      const x = repasDeLHeure(new Date().getHours());
+      if (x === momentVu.current) return;
+      momentVu.current = x;
+      setRepasIci(x);
+    };
+    if (!focused) return undefined;
+    suivre();
+    const abo = AppState.addEventListener('change', (e) => e === 'active' && suivre());
+    return () => abo.remove();
+  }, [focused]);
+  const labelRepas = (x) =>
+    t(x === 'matin' ? 'meals.breakfast' : x === 'dessert' ? 'course.dessert' : 'ici.midiSoir');
+  const codePays = paysGarde.current;
+  const locales = useMemo(() => {
+    const out = {};
+    if (!noFilter || !useCat || !codePays) return out;
+    for (const cle of Object.keys(REPAS_PAYS)) {
+      try {
+        const r = searchCatalog({
+          query: '',
+          filters: { pays: codePays, groups: REPAS_PAYS[cle] },
+          titleOf: (x) => texts.recipeTitle(x.id),
+          ingredientNameOf: (k) => texts.ingredientName(k),
+          catalog,
+          lang: tl,
+          legacyList: base.legacy,
+          allowedRows: base.allowed,
+          shuffleSeed: seed,
+        });
+        const refs = connusEnPremier(r.refs, r.legacy, codePays, idFromRow);
+        const l = [];
+        for (let p = 0; p < refs.length && l.length < SUGGEST_N; p++) {
+          const x = recipeOf(r, refs[p], catalog);
+          if (x) l.push(x);
+        }
+        if (l.length) out[cle] = l;
+      } catch {
+        /* catalogue pas prêt : la rangée attend */
+      }
+    }
+    return out;
+  }, [noFilter, useCat, codePays, texts, catalog, tl, base, seed]);
+  const repasOuverts = Object.keys(locales);
+  const repasVu = locales[repasIci] ? repasIci : repasOuverts.includes('plat') ? 'plat' : repasOuverts[0];
+  const titreIci = codePays ? t('ici.titre', { pays: nomPays(codePays, lang) }) : '';
+  const rangeeIci = repasVu ? (
+    <View>
+      <View style={s.ligneTete}>
+        <Text style={[s.sectionTitre, s.ligneTitre]} numberOfLines={1} accessibilityRole="header">
+          {titreIci}
+        </Text>
+        <TouchableOpacity
+          onPress={() => {
+            setQ('');
+            setEasy(false);
+            setFiltres({ ...filtresInitiaux(null), pays: codePays, repas: repasVu });
+          }}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          accessibilityRole="button"
+          accessibilityLabel={`${t('discover.voirTout')}, ${titreIci}, ${labelRepas(repasVu)}`}
+          style={s.voirTout}
+        >
+          <Text style={s.voirToutTxt}>{t('discover.voirTout')}</Text>
+          <Ionicons name="chevron-forward" size={15} color={T.ink} />
+        </TouchableOpacity>
+      </View>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={s.filtersBar}
+        contentContainerStyle={s.filters}
+      >
+        {repasOuverts.map((x) => (
+          <Chip small key={x} label={labelRepas(x)} on={x === repasVu} onPress={() => setRepasIci(x)} />
+        ))}
+      </ScrollView>
+      <FlatList
+        key={repasVu}
+        horizontal
+        data={locales[repasVu]}
+        keyExtractor={(r) => r.id}
+        showsHorizontalScrollIndicator={false}
+        style={s.filtersBar}
+        contentContainerStyle={s.sugList}
+        initialNumToRender={4}
+        renderItem={({ item: r }) => (
+          <SuggestCard recipe={r} title={texts.recipeTitle(r.id)} meta={sugMetaOf(r)} onPress={onOpenRecipe} />
+        )}
+      />
+    </View>
+  ) : null;
 
   const suggestRows = suggestions.length ? (
     <View>
@@ -1212,6 +1322,8 @@ export default function DiscoverScreen({
   // Libellé d'une puce de filtre actif.
   const labelPuce = (p) => {
     if (p.kind === 'group') return t(`group.${p.value}`);
+    if (p.kind === 'pays') return nomPays(p.value, lang);
+    if (p.kind === 'repas') return labelRepas(p.value);
     if (p.kind === 'balanced') return t('discover.balanced');
     if (p.kind === 'maxTime') {
       const x = TEMPS.find((y) => y.max === p.value);
@@ -1404,6 +1516,7 @@ export default function DiscoverScreen({
         ) : null}
         {rondsModes}
         {filters}
+        {noFilter ? rangeeIci : null}
         {noFilter ? cartesIdees : null}
         {noFilter ? bannieres : null}
         {mode === 'ideas' ? suggestRows : null}

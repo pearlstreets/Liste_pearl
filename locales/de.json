@@ -7455,6 +7455,12 @@
       "retires_other": "{{count}} Zutaten von Ihrer Liste entfernt: Das Menü hat sich geändert",
       "retires_many": "{{count}} Zutaten von Ihrer Liste entfernt: Das Menü hat sich geändert"
     },
+    "ici": {
+      "titre": "Küche vor Ort · {{pays}}",
+      "midiSoir": "Mittag und Abend",
+      "unRepas": "1 Mahlzeit pro Tag",
+      "quels": "Welche Mahlzeiten zubereiten?"
+    },
     "parcours": {
       "diet": {
         "pesco": "Pescetarisch"

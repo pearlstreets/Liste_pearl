@@ -7455,6 +7455,12 @@
       "retires_one": "菜单已更改，已从您的清单中移除 {{count}} 种食材",
       "retires_many": "菜单已更改，已从您的清单中移除 {{count}} 种食材"
     },
+    "ici": {
+      "titre": "本地美食 · {{pays}}",
+      "midiSoir": "午餐和晚餐",
+      "unRepas": "每天 1 餐",
+      "quels": "准备哪几餐？"
+    },
     "parcours": {
       "diet": {
         "pesco": "鱼素"

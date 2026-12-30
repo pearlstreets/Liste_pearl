@@ -702,22 +702,36 @@ export function MenusProvider({ children }) {
                 (!opts.fresh && cur && cur.weekStart === weekStart
                   ? lockedFromPlan(cur)
                   : recLocks);
-              const gen = generatePlan({
+              const brut = generatePlan({
                 recipes: indexCuisine,
                 ingredients,
-                profile: planProfile({ fresh: opts.fresh, weekStart }),
+                profile: planProfile({ fresh: opts.fresh, base: opts.garder, weekStart }),
                 seed: opts.seed != null ? opts.seed : Math.floor(Math.random() * 1e9),
                 locked,
                 weekStart,
                 eaters: cur && cur.weekStart === weekStart ? cur : recGuests,
               });
+              // Repas gardés pour cette fois (repas de la journée changés) : chacun reprend son vrai cadenas.
+              const cadenas =
+                opts.garder && cur && Array.isArray(cur.meals)
+                  ? new Set(cur.meals.filter((x) => x && x.locked).map((x) => x.key))
+                  : null;
+              const gen =
+                cadenas && brut && Array.isArray(brut.meals)
+                  ? {
+                      ...brut,
+                      meals: brut.meals.map((x) =>
+                        x && x.locked && !cadenas.has(x.key) ? { ...x, locked: false } : x
+                      ),
+                    }
+                  : brut;
               // accompagnements gardés sur les repas qui restent les mêmes (même semaine)
               const same = cur && cur.weekStart === weekStart;
               const carried = same
                 ? carryGuests(
                     cur,
                     carrySides(cur, gen),
-                    planProfile({ fresh: opts.fresh, weekStart })
+                    planProfile({ fresh: opts.fresh, base: opts.garder, weekStart })
                   )
                 : gen;
               // Accueil : nombre de recettes choisi (mêmes gestes que le stepper « N recettes »).
@@ -730,13 +744,14 @@ export function MenusProvider({ children }) {
                         free,
                         recipes: indexCuisine,
                         ingredients,
-                        profile: planProfile({ fresh: opts.fresh, weekStart }),
+                        profile: planProfile({ fresh: opts.fresh, base: opts.garder, weekStart }),
                       })
                     )
                   : carried;
+              // (repas de la journée changés : la semaine suit les réglages, elle n'est plus celle de la phrase)
               // menu express : gardé quand la même semaine est recomposée sans repartir de zéro
               const avecExpress =
-                same && !opts.fresh && cur.express ? { ...compte, express: cur.express } : compte;
+                same && !opts.fresh && !opts.garder && cur.express ? { ...compte, express: cur.express } : compte;
               // reprise après une absence : les jours d'avant restent hors de l'anneau si la semaine est recomposée
               const compose =
                 same && cur.repriseDu && !avecExpress.repriseDu

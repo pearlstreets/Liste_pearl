@@ -7455,6 +7455,12 @@
       "retires_other": "{{count}} ingredients removed from your list: the menu has changed",
       "retires_many": "{{count}} ingredients removed from your list: the menu has changed"
     },
+    "ici": {
+      "titre": "Local cooking · {{pays}}",
+      "midiSoir": "Lunch and dinner",
+      "unRepas": "1 meal a day",
+      "quels": "Which meals to prepare?"
+    },
     "parcours": {
       "diet": {
         "pesco": "Pescatarian"
