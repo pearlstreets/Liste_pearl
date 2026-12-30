@@ -1,13 +1,13 @@
-// Ouverture de l'app, une fois par lancement à froid. Trois cas, selon l'app installée :
+// Ouverture de l'app, une fois par lancement à froid : fond vert vide, la perle part du bas et trace le « p ».
 // - iPhone récent : tout est natif (plugins/lancement/LancementAnime.swift), rien ici ;
-// - Android récent : fond vert vide, le « p » se dessine derrière la perle ;
-// - app plus ancienne : son image de lancement porte déjà le logo, il reste affiché et la perle en sort.
+// - ailleurs : ici. Une app plus ancienne a encore le logo sur son image de lancement : il s'efface avec elle, puis le
+//   « p » se trace (demande du 30/12 : jamais un « p » déjà posé dont la perle sort).
 // Des aliments et un haltère sautent au passage de la perle, elle finit au centre et l'app apparaît. Toucher l'écran
 // passe l'ouverture.
 // L'app se charge dessous pendant ce temps : une seule valeur, jouée par le système, conduit tout (chargement du code
 // compris, rien ne saccade). Elle n'est montée qu'une fois le logo dessiné (avantMontage, App.js) : le montage de tous
-// les écrans occupait le système et avalait l'animation. Animations réduites sur le téléphone : version douce, sans
-// déplacement, jamais rien du tout. Pas de SVG ni d'image pour le « p » : des vues, dessinées dès la première image, à la
+// les écrans occupait le système et avalait l'animation. Animations réduites sur le téléphone : le « p » se trace
+// aussi, sans zoom ni saut des aliments. Pas de SVG ni d'image pour le « p » : des vues, dessinées dès la première image, à la
 // taille et à la place exactes du logo de lancement.
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -33,8 +33,6 @@ const PERLE = '#00A686';
 const DUREE = 1500;
 // Rien ne bouge avant : l'image de lancement est encore devant (elle s'efface en 200 ms, App.js).
 const AVANCE = 250;
-const DEPART = 50;
-const PIED = 170;
 const ARC = 330;
 const SAUT = 640;
 const POSE = 780;
@@ -46,8 +44,6 @@ const COTE = 1024;
 const RAYON = 283;
 const TRAIT = 138;
 const APLATI = 278 / 283; // l'anneau du logo est un peu moins haut que large
-// Android affiche le logo de lancement sur 200 points de large (app.json, imageWidth), l'iPhone sur toute la largeur.
-const LARGEUR_ANDROID = 200;
 
 // Aliments : image, départ (ms), place depuis le centre de l'anneau (part de la demi-largeur libre et du rayon).
 const PASSAGES = [
@@ -132,7 +128,6 @@ function OuverturePerle() {
 
   if (finie) return null;
   const calme = !!reglage && reglage.calme;
-  const dessine = VIDE && !calme; // le « p » se dessine derrière la perle
 
   const k = Math.min(width, height) / COTE;
   const R = px(RAYON * k);
@@ -149,13 +144,11 @@ function OuverturePerle() {
       isInteraction: false,
     }).start(() => setFinie(true));
 
-  // Quart de l'anneau, vu par sa fenêtre. Quand le « p » se dessine, il y tourne en suivant la perle.
+  // Quart de l'anneau, vu par sa fenêtre. Il y tourne en suivant la perle.
   const quart = (rang, fenetre, dedans) => {
     const pas = (SAUT - ARC) / 3;
     const t0 = ARC + rang * pas;
-    const tour = dessine
-      ? [{ transform: [{ rotate: suivre([t0, t0 + pas], ['-90deg', '0deg']) }] }]
-      : null;
+    const tour = { transform: [{ rotate: suivre([t0, t0 + pas], ['-90deg', '0deg']) }] };
     return (
       <View key={rang} style={[s.coupe, { width: R, height: R }, fenetre]}>
         <Animated.View style={[s.abs, { width: 2 * R, height: 2 * R }, dedans, tour]}>
@@ -178,8 +171,6 @@ function OuverturePerle() {
       </View>
     );
   };
-  // Départ à la taille du logo de lancement, centré sur l'écran comme lui.
-  const e = Platform.OS === 'android' && !VIDE ? LARGEUR_ANDROID / Math.min(width, height) : 1;
   const aliment = Math.round(Math.min(64, R * 0.56));
   const libre = Math.min(width / 2 - aliment * 0.6, R * 1.42) / 1.42;
   return (
@@ -201,11 +192,7 @@ function OuverturePerle() {
           {
             left: px(width / 2 + 29 * k),
             top: px(height / 2 - 120 * k),
-            transform: [
-              { translateX: suivre([0, DEPART], [29 * k * (e - 1), 0]) },
-              { translateY: suivre([0, DEPART], [-120 * k * (e - 1), 0]) },
-              { scale: suivre([0, DEPART, SORTIE, DUREE], [e, 1, 1, calme ? 1 : 1.18]) },
-            ],
+            transform: [{ scale: suivre([SORTIE, DUREE], [1, calme ? 1 : 1.18]) }],
           },
         ]}
       >
@@ -241,7 +228,7 @@ function OuverturePerle() {
             style={[
               s.encre,
               { width: E, height: H },
-              dessine && { transform: [{ translateY: suivre([0, ARC], [H, 0]) }] },
+              { transform: [{ translateY: suivre([0, ARC], [H, 0]) }] },
             ]}
           />
         </View>
@@ -269,30 +256,20 @@ function OuverturePerle() {
               s.abs,
               s.encre,
               { left: -px(81 * k), top: R - E, width: px(81 * k), height: E },
-              dessine && { opacity: suivre([SAUT - 1, SAUT], [0, 1]) },
+              { opacity: suivre([SAUT - 1, SAUT], [0, 1]) },
             ]}
           />
         </View>
-        {/* La perle saute au pied du montant, le remonte, suit l'anneau, puis revient au centre */}
+        {/* La perle part du pied, remonte le montant, suit l'anneau, puis saute au centre */}
         <Animated.View
           style={[
             s.abs,
             {
-              transform: calme
-                ? []
-                : [
-                    {
-                      translateY: VIDE
-                        ? suivre([0, ARC], [H, 0])
-                        : suivre([DEPART, PIED, ARC], [0, H * 0.72, 0]),
-                    },
-                    { rotate: suivre([ARC, SAUT], ['0deg', '270deg']) },
-                    {
-                      translateX: VIDE
-                        ? suivre([SAUT, POSE], [-(R - E / 2), 0])
-                        : suivre([DEPART, PIED, SAUT, POSE], [0, -(R - E / 2), -(R - E / 2), 0]),
-                    },
-                  ],
+              transform: [
+                { translateY: suivre([0, ARC], [H, 0]) },
+                { rotate: suivre([ARC, SAUT], ['0deg', '270deg']) },
+                { translateX: suivre([SAUT, POSE], [-(R - E / 2), 0]) },
+              ],
             },
           ]}
         >
@@ -307,22 +284,10 @@ function OuverturePerle() {
               backgroundColor: PERLE,
               transform: [
                 {
-                  scale: calme
-                    ? suivre([PIED, SAUT, SORTIE], [1, 1.14, 1])
-                    : suivre(
-                        [
-                          DEPART,
-                          (DEPART + PIED) / 2,
-                          PIED,
-                          SAUT,
-                          (SAUT + POSE) / 2,
-                          POSE,
-                          POSE + 40,
-                          POSE + 80,
-                          POSE + 120,
-                        ],
-                        [VIDE ? 0.8 : 1, VIDE ? 0.8 : 1.35, 0.8, 0.8, 1.35, 1, 0.84, 1.08, 1]
-                      ),
+                  scale: suivre(
+                    [SAUT, (SAUT + POSE) / 2, POSE, POSE + 40, POSE + 80, POSE + 120],
+                    [0.8, 1.35, 1, 0.84, 1.08, 1]
+                  ),
                 },
               ],
             }}

@@ -1,5 +1,5 @@
 // Ouverture de l'app : fond vert vide au lancement, « p » dessiné en natif sur iPhone, par OuverturePerle sur Android,
-// logo jamais montré deux fois sur les apps plus anciennes (leur image de lancement le porte déjà).
+// apps plus anciennes comprises : leur logo de lancement s'efface, puis la perle part du bas et trace le « p ».
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
@@ -48,7 +48,6 @@ test('image de lancement : un fond vert, sans aucun logo', () => {
   expect(natif.image).toBe('./assets/splash-vide.png');
   expect(app.splash.image).toBe(natif.image);
   expect(natif.backgroundColor).toBe('#D7F25C');
-  expect(lire('components/ui/OuverturePerle.js')).toContain(`const LARGEUR_ANDROID = ${natif.imageWidth};`);
   // Image RVBA dont tous les octets valent zéro : entièrement transparente.
   const png = fs.readFileSync(path.join(RACINE, 'assets/splash-vide.png'));
   expect(png[25]).toBe(6);
@@ -61,16 +60,12 @@ test("iPhone récent : l'ouverture est native, le JavaScript n'en rejoue pas une
   expect(rendre('ios', '1046')).toContain('#14160B');
 });
 
-test('Android récent : le « p » part de rien', () => {
-  const vu = rendre('android', '34');
-  expect(vu.match(/"rotate":"-90deg"/g)).toHaveLength(3);
-  expect(vu).toMatch(/"translateY":18\d/);
-});
-
-test('app plus ancienne, ou version illisible : le « p » du lancement reste entier', () => {
-  for (const vu of [rendre('android', '33'), rendre('ios', '1044'), rendre('android', null)]) {
-    expect(vu).toContain('#14160B');
-    expect(vu).not.toContain('-90deg');
+test('partout ailleurs, version illisible comprise : écran vide, la perle en bas, le « p » pas encore tracé', () => {
+  for (const vu of [rendre('android', '34'), rendre('android', '33'), rendre('ios', '1046'), rendre('android', null)]) {
+    expect(vu.match(/"rotate":"-90deg"/g)).toHaveLength(3);
+    // Montant et perle tous deux au pied.
+    expect(vu.match(/"translateY":18\d/g)).toHaveLength(2);
+    expect(vu).toMatch(/"opacity":0\}/);
   }
 });
 
@@ -160,14 +155,16 @@ describe('le logo animé se voit au lancement', () => {
     expect(r.rendu()).toBeNull();
   });
 
-  test('animations réduites : version douce, jamais annulée', async () => {
+  test('animations réduites : le « p » se trace aussi, sans zoom ni saut', async () => {
     for (const [os, build] of [['ios', '1046'], ['android', '34']]) {
-      const r = await jouer(os, build, { reduites: true });
-      expect(r.parties).toHaveLength(1);
-      expect(r.vu).not.toMatch(/270deg|-90deg|-50deg|1\.18/);
-      expect(r.vu).toContain('1.14');
+      const doux = await jouer(os, build, { reduites: true });
+      const normal = await jouer(os, build);
+      expect(doux.parties).toHaveLength(1);
+      for (const r of [doux, normal]) expect(r.vu).toMatch(/270deg/);
+      for (const r of [doux, normal]) expect(r.vu.match(/"-90deg","0deg"/g)).toHaveLength(3);
+      expect(doux.vu).not.toMatch(/-50deg|1\.18/);
+      expect(normal.vu).toMatch(/-50deg.*|1\.18/);
     }
-    expect((await jouer('ios', '1046')).vu).toContain('270deg');
   });
 
   test("rechargée par une mise à jour, ou ouverture native : rien de rejoué, l'app se charge aussitôt", async () => {
