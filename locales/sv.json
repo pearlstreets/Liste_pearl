@@ -1752,6 +1752,7 @@
       "persons_many": "{{count}} personer",
       "alreadyCooked": "Redan lagad",
       "perPerson": "{{price}} per person",
+      "perPersonShort": "{{price}}/pers.",
       "composeNext": "Planera nästa vecka",
       "nextBanner": "Helgen närmar sig. Förbered nästa vecka: {{date}}.",
       "unavailable": "Det här receptet är inte längre tillgängligt",

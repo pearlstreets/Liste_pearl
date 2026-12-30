@@ -4,6 +4,7 @@
 // Le repas en cours est sauvegardé : fermer l'écran ou l'application ne perd rien.
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
+  I18nManager,
   View,
   Text,
   ScrollView,
@@ -37,6 +38,7 @@ import {
   doneCount,
   active,
   launch,
+  passerAttente,
   finish,
   toggleStep,
   toggleCook,
@@ -505,6 +507,11 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     recaler.current = true;
     act((St) => finish(plan, St, i), 'ok');
   };
+  // « Suivant » pendant une attente : l'étape d'après sans attendre la fin du minuteur
+  const onSuivant = () => {
+    recaler.current = true;
+    act((St) => passerAttente(plan, St), 'ok');
+  };
   // son « pause » seulement à la mise en pause ; la reprise garde sa vibration seule
   const onStepPause = (i) => {
     const x = SRef.current.st && SRef.current.st[i];
@@ -584,7 +591,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     recaler.current = false;
     const St = SRef.current;
     // un bandeau d'alerte est en haut de la liste : il reste visible en entier
-    const alerte = St.cooks.some((c) => c.ok && consumerOf(St, c.k) >= 0);
+    const alerte = St.cooks.some((c) => c.ok && !c.passe && consumerOf(St, c.k) >= 0);
     let cible = alerte ? 0 : Math.max(0, y - 8);
     const vue = hListeRef.current;
     // carte plus haute que la zone visible : son bas (C'est fait, Pause) reste au-dessus de la barre du bas
@@ -762,9 +769,9 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     </TouchableOpacity>
   );
 
-  // bandeau : une cuisson est prête et une étape l'attend
+  // bandeau : une cuisson est prête et une étape l'attend (rien si « Suivant » a passé l'attente)
   S.cooks.forEach((c) => {
-    if (!c.ok) return;
+    if (!c.ok || c.passe) return;
     const j = consumerOf(S, c.k);
     if (j < 0) return;
     body.push(
@@ -786,7 +793,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   });
   // déjà faites : repliées en une ligne (la liste complète dans « Toutes les étapes »)
   plan.tasks.forEach((x, i) => {
-    if (S.st[i].s === 'done' && !(x.cook && S.cooks.some((c) => c.k === x.cook.k))) shown.add(i);
+    if (S.st[i].s === 'done' && !(x.cook && S.cooks.some((c) => c.k === x.cook.k && !c.passe))) shown.add(i);
   });
   const nFaites = shown.size;
   if (nFaites) {
@@ -810,7 +817,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   // cuissons (eau, four, autre) : compactes, Pause / Annuler / +1 min
   plan.tasks.forEach((x, i) => {
     const c = x.cook && S.cooks.find((k) => k.k === x.cook.k);
-    if (!c || S.st[i].s !== 'done') return;
+    if (!c || c.passe || S.st[i].s !== 'done') return;
     shown.add(i);
     const p = c.pz || S.pz;
     const name =
@@ -1137,7 +1144,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
 
         <View style={[s.ft, { paddingBottom: bas }]}>
           <BoutonIcone
-            icone="arrow-undo-outline"
+            icone={I18nManager.isRTL ? 'arrow-forward' : 'arrow-back'}
             onPress={onUndo}
             disabled={!hist.length}
             label={t('cook.k.undo')}
@@ -1156,9 +1163,9 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
               <Bouton
                 grand
                 contour
-                disabled
-                icone="hourglass-outline"
-                label={t('cook.v2.waiting')}
+                icone="play-skip-forward"
+                label={t('cook.next')}
+                onPress={onSuivant}
               />
             )}
           </View>

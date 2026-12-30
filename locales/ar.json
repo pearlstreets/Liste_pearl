@@ -1783,6 +1783,7 @@
       "persons_other": "{{count}} شخص",
       "alreadyCooked": "تم الطهي مسبقاً",
       "perPerson": "{{price}} للشخص",
+      "perPersonShort": "{{price}} للشخص",
       "composeNext": "تخطيط الأسبوع القادم",
       "nextBanner": "نهاية الأسبوع تقترب. جهّزوا الأسبوع التالي: {{date}}.",
       "unavailable": "هذه الوصفة لم تعد متاحة",
