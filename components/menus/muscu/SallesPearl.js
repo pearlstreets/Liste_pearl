@@ -50,10 +50,12 @@ const PLANS = [
   { cle: 'yoga', icone: 'body-outline' },
 ];
 
-function SallesPearl({ t }) {
+function SallesPearl({ t, genreDepart = '' }) {
   const lieu = useKnownPlace();
   const [salles, setSalles] = useState(memoire || []);
-  const [genre, setGenre] = useState('');
+  // Yoga choisi : les studios de yoga d'abord ; un appui sur une puce l'emporte.
+  const [genreTouche, setGenre] = useState(null);
+  const genre = genreTouche === null ? genreDepart : genreTouche;
 
   useEffect(() => {
     let vivant = true;

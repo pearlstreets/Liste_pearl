@@ -501,7 +501,12 @@
     "olderOrdersOnAccount": "Seules les {{count}} dernières commandes sont affichées ici. Les plus anciennes restent disponibles sur votre compte.",
     "unsavedSharedChanges": "Vos derniers changements dans les listes partagées",
     "aideSujet": "Pearl List : demande d'aide",
-    "emailDoubleSecurite": "Ce compte est protégé par un code de sécurité. Pour changer son e-mail, passez par l'app ou le site Pearl Streets."
+    "emailDoubleSecurite": "Ce compte est protégé par un code de sécurité. Pour changer son e-mail, passez par l'app ou le site Pearl Streets.",
+    "sportProfil": "Mon profil sport",
+    "sportProfilAide": "Taille, poids, âge : séances et menus s'adaptent",
+    "sportBesoins": "Environ {{kcal}} kcal et {{prot}} g de protéines par jour. Vos séances et vos menus suivent.",
+    "sportAide": "Vos séances et vos menus s'adaptent à ces réglages.",
+    "sportErreur": "Votre profil n'a pas pu être enregistré. Réessayez."
   },
   "auth": {
     "login": "Connexion",
@@ -7399,7 +7404,13 @@
       "co_jourVide": "{{jour}} : ajoutez des exercices",
       "co_undo": "Semaine enregistrée",
       "co_prev": "Avant votre semaine composée",
-      "pg_pasSemaine": "Pas cette semaine"
+      "pg_pasSemaine": "Pas cette semaine",
+      "ac_titre": "Que voulez-vous faire ?",
+      "ac_muscu": "Muscu",
+      "ac_yoga": "Yoga",
+      "ac_deux": "Les deux",
+      "ac_partYoga": "Mon programme de yoga",
+      "ac_partDeux": "Mon programme de musculation et de yoga"
     },
     "courses": {
       "byAisle": "Par rayon",

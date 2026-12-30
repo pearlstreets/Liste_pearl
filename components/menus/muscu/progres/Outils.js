@@ -6,11 +6,18 @@ import { Ionicons } from '../../../ui/IoniconsSens';
 import { useMuscu } from '../MuscuContext';
 import { A, Card, Row } from '../kit';
 import { texteProgramme } from '../../../../lib/menus/muscuStats';
+import { activiteDe } from '../../../../lib/menus/muscuTraining';
 import { exerciseById } from '../../../../lib/menus/muscuExercises';
 import { plageDuree } from '../../../../lib/menus/muscuDuree';
 import { ESPACE } from '../../../ui/marche';
 import { creerStyles } from '../../../ui/apparence';
 import { partagerTexte } from './commun';
+
+/** Titre du partage selon l'activité du programme (musculation, yoga, les deux). */
+const titreProg = (program) => {
+  const a = activiteDe(program);
+  return a === 'yoga' ? 'muscu.ac_partYoga' : a === 'deux' ? 'muscu.ac_partDeux' : 'muscu.pg_partProgTitre';
+};
 
 /** Texte du programme prêt à partager (titre, journées, exercices « 3 x 8-12 »), '' sans programme. */
 export function useTexteProgramme() {
@@ -18,7 +25,7 @@ export function useTexteProgramme() {
   return useCallback(
     () =>
       texteProgramme(program, {
-        titre: t('muscu.pg_partProgTitre', 'Mon programme de musculation'),
+        titre: t(titreProg(program), 'Mon programme de musculation'),
         exName,
         dayName,
         reps: (x) => {
@@ -38,7 +45,7 @@ function Outils({ onImporter }) {
   const [ouvert, setOuvert] = useState(false);
   const texteProg = useTexteProgramme();
   const partagerProg = useCallback(() => {
-    partagerTexte(texteProg(), t('muscu.pg_partProgTitre', 'Mon programme de musculation'));
+    partagerTexte(texteProg(), t(titreProg(program), 'Mon programme de musculation'));
   }, [texteProg, t]);
   return (
     <Card style={s.carte}>

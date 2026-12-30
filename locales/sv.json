@@ -501,7 +501,12 @@
     "olderOrdersOnAccount": "Här visas bara dina senaste {{count}} beställningar. Äldre beställningar finns kvar på ditt konto.",
     "unsavedSharedChanges": "Era senaste ändringar i delade listor",
     "aideSujet": "Pearl List: fråga om hjälp",
-    "emailDoubleSecurite": "Kontot skyddas av en säkerhetskod. Byt e-postadress i Pearl Streets-appen eller på webbplatsen."
+    "emailDoubleSecurite": "Kontot skyddas av en säkerhetskod. Byt e-postadress i Pearl Streets-appen eller på webbplatsen.",
+    "sportProfil": "Min träningsprofil",
+    "sportProfilAide": "Längd, vikt, ålder: pass och menyer anpassas",
+    "sportBesoins": "Cirka {{kcal}} kcal och {{prot}} g protein per dag. Dina pass och menyer följer med.",
+    "sportAide": "Dina pass och menyer anpassas efter detta.",
+    "sportErreur": "Profilen kunde inte sparas. Försök igen."
   },
   "auth": {
     "login": "Logga in",
@@ -7399,7 +7404,13 @@
       "co_jourVide": "{{jour}}: lägg till övningar",
       "co_undo": "Veckan sparad",
       "co_prev": "Före din egen vecka",
-      "pg_pasSemaine": "Inte den här veckan"
+      "pg_pasSemaine": "Inte den här veckan",
+      "ac_titre": "Vad vill du göra?",
+      "ac_muscu": "Styrka",
+      "ac_yoga": "Yoga",
+      "ac_deux": "Båda",
+      "ac_partYoga": "Mitt yogaprogram",
+      "ac_partDeux": "Mitt styrke- och yogaprogram"
     },
     "courses": {
       "byAisle": "Per avdelning",

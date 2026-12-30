@@ -31,6 +31,7 @@ import {
 import { principalMember, moiFromAccount } from '../../../lib/menus/needs';
 import { onMenusRemoteChange, lireMoiDuCompte } from '../../../services/menusSync';
 import {
+  champsActivite,
   cleanMuscu,
   muscuComplete,
   trainingWeekdays,
@@ -70,6 +71,7 @@ import {
   newRecords,
   startSession,
   nextDay,
+  activiteDe,
 } from '../../../lib/menus/muscuTraining';
 import { deplacementsApres, joursActifs, manque, programmeDe } from '../../../lib/menus/muscuComposer';
 import {
@@ -81,6 +83,7 @@ import {
 } from '../../../lib/menus/muscuExercises';
 import { progressiveProgram } from '../../../lib/menus/muscuMontee';
 import { withSnapshot, restoreSnapshot } from '../../../lib/menus/muscuProgramme';
+import { activiteAffichee, programmeActivite } from '../../../lib/menus/muscuActivite';
 import { buildModele, modeleById } from '../../../lib/menus/muscuModeles';
 import { appliquerCommande } from '../../../lib/menus/muscuCommandes';
 import { DEFAULT_WEEKDAYS } from '../../../lib/menus/muscuSetup';
@@ -341,6 +344,7 @@ export function MuscuProvider({
                 weightKg: lu.weightKg,
                 weights: lu.weights,
                 goal: lu.goal,
+                activite: lu.activite,
               });
           if (JSON.stringify(next) === JSON.stringify(cur)) return;
           profileRef.current = next;
@@ -354,7 +358,16 @@ export function MuscuProvider({
         if (names.includes('personnes') && info && info.source === 'profile') relireFiche(false);
         return;
       }
-      if (!names.includes('muscu') || (info && info.source === 'muscu')) return;
+      if (info && info.source === 'muscu') return;
+      // Programme changé depuis le Profil (muscu, yoga ou les deux) : relu aussi.
+      if (names.includes('muscuProgram'))
+        loadMuscuProgram(pid).then(
+          (pr) => {
+            if (vivant) setProgramState(cleanProgram(pr));
+          },
+          () => {}
+        );
+      if (!names.includes('muscu')) return;
       relireFiche(false);
     });
     // Sauvegarde du compte : fiche, programme et journal reçus d'un autre appareil.
@@ -528,6 +541,8 @@ export function MuscuProvider({
     () => ({
       trainDays: profileRef.current.trainDays,
       trainWeekdays: profileRef.current.trainWeekdays,
+      activite: profileRef.current.activite,
+      goal: profileRef.current.goal,
     }),
     []
   );
@@ -622,6 +637,8 @@ export function MuscuProvider({
           focus: p.focus,
           gymDays: p.gymDays,
           trainMin: p.trainMin,
+          // Semaine composée à la main (muscu et yoga) : refaite avec l'activité affichée.
+          activite: over.activite || activiteAffichee(profile, programRef.current),
           owned: ow,
         }),
         { why: 'regen' },
@@ -632,6 +649,26 @@ export function MuscuProvider({
       );
     },
     [profile, replaceProgram, owned]
+  );
+
+  /** Muscu, yoga ou les deux : la fiche et le programme suivent, « Annuler » rend tout comme avant. */
+  const changerActivite = useCallback(
+    (activite) => {
+      if (lecRef.current) return;
+      const before = programRef.current;
+      const avant = profilJours();
+      if (activiteAffichee(profileRef.current, before) === activite) return;
+      const fiche = patchProfile(champsActivite(profileRef.current, activite));
+      if (!before) return;
+      const next = programmeActivite(fiche, before);
+      if (!next) return;
+      setProgram(next);
+      offerUndo('mp_undoRecree', () => {
+        setProgram(before);
+        patchProfile(avant);
+      });
+    },
+    [patchProfile, profilJours, setProgram, offerUndo]
   );
 
   /** Programme d'un modèle, adapté à la personne (aperçu : rien n'est écrit). */
@@ -671,7 +708,12 @@ export function MuscuProvider({
                   ? DEFAULT_WEEKDAYS[n] || null
                   : cur.trainWeekdays,
             };
-      return replaceProgram(next, { why: 'modele', label: id }, jours, 'mp_undoModele');
+      return replaceProgram(
+        next,
+        { why: 'modele', label: id },
+        { ...(jours || {}), ...champsActivite(profileRef.current, activiteDe(next) || 'muscu') },
+        'mp_undoModele'
+      );
     },
     [modeleProgram, replaceProgram]
   );
@@ -686,6 +728,7 @@ export function MuscuProvider({
         { why: 'compose' },
         {
           trainDays: actifs.length,
+          ...champsActivite(profileRef.current, activiteDe(next) || 'muscu'),
           trainWeekdays: actifs,
           moves: deplacementsApres(profileRef.current.moves, jours, next, dateKey(Date.now())),
         },
@@ -705,10 +748,13 @@ export function MuscuProvider({
       const out = setProgram(r.program);
       const jours =
         r.profil && r.profil.trainDays ? { trainDays: r.profil.trainDays, trainWeekdays: r.profil.trainWeekdays } : null;
-      if (jours) patchProfile(jours);
+      patchProfile({
+        ...(jours || {}),
+        ...champsActivite(profileRef.current, activiteDe(r.program) || 'muscu'),
+      });
       offerUndo('mp_undoRestaure', () => {
         setProgram(before);
-        if (jours) patchProfile(avant);
+        patchProfile(jours ? avant : { activite: avant.activite, goal: avant.goal });
       });
       return out;
     },
@@ -1023,6 +1069,7 @@ export function MuscuProvider({
       program,
       setProgram,
       regenerate,
+      changerActivite,
       log,
       active,
       setActive,
@@ -1088,6 +1135,7 @@ export function MuscuProvider({
       program,
       setProgram,
       regenerate,
+      changerActivite,
       log,
       active,
       setActive,

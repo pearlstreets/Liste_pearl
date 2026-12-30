@@ -369,6 +369,8 @@ export default function DiscoverScreen({
   const puces = useMemo(() => pucesActives(filtres), [filtres]);
   // Puce « Facile » : recettes de difficulté 1 seulement (searchIndex.js, maxDifficulty), à côté du bouton Filtres.
   const [easy, setEasy] = useState(false);
+  // Rond « Muscu » : recettes simples (faciles, 30 min au plus) et riches en protéines (30 g au moins).
+  const muscuFacile = easy && minProtein === 30 && maxTime === 30;
   const effacerFiltres = useCallback(() => {
     setFiltres(filtresInitiaux(null));
     setEasy(false);
@@ -1252,7 +1254,7 @@ export default function DiscoverScreen({
     </ScrollView>
   ) : null;
 
-  // Modes rapides en ronds : « Adapté à mon profil », « Rapide » (20 min max), « Équilibré », « Facile ».
+  // Modes rapides en ronds : « Adapté à mon profil », « Rapide » (20 min max), « Équilibré », « Facile », « Muscu ».
   const rondsModes = (
     <View style={s.rondsModes}>
       <RondMode icon="person" label={t('discover.mine')} on={mine} onPress={() => setMine(!mine)} />
@@ -1273,6 +1275,15 @@ export default function DiscoverScreen({
         label={t('recettesPlus.discover.easy', 'Facile')}
         on={easy}
         onPress={() => setEasy(!easy)}
+      />
+      <RondMode
+        icon="barbell"
+        label={t('muscu.ac_muscu')}
+        on={muscuFacile}
+        onPress={() => {
+          setFiltres((f) => ({ ...f, minProtein: muscuFacile ? null : 30, maxTime: muscuFacile ? null : 30 }));
+          setEasy(!muscuFacile);
+        }}
       />
     </View>
   );

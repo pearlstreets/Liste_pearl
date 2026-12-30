@@ -84,6 +84,7 @@ const planKey = (p) =>
     p.gymDays,
     p.level,
     p.goal,
+    p.activite,
     p.focus,
     p.home,
   ]);

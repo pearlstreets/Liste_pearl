@@ -501,7 +501,12 @@
     "olderOrdersOnAccount": "ここには最新の{{count}}件の注文のみ表示されます。それ以前の注文はアカウントで確認できます。",
     "unsavedSharedChanges": "共有リストでの最近の変更",
     "aideSujet": "Pearl List：ヘルプのお問い合わせ",
-    "emailDoubleSecurite": "このアカウントはセキュリティコードで保護されています。メールアドレスの変更は、Pearl Streetsのアプリまたはサイトで行ってください。"
+    "emailDoubleSecurite": "このアカウントはセキュリティコードで保護されています。メールアドレスの変更は、Pearl Streetsのアプリまたはサイトで行ってください。",
+    "sportProfil": "スポーツプロフィール",
+    "sportProfilAide": "身長・体重・年齢に合わせて運動と献立を調整",
+    "sportBesoins": "1日あたり約{{kcal}} kcal、たんぱく質{{prot}} g。運動と献立に反映されます。",
+    "sportAide": "運動と献立がこの設定に合わせて調整されます。",
+    "sportErreur": "プロフィールを保存できませんでした。もう一度お試しください。"
   },
   "auth": {
     "login": "ログイン",
@@ -7399,7 +7404,13 @@
       "co_jourVide": "{{jour}}：種目を追加してください",
       "co_undo": "週を保存しました",
       "co_prev": "自分で組んだ週の前",
-      "pg_pasSemaine": "今週はお休み"
+      "pg_pasSemaine": "今週はお休み",
+      "ac_titre": "何をしたいですか？",
+      "ac_muscu": "筋トレ",
+      "ac_yoga": "ヨガ",
+      "ac_deux": "両方",
+      "ac_partYoga": "私のヨガプログラム",
+      "ac_partDeux": "私の筋トレとヨガのプログラム"
     },
     "courses": {
       "byAisle": "売り場別",

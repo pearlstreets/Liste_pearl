@@ -37,6 +37,7 @@ import {
   dateKey,
   estimateMinutes,
   trainingStats,
+  estSeanceYoga,
 } from '../../../lib/menus/muscuTraining';
 import { carteRepriseMuscu } from '../../../lib/menus/reprise';
 import CarteReprise from '../CarteReprise';
@@ -73,6 +74,7 @@ import { ecouterFetes, jourDerniereFete } from '../../../services/muscuFetes';
 import SectionAccueil from './SectionAccueil';
 import CoachsPearl from './CoachsPearl';
 import SallesPearl from './SallesPearl';
+import { activiteAffichee } from '../../../lib/menus/muscuActivite';
 import useMouvementReduit, {
   useCompteur,
   usePulsation,
@@ -518,6 +520,7 @@ export default function WeekPanel({
       selected={!autre && i === sel}
       today={i === todayIdx}
       enCours={i === todayIdx && !!active && !doneByDay[i]}
+      yoga={estSeanceYoga(planned[i] || trainAt(i))}
       state={
         doneByDay[i]
           ? 'done'
@@ -545,6 +548,7 @@ export default function WeekPanel({
           a11y={`${jourDate(lang, w.dates[i], true)}${etat === 'missed' ? `, ${t('muscu.wk_missed')}` : ''}`}
           selected={semSel === k && i === sel}
           state={etat}
+          yoga={estSeanceYoga(w.plan[i])}
           onPress={() => choisirJour(k, i)}
         />
       );
@@ -812,7 +816,7 @@ export default function WeekPanel({
       : t('muscu.wk_sessionAt', { hour: hourLabel(profile.trainHour * 60) });
     sessionBlock = (
       <Card style={s.card}>
-        {etiquette(quand, isPast ? 'alert-circle-outline' : 'barbell-outline')}
+        {etiquette(quand, isPast ? 'alert-circle-outline' : estSeanceYoga(session) ? 'body-outline' : 'barbell-outline')}
         <Text style={s.sessionName}>{dayName(session)}</Text>
         <Text style={s.sessionMeta}>
           {t('muscu.wk_sessionMeta', {
@@ -1289,7 +1293,7 @@ export default function WeekPanel({
         {avecSeance ? (
           <Entree index={7} jouer={entree}>
             <CoachsPearl t={t} />
-            <SallesPearl t={t} />
+            <SallesPearl t={t} genreDepart={activiteAffichee(profile, program) === 'yoga' ? 'yoga' : ''} />
           </Entree>
         ) : null}
         <ExerciseDetail exId={detail} visible={!!detail} onClose={() => setDetail(null)} />

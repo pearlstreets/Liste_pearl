@@ -6,7 +6,7 @@ import { getSecureItem, setSecureItem } from "../../services/secureStorage";
 import { isDriverMode, getDriverEarnings, getDriverCountry } from "../../services/delivery";
 import PaymentMethodsModal from "../../components/PaymentMethodsModal";
 import { useTranslation } from 'react-i18next';
-import { DeviceEventEmitter, RefreshControl, View, Text, TouchableOpacity, Alert, ActivityIndicator, ScrollView, Platform } from 'react-native';
+import { DeviceEventEmitter, InteractionManager, RefreshControl, View, Text, TouchableOpacity, Alert, ActivityIndicator, ScrollView, Platform } from 'react-native';
 import ImageCache from "../../components/ui/ImageCache";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -37,6 +37,8 @@ import ModaleEditionProfil from "./modales/ModaleEditionProfil";
 import ModaleAdresses from "./modales/ModaleAdresses";
 import ModaleLangue from "./modales/ModaleLangue";
 import ModaleDevise from "./modales/ModaleDevise";
+import ModaleProfilSport from './modales/ModaleProfilSport';
+import { lireProfilSport } from './profilSport';
 import ModaleReglagesRepas from "./modales/ModaleReglagesRepas";
 import ModaleApparence, { LIBELLE_APPARENCE, ICONE_APPARENCE } from "./modales/ModaleApparence";
 import ModaleLivreur from "./modales/ModaleLivreur";
@@ -108,7 +110,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   });
 
   // --- Une seule fenêtre à la fois (iOS n'empile pas deux Modal) ---
-  // feuille : null | 'edition' | 'adresses' | 'paiement' | 'langue' | 'devise' | 'apparence' | 'livreur' | 'repas' | 'aide'.
+  // feuille : null | 'edition' | 'adresses' | 'paiement' | 'langue' | 'devise' | 'apparence' | 'livreur' | 'sport' | 'repas' | 'aide'.
   // Passer d'une fenêtre ouverte à une autre : la première se ferme, la suivante
   // s'ouvre à son onDismiss (iOS) ; filet si onDismiss ne vient pas.
   const [feuille, setFeuille] = React.useState(null);
@@ -310,6 +312,17 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const ouvrirApparence = React.useCallback(() => ouvrirFeuille('apparence'), [ouvrirFeuille]);
   const ouvrirAide = React.useCallback(() => ouvrirFeuille('aide'), [ouvrirFeuille]);
   const ouvrirLivreur = React.useCallback(() => ouvrirFeuille('livreur'), [ouvrirFeuille]);
+  // Mon profil sport : résumé de la fiche commune (relu à l'affichage du Profil et après l'enregistrement).
+  const [sport, setSport] = React.useState(null);
+  const lireSport = React.useCallback(() => {
+    lireProfilSport().then((x) => { if (vivant.current) setSport(x); });
+  }, []);
+  useFocusEffect(React.useCallback(() => {
+    const tache = InteractionManager.runAfterInteractions(lireSport);
+    return () => tache.cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lireSport, isAuth]));
+  const ouvrirSport = React.useCallback(() => ouvrirFeuille('sport'), [ouvrirFeuille]);
   // Réglages des repas et du sport : les Réglages des menus, ouverts ici. Menus pas encore
   // configurés : l'onglet Menus, où se fait la présentation.
   const ouvrirReglagesRepas = React.useCallback(() => ouvrirFeuille('repas'), [ouvrirFeuille]);
@@ -485,6 +498,15 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const registrationAddress = React.useMemo(() => adresseInscription(profile), [profile]);
   const valeurAdresse = defaultAddress ? formatSavedAddress(defaultAddress) : (registrationAddress || t('profile.noAddress'));
 
+  // « Femme · 32 ans · 168 cm · 62 kg · Yoga » dès que la taille ou le poids est connu.
+  const resumeSport = sport && (sport.heightCm || sport.weightKg) ? [
+    sport.sex ? t(sport.sex === 'f' ? 'menus.nutri.female' : 'menus.nutri.male') : null,
+    sport.age ? `${sport.age} ${t('menus.muscu.compo_unitAns')}` : null,
+    sport.heightCm ? `${sport.heightCm} ${t('menus.muscu.compo_unitCm')}` : null,
+    sport.weightKg ? `${sport.weightKg} ${t('menus.muscu.compo_unitKg')}` : null,
+    t(`menus.muscu.ac_${sport.activite}`),
+  ].filter(Boolean).join(' · ') : '';
+
   const p = profile || {};
   const nomComplet = (p.prenom || '') + ' ' + (p.nom || '');
   // Sans prénom ni nom : le pseudo, sinon l'e-mail (jamais une ligne vide).
@@ -640,6 +662,8 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
         <View style={profStyles.section}>
           <Text style={profStyles.guestPrefTitle}>{t('profile.preferences', 'Préférences')}</Text>
           <View style={profStyles.settingsCard}>
+            {/* Mon profil sport : la fiche commune à Sport et aux Menus, en une page */}
+            <RowReglage icone="body-outline" libelle={t('profile.sportProfil')} valeur={resumeSport || t('profile.sportProfilAide')} valeurEquilibree onPress={ouvrirSport} separateur />
             {/* Réglages des repas et du sport : les Réglages des menus (même écran que Menus > Réglages des menus) */}
             <RowReglage icone="restaurant-outline" libelle={t('profile.mealSportSettings')} valeur={t('profile.mealSportSettingsHint')} valeurEquilibree onPress={ouvrirReglagesRepas} separateur />
             <RowReglage icone="language-outline" libelle={t('profile.language')} valeur={valeurLangue} onPress={ouvrirLangue} separateur />
@@ -690,6 +714,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
       <ModaleLangue visible={feuille === 'langue'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />
       <ModaleApparence visible={feuille === 'apparence'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />
       <ModaleDevise visible={feuille === 'devise'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />
+      <ModaleProfilSport visible={feuille === 'sport'} onClose={fermerFeuille} onDismiss={passerALaSuivante} onEnregistre={lireSport} />
       <ModaleReglagesRepas visible={feuille === 'repas'} onClose={fermerFeuille} onDismiss={passerALaSuivante} onPasPret={menusPasPrets} />
       <ModaleAdresses
         visible={feuille === 'adresses'}
