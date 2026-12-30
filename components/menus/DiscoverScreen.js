@@ -20,6 +20,7 @@ import {
   TouchableOpacity,
   Platform,
   InteractionManager,
+  AppState,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -485,7 +486,7 @@ export default function DiscoverScreen({
       listRef.current.scrollToOffset({ offset: hautRef.current, animated: false });
       offsetRef.current = hautRef.current;
     }
-  }, [mode, dq, group, tags, balanced, maxTime, easy, plentyVeg, cuisine, maxCost, maxKcal, minProtein, tri]);
+  }, [mode, dq, group, filtres.pays, filtres.repas, tags, balanced, maxTime, easy, plentyVeg, cuisine, maxCost, maxKcal, minProtein, tri]);
   const onScrollEnd = useCallback((e) => {
     offsetRef.current = e.nativeEvent.contentOffset.y;
   }, []);
@@ -1005,6 +1006,20 @@ export default function DiscoverScreen({
   const paysGarde = useRef(pays);
   if (pays) paysGarde.current = pays;
   const [repasIci, setRepasIci] = useState(() => repasDeLHeure(new Date().getHours()));
+  // Retour sur l'écran à un autre moment de la journée : le repas suit l'heure (sinon le choix touché reste).
+  const momentVu = useRef(repasDeLHeure(new Date().getHours()));
+  useEffect(() => {
+    const suivre = () => {
+      const x = repasDeLHeure(new Date().getHours());
+      if (x === momentVu.current) return;
+      momentVu.current = x;
+      setRepasIci(x);
+    };
+    if (!focused) return undefined;
+    suivre();
+    const abo = AppState.addEventListener('change', (e) => e === 'active' && suivre());
+    return () => abo.remove();
+  }, [focused]);
   const labelRepas = (x) =>
     t(x === 'matin' ? 'meals.breakfast' : x === 'dessert' ? 'course.dessert' : 'ici.midiSoir');
   const codePays = paysGarde.current;

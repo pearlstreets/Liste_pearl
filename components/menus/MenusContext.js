@@ -705,7 +705,7 @@ export function MenusProvider({ children }) {
               const brut = generatePlan({
                 recipes: indexCuisine,
                 ingredients,
-                profile: planProfile({ fresh: opts.fresh, weekStart }),
+                profile: planProfile({ fresh: opts.fresh, base: opts.garder, weekStart }),
                 seed: opts.seed != null ? opts.seed : Math.floor(Math.random() * 1e9),
                 locked,
                 weekStart,
@@ -731,7 +731,7 @@ export function MenusProvider({ children }) {
                 ? carryGuests(
                     cur,
                     carrySides(cur, gen),
-                    planProfile({ fresh: opts.fresh, weekStart })
+                    planProfile({ fresh: opts.fresh, base: opts.garder, weekStart })
                   )
                 : gen;
               // Accueil : nombre de recettes choisi (mêmes gestes que le stepper « N recettes »).
@@ -744,13 +744,14 @@ export function MenusProvider({ children }) {
                         free,
                         recipes: indexCuisine,
                         ingredients,
-                        profile: planProfile({ fresh: opts.fresh, weekStart }),
+                        profile: planProfile({ fresh: opts.fresh, base: opts.garder, weekStart }),
                       })
                     )
                   : carried;
+              // (repas de la journée changés : la semaine suit les réglages, elle n'est plus celle de la phrase)
               // menu express : gardé quand la même semaine est recomposée sans repartir de zéro
               const avecExpress =
-                same && !opts.fresh && cur.express ? { ...compte, express: cur.express } : compte;
+                same && !opts.fresh && !opts.garder && cur.express ? { ...compte, express: cur.express } : compte;
               // reprise après une absence : les jours d'avant restent hors de l'anneau si la semaine est recomposée
               const compose =
                 same && cur.repriseDu && !avecExpress.repriseDu

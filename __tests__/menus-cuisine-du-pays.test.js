@@ -106,5 +106,8 @@ describe('repas de la journée', () => {
     const soir = { ...p, ...creneauxDuRepas(p, 'midi') };
     expect(Object.keys(repasGardes(plan, soir))).toEqual(['0-soir']);
     expect(Object.keys(repasGardes(plan, p))).toEqual(['0-midi', '0-soir', '1-soir']);
+    // plat déjà préparé (batchOf = numéro de la session de cuisine) : gardé avec sa marque
+    const prepare = { meals: [{ key: '0-soir', day: 0, slot: 'soir', recipeId: 'y', batchOf: 's1' }] };
+    expect(repasGardes(prepare, soir)['0-soir']).toMatchObject({ recipeId: 'y', batchOf: 's1' });
   });
 });
