@@ -1752,6 +1752,7 @@
       "persons_other": "{{count}} personnes",
       "alreadyCooked": "Déjà cuisiné",
       "perPerson": "{{price}} par personne",
+      "perPersonShort": "{{price}} par pers.",
       "composeNext": "Composer la semaine prochaine",
       "nextBanner": "Le week-end arrive. Préparez la suite : {{date}}.",
       "unavailable": "Cette recette n'est plus disponible",

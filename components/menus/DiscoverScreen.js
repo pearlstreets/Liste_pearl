@@ -21,6 +21,7 @@ import {
   Platform,
   InteractionManager,
   AppState,
+  useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -67,7 +68,6 @@ import { eligiblesCuisinees } from '../../lib/menus/eligiblesCuisinees';
 import RecipeVisual from './RecipeVisual';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
-import RondMode from './RondMode';
 import { isolerPrix } from './MealCard';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import BarreDemander from './demander/BarreDemander';
@@ -151,6 +151,11 @@ const idOfRef = (res, v) => (v < 0 ? res.legacy[-v - 1].id : idFromRow(v));
 
 // Objets constants : aucune nouvelle valeur par ligne a chaque rendu.
 const HIT = { top: 10, bottom: 10, left: 10, right: 10 };
+const HIT_COEUR = { top: 4, bottom: 4, left: 4, right: 4 };
+// Grille de recettes : deux colonnes, photo carrée (plafonnée sur tablette).
+const COLONNES = 2;
+const ESPACE = 12;
+const COTE_MAX = 320;
 
 // Pastille sombre de durée (« 45 min », « 60 jours ») posée sur la photo d'une recette (temps réel de la recette, rien si inconnu).
 const BadgeMinutes = memo(function BadgeMinutes({ recipe }) {
@@ -189,64 +194,42 @@ const SuggestCard = memo(function SuggestCard({ recipe, title, meta, onPress }) 
   );
 });
 
-const RecipeRow = memo(function RecipeRow({
-  recipe,
-  title,
-  ingredients,
-  meta,
-  extra,
-  fav,
-  onPress,
-  onFav,
-  onAddWeek,
-  addLabel,
-}) {
-  // Zone de la ligne et boutons calendrier / favori côte à côte (jamais un bouton dans un bouton :
-  // sur le web cela donnerait <button> dans <button>).
+// Carte d'une recette, deux par ligne : grande photo carrée, cœur posé dessus, titre, puis temps et prix.
+// Le calendrier et les calories sont sur la fiche. Cœur à côté du bouton de la carte, jamais dedans
+// (sur le web cela donnerait <button> dans <button>).
+const RecipeCard = memo(function RecipeCard({ recipe, title, ingredients, meta, extra, fav, onPress, onFav }) {
+  const { width } = useWindowDimensions();
+  const cote = Math.min(COTE_MAX, Math.round((width - 2 * TAILLES.marge - ESPACE) / 2));
   return (
-    <View style={s.row}>
+    <View>
       <TouchableOpacity
         activeOpacity={0.88}
         onPress={() => onPress(recipe.id)}
-        style={s.rowMain}
+        accessibilityRole="button"
+        accessibilityLabel={[title, meta, extra].filter(Boolean).join(', ')}
+      >
+        <RecipeVisual recipe={recipe} ingredients={ingredients} height={cote} radius={18} />
+        <TexteEquilibre style={s.gridTitle} numberOfLines={2}>
+          {title}
+        </TexteEquilibre>
+        <Text style={s.gridMeta} numberOfLines={2}>
+          {meta}
+        </Text>
+        {extra ? (
+          <Text style={s.gridExtra} numberOfLines={3}>
+            {extra}
+          </Text>
+        ) : null}
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() => onFav(recipe.id)}
+        hitSlop={HIT_COEUR}
+        style={s.gridCoeur}
         accessibilityRole="button"
         accessibilityLabel={title}
+        accessibilityState={{ selected: !!fav }}
       >
-        <View style={s.rowPhoto}>
-          <RecipeVisual recipe={recipe} ingredients={ingredients} height={76} radius={14} />
-          <BadgeMinutes recipe={recipe} />
-        </View>
-        <View style={s.rowBody}>
-          <Text style={s.rowTitle} numberOfLines={2}>
-            {title}
-          </Text>
-          <Text style={s.rowMeta} numberOfLines={2}>
-            {meta}
-          </Text>
-          {extra ? (
-            <Text style={s.rowExtra} numberOfLines={2}>
-              {extra}
-            </Text>
-          ) : null}
-        </View>
-      </TouchableOpacity>
-      {onAddWeek ? (
-        <TouchableOpacity
-          onPress={() => onAddWeek(recipe)}
-          hitSlop={HIT}
-          accessibilityRole="button"
-          accessibilityLabel={addLabel}
-          style={{ marginRight: 12 }}
-        >
-          <Ionicons name="calendar-outline" size={24} color={T.faint} />
-        </TouchableOpacity>
-      ) : null}
-      <TouchableOpacity onPress={() => onFav(recipe.id)} hitSlop={HIT} accessibilityRole="button">
-        <Ionicons
-          name={fav ? 'heart' : 'heart-outline'}
-          size={24}
-          color={fav ? T.brand : T.faint}
-        />
+        <Ionicons name={fav ? 'heart' : 'heart-outline'} size={21} color={fav ? T.brand : T.ink} />
       </TouchableOpacity>
     </View>
   );
@@ -899,7 +882,7 @@ export default function DiscoverScreen({
       else {
         // portions du foyer (personnes renseignées comprises), comme la semaine
         const c = costOf(r, personsFor(profile, null, null));
-        v = `${dureeTexte(t, r.timeMin)} · ${r.kcal} ${t('kcal')} · ${t('week.perPerson', { price: formatEur(c.perPerson, lang) })}`;
+        v = `${dureeTexte(t, r.timeMin)} · ${t('week.perPersonShort', { price: formatEur(c.perPerson, lang), defaultValue: '{{price}} par pers.' })}`;
         v = isolerPrix(isolerUnitesLatines(v, lang), lang);
       }
       cache.set(r.id, { r, v });
@@ -1165,7 +1148,7 @@ export default function DiscoverScreen({
       if (w && w.found)
         extra = t('myRecipes.rowWarning', { list: r.custom ? warningList(w, t) : conflictList(w, t) });
       const row = (
-        <RecipeRow
+        <RecipeCard
           recipe={r}
           title={texts.recipeTitle(r.id)}
           ingredients={ingredients}
@@ -1180,16 +1163,14 @@ export default function DiscoverScreen({
           fav={favSet.has(r.id)}
           onPress={onOpenRecipe}
           onFav={toggleFav}
-          onAddWeek={setAddRecipe}
-          addLabel={t('month.addTitle')}
         />
       );
-      if (!item || !item.recipe || item.missing.length === 0) return row;
+      if (!item || !item.recipe || item.missing.length === 0) return <View style={s.gridCase}>{row}</View>;
       const st = fridgeAdded[fridgeKey(item)];
       return (
-        <View>
+        <View style={s.gridCase}>
           {row}
-          <View style={{ alignItems: 'flex-start', marginBottom: 8 }}>
+          <View style={{ alignItems: 'flex-start', marginTop: 8 }}>
             <GhostButton
               icon={st === 'ok' ? 'checkmark-circle-outline' : 'cart-outline'}
               label={st === 'ok' ? t('fridge.addedMissing') : t('recipe.addToList')}
@@ -1366,30 +1347,32 @@ export default function DiscoverScreen({
     </ScrollView>
   ) : null;
 
-  // Modes rapides en ronds : « Adapté à mon profil », « Rapide » (20 min max), « Équilibré », « Facile », « Muscu ».
-  const rondsModes = (
-    <View style={s.rondsModes}>
-      <RondMode icon="person" label={t('discover.mine')} on={mine} onPress={() => setMine(!mine)} />
-      <RondMode
-        icon="flash"
+  // Modes rapides en pastilles : « Adapté à mon profil », « Rapide » (20 min max), « Équilibré », « Facile », « Muscu ».
+  const modesRapides = (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={s.filtersBar}
+      contentContainerStyle={s.filters}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Chip label={t('discover.mine')} on={mine} onPress={() => setMine(!mine)} />
+      <Chip
         label={t('tags.rapide')}
         on={maxTime === 20}
         onPress={() => setFiltres((f) => basculer(f, 'maxTime', 20))}
       />
-      <RondMode
-        icon="nutrition"
+      <Chip
         label={t('discover.balanced')}
         on={!!balanced}
         onPress={() => setFiltres((f) => basculer(f, 'balanced'))}
       />
-      <RondMode
-        icon="thumbs-up"
+      <Chip
         label={t('recettesPlus.discover.easy', 'Facile')}
         on={easy}
         onPress={() => setEasy(!easy)}
       />
-      <RondMode
-        icon="barbell"
+      <Chip
         label={t('muscu.ac_muscu')}
         on={muscuFacile}
         onPress={() => {
@@ -1397,7 +1380,7 @@ export default function DiscoverScreen({
           setEasy(!muscuFacile);
         }}
       />
-    </View>
+    </ScrollView>
   );
 
   // En-tête d'une vue d'Idées : flèche de retour et nom de la vue.
@@ -1514,7 +1497,7 @@ export default function DiscoverScreen({
             ))}
           </ScrollView>
         ) : null}
-        {rondsModes}
+        {modesRapides}
         {filters}
         {noFilter ? rangeeIci : null}
         {noFilter ? cartesIdees : null}
@@ -1681,6 +1664,8 @@ export default function DiscoverScreen({
         data={data}
         keyExtractor={keyOf}
         renderItem={renderRecipe}
+        numColumns={COLONNES}
+        columnWrapperStyle={s.gridRang}
         onEndReached={mode === 'fridge' ? undefined : onEnd}
         onEndReachedThreshold={0.6}
         scrollEnabled={defilable}
@@ -1695,8 +1680,8 @@ export default function DiscoverScreen({
         contentContainerStyle={s.listContent}
         onScrollEndDrag={onScrollEnd}
         onMomentumScrollEnd={onScrollEnd}
-        initialNumToRender={8}
-        maxToRenderPerBatch={6}
+        initialNumToRender={4}
+        maxToRenderPerBatch={4}
         updateCellsBatchingPeriod={40}
         windowSize={7}
         removeClippedSubviews={Platform.OS === 'android'}
@@ -1767,10 +1752,7 @@ const s = creerStyles(() => ({
   },
   heroFiltresNTxt: { fontSize: 12, fontWeight: '800', color: '#14181D' },
   heroChamp: { backgroundColor: 'rgba(255,255,255,0.10)', borderRadius: 999, padding: 5 },
-  // Modes rapides : quatre ronds verrouillés (jamais d'ovale), libellé dessous.
-  rondsModes: { flexDirection: 'row', marginTop: 8, marginBottom: 4, marginHorizontal: -4 },
   // Photo de recette arrondie 14 et sa pastille « N min ».
-  rowPhoto: { width: 76, height: 76, borderRadius: 14, overflow: 'hidden', flexShrink: 0 },
   sugPhoto: { borderRadius: 14, overflow: 'hidden' },
   badgeMin: {
     position: 'absolute',
@@ -1884,22 +1866,23 @@ const s = creerStyles(() => ({
   sectionTitre: { fontSize: 17, fontWeight: '700', color: T.ink, marginTop: 16, marginBottom: 8 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   tip: { fontSize: 12, color: T.muted },
-  row: {
-    flexDirection: 'row',
+  // Grille : chaque case porte une demi-gouttière de chaque côté, une recette seule garde sa largeur.
+  gridRang: { marginHorizontal: -ESPACE / 2, marginBottom: 20 },
+  gridCase: { width: '50%', paddingHorizontal: ESPACE / 2 },
+  gridTitle: { fontSize: 15, fontWeight: '700', color: T.ink, lineHeight: 20, marginTop: 8 },
+  gridMeta: { fontSize: 13, color: T.muted, marginTop: 4, fontWeight: '500' },
+  gridExtra: { fontSize: 12, color: T.brandDark, marginTop: 4, fontWeight: '700' },
+  gridCoeur: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: MARCHE.card,
-    borderRadius: RAYON.carte,
-    padding: 16,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: T.border,
-    ...T.shadowSm,
   },
-  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center' },
-  rowBody: { flex: 1, marginHorizontal: 12 },
-  rowTitle: { fontSize: 16, fontWeight: '700', color: T.ink, lineHeight: 21 },
-  rowMeta: { fontSize: 13, color: T.muted, marginTop: 4, fontWeight: '600' },
-  rowExtra: { fontSize: 12, color: T.brandDark, marginTop: 4, fontWeight: '700' },
   sugList: { paddingHorizontal: TAILLES.marge, paddingTop: 2, paddingBottom: 8 },
   sugCard: {
     width: 140,

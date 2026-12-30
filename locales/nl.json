@@ -1752,6 +1752,7 @@
       "persons_many": "{{count}} personen",
       "alreadyCooked": "Al gekookt",
       "perPerson": "{{price}} per persoon",
+      "perPersonShort": "{{price}} p.p.",
       "composeNext": "Volgende week plannen",
       "nextBanner": "Het weekend komt eraan. Bereid alvast voor: {{date}}.",
       "unavailable": "Dit recept is niet meer beschikbaar",

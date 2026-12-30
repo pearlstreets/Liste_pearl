@@ -25,6 +25,8 @@ import {
   remaining,
   current,
   launch,
+  passerAttente,
+  stuck,
   finish,
   advance,
   undo,
@@ -222,5 +224,57 @@ describe('mode cuisine : alertes', () => {
     expect(sched).toEqual(['cuisine-eau']);
     await a.cancelCookAlarms();
     expect(sched).toEqual([]);
+  });
+});
+
+describe('« Suivant » pendant une attente (demande du user, 30/12)', () => {
+  const tache = (x) => ({ need: [], after: [], d: 60, ...x });
+  const repos = {
+    tasks: [
+      tache({ cook: { k: 'repos' }, d: 1800 }),
+      tache({ need: ['repos'], after: [0] }),
+      tache({ after: [1] }),
+    ],
+  };
+  test('la cuisson attendue est comptée prête et l’étape suivante est proposée', () => {
+    const S = advance(repos, launch(repos, initState(repos), 0), 60).S;
+    expect(current(repos, S)).toBe(-1);
+    const N = passerAttente(repos, S);
+    expect(current(repos, N)).toBe(1);
+    expect(N.cooks[0]).toMatchObject({ ok: true, r: 0 });
+    expect(S.cooks[0].ok).toBe(false);
+  });
+  test('Défaire rend au minuteur le temps qui restait', () => {
+    const S = advance(repos, launch(repos, initState(repos), 0), 60).S;
+    const N = advance(repos, passerAttente(repos, S), 40).S;
+    const U = undo(repos, N, S);
+    expect(U.cooks[0]).toMatchObject({ ok: false, r: 1700 });
+    expect(current(repos, U)).toBe(-1);
+  });
+  test('étape à lancer juste à temps : elle part, la cuisson de référence continue', () => {
+    const plan = {
+      tasks: [tache({ cook: { k: 'four' }, d: 1800 }), tache({ sync: { k: 'four', lead: 300 } })],
+    };
+    const N = passerAttente(plan, launch(plan, initState(plan), 0));
+    expect(N.st[1].s).toBe('run');
+    expect(N.cooks[0]).toMatchObject({ ok: false, r: 1800 });
+  });
+  test('dernière cuisson : « Suivant » mène à la fin', () => {
+    const plan = { tasks: [tache({ cook: { k: 'four' }, d: 1800 })] };
+    expect(allDone(plan, passerAttente(plan, launch(plan, initState(plan), 0)))).toBe(true);
+  });
+  test('vraies recettes : jamais bloqué, toujours jusqu’au bout', () => {
+    for (const r of getRecipes()) {
+      const plan = planOf(r);
+      let S = initState(plan);
+      for (let n = 0; n < 200 && !allDone(plan, S); n++) {
+        // même ordre que l'écran : tâche en cours, sinon tâche débloquée, sinon attente
+        let c = current(plan, S);
+        if (c < 0) c = stuck(plan, S);
+        if (c < 0) S = passerAttente(plan, S);
+        else S = S.st[c].s === 'todo' ? launch(plan, S, c) : finish(plan, S, c);
+      }
+      expect([r.id, allDone(plan, S)]).toEqual([r.id, true]);
+    }
   });
 });
