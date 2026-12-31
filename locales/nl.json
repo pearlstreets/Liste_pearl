@@ -2010,6 +2010,33 @@
         "enCours": "Bezig",
         "enTout": "in totaal",
         "niveau": "niveau"
+      },
+      "coupe": {
+        "rondelles": "In plakjes",
+        "demi-rondelles": "In halve plakjes",
+        "des": "In blokjes",
+        "lamelles": "In dunne plakjes",
+        "batonnets": "In reepjes",
+        "quartiers": "In partjes",
+        "morceaux": "In stukken",
+        "tranches": "In plakken",
+        "fleurettes": "In roosjes",
+        "hache": "Fijngehakt",
+        "rape": "Geraspt",
+        "ecrase": "Geplet",
+        "moitie": "Gehalveerd",
+        "cocher": "Klaar",
+        "aide": "Tik op elk ingrediënt zodra het klaar is.",
+        "ordre": "In deze volgorde."
+      },
+      "geste": {
+        "couper": "Snijd",
+        "ajouter": "Voeg toe",
+        "cuire": "Laat garen",
+        "four": "In de oven",
+        "repos": "Laat rusten",
+        "servir": "Serveer",
+        "autre": "Te doen"
       }
     },
     "shop": {

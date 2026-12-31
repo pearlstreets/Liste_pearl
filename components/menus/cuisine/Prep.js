@@ -8,7 +8,7 @@ import { TAILLES, RAYON } from '../theme';
 import { creerStyles } from '../../ui/apparence';
 import RecipeVisual, { IngredientThumb } from '../RecipeVisual';
 import TexteEquilibre from '../../ui/TexteEquilibre';
-import { Entete, Bouton, useBas, toucher, CREME, SECOND, CARTE, CARTE_HAUTE, CONTOUR } from './ui';
+import { Entete, Bouton, useBas, toucher, C } from './ui';
 import { jouerSon } from '../../../lib/natif/sons';
 import { phraseDuree } from '../../../lib/menus/duree';
 
@@ -65,7 +65,7 @@ export default function Prep({
         <View style={s.meta}>
           {dureeMin > 0 ? (
             <View style={s.metaCase}>
-              <Ionicons name="time-outline" size={20} color={MARCHE.accent} />
+              <Ionicons name="time-outline" size={20} color={C.vert} />
               <Text style={s.metaTxt} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>
                 {phraseDuree(t, 'cook.v2.meta.min', 'duree.valeur', { min: dureeMin })}
               </Text>
@@ -73,7 +73,7 @@ export default function Prep({
           ) : null}
           {personnes > 0 ? (
             <View style={s.metaCase}>
-              <Ionicons name="people-outline" size={20} color={MARCHE.accent} />
+              <Ionicons name="people-outline" size={20} color={C.vert} />
               <Text style={s.metaTxt} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>
                 {t('cook.k.forPersons', { count: personnes })}
               </Text>
@@ -81,7 +81,7 @@ export default function Prep({
           ) : null}
           {nEtapes > 0 ? (
             <View style={s.metaCase}>
-              <Ionicons name="list-outline" size={20} color={MARCHE.accent} />
+              <Ionicons name="list-outline" size={20} color={C.vert} />
               <Text style={s.metaTxt} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>
                 {t('cook.v2.meta.steps', { count: nEtapes })}
               </Text>
@@ -100,7 +100,7 @@ export default function Prep({
                   <Ionicons
                     name={ICONES[p.cle] || 'ellipse-outline'}
                     size={16}
-                    color={CREME}
+                    color={C.texte}
                     style={{ marginEnd: 6 }}
                   />
                   <Text style={s.puceTxt} numberOfLines={1}>
@@ -118,7 +118,7 @@ export default function Prep({
               <Text style={[s.section, { flex: 1 }]} accessibilityRole="header">
                 {t('recipe.ingredients')}
               </Text>
-              <Text style={[s.compte, tout && { color: MARCHE.accent }]} numberOfLines={1}>
+              <Text style={[s.compte, tout && { color: C.vert }]} numberOfLines={1}>
                 {t('cook.v2.prep.ready', { n: faits.size, total: n })}
               </Text>
             </View>
@@ -161,36 +161,38 @@ const s = creerStyles(() => ({
   metaCase: {
     flex: 1,
     alignItems: 'center',
-    backgroundColor: CARTE,
+    backgroundColor: C.carte,
+    borderWidth: 1,
+    borderColor: C.filet,
     borderRadius: RAYON.bouton,
     paddingVertical: 12,
     paddingHorizontal: 6,
     marginHorizontal: 4,
   },
-  metaTxt: { fontSize: 14, fontWeight: '600', color: CREME, marginTop: 6, textAlign: 'center' },
+  metaTxt: { fontSize: 14, fontWeight: '600', color: C.texte, marginTop: 6, textAlign: 'center' },
   section: {
     fontSize: 17,
     fontWeight: '700',
-    color: CREME,
+    color: C.texte,
     marginTop: 24,
     marginBottom: 10,
     textAlign: 'left',
   },
   sectionRang: { flexDirection: 'row', alignItems: 'baseline' },
-  compte: { fontSize: 14, fontWeight: '600', color: SECOND, marginStart: 8 },
-  aide: { fontSize: 13, color: SECOND, marginTop: -4, marginBottom: 10, textAlign: 'left' },
+  compte: { fontSize: 14, fontWeight: '600', color: C.second, marginStart: 8 },
+  aide: { fontSize: 13, color: C.second, marginTop: -4, marginBottom: 10, textAlign: 'left' },
   puces: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -4 },
   puce: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: CARTE_HAUTE,
+    backgroundColor: C.doux,
     borderRadius: RAYON.pilule,
     paddingHorizontal: 14,
     height: 36,
     margin: 4,
     maxWidth: '100%',
   },
-  puceTxt: { fontSize: 14, fontWeight: '600', color: CREME, flexShrink: 1 },
+  puceTxt: { fontSize: 14, fontWeight: '600', color: C.texte, flexShrink: 1 },
   ligne: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -198,19 +200,21 @@ const s = creerStyles(() => ({
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: RAYON.bouton,
-    backgroundColor: CARTE,
+    backgroundColor: C.carte,
+    borderWidth: 1,
+    borderColor: C.filet,
     marginBottom: 8,
   },
-  ligneOk: { backgroundColor: 'transparent', borderWidth: 1, borderColor: CONTOUR },
-  ligneTxt: { flex: 1, fontSize: 16, color: CREME, textAlign: 'left' },
-  ligneTxtOk: { color: SECOND, textDecorationLine: 'line-through' },
-  qte: { fontWeight: '700', color: MARCHE.accent },
+  ligneOk: { backgroundColor: C.doux, borderColor: C.doux },
+  ligneTxt: { flex: 1, fontSize: 16, color: C.texte, textAlign: 'left' },
+  ligneTxtOk: { color: C.second, textDecorationLine: 'line-through' },
+  qte: { fontWeight: '700', color: C.vert },
   coche: {
     width: 28,
     height: 28,
     borderRadius: 14,
     borderWidth: 2,
-    borderColor: CONTOUR,
+    borderColor: C.contour,
     alignItems: 'center',
     justifyContent: 'center',
     marginStart: 12,
@@ -220,7 +224,7 @@ const s = creerStyles(() => ({
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#2A2D31',
-    backgroundColor: MARCHE.nuit,
+    borderTopColor: C.filet,
+    backgroundColor: MARCHE.bg,
   },
 }));

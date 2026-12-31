@@ -12,11 +12,10 @@ import { rappelAProposer, noterRappelPropose } from '../../services/rappelPropos
 import { requestMenuReminderPermission } from '../../services/menuReminders';
 import { useMenus } from './MenusContext';
 import { useRangeeSens } from './muscu/kit';
-import { CREME, SECOND, CARTE, CONTOUR } from './cuisine/ui';
 import useT from './useT';
 
-/** type : 'seance' ou 'repas'. actif : faux tant qu'une fête est possible. sombre : écran de cuisine. */
-export default function CarteRappel({ type, actif, sombre, style }) {
+/** type : 'seance' ou 'repas'. actif : faux tant qu'une fête est possible. */
+export default function CarteRappel({ type, actif, style }) {
   const t = useT();
   const { updateReminders } = useMenus();
   const rangee = useRangeeSens();
@@ -59,14 +58,14 @@ export default function CarteRappel({ type, actif, sombre, style }) {
   };
 
   if (etat === 'cachee') return null;
-  const encre = { color: sombre ? CREME : MARCHE.ink };
-  const discret = { color: sombre ? SECOND : MARCHE.muted };
+  const encre = { color: MARCHE.ink };
+  const discret = { color: MARCHE.muted };
   const bouton = (label, onPress) => (
     <TouchableOpacity
       onPress={onPress}
       activeOpacity={0.7}
       accessibilityRole="button"
-      style={[s.bouton, { borderColor: sombre ? CONTOUR : MARCHE.borderInput }]}
+      style={[s.bouton, { borderColor: MARCHE.borderInput }]}
     >
       <Text style={[s.boutonTxt, encre]}>{label}</Text>
     </TouchableOpacity>
@@ -76,8 +75,8 @@ export default function CarteRappel({ type, actif, sombre, style }) {
       style={[
         s.carte,
         {
-          backgroundColor: sombre ? CARTE : MARCHE.card,
-          borderColor: sombre ? CARTE : MARCHE.border,
+          backgroundColor: MARCHE.card,
+          borderColor: MARCHE.border,
         },
         style,
       ]}
@@ -101,7 +100,10 @@ export default function CarteRappel({ type, actif, sombre, style }) {
           <TexteEquilibre style={[s.detail, discret]}>
             {type === 'seance'
               ? t('reminders.proposeSeanceAide', 'Avant votre heure habituelle')
-              : t('reminders.proposeRepasAide', "La veille à 19 h, si un plat se prépare à l'avance")}
+              : t(
+                  'reminders.proposeRepasAide',
+                  "La veille à 19 h, si un plat se prépare à l'avance"
+                )}
           </TexteEquilibre>
           <View style={[s.boutons, rangee]}>
             {bouton(t('reminders.proposeNon', 'Non merci'), non)}

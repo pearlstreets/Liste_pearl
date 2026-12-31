@@ -1,7 +1,9 @@
-// Fiche recette : photo (croix, cœur, menu ⋯), titre et note, infos, portions, ingrédients cochables, étapes ;
-// boutiques, accompagnement, nutrition et note perso en sections repliables ; barre basse à action unique.
+// Fiche recette (maquette f1 du 31/12) : très grande photo bord à bord (croix, cœur), panneau blanc arrondi posé
+// dessus (titre, « durée · difficulté · personnes », ingrédients en photos sur 4 colonnes) ; puis personnes, infos, étapes, boutiques, accompagnement, nutrition et note perso ;
+// en bas « Cuisiner » et « + » (menu de la semaine, liste, achat).
 import React, { memo, useMemo, useState, useEffect, useCallback, useRef } from 'react';
 import { useIsFocused } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   View,
   Text,
@@ -39,7 +41,7 @@ import useNotePrivee from './gouts/useNotePrivee';
 import { dureesEtapes, resumePortion } from './gouts/logique';
 import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
-import { Chip, PrimaryButton, Stepper, Field, Empty, RoundIcon } from './ui';
+import { Chip, Field, Empty, RoundIcon } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
 import {
   AddedSheet,
@@ -97,6 +99,7 @@ import TexteEquilibre from '../ui/TexteEquilibre';
 import { FaireOuAcheter, AcheterToutFaitSheet } from './FaireOuAcheter';
 import { estAchetable, termeAchat } from '../../lib/menus/toutFait';
 import { dureeTexte, phraseDuree } from '../../lib/menus/duree';
+import { cesure } from '../../lib/menus/cesure';
 
 // Ajout à la semaine : écran du calendrier chargé au premier ajout seulement.
 const AddToWeekSheet = (props) => {
@@ -104,25 +107,151 @@ const AddToWeekSheet = (props) => {
   return <Feuille {...props} />;
 };
 
+// Ingrédients montrés d'emblée : 3 rangées de 4 au plus ; au-delà, la 12e case devient « + N, Tout voir ».
+const COLONNES = 4;
+const VIGNETTES_MAX = COLONNES * 3;
+const ECART_VIGNETTES = 10;
+// Le panneau blanc arrondi recouvre le bas de la photo.
+const RECOUVRE = 28;
+
+// Hauteur de la photo : toute la place que laissent le titre et les rangées d'ingrédients, dans des bornes qui
+// la gardent grande (beaucoup d'ingrédients) sans qu'elle remplisse l'écran (peu d'ingrédients).
+export function hauteurPhoto({ largeur, visible, panneau }) {
+  const min = Math.round(Math.min(largeur * 0.62, visible * 0.4));
+  const max = Math.round(Math.min(largeur * 1.3, visible * 0.7));
+  return Math.max(min, Math.min(max, Math.round(visible - panneau + RECOUVRE)));
+}
+
+// Mot un peu trop long pour la case : police à peine réduite.
+function tailleNom(nom, place) {
+  if (/[\u0E00-\u0E7F\u3000-\u9FFF]/.test(nom)) return 13; // thaï, japonais, chinois : coupés n'importe où
+  const long = String(nom)
+    .split(/[\s-]+/)
+    .reduce((a, x) => Math.max(a, x.length), 1);
+  return Math.max(12, Math.min(13, Math.floor((place / (long * 0.57)) * 2) / 2));
+}
+
 // Section repliable de la fiche : en-tête touchable (titre + chevron), contenu monté seulement une fois ouvert.
-const Repli = memo(function Repli({ titre, ouvert: ouvertInitial, children }) {
+// compte : nombre montré à côté du chevron. nu : sans cadre, grand titre (les étapes gardent toute la largeur).
+const Repli = memo(function Repli({ titre, compte, ouvert: ouvertInitial, nu, children }) {
   const [ouvert, setOuvert] = useState(!!ouvertInitial);
   return (
-    <View style={s.side}>
+    <View style={nu ? s.repliNu : s.side}>
       <TouchableOpacity
         activeOpacity={0.7}
         onPress={() => setOuvert((o) => !o)}
-        style={s.repliTete}
+        style={[s.repliTete, nu && s.repliTeteNu]}
         accessibilityRole="button"
         accessibilityState={{ expanded: ouvert }}
         accessibilityLabel={titre}
       >
-        <Text style={[s.sideTitle, { flex: 1 }]} numberOfLines={2}>
+        <Text style={[s.sideTitle, nu && s.repliTitreNu, { flex: 1 }]} numberOfLines={2}>
           {titre}
         </Text>
+        {compte ? <Text style={s.repliCompte}>{compte}</Text> : null}
         <Ionicons name={ouvert ? 'chevron-up' : 'chevron-down'} size={18} color={T.muted} />
       </TouchableOpacity>
       {ouvert ? children : null}
+    </View>
+  );
+});
+
+// Vignette d'un ingrédient : photo de taille fixe, nom, quantité. Toucher = « j'ai déjà » ; pastilles ⇄ (remplacer,
+// qualité) et couverts (je le fais / je l'achète). Mémorisée : cocher un ingrédient ne redessine que lui.
+const Ingredient = memo(function Ingredient({
+  cle,
+  orig,
+  nom,
+  qte,
+  emoji,
+  lignesNom,
+  taille,
+  on,
+  chezVous,
+  remplacable,
+  choisi,
+  faisable,
+  fait,
+  a11y,
+  a11yRemplacer,
+  a11yFaire,
+  onCocher,
+  onRemplacer,
+  onFaire,
+}) {
+  const cadre = { width: taille, height: taille };
+  return (
+    <View style={s.bubbleCell}>
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={() => onCocher(cle, on)}
+        style={s.bubbleTouche}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: on }}
+        accessibilityLabel={a11y}
+      >
+        <View style={cadre}>
+          <View style={[s.bubble, cadre, on && s.bubbleOn]}>
+            <Text style={s.bubbleEmoji}>{emoji}</Text>
+            <IngredientThumb ingKey={cle} size={taille} style={s.bubbleImg} />
+          </View>
+          {chezVous ? (
+            <View style={s.bubbleChez}>
+              <Ionicons name="home" size={11} color={T.brandDark} />
+            </View>
+          ) : null}
+          {on ? (
+            <View style={s.bubbleCheck}>
+              <Ionicons name="checkmark" size={13} color={MARCHE.surAccent} />
+            </View>
+          ) : null}
+        </View>
+        <Text
+          style={[s.bubbleName, { fontSize: tailleNom(nom, taille + 6) }, on && s.bubbleOn, on && s.bubbleBarre]}
+          numberOfLines={lignesNom}
+          android_hyphenationFrequency="normal"
+        >
+          {cesure(nom)}
+        </Text>
+        {qte ? (
+          <Text
+            style={[s.bubbleQty, on && s.bubbleOn]}
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
+          >
+            {qte}
+          </Text>
+        ) : null}
+      </TouchableOpacity>
+      {remplacable ? (
+        // « Remplacer » : même pastille ⇄ posée sur la photo de chaque ingrédient remplaçable (pleine une fois remplacé)
+        <TouchableOpacity
+          onPress={() => onRemplacer(orig)}
+          style={[s.subBadge, { top: taille - 20, marginStart: taille / 2 - 20 }, choisi && s.subBadgeOn]}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          accessibilityRole="button"
+          accessibilityLabel={a11yRemplacer}
+        >
+          <Ionicons name="swap-horizontal" size={14} color={choisi ? MARCHE.surAccent : T.ink} />
+        </TouchableOpacity>
+      ) : null}
+      {faisable ? (
+        // « Je le fais / je l'achète » : pastille en bas à gauche de la photo (pleine si fait maison)
+        <TouchableOpacity
+          onPress={() => onFaire(cle)}
+          style={[s.subBadge, s.faitBadge, { top: taille - 20, marginEnd: taille / 2 - 20 }, fait && s.subBadgeOn]}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          accessibilityRole="button"
+          accessibilityLabel={a11yFaire}
+        >
+          <Ionicons
+            name={fait ? 'restaurant' : 'restaurant-outline'}
+            size={14}
+            color={fait ? MARCHE.surAccent : T.ink}
+          />
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 });
@@ -178,8 +307,7 @@ function FicheInfos({ fiche, t, name }) {
   if (plus.length) rows.push({ key: 'plus', text: plus });
   if (!rows.length) return null;
   return (
-    <View style={s.side}>
-      <Text style={s.sideTitle}>{t('fiche.title')}</Text>
+    <Repli titre={t('fiche.title')} ouvert>
       {rows.map((r) => (
         <View key={r.key} style={s.ficheRow}>
           {r.label ? <Text style={s.ficheLab}>{r.label}</Text> : null}
@@ -191,7 +319,7 @@ function FicheInfos({ fiche, t, name }) {
           {r.note ? <TexteEquilibre style={s.nutriNote}>{r.note}</TexteEquilibre> : null}
         </View>
       ))}
-    </View>
+    </Repli>
   );
 }
 
@@ -278,7 +406,8 @@ function FicheRecette({
   navigation,
 }) {
   const t = useT();
-  // Petit écran : photo réduite, sinon la recette ne se voit plus.
+  // La photo monte sous la barre d'état ; petit écran : boutons du bas moins hauts.
+  const insets = useSafeAreaInsets();
   const fenetre = useWindowDimensions();
   const compact = fenetre.height < 700;
   // Écran étroit (320 px, ou texte agrandi) : les deux boutons du bas l'un au-dessus de l'autre, libellé entier.
@@ -334,6 +463,14 @@ function FicheRecette({
   const [addWeek, setAddWeek] = useState(false);
   const [pickLines, setPickLines] = useState(null);
   const [menu, setMenu] = useState(false);
+  // bouton « + » : ajouter au menu, à la liste, acheter
+  const [ajout, setAjout] = useState(false);
+  const [toutIngredients, setToutIngredients] = useState(false);
+  const cocher = useCallback((cle, coche) => {
+    // ingrédient coché : petit « plop » (rien en décochant)
+    if (!coche) jouerSon('plop');
+    setHave((h) => ({ ...h, [cle]: !h[cle] }));
+  }, []);
   // pain, gâteau, viennoiserie : « Le faire moi-même » ou « L'acheter tout fait »
   const [acheterToutFait, setAcheterToutFait] = useState(false);
   const [note, setNoteTxt] = useState(notes[id] || '');
@@ -395,6 +532,7 @@ function FicheRecette({
   useEffect(() => {
     if (focused) return;
     setMenu(false);
+    setAjout(false);
     setSubFor(null);
     setFaitFor(null);
     setCarnetsOpen(false);
@@ -546,20 +684,45 @@ function FicheRecette({
     setNoteEnHaut(false);
     ecarterNote();
   }, [ecarterNote]);
-  // En-tête : croix, ⋯ et cœur sur la photo ; passé la photo, barre pleine avec le titre (jamais sur le texte).
-  const hautPhoto = compact ? 220 : 320;
+  // En-tête : croix et cœur sur la photo ; passé la photo, barre pleine avec le titre et ⋯ (jamais sur le texte).
+  // Hauteur de la photo : place laissée par la barre d'onglets, « Cuisiner », le titre et les rangées d'ingrédients.
+  const largeurUtile = fenetre.width - insets.left - insets.right;
+  const vignetteTaille = Math.min(
+    112,
+    Math.floor((largeurUtile - 2 * TAILLES.marge - (COLONNES - 1) * ECART_VIGNETTES) / COLONNES)
+  );
+  const hautPhoto = useMemo(() => {
+    const zoom = Math.min(fenetre.fontScale || 1, 1.5);
+    const titre = recipe ? String(texts.recipeTitle(id) || '') : '';
+    const lignesTitre = titre.length * 14.5 * zoom > largeurUtile - 2 * TAILLES.marge ? 2 : 1;
+    const rangees = Math.ceil(Math.min(lines.length, VIGNETTES_MAX) / COLONNES);
+    const barres = 64 + Math.max(insets.bottom, 8) + (compact ? 72 : 80);
+    return hauteurPhoto({
+      largeur: largeurUtile,
+      visible: fenetre.height - barres,
+      panneau: 20 + lignesTitre * 34 * zoom + 42 * zoom + (versions.length ? 46 : 0) + rangees * (vignetteTaille + 60 * zoom),
+    });
+  }, [fenetre.height, fenetre.fontScale, largeurUtile, insets.bottom, compact, vignetteTaille, lines.length, versions.length, recipe, texts, id]);
+  // « 4 personnes » (sous le titre) mène au réglage du nombre, juste sous les ingrédients.
+  const defilement = useRef(null);
+  const yPersonnes = useRef(0);
+  const versPersonnes = useCallback(() => {
+    if (!defilement.current) return;
+    const y = hautPhoto - RECOUVRE + yPersonnes.current - fenetre.height * 0.4;
+    defilement.current.scrollTo({ y: Math.max(0, y), animated: true });
+  }, [hautPhoto, fenetre.height]);
   const [entetePlein, setEntetePlein] = useState(false);
   const entetePleinRef = useRef(false);
   const surDefilement = useCallback(
     (e) => {
       const y = e && e.nativeEvent && e.nativeEvent.contentOffset ? e.nativeEvent.contentOffset.y : 0;
-      const plein = y > hautPhoto - 22 - (TAILLES.icone + 24);
+      const plein = y > hautPhoto - RECOUVRE - (insets.top + TAILLES.icone + 24);
       if (plein !== entetePleinRef.current) {
         entetePleinRef.current = plein;
         setEntetePlein(plein);
       }
     },
-    [hautPhoto]
+    [hautPhoto, insets.top]
   );
 
   // Accompagnement de légumes : celui du repas s'il y en a un, sinon 2 ou 3 idées pour un plat pauvre en légumes.
@@ -903,9 +1066,79 @@ function FicheRecette({
     />
   );
 
+  // Ligne sous le titre : durée, difficulté, personnes.
+  const minutesTotal = (tm && (tm.prep || 0) + (tm.cook || 0)) || recipe.timeMin;
+  const reperes = [
+    minutesTotal ? dureeTexte(t, minutesTotal) : null,
+    !mine && recipe.difficulty ? t(`recipe.difficulty.${recipe.difficulty}`) : null,
+  ].filter(Boolean);
+  const nbVues = shownLines.length > VIGNETTES_MAX ? VIGNETTES_MAX - 1 : shownLines.length;
+  const nbCaches = shownLines.length - nbVues;
+  const vignette = (l, i) => {
+    const orig = l.remplace || l.key;
+    const ing = ingredients ? ingredients[l.key] : null;
+    const qualite = mine ? null : qualiteDe(m.qualites, id, l.key);
+    const chezVous = chezVousDe(l.key);
+    const faisable = maisonDe(l.key).length > 0;
+    const fait = !!(faisable && faitDe(l.key));
+    const remplacable = !mine && aChoisir(l);
+    const nom = nomComplet(l);
+    const qte = qtyText(l);
+    return (
+      <Ingredient
+        key={`${orig}-${i}`}
+        cle={l.key}
+        orig={orig}
+        nom={l.optional ? `${nom} (${t('recipe.optional')})` : nom}
+        qte={qte}
+        emoji={ing && ing.emoji ? ing.emoji : ''}
+        lignesNom={qualite ? 4 : 3}
+        taille={vignetteTaille}
+        on={!!have[l.key]}
+        chezVous={chezVous}
+        remplacable={remplacable}
+        choisi={!!(l.remplace || qualite)}
+        faisable={faisable}
+        fait={fait}
+        a11y={`${nom} ${qte}${chezVous ? `, ${t('gouts.chezVous.marque', 'déjà chez vous')}` : ''}${
+          fait ? `, ${t('faitMaison.fait')}` : ''
+        }`}
+        a11yRemplacer={
+          remplacable
+            ? `${t(optionsPour(l).length ? 'recettesPlus.sub.a11y' : 'recettesPlus.qualites.a11y', {
+                name: texts.ingredientName(orig),
+              })}${l.remplace ? `, ${t('recettesPlus.sub.replaced')}` : ''}`
+            : undefined
+        }
+        a11yFaire={
+          faisable
+            ? `${t('faitMaison.a11y', { name: texts.ingredientName(l.key) })}${
+                fait ? `, ${t('faitMaison.fait')}` : ''
+              }`
+            : undefined
+        }
+        onCocher={cocher}
+        onRemplacer={setSubFor}
+        onFaire={setFaitFor}
+      />
+    );
+  };
+  // Bouton « + » du bas : tout ce qui ajoute la recette quelque part.
+  const actionsAjout = [
+    { key: 'menu', icon: 'calendar-outline', label: t('parcours.recipe.addToMenu'), onPress: addToMenu },
+    { key: 'liste', icon: 'cart-outline', label: t('recipe.addToList'), onPress: openPick },
+    {
+      key: 'buy',
+      icon: 'bag-handle-outline',
+      label: buying ? t('courses.acheterEnCours') : t('courses.acheterIngredients'),
+      onPress: acheter,
+    },
+  ];
+
   return (
-    <View ref={racine} style={{ flex: 1, backgroundColor: T.bg, paddingBottom: leveeClavier }}>
+    <View ref={racine} style={{ flex: 1, backgroundColor: T.bg, marginTop: -insets.top, paddingBottom: leveeClavier }}>
       <ScrollView
+        ref={defilement}
         contentContainerStyle={{ paddingBottom: 32 }}
         keyboardShouldPersistTaps="handled"
         // iOS : la zone remonte au-dessus du clavier, le champ touché reste visible ; glisser ferme le clavier.
@@ -943,16 +1176,13 @@ function FicheRecette({
           ) : null}
         </View>
         <View style={s.sheet}>
-          <Text style={s.course} numberOfLines={1}>
-            {[
-              t(`course.${recipe.course}`),
-              mine ? null : t(`recipe.difficulty.${recipe.difficulty}`),
-              pLevel ? '€'.repeat(pLevel) : null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
+          <TexteEquilibre style={s.title} lignesMax={2}>{texts.recipeTitle(id)}</TexteEquilibre>
+          <Text style={s.reperes}>
+            {reperes.map((x) => `${x} · `).join('')}
+            <Text style={s.reperesPersonnes} onPress={versPersonnes} suppressHighlighting>
+              {t('week.persons', { count: heads })}
+            </Text>
           </Text>
-          <TexteEquilibre style={s.title}>{texts.recipeTitle(id)}</TexteEquilibre>
           {versions.length ? (
             <View style={s.versions} accessibilityLabel={t('recipe.version.label')}>
               {versions.map((x) => (
@@ -966,82 +1196,6 @@ function FicheRecette({
               ))}
             </View>
           ) : null}
-          <View style={s.noteRang}>
-            <NoteEnTete avis={avis} lang={normalizeLang(lang)} />
-            <TouchableOpacity
-              activeOpacity={0.7}
-              onPress={share}
-              style={s.partager}
-              hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
-              accessibilityRole="button"
-            >
-              <Ionicons name="share-outline" size={15} color={T.ink} />
-              <Text style={s.partagerTxt} numberOfLines={1}>{t('recipe.share')}</Text>
-            </TouchableOpacity>
-          </View>
-          {times > 0 ? (
-            <View style={s.cuisineFois}>
-              <Ionicons name="checkmark-circle" size={16} color={T.brandDark} />
-              <Text style={s.cuisineFoisTxt}>{t('recipe.cookedTimes', { count: times })}</Text>
-            </View>
-          ) : null}
-          {desc ? <TexteEquilibre style={s.desc}>{desc}</TexteEquilibre> : null}
-
-          {/* Bande sombre : temps, kcal, protéines, prix de la part (ronds verrouillés, jamais ovales). */}
-          <View style={s.bande} accessibilityRole="summary">
-            <View style={s.bandeCase}>
-              <View style={[s.bandeRond, s.bandeRondAnneau]}>
-                <Text style={[s.bandeVal, { color: MARCHE.accent }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
-                  {dureeTexte(t, (tm && (tm.prep || 0) + (tm.cook || 0)) || recipe.timeMin)}
-                </Text>
-              </View>
-              <Text style={s.bandeLab} numberOfLines={1}>{t('parcours.recipe.total')}</Text>
-            </View>
-            {portion.map((c) => (
-              <View key={c.cle} style={s.bandeCase}>
-                <View style={[s.bandeRond, c.cle === 'prix' && s.bandeRondPrix]}>
-                  <Text
-                    style={[s.bandeVal, c.cle === 'prix' && { color: '#14160A' }]}
-                    numberOfLines={1}
-                    adjustsFontSizeToFit
-                    minimumFontScale={0.6}
-                  >
-                    {c.cle === 'kcal'
-                      ? String(c.valeur)
-                      : c.cle === 'proteines'
-                        ? t('gouts.portion.grammes', { n: c.valeur, defaultValue: '{{n}} g' })
-                        : isolerPrix(formatEur(c.valeur, lang), lang)}
-                  </Text>
-                </View>
-                <Text style={s.bandeLab} numberOfLines={1}>
-                  {c.cle === 'kcal'
-                    ? t('kcal')
-                    : c.cle === 'proteines'
-                      ? t('fiche.nutri.protein')
-                      : t('gouts.portion.prix', 'Prix')}
-                </Text>
-              </View>
-            ))}
-          </View>
-
-          {achetable ? (
-            <FaireOuAcheter
-              faireLoading={stepsSt.status === 'loading'}
-              onFaire={() => cuisiner({ pasAPas: true })}
-              onAcheter={() => setAcheterToutFait(true)}
-            />
-          ) : null}
-
-          {noteEnHaut ? (
-            <NoteRapide
-              enAvant
-              note={notePrivee.note}
-              personnes={personnesFoyer}
-              onNote={notePrivee.noter}
-              onFermer={fermerNoteEnHaut}
-            />
-          ) : null}
-
           {warning ? (
             <View style={[s.warn, warning.found && s.warnFound]}>
               <Ionicons
@@ -1058,33 +1212,81 @@ function FicheRecette({
               </TexteEquilibre>
             </View>
           ) : null}
-          {recipeHasAlcohol(recipe) ? (
-            <View style={s.warn}>
-              <Ionicons name="information-circle-outline" size={20} color={T.muted} />
-              <TexteEquilibre style={s.warnTxt}>{t('recipe.alcoholNotice')}</TexteEquilibre>
-            </View>
-          ) : null}
-          <View style={s.tags}>
-            {shownTags.map((x) => (
-              <View key={x} style={s.tag}>
-                <Text style={s.tagTxt} textBreakStrategy="simple">
-                  {t(`tags.${x}`)}
-                </Text>
+          <View style={s.bubbles}>
+            {shownLines.slice(0, nbVues).map(vignette)}
+            {nbCaches > 0 && !toutIngredients ? (
+              <View style={s.bubbleCell}>
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  onPress={() => setToutIngredients(true)}
+                  style={s.bubbleTouche}
+                  accessibilityRole="button"
+                  accessibilityState={{ expanded: false }}
+                  accessibilityLabel={t('nReglages.frigo.toutVoir', { count: shownLines.length })}
+                >
+                  <View style={[s.bubble, s.plusN, { width: vignetteTaille, height: vignetteTaille }]}>
+                    <Text style={s.plusNTxt} numberOfLines={1}>{`+ ${nbCaches}`}</Text>
+                  </View>
+                  <Text style={s.bubbleName} numberOfLines={2}>
+                    {t('muscu.v2_seeAll')}
+                  </Text>
+                </TouchableOpacity>
               </View>
-            ))}
+            ) : null}
+            {toutIngredients ? shownLines.slice(nbVues).map((l, i) => vignette(l, i + nbVues)) : null}
           </View>
-
-          <View style={s.forRow}>
-            <Text style={[s.h2, s.h2InRow, { flex: 1 }]}>
-              {t('parcours.recipe.ingredientsFor')}
+          {toutIngredients && nbCaches > 0 ? (
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => setToutIngredients(false)}
+              style={s.voirMoins}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: true }}
+            >
+              <Text style={s.voirMoinsTxt} numberOfLines={1}>
+                {t('muscu.v2_seeLess')}
+              </Text>
+              <Ionicons name="chevron-up" size={16} color={T.ink} />
+            </TouchableOpacity>
+          ) : null}
+          <View
+            style={s.personnesRang}
+            onLayout={(e) => {
+              yPersonnes.current = e.nativeEvent.layout.y;
+            }}
+          >
+            <Text style={s.personnesLab} numberOfLines={2}>
+              {t('recipe.servings')}
             </Text>
-            <Stepper
-              value={heads}
-              min={1}
-              max={24}
-              onChange={setHeads}
-              label={t('recipe.servings')}
-            />
+            <View style={s.personnes}>
+              <TouchableOpacity
+                onPress={() => setHeads((n) => Math.max(1, n - 1))}
+                disabled={heads <= 1}
+                style={[s.personnesBtn, heads <= 1 && { opacity: 0.4 }]}
+                hitSlop={{ left: 8, right: 4 }}
+                accessibilityRole="button"
+                accessibilityLabel={t('stepper.lessOf', { label: t('recipe.servings') })}
+              >
+                <Ionicons name="remove" size={20} color={T.ink} />
+              </TouchableOpacity>
+              <Text
+                style={s.personnesVal}
+                numberOfLines={1}
+                accessibilityLabel={`${t('recipe.servings')} : ${heads}`}
+              >
+                {heads}
+              </Text>
+              <TouchableOpacity
+                onPress={() => setHeads((n) => Math.min(24, n + 1))}
+                disabled={heads >= 24}
+                style={[s.personnesBtn, heads >= 24 && { opacity: 0.4 }]}
+                hitSlop={{ left: 4, right: 8 }}
+                accessibilityRole="button"
+                accessibilityLabel={t('stepper.moreOf', { label: t('recipe.servings') })}
+              >
+                <Ionicons name="add" size={20} color={T.ink} />
+              </TouchableOpacity>
+            </View>
           </View>
           {kidsShown > 0 ? (
             <TexteEquilibre style={s.portionHint}>{t('recipe.servingsKids', { count: kidsShown })}</TexteEquilibre>
@@ -1161,134 +1363,137 @@ function FicheRecette({
               </Text>
             </View>
           ) : null}
-          <View style={s.bubbles}>
-            {shownLines.map((l, i) => {
-              const on = !!have[l.key];
-              const ing = ingredients ? ingredients[l.key] : null;
-              const orig = l.remplace || l.key;
-              const peutRemplacer = !mine && aChoisir(l);
-              const qualite = mine ? null : qualiteDe(m.qualites, id, l.key);
-              const choisi = l.remplace || qualite;
-              const chezVous = chezVousDe(l.key);
-              const peutFaire = maisonDe(l.key).length > 0;
-              const fait = peutFaire ? faitDe(l.key) : null;
-              return (
-                <View key={`${orig}-${i}`} style={s.bubbleCell}>
-                  <TouchableOpacity
-                    activeOpacity={0.8}
-                    onPress={() => {
-                      // ingrédient coché : petit « plop » (rien en décochant)
-                      if (!on) jouerSon('plop');
-                      setHave((h) => ({ ...h, [l.key]: !h[l.key] }));
-                    }}
-                    style={{ alignItems: 'center', alignSelf: 'stretch' }}
-                    accessibilityRole="checkbox"
-                    accessibilityState={{ checked: on }}
-                    accessibilityLabel={`${nomComplet(l)} ${qtyText(l)}${
-                      chezVous ? `, ${t('gouts.chezVous.marque', 'déjà chez vous')}` : ''
-                    }${fait ? `, ${t('faitMaison.fait')}` : ''}`}
-                  >
-                    <View style={[s.bubble, on && { opacity: 0.45 }]}>
-                      <Text style={s.bubbleEmoji}>{ing && ing.emoji ? ing.emoji : ''}</Text>
-                      <IngredientThumb ingKey={l.key} size={64} style={s.bubbleImg} />
-                    </View>
-                    {chezVous ? (
-                      <View style={s.bubbleChez}>
-                        <Ionicons name="home" size={11} color={T.brandDark} />
-                      </View>
-                    ) : null}
-                    {on ? (
-                      <View style={s.bubbleCheck}>
-                        <Ionicons name="checkmark" size={13} color={MARCHE.surAccent} />
-                      </View>
-                    ) : null}
+
+          <Text style={[s.course, { marginTop: 24 }]} numberOfLines={1}>
+            {[
+              t(`course.${recipe.course}`),
+              pLevel ? '€'.repeat(pLevel) : null,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </Text>
+          <View style={s.noteRang}>
+            <NoteEnTete avis={avis} lang={normalizeLang(lang)} />
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={share}
+              style={s.partager}
+              hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
+              accessibilityRole="button"
+            >
+              <Ionicons name="share-outline" size={15} color={T.ink} />
+              <Text style={s.partagerTxt} numberOfLines={1}>{t('recipe.share')}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => setMenu(true)}
+              style={s.partager}
+              hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
+              accessibilityRole="button"
+            >
+              <Ionicons name="ellipsis-horizontal" size={15} color={T.ink} />
+              <Text style={s.partagerTxt} numberOfLines={1}>{t('recipe.more', 'Plus d’actions')}</Text>
+            </TouchableOpacity>
+          </View>
+          {times > 0 ? (
+            <View style={s.cuisineFois}>
+              <Ionicons name="checkmark-circle" size={16} color={T.brandDark} />
+              <Text style={s.cuisineFoisTxt}>{t('recipe.cookedTimes', { count: times })}</Text>
+            </View>
+          ) : null}
+          {desc ? <TexteEquilibre style={s.desc}>{desc}</TexteEquilibre> : null}
+
+          {/* Bande sombre : kcal, protéines, prix de la part (ronds verrouillés, jamais ovales). */}
+          {portion.length ? (
+            <View style={s.bande} accessibilityRole="summary">
+              {portion.map((c) => (
+                <View key={c.cle} style={s.bandeCase}>
+                  <View style={[s.bandeRond, c.cle === 'prix' && s.bandeRondPrix]}>
                     <Text
-                      style={[s.bubbleQty, on && { opacity: 0.45 }]}
-                      numberOfLines={2}
+                      style={[s.bandeVal, c.cle === 'prix' && { color: '#14160A' }]}
+                      numberOfLines={1}
                       adjustsFontSizeToFit
-                      minimumFontScale={0.8}
+                      minimumFontScale={0.6}
                     >
-                      {qtyText(l)}
+                      {c.cle === 'kcal'
+                        ? String(c.valeur)
+                        : c.cle === 'proteines'
+                          ? t('gouts.portion.grammes', { n: c.valeur, defaultValue: '{{n}} g' })
+                          : isolerPrix(formatEur(c.valeur, lang), lang)}
                     </Text>
-                    <Text
-                      style={[
-                        s.bubbleName,
-                        on && { opacity: 0.45, textDecorationLine: 'line-through' },
-                      ]}
-                      numberOfLines={qualite ? 4 : 3}
-                    >
-                      {nomComplet(l)}
-                      {l.optional ? ` (${t('recipe.optional')})` : ''}
-                    </Text>
-                  </TouchableOpacity>
-                  {peutRemplacer ? (
-                    // « Remplacer » : même pastille ⇄ posée sur la bulle de chaque ingrédient remplaçable
-                    // (pleine une fois remplacé), les cellules gardent toutes la même hauteur
-                    <TouchableOpacity
-                      onPress={() => setSubFor(orig)}
-                      style={[s.subBadge, choisi && s.subBadgeOn]}
-                      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${t(
-                        optionsPour(l).length ? 'recettesPlus.sub.a11y' : 'recettesPlus.qualites.a11y',
-                        { name: texts.ingredientName(orig) }
-                      )}${l.remplace ? `, ${t('recettesPlus.sub.replaced')}` : ''}`}
-                    >
-                      <Ionicons
-                        name="swap-horizontal"
-                        size={14}
-                        color={choisi ? MARCHE.surAccent : T.ink}
-                      />
-                    </TouchableOpacity>
-                  ) : null}
-                  {peutFaire ? (
-                    // « Je le fais / je l'achète » : pastille en bas à gauche de la bulle (pleine si fait maison)
-                    <TouchableOpacity
-                      onPress={() => setFaitFor(l.key)}
-                      style={[s.subBadge, s.faitBadge, fait && s.subBadgeOn]}
-                      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${t('faitMaison.a11y', { name: texts.ingredientName(l.key) })}${
-                        fait ? `, ${t('faitMaison.fait')}` : ''
-                      }`}
-                    >
-                      <Ionicons
-                        name={fait ? 'restaurant' : 'restaurant-outline'}
-                        size={14}
-                        color={fait ? MARCHE.surAccent : T.ink}
-                      />
-                    </TouchableOpacity>
-                  ) : null}
+                  </View>
+                  <Text style={s.bandeLab} numberOfLines={1}>
+                    {c.cle === 'kcal'
+                      ? t('kcal')
+                      : c.cle === 'proteines'
+                        ? t('fiche.nutri.protein')
+                        : t('gouts.portion.prix', 'Prix')}
+                  </Text>
                 </View>
-              );
-            })}
+              ))}
+            </View>
+          ) : null}
+
+          {achetable ? (
+            <FaireOuAcheter
+              faireLoading={stepsSt.status === 'loading'}
+              onFaire={() => cuisiner({ pasAPas: true })}
+              onAcheter={() => setAcheterToutFait(true)}
+            />
+          ) : null}
+
+          {noteEnHaut ? (
+            <NoteRapide
+              enAvant
+              note={notePrivee.note}
+              personnes={personnesFoyer}
+              onNote={notePrivee.noter}
+              onFermer={fermerNoteEnHaut}
+            />
+          ) : null}
+
+          {recipeHasAlcohol(recipe) ? (
+            <View style={s.warn}>
+              <Ionicons name="information-circle-outline" size={20} color={T.muted} />
+              <TexteEquilibre style={s.warnTxt}>{t('recipe.alcoholNotice')}</TexteEquilibre>
+            </View>
+          ) : null}
+          <View style={s.tags}>
+            {shownTags.map((x) => (
+              <View key={x} style={s.tag}>
+                <Text style={s.tagTxt} textBreakStrategy="simple">
+                  {t(`tags.${x}`)}
+                </Text>
+              </View>
+            ))}
           </View>
 
-          <Text style={s.h2}>{t('recipe.steps')}</Text>
-          <StepsPending status={stepsSt.status} retry={stepsSt.retry} t={t} />
-          {stepsSt.status === 'ready' && !steps.length ? (
-            <TexteEquilibre style={s.portionHint}>{texteSansEtapes}</TexteEquilibre>
-          ) : null}
-          {rappelSubs && steps.length ? (
-            <View style={[s.subAide, { marginTop: 0, marginBottom: 14 }]}>
-              <View style={s.subAideIcone}>
-                <Ionicons name="swap-horizontal" size={12} color={T.ink} />
+          <Repli titre={t('recipe.steps')} compte={steps.length || null} ouvert nu>
+            <StepsPending status={stepsSt.status} retry={stepsSt.retry} t={t} />
+            {stepsSt.status === 'ready' && !steps.length ? (
+              <TexteEquilibre style={s.portionHint}>{texteSansEtapes}</TexteEquilibre>
+            ) : null}
+            {rappelSubs && steps.length ? (
+              <View style={[s.subAide, { marginTop: 0, marginBottom: 14 }]}>
+                <View style={s.subAideIcone}>
+                  <Ionicons name="swap-horizontal" size={12} color={T.ink} />
+                </View>
+                <Text style={s.subAideTxt}>{rappelSubs}</Text>
               </View>
-              <Text style={s.subAideTxt}>{rappelSubs}</Text>
-            </View>
-          ) : null}
-          {steps.map((st, i) => (
-            <View key={i} style={s.etape}>
-              <View style={s.etapeRond} accessibilityLabel={t('parcours.recipe.step', { n: i + 1 })}>
-                <Text style={s.etapeRondTxt}>{i + 1}</Text>
+            ) : null}
+            {steps.map((st, i) => (
+              <View key={i} style={s.etape}>
+                <View style={s.etapeRond} accessibilityLabel={t('parcours.recipe.step', { n: i + 1 })}>
+                  <Text style={s.etapeRondTxt}>{i + 1}</Text>
+                </View>
+                <View style={s.etapeCorps}>
+                  <Text style={s.etapeTxt}>{isolerUnitesLatines(st, lang)}</Text>
+                  <PuceMinuteur index={i} sec={dureesMinuteurs[i] || 0} minuteurs={minuteurs} />
+                </View>
+                {stepKeys[i] ? <IngredientThumb ingKey={subs[stepKeys[i]] || stepKeys[i]} size={44} style={s.etapeImg} /> : null}
               </View>
-              <View style={s.etapeCorps}>
-                <Text style={s.etapeTxt}>{isolerUnitesLatines(st, lang)}</Text>
-                <PuceMinuteur index={i} sec={dureesMinuteurs[i] || 0} minuteurs={minuteurs} />
-              </View>
-              {stepKeys[i] ? <IngredientThumb ingKey={subs[stepKeys[i]] || stepKeys[i]} size={44} style={s.etapeImg} /> : null}
-            </View>
-          ))}
+            ))}
+          </Repli>
 
           {!noteEnHaut && !mine ? (
             <NoteRapide
@@ -1452,9 +1657,9 @@ function FicheRecette({
           <AvisSection avis={avis} lang={normalizeLang(lang)} />
         </View>
       </ScrollView>
-      {/* Croix, menu et favori hors du défilement : sur la photo, puis dans une barre pleine avec le titre
+      {/* Croix et favori hors du défilement : sur la photo, puis dans une barre pleine avec le titre
           dès que le texte arrive dessous (jamais de bouton posé sur le texte). */}
-      <View style={[s.topBtns, entetePlein && s.topBtnsPlein]} pointerEvents="box-none">
+      <View style={[s.topBtns, { paddingTop: insets.top + 12 }, entetePlein && s.topBtnsPlein]} pointerEvents="box-none">
         <RoundIcon
           name="close"
           onPress={onClose}
@@ -1469,13 +1674,16 @@ function FicheRecette({
           <View style={{ flex: 1 }} />
         )}
         <View style={{ flexDirection: 'row' }}>
-          <RoundIcon
-            name="ellipsis-horizontal"
-            onPress={() => setMenu(true)}
-            label={t('recipe.more', 'Plus d’actions')}
-            bg={MARCHE.card}
-          />
-          <View style={{ width: 10 }} />
+          {entetePlein ? (
+            <View style={{ marginEnd: 10 }}>
+              <RoundIcon
+                name="ellipsis-horizontal"
+                onPress={() => setMenu(true)}
+                label={t('recipe.more', 'Plus d’actions')}
+                bg={MARCHE.card}
+              />
+            </View>
+          ) : null}
           <RoundIcon
             name={fav ? 'heart' : 'heart-outline'}
             onPress={() => m.toggleFav(id)}
@@ -1485,35 +1693,36 @@ function FicheRecette({
           />
         </View>
       </View>
-      {/* Une seule rangée (44 pt + marges) : la photo et les ingrédients restent visibles ; les autres actions
-          sont dans le menu ⋯ (au-dessus de la barre d'onglets, qui garde déjà la zone du bas). */}
+      {/* « Cuisiner » toujours visible et « + » (au-dessus de la barre d'onglets, qui garde déjà la zone du bas). */}
       <View style={s.bar}>
         <TouchableOpacity
           activeOpacity={0.85}
-          onPress={addToMenu}
-          style={s.barCarre}
+          onPress={stepsSt.status === 'loading' ? undefined : () => cuisiner()}
+          style={[s.barBtn, compact && s.barBtnCompact]}
           accessibilityRole="button"
-          accessibilityLabel={t('parcours.recipe.addToMenu')}
+          accessibilityLabel={t('accueilSemaine.heros_cuisiner')}
+          accessibilityState={{ busy: stepsSt.status === 'loading' }}
         >
-          <Ionicons name="calendar-outline" size={22} color="#14211A" />
+          {stepsSt.status === 'loading' ? (
+            <ActivityIndicator color={MARCHE.surAccent} />
+          ) : (
+            <>
+              <Ionicons name="play" size={20} color={MARCHE.surAccent} />
+              <Text style={s.barBtnTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+                {t('accueilSemaine.heros_cuisiner')}
+              </Text>
+            </>
+          )}
         </TouchableOpacity>
-        <PrimaryButton
-          icon="play"
-          label={t('recipe.startRecipe')}
-          lignes={2}
-          loading={stepsSt.status === 'loading'}
-          onPress={() => cuisiner()}
-          style={s.barBtn}
-        />
         <TouchableOpacity
           activeOpacity={0.85}
-          onPress={adding ? undefined : openPick}
-          style={s.barCarre}
+          onPress={adding ? undefined : () => setAjout(true)}
+          style={[s.barRond, compact && s.barRondCompact]}
           accessibilityRole="button"
-          accessibilityLabel={t('recipe.addToList')}
+          accessibilityLabel={t('parcours.add')}
           accessibilityState={{ busy: !!adding }}
         >
-          {adding ? <ActivityIndicator color="#14211A" /> : <Ionicons name="cart" size={22} color="#14211A" />}
+          {adding ? <ActivityIndicator color={T.ink} /> : <Ionicons name="add" size={26} color={T.ink} />}
         </TouchableOpacity>
       </View>
       {acheterToutFait ? (
@@ -1522,6 +1731,13 @@ function FicheRecette({
           nom={termeAchat(texts.recipeTitle(id))}
           terme={termeAchat(titreFr) || termeAchat(texts.recipeTitle(id))}
           onClose={() => setAcheterToutFait(false)}
+        />
+      ) : null}
+      {ajout ? (
+        <FeuilleActions
+          titre={texts.recipeTitle(id)}
+          actions={actionsAjout}
+          onClose={() => setAjout(false)}
         />
       ) : null}
       {menu ? (
@@ -1627,7 +1843,6 @@ const s = creerStyles(() => ({
     right: 0,
     top: 0,
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 12,
     paddingBottom: 8,
     flexDirection: 'row',
     alignItems: 'center',
@@ -1654,11 +1869,11 @@ const s = creerStyles(() => ({
   chezVousTxt: { fontSize: 12, color: T.muted, marginLeft: 6, flexShrink: 1 },
   bubbleChez: {
     position: 'absolute',
-    top: 0,
-    left: 10,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
+    top: -6,
+    left: -6,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
     backgroundColor: MARCHE.card,
     borderWidth: 1,
     borderColor: T.border,
@@ -1666,12 +1881,12 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
   },
   sheet: {
-    marginTop: -22,
     backgroundColor: T.bg,
-    borderTopLeftRadius: 22,
-    borderTopRightRadius: 22,
     paddingHorizontal: TAILLES.marge,
     paddingTop: 20,
+    marginTop: -RECOUVRE,
+    borderTopLeftRadius: RECOUVRE,
+    borderTopRightRadius: RECOUVRE,
   },
   course: {
     fontSize: 12,
@@ -1680,14 +1895,15 @@ const s = creerStyles(() => ({
     textTransform: 'uppercase',
     letterSpacing: 0.6,
   },
-  title: {
-    
-    fontSize: 24,
-    fontWeight: '700',
-    color: T.ink,
-    lineHeight: 30,
-    marginTop: 4,
-  },
+  title: { fontSize: 29, fontWeight: '800', letterSpacing: -0.8, color: T.ink, lineHeight: 34 },
+  reperes: { fontSize: 15.5, lineHeight: 21, fontWeight: '600', color: T.muted, marginTop: 5 },
+  reperesPersonnes: { fontWeight: '700', color: T.ink },
+  // Nombre de personnes : − et + de 44 pt, faciles à toucher.
+  personnesRang: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
+  personnesLab: { flex: 1, fontSize: 16, fontWeight: '700', color: T.ink, marginEnd: 12 },
+  personnes: { flexDirection: 'row', alignItems: 'center' },
+  personnesBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  personnesVal: { minWidth: 28, fontSize: 20, fontWeight: '800', color: T.ink, textAlign: 'center' },
   metaRow: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 12 },
   meta: { flexDirection: 'row', alignItems: 'center', marginRight: 16, marginBottom: 4 },
   metaTxt: { fontSize: 14, lineHeight: 18, color: T.muted, fontWeight: '600', marginLeft: 5 },
@@ -1725,14 +1941,6 @@ const s = creerStyles(() => ({
   },
   pearlName: { flex: 1, fontSize: 14, color: T.ink, marginRight: 8 },
   pearlVal: { fontSize: 13, fontWeight: '700', color: T.brandDark },
-  h2: {
-    
-    fontSize: 22,
-    fontWeight: '700',
-    color: T.ink,
-    marginTop: 24,
-    marginBottom: 12,
-  },
   h2Row: {
     flexDirection: 'row',
     alignItems: 'baseline',
@@ -1740,7 +1948,6 @@ const s = creerStyles(() => ({
     marginTop: 24,
     marginBottom: 12,
   },
-  h2InRow: { marginTop: 0, marginBottom: 0, flexShrink: 1 },
   h2Link: { ...TYPO.boutonPetit, color: T.ink, marginLeft: 12 },
   ing: {
     flexDirection: 'row',
@@ -1798,6 +2005,10 @@ const s = creerStyles(() => ({
   },
   sideTitle: { fontSize: 17, fontWeight: '700', color: T.ink },
   repliTete: { flexDirection: 'row', alignItems: 'center', minHeight: 44, marginVertical: -8 },
+  repliNu: { marginTop: 24 },
+  repliCompte: { fontSize: 16, fontWeight: '700', color: T.muted, marginEnd: 8 },
+  repliTeteNu: { marginTop: 0, marginBottom: 8 },
+  repliTitreNu: { fontSize: 22 },
   sideHint: { fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 17 },
   sideRow: {
     flexDirection: 'row',
@@ -1839,42 +2050,42 @@ const s = creerStyles(() => ({
   stepTxt: { flex: 1, fontSize: 16, color: T.ink, lineHeight: 24 },
   bar: {
     flexDirection: 'row',
-    justifyContent: 'center',
     alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 8,
-    paddingTop: 12,
-    paddingBottom: 8,
-    borderTopWidth: 1,
+    gap: 10,
+    paddingHorizontal: TAILLES.marge,
+    paddingTop: 10,
+    paddingBottom: 10,
+    borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: T.border,
     backgroundColor: T.bg,
   },
-  // Bouton du milieu « Commencer la recette » : même hauteur (44), il remplit la place entre les deux carrés posés aux bords (demande du user 26/12).
-  // Libellé sur 2 lignes au besoin : la hauteur ne grandit qu'avec un texte agrandi.
+  // « Cuisiner » (grand, arrondi) et « + » rond : maquette du 31/12. La hauteur grandit avec un texte agrandi.
   barBtn: {
     flex: 1,
     minWidth: 0,
-    height: 'auto',
-    minHeight: TAILLES.boutonPetit,
-    borderRadius: RAYON.bouton,
+    minHeight: 60,
+    borderRadius: 30,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingHorizontal: 20,
-    paddingVertical: 4,
+    backgroundColor: MARCHE.accent,
   },
-  // Ajouter au menu (à gauche) et liste de courses (à droite) : deux carrés blancs de même taille (demande du user 26/12).
-  barCarre: {
-    width: TAILLES.boutonPetit,
-    height: TAILLES.boutonPetit,
-    minWidth: TAILLES.boutonPetit,
-    borderRadius: RAYON.bouton,
+  barBtnCompact: { minHeight: 52, borderRadius: 26 },
+  barBtnTxt: { fontSize: 19, fontWeight: '800', color: MARCHE.surAccent, marginStart: 8, flexShrink: 1 },
+  barRond: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
     flexShrink: 0,
-    alignSelf: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: MARCHE.second,
     borderWidth: 1,
     borderColor: T.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  photoBadges: { position: 'absolute', left: TAILLES.marge, bottom: 34, flexDirection: 'row' },
+  barRondCompact: { width: 52, height: 52, borderRadius: 26 },
+  photoBadges: { position: 'absolute', left: TAILLES.marge, bottom: RECOUVRE + 12, flexDirection: 'row' },
   photoBadge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1913,7 +2124,6 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     paddingHorizontal: 5,
   },
-  bandeRondAnneau: { backgroundColor: 'transparent', borderWidth: 3, borderColor: MARCHE.accent },
   bandeRondPrix: { backgroundColor: MARCHE.accent },
   bandeVal: { fontSize: 14, fontWeight: '700', color: '#FFFFFF', textAlign: 'center' },
   bandeLab: { fontSize: 11, color: 'rgba(255,255,255,0.75)', marginTop: 6, textAlign: 'center', paddingHorizontal: 2 },
@@ -1996,24 +2206,26 @@ const s = creerStyles(() => ({
   timeSep: { width: 1, alignSelf: 'stretch', backgroundColor: T.border },
   timeLab: { fontSize: 12, color: T.muted, fontWeight: '600', textAlign: 'center' },
   timeVal: { fontSize: 16, color: T.ink, fontWeight: '700', marginTop: 3, textAlign: 'center' },
-  forRow: { flexDirection: 'row', alignItems: 'center', marginTop: 24 },
-  bubbles: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 12, marginHorizontal: -4 },
-  bubbleCell: { width: '25%', alignItems: 'center', paddingHorizontal: 4, marginBottom: 16 },
+  bubbles: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 16, marginHorizontal: -ECART_VIGNETTES / 2 },
+  bubbleCell: { width: '25%', alignItems: 'center', paddingHorizontal: 1, marginBottom: 12 },
+  bubbleTouche: { alignItems: 'center', alignSelf: 'stretch' },
   bubble: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: T.subtle,
+    borderRadius: 22,
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: T.border,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
   },
-  bubbleEmoji: { fontSize: 28 },
-  bubbleImg: { position: 'absolute', top: 0, left: 0 },
+  bubbleOn: { opacity: 0.45 },
+  bubbleBarre: { textDecorationLine: 'line-through' },
+  bubbleEmoji: { fontSize: 32 },
+  bubbleImg: { position: 'absolute', top: -1, left: -1, borderRadius: 22 },
   bubbleCheck: {
     position: 'absolute',
-    top: 0,
-    right: 10,
+    top: -6,
+    right: -6,
     width: 22,
     height: 22,
     borderRadius: 11,
@@ -2021,13 +2233,26 @@ const s = creerStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  bubbleQty: { fontSize: 13, fontWeight: '700', color: T.ink, marginTop: 6, textAlign: 'center' },
-  bubbleName: { fontSize: 12, color: T.muted, marginTop: 1, textAlign: 'center', lineHeight: 16 },
+  bubbleName: { fontSize: 13, lineHeight: 17, fontWeight: '700', color: T.ink, marginTop: 6, textAlign: 'center' },
+  bubbleQty: { fontSize: 12.5, lineHeight: 16, fontWeight: '600', color: T.muted, marginTop: 1, textAlign: 'center' },
+  plusN: { backgroundColor: T.brandSoft, borderColor: MARCHE.accent },
+  plusNTxt: { fontSize: 21, fontWeight: '800', color: T.brandDark },
+  voirMoins: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: TAILLES.boutonPetit,
+    borderRadius: RAYON.bouton,
+    borderWidth: 1,
+    borderColor: T.border,
+    backgroundColor: MARCHE.card,
+    paddingHorizontal: 16,
+  },
+  voirMoinsTxt: { ...TYPO.boutonPetit, color: T.ink, marginEnd: 6 },
   // « Remplacer » : pastille ⇄ en bas à droite de la bulle (comme la coche en haut à droite)
   subBadge: {
     position: 'absolute',
-    top: 42,
-    right: 8,
+    start: '50%',
     width: 26,
     height: 26,
     borderRadius: 13,
@@ -2038,7 +2263,7 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
   },
   subBadgeOn: { backgroundColor: MARCHE.noir, borderColor: MARCHE.noir },
-  faitBadge: { right: undefined, left: 8 },
+  faitBadge: { start: undefined, marginStart: 0, end: '50%' },
   subAide: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   subAideIcone: {
     width: 22,

@@ -2085,6 +2085,33 @@
         "enCours": "قيد التنفيذ",
         "enTout": "المدة الكلية",
         "niveau": "المستوى"
+      },
+      "coupe": {
+        "rondelles": "حلقات",
+        "demi-rondelles": "أنصاف حلقات",
+        "des": "مكعبات",
+        "lamelles": "شرائح رفيعة",
+        "batonnets": "أصابع",
+        "quartiers": "أرباع",
+        "morceaux": "قطع",
+        "tranches": "شرائح",
+        "fleurettes": "زهيرات",
+        "hache": "مفروم",
+        "rape": "مبشور",
+        "ecrase": "مهروس",
+        "moitie": "أنصاف",
+        "cocher": "تم",
+        "aide": "المسوا كل مكوّن عند تجهيزه.",
+        "ordre": "بهذا الترتيب."
+      },
+      "geste": {
+        "couper": "قطّعوا",
+        "ajouter": "أضيفوا",
+        "cuire": "اطهوا",
+        "four": "في الفرن",
+        "repos": "اتركوه يرتاح",
+        "servir": "قدّموا",
+        "autre": "للقيام به"
       }
     },
     "shop": {

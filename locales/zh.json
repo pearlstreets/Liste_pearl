@@ -2010,6 +2010,33 @@
         "enCours": "进行中",
         "enTout": "总时长",
         "niveau": "难度"
+      },
+      "coupe": {
+        "rondelles": "切圆片",
+        "demi-rondelles": "切半圆片",
+        "des": "切丁",
+        "lamelles": "切薄片",
+        "batonnets": "切条",
+        "quartiers": "切瓣",
+        "morceaux": "切块",
+        "tranches": "切片",
+        "fleurettes": "掰成小朵",
+        "hache": "切碎",
+        "rape": "擦丝",
+        "ecrase": "压碎",
+        "moitie": "对半切",
+        "cocher": "完成",
+        "aide": "每样食材备好后请轻点它。",
+        "ordre": "按此顺序。"
+      },
+      "geste": {
+        "couper": "切",
+        "ajouter": "加入",
+        "cuire": "烹煮",
+        "four": "进烤箱",
+        "repos": "静置",
+        "servir": "上菜",
+        "autre": "要做"
       }
     },
     "shop": {

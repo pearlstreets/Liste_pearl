@@ -15,7 +15,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '../../ui/IoniconsSens';
-import { MARCHE } from '../../ui/marche';
+import { MARCHE, ETATS } from '../../ui/marche';
 import { TAILLES, RAYON } from '../theme';
 import { creerStyles } from '../../ui/apparence';
 import RecipeVisual from '../RecipeVisual';
@@ -37,7 +37,7 @@ import { jouerSon } from '../../../lib/natif/sons';
 import { succes } from '../../../lib/natif/haptique';
 import { OR } from '../muscu/RubanElan';
 import { useRangeeSens } from '../muscu/kit';
-import { BoutonIcone, Bouton, useBas, toucher, CREME, SECOND, CARTE } from './ui';
+import { BoutonIcone, Bouton, useBas, toucher, C } from './ui';
 import {
   Celebration,
   useMouvementReduit,
@@ -400,10 +400,7 @@ export default function Fin({
             </Text>
             <View style={[s.barre, rangee]}>
               {Array.from({ length: barre.segments }, (_, i) => (
-                <View
-                  key={i}
-                  style={[s.seg, i < barre.pleins && { backgroundColor: MARCHE.accent }]}
-                />
+                <View key={i} style={[s.seg, i < barre.pleins && { backgroundColor: C.plein }]} />
               ))}
             </View>
           </View>
@@ -449,7 +446,7 @@ const s = creerStyles(() => ({
   corps: { paddingHorizontal: TAILLES.marge, paddingBottom: 24 },
   photo: { borderRadius: RAYON.carte, overflow: 'visible', marginBottom: 36 },
   photoCap: { marginBottom: 48 },
-  photoImg: { width: '100%', height: 220, borderRadius: RAYON.carte, backgroundColor: CARTE },
+  photoImg: { width: '100%', height: 220, borderRadius: RAYON.carte, backgroundColor: C.doux },
   photoBtn: {
     position: 'absolute',
     top: 12,
@@ -473,7 +470,7 @@ const s = creerStyles(() => ({
     borderRadius: 32,
     backgroundColor: MARCHE.accent,
     borderWidth: 4,
-    borderColor: MARCHE.nuit,
+    borderColor: MARCHE.bg,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -484,42 +481,46 @@ const s = creerStyles(() => ({
     fontSize: 18,
     lineHeight: 24,
     fontWeight: '800',
-    color: OR,
+    color: ETATS.alerte.texte,
     textAlign: 'center',
     marginTop: 12,
   },
-  titre: { fontSize: 30, lineHeight: 36, fontWeight: '800', color: CREME, textAlign: 'center' },
-  recette: { fontSize: 16, fontWeight: '600', color: CREME, textAlign: 'center', marginTop: 6 },
-  duree: { fontSize: 14, color: SECOND, textAlign: 'center', marginTop: 6 },
+  titre: { fontSize: 30, lineHeight: 36, fontWeight: '800', color: C.texte, textAlign: 'center' },
+  recette: { fontSize: 16, fontWeight: '600', color: C.texte, textAlign: 'center', marginTop: 6 },
+  duree: { fontSize: 14, color: C.second, textAlign: 'center', marginTop: 6 },
   elan: { flexDirection: 'row', marginTop: 20, marginHorizontal: -4 },
   elanCase: {
     flex: 1,
     alignItems: 'center',
-    backgroundColor: CARTE,
+    backgroundColor: C.carte,
+    borderWidth: 1,
+    borderColor: C.filet,
     borderRadius: RAYON.bouton,
     paddingVertical: 14,
     paddingHorizontal: 8,
     marginHorizontal: 4,
   },
-  elanN: { fontSize: 28, fontWeight: '800', color: MARCHE.accent, fontVariant: ['tabular-nums'] },
-  elanTxt: { fontSize: 13, fontWeight: '600', color: CREME, textAlign: 'center', marginTop: 2 },
+  elanN: { fontSize: 28, fontWeight: '800', color: C.vert, fontVariant: ['tabular-nums'] },
+  elanTxt: { fontSize: 13, fontWeight: '600', color: C.texte, textAlign: 'center', marginTop: 2 },
   semaine: {
     marginTop: 8,
-    backgroundColor: CARTE,
+    backgroundColor: C.carte,
+    borderWidth: 1,
+    borderColor: C.filet,
     borderRadius: RAYON.bouton,
     paddingVertical: 14,
     paddingHorizontal: 16,
   },
-  semaineTxt: { fontSize: 14, fontWeight: '600', color: CREME },
+  semaineTxt: { fontSize: 14, fontWeight: '600', color: C.texte },
   // même barre en segments que la carte de semaine Muscu
   barre: { flexDirection: 'row', columnGap: 4, marginTop: 10 },
-  seg: { flex: 1, height: 8, borderRadius: 4, backgroundColor: '#3A4048' },
-  palier: { fontSize: 14, color: SECOND, textAlign: 'center', marginTop: 12 },
+  seg: { flex: 1, height: 8, borderRadius: 4, backgroundColor: C.vide },
+  palier: { fontSize: 14, color: C.second, textAlign: 'center', marginTop: 12 },
   pied: {
     paddingHorizontal: TAILLES.marge,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#2A2D31',
-    backgroundColor: MARCHE.nuit,
+    borderTopColor: C.filet,
+    backgroundColor: MARCHE.bg,
   },
 }));

@@ -30,12 +30,6 @@ import { creerStyles } from '../ui/apparence';
 import { jouerSon } from '../../lib/natif/sons';
 import { useSonsMinuteurs, sonLancement } from '../../lib/natif/sonsMinuteur';
 
-// Mode cuisine : fond sombre dans les deux modes (mêmes teintes que KitchenMode et CookMode).
-const CREME = '#F5F6F0';
-const SECOND = '#A9AEA4';
-const CONTOUR = '#42464C';
-const CARTE = '#1E2024';
-
 const fmt = (sec) => {
   const x = Math.max(0, Math.ceil(sec));
   const h = Math.floor(x / 3600);
@@ -53,7 +47,44 @@ export function oublierMinuteursLibres(storageKey, group) {
   AsyncStorage.removeItem(storageKey).catch(() => {});
 }
 
-export default function MinuteursLibres({ storageKey, group, style }) {
+/**
+ * Rappel compact des minuteurs libres rangés ailleurs : celui qui a sonné, sinon le plus proche de la fin.
+ * liste : celle donnée par onEtat. Toucher : onPress.
+ */
+export function RappelMinuteurs({ liste, onPress }) {
+  const t = useT();
+  const [now, setNow] = useState(Date.now());
+  const tourne = (liste || []).some((m) => m.endAt);
+  useEffect(() => {
+    setNow(Date.now());
+    if (!tourne) return undefined;
+    const h = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(h);
+  }, [tourne, liste]);
+  if (!liste || !liste.length) return null;
+  const etats = liste.map((m) => ({ reste: resteDe(m, now), marche: !!m.endAt }));
+  const fini = etats.some((m) => m.reste === 0 && !m.marche);
+  const enMarche = etats.filter((m) => m.marche);
+  const reste = Math.min(...(enMarche.length ? enMarche : etats).map((m) => m.reste));
+  const texte = fini ? t('recettesPlus.timer.done') : fmt(reste);
+  return (
+    <TouchableOpacity
+      style={[s.rappel, fini && s.rappelFini]}
+      onPress={onPress}
+      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      accessibilityRole="button"
+      accessibilityLabel={`${t('cook.timer')}, ${texte}`}
+    >
+      <Ionicons name="timer-outline" size={16} color={fini ? MARCHE.surAccent : MARCHE.ink} />
+      <Text style={[s.rappelTxt, fini && { color: MARCHE.surAccent }]} numberOfLines={1}>
+        {texte}
+      </Text>
+    </TouchableOpacity>
+  );
+}
+
+/** onEtat(liste) : la liste à chaque changement, pour un rappel ailleurs sur l'écran (facultatif). */
+export default function MinuteursLibres({ storageKey, group, style, onEtat }) {
   const t = useT();
   const [list, setList] = useState([]);
   const [now, setNow] = useState(Date.now());
@@ -97,6 +128,10 @@ export default function MinuteursLibres({ storageKey, group, style }) {
     if (list.length) AsyncStorage.setItem(storageKey, JSON.stringify(list)).catch(() => {});
     else AsyncStorage.removeItem(storageKey).catch(() => {});
   }, [list, loaded, storageKey, group, t]);
+
+  useEffect(() => {
+    if (onEtat) onEtat(list);
+  }, [list, onEtat]);
 
   const running = list.some((m) => m.endAt);
   // tic-tac des minuteurs libres qui tournent, écran ouvert (lib/natif/sonsMinuteur.js)
@@ -156,7 +191,9 @@ export default function MinuteursLibres({ storageKey, group, style }) {
                   ? t('recettesPlus.timer.done')
                   : t('recettesPlus.timer.label', { min: Math.round(m.total / 60) })}
               </Text>
-              <Text style={[s.time, !m.endAt && !fini && { color: SECOND }]}>{fmt(reste)}</Text>
+              <Text style={[s.time, !m.endAt && !fini && { color: MARCHE.muted }]}>
+                {fmt(reste)}
+              </Text>
             </View>
             <TouchableOpacity
               style={s.mini}
@@ -179,7 +216,7 @@ export default function MinuteursLibres({ storageKey, group, style }) {
                 accessibilityRole="button"
                 accessibilityLabel={m.endAt ? t('cook.pause') : t('cook.resume')}
               >
-                <Ionicons name={m.endAt ? 'pause' : 'play'} size={18} color={CREME} />
+                <Ionicons name={m.endAt ? 'pause' : 'play'} size={18} color={MARCHE.ink} />
               </TouchableOpacity>
             )}
             <TouchableOpacity
@@ -192,7 +229,7 @@ export default function MinuteursLibres({ storageKey, group, style }) {
               accessibilityRole="button"
               accessibilityLabel={t('recettesPlus.timer.remove')}
             >
-              <Ionicons name="close" size={20} color={SECOND} />
+              <Ionicons name="close" size={20} color={MARCHE.muted} />
             </TouchableOpacity>
           </View>
         );
@@ -223,7 +260,7 @@ export default function MinuteursLibres({ storageKey, group, style }) {
               accessibilityRole="button"
               accessibilityLabel={t('recettesPlus.timer.less')}
             >
-              <Ionicons name="remove" size={22} color={CREME} />
+              <Ionicons name="remove" size={22} color={MARCHE.ink} />
             </TouchableOpacity>
             <Text style={s.stepVal}>{t('recettesPlus.timer.min', { n: minutes })}</Text>
             <TouchableOpacity
@@ -232,12 +269,12 @@ export default function MinuteursLibres({ storageKey, group, style }) {
               accessibilityRole="button"
               accessibilityLabel={t('recettesPlus.timer.more')}
             >
-              <Ionicons name="add" size={22} color={CREME} />
+              <Ionicons name="add" size={22} color={MARCHE.ink} />
             </TouchableOpacity>
           </View>
           <View style={s.btns}>
             <TouchableOpacity
-              style={[s.btnSec, { flex: 1, marginRight: 12 }]}
+              style={[s.btnSec, { flex: 1, marginEnd: 12 }]}
               onPress={() => setPicking(false)}
               accessibilityRole="button"
             >
@@ -250,7 +287,7 @@ export default function MinuteursLibres({ storageKey, group, style }) {
               onPress={lancer}
               accessibilityRole="button"
             >
-              <Ionicons name="play" size={16} color={MARCHE.surAccent} style={{ marginRight: 6 }} />
+              <Ionicons name="play" size={16} color={MARCHE.surAccent} style={{ marginEnd: 6 }} />
               <Text style={s.btnTxt} numberOfLines={1}>
                 {t('cook.start')}
               </Text>
@@ -264,7 +301,7 @@ export default function MinuteursLibres({ storageKey, group, style }) {
           accessibilityRole="button"
           accessibilityLabel={t('recettesPlus.timer.add')}
         >
-          <Ionicons name="timer-outline" size={18} color={CREME} style={{ marginRight: 8 }} />
+          <Ionicons name="timer-outline" size={18} color={MARCHE.ink} style={{ marginEnd: 8 }} />
           <Text style={s.addTxt} numberOfLines={1}>
             {t('recettesPlus.timer.add')}
           </Text>
@@ -275,33 +312,52 @@ export default function MinuteursLibres({ storageKey, group, style }) {
 }
 
 const s = creerStyles(() => ({
+  rappel: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 30,
+    columnGap: 6,
+    paddingHorizontal: 10,
+    borderRadius: RAYON.pilule,
+    borderWidth: 1,
+    borderColor: MARCHE.borderInput,
+    backgroundColor: MARCHE.card,
+  },
+  rappelFini: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  rappelTxt: {
+    color: MARCHE.ink,
+    fontSize: 14,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
+    flexShrink: 1,
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: CARTE,
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
-    borderColor: CONTOUR,
+    borderColor: MARCHE.borderInput,
     borderRadius: RAYON.carte,
-    paddingLeft: 16,
-    paddingRight: 4,
+    paddingStart: 16,
+    paddingEnd: 4,
     paddingVertical: 8,
     marginBottom: 8,
   },
-  rowDone: { borderColor: MARCHE.accent },
-  label: { color: SECOND, fontSize: 13, fontWeight: '600' },
-  time: { color: CREME, fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  rowDone: { borderColor: MARCHE.reussiContour, backgroundColor: MARCHE.terraSoft },
+  label: { color: MARCHE.muted, fontSize: 13, fontWeight: '600' },
+  time: { color: MARCHE.ink, fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] },
   mini: {
     minHeight: 44,
     minWidth: 44,
     paddingHorizontal: 12,
     borderRadius: TAILLES.rayonBouton,
     borderWidth: 1,
-    borderColor: CONTOUR,
+    borderColor: MARCHE.borderInput,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 4,
+    marginEnd: 4,
   },
-  miniTxt: { color: CREME, fontSize: 14, fontWeight: '700' },
+  miniTxt: { color: MARCHE.ink, fontSize: 14, fontWeight: '700' },
   icon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   add: {
     minHeight: 44,
@@ -310,32 +366,32 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     borderRadius: TAILLES.rayonBouton,
     borderWidth: 1,
-    borderColor: CONTOUR,
+    borderColor: MARCHE.borderInput,
     paddingHorizontal: 16,
     marginBottom: 12,
   },
-  addTxt: { color: CREME, fontSize: 15, fontWeight: '700' },
+  addTxt: { color: MARCHE.ink, fontSize: 15, fontWeight: '700' },
   picker: {
-    backgroundColor: CARTE,
+    backgroundColor: MARCHE.card,
     borderWidth: 1,
-    borderColor: CONTOUR,
+    borderColor: MARCHE.borderInput,
     borderRadius: RAYON.carte,
     padding: 16,
     marginBottom: 12,
   },
-  pickTitle: { color: CREME, fontSize: 16, fontWeight: '700', marginBottom: 12 },
+  pickTitle: { color: MARCHE.ink, fontSize: 16, fontWeight: '700', marginBottom: 12 },
   chip: {
     minHeight: 44,
     paddingHorizontal: 14,
     borderRadius: TAILLES.rayonBouton,
     borderWidth: 1,
-    borderColor: CONTOUR,
+    borderColor: MARCHE.borderInput,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 8,
+    marginEnd: 8,
   },
   chipOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
-  chipTxt: { color: CREME, fontSize: 14, fontWeight: '600' },
+  chipTxt: { color: MARCHE.ink, fontSize: 14, fontWeight: '600' },
   chipTxtOn: { color: MARCHE.surAccent },
   stepper: {
     flexDirection: 'row',
@@ -344,7 +400,7 @@ const s = creerStyles(() => ({
     marginTop: 12,
   },
   stepVal: {
-    color: CREME,
+    color: MARCHE.ink,
     fontSize: 22,
     fontWeight: '800',
     minWidth: 110,
@@ -366,10 +422,10 @@ const s = creerStyles(() => ({
     minHeight: 48,
     borderRadius: TAILLES.rayonBouton,
     borderWidth: 1,
-    borderColor: CONTOUR,
+    borderColor: MARCHE.borderInput,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 12,
   },
-  btnSecTxt: { color: CREME, fontSize: 15, fontWeight: '700' },
+  btnSecTxt: { color: MARCHE.ink, fontSize: 15, fontWeight: '700' },
 }));

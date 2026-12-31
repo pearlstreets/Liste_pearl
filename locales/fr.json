@@ -2010,6 +2010,33 @@
         "enCours": "En cours",
         "enTout": "en tout",
         "niveau": "niveau"
+      },
+      "coupe": {
+        "rondelles": "En rondelles",
+        "demi-rondelles": "En demi-rondelles",
+        "des": "En dés",
+        "lamelles": "En lamelles",
+        "batonnets": "En bâtonnets",
+        "quartiers": "En quartiers",
+        "morceaux": "En morceaux",
+        "tranches": "En tranches",
+        "fleurettes": "En fleurettes",
+        "hache": "Haché",
+        "rape": "Râpé",
+        "ecrase": "Écrasé",
+        "moitie": "En deux",
+        "cocher": "Fait",
+        "aide": "Touchez chaque aliment une fois prêt.",
+        "ordre": "Dans cet ordre."
+      },
+      "geste": {
+        "couper": "Coupez",
+        "ajouter": "Ajoutez",
+        "cuire": "Faites cuire",
+        "four": "Au four",
+        "repos": "Laissez reposer",
+        "servir": "Servez",
+        "autre": "À faire"
       }
     },
     "shop": {

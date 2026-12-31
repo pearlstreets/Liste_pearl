@@ -1,5 +1,5 @@
-// Mode cuisine optimisé (maquette v15) : la recette en liste, dans l'ordre qui fait gagner le plus de
-// temps. Pendant une cuisson on fait la suite ; ce qui vient d'être prêt passe devant ; ce qui se
+// Mode cuisine optimisé : un seul écran sans défilement (barre segmentée, cuissons sur le feu, grande carte
+// « Maintenant », ligne « Ensuite »), dans l'ordre qui fait gagner le plus de temps. Pendant une cuisson on fait la suite ; ce qui vient d'être prêt passe devant ; ce qui se
 // sert chaud est lancé juste à temps. Plan : lib/menus/cookPlan.js ; déroulé : lib/menus/cookEngine.js.
 // Le repas en cours est sauvegardé : fermer l'écran ou l'application ne perd rien.
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
@@ -9,9 +9,7 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  Animated,
   AppState,
-  Platform,
   useWindowDimensions,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -58,11 +56,10 @@ import {
   scheduleCookAlarms,
   cancelCookAlarms,
 } from '../../services/cookAlerts';
-import { TAILLES, RAYON, TYPO } from './theme';
+import { TAILLES, RAYON } from './theme';
 import { MARCHE } from '../ui/marche';
 import { useMenus } from './MenusContext';
 import useLectureVoix from './useLectureVoix';
-import BoutonLectureVoix from './BoutonLectureVoix';
 import useT from './useT';
 import { isolerUnitesLatines } from '../../lib/texteBidi';
 import { lierUnites, lierQuantite } from '../../lib/menus/espacesInsecables';
@@ -71,7 +68,7 @@ import { creerStyles } from '../ui/apparence';
 import { jouerSon } from '../../lib/natif/sons';
 import { useSonsMinuteurs, sonLancement, ambianceDe } from '../../lib/natif/sonsMinuteur';
 import TexteEquilibre from '../ui/TexteEquilibre';
-import MinuteursLibres, { oublierMinuteursLibres } from './MinuteursLibres';
+import MinuteursLibres, { oublierMinuteursLibres, RappelMinuteurs } from './MinuteursLibres';
 import { plusUneMinuteCuisson, plusUneMinuteEtape } from '../../lib/menus/minuteurs';
 import useCuisineFinie from './useCuisineFinie';
 import { repasCuisineFinie } from '../../lib/menus/menusElan';
@@ -82,28 +79,24 @@ import {
   remplacementsParEtape,
   aPrevoir,
   dureeRecette,
+  clesNomCuisson,
 } from '../../lib/menus/cuisineVue';
+import { premierePhrase } from '../../lib/menus/phrases';
 import {
   PleinEcran,
-  Entete,
+  EnteteEtapes,
   Bouton,
   BoutonIcone,
-  Progression,
-  IngredientsEtape,
-  RappelRemplacement,
+  Pilule,
+  CarteFeu,
   Feuille,
   Bandeau,
   toucher,
   useBas,
-  CREME,
-  SECOND,
-  AVENIR,
-  CONTOUR,
-  CARTE,
-  CARTE_HAUTE,
-  ETEINT,
-  ORANGE,
+  C,
 } from './cuisine/ui';
+import Maintenant, { CarteGlissee } from './cuisine/Maintenant';
+import { coupesDesEtapes, clesDeLEtape } from './cuisine/LignesAliments';
 import Prep from './cuisine/Prep';
 import Fin from './cuisine/Fin';
 import { phraseDuree } from '../../lib/menus/duree';
@@ -116,6 +109,8 @@ export const saveKeyOf = (id) => `${SAVE_KEY}.${id}`;
 const libresKeyOf = (id) => `menus.minuteursLibres.${id}`;
 const SAVE_MAX_MS = 12 * 3600 * 1000;
 const TICK_MS = 500;
+// cartes « Sur le feu » montrées d'office ; les autres derrière « + N »
+const FEUX_MAX = 2;
 
 const fmt = (sec) => {
   const x = Math.max(0, Math.ceil(sec));
@@ -184,6 +179,8 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
       };
     }
   }, [recipe, steps, id, lang]);
+  // gestes et coupes de chaque étape, lus sur le texte français
+  const coupes = useMemo(() => coupesDesEtapes(recipe, steps, lang), [recipe, steps, lang]);
   const best = useMemo(() => (plan.tasks.length ? remaining(plan, initState(plan)) : 0), [plan]);
   // une synchro distante recrée le plan à l'identique : seule une signature changée relance la reprise
   const sig = useMemo(() => planSig(plan), [plan]);
@@ -194,12 +191,18 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
 
   const [S, setS] = useState(() => initState(plan));
   const [hist, setHist] = useState([]);
-  const [up, setUp] = useState(0);
   const [resumed, setResumed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   // préparation passée (« C'est parti »), feuille ouverte : 'ing' | 'etapes' | 'quitter' | null
   const [lance, setLance] = useState(false);
   const [feuille, setFeuille] = useState(null);
+  // cuisson dont les actions sont ouvertes, cartes « + N » dépliées, minuteurs libres (rappel en haut)
+  const [ouverte, setOuverte] = useState(null);
+  const [toutesCuissons, setToutesCuissons] = useState(false);
+  const [libres, setLibres] = useState([]);
+  // sens du glissé de la carte (1 : étape suivante, -1 : retour) ; bandeau de reprise caché dès la 1re action
+  const sens = useRef(1);
+  const [agi, setAgi] = useState(false);
   const last = useRef(Date.now());
   const SRef = useRef(S);
   SRef.current = S;
@@ -223,7 +226,8 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     (u) => {
       const k = `units.${u}`;
       const v = t(k);
-      return v && v !== `menus.${k}` && v !== k ? v : u;
+      // « u » (à la pièce) se traduit par rien : « 2 ail », pas « 2 u ail »
+      return typeof v === 'string' && v !== `menus.${k}` && v !== k ? v : u;
     },
     [t]
   );
@@ -236,10 +240,12 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
         qualiteDe(qualites, id, l.key),
         t
       );
-      if (l.toTaste) return { key: l.key, nom, qte: t('recipe.toTaste') };
+      const origine = l.remplace || l.key; // clé que portent les étapes
+      if (l.toTaste) return { key: l.key, origine, nom, qte: t('recipe.toTaste'), gout: true };
       const u = l.displayUnit ? unitLabel(l.displayUnit) : '';
       return {
         key: l.key,
+        origine,
         nom,
         qte: lierQuantite(l.amount ? (u ? `${l.amount} ${u}` : String(l.amount)) : ''),
       };
@@ -418,11 +424,9 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     const after = current(plan, res.S);
     if (after !== before && after >= 0) {
       const x = plan.tasks[after];
-      if (x.need.length || x.sync) {
-        setUp((n) => n + 1);
-        // une tâche passe devant (sa cuisson est prête) : swoosh d'étape suivante
-        if (!res.ready.length) feedback('swoosh');
-      }
+      sens.current = 1;
+      // une tâche passe devant (sa cuisson est prête) : swoosh d'étape suivante
+      if ((x.need.length || x.sync) && !res.ready.length) feedback('swoosh');
     }
     setS(res.S);
     if (res.ready.length || res.over.length) save(res.S);
@@ -479,6 +483,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
 
   // chaque action : historique pour Défaire, son, sauvegarde, alarmes
   const act = (fn, sound, { history = true } = {}) => {
+    setAgi(true);
     const St = SRef.current;
     const next = fn(St);
     if (history) {
@@ -502,7 +507,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
       asked.current = true;
       askCookPermission().then(() => syncAlarms(SRef.current));
     }
-    recaler.current = true;
+    sens.current = 1;
     // cuisson ou étape minutée : remontage, puis l'ambiance de la cuisson (bulles, poêle) ; sinon « go »
     const task = plan.tasks[i];
     const minute = !!task && (!!task.cook || !task.est);
@@ -510,12 +515,12 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     if (minute) sonLancement(ambianceDe(task.cook, texteFr(task)));
   };
   const onDone = (i) => {
-    recaler.current = true;
+    sens.current = 1;
     act((St) => finish(plan, St, i), 'ok');
   };
   // « Suivant » pendant une attente : l'étape d'après sans attendre la fin du minuteur
   const onSuivant = () => {
-    recaler.current = true;
+    sens.current = 1;
     act((St) => passerAttente(plan, St), 'ok');
   };
   // son « pause » seulement à la mise en pause ; la reprise garde sa vibration seule
@@ -543,7 +548,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     const h = hist.slice(0, -1);
     histRef.current = h;
     setHist(h);
-    recaler.current = true;
+    sens.current = -1;
     act((St) => undoState(plan, St, prev), 'undo', { history: false });
   };
   const onRestart = () => {
@@ -571,56 +576,6 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     oublierMinuteursLibres(libresKeyOf(id), alarmGroup);
     onClose();
   };
-
-  /* ------------------------------ défilement ------------------------------ */
-
-  const scroll = useRef(null);
-  const nowY = useRef(0);
-  // Après Lancer / C'est fait / Défaire : la carte « À faire maintenant » est recalée en haut de la
-  // liste dès sa nouvelle mise en page (titre entier, boutons visibles au-dessus de la barre du bas).
-  const recaler = useRef(false);
-  // Hauteur visible de la liste (entre l'en-tête, parfois sur 2 lignes, et la barre du bas) : petite hauteur =
-  // minuteur compact, et une carte plus haute que la zone est recalée sur ses boutons (jamais rognés).
-  const [hListe, setHListe] = useState(0);
-  const hListeRef = useRef(0);
-  const nowH = useRef(0);
-  const surListe = (e) => {
-    const h = Math.round(e.nativeEvent.layout.height);
-    hListeRef.current = h;
-    if (h !== hListe) setHListe(h);
-  };
-  const serre = hListe > 0 && hListe < 470;
-  const surPlaceCarte = (y, h) => {
-    nowY.current = y;
-    nowH.current = h > 0 ? h : 0;
-    if (!recaler.current) return;
-    recaler.current = false;
-    const St = SRef.current;
-    // un bandeau d'alerte est en haut de la liste : il reste visible en entier
-    const alerte = St.cooks.some((c) => c.ok && !c.passe && consumerOf(St, c.k) >= 0);
-    let cible = alerte ? 0 : Math.max(0, y - 8);
-    const vue = hListeRef.current;
-    // carte plus haute que la zone visible : son bas (C'est fait, Pause) reste au-dessus de la barre du bas
-    if (!alerte && vue > 0 && nowH.current + 16 > vue)
-      cible = Math.max(0, y + nowH.current - vue + 16);
-    if (scroll.current) scroll.current.scrollTo({ y: cible, animated: true });
-  };
-  const anim = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (!up) return;
-    // la carte monte un peu et apparaît, sans passer sur les étapes suivantes
-    anim.setValue(1);
-    Animated.timing(anim, {
-      toValue: 0,
-      duration: 350,
-      useNativeDriver: Platform.OS !== 'web',
-    }).start();
-    // recalage tout de suite, puis à la nouvelle mise en page de la carte
-    recaler.current = true;
-    surPlaceCarte(nowY.current);
-    recaler.current = true;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [up, anim]);
 
   // Lecture à voix haute : l'étape « Maintenant », relue à chaque nouvelle étape tant qu'elle est active.
   const texteVoix = useMemo(() => {
@@ -742,7 +697,6 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           note={
             noteFinOuverte && !recipe.custom ? (
               <NoteRapide
-                sombre
                 note={notePrivee.note}
                 personnes={personnesFoyer}
                 onNote={notePrivee.noter}
@@ -759,128 +713,136 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     );
   }
 
-  const shown = new Set();
-  const body = [];
-  const ingredientsDe = (task) => lignesDeCles(task.keys, lines).map(ligneVue);
-  const mini = (label, onPress, a11y, on) => (
-    <TouchableOpacity
-      style={[s.miniBtn, on && s.miniOn]}
+  const coupeDe = (task) => (task.src != null && coupes[task.src]) || null;
+  const ingredientsDe = (task) =>
+    lignesDeCles(clesDeLEtape(coupeDe(task), task.keys), lines).map(ligneVue);
+  const plusUne = (onPress) => (
+    <Pilule
+      label={t('recettesPlus.timer.plusOne')}
+      a11y={t('recettesPlus.timer.plusOneA11y')}
       onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={a11y || label}
-    >
-      <Text style={[s.miniTxt, on && { color: MARCHE.surAccent }]} numberOfLines={1}>
-        {label}
-      </Text>
-    </TouchableOpacity>
+    />
   );
+  const pilulePause = (enPause, onPress) => (
+    <Pilule
+      icone={enPause ? 'play' : 'pause'}
+      label={enPause ? t('cook.resume') : t('cook.pause')}
+      onPress={onPress}
+    />
+  );
+  // nom court d'une tâche sur sa carte : ses ingrédients (« Poulet, Riz »), sinon sa première phrase
+  const nomCourt = (x) => {
+    const cles = clesNomCuisson((x.keys || []).filter((k) => lines.some((l) => l.key === k)));
+    return cles.length
+      ? lignesDeCles(cles, lines)
+          .map((l) => ligneVue(l).nom)
+          .join(', ')
+      : premierePhrase(textOf(x), lang).titre;
+  };
+  const lieu = (x) => {
+    if (x.cook.kind === 'four' || x.cook.oven) return t('cook.b.auFour', 'Au four');
+    return x.cook.kind === 'eau' || ambianceDe(x.cook, texteFr(x))
+      ? t('cook.b.surLeFeu', 'Sur le feu')
+      : t('cook.b.enCours', 'En cours'); // pâte ou viande au repos
+  };
+  const petitEcran = fenetre.height < 700;
 
-  // bandeau : une cuisson est prête et une étape l'attend (rien si « Suivant » a passé l'attente)
-  S.cooks.forEach((c) => {
-    if (!c.ok || c.passe) return;
-    const j = consumerOf(S, c.k);
-    if (j < 0) return;
-    body.push(
-      <View key={`al-${c.k}`} style={s.al}>
-        <Ionicons
-          name="notifications"
-          size={20}
-          color={MARCHE.surAccent}
-          style={{ marginEnd: 12 }}
-        />
-        <View style={{ flex: 1 }}>
-          <Text style={s.alTitle}>{alertTitle(c.k)}</Text>
-          <Text style={s.alTxt} numberOfLines={2}>
-            {t('cook.k.toDo', { what: textOf(plan.tasks[j]) })}
-          </Text>
-        </View>
-      </View>
-    );
-  });
-  // déjà faites : repliées en une ligne (la liste complète dans « Toutes les étapes »)
-  plan.tasks.forEach((x, i) => {
-    if (S.st[i].s === 'done' && !(x.cook && S.cooks.some((c) => c.k === x.cook.k && !c.passe))) shown.add(i);
-  });
-  const nFaites = shown.size;
-  if (nFaites) {
-    body.push(
-      <TouchableOpacity
-        key="faites"
-        style={s.faites}
-        onPress={() => setFeuille('etapes')}
-        accessibilityRole="button"
-      >
-        <View style={[s.dot, s.dotDone]}>
-          <Ionicons name="checkmark" size={16} color={MARCHE.surAccent} />
-        </View>
-        <Text style={s.faitesTxt} numberOfLines={1}>
-          {t('cook.v2.doneSteps', { count: nFaites })}
-        </Text>
-        <Ionicons name="chevron-forward" size={18} color={SECOND} />
-      </TouchableOpacity>
-    );
-  }
-  // cuissons (eau, four, autre) : compactes, Pause / Annuler / +1 min
+  const enPauseTxt = t('cook.k.paused').replace(/^./u, (c) => c.toLocaleUpperCase());
+
+  // cuissons (eau, four, autre) et étapes qui tournent à côté de l'étape en cours : une carte chacune
+  const feux = [];
   plan.tasks.forEach((x, i) => {
     const c = x.cook && S.cooks.find((k) => k.k === x.cook.k);
     if (!c || c.passe || S.st[i].s !== 'done') return;
-    shown.add(i);
-    const p = c.pz || S.pz;
-    const name =
+    const cle = `c-${c.k}`;
+    const pause = !!(c.pz || S.pz) && !c.ok;
+    const j = c.ok ? consumerOf(S, c.k) : -1;
+    const nom =
       x.cook.kind === 'eau'
         ? t(c.ok ? 'cook.k.waterReady' : 'cook.k.waterHeating')
         : x.cook.kind === 'four'
           ? t(c.ok ? 'cook.k.ovenReady' : 'cook.k.ovenHeating')
-          : textOf(x);
-    body.push(
-      <View key={`c-${i}`} style={[s.ck, c.ok && s.ckOk]}>
-        <View style={[s.dot, c.ok ? s.dotOk : s.dotCook]}>
-          {c.ok ? (
-            <Ionicons name="checkmark" size={16} color={MARCHE.accent} />
-          ) : (
-            <Ionicons name="flame-outline" size={15} color={ORANGE} />
-          )}
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={s.ckName} numberOfLines={2}>
-            {name}
-            {p && !c.ok ? ` (${t('cook.k.paused')})` : ''}
-          </Text>
-          {!c.ok && !S.pz ? (
-            <View style={s.mini}>
-              {mini(c.pz ? t('cook.resume') : t('cook.pause'), () => onCookPause(c.k))}
-              {mini(t('cook.k.cancel'), () => onCancel(c.k))}
-              {mini(
-                t('recettesPlus.timer.plusOne'),
-                () => onPlusCook(c.k),
-                t('recettesPlus.timer.plusOneA11y')
-              )}
-            </View>
-          ) : null}
-        </View>
-        <Text style={[s.ckTime, c.ok && { color: MARCHE.accent, fontSize: 18 }]}>
-          {c.ok ? t('cook.k.ready') : fmt(c.r)}
-        </Text>
-      </View>
-    );
+          : nomCourt(x);
+    const agir = !c.ok && !S.pz;
+    feux.push({
+      cle,
+      prete: c.ok,
+      props: {
+        // prête et attendue : l'alerte (« L'eau bout ! ») et ce qu'il faut faire, si ce n'est pas déjà « Maintenant »
+        etiquette: j >= 0 && j !== cur ? alertTitle(c.k) : pause ? enPauseTxt : lieu(x),
+        nom: j >= 0 && j !== cur ? t('cook.k.toDo', { what: textOf(plan.tasks[j]) }) : nom,
+        temps: fmt(c.r),
+        reste: c.r,
+        total: c.tot,
+        prete: c.ok,
+        labelPrete: t('cook.k.ready'),
+        pause,
+        onPress: agir ? () => setOuverte((o) => (o === cle ? null : cle)) : undefined,
+        children: agir ? (
+          <>
+            {pilulePause(c.pz, () => onCookPause(c.k))}
+            {plusUne(() => onPlusCook(c.k))}
+            <Pilule label={t('cook.k.cancel')} onPress={() => onCancel(c.k)} />
+          </>
+        ) : null,
+      },
+    });
   });
+  plan.tasks.forEach((x, i) => {
+    if (S.st[i].s !== 'run' || (i === cur && !S.pz)) return;
+    const st = S.st[i];
+    const cle = `r-${i}`;
+    const pause = !!(st.pz || S.pz);
+    feux.push({
+      cle,
+      prete: !pause && st.r <= 0, // temps écoulé : à terminer, passe devant aussi
+      props: {
+        etiquette: pause
+          ? enPauseTxt
+          : st.r <= 0
+            ? t('cook.k.timeUp')
+            : t('cook.b.enCours', 'En cours'),
+        nom: premierePhrase(textOf(x), lang).titre,
+        temps: fmt(st.r),
+        reste: st.r,
+        total: x.d,
+        pause,
+        onPress: () => setOuverte((o) => (o === cle ? null : cle)),
+        children: (
+          <>
+            <Pilule plein icone="checkmark" label={t('cook.k.done')} onPress={() => onDone(i)} />
+            {st.r > 0 ? pilulePause(st.pz, () => onStepPause(i)) : null}
+            {x.est ? null : plusUne(() => onPlusStep(i))}
+          </>
+        ),
+      },
+    });
+  });
+  // ce qui est prêt passe devant : jamais caché derrière « + N »
+  feux.sort((a, b) => (b.prete ? 1 : 0) - (a.prete ? 1 : 0));
+  const feuxVus = toutesCuissons ? feux : feux.slice(0, FEUX_MAX);
+  const feuxCaches = feux.length - Math.min(feux.length, FEUX_MAX);
+  const serre = petitEcran || (feuxVus.length > 1 && fenetre.height < 800);
 
   // action principale du bas : Lancer, C'est fait, ou Tout reprendre
   let principale = null;
-  // à faire maintenant (en grand), ou rien à faire pour l'instant
+  // la grande carte : à faire maintenant, tout en pause, ou rien à faire pour l'instant
+  let carte = null;
+  let cleCarte = 'vide';
+  let attendue = -1;
   if (S.pz) {
-    body.push(
-      <View key="pz" style={s.wait}>
-        <Ionicons name="pause-circle" size={44} color={SECOND} />
-        <Text style={[s.nt, { textAlign: 'center' }]}>{t('cook.k.allPaused')}</Text>
+    cleCarte = 'pause';
+    carte = (
+      <View style={s.centre}>
+        <Ionicons name="pause-circle" size={56} color={C.vert} />
+        <TexteEquilibre style={s.centreTitre}>{t('cook.k.allPaused')}</TexteEquilibre>
       </View>
     );
     principale = { label: t('cook.k.resumeAll'), icone: 'play', onPress: onAll };
   } else if (cur >= 0) {
-    shown.add(cur);
     const x = plan.tasks[cur];
     const st = S.st[cur];
-    const ings = ingredientsDe(x);
+    cleCarte = `etape-${cur}`;
     principale =
       st.s === 'todo'
         ? {
@@ -889,143 +851,88 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
             onPress: () => onLaunch(cur),
           }
         : { label: t('cook.k.done'), icone: 'checkmark-circle', onPress: () => onDone(cur) };
-    body.push(
-      <Animated.View
-        key={`now-${cur}`}
-        style={[
-          s.nw,
-          {
-            opacity: anim.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
-            transform: [
-              { translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [0, 24] }) },
-            ],
-          },
-        ]}
-        onLayout={(e) => surPlaceCarte(e.nativeEvent.layout.y, e.nativeEvent.layout.height)}
-      >
-        <View style={s.nwHaut}>
-          <View style={s.pastille}>
-            <Text style={s.pastilleTxt}>{cur + 1}</Text>
-          </View>
-          <Text style={s.nl} numberOfLines={1}>
-            {t('cook.k.now')}
-          </Text>
-          <BoutonLectureVoix voix={voix} />
-        </View>
-        <TexteEquilibre style={s.nowTitle}>{textOf(x)}</TexteEquilibre>
-        <RappelRemplacement texte={rappelDe(x)} style={{ marginTop: 12 }} />
-        <IngredientsEtape lignes={ings} style={{ marginTop: 14 }} />
-        {st.s === 'todo' ? (
-          <TexteEquilibre style={[s.nd, { marginTop: 14 }]}>
-            {lierUnites(
-              x.cook
-                ? x.cook.kind === 'eau' || x.cook.kind === 'four'
-                  ? t('cook.k.heatSelf', { min: minutes(x.d) })
-                  : phraseDuree(t, 'cook.k.cookSelf', 'duree.seul', { min: minutes(x.d) })
-                : x.sync
-                  ? phraseDuree(t, 'cook.k.aboutSync', 'duree.environEnsemble', {
-                      min: minutes(x.d),
-                    })
-                  : phraseDuree(t, 'cook.k.about', 'duree.environ', { min: minutes(x.d) })
-            )}
-          </TexteEquilibre>
-        ) : (
-          <View style={s.minut}>
-            <Text
-              style={[
-                s.big,
-                serre && s.bigSerre,
-                st.pz && { color: SECOND },
-                st.r <= 0 && { color: ORANGE },
-              ]}
-              numberOfLines={1}
-              adjustsFontSizeToFit
-            >
-              {fmt(st.r)}
-            </Text>
-            <Progression valeur={1 - st.r / x.d} style={{ alignSelf: 'stretch', marginTop: 10 }} />
-            {st.r <= 0 ? (
-              <TexteEquilibre style={s.over}>{t('cook.k.timeUp')}</TexteEquilibre>
-            ) : null}
-            <View style={[s.mini, { justifyContent: 'center' }]}>
-              {st.r > 0
-                ? mini(st.pz ? t('cook.resume') : t('cook.pause'), () => onStepPause(cur))
-                : null}
-              {x.est
-                ? null
-                : mini(
-                    t('recettesPlus.timer.plusOne'),
-                    () => onPlusStep(cur),
-                    t('recettesPlus.timer.plusOneA11y')
-                  )}
-            </View>
-          </View>
-        )}
-      </Animated.View>
+    carte = (
+      <Maintenant
+        etiquette={t('cook.b.maintenant', 'Maintenant')}
+        texte={textOf(x)}
+        lang={lang}
+        voix={voix}
+        lignes={ingredientsDe(x)}
+        coupe={coupeDe(x)}
+        rappel={rappelDe(x)}
+        onPlus={() => setFeuille('ing')}
+        a11yPlus={t('recipe.ingredients')}
+        info={
+          st.s === 'todo'
+            ? lierUnites(
+                x.cook
+                  ? x.cook.kind === 'eau' || x.cook.kind === 'four'
+                    ? t('cook.k.heatSelf', { min: minutes(x.d) })
+                    : phraseDuree(t, 'cook.k.cookSelf', 'duree.seul', { min: minutes(x.d) })
+                  : x.sync
+                    ? phraseDuree(t, 'cook.k.aboutSync', 'duree.environEnsemble', {
+                        min: minutes(x.d),
+                      })
+                    : phraseDuree(t, 'cook.k.about', 'duree.environ', { min: minutes(x.d) })
+              )
+            : null
+        }
+        minuteur={
+          st.s === 'todo'
+            ? null
+            : {
+                temps: fmt(st.r),
+                valeur: 1 - st.r / x.d,
+                pause: !!st.pz,
+                fini: st.r <= 0,
+                labelFini: t('cook.k.timeUp'),
+                actions: (
+                  <>
+                    {st.r > 0 ? pilulePause(st.pz, () => onStepPause(cur)) : null}
+                    {x.est ? null : plusUne(() => onPlusStep(cur))}
+                  </>
+                ),
+              }
+        }
+      />
     );
   } else {
     // la plus proche des attentes
-    let w = -1;
     let bestW = Infinity;
     plan.tasks.forEach((x, j) => {
       if (S.st[j].s !== 'todo') return;
       const sec = waitSec(plan, S, j);
       if (sec !== null && sec < bestW) {
         bestW = sec;
-        w = j;
+        attendue = j;
       }
     });
-    if (w >= 0) {
-      const m = missing(plan, S, w);
-      body.push(
-        <View key="wait" style={s.wait} onLayout={(e) => surPlaceCarte(e.nativeEvent.layout.y)}>
-          <Text style={[s.nl, { color: ORANGE }]}>{t('cook.k.idle')}</Text>
-          <TexteEquilibre style={[s.nt, { textAlign: 'center' }]}>
+    if (attendue >= 0) {
+      const m = missing(plan, S, attendue);
+      cleCarte = `attente-${attendue}`;
+      carte = (
+        <ScrollView contentContainerStyle={s.centre} showsVerticalScrollIndicator={false}>
+          <Text style={s.centreEtiq}>{t('cook.k.idle')}</Text>
+          <TexteEquilibre style={s.centreTitre}>
             {m
               ? byKind(m, 'cook.k.waterIn', 'cook.k.ovenIn', 'cook.k.cookIn')
               : t('cook.k.launchInTitle')}
           </TexteEquilibre>
-          <Text style={[s.big, { color: ORANGE }]}>{fmt(bestW)}</Text>
-          <TexteEquilibre style={[s.nd, { textAlign: 'center' }]}>
-            {t('cook.k.then', { what: textOf(plan.tasks[w]) })}
+          <Text
+            style={[s.centreTemps, serre && s.centreTempsSerre]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            maxFontSizeMultiplier={1.2}
+          >
+            {fmt(bestW)}
+          </Text>
+          <TexteEquilibre style={s.centreSuite}>
+            {t('cook.k.then', { what: premierePhrase(textOf(plan.tasks[attendue]), lang).titre })}
           </TexteEquilibre>
-        </View>
+        </ScrollView>
       );
     }
   }
-  // en cours, à côté de la tâche principale
-  plan.tasks.forEach((x, i) => {
-    if (shown.has(i) || S.st[i].s !== 'run') return;
-    shown.add(i);
-    const st = S.st[i];
-    body.push(
-      <View key={`r-${i}`} style={s.ck}>
-        <View style={[s.dot, { borderColor: MARCHE.accent }]}>
-          <Text style={[s.dotTxt, { color: CREME }]}>{i + 1}</Text>
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={s.ckName} numberOfLines={2}>
-            {textOf(x)}
-          </Text>
-          <View style={s.mini}>
-            {mini(t('cook.k.done'), () => onDone(i), null, true)}
-            {st.r > 0
-              ? mini(st.pz ? t('cook.resume') : t('cook.pause'), () => onStepPause(i))
-              : null}
-            {x.est
-              ? null
-              : mini(
-                  t('recettesPlus.timer.plusOne'),
-                  () => onPlusStep(i),
-                  t('recettesPlus.timer.plusOneA11y')
-                )}
-          </View>
-        </View>
-        <Text style={s.ckTime}>{fmt(st.r)}</Text>
-      </View>
-    );
-  });
-  // la suite : les deux prochaines, le reste dans « Toutes les étapes »
   const sousTitre = (x, i) => {
     const m = missing(plan, S, i);
     if (m)
@@ -1036,79 +943,49 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     if (x.sync && !can(plan, S, i) && waitSec(plan, S, i) !== null)
       return { sub: t('cook.k.launchIn', { time: fmt(waitSec(plan, S, i)) }), attente: true };
     if (x.sync && !can(plan, S, i)) return { sub: t('cook.k.duringCook'), attente: true };
-    return {
-      sub: x.cook
-        ? phraseDuree(t, 'cook.k.cookMin', 'duree.cuisson', { min: minutes(x.d) })
-        : phraseDuree(t, 'cook.k.min', 'duree.valeur', { min: minutes(x.d) }),
-      attente: false,
-    };
+    return { sub: dureeDe(x), attente: false };
   };
-  const suite = plan.tasks.map((x, i) => i).filter((i) => !shown.has(i) && S.st[i].s === 'todo');
-  if (suite.length)
-    body.push(
-      <Text key="ensuite" style={s.section}>
-        {t('cook.v2.next')}
-      </Text>
-    );
-  suite.slice(0, 2).forEach((i) => {
-    const x = plan.tasks[i];
-    const { sub, attente } = sousTitre(x, i);
-    body.push(
-      <View key={`t-${i}`} style={s.rw}>
-        <View style={s.dot}>
-          <Text style={s.dotTxt}>{i + 1}</Text>
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={s.rt} numberOfLines={3}>
-            {textOf(x)}
-          </Text>
-          <Text style={[s.rs, attente && { color: ORANGE }]}>{sub}</Text>
-        </View>
-      </View>
-    );
-  });
-  if (suite.length > 2) {
-    body.push(
-      <TouchableOpacity
-        key="plus"
-        style={s.voirTout}
-        onPress={() => setFeuille('etapes')}
-        accessibilityRole="button"
-      >
-        <Text style={s.voirToutTxt} numberOfLines={1}>
-          {t('cook.v2.moreSteps', { count: suite.length - 2 })}
-        </Text>
-        <Ionicons name="chevron-forward" size={16} color={MARCHE.accent} />
-      </TouchableOpacity>
-    );
-  }
+  const dureeDe = (x) =>
+    x.cook
+      ? phraseDuree(t, 'cook.k.cookMin', 'duree.cuisson', { min: minutes(x.d) })
+      : phraseDuree(t, 'cook.k.min', 'duree.valeur', { min: minutes(x.d) });
+  // la prochaine étape ; pendant une attente, celle qu'annonce la carte (« Puis »)
+  const prochaine = plan.tasks.findIndex((_, i) => S.st[i].s === 'todo' && (S.pz || i !== cur));
+  const suivante = attendue >= 0 ? attendue : prochaine;
+  // segment en cours : il se remplit avec le minuteur de l'étape, un début de remplissage sinon
+  const enCoursSt = cur >= 0 ? S.st[cur] : null;
+  const partCours =
+    enCoursSt && enCoursSt.s === 'run'
+      ? Math.max(0.2, Math.min(0.95, 1 - enCoursSt.r / plan.tasks[cur].d))
+      : cur >= 0
+        ? 0.2
+        : 0;
 
   const peutPause = active(S) || S.pz;
   return (
     <PleinEcran onRetour={onRetour}>
       <View style={s.root}>
-        <Entete
-          titre={titre}
-          sousTitre={`${t('cook.k.doneOf', { n: nDone, total: N })} · ${phraseDuree(t, 'cook.k.readyInMin', 'duree.pretDans', { min: minutes(rest) })}`}
+        <EnteteEtapes
           onFermer={demanderQuitter}
           labelFermer={t('cook.quit')}
-          progression={nDone / N}
+          barre={{
+            total: N,
+            faits: nDone,
+            part: partCours,
+            label: `${titre}, ${t('cook.k.doneOf', { n: nDone, total: N })}`,
+          }}
+          ligne={phraseDuree(t, 'cook.k.readyInMin', 'duree.pretDans', { min: minutes(rest) })}
           actions={
-            <>
-              <BoutonIcone
-                icone="reorder-three-outline"
-                onPress={() => setFeuille('etapes')}
-                label={t('cook.v2.allSteps')}
-              />
-              <BoutonIcone
-                icone="basket-outline"
-                onPress={() => setFeuille('ing')}
-                label={t('recipe.ingredients')}
-              />
-            </>
+            <BoutonIcone
+              icone="list"
+              onPress={() => setFeuille('etapes')}
+              label={t('cook.v2.allSteps')}
+            />
           }
-        />
-        {resumed ? (
+        >
+          <RappelMinuteurs liste={libres} onPress={() => setFeuille('etapes')} />
+        </EnteteEtapes>
+        {resumed && !agi ? (
           <Bandeau
             icone="play-skip-forward-outline"
             texte={t('cook.k.resumed')}
@@ -1117,36 +994,66 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           />
         ) : null}
 
-        <ScrollView
-          ref={scroll}
-          style={s.ls}
-          onLayout={surListe}
-          contentContainerStyle={s.lsIn}
-          showsVerticalScrollIndicator={false}
+        {feux.length ? (
+          <ScrollView
+            style={[s.feux, { maxHeight: Math.round(fenetre.height * 0.42) }]}
+            contentContainerStyle={s.feuxIn}
+            showsVerticalScrollIndicator={false}
+          >
+            {feuxVus.map((f) => (
+              <CarteFeu key={f.cle} {...f.props} serre={serre} ouvert={ouverte === f.cle} />
+            ))}
+            {feuxCaches > 0 ? (
+              <TouchableOpacity
+                style={s.plusFeux}
+                onPress={() => setToutesCuissons((v) => !v)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: toutesCuissons }}
+                accessibilityLabel={`+ ${feuxCaches}, ${t('cook.b.surLeFeu', 'Sur le feu')}`}
+              >
+                {toutesCuissons ? null : <Text style={s.plusFeuxTxt}>{`+ ${feuxCaches}`}</Text>}
+                <Ionicons
+                  name={toutesCuissons ? 'chevron-up' : 'chevron-down'}
+                  size={16}
+                  color={C.vert}
+                />
+              </TouchableOpacity>
+            ) : null}
+          </ScrollView>
+        ) : null}
+
+        <CarteGlissee
+          key={cleCarte}
+          sens={sens.current}
+          style={[s.carte, cur < 0 && !S.pz && s.carteAttente]}
         >
-          {best > 0 && plan.seqSec - best >= 60 ? (
-            <View style={s.opt}>
-              <Ionicons
-                name="flash-outline"
-                size={14}
-                color={MARCHE.accent}
-                style={{ marginEnd: 6 }}
-              />
-              <TexteEquilibre style={s.optTxt}>
-                {lierUnites(
-                  phraseDuree(t, 'cook.k.optimized', 'duree.optimise', {
-                    opt: minutes(best),
-                    seq: minutes(plan.seqSec),
-                  })
-                )}
-              </TexteEquilibre>
-            </View>
-          ) : null}
-          {body}
-          <View style={{ marginTop: 20 }}>
-            <MinuteursLibres storageKey={libresKeyOf(id)} group={alarmGroup} />
-          </View>
-        </ScrollView>
+          {carte}
+        </CarteGlissee>
+
+        {suivante >= 0 ? (
+          <TouchableOpacity
+            style={s.ensuite}
+            onPress={() => setFeuille('etapes')}
+            accessibilityRole="button"
+            accessibilityHint={t('cook.v2.allSteps')}
+          >
+            <Text style={s.ensuiteEtiq} numberOfLines={1} maxFontSizeMultiplier={1.4}>
+              {t('cook.v2.next')}
+            </Text>
+            <Text style={s.ensuiteTxt} numberOfLines={1} maxFontSizeMultiplier={1.4}>
+              {premierePhrase(textOf(plan.tasks[suivante]), lang).titre}
+            </Text>
+            <Text style={s.ensuiteDuree} numberOfLines={1} maxFontSizeMultiplier={1.4}>
+              {lierUnites(
+                phraseDuree(t, 'cook.k.min', 'duree.valeur', {
+                  min: minutes(plan.tasks[suivante].d),
+                })
+              )}
+            </Text>
+          </TouchableOpacity>
+        ) : (
+          <View style={{ height: 12 }} />
+        )}
 
         <View style={[s.ft, { paddingBottom: bas }]}>
           <BoutonIcone
@@ -1154,13 +1061,14 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
             onPress={onUndo}
             disabled={!hist.length}
             label={t('cook.k.undo')}
-            couleur={hist.length ? CREME : ETEINT}
+            couleur={hist.length ? C.texte : C.eteint}
             style={[s.ftIcone, barreEtroite && s.ftIconeEtroite]}
           />
           <View style={{ flex: 1, marginHorizontal: barreEtroite ? 8 : 10 }}>
             {principale ? (
               <Bouton
                 grand
+                style={s.ftBouton}
                 icone={principale.icone}
                 label={principale.label}
                 onPress={principale.onPress}
@@ -1169,6 +1077,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
               <Bouton
                 grand
                 contour
+                style={s.ftBouton}
                 icone="play-skip-forward"
                 label={t('cook.next')}
                 onPress={onSuivant}
@@ -1181,7 +1090,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
             disabled={!peutPause}
             label={S.pz ? t('cook.k.resumeAll') : t('cook.k.pauseAll')}
             actif={S.pz}
-            couleur={peutPause ? undefined : ETEINT}
+            couleur={peutPause ? undefined : C.eteint}
             style={[s.ftIcone, barreEtroite && s.ftIconeEtroite]}
           />
         </View>
@@ -1209,7 +1118,34 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           onFermer={() => setFeuille(null)}
           titre={t('cook.v2.allSteps')}
           labelFermer={t('common.close')}
+          garde={
+            <MinuteursLibres
+              storageKey={libresKeyOf(id)}
+              group={alarmGroup}
+              onEtat={setLibres}
+              style={{ marginBottom: 4 }}
+            />
+          }
         >
+          <Bouton
+            contour
+            icone="basket-outline"
+            label={t('recipe.ingredients')}
+            onPress={() => setFeuille('ing')}
+            style={{ marginBottom: 14 }}
+          />
+          <Text style={s.feuilleTitre}>{titre}</Text>
+          <Text style={s.feuilleSous}>{t('cook.k.doneOf', { n: nDone, total: N })}</Text>
+          {best > 0 && plan.seqSec - best >= 60 ? (
+            <Text style={s.feuilleSous}>
+              {lierUnites(
+                phraseDuree(t, 'cook.k.optimized', 'duree.optimise', {
+                  opt: minutes(best),
+                  seq: minutes(plan.seqSec),
+                })
+              )}
+            </Text>
+          ) : null}
           {plan.tasks.map((x, i) => {
             const etat = S.st[i].s;
             const ici = i === cur;
@@ -1227,15 +1163,27 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
                     {textOf(x)}
                   </Text>
                   {etat === 'todo' && !ici ? (
-                    <Text style={[s.rs, sousTitre(x, i).attente && { color: ORANGE }]}>
+                    <Text style={[s.rs, sousTitre(x, i).attente && { color: C.orange }]}>
                       {sousTitre(x, i).sub}
                     </Text>
                   ) : null}
                 </View>
-                {etat === 'run' ? <Text style={s.ckTime}>{fmt(S.st[i].r)}</Text> : null}
+                {etat === 'run' ? <Text style={s.etTemps}>{fmt(S.st[i].r)}</Text> : null}
               </View>
             );
           })}
+          {resumed && agi ? (
+            <Bouton
+              contour
+              icone="refresh"
+              label={t('cook.k.restart')}
+              onPress={() => {
+                setFeuille(null);
+                onRestart();
+              }}
+              style={{ marginTop: 14 }}
+            />
+          ) : null}
         </Feuille>
 
         <Feuille
@@ -1254,161 +1202,110 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   );
 }
 
-// Mode cuisine en style Marché : fond sombre dans les deux modes, textes clairs, accent vert fluo.
+// Couleurs du thème (clair ou sombre) : cuisine/ui.js.
 const s = creerStyles(() => ({
-  root: { flex: 1, backgroundColor: MARCHE.nuit },
+  root: { flex: 1, backgroundColor: MARCHE.bg },
   center: { alignItems: 'center', justifyContent: 'center', padding: 24 },
-  ls: { flex: 1 },
-  lsIn: { paddingHorizontal: TAILLES.marge, paddingTop: 12, paddingBottom: 24 },
-  opt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  optTxt: { fontSize: 13, color: SECOND, flexShrink: 1, textAlign: 'center' },
-  al: {
+  nt: { fontSize: 18, fontWeight: '700', color: C.texte, marginTop: 8, textAlign: 'center' },
+  feux: { flexGrow: 0, flexShrink: 1 },
+  feuxIn: { paddingHorizontal: TAILLES.marge },
+  plusFeux: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: MARCHE.accent,
-    borderRadius: RAYON.carte,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    marginBottom: 12,
+    justifyContent: 'center',
+    minHeight: TAILLES.boutonPetit,
+    columnGap: 6,
   },
-  alTitle: { color: MARCHE.surAccent, fontSize: 17, fontWeight: '700', textAlign: 'left' },
-  alTxt: { color: MARCHE.surAccent, fontSize: 14, marginTop: 2, textAlign: 'left' },
-  faites: {
+  plusFeuxTxt: { fontSize: 15, fontWeight: '700', color: C.vert },
+  carte: {
+    flex: 1,
+    minHeight: 150,
+    marginTop: 4,
+    overflow: 'hidden',
+    backgroundColor: MARCHE.bg,
+  },
+  carteAttente: {
+    marginTop: 12,
+    marginHorizontal: TAILLES.marge,
+    borderRadius: 26,
+    backgroundColor: C.carte,
+    borderWidth: 1,
+    borderColor: C.filet,
+  },
+  centre: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 18 },
+  centreEtiq: { fontSize: 14, fontWeight: '700', color: C.orange, textAlign: 'center' },
+  centreTitre: {
+    fontSize: 22,
+    lineHeight: 28,
+    fontWeight: '700',
+    color: C.texte,
+    marginTop: 8,
+    textAlign: 'center',
+  },
+  centreTemps: {
+    fontSize: 76,
+    fontWeight: '800',
+    letterSpacing: -2,
+    color: C.texte,
+    textAlign: 'center',
+    fontVariant: ['tabular-nums'],
+  },
+  centreTempsSerre: { fontSize: 52 },
+  centreSuite: { fontSize: 16, lineHeight: 23, color: C.second, marginTop: 8, textAlign: 'center' },
+  ensuite: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 48,
-    paddingHorizontal: 4,
-    marginBottom: 8,
+    minHeight: 52,
+    columnGap: 12,
+    marginHorizontal: TAILLES.marge + 2,
   },
-  faitesTxt: { flex: 1, fontSize: 15, color: SECOND, fontWeight: '600', textAlign: 'left' },
-  rw: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 10, paddingHorizontal: 4 },
+  ensuiteEtiq: { fontSize: 14, color: C.second, maxWidth: '30%' },
+  ensuiteTxt: {
+    flex: 1,
+    minWidth: 0,
+    fontSize: 16,
+    fontWeight: '700',
+    color: C.texte,
+    textAlign: 'left',
+  },
+  ensuiteDuree: { fontSize: 14, color: C.second },
   dot: {
     width: 28,
     height: 28,
     borderRadius: 14,
-    borderWidth: 2,
-    borderColor: AVENIR,
+    borderWidth: 1,
+    borderColor: C.contour,
     alignItems: 'center',
     justifyContent: 'center',
     marginEnd: 12,
   },
-  dotTxt: { fontSize: 13, color: SECOND, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  dotTxt: { fontSize: 13, color: C.second, fontWeight: '700', fontVariant: ['tabular-nums'] },
   dotDone: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   dotOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
-  dotCook: { borderColor: ORANGE },
-  dotOk: { borderColor: MARCHE.accent },
-  rt: { fontSize: 15, lineHeight: 20, color: CREME, paddingTop: 3, textAlign: 'left' },
-  rtDone: { color: ETEINT, textDecorationLine: 'line-through' },
-  rs: { fontSize: 13, color: SECOND, marginTop: 2, textAlign: 'left' },
-  ck: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    backgroundColor: CARTE,
-    borderRadius: RAYON.carte,
-    padding: 12,
-    marginBottom: 10,
-  },
-  ckOk: { borderWidth: 1, borderColor: MARCHE.accent },
-  ckName: { fontSize: 15, fontWeight: '700', color: CREME, lineHeight: 20, textAlign: 'left' },
-  ckTime: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: ORANGE,
-    marginStart: 8,
-    fontVariant: ['tabular-nums'],
-  },
-  mini: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
-  miniBtn: {
-    minHeight: TAILLES.boutonPetit,
-    minWidth: TAILLES.boutonPetit,
-    paddingHorizontal: 14,
-    borderRadius: RAYON.bouton,
-    borderWidth: 1,
-    borderColor: CONTOUR,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  miniOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
-  miniTxt: { ...TYPO.boutonPetit, color: CREME, textAlign: 'center' },
-  nw: {
-    backgroundColor: CARTE_HAUTE,
-    borderRadius: RAYON.grand,
-    padding: 20,
-    marginBottom: 16,
-  },
-  nwHaut: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
-  pastille: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: MARCHE.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginEnd: 10,
-  },
-  pastilleTxt: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: MARCHE.surAccent,
-    fontVariant: ['tabular-nums'],
-  },
-  nl: {
-    flex: 1,
-    fontSize: 12,
-    fontWeight: '700',
-    color: MARCHE.accent,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    textAlign: 'left',
-  },
-  nowTitle: { fontSize: 24, lineHeight: 32, fontWeight: '700', color: CREME, textAlign: 'left' },
-  nt: { fontSize: 18, fontWeight: '700', color: CREME, marginTop: 8 },
-  nd: { fontSize: 14, color: SECOND, lineHeight: 20, textAlign: 'left' },
-  minut: { alignItems: 'center', marginTop: 16 },
-  big: {
-    fontSize: 56,
-    fontWeight: '700',
-    color: CREME,
-    textAlign: 'center',
-    fontVariant: ['tabular-nums'],
-  },
-  bigSerre: { fontSize: 40 },
-  over: { textAlign: 'center', color: ORANGE, fontWeight: '700', fontSize: 15, marginTop: 8 },
-  wait: {
-    alignItems: 'center',
-    backgroundColor: CARTE,
-    borderRadius: RAYON.grand,
-    padding: 20,
-    marginBottom: 16,
-  },
-  section: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: SECOND,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    marginTop: 8,
-    marginBottom: 2,
-    paddingHorizontal: 4,
-    textAlign: 'left',
-  },
-  voirTout: { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingHorizontal: 4 },
-  voirToutTxt: { fontSize: 14, fontWeight: '700', color: MARCHE.accent, marginEnd: 4 },
+  rt: { fontSize: 15, lineHeight: 20, color: C.texte, paddingTop: 3, textAlign: 'left' },
+  rtDone: { color: C.eteint, textDecorationLine: 'line-through' },
+  rs: { fontSize: 13, color: C.second, marginTop: 2, textAlign: 'left' },
   ft: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: TAILLES.marge,
-    paddingTop: 12,
-    borderTopWidth: 1,
-    borderTopColor: AVENIR,
-    backgroundColor: MARCHE.nuit,
+    paddingTop: 2,
+    backgroundColor: MARCHE.bg,
   },
-  ftIcone: { width: 56, height: 56, borderRadius: RAYON.bouton },
-  ftIconeEtroite: { width: 48 },
-  feuilleSous: { fontSize: 14, color: SECOND, marginBottom: 8, textAlign: 'left' },
+  ftBouton: { minHeight: 60 },
+  ftIcone: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    borderWidth: 1,
+    borderColor: C.filet,
+  },
+  ftIconeEtroite: { width: 48, height: 48, borderRadius: 24 },
+  feuilleTitre: { fontSize: 16, fontWeight: '700', color: C.texte, textAlign: 'left' },
+  feuilleSous: { fontSize: 14, color: C.second, marginBottom: 8, textAlign: 'left' },
   ingRang: { flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingVertical: 4 },
-  ingTxt: { flex: 1, fontSize: 16, color: CREME, textAlign: 'left' },
-  ingQte: { fontWeight: '700', color: MARCHE.accent },
+  ingTxt: { flex: 1, fontSize: 16, color: C.texte, textAlign: 'left' },
+  ingQte: { fontWeight: '700', color: C.vert },
   etRang: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -1416,12 +1313,19 @@ const s = creerStyles(() => ({
     paddingHorizontal: 8,
     borderRadius: RAYON.bouton,
   },
-  etRangOn: { backgroundColor: CARTE_HAUTE },
-  quitTitre: { fontSize: 20, fontWeight: '700', color: CREME, textAlign: 'center', marginTop: 8 },
+  etRangOn: { backgroundColor: C.doux },
+  etTemps: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: C.orange,
+    marginStart: 8,
+    fontVariant: ['tabular-nums'],
+  },
+  quitTitre: { fontSize: 20, fontWeight: '700', color: C.texte, textAlign: 'center', marginTop: 8 },
   quitTxt: {
     fontSize: 15,
     lineHeight: 21,
-    color: SECOND,
+    color: C.second,
     textAlign: 'center',
     marginTop: 8,
     marginBottom: 20,

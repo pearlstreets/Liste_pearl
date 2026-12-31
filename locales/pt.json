@@ -2011,6 +2011,33 @@
         "enCours": "Em curso",
         "enTout": "no total",
         "niveau": "nível"
+      },
+      "coupe": {
+        "rondelles": "Às rodelas",
+        "demi-rondelles": "Em meias-luas",
+        "des": "Em cubos",
+        "lamelles": "Em lâminas",
+        "batonnets": "Em palitos",
+        "quartiers": "Em gomos",
+        "morceaux": "Em pedaços",
+        "tranches": "Às fatias",
+        "fleurettes": "Em raminhos",
+        "hache": "Picado",
+        "rape": "Ralado",
+        "ecrase": "Esmagado",
+        "moitie": "Ao meio",
+        "cocher": "Feito",
+        "aide": "Toque em cada alimento quando estiver pronto.",
+        "ordre": "Por esta ordem."
+      },
+      "geste": {
+        "couper": "Corte",
+        "ajouter": "Junte",
+        "cuire": "Cozinhe",
+        "four": "No forno",
+        "repos": "Deixe repousar",
+        "servir": "Sirva",
+        "autre": "A fazer"
       }
     },
     "shop": {
