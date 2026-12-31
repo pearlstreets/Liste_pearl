@@ -1202,7 +1202,12 @@ function FicheRecette({
                         <Ionicons name="checkmark" size={13} color={MARCHE.surAccent} />
                       </View>
                     ) : null}
-                    <Text style={[s.bubbleQty, on && { opacity: 0.45 }]} numberOfLines={1}>
+                    <Text
+                      style={[s.bubbleQty, on && { opacity: 0.45 }]}
+                      numberOfLines={2}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.8}
+                    >
                       {qtyText(l)}
                     </Text>
                     <Text
@@ -1210,7 +1215,7 @@ function FicheRecette({
                         s.bubbleName,
                         on && { opacity: 0.45, textDecorationLine: 'line-through' },
                       ]}
-                      numberOfLines={qualite ? 3 : 2}
+                      numberOfLines={qualite ? 4 : 3}
                     >
                       {nomComplet(l)}
                       {l.optional ? ` (${t('recipe.optional')})` : ''}
