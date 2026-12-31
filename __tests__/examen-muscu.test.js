@@ -1,5 +1,5 @@
-// Examen du 23/12, séance Muscu : rien n'avance derrière une feuille, le repos suit le plein écran, pas de plein
-// écran pendant l'échauffement, « Refaire la série ».
+// Examen du 23/12, séance Muscu : rien n'avance derrière une feuille, le repos suit le plein écran, plein
+// écran aussi pendant l'échauffement (31/12), « Refaire la série ».
 import { findCursor, reopenSet, suspendreRepos, validateSet } from '../lib/menus/muscuSeance';
 import { gelerRepos } from '../lib/menus/muscuSerieAuto';
 
@@ -47,8 +47,8 @@ describe('plein écran', () => {
     expect(e.indexOf('if (player) return;')).toBeGreaterThan(-1);
     expect(e.indexOf('if (player) return;')).toBeLessThan(e.indexOf('programmerFinRepos('));
   });
-  test('bouton absent pendant l’échauffement', () => {
-    expect(ws).toMatch(/\{inWarm \? null : \(\s*<RondVideo\s*icone=\"expand-outline\"\s*onPress=\{openPlayer\}/);
+  test('bouton présent aussi pendant l’échauffement (31/12)', () => {
+    expect(ws).not.toMatch(/\{inWarm \? null : \(\s*<RondVideo/);
   });
 });
 

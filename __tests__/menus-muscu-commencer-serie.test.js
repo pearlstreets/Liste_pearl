@@ -284,7 +284,8 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('onCompte={reprendreCompte}');
     expect(src).toContain('if (k !== repKeyRef.current) return;');
     expect(p).toContain('const [count, setCount] = useState(depart ? depart.n : 0);');
-    expect(p).toContain("return c0 && `${c0.i}-${c0.j}` === compteDepart.key ? compteDepart : null;");
+    expect(p).toContain('const cle0 = chauffe ? chauffe.cle : c0 && `${c0.i}-${c0.j}`;');
+    expect(p).toContain('return c0 && cle0 === compteDepart.key ? compteDepart : null;');
     // pas de second « un » au départ : l'horloge connaît déjà la série
     expect(p).toContain('key: depart ? depart.key : null');
     expect(p).toContain('if (onCompteRef.current && cur) onCompteRef.current(key, count);');
