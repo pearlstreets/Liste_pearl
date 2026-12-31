@@ -8191,7 +8191,7 @@
       "title": "Halal raclette with turkey ham and air-dried beef",
       "steps": [
         "Wash the potatoes without peeling them, put them in a large pan of cold water with the salt and cook for 25 minutes from the boil, until the tip of a knife slides in easily.",
-        "Cut the cheese into 5 mm slices. Arrange the rolled halal turkey ham on a large platter with the halal air-dried beef, thinly sliced.",
+        "Cut the cheese into 5 mm slices. Arrange the rolled halal turkey ham on a large platter with the halal air-dried beef, thinly sliced. Choose a raclette cheese made without non-halal animal rennet.",
         "Thinly slice the onion and mushrooms, cut the tomatoes into rounds and finely chop the chives and parsley. Drain the gherkins and pickled pearl onions.",
         "Dress the salad with the olive oil, the lemon juice and a little pepper. Preheat the raclette grill for 10 minutes and keep the potatoes warm in a tea towel.",
         "At the table, put a slice of cheese in each small pan with a little onion, mushroom or tomato and leave to melt under the grill for 3 to 5 minutes, until the cheese bubbles.",
@@ -8207,6 +8207,289 @@
         "Thinly slice the red onion, cut the tomatoes into rounds, finely chop the chives and parsley, and drain the gherkins and pickled pearl onions, chosen with a kosher label.",
         "Dress the salad with the olive oil, the lemon juice and a little pepper. Preheat the raclette grill for 10 minutes and keep the potatoes warm in a tea towel.",
         "At the table, melt one slice of cheese per small pan under the grill for 3 to 5 minutes. Split the potatoes open, pour the cheese over them, sprinkle with the herbs and pepper and enjoy with the vegetables, eggs, pickles and salad."
+      ]
+    },
+    "tartiflette-complete": {
+      "title": "Traditional tartiflette with all the trimmings",
+      "steps": [
+        "Put the unpeeled potatoes in a pan of cold water with the salt and bay leaves, bring to the boil and cook for 15 minutes: they should stay slightly firm. Drain, peel and cut them into thick slices.",
+        "Melt the butter in a large frying pan, then fry the lardons with the sliced onions and shallots for 10 minutes. Add one chopped garlic clove at the end.",
+        "Deglaze with the white wine, add the thyme and reduce until almost dry. Season with pepper and grated nutmeg.",
+        "Preheat the oven to 200 °C. Rub a large dish with the second garlic clove, layer the potatoes and the onion mixture, pour over the crème fraîche, then top with the reblochon halved horizontally, rind side up.",
+        "Bake for 25 minutes at 200 °C, until the cheese has melted, the rind is golden and the cream is bubbling around the edges. Rest for 5 minutes before serving.",
+        "Whisk the mustard, vinegar, sunflower oil, a little salt and pepper, toss with the green salad and snipped chives, and serve the tartiflette piping hot with the gherkins."
+      ]
+    },
+    "tartiflette-halal": {
+      "title": "Halal tartiflette with smoked turkey",
+      "steps": [
+        "Put the unpeeled potatoes in a pan of cold water with the salt and bay leaves, bring to the boil and cook for 15 minutes: they should stay slightly firm. Drain, peel and cut them into thick slices.",
+        "Melt the butter in a large frying pan, then fry the halal smoked turkey with the sliced onions and shallots for 10 minutes. Add one chopped garlic clove at the end.",
+        "Dissolve the half halal stock cube in 100 ml of hot water, pour it into the pan with the juice of half the lemon and the thyme, then reduce until almost dry. Season with pepper and grated nutmeg.",
+        "Preheat the oven to 200 °C. Rub a large dish with the second garlic clove, layer the potatoes and the onion mixture, pour over the crème fraîche, then top with the halved reblochon, rind side up, chosen without non-halal animal rennet.",
+        "Bake for 25 minutes at 200 °C, until the cheese has melted, the rind is golden and the cream is bubbling around the edges. Rest for 5 minutes before serving.",
+        "Whisk the halal mustard, the juice of the other half lemon, the sunflower oil, a little salt and pepper, toss with the green salad and snipped chives, and serve the tartiflette piping hot with the gherkins."
+      ]
+    },
+    "tartiflette-casher": {
+      "title": "Kosher tartiflette with mushrooms and leeks",
+      "steps": [
+        "Put the unpeeled potatoes in a pan of cold water with the salt and bay leaves, bring to the boil and cook for 15 minutes: they should stay slightly firm. Drain, peel and cut them into thick slices.",
+        "Wash the leeks carefully and slice them. Melt the kosher butter in a large frying pan, soften the onions, shallots and leeks for 7 minutes, then add the sliced mushrooms for 8 minutes. Add one chopped garlic clove and the chopped parsley.",
+        "Deglaze with the kosher white wine, add the thyme and reduce until almost dry. Add a little salt, pepper and grated nutmeg.",
+        "Preheat the oven to 200 °C. Rub a large dish with the second garlic clove, layer the potatoes and vegetables, pour over the kosher crème fraîche, then top with the halved kosher-certified reblochon, rind side up.",
+        "Bake for 25 minutes at 200 °C, until the cheese has melted, the rind is golden and the cream is bubbling around the edges. Rest for 5 minutes before serving.",
+        "Whisk the mustard, vinegar and sunflower oil with a little salt and pepper, toss with the well-washed green salad and snipped chives, and serve with the gherkins, choosing kosher-labelled mustard, vinegar and gherkins."
+      ]
+    },
+    "quiche-lorraine-halal": {
+      "title": "Halal quiche lorraine with smoked turkey",
+      "steps": [
+        "Preheat the oven to 180 °C. Butter a tin, roll out the halal shortcrust pastry on a floured surface, line the tin, prick the base with a fork and blind bake for 10 minutes.",
+        "Brown the halal smoked turkey for 5 minutes in a pan with the rest of the butter, then drain it on kitchen paper.",
+        "In a bowl, whisk the eggs with the crème fraîche and milk, then season with nutmeg, salt and pepper.",
+        "Scatter the smoked turkey over the pre-baked base and gently pour in the custard up to the rim.",
+        "Bake for 35 minutes, until the quiche is puffed and golden and the centre is set. Leave to cool for 5 minutes before slicing.",
+        "Chop the shallot, mix it with the halal mustard, lemon juice, sunflower oil, a little salt and pepper, then dress the green salad and snipped chives. Serve with the quiche."
+      ]
+    },
+    "quiche-lorraine-casher": {
+      "title": "Kosher quiche lorraine with leeks and mushrooms",
+      "steps": [
+        "Choose kosher-labelled shortcrust pastry, butter, milk, cream and gruyère. Preheat the oven to 180 °C, butter a tin, roll out the pastry on a floured surface, line the tin, prick the base and blind bake for 10 minutes.",
+        "Wash the leeks carefully, slice them with the shallots and soften for 12 minutes over a low heat in half the butter.",
+        "In another pan, brown the sliced mushrooms for 8 minutes with the rest of the butter, the chopped garlic and thyme, then add the chopped parsley.",
+        "In a bowl, whisk the eggs with the crème fraîche and milk, then season with nutmeg, salt and pepper.",
+        "Spread the leeks and mushrooms over the pre-baked base, scatter with grated gruyère, pour in the custard and bake for 35 minutes, until golden and set in the centre.",
+        "Whisk kosher-labelled mustard, vinegar and sunflower oil with a little salt and pepper, toss with the well-washed green salad and snipped chives, and serve with the warm quiche."
+      ]
+    },
+    "choucroute-complete": {
+      "title": "Traditional Alsatian choucroute garnie",
+      "steps": [
+        "Soak the salt pork and pork knuckle in cold water for 1 hour. Meanwhile, rinse the raw sauerkraut twice and squeeze it, slice the onions, crush the garlic and peel the potatoes.",
+        "In a large casserole, melt the lard and fry the bacon pieces with the onions and garlic for 10 minutes without browning them too much.",
+        "Add half the sauerkraut, the juniper, cloves, bay leaves, thyme, caraway, coriander and pepper, then the knuckle, salt pork and pork belly. Cover with the rest, pour in the white wine and the stock cube dissolved in 200 ml water, cover and simmer for 1 hour 30.",
+        "Tuck the potatoes and smoked sausages into the sauerkraut, cover and cook for another 30 minutes.",
+        "Poach the fresh sausages for 20 minutes in a pan of barely simmering water, without boiling so they do not burst.",
+        "Mound the sauerkraut on a large warm dish, arrange the meats, sausages and potatoes around it, taste and add salt only if needed. Serve with the mustard and horseradish."
+      ]
+    },
+    "choucroute-halal": {
+      "title": "Complete halal choucroute garnie",
+      "steps": [
+        "Rinse the raw sauerkraut twice in cold water, drain it and squeeze it with your hands. Slice the onions, crush the garlic and peel the potatoes.",
+        "Choose certified halal beef, chicken, smoked turkey, poultry sausages, stock and mustard. Heat the sunflower oil in a casserole, brown the chicken legs and large pieces of beef for 10 minutes, set aside in the fridge, then soften the onions and garlic for 5 minutes.",
+        "Add half the sauerkraut, the diced apple, juniper, cloves, bay leaves, thyme, caraway, coriander, pepper and the beef. Cover with the rest, pour in the stock cubes dissolved in 500 ml water and the lemon juice, then cover and simmer for 1 hour 15.",
+        "Bury the chicken legs in the sauerkraut, place the potatoes and smoked turkey on top, cover and cook for another 45 minutes.",
+        "Poach the poultry sausages for 20 minutes in a pan of barely simmering water, without boiling so they do not burst.",
+        "Mound the sauerkraut on a large warm dish, arrange the meats, poultry sausages and potatoes around it, taste and add salt only if needed. Serve with the mustard and horseradish."
+      ]
+    },
+    "choucroute-casher": {
+      "title": "Complete kosher choucroute garnie",
+      "steps": [
+        "Rinse the raw sauerkraut twice in cold water, drain it and squeeze it with your hands. Slice the onions, crush the garlic and peel the potatoes.",
+        "Choose beef, pastrami, smoked turkey, poultry sausages, duck fat, wine, stock and mustard with a kosher label. In a casserole, brown large pieces of chuck in the fat for 10 minutes, set aside, then soften the onions and garlic for 5 minutes.",
+        "Add half the sauerkraut, the juniper, cloves, bay leaves, thyme, caraway, coriander, pepper and the beef. Cover with the rest, pour in the white wine and the stock cube dissolved in 200 ml water, then cover and simmer for 1 hour 30.",
+        "Place the potatoes and smoked turkey on the sauerkraut, cover and cook for 20 minutes. Add the sliced pastrami and heat, covered, for another 10 minutes.",
+        "Poach the poultry sausages for 20 minutes in a pan of barely simmering water, without boiling so they do not burst.",
+        "Mound the sauerkraut on a large warm dish, arrange the meats, poultry sausages and potatoes around it, taste and add salt only if needed. Serve with the mustard and horseradish."
+      ]
+    },
+    "pot-au-feu-complet": {
+      "title": "Complete traditional French pot-au-feu",
+      "steps": [
+        "Choose halal or kosher meat according to your needs. Put the chuck, short ribs and beef cheek in a large pot, cover with about 4 litres of cold water, bring to the boil and skim for 15 minutes.",
+        "Stud the onions with the cloves and tie the parsley, thyme and bay leaves into a bouquet. Add them with the garlic, coarse salt and pepper, then simmer gently, covered, for 2 hours.",
+        "Peel the carrots, turnips, parsnips and celeriac, wash the leeks and tie them with the celery stalks, cut the cabbage into wedges and blanch it for 5 minutes in boiling water.",
+        "Add the carrots, turnips, parsnips, celeriac, celery, leeks and cabbage to the broth with the meat, then cook for another hour at a gentle simmer.",
+        "Cook the peeled potatoes for 25 minutes in a pan with some of the broth. Poach the marrow bones for 20 minutes in the simmering broth and toast the slices of country bread.",
+        "Serve the strained broth first, then the marrow spread on the toast with a pinch of salt. Bring the meat and vegetables to the table on a large dish with the mustard, gherkins and horseradish."
+      ]
+    },
+    "poule-au-pot-complete": {
+      "title": "Traditional French poule au pot (stuffed poached chicken)",
+      "steps": [
+        "Soak the crumbled sandwich bread in the milk. Finely chop the dry-cured ham, chicken livers, garlic, shallots and parsley leaves, then mix with the squeezed bread, egg, nutmeg, salt and pepper.",
+        "Fill the bird with the stuffing without packing it too tightly, then sew up the opening or close it with wooden skewers and tie the legs.",
+        "Put the bird in a large stockpot, cover with cold water, add the stock cube and bring slowly to the boil, skimming. Add the onions studded with the cloves, the thyme, bay leaves, parsley stalks, salt and pepper, then cover and simmer gently for 1 hour 15 minutes (allow 1 hour more for a true boiling hen).",
+        "Add the carrots, turnips, leeks tied in a bundle and celery, and cook for 15 minutes. Add the cabbage in wedges, blanched for 5 minutes, and the potatoes, then cook for a further 30 minutes.",
+        "Carve the bird, slice the stuffing and serve with the vegetables and a little broth. Serve straight away with the gherkins, mustard and coarse salt."
+      ]
+    },
+    "poule-au-pot-halal": {
+      "title": "Halal poule au pot with turkey ham",
+      "steps": [
+        "Choose a bird, livers, turkey ham and stock cube certified halal. Soak the crumbled sandwich bread in the milk. Chop the turkey ham, livers, garlic, shallots and parsley leaves, then mix with the squeezed bread, egg, nutmeg, salt and pepper.",
+        "Fill the bird with the stuffing without packing it too tightly, then sew up the opening or close it with wooden skewers and tie the legs.",
+        "Put the bird in a large stockpot, cover with cold water, add the stock cube and bring slowly to the boil, skimming. Add the onions studded with the cloves, the thyme, bay leaves, parsley stalks, salt and pepper, then cover and simmer gently for 1 hour 15 minutes (allow 1 hour more for a true boiling hen).",
+        "Add the carrots, turnips, leeks tied in a bundle and celery, and cook for 15 minutes. Add the cabbage in wedges, blanched for 5 minutes, and the potatoes, then cook for a further 30 minutes.",
+        "Carve the halal bird, slice the stuffing and serve with the vegetables and a little broth. Serve straight away with the gherkins, a halal-certified mustard and coarse salt."
+      ]
+    },
+    "poule-au-pot-casher": {
+      "title": "Kosher poule au pot with beef stuffing",
+      "steps": [
+        "Choose a bird, minced beef, country bread and stock cube with a kosher label (pareve stock). Soak the bread in a little water and squeeze it out. Mix it with the minced beef, egg, chopped garlic, shallots and parsley leaves, nutmeg, salt and pepper.",
+        "Fill the bird with the stuffing without packing it too tightly, then sew up the opening or close it with wooden skewers and tie the legs.",
+        "Put the bird in a large stockpot, cover with cold water, add the stock cube and bring slowly to the boil, skimming. Add the onions studded with the cloves, the thyme, bay leaves, parsley stalks, salt and pepper, then cover and simmer gently for 1 hour 15 minutes (allow 1 hour more for a true boiling hen).",
+        "Add the carrots, turnips, leeks tied in a bundle and celery, and cook for 15 minutes. Add the cabbage in wedges, blanched for 5 minutes, and the potatoes, then cook for a further 30 minutes.",
+        "Carve the bird, slice the stuffing and serve with the vegetables and a little broth. Serve straight away with kosher gherkins and mustard, and coarse salt."
+      ]
+    },
+    "boeuf-bourguignon-complet": {
+      "title": "Traditional beef bourguignon",
+      "steps": [
+        "Cut the beef chuck into large cubes, pat dry, salt and pepper. In a casserole, brown the bacon pieces with the butter and half the oil, remove them, then sear the beef on all sides and set aside.",
+        "In the same casserole, fry the sliced carrots, chopped shallots and crushed garlic for 5 minutes. Return the meat, sprinkle with the flour, add the tomato purée and stir for 2 minutes.",
+        "Pour in the red wine and 200 ml of water with the stock cube, return the bacon, add the thyme, bay leaves, parsley stalks and cloves. Cover and simmer very gently for 2 hours 30 minutes.",
+        "Meanwhile, brown the peeled small onions in a frying pan with the remaining oil and the sugar for 15 minutes, then the quartered mushrooms for 5 minutes. Add them to the casserole for the last 30 minutes.",
+        "Peel the potatoes and boil them in salted water for 25 minutes.",
+        "Sprinkle with chopped parsley leaves and serve with the potatoes and baguette."
+      ]
+    },
+    "boeuf-bourguignon-halal": {
+      "title": "Halal beef bourguignon with smoked turkey",
+      "steps": [
+        "Choose beef, smoked turkey and stock cubes certified halal. Cut the beef chuck into large cubes, pat dry, salt and pepper. Brown the smoked turkey with the butter and half the oil, remove it, then sear the halal beef on all sides and set aside.",
+        "In the same casserole, fry the sliced carrots, chopped shallots and crushed garlic for 5 minutes. Return the meat, sprinkle with the flour, add the tomato purée and stir for 2 minutes.",
+        "Pour in 800 ml of water with the stock cubes and the lemon juice, return the smoked turkey, add the thyme, bay leaves, parsley stalks and cloves. Cover and simmer very gently for 2 hours 30 minutes.",
+        "Meanwhile, brown the peeled small onions in a frying pan with the remaining oil and the sugar for 15 minutes, then the quartered mushrooms for 5 minutes. Add them to the casserole for the last 30 minutes.",
+        "Peel the potatoes and boil them in salted water for 25 minutes.",
+        "Sprinkle with chopped parsley leaves and serve with the potatoes and baguette."
+      ]
+    },
+    "boeuf-bourguignon-casher": {
+      "title": "Kosher beef bourguignon with red wine",
+      "steps": [
+        "Choose beef chuck, smoked turkey, duck fat, red wine and a pareve stock cube with a kosher label. Cut the beef into large cubes, pat dry, salt and pepper. Brown the smoked turkey with the duck fat and half the oil, remove it, then sear the beef and set aside.",
+        "In the same casserole, fry the sliced carrots, chopped shallots and crushed garlic for 5 minutes. Return the meat, sprinkle with the flour, add the tomato purée and stir for 2 minutes.",
+        "Pour in the kosher red wine and 200 ml of water with the stock cube, return the smoked turkey, add the thyme, bay leaves, parsley stalks and cloves. Cover and simmer very gently for 2 hours 30 minutes.",
+        "Meanwhile, brown the peeled small onions in a frying pan with the remaining oil and the sugar for 15 minutes, then the quartered mushrooms for 5 minutes. Add them to the casserole for the last 30 minutes.",
+        "Peel the potatoes and boil them in salted water for 25 minutes.",
+        "Sprinkle with chopped parsley leaves and serve with the potatoes and a certified kosher pareve baguette."
+      ]
+    },
+    "moussaka-complete": {
+      "title": "Traditional moussaka with all the trimmings",
+      "steps": [
+        "Cut the aubergines into 1 cm rounds, sprinkle them with some of the salt and leave to drain for 30 minutes, then rinse and pat dry. Peel the potatoes and slice them into 5 mm rounds.",
+        "Preheat the oven to 220 °C. Spread the aubergines and potatoes over two baking trays, brush with most of the olive oil, season with salt and pepper and roast for 25 minutes, turning halfway. Then lower the oven to 180 °C.",
+        "Heat the remaining olive oil, soften the chopped onion for 5 minutes, then add the garlic, minced lamb and minced beef and brown for 8 minutes. Stir in the tomato purée, red wine, chopped tomatoes, sugar, cinnamon, allspice, oregano, bay leaves, salt and pepper and simmer for 30 minutes. Remove the bay leaves and add half the parsley.",
+        "Melt the butter in a saucepan, add the flour and cook for 2 minutes. Gradually whisk in the milk and let it thicken for 8 minutes. Off the heat, add the nutmeg, parmesan, salt and pepper, then the beaten eggs.",
+        "Sprinkle a large gratin dish with breadcrumbs, lay in the potatoes, then half the aubergines, all the meat sauce and the rest of the aubergines. Cover with the béchamel, scatter over the pecorino and bake for 45 minutes at 180 °C, until the top is deep golden.",
+        "Take the moussaka out of the oven and let it rest for 20 minutes so that it holds its shape when cut. Scatter over the remaining parsley, add some pepper and serve in generous portions."
+      ]
+    },
+    "moussaka-halal": {
+      "title": "Halal moussaka with all the trimmings",
+      "steps": [
+        "Cut the aubergines into 1 cm rounds, sprinkle them with some of the salt and leave to drain for 30 minutes, then rinse and pat dry. Peel the potatoes and slice them into 5 mm rounds.",
+        "Preheat the oven to 220 °C. Spread the aubergines and potatoes over two baking trays, brush with most of the olive oil, season with salt and pepper and roast for 25 minutes, turning halfway. Then lower the oven to 180 °C.",
+        "Heat the remaining olive oil, soften the chopped onion for 5 minutes, then add the garlic, halal minced lamb and halal minced beef and brown for 8 minutes. Stir in the tomato purée, the halal stock cube dissolved in 150 ml of water, the lemon juice, chopped tomatoes, sugar, cinnamon, allspice, oregano, bay leaves, salt and pepper and simmer for 30 minutes. Remove the bay leaves and add half the parsley.",
+        "Melt the butter in a saucepan, add the flour and cook for 2 minutes. Gradually whisk in the milk and let it thicken for 8 minutes. Off the heat, add the nutmeg, parmesan, salt and pepper, then the beaten eggs.",
+        "Sprinkle a large gratin dish with breadcrumbs, lay in the potatoes, then half the aubergines, all the meat sauce and the rest of the aubergines. Cover with the béchamel, scatter over the pecorino and bake for 45 minutes at 180 °C, until the top is deep golden. Choose parmesan and pecorino made without non-halal animal rennet.",
+        "Take the moussaka out of the oven and let it rest for 20 minutes so that it holds its shape when cut. Scatter over the remaining parsley, add some pepper and serve in generous portions."
+      ]
+    },
+    "moussaka-casher": {
+      "title": "Kosher moussaka with all the trimmings",
+      "steps": [
+        "Cut the aubergines into 1 cm rounds, sprinkle them with some of the salt and leave to drain for 30 minutes, then rinse and pat dry. Peel the potatoes and slice them into 5 mm rounds.",
+        "Preheat the oven to 220 °C. Spread the aubergines and potatoes over two baking trays, brush with most of the olive oil, season with salt and pepper and roast for 25 minutes, turning halfway. Then lower the oven to 180 °C.",
+        "Heat the remaining olive oil, soften the chopped onion for 5 minutes, then add the garlic and kosher-certified minced lamb shoulder and beef chuck and brown for 8 minutes. Stir in the tomato purée, kosher red wine, chopped tomatoes, sugar, cinnamon, allspice, oregano, bay leaves, salt and pepper and simmer for 30 minutes. Remove the bay leaves and add half the parsley.",
+        "Heat the sunflower oil, add the flour and cook for 2 minutes. Gradually whisk in the unsweetened soya drink and let it thicken for 8 minutes. Off the heat, add the nutmeg, salt and pepper, then the beaten eggs.",
+        "Sprinkle a large gratin dish with half the kosher breadcrumbs, lay in the potatoes, then half the aubergines, all the meat sauce and the rest of the aubergines. Cover with the white sauce, scatter over the remaining breadcrumbs and bake for 45 minutes at 180 °C, until the top is deep golden.",
+        "Take the moussaka out of the oven and let it rest for 20 minutes so that it holds its shape when cut. Scatter over the remaining parsley, add some pepper and serve in generous portions."
+      ]
+    },
+    "aligot-saucisse-complet": {
+      "title": "Traditional aligot and sausage with all the trimmings",
+      "steps": [
+        "Peel the potatoes, cut them into large chunks and cook for 25 minutes in a pan of cold salted water with the bay leaves, until they mash easily.",
+        "Brown the pork sausages for 10 minutes in a sauté pan with a drizzle of sunflower oil, then set aside. In the same pan, soften the sliced onions and shallot for 10 minutes with the thyme, deglaze with the white wine, return the sausages, season with salt and pepper and cook covered for 15 minutes.",
+        "Wash and spin the lettuce. Whisk the mustard with the lemon juice, salt, pepper and sunflower oil, then add the chopped chives and parsley.",
+        "Drain the potatoes, discard the bay leaves and put them through a ricer back into the pan. Over a low heat, work in the butter, the warmed crème fraîche and the crushed garlic until the mash is very smooth.",
+        "Add the fresh Aubrac tomme in thin slivers, still over a low heat, and beat vigorously with a wooden spoon for 8 to 10 minutes, lifting the aligot, until it stretches into a long elastic ribbon.",
+        "Toss the lettuce with the vinaigrette. Serve the aligot at once, while stretchy, with the sausages, onions and their juices, a grind of pepper and the salad alongside."
+      ]
+    },
+    "aligot-halal": {
+      "title": "Halal aligot with poultry sausages and all the trimmings",
+      "steps": [
+        "Peel the potatoes, cut them into large chunks and cook for 25 minutes in a pan of cold salted water with the bay leaves, until they mash easily.",
+        "Brown the halal poultry sausages for 8 minutes in a sauté pan with a drizzle of sunflower oil, then set aside. In the same pan, soften the sliced onions and shallot for 10 minutes with the thyme, pour in the halal stock cube dissolved in 150 ml of water, return the sausages, season with salt and pepper and cook covered for 15 minutes.",
+        "Wash and spin the lettuce. Whisk the mustard with the lemon juice, salt, pepper and sunflower oil, then add the chopped chives and parsley.",
+        "Drain the potatoes, discard the bay leaves and put them through a ricer back into the pan. Over a low heat, work in the butter, the warmed crème fraîche and the crushed garlic until the mash is very smooth.",
+        "Add the fresh Aubrac tomme in thin slivers, still over a low heat, and beat vigorously with a wooden spoon for 8 to 10 minutes, lifting the aligot, until it stretches into a long elastic ribbon. Choose a fresh tomme made without non-halal animal rennet. Use a halal-certified mustard too.",
+        "Toss the lettuce with the vinaigrette. Serve the aligot at once, while stretchy, with the halal sausages, onions and their juices, a grind of pepper and the salad alongside."
+      ]
+    },
+    "aligot-casher": {
+      "title": "Kosher aligot with mushrooms and roasted vegetables",
+      "steps": [
+        "Peel the potatoes, cut them into large chunks and cook for 25 minutes in a pan of cold salted water with the bay leaves, until they mash easily.",
+        "Preheat the oven to 220 °C. Cut the carrots and parsnips into batons and the onions and shallot into wedges, coat with half the olive oil, the thyme, rosemary, salt and pepper and roast for 30 minutes. Meanwhile, sauté the sliced mushrooms for 10 minutes in the rest of the oil with a chopped garlic clove.",
+        "Wash and spin the lettuce. Whisk the mustard with the lemon juice, salt, pepper and sunflower oil, then add the chopped chives and parsley.",
+        "Drain the potatoes, discard the bay leaves and put them through a ricer back into the pan. Over a low heat, work in the butter, the warmed crème fraîche and the crushed garlic until the mash is very smooth.",
+        "Add the fresh Aubrac tomme in thin slivers, still over a low heat, and beat vigorously with a wooden spoon for 8 to 10 minutes, lifting the aligot, until it stretches into a long elastic ribbon. Choose kosher-certified tomme, butter and crème fraîche.",
+        "Toss the lettuce with the vinaigrette. Serve the aligot at once with the mushrooms and roasted vegetables, with a grind of pepper. Choose kosher-certified mustard and oil."
+      ]
+    },
+    "cassoulet-complet": {
+      "title": "Traditional cassoulet with all the meats",
+      "steps": [
+        "Season the duck legs, pork shoulder and pork belly cut into large cubes with salt and pepper. Brown them with the sausage in the duck fat, in batches, in a large casserole, then fry the bacon bits. Set the meats aside.",
+        "Peel the onion and stud it with the cloves. Finely slice the celery, cut the carrots into rounds and crush the garlic. Tie a bouquet garni with the bay leaves, thyme and parsley stalks. Fry the carrots, celery and garlic for 5 minutes in the fat left in the casserole, then add the diced tomatoes and tomato paste.",
+        "Add the pork rind cut into strips. Return all the meats with the bouquet garni and studded onion, pour in the stock cube dissolved in 750 ml of hot water and simmer, covered, for 1 hour.",
+        "Remove the bouquet garni and the studded onion. Drain and rinse the white beans, fold them gently into the meats and juices, simmer for 15 minutes over low heat, then taste and adjust the salt and pepper.",
+        "Preheat the oven to 160 °C. Pour everything into a large earthenware dish with the meats buried under the beans, sprinkle with breadcrumbs and bake for 1 hour 30. Push the crust down 2 or 3 times with the back of a spoon so the juices soak into it.",
+        "Leave to rest for 10 minutes out of the oven, scatter with the chopped parsley leaves and serve piping hot in the dish, with a twist of pepper."
+      ]
+    },
+    "cassoulet-halal": {
+      "title": "Halal cassoulet with duck, lamb and poultry sausages",
+      "steps": [
+        "Choose halal meats and fat throughout. Season the duck legs and the lamb shoulder cut into large cubes with salt and pepper. Brown them with the poultry sausages in the duck fat, in batches, in a large casserole, then fry the diced smoked turkey. Set the meats aside.",
+        "Peel the onion and stud it with the cloves. Finely slice the celery, cut the carrots into rounds and crush the garlic. Tie a bouquet garni with the bay leaves, thyme and parsley stalks. Fry the carrots, celery and garlic for 5 minutes in the fat left in the casserole, then add the diced tomatoes and tomato paste.",
+        "Return all the meats with the bouquet garni and studded onion, pour in the halal stock cube dissolved in 750 ml of hot water and the lemon juice, then simmer, covered, for 1 hour.",
+        "Remove the bouquet garni and the studded onion. Drain and rinse the white beans, fold them gently into the meats and juices, simmer for 15 minutes over low heat, then taste and adjust the salt and pepper.",
+        "Preheat the oven to 160 °C. Pour everything into a large earthenware dish with the meats buried under the beans, sprinkle with breadcrumbs and bake for 1 hour 30. Push the crust down 2 or 3 times with the back of a spoon so the juices soak into it.",
+        "Leave to rest for 10 minutes out of the oven, scatter with the chopped parsley leaves and serve piping hot in the dish, with a twist of pepper."
+      ]
+    },
+    "cassoulet-casher": {
+      "title": "Kosher cassoulet with duck, beef and poultry sausages",
+      "steps": [
+        "Choose meats, fat, stock cube, beans, tomato paste and breadcrumbs with a kosher label. Season the duck legs and the beef chuck cut into large cubes with salt, pepper and paprika. Brown them with the poultry sausages in the duck fat, in batches, in a large casserole, then fry the diced smoked turkey. Set the meats aside.",
+        "Peel the onion and stud it with the cloves. Finely slice the celery, cut the carrots into rounds and crush the garlic. Tie a bouquet garni with the bay leaves, thyme and parsley stalks. Fry the carrots, celery and garlic for 5 minutes in the fat left in the casserole, then add the diced tomatoes and tomato paste.",
+        "Return all the meats with the bouquet garni and studded onion, pour in the stock cube dissolved in 850 ml of hot water and simmer, covered, for 1 hour 30, until the beef is tender.",
+        "Remove the bouquet garni and the studded onion. Drain and rinse the white beans, fold them gently into the meats and juices, simmer for 15 minutes over low heat, then taste and adjust the salt and pepper.",
+        "Preheat the oven to 160 °C. Pour everything into a large earthenware dish with the meats buried under the beans, sprinkle with breadcrumbs and bake for 1 hour 30. Push the crust down 2 or 3 times with the back of a spoon so the juices soak into it.",
+        "Leave to rest for 10 minutes out of the oven, scatter with the chopped parsley leaves and serve piping hot in the dish, with a twist of pepper."
+      ]
+    },
+    "couscous-royal": {
+      "title": "Royal couscous with all the meats and vegetables",
+      "steps": [
+        "Choose the meats, merguez included, halal or kosher as needed. Slice the onions and garlic, dice the tomato, cut the carrots, turnips, courgettes and squash into large pieces and the celery into lengths.",
+        "In a large pot, brown the lamb in large cubes and the chicken for 10 minutes in 3 tablespoons of olive oil with the onions, garlic, ras el hanout, turmeric, ginger, salt and pepper.",
+        "Add the tomato, tomato paste, celery and the tied bunch of coriander, cover with 1.5 litres of water and simmer, covered, for 45 minutes.",
+        "Add the carrots and turnips and cook for 10 minutes, then add the courgettes, squash and drained chickpeas and cook for a further 20 minutes over low heat.",
+        "Mix the minced beef with the egg, chopped parsley, cumin, paprika, salt and pepper, shape into meatballs and brown them in 1 tablespoon of oil with the merguez, in a pan or under the grill, until cooked through.",
+        "Pour an equal volume of salted boiling water and 2 tablespoons of olive oil over the semolina, cover for 5 minutes, then fluff. Plump the raisins in a little broth and serve the semolina, vegetables and meats with the harissa thinned with a ladle of broth."
+      ]
+    },
+    "pierrade-complete": {
+      "title": "Complete table grill with three meats and three sauces",
+      "steps": [
+        "Choose meats, mustard, capers and gherkins halal or kosher as needed. Very thinly slice the rib-eye, chicken and duck breast with its fat removed, arrange them separately on plates, sprinkle with thyme and pepper and keep chilled.",
+        "Boil the potatoes for 20 minutes in salted water and halve them. Slice the mushrooms, courgette, pepper and red onion, wash the cherry tomatoes and lettuce, then toss the vegetables in 1 tablespoon of olive oil.",
+        "Garlic sauce: whisk the egg yolk with the mustard, crushed garlic and a pinch of salt, then pour in the sunflower oil in a thin stream, whisking until thick. Add half of the lemon juice and keep chilled.",
+        "Green sauce: chop the parsley, chives, shallot and capers, then mix with 3 tablespoons of olive oil, a quarter of the lemon juice, salt and pepper.",
+        "Red sauce: mix the tomato paste with the honey, paprika, Espelette pepper, the remaining lemon juice, 4 tablespoons of water and a pinch of salt.",
+        "Heat the grill stone well in the middle of the table. Sear the meats for 1 to 2 minutes a side, cooking the chicken right through, and the vegetables and potatoes for a few minutes. Salt as they come off the stone and serve with the three sauces, gherkins and lettuce."
       ]
     }
   },
@@ -8842,6 +9125,8 @@
     "jus-raisin": "Grape juice",
     "boisson-riz": "Rice drink",
     "compote-pommes": "Unsweetened applesauce",
-    "levure-nutritionnelle": "Nutritional yeast"
+    "levure-nutritionnelle": "Nutritional yeast",
+    "couenne-porc": "Pork rind",
+    "merguez-boeuf": "All-beef merguez"
   }
 }

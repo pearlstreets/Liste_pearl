@@ -7887,5 +7887,33 @@
    "label": "pot"
   },
   "pantry": true
+ },
+ "couenne-porc": {
+  "emoji": "🥓",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "porc"
+  ]
+ },
+ "merguez-boeuf": {
+  "emoji": "🌭",
+  "aisle": "viandes-poissons",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 300,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "sulfites"
+  ]
  }
 }

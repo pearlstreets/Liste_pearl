@@ -153,7 +153,7 @@ function derivesAllergene(racine) {
 }
 
 // Doutes par cle d'ingredient (tags seulement, jamais la colonne alg ni les fiches).
-const CHARCUTERIES_CLES = ['jambon-blanc', 'jambon-cru', 'lardons', 'bacon', 'chorizo', 'guanciale', 'merguez', 'saucisse', 'saucisse-fumee', 'chipolata', 'petit-sale', 'boudin-noir', 'dinde-jambon', 'boeuf-seche', 'rosette', 'dinde-fumee', 'saucisse-volaille'];
+const CHARCUTERIES_CLES = ['jambon-blanc', 'jambon-cru', 'lardons', 'bacon', 'chorizo', 'guanciale', 'merguez', 'saucisse', 'saucisse-fumee', 'chipolata', 'petit-sale', 'boudin-noir', 'dinde-jambon', 'boeuf-seche', 'rosette', 'dinde-fumee', 'saucisse-volaille', 'merguez-boeuf'];
 const DOUTES_CLES = {
   gnocchi: ['oeuf'], // gnocchis du commerce souvent aux oeufs
   nouilles: ['oeuf'], // nouilles aux oeufs frequentes

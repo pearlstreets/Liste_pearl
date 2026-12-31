@@ -8191,7 +8191,7 @@
       "title": "Halalraclette med kalkonskinka och lufttorkat nötkött",
       "steps": [
         "Tvätta potatisen utan att skala den, lägg den i en stor kastrull med kallt vatten och saltet och koka i 25 minuter från det att vattnet kokar, tills en knivspets lätt glider in.",
-        "Skär osten i 5 mm tjocka skivor. Lägg upp halalkalkonskinkan i rullar på ett stort fat, tillsammans med det lufttorkade halalnötköttet i tunna skivor.",
+        "Skär osten i 5 mm tjocka skivor. Lägg upp halalkalkonskinkan i rullar på ett stort fat, tillsammans med det lufttorkade halalnötköttet i tunna skivor. Välj en racletteost utan animalisk löpe som inte är halal.",
         "Skiva löken och champinjonerna tunt, skär tomaterna i skivor och finhacka gräslöken och persiljan. Låt cornichonerna och syltlöken rinna av.",
         "Blanda salladen med olivoljan, citronsaften och lite peppar. Förvärm raclettejärnet i 10 minuter och håll potatisen varm i en kökshandduk.",
         "Lägg vid bordet en skiva ost i varje liten panna med lite lök, champinjoner eller tomat och låt smälta under grillen i 3 till 5 minuter, tills osten bubblar.",
@@ -8207,6 +8207,289 @@
         "Skiva rödlöken tunt, skär tomaterna i skivor, finhacka gräslöken och persiljan och låt koshermärkta cornichoner och syltlök rinna av.",
         "Blanda salladen med olivoljan, citronsaften och lite peppar. Förvärm raclettejärnet i 10 minuter och håll potatisen varm i en kökshandduk.",
         "Smält vid bordet en skiva ost per liten panna under grillen i 3 till 5 minuter. Dela potatisen, låt osten rinna över, strö över örterna och peppar och ät med grönsakerna, äggen, inläggningarna och salladen."
+      ]
+    },
+    "tartiflette-complete": {
+      "title": "Traditionell tartiflette med alla tillbehör",
+      "steps": [
+        "Lägg den oskalade potatisen i en kastrull med kallt vatten, salt och lagerblad, koka upp och koka i 15 minuter: den ska fortfarande vara lite fast. Häll av, skala och skär i tjocka skivor.",
+        "Smält smöret i en stor stekpanna och stek lardonerna med den skivade löken och schalottenlöken i 10 minuter. Tillsätt en hackad vitlöksklyfta på slutet.",
+        "Häll på det vita vinet, tillsätt timjan och låt koka in nästan helt. Smaksätt med peppar och riven muskot.",
+        "Sätt ugnen på 200 °C. Gnid en stor form med den andra vitlöksklyftan, varva potatis och lökblandning, häll över crème fraichen och lägg på reblochonen, delad på mitten på tvären, med skorpan uppåt.",
+        "Grädda i 25 minuter i 200 °C, tills osten har smält, skorpan är gyllene och grädden bubblar i kanterna. Låt vila 5 minuter före servering.",
+        "Vispa ihop senap, vinäger, solrosolja, lite salt och peppar, blanda med grönsalladen och klippt gräslök och servera tartifletten rykande varm med cornichoner."
+      ]
+    },
+    "tartiflette-halal": {
+      "title": "Halaltartiflette med rökt kalkon",
+      "steps": [
+        "Lägg den oskalade potatisen i en kastrull med kallt vatten, salt och lagerblad, koka upp och koka i 15 minuter: den ska fortfarande vara lite fast. Häll av, skala och skär i tjocka skivor.",
+        "Smält smöret i en stor stekpanna och stek den halalslaktade rökta kalkonen med den skivade löken och schalottenlöken i 10 minuter. Tillsätt en hackad vitlöksklyfta på slutet.",
+        "Lös upp den halva halalbuljongtärningen i 100 ml hett vatten, häll i pannan med saften av en halv citron och timjan och låt koka in nästan helt. Smaksätt med peppar och riven muskot.",
+        "Sätt ugnen på 200 °C. Gnid en stor form med den andra vitlöksklyftan, varva potatis och lökblandning, häll över crème fraichen och lägg på den delade reblochonen med skorpan uppåt, vald utan animalisk löpe som inte är halal.",
+        "Grädda i 25 minuter i 200 °C, tills osten har smält, skorpan är gyllene och grädden bubblar i kanterna. Låt vila 5 minuter före servering.",
+        "Vispa ihop halalsenapen, saften från den andra citronhalvan, solrosoljan, lite salt och peppar, blanda med grönsalladen och klippt gräslök och servera tartifletten rykande varm med cornichoner."
+      ]
+    },
+    "tartiflette-casher": {
+      "title": "Koschertartiflette med champinjoner och purjolök",
+      "steps": [
+        "Lägg den oskalade potatisen i en kastrull med kallt vatten, salt och lagerblad, koka upp och koka i 15 minuter: den ska fortfarande vara lite fast. Häll av, skala och skär i tjocka skivor.",
+        "Skölj purjolöken noga och skiva den. Smält det koschra smöret i en stor stekpanna, fräs lök, schalottenlök och purjo i 7 minuter och sedan de skivade champinjonerna i 8 minuter. Tillsätt en hackad vitlöksklyfta och hackad persilja.",
+        "Häll på det koschra vita vinet, tillsätt timjan och låt koka in nästan helt. Salta lätt, peppra och riv i muskot.",
+        "Sätt ugnen på 200 °C. Gnid en stor form med den andra vitlöksklyftan, varva potatis och grönsaker, häll över den koschra crème fraichen och lägg på den delade, koschercertifierade reblochonen med skorpan uppåt.",
+        "Grädda i 25 minuter i 200 °C, tills osten har smält, skorpan är gyllene och grädden bubblar i kanterna. Låt vila 5 minuter före servering.",
+        "Vispa ihop senap, vinäger och solrosolja med lite salt och peppar, blanda med den väl sköljda grönsalladen och klippt gräslök och servera med cornichoner; välj koshermärkt senap, vinäger och cornichoner."
+      ]
+    },
+    "quiche-lorraine-halal": {
+      "title": "Halal quiche lorraine med rökt kalkon",
+      "steps": [
+        "Sätt ugnen på 180 °C. Smörj en form, kavla ut halalpajdegen på mjölat bord, klä formen, nagga botten och förgrädda i 10 minuter.",
+        "Bryn den rökta halalkalkonen i 5 minuter i en panna med resten av smöret och låt rinna av på hushållspapper.",
+        "Vispa ihop äggen med crème fraichen och mjölken i en skål och smaksätt med muskot, salt och peppar.",
+        "Fördela kalkonen över den förgräddade botten och häll försiktigt i äggstanningen upp till kanten.",
+        "Grädda i 35 minuter, tills pajen har pöst, är gyllene och mitten har stannat. Låt svalna 5 minuter innan du skär den.",
+        "Hacka schalottenlöken, blanda med halalsenap, citronsaft, solrosolja, lite salt och peppar och vänd ner grönsalladen och klippt gräslök. Servera till pajen."
+      ]
+    },
+    "quiche-lorraine-casher": {
+      "title": "Koscher quiche lorraine med purjolök och champinjoner",
+      "steps": [
+        "Välj koshermärkt pajdeg, smör, mjölk, grädde och gruyère. Sätt ugnen på 180 °C, smörj en form, kavla ut degen på mjölat bord, klä formen, nagga botten och förgrädda i 10 minuter.",
+        "Skölj purjolöken noga, strimla den med schalottenlöken och låt mjukna i 12 minuter på svag värme i hälften av smöret.",
+        "Bryn de skivade champinjonerna i en annan panna i 8 minuter med resten av smöret, hackad vitlök och timjan och tillsätt hackad persilja.",
+        "Vispa ihop äggen med crème fraichen och mjölken i en skål och smaksätt med muskot, salt och peppar.",
+        "Bred ut purjo och champinjoner på den förgräddade botten, strö över riven gruyère, häll i äggstanningen och grädda i 35 minuter, tills pajen är gyllene och fast i mitten.",
+        "Vispa ihop koshermärkt senap, vinäger och solrosolja med lite salt och peppar, blanda med den väl sköljda grönsalladen och klippt gräslök och servera till den ljumma pajen."
+      ]
+    },
+    "choucroute-complete": {
+      "title": "Traditionell alsacisk surkål med kött",
+      "steps": [
+        "Lägg det rimmade fläsket och fläsklägget i kallt vatten i 1 timme. Skölj under tiden den råa surkålen två gånger och krama ur den, skiva löken, krossa vitlöken och skala potatisen.",
+        "Smält isterflottet i en stor gryta och fräs bacontärningarna med lök och vitlök i 10 minuter utan att bryna dem för mycket.",
+        "Lägg i hälften av surkålen, enbär, kryddnejlika, lagerblad, timjan, kummin, koriander och peppar, sedan lägget, det rimmade fläsket och sidfläsket. Täck med resten, häll på vitt vin och buljong löst i 200 ml vatten och låt sjuda under lock i 1,5 timme.",
+        "Tryck ner potatisen och de rökta korvarna i surkålen, lägg på lock och koka i 30 minuter till.",
+        "Sjud de färska korvarna i 20 minuter i vatten som nästan kokar, utan att koka upp så att de inte spricker.",
+        "Lägg upp surkålen som en kulle på ett stort varmt fat, placera köttet, korvarna och potatisen runt om, smaka av och salta bara vid behov. Servera med senapen och pepparroten."
+      ]
+    },
+    "choucroute-halal": {
+      "title": "Komplett halal surkål med kött",
+      "steps": [
+        "Skölj den råa surkålen två gånger i kallt vatten, låt den rinna av och krama ur den med händerna. Skiva löken, krossa vitlöken och skala potatisen.",
+        "Välj halalcertifierat nötkött, kyckling, rökt kalkon, fågelkorvar, buljong och senap. Hetta upp solrosoljan i en gryta, bryn kycklingklubborna och stora bitar nötkött i 10 minuter, ställ åt sidan i kylen och fräs lök och vitlök i 5 minuter.",
+        "Lägg i hälften av surkålen, äppeltärningarna, enbär, kryddnejlika, lagerblad, timjan, kummin, koriander, peppar och nötköttet. Täck med resten, häll på buljongtärningarna lösta i 500 ml vatten och citronsaften och sjud under lock i 1 timme och 15 minuter.",
+        "Stick ner kycklingklubborna i surkålen, lägg potatisen och den rökta kalkonen ovanpå, lägg på lock och koka i 45 minuter till.",
+        "Sjud fågelkorvarna i 20 minuter i en kastrull med vatten som nästan kokar, utan att koka upp så att de inte spricker.",
+        "Lägg upp surkålen som en kulle på ett stort varmt fat, placera köttet, fågelkorvarna och potatisen runt om, smaka av och salta bara vid behov. Servera med senapen och pepparroten."
+      ]
+    },
+    "choucroute-casher": {
+      "title": "Komplett koscher surkål med kött",
+      "steps": [
+        "Skölj den råa surkålen två gånger i kallt vatten, låt den rinna av och krama ur den med händerna. Skiva löken, krossa vitlöken och skala potatisen.",
+        "Välj koschermärkt nötkött, pastrami, rökt kalkon, fågelkorvar, ankfett, vin, buljong och senap. Bryn stora bitar högrev i fettet i en gryta i 10 minuter, lägg åt sidan och fräs lök och vitlök i 5 minuter.",
+        "Lägg i hälften av surkålen, enbär, kryddnejlika, lagerblad, timjan, kummin, koriander, peppar och nötköttet. Täck med resten, häll på vitt vin och buljong löst i 200 ml vatten och sjud under lock i 1,5 timme.",
+        "Lägg potatisen och den rökta kalkonen på surkålen, lägg på lock och koka i 20 minuter. Lägg i skivad pastrami och värm under lock i 10 minuter till.",
+        "Sjud fågelkorvarna i 20 minuter i en kastrull med vatten som nästan kokar, utan att koka upp så att de inte spricker.",
+        "Lägg upp surkålen som en kulle på ett stort varmt fat, placera köttet, fågelkorvarna och potatisen runt om, smaka av och salta bara vid behov. Servera med senapen och pepparroten."
+      ]
+    },
+    "pot-au-feu-complet": {
+      "title": "Komplett traditionell fransk pot-au-feu",
+      "steps": [
+        "Välj halal eller koscher kött efter behov. Lägg högrev, revbensspjäll av nöt och oxkind i en stor gryta, täck med cirka 4 liter kallt vatten, koka upp och skumma i 15 minuter.",
+        "Stick kryddnejlikorna i löken och bind ihop persilja, timjan och lagerblad till en bukett. Lägg i dem med vitlök, grovt salt och peppar och låt sjuda sakta under lock i 2 timmar.",
+        "Skala morötterna, rovorna, palsternackorna och rotsellerin, skölj purjolöken och bind ihop den med blekselleri, klyfta kålen och förväll den i 5 minuter i kokande vatten.",
+        "Lägg ner morötter, rovor, palsternackor, rotselleri, blekselleri, purjolök och kål i buljongen med köttet och låt sjuda sakta i 1 timme till.",
+        "Koka den skalade potatisen i 25 minuter i en kastrull med en del av buljongen. Sjud märgbenen i 20 minuter i den heta buljongen och rosta skivorna lantbröd.",
+        "Servera först den silade buljongen, sedan märgen på det rostade brödet med en nypa salt. Duka fram kött och grönsaker på ett stort fat med senap, cornichoner och pepparrot."
+      ]
+    },
+    "poule-au-pot-complete": {
+      "title": "Traditionell poule au pot (fylld höna i gryta)",
+      "steps": [
+        "Blötlägg det smulade formbrödet i mjölken. Finhacka lufttorkad skinka, kycklinglever, vitlök, schalottenlök och persiljeblad och blanda med det urkramade brödet, ägget, muskot, salt och peppar.",
+        "Fyll fågeln utan att packa för hårt, sy ihop öppningen eller fäst den med träspett och bind ihop benen.",
+        "Lägg fågeln i en stor gryta, täck med kallt vatten, tillsätt buljongtärningen och koka långsamt upp medan du skummar. Lägg i lökarna späckade med kryddnejlikor, timjan, lagerblad, persiljestjälkar, salt och peppar och låt sjuda under lock i 1 timme och 15 minuter (1 timme till för en riktig höna).",
+        "Lägg i morötterna, rovorna, purjolöken hopbunden till en knippa och sellerin och koka i 15 minuter. Lägg i kålen i klyftor, förvälld i 5 minuter, och potatisen och koka ytterligare 30 minuter.",
+        "Stycka fågeln, skiva fyllningen och lägg upp med grönsakerna och lite buljong. Servera genast med cornichoner, senap och grovt salt."
+      ]
+    },
+    "poule-au-pot-halal": {
+      "title": "Halal poule au pot med kalkonskinka",
+      "steps": [
+        "Välj fågel, lever, kalkonskinka och buljongtärning som är halalcertifierade. Blötlägg det smulade formbrödet i mjölken. Hacka kalkonskinka, lever, vitlök, schalottenlök och persiljeblad och blanda med det urkramade brödet, ägget, muskot, salt och peppar.",
+        "Fyll fågeln utan att packa för hårt, sy ihop öppningen eller fäst den med träspett och bind ihop benen.",
+        "Lägg fågeln i en stor gryta, täck med kallt vatten, tillsätt buljongtärningen och koka långsamt upp medan du skummar. Lägg i lökarna späckade med kryddnejlikor, timjan, lagerblad, persiljestjälkar, salt och peppar och låt sjuda under lock i 1 timme och 15 minuter (1 timme till för en riktig höna).",
+        "Lägg i morötterna, rovorna, purjolöken hopbunden till en knippa och sellerin och koka i 15 minuter. Lägg i kålen i klyftor, förvälld i 5 minuter, och potatisen och koka ytterligare 30 minuter.",
+        "Stycka halalfågeln, skiva fyllningen och lägg upp med grönsakerna och lite buljong. Servera genast med cornichoner, halalcertifierad senap och grovt salt."
+      ]
+    },
+    "poule-au-pot-casher": {
+      "title": "Kosher poule au pot med nötfärsfyllning",
+      "steps": [
+        "Välj fågel, nötfärs, lantbröd och buljongtärning med koschermärkning (parve buljong). Blötlägg brödet i lite vatten och krama ur det. Blanda med nötfärsen, ägget, hackad vitlök, schalottenlök och persiljeblad, muskot, salt och peppar.",
+        "Fyll fågeln utan att packa för hårt, sy ihop öppningen eller fäst den med träspett och bind ihop benen.",
+        "Lägg fågeln i en stor gryta, täck med kallt vatten, tillsätt buljongtärningen och koka långsamt upp medan du skummar. Lägg i lökarna späckade med kryddnejlikor, timjan, lagerblad, persiljestjälkar, salt och peppar och låt sjuda under lock i 1 timme och 15 minuter (1 timme till för en riktig höna).",
+        "Lägg i morötterna, rovorna, purjolöken hopbunden till en knippa och sellerin och koka i 15 minuter. Lägg i kålen i klyftor, förvälld i 5 minuter, och potatisen och koka ytterligare 30 minuter.",
+        "Stycka fågeln, skiva fyllningen och lägg upp med grönsakerna och lite buljong. Servera genast med koschercertifierade cornichoner och senap samt grovt salt."
+      ]
+    },
+    "boeuf-bourguignon-complet": {
+      "title": "Traditionell boeuf bourguignon",
+      "steps": [
+        "Skär högrevet i stora tärningar, torka av, salta och peppra. Bryn fläsktärningarna i en gryta med smöret och hälften av oljan, ta upp dem, bryn sedan köttet runt om och ställ åt sidan.",
+        "Fräs morotsslantarna, den hackade schalottenlöken och den krossade vitlöken i samma gryta i 5 minuter. Lägg tillbaka köttet, pudra över mjölet, tillsätt tomatpurén och rör i 2 minuter.",
+        "Häll i rödvinet och 200 ml vatten med buljongtärningen, lägg tillbaka fläsket, tillsätt timjan, lagerblad, persiljestjälkar och kryddnejlikor. Låt småputtra under lock på mycket svag värme i 2 timmar och 30 minuter.",
+        "Bryn under tiden de skalade smålökarna i en stekpanna med resten av oljan och sockret i 15 minuter, och sedan champinjonerna i klyftor i 5 minuter. Lägg ner dem i grytan de sista 30 minuterna.",
+        "Skala potatisen och koka den i saltat vatten i 25 minuter.",
+        "Strö över hackade persiljeblad och servera med potatisen och baguetten."
+      ]
+    },
+    "boeuf-bourguignon-halal": {
+      "title": "Halal boeuf bourguignon med rökt kalkon",
+      "steps": [
+        "Välj nötkött, rökt kalkon och buljongtärningar som är halalcertifierade. Skär högrevet i stora tärningar, torka av, salta och peppra. Bryn kalkonen med smöret och hälften av oljan, ta upp den, bryn sedan halalköttet runt om och ställ åt sidan.",
+        "Fräs morotsslantarna, den hackade schalottenlöken och den krossade vitlöken i samma gryta i 5 minuter. Lägg tillbaka köttet, pudra över mjölet, tillsätt tomatpurén och rör i 2 minuter.",
+        "Häll i 800 ml vatten med buljongtärningarna och citronsaften, lägg tillbaka kalkonen, tillsätt timjan, lagerblad, persiljestjälkar och kryddnejlikor. Låt småputtra under lock på mycket svag värme i 2 timmar och 30 minuter.",
+        "Bryn under tiden de skalade smålökarna i en stekpanna med resten av oljan och sockret i 15 minuter, och sedan champinjonerna i klyftor i 5 minuter. Lägg ner dem i grytan de sista 30 minuterna.",
+        "Skala potatisen och koka den i saltat vatten i 25 minuter.",
+        "Strö över hackade persiljeblad och servera med potatisen och baguetten."
+      ]
+    },
+    "boeuf-bourguignon-casher": {
+      "title": "Kosher boeuf bourguignon med rödvin",
+      "steps": [
+        "Välj högrev, rökt kalkon, ankfett, rödvin och parve buljongtärning med koschermärkning. Skär köttet i stora tärningar, torka av, salta och peppra. Bryn kalkonen med ankfettet och hälften av oljan, ta upp den, bryn sedan köttet och ställ åt sidan.",
+        "Fräs morotsslantarna, den hackade schalottenlöken och den krossade vitlöken i samma gryta i 5 minuter. Lägg tillbaka köttet, pudra över mjölet, tillsätt tomatpurén och rör i 2 minuter.",
+        "Häll i det koschra rödvinet och 200 ml vatten med buljongtärningen, lägg tillbaka kalkonen, tillsätt timjan, lagerblad, persiljestjälkar och kryddnejlikor. Låt småputtra under lock på mycket svag värme i 2 timmar och 30 minuter.",
+        "Bryn under tiden de skalade smålökarna i en stekpanna med resten av oljan och sockret i 15 minuter, och sedan champinjonerna i klyftor i 5 minuter. Lägg ner dem i grytan de sista 30 minuterna.",
+        "Skala potatisen och koka den i saltat vatten i 25 minuter.",
+        "Strö över hackade persiljeblad och servera med potatisen och en koschercertifierad parve baguette."
+      ]
+    },
+    "moussaka-complete": {
+      "title": "Klassisk moussaka med allt",
+      "steps": [
+        "Skär auberginerna i centimetertjocka skivor, strö över en del av saltet och låt dem vätska ur i 30 minuter. Skölj och torka dem. Skala potatisen och skär den i 5 mm tjocka skivor.",
+        "Sätt ugnen på 220 °C. Bred ut aubergine och potatis på två plåtar, pensla med det mesta av olivoljan, salta, peppra och rosta i 25 minuter, vänd efter halva tiden. Sänk sedan ugnen till 180 °C.",
+        "Hetta upp resten av olivoljan, fräs den hackade löken i 5 minuter, tillsätt vitlök, lammfärs och nötfärs och bryn i 8 minuter. Rör ner tomatpuré, rödvin, krossade tomater, socker, kanel, kryddpeppar, oregano, lagerblad, salt och peppar och låt sjuda i 30 minuter. Ta bort lagerbladen och tillsätt hälften av persiljan.",
+        "Smält smöret i en kastrull, tillsätt mjölet och fräs i 2 minuter. Vispa i mjölken lite i taget och låt tjockna i 8 minuter. Ta från värmen och rör ner muskot, parmesan, salt, peppar och sedan de uppvispade äggen.",
+        "Strö ströbröd i en stor ugnsform, lägg i potatisen, sedan hälften av auberginerna, all köttfärssås och resten av auberginerna. Bred över béchamelsåsen, strö över pecorino och grädda i 45 minuter i 180 °C tills ytan är gyllenbrun.",
+        "Ta ut moussakan ur ugnen och låt den vila i 20 minuter så att den håller ihop när den skärs. Strö över resten av persiljan, peppra och servera i rejäla bitar."
+      ]
+    },
+    "moussaka-halal": {
+      "title": "Halal moussaka med allt",
+      "steps": [
+        "Skär auberginerna i centimetertjocka skivor, strö över en del av saltet och låt dem vätska ur i 30 minuter. Skölj och torka dem. Skala potatisen och skär den i 5 mm tjocka skivor.",
+        "Sätt ugnen på 220 °C. Bred ut aubergine och potatis på två plåtar, pensla med det mesta av olivoljan, salta, peppra och rosta i 25 minuter, vänd efter halva tiden. Sänk sedan ugnen till 180 °C.",
+        "Hetta upp resten av olivoljan, fräs den hackade löken i 5 minuter, tillsätt vitlök samt halal lammfärs och nötfärs och bryn i 8 minuter. Rör ner tomatpuré, halal buljongtärning upplöst i 150 ml vatten, citronsaft, krossade tomater, socker, kanel, kryddpeppar, oregano, lagerblad, salt och peppar och låt sjuda i 30 minuter. Ta bort lagerbladen och tillsätt hälften av persiljan.",
+        "Smält smöret i en kastrull, tillsätt mjölet och fräs i 2 minuter. Vispa i mjölken lite i taget och låt tjockna i 8 minuter. Ta från värmen och rör ner muskot, parmesan, salt, peppar och sedan de uppvispade äggen.",
+        "Strö ströbröd i en stor ugnsform, lägg i potatisen, sedan hälften av auberginerna, all köttfärssås och resten av auberginerna. Bred över béchamelsåsen, strö över pecorino och grädda i 45 minuter i 180 °C tills ytan är gyllenbrun. Välj parmesan och pecorino utan animaliskt löpe som inte är halal.",
+        "Ta ut moussakan ur ugnen och låt den vila i 20 minuter så att den håller ihop när den skärs. Strö över resten av persiljan, peppra och servera i rejäla bitar."
+      ]
+    },
+    "moussaka-casher": {
+      "title": "Koscher moussaka med allt",
+      "steps": [
+        "Skär auberginerna i centimetertjocka skivor, strö över en del av saltet och låt dem vätska ur i 30 minuter. Skölj och torka dem. Skala potatisen och skär den i 5 mm tjocka skivor.",
+        "Sätt ugnen på 220 °C. Bred ut aubergine och potatis på två plåtar, pensla med det mesta av olivoljan, salta, peppra och rosta i 25 minuter, vänd efter halva tiden. Sänk sedan ugnen till 180 °C.",
+        "Hetta upp resten av olivoljan, fräs den hackade löken i 5 minuter, tillsätt vitlök och koschercertifierad färs av lammbog och nötbog och bryn i 8 minuter. Rör ner tomatpuré, koscher rödvin, krossade tomater, socker, kanel, kryddpeppar, oregano, lagerblad, salt och peppar och låt sjuda i 30 minuter. Ta bort lagerbladen och tillsätt hälften av persiljan.",
+        "Hetta upp solrosoljan, tillsätt mjölet och fräs i 2 minuter. Vispa i den osötade sojadrycken lite i taget och låt tjockna i 8 minuter. Ta från värmen och rör ner muskot, salt, peppar och sedan de uppvispade äggen.",
+        "Strö hälften av det koschra ströbrödet i en stor ugnsform, lägg i potatisen, sedan hälften av auberginerna, all köttfärssås och resten av auberginerna. Bred över den vita såsen, strö över resten av ströbrödet och grädda i 45 minuter i 180 °C tills ytan är gyllenbrun.",
+        "Ta ut moussakan ur ugnen och låt den vila i 20 minuter så att den håller ihop när den skärs. Strö över resten av persiljan, peppra och servera i rejäla bitar."
+      ]
+    },
+    "aligot-saucisse-complet": {
+      "title": "Klassisk aligot med korv och alla tillbehör",
+      "steps": [
+        "Skala potatisen, skär den i stora bitar och koka i 25 minuter i kallt saltat vatten med lagerbladen, tills den lätt går att mosa.",
+        "Bryn fläskkorvarna i 10 minuter i en traktörpanna med lite solrosolja och lägg dem åt sidan. Fräs skivad lök och schalottenlök med timjan i samma panna i 10 minuter, slå i det vita vinet, lägg tillbaka korvarna, salta, peppra och sjud under lock i 15 minuter.",
+        "Skölj och slunga salladen. Vispa senapen med citronsaft, salt, peppar och solrosolja och rör ner hackad gräslök och persilja.",
+        "Häll av potatisen, ta bort lagerbladen och pressa den tillbaka i kastrullen. Arbeta på låg värme ner smör, uppvärmd crème fraîche och pressad vitlök till ett mycket slätt mos.",
+        "Tillsätt färsk Aubrac-tomme i tunna skivor, fortfarande på låg värme, och arbeta kraftigt med en träslev i 8 till 10 minuter medan du lyfter smeten, tills den drar långa elastiska band.",
+        "Blanda salladen med vinägretten. Servera aligoten genast, medan den drar trådar, med korvarna, löken och spadet, lite peppar och salladen vid sidan."
+      ]
+    },
+    "aligot-halal": {
+      "title": "Halal aligot med fågelkorv och alla tillbehör",
+      "steps": [
+        "Skala potatisen, skär den i stora bitar och koka i 25 minuter i kallt saltat vatten med lagerbladen, tills den lätt går att mosa.",
+        "Bryn de halal fågelkorvarna i 8 minuter i en traktörpanna med lite solrosolja och lägg dem åt sidan. Fräs skivad lök och schalottenlök med timjan i samma panna i 10 minuter, häll i halal buljongtärningen upplöst i 150 ml vatten, lägg tillbaka korvarna, salta, peppra och sjud under lock i 15 minuter.",
+        "Skölj och slunga salladen. Vispa senapen med citronsaft, salt, peppar och solrosolja och rör ner hackad gräslök och persilja.",
+        "Häll av potatisen, ta bort lagerbladen och pressa den tillbaka i kastrullen. Arbeta på låg värme ner smör, uppvärmd crème fraîche och pressad vitlök till ett mycket slätt mos.",
+        "Tillsätt färsk Aubrac-tomme i tunna skivor, fortfarande på låg värme, och arbeta kraftigt med en träslev i 8 till 10 minuter medan du lyfter smeten, tills den drar långa elastiska band. Välj en färsk tomme utan animaliskt löpe som inte är halal. Använd även halalcertifierad senap.",
+        "Blanda salladen med vinägretten. Servera aligoten genast, medan den drar trådar, med halalkorvarna, löken och spadet, lite peppar och salladen vid sidan."
+      ]
+    },
+    "aligot-casher": {
+      "title": "Koscher aligot med champinjoner och rostade grönsaker",
+      "steps": [
+        "Skala potatisen, skär den i stora bitar och koka i 25 minuter i kallt saltat vatten med lagerbladen, tills den lätt går att mosa.",
+        "Sätt ugnen på 220 °C. Skär morötter och palsternackor i stavar och lök och schalottenlök i klyftor, vänd runt med hälften av olivoljan, timjan, rosmarin, salt och peppar och rosta i 30 minuter. Fräs under tiden de skivade champinjonerna i 10 minuter i resten av oljan med en hackad vitlöksklyfta.",
+        "Skölj och slunga salladen. Vispa senapen med citronsaft, salt, peppar och solrosolja och rör ner hackad gräslök och persilja.",
+        "Häll av potatisen, ta bort lagerbladen och pressa den tillbaka i kastrullen. Arbeta på låg värme ner smör, uppvärmd crème fraîche och pressad vitlök till ett mycket slätt mos.",
+        "Tillsätt färsk Aubrac-tomme i tunna skivor, fortfarande på låg värme, och arbeta kraftigt med en träslev i 8 till 10 minuter medan du lyfter smeten, tills den drar långa elastiska band. Välj tomme, smör och crème fraîche med koschercertifiering.",
+        "Blanda salladen med vinägretten. Servera aligoten genast med champinjonerna och de rostade grönsakerna och lite peppar. Välj senap och olja med koschercertifiering."
+      ]
+    },
+    "cassoulet-complet": {
+      "title": "Traditionell cassoulet med alla tillbehör",
+      "steps": [
+        "Salta och peppra anklåren och fläskkarrén och sidfläsket i stora tärningar. Bryn dem i omgångar med korven i ankfettet i en stor gryta och fräs sedan fläsktärningarna. Lägg köttet åt sidan.",
+        "Skala löken och stick in kryddnejlikorna i den. Strimla sellerin fint, skiva morötterna och krossa vitlöken. Bind ihop en kryddbukett av lagerblad, timjan och persiljestjälkar. Fräs morötter, selleri och vitlök i 5 minuter i fettet i grytan och tillsätt sedan tärnade tomater och tomatpuré.",
+        "Tillsätt fläsksvålen i strimlor. Lägg tillbaka allt kött med kryddbuketten och löken med nejlikor, häll på buljongtärningen upplöst i 750 ml hett vatten och låt puttra under lock i 1 timme.",
+        "Ta bort kryddbuketten och löken med nejlikor. Häll av och skölj de vita bönorna, vänd försiktigt ner dem bland köttet och skyn, låt sjuda 15 minuter på svag värme, smaka av och justera med salt och peppar.",
+        "Värm ugnen till 160 °C. Häll allt i en stor lergodsform med köttet gömt under bönorna, strö över ströbröd och grädda i 1 timme och 30 minuter. Tryck ner skorpan 2 till 3 gånger med baksidan av en sked så att den suger upp skyn.",
+        "Låt vila 10 minuter utanför ugnen, strö över de hackade persiljebladen och servera rykande het i formen med lite nymalen peppar."
+      ]
+    },
+    "cassoulet-halal": {
+      "title": "Halalcassoulet med anka och lamm",
+      "steps": [
+        "Välj halalkött och halalfett. Salta och peppra anklåren och lammbogen i stora tärningar. Bryn dem i omgångar med fågelkorvarna i ankfettet i en stor gryta och fräs sedan den tärnade rökta kalkonen. Lägg köttet åt sidan.",
+        "Skala löken och stick in kryddnejlikorna i den. Strimla sellerin fint, skiva morötterna och krossa vitlöken. Bind ihop en kryddbukett av lagerblad, timjan och persiljestjälkar. Fräs morötter, selleri och vitlök i 5 minuter i fettet i grytan och tillsätt sedan tärnade tomater och tomatpuré.",
+        "Lägg tillbaka allt kött med kryddbuketten och löken med nejlikor, häll på halalbuljongtärningen upplöst i 750 ml hett vatten och citronsaften och låt puttra under lock i 1 timme.",
+        "Ta bort kryddbuketten och löken med nejlikor. Häll av och skölj de vita bönorna, vänd försiktigt ner dem bland köttet och skyn, låt sjuda 15 minuter på svag värme, smaka av och justera med salt och peppar.",
+        "Värm ugnen till 160 °C. Häll allt i en stor lergodsform med köttet gömt under bönorna, strö över ströbröd och grädda i 1 timme och 30 minuter. Tryck ner skorpan 2 till 3 gånger med baksidan av en sked så att den suger upp skyn.",
+        "Låt vila 10 minuter utanför ugnen, strö över de hackade persiljebladen och servera rykande het i formen med lite nymalen peppar."
+      ]
+    },
+    "cassoulet-casher": {
+      "title": "Koschercassoulet med anka och nötkött",
+      "steps": [
+        "Välj kött, fett, buljongtärning, bönor, tomatpuré och ströbröd med koschermärkning. Krydda anklåren och nöthögrevet i stora tärningar med salt, peppar och paprikapulver. Bryn dem i omgångar med fågelkorvarna i ankfettet i en stor gryta och fräs sedan den tärnade rökta kalkonen. Lägg köttet åt sidan.",
+        "Skala löken och stick in kryddnejlikorna i den. Strimla sellerin fint, skiva morötterna och krossa vitlöken. Bind ihop en kryddbukett av lagerblad, timjan och persiljestjälkar. Fräs morötter, selleri och vitlök i 5 minuter i fettet i grytan och tillsätt sedan tärnade tomater och tomatpuré.",
+        "Lägg tillbaka allt kött med kryddbuketten och löken med nejlikor, häll på buljongtärningen upplöst i 850 ml hett vatten och låt puttra under lock i 1 timme och 30 minuter, tills nötköttet är mört.",
+        "Ta bort kryddbuketten och löken med nejlikor. Häll av och skölj de vita bönorna, vänd försiktigt ner dem bland köttet och skyn, låt sjuda 15 minuter på svag värme, smaka av och justera med salt och peppar.",
+        "Värm ugnen till 160 °C. Häll allt i en stor lergodsform med köttet gömt under bönorna, strö över ströbröd och grädda i 1 timme och 30 minuter. Tryck ner skorpan 2 till 3 gånger med baksidan av en sked så att den suger upp skyn.",
+        "Låt vila 10 minuter utanför ugnen, strö över de hackade persiljebladen och servera rykande het i formen med lite nymalen peppar."
+      ]
+    },
+    "couscous-royal": {
+      "title": "Kunglig couscous med allt kött och alla grönsaker",
+      "steps": [
+        "Välj köttet, även merguezkorvarna, halal eller koscher efter behov. Skiva lök och vitlök, tärna tomaten, skär morötter, rovor, zucchini och pumpa i stora bitar och sellerin i stavar.",
+        "Bryn lammet i stora tärningar och kycklingen i en stor gryta i 10 minuter i 3 matskedar olivolja med lök, vitlök, ras el hanout, gurkmeja, ingefära, salt och peppar.",
+        "Tillsätt tomat, tomatpuré, selleri och en ihopbunden knippe koriander, täck med 1,5 liter vatten och låt puttra under lock i 45 minuter.",
+        "Lägg i morötter och rovor och koka 10 minuter, sedan zucchini, pumpa och avrunna kikärter och koka ytterligare 20 minuter på svag värme.",
+        "Blanda nötfärsen med ägget, hackad persilja, spiskummin, paprikapulver, salt och peppar, rulla bullar och bryn dem i 1 matsked olja tillsammans med merguezkorvarna, i panna eller under grillen, tills de är genomstekta.",
+        "Häll lika mycket kokande saltat vatten och 2 matskedar olivolja över couscousen, täck i 5 minuter och lufta med gaffel. Låt russinen svälla i lite buljong och servera couscous, grönsaker och kött med harissan utrörd i en slev buljong."
+      ]
+    },
+    "pierrade-complete": {
+      "title": "Komplett pierrade med tre sorters kött och tre såser",
+      "steps": [
+        "Välj kött, senap, kapris och inlagd gurka halal eller koscher efter behov. Skär entrecôten, kycklingen och ankbröstet utan fett i mycket tunna skivor, lägg dem var för sig på fat, strö över timjan och peppar och ställ kallt.",
+        "Koka potatisen i 20 minuter i saltat vatten och halvera den. Skiva champinjoner, zucchini, paprika och rödlök, skölj körsbärstomaterna och salladen och vänd grönsakerna i 1 matsked olivolja.",
+        "Vitlökssås: vispa äggulan med senap, pressad vitlök och en nypa salt, häll sedan i solrosoljan i en tunn stråle under vispning tills såsen är tjock. Tillsätt hälften av citronsaften och ställ kallt.",
+        "Grön sås: hacka persilja, gräslök, schalottenlök och kapris och blanda med 3 matskedar olivolja, en fjärdedel av citronsaften, salt och peppar.",
+        "Röd sås: blanda tomatpurén med honungen, paprikapulvret, Espelettepepparn, resten av citronsaften, 4 matskedar vatten och en nypa salt.",
+        "Hetta upp stenen ordentligt mitt på bordet. Stek köttet 1 till 2 minuter per sida, kycklingen helt genomstekt, och grönsakerna och potatisen några minuter. Salta när de tas från stenen och servera med de tre såserna, gurkan och salladen."
       ]
     }
   },
@@ -8842,6 +9125,8 @@
     "jus-raisin": "Druvjuice",
     "boisson-riz": "Risdryck",
     "compote-pommes": "Osötat äppelmos",
-    "levure-nutritionnelle": "Näringsjäst"
+    "levure-nutritionnelle": "Näringsjäst",
+    "couenne-porc": "Fläsksvål",
+    "merguez-boeuf": "Merguez av rent nötkött"
   }
 }

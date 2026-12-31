@@ -8191,7 +8191,7 @@
       "title": "Halal-Raclette mit Putenschinken und getrocknetem Rindfleisch",
       "steps": [
         "Die Kartoffeln waschen, aber nicht schälen, mit dem Salz in einem großen Topf mit kaltem Wasser aufsetzen und ab dem Aufkochen 25 Minuten garen, bis eine Messerspitze leicht hineingleitet.",
-        "Den Käse in 5 mm dicke Scheiben schneiden. Den Halal-Putenschinken aufrollen und mit dem getrockneten Halal-Rindfleisch in dünnen Scheiben auf einer großen Platte anrichten.",
+        "Den Käse in 5 mm dicke Scheiben schneiden. Den Halal-Putenschinken aufrollen und mit dem getrockneten Halal-Rindfleisch in dünnen Scheiben auf einer großen Platte anrichten. Einen Raclettekäse ohne nicht halal gewonnenes tierisches Lab wählen.",
         "Zwiebel und Champignons in feine Scheiben schneiden, die Tomaten in Scheiben schneiden, Schnittlauch und Petersilie fein hacken. Essiggurken und Silberzwiebeln abtropfen lassen.",
         "Den Salat mit Olivenöl, Zitronensaft und etwas Pfeffer anmachen. Das Raclettegerät 10 Minuten vorheizen und die Kartoffeln in einem Küchentuch warm halten.",
         "Am Tisch je eine Scheibe Käse mit etwas Zwiebel, Champignons oder Tomate in die Pfännchen legen und 3 bis 5 Minuten unter dem Grill schmelzen lassen, bis der Käse Blasen wirft.",
@@ -8207,6 +8207,289 @@
         "Die rote Zwiebel in feine Ringe und die Tomaten in Scheiben schneiden, Schnittlauch und Petersilie fein hacken. Essiggurken und Silberzwiebeln mit Koscher-Siegel abtropfen lassen.",
         "Den Salat mit Olivenöl, Zitronensaft und etwas Pfeffer anmachen. Das Raclettegerät 10 Minuten vorheizen und die Kartoffeln in einem Küchentuch warm halten.",
         "Am Tisch je Pfännchen eine Scheibe Käse 3 bis 5 Minuten unter dem Grill schmelzen. Die Kartoffeln aufschneiden, den Käse darüberfließen lassen, mit Kräutern und Pfeffer bestreuen und mit Gemüse, Eiern, Eingelegtem und Salat genießen."
+      ]
+    },
+    "tartiflette-complete": {
+      "title": "Traditionelle Tartiflette mit allen Beilagen",
+      "steps": [
+        "Die ungeschälten Kartoffeln mit Salz und Lorbeerblättern in kaltem Wasser aufsetzen, aufkochen und 15 Minuten garen: Sie sollen noch leicht fest sein. Abgießen, pellen und in dicke Scheiben schneiden.",
+        "Die Butter in einer großen Pfanne schmelzen und die Speckwürfel mit den in Scheiben geschnittenen Zwiebeln und Schalotten 10 Minuten braten. Zum Schluss eine gehackte Knoblauchzehe zugeben.",
+        "Mit Weißwein ablöschen, Thymian zugeben und fast vollständig einkochen lassen. Mit Pfeffer und geriebener Muskatnuss würzen.",
+        "Den Ofen auf 200 °C vorheizen. Eine große Form mit der zweiten Knoblauchzehe ausreiben, Kartoffeln und Zwiebelmischung einschichten, Crème fraîche darübergießen und den waagerecht halbierten Reblochon mit der Rinde nach oben auflegen.",
+        "25 Minuten bei 200 °C backen, bis der Käse geschmolzen, die Rinde goldbraun und die Sahne am Rand blubbert. Vor dem Servieren 5 Minuten ruhen lassen.",
+        "Senf, Essig, Sonnenblumenöl, etwas Salz und Pfeffer verrühren, mit grünem Salat und Schnittlauchröllchen mischen und die heiße Tartiflette mit Essiggurken servieren."
+      ]
+    },
+    "tartiflette-halal": {
+      "title": "Halal-Tartiflette mit geräucherter Pute",
+      "steps": [
+        "Die ungeschälten Kartoffeln mit Salz und Lorbeerblättern in kaltem Wasser aufsetzen, aufkochen und 15 Minuten garen: Sie sollen noch leicht fest sein. Abgießen, pellen und in dicke Scheiben schneiden.",
+        "Die Butter in einer großen Pfanne schmelzen und die geräucherte Halal-Pute mit den geschnittenen Zwiebeln und Schalotten 10 Minuten braten. Zum Schluss eine gehackte Knoblauchzehe zugeben.",
+        "Den halben Halal-Brühwürfel in 100 ml heißem Wasser auflösen, mit dem Saft einer halben Zitrone und dem Thymian in die Pfanne geben und fast vollständig einkochen. Mit Pfeffer und geriebener Muskatnuss würzen.",
+        "Den Ofen auf 200 °C vorheizen. Eine große Form mit der zweiten Knoblauchzehe ausreiben, Kartoffeln und Zwiebelmischung einschichten, Crème fraîche darübergießen und den halbierten Reblochon ohne nicht halal gewonnenes tierisches Lab mit der Rinde nach oben auflegen.",
+        "25 Minuten bei 200 °C backen, bis der Käse geschmolzen, die Rinde goldbraun und die Sahne am Rand blubbert. Vor dem Servieren 5 Minuten ruhen lassen.",
+        "Halal-Senf, den Saft der zweiten Zitronenhälfte, Sonnenblumenöl, etwas Salz und Pfeffer verrühren, mit grünem Salat und Schnittlauchröllchen mischen und die heiße Tartiflette mit Essiggurken servieren."
+      ]
+    },
+    "tartiflette-casher": {
+      "title": "Koschere Tartiflette mit Champignons und Lauch",
+      "steps": [
+        "Die ungeschälten Kartoffeln mit Salz und Lorbeerblättern in kaltem Wasser aufsetzen, aufkochen und 15 Minuten garen: Sie sollen noch leicht fest sein. Abgießen, pellen und in dicke Scheiben schneiden.",
+        "Den Lauch gründlich waschen und in Ringe schneiden. Die koschere Butter in einer großen Pfanne schmelzen, Zwiebeln, Schalotten und Lauch 7 Minuten dünsten, dann die Champignonscheiben 8 Minuten mitbraten. Eine gehackte Knoblauchzehe und die gehackte Petersilie zugeben.",
+        "Mit koscherem Weißwein ablöschen, Thymian zugeben und fast vollständig einkochen. Leicht salzen, pfeffern und Muskatnuss reiben.",
+        "Den Ofen auf 200 °C vorheizen. Eine große Form mit der zweiten Knoblauchzehe ausreiben, Kartoffeln und Gemüse einschichten, koschere Crème fraîche darübergießen und den halbierten, koscher zertifizierten Reblochon mit der Rinde nach oben auflegen.",
+        "25 Minuten bei 200 °C backen, bis der Käse geschmolzen, die Rinde goldbraun und die Sahne am Rand blubbert. Vor dem Servieren 5 Minuten ruhen lassen.",
+        "Senf, Essig und Sonnenblumenöl mit etwas Salz und Pfeffer verrühren, mit dem gut gewaschenen grünen Salat und Schnittlauchröllchen mischen und mit Essiggurken servieren; Senf, Essig und Gurken mit Koscher-Siegel wählen."
+      ]
+    },
+    "quiche-lorraine-halal": {
+      "title": "Halal-Quiche-Lorraine mit geräucherter Pute",
+      "steps": [
+        "Den Ofen auf 180 °C vorheizen. Eine Form buttern, den Halal-Mürbeteig auf bemehlter Fläche ausrollen, die Form auslegen, den Boden einstechen und 10 Minuten vorbacken.",
+        "Die geräucherte Halal-Pute 5 Minuten in der restlichen Butter anbraten und auf Küchenpapier abtropfen lassen.",
+        "In einer Schüssel die Eier mit Crème fraîche und Milch verquirlen und mit Muskat, Salz und Pfeffer würzen.",
+        "Die Pute auf dem vorgebackenen Boden verteilen und die Eiermasse vorsichtig bis zum Rand einfüllen.",
+        "35 Minuten backen, bis die Quiche aufgegangen und goldbraun und die Mitte gestockt ist. Vor dem Anschneiden 5 Minuten abkühlen lassen.",
+        "Die Schalotte hacken, mit Halal-Senf, Zitronensaft, Sonnenblumenöl, etwas Salz und Pfeffer verrühren und grünen Salat und Schnittlauchröllchen damit anmachen. Zur Quiche servieren."
+      ]
+    },
+    "quiche-lorraine-casher": {
+      "title": "Koschere Quiche Lorraine mit Lauch und Champignons",
+      "steps": [
+        "Mürbeteig, Butter, Milch, Sahne und Gruyère mit Koscher-Siegel wählen. Den Ofen auf 180 °C vorheizen, eine Form buttern, den Teig auf bemehlter Fläche ausrollen, die Form auslegen, den Boden einstechen und 10 Minuten vorbacken.",
+        "Den Lauch gründlich waschen, mit den Schalotten fein schneiden und 12 Minuten bei schwacher Hitze in der Hälfte der Butter dünsten.",
+        "In einer zweiten Pfanne die Champignonscheiben 8 Minuten mit der restlichen Butter, dem gehackten Knoblauch und Thymian braten, dann die gehackte Petersilie zugeben.",
+        "In einer Schüssel die Eier mit Crème fraîche und Milch verquirlen und mit Muskat, Salz und Pfeffer würzen.",
+        "Lauch und Champignons auf dem vorgebackenen Boden verteilen, mit geriebenem Gruyère bestreuen, die Eiermasse einfüllen und 35 Minuten backen, bis die Quiche goldbraun und in der Mitte gestockt ist.",
+        "Senf, Essig und Sonnenblumenöl mit Koscher-Siegel mit etwas Salz und Pfeffer verrühren, mit dem gut gewaschenen grünen Salat und Schnittlauchröllchen mischen und zur lauwarmen Quiche servieren."
+      ]
+    },
+    "choucroute-complete": {
+      "title": "Traditionelle Elsässer Schlachtplatte mit Sauerkraut",
+      "steps": [
+        "Das gepökelte Schweinefleisch und die Haxe 1 Stunde in kaltem Wasser wässern. Inzwischen das rohe Sauerkraut zweimal abspülen und ausdrücken, Zwiebeln schneiden, Knoblauch zerdrücken und Kartoffeln schälen.",
+        "In einem großen Schmortopf das Schweineschmalz zerlassen und die Speckwürfel mit Zwiebeln und Knoblauch 10 Minuten anbraten, ohne sie stark zu bräunen.",
+        "Die Hälfte des Sauerkrauts, Wacholder, Nelken, Lorbeer, Thymian, Kümmel, Koriander und Pfeffer zugeben, dann Haxe, Pökelfleisch und Bauchfleisch. Mit dem restlichen Kraut bedecken, Weißwein und die in 200 ml Wasser gelöste Brühe angießen und zugedeckt 1,5 Stunden schmoren.",
+        "Kartoffeln und Räucherwürste in das Sauerkraut drücken, zudecken und weitere 30 Minuten garen.",
+        "Die frischen Würste 20 Minuten in siedendem Wasser ziehen lassen, nicht kochen, damit sie nicht platzen.",
+        "Das Sauerkraut auf einer großen warmen Platte auftürmen, Fleisch, Würste und Kartoffeln rundherum anrichten, abschmecken und nur bei Bedarf salzen. Mit Senf und Meerrettich servieren."
+      ]
+    },
+    "choucroute-halal": {
+      "title": "Komplette Halal-Schlachtplatte mit Sauerkraut",
+      "steps": [
+        "Das rohe Sauerkraut zweimal kalt abspülen, abtropfen lassen und mit den Händen ausdrücken. Zwiebeln in Scheiben schneiden, Knoblauch zerdrücken und Kartoffeln schälen.",
+        "Rindfleisch, Hähnchen, geräucherte Pute, Geflügelwürstchen, Brühe und Senf mit Halal-Zertifikat wählen. Sonnenblumenöl im Schmortopf erhitzen, Hähnchenschenkel und große Rindfleischstücke 10 Minuten anbraten, herausnehmen und in den Kühlschrank stellen, dann Zwiebeln und Knoblauch 5 Minuten anschwitzen.",
+        "Die Hälfte des Sauerkrauts, Apfelwürfel, Wacholder, Nelken, Lorbeer, Thymian, Kümmel, Koriander, Pfeffer und das Rindfleisch zugeben. Mit dem restlichen Kraut bedecken, die in 500 ml Wasser gelösten Brühwürfel und den Zitronensaft angießen und zugedeckt 1 Stunde 15 schmoren.",
+        "Die Hähnchenschenkel ins Sauerkraut stecken, Kartoffeln und geräucherte Pute obenauf legen, zudecken und weitere 45 Minuten garen.",
+        "Die Geflügelwürstchen 20 Minuten in einem Topf mit siedendem Wasser ziehen lassen, nicht kochen, damit sie nicht platzen.",
+        "Das Sauerkraut auf einer großen warmen Platte auftürmen, Fleisch, Geflügelwürstchen und Kartoffeln rundherum anrichten, abschmecken und nur bei Bedarf salzen. Mit Senf und Meerrettich servieren."
+      ]
+    },
+    "choucroute-casher": {
+      "title": "Komplette koschere Schlachtplatte mit Sauerkraut",
+      "steps": [
+        "Das rohe Sauerkraut zweimal kalt abspülen, abtropfen lassen und mit den Händen ausdrücken. Zwiebeln in Scheiben schneiden, Knoblauch zerdrücken und Kartoffeln schälen.",
+        "Rindfleisch, Pastrami, geräucherte Pute, Geflügelwürstchen, Entenschmalz, Wein, Brühe und Senf mit Koscher-Siegel wählen. Im Schmortopf große Stücke Rinderschulter 10 Minuten im Fett anbraten, herausnehmen, dann Zwiebeln und Knoblauch 5 Minuten anschwitzen.",
+        "Die Hälfte des Sauerkrauts, Wacholder, Nelken, Lorbeer, Thymian, Kümmel, Koriander, Pfeffer und das Rindfleisch zugeben. Mit dem restlichen Kraut bedecken, Weißwein und die in 200 ml Wasser gelöste Brühe angießen und zugedeckt 1,5 Stunden schmoren.",
+        "Kartoffeln und geräucherte Pute auf das Sauerkraut legen, zudecken und 20 Minuten garen. Pastrami in Scheiben zugeben und zugedeckt weitere 10 Minuten erwärmen.",
+        "Die Geflügelwürstchen 20 Minuten in einem Topf mit siedendem Wasser ziehen lassen, nicht kochen, damit sie nicht platzen.",
+        "Das Sauerkraut auf einer großen warmen Platte auftürmen, Fleisch, Geflügelwürstchen und Kartoffeln rundherum anrichten, abschmecken und nur bei Bedarf salzen. Mit Senf und Meerrettich servieren."
+      ]
+    },
+    "pot-au-feu-complet": {
+      "title": "Traditioneller französischer Pot-au-feu, komplett",
+      "steps": [
+        "Je nach Bedarf Halal- oder koscheres Fleisch wählen. Rinderschulter, Querrippe und Ochsenbacke in einen großen Topf geben, mit etwa 4 Litern kaltem Wasser bedecken, aufkochen und 15 Minuten abschäumen.",
+        "Die Zwiebeln mit den Nelken spicken, Petersilie, Thymian und Lorbeer zum Sträußchen binden. Mit Knoblauch, grobem Salz und Pfeffer zugeben und zugedeckt 2 Stunden leise simmern lassen.",
+        "Karotten, Steckrübchen, Pastinaken und Knollensellerie schälen, Lauch waschen und mit dem Staudensellerie zusammenbinden, den Kohl vierteln und 5 Minuten in kochendem Wasser blanchieren.",
+        "Karotten, Rübchen, Pastinaken, Knollensellerie, Staudensellerie, Lauch und Kohl zum Fleisch in die Brühe geben und eine weitere Stunde leise simmern lassen.",
+        "Die geschälten Kartoffeln in einem Topf mit etwas Brühe 25 Minuten garen. Die Markknochen 20 Minuten in der siedenden Brühe pochieren und die Landbrotscheiben rösten.",
+        "Zuerst die abgeseihte Brühe servieren, dann das Mark auf dem gerösteten Brot mit einer Prise Salz. Fleisch und Gemüse auf einer großen Platte mit Senf, Essiggurken und Meerrettich auftragen."
+      ]
+    },
+    "poule-au-pot-complete": {
+      "title": "Traditionelle Poule au pot (gefülltes Huhn im Topf)",
+      "steps": [
+        "Das zerkrümelte Toastbrot in der Milch einweichen. Rohschinken, Geflügelleber, Knoblauch, Schalotten und Petersilienblätter fein hacken und mit dem ausgedrückten Brot, Ei, Muskat, Salz und Pfeffer vermengen.",
+        "Das Geflügel locker mit der Farce füllen, die Öffnung zunähen oder mit Holzspießen verschließen und die Keulen zusammenbinden.",
+        "Das Geflügel in einen großen Topf legen, mit kaltem Wasser bedecken, den Brühwürfel zugeben und langsam aufkochen, dabei abschäumen. Die mit Nelken gespickten Zwiebeln, Thymian, Lorbeer, Petersilienstängel, Salz und Pfeffer zugeben und zugedeckt 1 Stunde 15 sanft sieden lassen (für ein echtes Suppenhuhn 1 Stunde länger).",
+        "Karotten, Rüben, den zusammengebundenen Lauch und den Sellerie zugeben und 15 Minuten garen. Den 5 Minuten blanchierten Kohl in Spalten und die Kartoffeln zugeben und weitere 30 Minuten garen.",
+        "Das Huhn zerteilen, die Farce in Scheiben schneiden und mit dem Gemüse und etwas Brühe anrichten. Sofort mit Essiggurken, Senf und grobem Salz servieren."
+      ]
+    },
+    "poule-au-pot-halal": {
+      "title": "Halal Poule au pot mit Putenschinken",
+      "steps": [
+        "Huhn, Leber, Putenschinken und Brühwürfel mit Halal-Zertifikat wählen. Das zerkrümelte Toastbrot in der Milch einweichen. Putenschinken, Leber, Knoblauch, Schalotten und Petersilienblätter hacken und mit dem ausgedrückten Brot, Ei, Muskat, Salz und Pfeffer vermengen.",
+        "Das Geflügel locker mit der Farce füllen, die Öffnung zunähen oder mit Holzspießen verschließen und die Keulen zusammenbinden.",
+        "Das Geflügel in einen großen Topf legen, mit kaltem Wasser bedecken, den Brühwürfel zugeben und langsam aufkochen, dabei abschäumen. Die mit Nelken gespickten Zwiebeln, Thymian, Lorbeer, Petersilienstängel, Salz und Pfeffer zugeben und zugedeckt 1 Stunde 15 sanft sieden lassen (für ein echtes Suppenhuhn 1 Stunde länger).",
+        "Karotten, Rüben, den zusammengebundenen Lauch und den Sellerie zugeben und 15 Minuten garen. Den 5 Minuten blanchierten Kohl in Spalten und die Kartoffeln zugeben und weitere 30 Minuten garen.",
+        "Das Halal-Huhn zerteilen, die Farce in Scheiben schneiden und mit dem Gemüse und etwas Brühe anrichten. Sofort mit Essiggurken, halal-zertifiziertem Senf und grobem Salz servieren."
+      ]
+    },
+    "poule-au-pot-casher": {
+      "title": "Koschere Poule au pot mit Rindfleischfüllung",
+      "steps": [
+        "Huhn, Rinderhack, Landbrot und Brühwürfel mit Koscher-Siegel wählen (parve Brühe). Das Brot in etwas Wasser einweichen und ausdrücken. Mit Rinderhack, Ei, gehacktem Knoblauch, Schalotten und Petersilienblättern, Muskat, Salz und Pfeffer vermengen.",
+        "Das Geflügel locker mit der Farce füllen, die Öffnung zunähen oder mit Holzspießen verschließen und die Keulen zusammenbinden.",
+        "Das Geflügel in einen großen Topf legen, mit kaltem Wasser bedecken, den Brühwürfel zugeben und langsam aufkochen, dabei abschäumen. Die mit Nelken gespickten Zwiebeln, Thymian, Lorbeer, Petersilienstängel, Salz und Pfeffer zugeben und zugedeckt 1 Stunde 15 sanft sieden lassen (für ein echtes Suppenhuhn 1 Stunde länger).",
+        "Karotten, Rüben, den zusammengebundenen Lauch und den Sellerie zugeben und 15 Minuten garen. Den 5 Minuten blanchierten Kohl in Spalten und die Kartoffeln zugeben und weitere 30 Minuten garen.",
+        "Das Huhn zerteilen, die Farce in Scheiben schneiden und mit dem Gemüse und etwas Brühe anrichten. Sofort mit koscheren Essiggurken, koscherem Senf und grobem Salz servieren."
+      ]
+    },
+    "boeuf-bourguignon-complet": {
+      "title": "Traditionelles Bœuf bourguignon",
+      "steps": [
+        "Die Rinderschulter in große Würfel schneiden, trocken tupfen, salzen und pfeffern. In einem Schmortopf die Speckwürfel mit Butter und der Hälfte des Öls anbraten, herausnehmen, dann das Fleisch rundum scharf anbraten und beiseitestellen.",
+        "Im selben Schmortopf die Karottenscheiben, die gehackten Schalotten und den zerdrückten Knoblauch 5 Minuten anschwitzen. Das Fleisch zurückgeben, mit Mehl bestäuben, Tomatenmark zugeben und 2 Minuten rühren.",
+        "Rotwein und 200 ml Wasser mit dem Brühwürfel angießen, den Speck zurückgeben, Thymian, Lorbeer, Petersilienstängel und Nelken zugeben. Zugedeckt 2 Stunden 30 bei sehr schwacher Hitze schmoren.",
+        "Inzwischen die geschälten kleinen Zwiebeln mit dem restlichen Öl und dem Zucker 15 Minuten in einer Pfanne bräunen, dann die geviertelten Champignons 5 Minuten mitbraten. Für die letzten 30 Minuten in den Schmortopf geben.",
+        "Die Kartoffeln schälen und 25 Minuten in Salzwasser kochen.",
+        "Mit gehackten Petersilienblättern bestreuen und mit den Kartoffeln und dem Baguette servieren."
+      ]
+    },
+    "boeuf-bourguignon-halal": {
+      "title": "Halal Bœuf bourguignon mit geräucherter Pute",
+      "steps": [
+        "Rindfleisch, geräucherte Pute und Brühwürfel mit Halal-Zertifikat wählen. Die Rinderschulter in große Würfel schneiden, trocken tupfen, salzen und pfeffern. Die Pute mit Butter und der Hälfte des Öls anbraten, herausnehmen, dann das Halal-Rindfleisch rundum anbraten und beiseitestellen.",
+        "Im selben Schmortopf die Karottenscheiben, die gehackten Schalotten und den zerdrückten Knoblauch 5 Minuten anschwitzen. Das Fleisch zurückgeben, mit Mehl bestäuben, Tomatenmark zugeben und 2 Minuten rühren.",
+        "800 ml Wasser mit den Brühwürfeln und dem Zitronensaft angießen, die Pute zurückgeben, Thymian, Lorbeer, Petersilienstängel und Nelken zugeben. Zugedeckt 2 Stunden 30 bei sehr schwacher Hitze schmoren.",
+        "Inzwischen die geschälten kleinen Zwiebeln mit dem restlichen Öl und dem Zucker 15 Minuten in einer Pfanne bräunen, dann die geviertelten Champignons 5 Minuten mitbraten. Für die letzten 30 Minuten in den Schmortopf geben.",
+        "Die Kartoffeln schälen und 25 Minuten in Salzwasser kochen.",
+        "Mit gehackten Petersilienblättern bestreuen und mit den Kartoffeln und dem Baguette servieren."
+      ]
+    },
+    "boeuf-bourguignon-casher": {
+      "title": "Koscheres Bœuf bourguignon mit Rotwein",
+      "steps": [
+        "Rinderschulter, geräucherte Pute, Entenschmalz, Rotwein und parven Brühwürfel mit Koscher-Siegel wählen. Das Fleisch in große Würfel schneiden, trocken tupfen, salzen und pfeffern. Die Pute mit Entenschmalz und der Hälfte des Öls anbraten, herausnehmen, dann das Rindfleisch anbraten und beiseitestellen.",
+        "Im selben Schmortopf die Karottenscheiben, die gehackten Schalotten und den zerdrückten Knoblauch 5 Minuten anschwitzen. Das Fleisch zurückgeben, mit Mehl bestäuben, Tomatenmark zugeben und 2 Minuten rühren.",
+        "Den koscheren Rotwein und 200 ml Wasser mit dem Brühwürfel angießen, die Pute zurückgeben, Thymian, Lorbeer, Petersilienstängel und Nelken zugeben. Zugedeckt 2 Stunden 30 bei sehr schwacher Hitze schmoren.",
+        "Inzwischen die geschälten kleinen Zwiebeln mit dem restlichen Öl und dem Zucker 15 Minuten in einer Pfanne bräunen, dann die geviertelten Champignons 5 Minuten mitbraten. Für die letzten 30 Minuten in den Schmortopf geben.",
+        "Die Kartoffeln schälen und 25 Minuten in Salzwasser kochen.",
+        "Mit gehackten Petersilienblättern bestreuen und mit den Kartoffeln und einem koscher zertifizierten parven Baguette servieren."
+      ]
+    },
+    "moussaka-complete": {
+      "title": "Klassische Moussaka mit allem",
+      "steps": [
+        "Die Auberginen in 1 cm dicke Scheiben schneiden, mit etwas Salz bestreuen und 30 Minuten Wasser ziehen lassen, dann abspülen und trocken tupfen. Die Kartoffeln schälen und in 5 mm dicke Scheiben schneiden.",
+        "Den Ofen auf 220 °C vorheizen. Auberginen und Kartoffeln auf zwei Blechen verteilen, mit dem Großteil des Olivenöls bestreichen, salzen, pfeffern und 25 Minuten backen, dabei nach der Hälfte wenden. Danach den Ofen auf 180 °C herunterschalten.",
+        "Das restliche Olivenöl erhitzen, die gehackte Zwiebel 5 Minuten anbraten, Knoblauch sowie Lamm- und Rinderhack zugeben und 8 Minuten bräunen. Tomatenmark, Rotwein, stückige Tomaten, Zucker, Zimt, Piment, Oregano, Lorbeer, Salz und Pfeffer einrühren und 30 Minuten köcheln. Lorbeer entfernen und die Hälfte der Petersilie zugeben.",
+        "Die Butter in einem Topf schmelzen, das Mehl zugeben und 2 Minuten anschwitzen. Die Milch nach und nach einrühren und 8 Minuten eindicken lassen. Vom Herd nehmen, Muskat, Parmesan, Salz und Pfeffer und dann die verquirlten Eier unterrühren.",
+        "Eine große Auflaufform mit Semmelbröseln ausstreuen, die Kartoffeln einschichten, dann die Hälfte der Auberginen, das ganze Fleisch und die restlichen Auberginen. Mit der Béchamel bedecken, mit Pecorino bestreuen und 45 Minuten bei 180 °C goldbraun backen.",
+        "Die Moussaka aus dem Ofen nehmen und 20 Minuten ruhen lassen, damit sie sich sauber schneiden lässt. Mit der restlichen Petersilie bestreuen, pfeffern und in großzügigen Stücken servieren."
+      ]
+    },
+    "moussaka-halal": {
+      "title": "Halal Moussaka mit allem",
+      "steps": [
+        "Die Auberginen in 1 cm dicke Scheiben schneiden, mit etwas Salz bestreuen und 30 Minuten Wasser ziehen lassen, dann abspülen und trocken tupfen. Die Kartoffeln schälen und in 5 mm dicke Scheiben schneiden.",
+        "Den Ofen auf 220 °C vorheizen. Auberginen und Kartoffeln auf zwei Blechen verteilen, mit dem Großteil des Olivenöls bestreichen, salzen, pfeffern und 25 Minuten backen, dabei nach der Hälfte wenden. Danach den Ofen auf 180 °C herunterschalten.",
+        "Das restliche Olivenöl erhitzen, die gehackte Zwiebel 5 Minuten anbraten, Knoblauch sowie halal Lamm- und Rinderhack zugeben und 8 Minuten bräunen. Tomatenmark, den in 150 ml Wasser gelösten halal Brühwürfel, Zitronensaft, stückige Tomaten, Zucker, Zimt, Piment, Oregano, Lorbeer, Salz und Pfeffer einrühren und 30 Minuten köcheln. Lorbeer entfernen und die Hälfte der Petersilie zugeben.",
+        "Die Butter in einem Topf schmelzen, das Mehl zugeben und 2 Minuten anschwitzen. Die Milch nach und nach einrühren und 8 Minuten eindicken lassen. Vom Herd nehmen, Muskat, Parmesan, Salz und Pfeffer und dann die verquirlten Eier unterrühren.",
+        "Eine große Auflaufform mit Semmelbröseln ausstreuen, die Kartoffeln einschichten, dann die Hälfte der Auberginen, das ganze Fleisch und die restlichen Auberginen. Mit der Béchamel bedecken, mit Pecorino bestreuen und 45 Minuten bei 180 °C goldbraun backen. Parmesan und Pecorino ohne nicht halales tierisches Lab wählen.",
+        "Die Moussaka aus dem Ofen nehmen und 20 Minuten ruhen lassen, damit sie sich sauber schneiden lässt. Mit der restlichen Petersilie bestreuen, pfeffern und in großzügigen Stücken servieren."
+      ]
+    },
+    "moussaka-casher": {
+      "title": "Koschere Moussaka mit allem",
+      "steps": [
+        "Die Auberginen in 1 cm dicke Scheiben schneiden, mit etwas Salz bestreuen und 30 Minuten Wasser ziehen lassen, dann abspülen und trocken tupfen. Die Kartoffeln schälen und in 5 mm dicke Scheiben schneiden.",
+        "Den Ofen auf 220 °C vorheizen. Auberginen und Kartoffeln auf zwei Blechen verteilen, mit dem Großteil des Olivenöls bestreichen, salzen, pfeffern und 25 Minuten backen, dabei nach der Hälfte wenden. Danach den Ofen auf 180 °C herunterschalten.",
+        "Das restliche Olivenöl erhitzen, die gehackte Zwiebel 5 Minuten anbraten, Knoblauch sowie koscher zertifiziertes Hack aus Lammschulter und Rinderschulter zugeben und 8 Minuten bräunen. Tomatenmark, koscheren Rotwein, stückige Tomaten, Zucker, Zimt, Piment, Oregano, Lorbeer, Salz und Pfeffer einrühren und 30 Minuten köcheln. Lorbeer entfernen und die Hälfte der Petersilie zugeben.",
+        "Das Sonnenblumenöl erhitzen, das Mehl zugeben und 2 Minuten anschwitzen. Den ungesüßten Sojadrink nach und nach einrühren und 8 Minuten eindicken lassen. Vom Herd nehmen, Muskat, Salz und Pfeffer und dann die verquirlten Eier unterrühren.",
+        "Eine große Auflaufform mit der Hälfte der koscheren Semmelbrösel ausstreuen, die Kartoffeln einschichten, dann die Hälfte der Auberginen, das ganze Fleisch und die restlichen Auberginen. Mit der weißen Sauce bedecken, mit den restlichen Bröseln bestreuen und 45 Minuten bei 180 °C goldbraun backen.",
+        "Die Moussaka aus dem Ofen nehmen und 20 Minuten ruhen lassen, damit sie sich sauber schneiden lässt. Mit der restlichen Petersilie bestreuen, pfeffern und in großzügigen Stücken servieren."
+      ]
+    },
+    "aligot-saucisse-complet": {
+      "title": "Klassisches Aligot mit Bratwurst und allem",
+      "steps": [
+        "Die Kartoffeln schälen, in große Stücke schneiden und mit den Lorbeerblättern 25 Minuten in kalt aufgesetztem Salzwasser garen, bis sie sich leicht zerdrücken lassen.",
+        "Die Schweinswürste 10 Minuten in einer Schmorpfanne mit etwas Sonnenblumenöl anbraten und beiseitelegen. In derselben Pfanne die Zwiebel- und Schalottenscheiben mit dem Thymian 10 Minuten dünsten, mit Weißwein ablöschen, die Würste zurücklegen, salzen, pfeffern und zugedeckt 15 Minuten garen.",
+        "Den Salat waschen und trocken schleudern. Senf mit Zitronensaft, Salz, Pfeffer und Sonnenblumenöl verquirlen, dann den gehackten Schnittlauch und die Petersilie zugeben.",
+        "Die Kartoffeln abgießen, die Lorbeerblätter entfernen und die Kartoffeln in den Topf pressen. Bei kleiner Hitze Butter, erwärmte Crème fraîche und gepressten Knoblauch unterarbeiten, bis das Püree ganz glatt ist.",
+        "Die frische Aubrac-Tomme in dünnen Scheibchen bei kleiner Hitze zugeben und 8 bis 10 Minuten kräftig mit einem Holzlöffel schlagen, dabei das Aligot hochziehen, bis es lange elastische Fäden zieht.",
+        "Den Salat mit der Vinaigrette mischen. Das Aligot sofort, noch schön fadenziehend, mit Würsten, Zwiebeln und Bratensaft, etwas Pfeffer und dem Salat servieren."
+      ]
+    },
+    "aligot-halal": {
+      "title": "Halal Aligot mit Geflügelwürstchen und allem",
+      "steps": [
+        "Die Kartoffeln schälen, in große Stücke schneiden und mit den Lorbeerblättern 25 Minuten in kalt aufgesetztem Salzwasser garen, bis sie sich leicht zerdrücken lassen.",
+        "Die halal Geflügelwürstchen 8 Minuten in einer Schmorpfanne mit etwas Sonnenblumenöl anbraten und beiseitelegen. In derselben Pfanne Zwiebel- und Schalottenscheiben mit dem Thymian 10 Minuten dünsten, den in 150 ml Wasser gelösten halal Brühwürfel angießen, die Würstchen zurücklegen, salzen, pfeffern und zugedeckt 15 Minuten garen.",
+        "Den Salat waschen und trocken schleudern. Senf mit Zitronensaft, Salz, Pfeffer und Sonnenblumenöl verquirlen, dann den gehackten Schnittlauch und die Petersilie zugeben.",
+        "Die Kartoffeln abgießen, die Lorbeerblätter entfernen und die Kartoffeln in den Topf pressen. Bei kleiner Hitze Butter, erwärmte Crème fraîche und gepressten Knoblauch unterarbeiten, bis das Püree ganz glatt ist.",
+        "Die frische Aubrac-Tomme in dünnen Scheibchen bei kleiner Hitze zugeben und 8 bis 10 Minuten kräftig mit einem Holzlöffel schlagen, dabei das Aligot hochziehen, bis es lange elastische Fäden zieht. Eine frische Tomme ohne nicht halales tierisches Lab wählen. Auch beim Senf ein halal-zertifiziertes Produkt nehmen.",
+        "Den Salat mit der Vinaigrette mischen. Das Aligot sofort, noch schön fadenziehend, mit halal Würstchen, Zwiebeln und Sud, etwas Pfeffer und dem Salat servieren."
+      ]
+    },
+    "aligot-casher": {
+      "title": "Koscheres Aligot mit Pilzen und Ofengemüse",
+      "steps": [
+        "Die Kartoffeln schälen, in große Stücke schneiden und mit den Lorbeerblättern 25 Minuten in kalt aufgesetztem Salzwasser garen, bis sie sich leicht zerdrücken lassen.",
+        "Den Ofen auf 220 °C vorheizen. Möhren und Pastinaken in Stifte, Zwiebeln und Schalotte in Spalten schneiden, mit der Hälfte des Olivenöls, Thymian, Rosmarin, Salz und Pfeffer mischen und 30 Minuten rösten. Inzwischen die Champignonscheiben 10 Minuten im restlichen Öl mit einer gehackten Knoblauchzehe braten.",
+        "Den Salat waschen und trocken schleudern. Senf mit Zitronensaft, Salz, Pfeffer und Sonnenblumenöl verquirlen, dann den gehackten Schnittlauch und die Petersilie zugeben.",
+        "Die Kartoffeln abgießen, die Lorbeerblätter entfernen und die Kartoffeln in den Topf pressen. Bei kleiner Hitze Butter, erwärmte Crème fraîche und gepressten Knoblauch unterarbeiten, bis das Püree ganz glatt ist.",
+        "Die frische Aubrac-Tomme in dünnen Scheibchen bei kleiner Hitze zugeben und 8 bis 10 Minuten kräftig mit einem Holzlöffel schlagen, dabei das Aligot hochziehen, bis es lange elastische Fäden zieht. Tomme, Butter und Crème fraîche mit Koscher-Siegel wählen.",
+        "Den Salat mit der Vinaigrette mischen. Das Aligot sofort mit Pilzen und Ofengemüse servieren und pfeffern. Senf und Öl mit Koscher-Siegel wählen."
+      ]
+    },
+    "cassoulet-complet": {
+      "title": "Traditionelles Cassoulet mit allem",
+      "steps": [
+        "Entenkeulen sowie Schweinenacken und Schweinebauch in großen Würfeln salzen und pfeffern. Portionsweise mit der Wurst im Entenschmalz in einem großen Schmortopf anbraten, dann die Speckwürfel braten. Das Fleisch beiseitestellen.",
+        "Die Zwiebel schälen und mit den Gewürznelken spicken. Den Sellerie fein schneiden, die Karotten in Scheiben schneiden und den Knoblauch zerdrücken. Lorbeer, Thymian und Petersilienstiele zu einem Sträußchen binden. Karotten, Sellerie und Knoblauch 5 Minuten im Bratfett des Schmortopfs anbraten, dann die gewürfelten Tomaten und das Tomatenmark zugeben.",
+        "Die Schweineschwarte in Streifen dazugeben. Alles Fleisch mit dem Kräutersträußchen und der gespickten Zwiebel zurück in den Topf geben, den in 750 ml heißem Wasser aufgelösten Brühwürfel angießen und zugedeckt 1 Stunde schmoren.",
+        "Das Kräutersträußchen und die gespickte Zwiebel entfernen. Die weißen Bohnen abgießen und abspülen, behutsam unter Fleisch und Sud heben, 15 Minuten sanft köcheln lassen, dann abschmecken und mit Salz und Pfeffer nachwürzen.",
+        "Den Ofen auf 160 °C vorheizen. Alles in eine große Tonform füllen, das Fleisch unter den Bohnen verstecken, mit Semmelbröseln bestreuen und 1 Stunde 30 backen. Die Kruste 2 bis 3 Mal mit einem Löffelrücken eindrücken, damit sie den Saft aufnimmt.",
+        "Nach dem Backen 10 Minuten ruhen lassen, mit den gehackten Petersilienblättern bestreuen und sehr heiß in der Form mit etwas frisch gemahlenem Pfeffer servieren."
+      ]
+    },
+    "cassoulet-halal": {
+      "title": "Halal-Cassoulet mit Ente und Lamm",
+      "steps": [
+        "Nur Fleisch und Fett mit Halal-Zertifikat verwenden. Entenkeulen und Lammschulter in großen Würfeln salzen und pfeffern. Portionsweise mit den Geflügelwürstchen im Entenschmalz in einem großen Schmortopf anbraten, dann die gewürfelte geräucherte Pute braten. Das Fleisch beiseitestellen.",
+        "Die Zwiebel schälen und mit den Gewürznelken spicken. Den Sellerie fein schneiden, die Karotten in Scheiben schneiden und den Knoblauch zerdrücken. Lorbeer, Thymian und Petersilienstiele zu einem Sträußchen binden. Karotten, Sellerie und Knoblauch 5 Minuten im Bratfett des Schmortopfs anbraten, dann die gewürfelten Tomaten und das Tomatenmark zugeben.",
+        "Alles Fleisch mit dem Kräutersträußchen und der gespickten Zwiebel zurück in den Topf geben, den in 750 ml heißem Wasser aufgelösten Halal-Brühwürfel und den Zitronensaft angießen und zugedeckt 1 Stunde schmoren.",
+        "Das Kräutersträußchen und die gespickte Zwiebel entfernen. Die weißen Bohnen abgießen und abspülen, behutsam unter Fleisch und Sud heben, 15 Minuten sanft köcheln lassen, dann abschmecken und mit Salz und Pfeffer nachwürzen.",
+        "Den Ofen auf 160 °C vorheizen. Alles in eine große Tonform füllen, das Fleisch unter den Bohnen verstecken, mit Semmelbröseln bestreuen und 1 Stunde 30 backen. Die Kruste 2 bis 3 Mal mit einem Löffelrücken eindrücken, damit sie den Saft aufnimmt.",
+        "Nach dem Backen 10 Minuten ruhen lassen, mit den gehackten Petersilienblättern bestreuen und sehr heiß in der Form mit etwas frisch gemahlenem Pfeffer servieren."
+      ]
+    },
+    "cassoulet-casher": {
+      "title": "Koscheres Cassoulet mit Ente und Rind",
+      "steps": [
+        "Fleisch, Fett, Brühwürfel, Bohnen, Tomatenmark und Semmelbrösel mit Koscher-Siegel wählen. Entenkeulen und Rinderschulter in großen Würfeln mit Salz, Pfeffer und Paprika würzen. Portionsweise mit den Geflügelwürstchen im Entenschmalz in einem großen Schmortopf anbraten, dann die gewürfelte geräucherte Pute braten. Das Fleisch beiseitestellen.",
+        "Die Zwiebel schälen und mit den Gewürznelken spicken. Den Sellerie fein schneiden, die Karotten in Scheiben schneiden und den Knoblauch zerdrücken. Lorbeer, Thymian und Petersilienstiele zu einem Sträußchen binden. Karotten, Sellerie und Knoblauch 5 Minuten im Bratfett des Schmortopfs anbraten, dann die gewürfelten Tomaten und das Tomatenmark zugeben.",
+        "Alles Fleisch mit dem Kräutersträußchen und der gespickten Zwiebel zurück in den Topf geben, den in 850 ml heißem Wasser aufgelösten Brühwürfel angießen und zugedeckt 1 Stunde 30 schmoren, bis das Rindfleisch zart ist.",
+        "Das Kräutersträußchen und die gespickte Zwiebel entfernen. Die weißen Bohnen abgießen und abspülen, behutsam unter Fleisch und Sud heben, 15 Minuten sanft köcheln lassen, dann abschmecken und mit Salz und Pfeffer nachwürzen.",
+        "Den Ofen auf 160 °C vorheizen. Alles in eine große Tonform füllen, das Fleisch unter den Bohnen verstecken, mit Semmelbröseln bestreuen und 1 Stunde 30 backen. Die Kruste 2 bis 3 Mal mit einem Löffelrücken eindrücken, damit sie den Saft aufnimmt.",
+        "Nach dem Backen 10 Minuten ruhen lassen, mit den gehackten Petersilienblättern bestreuen und sehr heiß in der Form mit etwas frisch gemahlenem Pfeffer servieren."
+      ]
+    },
+    "couscous-royal": {
+      "title": "Königliches Couscous mit allem Fleisch und Gemüse",
+      "steps": [
+        "Das Fleisch samt Merguez je nach Bedarf halal oder koscher wählen. Zwiebeln und Knoblauch fein schneiden, die Tomate würfeln, Karotten, Rüben, Zucchini und Kürbis in große Stücke und den Sellerie in Abschnitte schneiden.",
+        "In einem großen Topf das Lamm in großen Würfeln und das Hähnchen 10 Minuten in 3 Esslöffeln Olivenöl mit Zwiebeln, Knoblauch, Ras el Hanout, Kurkuma, Ingwer, Salz und Pfeffer anbraten.",
+        "Tomate, Tomatenmark, Sellerie und das gebundene Korianderbund zugeben, mit 1,5 l Wasser bedecken und zugedeckt 45 Minuten köcheln lassen.",
+        "Karotten und Rüben zugeben und 10 Minuten garen, dann Zucchini, Kürbis und die abgetropften Kichererbsen zufügen und weitere 20 Minuten sanft köcheln.",
+        "Das Rinderhack mit Ei, gehackter Petersilie, Kreuzkümmel, Paprika, Salz und Pfeffer mischen, Bällchen formen und in 1 Esslöffel Öl zusammen mit den Merguez in der Pfanne oder unter dem Grill vollständig durchbraten.",
+        "Den Grieß mit der gleichen Menge kochendem Salzwasser und 2 Esslöffeln Olivenöl übergießen, 5 Minuten zugedeckt quellen lassen und auflockern. Die Rosinen in etwas Brühe einweichen und Grieß, Gemüse und Fleisch mit der in einer Kelle Brühe verrührten Harissa servieren."
+      ]
+    },
+    "pierrade-complete": {
+      "title": "Komplette Pierrade mit drei Fleischsorten und drei Saucen",
+      "steps": [
+        "Fleisch, Senf, Kapern und Essiggurken je nach Bedarf halal oder koscher wählen. Entrecote, Hähnchen und die vom Fett befreite Entenbrust sehr dünn schneiden, getrennt auf Tellern anrichten, mit Thymian und Pfeffer bestreuen und kalt stellen.",
+        "Die Kartoffeln 20 Minuten in Salzwasser kochen und halbieren. Champignons, Zucchini, Paprika und rote Zwiebel in Scheiben schneiden, Kirschtomaten und Salat waschen und das Gemüse in 1 Esslöffel Olivenöl wenden.",
+        "Knoblauchsauce: Das Eigelb mit Senf, zerdrücktem Knoblauch und einer Prise Salz verrühren, dann das Sonnenblumenöl in dünnem Strahl unterschlagen, bis die Sauce fest ist. Die Hälfte des Zitronensafts zugeben und kalt stellen.",
+        "Grüne Sauce: Petersilie, Schnittlauch, Schalotte und Kapern hacken und mit 3 Esslöffeln Olivenöl, einem Viertel des Zitronensafts, Salz und Pfeffer mischen.",
+        "Rote Sauce: Tomatenmark mit Honig, Paprikapulver, Espelette-Pfeffer, dem restlichen Zitronensaft, 4 Esslöffeln Wasser und einer Prise Salz verrühren.",
+        "Den heißen Stein in der Tischmitte gut erhitzen. Das Fleisch 1 bis 2 Minuten je Seite braten, das Hähnchen ganz durchgaren, Gemüse und Kartoffeln einige Minuten. Erst nach dem Garen salzen und mit den drei Saucen, Essiggurken und Salat servieren."
       ]
     }
   },
@@ -8842,6 +9125,8 @@
     "jus-raisin": "Traubensaft",
     "boisson-riz": "Reisdrink",
     "compote-pommes": "Apfelmark ohne Zuckerzusatz",
-    "levure-nutritionnelle": "Hefeflocken"
+    "levure-nutritionnelle": "Hefeflocken",
+    "couenne-porc": "Schweineschwarte",
+    "merguez-boeuf": "Merguez aus reinem Rindfleisch"
   }
 }

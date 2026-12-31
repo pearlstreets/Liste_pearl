@@ -8191,7 +8191,7 @@
       "title": "Raclette halal au jambon de dinde et au bœuf séché",
       "steps": [
         "Laver les pommes de terre sans les éplucher, les mettre dans une grande casserole d'eau froide avec le sel et les cuire 25 minutes à partir de l'ébullition, jusqu'à ce que la pointe d'un couteau y entre sans résister.",
-        "Couper le fromage en tranches de 5 mm. Dresser sur un grand plat le jambon de dinde halal roulé et la viande de bœuf séchée halal en tranches fines.",
+        "Couper le fromage en tranches de 5 mm. Dresser sur un grand plat le jambon de dinde halal roulé et la viande de bœuf séchée halal en tranches fines. Choisir un fromage à raclette sans présure animale non halal.",
         "Émincer l'oignon et les champignons, couper les tomates en rondelles, ciseler la ciboulette et le persil. Égoutter les cornichons et les petits oignons au vinaigre.",
         "Assaisonner la salade avec l'huile d'olive, le jus du citron et un peu de poivre. Préchauffer l'appareil à raclette 10 minutes et garder les pommes de terre au chaud dans un torchon.",
         "À table, poser une tranche de fromage dans chaque poêlon avec un peu d'oignon, de champignons ou de tomate, et laisser fondre 3 à 5 minutes sous le gril, jusqu'à ce que le fromage bouillonne.",
@@ -8207,6 +8207,289 @@
         "Émincer l'oignon rouge, couper les tomates en rondelles, ciseler la ciboulette et le persil, égoutter les cornichons et les petits oignons au vinaigre, choisis avec un label casher.",
         "Assaisonner la salade avec l'huile d'olive, le jus du citron et un peu de poivre. Préchauffer l'appareil à raclette 10 minutes et garder les pommes de terre au chaud dans un torchon.",
         "À table, faire fondre une tranche de fromage par poêlon 3 à 5 minutes sous le gril. Ouvrir les pommes de terre, y faire couler le fromage, parsemer d'herbes et de poivre et déguster avec les légumes, les œufs, les condiments et la salade."
+      ]
+    },
+    "tartiflette-complete": {
+      "title": "Tartiflette traditionnelle complète",
+      "steps": [
+        "Mettre les pommes de terre avec leur peau dans une casserole d'eau froide avec le sel et les feuilles de laurier, porter à ébullition et cuire 15 minutes : elles doivent rester un peu fermes. Les égoutter, les peler et les couper en rondelles épaisses.",
+        "Faire fondre le beurre dans une grande poêle, puis faire revenir les lardons, les oignons et les échalotes émincés 10 minutes. Ajouter une gousse d'ail hachée en fin de cuisson.",
+        "Déglacer avec le vin blanc, ajouter le thym et laisser réduire presque à sec. Poivrer et râper la muscade.",
+        "Préchauffer le four à 200 °C. Frotter un grand plat avec la seconde gousse d'ail, alterner les pommes de terre et la garniture, verser la crème fraîche, puis poser dessus le reblochon coupé en deux dans l'épaisseur, croûte vers le haut.",
+        "Enfourner 25 minutes à 200 °C, jusqu'à ce que le reblochon soit fondu, la croûte bien dorée et la crème bouillonnante sur les bords. Laisser reposer 5 minutes avant de servir.",
+        "Fouetter la moutarde, le vinaigre, l'huile de tournesol, un peu de sel et de poivre, mélanger avec la salade verte et la ciboulette ciselée, et servir la tartiflette bien chaude avec les cornichons."
+      ]
+    },
+    "tartiflette-halal": {
+      "title": "Tartiflette halal à la dinde fumée",
+      "steps": [
+        "Mettre les pommes de terre avec leur peau dans une casserole d'eau froide avec le sel et les feuilles de laurier, porter à ébullition et cuire 15 minutes : elles doivent rester un peu fermes. Les égoutter, les peler et les couper en rondelles épaisses.",
+        "Faire fondre le beurre dans une grande poêle, puis faire revenir la dinde fumée halal avec les oignons et les échalotes émincés 10 minutes. Ajouter une gousse d'ail hachée en fin de cuisson.",
+        "Dissoudre le demi-cube de bouillon halal dans 100 ml d'eau chaude, verser dans la poêle avec le jus d'un demi-citron et le thym, puis laisser réduire presque à sec. Poivrer et râper la muscade.",
+        "Préchauffer le four à 200 °C. Frotter un grand plat avec la seconde gousse d'ail, alterner les pommes de terre et la garniture, verser la crème fraîche, puis poser dessus le reblochon coupé en deux, croûte vers le haut, choisi sans présure animale non halal.",
+        "Enfourner 25 minutes à 200 °C, jusqu'à ce que le reblochon soit fondu, la croûte bien dorée et la crème bouillonnante sur les bords. Laisser reposer 5 minutes avant de servir.",
+        "Fouetter la moutarde halal, le jus du demi-citron restant, l'huile de tournesol, un peu de sel et de poivre, mélanger avec la salade verte et la ciboulette ciselée, et servir la tartiflette bien chaude avec les cornichons."
+      ]
+    },
+    "tartiflette-casher": {
+      "title": "Tartiflette casher aux champignons et aux poireaux",
+      "steps": [
+        "Mettre les pommes de terre avec leur peau dans une casserole d'eau froide avec le sel et les feuilles de laurier, porter à ébullition et cuire 15 minutes : elles doivent rester un peu fermes. Les égoutter, les peler et les couper en rondelles épaisses.",
+        "Laver soigneusement les poireaux et les émincer. Faire fondre le beurre casher dans une grande poêle, y faire revenir les oignons, les échalotes et les poireaux 7 minutes, puis les champignons en lamelles 8 minutes. Ajouter une gousse d'ail hachée et le persil ciselé.",
+        "Déglacer avec le vin blanc casher, ajouter le thym et laisser réduire presque à sec. Saler légèrement, poivrer et râper la muscade.",
+        "Préchauffer le four à 200 °C. Frotter un grand plat avec la seconde gousse d'ail, alterner les pommes de terre et les légumes, verser la crème fraîche casher, puis poser dessus le reblochon à label casher coupé en deux, croûte vers le haut.",
+        "Enfourner 25 minutes à 200 °C, jusqu'à ce que le reblochon soit fondu, la croûte bien dorée et la crème bouillonnante sur les bords. Laisser reposer 5 minutes avant de servir.",
+        "Fouetter la moutarde, le vinaigre et l'huile de tournesol avec un peu de sel et de poivre, mélanger avec la salade verte bien lavée et la ciboulette ciselée, et servir avec les cornichons, en choisissant moutarde, vinaigre et cornichons à label casher."
+      ]
+    },
+    "quiche-lorraine-halal": {
+      "title": "Quiche lorraine halal à la dinde fumée",
+      "steps": [
+        "Préchauffer le four à 180 °C. Beurrer un moule, étaler la pâte brisée halal sur le plan fariné, foncer le moule, piquer le fond à la fourchette et précuire 10 minutes.",
+        "Faire dorer la dinde fumée halal 5 minutes dans une poêle avec le reste du beurre, puis l'égoutter sur du papier absorbant.",
+        "Dans un saladier, fouetter les œufs avec la crème fraîche et le lait, puis assaisonner de muscade, de sel et de poivre.",
+        "Répartir la dinde fumée sur le fond de pâte précuit et verser doucement l'appareil jusqu'au bord.",
+        "Cuire 35 minutes, jusqu'à ce que la quiche soit gonflée et dorée et que le centre soit pris. Laisser tiédir 5 minutes avant de la découper.",
+        "Hacher l'échalote, la mélanger avec la moutarde halal, le jus du citron, l'huile de tournesol, un peu de sel et de poivre, puis assaisonner la salade verte et la ciboulette ciselée. Servir avec la quiche."
+      ]
+    },
+    "quiche-lorraine-casher": {
+      "title": "Quiche lorraine casher aux poireaux et aux champignons",
+      "steps": [
+        "Choisir la pâte brisée, le beurre, le lait, la crème et le gruyère à label casher. Préchauffer le four à 180 °C, beurrer un moule, étaler la pâte sur le plan fariné, foncer, piquer le fond et précuire 10 minutes.",
+        "Laver soigneusement les poireaux, les émincer avec les échalotes et les faire fondre 12 minutes à feu doux dans la moitié du beurre.",
+        "Dans une autre poêle, faire dorer les champignons en lamelles 8 minutes avec le reste du beurre, l'ail haché et le thym, puis ajouter le persil ciselé.",
+        "Dans un saladier, fouetter les œufs avec la crème fraîche et le lait, puis assaisonner de muscade, de sel et de poivre.",
+        "Étaler les poireaux et les champignons sur le fond précuit, parsemer de gruyère râpé, verser l'appareil et cuire 35 minutes, jusqu'à ce que la quiche soit dorée et prise au centre.",
+        "Fouetter la moutarde, le vinaigre et l'huile de tournesol, choisis à label casher, avec un peu de sel et de poivre, mélanger avec la salade verte bien lavée et la ciboulette ciselée, et servir avec la quiche tiède."
+      ]
+    },
+    "choucroute-complete": {
+      "title": "Choucroute garnie traditionnelle",
+      "steps": [
+        "Faire tremper le petit salé et le jarret 1 heure dans l'eau froide. Pendant ce temps, rincer la choucroute crue deux fois, la presser, émincer les oignons, écraser l'ail et éplucher les pommes de terre.",
+        "Dans une grande cocotte, faire fondre le saindoux et y faire revenir 10 minutes les lardons avec les oignons et l'ail, sans trop les colorer.",
+        "Ajouter la moitié de la choucroute, le genièvre, les clous de girofle, le laurier, le thym, le carvi, la coriandre et le poivre, puis le jarret, le petit salé et la poitrine. Couvrir du reste, verser le vin blanc et le bouillon dilué dans 200 ml d'eau, puis mijoter à couvert 1 h 30.",
+        "Enfoncer les pommes de terre et les saucisses fumées dans la choucroute, couvrir et poursuivre la cuisson 30 minutes.",
+        "Pocher les saucisses fraîches 20 minutes dans une casserole d'eau frémissante, sans la faire bouillir pour qu'elles n'éclatent pas.",
+        "Dresser la choucroute en dôme dans un grand plat chaud, disposer les viandes, les saucisses et les pommes de terre autour, goûter et saler seulement si besoin. Servir avec la moutarde et le raifort."
+      ]
+    },
+    "choucroute-halal": {
+      "title": "Choucroute garnie halal complète",
+      "steps": [
+        "Rincer la choucroute crue deux fois à l'eau froide, l'égoutter et la presser entre les mains. Émincer les oignons, écraser l'ail et éplucher les pommes de terre.",
+        "Choisir le bœuf, le poulet, la dinde fumée, les saucisses de volaille, le bouillon et la moutarde certifiés halal. Chauffer l'huile de tournesol en cocotte, dorer 10 minutes les cuisses de poulet et le bœuf en gros morceaux, les réserver au réfrigérateur, puis fondre les oignons et l'ail 5 minutes.",
+        "Ajouter la moitié de la choucroute, la pomme en dés, le genièvre, les clous de girofle, le laurier, le thym, le carvi, la coriandre, le poivre et le bœuf. Couvrir du reste, verser les cubes de bouillon dilués dans 500 ml d'eau et le jus de citron, puis mijoter à couvert 1 h 15.",
+        "Enfouir les cuisses de poulet dans la choucroute, poser les pommes de terre et la dinde fumée dessus, couvrir et cuire encore 45 minutes.",
+        "Pocher les saucisses de volaille 20 minutes dans une casserole d'eau frémissante, sans la faire bouillir pour qu'elles n'éclatent pas.",
+        "Dresser la choucroute en dôme dans un grand plat chaud, disposer les viandes, les saucisses de volaille et les pommes de terre autour, goûter et saler seulement si besoin. Servir avec la moutarde et le raifort."
+      ]
+    },
+    "choucroute-casher": {
+      "title": "Choucroute garnie casher complète",
+      "steps": [
+        "Rincer la choucroute crue deux fois à l'eau froide, l'égoutter et la presser entre les mains. Émincer les oignons, écraser l'ail et éplucher les pommes de terre.",
+        "Choisir le bœuf, le pastrami, la dinde fumée, les saucisses de volaille, la graisse de canard, le vin, le bouillon et la moutarde avec un label casher. En cocotte, dorer 10 minutes le paleron en gros morceaux dans la graisse, le réserver, puis fondre les oignons et l'ail 5 minutes.",
+        "Ajouter la moitié de la choucroute, le genièvre, les clous de girofle, le laurier, le thym, le carvi, la coriandre, le poivre et le bœuf. Couvrir du reste, verser le vin blanc et le bouillon dilué dans 200 ml d'eau, puis mijoter à couvert 1 h 30.",
+        "Poser les pommes de terre et la dinde fumée sur la choucroute, couvrir et cuire 20 minutes. Ajouter le pastrami en tranches et chauffer encore 10 minutes à couvert.",
+        "Pocher les saucisses de volaille 20 minutes dans une casserole d'eau frémissante, sans la faire bouillir pour qu'elles n'éclatent pas.",
+        "Dresser la choucroute en dôme dans un grand plat chaud, disposer les viandes, les saucisses de volaille et les pommes de terre autour, goûter et saler seulement si besoin. Servir avec la moutarde et le raifort."
+      ]
+    },
+    "pot-au-feu-complet": {
+      "title": "Pot-au-feu complet traditionnel",
+      "steps": [
+        "Choisir la viande halal ou casher selon les besoins. Mettre le paleron, le plat de côtes et la joue dans un grand faitout, couvrir d'environ 4 litres d'eau froide, porter à ébullition et écumer 15 minutes.",
+        "Piquer les oignons avec les clous de girofle, lier le persil, le thym et le laurier en bouquet. Les ajouter avec l'ail, le gros sel et le poivre, puis laisser frémir à couvert 2 heures.",
+        "Peler les carottes, les navets, les panais et le céleri-rave, laver et lier les poireaux avec le céleri branche, couper le chou en quartiers et le blanchir 5 minutes dans de l'eau bouillante.",
+        "Ajouter les carottes, les navets, les panais, le céleri-rave, le céleri branche, les poireaux et le chou au bouillon avec la viande, puis cuire encore 1 heure à petits frémissements.",
+        "Cuire les pommes de terre pelées 25 minutes dans une casserole avec une partie du bouillon. Pocher les os à moelle 20 minutes dans le bouillon frémissant et faire griller les tranches de pain de campagne.",
+        "Servir d'abord le bouillon filtré, puis la moelle tartinée sur le pain grillé avec une pincée de sel. Présenter la viande et les légumes dans un grand plat avec la moutarde, les cornichons et le raifort."
+      ]
+    },
+    "poule-au-pot-complete": {
+      "title": "Poule au pot traditionnelle",
+      "steps": [
+        "Faire tremper le pain de mie émietté dans le lait. Hacher le jambon cru, les foies de volaille, l'ail, les échalotes et les feuilles de persil, puis mélanger avec le pain pressé, l'œuf, la muscade, du sel et du poivre.",
+        "Remplir la volaille avec la farce sans trop tasser, puis recoudre ou fermer l'ouverture avec des piques en bois et ficeler les cuisses.",
+        "Poser la volaille dans une grande marmite, couvrir d'eau froide, ajouter le bouillon et porter doucement à ébullition en écumant. Ajouter les oignons piqués des clous de girofle, le thym, le laurier, les queues de persil, du sel et du poivre, puis laisser frémir 1 heure 15 à couvert (compter 1 heure de plus pour une vraie poule).",
+        "Ajouter les carottes, les navets, les poireaux liés en botte et le céleri, et cuire 15 minutes. Ajouter le chou en quartiers, blanchi 5 minutes, et les pommes de terre, puis cuire encore 30 minutes.",
+        "Découper la volaille, trancher la farce et dresser avec les légumes et un peu de bouillon. Servir aussitôt avec les cornichons, la moutarde et du gros sel."
+      ]
+    },
+    "poule-au-pot-halal": {
+      "title": "Poule au pot halal au jambon de dinde",
+      "steps": [
+        "Choisir volaille, foies, jambon de dinde et cube de bouillon certifiés halal. Tremper le pain de mie émietté dans le lait. Hacher le jambon de dinde, les foies, l'ail, les échalotes et les feuilles de persil, puis mélanger avec le pain pressé, l'œuf, la muscade, du sel et du poivre.",
+        "Remplir la volaille avec la farce sans trop tasser, puis recoudre ou fermer l'ouverture avec des piques en bois et ficeler les cuisses.",
+        "Poser la volaille dans une grande marmite, couvrir d'eau froide, ajouter le bouillon et porter doucement à ébullition en écumant. Ajouter les oignons piqués des clous de girofle, le thym, le laurier, les queues de persil, du sel et du poivre, puis laisser frémir 1 heure 15 à couvert (compter 1 heure de plus pour une vraie poule).",
+        "Ajouter les carottes, les navets, les poireaux liés en botte et le céleri, et cuire 15 minutes. Ajouter le chou en quartiers, blanchi 5 minutes, et les pommes de terre, puis cuire encore 30 minutes.",
+        "Découper la volaille halal, trancher la farce et dresser avec les légumes et un peu de bouillon. Servir aussitôt avec les cornichons, une moutarde certifiée halal et du gros sel."
+      ]
+    },
+    "poule-au-pot-casher": {
+      "title": "Poule au pot casher farcie au bœuf",
+      "steps": [
+        "Choisir volaille, bœuf haché, pain de campagne et cube de bouillon avec un label casher (bouillon parve). Faire tremper le pain dans un peu d'eau, puis le presser. Le mélanger avec le bœuf haché, l'œuf, l'ail, les échalotes et les feuilles de persil hachés, la muscade, du sel et du poivre.",
+        "Remplir la volaille avec la farce sans trop tasser, puis recoudre ou fermer l'ouverture avec des piques en bois et ficeler les cuisses.",
+        "Poser la volaille dans une grande marmite, couvrir d'eau froide, ajouter le bouillon et porter doucement à ébullition en écumant. Ajouter les oignons piqués des clous de girofle, le thym, le laurier, les queues de persil, du sel et du poivre, puis laisser frémir 1 heure 15 à couvert (compter 1 heure de plus pour une vraie poule).",
+        "Ajouter les carottes, les navets, les poireaux liés en botte et le céleri, et cuire 15 minutes. Ajouter le chou en quartiers, blanchi 5 minutes, et les pommes de terre, puis cuire encore 30 minutes.",
+        "Découper la volaille, trancher la farce et dresser avec les légumes et un peu de bouillon. Servir aussitôt avec les cornichons et la moutarde, tous deux certifiés casher, et du gros sel."
+      ]
+    },
+    "boeuf-bourguignon-complet": {
+      "title": "Bœuf bourguignon traditionnel",
+      "steps": [
+        "Couper le paleron en gros cubes, les sécher, saler et poivrer. Dans une cocotte, faire dorer les lardons avec le beurre et la moitié de l'huile, les retirer, puis saisir la viande sur toutes les faces et la réserver.",
+        "Dans la même cocotte, faire revenir 5 minutes les carottes en rondelles, les échalotes émincées et l'ail écrasé. Remettre la viande, saupoudrer de farine, ajouter le concentré de tomate et remuer 2 minutes.",
+        "Verser le vin rouge et 200 ml d'eau avec le cube de bouillon, remettre les lardons, ajouter le thym, le laurier, les queues de persil et les clous de girofle. Couvrir et laisser mijoter 2 heures 30 à feu très doux.",
+        "Pendant ce temps, faire dorer 15 minutes dans une poêle les petits oignons épluchés avec l'huile restante et le sucre, puis les champignons en quartiers 5 minutes. Les ajouter dans la cocotte pour les 30 dernières minutes.",
+        "Éplucher les pommes de terre et les cuire 25 minutes dans de l'eau salée.",
+        "Parsemer de feuilles de persil hachées et servir avec les pommes de terre et la baguette."
+      ]
+    },
+    "boeuf-bourguignon-halal": {
+      "title": "Bœuf bourguignon halal à la dinde fumée",
+      "steps": [
+        "Choisir bœuf, dinde fumée et cubes de bouillon certifiés halal. Couper le paleron en gros cubes, les sécher, saler et poivrer. Faire dorer la dinde fumée avec le beurre et la moitié de l'huile, la retirer, puis saisir le bœuf halal sur toutes les faces et le réserver.",
+        "Dans la même cocotte, faire revenir 5 minutes les carottes en rondelles, les échalotes émincées et l'ail écrasé. Remettre la viande, saupoudrer de farine, ajouter le concentré de tomate et remuer 2 minutes.",
+        "Verser 800 ml d'eau avec les cubes de bouillon et le jus du citron, remettre la dinde fumée, ajouter le thym, le laurier, les queues de persil et les clous de girofle. Couvrir et laisser mijoter 2 heures 30 à feu très doux.",
+        "Pendant ce temps, faire dorer 15 minutes dans une poêle les petits oignons épluchés avec l'huile restante et le sucre, puis les champignons en quartiers 5 minutes. Les ajouter dans la cocotte pour les 30 dernières minutes.",
+        "Éplucher les pommes de terre et les cuire 25 minutes dans de l'eau salée.",
+        "Parsemer de feuilles de persil hachées et servir avec les pommes de terre et la baguette."
+      ]
+    },
+    "boeuf-bourguignon-casher": {
+      "title": "Bœuf bourguignon casher au vin rouge",
+      "steps": [
+        "Choisir bœuf (paleron), dinde fumée, graisse de canard, vin rouge et cube de bouillon parve avec un label casher. Couper le paleron en gros cubes, les sécher, saler et poivrer. Faire dorer la dinde fumée avec la graisse de canard et la moitié de l'huile, la retirer, puis saisir le bœuf et le réserver.",
+        "Dans la même cocotte, faire revenir 5 minutes les carottes en rondelles, les échalotes émincées et l'ail écrasé. Remettre la viande, saupoudrer de farine, ajouter le concentré de tomate et remuer 2 minutes.",
+        "Verser le vin rouge casher et 200 ml d'eau avec le cube de bouillon, remettre la dinde fumée, ajouter le thym, le laurier, les queues de persil et les clous de girofle. Couvrir et laisser mijoter 2 heures 30 à feu très doux.",
+        "Pendant ce temps, faire dorer 15 minutes dans une poêle les petits oignons épluchés avec l'huile restante et le sucre, puis les champignons en quartiers 5 minutes. Les ajouter dans la cocotte pour les 30 dernières minutes.",
+        "Éplucher les pommes de terre et les cuire 25 minutes dans de l'eau salée.",
+        "Parsemer de feuilles de persil hachées et servir avec les pommes de terre et une baguette parve certifiée casher."
+      ]
+    },
+    "moussaka-complete": {
+      "title": "Moussaka traditionnelle complète",
+      "steps": [
+        "Couper les aubergines en rondelles de 1 cm, les saupoudrer d'une partie du sel et les laisser dégorger 30 minutes, puis les rincer et les sécher. Éplucher les pommes de terre et les trancher en rondelles de 5 mm.",
+        "Préchauffer le four à 220 °C. Étaler les aubergines et les pommes de terre sur deux plaques, les badigeonner d'une grande partie de l'huile d'olive, saler, poivrer et les cuire 25 minutes en les retournant à mi-cuisson. Baisser ensuite le four à 180 °C.",
+        "Chauffer le reste de l'huile d'olive, faire revenir l'oignon haché 5 minutes, ajouter l'ail, l'agneau et le bœuf hachés et les dorer 8 minutes. Incorporer le concentré, le vin rouge, les tomates concassées, le sucre, la cannelle, le piment de la Jamaïque, l'origan, le laurier, le sel et le poivre, puis mijoter 30 minutes. Retirer le laurier et ajouter la moitié du persil.",
+        "Faire fondre le beurre dans une casserole, ajouter la farine et cuire 2 minutes. Verser le lait petit à petit en fouettant et laisser épaissir 8 minutes. Hors du feu, ajouter la muscade, le parmesan, le sel et le poivre, puis les œufs battus.",
+        "Saupoudrer un grand plat à gratin de chapelure, ranger les pommes de terre, puis la moitié des aubergines, toute la viande et le reste des aubergines. Napper de béchamel, parsemer de pecorino et cuire 45 minutes à 180 °C, jusqu'à ce que le dessus soit bien doré.",
+        "Sortir la moussaka du four et la laisser reposer 20 minutes pour qu'elle se tienne à la découpe. Parsemer du reste de persil, poivrer et servir en parts généreuses."
+      ]
+    },
+    "moussaka-halal": {
+      "title": "Moussaka halal complète",
+      "steps": [
+        "Couper les aubergines en rondelles de 1 cm, les saupoudrer d'une partie du sel et les laisser dégorger 30 minutes, puis les rincer et les sécher. Éplucher les pommes de terre et les trancher en rondelles de 5 mm.",
+        "Préchauffer le four à 220 °C. Étaler les aubergines et les pommes de terre sur deux plaques, les badigeonner d'une grande partie de l'huile d'olive, saler, poivrer et les cuire 25 minutes en les retournant à mi-cuisson. Baisser ensuite le four à 180 °C.",
+        "Chauffer le reste de l'huile d'olive, faire revenir l'oignon haché 5 minutes, ajouter l'ail, l'agneau et le bœuf hachés halal et les dorer 8 minutes. Incorporer le concentré, le cube de bouillon halal dissous dans 150 ml d'eau, le jus de citron, les tomates concassées, le sucre, la cannelle, le piment de la Jamaïque, l'origan, le laurier, le sel et le poivre, puis mijoter 30 minutes. Retirer le laurier et ajouter la moitié du persil.",
+        "Faire fondre le beurre dans une casserole, ajouter la farine et cuire 2 minutes. Verser le lait petit à petit en fouettant et laisser épaissir 8 minutes. Hors du feu, ajouter la muscade, le parmesan, le sel et le poivre, puis les œufs battus.",
+        "Saupoudrer un grand plat à gratin de chapelure, ranger les pommes de terre, puis la moitié des aubergines, toute la viande et le reste des aubergines. Napper de béchamel, parsemer de pecorino et cuire 45 minutes à 180 °C, jusqu'à ce que le dessus soit bien doré. Choisir le parmesan et le pecorino sans présure animale non halal.",
+        "Sortir la moussaka du four et la laisser reposer 20 minutes pour qu'elle se tienne à la découpe. Parsemer du reste de persil, poivrer et servir en parts généreuses."
+      ]
+    },
+    "moussaka-casher": {
+      "title": "Moussaka casher complète",
+      "steps": [
+        "Couper les aubergines en rondelles de 1 cm, les saupoudrer d'une partie du sel et les laisser dégorger 30 minutes, puis les rincer et les sécher. Éplucher les pommes de terre et les trancher en rondelles de 5 mm.",
+        "Préchauffer le four à 220 °C. Étaler les aubergines et les pommes de terre sur deux plaques, les badigeonner d'une grande partie de l'huile d'olive, saler, poivrer et les cuire 25 minutes en les retournant à mi-cuisson. Baisser ensuite le four à 180 °C.",
+        "Chauffer le reste de l'huile d'olive, faire revenir l'oignon haché 5 minutes, ajouter l'ail, l'épaule d'agneau et le paleron de bœuf hachés avec label casher et les dorer 8 minutes. Incorporer le concentré, le vin rouge casher, les tomates concassées, le sucre, la cannelle, le piment de la Jamaïque, l'origan, le laurier, le sel et le poivre, puis mijoter 30 minutes. Retirer le laurier et ajouter la moitié du persil.",
+        "Chauffer l'huile de tournesol, ajouter la farine et cuire 2 minutes. Verser la boisson au soja nature petit à petit en fouettant et laisser épaissir 8 minutes. Hors du feu, ajouter la muscade, le sel et le poivre, puis les œufs battus.",
+        "Saupoudrer un grand plat à gratin de la moitié de la chapelure casher, ranger les pommes de terre, puis la moitié des aubergines, toute la viande et le reste des aubergines. Napper de sauce blanche, parsemer du reste de chapelure et cuire 45 minutes à 180 °C, jusqu'à ce que le dessus soit bien doré.",
+        "Sortir la moussaka du four et la laisser reposer 20 minutes pour qu'elle se tienne à la découpe. Parsemer du reste de persil, poivrer et servir en parts généreuses."
+      ]
+    },
+    "aligot-saucisse-complet": {
+      "title": "Aligot saucisse traditionnel complet",
+      "steps": [
+        "Éplucher les pommes de terre, les couper en gros morceaux et les cuire 25 minutes dans une casserole d'eau froide salée avec le laurier, jusqu'à ce qu'elles s'écrasent facilement.",
+        "Dorer les saucisses de porc 10 minutes dans une sauteuse avec un filet d'huile de tournesol, puis les réserver. Dans la même sauteuse, fondre les oignons et l'échalote émincés 10 minutes avec le thym, déglacer au vin blanc, remettre les saucisses, saler, poivrer et cuire 15 minutes à couvert.",
+        "Laver et essorer la salade. Fouetter la moutarde avec le jus du citron, le sel, le poivre et l'huile de tournesol, puis ajouter la ciboulette et le persil ciselés.",
+        "Égoutter les pommes de terre, retirer le laurier et les passer au presse-purée dans la casserole. Sur feu doux, incorporer le beurre, la crème fraîche chaude et l'ail pressé jusqu'à obtenir une purée bien lisse.",
+        "Ajouter la tomme fraîche de l'Aubrac en fines lamelles, toujours sur feu doux, et battre énergiquement à la spatule en bois 8 à 10 minutes, en soulevant l'aligot, jusqu'à ce qu'il forme un long ruban élastique.",
+        "Mélanger la salade avec la vinaigrette. Servir l'aligot aussitôt, bien filant, avec les saucisses, les oignons et leur jus, un tour de poivre et la salade à côté."
+      ]
+    },
+    "aligot-halal": {
+      "title": "Aligot halal complet aux saucisses de volaille",
+      "steps": [
+        "Éplucher les pommes de terre, les couper en gros morceaux et les cuire 25 minutes dans une casserole d'eau froide salée avec le laurier, jusqu'à ce qu'elles s'écrasent facilement.",
+        "Dorer les saucisses de volaille halal 8 minutes dans une sauteuse avec un filet d'huile de tournesol, puis les réserver. Dans la même sauteuse, fondre les oignons et l'échalote émincés 10 minutes avec le thym, verser le cube de bouillon halal dissous dans 150 ml d'eau, remettre les saucisses de volaille, saler, poivrer et cuire 15 minutes à couvert.",
+        "Laver et essorer la salade. Fouetter la moutarde avec le jus du citron, le sel, le poivre et l'huile de tournesol, puis ajouter la ciboulette et le persil ciselés.",
+        "Égoutter les pommes de terre, retirer le laurier et les passer au presse-purée dans la casserole. Sur feu doux, incorporer le beurre, la crème fraîche chaude et l'ail pressé jusqu'à obtenir une purée bien lisse.",
+        "Ajouter la tomme fraîche de l'Aubrac en fines lamelles, toujours sur feu doux, et battre énergiquement à la spatule en bois 8 à 10 minutes, en soulevant l'aligot, jusqu'à ce qu'il forme un long ruban élastique. Choisir une tomme fraîche sans présure animale non halal. Prendre aussi une moutarde certifiée halal.",
+        "Mélanger la salade avec la vinaigrette. Servir l'aligot aussitôt, bien filant, avec les saucisses de volaille halal, les oignons et leur jus, un tour de poivre et la salade à côté."
+      ]
+    },
+    "aligot-casher": {
+      "title": "Aligot casher complet aux champignons et légumes rôtis",
+      "steps": [
+        "Éplucher les pommes de terre, les couper en gros morceaux et les cuire 25 minutes dans une casserole d'eau froide salée avec le laurier, jusqu'à ce qu'elles s'écrasent facilement.",
+        "Préchauffer le four à 220 °C. Tailler les carottes et les panais en bâtonnets, les oignons et l'échalote en quartiers, les enrober de la moitié de l'huile d'olive avec le thym, le romarin, le sel et le poivre, puis les rôtir 30 minutes. Pendant ce temps, faire sauter les champignons émincés 10 minutes dans le reste de l'huile avec une gousse d'ail hachée.",
+        "Laver et essorer la salade. Fouetter la moutarde avec le jus du citron, le sel, le poivre et l'huile de tournesol, puis ajouter la ciboulette et le persil ciselés.",
+        "Égoutter les pommes de terre, retirer le laurier et les passer au presse-purée dans la casserole. Sur feu doux, incorporer le beurre, la crème fraîche chaude et l'ail pressé jusqu'à obtenir une purée bien lisse.",
+        "Ajouter la tomme fraîche de l'Aubrac en fines lamelles, toujours sur feu doux, et battre énergiquement à la spatule en bois 8 à 10 minutes, en soulevant l'aligot, jusqu'à ce qu'il forme un long ruban élastique. Choisir la tomme, le beurre et la crème fraîche avec label casher.",
+        "Mélanger la salade avec la vinaigrette. Servir l'aligot aussitôt avec les champignons et les légumes rôtis, en parsemant le tout de poivre. Choisir la moutarde et l'huile avec label casher."
+      ]
+    },
+    "cassoulet-complet": {
+      "title": "Cassoulet traditionnel complet",
+      "steps": [
+        "Saler et poivrer les cuisses de canard, l'échine et la poitrine de porc coupées en gros cubes. Les faire dorer avec la saucisse dans la graisse de canard, en plusieurs fois, dans une grande cocotte, puis faire revenir les lardons. Réserver les viandes.",
+        "Peler l'oignon et le piquer avec les clous de girofle. Émincer finement le céleri, couper les carottes en rondelles et écraser l'ail. Ficeler un bouquet avec le laurier, le thym et les tiges du persil. Faire revenir carottes, céleri et ail 5 minutes dans la graisse de la cocotte, puis ajouter les tomates coupées en dés et le concentré de tomate.",
+        "Ajouter la couenne de porc coupée en lanières. Remettre toutes les viandes avec le bouquet et l'oignon piqué, verser le bouillon dilué dans 75 cl d'eau chaude et laisser mijoter 1 heure à couvert.",
+        "Retirer le bouquet et l'oignon piqué. Égoutter et rincer les haricots blancs, les mêler délicatement aux viandes et au jus, laisser mijoter 15 minutes à petit feu, puis goûter et rectifier en sel et en poivre.",
+        "Préchauffer le four à 160 °C. Verser le tout dans un grand plat en terre, viandes enfouies sous les haricots, saupoudrer de chapelure et enfourner 1 h 30. Enfoncer la croûte 2 ou 3 fois avec le dos d'une cuillère pour que le jus la nourrisse.",
+        "Laisser reposer 10 minutes à la sortie du four, parsemer des feuilles de persil ciselées et servir bien chaud dans le plat, avec un tour de moulin à poivre."
+      ]
+    },
+    "cassoulet-halal": {
+      "title": "Cassoulet halal complet au canard et à l'agneau",
+      "steps": [
+        "Choisir toutes les viandes et la graisse halal. Saler et poivrer les cuisses de canard et l'épaule d'agneau coupée en gros cubes. Les faire dorer avec les saucisses de volaille dans la graisse de canard, en plusieurs fois, dans une grande cocotte, puis faire revenir la dinde fumée en dés. Réserver les viandes.",
+        "Peler l'oignon et le piquer avec les clous de girofle. Émincer finement le céleri, couper les carottes en rondelles et écraser l'ail. Ficeler un bouquet avec le laurier, le thym et les tiges du persil. Faire revenir carottes, céleri et ail 5 minutes dans la graisse de la cocotte, puis ajouter les tomates coupées en dés et le concentré de tomate.",
+        "Remettre toutes les viandes avec le bouquet et l'oignon piqué, verser le bouillon halal dilué dans 75 cl d'eau chaude et le jus du citron, puis laisser mijoter 1 heure à couvert.",
+        "Retirer le bouquet et l'oignon piqué. Égoutter et rincer les haricots blancs, les mêler délicatement aux viandes et au jus, laisser mijoter 15 minutes à petit feu, puis goûter et rectifier en sel et en poivre.",
+        "Préchauffer le four à 160 °C. Verser le tout dans un grand plat en terre, viandes enfouies sous les haricots, saupoudrer de chapelure et enfourner 1 h 30. Enfoncer la croûte 2 ou 3 fois avec le dos d'une cuillère pour que le jus la nourrisse.",
+        "Laisser reposer 10 minutes à la sortie du four, parsemer des feuilles de persil ciselées et servir bien chaud dans le plat, avec un tour de moulin à poivre."
+      ]
+    },
+    "cassoulet-casher": {
+      "title": "Cassoulet casher complet au canard et au bœuf",
+      "steps": [
+        "Choisir les viandes, la graisse, le bouillon, les haricots, le concentré et la chapelure avec un label casher. Saler, poivrer et saupoudrer de paprika les cuisses de canard et le paleron en gros cubes. Les dorer avec les saucisses de volaille dans la graisse de canard, en plusieurs fois, dans une grande cocotte, puis faire revenir la dinde fumée en dés. Réserver les viandes.",
+        "Peler l'oignon et le piquer avec les clous de girofle. Émincer finement le céleri, couper les carottes en rondelles et écraser l'ail. Ficeler un bouquet avec le laurier, le thym et les tiges du persil. Faire revenir carottes, céleri et ail 5 minutes dans la graisse de la cocotte, puis ajouter les tomates coupées en dés et le concentré de tomate.",
+        "Remettre toutes les viandes avec le bouquet et l'oignon piqué, verser le bouillon dilué dans 85 cl d'eau chaude et laisser mijoter 1 h 30 à couvert, jusqu'à ce que le paleron soit tendre.",
+        "Retirer le bouquet et l'oignon piqué. Égoutter et rincer les haricots blancs, les mêler délicatement aux viandes et au jus, laisser mijoter 15 minutes à petit feu, puis goûter et rectifier en sel et en poivre.",
+        "Préchauffer le four à 160 °C. Verser le tout dans un grand plat en terre, viandes enfouies sous les haricots, saupoudrer de chapelure et enfourner 1 h 30. Enfoncer la croûte 2 ou 3 fois avec le dos d'une cuillère pour que le jus la nourrisse.",
+        "Laisser reposer 10 minutes à la sortie du four, parsemer des feuilles de persil ciselées et servir bien chaud dans le plat, avec un tour de moulin à poivre."
+      ]
+    },
+    "couscous-royal": {
+      "title": "Couscous royal complet",
+      "steps": [
+        "Choisir les viandes, merguez comprises, halal ou casher selon les besoins. Émincer les oignons et l'ail, couper la tomate en dés, les carottes, navets, courgettes et la courge en gros morceaux, et le céleri en tronçons.",
+        "Dans un grand faitout, faire dorer 10 minutes l'agneau en gros cubes et le poulet dans 3 cuillères à soupe d'huile d'olive avec les oignons, l'ail, le ras-el-hanout, le curcuma, le gingembre, le sel et le poivre.",
+        "Ajouter la tomate, le concentré de tomate, le céleri et la coriandre ficelée, couvrir de 1,5 l d'eau et laisser mijoter 45 minutes à couvert.",
+        "Ajouter les carottes et les navets, cuire 10 minutes, puis les courgettes, la courge et les pois chiches égouttés, et cuire encore 20 minutes à petit feu.",
+        "Mélanger le bœuf haché avec l'œuf, le persil ciselé, le cumin, le paprika, du sel et du poivre, façonner des boulettes et les dorer dans 1 cuillère à soupe d'huile avec les merguez, à la poêle ou au gril, jusqu'à cuisson à cœur.",
+        "Verser sur la semoule son volume d'eau bouillante salée avec 2 cuillères à soupe d'huile d'olive, couvrir 5 minutes puis égrener. Gonfler les raisins secs dans un peu de bouillon, et servir semoule, légumes et viandes avec la harissa délayée dans une louche de bouillon."
+      ]
+    },
+    "pierrade-complete": {
+      "title": "Pierrade complète aux trois viandes et trois sauces",
+      "steps": [
+        "Choisir viandes, moutarde, câpres et cornichons halal ou casher selon les besoins. Trancher très finement l'entrecôte, le poulet et le magret débarrassé de sa graisse, les disposer à part sur des assiettes, parsemer de thym et de poivre, puis réserver au frais.",
+        "Cuire les pommes de terre 20 minutes à l'eau salée et les couper en deux. Émincer les champignons, la courgette, le poivron et l'oignon rouge, laver les tomates cerises et la salade, puis enrober les légumes d'1 cuillère à soupe d'huile d'olive.",
+        "Sauce à l'ail : fouetter le jaune de l'œuf avec la moutarde, l'ail écrasé et une pincée de sel, puis verser l'huile de tournesol en filet en fouettant jusqu'à ce que la sauce soit ferme. Ajouter la moitié du jus de citron et garder au frais.",
+        "Sauce verte : hacher le persil, la ciboulette, l'échalote et les câpres, puis les mêler avec 3 cuillères à soupe d'huile d'olive, un quart du jus de citron, du sel et du poivre.",
+        "Sauce rouge : mélanger le concentré de tomate avec le miel, le paprika, le piment d'Espelette, le reste du jus de citron, 4 cuillères à soupe d'eau et une pincée de sel.",
+        "Bien chauffer la pierrade au centre de la table. Saisir les viandes 1 à 2 minutes par face, en cuisant le poulet à cœur, et les légumes et pommes de terre quelques minutes. Saler à la sortie de la pierre et servir avec les trois sauces, les cornichons et la salade."
       ]
     }
   },
@@ -8842,6 +9125,8 @@
     "jus-raisin": "Jus de raisin",
     "boisson-riz": "Boisson au riz",
     "compote-pommes": "Compote de pommes sans sucres ajoutés",
-    "levure-nutritionnelle": "Levure nutritionnelle"
+    "levure-nutritionnelle": "Levure nutritionnelle",
+    "couenne-porc": "Couenne de porc",
+    "merguez-boeuf": "Merguez pur bœuf"
   }
 }

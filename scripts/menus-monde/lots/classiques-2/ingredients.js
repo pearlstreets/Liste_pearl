@@ -28,4 +28,18 @@ module.exports = {
       nl: 'Verse tomme-kaas uit Aubrac', sv: 'Färsk tommeost från Aubrac', ru: 'Свежий сыр том из Обрака', zh: '奥布拉克新鲜多姆奶酪', ja: 'オーブラックのフレッシュトムチーズ', ar: 'جبن توم طازج من أوبراك', th: 'ชีสทอมสดจากโอบรัก',
     },
   },
+  'couenne-porc': {
+    fiche: { emoji: '🥓', aisle: 'viandes-poissons', pricePerKgOrL: 5, pack: { qty: 250, unit: 'g', label: 'barquette' }, pantry: false, allergens: ['porc'] },
+    noms: {
+      fr: 'Couenne de porc', en: 'Pork rind', de: 'Schweineschwarte', es: 'Corteza de cerdo', it: 'Cotenna di maiale', pt: 'Couro de porco',
+      nl: 'Varkenszwoerd', sv: 'Fläsksvål', ru: 'Свиная шкурка', zh: '猪皮', ja: '豚皮', ar: 'جلد خنزير', th: 'หนังหมู',
+    },
+  },
+  'merguez-boeuf': {
+    fiche: { emoji: '🌭', aisle: 'viandes-poissons', pricePerKgOrL: 14, pack: { qty: 300, unit: 'g', label: 'barquette' }, pantry: false, allergens: ['sulfites'] },
+    noms: {
+      fr: 'Merguez pur bœuf', en: 'All-beef merguez', de: 'Merguez aus reinem Rindfleisch', es: 'Merguez de pura ternera', it: 'Merguez di puro manzo', pt: 'Merguez só de vaca',
+      nl: 'Merguez van puur rundvlees', sv: 'Merguez av rent nötkött', ru: 'Мергез из чистой говядины', zh: '纯牛肉梅尔盖兹香肠', ja: '牛肉100%メルゲーズ', ar: 'مرقاز لحم بقري خالص', th: 'ไส้กรอกเมอร์เกซเนื้อวัวล้วน',
+    },
+  },
 };

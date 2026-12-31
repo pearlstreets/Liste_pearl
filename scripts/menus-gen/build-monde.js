@@ -152,7 +152,9 @@ for (const { pays, cle, e } of lotIngs) {
     continue;
   }
   if (ings[cle]) {
-    if (JSON.stringify(ings[cle]) !== JSON.stringify(e.fiche)) err(`${ctx} : fiche differente de celle de ingredients.json`);
+    // poids d'une piece (unitWeight) : ajoute apres coup, absent des lots
+    const { unitWeight: _poids, ...actuelle } = ings[cle];
+    if (JSON.stringify(ings[cle]) !== JSON.stringify(e.fiche) && JSON.stringify(actuelle) !== JSON.stringify(e.fiche)) err(`${ctx} : fiche differente de celle de ingredients.json`);
     continue;
   }
   const deja = aIntegrer.get(cle);

@@ -850,6 +850,8 @@ const MESTIM = {
   'dinde-fumee': E(115, 3, 1, 1.5, 1, 0, 20.5, 2.1),
   'saucisse-volaille': E(210, 15, 4.5, 2, 1, 0, 16.5, 1.9),
   'os-moelle': E(110, 11.5, 5, 0, 0, 0, 1, 0.1),
+  'couenne-porc': E(240, 14, 5, 0, 0, 0, 28, 0.2),
+  'merguez-boeuf': E(270, 23, 9.5, 2, 0.5, 0, 14, 2),
   'tomme-fraiche': E(320, 26, 17, 1, 0.5, 0, 21, 0.3),
   // 31/12/2026, remplaçants (« Remplacer ») : végétal, sans gluten, sans lactose, sans alcool
   'creme-soja': E(172, 17, 2.2, 2, 1, 0.5, 2.8, 0.1),
