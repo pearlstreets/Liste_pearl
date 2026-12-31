@@ -1931,12 +1931,15 @@
         "waterAlert": "L'eau bout !",
         "ovenAlert": "Le four est chaud !",
         "cookAlert": "Cuisson terminée !",
+        "restAlert": "Repos terminé !",
         "waterIn": "L'eau bout dans",
         "ovenIn": "Le four est chaud dans",
         "cookIn": "Cuisson terminée dans",
+        "restIn": "Repos terminé dans",
         "waitWater": "Quand l'eau bout",
         "waitOven": "Quand le four est chaud",
         "waitCook": "Quand la cuisson est terminée",
+        "waitRest": "Quand le repos est terminé",
         "boilWater": "Mettre l'eau salée à chauffer",
         "preheat": "Préchauffer le four",
         "preheatTemp": "Préchauffer le four à {{temp}} °C",
@@ -2028,14 +2031,35 @@
         "cocher": "Fait"
       },
       "geste": {
+        "laver": "Lavez",
+        "eplucher": "Épluchez",
         "couper": "Coupez",
+        "melanger": "Mélangez",
+        "battre": "Battez",
+        "mixer": "Mixez",
         "ajouter": "Ajoutez",
+        "assaisonner": "Assaisonnez",
+        "prechauffer": "Préchauffez le four",
+        "bouillir": "Faites bouillir",
         "cuire": "Faites cuire",
         "four": "Au four",
+        "retourner": "Retournez",
+        "egoutter": "Égouttez",
+        "etaler": "Étalez",
         "repos": "Laissez reposer",
         "servir": "Servez",
         "autre": "À faire"
-      }
+      },
+      "repere": {
+        "doux": "Feu doux",
+        "moyen": "Feu moyen",
+        "vif": "Feu vif",
+        "eau": "{{qte}} d’eau",
+        "couvert": "À couvert",
+        "frais": "Au frais",
+        "secondes": "{{n}} s"
+      },
+      "consigne": "Voir la consigne"
     },
     "shop": {
       "title": "Mes courses",

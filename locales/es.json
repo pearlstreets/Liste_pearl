@@ -1932,12 +1932,15 @@
         "waterAlert": "¡El agua hierve!",
         "ovenAlert": "¡El horno está caliente!",
         "cookAlert": "¡Cocción terminada!",
+        "restAlert": "¡Reposo terminado!",
         "waterIn": "El agua hierve en",
         "ovenIn": "Horno caliente en",
         "cookIn": "La cocción termina en",
+        "restIn": "El reposo termina en",
         "waitWater": "Cuando hierva el agua",
         "waitOven": "Cuando el horno esté caliente",
         "waitCook": "Cuando termine la cocción",
+        "waitRest": "Cuando termine el reposo",
         "boilWater": "Poner a calentar agua con sal",
         "preheat": "Precalentar el horno",
         "preheatTemp": "Precalentar el horno a {{temp}} °C",
@@ -2029,14 +2032,35 @@
         "cocher": "Hecho"
       },
       "geste": {
+        "laver": "Lave",
+        "eplucher": "Pele",
         "couper": "Corte",
+        "melanger": "Mezcle",
+        "battre": "Bata",
+        "mixer": "Triture",
         "ajouter": "Añada",
+        "assaisonner": "Sazone",
+        "prechauffer": "Precaliente el horno",
+        "bouillir": "Lleve a ebullición",
         "cuire": "Cocine",
         "four": "En el horno",
+        "retourner": "Dé la vuelta",
+        "egoutter": "Escurra",
+        "etaler": "Extienda",
         "repos": "Deje reposar",
         "servir": "Sirva",
         "autre": "Por hacer"
-      }
+      },
+      "repere": {
+        "doux": "Fuego lento",
+        "moyen": "Fuego medio",
+        "vif": "Fuego fuerte",
+        "eau": "{{qte}} de agua",
+        "couvert": "Tapado",
+        "frais": "En la nevera",
+        "secondes": "{{n}} s"
+      },
+      "consigne": "Ver las instrucciones"
     },
     "shop": {
       "title": "Mis compras",

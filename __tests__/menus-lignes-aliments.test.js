@@ -1,15 +1,16 @@
-// Étape de cuisine : une ligne par aliment (à couper, à ajouter, simple), geste en titre et consigne entière.
+// Étape de cuisine : une ligne par aliment (à couper, à ajouter, simple), geste en titre, repères, sans paragraphe.
 import React from 'react';
 import fs from 'fs';
 import path from 'path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import LignesAliments, {
-  commenceParLeGeste,
-  clesDeLEtape,
-  coupesDesEtapes,
-  gesteSur,
-  lignesAMontrer,
+  actionsDesEtapes,
+  clesDeLAction,
+  debutDe,
   nomEtQuantite,
+  pastilles,
+  phrasesDe,
+  suiteCourte,
   disposition,
   tailleVue,
   LIGNES_MAX,
@@ -40,6 +41,7 @@ jest.mock('react-native', () => {
     useWindowDimensions: () => ({ width: 375, height: 667, fontScale: 1 }),
   };
 });
+// découpe en actions : une par étape, module testé de son côté
 jest.mock('../components/ui/IoniconsSens', () => ({
   Ionicons: (p) => require('react').createElement('i', { 'data-i': p.name }),
 }));
@@ -87,7 +89,6 @@ const coupee = (key, o) => ({
   forme: 'rondelles',
   nouvelle: true,
   taille: '1 cm',
-  premiere: true,
   ...o,
 });
 
@@ -133,26 +134,24 @@ describe('étape de coupe', () => {
     for (const n of [1, 5, 9])
       for (let c = 0; c < 5; c++)
         expect(disposition(n, c + 1).hauteur).toBeLessThan(disposition(n, c).hauteur);
-    expect(disposition(4, 99).hauteur).toBe(68);
+    expect(disposition(4, 5)).toEqual({ deux: false, hauteur: 68 });
+    expect(disposition(4, 99)).toEqual({ deux: true, hauteur: 62 });
   });
 });
 
 describe('étape d’ajout et lignes simples', () => {
-  const dejaCoupe = coupee('carotte', { nouvelle: false, premiere: false });
-  test('numéros dès 2 aliments, photo coupée si déjà coupé, quantité à la première apparition seulement', () => {
+  const dejaCoupe = coupee('carotte', { nouvelle: false });
+  test('numéros dès 2 aliments, photo coupée si déjà coupé, avec sa quantité', () => {
     const h = rendu({
       lignes: [carotte, navet],
-      coupes: [
-        dejaCoupe,
-        { key: 'navet', forme: null, nouvelle: false, taille: null, premiere: true },
-      ],
+      coupes: [dejaCoupe, { key: 'navet', forme: null, nouvelle: false, taille: null }],
       geste: 'ajouter',
       lang: 'fr',
     });
     expect(images(h)).toEqual(['rondelles-carotte', 'photo-navet']);
     expect(h).toContain('<span>1</span>');
     expect(h).toContain('<span>2</span>');
-    expect(h).toContain('>Carottes<');
+    expect(h).toContain('>Carottes</span><span>3</span>');
     expect(h).toContain('>Navets</span><span>2</span>');
     expect(cases(h)).toBe(0);
   });
@@ -185,32 +184,6 @@ describe('étape d’ajout et lignes simples', () => {
   });
 });
 
-describe('aliments déjà dans le plat', () => {
-  const lignes = [{ key: 'miel' }, { key: 'pomme' }];
-  const coupe = (dedans) => ({ dedans: new Set(dedans) });
-  const cles = (...a) => lignesAMontrer(...a).map((l) => l.key);
-
-  it('ajouter : seulement ce qui est nouveau', () => {
-    expect(cles(lignes, coupe(['pomme']), 'ajouter')).toEqual(['miel']);
-    expect(cles(lignes, coupe(['pomme']), 'cuire')).toEqual(['miel', 'pomme']);
-    expect(cles(lignes, coupe(['miel', 'pomme']), 'ajouter')).toEqual(['miel', 'pomme']);
-    expect(cles(lignes, null, 'ajouter')).toEqual(['miel', 'pomme']);
-  });
-
-  it('recettes réelles : une étape d’ajout garde toujours au moins un aliment', () => {
-    let filtrees = 0;
-    getRecipes().forEach((r) => {
-      const steps = getTexts('fr').recipeSteps(r.id) || [];
-      coupesDesEtapes(r, steps, 'fr').forEach((c) => {
-        const vues = lignesAMontrer(c.lignes, c, c.geste);
-        if (c.lignes.length) expect(vues.length).toBeGreaterThan(0);
-        if (vues.length < c.lignes.length) filtrees += 1;
-      });
-    });
-    expect(filtrees).toBeGreaterThan(20);
-  });
-});
-
 test('nom et quantité séparés : l’unité portée par le nom passe à la quantité', () => {
   const lu = (...a) => Object.values(nomEtQuantite(...a));
   expect(lu('300 g', 'Riz', 'fr')).toEqual(['Riz', '300 g']);
@@ -222,62 +195,86 @@ test('nom et quantité séparés : l’unité portée par le nom passe à la qua
 });
 
 describe('geste en titre', () => {
-  const etape = (texte, coupe, lignes) =>
+  const etape = (texte, action, lignes) =>
     renderToStaticMarkup(
-      <Maintenant etiquette="Maintenant" texte={texte} lang="fr" coupe={coupe} lignes={lignes} />
+      <Maintenant texte={texte} lang="fr" action={action} lignes={lignes} onConsigne={() => {}} />
     );
-  test('geste sûr seulement', () => {
-    expect(gesteSur(null)).toBe(null);
-    expect(gesteSur({ geste: 'autre', lignes: [] })).toBe(null);
-    expect(gesteSur({ geste: 'couper', lignes: [coupee('x', { nouvelle: false })] })).toBe(null);
-    expect(gesteSur({ geste: 'couper', lignes: [coupee('x')] })).toBe('couper');
-    expect(gesteSur({ geste: 'ajouter', lignes: [] })).toBe(null);
-    expect(gesteSur({ geste: 'four', lignes: [] })).toBe('four');
-  });
+  const texte = 'Couper les carottes en rondelles. Réserver au frais.';
 
-  test('l’étape doit commencer par ce geste, sinon sa première phrase sert de titre', () => {
-    expect(commenceParLeGeste('Ajouter le riz.', 'ajouter')).toBe(true);
-    expect(commenceParLeGeste('Hors du feu, ajouter la crème.', 'ajouter')).toBe(true);
-    expect(commenceParLeGeste('Battre les œufs, puis verser.', 'ajouter')).toBe(false);
-    expect(commenceParLeGeste('Égoutter les pâtes et servir.', 'servir')).toBe(false);
-    expect(commenceParLeGeste('Éplucher et couper les carottes.', 'couper')).toBe(true);
-    expect(gesteSur({ geste: 'four', lignes: [], sur: false })).toBe(null);
-  });
-
-  test('« Coupez » et la consigne entière dessous, voix gardée', () => {
-    const texte = 'Couper les carottes en rondelles. Réserver au frais.';
+  test('« Coupez », la coupe sur la carte, aucun paragraphe, consigne derrière un bouton, voix gardée', () => {
     const h = etape(texte, { geste: 'couper', lignes: [coupee('carotte')] }, [carotte]);
     expect(h).toContain('<h1>Coupez</h1>');
-    expect(h).toContain(texte);
+    expect(h).toMatch(/En rondelles · 1\s?cm/);
+    expect(h).not.toContain('Réserver');
+    expect(h).toContain('aria-label="Voir la consigne"');
     expect(h).toContain('VOIX');
   });
 
-  test('geste inconnu : la première phrase en titre, la suite dessous', () => {
-    const h = etape('Mélanger le tout. Goûter.', { geste: 'autre', lignes: [] }, []);
-    expect(h).toContain('<h1>Mélanger le tout</h1>');
-    expect(h).toContain('Goûter.');
-    expect(h).toContain('Maintenant');
+  test('autres gestes : pas de coupe écrite, photo de l’aliment coupé, repères', () => {
+    const reperes = { min: 60, frais: true };
+    const h = etape(texte, { geste: 'melanger', lignes: [coupee('carotte')], reperes }, [carotte]);
+    expect(h).not.toContain('En rondelles');
+    expect(images(h)).toEqual(['rondelles-carotte']);
+    expect(h).toContain('time-outline');
+    expect(h).toContain('Au frais');
+  });
+
+  test('geste « autre » : la phrase de même rang, sinon la première ; sans action : la première', () => {
+    const autre = (o) => ({ geste: 'autre', lignes: [], phrase: 1, phrases: 2, ...o });
+    expect(etape(texte, autre(), [])).toContain('<h1>Réserver au frais</h1>');
+    expect(etape(texte, autre({ phrases: 3 }), [])).toContain('<h1>Couper les carottes en');
+    const h = etape(texte, null, []);
+    expect(h).toContain('<h1>Couper les carottes en rondelles</h1>');
+    expect(h).toContain('Voir la consigne');
+    // rien de plus à lire : pas de bouton
+    expect(etape('Goûter.', null, [])).not.toContain('Voir la consigne');
+  });
+
+  test('repères et suite courte', () => {
+    const t = (k, o) => (o ? `${k} ${Object.values(o)}` : k);
+    const lu = (r) => pastilles(r, t, 'de').map((x) => x.texte.replace(/\s/g, ' '));
+    expect(lu({ min: 10, minMax: 12 })).toEqual(['cook.k.min 10-12']);
+    expect(lu({ min: 0.5 })).toEqual(['cook.repere.secondes 30']);
+    expect(lu({ temp: 200, feu: 'vif' })).toEqual(['200 °C', 'cook.repere.vif']);
+    expect(pastilles(null, t)).toEqual([]);
+    expect(suiteCourte({ geste: 'cuire' }, texte, ['Riz', 'Sel'], 'fr', t)).toBe(
+      'cook.geste.cuire · Riz'
+    );
+    const long = 'Mettre tout ce qui reste dans le grand plat creux.';
+    expect(suiteCourte(null, long, ['Riz', 'Sel', 'Ail'], 'fr', t)).toBe('Riz, Sel');
+    expect(phrasesDe('Cuire 5 min. Servir. Goûter.', 'fr')).toHaveLength(3);
   });
 });
 
 describe('recettes réelles', () => {
-  test('coupes alignées sur les étapes affichées, sinon aucune', () => {
+  test('actions alignées sur les étapes affichées, sinon aucune', () => {
     const recette = getRecipes().find((r) => getTexts('fr').recipeSteps(r.id).length > 2);
     const { id } = recette;
     const steps = getTexts('en').recipeSteps(id);
-    expect(coupesDesEtapes(recette, steps, 'en')).toHaveLength(steps.length);
-    expect(coupesDesEtapes(recette, steps.slice(1), 'en')).toEqual([]);
-    expect(coupesDesEtapes({ id: 'w-1', ingredients: [] }, steps, 'en')).toEqual([]);
-    expect(coupesDesEtapes(null, null, 'fr')).toEqual([]);
+    expect(actionsDesEtapes(recette, steps, 'en')).toHaveLength(steps.length);
+    expect(actionsDesEtapes(recette, steps.slice(1), 'en')).toEqual([]);
+    expect(actionsDesEtapes({ id: 'w-1', ingredients: [] }, steps, 'en')).toEqual([]);
+    expect(actionsDesEtapes(null, null, 'fr')).toEqual([]);
   });
 
-  test('clés dans l’ordre du texte, puis celles du plan, sans doublon', () => {
-    expect(clesDeLEtape({ lignes: [{ key: 'b' }, { key: 'a' }] }, ['a', 'c'])).toEqual([
-      'b',
-      'a',
-      'c',
-    ]);
-    expect(clesDeLEtape(null, ['a'])).toEqual(['a']);
+  test('part de chaque aliment à l’étape, eau pour le nombre de personnes', () => {
+    const recette = { id: 'w-1', servings: 2, ingredients: [{ key: 'oignon', qty: 2, unit: 'u' }] };
+    const vues = (persons, ...steps) => actionsDesEtapes(recette, steps, 'fr', persons);
+    const [e1, e2] = vues(4, 'Couper l’oignon.', 'Verser 50 cl d’eau et cuire 10 minutes.');
+    expect(e1[0].parts.oignon).toBe(1);
+    expect(e2.map((x) => x.reperes.eau).filter(Boolean)).toEqual([1000]);
+    // la moitié d'un côté, la moitié de l'autre : jamais le total
+    vues(2, 'Couper l’oignon.', 'Ajouter la moitié de l’oignon.')[1].forEach((x) =>
+      expect(x.parts.oignon).toBe(0.5)
+    );
+  });
+
+  test('clés d’une action ; celles du plan seulement si elle est seule, jamais à couper', () => {
+    const a = (geste) => ({ geste, lignes: [{ key: 'b' }, { key: 'a' }] });
+    expect(clesDeLAction(a('cuire'), ['a', 'c'], true)).toEqual(['b', 'a', 'c']);
+    expect(clesDeLAction(a('cuire'), ['a', 'c'], false)).toEqual(['b', 'a']);
+    expect(clesDeLAction(a('couper'), ['a', 'c'], true)).toEqual(['b', 'a']);
+    expect(clesDeLAction(null, ['a'])).toEqual(['a']);
   });
 
   test('taille écrite dans la langue', () => {
@@ -290,12 +287,28 @@ describe('recettes réelles', () => {
   });
 });
 
-test('flèche retournée en arabe, coupes branchées dans les deux modes', () => {
+test('flèche retournée en arabe, actions branchées dans les deux modes', () => {
   const lire = (f) => fs.readFileSync(path.join(__dirname, '../components/menus', f), 'utf8');
   expect(lire('cuisine/LignesAliments.js')).toContain("from '../../ui/IoniconsSens'");
   expect(lire('cuisine/Maintenant.js')).not.toContain('GrandesVignettes');
   for (const f of ['KitchenMode.js', 'CookMode.js']) {
-    expect(lire(f)).toContain('coupesDesEtapes(recipe, steps, lang)');
-    expect(lire(f)).toMatch(/coupe=\{/);
+    expect(lire(f)).toContain('actionsDesEtapes(recipe, steps, lang, persons)');
+    expect(lire(f)).toMatch(/action=\{/);
   }
+});
+
+describe('titre court d’une phrase longue', () => {
+  test('le geste, la suite reste dans la consigne', () => {
+    const d = (x) => debutDe(x, 'fr');
+    expect(
+      d('Remplir la volaille avec la farce sans trop tasser, puis recoudre et ficeler les cuisses')
+    ).toBe('Remplir la volaille avec la farce…');
+    const halal = 'Choisir volaille, foies, jambon de dinde et cube de bouillon certifiés halal';
+    expect(d(halal)).toBe(halal);
+    expect(d('Poser la pâte dans le moule')).toBe('Poser la pâte dans le moule');
+    const lieu = 'Dans un grand saladier, mélanger l’huile, le paprika et les herbes fraîches';
+    expect(d(lieu)).toBe(lieu);
+    const en = 'Fill the bird with the stuffing without packing it, then sew it closed';
+    expect(debutDe(en, 'en')).toBe(en);
+  });
 });

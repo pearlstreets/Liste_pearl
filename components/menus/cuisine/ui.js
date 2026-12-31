@@ -25,6 +25,7 @@ import { useMouvementReduit } from '../../ui/anim';
 import { IngredientThumb } from '../RecipeVisual';
 import { leger, succes, selection } from '../../../lib/natif/haptique';
 import { lierUnites, lierQuantite } from '../../../lib/menus/espacesInsecables';
+import { longueurVue } from '../../../lib/menus/phrases';
 import { remoteIngredientSource } from '../../../lib/menus/photoManifest';
 import { useManifestVersion } from '../../../services/photoManifest';
 import { VIGNETTES_MAX, tailleVignettes, partRestante } from '../../../lib/menus/cuisineVue';
@@ -456,9 +457,14 @@ function SousTitre({ texte }) {
   );
 }
 
+/** Police d'un libellé gras qui tient sur une ligne dans cette largeur (18 au plus, 12 au moins). */
+export const tailleBouton = (label, largeur) =>
+  Math.max(12, Math.min(18, Math.floor((largeur / (longueurVue(label) * 0.55)) * 2) / 2));
+
 /**
  * Bouton du mode cuisine : plein (accent) ou contour, grand (56) ou normal (52). Libellé jamais coupé par
  * « … » : il passe sur 2 lignes centrées (lignes), puis se réduit un peu (0,85) sur natif en dernier recours.
+ * taille : police imposée (tailleBouton, libellé sur une seule ligne).
  */
 export function Bouton({
   label,
@@ -470,6 +476,7 @@ export function Bouton({
   style,
   a11y,
   lignes = 2,
+  taille,
 }) {
   const couleur = contour ? C.texte : MARCHE.surAccent;
   const multi = lignes > 1;
@@ -505,10 +512,11 @@ export function Bouton({
             grand && st.btnTxtGrand,
             multi && (grand ? st.btnTxtMultiGrand : st.btnTxtMulti),
             { color: couleur },
+            taille && { fontSize: taille },
           ]}
           numberOfLines={lignes}
           adjustsFontSizeToFit
-          minimumFontScale={multi ? 0.85 : 0.75}
+          minimumFontScale={taille ? 0.6 : multi ? 0.85 : 0.75}
         >
           {label}
         </Text>

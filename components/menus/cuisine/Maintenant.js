@@ -1,6 +1,7 @@
-// La grande carte « Maintenant » du mode cuisine : le geste en très grand (« Coupez ») et la consigne entière
-// dessous, ou la première phrase en grand si le geste n'est pas sûr ; une carte par aliment, minuteur. Elle prend toute la place restante et se réduit d'elle-même pour tenir
-// sans défiler ; en dernier recours (texte très long, police agrandie), la carte seule défile.
+// La grande carte « Maintenant » du mode cuisine : une action à la fois, son geste en très grand (« Coupez »), une
+// carte par aliment, ses repères en pastilles, minuteur. Jamais de paragraphe : la consigne entière s'ouvre par
+// « Voir la consigne ». Elle prend toute la place restante et se réduit d'elle-même pour tenir sans défiler ; en
+// dernier recours (police agrandie), la carte seule défile.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
@@ -8,15 +9,17 @@ import {
   Platform,
   ScrollView,
   Text,
+  TouchableOpacity,
   View,
   useWindowDimensions,
 } from 'react-native';
+import { Ionicons } from '../../ui/IoniconsSens';
 import { creerStyles } from '../../ui/apparence';
 import { useMouvementReduit, SORTIE } from '../../ui/anim';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import BoutonLectureVoix from '../BoutonLectureVoix';
-import { premierePhrase, longueurVue } from '../../../lib/menus/phrases';
-import LignesAliments, { gesteSur, lignesAMontrer } from './LignesAliments';
+import { longueurVue } from '../../../lib/menus/phrases';
+import LignesAliments, { pastilles, titreAction, titreComplet } from './LignesAliments';
 import useT from '../useT';
 import { TAILLES } from '../theme';
 import { C, Progression, RappelRemplacement, toucher } from './ui';
@@ -26,7 +29,8 @@ const natif = Platform.OS !== 'web';
 // Crans de réduction : le titre part d'un cran selon sa longueur, puis tout descend tant que ça déborde.
 const TITRES = [35, 31, 27, 24, 21, 19];
 const TEMPS = [56, 50, 44, 40, 38, 34];
-const CRAN_MAX = TITRES.length - 1;
+const PLUS_PETIT = TITRES.length - 1;
+const CRAN_MAX = PLUS_PETIT + 1; // dernier recours : les cartes passent sur deux colonnes
 
 /** Cran de départ du titre selon sa longueur (en lettres latines) et la largeur de l'écran. */
 const cranTitre = (longueur, largeur) => {
@@ -78,13 +82,17 @@ export function CarteGlissee({ sens = 1, style, children }) {
   );
 }
 
+/** Remplissage du segment de l'étape à l'action i sur n : 0,2 à la première, il avance avec les suivantes. */
+export const partActions = (i, n) => 0.2 + 0.6 * (n > 1 ? i / n : 0);
+
 // marges de la carte
 const HAUT = 14;
 const BAS = 18;
 const MARGES = HAUT + BAS;
 
 /**
- * coupe : l'étape vue par coupesDeRecette ({ geste, lignes }), ou null (première phrase en titre, lignes simples).
+ * action : celle de actionsDesEtapes, ou null (première phrase en titre, lignes simples) ; texte : l'étape entière,
+ * jamais affichée ici ; etiquette : ligne au-dessus du titre, facultative ; onConsigne : ouvre le texte entier.
  * minuteur : { temps, valeur (0..1), pause, fini, labelFini, aide, actions } ou null ; info : ligne sous le texte
  * d'une étape pas encore lancée.
  */
@@ -93,8 +101,9 @@ export default function Maintenant({
   texte,
   lang,
   voix,
-  lignes: toutes,
-  coupe,
+  lignes,
+  action,
+  onConsigne,
   rappel,
   info,
   minuteur,
@@ -103,14 +112,10 @@ export default function Maintenant({
 }) {
   const { width, fontScale } = useWindowDimensions();
   const t = useT();
-  const geste = gesteSur(coupe);
-  const lignes = lignesAMontrer(toutes, coupe, geste);
-  // geste en titre : la consigne reste entière dessous, rien ne se perd
-  const { titre, suite } = useMemo(
-    () => (geste ? { titre: t(`cook.geste.${geste}`), suite: texte } : premierePhrase(texte, lang)),
-    [geste, t, texte, lang]
-  );
-  // aliments déjà coupés : repère du cuisinier, propre à l'étape, sans effet sur « C'est fait »
+  const titre = useMemo(() => titreAction(action, texte, lang, t), [action, texte, lang, t]);
+  const complet = useMemo(() => titreComplet(action, texte, lang), [action, texte, lang]);
+  const reperes = pastilles(action && action.reperes, t, lang);
+  // aliments déjà coupés : repère du cuisinier, propre à l'action, sans effet sur « C'est fait »
   const [faits, setFaits] = useState({});
   const cocher = (cle) => {
     toucher('coche');
@@ -147,6 +152,7 @@ export default function Maintenant({
     cranTitre(longueurVue(titre) * Math.min(1.4, fontScale || 1), width) + cran
   );
   const taille = TITRES[iTitre];
+  const temps = TEMPS[Math.min(cran, PLUS_PETIT)];
   const petit = cran >= 2;
   const boutonVoix = <BoutonLectureVoix voix={voix} compact />;
   return (
@@ -157,20 +163,16 @@ export default function Maintenant({
       showsVerticalScrollIndicator={false}
     >
       <View onLayout={(e) => setMesure({ h: Math.round(e.nativeEvent.layout.height), cran })}>
-        {geste ? null : (
-          <View style={s.haut}>
-            <Text style={s.etiquette} numberOfLines={1}>
-              {etiquette}
-            </Text>
-            {boutonVoix}
-          </View>
-        )}
-        <View style={geste && s.rangTitre}>
+        {etiquette ? (
+          <Text style={s.etiquette} numberOfLines={1}>
+            {etiquette}
+          </Text>
+        ) : null}
+        <View style={s.rangTitre}>
           <TexteEquilibre
             key={taille}
             style={[
               s.titre,
-              geste && s.titreGeste,
               {
                 fontSize: taille,
                 lineHeight: Math.round(taille * (lang === 'th' || lang === 'ar' ? 1.4 : 1.16)),
@@ -182,19 +184,16 @@ export default function Maintenant({
           >
             {titre}
           </TexteEquilibre>
-          {geste ? boutonVoix : null}
+          {boutonVoix}
         </View>
-        {suite ? (
-          <Text style={[s.suite, geste && s.consigne, petit && s.suitePetit]}>{suite}</Text>
-        ) : null}
         <RappelRemplacement
           texte={rappel}
           style={{ marginTop: petit ? 8 : 12, justifyContent: 'flex-start' }}
         />
         <LignesAliments
           lignes={lignes}
-          coupes={coupe ? coupe.lignes : null}
-          geste={geste}
+          coupes={action ? action.lignes : null}
+          geste={action ? action.geste : null}
           cran={cran}
           faits={faits}
           onCocher={cocher}
@@ -203,7 +202,30 @@ export default function Maintenant({
           a11yPlus={a11yPlus}
           lang={lang}
         />
-        {info && cran < CRAN_MAX ? <TexteEquilibre style={s.info}>{info}</TexteEquilibre> : null}
+        {reperes.length ? (
+          <View style={[s.reperes, petit && s.reperesPetit]}>
+            {reperes.map((r) => (
+              <View key={r.cle} style={[s.repere, petit && s.reperePetit]}>
+                <Ionicons name={r.icone} size={petit ? 19 : 24} color={C.vert} />
+                <Text style={[s.repereTxt, petit && s.repereTxtPetit]} maxFontSizeMultiplier={1.5}>
+                  {r.texte}
+                </Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
+        {onConsigne && !complet ? (
+          <TouchableOpacity
+            style={s.consigne}
+            onPress={onConsigne}
+            accessibilityRole="button"
+            accessibilityLabel={t('cook.consigne')}
+          >
+            <Ionicons name="document-text-outline" size={18} color={C.second} />
+            <Text style={s.consigneTxt}>{t('cook.consigne')}</Text>
+          </TouchableOpacity>
+        ) : null}
+        {info && cran < PLUS_PETIT ? <TexteEquilibre style={s.info}>{info}</TexteEquilibre> : null}
       </View>
       {minuteur ? (
         <View
@@ -214,7 +236,7 @@ export default function Maintenant({
             <Text
               style={[
                 s.temps,
-                { fontSize: TEMPS[cran], lineHeight: Math.round(TEMPS[cran] * 1.15) },
+                { fontSize: temps, lineHeight: Math.round(temps * 1.15) },
                 minuteur.pause && { color: C.second },
                 minuteur.fini && { color: C.orange },
               ]}
@@ -231,7 +253,7 @@ export default function Maintenant({
               {minuteur.labelFini}
             </Text>
           ) : null}
-          {minuteur.aide && cran < CRAN_MAX ? <Text style={s.aide}>{minuteur.aide}</Text> : null}
+          {minuteur.aide && cran < PLUS_PETIT ? <Text style={s.aide}>{minuteur.aide}</Text> : null}
         </View>
       ) : null}
     </ScrollView>
@@ -240,25 +262,49 @@ export default function Maintenant({
 
 const s = creerStyles(() => ({
   contenu: { flexGrow: 1, paddingHorizontal: TAILLES.marge, paddingTop: HAUT, paddingBottom: BAS },
-  haut: {
+  etiquette: { fontSize: 15, fontWeight: '700', color: C.vert, textAlign: 'left' },
+  titre: { fontWeight: '800', color: C.texte, textAlign: 'left', flexShrink: 1 },
+  rangTitre: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     minHeight: 44,
     columnGap: 12,
   },
-  etiquette: { flexShrink: 1, fontSize: 15, fontWeight: '700', color: C.vert, textAlign: 'left' },
-  titre: { fontWeight: '800', color: C.texte, textAlign: 'left', marginTop: 2 },
-  rangTitre: {
+  reperes: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 14 },
+  reperesPetit: { gap: 8, marginTop: 8 },
+  repere: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    columnGap: 12,
+    maxWidth: '100%',
+    minHeight: 52,
+    columnGap: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 16,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: C.filet,
+    backgroundColor: C.carte,
   },
-  titreGeste: { flexShrink: 1, marginTop: 0 },
-  consigne: { fontSize: 17, lineHeight: 23, fontWeight: '600', marginTop: 4 },
-  suite: { fontSize: 18, lineHeight: 25, color: C.texte, textAlign: 'left', marginTop: 10 },
-  suitePetit: { fontSize: 16, lineHeight: 22, marginTop: 6 },
+  reperePetit: { minHeight: 40, paddingHorizontal: 12, borderRadius: 14 },
+  repereTxt: { flexShrink: 1, fontSize: 20, fontWeight: '800', color: C.texte, textAlign: 'left' },
+  repereTxtPetit: { fontSize: 16 },
+  consigne: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    minHeight: 44,
+    minWidth: 44,
+    columnGap: 6,
+    marginTop: 6,
+  },
+  consigneTxt: {
+    flexShrink: 1,
+    fontSize: 15,
+    fontWeight: '600',
+    color: C.second,
+    textAlign: 'left',
+  },
   info: { fontSize: 15, lineHeight: 21, color: C.second, textAlign: 'left', marginTop: 14 },
   minuteur: { marginTop: 'auto', paddingTop: 16 },
   minuteurRang: {

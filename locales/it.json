@@ -1932,12 +1932,15 @@
         "waterAlert": "L'acqua bolle!",
         "ovenAlert": "Il forno è caldo!",
         "cookAlert": "Cottura terminata!",
+        "restAlert": "Riposo terminato!",
         "waterIn": "L'acqua bolle tra",
         "ovenIn": "Forno caldo tra",
         "cookIn": "Cottura finita tra",
+        "restIn": "Il riposo termina tra",
         "waitWater": "Quando l'acqua bolle",
         "waitOven": "Quando il forno è caldo",
         "waitCook": "Quando la cottura è terminata",
+        "waitRest": "Quando il riposo è terminato",
         "boilWater": "Mettere a scaldare l'acqua salata",
         "preheat": "Preriscaldare il forno",
         "preheatTemp": "Preriscaldare il forno a {{temp}} °C",
@@ -2029,14 +2032,35 @@
         "cocher": "Fatto"
       },
       "geste": {
+        "laver": "Lavi",
+        "eplucher": "Sbucci",
         "couper": "Tagli",
+        "melanger": "Mescoli",
+        "battre": "Sbatta",
+        "mixer": "Frulli",
         "ajouter": "Aggiunga",
+        "assaisonner": "Condisca",
+        "prechauffer": "Preriscaldi il forno",
+        "bouillir": "Porti a ebollizione",
         "cuire": "Cuocia",
         "four": "In forno",
+        "retourner": "Giri",
+        "egoutter": "Scoli",
+        "etaler": "Stenda",
         "repos": "Lasci riposare",
         "servir": "Serva",
         "autre": "Da fare"
-      }
+      },
+      "repere": {
+        "doux": "Fuoco dolce",
+        "moyen": "Fuoco medio",
+        "vif": "Fuoco vivo",
+        "eau": "{{qte}} di acqua",
+        "couvert": "Coperto",
+        "frais": "In frigorifero",
+        "secondes": "{{n}} s"
+      },
+      "consigne": "Vedere le istruzioni"
     },
     "shop": {
       "title": "La mia spesa",

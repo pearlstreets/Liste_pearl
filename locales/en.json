@@ -1931,12 +1931,15 @@
         "waterAlert": "The water is boiling!",
         "ovenAlert": "The oven is hot!",
         "cookAlert": "Cooking finished!",
+        "restAlert": "Resting time is over!",
         "waterIn": "Water boils in",
         "ovenIn": "Oven hot in",
         "cookIn": "Cooking ends in",
+        "restIn": "Resting time ends in",
         "waitWater": "When the water boils",
         "waitOven": "When the oven is hot",
         "waitCook": "When the cooking is finished",
+        "waitRest": "Once the resting time is over",
         "boilWater": "Put salted water on to boil",
         "preheat": "Preheat the oven",
         "preheatTemp": "Preheat the oven to {{temp}} °C",
@@ -2028,14 +2031,35 @@
         "cocher": "Done"
       },
       "geste": {
+        "laver": "Wash",
+        "eplucher": "Peel",
         "couper": "Cut",
+        "melanger": "Mix",
+        "battre": "Whisk",
+        "mixer": "Blend",
         "ajouter": "Add",
+        "assaisonner": "Season",
+        "prechauffer": "Preheat the oven",
+        "bouillir": "Bring to a boil",
         "cuire": "Cook",
         "four": "In the oven",
+        "retourner": "Turn over",
+        "egoutter": "Drain",
+        "etaler": "Spread out",
         "repos": "Let it rest",
         "servir": "Serve",
         "autre": "To do"
-      }
+      },
+      "repere": {
+        "doux": "Low heat",
+        "moyen": "Medium heat",
+        "vif": "High heat",
+        "eau": "{{qte}} water",
+        "couvert": "Covered",
+        "frais": "In the fridge",
+        "secondes": "{{n}} sec"
+      },
+      "consigne": "View the instructions"
     },
     "shop": {
       "title": "My shopping",

@@ -1931,12 +1931,15 @@
         "waterAlert": "水开了！",
         "ovenAlert": "烤箱已热好！",
         "cookAlert": "烹煮完成！",
+        "restAlert": "静置完成！",
         "waterIn": "水开还需",
         "ovenIn": "烤箱热好还需",
         "cookIn": "烹煮结束还需",
+        "restIn": "静置完成还需",
         "waitWater": "水开后",
         "waitOven": "烤箱热好后",
         "waitCook": "烹煮结束后",
+        "waitRest": "静置完成后",
         "boilWater": "烧一锅加盐的水",
         "preheat": "预热烤箱",
         "preheatTemp": "将烤箱预热至 {{temp}} °C",
@@ -2028,14 +2031,35 @@
         "cocher": "完成"
       },
       "geste": {
+        "laver": "清洗",
+        "eplucher": "去皮",
         "couper": "切",
+        "melanger": "混合",
+        "battre": "搅打",
+        "mixer": "用搅拌机打碎",
         "ajouter": "加入",
+        "assaisonner": "调味",
+        "prechauffer": "预热烤箱",
+        "bouillir": "煮沸",
         "cuire": "烹煮",
         "four": "进烤箱",
+        "retourner": "翻面",
+        "egoutter": "沥干",
+        "etaler": "铺开",
         "repos": "静置",
         "servir": "上菜",
         "autre": "要做"
-      }
+      },
+      "repere": {
+        "doux": "小火",
+        "moyen": "中火",
+        "vif": "大火",
+        "eau": "水 {{qte}}",
+        "couvert": "盖上锅盖",
+        "frais": "放入冰箱",
+        "secondes": "{{n}} 秒"
+      },
+      "consigne": "查看说明"
     },
     "shop": {
       "title": "我的购物清单",

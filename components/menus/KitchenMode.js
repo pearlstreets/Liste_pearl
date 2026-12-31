@@ -19,6 +19,8 @@ import { appliquerSubstitutions } from '../../lib/menus/substitutions';
 import { nomAvecQualite, qualiteDe } from '../../lib/menus/qualites';
 import { getTexts } from '../../lib/menus/recipes';
 import { buildCookPlan } from '../../lib/menus/cookPlan';
+import { actionsDeTache, decouperPlan, etatDecoupe } from '../../lib/menus/planActions';
+import { lignesAvecParts } from '../../lib/menus/quantites';
 import { isMondeId } from '../../lib/menus/catalog';
 import { texteRemplacements } from './cuisine/remplacements';
 import useRecipeSteps, { StepsPending } from './useRecipeSteps';
@@ -91,12 +93,14 @@ import {
   CarteFeu,
   Feuille,
   Bandeau,
+  RappelRemplacement,
+  tailleBouton,
   toucher,
   useBas,
   C,
 } from './cuisine/ui';
-import Maintenant, { CarteGlissee } from './cuisine/Maintenant';
-import { coupesDesEtapes, clesDeLEtape } from './cuisine/LignesAliments';
+import Maintenant, { CarteGlissee, partActions } from './cuisine/Maintenant';
+import { actionsDesEtapes, clesDeLAction, suiteCourte } from './cuisine/LignesAliments';
 import Prep from './cuisine/Prep';
 import Fin from './cuisine/Fin';
 import { phraseDuree } from '../../lib/menus/duree';
@@ -149,7 +153,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   const [noteFinOuverte, setNoteFinOuverte] = useState(true);
   const stepsSt = useRecipeSteps(recipe ? id : null, texts);
   const steps = stepsSt.steps;
-  const plan = useMemo(() => {
+  const planEtapes = useMemo(() => {
     if (!recipe || !steps.length) return { tasks: [], seqSec: 0 };
     let fr = { recipeSteps: () => [], ingredientName: (k) => k };
     try {
@@ -179,21 +183,35 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
       };
     }
   }, [recipe, steps, id, lang]);
-  // gestes et coupes de chaque étape, lus sur le texte français
-  const coupes = useMemo(() => coupesDesEtapes(recipe, steps, lang), [recipe, steps, lang]);
+  // actions de chaque étape, lues sur le texte français
+  const actions = useMemo(
+    () => actionsDesEtapes(recipe, steps, lang, persons),
+    [recipe, steps, lang, persons]
+  );
+  // une action à la fois ; sans texte français utilisable (ou tâche ajoutée), la tâche en est une seule
+  const actionsDe = useMemo(
+    () => actionsDeTache(planEtapes, actions, steps.length),
+    [planEtapes, actions, steps]
+  );
+  // un minuteur par cuisson : l'étape qui en a plusieurs, ou une suite, devient plusieurs tâches
+  const plan = useMemo(() => decouperPlan(planEtapes, actionsDe), [planEtapes, actionsDe]);
   const best = useMemo(() => (plan.tasks.length ? remaining(plan, initState(plan)) : 0), [plan]);
   // une synchro distante recrée le plan à l'identique : seule une signature changée relance la reprise
   const sig = useMemo(() => planSig(plan), [plan]);
   const planRef = useRef(plan);
   planRef.current = plan;
+  const planEtapesRef = useRef(planEtapes);
+  planEtapesRef.current = planEtapes;
   const saveKey = saveKeyOf(id);
   const alarmGroup = String(id);
 
   const [S, setS] = useState(() => initState(plan));
   const [hist, setHist] = useState([]);
+  // action en cours de chaque tâche pas encore lancée : { [tâche]: rang } (Infinity : la dernière)
+  const [rangs, setRangs] = useState({});
   const [resumed, setResumed] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  // préparation passée (« C'est parti »), feuille ouverte : 'ing' | 'etapes' | 'quitter' | null
+  // préparation passée (« C'est parti »), feuille ouverte : 'consigne' | 'ing' | 'etapes' | 'quitter' | null
   const [lance, setLance] = useState(false);
   const [feuille, setFeuille] = useState(null);
   // cuisson dont les actions sont ouvertes, cartes « + N » dépliées, minuteurs libres (rappel en haut)
@@ -255,12 +273,12 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   const toutes = useMemo(() => lines.map(ligneVue), [lines, ligneVue]);
   // ingrédient remplacé : rappelé sous la tâche dont l'étape cite encore l'ancien
   const rappels = useMemo(
-    () => remplacementsParEtape(lines, steps, clesParEtape(plan.tasks), texts.ingredientName),
-    [lines, steps, plan, texts]
+    () => remplacementsParEtape(lines, steps, clesParEtape(planEtapes.tasks), texts.ingredientName),
+    [lines, steps, planEtapes, texts]
   );
   const rappelDe = useCallback(
     (task) => {
-      if (!task) return '';
+      if (!task || task.part) return ''; // étape découpée : rappel sur son premier morceau
       const liste = [...(rappels[task.src] || [])];
       // étape sans tâche à elle dans ce plan : son rappel passe sur la première tâche
       if (task === plan.tasks[0])
@@ -286,13 +304,51 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     },
     [t, texts, lang, lines]
   );
+  const lignesDe = useCallback(
+    (task, action, n) => {
+      const l = lignesDeCles(clesDeLAction(action, task.keys, n === 1), lines);
+      // seulement ce qui sert à cette étape : 2 cuillères d'huile sur 5
+      return (
+        action ? lignesAvecParts(l, action.parts, { lang: normalizeLang(lang), ingredients }) : l
+      ).map(ligneVue);
+    },
+    [lines, ligneVue, lang, ingredients]
+  );
+  // une action en court : « Mélangez · Oignon »
+  const courtDe = useCallback(
+    (task, i = 0) => {
+      const l = actionsDe(task);
+      const noms = lignesDe(task, l[i], l.length).map((x) => x.nom);
+      return suiteCourte(l[i], textOf(task), noms, lang, t);
+    },
+    [actionsDe, lignesDe, textOf, lang, t]
+  );
+  // la tâche en mots : son étape, ou seulement ses actions quand l'étape en fait plusieurs
+  const dire = useCallback(
+    (task) =>
+      task && task.part != null
+        ? actionsDe(task)
+            .map((_, i) => courtDe(task, i))
+            .join(', ')
+        : textOf(task),
+    [actionsDe, courtDe, textOf]
+  );
+  const estRepos = (task) => {
+    const l = actionsDe(task);
+    const a = l[l.length - 1];
+    return !!a && a.geste === 'repos';
+  };
   const kindOf = (k) => {
     const j = cookTaskIndex(plan, k);
-    return j >= 0 ? plan.tasks[j].cook.kind : 'cuisson';
+    if (j < 0) return 'cuisson';
+    const { kind } = plan.tasks[j].cook;
+    return kind === 'cuisson' && estRepos(plan.tasks[j]) ? 'repos' : kind;
   };
-  // libellé selon la cuisson : l'eau, le four, ou une autre cuisson
-  const byKind = (k, eau, four, other) => t({ eau, four }[kindOf(k)] || other);
-  const alertTitle = (k) => byKind(k, 'cook.k.waterAlert', 'cook.k.ovenAlert', 'cook.k.cookAlert');
+  // libellé selon la cuisson : l'eau, le four, un repos, ou une autre cuisson
+  const byKind = (k, eau, four, other, repos = other) =>
+    t({ eau, four, repos }[kindOf(k)] || other);
+  const alertTitle = (k) =>
+    byKind(k, 'cook.k.waterAlert', 'cook.k.ovenAlert', 'cook.k.cookAlert', 'cook.k.restAlert');
   const consumerOf = (St, k) =>
     plan.tasks.findIndex((x, i) => x.need.includes(k) && St.st[i].s !== 'done');
 
@@ -304,6 +360,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     // plan changé (langue, recette modifiée) : l'état doit avoir une ligne par tâche
     setS((cur) => (cur.st.length === plan.tasks.length ? cur : initState(plan)));
     setHist([]);
+    setRangs({});
     (async () => {
       try {
         let raw = await AsyncStorage.getItem(saveKeyOf(id));
@@ -318,13 +375,24 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           }
         }
         const v = raw ? JSON.parse(raw) : null;
-        if (v && v.id === id && v.sig === sig && Date.now() - v.at < SAVE_MAX_MS) {
-          const st = validState(plan, v.S);
+        const ancien = planEtapesRef.current; // séance d'avant les actions courtes
+        const memePlan = !!v && v.sig === sig;
+        if (
+          v &&
+          v.id === id &&
+          (memePlan || v.sig === planSig(ancien)) &&
+          Date.now() - v.at < SAVE_MAX_MS
+        ) {
+          const st = memePlan ? validState(plan, v.S) : etatDecoupe(ancien, plan, v.S);
           if (st && vivant) {
             const dt = (Date.now() - v.at) / 1000;
             const res = advance(plan, st, dt);
             setS(res.S);
-            setHist(Array.isArray(v.H) ? v.H.map((h) => validState(plan, h)).filter(Boolean) : []);
+            setHist(
+              memePlan && Array.isArray(v.H)
+                ? v.H.map((h) => validState(plan, h)).filter(Boolean)
+                : []
+            );
             setResumed(true);
           }
         }
@@ -377,7 +445,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           id: c.k,
           inSec: c.r,
           title: alertTitle(c.k),
-          body: j >= 0 ? textOf(plan.tasks[j]) : textOf(plan.tasks[c.task]),
+          body: dire(plan.tasks[j >= 0 ? j : c.task]),
         });
       });
       St.st.forEach((x, i) => {
@@ -386,13 +454,13 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           id: `etape-${i}`,
           inSec: x.r,
           title: t('cook.timerDone'),
-          body: textOf(plan.tasks[i]),
+          body: dire(plan.tasks[i]),
         });
       });
       scheduleCookAlarms(list, t('cook.k.channel'), alarmGroup);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [plan, textOf, t, alarmGroup]
+    [plan, dire, t, alarmGroup]
   );
 
   // Langue de l'app changée en pleine cuisson : canal et alarmes reprogrammés dans la nouvelle langue.
@@ -549,10 +617,17 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     histRef.current = h;
     setHist(h);
     sens.current = -1;
+    const avant = SRef.current;
+    const quittee = current(plan, avant);
     act((St) => undoState(plan, St, prev), 'undo', { history: false });
+    // étape retrouvée : à sa dernière action ; celle qu'on quitte repartira de la première
+    const c = current(plan, SRef.current);
+    if (c >= 0 && (c !== quittee || avant.st[c].s === 'run'))
+      setRangs((r) => ({ ...r, [quittee]: 0, [c]: Infinity }));
   };
   const onRestart = () => {
     setHist([]);
+    setRangs({});
     setResumed(false);
     const St = initState(plan);
     setS(St);
@@ -585,11 +660,11 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
       let c = current(plan, S);
       if (c < 0) c = stuck(plan, S);
       const x = c >= 0 ? plan.tasks[c] : null;
-      return x ? [textOf(x), rappelDe(x)].filter(Boolean).join('\n') : '';
+      return x ? [dire(x), rappelDe(x)].filter(Boolean).join('\n') : '';
     } catch {
       return '';
     }
-  }, [plan, S, textOf, rappelDe]);
+  }, [plan, S, dire, rappelDe]);
   const voix = useLectureVoix(texteVoix, lang);
 
   /* ------------------------------ rendu ------------------------------ */
@@ -713,9 +788,19 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     );
   }
 
-  const coupeDe = (task) => (task.src != null && coupes[task.src]) || null;
-  const ingredientsDe = (task) =>
-    lignesDeCles(clesDeLEtape(coupeDe(task), task.keys), lines).map(ligneVue);
+  const lesActions = cur >= 0 ? actionsDe(plan.tasks[cur]) : [null];
+  const nActions = lesActions.length;
+  // déjà lancée : à sa dernière action, celle du bouton « Lancer »
+  const iAction =
+    cur >= 0 && S.st[cur].s === 'todo' ? Math.min(rangs[cur] || 0, nActions - 1) : nActions - 1;
+  const allerAction = (i) => {
+    sens.current = i > iAction ? 1 : -1;
+    setAgi(true);
+    toucher('page');
+    if (i > iAction) jouerSon('swoosh');
+    setRangs((r) => ({ ...r, [cur]: i }));
+  };
+  const actionAvant = !S.pz && cur >= 0 && S.st[cur].s === 'todo' && iAction > 0;
   const plusUne = (onPress) => (
     <Pilule
       label={t('recettesPlus.timer.plusOne')}
@@ -733,11 +818,16 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   // nom court d'une tâche sur sa carte : ses ingrédients (« Poulet, Riz »), sinon sa première phrase
   const nomCourt = (x) => {
     const cles = clesNomCuisson((x.keys || []).filter((k) => lines.some((l) => l.key === k)));
-    return cles.length
-      ? lignesDeCles(cles, lines)
-          .map((l) => ligneVue(l).nom)
-          .join(', ')
-      : premierePhrase(textOf(x), lang).titre;
+    if (cles.length)
+      return lignesDeCles(cles, lines)
+        .map((l) => ligneVue(l).nom)
+        .join(', ');
+    // sinon ceux de l'action qui cuit, ou cette action en court
+    const l = actionsDe(x);
+    const a = l[l.length - 1];
+    if (!a) return premierePhrase(textOf(x), lang).titre;
+    const noms = lignesDe(x, a, l.length).map((y) => y.nom);
+    return noms.length ? noms.slice(0, 2).join(', ') : courtDe(x, l.length - 1);
   };
   const lieu = (x) => {
     if (x.cook.kind === 'four' || x.cook.oven) return t('cook.b.auFour', 'Au four');
@@ -770,7 +860,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
       props: {
         // prête et attendue : l'alerte (« L'eau bout ! ») et ce qu'il faut faire, si ce n'est pas déjà « Maintenant »
         etiquette: j >= 0 && j !== cur ? alertTitle(c.k) : pause ? enPauseTxt : lieu(x),
-        nom: j >= 0 && j !== cur ? t('cook.k.toDo', { what: textOf(plan.tasks[j]) }) : nom,
+        nom: j >= 0 && j !== cur ? t('cook.k.toDo', { what: dire(plan.tasks[j]) }) : nom,
         temps: fmt(c.r),
         reste: c.r,
         total: c.tot,
@@ -802,7 +892,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           : st.r <= 0
             ? t('cook.k.timeUp')
             : t('cook.b.enCours', 'En cours'),
-        nom: premierePhrase(textOf(x), lang).titre,
+        nom: x.part != null ? courtDe(x) : premierePhrase(textOf(x), lang).titre,
         temps: fmt(st.r),
         reste: st.r,
         total: x.d,
@@ -842,28 +932,39 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   } else if (cur >= 0) {
     const x = plan.tasks[cur];
     const st = S.st[cur];
-    cleCarte = `etape-${cur}`;
-    principale =
-      st.s === 'todo'
+    const action = lesActions[iAction];
+    const derniere = iAction === nActions - 1;
+    const repos = estRepos(x);
+    cleCarte = `etape-${cur}-${iAction}`;
+    principale = !derniere
+      ? {
+          label: t('cook.next'),
+          icone: 'chevron-forward',
+          onPress: () => allerAction(iAction + 1),
+        }
+      : st.s === 'todo' && (x.cook || !x.est)
         ? {
-            label: x.cook ? t('cook.k.launchCook') : t('cook.start'),
-            icone: x.cook ? 'flame' : 'play',
+            label: x.cook && !repos ? t('cook.k.launchCook') : t('cook.start'),
+            icone: x.cook && !repos ? 'flame' : 'play',
             onPress: () => onLaunch(cur),
           }
-        : { label: t('cook.k.done'), icone: 'checkmark-circle', onPress: () => onDone(cur) };
+        : st.s === 'todo' && nDone < N - 1
+          ? // rien à minuter : une seule touche
+            { label: t('cook.next'), icone: 'chevron-forward', onPress: () => onDone(cur) }
+          : { label: t('cook.k.done'), icone: 'checkmark-circle', onPress: () => onDone(cur) };
     carte = (
       <Maintenant
-        etiquette={t('cook.b.maintenant', 'Maintenant')}
         texte={textOf(x)}
         lang={lang}
         voix={voix}
-        lignes={ingredientsDe(x)}
-        coupe={coupeDe(x)}
-        rappel={rappelDe(x)}
+        lignes={lignesDe(x, action, nActions)}
+        action={action}
+        onConsigne={() => setFeuille('consigne')}
+        rappel={iAction === 0 || st.s !== 'todo' ? rappelDe(x) : ''}
         onPlus={() => setFeuille('ing')}
         a11yPlus={t('recipe.ingredients')}
         info={
-          st.s === 'todo'
+          st.s === 'todo' && derniere && !(x.cook ? repos : action && action.reperes.min)
             ? lierUnites(
                 x.cook
                   ? x.cook.kind === 'eau' || x.cook.kind === 'four'
@@ -915,7 +1016,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           <Text style={s.centreEtiq}>{t('cook.k.idle')}</Text>
           <TexteEquilibre style={s.centreTitre}>
             {m
-              ? byKind(m, 'cook.k.waterIn', 'cook.k.ovenIn', 'cook.k.cookIn')
+              ? byKind(m, 'cook.k.waterIn', 'cook.k.ovenIn', 'cook.k.cookIn', 'cook.k.restIn')
               : t('cook.k.launchInTitle')}
           </TexteEquilibre>
           <Text
@@ -927,7 +1028,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
             {fmt(bestW)}
           </Text>
           <TexteEquilibre style={s.centreSuite}>
-            {t('cook.k.then', { what: premierePhrase(textOf(plan.tasks[attendue]), lang).titre })}
+            {t('cook.k.then', { what: courtDe(plan.tasks[attendue]) })}
           </TexteEquilibre>
         </ScrollView>
       );
@@ -937,7 +1038,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     const m = missing(plan, S, i);
     if (m)
       return {
-        sub: byKind(m, 'cook.k.waitWater', 'cook.k.waitOven', 'cook.k.waitCook'),
+        sub: byKind(m, 'cook.k.waitWater', 'cook.k.waitOven', 'cook.k.waitCook', 'cook.k.waitRest'),
         attente: true,
       };
     if (x.sync && !can(plan, S, i) && waitSec(plan, S, i) !== null)
@@ -946,7 +1047,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     return { sub: dureeDe(x), attente: false };
   };
   const dureeDe = (x) =>
-    x.cook
+    x.cook && !estRepos(x)
       ? phraseDuree(t, 'cook.k.cookMin', 'duree.cuisson', { min: minutes(x.d) })
       : phraseDuree(t, 'cook.k.min', 'duree.valeur', { min: minutes(x.d) });
   // la prochaine étape ; pendant une attente, celle qu'annonce la carte (« Puis »)
@@ -956,10 +1057,28 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   const enCoursSt = cur >= 0 ? S.st[cur] : null;
   const partCours =
     enCoursSt && enCoursSt.s === 'run'
-      ? Math.max(0.2, Math.min(0.95, 1 - enCoursSt.r / plan.tasks[cur].d))
+      ? Math.max(
+          partActions(iAction, nActions),
+          Math.min(0.95, 1 - enCoursSt.r / plan.tasks[cur].d)
+        )
       : cur >= 0
-        ? 0.2
+        ? partActions(iAction, nActions)
         : 0;
+  // « Ensuite » : l'action d'après dans l'étape, sinon la prochaine étape et sa durée
+  const resteAction = !S.pz && cur >= 0 && iAction < nActions - 1;
+  const ensuite = resteAction
+    ? { quoi: courtDe(plan.tasks[cur], iAction + 1) }
+    : suivante >= 0
+      ? {
+          quoi: courtDe(plan.tasks[suivante]),
+          duree: lierUnites(
+            phraseDuree(t, 'cook.k.min', 'duree.valeur', { min: minutes(plan.tasks[suivante].d) })
+          ),
+        }
+      : null;
+  // libellé du bouton du bas toujours sur une ligne : place entre les deux icônes, sans son icône ni ses marges
+  const placeBouton =
+    fenetre.width - 2 * TAILLES.marge - 2 * (barreEtroite ? 48 + 8 : 60 + 10) - 2 * 10 - 30;
 
   const peutPause = active(S) || S.pz;
   return (
@@ -1030,7 +1149,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
           {carte}
         </CarteGlissee>
 
-        {suivante >= 0 ? (
+        {ensuite ? (
           <TouchableOpacity
             style={s.ensuite}
             onPress={() => setFeuille('etapes')}
@@ -1040,16 +1159,14 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
             <Text style={s.ensuiteEtiq} numberOfLines={1} maxFontSizeMultiplier={1.4}>
               {t('cook.v2.next')}
             </Text>
-            <Text style={s.ensuiteTxt} numberOfLines={1} maxFontSizeMultiplier={1.4}>
-              {premierePhrase(textOf(plan.tasks[suivante]), lang).titre}
+            <Text style={s.ensuiteTxt} numberOfLines={2} maxFontSizeMultiplier={1.4}>
+              {ensuite.quoi}
             </Text>
-            <Text style={s.ensuiteDuree} numberOfLines={1} maxFontSizeMultiplier={1.4}>
-              {lierUnites(
-                phraseDuree(t, 'cook.k.min', 'duree.valeur', {
-                  min: minutes(plan.tasks[suivante].d),
-                })
-              )}
-            </Text>
+            {ensuite.duree ? (
+              <Text style={s.ensuiteDuree} numberOfLines={1} maxFontSizeMultiplier={1.4}>
+                {ensuite.duree}
+              </Text>
+            ) : null}
           </TouchableOpacity>
         ) : (
           <View style={{ height: 12 }} />
@@ -1058,16 +1175,18 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
         <View style={[s.ft, { paddingBottom: bas }]}>
           <BoutonIcone
             icone={I18nManager.isRTL ? 'arrow-forward' : 'arrow-back'}
-            onPress={onUndo}
-            disabled={!hist.length}
-            label={t('cook.k.undo')}
-            couleur={hist.length ? C.texte : C.eteint}
+            onPress={actionAvant ? () => allerAction(iAction - 1) : onUndo}
+            disabled={!actionAvant && !hist.length}
+            label={actionAvant ? t('cook.prev') : t('cook.k.undo')}
+            couleur={actionAvant || hist.length ? C.texte : C.eteint}
             style={[s.ftIcone, barreEtroite && s.ftIconeEtroite]}
           />
           <View style={{ flex: 1, marginHorizontal: barreEtroite ? 8 : 10 }}>
             {principale ? (
               <Bouton
                 grand
+                lignes={1}
+                taille={tailleBouton(principale.label, placeBouton)}
                 style={s.ftBouton}
                 icone={principale.icone}
                 label={principale.label}
@@ -1094,6 +1213,19 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
             style={[s.ftIcone, barreEtroite && s.ftIconeEtroite]}
           />
         </View>
+
+        <Feuille
+          visible={feuille === 'consigne'}
+          onFermer={() => setFeuille(null)}
+          titre={titre}
+          labelFermer={t('common.close')}
+        >
+          <Text style={s.consigne}>{cur >= 0 ? textOf(plan.tasks[cur]) : ''}</Text>
+          <RappelRemplacement
+            texte={cur >= 0 ? rappelDe(plan.tasks[cur]) : ''}
+            style={{ marginTop: 12, justifyContent: 'flex-start' }}
+          />
+        </Feuille>
 
         <Feuille
           visible={feuille === 'ing'}
@@ -1160,7 +1292,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={[s.rt, etat === 'done' && s.rtDone]} numberOfLines={3}>
-                    {textOf(x)}
+                    {dire(x)}
                   </Text>
                   {etat === 'todo' && !ici ? (
                     <Text style={[s.rs, sousTitre(x, i).attente && { color: C.orange }]}>
@@ -1292,7 +1424,7 @@ const s = creerStyles(() => ({
     paddingTop: 2,
     backgroundColor: MARCHE.bg,
   },
-  ftBouton: { minHeight: 60 },
+  ftBouton: { minHeight: 60, paddingHorizontal: 10 },
   ftIcone: {
     width: 60,
     height: 60,
@@ -1302,6 +1434,7 @@ const s = creerStyles(() => ({
   },
   ftIconeEtroite: { width: 48, height: 48, borderRadius: 24 },
   feuilleTitre: { fontSize: 16, fontWeight: '700', color: C.texte, textAlign: 'left' },
+  consigne: { fontSize: 19, lineHeight: 28, color: C.texte, textAlign: 'left', marginBottom: 8 },
   feuilleSous: { fontSize: 14, color: C.second, marginBottom: 8, textAlign: 'left' },
   ingRang: { flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingVertical: 4 },
   ingTxt: { flex: 1, fontSize: 16, color: C.texte, textAlign: 'left' },
