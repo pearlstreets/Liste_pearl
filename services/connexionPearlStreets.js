@@ -10,6 +10,7 @@
 // La demande en attente est gardée en mémoire ET dans le stockage chiffré
 // 10 minutes : un redémarrage à froid de Pearl List entre-temps marche.
 import { Linking, Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   DUREE_ATTENTE_MS, attenteValable, challengeDe, lienPearlStreets, lireRetour,
   nouveauState, nouveauVerifier, sourceValide, stateValide, versionAuMoins,
@@ -17,7 +18,7 @@ import {
 import { getSecureItem, setSecureItem, removeSecureItem } from './secureStorage';
 import { apiJsonWithStatus } from './api';
 import { finaliserConnexion } from './auth';
-import { purgerSessionSiNonConservee } from '../screens/auth/session';
+import { KEY_RESTER_CONNECTE, purgerSessionSiNonConservee } from '../screens/auth/session';
 
 const CLE_ATTENTE = 'PEARL_STREETS_CONNEXION';
 const CHEMIN_ECHANGE = '/user/list-link/redeem/';
@@ -222,6 +223,11 @@ export async function traiterLienPearlStreets(url) {
     if (err) resultat = { erreur: err };
     else {
       const r = await finaliserConnexion(rep.data);
+      // « Rester connecté » n'est pas montré avec ce bouton : un ancien « non »
+      // ne doit pas fermer cette nouvelle session au prochain lancement.
+      if (r && r.success) {
+        await AsyncStorage.setItem(KEY_RESTER_CONNECTE, 'true').catch(() => {});
+      }
       // Compte réellement connecté, montré à l'utilisateur : un code venu
       // d'un autre compte que le sien se voit tout de suite.
       const u = (r && r.user) || {};

@@ -13,7 +13,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 // Exception, les jetons de session (CLES_SANS_CLAIR) : jamais en clair dans
 // AsyncStorage sur un appareil qui a un trousseau. Au-delà de 2 Ko ils sont
 // découpés sur plusieurs entrées chiffrées ; si le trousseau échoue, ils restent
-// en mémoire seulement (perdus à la fermeture de l'app). Une ancienne copie
+// en mémoire, et l'écriture est réessayée. Une ancienne copie
 // AsyncStorage est relue une fois, réécrite chiffrée, puis effacée. Sans
 // trousseau du tout (web, tests), AsyncStorage comme avant.
 
@@ -46,7 +46,14 @@ const OPTIONS = SecureStore
 
 let availability = null;
 let installCheck = null;
-let disabled = false;
+// Une valeur du trousseau a été lue ou écrite depuis l'ouverture : plus jamais prise pour un reste
+// d'une installation précédente.
+let trousseauUtilise = false;
+// Dernières valeurs connues de SECURE_KEYS, rendues si le stockage devient illisible.
+const connues = {};
+const PAUSES_LECTURE_MS = [150, 400];
+const PAUSE_REECRITURE_MS = 30000;
+let dernierEssai = 0;
 const locks = {};
 
 function utf8Bytes(str) {
@@ -64,7 +71,7 @@ function utf8Bytes(str) {
 }
 
 async function secureAvailable() {
-  if (!SecureStore || disabled) return false;
+  if (!SecureStore) return false;
   if (!availability) {
     availability = (async () => {
       try {
@@ -78,31 +85,30 @@ async function secureAvailable() {
   if (!installCheck) {
     installCheck = (async () => {
       try {
-        const marker = await AsyncStorage.getItem(INSTALL_MARKER);
-        if (marker === null) {
-          for (const k of SECURE_KEYS) {
-            try {
-              await SecureStore.deleteItemAsync(k, OPTIONS);
-            } catch {}
-            if (CLES_SANS_CLAIR.includes(k)) {
-              for (let i = 0; i < MAX_MORCEAUX; i++) {
-                try {
-                  await SecureStore.deleteItemAsync(cleMorceau(k, i), OPTIONS);
-                } catch {}
-              }
-            }
-          }
+        if ((await AsyncStorage.getItem(INSTALL_MARKER)) === null) {
+          // Repère écrit AVANT l'effacement : s'il ne peut pas l'être, rien n'est effacé
+          // (sinon la session serait perdue à chaque lancement).
           await AsyncStorage.setItem(INSTALL_MARKER, '1');
+          if (!trousseauUtilise) await effacerRestes();
         }
       } catch {
-        // Repère illisible ou non écrit : on reste sur AsyncStorage pour cette
-        // session (jamais d'effacement du trousseau sur une erreur).
-        disabled = true;
+        // Repère illisible (iPhone verrouillé) ou non écrit : revu à l'opération suivante,
+        // jamais d'effacement du trousseau sur une erreur.
+        installCheck = null;
       }
     })();
   }
   await installCheck;
-  return !disabled;
+  return true;
+}
+
+async function effacerRestes() {
+  for (const k of SECURE_KEYS) {
+    try {
+      await SecureStore.deleteItemAsync(k, OPTIONS);
+    } catch {}
+    if (CLES_SANS_CLAIR.includes(k)) await effacerMorceaux(k);
+  }
 }
 
 // Une opération à la fois par clé : une migration en cours ne peut pas
@@ -114,15 +120,19 @@ function withLock(key, fn) {
   return run;
 }
 
-async function readSecure(key) {
-  try {
-    return { value: await SecureStore.getItemAsync(key, OPTIONS) };
-  } catch {
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Lève si le trousseau reste illisible après quelques essais courts : une lecture en échec n'est
+// pas une valeur absente (null).
+async function readSecure(key, pauses = PAUSES_LECTURE_MS) {
+  for (let essai = 0; ; essai++) {
     try {
-      // Une seconde tentative (trousseau momentanément indisponible).
-      return { value: await SecureStore.getItemAsync(key, OPTIONS) };
-    } catch {
-      return { value: null };
+      const value = (await SecureStore.getItemAsync(key, OPTIONS)) ?? null;
+      if (value !== null) trousseauUtilise = true;
+      return value;
+    } catch (e) {
+      if (essai >= pauses.length) throw e;
+      await attendre(pauses[essai]);
     }
   }
 }
@@ -166,7 +176,8 @@ async function effacerMorceaux(key, depuis = 0) {
 
 // Écrit chiffré (découpé si besoin) et relit pour vérifier ; lève sur échec.
 async function ecrireDecoupe(key, value) {
-  const avant = nbMorceaux((await readSecure(key)).value);
+  trousseauUtilise = true;
+  const avant = nbMorceaux(await readSecure(key, []).catch(() => null));
   let apres = 0;
   if (utf8Bytes(value) <= MAX_SECURE_BYTES) {
     await SecureStore.setItemAsync(key, value, OPTIONS);
@@ -184,13 +195,13 @@ async function ecrireDecoupe(key, value) {
 }
 
 async function lireDecoupe(key) {
-  const head = (await readSecure(key)).value;
+  const head = await readSecure(key);
   const n = nbMorceaux(head);
-  if (!n) return head ?? null;
+  if (!n) return head;
   const parts = [];
   for (let i = 0; i < n; i++) {
-    const part = (await readSecure(cleMorceau(key, i))).value;
-    if (part === null || part === undefined) return null;
+    const part = await readSecure(cleMorceau(key, i));
+    if (part === null) return null;
     parts.push(part);
   }
   return parts.join('');
@@ -204,44 +215,60 @@ async function effacerDecoupe(key) {
 }
 
 // Clés sans clair, sur un appareil qui a un trousseau.
-function getSansClair(key) {
-  return withLock(key, async () => {
-    if (Object.prototype.hasOwnProperty.call(memoire, key)) return memoire[key];
-    // Ancienne copie en clair : relue une fois, réécrite chiffrée, effacée.
-    let legacy = null;
-    try {
-      legacy = await AsyncStorage.getItem(key);
-    } catch {}
-    if (legacy !== null && legacy !== undefined) {
+async function getSansClair(key) {
+  if (Object.prototype.hasOwnProperty.call(memoire, key)) {
+    const value = memoire[key];
+    // Trousseau en échec à l'écriture : réessayé, sinon la session serait perdue à la fermeture.
+    if (Date.now() - dernierEssai >= PAUSE_REECRITURE_MS) {
       try {
-        await ecrireDecoupe(key, legacy);
+        await ecrireDecoupe(key, value);
+        delete memoire[key];
       } catch {
-        memoire[key] = legacy;
+        dernierEssai = Date.now();
       }
-      try {
-        await AsyncStorage.removeItem(key);
-      } catch {}
-      return legacy;
     }
-    return lireDecoupe(key);
-  });
-}
-
-function setSansClair(key, value) {
-  return withLock(key, async () => {
+    return value;
+  }
+  // Ancienne copie en clair : relue une fois, réécrite chiffrée, effacée.
+  let legacy = null;
+  let echec = null;
+  try {
+    legacy = await AsyncStorage.getItem(key);
+  } catch (e) {
+    echec = e;
+  }
+  if (legacy !== null && legacy !== undefined) {
     try {
-      await ecrireDecoupe(key, value);
-      delete memoire[key];
+      await ecrireDecoupe(key, legacy);
     } catch {
-      // Trousseau en échec : mémoire seulement, et la copie chiffrée, plus
-      // ancienne, est retirée pour ne pas resurgir.
-      memoire[key] = value;
-      await effacerDecoupe(key);
+      memoire[key] = legacy;
+      dernierEssai = Date.now();
     }
     try {
       await AsyncStorage.removeItem(key);
     } catch {}
-  });
+    return legacy;
+  }
+  const value = await lireDecoupe(key);
+  if (value === null && echec) throw echec;
+  return value;
+}
+
+async function setSansClair(key, value, garderAncienne) {
+  try {
+    await ecrireDecoupe(key, value);
+    delete memoire[key];
+  } catch {
+    // Trousseau en échec : mémoire, puis nouvel essai d'écriture (getSansClair). La copie chiffrée,
+    // plus ancienne, est retirée pour ne pas resurgir, sauf si c'est la même session
+    // (`garderAncienne`) : le serveur accepte encore ce jeton, l'effacer déconnecterait.
+    memoire[key] = value;
+    dernierEssai = Date.now();
+    if (!garderAncienne) await effacerDecoupe(key);
+  }
+  try {
+    await AsyncStorage.removeItem(key);
+  } catch {}
 }
 
 async function trousseauPresent() {
@@ -250,66 +277,88 @@ async function trousseauPresent() {
   return !!(await availability);
 }
 
+// Lève si la valeur est illisible et n'a jamais été lue depuis l'ouverture de l'app.
 export function getSecureItem(key) {
-  if (CLES_SANS_CLAIR.includes(key)) {
-    return trousseauPresent().then((present) => (present ? getSansClair(key) : getSecureItemClassique(key)));
-  }
-  return getSecureItemClassique(key);
-}
-
-function getSecureItemClassique(key) {
   return withLock(key, async () => {
-    if (!(await secureAvailable())) return AsyncStorage.getItem(key);
-    // Une valeur encore présente dans AsyncStorage est la plus récente
-    // (ancienne version de l'app, ou repli après un échec d'écriture chiffrée) :
-    // elle prime, et on tente de la migrer.
-    const legacy = await AsyncStorage.getItem(key);
-    if (legacy !== null && legacy !== undefined) {
-      if (utf8Bytes(legacy) <= MAX_SECURE_BYTES) {
-        try {
-          await SecureStore.setItemAsync(key, legacy, OPTIONS);
-          const check = await SecureStore.getItemAsync(key, OPTIONS);
-          if (check === legacy) await AsyncStorage.removeItem(key);
-        } catch {}
-      }
-      return legacy;
+    try {
+      const value =
+        CLES_SANS_CLAIR.includes(key) && (await trousseauPresent())
+          ? await getSansClair(key)
+          : await getSecureItemClassique(key);
+      if (SECURE_KEYS.includes(key)) connues[key] = value;
+      return value;
+    } catch (e) {
+      if (connues[key]) return connues[key];
+      throw e;
     }
-    const secure = await readSecure(key);
-    return secure.value ?? null;
   });
 }
 
-export function setSecureItem(key, value) {
-  if (CLES_SANS_CLAIR.includes(key)) {
-    return trousseauPresent().then((present) => (present ? setSansClair(key, value) : setSecureItemClassique(key, value)));
+async function getSecureItemClassique(key) {
+  if (!(await secureAvailable())) return AsyncStorage.getItem(key);
+  // Une valeur encore présente dans AsyncStorage est la plus récente
+  // (ancienne version de l'app, ou repli après un échec d'écriture chiffrée) :
+  // elle prime, et on tente de la migrer.
+  let legacy = null;
+  let echec = null;
+  try {
+    legacy = await AsyncStorage.getItem(key);
+  } catch (e) {
+    echec = e;
   }
-  return setSecureItemClassique(key, value);
+  if (legacy !== null && legacy !== undefined) {
+    if (utf8Bytes(legacy) <= MAX_SECURE_BYTES) {
+      try {
+        trousseauUtilise = true;
+        await SecureStore.setItemAsync(key, legacy, OPTIONS);
+        const check = await SecureStore.getItemAsync(key, OPTIONS);
+        if (check === legacy) await AsyncStorage.removeItem(key);
+      } catch {}
+    }
+    return legacy;
+  }
+  const value = await readSecure(key);
+  if (value === null && echec) throw echec;
+  return value;
 }
 
-function setSecureItemClassique(key, value) {
+// `garderAncienne` : suite de la même session (jeton tourné), voir setSansClair.
+export function setSecureItem(key, value, { garderAncienne = false } = {}) {
   return withLock(key, async () => {
-    if ((await secureAvailable()) && utf8Bytes(value) <= MAX_SECURE_BYTES) {
-      try {
-        await SecureStore.setItemAsync(key, value, OPTIONS);
-        try {
-          await AsyncStorage.removeItem(key);
-        } catch {}
-        return;
-      } catch {}
+    if (CLES_SANS_CLAIR.includes(key) && (await trousseauPresent())) {
+      await setSansClair(key, value, garderAncienne);
+    } else {
+      await setSecureItemClassique(key, value);
     }
-    await AsyncStorage.setItem(key, value);
-    // La copie chiffrée, plus ancienne, ne doit pas masquer cette valeur.
-    if (SecureStore && !disabled) {
-      try {
-        await SecureStore.deleteItemAsync(key, OPTIONS);
-      } catch {}
-    }
+    if (SECURE_KEYS.includes(key)) connues[key] = value;
   });
+}
+
+async function setSecureItemClassique(key, value) {
+  const present = await secureAvailable();
+  if (present && utf8Bytes(value) <= MAX_SECURE_BYTES) {
+    try {
+      trousseauUtilise = true;
+      await SecureStore.setItemAsync(key, value, OPTIONS);
+      try {
+        await AsyncStorage.removeItem(key);
+      } catch {}
+      return;
+    } catch {}
+  }
+  await AsyncStorage.setItem(key, value);
+  // La copie chiffrée, plus ancienne, ne doit pas masquer cette valeur.
+  if (present) {
+    try {
+      await SecureStore.deleteItemAsync(key, OPTIONS);
+    } catch {}
+  }
 }
 
 export function removeSecureItem(key) {
   return withLock(key, async () => {
     delete memoire[key];
+    delete connues[key];
     if (await secureAvailable()) {
       try {
         await SecureStore.deleteItemAsync(key, OPTIONS);
