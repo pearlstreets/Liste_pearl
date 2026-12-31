@@ -7360,6 +7360,8 @@
       "salles_autour": "Runt {{ville}}",
       "salles_aucune": "Inga platser hittades nära dig",
       "salles_ville": "Din stad",
+      "salles_moi": "Nära mig",
+      "salles_inconnue": "Staden hittades inte, kontrollera namnet",
       "salles_panne": "Listan kunde inte laddas",
       "salles_position": "Tillåt platsåtkomst eller ange din stad",
       "salles_perle": "Boka på Pearl Streets",

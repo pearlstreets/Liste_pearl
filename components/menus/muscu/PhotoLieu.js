@@ -10,7 +10,7 @@ const ICONES = { salle: 'barbell-outline', yoga: 'body-outline' };
 const NETTE = 48; // largeur (px) en dessous de laquelle l'image serait floue
 
 /** `photo` : vraie photo (remplit le cadre), sinon logo (entier). `onPret` : image affichée ou abandonnée. */
-function PhotoLieu({ uri, genre, taille, rond, photo, actif, onPret }) {
+function PhotoLieu({ uri, genre, taille, rond, photo, onPret }) {
   const [ratee, setRatee] = useState('');
   const visible = !!uri && ratee !== uri;
   useEffect(() => {
@@ -19,7 +19,7 @@ function PhotoLieu({ uri, genre, taille, rond, photo, actif, onPret }) {
 
   const cadre = { width: taille, height: taille, borderRadius: rond ? taille / 2 : 12 };
   return (
-    <View style={[s.cadre, cadre, rond && s.rond, actif && s.actif]}>
+    <View style={[s.cadre, cadre, rond && s.rond]}>
       {visible ? (
         <Image
           source={{ uri }}
@@ -50,7 +50,6 @@ const s = creerStyles(() => ({
     borderWidth: 1,
     borderColor: MARCHE.border,
   },
-  rond: { borderWidth: 2, borderColor: MARCHE.ink },
-  actif: { borderWidth: 4 },
+  rond: { borderWidth: 0 },
   image: { width: '100%', height: '100%' },
 }));

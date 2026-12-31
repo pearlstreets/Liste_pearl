@@ -7360,6 +7360,8 @@
       "salles_autour": "{{ville}}周辺",
       "salles_aucune": "近くに施設が見つかりませんでした",
       "salles_ville": "お住まいの都市",
+      "salles_moi": "現在地周辺",
+      "salles_inconnue": "都市が見つかりません。名前を確認してください",
       "salles_panne": "リストを読み込めませんでした",
       "salles_position": "位置情報を許可するか、都市を入力してください",
       "salles_perle": "Pearl Streetsで予約",

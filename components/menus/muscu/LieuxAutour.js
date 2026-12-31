@@ -1,8 +1,10 @@
 // Salles de sport ou studios de yoga autour de soi, dans l'app (demande du 31/12, avant : renvoi vers le plan du
 // téléphone). Liste du plus proche au plus loin, boutiques Pearl Streets réservables d'abord, et la même liste
-// sur une carte. Position refusée : la ville du profil, sinon la ville tapée.
+// sur une carte. En haut, toujours : une ville à taper ou « Autour de moi ». À l'ouverture sans position : la
+// ville du profil.
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Keyboard,
   Linking,
   Platform,
   Text,
@@ -72,23 +74,25 @@ const VUES = ['liste', 'carte'];
 function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   const { i18n } = useTranslation();
   const { height } = useWindowDimensions();
-  const [etat, setEtat] = useState('charge'); // charge, ok, position, panne
+  const [etat, setEtat] = useState('charge'); // charge, ok, position, inconnue, panne
   const [rep, setRep] = useState(null); // { ville, centre, lieux }
   const [ici, setIci] = useState(null); // position du téléphone utilisée, sinon null
   const [vue, setVue] = useState('liste');
   const [choisi, setChoisi] = useState(null);
   const [saisie, setSaisie] = useState('');
   const dernier = useRef(null);
+  const tour = useRef(0); // seule la dernière demande compte (ville tapée pendant la recherche de la position)
   const vivant = useRef(true);
   const villeProfil = lieu ? String(lieu.city || lieu.postalCode || '').trim() : '';
 
   const chercher = useCallback(
     async (ou) => {
+      const n = ++tour.current;
       dernier.current = ou;
       setEtat('charge');
       try {
         const r = await apiGet(cheminLieux(genre, ou));
-        if (!vivant.current) return;
+        if (!vivant.current || n !== tour.current) return;
         const { etat: suite, rep: d } = lireLieux(r);
         if (!d) return setEtat(suite);
         setRep(d);
@@ -96,20 +100,28 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
         setChoisi(null);
         setEtat('ok');
       } catch {
-        if (vivant.current) setEtat('panne');
+        if (vivant.current && n === tour.current) setEtat('panne');
       }
     },
     [genre]
   );
 
-  useEffect(() => {
-    vivant.current = true;
+  const autourDeMoi = (secours) => {
+    const n = ++tour.current;
+    dernier.current = null;
+    setSaisie('');
+    setEtat('charge');
     lirePosition().then((p) => {
-      if (!vivant.current) return;
+      if (!vivant.current || n !== tour.current) return;
       if (p) chercher(p);
-      else if (villeProfil) chercher({ ville: villeProfil });
+      else if (secours) chercher({ ville: secours });
       else setEtat('position');
     });
+  };
+
+  useEffect(() => {
+    vivant.current = true;
+    autourDeMoi(villeProfil);
     return () => {
       vivant.current = false;
     };
@@ -129,7 +141,11 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   const Cartes = vue === 'carte' && Platform.OS !== 'web' ? require('react-native-maps') : null;
   const km = (l) => t('suivi.km', { n: kmLisible(l.distance_m, i18n && i18n.language) });
   const itineraire = (l) => Linking.openURL(urlItineraire(l, Platform.OS)).catch(() => {});
-  const valider = () => saisie.trim() && chercher({ ville: saisie.trim() });
+  const valider = () => {
+    if (!saisie.trim()) return;
+    Keyboard.dismiss();
+    chercher({ ville: saisie.trim() });
+  };
 
   const ligne = (l) => (
     <TouchableOpacity
@@ -191,21 +207,11 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
       defilement={{ scrollEnabled: vue === 'liste' }}
       footer={fiche}
     >
-      {etat === 'charge' ? (
-        <Squelette>
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <BlocSquelette key={i} style={s.attente} />
-          ))}
-        </Squelette>
-      ) : null}
-
-      {etat === 'position' ? (
-        <View style={s.message}>
-          <Text style={s.meta} maxFontSizeMultiplier={MAX_FONT}>
-            {t('muscu.salles_position')}
-          </Text>
+      <View style={s.barre}>
+        <View style={s.champ}>
+          <Ionicons name="search" size={18} color={MARCHE.muted} />
           <TextInput
-            style={s.champ}
+            style={s.saisie}
             value={saisie}
             onChangeText={setSaisie}
             onSubmitEditing={valider}
@@ -214,9 +220,34 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
             accessibilityLabel={t('muscu.salles_ville')}
             returnKeyType="search"
             autoCorrect={false}
+            maxFontSizeMultiplier={MAX_FONT}
           />
-          <BlackButton label={t('common.ok')} onPress={valider} disabled={!saisie.trim()} />
         </View>
+        <TouchableOpacity
+          style={s.moi}
+          activeOpacity={0.7}
+          onPress={() => autourDeMoi()}
+          accessibilityRole="button"
+        >
+          <Ionicons name="locate-outline" size={18} color={MARCHE.ink} />
+          <Text style={s.vueTexte} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+            {t('muscu.salles_moi')}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      {etat === 'charge' ? (
+        <Squelette>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <BlocSquelette key={i} style={s.attente} />
+          ))}
+        </Squelette>
+      ) : null}
+
+      {etat === 'position' || etat === 'inconnue' ? (
+        <Text style={[s.meta, s.vide]} maxFontSizeMultiplier={MAX_FONT}>
+          {t(`muscu.salles_${etat}`)}
+        </Text>
       ) : null}
 
       {etat === 'panne' ? (
@@ -226,7 +257,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
           </Text>
           <BlackButton
             label={t('common.retry')}
-            onPress={() => chercher(dernier.current || { ville: villeProfil })}
+            onPress={() => (dernier.current ? chercher(dernier.current) : autourDeMoi(villeProfil))}
           />
         </View>
       ) : null}
@@ -366,14 +397,30 @@ export default memo(LieuxAutour);
 const s = creerStyles(() => ({
   attente: { height: 56, borderRadius: RAYON.carte, marginBottom: ESPACE.m },
   message: { gap: ESPACE.m, paddingTop: ESPACE.s },
+  barre: { flexDirection: 'row', gap: ESPACE.s, marginBottom: ESPACE.m },
   champ: {
-    minHeight: 52,
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: 48,
     borderWidth: 1,
     borderColor: MARCHE.border,
-    borderRadius: RAYON.carte,
+    borderRadius: 24,
     paddingHorizontal: ESPACE.m,
-    fontSize: 16,
-    color: MARCHE.ink,
+    backgroundColor: MARCHE.card,
+  },
+  saisie: { flex: 1, minWidth: 0, minHeight: 46, padding: 0, fontSize: 16, color: MARCHE.ink },
+  moi: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    maxWidth: '55%',
+    minHeight: 48,
+    borderWidth: 1,
+    borderColor: MARCHE.border,
+    borderRadius: 24,
+    paddingHorizontal: ESPACE.m,
     backgroundColor: MARCHE.card,
   },
   autour: { marginBottom: ESPACE.s },

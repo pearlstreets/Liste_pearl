@@ -7362,6 +7362,8 @@
       "salles_autour": "Perto de {{ville}}",
       "salles_aucune": "Nenhum local encontrado perto de si",
       "salles_ville": "A sua cidade",
+      "salles_moi": "Perto de mim",
+      "salles_inconnue": "Cidade não encontrada, verifique o nome",
       "salles_panne": "Não foi possível carregar a lista",
       "salles_position": "Permita a localização ou indique a sua cidade",
       "salles_perle": "Reservar na Pearl Streets",

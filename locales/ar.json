@@ -7721,6 +7721,8 @@
       "salles_autour": "حول {{ville}}",
       "salles_aucune": "لم يتم العثور على أماكن بالقرب منك",
       "salles_ville": "مدينتك",
+      "salles_moi": "بالقرب مني",
+      "salles_inconnue": "لم يتم العثور على المدينة، تحقق من الاسم",
       "salles_panne": "تعذر تحميل القائمة",
       "salles_position": "اسمح بتحديد الموقع أو أدخل مدينتك",
       "salles_perle": "احجز على Pearl Streets",

@@ -52,7 +52,7 @@ it('position introuvable : null au bout de 10 s, jamais une attente sans fin', a
 });
 
 it('ville inconnue : on redemande la ville ; réponse illisible : panne', () => {
-  expect(lireLieux({ statusCode: 400, data: { code: 'ville' } }).etat).toBe('position');
+  expect(lireLieux({ statusCode: 400, data: { code: 'ville' } }).etat).toBe('inconnue');
   expect(lireLieux({ statusCode: 503, data: { code: 'indisponible' } }).etat).toBe('panne');
   expect(lireLieux(null).etat).toBe('panne');
   expect(lireLieux({ statusCode: 200, data: { lieux: [] } }).etat).toBe('ok');

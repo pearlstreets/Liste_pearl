@@ -24,14 +24,7 @@ function RepereLieu({ Marker, lieu, genre, actif, onChoisir }) {
       tracksViewChanges={suivre}
       onPress={() => onChoisir(lieu)}
     >
-      <PhotoLieu
-        uri={lieu.image}
-        genre={genre}
-        taille={actif ? 52 : 38}
-        rond
-        actif={actif}
-        onPret={onPret}
-      />
+      <PhotoLieu uri={lieu.image} genre={genre} taille={actif ? 56 : 38} rond onPret={onPret} />
     </Marker>
   );
 }

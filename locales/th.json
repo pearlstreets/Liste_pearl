@@ -7360,6 +7360,8 @@
       "salles_autour": "รอบ ๆ {{ville}}",
       "salles_aucune": "ไม่พบสถานที่ใกล้คุณ",
       "salles_ville": "เมืองของคุณ",
+      "salles_moi": "ใกล้ฉัน",
+      "salles_inconnue": "ไม่พบเมืองนี้ โปรดตรวจสอบชื่อ",
       "salles_panne": "โหลดรายการไม่สำเร็จ",
       "salles_position": "อนุญาตตำแหน่ง หรือระบุเมืองของคุณ",
       "salles_perle": "จองบน Pearl Streets",

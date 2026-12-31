@@ -7360,6 +7360,8 @@
       "salles_autour": "Rond {{ville}}",
       "salles_aucune": "Geen plekken bij jou in de buurt gevonden",
       "salles_ville": "Je stad",
+      "salles_moi": "Bij mij in de buurt",
+      "salles_inconnue": "Stad niet gevonden, controleer de naam",
       "salles_panne": "De lijst kon niet worden geladen",
       "salles_position": "Sta je locatie toe of vul je stad in",
       "salles_perle": "Boek op Pearl Streets",

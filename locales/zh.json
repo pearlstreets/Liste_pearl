@@ -7360,6 +7360,8 @@
       "salles_autour": "{{ville}}附近",
       "salles_aucune": "附近没有找到场所",
       "salles_ville": "您的城市",
+      "salles_moi": "我附近",
+      "salles_inconnue": "未找到该城市，请检查名称",
       "salles_panne": "列表加载失败",
       "salles_position": "请允许定位，或输入您的城市",
       "salles_perle": "在 Pearl Streets 预订",

@@ -7360,6 +7360,8 @@
       "salles_autour": "Around {{ville}}",
       "salles_aucune": "No places found near you",
       "salles_ville": "Your city",
+      "salles_moi": "Near me",
+      "salles_inconnue": "City not found, check the spelling",
       "salles_panne": "The list could not be loaded",
       "salles_position": "Allow your location, or enter your city",
       "salles_perle": "Book on Pearl Streets",

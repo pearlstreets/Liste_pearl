@@ -7360,6 +7360,8 @@
       "salles_autour": "Autour de {{ville}}",
       "salles_aucune": "Aucun lieu trouvé autour de vous",
       "salles_ville": "Votre ville",
+      "salles_moi": "Autour de moi",
+      "salles_inconnue": "Ville introuvable, vérifiez le nom",
       "salles_panne": "La liste n’a pas pu être chargée",
       "salles_position": "Autorisez la position, ou indiquez votre ville",
       "salles_perle": "À réserver sur Pearl Streets",
