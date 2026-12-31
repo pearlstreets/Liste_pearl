@@ -33,11 +33,12 @@ import {
   zoneCarte,
 } from '../../../lib/menus/salles';
 
-const DELAI = 10000; // sans position au bout de 10 s (en intérieur) : la ville du profil
+const DELAI = 5000; // sans position au bout de 5 s (en intérieur) : la dernière connue, sinon la ville du profil
+const MINUTE = 60 * 1000;
 const auPlusTard = (p, ms) =>
   Promise.race([p, new Promise((ok) => setTimeout(() => ok(null), ms))]);
 
-/** Position et ville du téléphone, autorisation demandée ici (on vient de toucher « près de moi »), sinon null. */
+/** Position du téléphone, autorisation demandée ici (on vient de toucher « près de moi »), sinon null. */
 export async function lirePosition() {
   try {
     const L = require('expo-location');
@@ -45,26 +46,47 @@ export async function lirePosition() {
     if (!perm.granted && perm.canAskAgain !== false)
       perm = await L.requestForegroundPermissionsAsync();
     if (!perm || !perm.granted) return null;
-    let pos = await L.getLastKnownPositionAsync({ maxAge: 10 * 60 * 1000 }).catch(() => null);
-    if (!pos)
+    const connue = (maxAge) =>
+      auPlusTard(
+        Promise.resolve(L.getLastKnownPositionAsync({ maxAge })).catch(() => null),
+        1000
+      );
+    let pos = await connue(10 * MINUTE);
+    if (!pos) {
+      // Android, localisation éteinte : la fenêtre « Activer » a son propre temps, hors des 5 s.
+      if (Platform.OS === 'android')
+        await auPlusTard(
+          Promise.resolve(L.enableNetworkProviderAsync()).catch(() => null),
+          30000
+        );
       pos = await auPlusTard(
-        L.getCurrentPositionAsync({ accuracy: L.Accuracy.Balanced }).catch(() => null),
+        L.getCurrentPositionAsync({
+          accuracy: L.Accuracy.Balanced,
+          mayShowUserSettingsDialog: false,
+        }).catch(() => null),
         DELAI
       );
+    }
+    if (!pos) pos = await connue(60 * MINUTE);
     const c = pos && pos.coords;
     if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return null;
-    // La ville où l'on est, pas celle du profil : elle choisit les boutiques Pearl Streets montrées.
-    const adresses = await auPlusTard(
-      Promise.resolve(L.reverseGeocodeAsync(c)).catch(() => null),
+    return { lat: c.latitude, lng: c.longitude };
+  } catch {
+    return null;
+  }
+}
+
+/** Ville où l'on est, pas celle du profil : elle choisit les boutiques Pearl Streets montrées. La liste des
+ *  salles ne l'attend pas. */
+export async function lireVille({ lat, lng }) {
+  try {
+    const L = require('expo-location');
+    const r = await auPlusTard(
+      Promise.resolve(L.reverseGeocodeAsync({ latitude: lat, longitude: lng })),
       3000
     );
-    const ici = (adresses && adresses[0]) || {};
-    return {
-      lat: c.latitude,
-      lng: c.longitude,
-      city: ici.city || '',
-      postalCode: ici.postalCode || '',
-    };
+    const ici = (r && r[0]) || {};
+    return { city: ici.city || '', postalCode: ici.postalCode || '' };
   } catch {
     return null;
   }
@@ -78,6 +100,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   const [etat, setEtat] = useState('charge'); // charge, ok, position, inconnue, panne
   const [rep, setRep] = useState(null); // { ville, centre, lieux }
   const [ici, setIci] = useState(null); // position du téléphone utilisée, sinon null
+  const [adresse, setAdresse] = useState(null); // ville de cette position, arrivée après la liste
   const [vue, setVue] = useState('liste');
   const [ailleurs, setAilleurs] = useState(false); // ville tapée : plus « près de moi »
   const [choisi, setChoisi] = useState(null);
@@ -111,13 +134,18 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   const autourDeMoi = (secours) => {
     const n = ++tour.current;
     dernier.current = null;
+    setAdresse(null);
     setSaisie('');
     setAilleurs(false);
     setEtat('charge');
     lirePosition().then((p) => {
       if (!vivant.current || n !== tour.current) return;
-      if (p) chercher(p);
-      else if (secours) chercher({ ville: secours });
+      if (p) {
+        chercher(p);
+        lireVille(p).then((v) => {
+          if (vivant.current && dernier.current === p) setAdresse(v || {});
+        });
+      } else if (secours) chercher({ ville: secours });
       else setEtat('position');
     });
   };
@@ -131,14 +159,17 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
     // Une seule recherche à l'ouverture.
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const ville = (rep && rep.ville) || (ici && ici.city) || '';
+  const ou = ici && adresse; // seulement pour la position du téléphone, jamais pour une ville tapée
+  const ville = (rep && rep.ville) || (ou && ou.city) || '';
   const perles = useMemo(
-    () =>
-      perlesAutour(boutiques, genre, { city: ville, postalCode: (ici && ici.postalCode) || '' }),
-    [boutiques, genre, ici, ville]
+    () => perlesAutour(boutiques, genre, { city: ville, postalCode: (ou && ou.postalCode) || '' }),
+    [boutiques, genre, ou, ville]
   );
 
   const lieux = (rep && rep.lieux) || [];
+  // Ville pas encore connue : une boutique Pearl Streets peut encore arriver, « aucune salle » attend.
+  const vide = etat === 'ok' && !lieux.length && !perles.length;
+  const attendVille = vide && !!ici && !adresse;
   const zone = useMemo(() => (rep ? zoneCarte(rep.centre, rep.lieux) : null), [rep]);
   // react-native-maps chargé seulement quand la carte s'affiche (absent de l'aperçu web).
   const Cartes = vue === 'carte' ? cartesNatives() : null;
@@ -240,7 +271,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
         </TouchableOpacity>
       </View>
 
-      {etat === 'charge' ? (
+      {etat === 'charge' || attendVille ? (
         <Squelette>
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <BlocSquelette key={i} style={s.attente} />
@@ -381,7 +412,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
               ))}
               {perles.length && lieux.length ? <View style={s.separe} /> : null}
               {lieux.map(ligne)}
-              {!lieux.length && !perles.length ? (
+              {vide && !attendVille ? (
                 <Text style={[s.meta, s.vide]} maxFontSizeMultiplier={MAX_FONT}>
                   {t('muscu.salles_aucune')}
                 </Text>
