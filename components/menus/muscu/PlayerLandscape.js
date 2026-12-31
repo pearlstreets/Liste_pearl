@@ -116,6 +116,8 @@ export default function PlayerLandscape({
   onCompte,
   reposDepart,
   onRepos,
+  chauffe = null, // série d'échauffement en cours { cle, kg, reps, n, total } : validée par onChauffe, jamais notée
+  onChauffe,
 }) {
   const { width: W, height: H } = useWindowDimensions();
   // Écran déjà en paysage (tablette, fenêtre large) : le lecteur n'est pas couché.
@@ -170,7 +172,8 @@ export default function PlayerLandscape({
     } catch {
       c0 = findCursor(active);
     }
-    return c0 && `${c0.i}-${c0.j}` === compteDepart.key ? compteDepart : null;
+    const cle0 = chauffe ? chauffe.cle : c0 && `${c0.i}-${c0.j}`;
+    return c0 && cle0 === compteDepart.key ? compteDepart : null;
   });
   const [count, setCount] = useState(depart ? depart.n : 0);
   const [rest, setRest] = useState(reposDepart || { end: 0, total: 1 }); // gel : ms restantes figées pendant la pause
@@ -204,8 +207,10 @@ export default function PlayerLandscape({
   const st = x ? x.sets[cur.j] : null;
   const ex = x ? exerciseById(x.exId) : null;
   const sec = !!ex && ex.unit === 'sec';
-  const target = targetOf(x, st);
-  const key = cur ? `${cur.i}-${cur.j}` : 'fin';
+  const target = chauffe ? chauffe.reps : targetOf(x, st);
+  const key = !cur ? 'fin' : chauffe ? chauffe.cle : `${cur.i}-${cur.j}`;
+  const chauffeRef = useRef(null);
+  chauffeRef.current = chauffe ? { ...chauffe, faite: onChauffe } : null;
   const [tempo, changeTempo] = useTempo(ex);
   const repMs = sec ? TEMPO_SEC : tempo;
 
@@ -260,6 +265,24 @@ export default function PlayerLandscape({
     const a = activeRef.current;
     const c = pick(a);
     if (!a || !c) return;
+    // Échauffement : rien n'est noté dans la séance ni dans les records, seulement un repos court.
+    const w = chauffeRef.current;
+    if (w) {
+      chauffeRef.current = null; // double appui : le second ne valide rien de plus
+      tapSet();
+      const derniere = w.n + 1 >= w.total;
+      if (derniere) jouerSon('echauffement_fini');
+      if (w.faite) w.faite();
+      setCount(0);
+      const sec0 = derniere ? 60 : 45;
+      const t0 = Date.now();
+      const repos0 = { end: t0 + sec0 * 1000, total: sec0, fromI: c.i, at: t0, warm: true };
+      setRest(gelerRepos(repos0, pauseRef.current.lance && pauseRef.current.paused, t0));
+      setNow(t0);
+      setPhase('rest');
+      phaseRef.current = 'rest';
+      return;
+    }
     const xx = a.exercises[c.i];
     const prevu = targetOf(xx, xx.sets[c.j]);
     const { paused: enPause, count: compte, lance: lancee } = pauseRef.current;
@@ -465,7 +488,7 @@ export default function PlayerLandscape({
       // repos fini tout seul : la voix attend la fin du ding-ding
       const apres = finRepos.current && sonsActifs() ? dureeSon('fin_repos') + 100 : 0;
       finRepos.current = false;
-      if (cur.j === 0) say('exercice_suivant', apres);
+      if (cur.j === 0 && !rest.warm) say('exercice_suivant', apres);
       else say(cur.j === x.sets.length - 1 ? 'derniere' : 'serie_suivante', apres);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -611,7 +634,7 @@ export default function PlayerLandscape({
   // carte grise, le reste dans « À suivre » (séries d'un même exercice regroupées, repos en petite ligne). En
   // série : repos qui suit, suite de l'exercice, exercice suivant… ; pendant le repos : la série qui vient.
   const etapes =
-    phase === 'rest'
+    phase === 'rest' || chauffe
       ? [{ type: 'serie', i: cur.i, j: cur.j }, ...etapesApres(active, cur, pick, restAfter)]
       : etapesApres(active, cur, pick, restAfter);
   const colonne = colonneVideo(etapes, exs, {
@@ -624,8 +647,8 @@ export default function PlayerLandscape({
     },
     but: (xe, j) => targetOf(xe, xe.sets[j]),
   });
-  const curKg = inheritedKg(x, cur.j);
-  const info = setInfo ? setInfo(x.exId, curKg, target) : null;
+  const curKg = chauffe ? chauffe.kg : inheritedKg(x, cur.j);
+  const info = setInfo && !chauffe ? setInfo(x.exId, curKg, target) : null;
   // Sous la vidéo : la charge et la fois d'avant, seulement quand il y en a une.
   const chargeTxt = curKg > 0 ? [`${fmt(curKg, 2)} kg`, info && info.sideTxt].filter(Boolean).join(' · ') : '';
   const avantTxt = (info && info.prevTxt) || '';
@@ -683,7 +706,14 @@ export default function PlayerLandscape({
                   nom={exName(x.exId)}
                   anim={animationSource}
                   repos={phase === 'rest' ? rest : null}
-                  serie={{ label: t('muscu.sx.col_serie', 'Série'), valeur: nSur(cur.j + 1, x.sets.length) }}
+                  serie={
+                    chauffe
+                      ? {
+                          label: t('muscu.sx.col_echauffement_court', 'Échauf.'),
+                          valeur: nSur(chauffe.n + 1, chauffe.total),
+                        }
+                      : { label: t('muscu.sx.col_serie', 'Série'), valeur: nSur(cur.j + 1, x.sets.length) }
+                  }
                   reps={
                     sec
                       ? {

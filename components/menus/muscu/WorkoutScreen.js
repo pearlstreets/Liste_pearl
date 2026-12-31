@@ -1970,17 +1970,13 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     </View>
                   ) : null}
                 </Fondu>
-                {/* Plein écran : pas pendant l'échauffement, le lecteur ne le connaît pas et noterait la série à
-                    pleine charge. */}
-                {inWarm ? null : (
-                  <RondVideo
-                    icone="expand-outline"
-                    onPress={openPlayer}
-                    label={t('muscu.av_wk_fullscreen')}
-                    size={mini ? 34 : TAILLE_ROND}
-                    style={s.pleinEcran}
-                  />
-                )}
+                <RondVideo
+                  icone="expand-outline"
+                  onPress={openPlayer}
+                  label={t('muscu.av_wk_fullscreen')}
+                  size={mini ? 34 : TAILLE_ROND}
+                  style={s.pleinEcran}
+                />
                 <BoutonSon t={t} size={mini ? 34 : TAILLE_ROND} style={s.sonImage} />
                 <View style={s.barreVideo} pointerEvents="none">
                   <BarreLecteur part={clockOn ? partSerie(repCount, repTarget) : 0} repos={rest} />
@@ -2723,6 +2719,12 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             onCompte={reprendreCompte}
             reposDepart={reposPlein.current}
             onRepos={noterReposPlein}
+            chauffe={
+              inWarm && wCur
+                ? { cle: repKey, kg: wCur.kg, reps: wCur.reps, n: wCount, total: wSets.length }
+                : null
+            }
+            onChauffe={() => setWDone(noterEchauffements(wKey, wCount + 1))}
             animationSource={cursor ? animFor(active.exercises[cursor.i].exId) : null}
             setInfo={setInfo}
             prevRecords={prevRecs}
