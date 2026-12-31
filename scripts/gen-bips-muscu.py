@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Bips « sport » du lecteur de séance Muscu (demande du 16/12), synthèse pure, sans échantillon ni numpy.
+"""Sons de la séance Muscu (demande du 31/12) : lames de bois douces, synthèse pure, sans échantillon ni numpy.
 
-  bip_montee.m4a   : aigu ~1320 Hz, 120 ms (départ de l'aller, ex-« un »)
-  bip_descente.m4a : grave ~880 Hz, 120 ms (départ du retour, ex-« deux »)
-  bip_fin.m4a      : triple bip aigu ~1760 Hz, 3 x 100 ms espacés de 150 ms (fin de la dernière répétition)
+Une seule famille, des notes qui vont ensemble (do majeur) : les bips carrés d'avant agressaient.
+  bip_montee.m4a      : sol, départ de l'aller
+  bip_descente.m4a    : do plus grave, départ du retour
+  bip_fin.m4a         : do mi sol do égrenés, fin de la dernière répétition
+  serie_validee.m4a   : mi sol
+  serie_derniere.m4a  : mi sol do
+  debut_repos.m4a     : sol mi do qui descendent, on souffle
+  fin_repos.m4a       : do mi sol do qui montent, on y retourne
 
-Carré adouci : seulement les premières harmoniques impaires (pas d'aliasing ni de son agressif), attaque 5 ms,
-décroissance exponentielle, petit fondu de sortie (pas de clic), crête à -6 dBFS (pas de saturation).
-Usage : python3 scripts/gen-bips-muscu.py  (macOS : convertit en AAC avec afconvert)
+Lame de marimba : fondamentale longue, octave double (x4) et x9,2 qui s'éteignent vite, attaque 2 ms (pas de clic),
+fondu de sortie, crête à -6 dBFS. Usage : python3 scripts/gen-bips-muscu.py  (macOS : AAC avec afconvert)
 """
 import math
 import os
@@ -21,25 +25,38 @@ CRETE = 0.5  # -6 dBFS
 DOSSIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'sounds', 'muscu')
 
 
-def bip(freq, ms):
+DO5, MI5, SOL5, DO6, MI6 = 523.25, 659.26, 783.99, 1046.5, 1318.5
+
+
+def lame(freq, ms, force=1.0):
+    """Une lame de bois : (partiel, volume, vitesse d'extinction)."""
     n = int(SR * ms / 1000)
-    attaque = int(SR * 0.005)
-    fondu = int(SR * 0.004)
-    harm = [h for h in (1, 3, 5, 7) if h * freq < SR / 2 * 0.9]
-    norme = sum(1.0 / h for h in harm)
+    attaque = int(SR * 0.002)
+    fondu = int(SR * 0.03)
     out = []
     for i in range(n):
         t = i / SR
-        s = sum(math.sin(2 * math.pi * h * freq * t) / h for h in harm) / norme
-        env = min(1.0, i / attaque) * math.exp(-t / (ms / 1000 / 2.2))
+        s = 0.0
+        for rapport, vol, tau in ((1, 1.0, 0.2), (2, 0.12, 0.12), (3.93, 0.28, 0.045), (9.2, 0.07, 0.015)):
+            s += vol * math.exp(-t / tau) * math.sin(2 * math.pi * freq * rapport * t)
+        env = min(1.0, i / attaque)
         if i > n - fondu:
             env *= (n - i) / fondu
-        out.append(s * env * CRETE)
+        out.append(s * env * force)
     return out
 
 
-def silence(ms):
-    return [0.0] * int(SR * ms / 1000)
+def phrase(notes, ms):
+    """notes : [(début en ms, fréquence, force)] mélangées sur `ms`, crête ramenée à CRETE."""
+    n = int(SR * ms / 1000)
+    out = [0.0] * n
+    for debut, freq, force in notes:
+        d = int(SR * debut / 1000)
+        for i, x in enumerate(lame(freq, ms - debut, force)):
+            if d + i < n:
+                out[d + i] += x
+    haut = max(abs(x) for x in out)
+    return [x / haut * CRETE for x in out]
 
 
 def ecrire(nom, echantillons):
@@ -57,11 +74,10 @@ def ecrire(nom, echantillons):
 
 if __name__ == '__main__':
     os.makedirs(DOSSIER, exist_ok=True)
-    ecrire('bip_montee', bip(1320, 120))
-    ecrire('bip_descente', bip(880, 120))
-    fin = []
-    for k in range(3):
-        fin += bip(1760, 100)
-        if k < 2:
-            fin += silence(50)  # départs espacés de 150 ms
-    ecrire('bip_fin', fin + silence(20))
+    ecrire('bip_montee', phrase([(0, SOL5, 1)], 320))
+    ecrire('bip_descente', phrase([(0, DO5, 1)], 320))
+    ecrire('bip_fin', phrase([(0, DO5, 0.8), (80, MI5, 0.85), (160, SOL5, 0.9), (240, DO6, 1)], 900))
+    ecrire('serie_validee', phrase([(0, MI5, 0.9), (90, SOL5, 1)], 480))
+    ecrire('serie_derniere', phrase([(0, MI5, 0.85), (90, SOL5, 0.9), (180, DO6, 1)], 640))
+    ecrire('debut_repos', phrase([(0, SOL5, 1), (180, MI5, 0.9), (360, DO5, 0.9)], 1000))
+    ecrire('fin_repos', phrase([(0, DO5, 0.8), (130, MI5, 0.85), (260, SOL5, 0.9), (390, DO6, 1), (390, MI6, 0.4)], 1220))

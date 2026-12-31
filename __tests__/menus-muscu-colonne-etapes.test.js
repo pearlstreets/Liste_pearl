@@ -338,9 +338,9 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(por).not.toContain('<ColonneEtapes');
     expect(por).not.toContain('largeurEcran - 2 * TAILLES.marge) * 0.38');
     expect(por).toContain('<View style={[s.ecran, { backgroundColor: rest && !cAnim ? FOND_REPOS() : FOND_ANIM }]}>');
-    expect(por).toContain('aspectRatio: 16 / 9,');
-    expect(por).toContain('<LecteurPortrait');
-    expect(por).toContain('{`${t(\'muscu.av_wk_p_then\')}${deuxPoints(lang)}${ensuiteLect}`}');
+    expect(por).toContain('<EnteteExercice');
+    expect(por).toContain('<EtapesGeste');
+    expect(por).toContain('`${t(\'muscu.av_wk_p_then\')}${deuxPoints(lang)}${ensuiteLect}`');
     // Deux-points selon la langue : « Ensuite : » en français, « Next: » ailleurs, « 次は： » en japonais.
     expect(por).toContain("if (l.startsWith('fr')) return ' : ';");
     expect(por).toContain("return /^(ja|zh)/.test(l) ? '：' : ': ';");
@@ -348,16 +348,14 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(por).not.toContain('repTarget)} s / ${repTarget} s');
     expect(por).toContain('nom={exName(cx.exId)}');
     expect(por).not.toContain('s.sousTitre');
-    expect(por).toContain('sansChrono={!!cursor}');
+    expect(por).toMatch(/<RestBand[^>]* sansChrono /);
     expect(por).toContain('...etapesApres(active, cursor, pickCol, restAfter, 2)');
     expect(por).toContain(': { repos: wCount + 1 < wSets.length ? 45 : 60 }');
     // l'image (au repos voilée, badge « À suivre ») d'abord, puis le lecteur, puis « Plein écran »
     const ecran = por.indexOf('<View style={[s.ecran,');
     expect(por.indexOf("t('muscu.sx.recup_a_suivre', 'À suivre')", ecran)).toBeGreaterThan(ecran);
     expect(por.indexOf('<AnimLoop', ecran)).toBeGreaterThan(ecran);
-    const lect = por.indexOf('<LecteurPortrait', ecran);
-    expect(lect).toBeGreaterThan(por.indexOf('<AnimLoop', ecran));
-    expect(por.indexOf('<View style={s.labelRow}>', lect)).toBeGreaterThan(lect);
+    expect(por.indexOf('<EtapesGeste', ecran)).toBeGreaterThan(por.indexOf('<AnimLoop', ecran));
   });
   test('paysage : vignettes, carte suivante et « À suivre », alignée sur le haut de l’animation', () => {
     expect(pay).toContain('anim={animationSource}');
@@ -391,14 +389,10 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(pay.match(/<BoutonSon /g)).toHaveLength(1);
     expect(pay).toContain("sonStage: { position: 'absolute', right: 8, bottom: 8 }");
     expect(pay).not.toContain('SoundPills');
-    // portrait : le son est en bas à droite de l'image (demande du 16/12), plus dans la rangée du lecteur
+    // portrait : le son est en haut de l'écran (31/12)
     expect(por.match(/<BoutonSon /g)).toHaveLength(1);
-    expect(por).toContain('<BoutonSon t={t} size={34} style={s.sonEcran} />');
-    expect(por).toContain("sonEcran: { position: 'absolute', right: 8, bottom: 8 }");
+    expect(por).toContain('<BoutonSon t={t} size={34} style={s.sonHaut} />');
     expect(por).not.toContain('coinsScene');
-    expect(lire('components/menus/muscu/LecteurPortrait.js')).not.toContain('<BoutonSon');
-    const entete = por.slice(por.indexOf('style={s.header}'), por.indexOf('{prenom ? ('));
-    expect(entete).not.toContain('<BoutonSon');
   });
   test('vignette jamais rognée : AnimPoster accepte resizeMode', () => {
     expect(lire('components/menus/muscu/AnimLoop.js')).toContain("resizeMode = 'cover'");
@@ -433,17 +427,7 @@ describe('traductions des 13 langues', () => {
 });
 
 describe('portrait style lecteur vidéo (design 3, demande du 16/12)', () => {
-  const Lecteur = LecteurMod.default;
   const { partSerie, partRepos } = LecteurMod;
-  const props = {
-    t,
-    etat: 'commencer',
-    onPlay: jest.fn(),
-    onPrev: jest.fn(),
-    onNext: jest.fn(),
-    nom: 'Pompes',
-    ligne: 'Série 1 sur 2 · 6 répétitions',
-  };
   test('barre : répétitions faites sur la cible, repos écoulé (figé en pause), bornée', () => {
     expect(partSerie(3, 6)).toBe(0.5);
     expect(partSerie(9, 6)).toBe(1);
@@ -453,31 +437,13 @@ describe('portrait style lecteur vidéo (design 3, demande du 16/12)', () => {
     expect(partRepos({ end: 10, total: 90 }, 999999)).toBe(1);
     expect(partRepos(null, 0)).toBe(0);
   });
-  test('plus de rangée ⏮ ▶ ⏭ ni de barre fine sous l’image (16/12) : commandes en bas de l’écran', () => {
-    const els = elements(Lecteur({ ...props, prevOff: true }));
-    const noms = els.map((e) => (typeof e.type === 'string' ? e.type : e.type && e.type.name));
-    expect(noms).not.toContain('Touche');
-    expect(noms).not.toContain('BoutonVideo');
-    expect(noms).not.toContain('BarreLecteur');
-    expect(lire('components/menus/muscu/WorkoutScreen.js')).not.toContain('<View style={s.trait} />');
-  });
-  test('rangement clair (16/12) : nom puis ligne « Série · cible » au-dessus des boutons, plus de cartes', () => {
-    const tx = textes(Lecteur(props));
-    expect(tx).toContain('Pompes');
-    expect(tx).toContain('Série 1 sur 2 · 6 répétitions');
-    expect(tx).not.toContain('muscu.av_wk_p_then');
-    const src = lire('components/menus/muscu/LecteurPortrait.js');
-    expect(src).not.toContain('<View style={s.commandes}>');
-    expect(src).not.toContain('carteJaune');
-  });
   test('câblage portrait : même logique Commencer / Pause, ⏭ = passer, au repos passer le repos', () => {
     const por = lire('components/menus/muscu/WorkoutScreen.js');
-    expect(por).toContain('etat={etatVideo}');
-    expect(por).toContain('onPlay={onBoutonVideo}');
-    expect(por).toContain('onNext={rest ? restStop : () => skipEx(cursor.i)}');
+    expect(por).toContain('onPress={onBoutonVideo}');
+    expect(por).toContain('onPress={rest ? restStop : () => skipEx(cursor.i)}');
     expect(por).toContain('onPrev={() => prevEx >= 0 && jumpTo(prevEx)}');
     expect(por).toContain('prevOff={prevEx < 0}');
     expect(por).toContain('part={clockOn ? partSerie(repCount, repTarget) : 0}');
-    expect(por).toContain('repos={rest ? { end: rest.end, total: rest.total, gel: rest.gel } : null}');
+    expect(por).toContain('repos={rest}');
   });
 });

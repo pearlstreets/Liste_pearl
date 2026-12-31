@@ -37,7 +37,7 @@ const mmss = (sec) => {
  * sansChrono : temps restant et suite déjà montrés par l'écran (chrono et colonne des étapes), seulement
  * les boutons.
  */
-export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDone, t, children, sansChrono }) {
+export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDone, t, children, sansChrono, style }) {
   const [now, setNow] = useState(Date.now());
   const fini = useRef(false);
   // Repos en pause (rest.gel : ms restantes figées) : aucune horloge, jamais de fin.
@@ -64,7 +64,7 @@ export const RestBand = memo(function RestBand({ rest, next, onAdd, onSkip, onDo
   }, [rest.end, onDone, gele]);
   const left = Math.max(0, (gele ? rest.gel : rest.end - now) / 1000);
   return (
-    <View style={s.band} accessibilityLiveRegion="polite">
+    <View style={[s.band, style]} accessibilityLiveRegion="polite">
       <View style={s.bandRow}>
         {sansChrono ? null : (
           <RingTimer progress={left / Math.max(1, rest.total)} size={44} thickness={5}>
@@ -178,7 +178,7 @@ export const effortLabel = (t, e) => {
  * Props : label, value (nombre), display (texte affiché), unit, onStep(dir), onSubmit(nombre), parse, decimal,
  * big (carte de la série en cours : plus grand, pleine largeur).
  */
-export function Stepper({ label, value, display, unit, onStep, onSubmit, parse, decimal, big, t }) {
+export function Stepper({ label, value, display, unit, onStep, onSubmit, parse, decimal, big, sansTitre, t }) {
   const [txt, setTxt] = useState(display);
   const [focus, setFocus] = useState(false);
   useEffect(() => {
@@ -192,10 +192,12 @@ export function Stepper({ label, value, display, unit, onStep, onSubmit, parse, 
   };
   const size = big ? 52 : 40;
   return (
-    <View style={big ? null : s.stepCol}>
-      <Text style={s.stepLab} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-        {label}
-      </Text>
+    <View style={big || sansTitre ? null : s.stepCol}>
+      {sansTitre ? null : (
+        <Text style={s.stepLab} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+          {label}
+        </Text>
+      )}
       <View style={s.stepRow}>
         <RepeatButton
           onPress={() => onStep(-1)}

@@ -25,9 +25,11 @@ describe('fichiers des bips', () => {
     const g = lire('scripts/gen-bips-muscu.py');
     expect(g).toContain('import wave');
     expect(g).not.toContain('import numpy');
-    expect(g).toContain("ecrire('bip_montee', bip(1320, 120))");
-    expect(g).toContain("ecrire('bip_descente', bip(880, 120))");
-    expect(g).toContain('bip(1760, 100)');
+    // Lames de bois douces, notes d'une même famille (31/12) : plus de bips carrés.
+    expect(g).toContain("ecrire('bip_montee', phrase([(0, SOL5, 1)], 320))");
+    expect(g).toContain("ecrire('bip_descente', phrase([(0, DO5, 1)], 320))");
+    expect(g).toContain("ecrire('bip_fin', phrase([(0, DO5, 0.8)");
+    expect(g).not.toContain('def bip(');
     expect(g).toContain("'afconvert', '-f', 'm4af', '-d', 'aac'");
   });
   test('AUDIO.beat pointe vers les bips, plus vers la voix « un / deux »', () => {
