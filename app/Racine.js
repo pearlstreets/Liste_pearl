@@ -42,7 +42,7 @@ import { SOMBRE, abonnerTheme, versionTheme } from "../components/ui/apparence";
 import { CurrencyContext } from "../components/commun/devise";
 import { KEY_AUTH } from "../lib/constants";
 import FirstLaunchLanguage from "../screens/auth/FirstLaunchLanguage";
-import { purgerSessionSiNonConservee } from "../screens/auth/session";
+import { purgerSessionSiNonConservee, lireSessionDemarrage } from "../screens/auth/session";
 import MainNavigator, { prechaufferOnglets } from "./MainNavigator";
 import FiletErreur, { installerJournalErreurs } from "../components/ui/FiletErreur";
 import MargesCotes from "./MargesCotes";
@@ -357,6 +357,21 @@ export default function App() {
     return () => sub.remove();
   }, [ouvrirAuth]);
 
+  // Session illisible au démarrage (iPhone verrouillé, Keystore) : relue au retour au premier plan.
+  const sessionIllisible = React.useRef(false);
+  React.useEffect(() => {
+    if (isAuth === true) sessionIllisible.current = false;
+    if (isAuth !== false) return undefined;
+    const sub = AppState.addEventListener('change', async (etat) => {
+      if (etat !== 'active' || !sessionIllisible.current) return;
+      const { raw, illisible } = await lireSessionDemarrage(() => getSecureItem(KEY_AUTH));
+      if (illisible || !sessionIllisible.current) return;
+      sessionIllisible.current = false;
+      if (raw && !sessionExpiree.current) { oublierModeAuth(); setIsAuth(true); setAuthVisible(false); }
+    });
+    return () => sub.remove();
+  }, [isAuth]);
+
   // Connexion avec l'app Pearl Streets : même suite que la connexion par
   // e-mail (onLogin). Erreur sans bouton visible pour l'afficher : alerte.
   React.useEffect(() => ecouterConnexionPearlStreets((r) => {
@@ -505,12 +520,12 @@ export default function App() {
       // toujours après la purge.
       const lectureSession = (async () => {
         try { await purgerSessionSiNonConservee(); } catch (e) {}
-        try { return await getSecureItem(KEY_AUTH); } catch (e) { return null; }
+        return lireSessionDemarrage(() => getSecureItem(KEY_AUTH));
       })();
       const purgeAnciensComptes = (async () => { try { await purgeLegacyLocalAccounts(); } catch (e) {} })();
       const lectureLangue = AsyncStorage.getItem('APP_LANGUAGE').then((v) => ({ ok: true, v }), () => ({ ok: false, v: null }));
       const lectureDevise = AsyncStorage.getItem('APP_CURRENCY').catch(() => null);
-      const [raw, langue, savedCurLu] = await Promise.all([lectureSession, lectureLangue, lectureDevise, purgeAnciensComptes]);
+      const [{ raw, illisible }, langue, savedCurLu] = await Promise.all([lectureSession, lectureLangue, lectureDevise, purgeAnciensComptes]);
       // 1er lancement = aucune langue enregistrée → on présentera le choix de langue.
       // Lecture impossible : langue de l'appareil, sans écran de choix.
       const besoinLangue = langue.ok ? !langue.v : false;
@@ -529,6 +544,7 @@ export default function App() {
       } catch (e) {}
       // Connexion Pearl Streets aboutie pendant ce chargement : gardée.
       // Session expirée pendant ce chargement (sync des menus lancée plus haut) : reste déconnecté.
+      sessionIllisible.current = illisible;
       setIsAuth((avant) => (avant === true ? true : !!raw && !sessionExpiree.current));
       clearTimeout(delai);
       clearTimeout(delaiSession);

@@ -17,3 +17,17 @@ export const purgerSessionSiNonConservee = () => {
   }
   return purgeDemarrage;
 };
+
+const PAUSES_LECTURE_MS = [300, 1000];
+// Session lue au démarrage. `illisible` : stockage en échec (iPhone verrouillé, Keystore), ce qui ne
+// veut pas dire « déconnecté » ; à relire au retour au premier plan.
+export async function lireSessionDemarrage(lire, pauses = PAUSES_LECTURE_MS) {
+  for (let essai = 0; ; essai++) {
+    try {
+      return { raw: await lire(), illisible: false };
+    } catch (_) {
+      if (essai >= pauses.length) return { raw: null, illisible: true };
+      await new Promise((r) => setTimeout(r, pauses[essai]));
+    }
+  }
+}
