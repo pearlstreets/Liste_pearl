@@ -14,11 +14,30 @@ describe('flèche gauche de la séance', () => {
     expect(actionFlecheGauche({ enSerie: true, count: 2, sec: true })).toBe('precedent');
     expect(actionFlecheGauche({ enSerie: true, count: 3, sec: true })).toBe('recommencer');
   });
-  test.each(['WorkoutScreen.js', 'PlayerLandscape.js'])('%s : remise à zéro, icône et libellé câblés', (f) => {
-    const src = lire(f);
+  test('WorkoutScreen.js : remise à zéro, icône et libellé câblés', () => {
+    const src = lire('WorkoutScreen.js');
     expect(src).toContain('onPress={onFleche}');
     expect(src).toContain('disabled={flecheOff}');
     expect(src).toContain("t(recommence ? 'cook.k.restart' : 'muscu.wk_col_prev')");
     expect(src).toContain("recommence ? 'refresh' : ");
+  });
+  test('écran couché : « Précédent » à gauche de « Recommencer », deux boutons séparés (31/12)', () => {
+    const src = lire('PlayerLandscape.js');
+    const prec = src.indexOf('onPress={onPrecedent}');
+    const rec = src.indexOf('onPress={onRecommencer}');
+    expect(prec).toBeGreaterThan(-1);
+    expect(rec).toBeGreaterThan(prec);
+    expect(src.indexOf("t('muscu.av_wk_p_next')")).toBeGreaterThan(rec);
+    expect(src).toContain("btns: { flexDirection: 'row', alignItems: 'center', gap: 10 }");
+    expect(src).toContain('icone="contract-outline"');
+  });
+  test('agrandir ne coupe pas la musique, et aucun son fini ne coupe l’audio de l’app', () => {
+    const src = lire('PlayerLandscape.js');
+    expect(src).toContain("enSerie: phase === 'work' && hasCur, reglage: prefs.music");
+    expect(src).not.toContain('setMusic(false)');
+    const fs = require('fs');
+    const path = require('path');
+    for (const f of ['services/muscuAudio.js', 'lib/natif/sons.js'])
+      expect(fs.readFileSync(path.join(__dirname, '..', f), 'utf8')).toContain('keepAudioSessionActive: true');
   });
 });

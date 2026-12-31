@@ -2,7 +2,7 @@
 // l'ancien record, image de l'exercice, trois chiffres de la séance. « Partager » ouvre la feuille du système. Posée
 // par-dessus la séance, qui attend derrière tant qu'elle est ouverte.
 import React from 'react';
-import { Platform, Share, Text, View } from 'react-native';
+import { Platform, Share, Text, View, useWindowDimensions } from 'react-native';
 import { A, BlackButton, IconBtn, MARCHE } from './kit';
 import { ESPACE, TAILLES } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
@@ -21,6 +21,7 @@ export function texteRecord(t, fmt, r) {
 
 export default function CarteRecord({ t, fmt, nom, record, anim, bout, large, chiffres, insets, onClose }) {
   const { gros, sous } = texteRecord(t, fmt, record);
+  const petit = useWindowDimensions().height < 700;
   const partager = () => {
     Share.share({
       message: progressShareText({
@@ -36,7 +37,7 @@ export default function CarteRecord({ t, fmt, nom, record, anim, bout, large, ch
       <View style={s.milieu}>
         <Text style={s.titre} maxFontSizeMultiplier={1.2}>{t('muscu.seance_new_record')}</Text>
         <TexteEquilibre style={s.nom} lignesMax={2}>{nom}</TexteEquilibre>
-        <Text style={s.gros} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1}>{gros}</Text>
+        <Text style={[s.gros, petit && s.grosPetit]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1}>{gros}</Text>
         <Text style={s.sous} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>{sous}</Text>
         {anim ? <ImageGeste anim={anim} phase={bout} large={large} style={s.image} /> : null}
         <View style={s.chiffres}>
@@ -60,7 +61,8 @@ const s = creerStyles(() => ({
   titre: { fontSize: 17, fontWeight: '800', color: '#4F6B00' },
   nom: { marginTop: 4, fontSize: 32, lineHeight: 37, fontWeight: '800', letterSpacing: -0.9, color: '#14160A', textAlign: 'center' },
   gros: { fontSize: 170, lineHeight: 176, fontWeight: '900', letterSpacing: -8, color: '#14160A', fontVariant: ['tabular-nums'] },
-  sous: { fontSize: 20, lineHeight: 26, fontWeight: '800', color: '#14160A' },
+  grosPetit: { fontSize: 120, lineHeight: 132, letterSpacing: -5 },
+  sous: { marginTop: ESPACE.s, textAlign: 'center', fontSize: 20, lineHeight: 26, fontWeight: '800', color: '#14160A' },
   image: { alignSelf: 'stretch', flexShrink: 1, height: 230, minHeight: 90, marginTop: ESPACE.s },
   chiffres: { flexDirection: 'row', alignSelf: 'stretch', marginTop: ESPACE.m },
   chiffre: { flex: 1, alignItems: 'center', paddingHorizontal: 4 },

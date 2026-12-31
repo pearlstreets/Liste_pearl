@@ -84,7 +84,7 @@ export function ColonneEtapesVue({
         {libelle(x)}
       </Text>
       <Text
-        style={[s.caseValeur, estompe && s.valeurPause]}
+        style={[s.caseValeur, String(x.valeur).length > 9 && s.valeurLongue, estompe && s.valeurPause]}
         numberOfLines={1}
         adjustsFontSizeToFit
         minimumFontScale={String(x.valeur).length > 5 ? 0.6 : String(x.valeur).length === 5 ? 0.8 : 0.85}
@@ -277,17 +277,18 @@ const s = creerStyles(() => ({
   nom: { fontSize: 14, lineHeight: 18, fontWeight: '800', color: A.ink, textAlign: 'center' },
   bandeau: { flexDirection: 'row', alignItems: 'stretch', backgroundColor: MARCHE.accent, minHeight: 56 },
   bandeauSeul: { flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingVertical: 4 },
-  case: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 4, paddingHorizontal: 0 },
+  case: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 4, paddingHorizontal: 8 },
   caseLabel: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: MARCHE.surAccent, textAlign: 'center' },
   caseValeur: {
-    fontSize: 26,
-    lineHeight: 30,
+    fontSize: 22,
+    lineHeight: 26,
     fontWeight: '800',
     color: MARCHE.surAccent,
     fontVariant: ['tabular-nums'],
     letterSpacing: -0.5,
     textAlign: 'center',
   },
+  valeurLongue: { fontSize: 16, lineHeight: 26 },
   valeurPause: { opacity: 0.6 },
   filet: { width: 1.5, marginVertical: 8, backgroundColor: 'rgba(20,22,10,0.35)' },
   triangle: {

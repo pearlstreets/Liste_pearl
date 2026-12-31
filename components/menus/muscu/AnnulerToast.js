@@ -1,13 +1,14 @@
-// Bandeau « Programme recréé · Annuler » de la section Muscu : en bas de l'écran (au-dessus des onglets et de la
-// barre système), 8 s. Il lit le dernier changement réversible du contexte (offerUndo) ; « Annuler » le défait.
-import React, { useEffect } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+// Bandeau « Programme recréé · Annuler » de la section Muscu : petite pastille blanche posée juste au-dessus des
+// onglets, 4 s depuis le changement (revenir sur la page ne relance pas le délai), fermée aussi d'un appui.
+// Il lit le dernier changement réversible du contexte (offerUndo) ; « Annuler » le défait.
+import React, { useEffect, useRef } from 'react';
+import { Animated, Platform, Text, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useMuscu } from './MuscuContext';
-import { MARCHE, RAYON, TAILLES } from '../../ui/marche';
+import { MARCHE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 
-export const UNDO_MS = 8000;
+export const UNDO_MS = 4000;
 
 // Libellés par défaut (français) des changements réversibles.
 const DEFAUTS = {
@@ -25,24 +26,32 @@ const DEFAUTS = {
   mp_undoCmd_plus: 'Muscles prioritaires ajoutés',
 };
 
-/** bottom : hauteur à laisser libre sous le bandeau (barre d'onglets), sinon la barre système. */
-export default function AnnulerToast({ bottom = 0 }) {
+/** surOnglets : la page s'arrête déjà au-dessus de la barre d'onglets ; sinon la barre système est évitée. */
+export default function AnnulerToast({ surOnglets = false }) {
   const { undo, runUndo, clearUndo, t } = useMuscu();
   const insets = useSafeAreaInsets();
+  const opacite = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!undo) return undefined;
-    const id = setTimeout(clearUndo, UNDO_MS);
-    return () => clearTimeout(id);
-  }, [undo, clearUndo]);
+    const reste = Math.min(UNDO_MS, Math.max(0, UNDO_MS - (Date.now() - (undo.at || Date.now()))));
+    opacite.setValue(0);
+    const entree = Animated.timing(opacite, { toValue: 1, duration: 160, useNativeDriver: Platform.OS !== 'web' });
+    entree.start();
+    const id = setTimeout(clearUndo, reste);
+    return () => {
+      clearTimeout(id);
+      entree.stop();
+    };
+  }, [undo, clearUndo, opacite]);
   if (!undo) return null;
   const label = t('muscu.mp_annuler', 'Annuler');
   return (
-    <View
-      style={[s.undo, { bottom: Math.max(bottom, insets.bottom) + 12 }]}
+    <Animated.View
+      style={[s.undo, { bottom: (surOnglets ? 0 : insets.bottom) + 10, opacity: opacite }]}
       accessibilityLiveRegion="polite"
       accessibilityRole="alert"
     >
-      <Text style={s.txt} numberOfLines={2}>
+      <Text style={s.txt} numberOfLines={2} onPress={clearUndo} suppressHighlighting>
         {t(`muscu.${undo.cle}`, { defaultValue: DEFAUTS[undo.cle] || '', ...undo.params })}
       </Text>
       <TouchableOpacity
@@ -56,22 +65,24 @@ export default function AnnulerToast({ bottom = 0 }) {
           {label}
         </Text>
       </TouchableOpacity>
-    </View>
+    </Animated.View>
   );
 }
 
 const s = creerStyles(() => ({
   undo: {
     position: 'absolute',
-    left: TAILLES.marge,
-    right: TAILLES.marge,
-    minHeight: 52,
+    alignSelf: 'center',
+    maxWidth: '88%',
+    minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: MARCHE.ink,
-    borderRadius: RAYON.carte,
+    backgroundColor: MARCHE.card,
+    borderWidth: 1,
+    borderColor: MARCHE.border,
+    borderRadius: 22,
     paddingLeft: 16,
-    paddingRight: 4,
+    paddingRight: 2,
     shadowColor: '#000',
     shadowOpacity: 0.06,
     shadowRadius: 6,
@@ -79,7 +90,7 @@ const s = creerStyles(() => ({
     elevation: 2,
     zIndex: 50,
   },
-  txt: { flex: 1, color: MARCHE.bg, fontSize: 14, fontWeight: '600', paddingVertical: 12 },
-  btn: { minHeight: 44, minWidth: 44, paddingHorizontal: 14, justifyContent: 'center' },
-  btnTxt: { color: MARCHE.bg, fontSize: 14, fontWeight: '800', textDecorationLine: 'underline' },
+  txt: { flexShrink: 1, color: MARCHE.ink, fontSize: 14, fontWeight: '500', paddingVertical: 8 },
+  btn: { minHeight: 42, minWidth: 44, paddingHorizontal: 12, justifyContent: 'center' },
+  btnTxt: { color: MARCHE.ink, fontSize: 14, fontWeight: '800' },
 }));

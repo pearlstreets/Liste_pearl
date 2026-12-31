@@ -23,6 +23,10 @@ function setMode(mode) {
   } catch {}
 }
 
+// iPhone : sans cette option, la pause ou la fin d'un son peut couper l'audio de toute l'app, juste après que la
+// musique est repartie (agrandir ou réduire la séance : plus aucun son).
+const OPTIONS_LECTEUR = { keepAudioSessionActive: true };
+
 let lecteur; // undefined = pas encore essayé, null = indisponible
 function audioModule() {
   if (lecteur !== undefined) return lecteur;
@@ -106,7 +110,7 @@ function playerFor(key, source) {
   // Un son joué pendant le délai de libération la repousse (il n'est jamais coupé en cours).
   if (liberation) releaseSoon();
   try {
-    if (!lecteurs[key]) lecteurs[key] = m.createAudioPlayer(source);
+    if (!lecteurs[key]) lecteurs[key] = m.createAudioPlayer(source, OPTIONS_LECTEUR);
     return lecteurs[key];
   } catch {
     return null;

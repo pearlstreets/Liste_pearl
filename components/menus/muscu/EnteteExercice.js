@@ -32,7 +32,7 @@ export function ResteRepos({ repos, t }) {
 }
 
 /** Compteur qui « bat » à chaque répétition. */
-function Compteur({ valeur, long }) {
+function Compteur({ valeur, long, mini }) {
   const e = useRef(new Animated.Value(1)).current;
   const avant = useRef(valeur);
   useEffect(() => {
@@ -44,13 +44,13 @@ function Compteur({ valeur, long }) {
     return () => a.stop();
   }, [valeur, e]);
   return (
-    <Animated.Text style={[s.nombre, long && s.moyen, { transform: [{ scale: e }] }]} numberOfLines={1} maxFontSizeMultiplier={1.05}>
+    <Animated.Text style={[s.nombre, (long || mini) && s.moyen, { transform: [{ scale: e }] }]} numberOfLines={1} maxFontSizeMultiplier={1.05}>
       {valeur}
     </Animated.Text>
   );
 }
 
-export default memo(function EnteteExercice({ t, nom, ligne, valeur, long, repos }) {
+export default memo(function EnteteExercice({ t, nom, ligne, valeur, long, repos, mini }) {
   return (
     <View style={s.rangee}>
       <View style={s.textes}>
@@ -61,7 +61,7 @@ export default memo(function EnteteExercice({ t, nom, ligne, valeur, long, repos
           {ligne}
         </Text>
       </View>
-      {repos ? <ResteRepos repos={repos} t={t} /> : valeur != null ? <Compteur valeur={valeur} long={long} /> : null}
+      {repos ? <ResteRepos repos={repos} t={t} /> : valeur != null ? <Compteur valeur={valeur} long={long} mini={mini} /> : null}
     </View>
   );
 });

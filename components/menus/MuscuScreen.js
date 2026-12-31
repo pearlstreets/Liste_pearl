@@ -106,7 +106,7 @@ function Squelette() {
 }
 
 function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
-  const { lang, ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe, effacerPeriode, changerActivite } =
+  const { lang, ready, t, profile, patchProfile, regenerate, program, active, log, today, onOpenRecipe, effacerPeriode, changerActivite, clearUndo } =
     useMuscu();
   // Section commencée : mesures renseignées (anciennes fiches) ou programme déjà créé (le démarrage ne
   // demande plus sexe, âge, taille ni poids).
@@ -407,7 +407,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
           p={p}
           personnes={personnes}
         />
-        <AnnulerToast bottom={tabH || 0} />
+        <AnnulerToast surOnglets={!!tabH} />
       </View>
     );
   }
@@ -446,6 +446,8 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
         contentContainerStyle={[s.scroll, { paddingBottom: bottomPad }]}
         stickyHeaderIndices={[0]}
         keyboardShouldPersistTaps="handled"
+        // Faire défiler la page ferme le bandeau « Annuler ».
+        onScrollBeginDrag={clearUndo}
         // iOS : la zone se décale au-dessus du clavier et remonte le champ touché (Android : adjustResize).
         automaticallyAdjustKeyboardInsets
         keyboardDismissMode="interactive"
@@ -571,7 +573,7 @@ function Hub({ p, m, onOpenSuivi, voletDemande, settingsTick, couvert }) {
       {/* Reste monté après la fin (active vide) : le bilan de la séance s'affiche jusqu'à onClose.
       // Le lecteur paysage est monté par WorkoutScreen lui-même. */}
       {/* « Programme recréé · Annuler » (et autres changements réversibles du programme). */}
-      {!workout && !surMesure ? <AnnulerToast bottom={tabH || 0} /> : null}
+      {!workout && !surMesure ? <AnnulerToast surOnglets={!!tabH} /> : null}
       {!p.lecture ? (
         <FetesSuivi
           suivi={sv.suivi}

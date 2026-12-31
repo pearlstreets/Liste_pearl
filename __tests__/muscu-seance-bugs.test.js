@@ -82,7 +82,8 @@ describe('1. animation de l’exercice en haut de la séance', () => {
     const ecran = src.slice(src.indexOf('<View style={[s.ecran,'), src.indexOf('<EtapesGeste'));
     expect(ecran).not.toContain('<BoutonVideo');
     // le son est en haut de l'écran ; sur la vidéo, seulement le plein écran
-    expect(ecran).not.toContain('<BoutonSon');
+    // le son est revenu sur l'image, en bas à droite, sous « agrandir » (demande du 31/12)
+    expect(ecran).toContain('style={s.sonImage}');
   });
   test('pied de page dans le flux : la fin de la liste n’est jamais dessous', () => {
     expect(src).not.toMatch(/footer: \{[^}]*position: 'absolute'/);
@@ -331,7 +332,7 @@ describe('plein écran : « Précédent » à la place de « Répétition faite 
     expect(btns.slice(0, btns.indexOf("t('muscu.av_wk_p_next')"))).not.toContain(
       "t('muscu.rep_done')"
     );
-    expect(pl).toContain('style={[s.btnBlack, flecheOff && s.btnOff]}');
+    expect(pl).toContain('style={[s.btnWhite, precedentOff && s.btnOff]}');
     const ws = lireF('components/menus/muscu/WorkoutScreen.js');
     const p = ws.slice(ws.indexOf('<PlayerLandscape'));
     expect(p).toContain('onPrev={() => prevEx >= 0 && jumpTo(prevEx)}');

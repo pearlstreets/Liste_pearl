@@ -48,7 +48,7 @@ describe('plein écran', () => {
     expect(e.indexOf('if (player) return;')).toBeLessThan(e.indexOf('programmerFinRepos('));
   });
   test('bouton absent pendant l’échauffement', () => {
-    expect(ws).toMatch(/\{inWarm \? null : \(\s*<TouchableOpacity\s*onPress=\{openPlayer\}/);
+    expect(ws).toMatch(/\{inWarm \? null : \(\s*<RondVideo\s*icone=\"expand-outline\"\s*onPress=\{openPlayer\}/);
   });
 });
 

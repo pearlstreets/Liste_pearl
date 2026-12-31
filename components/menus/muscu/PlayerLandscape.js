@@ -31,7 +31,7 @@ import { colonneVideo, etapesApres, nSur } from '../../../lib/menus/muscuColonne
 import TempoControl, { useTempo } from './TempoControl';
 import { beatBetween, defaultTempo, repClock } from '../../../lib/menus/muscuTempo';
 import BoutonSon from './BoutonSon';
-import BoutonVideo from './BoutonVideo';
+import BoutonVideo, { RondVideo } from './BoutonVideo';
 import { boutonVideo, gelerRepos } from '../../../lib/menus/muscuSerieAuto';
 import { inheritedKg, records } from '../../../lib/menus/muscuTraining';
 import { findCursor, restAfter, targetOf } from '../../../lib/menus/muscuSeance';
@@ -48,7 +48,7 @@ import {
   releaseSoon,
   useSoundPrefs,
 } from '../../../services/muscuAudio';
-import { actionFlecheGauche, sonPendantSerie } from './seanceRegles';
+import { sonPendantSerie } from './seanceRegles';
 import { MARCHE, RAYON, TAILLES, TYPO, ESPACE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import { programmerFinRepos, annulerFinRepos } from '../../../services/menuReminders';
@@ -219,15 +219,16 @@ export default function PlayerLandscape({
   const regle = { dispo: sound, pret: prefs.ready, enSerie, enPause: paused };
   const voiceRef = useRef(false);
   voiceRef.current = sonPendantSerie({ ...regle, reglage: prefs.voice });
-  const musicOn = sonPendantSerie({ ...regle, reglage: prefs.music });
+  // Musique : même règle que l'écran portrait (elle y joue déjà avant « Commencer »), agrandir ne la coupe pas.
+  const musicOn = sonPendantSerie({ ...regle, enSerie: phase === 'work' && hasCur, reglage: prefs.music });
   useEffect(() => {
     setMusic(musicOn);
   }, [musicOn]);
   useEffect(() => {
     keepSounds();
     beginSoundSession();
+    // La musique n'est pas coupée ici : l'écran portrait la continue ; dernier écran fermé, endSoundSession la coupe.
     return () => {
-      setMusic(false);
       endSoundSession();
       releaseSoon();
     };
@@ -409,26 +410,26 @@ export default function PlayerLandscape({
     setCount((n) => Math.min(targetRef.current, n + 1));
   };
 
-  // « Précédent » : série entamée, il la recommence (en pause, elle reste en pause) ; revenue au début, il passe
-  // à l'exercice d'avant (demande du 22/12, comme ⏮ de l'écran portrait).
-  const recommence = actionFlecheGauche({ enSerie: lance && phase === 'work', count, sec }) === 'recommencer';
-  const flecheOff = !recommence && (prevOff || !onPrev);
-  const onFleche = () => {
-    if (flecheOff) return;
-    if (recommence) {
-      const c = clockRef.current;
-      c.start = Date.now();
-      c.frac = 0;
-      if (!running) c.key = null;
-      else if (!sec && voiceRef.current) playBeat('tac');
-      countRef.current = 0;
-      setFi(0);
-      setCount(0);
-      tapSet();
-      return;
-    }
+  // Deux boutons (31/12) : « Précédent » passe à l'exercice d'avant ; « Recommencer » remet la série à zéro (en
+  // pause, elle reste en pause).
+  const precedentOff = prevOff || !onPrev;
+  const onPrecedent = () => {
+    if (precedentOff) return;
     setCount(0);
     onPrev();
+  };
+  const recommencerOff = !lance || count === 0;
+  const onRecommencer = () => {
+    if (recommencerOff) return;
+    const c = clockRef.current;
+    c.start = Date.now();
+    c.frac = 0;
+    if (!running) c.key = null;
+    else if (!sec && voiceRef.current) playBeat('tac');
+    countRef.current = 0;
+    setFi(0);
+    setCount(0);
+    tapSet();
   };
 
   // Pause : la voix se tait et les annonces en attente sont annulées.
@@ -625,6 +626,11 @@ export default function PlayerLandscape({
   });
   const curKg = inheritedKg(x, cur.j);
   const info = setInfo ? setInfo(x.exId, curKg, target) : null;
+  // Sous la vidéo : la charge et la fois d'avant, seulement quand il y en a une.
+  const chargeTxt = curKg > 0 ? [`${fmt(curKg, 2)} kg`, info && info.sideTxt].filter(Boolean).join(' · ') : '';
+  const avantTxt = (info && info.prevTxt) || '';
+  // Petit téléphone couché : les quatre boutons tiennent sur une ligne sans leurs icônes.
+  const serre = stageDim.w > 0 && stageDim.w < 500;
 
   return (
     <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onBack}>
@@ -657,6 +663,12 @@ export default function PlayerLandscape({
               {/* Colonne des étapes à gauche « comme la vidéo » (carte en cours bordée de jaune, carte suivante grise, puis
                   « À suivre »), alignée sur le haut de l'animation, demande du 16/12 */}
               <View style={[s.left, { width: colW, paddingTop: Math.max(0, hautTitre - (prenom ? 20 : 0)) }]}>
+                {/* Temps restant tout en haut à gauche, à la hauteur du titre de la séance (31/12). */}
+                <View style={[s.resteBox, { height: Math.max(20, hautTitre - 10 - (prenom ? 20 : 0)) }]}>
+                  <Text style={s.resteTxt} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>
+                    {t('muscu.av_wk_min_left', { n: minLeft })}
+                  </Text>
+                </View>
                 {/* Séance d'une autre personne que la principale : son prénom. */}
                 {prenom ? (
                   <Text style={s.pour} numberOfLines={1}>
@@ -679,7 +691,7 @@ export default function PlayerLandscape({
                           court: t('muscu.sx.col_duree_court', 'Durée'),
                           valeur: dureeLongue(target)
                             ? `${chronoDuree(Math.min(count, target))} / ${chronoDuree(target)}`
-                            : `${Math.max(0, Math.min(count, target))} s / ${target} s`,
+                            : `${nSur(count, target)} s`,
                         }
                       : {
                           label: t('muscu.sx.col_reps', 'Répétitions'),
@@ -767,6 +779,12 @@ export default function PlayerLandscape({
                     onPress={etatVideo === 'commencer' ? commencer : basculerPause}
                     style={[s.departStage, coinsImage.gauche]}
                   />
+                  <RondVideo
+                    icone="contract-outline"
+                    onPress={onClose}
+                    label={t('muscu.wk_close')}
+                    style={[s.reduireStage, coinsImage.droite && { right: coinsImage.droite.right, top: coinsImage.droite.bottom }]}
+                  />
                   <BoutonSon t={t} style={[s.sonStage, coinsImage.droite]} />
                 </View>
                 {/* Rythme hors de l'image, sous l'animation, sur une ligne : rien ne cache le personnage (16/12) */}
@@ -774,45 +792,42 @@ export default function PlayerLandscape({
                   <TempoControl value={tempo} onChange={changeTempo} style={s.tempoLigne} />
                 ) : null}
                 <ProgressSegments total={Math.max(1, total)} current={done} height={4} gap={3} />
+                {phase === 'work' && (chargeTxt || avantTxt) ? (
+                  <Text style={s.footTxt} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>
+                    {[chargeTxt, avantTxt].filter(Boolean).join('   ')}
+                    {avantTxt && info.deltaTxt ? <Text style={s.tileDelta}>{`  ${info.deltaTxt}`}</Text> : null}
+                  </Text>
+                ) : null}
                 <View style={s.foot}>
-                  <View style={s.footInfo}>
-                    <Text style={s.footTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                      {[
-                        curKg > 0 ? `${fmt(curKg, 2)} kg` : '',
-                        curKg > 0 && info && info.sideTxt ? info.sideTxt : '',
-                        t('muscu.av_wk_min_left', { n: minLeft }),
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </Text>
-                    {info && info.prevTxt ? (
-                      <Text style={s.footPrev} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                        {info.prevTxt}
-                        {info.deltaTxt ? <Text style={s.tileDelta}>{`  ${info.deltaTxt}`}</Text> : null}
-                      </Text>
-                    ) : null}
-                  </View>
                   {phase === 'work' ? (
                     <View style={s.btns}>
-                      {/* « Précédent » à la place de « Répétition faite », même style que « Suivant » (16/12) :
-                          exercice d'avant, comme ⏮ de l'écran portrait ; grisé au premier. */}
+                      {/* « Précédent » (exercice d'avant, grisé au premier) à gauche de « Recommencer » (31/12). */}
                       <TouchableOpacity
-                        onPress={onFleche}
-                        disabled={flecheOff}
+                        onPress={onPrecedent}
+                        disabled={precedentOff}
+                        activeOpacity={0.8}
+                        hitSlop={SLOP}
+                        accessibilityRole="button"
+                        style={[s.btnWhite, precedentOff && s.btnOff]}
+                      >
+                        {serre ? null : <Ionicons name="play-back" size={16} color={A.ink} />}
+                        <Text style={[s.btnWhiteTxt, serre && s.sansIcone]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={1.1}>
+                          {t('muscu.wk_col_prev')}
+                        </Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={onRecommencer}
+                        disabled={recommencerOff}
                         activeOpacity={0.85}
                         hitSlop={SLOP}
                         accessibilityRole="button"
-                        accessibilityLabel={t(recommence ? 'cook.k.restart' : 'muscu.wk_col_prev')}
-                        style={[s.btnBlack, flecheOff && s.btnOff]}
+                        style={[s.btnBlack, recommencerOff && s.btnOff]}
                       >
-                        <Ionicons
-                          name={recommence ? 'refresh' : 'play-back'}
-                          size={16}
-                          color={MARCHE.surAccent}
-                          style={{ marginRight: ESPACE.s }}
-                        />
-                        <Text style={s.btnBlackTxt} numberOfLines={1}>
-                          {t(recommence ? 'cook.k.restart' : 'muscu.wk_col_prev')}
+                        {serre ? null : (
+                          <Ionicons name="refresh" size={16} color={MARCHE.surAccent} style={{ marginRight: 6 }} />
+                        )}
+                        <Text style={s.btnBlackTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={1.1}>
+                          {t('cook.k.restart')}
                         </Text>
                       </TouchableOpacity>
                       <TouchableOpacity
@@ -822,8 +837,8 @@ export default function PlayerLandscape({
                         accessibilityRole="button"
                         style={s.btnWhite}
                       >
-                        <Ionicons name={paused ? 'play' : 'pause'} size={16} color={A.ink} />
-                        <Text style={s.btnWhiteTxt} numberOfLines={1}>
+                        {serre ? null : <Ionicons name={paused ? 'play' : 'pause'} size={16} color={A.ink} />}
+                        <Text style={[s.btnWhiteTxt, serre && s.sansIcone]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={1.1}>
                           {t(paused ? 'muscu.av_wk_p_resume' : 'muscu.av_wk_p_pause')}
                         </Text>
                       </TouchableOpacity>
@@ -834,15 +849,12 @@ export default function PlayerLandscape({
                         accessibilityRole="button"
                         style={s.btnBlack}
                       >
-                        <Text style={s.btnBlackTxt} numberOfLines={1}>
+                        <Text style={s.btnBlackTxt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={1.1}>
                           {t('muscu.av_wk_p_next')}
                         </Text>
-                        <Ionicons
-                          name="play"
-                          size={16}
-                          color={MARCHE.surAccent}
-                          style={{ marginLeft: ESPACE.s }}
-                        />
+                        {serre ? null : (
+                          <Ionicons name="play" size={16} color={MARCHE.surAccent} style={{ marginLeft: 6 }} />
+                        )}
                       </TouchableOpacity>
                     </View>
                   ) : (
@@ -917,8 +929,8 @@ const s = creerStyles(() => ({
   titleRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   title: { flex: 1, fontSize: 24, lineHeight: 29, fontWeight: '800', letterSpacing: -0.5, color: A.ink },
   trait: { height: StyleSheet.hairlineWidth * 2, backgroundColor: A.ring, marginBottom: ESPACE.s },
-  footInfo: { flex: 1, marginRight: ESPACE.m },
-  footPrev: { ...TYPE.label, fontSize: 12, marginTop: 1 },
+  resteBox: { position: 'absolute', top: 0, left: 0, right: 0, justifyContent: 'center' },
+  resteTxt: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: A.muted },
   tileDelta: { color: A.ink, fontWeight: '700' },
   titleSide: { ...TYPE.label, marginHorizontal: ESPACE.s, flexShrink: 0 },
   stage: {
@@ -940,37 +952,40 @@ const s = creerStyles(() => ({
     borderTopRightRadius: 75,
     backgroundColor: A.greenDark,
   },
-  foot: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 8,
-  },
-  footTxt: { ...TYPE.label, fontSize: 12 },
-  btns: { flexDirection: 'row', alignItems: 'center' },
+  foot: { marginTop: 8 },
+  footTxt: { ...TYPE.label, fontSize: 12, marginTop: 6 },
+  // Boutons sur toute la largeur, même écart partout.
+  btns: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   btnWhite: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    flexGrow: 1,
+    flexShrink: 1,
     height: TAILLES.boutonPetit,
-    paddingHorizontal: ESPACE.l,
+    paddingHorizontal: 10,
     borderRadius: RAYON.bouton,
     backgroundColor: A.card,
     borderWidth: 1,
     borderColor: A.line,
-    marginRight: ESPACE.m,
   },
   btnOff: { opacity: 0.45 },
-  btnWhiteTxt: { marginLeft: ESPACE.s, ...TYPO.boutonPetit, color: A.ink },
+  btnWhiteTxt: { marginLeft: 6, flexShrink: 1, ...TYPO.boutonPetit, color: A.ink },
+  sansIcone: { marginLeft: 0 },
   btnBlack: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    flexGrow: 1,
+    flexShrink: 1,
     height: TAILLES.boutonPetit,
-    paddingHorizontal: ESPACE.l,
+    paddingHorizontal: 10,
     borderRadius: RAYON.bouton,
     backgroundColor: A.black,
   },
-  btnBlackTxt: { ...TYPO.boutonPetit, color: MARCHE.surAccent },
+  btnBlackTxt: { flexShrink: 1, ...TYPO.boutonPetit, color: MARCHE.surAccent },
   tempoLigne: { alignSelf: 'center', marginBottom: ESPACE.s },
+  reduireStage: { position: 'absolute', right: 8, top: 8 },
   sonStage: { position: 'absolute', right: 8, bottom: 8 },
   departStage: { position: 'absolute', left: 8, bottom: 8 },
 }));

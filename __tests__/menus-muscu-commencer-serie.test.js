@@ -310,7 +310,7 @@ describe('écran portrait câblé', () => {
     expect(src).not.toContain('s.repBtns');
     expect(src).toContain('<PastillesSeries');
     expect(src).toContain('<PastillesConseils ex={cx}');
-    expect(src).toContain('<BoutonSon t={t} size={34} style={s.sonHaut} />');
+    expect(src).toContain('<BoutonSon t={t} size={mini ? 34 : TAILLE_ROND} style={s.sonImage} />');
     expect(src).toContain("t('muscu.serie_total', {");
     // Total des séances sans flamme : elle veut dire « semaines d'affilée » (lot 2, 23/12)
     expect(src).not.toContain('🔥 ${t(\'muscu.serie');
