@@ -32,10 +32,30 @@ function annoncerSessionExpiree() {
 // Avance à chaque connexion ou effacement : un rafraîchissement commencé avant n'écrit plus rien.
 let epoque = 0;
 
+// Mémoires propres au compte (cartes : services/payment.js), vidées à chaque connexion, déconnexion ou
+// session expirée. Par abonnement, sinon `api` et ces modules s'importeraient l'un l'autre.
+const surChangementSession = new Set();
+export function auChangementDeSession(fn) {
+  surChangementSession.add(fn);
+  return () => surChangementSession.delete(fn);
+}
+// Avant ET après l'écriture : une lecture partie entre les deux porte encore les anciens jetons.
+async function changerSession(ecrire) {
+  const prevenir = () => surChangementSession.forEach((fn) => { try { fn(); } catch {} });
+  prevenir();
+  try {
+    await ecrire();
+  } finally {
+    prevenir();
+  }
+}
+
 export async function saveTokens(access, refresh) {
   epoque += 1;
   sessionExpireeEmise = false;
-  await setSecureItem(TOKEN_KEY, JSON.stringify({ access, refresh, savedAt: Date.now() }));
+  await changerSession(() =>
+    setSecureItem(TOKEN_KEY, JSON.stringify({ access, refresh, savedAt: Date.now() }))
+  );
 }
 
 // Lève si le stockage est momentanément illisible (ce n'est pas « déconnecté »).
@@ -54,7 +74,7 @@ export async function getTokens() {
 
 export async function clearTokens() {
   epoque += 1;
-  await removeSecureItem(TOKEN_KEY);
+  await changerSession(() => removeSecureItem(TOKEN_KEY));
 }
 
 // ========== TOKEN REFRESH ==========

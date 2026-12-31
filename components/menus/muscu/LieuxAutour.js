@@ -24,17 +24,21 @@ import RepereLieu from './RepereLieu';
 import { apiGet } from '../../../services/api';
 import { urlCoach, villeDe } from '../../../lib/menus/coachs';
 import { cartesNatives } from './cartesNatives';
+import { cleLieux, compteActuel, ecrireGarde, effacerGarde, lireGarde, recent } from './gardeSport';
 import {
+  arrondir,
   cheminLieux,
   kmLisible,
   lireLieux,
   perlesAutour,
+  proche,
   urlItineraire,
   zoneCarte,
 } from '../../../lib/menus/salles';
 
 const DELAI = 5000; // sans position au bout de 5 s (en intérieur) : la dernière connue, sinon la ville du profil
 const MINUTE = 60 * 1000;
+const AGE_MAX = 7 * 24 * 60 * MINUTE; // liste gardée sur le téléphone, montrée avant la relecture
 const auPlusTard = (p, ms) =>
   Promise.race([p, new Promise((ok) => setTimeout(() => ok(null), ms))]);
 
@@ -92,6 +96,16 @@ export async function lireVille({ lat, lng }) {
   }
 }
 
+/** Localisation refusée ou retirée ? (position nulle : simple échec, ou plus le droit de la lire) */
+async function positionRefusee() {
+  try {
+    const perm = await require('expo-location').getForegroundPermissionsAsync();
+    return !!perm && !perm.granted;
+  } catch {
+    return false;
+  }
+}
+
 const VUES = ['liste', 'carte'];
 
 function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
@@ -108,51 +122,122 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   const dernier = useRef(null);
   const tour = useRef(0); // seule la dernière demande compte (ville tapée pendant la recherche de la position)
   const vivant = useRef(true);
+  const gardee = useRef(null); // { ou, rep } : dernière liste enregistrée, `ou` = la demande qui l'a donnée
+  const ville0 = useRef(null); // même valeur que `adresse`, lue hors du rendu
+  const pour = useRef(compteActuel());
+  const [lointaine, setLointaine] = useState(0); // la carte se recadre quand on a changé de ville
   const villeProfil = lieu ? String(lieu.city || lieu.postalCode || '').trim() : '';
 
+  const poserAdresse = useCallback((v) => {
+    ville0.current = v;
+    setAdresse(v);
+  }, []);
+
+  /** Garde la liste sur le téléphone : position ou ville du profil, jamais une ville tapée. */
+  const enregistrer = useCallback(() => {
+    const { ou, rep: d } = gardee.current;
+    if (!d.lieux.length) return effacerGarde(cleLieux(genre));
+    const g = { at: Date.now(), rep: d, ici: ou.lat ? arrondir(ou) : null };
+    return ecrireGarde(
+      cleLieux(genre),
+      { ...g, adresse: ou.lat ? ville0.current : null, profil: ou.ville || '' },
+      pour.current
+    );
+  }, [genre]);
+
+  // `silencieux` : une liste gardée est affichée, elle reste jusqu'à la réponse et en cas d'échec.
+  // `loin` : elle vient d'un autre endroit, sa ville part avec elle.
   const chercher = useCallback(
-    async (ou) => {
+    async (ou, { silencieux = false, loin = false } = {}) => {
       const n = ++tour.current;
       dernier.current = ou;
-      setEtat('charge');
+      if (!silencieux) setEtat('charge');
       try {
         const r = await apiGet(cheminLieux(genre, ou));
-        if (!vivant.current || n !== tour.current) return;
+        if (!vivant.current || n !== tour.current) return false;
         const { etat: suite, rep: d } = lireLieux(r);
-        if (!d) return setEtat(suite);
+        if (!d) {
+          if (!silencieux) setEtat(suite);
+          return false;
+        }
+        if (loin) {
+          poserAdresse(null);
+          setLointaine((x) => x + 1);
+        }
         setRep(d);
         setIci(ou.lat ? ou : null);
-        setChoisi(null);
+        if (!silencieux || loin) setChoisi(null);
         setEtat('ok');
+        if (ou.lat || ou.profil) {
+          gardee.current = { ou, rep: d };
+          enregistrer();
+        }
+        return true;
       } catch {
-        if (vivant.current && n === tour.current) setEtat('panne');
+        if (vivant.current && n === tour.current && !silencieux) setEtat('panne');
+        return false;
       }
     },
-    [genre]
+    [genre, enregistrer, poserAdresse]
   );
 
-  const autourDeMoi = (secours) => {
+  // `affichee` : liste gardée déjà à l'écran (ouverture), relue sans la retirer.
+  const autourDeMoi = (secours, affichee = null) => {
     const n = ++tour.current;
     dernier.current = null;
-    setAdresse(null);
-    setSaisie('');
-    setAilleurs(false);
-    setEtat('charge');
-    lirePosition().then((p) => {
+    if (!affichee) {
+      poserAdresse(null);
+      setSaisie('');
+      setAilleurs(false);
+      setEtat('charge');
+    }
+    lirePosition().then(async (p) => {
       if (!vivant.current || n !== tour.current) return;
       if (p) {
-        chercher(p);
-        lireVille(p).then((v) => {
-          if (vivant.current && dernier.current === p) setAdresse(v || {});
-        });
-      } else if (secours) chercher({ ville: secours });
+        const loin = !!affichee && !proche(p, affichee.ici);
+        const liste = chercher(p, { silencieux: !!affichee, loin });
+        const v = await lireVille(p);
+        // Ailleurs : la nouvelle ville n'arrive qu'avec la nouvelle liste.
+        if (loin && !(await liste)) return;
+        if (!vivant.current || dernier.current !== p) return;
+        // Ville illisible : celle déjà gardée pour cet endroit reste.
+        if (affichee && !loin && ville0.current && !(v && v.city)) return;
+        poserAdresse(v || {});
+        if (gardee.current && gardee.current.ou === p) enregistrer();
+        return;
+      }
+      if (affichee && affichee.ici) {
+        const refusee = await positionRefusee();
+        if (!vivant.current || n !== tour.current || !refusee) return;
+        effacerGarde(cleLieux(genre));
+        poserAdresse(null);
+      }
+      if (secours)
+        chercher({ ville: secours, profil: true }, { silencieux: !!affichee && !affichee.ici });
       else setEtat('position');
     });
   };
 
   useEffect(() => {
     vivant.current = true;
-    autourDeMoi(villeProfil);
+    const n = ++tour.current;
+    lireGarde(cleLieux(genre)).then((g) => {
+      // Ville tapée ou « Autour de moi » touché entre-temps : la liste gardée ne compte plus.
+      if (!vivant.current || n !== tour.current) return;
+      const bonne =
+        g &&
+        recent(g.at, AGE_MAX) &&
+        g.rep &&
+        Array.isArray(g.rep.lieux) &&
+        (g.ici || (villeProfil && g.profil === villeProfil));
+      if (bonne) {
+        setRep(g.rep);
+        setIci(g.ici);
+        poserAdresse(g.adresse || null);
+        setEtat('ok');
+      }
+      autourDeMoi(villeProfil, bonne ? g : null);
+    });
     return () => {
       vivant.current = false;
     };
@@ -340,6 +425,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
               >
                 {Cartes ? (
                   <Cartes.default
+                    key={lointaine}
                     style={s.plein}
                     provider={Cartes.PROVIDER_DEFAULT}
                     initialRegion={

@@ -13,7 +13,7 @@ import { marquerPaiement } from '../services/otaRapide';
 // Deplie : feuille posee dans la moitie de l'ecran, comme les autres fenetres.
 import Modal from './DeuxEcrans';
 import { StripeAvailable, StripeProvider, useStripe, CardField } from '../services/stripeNative';
-import { getSavedCardsApi, saveCardApi, deleteSavedCardApi, createStripeCustomerApi } from '../services/payment';
+import { getSavedCardsApi, peekSavedCards, saveCardApi, deleteSavedCardApi, createStripeCustomerApi } from '../services/payment';
 import { creerStyles } from './ui/apparence';
 import TexteEquilibre from './ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from './ui/GlisserPourFermer';
@@ -31,8 +31,10 @@ function brandIcon(brand) {
 function PaymentMethodsInner({ t, onClose }) {
   const tr = (k, fb) => (typeof t === 'function' ? t(k, fb) : fb);
   const stripe = useStripe() || {};
-  const [cards, setCards] = React.useState([]);
-  const [loading, setLoading] = React.useState(true);
+  // Cartes déjà lues pour ce compte : affichées tout de suite, relues en fond.
+  const [cards, setCards] = React.useState(() => peekSavedCards() || []);
+  const [loading, setLoading] = React.useState(!cards.length);
+  const tour = React.useRef(0); // une carte supprimée pendant la relecture ne revient pas
   const [cartesKo, setCartesKo] = React.useState(false); // lecture ratée : à ne pas prendre pour « aucune carte »
   const [adding, setAdding] = React.useState(false);
   const [cardDetails, setCardDetails] = React.useState(null);
@@ -45,14 +47,20 @@ function PaymentMethodsInner({ t, onClose }) {
   const zones = useSafeAreaInsets();
 
   const load = React.useCallback(async () => {
-    setLoading(true);
+    const n = ++tour.current;
+    if (!(peekSavedCards() || []).length) setLoading(true);
     setCartesKo(false);
     try {
       const list = await getSavedCardsApi();
+      if (n !== tour.current) return;
       setCards(Array.isArray(list) ? list : []);
     } catch (_) {
-      setCards([]);
-      setCartesKo(true);
+      if (n !== tour.current) return;
+      // Relecture ratée : les cartes affichées restent, sauf session fermée (mémoire vidée).
+      if (!(peekSavedCards() || []).length) {
+        setCards([]);
+        setCartesKo(true);
+      }
     }
     setLoading(false);
   }, []);
@@ -99,6 +107,7 @@ function PaymentMethodsInner({ t, onClose }) {
           style: 'destructive',
           onPress: async () => {
             const prev = cards;
+            tour.current += 1;
             setError('');
             setCards(cards.filter((c) => c.id !== card.id));
             try { await deleteSavedCardApi(card.id); } catch (e) {

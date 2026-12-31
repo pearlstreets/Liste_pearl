@@ -32,11 +32,12 @@ export function AnimPoster({ anim, width = 64, height = 36, radius = 10, resizeM
  * horloge de répétitions) ; horloge (muscuHorloge) : avec pilote, l'image la suit ; sinon la boucle libre l'écrit
  * (les étapes du mouvement restent calées sur la vidéo) ; large (0..1) : part de l'image occupée par le geste, la
  * vidéo est alors agrandie autant que possible sans rien couper ; style, radius, resizeMode. Hors lecture (playing faux et pas d'index imposé) : ni
- * préchargement ni minuteur. L'image suit l'heure (aucune dérive) et la pause garde la position dans la boucle.
+ * préchargement (sauf precharger : pendant le repos, l'exercice qui vient) ni minuteur. L'image suit l'heure (aucune dérive) et la pause garde la position dans la boucle.
  */
 export default function AnimLoop({
   anim,
   playing = true,
+  precharger = false,
   repMs,
   frame,
   horloge,
@@ -67,9 +68,9 @@ export default function AnimLoop({
   const ready = !!key && readyKey === key;
   const [i, setI] = useState(0);
 
-  // Préchargement : seulement quand l'animation est affichée en lecture ; résultat ignoré après démontage.
+  // Préchargement : seulement quand l'animation est affichée en lecture ou va l'être (precharger) ; résultat ignoré après démontage.
   useEffect(() => {
-    if (!active || !key || ready) return undefined;
+    if ((!active && !precharger) || !key || ready) return undefined;
     if (isReady(key)) {
       setReadyKey(key);
       return undefined;
@@ -84,7 +85,7 @@ export default function AnimLoop({
     return () => {
       cancelled = true;
     };
-  }, [active, key, ready, uris]);
+  }, [active, precharger, key, ready, uris]);
 
   // Position dans la boucle (0 à 1), gardée pendant la pause et au changement de rythme.
   const phaseRef = useRef(0);

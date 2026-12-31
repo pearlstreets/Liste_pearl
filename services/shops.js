@@ -83,7 +83,7 @@ function semaineOuverture(l) {
 
 /**
  * Horaires et positions de toutes les boutiques : [{ id, isOpenNow, opensAt, closesAt, latitude,
- * longitude, deliveryRadiusKm }], seulement celles qui portent au moins un champ connu. Route
+ * longitude, deliveryRadiusKm, minimum_order_amount?, serviceTypes? }], seulement celles qui portent au moins un champ connu. Route
  * publique /users/list-shops-infos/ (aucune donnée privée du pro, mise en cache 5 min côté serveur).
  * Ne lève jamais : [] si le serveur refuse, ne connaît pas la route ou ne répond pas.
  */
@@ -101,9 +101,12 @@ export async function getShopsInfos() {
     if (!l || typeof l !== 'object' || l.id === undefined || l.id === null) return;
     if (vus.has(String(l.id))) return;
     const ch = champsOuverture(l, null);
-    if (Object.values(ch).every((v) => v === null)) return;
+    // Minimum et modes de réception (serveurs récents) : gardés tels quels pour les cartes (lib/modesBoutiques).
+    const cartes = l.serviceTypes && typeof l.serviceTypes === 'object' && l.minimum_order_amount !== undefined
+      ? { minimum_order_amount: l.minimum_order_amount, serviceTypes: l.serviceTypes } : null;
+    if (!cartes && Object.values(ch).every((v) => v === null)) return;
     vus.add(String(l.id));
-    out.push({ id: l.id, ...ch, ...semaineOuverture(l) });
+    out.push({ id: l.id, ...ch, ...semaineOuverture(l), ...cartes });
   });
   return out;
 }

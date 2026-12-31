@@ -39,7 +39,7 @@ import TexteEquilibre from '../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
 import { loadFavorite, saveFavorite } from '../../lib/menus/enseigneFavorite';
 import { dureeTexte } from '../../lib/menus/duree';
-const LOADING_MIN_MS = 1400; // l'écran « menu parfait » reste lisible même quand le calcul est immédiat
+const LOADING_MIN_MS = 300; // évite un clignotement de l'écran « menu parfait » quand le calcul est immédiat
 
 // Poignée du haut (glisser fourni, écrans à croix) : la toucher ou glisser l'écran vers le bas ferme,
 // comme la croix. Les étapes à flèche retour n'en ont pas (fermer y perdrait le menu en cours).

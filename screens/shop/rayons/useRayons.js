@@ -48,10 +48,12 @@ function lireAchats(force) {
   return promise;
 }
 
-// Produits des boutiques proches, à plat. { produits, chargement, erreur, recharger }.
-export function useProduitsBoutiques(actif = true) {
+// Produits des boutiques proches, à plat. { produits, chargement, incomplet, erreur, recharger }.
+// `partiel` : premières boutiques montrées dès leur arrivée (`incomplet` jusqu'à la liste entière).
+export function useProduitsBoutiques(actif = true, { partiel = false } = {}) {
   const [boutiques, setBoutiques] = React.useState(() => peekShops(SLUG) || []);
   const [chargement, setChargement] = React.useState(() => !(peekShops(SLUG) || []).length);
+  const [incomplet, setIncomplet] = React.useState(false);
   const [erreur, setErreur] = React.useState(false);
   const charger = React.useCallback(async (force) => {
     setErreur(false);
@@ -61,14 +63,20 @@ export function useProduitsBoutiques(actif = true) {
         setBoutiques(deja);
         setChargement(false);
       }
-      const l = await loadShops(SLUG, { force: !!force });
+      const premieres = partiel && !(deja && deja.length) ? (arr) => {
+        setIncomplet(true);
+        setBoutiques((prev) => (prev.length ? prev : arr));
+        setChargement(false);
+      } : null;
+      const l = await loadShops(SLUG, { force: !!force, onPartiel: premieres });
       if (Array.isArray(l) && l.length) setBoutiques(l);
     } catch (_) {
       setErreur(true);
     } finally {
+      setIncomplet(false);
       setChargement(false);
     }
-  }, []);
+  }, [partiel]);
   React.useEffect(() => {
     if (!actif) return undefined;
     charger(false);
@@ -80,6 +88,7 @@ export function useProduitsBoutiques(actif = true) {
   return {
     produits,
     chargement: chargement && !produits.length,
+    incomplet,
     erreur: erreur && !produits.length,
     recharger: () => charger(true),
   };

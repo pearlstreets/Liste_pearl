@@ -1948,6 +1948,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     <AnimLoop
                       anim={cAnim}
                       playing={!player && !rest}
+                      precharger={!!rest}
                       repMs={sec ? undefined : tempo}
                       horloge={horloge.current}
                       pilote={clockOn && !cSec}

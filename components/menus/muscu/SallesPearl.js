@@ -12,11 +12,50 @@ import SectionAccueil from './SectionAccueil';
 import RangeePearl from './RangeePearl';
 import LieuxAutour from './LieuxAutour';
 import { useKnownPlace } from '../usePearl';
-import { CATEGORIE, SOUS_CATEGORIE, trierParProximite } from '../../../lib/menus/coachs';
+import { SOUS_CATEGORIE, trierParProximite } from '../../../lib/menus/coachs';
 import { SOURCES, genresPresents, regrouper } from '../../../lib/menus/salles';
+import { AGE_MAX_LISTE_LOCALE_MS } from '../../../lib/boutiquesEnLigne';
+import { coachsGardes, lireCoachs } from './CoachsPearl';
+import {
+  CLE_SALLES,
+  alleger,
+  auChangementDeCompte,
+  compteActuel,
+  ecrireGarde,
+  lireGarde,
+  recent,
+} from './gardeSport';
 
 let memoire = null; // salles déjà lues pendant la session
 let lecture = null;
+
+auChangementDeCompte(() => {
+  memoire = null;
+  lecture = null;
+});
+
+const idsCoachs = (coachs) =>
+  coachs
+    .filter((c) => (c.products || []).some((p) => p.subcategorySlug === SOUS_CATEGORIE))
+    .map((c) => c.id);
+
+/** Listes gardées sur le téléphone, une par sous-catégorie : { sous: { at, liste } }, 24 h au plus. */
+async function sourcesGardees() {
+  const g = (await lireGarde(CLE_SALLES)) || {};
+  return Object.fromEntries(
+    SOURCES.map((x) => [x.sous, g[x.sous]]).filter(
+      ([, v]) => v && Array.isArray(v.liste) && recent(v.at, AGE_MAX_LISTE_LOCALE_MS)
+    )
+  );
+}
+
+const listesDe = (sources) => SOURCES.map((x) => (sources[x.sous] || {}).liste);
+
+/** Aperçu du téléphone, sans réseau : il ne remplace jamais la relecture. */
+export async function sallesGardees() {
+  const [sources, coachs] = await Promise.all([sourcesGardees(), coachsGardes()]);
+  return regrouper(listesDe(sources), idsCoachs(coachs));
+}
 
 export function lireSalles() {
   if (memoire) return Promise.resolve(memoire);
@@ -26,22 +65,31 @@ export function lireSalles() {
       Promise.resolve(
         getShopsByCategory(categorie, { subcategory, parBoutique: 3, pages: 2 })
       ).catch(() => []);
-    lecture = Promise.all([
-      lire(CATEGORIE, SOUS_CATEGORIE),
-      ...SOURCES.map((x) => lire(x.categorie, x.sous)),
-    ])
-      .then(([coachs, ...listes]) => {
-        const exclus = (Array.isArray(coachs) ? coachs : [])
-          .filter((c) => (c.products || []).some((p) => p.subcategorySlug === SOUS_CATEGORIE))
-          .map((c) => c.id);
-        const salles = regrouper(listes, exclus);
-        if (salles.length) memoire = salles;
+    const pour = compteActuel();
+    const enCours = Promise.all([lireCoachs(), ...SOURCES.map((x) => lire(x.categorie, x.sous))])
+      .then(async ([coachs, ...listes]) => {
+        const sources = await sourcesGardees();
+        const gardees = { ...sources };
+        const at = Date.now();
+        // Une source vide a pu échouer (erreurs avalées) : sa dernière liste reste jusqu'à ses 24 h.
+        SOURCES.forEach((x, i) => {
+          const liste = Array.isArray(listes[i]) ? listes[i] : [];
+          if (!liste.length) return;
+          sources[x.sous] = { at, liste };
+          gardees[x.sous] = { at, liste: alleger(liste) };
+        });
+        const salles = regrouper(listesDe(sources), idsCoachs(coachs));
+        if (listes.some((l) => Array.isArray(l) && l.length)) {
+          if (salles.length && pour === compteActuel()) memoire = salles;
+          ecrireGarde(CLE_SALLES, gardees, pour);
+        }
         return salles;
       })
       .catch(() => [])
       .finally(() => {
-        lecture = null;
+        if (lecture === enCours) lecture = null;
       });
+    lecture = enCours;
   }
   return lecture;
 }
@@ -61,7 +109,12 @@ function SallesPearl({ t, genreDepart = '' }) {
 
   useEffect(() => {
     let vivant = true;
-    lireSalles().then((l) => vivant && setSalles(l));
+    let relu = false;
+    if (!memoire) sallesGardees().then((l) => vivant && !relu && l.length && setSalles(l));
+    lireSalles().then((l) => {
+      relu = true;
+      if (vivant) setSalles(l);
+    });
     return () => {
       vivant = false;
     };

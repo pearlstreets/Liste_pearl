@@ -376,12 +376,15 @@ export default function ListScreen() {
         // avant tout envoi (reprendreMaListe).
         if (alive && hydrated.current && !serveurLuRef.current) reprendreMaListe();
         if (recuesRef.current === null) await reprendreRecues();
-        const res = await getSharedWithMe();
-        if (alive && res && res.status) { garderRecues(res.data?.lists || []); setSharedLists(res.data?.lists || []); }
-        const g = await getGrantedShares();
-        if (alive && g && g.status && g.data) {
-          setGranted({ accepted: g.data.accepted || [], pending: g.data.pending || [], count: g.data.count || 0 });
-        }
+        // Lues ensemble, chacune affichée à son arrivée ; l'échec de l'une ne bloque pas l'autre.
+        getSharedWithMe().then((res) => {
+          if (alive && res && res.status) { garderRecues(res.data?.lists || []); setSharedLists(res.data?.lists || []); }
+        }).catch(() => {});
+        getGrantedShares().then((g) => {
+          if (alive && g && g.status && g.data) {
+            setGranted({ accepted: g.data.accepted || [], pending: g.data.pending || [], count: g.data.count || 0 });
+          }
+        }).catch(() => {});
       } catch {}
     })();
     return () => { alive = false; };

@@ -1,6 +1,7 @@
 // Onglet Acheter (Comparer, Boutiques, barre du panier) : fonctions pures.
 // Aucune dépendance à React Native : testées dans __tests__/acheter-c2.test.js.
 import { varianteDeLOption, cleVariante, plafonner } from '../../lib/variantes';
+import { termesDeRecherche } from '../../lib/matchProduct';
 
 const txt = (s) => String(s || '').toLowerCase().trim();
 
@@ -14,6 +15,17 @@ export function cleBoutique(g) {
   const id = g.shopId != null ? g.shopId : g.id;
   if (id != null && id !== '') return 'id:' + String(id);
   return g.name ? 'nom:' + String(g.name) : '';
+}
+
+/** Mots cherchés auprès du serveur pour des articles à comparer (2 par article au plus, sans doublon). */
+export function motsDesArticles(items) {
+  const mots = new Set();
+  (Array.isArray(items) ? items : []).forEach((it) => {
+    if (!it) return;
+    const noms = it.matchFor === it.name && Array.isArray(it.matchNames) && it.matchNames.length ? it.matchNames : it.name;
+    termesDeRecherche(noms, 2).forEach((m) => mots.add(m));
+  });
+  return [...mots];
 }
 
 /** Produits choisis à mettre au panier : boutique cochée ET produit non décoché. */
