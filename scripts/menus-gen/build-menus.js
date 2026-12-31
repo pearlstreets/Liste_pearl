@@ -187,7 +187,9 @@ for (const e of CORRESP) {
 }
 for (const [cle, f] of NOUVELLES_FICHES) {
   if (INGS_ACTUELS[cle]) {
-    if (JSON.stringify(INGS_ACTUELS[cle]) !== JSON.stringify(f)) echec('fiche', `${cle} : existe deja avec un contenu different`);
+    // poids d'une piece (unitWeight) : ajoute apres coup, absent de la correspondance
+    const { unitWeight: _poids, ...actuelle } = INGS_ACTUELS[cle];
+    if (JSON.stringify(actuelle) !== JSON.stringify(f)) echec('fiche', `${cle} : existe deja avec un contenu different`);
   }
 }
 // Table finale des ingredients : existants puis nouveaux, ordre fige (sert d'ING_KEYS).

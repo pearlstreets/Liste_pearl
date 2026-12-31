@@ -23,7 +23,7 @@ const R = require('../scripts/menus-gen/regimes');
 const RACINE = path.join(__dirname, '..');
 const FICHIER = path.join(RACINE, 'lib', 'menus', 'regimesEtapes.js');
 const REGIMES = Object.keys(DIET_ALLERGENS);
-// Mots des étapes qui désignent l'ingrédient remplacé lui-même
+// Mots des étapes qui désignent l'ingrédient remplacé lui-même, en plus de ceux de son nom (designations)
 const DESIGNE = {
   farine: ['farine', 'farines', 'ble', 'pate'],
   semoule: ['semoule', 'couscous'],
@@ -36,6 +36,35 @@ const DESIGNE = {
 };
 
 const ing = getIngredients();
+const POISSON = ['poisson', 'poissons'];
+const VIANDE = ['viande', 'viandes'];
+const memoDesigne = new Map();
+// mots du nom français et de la clé (singulier et pluriel), et « viande », « poisson » ou « fromage » selon la fiche
+const designations = (k) => {
+  if (!memoDesigne.has(k)) {
+    const f = ing[k];
+    const mots = `${R.norm(getTexts('fr').ingredientName(k))} ${k.replace(/-/g, ' ')}`
+      .split(' ')
+      .filter((x) => x.length > 2);
+    const famille =
+      f.aisle !== 'viandes-poissons'
+        ? []
+        : /poisson|crustaces/.test(f.allergens || '')
+          ? POISSON
+          : VIANDE;
+    const fromage = traitsFromage.has(k) ? ['fromage', 'fromages'] : [];
+    memoDesigne.set(k, [
+      ...(DESIGNE[k] || []),
+      ...mots.flatMap((x) => [x, `${x}s`, x.replace(/[sx]$/, '')]),
+      ...famille,
+      ...fromage,
+    ]);
+  }
+  return memoDesigne.get(k);
+};
+const traitsFromage = new Set(
+  SUBSTITUTIONS.filter((x) => x.par === 'fromage-vegetal').map((x) => x.de)
+);
 afterAll(() => resetMenusCache());
 
 const idsDuCatalogue = () => {
@@ -113,7 +142,7 @@ const motsDe = (texte) => {
 // une étape cite-t-elle un aliment interdit que l'ingrédient remplacé n'explique pas ?
 const etapeDouteuse = (etapes, d, retires) => {
   if (!etapes.length) return true; // étapes inconnues : rien ne se lève
-  const explique = new Set(retires.flatMap((k) => DESIGNE[k] || []));
+  const explique = new Set(retires.flatMap(designations));
   const vises = [...DIET_ALLERGENS[d], ...(d === 'vegan' ? ['alcool'] : [])];
   const interdit = (m) =>
     vises.some((a) =>
@@ -159,7 +188,11 @@ describe('étiquettes levées par un remplacement', () => {
         if (doute) attendu[d].push(id);
         if (process.env.MAJ_REGIMES) continue;
         const leve = etiquettesCuisinees(substituerRecette(r, choix), ing).has(d);
-        const bouillon = r.ingredients.some((i) => i.key === 'bouillon') && !tags.has('vegetarien');
+        // bouillon resté dans la recette (remplacé par un bouillon de légumes, il n'y a plus de doute)
+        const bouillon =
+          !choix.bouillon &&
+          r.ingredients.some((i) => i.key === 'bouillon') &&
+          !tags.has('vegetarien');
         if (bouillon && /^veg/.test(d)) {
           if (leve) throw new Error(`${id} ${d} : bouillon peut-être de viande`);
           continue;

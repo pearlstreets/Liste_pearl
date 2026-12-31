@@ -204,7 +204,7 @@ describe('toutes les recettes (890 écrites à la main, 11 581 générées et 4 
       const r = CAT.getRow(row);
       if (r) all.push(r);
     }
-    expect(all.length).toBe(17310);
+    expect(all.length).toBe(17339);
     const UT = USTENSILES.map((u) => u[0]);
     const n = { alg: 0, times: 0, per100: 0, ut: 0 };
     for (const r of all) {

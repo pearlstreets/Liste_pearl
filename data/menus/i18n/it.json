@@ -8175,6 +8175,322 @@
         "Aprire il melograno e sgranarlo sopra una ciotola per raccogliere i chicchi.",
         "Disporre la frutta su un piatto, cospargere di melograno, irrorare con il miele e lasciare 10 minuti in frigorifero."
       ]
+    },
+    "raclette-complete": {
+      "title": "Raclette tradizionale completa",
+      "steps": [
+        "Lavare le patate senza sbucciarle, metterle in una pentola grande con acqua fredda e il sale e cuocerle per 25 minuti dal bollore, finché la punta di un coltello entra senza resistenza.",
+        "Tagliare il formaggio a fette di 5 mm. Disporre su un grande piatto da portata il prosciutto cotto e il prosciutto crudo arrotolati, la rosette e la bresaola a fette sottili.",
+        "Affettare sottilmente la cipolla e gli champignon, tagliare i pomodori a rondelle, tritare l'erba cipollina e il prezzemolo. Scolare i cetriolini e le cipolline sott'aceto.",
+        "Condire l'insalata con l'olio d'oliva, il succo di limone e un po' di pepe. Preriscaldare la piastra per raclette per 10 minuti e tenere le patate al caldo in un canovaccio.",
+        "A tavola, mettere una fetta di formaggio in ogni padellina con un po' di cipolla, champignon o pomodoro e far fondere da 3 a 5 minuti sotto il grill, finché il formaggio fa le bolle.",
+        "Aprire le patate a metà, farvi colare sopra il formaggio fuso, cospargere con le erbe e il pepe e gustare con i salumi, i cetriolini, le cipolline e l'insalata."
+      ]
+    },
+    "raclette-halal": {
+      "title": "Raclette halal con prosciutto di tacchino e bresaola di manzo",
+      "steps": [
+        "Lavare le patate senza sbucciarle, metterle in una pentola grande con acqua fredda e il sale e cuocerle per 25 minuti dal bollore, finché la punta di un coltello entra senza resistenza.",
+        "Tagliare il formaggio a fette di 5 mm. Disporre su un grande piatto da portata il prosciutto di tacchino halal arrotolato e la bresaola di manzo halal a fette sottili. Scegliere un formaggio per raclette senza caglio animale non halal.",
+        "Affettare sottilmente la cipolla e gli champignon, tagliare i pomodori a rondelle, tritare l'erba cipollina e il prezzemolo. Scolare i cetriolini e le cipolline sott'aceto.",
+        "Condire l'insalata con l'olio d'oliva, il succo di limone e un po' di pepe. Preriscaldare la piastra per raclette per 10 minuti e tenere le patate al caldo in un canovaccio.",
+        "A tavola, mettere una fetta di formaggio in ogni padellina con un po' di cipolla, champignon o pomodoro e far fondere da 3 a 5 minuti sotto il grill, finché il formaggio fa le bolle.",
+        "Aprire le patate a metà, farvi colare sopra il formaggio fuso, cospargere con le erbe e il pepe e gustare con il prosciutto di tacchino, la bresaola, i cetriolini, le cipolline e l'insalata."
+      ]
+    },
+    "raclette-casher": {
+      "title": "Raclette kosher con verdure in padella e uova",
+      "steps": [
+        "Lavare le patate senza sbucciarle, metterle in una pentola grande con acqua fredda e il sale e cuocerle per 25 minuti dal bollore, finché la punta di un coltello entra senza resistenza.",
+        "Tagliare il formaggio per raclette certificato kosher a fette di 5 mm. Cuocere le uova per 10 minuti in acqua bollente, raffreddarle sotto l'acqua fredda, sgusciarle e tagliarle in quarti.",
+        "Tagliare i peperoni a listarelle, le zucchine a rondelle e gli champignon a fettine, poi farli dorare in padella per 10 minuti in due cucchiai dell'olio d'oliva.",
+        "Affettare sottilmente la cipolla rossa, tagliare i pomodori a rondelle, tritare l'erba cipollina e il prezzemolo e scolare i cetriolini e le cipolline sott'aceto, scelti con marchio kosher.",
+        "Condire l'insalata con l'olio d'oliva, il succo di limone e un po' di pepe. Preriscaldare la piastra per raclette per 10 minuti e tenere le patate al caldo in un canovaccio.",
+        "A tavola, far fondere una fetta di formaggio per padellina da 3 a 5 minuti sotto il grill. Aprire le patate, farvi colare il formaggio, cospargere con le erbe e il pepe e gustare con le verdure, le uova, i sottaceti e l'insalata."
+      ]
+    },
+    "tartiflette-complete": {
+      "title": "Tartiflette tradizionale completa",
+      "steps": [
+        "Mettere le patate con la buccia in una pentola di acqua fredda con il sale e le foglie di alloro, portare a bollore e cuocere 15 minuti: devono restare un po' sode. Scolarle, sbucciarle e tagliarle a rondelle spesse.",
+        "Sciogliere il burro in una padella grande e rosolare la pancetta a dadini con le cipolle e gli scalogni affettati per 10 minuti. Alla fine unire uno spicchio d'aglio tritato.",
+        "Sfumare con il vino bianco, aggiungere il timo e far ridurre quasi del tutto. Insaporire con pepe e noce moscata grattugiata.",
+        "Preriscaldare il forno a 200 °C. Strofinare una pirofila grande con il secondo spicchio d'aglio, alternare patate e condimento, versare la panna fresca e adagiare sopra il reblochon tagliato a metà in orizzontale, con la crosta in alto.",
+        "Cuocere in forno 25 minuti a 200 °C, finché il formaggio è fuso, la crosta ben dorata e la panna sobbolle ai bordi. Lasciare riposare 5 minuti prima di servire.",
+        "Sbattere senape, aceto, olio di girasole, un po' di sale e pepe, condire l'insalata verde con l'erba cipollina tritata e servire la tartiflette ben calda con i cetriolini."
+      ]
+    },
+    "tartiflette-halal": {
+      "title": "Tartiflette halal con tacchino affumicato",
+      "steps": [
+        "Mettere le patate con la buccia in una pentola di acqua fredda con il sale e le foglie di alloro, portare a bollore e cuocere 15 minuti: devono restare un po' sode. Scolarle, sbucciarle e tagliarle a rondelle spesse.",
+        "Sciogliere il burro in una padella grande e rosolare il tacchino affumicato halal con le cipolle e gli scalogni affettati per 10 minuti. Alla fine unire uno spicchio d'aglio tritato.",
+        "Sciogliere il mezzo dado halal in 100 ml di acqua calda, versarlo in padella con il succo di mezzo limone e il timo e far ridurre quasi del tutto. Insaporire con pepe e noce moscata grattugiata.",
+        "Preriscaldare il forno a 200 °C. Strofinare una pirofila grande con il secondo spicchio d'aglio, alternare patate e condimento, versare la panna fresca e adagiare sopra il reblochon tagliato a metà, con la crosta in alto, scelto senza caglio animale non halal.",
+        "Cuocere in forno 25 minuti a 200 °C, finché il formaggio è fuso, la crosta ben dorata e la panna sobbolle ai bordi. Lasciare riposare 5 minuti prima di servire.",
+        "Sbattere la senape halal, il succo dell'altro mezzo limone, l'olio di girasole, un po' di sale e pepe, condire l'insalata verde con l'erba cipollina tritata e servire la tartiflette ben calda con i cetriolini."
+      ]
+    },
+    "tartiflette-casher": {
+      "title": "Tartiflette kasher con funghi e porri",
+      "steps": [
+        "Mettere le patate con la buccia in una pentola di acqua fredda con il sale e le foglie di alloro, portare a bollore e cuocere 15 minuti: devono restare un po' sode. Scolarle, sbucciarle e tagliarle a rondelle spesse.",
+        "Lavare con cura i porri e affettarli. Sciogliere il burro kasher in una padella grande, rosolare cipolle, scalogni e porri per 7 minuti, poi gli champignon a fette per 8 minuti. Unire uno spicchio d'aglio tritato e il prezzemolo tritato.",
+        "Sfumare con il vino bianco kasher, aggiungere il timo e far ridurre quasi del tutto. Salare leggermente, pepare e grattugiare la noce moscata.",
+        "Preriscaldare il forno a 200 °C. Strofinare una pirofila grande con il secondo spicchio d'aglio, alternare patate e verdure, versare la panna fresca kasher e adagiare sopra il reblochon certificato kasher tagliato a metà, con la crosta in alto.",
+        "Cuocere in forno 25 minuti a 200 °C, finché il formaggio è fuso, la crosta ben dorata e la panna sobbolle ai bordi. Lasciare riposare 5 minuti prima di servire.",
+        "Sbattere senape, aceto e olio di girasole con un po' di sale e pepe, condire l'insalata verde ben lavata con l'erba cipollina tritata e servire con i cetriolini, scegliendo senape, aceto e cetriolini con marchio kasher."
+      ]
+    },
+    "quiche-lorraine-halal": {
+      "title": "Quiche lorraine halal con tacchino affumicato",
+      "steps": [
+        "Preriscaldare il forno a 180 °C. Imburrare uno stampo, stendere la pasta brisée halal sul piano infarinato, foderare lo stampo, bucherellare il fondo e precuocere 10 minuti.",
+        "Rosolare il tacchino affumicato halal per 5 minuti in padella con il burro rimasto, poi scolarlo su carta assorbente.",
+        "In una ciotola sbattere le uova con la panna fresca e il latte, poi condire con noce moscata, sale e pepe.",
+        "Distribuire il tacchino sul fondo precotto e versare delicatamente il composto fino al bordo.",
+        "Cuocere 35 minuti, finché la quiche è gonfia e dorata e il centro rappreso. Lasciare intiepidire 5 minuti prima di tagliare.",
+        "Tritare lo scalogno, mescolarlo con la senape halal, il succo di limone, l'olio di girasole, un po' di sale e pepe, poi condire l'insalata verde con l'erba cipollina tritata. Servire con la quiche."
+      ]
+    },
+    "quiche-lorraine-casher": {
+      "title": "Quiche lorraine kasher con porri e funghi",
+      "steps": [
+        "Scegliere pasta brisée, burro, latte, panna e gruviera con marchio kasher. Preriscaldare il forno a 180 °C, imburrare uno stampo, stendere la pasta sul piano infarinato, foderare lo stampo, bucherellare il fondo e precuocere 10 minuti.",
+        "Lavare con cura i porri, affettarli con gli scalogni e farli appassire 12 minuti a fuoco dolce in metà del burro.",
+        "In un'altra padella rosolare gli champignon a fette per 8 minuti con il burro rimasto, l'aglio tritato e il timo, poi unire il prezzemolo tritato.",
+        "In una ciotola sbattere le uova con la panna fresca e il latte, poi condire con noce moscata, sale e pepe.",
+        "Distribuire porri e funghi sul fondo precotto, cospargere con gruviera grattugiata, versare il composto e cuocere 35 minuti, finché la quiche è dorata e rappresa al centro.",
+        "Sbattere senape, aceto e olio di girasole con marchio kasher con un po' di sale e pepe, condire l'insalata verde ben lavata con l'erba cipollina tritata e servire con la quiche tiepida."
+      ]
+    },
+    "choucroute-complete": {
+      "title": "Choucroute alsaziana tradizionale",
+      "steps": [
+        "Mettere a bagno il maiale salato e lo stinco 1 ora in acqua fredda. Intanto sciacquare due volte i crauti crudi e strizzarli, affettare le cipolle, schiacciare l'aglio e sbucciare le patate.",
+        "In una grande casseruola sciogliere lo strutto e rosolare per 10 minuti la pancetta a dadini con cipolle e aglio, senza colorirli troppo.",
+        "Unire metà dei crauti, ginepro, chiodi di garofano, alloro, timo, cumino dei prati, coriandolo e pepe, poi stinco, maiale salato e pancia. Coprire con il resto, versare il vino bianco e il dado sciolto in 200 ml d'acqua e stufare coperto 1 ora e 30.",
+        "Affondare le patate e le salsicce affumicate nei crauti, coprire e cuocere altri 30 minuti.",
+        "Cuocere le salsicce fresche 20 minuti in acqua appena fremente, senza far bollire perché non si rompano.",
+        "Disporre i crauti a cupola su un grande piatto caldo, sistemare intorno le carni, le salsicce e le patate, assaggiare e salare solo se serve. Servire con la senape e il rafano."
+      ]
+    },
+    "choucroute-halal": {
+      "title": "Choucroute halal completa",
+      "steps": [
+        "Sciacquare i crauti crudi due volte in acqua fredda, scolarli e strizzarli con le mani. Affettare le cipolle, schiacciare l'aglio e sbucciare le patate.",
+        "Scegliere manzo, pollo, tacchino affumicato, salsicce di pollame, brodo e senape certificati halal. Scaldare l'olio di girasole in casseruola, rosolare 10 minuti le cosce di pollo e il manzo a grossi pezzi, metterli da parte in frigorifero e appassire cipolle e aglio 5 minuti.",
+        "Unire metà dei crauti, la mela a dadini, ginepro, chiodi di garofano, alloro, timo, cumino dei prati, coriandolo, pepe e il manzo. Coprire con il resto, versare i dadi sciolti in 500 ml d'acqua e il succo di limone e stufare coperto 1 ora e 15.",
+        "Affondare le cosce di pollo nei crauti, disporre sopra le patate e il tacchino affumicato, coprire e cuocere altri 45 minuti.",
+        "Cuocere le salsicce di pollame 20 minuti in una casseruola di acqua appena fremente, senza far bollire perché non si rompano.",
+        "Disporre i crauti a cupola su un grande piatto caldo, sistemare intorno le carni, le salsicce di pollame e le patate, assaggiare e salare solo se serve. Servire con la senape e il rafano."
+      ]
+    },
+    "choucroute-casher": {
+      "title": "Choucroute kasher completa",
+      "steps": [
+        "Sciacquare i crauti crudi due volte in acqua fredda, scolarli e strizzarli con le mani. Affettare le cipolle, schiacciare l'aglio e sbucciare le patate.",
+        "Scegliere manzo, pastrami, tacchino affumicato, salsicce di pollame, grasso d'anatra, vino, brodo e senape con marchio kasher. In casseruola rosolare 10 minuti nel grasso il cappello del prete a grossi pezzi, metterlo da parte e appassire cipolle e aglio 5 minuti.",
+        "Unire metà dei crauti, ginepro, chiodi di garofano, alloro, timo, cumino dei prati, coriandolo, pepe e il manzo. Coprire con il resto, versare il vino bianco e il dado sciolto in 200 ml d'acqua e stufare coperto 1 ora e 30.",
+        "Disporre le patate e il tacchino affumicato sui crauti, coprire e cuocere 20 minuti. Aggiungere il pastrami a fette e scaldare coperto altri 10 minuti.",
+        "Cuocere le salsicce di pollame 20 minuti in una casseruola di acqua appena fremente, senza far bollire perché non si rompano.",
+        "Disporre i crauti a cupola su un grande piatto caldo, sistemare intorno le carni, le salsicce di pollame e le patate, assaggiare e salare solo se serve. Servire con la senape e il rafano."
+      ]
+    },
+    "pot-au-feu-complet": {
+      "title": "Pot-au-feu francese tradizionale completo",
+      "steps": [
+        "Scegliere carne halal o kasher secondo le esigenze. Mettere cappello del prete, costine di manzo e guancia in una grande pentola, coprire con circa 4 litri di acqua fredda, portare a bollore e schiumare per 15 minuti.",
+        "Steccare le cipolle con i chiodi di garofano e legare prezzemolo, timo e alloro a mazzetto. Unirli con aglio, sale grosso e pepe e far sobbollire coperto per 2 ore.",
+        "Pelare carote, rape, pastinache e sedano rapa, lavare i porri e legarli con il sedano, tagliare il cavolo in spicchi e scottarlo 5 minuti in acqua bollente.",
+        "Aggiungere al brodo con la carne carote, rape, pastinache, sedano rapa, sedano, porri e cavolo, poi cuocere ancora 1 ora a leggero sobbollore.",
+        "Cuocere le patate sbucciate 25 minuti in una casseruola con parte del brodo. Lessare gli ossi con midollo 20 minuti nel brodo fremente e tostare le fette di pane casereccio.",
+        "Servire prima il brodo filtrato, poi il midollo spalmato sul pane tostato con un pizzico di sale. Portare in tavola carne e verdure in un grande piatto con senape, cetriolini e rafano."
+      ]
+    },
+    "poule-au-pot-complete": {
+      "title": "Poule au pot tradizionale (gallina ripiena in pentola)",
+      "steps": [
+        "Ammollare il pancarré sbriciolato nel latte. Tritare il prosciutto crudo, i fegatini, l'aglio, gli scalogni e le foglie di prezzemolo, poi mescolare con il pane strizzato, l'uovo, la noce moscata, sale e pepe.",
+        "Farcire il volatile senza pressare troppo, cucire l'apertura o chiuderla con stecchini di legno e legare le cosce.",
+        "Mettere il volatile in una grande pentola, coprire di acqua fredda, unire il dado e portare lentamente a ebollizione schiumando. Aggiungere le cipolle steccate con i chiodi di garofano, il timo, l'alloro, i gambi di prezzemolo, sale e pepe, poi coprire e far sobbollire 1 ora e 15 (1 ora in più per una vera gallina).",
+        "Unire le carote, le rape, i porri legati a mazzetto e il sedano e cuocere 15 minuti. Aggiungere il cavolo a spicchi, sbollentato 5 minuti, e le patate, poi cuocere ancora 30 minuti.",
+        "Tagliare il volatile, affettare il ripieno e servire con le verdure e un po' di brodo, subito, con i cetriolini, la senape e il sale grosso."
+      ]
+    },
+    "poule-au-pot-halal": {
+      "title": "Poule au pot halal con prosciutto di tacchino",
+      "steps": [
+        "Scegliere volatile, fegatini, prosciutto di tacchino e dado certificati halal. Ammollare il pancarré sbriciolato nel latte. Tritare il prosciutto di tacchino, i fegatini, l'aglio, gli scalogni e le foglie di prezzemolo, poi mescolare con il pane strizzato, l'uovo, la noce moscata, sale e pepe.",
+        "Farcire il volatile senza pressare troppo, cucire l'apertura o chiuderla con stecchini di legno e legare le cosce.",
+        "Mettere il volatile in una grande pentola, coprire di acqua fredda, unire il dado e portare lentamente a ebollizione schiumando. Aggiungere le cipolle steccate con i chiodi di garofano, il timo, l'alloro, i gambi di prezzemolo, sale e pepe, poi coprire e far sobbollire 1 ora e 15 (1 ora in più per una vera gallina).",
+        "Unire le carote, le rape, i porri legati a mazzetto e il sedano e cuocere 15 minuti. Aggiungere il cavolo a spicchi, sbollentato 5 minuti, e le patate, poi cuocere ancora 30 minuti.",
+        "Tagliare il volatile halal, affettare il ripieno e servire con le verdure e un po' di brodo, subito, con i cetriolini, una senape certificata halal e il sale grosso."
+      ]
+    },
+    "poule-au-pot-casher": {
+      "title": "Poule au pot kasher ripiena di manzo",
+      "steps": [
+        "Scegliere volatile, macinato di manzo, pane casereccio e dado con certificazione kasher (dado parve). Ammollare il pane in poca acqua e strizzarlo. Mescolarlo con il macinato, l'uovo, l'aglio, gli scalogni e le foglie di prezzemolo tritati, la noce moscata, sale e pepe.",
+        "Farcire il volatile senza pressare troppo, cucire l'apertura o chiuderla con stecchini di legno e legare le cosce.",
+        "Mettere il volatile in una grande pentola, coprire di acqua fredda, unire il dado e portare lentamente a ebollizione schiumando. Aggiungere le cipolle steccate con i chiodi di garofano, il timo, l'alloro, i gambi di prezzemolo, sale e pepe, poi coprire e far sobbollire 1 ora e 15 (1 ora in più per una vera gallina).",
+        "Unire le carote, le rape, i porri legati a mazzetto e il sedano e cuocere 15 minuti. Aggiungere il cavolo a spicchi, sbollentato 5 minuti, e le patate, poi cuocere ancora 30 minuti.",
+        "Tagliare il volatile, affettare il ripieno e servire con le verdure e un po' di brodo, subito, con cetriolini e senape kasher e sale grosso."
+      ]
+    },
+    "boeuf-bourguignon-complet": {
+      "title": "Boeuf bourguignon tradizionale",
+      "steps": [
+        "Tagliare il cappello del prete a grossi cubi, asciugarli, salare e pepare. In una casseruola rosolare la pancetta a dadini con il burro e metà dell'olio, toglierla, poi sigillare la carne su tutti i lati e tenerla da parte.",
+        "Nella stessa casseruola far rosolare per 5 minuti le carote a rondelle, gli scalogni tritati e l'aglio schiacciato. Rimettere la carne, spolverare con la farina, unire il concentrato di pomodoro e mescolare 2 minuti.",
+        "Versare il vino rosso e 200 ml di acqua con il dado, rimettere la pancetta, aggiungere timo, alloro, gambi di prezzemolo e chiodi di garofano. Coprire e far sobbollire 2 ore e 30 a fuoco bassissimo.",
+        "Nel frattempo rosolare in padella per 15 minuti le cipolline pelate con l'olio rimasto e lo zucchero, poi i funghi in quarti per 5 minuti. Unirli alla casseruola per gli ultimi 30 minuti.",
+        "Sbucciare le patate e lessarle in acqua salata per 25 minuti.",
+        "Cospargere di foglie di prezzemolo tritate e servire con le patate e la baguette."
+      ]
+    },
+    "boeuf-bourguignon-halal": {
+      "title": "Boeuf bourguignon halal al tacchino affumicato",
+      "steps": [
+        "Scegliere manzo, tacchino affumicato e dadi certificati halal. Tagliare il cappello del prete a grossi cubi, asciugarli, salare e pepare. Rosolare il tacchino con il burro e metà dell'olio, toglierlo, poi sigillare il manzo halal su tutti i lati e tenerlo da parte.",
+        "Nella stessa casseruola far rosolare per 5 minuti le carote a rondelle, gli scalogni tritati e l'aglio schiacciato. Rimettere la carne, spolverare con la farina, unire il concentrato di pomodoro e mescolare 2 minuti.",
+        "Versare 800 ml di acqua con i dadi e il succo di limone, rimettere il tacchino, aggiungere timo, alloro, gambi di prezzemolo e chiodi di garofano. Coprire e far sobbollire 2 ore e 30 a fuoco bassissimo.",
+        "Nel frattempo rosolare in padella per 15 minuti le cipolline pelate con l'olio rimasto e lo zucchero, poi i funghi in quarti per 5 minuti. Unirli alla casseruola per gli ultimi 30 minuti.",
+        "Sbucciare le patate e lessarle in acqua salata per 25 minuti.",
+        "Cospargere di foglie di prezzemolo tritate e servire con le patate e la baguette."
+      ]
+    },
+    "boeuf-bourguignon-casher": {
+      "title": "Boeuf bourguignon kasher al vino rosso",
+      "steps": [
+        "Scegliere cappello del prete, tacchino affumicato, grasso d'anatra, vino rosso e dado parve con certificazione kasher. Tagliare la carne a grossi cubi, asciugarli, salare e pepare. Rosolare il tacchino con il grasso d'anatra e metà dell'olio, toglierlo, poi sigillare la carne e tenerla da parte.",
+        "Nella stessa casseruola far rosolare per 5 minuti le carote a rondelle, gli scalogni tritati e l'aglio schiacciato. Rimettere la carne, spolverare con la farina, unire il concentrato di pomodoro e mescolare 2 minuti.",
+        "Versare il vino rosso kasher e 200 ml di acqua con il dado, rimettere il tacchino, aggiungere timo, alloro, gambi di prezzemolo e chiodi di garofano. Coprire e far sobbollire 2 ore e 30 a fuoco bassissimo.",
+        "Nel frattempo rosolare in padella per 15 minuti le cipolline pelate con l'olio rimasto e lo zucchero, poi i funghi in quarti per 5 minuti. Unirli alla casseruola per gli ultimi 30 minuti.",
+        "Sbucciare le patate e lessarle in acqua salata per 25 minuti.",
+        "Cospargere di foglie di prezzemolo tritate e servire con le patate e una baguette parve certificata kasher."
+      ]
+    },
+    "moussaka-complete": {
+      "title": "Moussaka tradizionale completa",
+      "steps": [
+        "Tagliare le melanzane a rondelle di 1 cm, cospargerle con parte del sale e lasciarle spurgare 30 minuti, poi sciacquarle e asciugarle. Sbucciare le patate e affettarle a rondelle di 5 mm.",
+        "Preriscaldare il forno a 220 °C. Distribuire melanzane e patate su due teglie, spennellarle con gran parte dell'olio d'oliva, salare, pepare e cuocere 25 minuti, girandole a metà cottura. Poi abbassare il forno a 180 °C.",
+        "Scaldare l'olio d'oliva rimasto, far appassire la cipolla tritata 5 minuti, unire l'aglio e il macinato di agnello e di manzo e rosolare 8 minuti. Aggiungere il concentrato, il vino rosso, la polpa di pomodoro, lo zucchero, la cannella, il pimento, l'origano, l'alloro, sale e pepe e cuocere 30 minuti. Togliere l'alloro e unire metà del prezzemolo.",
+        "Sciogliere il burro in un pentolino, unire la farina e cuocere 2 minuti. Versare il latte poco a poco mescolando con la frusta e far addensare 8 minuti. Fuori dal fuoco aggiungere la noce moscata, il parmigiano, sale e pepe, poi le uova sbattute.",
+        "Cospargere una pirofila grande di pangrattato, disporre le patate, poi metà delle melanzane, tutta la carne e le melanzane rimaste. Coprire con la besciamella, spolverare di pecorino e infornare 45 minuti a 180 °C, finché la superficie è ben dorata.",
+        "Sfornare la moussaka e lasciarla riposare 20 minuti perché mantenga la forma al taglio. Cospargere con il prezzemolo rimasto, pepare e servire in porzioni generose."
+      ]
+    },
+    "moussaka-halal": {
+      "title": "Moussaka halal completa",
+      "steps": [
+        "Tagliare le melanzane a rondelle di 1 cm, cospargerle con parte del sale e lasciarle spurgare 30 minuti, poi sciacquarle e asciugarle. Sbucciare le patate e affettarle a rondelle di 5 mm.",
+        "Preriscaldare il forno a 220 °C. Distribuire melanzane e patate su due teglie, spennellarle con gran parte dell'olio d'oliva, salare, pepare e cuocere 25 minuti, girandole a metà cottura. Poi abbassare il forno a 180 °C.",
+        "Scaldare l'olio d'oliva rimasto, far appassire la cipolla tritata 5 minuti, unire l'aglio e il macinato halal di agnello e di manzo e rosolare 8 minuti. Aggiungere il concentrato, il dado halal sciolto in 150 ml d'acqua, il succo di limone, la polpa di pomodoro, lo zucchero, la cannella, il pimento, l'origano, l'alloro, sale e pepe e cuocere 30 minuti. Togliere l'alloro e unire metà del prezzemolo.",
+        "Sciogliere il burro in un pentolino, unire la farina e cuocere 2 minuti. Versare il latte poco a poco mescolando con la frusta e far addensare 8 minuti. Fuori dal fuoco aggiungere la noce moscata, il parmigiano, sale e pepe, poi le uova sbattute.",
+        "Cospargere una pirofila grande di pangrattato, disporre le patate, poi metà delle melanzane, tutta la carne e le melanzane rimaste. Coprire con la besciamella, spolverare di pecorino e infornare 45 minuti a 180 °C, finché la superficie è ben dorata. Scegliere parmigiano e pecorino senza caglio animale non halal.",
+        "Sfornare la moussaka e lasciarla riposare 20 minuti perché mantenga la forma al taglio. Cospargere con il prezzemolo rimasto, pepare e servire in porzioni generose."
+      ]
+    },
+    "moussaka-casher": {
+      "title": "Moussaka kasher completa",
+      "steps": [
+        "Tagliare le melanzane a rondelle di 1 cm, cospargerle con parte del sale e lasciarle spurgare 30 minuti, poi sciacquarle e asciugarle. Sbucciare le patate e affettarle a rondelle di 5 mm.",
+        "Preriscaldare il forno a 220 °C. Distribuire melanzane e patate su due teglie, spennellarle con gran parte dell'olio d'oliva, salare, pepare e cuocere 25 minuti, girandole a metà cottura. Poi abbassare il forno a 180 °C.",
+        "Scaldare l'olio d'oliva rimasto, far appassire la cipolla tritata 5 minuti, unire l'aglio e il macinato di spalla d'agnello e di spalla di manzo certificato kasher e rosolare 8 minuti. Aggiungere il concentrato, il vino rosso kasher, la polpa di pomodoro, lo zucchero, la cannella, il pimento, l'origano, l'alloro, sale e pepe e cuocere 30 minuti. Togliere l'alloro e unire metà del prezzemolo.",
+        "Scaldare l'olio di semi di girasole, unire la farina e cuocere 2 minuti. Versare poco a poco la bevanda di soia al naturale mescolando con la frusta e far addensare 8 minuti. Fuori dal fuoco aggiungere la noce moscata, sale e pepe, poi le uova sbattute.",
+        "Cospargere una pirofila grande con metà del pangrattato kasher, disporre le patate, poi metà delle melanzane, tutta la carne e le melanzane rimaste. Coprire con la salsa bianca, spolverare con il pangrattato rimasto e infornare 45 minuti a 180 °C, finché la superficie è ben dorata.",
+        "Sfornare la moussaka e lasciarla riposare 20 minuti perché mantenga la forma al taglio. Cospargere con il prezzemolo rimasto, pepare e servire in porzioni generose."
+      ]
+    },
+    "aligot-saucisse-complet": {
+      "title": "Aligot tradizionale completo con salsiccia",
+      "steps": [
+        "Sbucciare le patate, tagliarle a grossi pezzi e cuocerle 25 minuti in una pentola di acqua fredda salata con l'alloro, finché si schiacciano facilmente.",
+        "Rosolare le salsicce di maiale 10 minuti in una padella alta con un filo d'olio di girasole e tenerle da parte. Nella stessa padella far appassire cipolle e scalogno affettati per 10 minuti con il timo, sfumare con il vino bianco, rimettere le salsicce, salare, pepare e cuocere 15 minuti coperto.",
+        "Lavare e asciugare l'insalata. Sbattere la senape con il succo di limone, il sale, il pepe e l'olio di semi di girasole, poi unire l'erba cipollina e il prezzemolo tritati.",
+        "Scolare le patate, eliminare l'alloro e passarle allo schiacciapatate nella pentola. A fuoco basso incorporare il burro, la panna fresca calda e l'aglio schiacciato fino a ottenere un purè liscissimo.",
+        "Aggiungere la tomme fresca dell'Aubrac a fettine sottili, sempre a fuoco basso, e lavorare con energia con un cucchiaio di legno per 8-10 minuti, sollevando l'aligot, finché fila in un lungo nastro elastico.",
+        "Condire l'insalata con la vinaigrette. Servire subito l'aligot ben filante con le salsicce, le cipolle e il loro sugo, una macinata di pepe e l'insalata a parte."
+      ]
+    },
+    "aligot-halal": {
+      "title": "Aligot halal completo con salsicce di pollame",
+      "steps": [
+        "Sbucciare le patate, tagliarle a grossi pezzi e cuocerle 25 minuti in una pentola di acqua fredda salata con l'alloro, finché si schiacciano facilmente.",
+        "Rosolare le salsicce di pollame halal 8 minuti in una padella alta con un filo d'olio di girasole e tenerle da parte. Nella stessa padella far appassire cipolle e scalogno affettati per 10 minuti con il timo, versare il dado halal sciolto in 150 ml d'acqua, rimettere le salsicce, salare, pepare e cuocere 15 minuti coperto.",
+        "Lavare e asciugare l'insalata. Sbattere la senape con il succo di limone, il sale, il pepe e l'olio di semi di girasole, poi unire l'erba cipollina e il prezzemolo tritati.",
+        "Scolare le patate, eliminare l'alloro e passarle allo schiacciapatate nella pentola. A fuoco basso incorporare il burro, la panna fresca calda e l'aglio schiacciato fino a ottenere un purè liscissimo.",
+        "Aggiungere la tomme fresca dell'Aubrac a fettine sottili, sempre a fuoco basso, e lavorare con energia con un cucchiaio di legno per 8-10 minuti, sollevando l'aligot, finché fila in un lungo nastro elastico. Scegliere una tomme fresca senza caglio animale non halal. Usare anche una senape certificata halal.",
+        "Condire l'insalata con la vinaigrette. Servire subito l'aligot ben filante con le salsicce halal, le cipolle e il loro sugo, una macinata di pepe e l'insalata a parte."
+      ]
+    },
+    "aligot-casher": {
+      "title": "Aligot kasher completo con funghi e verdure arrosto",
+      "steps": [
+        "Sbucciare le patate, tagliarle a grossi pezzi e cuocerle 25 minuti in una pentola di acqua fredda salata con l'alloro, finché si schiacciano facilmente.",
+        "Preriscaldare il forno a 220 °C. Tagliare carote e pastinache a bastoncini, cipolle e scalogno a spicchi, condirli con metà dell'olio d'oliva, timo, rosmarino, sale e pepe e arrostirli 30 minuti. Nel frattempo saltare gli champignon affettati 10 minuti nell'olio rimasto con uno spicchio d'aglio tritato.",
+        "Lavare e asciugare l'insalata. Sbattere la senape con il succo di limone, il sale, il pepe e l'olio di semi di girasole, poi unire l'erba cipollina e il prezzemolo tritati.",
+        "Scolare le patate, eliminare l'alloro e passarle allo schiacciapatate nella pentola. A fuoco basso incorporare il burro, la panna fresca calda e l'aglio schiacciato fino a ottenere un purè liscissimo.",
+        "Aggiungere la tomme fresca dell'Aubrac a fettine sottili, sempre a fuoco basso, e lavorare con energia con un cucchiaio di legno per 8-10 minuti, sollevando l'aligot, finché fila in un lungo nastro elastico. Scegliere tomme, burro e panna fresca con certificazione kasher.",
+        "Condire l'insalata con la vinaigrette. Servire subito l'aligot con i funghi e le verdure arrosto e una macinata di pepe. Scegliere senape e olio con certificazione kasher."
+      ]
+    },
+    "cassoulet-complet": {
+      "title": "Cassoulet tradizionale completo",
+      "steps": [
+        "Salare e pepare le cosce d'anatra, la coppa e la pancetta fresca di maiale a grossi cubi. Rosolarle in più riprese con la salsiccia nel grasso d'anatra in una grande casseruola, poi saltare la pancetta a dadini. Tenere da parte le carni.",
+        "Sbucciare la cipolla e steccarla con i chiodi di garofano. Affettare finemente il sedano, tagliare le carote a rondelle e schiacciare l'aglio. Legare un mazzetto con l'alloro, il timo e i gambi del prezzemolo. Rosolare carote, sedano e aglio per 5 minuti nel grasso rimasto nella casseruola, poi unire i pomodori a dadini e il concentrato di pomodoro.",
+        "Aggiungere la cotenna di maiale a listarelle. Rimettere tutte le carni con il mazzetto e la cipolla steccata, versare il dado sciolto in 750 ml di acqua calda e far sobbollire coperto per 1 ora.",
+        "Togliere il mazzetto e la cipolla steccata. Scolare e sciacquare i fagioli bianchi, mescolarli delicatamente alle carni e al fondo, far sobbollire 15 minuti a fuoco basso, poi assaggiare e regolare di sale e pepe.",
+        "Preriscaldare il forno a 160 °C. Versare tutto in una grande teglia di coccio con le carni nascoste sotto i fagioli, cospargere di pangrattato e infornare per 1 ora e 30. Affondare la crosta 2 o 3 volte con il dorso di un cucchiaio perché assorba il sugo.",
+        "Lasciare riposare 10 minuti fuori dal forno, cospargere con le foglie di prezzemolo tritate e servire ben caldo nella teglia, con una macinata di pepe."
+      ]
+    },
+    "cassoulet-halal": {
+      "title": "Cassoulet halal completo con anatra e agnello",
+      "steps": [
+        "Scegliere carni e grasso tutti halal. Salare e pepare le cosce d'anatra e la spalla d'agnello a grossi cubi. Rosolarle in più riprese con le salsicce di pollame nel grasso d'anatra in una grande casseruola, poi saltare il tacchino affumicato a dadini. Tenere da parte le carni.",
+        "Sbucciare la cipolla e steccarla con i chiodi di garofano. Affettare finemente il sedano, tagliare le carote a rondelle e schiacciare l'aglio. Legare un mazzetto con l'alloro, il timo e i gambi del prezzemolo. Rosolare carote, sedano e aglio per 5 minuti nel grasso rimasto nella casseruola, poi unire i pomodori a dadini e il concentrato di pomodoro.",
+        "Rimettere tutte le carni con il mazzetto e la cipolla steccata, versare il dado halal sciolto in 750 ml di acqua calda e il succo di limone, poi far sobbollire coperto per 1 ora.",
+        "Togliere il mazzetto e la cipolla steccata. Scolare e sciacquare i fagioli bianchi, mescolarli delicatamente alle carni e al fondo, far sobbollire 15 minuti a fuoco basso, poi assaggiare e regolare di sale e pepe.",
+        "Preriscaldare il forno a 160 °C. Versare tutto in una grande teglia di coccio con le carni nascoste sotto i fagioli, cospargere di pangrattato e infornare per 1 ora e 30. Affondare la crosta 2 o 3 volte con il dorso di un cucchiaio perché assorba il sugo.",
+        "Lasciare riposare 10 minuti fuori dal forno, cospargere con le foglie di prezzemolo tritate e servire ben caldo nella teglia, con una macinata di pepe."
+      ]
+    },
+    "cassoulet-casher": {
+      "title": "Cassoulet kasher completo con anatra e manzo",
+      "steps": [
+        "Scegliere carni, grasso, dado, fagioli, concentrato e pangrattato con certificazione kasher. Condire con sale, pepe e paprica le cosce d'anatra e il cappello del prete a grossi cubi. Rosolarli in più riprese con le salsicce di pollame nel grasso d'anatra in una grande casseruola, poi saltare il tacchino affumicato a dadini. Tenere da parte le carni.",
+        "Sbucciare la cipolla e steccarla con i chiodi di garofano. Affettare finemente il sedano, tagliare le carote a rondelle e schiacciare l'aglio. Legare un mazzetto con l'alloro, il timo e i gambi del prezzemolo. Rosolare carote, sedano e aglio per 5 minuti nel grasso rimasto nella casseruola, poi unire i pomodori a dadini e il concentrato di pomodoro.",
+        "Rimettere tutte le carni con il mazzetto e la cipolla steccata, versare il dado sciolto in 850 ml di acqua calda e far sobbollire coperto per 1 ora e 30, finché il manzo è tenero.",
+        "Togliere il mazzetto e la cipolla steccata. Scolare e sciacquare i fagioli bianchi, mescolarli delicatamente alle carni e al fondo, far sobbollire 15 minuti a fuoco basso, poi assaggiare e regolare di sale e pepe.",
+        "Preriscaldare il forno a 160 °C. Versare tutto in una grande teglia di coccio con le carni nascoste sotto i fagioli, cospargere di pangrattato e infornare per 1 ora e 30. Affondare la crosta 2 o 3 volte con il dorso di un cucchiaio perché assorba il sugo.",
+        "Lasciare riposare 10 minuti fuori dal forno, cospargere con le foglie di prezzemolo tritate e servire ben caldo nella teglia, con una macinata di pepe."
+      ]
+    },
+    "couscous-royal": {
+      "title": "Cuscus reale completo",
+      "steps": [
+        "Scegliere le carni, merguez comprese, halal o kasher secondo le necessità. Affettare le cipolle e l'aglio, tagliare a dadini il pomodoro, a grossi pezzi carote, rape, zucchine e zucca e a tocchetti il sedano.",
+        "In una grande pentola rosolare per 10 minuti l'agnello a grossi cubi e il pollo in 3 cucchiai d'olio d'oliva con cipolle, aglio, ras el hanout, curcuma, zenzero, sale e pepe.",
+        "Unire il pomodoro, il concentrato di pomodoro, il sedano e il mazzetto di coriandolo legato, coprire con 1,5 l d'acqua e far sobbollire coperto per 45 minuti.",
+        "Aggiungere carote e rape e cuocere 10 minuti, poi zucchine, zucca e ceci scolati, e cuocere ancora 20 minuti a fuoco basso.",
+        "Mescolare il manzo macinato con l'uovo, il prezzemolo tritato, il cumino, la paprica, sale e pepe, formare delle polpette e rosolarle in 1 cucchiaio d'olio con le merguez, in padella o sulla griglia, fino a cottura completa.",
+        "Versare sulla semola pari volume d'acqua bollente salata con 2 cucchiai d'olio d'oliva, coprire 5 minuti e sgranare. Far rinvenire l'uvetta in un po' di brodo e servire semola, verdure e carni con la harissa stemperata in un mestolo di brodo."
+      ]
+    },
+    "pierrade-complete": {
+      "title": "Pierrade completa con tre carni e tre salse",
+      "steps": [
+        "Scegliere carni, senape, capperi e cetriolini halal o kasher secondo le necessità. Affettare sottilissimi l'entrecôte, il pollo e il petto d'anatra privato del grasso, disporli separati nei piatti, cospargere di timo e pepe e tenere in frigo.",
+        "Lessare le patate 20 minuti in acqua salata e tagliarle a metà. Affettare i funghi, la zucchina, il peperone e la cipolla rossa, lavare i pomodorini e l'insalata, poi condire le verdure con 1 cucchiaio d'olio d'oliva.",
+        "Salsa all'aglio: sbattere il tuorlo con la senape, l'aglio schiacciato e un pizzico di sale, poi versare a filo l'olio di semi di girasole continuando a sbattere fino a montarla. Unire metà del succo di limone e tenere in frigo.",
+        "Salsa verde: tritare prezzemolo, erba cipollina, scalogno e capperi e mescolarli con 3 cucchiai d'olio d'oliva, un quarto del succo di limone, sale e pepe.",
+        "Salsa rossa: mescolare il concentrato di pomodoro con il miele, la paprica, il peperoncino di Espelette, il resto del succo di limone, 4 cucchiai d'acqua e un pizzico di sale.",
+        "Scaldare bene la pietra al centro della tavola. Scottare le carni 1 o 2 minuti per lato, cuocendo il pollo fino al cuore, e le verdure e le patate per qualche minuto. Salare appena tolte dalla pietra e servire con le tre salse, i cetriolini e l'insalata."
+      ]
     }
   },
   "ingredients": {
@@ -8782,6 +9098,35 @@
     "nopal": "Nopal",
     "kinako": "Kinako (farina di soia tostata)",
     "marsala": "Marsala",
-    "porto": "Porto"
+    "porto": "Porto",
+    "dinde-jambon": "Prosciutto di tacchino",
+    "boeuf-seche": "Bresaola di manzo",
+    "rosette": "Rosette (salame di maiale)",
+    "oignon-vinaigre": "Cipolline sott'aceto",
+    "dinde-fumee": "Tacchino affumicato a cubetti",
+    "saucisse-volaille": "Salsicce di pollame",
+    "os-moelle": "Ossa di manzo con midollo",
+    "tomme-fraiche": "Formaggio tomme fresco dell'Aubrac",
+    "creme-soja": "Panna di soia",
+    "creme-avoine": "Panna di avena",
+    "margarine-vegetale": "Margarina vegetale",
+    "lait-sans-lactose": "Latte senza lattosio",
+    "creme-sans-lactose": "Panna senza lattosio",
+    "fromage-vegetal": "Formaggio vegetale grattugiato",
+    "yaourt-soja": "Yogurt di soia",
+    "proteines-soja-texturees": "Granulare di soia",
+    "seitan": "Seitan",
+    "saucisse-vegetale": "Salsicce vegetali",
+    "pates-sans-gluten": "Pasta senza glutine",
+    "farine-sans-gluten": "Mix di farine senza glutine",
+    "chapelure-sans-gluten": "Pangrattato senza glutine",
+    "pain-sans-gluten": "Pane senza glutine",
+    "bouillon-legumes": "Brodo vegetale",
+    "jus-raisin": "Succo d'uva",
+    "boisson-riz": "Bevanda di riso",
+    "compote-pommes": "Purea di mele senza zuccheri aggiunti",
+    "levure-nutritionnelle": "Lievito alimentare in scaglie",
+    "couenne-porc": "Cotenna di maiale",
+    "merguez-boeuf": "Merguez di puro manzo"
   }
 }

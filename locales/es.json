@@ -1548,6 +1548,7 @@
       "sans-lactose": "Sin lactosa",
       "sans-porc": "Sin cerdo",
       "halal-possible": "Halal posible",
+      "casher-possible": "Kosher posible",
       "sans-fruits-a-coque": "Sin frutos secos",
       "sans-cuisson": "Sin cocción",
       "four": "Al horno",
@@ -1767,6 +1768,12 @@
       "mesRepas": "Mis comidas"
     },
     "recipe": {
+      "version": {
+        "label": "Versión de la receta",
+        "classique": "Clásica",
+        "halal": "Halal",
+        "casher": "Kosher"
+      },
       "stepsOffline": "Los pasos de esta receta aún no están en su teléfono. Conéctese a Internet y vuelva a intentarlo.",
       "minutes": "{{n}} min",
       "difficulty": {
@@ -8028,7 +8035,35 @@
         "title": "Sustituir: {{name}}",
         "text": "Equivalencias habituales, cantidad recalculada para esta receta.",
         "ratio": "{{pct}} % de la cantidad",
-        "reset": "Volver a: {{name}}"
+        "reset": "Volver a: {{name}}",
+        "group": "Sustituir por",
+        "vegetal": "Vegetal",
+        "sansAlcool": "Sin alcohol",
+        "moinsCher": "Más barato",
+        "plusLeger": "Más ligero"
+      },
+      "qualites": {
+        "title": "Elegir una calidad",
+        "a11y": "Elegir una calidad: {{name}}",
+        "aide": "Toque esta insignia para elegir una calidad o un equivalente.",
+        "bio": "Ecológico",
+        "local": "Local y de temporada",
+        "plein-air": "Campero",
+        "label-rouge": "Label Rouge",
+        "aop": "DOP",
+        "igp": "IGP",
+        "peche-durable": "Pesca sostenible",
+        "equitable": "Comercio justo",
+        "halal": "Halal",
+        "casher": "Kosher",
+        "complet": "Integral",
+        "vierge-extra": "Virgen extra",
+        "non-traite": "Sin tratar",
+        "sans-nitrite": "Sin nitritos añadidos",
+        "allege": "Bajo en grasa",
+        "sans-sel": "Sin sal añadida",
+        "sans-sucres": "Sin azúcares añadidos",
+        "surgele": "Congelado"
       },
       "carnets": {
         "button": "Colecciones",

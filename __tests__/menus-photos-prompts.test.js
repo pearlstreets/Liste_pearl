@@ -24,10 +24,10 @@ beforeAll(() => {
   parId = new Map(prompts.map((p) => [p.id, p]));
 });
 
-test('liste de travail : 546 recettes écrites à la main sans photo, tout le catalogue généré, 605 ingrédients', () => {
-  expect(recettes.filter((r) => r.source === 'main')).toHaveLength(546);
+test('liste de travail : 575 recettes écrites à la main sans photo, tout le catalogue généré, 634 ingrédients', () => {
+  expect(recettes.filter((r) => r.source === 'main')).toHaveLength(575);
   expect(recettes.filter((r) => r.source === 'gen').length).toBe(donnees.charger().core.alive);
-  expect(ingredients).toHaveLength(605);
+  expect(ingredients).toHaveLength(634);
   expect(prompts).toHaveLength(recettes.length + ingredients.length);
 });
 

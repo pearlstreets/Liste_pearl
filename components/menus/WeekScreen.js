@@ -88,6 +88,7 @@ import { useAntiGaspi, AntiGaspiFeuille } from './gouts/AntiGaspi';
 import { raisonsRepas, refuserRecette, effacerRefus } from './gouts/api';
 import { ligneRaisons } from './gouts/logique';
 import { dureeTexte } from '../../lib/menus/duree';
+import { uneParPlat } from '../../lib/menus/variantes';
 
 // Écran d'attente de la composition : affiché au moins ce temps (plancher court), pour ne pas clignoter.
 const WAIT_MIN_MS = 300;
@@ -1640,7 +1641,7 @@ function EcranSemaine({
                   cooked: m.cooked,
                   ingredients,
                   // liste fermée (le moteur ne parcourt pas l'index des recettes générées)
-                  recettes: Array.isArray(m.recipes) ? m.recipes : [],
+                  recettes: uneParPlat(m.recipes, m.profile && m.profile.diets),
                 }}
                 recipeById={recipeById}
                 texts={texts}

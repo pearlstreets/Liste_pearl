@@ -1548,6 +1548,7 @@
       "sans-lactose": "Laktosfritt",
       "sans-porc": "Utan fläsk",
       "halal-possible": "Halal möjligt",
+      "casher-possible": "Kosher möjligt",
       "sans-fruits-a-coque": "Nötfritt",
       "sans-cuisson": "Ingen tillagning",
       "four": "Ugn",
@@ -1767,6 +1768,12 @@
       "mesRepas": "Mina måltider"
     },
     "recipe": {
+      "version": {
+        "label": "Receptets version",
+        "classique": "Klassisk",
+        "halal": "Halal",
+        "casher": "Kosher"
+      },
       "stepsOffline": "Stegen i det här receptet finns inte på er telefon ännu. Anslut till internet och försök sedan igen.",
       "minutes": "{{n}} min",
       "difficulty": {
@@ -8026,7 +8033,35 @@
         "title": "Ersätt: {{name}}",
         "text": "Vanliga alternativ, mängden omräknad för det här receptet.",
         "ratio": "{{pct}} % av mängden",
-        "reset": "Tillbaka till: {{name}}"
+        "reset": "Tillbaka till: {{name}}",
+        "group": "Ersätt med",
+        "vegetal": "Växtbaserat",
+        "sansAlcool": "Alkoholfritt",
+        "moinsCher": "Billigare",
+        "plusLeger": "Lättare"
+      },
+      "qualites": {
+        "title": "Välj en kvalitet",
+        "a11y": "Välj en kvalitet: {{name}}",
+        "aide": "Tryck på symbolen för att välja en kvalitet eller ett alternativ.",
+        "bio": "Ekologisk",
+        "local": "Lokalt och i säsong",
+        "plein-air": "Frigående",
+        "label-rouge": "Label Rouge",
+        "aop": "SUB",
+        "igp": "SGB",
+        "peche-durable": "Hållbart fiske",
+        "equitable": "Rättvis handel",
+        "halal": "Halal",
+        "casher": "Kosher",
+        "complet": "Fullkorn",
+        "vierge-extra": "Extra jungfru",
+        "non-traite": "Obehandlad",
+        "sans-nitrite": "Utan tillsatt nitrit",
+        "allege": "Lättvariant",
+        "sans-sel": "Utan tillsatt salt",
+        "sans-sucres": "Utan tillsatt socker",
+        "surgele": "Fryst"
       },
       "carnets": {
         "button": "Samlingar",

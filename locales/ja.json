@@ -1548,6 +1548,7 @@
       "sans-lactose": "乳糖不使用",
       "sans-porc": "豚肉なし",
       "halal-possible": "ハラール対応可能",
+      "casher-possible": "コーシャ対応可能",
       "sans-fruits-a-coque": "ナッツ不使用",
       "sans-cuisson": "加熱不要",
       "four": "オーブン使用",
@@ -1767,6 +1768,12 @@
       "mesRepas": "私の食事"
     },
     "recipe": {
+      "version": {
+        "label": "レシピのバージョン",
+        "classique": "クラシック",
+        "halal": "ハラール",
+        "casher": "コーシャ"
+      },
       "stepsOffline": "このレシピの手順はまだお使いの端末にありません。インターネットに接続してから、もう一度お試しください。",
       "minutes": "{{n}}分",
       "difficulty": {
@@ -8026,7 +8033,35 @@
         "title": "置き換え：{{name}}",
         "text": "よく使われる代用品です。このレシピの分量を再計算します。",
         "ratio": "分量の{{pct}}%",
-        "reset": "元に戻す：{{name}}"
+        "reset": "元に戻す：{{name}}",
+        "group": "代わりの材料",
+        "vegetal": "植物性",
+        "sansAlcool": "ノンアルコール",
+        "moinsCher": "より安い",
+        "plusLeger": "より軽め"
+      },
+      "qualites": {
+        "title": "品質を選ぶ",
+        "a11y": "品質を選ぶ：{{name}}",
+        "aide": "このマークをタップすると、品質や代わりの材料を選べます。",
+        "bio": "オーガニック",
+        "local": "地元産・旬",
+        "plein-air": "放し飼い",
+        "label-rouge": "ラベル・ルージュ",
+        "aop": "AOP",
+        "igp": "IGP",
+        "peche-durable": "持続可能な漁業",
+        "equitable": "フェアトレード",
+        "halal": "ハラール",
+        "casher": "コーシャ",
+        "complet": "全粒",
+        "vierge-extra": "エクストラバージン",
+        "non-traite": "防かび剤不使用",
+        "sans-nitrite": "亜硝酸塩無添加",
+        "allege": "低脂肪",
+        "sans-sel": "食塩無添加",
+        "sans-sucres": "砂糖無添加",
+        "surgele": "冷凍"
       },
       "carnets": {
         "button": "コレクション",

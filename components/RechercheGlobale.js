@@ -36,6 +36,7 @@ import { EXERCISES } from '../lib/menus/muscuExercises';
 import { getRecipes, getRecipeIndex, getTexts, preloadMenusData } from '../lib/menus/recipes';
 import { searchRecipes } from '../lib/menus/search';
 import { searchCatalog, buildSearchIndex, resultRecipes } from '../lib/menus/searchIndex';
+import { loadProfile } from '../lib/menus/storage';
 import { OUVRIR_SEGMENT } from '../lib/menus/suivi';
 import {
   DELAI_ANTI_REBOND_MS,
@@ -71,11 +72,12 @@ const ICONES = {
 };
 
 /** Recettes qui correspondent : catalogue complet une fois l'index prêt, sinon recettes écrites à la main. */
-function chercherRecettes(requete, lang, indexPret, limite) {
+function chercherRecettes(requete, lang, indexPret, limite, diets) {
   try {
     const texts = getTexts(lang);
     const opts = {
       query: requete,
+      diets,
       filters: {},
       titleOf: (r) => texts.recipeTitle(r.id),
       ingredientNameOf: (k) => texts.ingredientName(k),
@@ -121,6 +123,7 @@ export default function RechercheGlobale({ visible, onClose, onAjouter }) {
   const [limite, setLimite] = useState(TRANCHE); // résultats montrés dans « Voir tout »
   const [ajoutes, setAjoutes] = useState({}); // nom de l'article -> true
   const [indexPret, setIndexPret] = useState(false);
+  const [diets, setDiets] = useState([]); // régimes du profil : version des grands classiques à montrer
   const champ = useRef(null);
   const defile = useRef(null);
   const hauteurTranche = useRef(0);
@@ -134,6 +137,9 @@ export default function RechercheGlobale({ visible, onClose, onAjouter }) {
     setSection(null);
     setAjoutes({});
     chargerRecents().then((l) => vivant && setRecents(l));
+    loadProfile()
+      .then((p) => vivant && setDiets(p.diets))
+      .catch(() => {});
     const maj = (data) => {
       if (vivant && Array.isArray(data) && data.length) setBoutiques(data);
     };
@@ -189,7 +195,7 @@ export default function RechercheGlobale({ visible, onClose, onAjouter }) {
         if (corrige && corrige !== dq) produits = chercherArticles(boutiques, corrige);
       } catch {}
     }
-    const recettes = chercherRecettes(dq, lang, indexPret, TRANCHE);
+    const recettes = chercherRecettes(dq, lang, indexPret, TRANCHE, diets);
     const tout = {
       produits,
       boutiques: chercherBoutiques(boutiques, dq),
@@ -206,15 +212,15 @@ export default function RechercheGlobale({ visible, onClose, onAjouter }) {
       tout,
       totalRecettes: recettes.total,
     };
-  }, [dq, boutiques, lang, indexPret, t]);
+  }, [dq, boutiques, lang, indexPret, diets, t]);
 
   // Recettes au-delà de la première tranche : relues seulement dans « Voir tout ».
   const recettesSuite = useMemo(
     () =>
       section === 'recettes' && dq && limite > TRANCHE
-        ? chercherRecettes(dq, lang, indexPret, limite).liste
+        ? chercherRecettes(dq, lang, indexPret, limite, diets).liste
         : null,
-    [section, dq, limite, lang, indexPret]
+    [section, dq, limite, lang, indexPret, diets]
   );
   const listeSection = section && dq ? recettesSuite || resultats.tout[section] || [] : [];
   const totalSection = section === 'recettes' ? resultats.totalRecettes || 0 : listeSection.length;

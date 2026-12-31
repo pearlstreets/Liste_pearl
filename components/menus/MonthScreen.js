@@ -160,7 +160,8 @@ export const AddToWeekSheet = memo(function AddToWeekSheet({ recipe, onClose, on
 /** Choix libre d'une recette précise (recherche) pour un repas : plein écran, le clavier ne masque rien. */
 function RecipePicker({ onPick, onClose }) {
   const t = useT();
-  const { recipeById, recipes, texts, ingredients, lang, favorites } = useMenus();
+  const { recipeById, recipes, texts, ingredients, lang, favorites, profile } = useMenus();
+  const diets = profile && profile.diets;
   const [q, setQ] = useState('');
   const [dq, setDq] = useState('');
   useEffect(() => {
@@ -189,6 +190,7 @@ function RecipePicker({ onPick, onClose }) {
     const opts = {
       query: dq,
       filters: {},
+      diets,
       titleOf: (r) => texts.recipeTitle(r.id),
       ingredientNameOf: (k) => texts.ingredientName(k),
     };
@@ -207,7 +209,7 @@ function RecipePicker({ onPick, onClose }) {
     } catch {
       return [];
     }
-  }, [dq, favorites, recipeById, recipes, texts, useCat, tl]);
+  }, [dq, favorites, recipeById, recipes, texts, useCat, tl, diets]);
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: T.bg, zIndex: 60 }]}>
       <View style={s.head}>

@@ -8175,6 +8175,322 @@
         "Abrir a romã e desgranar sobre uma tigela para recolher os grãos.",
         "Dispor a fruta num prato, espalhar a romã, regar com mel e deixar 10 minutos no frigorífico."
       ]
+    },
+    "raclette-complete": {
+      "title": "Raclette tradicional completa",
+      "steps": [
+        "Lavar as batatas sem as descascar, colocá-las numa panela grande com água fria e o sal e cozê-las 25 minutos a partir da fervura, até a ponta de uma faca entrar sem resistência.",
+        "Cortar o queijo em fatias de 5 mm. Dispor numa travessa grande o fiambre e o presunto enrolados, a rosette e a carne de vaca curada em fatias finas.",
+        "Cortar a cebola e os cogumelos em fatias finas e os tomates às rodelas; picar o cebolinho e a salsa. Escorrer os pepininhos e as cebolinhas em vinagre.",
+        "Temperar a alface com o azeite, o sumo de limão e um pouco de pimenta. Pré-aquecer o aparelho de raclette 10 minutos e manter as batatas quentes num pano.",
+        "À mesa, pôr uma fatia de queijo em cada frigideirinha com um pouco de cebola, cogumelos ou tomate e deixar derreter 3 a 5 minutos sob o grelhador, até o queijo borbulhar.",
+        "Abrir as batatas ao meio, deitar por cima o queijo derretido, polvilhar com as ervas e pimenta e saborear com os enchidos, os pepininhos, as cebolinhas e a alface."
+      ]
+    },
+    "raclette-halal": {
+      "title": "Raclette halal com fiambre de peru e carne de vaca curada",
+      "steps": [
+        "Lavar as batatas sem as descascar, colocá-las numa panela grande com água fria e o sal e cozê-las 25 minutos a partir da fervura, até a ponta de uma faca entrar sem resistência.",
+        "Cortar o queijo em fatias de 5 mm. Dispor numa travessa grande o fiambre de peru halal enrolado e a carne de vaca curada halal em fatias finas. Escolher um queijo para raclette sem coalho animal não halal.",
+        "Cortar a cebola e os cogumelos em fatias finas e os tomates às rodelas; picar o cebolinho e a salsa. Escorrer os pepininhos e as cebolinhas em vinagre.",
+        "Temperar a alface com o azeite, o sumo de limão e um pouco de pimenta. Pré-aquecer o aparelho de raclette 10 minutos e manter as batatas quentes num pano.",
+        "À mesa, pôr uma fatia de queijo em cada frigideirinha com um pouco de cebola, cogumelos ou tomate e deixar derreter 3 a 5 minutos sob o grelhador, até o queijo borbulhar.",
+        "Abrir as batatas ao meio, deitar por cima o queijo derretido, polvilhar com as ervas e pimenta e saborear com o fiambre de peru, a carne curada, os pepininhos, as cebolinhas e a alface."
+      ]
+    },
+    "raclette-casher": {
+      "title": "Raclette kosher com legumes salteados e ovos",
+      "steps": [
+        "Lavar as batatas sem as descascar, colocá-las numa panela grande com água fria e o sal e cozê-las 25 minutos a partir da fervura, até a ponta de uma faca entrar sem resistência.",
+        "Cortar o queijo para raclette com certificação kosher em fatias de 5 mm. Cozer os ovos 10 minutos em água a ferver, passá-los por água fria, descascá-los e cortá-los em quartos.",
+        "Cortar os pimentos em tiras, as curgetes às rodelas e os cogumelos em lâminas e alourá-los 10 minutos na frigideira com duas colheres do azeite.",
+        "Cortar a cebola roxa em fatias finas e os tomates às rodelas, picar o cebolinho e a salsa e escorrer os pepininhos e as cebolinhas em vinagre, escolhidos com selo kosher.",
+        "Temperar a alface com o azeite, o sumo de limão e um pouco de pimenta. Pré-aquecer o aparelho de raclette 10 minutos e manter as batatas quentes num pano.",
+        "À mesa, derreter uma fatia de queijo por frigideirinha 3 a 5 minutos sob o grelhador. Abrir as batatas, deitar o queijo por cima, polvilhar com as ervas e pimenta e saborear com os legumes, os ovos, os picles e a alface."
+      ]
+    },
+    "tartiflette-complete": {
+      "title": "Tartiflette tradicional completa",
+      "steps": [
+        "Colocar as batatas com casca numa panela com água fria, o sal e as folhas de louro, levar à fervura e cozer 15 minutos: devem ficar ainda um pouco firmes. Escorrer, descascar e cortar em rodelas grossas.",
+        "Derreter a manteiga numa frigideira grande e saltear o bacon em cubos com as cebolas e as chalotas fatiadas 10 minutos. No fim, juntar um dente de alho picado.",
+        "Refrescar com o vinho branco, juntar o tomilho e deixar reduzir quase por completo. Temperar com pimenta e noz-moscada ralada.",
+        "Pré-aquecer o forno a 200 °C. Esfregar um tabuleiro grande com o segundo dente de alho, alternar as batatas e o refogado, deitar as natas frescas e pousar por cima o reblochon cortado ao meio na horizontal, com a casca para cima.",
+        "Levar ao forno 25 minutos a 200 °C, até o queijo derreter, a casca ficar dourada e as natas borbulharem nas bordas. Deixar repousar 5 minutos antes de servir.",
+        "Bater a mostarda, o vinagre, o óleo de girassol, um pouco de sal e pimenta, temperar a alface com o cebolinho picado e servir a tartiflette bem quente com os pepininhos."
+      ]
+    },
+    "tartiflette-halal": {
+      "title": "Tartiflette halal com peru fumado",
+      "steps": [
+        "Colocar as batatas com casca numa panela com água fria, o sal e as folhas de louro, levar à fervura e cozer 15 minutos: devem ficar ainda um pouco firmes. Escorrer, descascar e cortar em rodelas grossas.",
+        "Derreter a manteiga numa frigideira grande e saltear o peru fumado halal com as cebolas e as chalotas fatiadas 10 minutos. No fim, juntar um dente de alho picado.",
+        "Dissolver o meio cubo de caldo halal em 100 ml de água quente, deitar na frigideira com o sumo de meio limão e o tomilho e deixar reduzir quase por completo. Temperar com pimenta e noz-moscada ralada.",
+        "Pré-aquecer o forno a 200 °C. Esfregar um tabuleiro grande com o segundo dente de alho, alternar as batatas e o refogado, deitar as natas frescas e pousar por cima o reblochon cortado ao meio, com a casca para cima, escolhido sem coalho animal não halal.",
+        "Levar ao forno 25 minutos a 200 °C, até o queijo derreter, a casca ficar dourada e as natas borbulharem nas bordas. Deixar repousar 5 minutos antes de servir.",
+        "Bater a mostarda halal, o sumo da outra metade do limão, o óleo de girassol, um pouco de sal e pimenta, temperar a alface com o cebolinho picado e servir a tartiflette bem quente com os pepininhos."
+      ]
+    },
+    "tartiflette-casher": {
+      "title": "Tartiflette casher com cogumelos e alho-francês",
+      "steps": [
+        "Colocar as batatas com casca numa panela com água fria, o sal e as folhas de louro, levar à fervura e cozer 15 minutos: devem ficar ainda um pouco firmes. Escorrer, descascar e cortar em rodelas grossas.",
+        "Lavar bem os alhos-franceses e fatiá-los. Derreter a manteiga casher numa frigideira grande, refogar as cebolas, as chalotas e o alho-francês 7 minutos e depois os cogumelos laminados 8 minutos. Juntar um dente de alho picado e a salsa picada.",
+        "Refrescar com o vinho branco casher, juntar o tomilho e deixar reduzir quase por completo. Salgar ligeiramente, temperar com pimenta e ralar noz-moscada.",
+        "Pré-aquecer o forno a 200 °C. Esfregar um tabuleiro grande com o segundo dente de alho, alternar as batatas e os legumes, deitar as natas frescas casher e pousar por cima o reblochon com certificação casher cortado ao meio, com a casca para cima.",
+        "Levar ao forno 25 minutos a 200 °C, até o queijo derreter, a casca ficar dourada e as natas borbulharem nas bordas. Deixar repousar 5 minutos antes de servir.",
+        "Bater a mostarda, o vinagre e o óleo de girassol com um pouco de sal e pimenta, temperar a alface bem lavada com o cebolinho picado e servir com os pepininhos, escolhendo mostarda, vinagre e pepininhos com selo casher."
+      ]
+    },
+    "quiche-lorraine-halal": {
+      "title": "Quiche lorraine halal com peru fumado",
+      "steps": [
+        "Pré-aquecer o forno a 180 °C. Untar uma forma com manteiga, estender a massa quebrada halal na bancada enfarinhada, forrar a forma, picar o fundo e pré-cozer 10 minutos.",
+        "Alourar o peru fumado halal 5 minutos numa frigideira com o resto da manteiga e escorrer em papel de cozinha.",
+        "Numa tigela, bater os ovos com as natas frescas e o leite e temperar com noz-moscada, sal e pimenta.",
+        "Espalhar o peru sobre a base pré-cozida e deitar com cuidado o creme até à borda.",
+        "Levar ao forno 35 minutos, até a quiche ficar fofa e dourada e o centro firme. Deixar amornar 5 minutos antes de cortar.",
+        "Picar a chalota, misturar com a mostarda halal, o sumo de limão, o óleo de girassol, um pouco de sal e pimenta e temperar a alface com o cebolinho picado. Servir com a quiche."
+      ]
+    },
+    "quiche-lorraine-casher": {
+      "title": "Quiche lorraine casher com alho-francês e cogumelos",
+      "steps": [
+        "Escolher massa quebrada, manteiga, leite, natas e gruyère com selo casher. Pré-aquecer o forno a 180 °C, untar uma forma, estender a massa na bancada enfarinhada, forrar, picar o fundo e pré-cozer 10 minutos.",
+        "Lavar bem os alhos-franceses, fatiá-los com as chalotas e refogar 12 minutos em lume brando em metade da manteiga.",
+        "Noutra frigideira, alourar os cogumelos laminados 8 minutos com o resto da manteiga, o alho picado e o tomilho e juntar a salsa picada.",
+        "Numa tigela, bater os ovos com as natas frescas e o leite e temperar com noz-moscada, sal e pimenta.",
+        "Espalhar o alho-francês e os cogumelos sobre a base, polvilhar com gruyère ralado, deitar o creme e levar ao forno 35 minutos, até dourar e firmar no centro.",
+        "Bater a mostarda, o vinagre e o óleo de girassol com selo casher com um pouco de sal e pimenta, temperar a alface bem lavada com o cebolinho picado e servir com a quiche morna."
+      ]
+    },
+    "choucroute-complete": {
+      "title": "Chucrute alsaciano tradicional com carnes",
+      "steps": [
+        "Demolhar a carne de porco salgada e o joelho 1 hora em água fria. Entretanto, passar o chucrute cru duas vezes por água e espremer, fatiar as cebolas, esmagar o alho e descascar as batatas.",
+        "Num tacho grande, derreter a banha e refogar 10 minutos os cubos de bacon com as cebolas e o alho, sem os alourar demasiado.",
+        "Juntar metade do chucrute, o zimbro, os cravinhos, o louro, o tomilho, a alcaravia, os coentros e a pimenta, depois o joelho, a carne salgada e a entremeada. Cobrir com o resto, deitar o vinho branco e o caldo dissolvido em 200 ml de água e cozinhar tapado 1 h 30.",
+        "Enterrar as batatas e as salsichas fumadas no chucrute, tapar e cozinhar mais 30 minutos.",
+        "Escalfar as salsichas frescas 20 minutos em água quase a ferver, sem deixar ferver para não rebentarem.",
+        "Dispor o chucrute em cúpula numa travessa grande quente, colocar à volta as carnes, as salsichas e as batatas, provar e salgar só se necessário. Servir com a mostarda e o rábano picante."
+      ]
+    },
+    "choucroute-halal": {
+      "title": "Chucrute halal completo com carnes",
+      "steps": [
+        "Passar o chucrute cru duas vezes por água fria, escorrer e espremer com as mãos. Fatiar as cebolas, esmagar o alho e descascar as batatas.",
+        "Escolher carne de vaca, frango, peru fumado, salsichas de aves, caldo e mostarda com certificação halal. Aquecer o óleo de girassol num tacho, alourar 10 minutos as coxas de frango e a carne em pedaços grandes, reservar no frigorífico e amaciar as cebolas e o alho 5 minutos.",
+        "Juntar metade do chucrute, a maçã em cubos, o zimbro, os cravinhos, o louro, o tomilho, a alcaravia, os coentros, a pimenta e a carne de vaca. Cobrir com o resto, deitar os cubos de caldo dissolvidos em 500 ml de água e o sumo de limão e cozinhar tapado 1 h 15.",
+        "Enterrar as coxas de frango no chucrute, colocar por cima as batatas e o peru fumado, tapar e cozinhar mais 45 minutos.",
+        "Escalfar as salsichas de aves 20 minutos numa panela com água quase a ferver, sem deixar ferver para não rebentarem.",
+        "Dispor o chucrute em cúpula numa travessa grande quente, colocar à volta as carnes, as salsichas de aves e as batatas, provar e salgar só se necessário. Servir com a mostarda e o rábano picante."
+      ]
+    },
+    "choucroute-casher": {
+      "title": "Chucrute kosher completo com carnes",
+      "steps": [
+        "Passar o chucrute cru duas vezes por água fria, escorrer e espremer com as mãos. Fatiar as cebolas, esmagar o alho e descascar as batatas.",
+        "Escolher carne de vaca, pastrami, peru fumado, salsichas de aves, gordura de pato, vinho, caldo e mostarda com selo kosher. Num tacho, alourar 10 minutos a pá em pedaços grandes na gordura, reservar e amaciar as cebolas e o alho 5 minutos.",
+        "Juntar metade do chucrute, o zimbro, os cravinhos, o louro, o tomilho, a alcaravia, os coentros, a pimenta e a carne de vaca. Cobrir com o resto, deitar o vinho branco e o caldo dissolvido em 200 ml de água e cozinhar tapado 1 h 30.",
+        "Colocar as batatas e o peru fumado sobre o chucrute, tapar e cozinhar 20 minutos. Juntar o pastrami em fatias e aquecer tapado mais 10 minutos.",
+        "Escalfar as salsichas de aves 20 minutos numa panela com água quase a ferver, sem deixar ferver para não rebentarem.",
+        "Dispor o chucrute em cúpula numa travessa grande quente, colocar à volta as carnes, as salsichas de aves e as batatas, provar e salgar só se necessário. Servir com a mostarda e o rábano picante."
+      ]
+    },
+    "pot-au-feu-complet": {
+      "title": "Pot-au-feu francês tradicional completo",
+      "steps": [
+        "Escolher carne halal ou kosher conforme as necessidades. Colocar a pá, a costela e a bochecha numa panela grande, cobrir com cerca de 4 litros de água fria, levar à fervura e escumar 15 minutos.",
+        "Espetar os cravinhos nas cebolas e atar a salsa, o tomilho e o louro num ramo. Juntar com o alho, o sal grosso e a pimenta e deixar fervilhar tapado 2 horas.",
+        "Descascar as cenouras, os nabos, as pastinacas e o aipo-rábano, lavar os alhos-franceses e atá-los com o aipo, cortar a couve em quartos e escaldá-la 5 minutos em água a ferver.",
+        "Juntar ao caldo com a carne as cenouras, os nabos, as pastinacas, o aipo-rábano, o aipo, os alhos-franceses e a couve e cozer mais 1 hora em lume brando.",
+        "Cozer as batatas descascadas 25 minutos numa panela com parte do caldo. Escalfar os ossos com tutano 20 minutos no caldo a fervilhar e torrar as fatias de pão rústico.",
+        "Servir primeiro o caldo coado e depois o tutano barrado nas tostas com uma pitada de sal. Apresentar a carne e os legumes numa travessa grande com a mostarda, os pepininhos e o rábano picante."
+      ]
+    },
+    "poule-au-pot-complete": {
+      "title": "Poule au pot tradicional (galinha recheada na panela)",
+      "steps": [
+        "Demolhar o pão de forma esfarelado no leite. Picar o presunto, os fígados de ave, o alho, as chalotas e as folhas de salsa e misturar com o pão espremido, o ovo, a noz-moscada, sal e pimenta.",
+        "Rechear a ave sem apertar demasiado, coser a abertura ou fechá-la com palitos de madeira e atar as pernas.",
+        "Colocar a ave numa panela grande, cobrir com água fria, juntar o cubo de caldo e levar lentamente à fervura, retirando a espuma. Juntar as cebolas espetadas com os cravinhos, o tomilho, o louro, os talos de salsa, sal e pimenta, tapar e cozer em lume muito brando 1 hora e 15 (mais 1 hora para uma galinha a sério).",
+        "Juntar as cenouras, os nabos, os alhos-franceses atados num molho e o aipo e cozer 15 minutos. Acrescentar a couve em quartos, escaldada 5 minutos, e as batatas e cozer mais 30 minutos.",
+        "Trinchar a ave, fatiar o recheio e servir com os legumes e um pouco de caldo, de imediato, com os pepininhos, a mostarda e sal grosso."
+      ]
+    },
+    "poule-au-pot-halal": {
+      "title": "Poule au pot halal com fiambre de peru",
+      "steps": [
+        "Escolher ave, fígados, fiambre de peru e cubo de caldo com certificado halal. Demolhar o pão de forma esfarelado no leite. Picar o fiambre de peru, os fígados, o alho, as chalotas e as folhas de salsa e misturar com o pão espremido, o ovo, a noz-moscada, sal e pimenta.",
+        "Rechear a ave sem apertar demasiado, coser a abertura ou fechá-la com palitos de madeira e atar as pernas.",
+        "Colocar a ave numa panela grande, cobrir com água fria, juntar o cubo de caldo e levar lentamente à fervura, retirando a espuma. Juntar as cebolas espetadas com os cravinhos, o tomilho, o louro, os talos de salsa, sal e pimenta, tapar e cozer em lume muito brando 1 hora e 15 (mais 1 hora para uma galinha a sério).",
+        "Juntar as cenouras, os nabos, os alhos-franceses atados num molho e o aipo e cozer 15 minutos. Acrescentar a couve em quartos, escaldada 5 minutos, e as batatas e cozer mais 30 minutos.",
+        "Trinchar a ave halal, fatiar o recheio e servir com os legumes e um pouco de caldo, de imediato, com os pepininhos, uma mostarda com certificado halal e sal grosso."
+      ]
+    },
+    "poule-au-pot-casher": {
+      "title": "Poule au pot kosher recheada com carne de vaca",
+      "steps": [
+        "Escolher ave, carne de vaca picada, pão rústico e cubo de caldo com selo kosher (caldo parve). Demolhar o pão num pouco de água e espremer. Misturar com a carne, o ovo, o alho, as chalotas e as folhas de salsa picados, a noz-moscada, sal e pimenta.",
+        "Rechear a ave sem apertar demasiado, coser a abertura ou fechá-la com palitos de madeira e atar as pernas.",
+        "Colocar a ave numa panela grande, cobrir com água fria, juntar o cubo de caldo e levar lentamente à fervura, retirando a espuma. Juntar as cebolas espetadas com os cravinhos, o tomilho, o louro, os talos de salsa, sal e pimenta, tapar e cozer em lume muito brando 1 hora e 15 (mais 1 hora para uma galinha a sério).",
+        "Juntar as cenouras, os nabos, os alhos-franceses atados num molho e o aipo e cozer 15 minutos. Acrescentar a couve em quartos, escaldada 5 minutos, e as batatas e cozer mais 30 minutos.",
+        "Trinchar a ave, fatiar o recheio e servir com os legumes e um pouco de caldo, de imediato, com pepininhos e mostarda kosher e sal grosso."
+      ]
+    },
+    "boeuf-bourguignon-complet": {
+      "title": "Boeuf bourguignon tradicional",
+      "steps": [
+        "Cortar a pá de vaca em cubos grandes, secar, temperar com sal e pimenta. Num tacho, alourar o bacon em cubos com a manteiga e metade do óleo, retirar, selar a carne de todos os lados e reservar.",
+        "No mesmo tacho, refogar 5 minutos as cenouras às rodelas, as chalotas picadas e o alho esmagado. Voltar a juntar a carne, polvilhar com a farinha, juntar o concentrado de tomate e mexer 2 minutos.",
+        "Verter o vinho tinto e 200 ml de água com o cubo de caldo, voltar a juntar o bacon, o tomilho, o louro, os talos de salsa e os cravinhos. Tapar e cozer em lume muito brando 2 horas e 30.",
+        "Entretanto, alourar numa frigideira durante 15 minutos as cebolinhas descascadas com o resto do óleo e o açúcar, depois os cogumelos em quartos 5 minutos. Juntar ao tacho nos últimos 30 minutos.",
+        "Descascar as batatas e cozê-las 25 minutos em água com sal.",
+        "Polvilhar com folhas de salsa picadas e servir com as batatas e a baguete."
+      ]
+    },
+    "boeuf-bourguignon-halal": {
+      "title": "Boeuf bourguignon halal com peru fumado",
+      "steps": [
+        "Escolher carne de vaca, peru fumado e cubos de caldo com certificado halal. Cortar a pá em cubos grandes, secar, temperar com sal e pimenta. Alourar o peru com a manteiga e metade do óleo, retirar, selar a carne halal de todos os lados e reservar.",
+        "No mesmo tacho, refogar 5 minutos as cenouras às rodelas, as chalotas picadas e o alho esmagado. Voltar a juntar a carne, polvilhar com a farinha, juntar o concentrado de tomate e mexer 2 minutos.",
+        "Verter 800 ml de água com os cubos de caldo e o sumo de limão, voltar a juntar o peru, o tomilho, o louro, os talos de salsa e os cravinhos. Tapar e cozer em lume muito brando 2 horas e 30.",
+        "Entretanto, alourar numa frigideira durante 15 minutos as cebolinhas descascadas com o resto do óleo e o açúcar, depois os cogumelos em quartos 5 minutos. Juntar ao tacho nos últimos 30 minutos.",
+        "Descascar as batatas e cozê-las 25 minutos em água com sal.",
+        "Polvilhar com folhas de salsa picadas e servir com as batatas e a baguete."
+      ]
+    },
+    "boeuf-bourguignon-casher": {
+      "title": "Boeuf bourguignon kosher com vinho tinto",
+      "steps": [
+        "Escolher pá de vaca, peru fumado, gordura de pato, vinho tinto e cubo de caldo parve com selo kosher. Cortar a carne em cubos grandes, secar, temperar com sal e pimenta. Alourar o peru com a gordura de pato e metade do óleo, retirar, selar a carne e reservar.",
+        "No mesmo tacho, refogar 5 minutos as cenouras às rodelas, as chalotas picadas e o alho esmagado. Voltar a juntar a carne, polvilhar com a farinha, juntar o concentrado de tomate e mexer 2 minutos.",
+        "Verter o vinho tinto kosher e 200 ml de água com o cubo de caldo, voltar a juntar o peru, o tomilho, o louro, os talos de salsa e os cravinhos. Tapar e cozer em lume muito brando 2 horas e 30.",
+        "Entretanto, alourar numa frigideira durante 15 minutos as cebolinhas descascadas com o resto do óleo e o açúcar, depois os cogumelos em quartos 5 minutos. Juntar ao tacho nos últimos 30 minutos.",
+        "Descascar as batatas e cozê-las 25 minutos em água com sal.",
+        "Polvilhar com folhas de salsa picadas e servir com as batatas e uma baguete parve com certificado kosher."
+      ]
+    },
+    "moussaka-complete": {
+      "title": "Moussaka tradicional completa",
+      "steps": [
+        "Cortar as beringelas em rodelas de 1 cm, polvilhar com parte do sal e deixar libertar a água durante 30 minutos; depois passar por água e secar. Descascar as batatas e cortá-las em rodelas de 5 mm.",
+        "Pré-aquecer o forno a 220 °C. Dispor as beringelas e as batatas em dois tabuleiros, pincelar com a maior parte do azeite, temperar com sal e pimenta e assar 25 minutos, virando a meio. Depois baixar o forno para 180 °C.",
+        "Aquecer o resto do azeite, alourar a cebola picada 5 minutos, juntar o alho e as carnes picadas de borrego e de vaca e saltear 8 minutos. Envolver o concentrado, o vinho tinto, o tomate pelado em pedaços, o açúcar, a canela, a pimenta-da-jamaica, os orégãos, o louro, sal e pimenta e deixar apurar 30 minutos. Retirar o louro e juntar metade da salsa.",
+        "Derreter a manteiga num tacho, juntar a farinha e cozinhar 2 minutos. Verter o leite aos poucos, mexendo com as varas, e deixar engrossar 8 minutos. Fora do lume, juntar a noz-moscada, o parmesão, sal e pimenta e depois os ovos batidos.",
+        "Polvilhar uma travessa grande com pão ralado, dispor as batatas, depois metade das beringelas, toda a carne e as restantes beringelas. Cobrir com o béchamel, polvilhar com pecorino e levar ao forno 45 minutos a 180 °C, até o topo ficar bem dourado.",
+        "Retirar a moussaka do forno e deixar repousar 20 minutos para não se desfazer ao cortar. Polvilhar com a restante salsa e pimenta e servir em fatias generosas."
+      ]
+    },
+    "moussaka-halal": {
+      "title": "Moussaka halal completa",
+      "steps": [
+        "Cortar as beringelas em rodelas de 1 cm, polvilhar com parte do sal e deixar libertar a água durante 30 minutos; depois passar por água e secar. Descascar as batatas e cortá-las em rodelas de 5 mm.",
+        "Pré-aquecer o forno a 220 °C. Dispor as beringelas e as batatas em dois tabuleiros, pincelar com a maior parte do azeite, temperar com sal e pimenta e assar 25 minutos, virando a meio. Depois baixar o forno para 180 °C.",
+        "Aquecer o resto do azeite, alourar a cebola picada 5 minutos, juntar o alho e as carnes picadas halal de borrego e de vaca e saltear 8 minutos. Envolver o concentrado, o cubo de caldo halal dissolvido em 150 ml de água, o sumo de limão, o tomate em pedaços, o açúcar, a canela, a pimenta-da-jamaica, os orégãos, o louro, sal e pimenta e deixar apurar 30 minutos. Retirar o louro e juntar metade da salsa.",
+        "Derreter a manteiga num tacho, juntar a farinha e cozinhar 2 minutos. Verter o leite aos poucos, mexendo com as varas, e deixar engrossar 8 minutos. Fora do lume, juntar a noz-moscada, o parmesão, sal e pimenta e depois os ovos batidos.",
+        "Polvilhar uma travessa grande com pão ralado, dispor as batatas, depois metade das beringelas, toda a carne e as restantes beringelas. Cobrir com o béchamel, polvilhar com pecorino e levar ao forno 45 minutos a 180 °C, até o topo ficar bem dourado. Escolher parmesão e pecorino sem coalho animal não halal.",
+        "Retirar a moussaka do forno e deixar repousar 20 minutos para não se desfazer ao cortar. Polvilhar com a restante salsa e pimenta e servir em fatias generosas."
+      ]
+    },
+    "moussaka-casher": {
+      "title": "Moussaka kosher completa",
+      "steps": [
+        "Cortar as beringelas em rodelas de 1 cm, polvilhar com parte do sal e deixar libertar a água durante 30 minutos; depois passar por água e secar. Descascar as batatas e cortá-las em rodelas de 5 mm.",
+        "Pré-aquecer o forno a 220 °C. Dispor as beringelas e as batatas em dois tabuleiros, pincelar com a maior parte do azeite, temperar com sal e pimenta e assar 25 minutos, virando a meio. Depois baixar o forno para 180 °C.",
+        "Aquecer o resto do azeite, alourar a cebola picada 5 minutos, juntar o alho e a pá de borrego e o acém de vaca picados com certificação kosher e saltear 8 minutos. Envolver o concentrado, o vinho tinto kosher, o tomate em pedaços, o açúcar, a canela, a pimenta-da-jamaica, os orégãos, o louro, sal e pimenta e deixar apurar 30 minutos. Retirar o louro e juntar metade da salsa.",
+        "Aquecer o óleo de girassol, juntar a farinha e cozinhar 2 minutos. Verter aos poucos a bebida de soja natural, mexendo com as varas, e deixar engrossar 8 minutos. Fora do lume, juntar a noz-moscada, sal e pimenta e depois os ovos batidos.",
+        "Polvilhar uma travessa grande com metade do pão ralado kosher, dispor as batatas, depois metade das beringelas, toda a carne e as restantes beringelas. Cobrir com o molho branco, polvilhar com o restante pão ralado e levar ao forno 45 minutos a 180 °C, até o topo ficar bem dourado.",
+        "Retirar a moussaka do forno e deixar repousar 20 minutos para não se desfazer ao cortar. Polvilhar com a restante salsa e pimenta e servir em fatias generosas."
+      ]
+    },
+    "aligot-saucisse-complet": {
+      "title": "Aligot tradicional completo com salsicha",
+      "steps": [
+        "Descascar as batatas, cortá-las em pedaços grandes e cozê-las 25 minutos numa panela de água fria com sal e o louro, até se esmagarem facilmente.",
+        "Alourar as salsichas de porco 10 minutos numa frigideira funda com um fio de óleo de girassol e reservar. Na mesma frigideira, cozinhar as cebolas e a chalota em fatias 10 minutos com o tomilho, refrescar com o vinho branco, voltar a juntar as salsichas, temperar com sal e pimenta e cozinhar 15 minutos tapado.",
+        "Lavar e escorrer a alface. Bater a mostarda com o sumo de limão, o sal, a pimenta e o óleo de girassol e juntar o cebolinho e a salsa picados.",
+        "Escorrer as batatas, retirar o louro e passá-las pelo passe-vite para a panela. Em lume brando, envolver a manteiga, o creme fresco quente e o alho esmagado até obter um puré bem liso.",
+        "Juntar a tomme fresca do Aubrac em lâminas finas, sempre em lume brando, e bater com energia com uma colher de pau durante 8 a 10 minutos, levantando o aligot, até formar uma longa fita elástica.",
+        "Envolver a alface no vinagrete. Servir logo o aligot, bem elástico, com as salsichas, as cebolas e o seu molho, um pouco de pimenta e a salada ao lado."
+      ]
+    },
+    "aligot-halal": {
+      "title": "Aligot halal completo com salsichas de aves",
+      "steps": [
+        "Descascar as batatas, cortá-las em pedaços grandes e cozê-las 25 minutos numa panela de água fria com sal e o louro, até se esmagarem facilmente.",
+        "Alourar as salsichas de aves halal 8 minutos numa frigideira funda com um fio de óleo de girassol e reservar. Na mesma frigideira, cozinhar as cebolas e a chalota em fatias 10 minutos com o tomilho, juntar o cubo de caldo halal dissolvido em 150 ml de água, voltar a colocar as salsichas, temperar com sal e pimenta e cozinhar 15 minutos tapado.",
+        "Lavar e escorrer a alface. Bater a mostarda com o sumo de limão, o sal, a pimenta e o óleo de girassol e juntar o cebolinho e a salsa picados.",
+        "Escorrer as batatas, retirar o louro e passá-las pelo passe-vite para a panela. Em lume brando, envolver a manteiga, o creme fresco quente e o alho esmagado até obter um puré bem liso.",
+        "Juntar a tomme fresca do Aubrac em lâminas finas, sempre em lume brando, e bater com energia com uma colher de pau durante 8 a 10 minutos, levantando o aligot, até formar uma longa fita elástica. Escolher uma tomme fresca sem coalho animal não halal. Usar também uma mostarda com certificado halal.",
+        "Envolver a alface no vinagrete. Servir logo o aligot, bem elástico, com as salsichas halal, as cebolas e o seu molho, um pouco de pimenta e a salada ao lado."
+      ]
+    },
+    "aligot-casher": {
+      "title": "Aligot kosher completo com cogumelos e legumes assados",
+      "steps": [
+        "Descascar as batatas, cortá-las em pedaços grandes e cozê-las 25 minutos numa panela de água fria com sal e o louro, até se esmagarem facilmente.",
+        "Pré-aquecer o forno a 220 °C. Cortar as cenouras e as pastinacas em palitos e as cebolas e a chalota em gomos, envolver em metade do azeite, tomilho, alecrim, sal e pimenta e assar 30 minutos. Entretanto, saltear os cogumelos fatiados 10 minutos no resto do azeite com um dente de alho picado.",
+        "Lavar e escorrer a alface. Bater a mostarda com o sumo de limão, o sal, a pimenta e o óleo de girassol e juntar o cebolinho e a salsa picados.",
+        "Escorrer as batatas, retirar o louro e passá-las pelo passe-vite para a panela. Em lume brando, envolver a manteiga, o creme fresco quente e o alho esmagado até obter um puré bem liso.",
+        "Juntar a tomme fresca do Aubrac em lâminas finas, sempre em lume brando, e bater com energia com uma colher de pau durante 8 a 10 minutos, levantando o aligot, até formar uma longa fita elástica. Escolher a tomme, a manteiga e o creme fresco com certificação kosher.",
+        "Envolver a alface no vinagrete. Servir logo o aligot com os cogumelos e os legumes assados e um pouco de pimenta. Escolher mostarda e óleo com certificação kosher."
+      ]
+    },
+    "cassoulet-complet": {
+      "title": "Cassoulet tradicional completo",
+      "steps": [
+        "Temperar com sal e pimenta as coxas de pato e o cachaço e a barriga de porco em cubos grandes. Alourá-los aos poucos com a salsicha na gordura de pato num tacho grande e depois saltear o toucinho em cubos. Reservar as carnes.",
+        "Descascar a cebola e espetar nela os cravinhos. Cortar o aipo em fatias finas, as cenouras em rodelas e esmagar o alho. Atar um ramo de cheiros com o louro, o tomilho e os talos da salsa. Refogar as cenouras, o aipo e o alho durante 5 minutos na gordura do tacho e juntar os tomates em cubos e o concentrado de tomate.",
+        "Juntar o couro de porco em tiras. Voltar a juntar todas as carnes com o ramo de cheiros e a cebola com cravinhos, verter o cubo de caldo dissolvido em 750 ml de água quente e cozinhar tapado 1 hora.",
+        "Retirar o ramo de cheiros e a cebola com os cravinhos. Escorrer e passar por água o feijão branco, envolvê-lo com cuidado nas carnes e no molho, deixar apurar 15 minutos em lume brando, provar e retificar o sal e a pimenta.",
+        "Aquecer o forno a 160 °C. Deitar tudo numa travessa grande de barro, com as carnes escondidas sob o feijão, polvilhar com pão ralado e levar ao forno 1 hora e 30. Afundar a crosta 2 ou 3 vezes com as costas de uma colher para que absorva o molho.",
+        "Deixar repousar 10 minutos fora do forno, polvilhar com as folhas de salsa picadas e servir bem quente na travessa, com um pouco de pimenta moída na hora."
+      ]
+    },
+    "cassoulet-halal": {
+      "title": "Cassoulet halal completo de pato e borrego",
+      "steps": [
+        "Escolher todas as carnes e a gordura halal. Temperar com sal e pimenta as coxas de pato e a pá de borrego em cubos grandes. Alourá-las aos poucos com as salsichas de aves na gordura de pato num tacho grande e depois saltear o peru fumado em cubos. Reservar as carnes.",
+        "Descascar a cebola e espetar nela os cravinhos. Cortar o aipo em fatias finas, as cenouras em rodelas e esmagar o alho. Atar um ramo de cheiros com o louro, o tomilho e os talos da salsa. Refogar as cenouras, o aipo e o alho durante 5 minutos na gordura do tacho e juntar os tomates em cubos e o concentrado de tomate.",
+        "Voltar a juntar todas as carnes com o ramo de cheiros e a cebola com cravinhos, verter o cubo de caldo halal dissolvido em 750 ml de água quente e o sumo de limão e cozinhar tapado 1 hora.",
+        "Retirar o ramo de cheiros e a cebola com os cravinhos. Escorrer e passar por água o feijão branco, envolvê-lo com cuidado nas carnes e no molho, deixar apurar 15 minutos em lume brando, provar e retificar o sal e a pimenta.",
+        "Aquecer o forno a 160 °C. Deitar tudo numa travessa grande de barro, com as carnes escondidas sob o feijão, polvilhar com pão ralado e levar ao forno 1 hora e 30. Afundar a crosta 2 ou 3 vezes com as costas de uma colher para que absorva o molho.",
+        "Deixar repousar 10 minutos fora do forno, polvilhar com as folhas de salsa picadas e servir bem quente na travessa, com um pouco de pimenta moída na hora."
+      ]
+    },
+    "cassoulet-casher": {
+      "title": "Cassoulet kosher completo de pato e vaca",
+      "steps": [
+        "Escolher carnes, gordura, caldo, feijão, concentrado e pão ralado com certificação kosher. Temperar com sal, pimenta e colorau as coxas de pato e a pá de vaca em cubos grandes. Alourá-las aos poucos com as salsichas de aves na gordura de pato num tacho grande e depois saltear o peru fumado em cubos. Reservar as carnes.",
+        "Descascar a cebola e espetar nela os cravinhos. Cortar o aipo em fatias finas, as cenouras em rodelas e esmagar o alho. Atar um ramo de cheiros com o louro, o tomilho e os talos da salsa. Refogar as cenouras, o aipo e o alho durante 5 minutos na gordura do tacho e juntar os tomates em cubos e o concentrado de tomate.",
+        "Voltar a juntar todas as carnes com o ramo de cheiros e a cebola com cravinhos, verter o cubo de caldo dissolvido em 850 ml de água quente e cozinhar tapado 1 hora e 30, até a carne de vaca ficar tenra.",
+        "Retirar o ramo de cheiros e a cebola com os cravinhos. Escorrer e passar por água o feijão branco, envolvê-lo com cuidado nas carnes e no molho, deixar apurar 15 minutos em lume brando, provar e retificar o sal e a pimenta.",
+        "Aquecer o forno a 160 °C. Deitar tudo numa travessa grande de barro, com as carnes escondidas sob o feijão, polvilhar com pão ralado e levar ao forno 1 hora e 30. Afundar a crosta 2 ou 3 vezes com as costas de uma colher para que absorva o molho.",
+        "Deixar repousar 10 minutos fora do forno, polvilhar com as folhas de salsa picadas e servir bem quente na travessa, com um pouco de pimenta moída na hora."
+      ]
+    },
+    "couscous-royal": {
+      "title": "Cuscuz real completo",
+      "steps": [
+        "Escolher as carnes, incluindo as merguez, halal ou kosher conforme necessário. Picar as cebolas e o alho, cortar o tomate em cubos, as cenouras, os nabos, as curgetes e a abóbora em pedaços grandes e o aipo em troços.",
+        "Numa panela grande, alourar durante 10 minutos o borrego em cubos grandes e o frango em 3 colheres de sopa de azeite com as cebolas, o alho, o ras el hanout, a curcuma, o gengibre, sal e pimenta.",
+        "Juntar o tomate, o concentrado de tomate, o aipo e o molho de coentros atado, cobrir com 1,5 l de água e cozinhar tapado 45 minutos.",
+        "Juntar as cenouras e os nabos e cozer 10 minutos; depois as curgetes, a abóbora e o grão escorrido, e cozer mais 20 minutos em lume brando.",
+        "Misturar a carne de vaca picada com o ovo, a salsa picada, os cominhos, o colorau, sal e pimenta, moldar almôndegas e alourá-las em 1 colher de sopa de azeite com as merguez, na frigideira ou no grelhador, até ficarem bem cozinhadas.",
+        "Deitar sobre a sêmola o mesmo volume de água a ferver com sal e 2 colheres de sopa de azeite, tapar 5 minutos e soltar os grãos. Hidratar as passas num pouco de caldo e servir a sêmola, os legumes e as carnes com a harissa diluída numa concha de caldo."
+      ]
+    },
+    "pierrade-complete": {
+      "title": "Pierrade completa com três carnes e três molhos",
+      "steps": [
+        "Escolher carnes, mostarda, alcaparras e pepinos de conserva halal ou kosher conforme necessário. Cortar muito finos o entrecôte, o frango e o peito de pato sem a gordura, dispor separadamente em pratos, polvilhar com tomilho e pimenta e guardar no frio.",
+        "Cozer as batatas 20 minutos em água com sal e cortá-las ao meio. Laminar os cogumelos, a curgete, o pimento e a cebola roxa, lavar os tomates cereja e a alface e envolver os legumes em 1 colher de sopa de azeite.",
+        "Molho de alho: bater a gema com a mostarda, o alho esmagado e uma pitada de sal, depois juntar o óleo de girassol em fio, batendo até engrossar. Juntar metade do sumo de limão e guardar no frio.",
+        "Molho verde: picar a salsa, o cebolinho, a chalota e as alcaparras e misturar com 3 colheres de sopa de azeite, um quarto do sumo de limão, sal e pimenta.",
+        "Molho vermelho: misturar o concentrado de tomate com o mel, o colorau, a pimenta de Espelette, o resto do sumo de limão, 4 colheres de sopa de água e uma pitada de sal.",
+        "Aquecer bem a pedra no centro da mesa. Selar as carnes 1 a 2 minutos de cada lado, cozinhando bem o frango, e os legumes e batatas alguns minutos. Temperar com sal ao sair da pedra e servir com os três molhos, os pepinos e a alface."
+      ]
     }
   },
   "ingredients": {
@@ -8782,6 +9098,35 @@
     "nopal": "Nopal",
     "kinako": "Kinako (farinha de soja torrada)",
     "marsala": "Marsala",
-    "porto": "Vinho do Porto"
+    "porto": "Vinho do Porto",
+    "dinde-jambon": "Fiambre de peru",
+    "boeuf-seche": "Carne de vaca curada",
+    "rosette": "Rosette (salame de porco)",
+    "oignon-vinaigre": "Cebolinhas em vinagre",
+    "dinde-fumee": "Peru fumado em cubos",
+    "saucisse-volaille": "Salsichas de aves",
+    "os-moelle": "Ossos de vaca com tutano",
+    "tomme-fraiche": "Queijo tomme fresco de Aubrac",
+    "creme-soja": "Creme de soja",
+    "creme-avoine": "Creme de aveia",
+    "margarine-vegetale": "Margarina vegetal",
+    "lait-sans-lactose": "Leite sem lactose",
+    "creme-sans-lactose": "Natas sem lactose",
+    "fromage-vegetal": "Queijo vegetal ralado",
+    "yaourt-soja": "Iogurte de soja",
+    "proteines-soja-texturees": "Soja texturizada",
+    "seitan": "Seitan",
+    "saucisse-vegetale": "Salsichas vegetais",
+    "pates-sans-gluten": "Massa sem glúten",
+    "farine-sans-gluten": "Mistura de farinhas sem glúten",
+    "chapelure-sans-gluten": "Pão ralado sem glúten",
+    "pain-sans-gluten": "Pão sem glúten",
+    "bouillon-legumes": "Caldo de legumes",
+    "jus-raisin": "Sumo de uva",
+    "boisson-riz": "Bebida de arroz",
+    "compote-pommes": "Puré de maçã sem açúcar adicionado",
+    "levure-nutritionnelle": "Levedura nutricional",
+    "couenne-porc": "Couro de porco",
+    "merguez-boeuf": "Merguez só de vaca"
   }
 }

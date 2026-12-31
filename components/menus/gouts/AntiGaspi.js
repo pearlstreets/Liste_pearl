@@ -215,6 +215,7 @@ export const AntiGaspiFeuille = memo(function AntiGaspiFeuille({ antiGaspi, onCl
     if (!cles.length || !frigo.length) return [];
     const common = {
       ingredients,
+      diets: profile && profile.diets,
       toUseUp: cles,
       basics: profile && Array.isArray(profile.pantry) ? profile.pantry : [],
       byMissing: true,

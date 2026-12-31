@@ -1548,6 +1548,7 @@
       "sans-lactose": "Lactosevrij",
       "sans-porc": "Varkensvrij",
       "halal-possible": "Halal mogelijk",
+      "casher-possible": "Koosjer mogelijk",
       "sans-fruits-a-coque": "Notenvrij",
       "sans-cuisson": "Zonder koken",
       "four": "In de oven",
@@ -1767,6 +1768,12 @@
       "mesRepas": "Mijn maaltijden"
     },
     "recipe": {
+      "version": {
+        "label": "Versie van het recept",
+        "classique": "Klassiek",
+        "halal": "Halal",
+        "casher": "Koosjer"
+      },
       "stepsOffline": "De stappen van dit recept staan nog niet op uw telefoon. Maak verbinding met internet en probeer het opnieuw.",
       "minutes": "{{n}} min",
       "difficulty": {
@@ -8026,7 +8033,35 @@
         "title": "Vervangen: {{name}}",
         "text": "Gangbare alternatieven, hoeveelheid herberekend voor dit recept.",
         "ratio": "{{pct}}% van de hoeveelheid",
-        "reset": "Terug naar: {{name}}"
+        "reset": "Terug naar: {{name}}",
+        "group": "Vervangen door",
+        "vegetal": "Plantaardig",
+        "sansAlcool": "Alcoholvrij",
+        "moinsCher": "Goedkoper",
+        "plusLeger": "Lichter"
+      },
+      "qualites": {
+        "title": "Kies een kwaliteit",
+        "a11y": "Kies een kwaliteit: {{name}}",
+        "aide": "Tik op dit symbool om een kwaliteit of een alternatief te kiezen.",
+        "bio": "Biologisch",
+        "local": "Lokaal en van het seizoen",
+        "plein-air": "Vrije uitloop",
+        "label-rouge": "Label Rouge",
+        "aop": "BOB",
+        "igp": "BGA",
+        "peche-durable": "Duurzaam gevangen",
+        "equitable": "Fairtrade",
+        "halal": "Halal",
+        "casher": "Koosjer",
+        "complet": "Volkoren",
+        "vierge-extra": "Extra vierge",
+        "non-traite": "Onbehandeld",
+        "sans-nitrite": "Zonder toegevoegd nitriet",
+        "allege": "Halfvet of mager",
+        "sans-sel": "Zonder toegevoegd zout",
+        "sans-sucres": "Zonder toegevoegde suikers",
+        "surgele": "Diepvries"
       },
       "carnets": {
         "button": "Collecties",

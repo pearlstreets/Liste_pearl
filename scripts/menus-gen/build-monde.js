@@ -100,7 +100,8 @@ if (!fs.existsSync(LOTS)) {
 const numero = (f) => Number((/(\d+)/.exec(f) || [0, 0])[1]);
 const paysCodes = fs
   .readdirSync(LOTS)
-  .filter((d) => fs.statSync(path.join(LOTS, d)).isDirectory())
+  // classiques : lot sans pays, fusionne dans recipes.json par scripts/menus-monde/fusionner-lot.js
+  .filter((d) => !d.startsWith('classiques') && fs.statSync(path.join(LOTS, d)).isDirectory())
   .sort();
 const lots = []; // { pays, fichier, x }
 const lotIngs = []; // { pays, cle, e }
@@ -151,7 +152,9 @@ for (const { pays, cle, e } of lotIngs) {
     continue;
   }
   if (ings[cle]) {
-    if (JSON.stringify(ings[cle]) !== JSON.stringify(e.fiche)) err(`${ctx} : fiche differente de celle de ingredients.json`);
+    // poids d'une piece (unitWeight) : ajoute apres coup, absent des lots
+    const { unitWeight: _poids, ...actuelle } = ings[cle];
+    if (JSON.stringify(ings[cle]) !== JSON.stringify(e.fiche) && JSON.stringify(actuelle) !== JSON.stringify(e.fiche)) err(`${ctx} : fiche differente de celle de ingredients.json`);
     continue;
   }
   const deja = aIntegrer.get(cle);

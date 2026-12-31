@@ -18,6 +18,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../ui/IoniconsSens';
 import { scaleIngredients, normalizeLang } from '../../lib/menus';
 import { appliquerSubstitutions } from '../../lib/menus/substitutions';
+import { nomAvecQualite, qualiteDe } from '../../lib/menus/qualites';
 import { getTexts } from '../../lib/menus/recipes';
 import { buildCookPlan } from '../../lib/menus/cookPlan';
 import { isMondeId } from '../../lib/menus/catalog';
@@ -137,6 +138,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
     profile,
     plan: planSemaine,
     substitutions,
+    qualites,
   } = useMenus();
   const bas = useBas();
   // Écran étroit (320 px, ou texte agrandi) : icônes du bas à 48 (zone tactile >= 44), libellé entier.
@@ -229,7 +231,11 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
   const ligneVue = useCallback(
     (l) => {
       const pl = l.plural ? t(`recipe.plural.${l.key}`, { defaultValue: '' }) : '';
-      const nom = pl && !pl.includes('recipe.plural.') ? pl : texts.ingredientName(l.key);
+      const nom = nomAvecQualite(
+        pl && !pl.includes('recipe.plural.') ? pl : texts.ingredientName(l.key),
+        qualiteDe(qualites, id, l.key),
+        t
+      );
       if (l.toTaste) return { key: l.key, nom, qte: t('recipe.toTaste') };
       const u = l.displayUnit ? unitLabel(l.displayUnit) : '';
       return {
@@ -238,7 +244,7 @@ export default function KitchenMode({ id, persons, onClose, mealKey }) {
         qte: lierQuantite(l.amount ? (u ? `${l.amount} ${u}` : String(l.amount)) : ''),
       };
     },
-    [t, texts, unitLabel]
+    [t, texts, unitLabel, qualites, id]
   );
   const toutes = useMemo(() => lines.map(ligneVue), [lines, ligneVue]);
   // ingrédient remplacé : rappelé sous la tâche dont l'étape cite encore l'ancien

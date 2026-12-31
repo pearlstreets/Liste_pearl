@@ -1548,6 +1548,7 @@
       "sans-lactose": "Senza lattosio",
       "sans-porc": "Senza maiale",
       "halal-possible": "Halal possibile",
+      "casher-possible": "Kosher possibile",
       "sans-fruits-a-coque": "Senza frutta secca",
       "sans-cuisson": "Senza cottura",
       "four": "Al forno",
@@ -1767,6 +1768,12 @@
       "mesRepas": "I miei pasti"
     },
     "recipe": {
+      "version": {
+        "label": "Versione della ricetta",
+        "classique": "Classica",
+        "halal": "Halal",
+        "casher": "Kosher"
+      },
       "stepsOffline": "I passaggi di questa ricetta non sono ancora sul suo telefono. Si connetta a Internet e riprovi.",
       "minutes": "{{n}} min",
       "difficulty": {
@@ -8028,7 +8035,35 @@
         "title": "Sostituire: {{name}}",
         "text": "Equivalenze comuni, quantità ricalcolata per questa ricetta.",
         "ratio": "{{pct}}% della quantità",
-        "reset": "Tornare a: {{name}}"
+        "reset": "Tornare a: {{name}}",
+        "group": "Sostituire con",
+        "vegetal": "Vegetale",
+        "sansAlcool": "Senza alcol",
+        "moinsCher": "Più economico",
+        "plusLeger": "Più leggero"
+      },
+      "qualites": {
+        "title": "Scegliere una qualità",
+        "a11y": "Scegliere una qualità: {{name}}",
+        "aide": "Tocchi questo simbolo per scegliere una qualità o un equivalente.",
+        "bio": "Biologico",
+        "local": "Locale e di stagione",
+        "plein-air": "Allevato all'aperto",
+        "label-rouge": "Label Rouge",
+        "aop": "DOP",
+        "igp": "IGP",
+        "peche-durable": "Pesca sostenibile",
+        "equitable": "Commercio equo",
+        "halal": "Halal",
+        "casher": "Kosher",
+        "complet": "Integrale",
+        "vierge-extra": "Extravergine",
+        "non-traite": "Non trattato",
+        "sans-nitrite": "Senza nitriti aggiunti",
+        "allege": "Magro",
+        "sans-sel": "Senza sale aggiunto",
+        "sans-sucres": "Senza zuccheri aggiunti",
+        "surgele": "Surgelato"
       },
       "carnets": {
         "button": "Raccolte",

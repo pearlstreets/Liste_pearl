@@ -41,6 +41,7 @@ export const DIETS = [
   'sans-lactose',
   'sans-porc',
   'halal-possible',
+  'casher-possible',
   'sans-fruits-a-coque',
 ];
 // Allergies proposées : les 14 allergènes de l'Union européenne et le miel (lib/menus/allergens.js).

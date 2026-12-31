@@ -107,6 +107,10 @@ const POIDS_PIECE_AJOUTS = {
   'boudin-blanc': 125,
   croissant: 60,
   kaki: 170,
+  // 31/12/2026, remplaçants
+  'yaourt-soja': 125,
+  'pain-sans-gluten': 30, // tranche
+  'bouillon-legumes': 10,
 };
 
 function echec(msg) {

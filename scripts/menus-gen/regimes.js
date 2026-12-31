@@ -118,10 +118,15 @@ const MOTS_IGNORES_TEXTE = new Set(['moule', 'moules', 'pate']);
 const MOTS_EXPLIQUES = { 'farine-pois-chiches': ['farine', 'farines'], sarrasin: ['farine', 'farines'] };
 const MOTS_EXPLIQUES_ALLERGENE = { poisson: ['rillettes'] };
 
+// Charcuterie de volaille dont le nom contient un mot du porc : lue comme sa vraie viande, donc sans porc mais toujours
+// « viande ». Meme regle dans lib/menus/allergens.js (JAMBON_DE_DINDE), pour les 13 langues.
+const FAUX_PORC = [['jambon de dinde', 'dinde'], ['saucisses de volaille', 'volaille'], ['saucisse de volaille', 'volaille']];
+
 /** Allergenes, viande et alcool evoques par un texte : Set de cles de LEX. texte = true pour les etapes. */
 function lexique(texte, { etape = false, expliques = null } = {}) {
   let t = ` ${norm(texte)} `;
   for (const f of FAUX_AMIS) t = t.split(` ${f} `).join(' ');
+  for (const [f, vrai] of FAUX_PORC) t = t.split(` ${f} `).join(` ${vrai} `);
   if (etape) for (const f of FAUX_AMIS_TEXTE) t = t.split(` ${f} `).join(' ');
   let mots = t.split(' ').filter(Boolean);
   if (etape) mots = mots.filter((m) => !MOTS_IGNORES_TEXTE.has(m) && !(expliques && expliques.has(m)));
@@ -148,7 +153,7 @@ function derivesAllergene(racine) {
 }
 
 // Doutes par cle d'ingredient (tags seulement, jamais la colonne alg ni les fiches).
-const CHARCUTERIES_CLES = ['jambon-blanc', 'jambon-cru', 'lardons', 'bacon', 'chorizo', 'guanciale', 'merguez', 'saucisse', 'saucisse-fumee', 'chipolata', 'petit-sale', 'boudin-noir'];
+const CHARCUTERIES_CLES = ['jambon-blanc', 'jambon-cru', 'lardons', 'bacon', 'chorizo', 'guanciale', 'merguez', 'saucisse', 'saucisse-fumee', 'chipolata', 'petit-sale', 'boudin-noir', 'dinde-jambon', 'boeuf-seche', 'rosette', 'dinde-fumee', 'saucisse-volaille', 'merguez-boeuf'];
 const DOUTES_CLES = {
   gnocchi: ['oeuf'], // gnocchis du commerce souvent aux oeufs
   nouilles: ['oeuf'], // nouilles aux oeufs frequentes
@@ -174,6 +179,9 @@ const CLES_VEGAN_INTERDIT = new Set(['vin-blanc', 'vin-rouge', 'biere', 'cidre']
 
 // Alcools de cuisine : exclus du halal, sans retirer « vegan » (meme liste que lib/menus/allergens.js).
 const ALCOOL_DE_CUISINE = new Set(['mirin', 'cognac', 'madere', 'vin-shaoxing']);
+
+// Laitages sans lactose : « sans-lactose » garde, l'allergie au lait reste (meme liste que lib/menus/allergens.js).
+const LAIT_SANS_LACTOSE = new Set(['lait-sans-lactose', 'creme-sans-lactose']);
 
 /** Mots d'etape que les ingredients de la recette expliquent (Set). */
 function motsExpliques(cles, ings) {
@@ -202,20 +210,28 @@ function regimesDe({ cles, ings, derives, textes = [], extra = null }) {
   let alcool = false;
   let veganNon = false;
   let alcoolCuisine = false;
+  let lactose = false;
   for (const c of cles) {
     const f = ings[c];
     if (!f) continue;
-    for (const a of f.allergens || []) eff.add(a);
+    for (const a of f.allergens || []) {
+      eff.add(a);
+      if (a === 'lait' && !LAIT_SANS_LACTOSE.has(c)) lactose = true;
+    }
     for (const a of doutesDeCle(c, derives)) {
       if (a === 'alcool' && ALCOOL_DE_CUISINE.has(c)) alcoolCuisine = true;
       else eff.add(a);
+      if (a === 'lait') lactose = true;
     }
     if (f.aisle === 'viandes-poissons' || CLES_VIANDE_DOUTE.has(c)) viande = true;
     if (CLES_ALCOOL.has(c)) alcool = true;
     if (CLES_VEGAN_INTERDIT.has(c)) veganNon = true;
   }
   if (extra) {
-    for (const a of extra.eff || []) eff.add(a);
+    for (const a of extra.eff || []) {
+      eff.add(a);
+      if (a === 'lait') lactose = true;
+    }
     if (extra.viande) viande = true;
     if (extra.alcool) alcool = true;
     if (extra.veganNon) veganNon = true;
@@ -228,7 +244,7 @@ function regimesDe({ cles, ings, derives, textes = [], extra = null }) {
     for (const k of lexique(t, { etape: true, expliques })) {
       if (k === 'viande') { if (!viande) { viande = true; douteTexte = true; } continue; }
       if (k === 'alcool') { if (!alcool) { alcool = true; douteTexte = true; } continue; }
-      if (!eff.has(k)) { eff.add(k); douteTexte = true; }
+      if (!eff.has(k)) { eff.add(k); douteTexte = true; if (k === 'lait') lactose = true; }
     }
   }
   const marin = eff.has('poisson') || eff.has('crustaces');
@@ -236,7 +252,7 @@ function regimesDe({ cles, ings, derives, textes = [], extra = null }) {
   if (!viande && !marin && !eff.has('porc')) tags.add('vegetarien');
   if (tags.has('vegetarien') && !eff.has('lait') && !eff.has('oeuf') && !eff.has('miel') && !alcool && !veganNon) tags.add('vegan');
   if (!eff.has('gluten')) tags.add('sans-gluten');
-  if (!eff.has('lait')) tags.add('sans-lactose');
+  if (!lactose) tags.add('sans-lactose');
   if (!eff.has('porc')) tags.add('sans-porc');
   if (tags.has('sans-porc') && !alcool && !alcoolCuisine) tags.add('halal-possible');
   if (!eff.has('fruits-a-coque')) tags.add('sans-fruits-a-coque');
@@ -244,6 +260,6 @@ function regimesDe({ cles, ings, derives, textes = [], extra = null }) {
 }
 
 module.exports = {
-  norm, ALG_KEYS, ALLERGENES_MINIMUM, REGIMES, LEX, LEX_MOTS, LEX_EXPR, FAUX_AMIS, lexique, derivesAllergene, DOUTES_CLES, CHARCUTERIES_CLES,
+  norm, ALG_KEYS, ALLERGENES_MINIMUM, REGIMES, LEX, LEX_MOTS, LEX_EXPR, FAUX_AMIS, FAUX_PORC, lexique, derivesAllergene, DOUTES_CLES, CHARCUTERIES_CLES,
   CLES_VIANDE_DOUTE, CLES_ALCOOL, CLES_VEGAN_INTERDIT, doutesDeCle, motsExpliques, regimesDe,
 };

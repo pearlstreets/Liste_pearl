@@ -25,6 +25,7 @@ import { PrimaryButton, Empty } from './ui';
 import { AddedSheet, FaitMaisonSheet } from './Sheets';
 import { recettesMaisonDe, recetteChoisie } from '../../lib/menus/faitMaison';
 import { useMenus } from './MenusContext';
+import { nomAvecQualite, qualitesDesRecettes } from '../../lib/menus/qualites';
 import useT from './useT';
 import { lineTexts } from '../../lib/menus/lineText';
 import {
@@ -658,6 +659,12 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
   const renderItem = useCallback(
     ({ item, index, section }) => {
       const lt = lineTexts(item, t, { lang, labels: qtyLabels });
+      // qualités choisies sur les fiches des recettes qui l'utilisent (« Poulet · Bio »)
+      const nom = nomAvecQualite(
+        texts.ingredientName(item.key),
+        qualitesDesRecettes(m.qualites, item.usedIn, String(item.key).split('|')[0]),
+        t
+      );
       const parRecette = vue === 'recette';
       const petit = parRecette && isSmallQty(item, fiches[item.key]);
       const c = parRecette && !removedSet.has(item.key) ? chosen[item.key] : null;
@@ -665,7 +672,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
         return (
           <ProduitLigne
             lineKey={item.key}
-            name={texts.ingredientName(item.key)}
+            name={nom}
             need={lt.packText ? `${lt.qtyText} · ${lt.packText}` : lt.qtyText}
             choice={c}
             lang={lang}
@@ -687,7 +694,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
           makeAction={
             makeAction && maisonDe(String(item.key).split('|')[0]).length ? makeAction : null
           }
-          name={texts.ingredientName(item.key)}
+          name={nom}
           have={removedSet.has(item.key) || fridgeTest.has(item.key)}
           onToggle={onToggleLigne}
           qtyText={lt.qtyText}
@@ -732,6 +739,7 @@ export default function ShoppingScreen({ navigation, onOpenPlan, vueDemandee }) 
       searchAction,
       makeAction,
       maisonDe,
+      m.qualites,
     ]
   );
 
