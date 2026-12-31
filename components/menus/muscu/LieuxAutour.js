@@ -17,6 +17,8 @@ import { MARCHE, ESPACE, RAYON } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import { Squelette, BlocSquelette } from '../../ui/Squelette';
 import { BlackButton, MAX_FONT, Sheet } from './kit';
+import PhotoLieu from './PhotoLieu';
+import RepereLieu from './RepereLieu';
 import { apiGet } from '../../../services/api';
 import { urlCoach, villeDe } from '../../../lib/menus/coachs';
 import {
@@ -142,6 +144,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
       accessibilityLabel={[l.nom, l.adresse, km(l)].filter(Boolean).join(', ')}
       accessibilityHint={t('muscu.salles_carte')}
     >
+      <PhotoLieu uri={l.image} genre={genre} taille={52} />
       <View style={s.textes}>
         <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
           {l.nom}
@@ -288,11 +291,13 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
                     rotateEnabled={false}
                   >
                     {lieux.map((l) => (
-                      <Cartes.Marker
+                      <RepereLieu
                         key={l.id}
-                        coordinate={{ latitude: l.lat, longitude: l.lng }}
-                        title={l.nom}
-                        onPress={() => setChoisi(l)}
+                        Marker={Cartes.Marker}
+                        lieu={l}
+                        genre={genre}
+                        actif={!!choisi && choisi.id === l.id}
+                        onChoisir={setChoisi}
                       />
                     ))}
                   </Cartes.default>
@@ -317,6 +322,12 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
                   accessibilityRole="link"
                   accessibilityHint={t('muscu.coachs_reserver')}
                 >
+                  <PhotoLieu
+                    uri={b.cover || (b.products.find((p) => p.image) || {}).image || ''}
+                    genre={genre}
+                    taille={52}
+                    photo
+                  />
                   <View style={s.textes}>
                     <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
                       {b.name}
@@ -386,8 +397,8 @@ const s = creerStyles(() => ({
   ligne: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: ESPACE.s,
-    minHeight: 64,
+    gap: ESPACE.m,
+    minHeight: 72,
     paddingVertical: ESPACE.s,
     borderBottomWidth: 1,
     borderBottomColor: MARCHE.border,
