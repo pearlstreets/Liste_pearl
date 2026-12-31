@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import LignesAliments, {
   actionsDesEtapes,
   clesDeLAction,
+  debutDe,
   nomEtQuantite,
   pastilles,
   phrasesDe,
@@ -294,4 +295,18 @@ test('flèche retournée en arabe, actions branchées dans les deux modes', () =
     expect(lire(f)).toContain('actionsDesEtapes(recipe, steps, lang, persons)');
     expect(lire(f)).toMatch(/action=\{/);
   }
+});
+
+describe('titre court d’une phrase longue', () => {
+  test('le geste, la suite reste dans la consigne', () => {
+    const d = (x) => debutDe(x, 'fr');
+    expect(
+      d('Remplir la volaille avec la farce sans trop tasser, puis recoudre et ficeler les cuisses')
+    ).toBe('Remplir la volaille avec la farce…');
+    expect(d('Poser la pâte dans le moule')).toBe('Poser la pâte dans le moule');
+    const lieu = 'Dans un grand saladier, mélanger l’huile, le paprika et les herbes fraîches';
+    expect(d(lieu)).toBe(lieu);
+    const en = 'Fill the bird with the stuffing without packing it, then sew it closed';
+    expect(debutDe(en, 'en')).toBe(en);
+  });
 });

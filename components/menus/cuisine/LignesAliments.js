@@ -113,16 +113,34 @@ export function clesDeLAction(action, cles, seule = true) {
   return [...new Set([...lues, ...(cles || [])])];
 }
 
+const phraseDeLAction = (action, texte, lang) => {
+  const l = phrasesDe(texte, lang);
+  return (action && action.phrases === l.length && l[action.phrase]) || l[0] || '';
+};
+
+const TITRE_LONG = 48;
+const SUITE_PHRASE = /\s*(?:,(?!\d)|[;:(])|\s+(?:puis|en (?=\S+ant )|jusqu['’]à|pour|sans)\s/;
+/** « Remplir la volaille avec la farce sans trop tasser, puis… » -> « Remplir la volaille avec la farce… » ; la suite est dans la consigne. */
+export function debutDe(phrase, lang) {
+  if (lang !== 'fr' || phrase.length <= TITRE_LONG) return phrase;
+  // seulement si la phrase s'ouvre sur son verbe : « Dans un bol, … » coupé ne dirait plus rien
+  if (!/^(?:(?:Bien|Laisser|Faire) )?\S+(?:er|ir|re)\s/.test(phrase)) return phrase;
+  const i = phrase.search(SUITE_PHRASE);
+  if (i < 12) return phrase;
+  return `${phrase.slice(0, i).replace(/ (?:et|ou)$/, '')}…`;
+}
+
 /** Titre court : le geste, sinon la phrase de l'action (même découpage qu'en français), sinon la première. */
 export function titreAction(action, texte, lang, t) {
   if (action && action.geste && action.geste !== 'autre') return t(`cook.geste.${action.geste}`);
-  const l = phrasesDe(texte, lang);
-  return (action && action.phrases === l.length && l[action.phrase]) || l[0] || '';
+  return debutDe(phraseDeLAction(action, texte, lang), lang);
 }
 
 /** Le titre dit-il déjà toute la consigne ? */
 export const titreComplet = (action, texte, lang) =>
-  !(action && action.geste && action.geste !== 'autre') && phrasesDe(texte, lang).length < 2;
+  !(action && action.geste && action.geste !== 'autre') &&
+  phrasesDe(texte, lang).length < 2 &&
+  debutDe(phraseDeLAction(action, texte, lang), lang) === phraseDeLAction(action, texte, lang);
 
 /** Ce qui suit, en court : « Mélangez · Oignon » ; phrase trop longue : ses aliments (noms). */
 export function suiteCourte(action, texte, noms, lang, t) {
