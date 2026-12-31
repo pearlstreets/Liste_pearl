@@ -23,6 +23,7 @@ import PhotoLieu from './PhotoLieu';
 import RepereLieu from './RepereLieu';
 import { apiGet } from '../../../services/api';
 import { urlCoach, villeDe } from '../../../lib/menus/coachs';
+import { cartesNatives } from './cartesNatives';
 import {
   cheminLieux,
   kmLisible,
@@ -140,7 +141,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   const lieux = (rep && rep.lieux) || [];
   const zone = useMemo(() => (rep ? zoneCarte(rep.centre, rep.lieux) : null), [rep]);
   // react-native-maps chargé seulement quand la carte s'affiche (absent de l'aperçu web).
-  const Cartes = vue === 'carte' && Platform.OS !== 'web' ? require('react-native-maps') : null;
+  const Cartes = vue === 'carte' ? cartesNatives() : null;
   const km = (l) => t('suivi.km', { n: kmLisible(l.distance_m, i18n && i18n.language) });
   const itineraire = (l) => Linking.openURL(urlItineraire(l, Platform.OS)).catch(() => {});
   const valider = () => {
