@@ -52,11 +52,21 @@ export async function lirePosition() {
         1000
       );
     let pos = await connue(10 * MINUTE);
-    if (!pos)
+    if (!pos) {
+      // Android, localisation éteinte : la fenêtre « Activer » a son propre temps, hors des 5 s.
+      if (Platform.OS === 'android')
+        await auPlusTard(
+          Promise.resolve(L.enableNetworkProviderAsync()).catch(() => null),
+          30000
+        );
       pos = await auPlusTard(
-        L.getCurrentPositionAsync({ accuracy: L.Accuracy.Balanced }).catch(() => null),
+        L.getCurrentPositionAsync({
+          accuracy: L.Accuracy.Balanced,
+          mayShowUserSettingsDialog: false,
+        }).catch(() => null),
         DELAI
       );
+    }
     if (!pos) pos = await connue(60 * MINUTE);
     const c = pos && pos.coords;
     if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return null;
@@ -71,7 +81,10 @@ export async function lirePosition() {
 export async function lireVille({ lat, lng }) {
   try {
     const L = require('expo-location');
-    const r = await L.reverseGeocodeAsync({ latitude: lat, longitude: lng });
+    const r = await auPlusTard(
+      Promise.resolve(L.reverseGeocodeAsync({ latitude: lat, longitude: lng })),
+      3000
+    );
     const ici = (r && r[0]) || {};
     return { city: ici.city || '', postalCode: ici.postalCode || '' };
   } catch {
@@ -130,7 +143,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
       if (p) {
         chercher(p);
         lireVille(p).then((v) => {
-          if (vivant.current && dernier.current === p) setAdresse(v);
+          if (vivant.current && dernier.current === p) setAdresse(v || {});
         });
       } else if (secours) chercher({ ville: secours });
       else setEtat('position');
@@ -154,6 +167,9 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   );
 
   const lieux = (rep && rep.lieux) || [];
+  // Ville pas encore connue : une boutique Pearl Streets peut encore arriver, « aucune salle » attend.
+  const vide = etat === 'ok' && !lieux.length && !perles.length;
+  const attendVille = vide && !!ici && !adresse;
   const zone = useMemo(() => (rep ? zoneCarte(rep.centre, rep.lieux) : null), [rep]);
   // react-native-maps chargé seulement quand la carte s'affiche (absent de l'aperçu web).
   const Cartes = vue === 'carte' ? cartesNatives() : null;
@@ -255,7 +271,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
         </TouchableOpacity>
       </View>
 
-      {etat === 'charge' ? (
+      {etat === 'charge' || attendVille ? (
         <Squelette>
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <BlocSquelette key={i} style={s.attente} />
@@ -396,7 +412,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
               ))}
               {perles.length && lieux.length ? <View style={s.separe} /> : null}
               {lieux.map(ligne)}
-              {!lieux.length && !perles.length ? (
+              {vide && !attendVille ? (
                 <Text style={[s.meta, s.vide]} maxFontSizeMultiplier={MAX_FONT}>
                   {t('muscu.salles_aucune')}
                 </Text>

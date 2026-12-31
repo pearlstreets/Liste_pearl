@@ -1,5 +1,6 @@
 // Salles autour de soi : position du téléphone, ville inconnue, boutiques de la bonne ville (31/12).
 import * as L from 'expo-location';
+import { Platform } from 'react-native';
 import { lireLieux, perlesAutour } from '../lib/menus/salles';
 import { lirePosition, lireVille } from '../components/menus/muscu/LieuxAutour';
 
@@ -18,6 +19,7 @@ jest.mock('expo-location', () => ({
   getLastKnownPositionAsync: jest.fn(),
   getCurrentPositionAsync: jest.fn(),
   reverseGeocodeAsync: jest.fn(),
+  enableNetworkProviderAsync: jest.fn(),
 }));
 
 beforeEach(() => jest.resetAllMocks());
@@ -54,6 +56,20 @@ it('position trop longue : la dernière connue, sinon null, jamais une attente s
   p = lirePosition();
   await jest.advanceTimersByTimeAsync(7000);
   expect(await p).toBeNull();
+  jest.useRealTimers();
+});
+
+it('Android, localisation éteinte : le temps de répondre à la fenêtre ne compte pas', async () => {
+  jest.useFakeTimers();
+  Platform.OS = 'android';
+  L.getForegroundPermissionsAsync.mockResolvedValue({ granted: true });
+  L.getLastKnownPositionAsync.mockResolvedValue(null);
+  L.enableNetworkProviderAsync.mockReturnValue(new Promise((ok) => setTimeout(ok, 7000)));
+  L.getCurrentPositionAsync.mockResolvedValue({ coords: { latitude: 45.76, longitude: 4.83 } });
+  const p = lirePosition();
+  await jest.advanceTimersByTimeAsync(7000);
+  expect(await p).toEqual({ lat: 45.76, lng: 4.83 });
+  Platform.OS = 'ios';
   jest.useRealTimers();
 });
 
