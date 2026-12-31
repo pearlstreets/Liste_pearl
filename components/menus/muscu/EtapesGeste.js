@@ -21,7 +21,7 @@ export function useEtape(horloge, enCours, bout) {
   return e;
 }
 
-export default memo(function EtapesGeste({ etapes, erreur, anim, horloge, enCours, bout = 0.5, large = 1, tenue, petit, onPress }) {
+export default memo(function EtapesGeste({ etapes, erreur, anim, horloge, enCours, bout = 0.5, large = 1, tenue, petit, mini, onPress }) {
   const cur = useEtape(horloge, enCours, bout);
   // Dernière image : retour au départ ; posture tenue : la fin de la boucle.
   const phases = [0, bout, tenue ? (1 + bout) / 2 : 0];
@@ -31,7 +31,7 @@ export default memo(function EtapesGeste({ etapes, erreur, anim, horloge, enCour
         {etapes.map((e, i) => (
           <View key={i} style={[s.carte, i === cur && s.carteCur]}>
             {anim ? (
-              <ImageGeste anim={anim} phase={phases[i]} large={large} style={petit ? s.imagePetite : s.image} />
+              <ImageGeste anim={anim} phase={phases[i]} large={large} style={mini ? s.imageMini : petit ? s.imagePetite : s.image} />
             ) : null}
             <View style={[s.num, i === cur && s.numCur]}>
               <Text style={[s.numTxt, i === cur && s.numTxtCur]} maxFontSizeMultiplier={1}>
@@ -75,6 +75,7 @@ const s = creerStyles(() => ({
   carteCur: { borderWidth: 2.5, borderColor: '#B9DB2E', margin: 0 },
   image: { width: '100%', height: 84 },
   imagePetite: { width: '100%', height: 58 },
+  imageMini: { width: '100%', height: 46 },
   num: {
     position: 'absolute',
     top: 6,

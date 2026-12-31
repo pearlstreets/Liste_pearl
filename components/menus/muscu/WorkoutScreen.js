@@ -58,6 +58,7 @@ import CarteRecord from './CarteRecord';
 import { cadreDe, gesteDe } from '../../../lib/menus/muscuGeste';
 import { creerHorloge } from '../../../lib/menus/muscuHorloge';
 import BoutonSon from './BoutonSon';
+import { RondVideo, TAILLE_ROND } from './BoutonVideo';
 import { CLE as CLE_VIDEO } from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
 import ExercisePicker from './ExercisePicker';
@@ -1767,6 +1768,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const geste = cx ? gesteDe(t, cx.exId) : null;
   const cadre = cadreDe(cAnim ? cAnim.id : cx ? cx.exId : '');
   const petit = hautEcran < 760;
+  const mini = hautEcran < 700; // iPhone SE : tout resserré, la ligne « Séries » reste au-dessus des boutons
   const ouvrirConseil = () => cursor && setSheet({ mode: 'tip', i: cursor.i, direct: true });
   const compte = Math.min(clockOn ? repCount : 0, repTarget);
   const valeur = longue ? chronoDuree(compte) : compte;
@@ -1901,7 +1903,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           >
             <ProgressSegments total={Math.max(1, exCount)} current={cursor ? cursor.i + 1 : exCount} height={5} />
           </TouchableOpacity>
-          <BoutonSon t={t} size={34} style={s.sonHaut} />
           <IconBtn
             name="ellipsis-horizontal"
             onPress={() => setSheet({ mode: 'options' })}
@@ -1920,6 +1921,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           style={{ flex: 1 }}
           contentContainerStyle={[
             s.content,
+            mini && s.contentMini,
             !cursor && s.contentEmpty,
             listH > 0 && { minHeight: listH },
           ]}
@@ -1937,9 +1939,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 valeur={valeur}
                 long={longue}
                 repos={rest}
+                mini={mini}
               />
               {/* La vidéo du geste, en grand sur fond blanc ; au repos, celle de ce qui vient, figée et voilée. */}
-              <View style={[s.ecran, { backgroundColor: rest && !cAnim ? FOND_REPOS() : FOND_ANIM }]}>
+              <View style={[s.ecran, { backgroundColor: rest && !cAnim ? FOND_REPOS() : FOND_ANIM }, mini && s.ecranMini]}>
                 <Fondu cle={rest ? 'repos' : 'serie'} style={s.ecranFondu}>
                   {cAnim ? (
                     <AnimLoop
@@ -1970,17 +1973,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                 {/* Plein écran : pas pendant l'échauffement, le lecteur ne le connaît pas et noterait la série à
                     pleine charge. */}
                 {inWarm ? null : (
-                  <TouchableOpacity
+                  <RondVideo
+                    icone="expand-outline"
                     onPress={openPlayer}
-                    activeOpacity={0.8}
-                    accessibilityRole="button"
-                    accessibilityLabel={t('muscu.av_wk_fullscreen')}
-                    hitSlop={8}
+                    label={t('muscu.av_wk_fullscreen')}
+                    size={mini ? 34 : TAILLE_ROND}
                     style={s.pleinEcran}
-                  >
-                    <Ionicons name="expand-outline" size={18} color="#16181A" />
-                  </TouchableOpacity>
+                  />
                 )}
+                <BoutonSon t={t} size={mini ? 34 : TAILLE_ROND} style={s.sonImage} />
                 <View style={s.barreVideo} pointerEvents="none">
                   <BarreLecteur part={clockOn ? partSerie(repCount, repTarget) : 0} repos={rest} />
                 </View>
@@ -2044,6 +2045,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   large={cadre.large}
                   tenue={sec}
                   petit={petit}
+                  mini={mini}
                   onPress={ouvrirConseil}
                 />
               ) : (
@@ -2103,46 +2105,32 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   </View>
                 </View>
               ) : null}
-              {/* Séries : échauffement, faites, en cours, à venir. Un rond touché ouvre sa correction. */}
+              {/* Séries : faites, en cours, à venir. L'échauffement se lit dans l'en-tête et la ligne du dessus, plus
+                  de ronds « É » (demande du 31/12). Un rond touché ouvre sa correction. */}
               <View style={s.ligneSeries}>
                 <Text style={s.chargeLab} numberOfLines={1} maxFontSizeMultiplier={1.2}>
                   {t('muscu.sx.series_titre', 'Séries')}
                 </Text>
                 <View style={s.ronds}>
                 <PastillesSeries
-                  t={t}
-                  items={[
-                    ...(cursor.i === wIdx
-                      ? wSets.map((w, n) => ({
-                          key: `w${n}`,
-                          n: n + 1,
-                          state: n < wCount ? 'warm' : 'warmTodo',
-                          label: `${t('muscu.sx.warm_label', {
-                            defaultValue: 'Échauffement {{n}} sur {{total}}',
-                            n: n + 1,
-                            total: wSets.length,
-                          })}, ${setLine(t, fmt, w, cex)}`,
-                        }))
-                      : []),
-                    ...cx.sets.map((st, j) => {
-                      const k = `${cursor.i}-${j}`;
-                      const isCur = j === cursor.j && !inWarm;
-                      const base = `${t('muscu.av_wk_set_label', { n: j + 1, total: cx.sets.length })}, ${rowText(cx, j)}`;
-                      return {
-                        key: k,
-                        n: j + 1,
-                        state: st.done ? 'done' : isCur ? 'current' : 'todo',
-                        label: st.done
-                          ? t('muscu.sx.pastille_faite', { label: base })
-                          : isCur
-                            ? `${base}, ${t('muscu.sx.now', 'En cours')}`
-                            : base,
-                        onPress: isCur
-                          ? undefined
-                          : () => setSheet({ mode: 'serie', i: cursor.i, j }),
-                      };
-                    }),
-                  ]}
+                  items={cx.sets.map((st, j) => {
+                    const k = `${cursor.i}-${j}`;
+                    const isCur = j === cursor.j && !inWarm;
+                    const base = `${t('muscu.av_wk_set_label', { n: j + 1, total: cx.sets.length })}, ${rowText(cx, j)}`;
+                    return {
+                      key: k,
+                      n: j + 1,
+                      state: st.done ? 'done' : isCur ? 'current' : 'todo',
+                      label: st.done
+                        ? t('muscu.sx.pastille_faite', { label: base })
+                        : isCur
+                          ? `${base}, ${t('muscu.sx.now', 'En cours')}`
+                          : base,
+                      onPress: isCur
+                        ? undefined
+                        : () => setSheet({ mode: 'serie', i: cursor.i, j }),
+                    };
+                  })}
                 />
                 </View>
                 {cx.sets.length < MAX_SETS ? (
@@ -2795,7 +2783,7 @@ const s = creerStyles(() => ({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: 8 },
   headBars: { flex: 1, marginHorizontal: ESPACE.s },
   content: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.s, paddingBottom: ESPACE.xs, gap: 12 },
-  sonHaut: { marginRight: 6 },
+  contentMini: { paddingTop: 0, gap: 8 },
   // La vidéo prend toute la place que le reste laisse : grand téléphone, grande vidéo ; jamais de défilement.
   ecran: {
     flexGrow: 1,
@@ -2808,7 +2796,8 @@ const s = creerStyles(() => ({
     borderColor: A.line,
     overflow: 'hidden',
   },
-  barreVideo: { position: 'absolute', left: 12, right: 12, bottom: 10 },
+  barreVideo: { position: 'absolute', left: 12, right: 60, bottom: 10 }, // à droite, la place du bouton son
+  ecranMini: { flexBasis: 98, minHeight: 98 },
   zoneRepos: { gap: 12 },
   bandeRepos: { marginHorizontal: 0, marginBottom: 0 },
   ligneRecord: {
@@ -2830,17 +2819,9 @@ const s = creerStyles(() => ({
   chargeBoutons: { width: 190 },
   ligneSeries: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.m },
   ronds: { flex: 1 },
-  pleinEcran: {
-    position: 'absolute',
-    top: 8,
-    right: 8,
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.92)',
-  },
+  // Agrandir et son : toujours à droite de l'image, l'un en haut, l'autre en bas (31/12).
+  pleinEcran: { position: 'absolute', top: 8, right: 8 },
+  sonImage: { position: 'absolute', bottom: 8, right: 8 },
   ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   ecranFondu: { width: '100%', height: '100%' },

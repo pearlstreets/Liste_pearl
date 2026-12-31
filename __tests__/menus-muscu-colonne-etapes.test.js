@@ -337,7 +337,7 @@ describe('écrans câblés (demande du 16/12)', () => {
   test('portrait style lecteur vidéo (design 3, 16/12) : plus de colonne, image pleine largeur, lecteur dessous', () => {
     expect(por).not.toContain('<ColonneEtapes');
     expect(por).not.toContain('largeurEcran - 2 * TAILLES.marge) * 0.38');
-    expect(por).toContain('<View style={[s.ecran, { backgroundColor: rest && !cAnim ? FOND_REPOS() : FOND_ANIM }]}>');
+    expect(por).toContain('<View style={[s.ecran, { backgroundColor: rest && !cAnim ? FOND_REPOS() : FOND_ANIM }, mini && s.ecranMini]}>');
     expect(por).toContain('<EnteteExercice');
     expect(por).toContain('<EtapesGeste');
     expect(por).toContain('`${t(\'muscu.av_wk_p_then\')}${deuxPoints(lang)}${ensuiteLect}`');
@@ -368,7 +368,7 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(pay).toContain('setStageDim({ w: Math.round(l.width), h: Math.round(l.height) });');
     expect(pay).not.toContain('s.sousTitre');
     expect(pay).toContain('t(\'muscu.av_wk_p_ex\', { n: cur.i + 1, total: exs.length })');
-    expect(pay).toContain('`${Math.max(0, Math.min(count, target))} s / ${target} s`,');
+    expect(pay).toContain('`${nSur(count, target)} s`,');
     expect(pay).toContain('enPause={paused}');
     expect(pay).toContain("repos={phase === 'rest' ? rest : null}");
     expect(pay).toContain('<ChronoRepos rest={rest} size={chronoGrand} texte t={t} />');
@@ -389,9 +389,9 @@ describe('écrans câblés (demande du 16/12)', () => {
     expect(pay.match(/<BoutonSon /g)).toHaveLength(1);
     expect(pay).toContain("sonStage: { position: 'absolute', right: 8, bottom: 8 }");
     expect(pay).not.toContain('SoundPills');
-    // portrait : le son est en haut de l'écran (31/12)
+    // portrait : agrandir en haut à droite de l'image, son en bas à droite (31/12)
     expect(por.match(/<BoutonSon /g)).toHaveLength(1);
-    expect(por).toContain('<BoutonSon t={t} size={34} style={s.sonHaut} />');
+    expect(por).toContain('<BoutonSon t={t} size={mini ? 34 : TAILLE_ROND} style={s.sonImage} />');
     expect(por).not.toContain('coinsScene');
   });
   test('vignette jamais rognée : AnimPoster accepte resizeMode', () => {

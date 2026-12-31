@@ -1,7 +1,7 @@
-// Séries de l'exercice en une rangée de pastilles rondes (écran de séance portrait) : échauffements, séries
+// Séries de l'exercice en une rangée de pastilles rondes (écran de séance portrait) : séries
 // faites (coche), série en cours surlignée, séries à venir. Une pastille touchée ouvre la même correction sur
 // place qu'avant (onPress fourni par l'écran) ; la série en cours n'est pas touchable.
-// items : [{ key, n, state: 'done' | 'current' | 'todo' | 'warm' | 'warmTodo', label, open, onPress }].
+// items : [{ key, n, state: 'done' | 'current' | 'todo', label, open, onPress }].
 import React, { memo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
@@ -12,12 +12,11 @@ import PopCoche from '../../ui/anim/PopCoche';
 
 const TAILLE = 34;
 
-export default memo(function PastillesSeries({ items, t }) {
+export default memo(function PastillesSeries({ items }) {
   return (
     <View style={s.rangee}>
       {items.map((it) => {
-        const fait = it.state === 'done' || it.state === 'warm';
-        const warm = it.state === 'warm' || it.state === 'warmTodo';
+        const fait = it.state === 'done';
         const cur = it.state === 'current';
         const Conteneur = it.onPress ? TouchableOpacity : View;
         return (
@@ -29,24 +28,15 @@ export default memo(function PastillesSeries({ items, t }) {
             accessibilityRole={it.onPress ? 'button' : undefined}
             accessibilityLabel={it.label}
             accessibilityState={it.onPress ? { expanded: !!it.open } : { selected: cur }}
-            style={[
-              s.pastille,
-              fait && s.fait,
-              warm && s.warm,
-              cur && s.cur,
-              it.open && s.ouverte,
-            ]}
+            style={[s.pastille, fait && s.fait, cur && s.cur, it.open && s.ouverte]}
           >
             {/* Toujours monté : la coche « pop » quand la série passe à faite. */}
             <PopCoche actif={fait}>
               {fait ? (
-                <Ionicons name="checkmark" size={16} color={warm ? A.ink : MARCHE.surAccent} />
+                <Ionicons name="checkmark" size={16} color={MARCHE.surAccent} />
               ) : (
-                <Text
-                  style={[s.num, cur && s.numCur, warm && s.numWarm]}
-                  maxFontSizeMultiplier={1.1}
-                >
-                  {warm ? t('muscu.sx.warm_short', 'É') : it.n}
+                <Text style={[s.num, cur && s.numCur]} maxFontSizeMultiplier={1.1}>
+                  {it.n}
                 </Text>
               )}
             </PopCoche>
@@ -58,7 +48,8 @@ export default memo(function PastillesSeries({ items, t }) {
 });
 
 const s = creerStyles(() => ({
-  rangee: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: ESPACE.s },
+  // Collées à droite, près du « + », comme la charge au-dessus.
+  rangee: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: ESPACE.s },
   pastille: {
     width: TAILLE,
     height: TAILLE,
@@ -69,10 +60,8 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
   },
   fait: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
-  warm: { backgroundColor: A.rest, borderColor: A.rest },
   cur: { borderColor: A.greenText, borderWidth: 3, backgroundColor: A.greenPale },
   ouverte: { borderColor: A.ink, borderWidth: 2 },
   num: { fontSize: 13, fontWeight: '700', color: A.muted, fontVariant: ['tabular-nums'] },
   numCur: { color: A.greenText, fontWeight: '800' },
-  numWarm: { color: A.muted },
 }));
