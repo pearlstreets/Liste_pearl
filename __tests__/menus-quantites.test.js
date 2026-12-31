@@ -34,6 +34,7 @@ describe('recettes du catalogue', () => {
     ['pierrade-complete', 3, { citron: 1 / 4 }],
     ['flamiche-poireaux', 2, { oeuf: 1 / 2, 'pate-feuilletee': 1 / 2 }],
     ['gefilte-fish', 1, { oignon: 2 / 3, carotte: 1 / 3 }],
+    ['shawarma-de-dinde-en-assiette-sauce-tahini', 2, { ail: 1 / 2, citron: 1 / 2 }],
     ['calissons-maison', 2, { 'sucre-glace': 3 / 7 }],
   ])('%s, étape %i', (id, n, attendu) => {
     const p = calcul(recette(id))[n].parts;
@@ -117,7 +118,97 @@ describe('partage', () => {
   });
 });
 
+describe('porte le nom de l’aliment sans l’être', () => {
+  it('petit-lait n’est pas le lait, petit-beurre pas le beurre', () => {
+    ['cream-cheese-maison', 'paneer-maison', 'halloumi-maison'].forEach((id) =>
+      expect([id, calcul(recette(id))[1].parts.lait]).toEqual([id, undefined])
+    );
+    expect(calcul(recette('cream-cheese-maison'))[3].parts.lait).toBeUndefined();
+    expect(calcul(recette('cream-cheese-maison'))[0].parts.lait).toBe(1);
+    expect(parts(ing(['beurre', 80, 'g']), 'Écraser les petits-beurre.')).toEqual([{}]);
+  });
+
+  it('crème anglaise ou pâtissière, crème qui nappe : pas la crème de la liste', () => {
+    const i = ing(['lait', 500, 'ml'], ['creme', 200, 'ml']);
+    ['la crème anglaise nappe la cuillère', 'la crème nappe la cuillère'].forEach((x) => {
+      const q = parts(i, `Cuire le lait jusqu'à ce que ${x}.`, 'Fouetter la crème.');
+      expect(q).toEqual([{ lait: 1 }, { creme: 1 }]);
+    });
+    expect(
+      parts(i, 'Chauffer la crème.', "Cuire jusqu'à ce que la crème nappe la cuillère.")
+    ).toEqual([{ creme: 1 }, { creme: 1 }]);
+    expect(parts(i, 'Garnir de crème pâtissière.')).toEqual([{}]);
+  });
+
+  it('huile de palme et huile de tournesol : chacune la sienne', () => {
+    const q = calcul(recette('acaraje'));
+    expect(q[2].parts).toMatchObject({ 'huile-palme': 0.5 });
+    expect(q[2].parts['huile-tournesol']).toBeUndefined();
+    expect(q[3].parts).toMatchObject({ 'huile-palme': 0.5, 'huile-tournesol': 1 });
+  });
+});
+
+describe('moitiés déjà coupées', () => {
+  it('« les demi-langoustes » : tout ; « un demi-citron » : la moitié', () => {
+    const i = ing(['langouste', 2, 'u']);
+    const q = parts(i, 'Couper les langoustes en deux.', 'Saisir les demi-langoustes.');
+    expect(q.map((x) => x.langouste)).toEqual([1, 1]);
+    expect(parts(ing(['citron', 1, 'u']), "Ajouter le jus d'un demi-citron.")[0].citron).toBe(0.5);
+  });
+
+  it('demi-œufs comptés : tout si le compte y est, sinon rien', () => {
+    expect(calcul(recette('oeuf-mayonnaise')).map((x) => x.parts.oeuf)).toContain(1);
+    const i = ing(['poire', 4, 'u']);
+    expect(parts(i, 'Poser 8 demi-poires.')[0].poire).toBe(1);
+    expect(parts(i, 'Poser 2 demi-poires.')[0].poire).toBeNull();
+  });
+});
+
+describe('mesures abrégées et eau gardée', () => {
+  it('« 2 cs », « 1 c. à soupe » puis le reste', () => {
+    const i = ing(['huile-tournesol', 3, 'cs']);
+    ["2 cs d'huile", "2 c. à soupe d'huile"].forEach((x) => {
+      const q = parts(i, `Chauffer ${x} dans un wok.`, "Ajouter le reste de l'huile.");
+      expect(q[0]['huile-tournesol']).toBeCloseTo(2 / 3);
+      expect(q[1]['huile-tournesol']).toBeCloseTo(1 / 3);
+    });
+  });
+
+  it('huile reprise dans la friture : aucun nombre', () => {
+    const q = parts(
+      ing(['huile-tournesol', 11, 'cs']),
+      "Frire les bananes dans l'huile.",
+      "Cuire la sauce dans 2 cs de l'huile de friture."
+    );
+    expect(q.map((x) => x['huile-tournesol'])).toEqual([null, null]);
+  });
+
+  it('garder de l’eau de cuisson ne garde pas les pâtes ; garder une moitié, si', () => {
+    const i = ing(['pates', 400, 'g']);
+    expect(parts(i, "Égoutter les pâtes en gardant une louche d'eau de cuisson.")[0].pates).toBe(1);
+    expect(parts(i, 'Cuire les pâtes et garder la moitié pour demain.')[0].pates).toBeNull();
+  });
+
+  it('le reste des quartiers', () => {
+    const i = ing(['poire', 800, 'g']);
+    const q = parts(i, 'Ajouter la moitié des poires.', 'Poser le reste des quartiers de poire.');
+    expect(q.map((x) => x.poire)).toEqual([0.5, 0.5]);
+  });
+});
+
 describe('eau', () => {
+  it('à hauteur, avec sa mesure entre parenthèses, comptée une seule fois', () => {
+    expect(
+      eau(
+        "Couvrir d'eau à hauteur (environ 1 L).",
+        "Verser 1 litre d'eau (100 cl).",
+        "Plonger dans de l'eau très chaude (80 °C).",
+        "Couvrir d'eau à hauteur.",
+        "Ajouter 4 cs d'eau."
+      ).map((l) => l.map((x) => x.ml))
+    ).toEqual([[1000], [1000], [], [], [60]]);
+  });
+
   it('en millilitres, avec sa phrase', () => {
     expect(eau("Rincer le riz. Verser 1,5 litre d'eau froide.", "Ajouter 15 cl d'eau.")).toEqual([
       [{ ml: 1500, phrase: 1 }],
