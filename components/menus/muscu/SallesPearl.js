@@ -1,18 +1,19 @@
 // Salles et studios de l'accueil Muscu (demande du 25/12, « comme les coachs ») : les vraies salles de sport et
 // studios de yoga, pilates, danse, arts martiaux inscrits sur Pearl Streets, les plus proches d'abord, avec un
-// filtre par activité. Dessous, deux boutons ouvrent le plan du téléphone sur les salles et les studios autour
-// de soi : la rubrique sert même hors des villes couvertes.
+// filtre par activité. Dessous, deux boutons ouvrent dans l'app la liste et la carte des salles et des studios
+// autour de soi (demande du 31/12) : la rubrique sert même hors des villes couvertes.
 import React, { memo, useEffect, useMemo, useState } from 'react';
-import { Linking, Platform, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { MARCHE, ESPACE, RAYON as RAYONS } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import { MAX_FONT } from './kit';
 import SectionAccueil from './SectionAccueil';
 import RangeePearl from './RangeePearl';
+import LieuxAutour from './LieuxAutour';
 import { useKnownPlace } from '../usePearl';
 import { CATEGORIE, SOUS_CATEGORIE, trierParProximite } from '../../../lib/menus/coachs';
-import { SOURCES, genresPresents, regrouper, urlPlan } from '../../../lib/menus/salles';
+import { SOURCES, genresPresents, regrouper } from '../../../lib/menus/salles';
 
 let memoire = null; // salles déjà lues pendant la session
 let lecture = null;
@@ -55,6 +56,7 @@ function SallesPearl({ t, genreDepart = '' }) {
   const [salles, setSalles] = useState(memoire || []);
   // Yoga choisi : les studios de yoga d'abord ; un appui sur une puce l'emporte.
   const [genreTouche, setGenre] = useState(null);
+  const [liste, setListe] = useState(null); // 'salle' ou 'yoga' : liste ouverte
   const genre = genreTouche === null ? genreDepart : genreTouche;
 
   useEffect(() => {
@@ -106,12 +108,8 @@ function SallesPearl({ t, genreDepart = '' }) {
             key={p.cle}
             style={s.plan}
             activeOpacity={0.8}
-            onPress={() =>
-              Linking.openURL(urlPlan(t(`muscu.salles_q_${p.cle}`), lieu, Platform.OS)).catch(
-                () => {}
-              )
-            }
-            accessibilityRole="link"
+            onPress={() => setListe(p.cle)}
+            accessibilityRole="button"
           >
             <Ionicons name={p.icone} size={20} color={MARCHE.ink} />
             <Text style={s.planTexte} maxFontSizeMultiplier={MAX_FONT}>
@@ -121,6 +119,15 @@ function SallesPearl({ t, genreDepart = '' }) {
           </TouchableOpacity>
         ))}
       </View>
+      {liste ? (
+        <LieuxAutour
+          t={t}
+          genre={liste}
+          boutiques={salles}
+          lieu={lieu}
+          onClose={() => setListe(null)}
+        />
+      ) : null}
     </SectionAccueil>
   );
 }

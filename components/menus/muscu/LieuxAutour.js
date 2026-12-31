@@ -1,0 +1,494 @@
+// Salles de sport ou studios de yoga autour de soi, dans l'app (demande du 31/12, avant : renvoi vers le plan du
+// téléphone). Liste du plus proche au plus loin, boutiques Pearl Streets réservables d'abord, et la même liste
+// sur une carte. En haut, toujours : une ville à taper ou « Autour de moi ». À l'ouverture sans position : la
+// ville du profil.
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Keyboard,
+  Linking,
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
+} from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Ionicons } from '../../ui/IoniconsSens';
+import { MARCHE, ESPACE, RAYON } from '../../ui/marche';
+import { creerStyles } from '../../ui/apparence';
+import { Squelette, BlocSquelette } from '../../ui/Squelette';
+import { BlackButton, MAX_FONT, Sheet } from './kit';
+import PhotoLieu from './PhotoLieu';
+import RepereLieu from './RepereLieu';
+import { apiGet } from '../../../services/api';
+import { urlCoach, villeDe } from '../../../lib/menus/coachs';
+import { cartesNatives } from './cartesNatives';
+import {
+  cheminLieux,
+  kmLisible,
+  lireLieux,
+  perlesAutour,
+  urlItineraire,
+  zoneCarte,
+} from '../../../lib/menus/salles';
+
+const DELAI = 10000; // sans position au bout de 10 s (en intérieur) : la ville du profil
+const auPlusTard = (p, ms) =>
+  Promise.race([p, new Promise((ok) => setTimeout(() => ok(null), ms))]);
+
+/** Position et ville du téléphone, autorisation demandée ici (on vient de toucher « près de moi »), sinon null. */
+export async function lirePosition() {
+  try {
+    const L = require('expo-location');
+    let perm = await L.getForegroundPermissionsAsync();
+    if (!perm.granted && perm.canAskAgain !== false)
+      perm = await L.requestForegroundPermissionsAsync();
+    if (!perm || !perm.granted) return null;
+    let pos = await L.getLastKnownPositionAsync({ maxAge: 10 * 60 * 1000 }).catch(() => null);
+    if (!pos)
+      pos = await auPlusTard(
+        L.getCurrentPositionAsync({ accuracy: L.Accuracy.Balanced }).catch(() => null),
+        DELAI
+      );
+    const c = pos && pos.coords;
+    if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return null;
+    // La ville où l'on est, pas celle du profil : elle choisit les boutiques Pearl Streets montrées.
+    const adresses = await auPlusTard(
+      Promise.resolve(L.reverseGeocodeAsync(c)).catch(() => null),
+      3000
+    );
+    const ici = (adresses && adresses[0]) || {};
+    return {
+      lat: c.latitude,
+      lng: c.longitude,
+      city: ici.city || '',
+      postalCode: ici.postalCode || '',
+    };
+  } catch {
+    return null;
+  }
+}
+
+const VUES = ['liste', 'carte'];
+
+function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
+  const { i18n } = useTranslation();
+  const { height } = useWindowDimensions();
+  const [etat, setEtat] = useState('charge'); // charge, ok, position, inconnue, panne
+  const [rep, setRep] = useState(null); // { ville, centre, lieux }
+  const [ici, setIci] = useState(null); // position du téléphone utilisée, sinon null
+  const [vue, setVue] = useState('liste');
+  const [ailleurs, setAilleurs] = useState(false); // ville tapée : plus « près de moi »
+  const [choisi, setChoisi] = useState(null);
+  const [saisie, setSaisie] = useState('');
+  const dernier = useRef(null);
+  const tour = useRef(0); // seule la dernière demande compte (ville tapée pendant la recherche de la position)
+  const vivant = useRef(true);
+  const villeProfil = lieu ? String(lieu.city || lieu.postalCode || '').trim() : '';
+
+  const chercher = useCallback(
+    async (ou) => {
+      const n = ++tour.current;
+      dernier.current = ou;
+      setEtat('charge');
+      try {
+        const r = await apiGet(cheminLieux(genre, ou));
+        if (!vivant.current || n !== tour.current) return;
+        const { etat: suite, rep: d } = lireLieux(r);
+        if (!d) return setEtat(suite);
+        setRep(d);
+        setIci(ou.lat ? ou : null);
+        setChoisi(null);
+        setEtat('ok');
+      } catch {
+        if (vivant.current && n === tour.current) setEtat('panne');
+      }
+    },
+    [genre]
+  );
+
+  const autourDeMoi = (secours) => {
+    const n = ++tour.current;
+    dernier.current = null;
+    setSaisie('');
+    setAilleurs(false);
+    setEtat('charge');
+    lirePosition().then((p) => {
+      if (!vivant.current || n !== tour.current) return;
+      if (p) chercher(p);
+      else if (secours) chercher({ ville: secours });
+      else setEtat('position');
+    });
+  };
+
+  useEffect(() => {
+    vivant.current = true;
+    autourDeMoi(villeProfil);
+    return () => {
+      vivant.current = false;
+    };
+    // Une seule recherche à l'ouverture.
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const ville = (rep && rep.ville) || (ici && ici.city) || '';
+  const perles = useMemo(
+    () =>
+      perlesAutour(boutiques, genre, { city: ville, postalCode: (ici && ici.postalCode) || '' }),
+    [boutiques, genre, ici, ville]
+  );
+
+  const lieux = (rep && rep.lieux) || [];
+  const zone = useMemo(() => (rep ? zoneCarte(rep.centre, rep.lieux) : null), [rep]);
+  // react-native-maps chargé seulement quand la carte s'affiche (absent de l'aperçu web).
+  const Cartes = vue === 'carte' ? cartesNatives() : null;
+  const km = (l) => t('suivi.km', { n: kmLisible(l.distance_m, i18n && i18n.language) });
+  const itineraire = (l) => Linking.openURL(urlItineraire(l, Platform.OS)).catch(() => {});
+  const valider = () => {
+    if (!saisie.trim()) return;
+    Keyboard.dismiss();
+    setAilleurs(true);
+    chercher({ ville: saisie.trim() });
+  };
+
+  const ligne = (l) => (
+    <TouchableOpacity
+      key={l.id}
+      style={s.ligne}
+      activeOpacity={0.7}
+      onPress={() => {
+        setChoisi(l);
+        setVue('carte');
+      }}
+      accessibilityRole="button"
+      accessibilityLabel={[l.nom, l.adresse, km(l)].filter(Boolean).join(', ')}
+      accessibilityHint={t('muscu.salles_carte')}
+    >
+      <PhotoLieu uri={l.image} genre={genre} taille={52} />
+      <View style={s.textes}>
+        <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
+          {l.nom}
+        </Text>
+        {l.adresse ? (
+          <Text style={s.meta} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+            {l.adresse}
+          </Text>
+        ) : null}
+      </View>
+      <Text style={s.km} maxFontSizeMultiplier={MAX_FONT}>
+        {km(l)}
+      </Text>
+      <Ionicons name="chevron-forward" size={18} color={MARCHE.muted} />
+    </TouchableOpacity>
+  );
+
+  // Lieu touché : sous la carte, toujours visible même sur un petit téléphone.
+  const fiche =
+    etat === 'ok' && vue === 'carte' && choisi ? (
+      <View style={s.fiche}>
+        <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
+          {choisi.nom}
+        </Text>
+        <Text style={s.meta} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
+          {[km(choisi), choisi.adresse].filter(Boolean).join(' · ')}
+        </Text>
+        <BlackButton
+          label={t('express.route')}
+          icon="navigate-outline"
+          onPress={() => itineraire(choisi)}
+          style={s.itineraire}
+        />
+      </View>
+    ) : null;
+
+  return (
+    <Sheet
+      visible
+      full
+      onClose={onClose}
+      title={t(ailleurs ? 'muscu.salles_titre' : `muscu.salles_plan_${genre}`)}
+      cle={vue}
+      defilement={{ scrollEnabled: vue === 'liste' }}
+      footer={fiche}
+    >
+      <View style={s.barre}>
+        <View style={s.champ}>
+          <Ionicons name="search" size={18} color={MARCHE.muted} />
+          <TextInput
+            style={s.saisie}
+            value={saisie}
+            onChangeText={setSaisie}
+            onSubmitEditing={valider}
+            placeholder={t('muscu.salles_ville')}
+            placeholderTextColor={MARCHE.muted}
+            accessibilityLabel={t('muscu.salles_ville')}
+            returnKeyType="search"
+            autoCorrect={false}
+            maxFontSizeMultiplier={MAX_FONT}
+          />
+        </View>
+        <TouchableOpacity
+          style={s.moi}
+          activeOpacity={0.7}
+          onPress={() => autourDeMoi()}
+          accessibilityRole="button"
+        >
+          <Ionicons name="locate-outline" size={18} color={MARCHE.ink} />
+          <Text style={s.vueTexte} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+            {t('muscu.salles_moi')}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      {etat === 'charge' ? (
+        <Squelette>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <BlocSquelette key={i} style={s.attente} />
+          ))}
+        </Squelette>
+      ) : null}
+
+      {etat === 'position' || etat === 'inconnue' ? (
+        <Text style={[s.meta, s.vide]} maxFontSizeMultiplier={MAX_FONT}>
+          {t(`muscu.salles_${etat}`)}
+        </Text>
+      ) : null}
+
+      {etat === 'panne' ? (
+        <View style={s.message}>
+          <Text style={s.meta} maxFontSizeMultiplier={MAX_FONT}>
+            {t('muscu.salles_panne')}
+          </Text>
+          <BlackButton
+            label={t('common.retry')}
+            onPress={() => (dernier.current ? chercher(dernier.current) : autourDeMoi(villeProfil))}
+          />
+        </View>
+      ) : null}
+
+      {etat === 'ok' ? (
+        <>
+          {ville ? (
+            <Text style={[s.meta, s.autour]} maxFontSizeMultiplier={MAX_FONT}>
+              {t('muscu.salles_autour', { ville })}
+            </Text>
+          ) : null}
+          {lieux.length ? (
+            <View style={s.vues}>
+              {VUES.map((v) => (
+                <TouchableOpacity
+                  key={v}
+                  style={[s.vue, vue === v && s.vueActive]}
+                  onPress={() => setVue(v)}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: vue === v }}
+                >
+                  <Ionicons
+                    name={v === 'liste' ? 'list' : 'map-outline'}
+                    size={18}
+                    color={vue === v ? MARCHE.card : MARCHE.ink}
+                  />
+                  <Text
+                    style={[s.vueTexte, vue === v && s.vueTexteActif]}
+                    maxFontSizeMultiplier={MAX_FONT}
+                  >
+                    {t(`muscu.salles_${v}`)}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          ) : null}
+
+          {vue === 'carte' && lieux.length ? (
+            <View>
+              <View
+                style={[
+                  s.carte,
+                  { height: Math.max(180, Math.round(height * (choisi ? 0.3 : 0.45))) },
+                ]}
+              >
+                {Cartes ? (
+                  <Cartes.default
+                    style={s.plein}
+                    provider={Cartes.PROVIDER_DEFAULT}
+                    initialRegion={
+                      choisi
+                        ? {
+                            latitude: choisi.lat,
+                            longitude: choisi.lng,
+                            latitudeDelta: 0.02,
+                            longitudeDelta: 0.02,
+                          }
+                        : zone
+                    }
+                    showsUserLocation={!!ici}
+                    pitchEnabled={false}
+                    rotateEnabled={false}
+                  >
+                    {lieux.map((l) => (
+                      <RepereLieu
+                        key={l.id}
+                        Marker={Cartes.Marker}
+                        lieu={l}
+                        genre={genre}
+                        actif={!!choisi && choisi.id === l.id}
+                        onChoisir={setChoisi}
+                      />
+                    ))}
+                  </Cartes.default>
+                ) : null}
+                <Text style={s.sourceCarte} pointerEvents="none" allowFontScaling={false}>
+                  {t('muscu.salles_source')}
+                </Text>
+              </View>
+            </View>
+          ) : (
+            <View>
+              {perles.length ? (
+                <Text style={s.titre} maxFontSizeMultiplier={MAX_FONT}>
+                  {t('muscu.salles_perle')}
+                </Text>
+              ) : null}
+              {perles.map((b) => (
+                <TouchableOpacity
+                  key={`p${b.id}`}
+                  style={s.ligne}
+                  activeOpacity={0.7}
+                  onPress={() =>
+                    Linking.openURL(urlCoach(b.name, b.refCode, b.categorie)).catch(() => {})
+                  }
+                  accessibilityRole="link"
+                  accessibilityHint={t('muscu.coachs_reserver')}
+                >
+                  <PhotoLieu
+                    uri={b.cover || (b.products.find((p) => p.image) || {}).image || ''}
+                    genre={genre}
+                    taille={52}
+                    photo
+                  />
+                  <View style={s.textes}>
+                    <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
+                      {b.name}
+                    </Text>
+                    <Text style={s.meta} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT}>
+                      {villeDe(b.address)}
+                    </Text>
+                  </View>
+                  <Text style={s.reserver} maxFontSizeMultiplier={MAX_FONT}>
+                    {t('muscu.coachs_reserver')}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+              {perles.length && lieux.length ? <View style={s.separe} /> : null}
+              {lieux.map(ligne)}
+              {!lieux.length && !perles.length ? (
+                <Text style={[s.meta, s.vide]} maxFontSizeMultiplier={MAX_FONT}>
+                  {t('muscu.salles_aucune')}
+                </Text>
+              ) : null}
+            </View>
+          )}
+          {vue === 'liste' && lieux.length ? (
+            <Text style={s.source} maxFontSizeMultiplier={MAX_FONT}>
+              {t('muscu.salles_source')}
+            </Text>
+          ) : null}
+        </>
+      ) : null}
+    </Sheet>
+  );
+}
+
+export default memo(LieuxAutour);
+
+const s = creerStyles(() => ({
+  attente: { height: 56, borderRadius: RAYON.carte, marginBottom: ESPACE.m },
+  message: { gap: ESPACE.m, paddingTop: ESPACE.s },
+  barre: { flexDirection: 'row', gap: ESPACE.s, marginBottom: ESPACE.m },
+  champ: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: 48,
+    borderWidth: 1,
+    borderColor: MARCHE.border,
+    borderRadius: 24,
+    paddingHorizontal: ESPACE.m,
+    backgroundColor: MARCHE.card,
+  },
+  saisie: { flex: 1, minWidth: 0, minHeight: 46, padding: 0, fontSize: 16, color: MARCHE.ink },
+  moi: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    maxWidth: '55%',
+    minHeight: 48,
+    borderWidth: 1,
+    borderColor: MARCHE.border,
+    borderRadius: 24,
+    paddingHorizontal: ESPACE.m,
+    backgroundColor: MARCHE.card,
+  },
+  autour: { marginBottom: ESPACE.s },
+  vues: { flexDirection: 'row', gap: ESPACE.s, marginBottom: ESPACE.m },
+  vue: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    minHeight: 44,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: MARCHE.border,
+    backgroundColor: MARCHE.card,
+  },
+  vueActive: { backgroundColor: MARCHE.ink, borderColor: MARCHE.ink },
+  vueTexte: { fontSize: 15, fontWeight: '600', color: MARCHE.ink },
+  vueTexteActif: { color: MARCHE.card },
+  titre: { fontSize: 15, fontWeight: '700', color: MARCHE.ink },
+  ligne: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: ESPACE.m,
+    minHeight: 72,
+    paddingVertical: ESPACE.s,
+    borderBottomWidth: 1,
+    borderBottomColor: MARCHE.border,
+  },
+  textes: { flex: 1 },
+  nom: { fontSize: 16, lineHeight: 21, fontWeight: '600', color: MARCHE.ink },
+  meta: { fontSize: 14, lineHeight: 20, color: MARCHE.muted },
+  km: { fontSize: 14, fontWeight: '600', color: MARCHE.ink },
+  reserver: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: MARCHE.ink,
+    textDecorationLine: 'underline',
+  },
+  separe: { height: ESPACE.m },
+  vide: { textAlign: 'center', paddingVertical: ESPACE.xl || 32 },
+  carte: {
+    borderRadius: RAYON.carte,
+    borderWidth: 1,
+    borderColor: MARCHE.border,
+    overflow: 'hidden',
+  },
+  plein: { flex: 1 },
+  fiche: { paddingTop: ESPACE.m },
+  itineraire: { marginTop: ESPACE.m },
+  sourceCarte: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    fontSize: 10,
+    color: MARCHE.ink,
+    backgroundColor: MARCHE.card,
+    borderTopLeftRadius: 6,
+    overflow: 'hidden',
+  },
+  source: { fontSize: 11, lineHeight: 16, color: MARCHE.muted, marginTop: ESPACE.m },
+}));
