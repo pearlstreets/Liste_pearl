@@ -11,19 +11,43 @@ import SectionAccueil from './SectionAccueil';
 import RangeePearl from './RangeePearl';
 import { useKnownPlace } from '../usePearl';
 import { CATEGORIE, SOUS_CATEGORIE, trierParProximite } from '../../../lib/menus/coachs';
+import { AGE_MAX_LISTE_LOCALE_MS } from '../../../lib/boutiquesEnLigne';
+import {
+  CLE_COACHS,
+  alleger,
+  auChangementDeCompte,
+  compteActuel,
+  ecrireGarde,
+  lireGarde,
+  recent,
+} from './gardeSport';
 
 let memoire = null; // coachs déjà lus pendant la session : l'accueil s'affiche tout de suite au retour
 let lecture = null;
 
-function lireCoachs() {
+auChangementDeCompte(() => {
+  memoire = null;
+  lecture = null;
+});
+
+/** Dernière liste gardée sur le téléphone (24 h) : aperçu seulement, elle ne remplace jamais la relecture. */
+export async function coachsGardes() {
+  const g = await lireGarde(CLE_COACHS);
+  return g && Array.isArray(g.liste) && recent(g.at, AGE_MAX_LISTE_LOCALE_MS) ? g.liste : [];
+}
+
+export function lireCoachs() {
   if (memoire) return Promise.resolve(memoire);
   if (!lecture) {
     const { getShopsByCategory } = require('../../../services/products');
-    lecture = getShopsByCategory(CATEGORIE, {
-      subcategory: SOUS_CATEGORIE,
-      parBoutique: 3,
-      pages: 5,
-    })
+    const pour = compteActuel();
+    const enCours = Promise.resolve(
+      getShopsByCategory(CATEGORIE, {
+        subcategory: SOUS_CATEGORIE,
+        parBoutique: 3,
+        pages: 5,
+      })
+    )
       .then((shops) => {
         const liste = (Array.isArray(shops) ? shops : [])
           .map((sh) => ({
@@ -34,13 +58,17 @@ function lireCoachs() {
             ),
           }))
           .filter((sh) => sh.products.length > 0);
-        if (liste.length) memoire = liste;
+        // Réponse vide (hors ligne, serveur muet) : la liste gardée reste.
+        if (!liste.length) return coachsGardes();
+        if (pour === compteActuel()) memoire = liste;
+        ecrireGarde(CLE_COACHS, { at: Date.now(), liste: alleger(liste) }, pour);
         return liste;
       })
-      .catch(() => [])
+      .catch(coachsGardes)
       .finally(() => {
-        lecture = null;
+        if (lecture === enCours) lecture = null;
       });
+    lecture = enCours;
   }
   return lecture;
 }
@@ -51,7 +79,12 @@ function CoachsPearl({ t }) {
 
   useEffect(() => {
     let vivant = true;
-    lireCoachs().then((l) => vivant && setCoachs(l));
+    let relu = false;
+    if (!memoire) coachsGardes().then((l) => vivant && !relu && l.length && setCoachs(l));
+    lireCoachs().then((l) => {
+      relu = true;
+      if (vivant) setCoachs(l);
+    });
     return () => {
       vivant = false;
     };

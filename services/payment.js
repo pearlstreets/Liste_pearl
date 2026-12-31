@@ -2,7 +2,7 @@
 // Une commande payée (is_paid=True) devient visible dans le dashboard du PRO.
 // Endpoints IDENTIQUES à ceux d'AppUser (flux prod éprouvé). BASE_URL inclut déjà
 // /api/v1, donc les chemins commencent à /users et /payment.
-import { apiGet, apiPost, apiPut, apiDeleteWithStatus, apiJsonWithStatus } from './api';
+import { apiGet, apiPost, apiPut, apiDeleteWithStatus, apiJsonWithStatus, auChangementDeSession } from './api';
 
 // Message du serveur s'il y en a un, sinon vide (l'écran met le sien).
 const texteErreur = (d) => {
@@ -13,8 +13,29 @@ const texteErreur = (d) => {
 // ===== Cartes enregistrées (UserSaveCard) — mêmes endpoints qu'AppUser =====
 // Une carte = { id, stripe_payment_method_id, brand, last4, exp_month, exp_year }.
 
+// Dernière liste lue, en mémoire seulement (jamais sur le disque) : la feuille de paiement s'affiche
+// sans attendre. `generation` : une réponse partie avant un oubli ne réécrit rien.
+let cartesConnues = null;
+let generation = 0;
+function oublierCartes() {
+  generation += 1;
+  cartesConnues = null;
+}
+if (typeof auChangementDeSession === 'function') auChangementDeSession(oublierCartes);
+
+/** Cartes déjà lues pour ce compte, ou null. Synchrone, aucun appel réseau. */
+export const peekSavedCards = () => cartesConnues;
+
 // Liste les cartes enregistrées du user (pur appel API, marche même en Expo Go).
+// Toujours une lecture réseau ; une réponse réussie est gardée pour peekSavedCards.
 export async function getSavedCardsApi() {
+  const depart = generation;
+  const cartes = await lireCartes();
+  if (depart === generation) cartesConnues = cartes;
+  return cartes;
+}
+
+async function lireCartes() {
   const data = await apiGet('/payment/user/saved-cards/');
   if (Array.isArray(data)) return data;
   // Refus du serveur : jamais pris pour « aucune carte ».
@@ -28,15 +49,24 @@ export async function getSavedCardsApi() {
 
 // Enregistre une carte tokenisée (PaymentMethod) pour réutilisation. Idempotent
 // côté serveur sur (user, stripe_payment_method_id).
-export function saveCardApi(stripePaymentMethodId) {
-  return apiPost('/payment/user/save-card/', { stripe_payment_method_id: stripePaymentMethodId });
+export async function saveCardApi(stripePaymentMethodId) {
+  try {
+    return await apiPost('/payment/user/save-card/', { stripe_payment_method_id: stripePaymentMethodId });
+  } finally {
+    oublierCartes();
+  }
 }
 
 // Supprime une carte enregistrée (détache de Stripe + retire la ligne).
 export async function deleteSavedCardApi(cardId) {
-  const r = await apiDeleteWithStatus(`/payment/user/saved-cards/${cardId}/`);
-  if (!r.ok) throw new Error(texteErreur(r.data));
-  return r.data;
+  oublierCartes();
+  try {
+    const r = await apiDeleteWithStatus(`/payment/user/saved-cards/${cardId}/`);
+    if (!r.ok) throw new Error(texteErreur(r.data));
+    return r.data;
+  } finally {
+    oublierCartes();
+  }
 }
 
 // 1) Ajoute un produit au panier serveur du user.

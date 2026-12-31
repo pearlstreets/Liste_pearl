@@ -15,7 +15,7 @@ import { marquerPaiement } from '../services/otaRapide';
 // Deplie : feuille posee dans la moitie de l'ecran, comme les autres fenetres.
 import Modal from './DeuxEcrans';
 import { StripeAvailable, StripeProvider, useStripe, CardField } from '../services/stripeNative';
-import { createStripeCustomerApi, payOrderApi, getSavedCardsApi } from '../services/payment';
+import { createStripeCustomerApi, payOrderApi, getSavedCardsApi, peekSavedCards } from '../services/payment';
 import { creerStyles } from './ui/apparence';
 import TexteEquilibre from './ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from './ui/GlisserPourFermer';
@@ -27,7 +27,7 @@ import { lireCagnotte, rafraichirCagnotte, CAGNOTTE_CHANGE } from '../services/c
 import { getDetailCommandeServeur } from '../services/orders';
 import { debiterCommande } from '../lib/tunnelRetrait';
 import { formatEuros, prixConvertis } from '../lib/rates';
-import { cleEchecPaiement, erreurReseau, listeBoutiquesPaiement } from '../screens/cart/parcours/logique';
+import { carteChoisieApresRelecture, cleEchecPaiement, erreurReseau, listeBoutiquesPaiement } from '../screens/cart/parcours/logique';
 import i18n from '../i18n';
 
 const NEW_CARD = '__new__';
@@ -57,9 +57,11 @@ async function finalisePaymentIntent(data, handleNextAction) {
 function CardPaymentInner({ occupeRef, orders, totalLabel, montantExact, notices, t, onSuccess, onOrderPaid, onTentative, onCancel }) {
   const tr = (k, fb) => (typeof t === 'function' ? t(k, fb) : fb);
   const stripe = useStripe() || {};
-  const [savedCards, setSavedCards] = React.useState([]);
-  const [cardsLoading, setCardsLoading] = React.useState(true);
-  const [selectedCardId, setSelectedCardId] = React.useState(NEW_CARD);
+  // Cartes déjà lues pour ce compte (préchargées à « Confirmer ») : affichées tout de suite, relues en fond.
+  const [savedCards, setSavedCards] = React.useState(() => peekSavedCards() || []);
+  const [cardsLoading, setCardsLoading] = React.useState(!savedCards.length);
+  const [selectedCardId, setSelectedCardId] = React.useState(savedCards.length ? savedCards[0].id : NEW_CARD);
+  const cartesAffichees = React.useRef(savedCards.length > 0);
   const [cardDetails, setCardDetails] = React.useState(null);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
@@ -105,19 +107,25 @@ function CardPaymentInner({ occupeRef, orders, totalLabel, montantExact, notices
   const aliveRef = React.useRef(true);
   React.useEffect(() => { aliveRef.current = true; return () => { aliveRef.current = false; }; }, []);
   const chargerCartes = React.useCallback(async () => {
-    setCardsLoading(true);
+    const enFond = cartesAffichees.current;
+    if (!enFond) setCardsLoading(true);
     setCartesKo(false);
     try {
       const list = await getSavedCardsApi();
-      if (!aliveRef.current) return;
+      // Paiement en cours : ni la liste ni la carte choisie ne bougent.
+      if (!aliveRef.current || busyRef.current) return;
       const cards = Array.isArray(list) ? list : [];
+      cartesAffichees.current = cards.length > 0;
       setSavedCards(cards);
-      setSelectedCardId(cards.length ? cards[0].id : NEW_CARD);
+      setSelectedCardId((id) => carteChoisieApresRelecture(enFond ? id : null, cards, NEW_CARD));
     } catch (_) {
+      // Relecture ratée : les cartes affichées restent, sauf session fermée (mémoire vidée).
+      if (busyRef.current || (enFond && peekSavedCards())) return;
+      cartesAffichees.current = false;
       if (aliveRef.current) { setSavedCards([]); setSelectedCardId(NEW_CARD); setCartesKo(true); }
     }
     if (aliveRef.current) setCardsLoading(false);
-  }, []);
+  }, [busyRef]);
   React.useEffect(() => { chargerCartes(); }, [chargerCartes]);
 
   // Montant débité en euros, rappelé quand les prix sont affichés dans une

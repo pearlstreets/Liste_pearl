@@ -41,6 +41,7 @@ import {
   visibleGroups,
 } from '../../lib/menus';
 import { groupOfRecipe } from '../../lib/menus/groups';
+import { getCore } from '../../lib/menus/catalog';
 import { selectionsAccueil } from '../../lib/menus/accueil';
 import { fetesTriees } from '../../lib/menus/fetes';
 import {
@@ -66,6 +67,7 @@ import { lireStock } from '../../lib/menus/goutsModele';
 import { calculerPrixCatalogue, prixAvecRemplacements, prixCatalogueEnMemoire } from '../../lib/menus/prixCatalogue';
 import { eligiblesCuisinees } from '../../lib/menus/eligiblesCuisinees';
 import RecipeVisual from './RecipeVisual';
+import dernierCalcul from './dernierCalcul';
 import { useMenus, conflictList } from './MenusContext';
 import useT from './useT';
 import { isolerPrix } from './MealCard';
@@ -144,6 +146,15 @@ const feedSeed = () => {
   const d = new Date();
   return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 };
+
+// Retour sur Recettes : la liste, les suggestions et la cuisine d'ici de la page d'accueil (sans recherche ni
+// filtre) sont reprises telles quelles tant que leurs entrées n'ont pas changé.
+const garderBase = dernierCalcul();
+const garderResultats = dernierCalcul();
+const garderSuggestions = dernierCalcul();
+const garderLocales = dernierCalcul();
+// Repères santé déjà prêts : { core, tl } du catalogue et de la langue préparés.
+let santePrete = null;
 
 // Une entrée de liste est un numéro : >= 0 case générée, < 0 recette de result.legacy[-v - 1].
 const recipeOf = (res, v, catalog) => (v < 0 ? res.legacy[-v - 1] : catalog.getRow(v));
@@ -331,7 +342,7 @@ export default function DiscoverScreen({
   const catalog = m.recipeById;
   const diets = profile && profile.diets; // version des grands classiques à montrer
   const useCat = catalogActive(catalog);
-  const [mode, setMode] = useState('ideas');
+  const [modeChoisi, setMode] = useState('ideas');
   const [addRecipe, setAddRecipe] = useState(null);
   const [q, setQ] = useState('');
   // Recherche relancee 130 ms apres la derniere frappe (pas a chaque lettre), puis calcul differe ;
@@ -345,19 +356,27 @@ export default function DiscoverScreen({
     const id = setTimeout(() => setQStable(q), DEBOUNCE_MS);
     return () => clearTimeout(id);
   }, [q]);
-  const qDiff = useDeferredValue(qStable);
-  const dq = q ? qDiff : '';
   // Filtres réunis (feuille « Filtres ») : groupe, envies, repères santé (tous éteints par défaut : équilibré,
   // temps maximal, plein de légumes), une cuisine du monde. Sélection ouverte depuis l'accueil : liste déjà
   // filtrée sur ce groupe.
-  const [filtres, setFiltres] = useState(() => filtresInitiaux(initialGroup));
-  const { group, tags, balanced, maxTime, plentyVeg, cuisine, maxCost, maxKcal, minProtein, tri } = filtres;
+  const [filtresChoisis, setFiltres] = useState(() => filtresInitiaux(initialGroup));
   const [filtresOuverts, setFiltresOuverts] = useState(false);
-  const puces = useMemo(() => pucesActives(filtres), [filtres]);
+  const pucesChoisies = useMemo(() => pucesActives(filtresChoisis), [filtresChoisis]);
   // Puce « Facile » : recettes de difficulté 1 seulement (searchIndex.js, maxDifficulty), à côté du bouton Filtres.
-  const [easy, setEasy] = useState(false);
+  const [easyChoisi, setEasy] = useState(false);
+  const [mineChoisi, setMine] = useState(true);
+  // Le toucher allume la puce ou l'onglet tout de suite (valeurs « choisies ») ; la liste suit dans un rendu différé,
+  // où le mode, les filtres et la recherche changent ensemble.
+  const qChoisi = q ? qStable : '';
+  const choix = useMemo(
+    () => ({ mode: modeChoisi, filtres: filtresChoisis, easy: easyChoisi, mine: mineChoisi, dq: qChoisi }),
+    [modeChoisi, filtresChoisis, easyChoisi, mineChoisi, qChoisi]
+  );
+  const { mode, filtres, easy, mine, dq } = useDeferredValue(choix);
+  const { group, tags, balanced, maxTime, plentyVeg, cuisine, maxCost, maxKcal, minProtein, tri } = filtres;
+  const puces = useMemo(() => pucesActives(filtres), [filtres]);
   // Rond « Muscu » : recettes simples (faciles, 30 min au plus) et riches en protéines (30 g au moins).
-  const muscuFacile = easy && minProtein === 30 && maxTime === 30;
+  const muscuFacile = easyChoisi && filtresChoisis.minProtein === 30 && filtresChoisis.maxTime === 30;
   const effacerFiltres = useCallback(() => {
     setFiltres(filtresInitiaux(null));
     setEasy(false);
@@ -393,14 +412,14 @@ export default function DiscoverScreen({
   // pour que chaque onglet montre tout (Favoris : tous les favoris).
   const changerMode = useCallback(
     (x) => {
-      if (x !== mode) {
+      if (x !== modeChoisi) {
         setFiltres((f) => ({ ...filtresInitiaux(null), tri: f.tri }));
         setEasy(false);
         setQ('');
       }
       setMode(x);
     },
-    [mode]
+    [modeChoisi]
   );
   // « Dans mon frigo » : même feuille que « Ce que j'ai déjà » (garde-manger réuni), puis ses recettes.
   const [frigoOuvert, setFrigoOuvert] = useState(false);
@@ -458,7 +477,9 @@ export default function DiscoverScreen({
     [mode, carnetOk, m.carnets, favorites]
   );
   // Repères santé du catalogue prêts : la rangée « Équilibré » attend ce calcul (jamais fait d'un bloc au rendu).
-  const [healthReady, setHealthReady] = useState(false);
+  const [healthReady, setHealthReady] = useState(
+    () => !!santePrete && santePrete.tl === (texts.lang || lang) && santePrete.core === getCore()
+  );
   // Recherche ou filtre changé : la liste repart sur les premiers résultats.
   // Deja en haut : pas de defilement force (un defilement a chaque recherche, espace de plus d'une demi-seconde,
   // fait croire a la liste qu'elle est lente a se mettre a jour).
@@ -475,7 +496,6 @@ export default function DiscoverScreen({
   const onScrollEnd = useCallback((e) => {
     offsetRef.current = e.nativeEvent.contentOffset.y;
   }, []);
-  const [mine, setMine] = useState(true);
   const [useUp, setUseUp] = useState([]);
 
   // Ses propres recettes restent toujours visibles : leurs tags sont inconnus, l'écran avertit.
@@ -495,10 +515,12 @@ export default function DiscoverScreen({
     const tout = !mine || mode === 'favorites';
     if (useCat) {
       if (tout) return { legacy: undefined, allowed: null };
-      const el = eligibleCatalog(catalog, ingredients, profile);
-      return cuisinees({
-        legacy: [...el.legacyAll, ...myRecipes.filter((r) => !el.legacyAllIds.has(r.id))],
-        allowed: el.gen.all,
+      return garderBase([getCore(), catalog, myRecipes, ingredients, profile, remplacements], () => {
+        const el = eligibleCatalog(catalog, ingredients, profile);
+        return cuisinees({
+          legacy: [...el.legacyAll, ...myRecipes.filter((r) => !el.legacyAllIds.has(r.id))],
+          allowed: el.gen.all,
+        });
       });
     }
     if (tout) return { legacy: recipes, allowed: null };
@@ -528,7 +550,9 @@ export default function DiscoverScreen({
             })
       )
       .then(() => {
-        if (!off) setHealthReady(true);
+        if (off) return;
+        santePrete = { core: getCore(), tl };
+        setHealthReady(true);
       })
       .catch(() => {});
     return () => {
@@ -643,102 +667,121 @@ export default function DiscoverScreen({
     [dq, reperes, mode]
   );
 
+  // Accueil de Recettes : ni recherche, ni filtre, ni tri (une puce).
+  const noFilter =
+    mode === 'ideas' &&
+    !dq &&
+    puces.length === 0 &&
+    !group &&
+    tags.length === 0 &&
+    !balanced &&
+    !maxTime &&
+    !easy &&
+    !plentyVeg &&
+    !cuisine;
   const results = useMemo(() => {
     if (mode === 'fridge' || mode === 'history') return null;
-    const opts = {
-      query: exact ? exact.query : dq,
-      diets,
-      filters: {
-        ...(exact ? exact.filters : null),
-        group: group || undefined,
-        pays: filtres.pays || undefined,
-        groups: REPAS_PAYS[filtres.repas],
-        // une boisson n'est pas une idée de repas : elle reste dans le groupe Boissons, la recherche et les favoris
-        sansBoissons: (mode === 'ideas' || mode === 'season') && !group && !dq.trim(),
-        tags,
-        favoritesOnly: mode === 'favorites',
-        favorites: favFiltre,
-        month: mode === 'season' ? month : undefined,
-        maxTimeMin: maxTime || undefined,
-        maxDifficulty: easy ? 1 : undefined,
-        balanced: balanced || undefined,
-        minVeg: plentyVeg ? PLENTY_VEG : undefined,
-        cuisine: cuisine || undefined,
-        maxKcal: maxKcal || undefined,
-        minProtein: minProtein || undefined,
-      },
-      titleOf: (r) => texts.recipeTitle(r.id),
-      ingredientNameOf: (k) => texts.ingredientName(k),
-    };
-    const affiner = { maxCost, maxKcal, minProtein, tri: triEffectif };
-    // Après les recettes exactes : les recettes personnelles trouvées par leur titre, puis celles qui utilisent un
-    // seul des ingrédients tapés (burgers, autres plats de pâtes...).
-    const avecProches = (refs, legacy) => {
-      if (!exact) return { total: refs.length, refs: Array.from(refs), legacy };
-      const vus = new Set(legacy.map((r) => r.id));
-      const perso = searchRecipes(
-        (base.legacy || recipes || []).filter((r) => r && r.custom && !vus.has(r.id)),
-        {
-          ...opts,
-          query: dq,
-          filters: { ...opts.filters, requiredIngredients: undefined, excludedIngredients: undefined },
+    const calculer = (nePasGarder) => {
+      const opts = {
+        query: exact ? exact.query : dq,
+        diets,
+        filters: {
+          ...(exact ? exact.filters : null),
+          group: group || undefined,
+          pays: filtres.pays || undefined,
+          groups: REPAS_PAYS[filtres.repas],
+          // une boisson n'est pas une idée de repas : elle reste dans le groupe Boissons, la recherche et les favoris
+          sansBoissons: (mode === 'ideas' || mode === 'season') && !group && !dq.trim(),
+          tags,
+          favoritesOnly: mode === 'favorites',
+          favorites: favFiltre,
+          month: mode === 'season' ? month : undefined,
+          maxTimeMin: maxTime || undefined,
+          maxDifficulty: easy ? 1 : undefined,
+          balanced: balanced || undefined,
+          minVeg: plentyVeg ? PLENTY_VEG : undefined,
+          cuisine: cuisine || undefined,
+          maxKcal: maxKcal || undefined,
+          minProtein: minProtein || undefined,
+        },
+        titleOf: (r) => texts.recipeTitle(r.id),
+        ingredientNameOf: (k) => texts.ingredientName(k),
+      };
+      const affiner = { maxCost, maxKcal, minProtein, tri: triEffectif };
+      // Après les recettes exactes : les recettes personnelles trouvées par leur titre, puis celles qui utilisent un
+      // seul des ingrédients tapés (burgers, autres plats de pâtes...).
+      const avecProches = (refs, legacy) => {
+        if (!exact) return { total: refs.length, refs: Array.from(refs), legacy };
+        const vus = new Set(legacy.map((r) => r.id));
+        const perso = searchRecipes(
+          (base.legacy || recipes || []).filter((r) => r && r.custom && !vus.has(r.id)),
+          {
+            ...opts,
+            query: dq,
+            filters: { ...opts.filters, requiredIngredients: undefined, excludedIngredients: undefined },
+          }
+        );
+        const proches = listerProches(
+          { catalog: useCat ? catalog : null, recipes, base, ingredients, profile, lang: tl, texts },
+          {
+            filtres: { ...opts.filters, requiredIngredients: undefined },
+            have: exact.groupes.flat(),
+            groupes: exact.groupes,
+            limite: 40,
+            placard: true,
+          }
+        ).map((x) => x.recipe);
+        const plus = [...perso, ...proches.filter((r) => !vus.has(r.id) && !perso.includes(r))];
+        const n = legacy.length;
+        const tout = [...legacy, ...plus];
+        const suite = affinerResultats(
+          plus.map((_, i) => -(n + i + 1)),
+          tout,
+          affiner,
+          null,
+          infoLegacy
+        );
+        const ordre = [...refs, ...suite];
+        return { total: ordre.length, refs: ordre, legacy: tout };
+      };
+      if (useCat && mode !== 'myRecipes') {
+        try {
+          const r = searchCatalog({
+            ...opts,
+            catalog,
+            lang: tl,
+            legacyList: base.legacy,
+            allowedRows: base.allowed,
+            shuffleSeed: seed,
+            diversify: true,
+          });
+          const refs = affinerResultats(
+            filtres.pays && !dq ? connusEnPremier(r.refs, r.legacy, filtres.pays, idFromRow) : r.refs,
+            r.legacy,
+            { maxCost, maxKcal, minProtein, tri: triEffectif },
+            cols,
+            infoLegacy
+          );
+          return avecProches(refs, r.legacy);
+        } catch {
+          /* repli : recettes écrites à la main seules */
+          nePasGarder();
         }
-      );
-      const proches = listerProches(
-        { catalog: useCat ? catalog : null, recipes, base, ingredients, profile, lang: tl, texts },
-        {
-          filtres: { ...opts.filters, requiredIngredients: undefined },
-          have: exact.groupes.flat(),
-          groupes: exact.groupes,
-          limite: 40,
-          placard: true,
-        }
-      ).map((x) => x.recipe);
-      const plus = [...perso, ...proches.filter((r) => !vus.has(r.id) && !perso.includes(r))];
-      const n = legacy.length;
-      const tout = [...legacy, ...plus];
-      const suite = affinerResultats(
-        plus.map((_, i) => -(n + i + 1)),
-        tout,
-        affiner,
+      }
+      const list = searchRecipes(base.legacy || recipes, opts);
+      const refs = affinerResultats(
+        list.map((_, i) => -(i + 1)),
+        list,
+        { maxCost, maxKcal, minProtein, tri: triEffectif },
         null,
         infoLegacy
       );
-      const ordre = [...refs, ...suite];
-      return { total: ordre.length, refs: ordre, legacy: tout };
+      return avecProches(refs, list);
     };
-    if (useCat && mode !== 'myRecipes') {
-      try {
-        const r = searchCatalog({
-          ...opts,
-          catalog,
-          lang: tl,
-          legacyList: base.legacy,
-          allowedRows: base.allowed,
-          shuffleSeed: seed,
-          diversify: true,
-        });
-        const refs = affinerResultats(
-          filtres.pays && !dq ? connusEnPremier(r.refs, r.legacy, filtres.pays, idFromRow) : r.refs,
-          r.legacy,
-          { maxCost, maxKcal, minProtein, tri: triEffectif },
-          cols,
-          infoLegacy
-        );
-        return avecProches(refs, r.legacy);
-      } catch {
-        /* repli : recettes écrites à la main seules */
-      }
-    }
-    const list = searchRecipes(base.legacy || recipes, opts);
-    const refs = affinerResultats(
-      list.map((_, i) => -(i + 1)),
-      list,
-      { maxCost, maxKcal, minProtein, tri: triEffectif },
-      null,
-      infoLegacy
-    );
-    return avecProches(refs, list);
+    // Sans filtre ni tri, le prix (cols, infoLegacy) n'entre pas dans le calcul.
+    return noFilter && mine && useCat
+      ? garderResultats([getCore(), base, catalog, recipes, ingredients, profile, texts, tl, seed, diets], calculer)
+      : calculer(() => {});
   }, [
     mode,
     base,
@@ -770,6 +813,8 @@ export default function DiscoverScreen({
     ingredients,
     profile,
     diets,
+    noFilter,
+    mine,
   ]);
 
   // Pagination : 30 recettes d'abord, 30 de plus à chaque fin de liste ; repart à 30 quand les résultats changent.
@@ -899,85 +944,83 @@ export default function DiscoverScreen({
   // dans ses résultats (mélange stable de la journée), une recette n'apparaît que dans une rangée,
   // et seules ces quelques dizaines de recettes deviennent des objets. Un filtre de la feuille (prix, protéines,
   // kcal, tri…) compte aussi : les résultats filtrés passent alors en premier, sans les sélections.
-  const noFilter =
-    mode === 'ideas' &&
-    !dq &&
-    puces.length === 0 &&
-    !group &&
-    tags.length === 0 &&
-    !balanced &&
-    !maxTime &&
-    !easy &&
-    !plentyVeg &&
-    !cuisine;
   const healthOk = !useCat || healthReady;
   const suggestions = useMemo(() => {
     if (!noFilter) return [];
-    const used = new Set();
-    const persons = personsFor(profile, null, null);
-    const filtersOf = {
-      season: { month },
-      quick30: { maxTimeMin: 30 },
-      budget: {},
-      balanced: { balanced: true },
-    };
-    const rows = [];
-    for (const key of SUGGEST_THEMES) {
-      if (key === 'balanced' && !healthOk) continue;
-      const opts = {
-        query: '',
-        diets,
-        filters: { ...filtersOf[key], sansBoissons: true },
-        titleOf: (r) => texts.recipeTitle(r.id),
-        ingredientNameOf: (k) => texts.ingredientName(k),
+    const calculer = (nePasGarder) => {
+      const used = new Set();
+      const persons = personsFor(profile, null, null);
+      const filtersOf = {
+        season: { month },
+        quick30: { maxTimeMin: 30 },
+        budget: {},
+        balanced: { balanced: true },
       };
-      let total = 0;
-      let at = () => null;
-      let done = false;
-      if (useCat) {
-        try {
-          const r = searchCatalog({
-            ...opts,
-            catalog,
-            lang: tl,
-            legacyList: base.legacy,
-            allowedRows: base.allowed,
-            shuffleSeed: seed,
-          });
-          total = r.total;
-          at = (p) => recipeOf(r, r.refs[p], catalog);
-          done = true;
-        } catch {
-          /* repli : recettes écrites à la main seules */
+      const rows = [];
+      for (const key of SUGGEST_THEMES) {
+        if (key === 'balanced' && !healthOk) continue;
+        const opts = {
+          query: '',
+          diets,
+          filters: { ...filtersOf[key], sansBoissons: true },
+          titleOf: (r) => texts.recipeTitle(r.id),
+          ingredientNameOf: (k) => texts.ingredientName(k),
+        };
+        let total = 0;
+        let at = () => null;
+        let done = false;
+        if (useCat) {
+          try {
+            const r = searchCatalog({
+              ...opts,
+              catalog,
+              lang: tl,
+              legacyList: base.legacy,
+              allowedRows: base.allowed,
+              shuffleSeed: seed,
+            });
+            total = r.total;
+            at = (p) => recipeOf(r, r.refs[p], catalog);
+            done = true;
+          } catch {
+            /* repli : recettes écrites à la main seules */
+            nePasGarder();
+          }
         }
+        if (!done) {
+          const list = searchRecipes(base.legacy || recipes, opts);
+          total = list.length;
+          at = (p) => list[p];
+        }
+        const want = key === 'budget' ? BUDGET_SCAN : SUGGEST_N;
+        let picked = [];
+        for (const p of pickPositions(total, `${seed}-${key}`, want + SUGGEST_N)) {
+          const r = at(p);
+          if (!r || used.has(r.id) || (key === 'budget' && r.custom)) continue;
+          picked.push(r);
+          if (picked.length >= want) break;
+        }
+        if (key === 'budget') {
+          picked = picked
+            .map((r) => ({ r, c: costOf(r, persons).perPerson }))
+            .filter((x) => x.c > 0)
+            .sort((a, b) => a.c - b.c)
+            .slice(0, SUGGEST_N)
+            .map((x) => x.r);
+        }
+        if (!picked.length) continue;
+        for (const r of picked) used.add(r.id);
+        rows.push({ key, recipes: picked });
       }
-      if (!done) {
-        const list = searchRecipes(base.legacy || recipes, opts);
-        total = list.length;
-        at = (p) => list[p];
-      }
-      const want = key === 'budget' ? BUDGET_SCAN : SUGGEST_N;
-      let picked = [];
-      for (const p of pickPositions(total, `${seed}-${key}`, want + SUGGEST_N)) {
-        const r = at(p);
-        if (!r || used.has(r.id) || (key === 'budget' && r.custom)) continue;
-        picked.push(r);
-        if (picked.length >= want) break;
-      }
-      if (key === 'budget') {
-        picked = picked
-          .map((r) => ({ r, c: costOf(r, persons).perPerson }))
-          .filter((x) => x.c > 0)
-          .sort((a, b) => a.c - b.c)
-          .slice(0, SUGGEST_N)
-          .map((x) => x.r);
-      }
-      if (!picked.length) continue;
-      for (const r of picked) used.add(r.id);
-      rows.push({ key, recipes: picked });
-    }
-    return rows;
-  }, [noFilter, healthOk, month, profile, texts, useCat, catalog, tl, base, seed, recipes, costOf, diets]);
+      return rows;
+    };
+    return mine && useCat
+      ? garderSuggestions(
+          [getCore(), healthOk, month, profile, texts, catalog, tl, base, seed, recipes, costOf, diets],
+          calculer
+        )
+      : calculer(() => {});
+  }, [noFilter, healthOk, month, profile, texts, useCat, catalog, tl, base, seed, recipes, costOf, diets, mine]);
 
   // Ligne courte d'une carte de suggestion : temps · prix par personne.
   const sugMetaOf = useCallback(
@@ -1013,35 +1056,41 @@ export default function DiscoverScreen({
     t(x === 'matin' ? 'meals.breakfast' : x === 'dessert' ? 'course.dessert' : 'ici.midiSoir');
   const codePays = paysGarde.current;
   const locales = useMemo(() => {
-    const out = {};
-    if (!noFilter || !useCat || !codePays) return out;
-    for (const cle of Object.keys(REPAS_PAYS)) {
-      try {
-        const r = searchCatalog({
-          query: '',
-          diets,
-          filters: { pays: codePays, groups: REPAS_PAYS[cle] },
-          titleOf: (x) => texts.recipeTitle(x.id),
-          ingredientNameOf: (k) => texts.ingredientName(k),
-          catalog,
-          lang: tl,
-          legacyList: base.legacy,
-          allowedRows: base.allowed,
-          shuffleSeed: seed,
-        });
-        const refs = connusEnPremier(r.refs, r.legacy, codePays, idFromRow);
-        const l = [];
-        for (let p = 0; p < refs.length && l.length < SUGGEST_N; p++) {
-          const x = recipeOf(r, refs[p], catalog);
-          if (x) l.push(x);
+    if (!noFilter || !useCat || !codePays) return {};
+    const calculer = (nePasGarder) => {
+      const out = {};
+      for (const cle of Object.keys(REPAS_PAYS)) {
+        try {
+          const r = searchCatalog({
+            query: '',
+            diets,
+            filters: { pays: codePays, groups: REPAS_PAYS[cle] },
+            titleOf: (x) => texts.recipeTitle(x.id),
+            ingredientNameOf: (k) => texts.ingredientName(k),
+            catalog,
+            lang: tl,
+            legacyList: base.legacy,
+            allowedRows: base.allowed,
+            shuffleSeed: seed,
+          });
+          const refs = connusEnPremier(r.refs, r.legacy, codePays, idFromRow);
+          const l = [];
+          for (let p = 0; p < refs.length && l.length < SUGGEST_N; p++) {
+            const x = recipeOf(r, refs[p], catalog);
+            if (x) l.push(x);
+          }
+          if (l.length) out[cle] = l;
+        } catch {
+          /* catalogue pas prêt : la rangée attend */
+          nePasGarder();
         }
-        if (l.length) out[cle] = l;
-      } catch {
-        /* catalogue pas prêt : la rangée attend */
       }
-    }
-    return out;
-  }, [noFilter, useCat, codePays, texts, catalog, tl, base, seed, diets]);
+      return out;
+    };
+    return mine
+      ? garderLocales([getCore(), codePays, texts, catalog, tl, base, seed, diets], calculer)
+      : calculer(() => {});
+  }, [noFilter, useCat, codePays, texts, catalog, tl, base, seed, diets, mine]);
   const repasOuverts = Object.keys(locales);
   const repasVu = locales[repasIci] ? repasIci : repasOuverts.includes('plat') ? 'plat' : repasOuverts[0];
   const titreIci = codePays ? t('ici.titre', { pays: nomPays(codePays, lang) }) : '';
@@ -1286,6 +1335,7 @@ export default function DiscoverScreen({
   }, [catalog]);
 
   const sousIdees = SOUS_IDEES.includes(mode);
+  const sousIdeesChoisi = SOUS_IDEES.includes(modeChoisi);
   const modeBar = (
     <ScrollView
       horizontal
@@ -1299,7 +1349,7 @@ export default function DiscoverScreen({
           key={x}
           icon={MODE_ICON[x]}
           label={t(`discover.modes.${x}`)}
-          on={mode === x || (x === 'ideas' && sousIdees)}
+          on={modeChoisi === x || (x === 'ideas' && sousIdeesChoisi)}
           onPress={() => changerMode(x)}
         />
       ))}
@@ -1327,12 +1377,12 @@ export default function DiscoverScreen({
     if (p.kind === 'tri') return t(`nReglages.filtres.tri.${p.value}`, p.value);
     return t(`discover.cuisines.${p.value}`);
   };
-  const nFiltres = puces.length + (easy ? 1 : 0);
+  const nFiltres = pucesChoisies.length + (easyChoisi ? 1 : 0);
   const libelleFiltres = nFiltres
     ? t('discover.filters.button', { n: nFiltres, defaultValue: 'Filtres ({{n}})' })
     : t('discover.filters.title', 'Filtres');
   // Filtres actifs en puces, une croix pour retirer chacun (rien sans filtre) ; le bouton est dans le bloc sombre.
-  const filters = puces.length ? (
+  const filters = pucesChoisies.length ? (
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
@@ -1340,7 +1390,7 @@ export default function DiscoverScreen({
       contentContainerStyle={s.filters}
       keyboardShouldPersistTaps="handled"
     >
-      {puces.map((p) => (
+      {pucesChoisies.map((p) => (
         <Chip
           small
           key={p.id}
@@ -1362,21 +1412,21 @@ export default function DiscoverScreen({
       contentContainerStyle={s.filters}
       keyboardShouldPersistTaps="handled"
     >
-      <Chip label={t('discover.mine')} on={mine} onPress={() => setMine(!mine)} />
+      <Chip label={t('discover.mine')} on={mineChoisi} onPress={() => setMine(!mineChoisi)} />
       <Chip
         label={t('tags.rapide')}
-        on={maxTime === 20}
+        on={filtresChoisis.maxTime === 20}
         onPress={() => setFiltres((f) => basculer(f, 'maxTime', 20))}
       />
       <Chip
         label={t('discover.balanced')}
-        on={!!balanced}
+        on={!!filtresChoisis.balanced}
         onPress={() => setFiltres((f) => basculer(f, 'balanced'))}
       />
       <Chip
         label={t('recettesPlus.discover.easy', 'Facile')}
-        on={easy}
-        onPress={() => setEasy(!easy)}
+        on={easyChoisi}
+        onPress={() => setEasy(!easyChoisi)}
       />
       <Chip
         label={t('muscu.ac_muscu')}
@@ -1564,7 +1614,7 @@ export default function DiscoverScreen({
 
   // Barre unique : la saisie filtre la liste (130 ms après la dernière frappe), la flèche pose la question.
   // Ses suggestions (« Recettes avec ce que j'ai »…) restent toujours affichées, filtre ou onglet choisi compris.
-  const filtrable = mode === 'ideas' || mode === 'favorites' || mode === 'season';
+  const filtrable = modeChoisi === 'ideas' || modeChoisi === 'favorites' || modeChoisi === 'season';
   const barre = (
     <View style={s.head}>
       {/* Carte héros sombre : surtitre, titre, puis la barre dans une pilule semi-transparente. */}
@@ -1705,9 +1755,9 @@ export default function DiscoverScreen({
       ) : null}
       {filtresOuverts ? (
         <FeuilleFiltres
-          filtres={filtres}
+          filtres={filtresChoisis}
           onChange={setFiltres}
-          mine={mine}
+          mine={mineChoisi}
           onMine={setMine}
           total={results ? results.total : null}
           lang={lang}

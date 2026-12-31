@@ -1,9 +1,10 @@
 import React from "react";
-import { getProductOptions, prefetchShopOptions, getShopCatalogue } from "../../services/products";
+import { getProductOptions, prefetchShopOptions } from "../../services/products";
 import { optionDOffice } from "../../lib/variantes";
-import { loadShops, peekShops, hydrateShops, enrichirBoutiques, hydrateInfosBoutiques, loadInfosBoutiques, peekInfosBoutiques, ajouterInfos, trierBoutiques, distanceKm } from "../../lib/shopsCache";
+import { loadShops, peekShops, hydrateShops, enrichirBoutiques, hydrateInfosBoutiques, loadInfosBoutiques, peekInfosBoutiques, ajouterInfos, trierBoutiques, distanceKm, peekCatalogue, loadCatalogue } from "../../lib/shopsCache";
 import { fetchAddresses } from "../../services/addresses";
 import * as Location from "expo-location";
+import { lireGps, lirePositionGardee, garderPosition, oublierPosition } from "./positionAcheter";
 import InfosCarteBoutique, { LigneOuverture, libelleDistance } from "./InfosCarteBoutique";
 import { chercherBoutiques } from "./rechercheBoutiques";
 import { takePendingShop, onOpenShop } from "../../lib/openShop";
@@ -49,6 +50,11 @@ let fileFavorisBoutiques = Promise.resolve();
 let dernierePosition = null;
 // Attente la plus longue des infos des cartes (squelette) avant d'afficher ce qui est arrivé.
 const ATTENTE_CARTES_MS = 2000;
+// Catalogue déjà lu : montré dès l'ouverture de la fiche, relu après 5 minutes.
+const avecCatalogue = (shop) => {
+  const garde = shop && shop.total > (shop.products || []).length ? peekCatalogue(shop.id) : null;
+  return garde && garde.length > (shop.products || []).length ? { ...shop, products: garde } : shop;
+};
 
 
 // ── Écran BOUTIQUES : vrais shops Pearl Streets (product_purchase) + produits ──
@@ -179,13 +185,12 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
       let perm = await Location.getForegroundPermissionsAsync();
       if (!perm.granted && demander && perm.canAskAgain !== false) perm = await Location.requestForegroundPermissionsAsync();
       if (!perm || !perm.granted) return 'refuse';
-      let pos = await Location.getLastKnownPositionAsync({ maxAge: 10 * 60 * 1000 }).catch(() => null);
-      if (!pos) pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-      const c = pos && pos.coords;
-      if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return 'indisponible';
-      dernierePosition = { latitude: c.latitude, longitude: c.longitude, source: 'gps' };
-      setPosition(dernierePosition);
-      return 'ok';
+      const lue = await lireGps(Location, !!demander, (p) => {
+        dernierePosition = p;
+        setPosition(p);
+        garderPosition(p);
+      });
+      return lue ? 'ok' : 'indisponible';
     } catch (e) {
       return 'indisponible';
     }
@@ -195,8 +200,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   // son catalogue complet remplace ces annonces (rien ne change si la lecture échoue).
   const chargerCatalogue = React.useCallback((shop) => {
     if (!shop || !(shop.total > (shop.products || []).length)) return;
-    getShopCatalogue('product_purchase', shop.id).then((products) => {
-      if (!Array.isArray(products) || products.length <= (shop.products || []).length) return;
+    loadCatalogue(shop).then((products) => {
+      if (!products || products.length <= (shop.products || []).length) return;
       setSelectedShop((cur) => (cur && cur.id === shop.id ? { ...cur, products } : cur));
       if (products.some((p) => p.options === undefined)) prefetchShopOptions(shop.id);
     }).catch(() => {});
@@ -206,7 +211,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   React.useEffect(() => {
     const ouvrir = (shop) => {
       if (!shop) return;
-      setSelectedProduct(null); setProductSearch(''); setSelectedShop(shop);
+      setSelectedProduct(null); setProductSearch(''); setSelectedShop(avecCatalogue(shop));
       if ((shop.products || []).some((p) => p.options === undefined)) prefetchShopOptions(shop.id);
       chargerCatalogue(shop);
     };
@@ -302,11 +307,28 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   // Une seule lecture de la position, quand l'écran est visible et qu'au moins une boutique a des coordonnées.
   const positionLue = React.useRef(false);
   const [positionFinie, setPositionFinie] = React.useState(() => !!dernierePosition);
+  // Position de la dernière ouverture : tri et distances tout de suite, remplacée dès qu'une plus récente arrive.
+  const positionGardee = React.useRef(null);
+  React.useEffect(() => {
+    if (dernierePosition) return;
+    positionGardee.current = lirePositionGardee().then((gardee) => {
+      if (gardee) { setPosition((p) => p || gardee); setPositionFinie(true); }
+      return gardee;
+    });
+  }, []);
   React.useEffect(() => {
     if (!visible || !aPositions || positionLue.current) return;
     positionLue.current = true;
     (async () => {
-      if ((await lirePositionGps(false)) === 'ok') { setPositionFinie(true); return; }
+      const gardee = await positionGardee.current;
+      const lecture = await lirePositionGps(false);
+      if (lecture === 'ok') { setPositionFinie(true); return; }
+      if (gardee && gardee.source === 'gps') {
+        // Position illisible pour l'instant : la dernière reste. Autorisation retirée : elle est oubliée.
+        if (lecture !== 'refuse') { setPositionFinie(true); return; }
+        oublierPosition();
+        setPosition((p) => (p && p.gardee ? null : p));
+      }
       // Sans GPS (refusé ou pas encore demandé) : l'adresse du compte sert au tri.
       try {
         const liste = await fetchAddresses();
@@ -314,7 +336,9 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
         const lat = a ? parseFloat(a.lat) : NaN;
         const lng = a ? parseFloat(a.lang ?? a.lng) : NaN;
         if (Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0)) {
-          setPosition((p) => p || { latitude: lat, longitude: lng, source: 'adresse' });
+          const adresse = { latitude: lat, longitude: lng, source: 'adresse' };
+          setPosition((p) => (p && !p.gardee ? p : adresse));
+          if (!dernierePosition) garderPosition(adresse);
         }
       } catch (e) {}
       setPositionFinie(true);
@@ -409,7 +433,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
   };
 
   const ouvrirBoutique = (item) => {
-    setSelectedProduct(null); setSelectedShop(item); setProductSearch('');
+    setSelectedProduct(null); setSelectedShop(avecCatalogue(item)); setProductSearch('');
     if ((item.products || []).some((p) => p.options === undefined)) prefetchShopOptions(item.id);
     chargerCatalogue(item);
   };
@@ -480,10 +504,12 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
 
   // Filtres de recherche (boutiques + produits d'une boutique). Insensible à la casse.
   const _q = (s) => String(s || '').toLowerCase().trim();
-  // Modes de réception : boutiques vues à l'écran d'abord, puis toutes les autres (les pastilles sont prêtes
-  // avant le défilement).
+  // Modes de réception : premières cartes de la liste triée, boutiques vues à l'écran (les dernières d'abord),
+  // puis toutes les autres (les pastilles sont prêtes avant le défilement).
+  const [idsPremiers, setIdsPremiers] = React.useState('');
   const idsAInformer = [...new Set([
-    ...(idsVus ? idsVus.split(',') : []),
+    ...(idsPremiers ? idsPremiers.split(',') : []),
+    ...(idsVus ? idsVus.split(',').reverse() : []),
     ...(Array.isArray(shops) ? shops : []).map((s) => s && s.id).filter((id) => id != null).map(String),
   ])].join(',');
   const infosShops = useInfosCartesBoutiques(idsAInformer ? idsAInformer.split(',') : [], visible);
@@ -522,6 +548,8 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
     return { lignesTriees: triees, kmParId: km };
   }, [boutiquesCherchees, favorisSeuls, filtreMode, favShops, infosShops, triProche, position, ouvertSeul, aHoraires]);
   const filteredShops = lignesTriees.map((l) => l.boutique);
+  const premiers = filteredShops.slice(0, 6).map((b) => b && b.id).filter((id) => id != null).join(',');
+  React.useEffect(() => { setIdsPremiers(premiers); }, [premiers]);
   // Cartes montrées complètes d'un coup : squelette tant que horaires, position, favoris et modes des premières
   // cartes manquent, 2 s au plus (ensuite chaque info manquante garde son propre squelette dans la carte).
   const [pret, setPret] = React.useState(false);

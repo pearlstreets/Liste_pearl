@@ -690,6 +690,8 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
   // par-dessus), donc le loadAddresses du focus ne rejoue pas → sans ça l'adresse
   // par défaut n'apparaît qu'après avoir ouvert puis fermé le sélecteur.
   React.useEffect(() => { if (confirmVisible) loadAddresses(); }, [confirmVisible, loadAddresses]);
+  // Cartes enregistrées lues d'avance (gardées en mémoire) : la feuille de paiement s'ouvre sans attente.
+  React.useEffect(() => { if (confirmVisible && isAuth) getSavedCardsApi().catch(() => {}); }, [confirmVisible, isAuth]);
   // Feuille « Confirmer » ouverte : aucune mise à jour OTA ne recharge l'app
   // (services/otaRapide.js).
   React.useEffect(() => {

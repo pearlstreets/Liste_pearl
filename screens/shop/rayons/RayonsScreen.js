@@ -70,7 +70,7 @@ export default function RayonsScreen({
   const { t } = useTranslation();
   const { fmtPrice } = useCurrency();
   const insets = useSafeAreaInsets();
-  const { produits, chargement, erreur, recharger } = useProduitsBoutiques(true);
+  const { produits, chargement, incomplet, erreur, recharger } = useProduitsBoutiques(true, { partiel: true });
   const { favoris, estFavori, basculer } = useFavorisProduits(true);
   const qtes = useQuantitesPanier();
   const { habituels, pret } = useProduitsHabituels(produits, favoris, true);
@@ -107,7 +107,8 @@ export default function RayonsScreen({
       const base =
         puce !== PUCE_TOUT && puce !== PUCE_PREFERES ? filtrerParRayon(produits, puce) : produits;
       const res = chercherProduits(base, recherche, libelleRayon);
-      if (!res.length) out.push({ type: 'vide', cle: 'vide', texte: t('rayons.aucunResultat') });
+      // Liste encore incomplète : jamais « aucun résultat ».
+      if (!res.length && !incomplet) out.push({ type: 'vide', cle: 'vide', texte: t('rayons.aucunResultat') });
       produitsDe(res);
       return out;
     }
@@ -125,7 +126,7 @@ export default function RayonsScreen({
         });
         return out;
       }
-      if (!pret) return out;
+      if (!pret || incomplet) return out;
       out.push({ type: 'message', cle: 'msg', texte: t('rayons.futursHabituels') });
       out.push({ type: 'surtitre', cle: 'st', texte: t('rayons.produitsDuRayon') });
       rayons.slice(0, RAYONS_DECOUVERTE).forEach((r) => {
@@ -141,7 +142,7 @@ export default function RayonsScreen({
     }
     produitsDe(puce === PUCE_TOUT ? produits : filtrerParRayon(produits, puce));
     return out;
-  }, [recherche, puce, produits, habituels, pret, rayons, t]);
+  }, [recherche, puce, produits, habituels, pret, incomplet, rayons, t]);
   useRechercheVide(!chargement && !erreur && lignes.some((l) => l.type === 'vide' && l.cle === 'vide'), recherche);
 
   const ajouter = async (p, option) => {
@@ -398,7 +399,7 @@ export default function RayonsScreen({
             paddingBottom: 100 + insets.bottom,
           }}
           ListEmptyComponent={
-            pret || puce !== PUCE_PREFERES ? (
+            !incomplet && (pret || puce !== PUCE_PREFERES) ? (
               <TexteEquilibre style={st.vide}>{t('rayons.aucunProduit')}</TexteEquilibre>
             ) : (
               <View style={{ marginHorizontal: -TAILLES.marge }}>

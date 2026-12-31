@@ -23,7 +23,7 @@ import { loadListItems, DEFAULT_LIST_ID } from '../lib/listStore';
 import { reconcilierListes } from '../lib/listesCompte';
 import { reconcilierFavoris, viderFavoris } from '../lib/favorisCompte';
 import { lireFile } from '../lib/fileEnvois';
-import { preparerCompte, PREFIXE_ARCHIVE } from '../lib/changementCompte';
+import { preparerCompte, effacerCopiesAffichage, PREFIXE_ARCHIVE } from '../lib/changementCompte';
 import { KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from '../lib/constants';
 import { setSecureItem, removeSecureItem, removeSecureItems, SECURE_KEYS } from './secureStorage';
 import { flushMenusSync, resetMenusSyncSession, requestMenusSync } from './menusSync';
@@ -387,6 +387,7 @@ export async function clearLocalUserData(opts = {}) {
     const scoped = (all || []).filter(isUserScopedKey);
     if (scoped.length) await AsyncStorage.multiRemove(scoped);
   } catch {}
+  await effacerCopiesAffichage();
   try {
     await viderFavoris(clearAllMenus);
   } catch {}

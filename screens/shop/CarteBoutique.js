@@ -13,43 +13,61 @@ import { RAYON, TAILLES } from '../../components/ui/marche';
 import { THEME } from '../../components/commun/theme';
 import { creerStyles } from '../../components/ui/apparence';
 import { Squelette, BlocSquelette } from '../../components/ui/Squelette';
-import { hydraterModes, infosConnues, lireInfosBoutiqueMemo } from '../../lib/modesBoutiques';
-import { avecConcurrence } from '../../lib/limiteConcurrence';
+import { hydraterModes, infosConnues, infosDeLaListe, connueParListe, surInfosListe, rangerFile, lireInfosBoutiqueMemo } from '../../lib/modesBoutiques';
 import { villePaysDrapeau } from '../../lib/adresse';
 
 /**
  * { [id]: infos } des boutiques demandées, lues quand `actif` (segment visible). Infos déjà connues (mémoire
  * ou téléphone) rendues tout de suite. Absent = lecture en cours ; null = lecture ratée (plus de squelette).
- * Chaque id n'est lu qu'une fois par montage ; aucune mise à jour après démontage.
+ * Chaque id n'est lu qu'une fois par montage, dans l'ordre demandé le plus récent (les premières cartes d'abord) ;
+ * pas du tout si la liste des horaires donne déjà ses modes. Aucune mise à jour après démontage.
  */
 export function useInfosCartesBoutiques(ids, actif = true) {
   const cle = (Array.isArray(ids) ? ids : []).filter((id) => id != null && id !== '').map(String).join(',');
   const [lues, setInfos] = React.useState({});
   const demandes = React.useRef(new Set());
+  const file = React.useRef([]);
+  const lecteurs = React.useRef(0);
+  const [recu, setRecu] = React.useState(0);
+  React.useEffect(() => surInfosListe(() => setRecu((n) => n + 1)), []);
   // Monté : une lecture lancée par un rendu précédent arrive quand même (la
   // liste des ids grandit au défilement), jamais après le démontage.
   const monte = React.useRef(true);
   React.useEffect(() => { monte.current = true; return () => { monte.current = false; }; }, []);
   React.useEffect(() => {
     if (!actif || !cle) return;
-    const aLire = cle.split(',').filter((id) => !demandes.current.has(id));
-    if (!aLire.length) return;
+    const ordre = cle.split(',');
+    const aLire = ordre.filter((id) => !demandes.current.has(id) && !connueParListe(id));
     aLire.forEach((id) => demandes.current.add(id));
+    file.current = rangerFile(file.current, aLire, ordre);
+    if (!aLire.length) return;
     hydraterModes().then(() => {
       if (!monte.current) return;
       const connues = infosConnues(aLire);
       if (Object.keys(connues).length) setInfos((prev) => ({ ...connues, ...prev }));
-      avecConcurrence(aLire, 4, async (id) => {
-        let info = null;
-        try { info = await lireInfosBoutiqueMemo(id); } catch { info = null; }
-        // Lecture ratée : l'id pourra être redemandé plus tard, les infos déjà connues restent.
-        if (!info) demandes.current.delete(id);
-        if (monte.current) setInfos((prev) => (prev[id] === info || (!info && prev[id]) ? prev : { ...prev, [id]: info }));
-        return info;
-      });
+      // 4 lecteurs au plus, chacun prend la tête de la file au moment où il est libre.
+      const lire = async () => {
+        lecteurs.current += 1;
+        while (file.current.length) {
+          const id = file.current.shift();
+          // Modes arrivés entre-temps avec la liste des horaires : fiche inutile.
+          if (connueParListe(id)) { demandes.current.delete(id); continue; }
+          let info = null;
+          try { info = await lireInfosBoutiqueMemo(id); } catch { info = null; }
+          // Lecture ratée : l'id pourra être redemandé plus tard, les infos déjà connues restent.
+          if (!info) demandes.current.delete(id);
+          if (monte.current) setInfos((prev) => (prev[id] === info || (!info && prev[id]) ? prev : { ...prev, [id]: info }));
+        }
+        lecteurs.current -= 1;
+      };
+      for (let n = Math.min(4 - lecteurs.current, file.current.length); n > 0; n -= 1) lire();
     });
-  }, [actif, cle]);
-  return React.useMemo(() => ({ ...infosConnues(cle ? cle.split(',') : []), ...lues }), [cle, lues]);
+  }, [actif, cle, recu]);
+  return React.useMemo(() => {
+    const demandees = cle ? cle.split(',') : [];
+    return { ...infosConnues(demandees), ...lues, ...infosDeLaListe(demandees) };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cle, lues, recu]);
 }
 
 /**

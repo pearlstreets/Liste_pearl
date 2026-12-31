@@ -20,7 +20,9 @@ import FocusDuSegment from "./FocusDuSegment";
 import FiletErreur from "../../components/ui/FiletErreur";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
 import { Chip } from "../../components/menus/ui";
-import { dispositionPanier } from "./logiqueAcheter";
+import { dispositionPanier, motsDesArticles } from "./logiqueAcheter";
+import { chercherMot, LIMITE_RECHERCHES } from "../../lib/shopsCache";
+import { avecConcurrence } from "../../lib/limiteConcurrence";
 import { attentesAcheter, EVT_OUVRIR_FAVORIS, EVT_MES_COMMANDES } from "./attentesAcheter";
 import { creerStyles } from '../../components/ui/apparence';
 import { ROUTE_ACHETER } from '../../app/onglets';
@@ -133,6 +135,14 @@ const AcheterScreen = ({ isAuth, cartCount }) => {
     return () => { vivant = false; };
     // Une seule fois, à l'ouverture de l'onglet.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Articles en attente dans « À acheter » : cherchés auprès du serveur dès l'ouverture de l'onglet, en même
+  // temps que la liste des boutiques (la comparaison retrouve ces réponses en mémoire).
+  React.useEffect(() => {
+    AsyncStorage.getItem(KEY_SELECTED)
+      .then((raw) => avecConcurrence(motsDesArticles(raw ? JSON.parse(raw) : []), LIMITE_RECHERCHES, (m) => chercherMot(m)))
+      .catch(() => {});
   }, []);
 
   // Segment voisin préchargé après la première image et les interactions (le changement de segment

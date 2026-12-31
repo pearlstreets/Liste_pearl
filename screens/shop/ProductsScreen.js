@@ -1,11 +1,11 @@
 import React from "react";
 import { separerDoublons, ajouterAuPanier, champsCommande } from "../../lib/panier";
 import { modifierPanier } from "../../lib/panierServeur";
-import { matchProduct, nameMatches, termesDeRecherche, SEUIL_SUR } from "../../lib/matchProduct";
+import { matchProduct, nameMatches, SEUIL_SUR } from "../../lib/matchProduct";
 import { paquetsPourBesoin } from "../../lib/paquetsPourBesoin";
 import { allerA } from "../../app/onglets";
 import CarteBoutique, { useInfosCartesBoutiques } from "./CarteBoutique";
-import { cleBoutique as cleDe, selectionCochee, resumeSelection, libelleNet, separerAuPanier, analyseComparaison, estMeilleurPrix, textePartageComparaison } from "./logiqueAcheter";
+import { cleBoutique as cleDe, selectionCochee, resumeSelection, libelleNet, separerAuPanier, analyseComparaison, estMeilleurPrix, textePartageComparaison, motsDesArticles } from "./logiqueAcheter";
 import BoutonPanierFlottant from "../cart/parcours/BoutonPanierFlottant";
 import { loadShops, peekShops, hydrateShops, enrichirBoutiques, fusionnerBoutiques } from "../../lib/shopsCache";
 import { libelleDetail } from "../../lib/libelleDetail";
@@ -283,6 +283,8 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   // « Le plus rapide » sans vrai délai : retour sur la stratégie par défaut.
   const strat = (strategy === 'fast' && !DELAIS_CONNUS) ? 'balanced' : strategy;
   const [loading,setLoading]=React.useState(true);
+  // Nouveau calcul pendant que le précédent reste affiché : l'ajout au panier attend sa fin.
+  const [recalcul,setRecalcul]=React.useState(false);
   const [groups,setGroups]=React.useState([]);   // [{name,distance,time,deliveryFee,products:[{title,qty,price}],subtotal,grandTotal}]
   // Articles de la liste encore à acheter (null : pas encore lus) et comparaison des prix réels.
   const [nbAAcheter,setNbAAcheter]=React.useState(null);
@@ -702,10 +704,14 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
     return filled;
   };
 
+  const groupsRef=React.useRef(groups);
+  groupsRef.current=groups;
+  const motsAttendusRef=React.useRef('');
   const refresh=React.useCallback(async()=>{
-    if (cartPushed) { setLoading(false); return; }
+    if (cartPushed) { setLoading(false); setRecalcul(false); return; }
     realShopsVusRef.current = realShops;
-    setLoading(true);
+    // Comparaison déjà affichée : elle le reste pendant le nouveau calcul.
+    if (groupsRef.current.length) setRecalcul(true); else setLoading(true);
     setEchecCalcul(false);
     let relance=false; // boutiques enrichies : un nouveau calcul suit tout de suite, l'attente continue
     try{
@@ -725,12 +731,16 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       // immédiat) ; le reste s'ajoute aux boutiques dès qu'il arrive. Les boutiques enrichies remplacent
       // realShops, ce qui relance ce calcul ; au 2e passage plus rien n'est à ajouter (même tableau).
       if (Array.isArray(realShops)) {
-        const mots=[]; (items||[]).forEach(it=>{ if(!it) return; termesDeRecherche((it.matchFor === it.name && Array.isArray(it.matchNames) && it.matchNames.length) ? it.matchNames : it.name, 2).forEach(m=>{ if(!mots.includes(m)) mots.push(m); }); });
+        const mots=motsDesArticles(items);
         if (mots.length) {
+          // Mêmes mots déjà attendus une fois et rien à l'écran : seulement ce qui est en mémoire, le reste arrive par onComplete.
+          const jeu=mots.join('|');
           const enrichi=await enrichirBoutiques(realShops, mots, {
-            timeoutMs: 2000,
+            // Comparaison déjà affichée : attendre ne se voit pas, et évite d'y montrer un résultat appauvri.
+            timeoutMs: motsAttendusRef.current===jeu && !groupsRef.current.length ? 1 : 2000,
             onComplete: (b)=>setRealShops(prev=>{ if(!(Array.isArray(prev)&&prev.length)) return prev; const f=fusionnerBoutiques(prev,[b]); return memesBoutiques(prev,f)?prev:f; }),
           });
+          motsAttendusRef.current=jeu;
           if (enrichi !== realShops) { relance=true; setRealShops(enrichi); return; }
         }
       }
@@ -776,7 +786,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
       setPopupSelectedItems(picked);
       setCheckedShops(csAuto);
     }catch(e){ setGroups([]); setSummary({price:0,time:0,shops:0}); setUnmatchedNames([]); setComparaison(ANALYSE_VIDE); setEchecCalcul(true); }
-    finally{ if(!relance) setLoading(false); }
+    finally{ if(!relance){ setLoading(false); setRecalcul(false); } }
   },[mode,strat,realShops,enSection]);
 
   // « Réessayer » : recharge les boutiques si elles avaient échoué (le nouveau tableau relance
@@ -932,7 +942,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
 
   const enAjout = React.useRef(false);
   const ajouterChoisis = async () => {
-    if (enAjout.current) return;
+    if (enAjout.current || recalcul) return;
     const actifs = selectionCochee(popupSelectedItems, checkedShops);
     if (!actifs.length) return;
     enAjout.current = true;
@@ -966,7 +976,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
   };
 
   const confirmerDoublons = async () => {
-    if (enAjout.current) return;
+    if (enAjout.current || recalcul) return;
     enAjout.current = true;
     try {
       const added = dupItems.filter(d => d.add).length + dupNewOnly;
@@ -1122,7 +1132,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
           <Text style={prodStyles.toutTotalLabel}>{t('cart.total')}</Text>
           <Text style={[prodStyles.toutTotalLabel, { color: THEME.brand }]}>{fmtPrice(resume.total)}</Text>
         </View>
-        <BoutonRessort onPress={ajouterChoisis} disabled={resume.articles === 0}
+        <BoutonRessort onPress={ajouterChoisis} disabled={resume.articles === 0 || recalcul}
           style={[prodStyles.ctaPlein, resume.articles === 0 && { opacity: 0.45 }]} accessibilityRole="button">
           <Ionicons name="cart" size={18} color={MARCHE.blanc} />
           <Text style={prodStyles.ctaTxt} numberOfLines={1}>{t('cart.addToCart')} ({resume.articles})</Text>
@@ -1164,7 +1174,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         }}
       />
       <View style={prodStyles.feuilleActions}>
-        <TouchableOpacity onPress={confirmerDoublons} style={prodStyles.ctaPlein} accessibilityRole="button">
+        <TouchableOpacity onPress={confirmerDoublons} disabled={recalcul} style={prodStyles.ctaPlein} accessibilityRole="button">
           <Text style={prodStyles.ctaTxtSeul} numberOfLines={1}>{t('profile.confirm')}</Text>
         </TouchableOpacity>
         <TouchableOpacity onPress={fermerFeuille} style={prodStyles.ctaContour} accessibilityRole="button">
@@ -1459,7 +1469,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
             </Text>
             <Text style={prodStyles.bottomTotal}>{fmtPrice(resume.total)}</Text>
           </View>
-          <BoutonRessort onPress={ajouterChoisis} disabled={resume.articles === 0}
+          <BoutonRessort onPress={ajouterChoisis} disabled={resume.articles === 0 || recalcul}
             style={[prodStyles.cta, resume.articles === 0 && { opacity: 0.45 }]} accessibilityRole="button">
             <Ionicons name="cart" size={18} color={MARCHE.blanc} />
             <Text style={prodStyles.ctaTxt} numberOfLines={1}>{t('cart.addToCart')} ({resume.articles})</Text>

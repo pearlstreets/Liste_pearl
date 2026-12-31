@@ -399,6 +399,13 @@ export function erreurReseau(e) {
   return nom === 'TypeError' && String(e.message || '').toLowerCase().includes('network request failed');
 }
 
+// Carte cochée après relecture de la liste : le choix en place est gardé (« nouvelle » comprise), sauf
+// carte disparue ; sans choix (`choisie` null, première lecture), la première carte.
+export function carteChoisieApresRelecture(choisie, cartes, nouvelle) {
+  if (choisie !== null && (choisie === nouvelle || cartes.some((c) => c.id === choisie))) return choisie;
+  return cartes.length ? cartes[0].id : nouvelle;
+}
+
 // Clé i18n du message d'échec de paiement, selon la cause rendue par Stripe
 // (SDK : `code` / `declineCode`, serveur : `code` / `decline_code`), ou null
 // quand l'utilisateur a lui-même annulé la validation bancaire (aucune erreur à afficher).
