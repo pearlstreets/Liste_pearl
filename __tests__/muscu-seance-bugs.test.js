@@ -342,12 +342,13 @@ describe('plein écran : « Précédent » à la place de « Répétition faite 
 
 describe('ronds des séries : titre et centrage (16/12)', () => {
   const lireF = (f) => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
-  test('titre « Séries » + aide au-dessus des ronds, ronds centrés, 13 langues', () => {
+  test('titre « Séries » + aide au-dessus des ronds, ronds à droite sans « É », 13 langues', () => {
     const ws = lireF('components/menus/muscu/WorkoutScreen.js');
     expect(ws.indexOf("t('muscu.sx.series_titre'")).toBeLessThan(ws.indexOf('<PastillesSeries'));
     expect(lireF('components/menus/muscu/PastillesSeries.js')).toContain(
-      "justifyContent: 'center'"
+      "justifyContent: 'flex-end'"
     );
+    expect(ws).not.toContain('warmTodo');
     for (const l of [
       'ar',
       'de',

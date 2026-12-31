@@ -2105,46 +2105,32 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   </View>
                 </View>
               ) : null}
-              {/* Séries : échauffement, faites, en cours, à venir. Un rond touché ouvre sa correction. */}
+              {/* Séries : faites, en cours, à venir. L'échauffement se lit dans l'en-tête et la ligne du dessus, plus
+                  de ronds « É » (demande du 31/12). Un rond touché ouvre sa correction. */}
               <View style={s.ligneSeries}>
                 <Text style={s.chargeLab} numberOfLines={1} maxFontSizeMultiplier={1.2}>
                   {t('muscu.sx.series_titre', 'Séries')}
                 </Text>
                 <View style={s.ronds}>
                 <PastillesSeries
-                  t={t}
-                  items={[
-                    ...(cursor.i === wIdx
-                      ? wSets.map((w, n) => ({
-                          key: `w${n}`,
-                          n: n + 1,
-                          state: n < wCount ? 'warm' : 'warmTodo',
-                          label: `${t('muscu.sx.warm_label', {
-                            defaultValue: 'Échauffement {{n}} sur {{total}}',
-                            n: n + 1,
-                            total: wSets.length,
-                          })}, ${setLine(t, fmt, w, cex)}`,
-                        }))
-                      : []),
-                    ...cx.sets.map((st, j) => {
-                      const k = `${cursor.i}-${j}`;
-                      const isCur = j === cursor.j && !inWarm;
-                      const base = `${t('muscu.av_wk_set_label', { n: j + 1, total: cx.sets.length })}, ${rowText(cx, j)}`;
-                      return {
-                        key: k,
-                        n: j + 1,
-                        state: st.done ? 'done' : isCur ? 'current' : 'todo',
-                        label: st.done
-                          ? t('muscu.sx.pastille_faite', { label: base })
-                          : isCur
-                            ? `${base}, ${t('muscu.sx.now', 'En cours')}`
-                            : base,
-                        onPress: isCur
-                          ? undefined
-                          : () => setSheet({ mode: 'serie', i: cursor.i, j }),
-                      };
-                    }),
-                  ]}
+                  items={cx.sets.map((st, j) => {
+                    const k = `${cursor.i}-${j}`;
+                    const isCur = j === cursor.j && !inWarm;
+                    const base = `${t('muscu.av_wk_set_label', { n: j + 1, total: cx.sets.length })}, ${rowText(cx, j)}`;
+                    return {
+                      key: k,
+                      n: j + 1,
+                      state: st.done ? 'done' : isCur ? 'current' : 'todo',
+                      label: st.done
+                        ? t('muscu.sx.pastille_faite', { label: base })
+                        : isCur
+                          ? `${base}, ${t('muscu.sx.now', 'En cours')}`
+                          : base,
+                      onPress: isCur
+                        ? undefined
+                        : () => setSheet({ mode: 'serie', i: cursor.i, j }),
+                    };
+                  })}
                 />
                 </View>
                 {cx.sets.length < MAX_SETS ? (
