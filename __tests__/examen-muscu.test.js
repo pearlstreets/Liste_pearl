@@ -23,7 +23,7 @@ describe('feuille ou confirmation ouverte : la séance attend', () => {
     expect(suspendreRepos(null, false, 0)).toBeNull();
   });
   test('compteur et lancement automatique suspendus, alerte native comprise', () => {
-    expect(ws).toContain('!!(quitter || feuilleVisible || picker || confirm || alerte)');
+    expect(ws).toContain('!!(quitter || feuilleVisible || picker || confirm || alerte || carteRecord)');
     expect(ws).toContain('const repRunning = clockOn && !paused && !suspendu && !player');
     expect(ws).toContain('paused: paused || suspendu,');
     const ask = ws.slice(ws.indexOf('const ask = '), ws.indexOf('const [busy'));

@@ -29,13 +29,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '../../ui/IoniconsSens';
 import ShareLink from '../ShareLink';
 import useProposal from '../useProposal';
-import { succes } from '../../../lib/natif/haptique';
+import { leger, succes } from '../../../lib/natif/haptique';
 import { jouerSon, dureeSon } from '../../../lib/natif/sons';
 import { progressShareText } from '../../../lib/menus/partage';
 import {
   A,
   TYPE,
-  Card,
   IconBtn,
   Row,
   Sheet,
@@ -52,7 +51,12 @@ import {
 import PastillesConseils from './PastillesConseils';
 import PastillesSeries from './PastillesSeries';
 import CarteExerciceFini, { detailExerciceFini } from './CarteExerciceFini';
-import LecteurPortrait, { AnneauRepos, Fondu, partSerie } from './LecteurPortrait';
+import { BarreLecteur, Fondu, partSerie } from './LecteurPortrait';
+import EnteteExercice from './EnteteExercice';
+import EtapesGeste from './EtapesGeste';
+import CarteRecord from './CarteRecord';
+import { cadreDe, gesteDe } from '../../../lib/menus/muscuGeste';
+import { creerHorloge } from '../../../lib/menus/muscuHorloge';
 import BoutonSon from './BoutonSon';
 import { CLE as CLE_VIDEO } from './BoutonVideo';
 import { useMuscu } from './MuscuContext';
@@ -122,7 +126,6 @@ import {
   validateSet,
   warmupIndex,
   warmupSets,
-  defilementBande,
 } from '../../../lib/menus/muscuSeance';
 import { NOTE_MAX } from '../../../lib/menus/muscuSeanceReglages';
 import { useSeanceReglages } from './seanceReglages';
@@ -640,9 +643,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // Poignée du haut : la toucher ou glisser l'écran vers le bas fait comme la croix (onQuit : rien de noté =
   // fermée sans trace, séries notées = feuille « Faire une pause ? »). Bilan affiché : fermer. Même geste sur la
   // fenêtre de confirmation du web (vaut « fermer », comme le retour).
-  // Progression partagée par l'anneau des répétitions et celui de la récupération : glisse d'une valeur à l'autre
-  // (~300 ms) au lieu de sauter quand l'un remplace l'autre.
-  const anneauV = useRef(new Animated.Value(0)).current;
   const quitRef = useRef(onClose);
   const glisser = useGlisserPourFermer(() => quitRef.current());
   const glisserConfirm = useGlisserPourFermer(() => setConfirm(null));
@@ -666,6 +666,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     setConfirm({ title, text, buttons });
     return undefined;
   };
+  const { height: hautEcran } = useWindowDimensions();
   const [busy, setBusy] = useState(false);
   // Musique de fond et voix du lecteur : même état que le lecteur plein écran, gardé sur l'appareil.
   const sound = muscuAudioAvailable();
@@ -678,9 +679,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     focusRef.current = v;
     setFocusState(v);
   }, []);
-  const [openRow, setOpenRow] = useState(null); // série corrigée sur place : `${i}-${j}`
-  const [why, setWhy] = useState(false);
-  const [noteOpen, setNoteOpen] = useState(false);
+  // Série corrigée dans la feuille du bas (rond touché) : refermée dès qu'elle change de place ou d'état.
+  const fermerSerie = () => setSheet((v) => (v && v.mode === 'serie' ? null : v));
   const [toast, setToast] = useState(null);
   const hideToast = useCallback(() => setToast(null), []);
   const showToast = useCallback((msg, onUndo) => setToast({ id: Date.now(), msg, onUndo }), []);
@@ -689,39 +689,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // séance rouverte reprend au bon endroit au lieu de reproposer les échauffements.
   const [wDone, setWDone] = useState(lireEchauffements);
   const [footH, setFootH] = useState(0);
-  const scrollRef = useRef(null);
-  // Bande de repos posée PAR-DESSUS la liste : la liste reçoit la même hauteur en haut et défile d'autant,
-  // en même temps. Le contenu ne bouge donc pas à l'écran quand la bande apparaît, grandit (puces
-  // d'effort, conseil de charge) ou disparaît ; ce qu'elle recouvre se lit en remontant la liste.
-  const scrollY = useRef(0);
-  const [bandH, setBandH] = useState(0);
+  // Tout tient sur un écran (demande du 31/12) : le contenu prend la hauteur visible, la vidéo le reste.
   const [listH, setListH] = useState(0);
-  const padTop = rest ? bandH : 0;
-  const padPrev = useRef(0);
-  useLayoutEffect(() => {
-    const avant = padPrev.current;
-    padPrev.current = padTop;
-    if (avant === padTop || !scrollRef.current) return;
-    const y = defilementBande(scrollY.current, avant, padTop);
-    scrollY.current = y;
-    try {
-      scrollRef.current.scrollTo({ y, animated: false });
-    } catch {
-      // défilement impossible : la liste garde sa place, rien n'est perdu
-    }
-  }, [padTop]);
-  // Série faite rouverte : l'éditeur qui s'ouvre sous elle est amené à l'écran (sinon caché sous « Valider »).
-  const setListY = useRef(0);
-  const editeurVu = useRef(null);
-  const montrerEditeur = useCallback((k, y) => {
-    if (editeurVu.current === k) return;
-    editeurVu.current = k;
-    try {
-      if (scrollRef.current) scrollRef.current.scrollTo({ y: Math.max(0, setListY.current + y - ESPACE.xl), animated: true });
-    } catch {
-      // défilement impossible : l'éditeur reste ouvert à sa place
-    }
-  }, []);
 
   // Dernière version de la séance, pour des rappels stables.
   const ref = useRef(active);
@@ -760,6 +729,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   }, [log, startedAt, exKey]);
   // Séances faites au total (sans flamme : la flamme veut dire « semaines d'affilée »).
   const nbSeances = useMemo(() => trainingStats(log).total, [log]);
+  // Record battu à l'instant : la carte à partager reste proposée pendant le repos qui suit.
+  const [recordInfo, setRecordInfo] = useState(null);
+  const [carteRecord, setCarteRecord] = useState(false);
   // Records des séances d'avant, lus une fois par séance : record battu en direct (pastille et vibration).
   const prevRecs = useMemo(() => records(log, startedAt || Infinity), [log, startedAt]);
   const [recordAt, setRecordAt] = useState(0);
@@ -787,10 +759,15 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       if (beatsRecord(prevRecs.get(x.exId), earlier, kg, reps, !!ex && ex.unit === 'sec')) {
         buzzRecord();
         setRecordAt(Date.now());
+        const sec = !!ex && ex.unit === 'sec';
+        const mieux = prevRecs.get(x.exId);
+        const avant = Math.max((mieux && mieux.reps) || 0, ...earlier.map((e) => e.reps || 0));
+        setRecordInfo({ exId: x.exId, kg: sec ? 0 : kg || 0, reps, sec, avant });
         // record battu : la fanfare remplace le son de série (pas de doublon)
         jouerSon('record');
         return 'record';
       }
+      setRecordInfo(null);
       tapSet();
       const son = j === x.sets.length - 1 ? 'serie_derniere' : 'serie_validee';
       jouerSon(son);
@@ -917,7 +894,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // Feuille, choix d'exercice ou confirmation ouverte : rien n'avance derrière (ni série, ni repos). Distinct de
   // « paused » pour ne pas écraser la pause voulue par l'utilisateur.
   const feuilleVisible = !!sheet && (sheet.i === undefined || !!(active && active.exercises[sheet.i]));
-  const suspendu = !!(quitter || feuilleVisible || picker || confirm || alerte);
+  const suspendu = !!(quitter || feuilleVisible || picker || confirm || alerte || carteRecord);
   const suspenduRef = useRef(false);
   suspenduRef.current = suspendu;
   useEffect(() => {
@@ -987,7 +964,9 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const clockOn =
     (lancee || (reg.autoReps && !inWarm && !cSec)) && !!cursor && !rest && !ended && repTarget > 0;
   const repRunning = clockOn && !paused && !suspendu && !player && repCount < repTarget;
-  const [fi, setFi] = useState(0);
+  // Position dans la répétition : suivie par la vidéo et par les trois étapes, sans redessiner l'écran entier.
+  const horloge = useRef(null);
+  if (!horloge.current) horloge.current = creerHorloge();
   const clockRef = useRef({ start: 0, frac: 0, key: null });
   const repCountRef = useRef(0);
   repCountRef.current = repCount;
@@ -997,7 +976,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     if (c.key !== repKey) {
       c.key = repKey;
       c.frac = 0;
-      setFi(0);
+      horloge.current.poser(0);
       // Début de série : bip aigu avec le premier aller (minuteur en secondes : sans voix).
       if (voiceOn.current && !cSec) playBeat('tac');
     }
@@ -1026,12 +1005,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       c.frac = r.frac;
       if (fait > 0) {
         repCountRef.current = r.count;
+        // Une petite vibration à chaque répétition : on compte sans regarder l'écran.
+        if (!cSec) leger();
         setReps((p) => ({
           key: repKey,
           n: Math.min(repTarget, (p.key === repKey ? p.n : 0) + fait),
         }));
       }
-      if (animN && !cSec) setFi(Math.min(animN - 1, Math.floor(r.frac * animN)));
+      if (!cSec) horloge.current.poser(r.frac);
     }, step);
     return () => {
       clearInterval(id);
@@ -1054,7 +1035,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     const c = clockRef.current;
     c.start = Date.now();
     c.frac = 0;
-    setFi(0);
+    horloge.current.poser(0);
     // Dernière répétition comptée à la main : triple bip, comme à l'horloge.
     if (repCountRef.current + 1 >= repTarget && voiceOn.current) playBeat('fin');
     setReps((p) => ({ key: repKey, n: Math.min(repTarget, (p.key === repKey ? p.n : 0) + 1) }));
@@ -1143,8 +1124,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     );
     setSerieLancee(null);
     setLastDone({ i, j, exId: x.exId });
-    setOpenRow(null);
-    setWhy(false);
+    fermerSerie();
     succes(); // fin de série : retour haptique de réussite
     Keyboard.dismiss();
     const nxt = findCursor(ref.current, focusRef.current);
@@ -1154,7 +1134,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     }
     // Superset : repos court d'un membre au suivant dans le même tour, repos complet en fin de tour.
     sonDebutRepos(startRest(restAfter(ref.current, i, j, nxt), i, false), sonSerie);
-    setTimeout(() => scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: true }), 80);
   };
 
   const onDonePress = (faites) => {
@@ -1204,7 +1183,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     if (!repRunning) c.key = null;
     else if (voiceOn.current && !cSec) playBeat('tac');
     repCountRef.current = 0;
-    setFi(0);
+    horloge.current.poser(0);
     setReps({ key: repKey, n: 0 });
     tapSet();
   };
@@ -1335,9 +1314,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   const jumpTo = (i) => {
     setFocus(i);
     setSheet(null);
-    setOpenRow(null);
-    setWhy(false);
-    setNoteOpen(false);
+    fermerSerie();
   };
   /** « Passer » : l'exercice suivant qui a des séries à faire ; celui-ci reste dans la liste, pour plus tard. */
   const skipEx = (i) => {
@@ -1357,7 +1334,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     update((c) => moveExerciseToEnd(c, i));
     const f = focusRef.current;
     if (f !== null && f !== undefined && f > i) setFocus(f - 1);
-    setOpenRow(null);
+    fermerSerie();
     setSheet(null);
     showToast(t('muscu.sx.passeFin', { defaultValue: 'Passé : {{name}}. Placé en fin de séance', name: exName(x.exId) }));
   };
@@ -1373,7 +1350,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     const r = removeSet(ref.current, i, j);
     if (!r.undo) return;
     update(() => r.session);
-    setOpenRow(null);
+    fermerSerie();
     showToast(t('muscu.sx.set_removed', 'Série retirée'), () =>
       update((c) => undoRemoveSet(c, r.undo))
     );
@@ -1387,7 +1364,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     // Compte de la première fois oublié (même clé de série) : elle repart de zéro.
     clockRef.current.key = null;
     setReps({ key: null, n: 0 });
-    setFi(0);
+    horloge.current.poser(0);
     // En pause seulement si la suite partirait seule : sinon rien ne proposerait « Reprendre » et la musique resterait coupée.
     if (enchainementRef.current || reg.autoReps) {
       pausedRef.current = true;
@@ -1416,7 +1393,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     if (!r.undo) return;
     const name = exName(cur.exercises[i].exId);
     update(() => r.session);
-    setOpenRow(null);
+    fermerSerie();
     const f = focusRef.current;
     if (r.undo.kind === 'whole' && f !== null) setFocus(f === i ? null : f > i ? f - 1 : f);
     showToast(t('muscu.sx.removed', { defaultValue: 'Retiré : {{name}}', name }), () => {
@@ -1439,7 +1416,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       return;
     }
     update(() => next);
-    setOpenRow(null);
+    fermerSerie();
     const f = focusRef.current;
     if (hadDone && f !== null && f >= i) setFocus(f + 1);
     if (hadDone)
@@ -1538,6 +1515,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
   // séance » (seul choix qui efface) ou « Continuer la séance » (ferme la feuille).
   const onQuit = () => {
     Keyboard.dismiss();
+    if (carteRecord) {
+      setCarteRecord(false);
+      return;
+    }
     if (summary || !active) {
       onClose();
       return;
@@ -1782,6 +1763,20 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
     return setLine(t, fmt, { kg: inheritedKg(x, j), reps: targetOf(x, st) }, ex);
   };
   const note = cx ? reg.notes[cx.exId] || '' : '';
+  // Le geste en trois étapes (31/12) ; sans consignes, le conseil de l'exercice.
+  const geste = cx ? gesteDe(t, cx.exId) : null;
+  const cadre = cadreDe(cAnim ? cAnim.id : cx ? cx.exId : '');
+  const petit = hautEcran < 760;
+  const ouvrirConseil = () => cursor && setSheet({ mode: 'tip', i: cursor.i, direct: true });
+  const compte = Math.min(clockOn ? repCount : 0, repTarget);
+  const valeur = longue ? chronoDuree(compte) : compte;
+  const ligneSerie = [
+    cx && cx.superset ? t('muscu.sx.superset', { defaultValue: 'Superset {{tag}}', tag: cx.superset }) : '',
+    serieLect,
+    cibleLect,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   /** Corrections sur place d'une série (faite ou à venir) : − / +, effort, retirer. */
   const rowEditor = (x, i, j) => {
@@ -1857,7 +1852,7 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             <View />
           )}
           <TouchableOpacity
-            onPress={() => setOpenRow(null)}
+            onPress={() => fermerSerie()}
             accessibilityRole="button"
             hitSlop={6}
             style={[s.smallBtn, s.smallBtnOk]}
@@ -1877,8 +1872,10 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
       ? t('muscu.sx.exercises', 'Exercices')
       : sheet.mode === 'options'
         ? t('muscu.sx.options', 'Options')
-        : sheetX
-          ? exName(sheetX.exId)
+        : sheet.mode === 'serie' && sheetX
+          ? t('muscu.av_wk_set_label', { n: sheet.j + 1, total: sheetX.sets.length })
+          : sheetX
+            ? exName(sheetX.exId)
           : '';
 
   return (
@@ -1895,18 +1892,16 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           onLayout={(e) => setBasEntete(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
         >
           <IconBtn nav name="close" onPress={onQuit} label={t('common.close')} />
-          <View style={s.headBars}>
-            <ProgressSegments total={Math.max(1, exCount)} current={cursor ? cursor.i + 1 : exCount} />
-          </View>
-          <Text style={s.headCount} maxFontSizeMultiplier={1.2}>
-            {t('muscu.av_wk_of', { n: cursor ? cursor.i + 1 : exCount, total: exCount })}
-          </Text>
-          <IconBtn
-            name="list-outline"
+          <TouchableOpacity
+            style={s.headBars}
             onPress={() => setSheet({ mode: 'list' })}
-            label={t('muscu.sx.exercises', 'Exercices')}
-            size={34}
-          />
+            hitSlop={{ top: 16, bottom: 16 }}
+            accessibilityRole="button"
+            accessibilityLabel={`${t('muscu.sx.exercises', 'Exercices')}, ${t('muscu.av_wk_of', { n: cursor ? cursor.i + 1 : exCount, total: exCount })}`}
+          >
+            <ProgressSegments total={Math.max(1, exCount)} current={cursor ? cursor.i + 1 : exCount} height={5} />
+          </TouchableOpacity>
+          <BoutonSon t={t} size={34} style={s.sonHaut} />
           <IconBtn
             name="ellipsis-horizontal"
             onPress={() => setSheet({ mode: 'options' })}
@@ -1922,37 +1917,38 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
         ) : null}
         <View style={{ flex: 1 }}>
         <ScrollView
-          ref={scrollRef}
           style={{ flex: 1 }}
           contentContainerStyle={[
             s.content,
             !cursor && s.contentEmpty,
-            padTop > 0 && { paddingTop: ESPACE.m + padTop, minHeight: listH + padTop },
+            listH > 0 && { minHeight: listH },
           ]}
           onLayout={(e) => setListH(Math.round(e.nativeEvent.layout.height))}
-          onScroll={(e) => (scrollY.current = e.nativeEvent.contentOffset.y)}
-          scrollEventThrottle={32}
+          alwaysBounceVertical={false}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
           {cursor && cx && cst ? (
             <>
-              {/* En haut : nom de la séance en gros (trait fin retiré le 16/12) ; le nom de l'exercice est sous les boutons du lecteur */}
-              <Text style={s.titreSeance} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-                {active.name || t('muscu.av_today_sessionOfDay')}
-              </Text>
-              {/* Style lecteur vidéo (design 3, demande du 16/12) : image de l'exercice en pleine largeur, rien posé
-                  dessus ; au repos, la vidéo de ce qui vient, figée et voilée. Barre, boutons, nom et cartes dessous. */}
+              <EnteteExercice
+                t={t}
+                nom={exName(cx.exId)}
+                ligne={rest ? ligneRepos : ligneSerie}
+                valeur={valeur}
+                long={longue}
+                repos={rest}
+              />
+              {/* La vidéo du geste, en grand sur fond blanc ; au repos, celle de ce qui vient, figée et voilée. */}
               <View style={[s.ecran, { backgroundColor: rest && !cAnim ? FOND_REPOS() : FOND_ANIM }]}>
-                {/* Récupération (16/12) : la vidéo de ce qui vient, figée et voilée, badge « À suivre · Après la
-                    récupération » (ne pas le faire maintenant) ; fondu entre série et récupération. */}
                 <Fondu cle={rest ? 'repos' : 'serie'} style={s.ecranFondu}>
                   {cAnim ? (
                     <AnimLoop
                       anim={cAnim}
                       playing={!player && !rest}
                       repMs={sec ? undefined : tempo}
-                      frame={clockOn && !cSec ? fi : undefined}
+                      horloge={horloge.current}
+                      pilote={clockOn && !cSec}
+                      large={cadre.large}
                       radius={0}
                       resizeMode="contain"
                       style={s.animScene}
@@ -1971,8 +1967,8 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     </View>
                   ) : null}
                 </Fondu>
-                {/* Plein écran : petit rond dans le coin de l'image (rangement clair, 16/12). Pas pendant
-                    l'échauffement : le lecteur ne le connaît pas et noterait la série à pleine charge. */}
+                {/* Plein écran : pas pendant l'échauffement, le lecteur ne le connaît pas et noterait la série à
+                    pleine charge. */}
                 {inWarm ? null : (
                   <TouchableOpacity
                     onPress={openPlayer}
@@ -1982,168 +1978,137 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                     hitSlop={8}
                     style={s.pleinEcran}
                   >
-                    <Ionicons name="expand-outline" size={18} color={A.ink} />
+                    <Ionicons name="expand-outline" size={18} color="#16181A" />
                   </TouchableOpacity>
                 )}
-                {/* Son : en bas à droite de l'image (demande du 16/12) */}
-                <BoutonSon t={t} size={34} style={s.sonEcran} />
+                <View style={s.barreVideo} pointerEvents="none">
+                  <BarreLecteur part={clockOn ? partSerie(repCount, repTarget) : 0} repos={rest} />
+                </View>
               </View>
-              <LecteurPortrait
-                t={t}
-                etat={etatVideo}
-                onPlay={onBoutonVideo}
-                onPrev={() => prevEx >= 0 && jumpTo(prevEx)}
-                prevOff={prevEx < 0}
-                onNext={rest ? restStop : () => skipEx(cursor.i)}
-                nextOff={!rest && skipTarget(active, cursor.i) === null}
-                auRepos={!!rest}
-                nom={exName(cx.exId)}
-                ligne={rest ? ligneRepos : `${serieLect} · ${cibleLect}`}
-                anneau={
-                  rest ? (
-                    <AnneauRepos repos={{ end: rest.end, total: rest.total, gel: rest.gel }} t={t} lisse={anneauV} />
-                  ) : inWarm && wCur ? null : (
-                <RingTimer
-                  progress={clockOn ? partSerie(repCount, repTarget) : 0}
-                  size={80}
-                  thickness={8}
-                  color={MARCHE.accent}
-                  trackColor={A.line}
-                  lisse={anneauV}
-                >
-                  <Fondu cle="serie" entree style={s.compteurFondu}>
-                  <Text style={[s.compteurNb, longue && s.compteurLong]} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                    {longue
-                      ? chronoDuree(Math.min(clockOn ? repCount : 0, repTarget))
-                      : Math.min(clockOn ? repCount : 0, repTarget)}
-                  </Text>
-                  <Text style={s.compteurSur} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                    {longue
-                      ? `/ ${chronoDuree(repTarget)}`
-                      : sec
-                      ? `/ ${t('muscu.sx.col_s', { defaultValue: '{{n}} s', n: repTarget })}`
-                      : `/ ${repTarget}`}
-                  </Text>
-                  </Fondu>
-                </RingTimer>
-                  )
-                }
-                part={clockOn ? partSerie(repCount, repTarget) : 0}
-                repos={rest ? { end: rest.end, total: rest.total, gel: rest.gel } : null}
-              />
-              {/* Exercice terminé (toutes ses séries faites) : carte à partager pendant le repos qui suit. */}
-              {rest && !rest.warm && ldFini ? (
-                <CarteExerciceFini
-                  nom={exName(ldx.exId)}
-                  detail={detailExerciceFini(t, ldx, exerciseById(ldx.exId))}
-                  t={t}
-                />
-              ) : null}
-              {/* Série en cours : compteur de répétitions tenu par l'app (rien à régler), charge − / + si besoin,
-                  « Valider la série » en bas (rangement clair, 16/12) */}
-              {/* Carte : charge et conseil en vert ; « Répétitions / Compteur… » retiré (l'anneau est à côté du nom, 16/12) */}
-              {(inWarm && wCur) || showKg || lastTxt || whyTxt ? (
-              <Card style={s.now}>
-                {inWarm && wCur ? (
-                  <>
-                    <Text style={s.warmBig} maxFontSizeMultiplier={1.1}>
-                      {`${fmt(wCur.kg, 2)} kg × ${wCur.reps}`}
-                    </Text>
-                    <TexteEquilibre style={[TYPE.small, { marginTop: 4 }]}>
-                      {t('muscu.sx.warm_hint', {
-                        defaultValue: '{{pct}} % de votre charge de travail. L’échauffement ne compte ni dans le volume ni dans les records.',
-                        pct: Math.round(wCur.pct * 100),
-                      })}
-                    </TexteEquilibre>
-                  </>
-                ) : (
-                  <>
-                    <View>
-                      {showKg ? (
-                        <Stepper
-                          big
-                          label={t(perDumbbell ? 'muscu.av_wk_per_dumbbell' : 'muscu.av_wk_load')}
-                          value={cst.kg || 0}
-                          display={fmt(cst.kg || 0, 2)}
-                          unit="kg"
-                          decimal
-                          parse={parseKg}
-                          onStep={(d) => stepKgAt(cursor.i, cursor.j, d)}
-                          onSubmit={(v) => typeKgAt(cursor.i, cursor.j, v)}
-                          t={t}
-                        />
-                      ) : null}
-                    </View>
-                    {lastTxt || whyTxt ? (
-                      <TouchableOpacity
-                        onPress={whyTxt ? () => setWhy((w) => !w) : undefined}
-                        disabled={!whyTxt}
-                        activeOpacity={0.75}
-                        accessibilityRole={whyTxt ? 'button' : undefined}
-                        accessibilityState={whyTxt ? { expanded: why } : undefined}
-                        style={[s.lastBox, !showKg && { marginTop: 0 }]}
-                      >
-                        {lastTxt ? <Text style={s.lastTxt}>{lastTxt}</Text> : null}
-                        {whyTxt ? (
-                          <View style={s.whyRow}>
-                            <Ionicons
-                              name={why ? 'information-circle' : 'information-circle-outline'}
-                              size={15}
-                              color={A.greenText}
-                            />
-                            <Text style={why ? s.whyTxt : s.whyLink}>
-                              {why ? whyTxt : t('muscu.sx.why', 'Pourquoi cette charge ?')}
-                            </Text>
-                          </View>
-                        ) : null}
-                      </TouchableOpacity>
-                    ) : null}
-                    {why && whyInfo && whyInfo.kind === 'custom' && whyInfo.proposed > 0 ? (
-                      <TextLink
-                        label={t('muscu.sx.why_reset', { defaultValue: 'Revenir à {{kg}} kg', kg: fmt(whyInfo.proposed, 2) })}
-                        onPress={() => typeKgAt(cursor.i, cursor.j, whyInfo.proposed)}
-                        style={{ alignSelf: 'flex-start', marginTop: 2 }}
+              {rest ? (
+                <View style={s.zoneRepos}>
+                  <RestBand rest={rest} next={restNext} onAdd={restAdd} onSkip={restStop} onDone={restStop} t={t} sansChrono style={s.bandeRepos}>
+                    {!rest.warm && ldst ? (
+                      <EffortChips
+                        value={ldEffort}
+                        onPick={(e) => pickEffort(ld.i, ld.j, e)}
+                        t={t}
+                        label={t('muscu.sx.how', 'Ressenti ?')}
                       />
                     ) : null}
-                  </>
-                )}
-                {hint && hint.sideTxt ? (
-                  <View style={s.plateRow}>
-                    <Text style={s.plateTxt} numberOfLines={2}>
-                      {hint.sideTxt}
+                    {!rest.warm && advice ? (
+                      <TouchableOpacity onPress={applyAdvice} accessibilityRole="button" hitSlop={8} style={s.advice}>
+                        <Ionicons
+                          name={advice.kind === 'up' ? 'trending-up' : 'trending-down'}
+                          size={15}
+                          color={A.greenText}
+                        />
+                        <Text style={s.adviceTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                          {t('muscu.sx.advice', { defaultValue: 'Passer à {{kg}} kg pour la suite', kg: fmt(advice.kg, 2) })}
+                        </Text>
+                      </TouchableOpacity>
+                    ) : null}
+                  </RestBand>
+                  {/* Record battu : la carte à partager. Sinon, exercice terminé : son résumé à partager. */}
+                  {!rest.warm && recordInfo ? (
+                    <TouchableOpacity
+                      onPress={() => setCarteRecord(true)}
+                      activeOpacity={0.8}
+                      accessibilityRole="button"
+                      style={s.ligneRecord}
+                    >
+                      <Ionicons name="trophy" size={20} color={A.ink} />
+                      <Text style={s.ligneRecordTxt} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>
+                        {t('muscu.seance_new_record')}
+                      </Text>
+                      <Text style={s.ligneRecordLien} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                        {t('muscu.sx.partager')}
+                      </Text>
+                    </TouchableOpacity>
+                  ) : !rest.warm && ldFini ? (
+                    <CarteExerciceFini
+                      nom={exName(ldx.exId)}
+                      detail={detailExerciceFini(t, ldx, exerciseById(ldx.exId))}
+                      t={t}
+                    />
+                  ) : null}
+                </View>
+              ) : geste ? (
+                <EtapesGeste
+                  etapes={geste.etapes}
+                  erreur={geste.erreur}
+                  anim={cAnim}
+                  horloge={horloge.current}
+                  enCours={clockOn}
+                  bout={cadre.bout}
+                  large={cadre.large}
+                  tenue={sec}
+                  petit={petit}
+                  onPress={ouvrirConseil}
+                />
+              ) : (
+                <TouchableOpacity onPress={ouvrirConseil} accessibilityRole="button" style={s.conseil}>
+                  <Text style={s.conseilTxt} numberOfLines={4} maxFontSizeMultiplier={1.2}>
+                    {exTip(cx.exId)}
+                  </Text>
+                </TouchableOpacity>
+              )}
+              {/* Charge sur une ligne : proposée par l'app, − / + pour ajuster. */}
+              {inWarm && wCur ? (
+                <View style={s.ligneCharge}>
+                  <Text style={s.chargeLab} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                    {t('muscu.sx.col_echauffement', 'Échauffement')}
+                  </Text>
+                  <Text style={s.warmBig} maxFontSizeMultiplier={1.1}>
+                    {`${fmt(wCur.kg, 2)} kg × ${wCur.reps}`}
+                  </Text>
+                </View>
+              ) : showKg ? (
+                <View style={s.ligneCharge}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.chargeLab} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>
+                      {t(perDumbbell ? 'muscu.av_wk_per_dumbbell' : 'muscu.av_wk_load')}
                     </Text>
-                    <View style={s.dots}>
-                      {hint.plates.slice(0, 5).map((p, n) => (
-                        <View key={n} style={[s.dot, { width: 14 + Math.min(10, p * 2.5) }]} />
-                      ))}
-                    </View>
+                    {hint && hint.possibleTxt ? (
+                      <Text
+                        style={s.possibleTxt}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        maxFontSizeMultiplier={1.2}
+                        accessibilityRole="button"
+                        suppressHighlighting
+                        onPress={() => typeKgAt(cursor.i, cursor.j, hint.possible)}
+                      >
+                        {hint.possibleTxt}
+                      </Text>
+                    ) : hint && hint.sideTxt ? (
+                      <Text style={s.plateTxt} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>
+                        {hint.sideTxt}
+                      </Text>
+                    ) : null}
                   </View>
-                ) : null}
-                {!inWarm && hint && hint.possibleTxt ? (
-                  <TouchableOpacity
-                    onPress={() => typeKgAt(cursor.i, cursor.j, hint.possible)}
-                    activeOpacity={0.75}
-                    accessibilityRole="button"
-                    hitSlop={10}
-                    style={s.possible}
-                  >
-                    <Ionicons name="sparkles-outline" size={13} color={A.greenText} />
-                    <Text style={s.possibleTxt}>{hint.possibleTxt}</Text>
-                  </TouchableOpacity>
-                ) : null}
-              </Card>
+                  <View style={s.chargeBoutons}>
+                    <Stepper
+                      sansTitre
+                      label={t(perDumbbell ? 'muscu.av_wk_per_dumbbell' : 'muscu.av_wk_load')}
+                      value={cst.kg || 0}
+                      display={fmt(cst.kg || 0, 2)}
+                      unit="kg"
+                      decimal
+                      parse={parseKg}
+                      onStep={(d) => stepKgAt(cursor.i, cursor.j, d)}
+                      onSubmit={(v) => typeKgAt(cursor.i, cursor.j, v)}
+                      t={t}
+                    />
+                  </View>
+                </View>
               ) : null}
-
-              {/* Séries de l'exercice en pastilles rondes : échauffement, faites (touchées : corrigées sur place
-                  dessous), en cours, à venir */}
-              <View style={s.setList} onLayout={(e) => (setListY.current = e.nativeEvent.layout.y)}>
-                {/* Titre au-dessus des ronds pour comprendre (16/12) : séries calculées, un rond touché les ajuste. */}
-                <Text style={s.setTitre} maxFontSizeMultiplier={1.2}>
+              {/* Séries : échauffement, faites, en cours, à venir. Un rond touché ouvre sa correction. */}
+              <View style={s.ligneSeries}>
+                <Text style={s.chargeLab} numberOfLines={1} maxFontSizeMultiplier={1.2}>
                   {t('muscu.sx.series_titre', 'Séries')}
                 </Text>
-                <Text style={s.setAide} numberOfLines={2} maxFontSizeMultiplier={1.2}>
-                  {t('muscu.sx.series_aide', 'Calculées pour vous. Touchez un rond pour ajuster.')}
-                </Text>
+                <View style={s.ronds}>
                 <PastillesSeries
                   t={t}
                   items={[
@@ -2167,7 +2132,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                         key: k,
                         n: j + 1,
                         state: st.done ? 'done' : isCur ? 'current' : 'todo',
-                        open: openRow === k,
                         label: st.done
                           ? t('muscu.sx.pastille_faite', { label: base })
                           : isCur
@@ -2175,91 +2139,21 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                             : base,
                         onPress: isCur
                           ? undefined
-                          : () => {
-                              editeurVu.current = null;
-                              setOpenRow(openRow === k ? null : k);
-                            },
+                          : () => setSheet({ mode: 'serie', i: cursor.i, j }),
                       };
                     }),
                   ]}
                 />
-                {openRow && openRow.startsWith(`${cursor.i}-`) && cx.sets[Number(openRow.split('-')[1])] ? (
-                  <View onLayout={(e) => montrerEditeur(openRow, e.nativeEvent.layout.y)}>
-                    {rowEditor(cx, cursor.i, Number(openRow.split('-')[1]))}
-                  </View>
-                ) : null}
-                <View style={s.listBtns}>
-                  {cx.sets.length < MAX_SETS ? (
-                    <TouchableOpacity
-                      onPress={() => addSetTo(cursor.i)}
-                      accessibilityRole="button"
-                      hitSlop={6}
-                      style={s.smallBtn}
-                    >
-                      <Ionicons name="add" size={16} color={A.ink} />
-                      <Text style={s.smallBtnTxt} numberOfLines={1}>
-                        {t('muscu.sx.add_set', 'Ajouter une série')}
-                      </Text>
-                    </TouchableOpacity>
-                  ) : null}
-                  <TouchableOpacity
-                    onPress={() => setNoteOpen((o) => !o)}
-                    accessibilityRole="button"
-                    accessibilityState={{ expanded: noteOpen }}
-                    hitSlop={6}
-                    style={s.smallBtn}
-                  >
-                    <Ionicons name={note ? 'document-text' : 'document-text-outline'} size={15} color={A.ink} />
-                    <Text style={s.smallBtnTxt} numberOfLines={1}>
-                      {t('muscu.sx.note', 'Note')}
-                    </Text>
-                  </TouchableOpacity>
                 </View>
-                {noteOpen ? (
-                  <TextInput
-                    value={note}
-                    onChangeText={(v) => reg.setNote(cx.exId, v)}
-                    placeholder={t('muscu.sx.note_ph', 'Réglage, prise, sensation… (gardé pour la prochaine fois)')}
-                    placeholderTextColor={A.faint}
-                    multiline
-                    maxLength={NOTE_MAX}
-                    style={s.noteInput}
+                {cx.sets.length < MAX_SETS ? (
+                  <IconBtn
+                    name="add"
+                    size={34}
+                    onPress={() => addSetTo(cursor.i)}
+                    label={t('muscu.sx.add_set', 'Ajouter une série')}
                   />
-                ) : note ? (
-                  <TouchableOpacity onPress={() => setNoteOpen(true)} accessibilityRole="button">
-                    <Text style={s.notePreview} numberOfLines={2}>
-                      {note}
-                    </Text>
-                  </TouchableOpacity>
                 ) : null}
               </View>
-              {/* Consignes (niveau, repos, effort) et total des séances : en bas, pour garder le haut simple (16/12) */}
-              <View style={s.labelRow}>
-                <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-                  {cx.superset ? (
-                    <View style={s.ssBadge}>
-                      <Text style={s.ssTxt} numberOfLines={1}>
-                        {t('muscu.sx.superset', { defaultValue: 'Superset {{tag}}', tag: cx.superset })}
-                      </Text>
-                    </View>
-                  ) : null}
-                </View>
-                {nbSeances > 0 ? (
-                  <View
-                    style={s.total}
-                    accessible
-                  >
-                    <Text style={s.totalTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                      {t('muscu.serie_total', {
-                        count: nbSeances,
-                        defaultValue: '{{count}} séances au total',
-                      })}
-                    </Text>
-                  </View>
-                ) : null}
-              </View>
-              <PastillesConseils ex={cx} partner={partner} lastSet={cursor.j === cx.sets.length - 1} />
-
             </>
           ) : (
             <View style={s.emptyBox}>
@@ -2281,34 +2175,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
             </View>
           )}
         </ScrollView>
-        {/* Repos : bandeau fixe par-dessus le haut de la liste, toujours visible ; effort de la série
-            qu'on vient de faire. Sa hauteur est rendue à la liste (padTop), sans faire bouger le contenu. */}
-        {rest ? (
-          <View style={s.bandWrap} onLayout={(e) => setBandH(Math.round(e.nativeEvent.layout.height))}>
-            <RestBand rest={rest} next={restNext} onAdd={restAdd} onSkip={restStop} onDone={restStop} t={t} sansChrono={!!cursor}>
-              {!rest.warm && ldst ? (
-                <EffortChips
-                  value={ldEffort}
-                  onPick={(e) => pickEffort(ld.i, ld.j, e)}
-                  t={t}
-                  label={t('muscu.sx.how', 'Ressenti ?')}
-                />
-              ) : null}
-              {!rest.warm && advice ? (
-                <TouchableOpacity onPress={applyAdvice} accessibilityRole="button" hitSlop={8} style={s.advice}>
-                  <Ionicons
-                    name={advice.kind === 'up' ? 'trending-up' : 'trending-down'}
-                    size={15}
-                    color={A.greenText}
-                  />
-                  <Text style={s.adviceTxt} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                    {t('muscu.sx.advice', { defaultValue: 'Passer à {{kg}} kg pour la suite', kg: fmt(advice.kg, 2) })}
-                  </Text>
-                </TouchableOpacity>
-              ) : null}
-            </RestBand>
-          </View>
-        ) : null}
         </View>
 
         {recordAt ? (
@@ -2376,11 +2242,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
                   style={{ marginTop: ESPACE.s }}
                 />
               ) : null}
-              {ensuiteLect ? (
-                <Text style={s.ensuite} numberOfLines={1} maxFontSizeMultiplier={1.2}>
-                  {`${t('muscu.av_wk_p_then')}${deuxPoints(lang)}${ensuiteLect}`}
-                </Text>
-              ) : null}
               {inWarm ? (
                 <TextLink
                   label={t('muscu.sx.warm_skip', 'Passer l’échauffement')}
@@ -2394,6 +2255,32 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           )}
         </View>
 
+        {carteRecord && recordInfo ? (
+          <CarteRecord
+            t={t}
+            fmt={fmt}
+            nom={exName(recordInfo.exId)}
+            record={recordInfo}
+            anim={animFor(recordInfo.exId)}
+            {...cadreDe((animFor(recordInfo.exId) || {}).id)}
+            insets={insets}
+            chiffres={[
+              { valeur: chronoDuree(Math.max(0, Math.round((Date.now() - startedAt) / 1000))), label: t('muscu.sx.col_duree', 'Durée') },
+              { valeur: String(done), label: t('muscu.sx.series_titre', 'Séries') },
+              {
+                valeur: String(
+                  active.exercises.reduce((n, x) => {
+                    const e = exerciseById(x.exId);
+                    return e && e.unit === 'sec' ? n : n + x.sets.reduce((m, st) => m + (st.done ? st.reps || 0 : 0), 0);
+                  }, 0)
+                ),
+                label: t('muscu.sx.col_reps', 'Répétitions'),
+              },
+            ]}
+            onClose={() => setCarteRecord(false)}
+          />
+        ) : null}
+
         <UndoToast toast={toast} onHide={hideToast} bottom={footH + ESPACE.s} t={t} />
 
         {/* Feuille unique : exercices, actions d'un exercice, conseil, remplacer, options */}
@@ -2402,8 +2289,14 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           onClose={() => setSheet(null)}
           title={sheetTitle}
         >
+          {sheet && sheet.mode === 'serie' && sheetX && sheetX.sets[sheet.j] ? rowEditor(sheetX, sheet.i, sheet.j) : null}
           {sheet && sheet.mode === 'list' ? (
             <View>
+              {active.name ? (
+                <Text style={s.optLab} numberOfLines={1}>
+                  {active.name}
+                </Text>
+              ) : null}
               {active.exercises.map((x, i) => {
                 const p = progressOf(x);
                 const isCur = !!cursor && cursor.i === i;
@@ -2553,8 +2446,79 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           {sheet && sheet.mode === 'tip' && sheetX ? (
             <View style={s.tipBox}>
               {sheetEx ? <MuscleTag muscle={sheetEx.muscle} label={muscleName(sheetEx.muscle)} /> : null}
+              {(() => {
+                const g = gesteDe(t, sheetX.exId);
+                if (!g) return null;
+                return (
+                  <View style={s.tipEtapes}>
+                    {g.etapes.map((e, n) => (
+                      <Text key={n} style={s.tipEtape}>
+                        <Text style={s.tipEtapeNom}>{`${n + 1}. ${e.titre}${deuxPoints(lang)}`}</Text>
+                        {e.texte}
+                      </Text>
+                    ))}
+                    {g.erreur ? (
+                      <View style={s.tipErreur}>
+                        <Ionicons name="warning" size={18} color={selonMode('#C43D2B', '#FF8A78')} />
+                        <Text style={s.tipErreurTxt}>{g.erreur}</Text>
+                      </View>
+                    ) : null}
+                  </View>
+                );
+              })()}
               <TexteEquilibre style={s.tipTxt}>{exTip(sheetX.exId)}</TexteEquilibre>
-              <TextLink label={t('muscu.wk_back')} onPress={() => setSheet({ ...sheet, mode: 'ex' })} />
+              {/* Exercice en cours : tout ce qui a quitté l'écran (dernière fois, pourquoi cette charge, conseils,
+                  note, suite), sans encombrer la série. */}
+              {cursor && cx && sheet.i === cursor.i ? (
+                <>
+                  {inWarm && wCur ? (
+                    <TexteEquilibre style={[TYPE.small, { marginTop: ESPACE.s }]}>
+                      {t('muscu.sx.warm_hint', {
+                        defaultValue: '{{pct}} % de votre charge de travail. L’échauffement ne compte ni dans le volume ni dans les records.',
+                        pct: Math.round(wCur.pct * 100),
+                      })}
+                    </TexteEquilibre>
+                  ) : lastTxt || whyTxt ? (
+                    <View style={s.lastBox}>
+                      {lastTxt ? <Text style={s.lastTxt}>{lastTxt}</Text> : null}
+                      {whyTxt ? <Text style={[s.whyTxt, lastTxt && { marginTop: ESPACE.s }]}>{whyTxt}</Text> : null}
+                      {whyInfo && whyInfo.kind === 'custom' && whyInfo.proposed > 0 ? (
+                        <TextLink
+                          label={t('muscu.sx.why_reset', { defaultValue: 'Revenir à {{kg}} kg', kg: fmt(whyInfo.proposed, 2) })}
+                          onPress={() => typeKgAt(cursor.i, cursor.j, whyInfo.proposed)}
+                          style={{ alignSelf: 'flex-start', marginTop: 2 }}
+                        />
+                      ) : null}
+                    </View>
+                  ) : null}
+                  <View style={{ marginTop: ESPACE.m }}>
+                    <PastillesConseils ex={cx} partner={partner} lastSet={cursor.j === cx.sets.length - 1} />
+                  </View>
+                  <TextInput
+                    value={note}
+                    onChangeText={(v) => reg.setNote(cx.exId, v)}
+                    placeholder={t('muscu.sx.note_ph', 'Réglage, prise, sensation… (gardé pour la prochaine fois)')}
+                    placeholderTextColor={A.faint}
+                    accessibilityLabel={t('muscu.sx.note', 'Note')}
+                    multiline
+                    maxLength={NOTE_MAX}
+                    style={s.noteInput}
+                  />
+                  <Text style={s.ensuite} maxFontSizeMultiplier={1.2}>
+                    {[
+                      ensuiteLect ? `${t('muscu.av_wk_p_then')}${deuxPoints(lang)}${ensuiteLect}` : '',
+                      nbSeances > 0
+                        ? t('muscu.serie_total', { count: nbSeances, defaultValue: '{{count}} séances au total' })
+                        : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </Text>
+                </>
+              ) : null}
+              {sheet.direct ? null : (
+                <TextLink label={t('muscu.wk_back')} onPress={() => setSheet({ ...sheet, mode: 'ex' })} />
+              )}
             </View>
           ) : null}
           {sheet && sheet.mode === 'swap' && sheetX ? (
@@ -2590,6 +2554,11 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
           ) : null}
           {sheet && sheet.mode === 'options' ? (
             <View>
+              <Row
+                icon="list-outline"
+                title={t('muscu.sx.exercises', 'Exercices')}
+                onPress={() => setSheet({ mode: 'list' })}
+              />
               {sound ? (
                 <View style={s.sndRow}>
                   <ChipToggle
@@ -2786,15 +2755,6 @@ export default function WorkoutScreen({ onClose, onOpenPlayer }) {
 
 const s = creerStyles(() => ({
   screen: { flex: 1, backgroundColor: A.bg },
-  total: {
-    minHeight: 32,
-    paddingHorizontal: ESPACE.s,
-    marginRight: ESPACE.s,
-    borderRadius: 16,
-    backgroundColor: A.greenPale,
-    justifyContent: 'center',
-  },
-  totalTxt: { ...TYPO.boutonPetit, color: A.ink, fontVariant: ['tabular-nums'] },
   pour: {
     ...TYPO.boutonPetit,
     color: A.muted,
@@ -2834,21 +2794,42 @@ const s = creerStyles(() => ({
   basRondOff: { opacity: 0.4 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: TAILLES.marge, paddingBottom: 8 },
   headBars: { flex: 1, marginHorizontal: ESPACE.s },
-  headCount: { ...TYPE.label, marginRight: 6, fontVariant: ['tabular-nums'] },
-  content: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m, paddingBottom: ESPACE.xl },
-  labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: ESPACE.s },
-  titreSeance: { fontSize: 26, lineHeight: 31, fontWeight: '800', letterSpacing: -0.6, color: A.ink, textAlign: 'center' },
-  trait: { height: StyleSheet.hairlineWidth * 2, backgroundColor: A.ring, marginTop: ESPACE.s },
+  content: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.s, paddingBottom: ESPACE.xs, gap: 12 },
+  sonHaut: { marginRight: 6 },
+  // La vidéo prend toute la place que le reste laisse : grand téléphone, grande vidéo ; jamais de défilement.
   ecran: {
-    width: '100%',
-    aspectRatio: 16 / 9,
-    marginTop: ESPACE.m,
-    borderRadius: 14,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 130,
+    minHeight: 130,
+    maxHeight: 340,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: A.line,
     overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
-  sonEcran: { position: 'absolute', right: 8, bottom: 8 },
+  barreVideo: { position: 'absolute', left: 12, right: 12, bottom: 10 },
+  zoneRepos: { gap: 12 },
+  bandeRepos: { marginHorizontal: 0, marginBottom: 0 },
+  ligneRecord: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 52,
+    paddingHorizontal: ESPACE.l,
+    borderRadius: RAYON.carte,
+    backgroundColor: MARCHE.card,
+    borderWidth: 1.5,
+    borderColor: '#B9DB2E',
+  },
+  ligneRecordTxt: { flex: 1, marginLeft: ESPACE.s, fontSize: 16, fontWeight: '800', color: A.ink },
+  ligneRecordLien: { marginLeft: ESPACE.s, fontSize: 15, fontWeight: '800', color: A.greenText },
+  conseil: { padding: ESPACE.l, borderRadius: 16, borderWidth: 1, borderColor: A.line, backgroundColor: MARCHE.card },
+  conseilTxt: { fontSize: 15, lineHeight: 21, fontWeight: '600', color: A.ink },
+  ligneCharge: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: ESPACE.m, minHeight: 44 },
+  chargeLab: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: A.ink },
+  chargeBoutons: { width: 190 },
+  ligneSeries: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.m },
+  ronds: { flex: 1 },
   pleinEcran: {
     position: 'absolute',
     top: 8,
@@ -2860,9 +2841,6 @@ const s = creerStyles(() => ({
     justifyContent: 'center',
     backgroundColor: 'rgba(255,255,255,0.92)',
   },
-  compteurNb: { fontSize: 26, lineHeight: 30, fontWeight: '800', color: A.ink, fontVariant: ['tabular-nums'] },
-  compteurLong: { fontSize: 18, lineHeight: 22 },
-  compteurSur: { fontSize: 11, lineHeight: 13, color: A.muted, fontVariant: ['tabular-nums'] },
   ensuite: { fontSize: 13, lineHeight: 18, color: A.muted, textAlign: 'center', marginTop: ESPACE.s },
   animScene: { width: '100%', height: '100%', aspectRatio: undefined, backgroundColor: 'transparent' },
   ecranFondu: { width: '100%', height: '100%' },
@@ -2885,7 +2863,6 @@ const s = creerStyles(() => ({
   },
   badgeSuivreTitre: { fontSize: 20, lineHeight: 25, fontWeight: '800', color: A.ink },
   badgeSuivreSous: { marginTop: 2, fontSize: 14, lineHeight: 18, fontWeight: '600', color: A.muted },
-  compteurFondu: { alignItems: 'center', justifyContent: 'center' },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2903,24 +2880,9 @@ const s = creerStyles(() => ({
   contentEmpty: { flexGrow: 1, justifyContent: 'center' },
   emptyBox: { alignItems: 'center', paddingHorizontal: ESPACE.l },
   emptyTitle: { textAlign: 'center', marginBottom: ESPACE.s },
-  ssBadge: {
-    height: 22,
-    paddingHorizontal: ESPACE.s,
-    borderRadius: RAYON.puce,
-    backgroundColor: MARCHE.accent,
-    justifyContent: 'center',
-    marginRight: ESPACE.s,
-  },
-  ssTxt: { fontSize: 12, fontWeight: '700', color: MARCHE.surAccent },
-  warmBig: { ...TYPE.number, fontSize: 30 },
+  warmBig: { ...TYPE.number, fontSize: 26 },
   steppers: { flexDirection: 'row', alignItems: 'flex-end' },
-  whyRow: { flexDirection: 'row', alignItems: 'flex-start', marginTop: ESPACE.s },
-  whyLink: { flex: 1, marginLeft: ESPACE.xs, fontSize: 13, fontWeight: '700', color: A.greenText, textDecorationLine: 'underline' },
-  whyTxt: { flex: 1, marginLeft: ESPACE.xs, fontSize: 13, lineHeight: 18, fontWeight: '500', color: A.ink },
-  setList: { marginTop: ESPACE.m, marginBottom: ESPACE.m },
-  setTitre: { ...TYPO.boutonPetit, color: A.ink, textAlign: 'center' },
-  setAide: { fontSize: 12, lineHeight: 16, color: A.muted, textAlign: 'center', marginTop: 2, marginBottom: ESPACE.s },
-  listBtns: { flexDirection: 'row', flexWrap: 'wrap', marginTop: ESPACE.s, rowGap: ESPACE.s },
+  whyTxt: { fontSize: 13, lineHeight: 18, fontWeight: '500', color: A.ink },
   smallBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -2948,7 +2910,6 @@ const s = creerStyles(() => ({
     color: A.ink,
     textAlignVertical: 'top',
   },
-  notePreview: { ...TYPE.small, marginTop: ESPACE.s, fontStyle: 'italic' },
   rowEdit: {
     marginTop: 2,
     marginBottom: ESPACE.s,
@@ -2958,7 +2919,6 @@ const s = creerStyles(() => ({
   },
   rowEditBtns: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: ESPACE.m },
   advice: { flexDirection: 'row', alignItems: 'center', marginTop: ESPACE.s, minHeight: 28 },
-  bandWrap: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: A.bg },
   adviceTxt: { marginLeft: 6, fontSize: 13, fontWeight: '700', color: A.greenText, textDecorationLine: 'underline', flexShrink: 1 },
   exRow: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingRight: 2, borderRadius: RAYON.petit },
   exRowCur: { backgroundColor: A.greenPale },
@@ -2980,17 +2940,17 @@ const s = creerStyles(() => ({
   exSub: { ...TYPE.label, marginTop: 1 },
   optBlock: { paddingHorizontal: 4, paddingBottom: ESPACE.m },
   optLab: { ...TYPE.label, paddingHorizontal: 4, marginBottom: ESPACE.s },
-  now: { paddingHorizontal: ESPACE.l, paddingVertical: ESPACE.m },
   lastBox: { backgroundColor: A.greenPale, borderRadius: RAYON.petit, paddingHorizontal: ESPACE.m, paddingVertical: ESPACE.s, marginTop: ESPACE.s },
   lastTxt: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: MARCHE.terra },
-  plateRow: { flexDirection: 'row', alignItems: 'center', marginTop: 16 },
-  plateTxt: { flex: 1, fontSize: 15, fontWeight: '600', color: A.ink },
-  dots: { flexDirection: 'row', alignItems: 'center' },
-  dot: { height: 22, borderRadius: 11, backgroundColor: A.greenDark, marginLeft: 4 },
-  possible: { flexDirection: 'row', alignItems: 'center', marginTop: ESPACE.s },
-  possibleTxt: { marginLeft: 6, fontSize: 13, fontWeight: '700', color: A.greenText },
+  plateTxt: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: A.muted },
+  possibleTxt: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: A.greenText },
   footer: { paddingHorizontal: TAILLES.marge, paddingTop: ESPACE.m },
   tipBox: { paddingBottom: 8 },
+  tipEtapes: { marginTop: ESPACE.m, gap: ESPACE.s },
+  tipEtape: { fontSize: 16, lineHeight: 22, color: A.ink },
+  tipErreur: { flexDirection: 'row', alignItems: 'center', gap: ESPACE.s },
+  tipErreurTxt: { flex: 1, fontSize: 16, lineHeight: 22, fontWeight: '700', color: A.ink },
+  tipEtapeNom: { fontWeight: '800' },
   tipTxt: { ...TYPE.body, marginTop: ESPACE.xs, marginBottom: ESPACE.xs },
   sndRow: { flexDirection: 'row', paddingBottom: ESPACE.s, paddingHorizontal: 4 },
   musicHint: { flexDirection: 'row', alignItems: 'center', paddingTop: ESPACE.s, paddingHorizontal: 4 },

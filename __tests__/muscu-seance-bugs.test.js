@@ -60,15 +60,17 @@ const reponseRepos = (date = 1, action = mockNotif.DEFAULT_ACTION_IDENTIFIER) =>
 
 describe('1. animation de l’exercice en haut de la séance', () => {
   const src = lire('components/menus/muscu/WorkoutScreen.js');
-  test('en haut, au-dessus du nom de l’exercice (lecteur), avant les consignes et les répétitions', () => {
+  test('nom et compteur, vidéo, trois étapes, puis les séries (31/12)', () => {
     const anim = src.indexOf('<AnimLoop');
     const nom = src.indexOf('nom={exName(cx.exId)}');
     const notes = src.indexOf('<PastillesConseils ex={cx}');
     const reps = src.indexOf('<PastillesSeries');
     expect(anim).toBeGreaterThan(0);
-    expect(nom).toBeGreaterThan(anim);
-    expect(nom).toBeLessThan(reps);
-    // consignes et flamme en bas, après les séries (rangement clair, 16/12)
+    expect(nom).toBeGreaterThan(0);
+    expect(nom).toBeLessThan(anim);
+    expect(src.indexOf('<EtapesGeste')).toBeGreaterThan(anim);
+    expect(src.indexOf('<EtapesGeste')).toBeLessThan(reps);
+    // consignes et note dans la feuille du conseil
     expect(notes).toBeGreaterThan(reps);
     expect(src.match(/<AnimLoop/g)).toHaveLength(1);
   });
@@ -77,10 +79,10 @@ describe('1. animation de l’exercice en haut de la séance', () => {
     expect(src).toMatch(/style=\{s\.animScene\}/);
     expect(src).toMatch(/resizeMode="contain"\s+style=\{s\.animScene\}/);
     expect(src).not.toMatch(/maxHeight: animH/);
-    const ecran = src.slice(src.indexOf('<View style={[s.ecran,'), src.indexOf('<LecteurPortrait'));
+    const ecran = src.slice(src.indexOf('<View style={[s.ecran,'), src.indexOf('<EtapesGeste'));
     expect(ecran).not.toContain('<BoutonVideo');
-    // seul le son est posé sur l'image, en bas à droite (demande du 16/12)
-    expect(ecran).toContain('<BoutonSon t={t} size={34} style={s.sonEcran} />');
+    // le son est en haut de l'écran ; sur la vidéo, seulement le plein écran
+    expect(ecran).not.toContain('<BoutonSon');
   });
   test('pied de page dans le flux : la fin de la liste n’est jamais dessous', () => {
     expect(src).not.toMatch(/footer: \{[^}]*position: 'absolute'/);
@@ -315,20 +317,6 @@ describe('fenêtre « Déjà fini ? » maison (choix B du 16/12)', () => {
   );
 });
 
-describe('carte Répétitions en anneau (choix A du 16/12)', () => {
-  const src = require('fs').readFileSync(
-    require('path').join(__dirname, '../components/menus/muscu/WorkoutScreen.js'),
-    'utf8'
-  );
-  test('anneau qui se remplit avec le compte, chiffre au centre, plus de barre', () => {
-    const c = src.slice(src.indexOf('anneau={'), src.indexOf('{lastTxt || whyTxt ? ('));
-    expect(c).toContain('<RingTimer');
-    expect(c).toContain('progress={clockOn ? partSerie(repCount, repTarget) : 0}');
-    expect(c).toContain(': Math.min(clockOn ? repCount : 0, repTarget)}');
-    expect(c).not.toContain('s.compteurBarre');
-  });
-});
-
 describe('plein écran : « Précédent » à la place de « Répétition faite » (16/12)', () => {
   const lireF = (f) => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
   test('bouton Précédent style Suivant, exercice d’avant, grisé au premier', () => {
@@ -356,7 +344,6 @@ describe('ronds des séries : titre et centrage (16/12)', () => {
   test('titre « Séries » + aide au-dessus des ronds, ronds centrés, 13 langues', () => {
     const ws = lireF('components/menus/muscu/WorkoutScreen.js');
     expect(ws.indexOf("t('muscu.sx.series_titre'")).toBeLessThan(ws.indexOf('<PastillesSeries'));
-    expect(ws.indexOf("t('muscu.sx.series_aide'")).toBeLessThan(ws.indexOf('<PastillesSeries'));
     expect(lireF('components/menus/muscu/PastillesSeries.js')).toContain(
       "justifyContent: 'center'"
     );
@@ -382,59 +369,26 @@ describe('ronds des séries : titre et centrage (16/12)', () => {
   });
 });
 
-describe('anneau des répétitions à gauche du nom et de la ligne (16/12)', () => {
-  const lireF = (f) => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
-  test('anneau passé au lecteur, plus dans la carte', () => {
-    const ws = lireF('components/menus/muscu/WorkoutScreen.js');
-    const lp = ws.slice(ws.indexOf('<LecteurPortrait'), ws.indexOf('<Card style={s.now}>'));
-    expect(lp).toContain('anneau={');
-    expect(lp).toContain('progress={clockOn ? partSerie(repCount, repTarget) : 0}');
-    const carte = ws.slice(
-      ws.indexOf('<Card style={s.now}>'),
-      ws.indexOf('{lastTxt || whyTxt ? (')
-    );
-    expect(carte).not.toContain('<RingTimer');
-    // « Répétitions / Compteur automatique » retiré de la carte, conseil vert gardé
-    expect(carte).not.toContain('muscu.sx.auto_reps');
-    expect(ws).toContain('style={[s.lastBox, !showKg && { marginTop: 0 }]}');
-    const l = lireF('components/menus/muscu/LecteurPortrait.js');
-    expect(l.indexOf('{anneau}')).toBeLessThan(l.indexOf('{nom}'));
-  });
-});
-
 describe('récupération dans le lecteur portrait (design validé du 16/12)', () => {
   const lireF = (f) => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
   const ws = lireF('components/menus/muscu/WorkoutScreen.js');
   const lp = lireF('components/menus/muscu/LecteurPortrait.js');
-  test('anneau rouge du chrono de repos qui se vide, « m:ss » au centre, horloge nettoyée', () => {
-    const lect = ws.slice(ws.indexOf('<LecteurPortrait'), ws.indexOf('<Card style={s.now}>'));
-    expect(lect).toContain(
-      '<AnneauRepos repos={{ end: rest.end, total: rest.total, gel: rest.gel }} t={t} lisse={anneauV} />'
-    );
-    expect(lect.indexOf('<AnneauRepos')).toBeLessThan(lect.indexOf('<RingTimer'));
-    const a = lp.slice(lp.indexOf('export function AnneauRepos'));
-    expect(a).toContain('color={bordeaux()}');
-    expect(a).toContain('progress={Math.min(1, resteMs / totalMs)}');
-    expect(a).toContain('if (!end || gel != null) return undefined;');
-    expect(a).toContain('return () => clearInterval(id);');
-    expect(a).toContain('{minSec(reste)}');
-    expect(lp).toContain(
-      "import { bordeaux, secondesRestantes, secondesTexte } from './ChronoRepos';"
-    );
-    expect(lp).toContain(
-      "export const minSec = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;"
-    );
+  test('temps de repos rouge « m:ss » en haut à droite, horloge nettoyée', () => {
+    const e = lireF('components/menus/muscu/EnteteExercice.js');
+    expect(ws).toContain('repos={rest}');
+    expect(e).toContain('bordeaux()');
+    expect(e).toContain('clearInterval(');
+    expect(e).toContain('minSec(');
   });
   test('ligne sur une ligne : prochaine série ou ensuite l’exercice suivant', () => {
-    expect(ws).toContain('ligne={rest ? ligneRepos : `${serieLect} · ${cibleLect}`}');
+    expect(ws).toContain('ligne={rest ? ligneRepos : ligneSerie}');
     expect(ws).toContain("t('muscu.sx.recup_prochaine', {");
     expect(ws).toContain(
       "t('muscu.sx.recup_ensuite', { defaultValue: 'Récupération · ensuite {{nom}}', nom: restNext })"
     );
-    expect(lp).toMatch(/style=\{\[s\.ligne[^\n]*numberOfLines=\{1\} adjustsFontSizeToFit/);
   });
   test('zone image au repos : vidéo figée et voilée, badge « À suivre », plus de grand chrono', () => {
-    const ecran = ws.slice(ws.indexOf('<View style={[s.ecran,'), ws.indexOf('<LecteurPortrait'));
+    const ecran = ws.slice(ws.indexOf('<View style={[s.ecran,'), ws.indexOf('<EtapesGeste'));
     expect(ecran).not.toContain('<ChronoRepos');
     expect(ws).not.toContain("import ChronoRepos from './ChronoRepos';");
     expect(ecran).toContain('playing={!player && !rest}');
@@ -448,10 +402,8 @@ describe('récupération dans le lecteur portrait (design validé du 16/12)', ()
     );
     expect(ws).toContain("backgroundColor: 'rgba(255,255,255,0.6)',");
   });
-  test('fondu ~300 ms sur l’image et le contenu de l’anneau, animation arrêtée au démontage', () => {
+  test('fondu ~300 ms sur l’image, animation arrêtée au démontage', () => {
     expect(ws).toContain("<Fondu cle={rest ? 'repos' : 'serie'} style={s.ecranFondu}>");
-    expect(ws).toContain('<Fondu cle="serie" entree style={s.compteurFondu}>');
-    expect(lp).toContain('<Fondu cle="repos" entree>');
     const f = lp.slice(lp.indexOf('export function Fondu'), lp.indexOf('export const minSec'));
     expect(f).toContain('duration: 300');
     expect(f).toContain('useNativeDriver');
@@ -487,16 +439,7 @@ describe('passage fluide série ↔ récupération (16/12)', () => {
   const ws = lireF('components/menus/muscu/WorkoutScreen.js');
   const lp = lireF('components/menus/muscu/LecteurPortrait.js');
   const kit = lireF('components/menus/muscu/kit.js');
-  test('anneau : une valeur animée partagée par les deux anneaux, ~300 ms, arrêtée au changement et au démontage', () => {
-    expect(ws).toContain('const anneauV = useRef(new Animated.Value(0)).current;');
-    const c = ws.slice(
-      ws.indexOf('anneau={'),
-      ws.indexOf('part={clockOn ? partSerie(repCount, repTarget) : 0}')
-    );
-    expect(c).toContain('lisse={anneauV} />');
-    expect(c.match(/lisse=\{anneauV\}/g)).toHaveLength(2);
-    const a = lp.slice(lp.indexOf('export function AnneauRepos'));
-    expect(a).toContain('lisse={lisse}');
+  test('anneau du kit : progression lissée en ~300 ms, arrêtée au changement et au démontage', () => {
     const r = kit.slice(
       kit.indexOf('export const RingTimer'),
       kit.indexOf('export const ProgressSegments')

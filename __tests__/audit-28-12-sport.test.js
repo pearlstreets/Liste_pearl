@@ -38,6 +38,8 @@ describe('fermeture avant la première série validée', () => {
       discard: f('effacer'),
       setSheet: () => {},
       setQuitter: f('demander'),
+      carteRecord: false,
+      setCarteRecord: () => {},
       ...etat,
     };
     const src = entre('const onQuit = () => {', 'const quitterPlusTard');

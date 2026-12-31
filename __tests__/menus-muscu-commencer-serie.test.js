@@ -201,7 +201,7 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('const repMs = cSec ? 1000 : tempo;');
   });
   test('bouton du bas : Commencer / Pause / Reprendre, « Valider » seulement quand le compte est atteint (16/12)', () => {
-    const f = src.slice(src.indexOf('s.footer'), src.indexOf('ensuiteLect ? ('));
+    const f = src.slice(src.indexOf('s.footer'));
     expect(f).toContain('{repsReached ? (');
     expect(f).toContain('label={t(CLE_VIDEO[etatVideo] || CLE_VIDEO.commencer)}');
     expect(f).toContain('onPress={onBoutonVideo}');
@@ -222,8 +222,7 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('if (r.beat && voiceOn.current && !cSec) playBeat(r.beat)');
   });
   test('bouton de la vidéo et son dans la rangée du lecteur ; enchaînement et pause câblés', () => {
-    expect(src).toContain('etat={etatVideo}');
-    expect(src).toContain('onPlay={onBoutonVideo}');
+    expect(src).toContain('onPress={onBoutonVideo}');
     expect(src).toContain('if (lanceSeule) lancerRef.current(false)');
     expect(src).toContain('setRest((r) => gelerRepos(r, p, Date.now()))');
     // pause : le gros bouton du lecteur (le bouton « Pause » en double est retiré, 16/12)
@@ -300,18 +299,18 @@ describe('écran portrait câblé', () => {
     expect(src).toContain('if (valideSeule) onDoneRef.current()');
   });
   test('compteur dans la carte jaune du lecteur, pastilles, son, flamme, carte à partager', () => {
-    // lecteur sous l'animation, aucun compteur séparé (design 3, 16/12)
+    // lecteur sous l'animation, aucun compteur séparé (trois étapes sous la vidéo, 31/12)
     const anim = src.indexOf('<AnimLoop');
     expect(anim).toBeGreaterThan(-1);
-    expect(src.indexOf('<LecteurPortrait', anim)).toBeGreaterThan(anim);
+    expect(src.indexOf('<EtapesGeste', anim)).toBeGreaterThan(anim);
     expect(src).not.toContain('CompteurSerie');
     // compteur tenu par l'app, sans − / + des répétitions (rangement clair, 16/12)
-    expect(src).toContain(': Math.min(clockOn ? repCount : 0, repTarget)}');
+    expect(src).toContain('const compte = Math.min(clockOn ? repCount : 0, repTarget);');
     expect(src).not.toContain('onStep={(d) => stepRepsAt(cursor.i, cursor.j, d)}');
     expect(src).not.toContain('s.repBtns');
     expect(src).toContain('<PastillesSeries');
     expect(src).toContain('<PastillesConseils ex={cx}');
-    expect(src).toContain('<BoutonSon t={t} size={34} style={s.sonEcran} />');
+    expect(src).toContain('<BoutonSon t={t} size={34} style={s.sonHaut} />');
     expect(src).toContain("t('muscu.serie_total', {");
     // Total des séances sans flamme : elle veut dire « semaines d'affilée » (lot 2, 23/12)
     expect(src).not.toContain('🔥 ${t(\'muscu.serie');
