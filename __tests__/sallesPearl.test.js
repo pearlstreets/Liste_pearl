@@ -2,7 +2,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Linking } from 'react-native';
-import { SOURCES, GENRES, genresPresents, regrouper, urlPlan } from '../lib/menus/salles';
+import { SOURCES, GENRES, cheminLieux, genresPresents, kmLisible, regrouper, urlItineraire, zoneCarte } from '../lib/menus/salles';
 import { trierParProximite, urlCoach } from '../lib/menus/coachs';
 import SallesPearl, { lireSalles } from '../components/menus/muscu/SallesPearl';
 import { getShopsByCategory } from '../services/products';
@@ -40,6 +40,7 @@ jest.mock(
       children
 );
 jest.mock('../components/menus/muscu/kit', () => ({ MAX_FONT: 1.3 }));
+jest.mock('../components/menus/muscu/LieuxAutour', () => () => null);
 
 const boutique = (id, sous, plus = {}) => ({
   id,
@@ -88,11 +89,32 @@ it('les plus proches d’abord, ordre reçu ensuite', () => {
   expect(trierParProximite(l, null)).toEqual(l);
 });
 
-it('plan du téléphone : ville connue ajoutée, adresse selon le système', () => {
-  expect(urlPlan('salle de sport', { city: 'Aix en Provence' }, 'android')).toBe(
-    'https://www.google.com/maps/search/?api=1&query=salle%20de%20sport%20Aix%20en%20Provence'
-  );
-  expect(urlPlan('yoga', null, 'ios')).toBe('https://maps.apple.com/?q=yoga');
+describe('lieux autour de soi, dans l’app', () => {
+  it('position arrondie, sinon la ville', () => {
+    expect(cheminLieux('salle', { lat: 48.856614, lng: 2.352222 })).toBe(
+      '/users/sejours/lieux-sport/?genre=salle&lat=48.857&lng=2.352'
+    );
+    expect(cheminLieux('yoga', { ville: 'Aix en Provence' })).toContain(
+      'genre=yoga&ville=Aix%20en%20Provence'
+    );
+  });
+  it('distance lisible', () => {
+    expect(kmLisible(20, 'en')).toBe('0.1');
+    expect(kmLisible(1240, 'en')).toBe('1.2');
+    expect(kmLisible(12600, 'en')).toBe('13');
+  });
+  it('carte cadrée sur les plus proches, jamais trop serrée', () => {
+    const z = zoneCarte({ lat: 48, lng: 2 }, [{ lat: 48.1, lng: 2.2 }]);
+    expect(z.latitude).toBeCloseTo(48.05);
+    expect(z.longitudeDelta).toBeCloseTo(0.28);
+    expect(zoneCarte({ lat: 48, lng: 2 }, []).latitudeDelta).toBe(0.01);
+    expect(zoneCarte(null, [])).toBeNull();
+  });
+  it('itinéraire du téléphone', () => {
+    const l = { nom: 'Gym A', lat: 48.1, lng: 2.2 };
+    expect(urlItineraire(l, 'ios')).toBe('https://maps.apple.com/?daddr=48.1,2.2&q=Gym%20A');
+    expect(urlItineraire(l, 'android')).toContain('destination=48.1,2.2');
+  });
 });
 
 it('tous les textes existent dans les 13 langues', () => {
@@ -105,6 +127,7 @@ it('tous les textes existent dans les 13 langues', () => {
     'plan_yoga',
     'q_salle',
     'q_yoga',
+    ...'liste carte autour aucune ville panne position perle source'.split(' '),
   ];
   for (const l of 'ar de en es fr it ja nl pt ru sv th zh'.split(' ')) {
     const m = require(`../locales/${l}.json`).menus.muscu;
@@ -118,13 +141,13 @@ describe('SallesPearl', () => {
     mockAppuis.length = 0;
     return renderToStaticMarkup(<SallesPearl t={(k) => k} />);
   };
-  it('rien reçu : les deux recherches restent et ouvrent le plan', async () => {
+  it('rien reçu : les deux listes restent, sans quitter l’app', async () => {
     getShopsByCategory.mockRejectedValue(new Error('hors ligne'));
     expect(await lireSalles()).toEqual([]);
     expect(rendre()).toContain('muscu.salles_sous_plan');
     expect(mockAppuis).toHaveLength(2);
     mockAppuis[0].onPress();
-    expect(Linking.openURL.mock.calls[0][0]).toContain('muscu.salles_q_salle%20Paris');
+    expect(Linking.openURL).not.toHaveBeenCalled();
   });
   it('cartes avec leur activité, filtres, sans prix à zéro ; un coach n’y est pas', async () => {
     getShopsByCategory.mockImplementation(
