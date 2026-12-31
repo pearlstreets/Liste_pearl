@@ -40,10 +40,12 @@ function chercher(m, q) {
   const titleOf = (r) => (m.texts ? m.texts.recipeTitle(r.id) : r.id);
   const ingredientNameOf = (k) => (m.texts ? m.texts.ingredientName(k) : k);
   const catalog = m.recipeById;
+  const diets = m.profile && m.profile.diets;
   try {
     if (catalogActive(catalog)) {
       const r = searchCatalog({
         query,
+        diets,
         catalog,
         lang: (m.texts && m.texts.lang) || m.lang,
         titleOf,
@@ -61,6 +63,7 @@ function chercher(m, q) {
   try {
     return searchRecipes([...(m.recipes || []), ...(m.myRecipes || [])], {
       query,
+      diets,
       titleOf,
       ingredientNameOf,
       limit: LIMITE,

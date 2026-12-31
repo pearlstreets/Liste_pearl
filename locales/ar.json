@@ -1564,6 +1564,7 @@
       "sans-lactose": "خالٍ من اللاكتوز",
       "sans-porc": "خالٍ من لحم الخنزير",
       "halal-possible": "يمكن أن يكون حلالا",
+      "casher-possible": "يمكن أن يكون كوشر",
       "sans-fruits-a-coque": "خالٍ من المكسرات",
       "sans-cuisson": "بدون طهي",
       "four": "في الفرن",
@@ -1798,6 +1799,12 @@
       "mesRepas": "وجباتي"
     },
     "recipe": {
+      "version": {
+        "label": "نسخة الوصفة",
+        "classique": "كلاسيكية",
+        "halal": "حلال",
+        "casher": "كوشر"
+      },
       "stepsOffline": "خطوات هذه الوصفة غير موجودة على هاتفكم بعد. يرجى الاتصال بالإنترنت ثم المحاولة مرة أخرى.",
       "minutes": "{{n}} دقيقة",
       "difficulty": {
@@ -8476,7 +8483,35 @@
         "title": "استبدال: {{name}}",
         "text": "بدائل شائعة، مع إعادة حساب الكمية لهذه الوصفة.",
         "ratio": "{{pct}}٪ من الكمية",
-        "reset": "العودة إلى: {{name}}"
+        "reset": "العودة إلى: {{name}}",
+        "group": "الاستبدال بـ",
+        "vegetal": "نباتي المصدر",
+        "sansAlcool": "بدون كحول",
+        "moinsCher": "أرخص",
+        "plusLeger": "أخف"
+      },
+      "qualites": {
+        "title": "اختيار الجودة",
+        "a11y": "اختيار الجودة: {{name}}",
+        "aide": "المسوا هذه الشارة لاختيار جودة أو بديل.",
+        "bio": "عضوي",
+        "local": "محلي وموسمي",
+        "plein-air": "تربية في الهواء الطلق",
+        "label-rouge": "Label Rouge",
+        "aop": "AOP",
+        "igp": "IGP",
+        "peche-durable": "صيد مستدام",
+        "equitable": "تجارة عادلة",
+        "halal": "حلال",
+        "casher": "كوشر",
+        "complet": "حبوب كاملة",
+        "vierge-extra": "بكر ممتاز",
+        "non-traite": "غير معالج",
+        "sans-nitrite": "بدون نتريت مضاف",
+        "allege": "قليل الدسم",
+        "sans-sel": "بدون ملح مضاف",
+        "sans-sucres": "بدون سكر مضاف",
+        "surgele": "مجمّد"
       },
       "carnets": {
         "button": "المجموعات",

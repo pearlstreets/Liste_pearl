@@ -13,6 +13,7 @@ import { searchCatalog, pantryCatalog } from '../lib/menus/searchIndex';
 import { eligibleCatalog, catalogActive } from '../lib/menus/pool';
 import { getCore, idFromRow, LRU_SIZE } from '../lib/menus/catalog';
 import { defaultProfile } from '../lib/menus/profile';
+import { uneParPlat } from '../lib/menus/variantes';
 
 const PAGE = 30;
 const fixture = () => ({
@@ -57,7 +58,9 @@ describe('Decouvrir : pages sur le catalogue complet', () => {
     const cat = getCatalog();
     expect(catalogActive(cat)).toBe(true);
     const res = liste({ shuffleSeed: '2026-0-1' });
-    expect(res.total).toBe(cat.size);
+    // versions halal et casher des grands classiques : une seule carte par plat
+    const cachees = getRecipes().length - uneParPlat(getRecipes(), []).length;
+    expect(res.total).toBe(cat.size - cachees);
     expect(res.total).toBeGreaterThan(150);
     expect(res.refs.length).toBe(res.total);
     const vus = new Set();
@@ -73,7 +76,7 @@ describe('Decouvrir : pages sur le catalogue complet', () => {
 
   test('sans recherche : les recettes relues passent en premier, puis les generees melangees (stable)', () => {
     setGenSource(fixture());
-    const nb = getRecipes().length;
+    const nb = uneParPlat(getRecipes(), []).length;
     const a = liste({ shuffleSeed: '2026-0-1' });
     const b = liste({ shuffleSeed: '2026-0-1' });
     const c = liste({ shuffleSeed: '2026-0-2' });

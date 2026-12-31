@@ -329,6 +329,7 @@ export default function DiscoverScreen({
   const rangee = useRangeeSens();
   const { recipes, myRecipes, texts, ingredients, favorites, profile, fridge, history, lang } = m;
   const catalog = m.recipeById;
+  const diets = profile && profile.diets; // version des grands classiques à montrer
   const useCat = catalogActive(catalog);
   const [mode, setMode] = useState('ideas');
   const [addRecipe, setAddRecipe] = useState(null);
@@ -646,6 +647,7 @@ export default function DiscoverScreen({
     if (mode === 'fridge' || mode === 'history') return null;
     const opts = {
       query: exact ? exact.query : dq,
+      diets,
       filters: {
         ...(exact ? exact.filters : null),
         group: group || undefined,
@@ -767,6 +769,7 @@ export default function DiscoverScreen({
     recipes,
     ingredients,
     profile,
+    diets,
   ]);
 
   // Pagination : 30 recettes d'abord, 30 de plus à chaque fin de liste ; repart à 30 quand les résultats changent.
@@ -822,6 +825,7 @@ export default function DiscoverScreen({
     };
     const common = {
       ingredients,
+      diets,
       toUseUp,
       filters,
       basics: profile && Array.isArray(profile.pantry) ? profile.pantry : [],
@@ -843,7 +847,7 @@ export default function DiscoverScreen({
       }
     }
     return recipesByPantry(base.legacy || recipes, fridge, common);
-  }, [mode, base, fridge, ingredients, useUp, useCat, catalog, recipes, profile]);
+  }, [mode, base, fridge, ingredients, useUp, useCat, catalog, recipes, profile, diets]);
 
   // Ajout des seuls ingrédients manquants à la liste (portions du foyer, sans doublon).
   const [fridgeAdded, setFridgeAdded] = useState({});
@@ -922,6 +926,7 @@ export default function DiscoverScreen({
       if (key === 'balanced' && !healthOk) continue;
       const opts = {
         query: '',
+        diets,
         filters: { ...filtersOf[key], sansBoissons: true },
         titleOf: (r) => texts.recipeTitle(r.id),
         ingredientNameOf: (k) => texts.ingredientName(k),
@@ -972,7 +977,7 @@ export default function DiscoverScreen({
       rows.push({ key, recipes: picked });
     }
     return rows;
-  }, [noFilter, healthOk, month, profile, texts, useCat, catalog, tl, base, seed, recipes, costOf]);
+  }, [noFilter, healthOk, month, profile, texts, useCat, catalog, tl, base, seed, recipes, costOf, diets]);
 
   // Ligne courte d'une carte de suggestion : temps · prix par personne.
   const sugMetaOf = useCallback(
@@ -1014,6 +1019,7 @@ export default function DiscoverScreen({
       try {
         const r = searchCatalog({
           query: '',
+          diets,
           filters: { pays: codePays, groups: REPAS_PAYS[cle] },
           titleOf: (x) => texts.recipeTitle(x.id),
           ingredientNameOf: (k) => texts.ingredientName(k),
@@ -1035,7 +1041,7 @@ export default function DiscoverScreen({
       }
     }
     return out;
-  }, [noFilter, useCat, codePays, texts, catalog, tl, base, seed]);
+  }, [noFilter, useCat, codePays, texts, catalog, tl, base, seed, diets]);
   const repasOuverts = Object.keys(locales);
   const repasVu = locales[repasIci] ? repasIci : repasOuverts.includes('plat') ? 'plat' : repasOuverts[0];
   const titreIci = codePays ? t('ici.titre', { pays: nomPays(codePays, lang) }) : '';

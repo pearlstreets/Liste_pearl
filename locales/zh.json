@@ -1548,6 +1548,7 @@
       "sans-lactose": "不含乳糖",
       "sans-porc": "无猪肉",
       "halal-possible": "可清真",
+      "casher-possible": "可犹太洁食",
       "sans-fruits-a-coque": "不含坚果",
       "sans-cuisson": "免烹饪",
       "four": "烤箱",
@@ -1767,6 +1768,12 @@
       "mesRepas": "我的餐食"
     },
     "recipe": {
+      "version": {
+        "label": "食谱版本",
+        "classique": "经典",
+        "halal": "清真",
+        "casher": "犹太洁食"
+      },
       "stepsOffline": "此食谱的步骤尚未下载到您的手机。请连接网络后重试。",
       "minutes": "{{n}} 分钟",
       "difficulty": {
@@ -8026,7 +8033,35 @@
         "title": "替换：{{name}}",
         "text": "常见替代食材，已为此食谱重新计算用量。",
         "ratio": "用量的 {{pct}}%",
-        "reset": "恢复为：{{name}}"
+        "reset": "恢复为：{{name}}",
+        "group": "替换为",
+        "vegetal": "植物性",
+        "sansAlcool": "无酒精",
+        "moinsCher": "更便宜",
+        "plusLeger": "更清淡"
+      },
+      "qualites": {
+        "title": "选择品质",
+        "a11y": "选择品质：{{name}}",
+        "aide": "点击此标记选择品质或替代食材。",
+        "bio": "有机",
+        "local": "本地当季",
+        "plein-air": "散养",
+        "label-rouge": "红标 (Label Rouge)",
+        "aop": "AOP",
+        "igp": "IGP",
+        "peche-durable": "可持续捕捞",
+        "equitable": "公平贸易",
+        "halal": "清真",
+        "casher": "犹太洁食",
+        "complet": "全谷物",
+        "vierge-extra": "特级初榨",
+        "non-traite": "未经处理",
+        "sans-nitrite": "不添加亚硝酸盐",
+        "allege": "低脂",
+        "sans-sel": "不添加盐",
+        "sans-sucres": "不添加糖",
+        "surgele": "冷冻"
       },
       "carnets": {
         "button": "合集",

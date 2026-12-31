@@ -1548,6 +1548,7 @@
       "sans-lactose": "Sem lactose",
       "sans-porc": "Sem porco",
       "halal-possible": "Possível halal",
+      "casher-possible": "Possível kosher",
       "sans-fruits-a-coque": "Sem frutos de casca rija",
       "sans-cuisson": "Sem cozedura",
       "four": "No forno",
@@ -1767,6 +1768,12 @@
       "mesRepas": "As minhas refeições"
     },
     "recipe": {
+      "version": {
+        "label": "Versão da receita",
+        "classique": "Clássica",
+        "halal": "Halal",
+        "casher": "Kosher"
+      },
       "stepsOffline": "Os passos desta receita ainda não estão no seu telefone. Ligue-se à Internet e tente novamente.",
       "minutes": "{{n}} min",
       "difficulty": {
@@ -8028,7 +8035,35 @@
         "title": "Substituir: {{name}}",
         "text": "Equivalências comuns, quantidade recalculada para esta receita.",
         "ratio": "{{pct}}% da quantidade",
-        "reset": "Voltar a: {{name}}"
+        "reset": "Voltar a: {{name}}",
+        "group": "Substituir por",
+        "vegetal": "Vegetal",
+        "sansAlcool": "Sem álcool",
+        "moinsCher": "Mais barato",
+        "plusLeger": "Mais leve"
+      },
+      "qualites": {
+        "title": "Escolher uma qualidade",
+        "a11y": "Escolher uma qualidade: {{name}}",
+        "aide": "Toque neste símbolo para escolher uma qualidade ou um equivalente.",
+        "bio": "Biológico",
+        "local": "Local e da época",
+        "plein-air": "Criado ao ar livre",
+        "label-rouge": "Label Rouge",
+        "aop": "DOP",
+        "igp": "IGP",
+        "peche-durable": "Pesca sustentável",
+        "equitable": "Comércio justo",
+        "halal": "Halal",
+        "casher": "Kosher",
+        "complet": "Integral",
+        "vierge-extra": "Virgem extra",
+        "non-traite": "Não tratado",
+        "sans-nitrite": "Sem nitritos adicionados",
+        "allege": "Magro",
+        "sans-sel": "Sem sal adicionado",
+        "sans-sucres": "Sem açúcares adicionados",
+        "surgele": "Congelado"
       },
       "carnets": {
         "button": "Coleções",

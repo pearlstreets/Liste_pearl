@@ -1548,6 +1548,7 @@
       "sans-lactose": "Sans lactose",
       "sans-porc": "Sans porc",
       "halal-possible": "Halal possible",
+      "casher-possible": "Casher possible",
       "sans-fruits-a-coque": "Sans fruits à coque",
       "sans-cuisson": "Sans cuisson",
       "four": "Au four",
@@ -1767,6 +1768,12 @@
       "mesRepas": "Mes repas"
     },
     "recipe": {
+      "version": {
+        "label": "Version de la recette",
+        "classique": "Classique",
+        "halal": "Halal",
+        "casher": "Casher"
+      },
       "stepsOffline": "Les étapes de cette recette ne sont pas encore sur votre téléphone. Connectez-vous à Internet, puis réessayez.",
       "minutes": "{{n}} min",
       "difficulty": {
@@ -8026,7 +8033,35 @@
         "title": "Remplacer : {{name}}",
         "text": "Équivalences courantes, quantité recalculée pour cette recette.",
         "ratio": "{{pct}} % de la quantité",
-        "reset": "Revenir à : {{name}}"
+        "reset": "Revenir à : {{name}}",
+        "group": "Remplacer par",
+        "vegetal": "Végétal",
+        "sansAlcool": "Sans alcool",
+        "moinsCher": "Moins cher",
+        "plusLeger": "Plus léger"
+      },
+      "qualites": {
+        "title": "Choisir une qualité",
+        "a11y": "Choisir une qualité : {{name}}",
+        "aide": "Touchez cette pastille pour choisir une qualité ou un équivalent.",
+        "bio": "Bio",
+        "local": "Local et de saison",
+        "plein-air": "Plein air",
+        "label-rouge": "Label Rouge",
+        "aop": "AOP",
+        "igp": "IGP",
+        "peche-durable": "Pêche durable",
+        "equitable": "Commerce équitable",
+        "halal": "Halal",
+        "casher": "Casher",
+        "complet": "Complet",
+        "vierge-extra": "Vierge extra",
+        "non-traite": "Non traité",
+        "sans-nitrite": "Sans nitrite ajouté",
+        "allege": "Allégé",
+        "sans-sel": "Sans sel ajouté",
+        "sans-sucres": "Sans sucres ajoutés",
+        "surgele": "Surgelé"
       },
       "carnets": {
         "button": "Carnets",

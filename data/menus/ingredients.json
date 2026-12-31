@@ -14,6 +14,7 @@
   "emoji": "🧄",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.12,
+  "unitWeight": 4,
   "pack": {
    "qty": 10,
    "unit": "u",
@@ -124,6 +125,7 @@
   "emoji": "🥒",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.9,
+  "unitWeight": 300,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -157,6 +159,7 @@
   "emoji": "🥬",
   "aisle": "fruits-legumes",
   "pricePerUnit": 1.1,
+  "unitWeight": 250,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -256,6 +259,7 @@
   "emoji": "🍋",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.5,
+  "unitWeight": 100,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -267,6 +271,7 @@
   "emoji": "🥑",
   "aisle": "fruits-legumes",
   "pricePerUnit": 1.1,
+  "unitWeight": 200,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -333,6 +338,7 @@
   "emoji": "🥭",
   "aisle": "fruits-legumes",
   "pricePerUnit": 1.9,
+  "unitWeight": 250,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -631,6 +637,7 @@
   "emoji": "🥚",
   "aisle": "cremerie",
   "pricePerUnit": 0.38,
+  "unitWeight": 60,
   "pack": {
    "qty": 6,
    "unit": "u",
@@ -771,6 +778,7 @@
   "emoji": "🥛",
   "aisle": "cremerie",
   "pricePerUnit": 0.3,
+  "unitWeight": 125,
   "pack": {
    "qty": 4,
    "unit": "u",
@@ -841,6 +849,7 @@
   "emoji": "🥧",
   "aisle": "cremerie",
   "pricePerUnit": 1.6,
+  "unitWeight": 230,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -857,6 +866,7 @@
   "emoji": "🥧",
   "aisle": "cremerie",
   "pricePerUnit": 1.4,
+  "unitWeight": 230,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -1297,6 +1307,7 @@
   "emoji": "🍲",
   "aisle": "epicerie",
   "pricePerUnit": 0.15,
+  "unitWeight": 10,
   "pack": {
    "qty": 10,
    "unit": "u",
@@ -1449,6 +1460,7 @@
   "emoji": "🥖",
   "aisle": "boulangerie",
   "pricePerUnit": 1.1,
+  "unitWeight": 250,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -1464,6 +1476,7 @@
   "emoji": "🫓",
   "aisle": "boulangerie",
   "pricePerUnit": 0.45,
+  "unitWeight": 60,
   "pack": {
    "qty": 8,
    "unit": "u",
@@ -1479,6 +1492,7 @@
   "emoji": "🍔",
   "aisle": "boulangerie",
   "pricePerUnit": 0.5,
+  "unitWeight": 60,
   "pack": {
    "qty": 4,
    "unit": "u",
@@ -1495,6 +1509,7 @@
   "emoji": "🍞",
   "aisle": "boulangerie",
   "pricePerUnit": 0.2,
+  "unitWeight": 25,
   "pack": {
    "qty": 20,
    "unit": "u",
@@ -1511,6 +1526,7 @@
   "emoji": "🫓",
   "aisle": "boulangerie",
   "pricePerUnit": 0.5,
+  "unitWeight": 60,
   "pack": {
    "qty": 6,
    "unit": "u",
@@ -1596,6 +1612,7 @@
   "emoji": "🍋",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.5,
+  "unitWeight": 60,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -1607,6 +1624,7 @@
   "emoji": "🍍",
   "aisle": "fruits-legumes",
   "pricePerUnit": 2.5,
+  "unitWeight": 900,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -1749,6 +1767,7 @@
   "emoji": "🥟",
   "aisle": "cremerie",
   "pricePerUnit": 0.35,
+  "unitWeight": 10,
   "pack": {
    "qty": 10,
    "unit": "u",
@@ -1763,6 +1782,7 @@
   "emoji": "🍘",
   "aisle": "epicerie",
   "pricePerUnit": 0.12,
+  "unitWeight": 10,
   "pack": {
    "qty": 22,
    "unit": "u",
@@ -2408,6 +2428,7 @@
   "emoji": "🍞",
   "aisle": "boulangerie",
   "pricePerUnit": 0.35,
+  "unitWeight": 40,
   "pack": {
    "qty": 12,
    "unit": "u",
@@ -2423,6 +2444,7 @@
   "emoji": "🍃",
   "aisle": "epicerie",
   "pricePerUnit": 0.1,
+  "unitWeight": 0.2,
   "pack": {
    "qty": 20,
    "unit": "u",
@@ -2503,6 +2525,7 @@
   "emoji": "🌿",
   "aisle": "fruits-legumes",
   "pricePerUnit": 1.2,
+  "unitWeight": 120,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -2578,6 +2601,7 @@
   "emoji": "🧀",
   "aisle": "cremerie",
   "pricePerUnit": 2.2,
+  "unitWeight": 125,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -2684,6 +2708,7 @@
   "emoji": "🍦",
   "aisle": "cremerie",
   "pricePerUnit": 2.5,
+  "unitWeight": 250,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -2767,6 +2792,7 @@
   "emoji": "🌿",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.6,
+  "unitWeight": 20,
   "pack": {
    "qty": 3,
    "unit": "u",
@@ -2970,6 +2996,7 @@
   "emoji": "🐟",
   "aisle": "viandes-poissons",
   "pricePerUnit": 3.5,
+  "unitWeight": 120,
   "pack": {
    "qty": 2,
    "unit": "u",
@@ -3037,6 +3064,7 @@
   "emoji": "🥭",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.9,
+  "unitWeight": 35,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -3063,6 +3091,7 @@
   "emoji": "🍮",
   "aisle": "epicerie",
   "pricePerUnit": 0.32,
+  "unitWeight": 2,
   "pack": {
    "qty": 6,
    "unit": "u",
@@ -3114,6 +3143,7 @@
   "emoji": "🧊",
   "aisle": "surgeles",
   "pricePerUnit": 0.03,
+  "unitWeight": 20,
   "pack": {
    "qty": 40,
    "unit": "u",
@@ -3139,6 +3169,7 @@
   "emoji": "🌿",
   "aisle": "epicerie",
   "pricePerUnit": 2.5,
+  "unitWeight": 2,
   "pack": {
    "qty": 2,
    "unit": "u",
@@ -3259,6 +3290,7 @@
   "emoji": "🦆",
   "aisle": "viandes-poissons",
   "pricePerUnit": 8.5,
+  "unitWeight": 350,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -3285,6 +3317,7 @@
   "emoji": "🍈",
   "aisle": "fruits-legumes",
   "pricePerUnit": 2.2,
+  "unitWeight": 600,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -3421,6 +3454,7 @@
   "emoji": "🍊",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.9,
+  "unitWeight": 250,
   "pack": {
    "qty": 2,
    "unit": "u",
@@ -3443,6 +3477,7 @@
   "emoji": "🍕",
   "aisle": "cremerie",
   "pricePerUnit": 1.9,
+  "unitWeight": 260,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -3548,6 +3583,7 @@
   "emoji": "🥧",
   "aisle": "cremerie",
   "pricePerUnit": 1.9,
+  "unitWeight": 230,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -3580,6 +3616,7 @@
   "emoji": "🍑",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.65,
+  "unitWeight": 150,
   "pack": {
    "qty": 4,
    "unit": "u",
@@ -3660,6 +3697,7 @@
   "emoji": "🌶️",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.3,
+  "unitWeight": 8,
   "pack": {
    "qty": 6,
    "unit": "u",
@@ -3970,6 +4008,7 @@
   "emoji": "🥛",
   "aisle": "cremerie",
   "pricePerUnit": 0.6,
+  "unitWeight": 150,
   "pack": {
    "qty": 2,
    "unit": "u",
@@ -4271,6 +4310,7 @@
   "emoji": "🥟",
   "aisle": "surgeles",
   "pricePerUnit": 0.08,
+  "unitWeight": 8,
   "pack": {
    "qty": 40,
    "unit": "u",
@@ -4672,6 +4712,7 @@
   "emoji": "🟩",
   "aisle": "epicerie",
   "pricePerUnit": 0.4,
+  "unitWeight": 3,
   "pack": {
    "qty": 10,
    "unit": "u",
@@ -4945,6 +4986,7 @@
   "emoji": "🍞",
   "aisle": "boulangerie",
   "pricePerUnit": 0.4,
+  "unitWeight": 40,
   "pack": {
    "qty": 10,
    "unit": "u",
@@ -5025,6 +5067,7 @@
   "emoji": "🫓",
   "aisle": "epicerie",
   "pricePerUnit": 0.3,
+  "unitWeight": 30,
   "pack": {
    "qty": 10,
    "unit": "u",
@@ -5058,6 +5101,7 @@
   "emoji": "🌽",
   "aisle": "fruits-legumes",
   "pricePerUnit": 1.2,
+  "unitWeight": 100,
   "pack": {
    "qty": 2,
    "unit": "u",
@@ -5152,6 +5196,7 @@
   "emoji": "🥒",
   "aisle": "fruits-legumes",
   "pricePerUnit": 1.8,
+  "unitWeight": 300,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -5191,6 +5236,7 @@
   "emoji": "🦪",
   "aisle": "viandes-poissons",
   "pricePerUnit": 0.9,
+  "unitWeight": 10,
   "pack": {
    "qty": 12,
    "unit": "u",
@@ -5205,6 +5251,7 @@
   "emoji": "🥭",
   "aisle": "fruits-legumes",
   "pricePerUnit": 4,
+  "unitWeight": 700,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -5524,6 +5571,7 @@
   "emoji": "🌭",
   "aisle": "boulangerie",
   "pricePerUnit": 0.4,
+  "unitWeight": 50,
   "pack": {
    "qty": 6,
    "unit": "u",
@@ -5727,6 +5775,7 @@
   "emoji": "🌭",
   "aisle": "viandes-poissons",
   "pricePerUnit": 6,
+  "unitWeight": 15,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -5741,6 +5790,7 @@
   "emoji": "🌭",
   "aisle": "viandes-poissons",
   "pricePerUnit": 6,
+  "unitWeight": 10,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -6079,6 +6129,7 @@
   "emoji": "🍞",
   "aisle": "boulangerie",
   "pricePerUnit": 0.07,
+  "unitWeight": 10,
   "pack": {
    "qty": 36,
    "unit": "u",
@@ -6118,6 +6169,7 @@
   "emoji": "🫙",
   "aisle": "epicerie",
   "pricePerUnit": 15,
+  "unitWeight": 200,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -6151,6 +6203,7 @@
   "emoji": "🥯",
   "aisle": "boulangerie",
   "pricePerUnit": 0.6,
+  "unitWeight": 90,
   "pack": {
    "qty": 4,
    "unit": "u",
@@ -6216,6 +6269,7 @@
   "emoji": "🫓",
   "aisle": "epicerie",
   "pricePerUnit": 0.8,
+  "unitWeight": 30,
   "pack": {
    "qty": 4,
    "unit": "u",
@@ -6281,6 +6335,7 @@
   "emoji": "🐌",
   "aisle": "epicerie",
   "pricePerUnit": 0.35,
+  "unitWeight": 8,
   "pack": {
    "qty": 24,
    "unit": "u",
@@ -6306,6 +6361,7 @@
   "emoji": "🦞",
   "aisle": "viandes-poissons",
   "pricePerUnit": 22,
+  "unitWeight": 500,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -6356,6 +6412,7 @@
   "emoji": "🌭",
   "aisle": "viandes-poissons",
   "pricePerUnit": 2.5,
+  "unitWeight": 150,
   "pack": {
    "qty": 4,
    "unit": "u",
@@ -6540,6 +6597,7 @@
   "emoji": "🍎",
   "aisle": "fruits-legumes",
   "pricePerUnit": 1.5,
+  "unitWeight": 300,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -6551,6 +6609,7 @@
   "emoji": "🌼",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.3,
+  "unitWeight": 10,
   "pack": {
    "qty": 20,
    "unit": "u",
@@ -6650,6 +6709,7 @@
   "emoji": "🐦",
   "aisle": "viandes-poissons",
   "pricePerUnit": 3,
+  "unitWeight": 180,
   "pack": {
    "qty": 2,
    "unit": "u",
@@ -6672,6 +6732,7 @@
   "emoji": "🦞",
   "aisle": "viandes-poissons",
   "pricePerUnit": 28,
+  "unitWeight": 500,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -6728,6 +6789,7 @@
   "emoji": "🌭",
   "aisle": "viandes-poissons",
   "pricePerUnit": 2.2,
+  "unitWeight": 125,
   "pack": {
    "qty": 2,
    "unit": "u",
@@ -6855,6 +6917,7 @@
   "emoji": "🍊",
   "aisle": "fruits-legumes",
   "pricePerUnit": 0.9,
+  "unitWeight": 170,
   "pack": {
    "qty": 1,
    "unit": "u",
@@ -7068,6 +7131,7 @@
   "emoji": "🥐",
   "aisle": "boulangerie",
   "pricePerUnit": 1.1,
+  "unitWeight": 60,
   "pack": {
    "qty": 4,
    "unit": "u",
@@ -7582,5 +7646,246 @@
   "allergens": [
    "lait"
   ]
+ },
+ "creme-soja": {
+  "emoji": "🥛",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 200,
+   "unit": "ml",
+   "label": "brique"
+  },
+  "pantry": false,
+  "allergens": [
+   "soja"
+  ]
+ },
+ "creme-avoine": {
+  "emoji": "🥛",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 5,
+  "pack": {
+   "qty": 200,
+   "unit": "ml",
+   "label": "brique"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten"
+  ]
+ },
+ "margarine-vegetale": {
+  "emoji": "🧈",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 6,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false
+ },
+ "lait-sans-lactose": {
+  "emoji": "🥛",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 1.5,
+  "pack": {
+   "qty": 1000,
+   "unit": "ml",
+   "label": "brique"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "creme-sans-lactose": {
+  "emoji": "🥛",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 6.5,
+  "pack": {
+   "qty": 200,
+   "unit": "ml",
+   "label": "brique"
+  },
+  "pantry": false,
+  "allergens": [
+   "lait"
+  ]
+ },
+ "fromage-vegetal": {
+  "emoji": "🧀",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 15,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false
+ },
+ "yaourt-soja": {
+  "emoji": "🥛",
+  "aisle": "cremerie",
+  "pricePerUnit": 0.5,
+  "unitWeight": 125,
+  "pack": {
+   "qty": 4,
+   "unit": "u",
+   "label": "lot de 4"
+  },
+  "pantry": false,
+  "allergens": [
+   "soja"
+  ]
+ },
+ "proteines-soja-texturees": {
+  "emoji": "🫘",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 12,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "sachet"
+  },
+  "pantry": false,
+  "allergens": [
+   "soja"
+  ]
+ },
+ "seitan": {
+  "emoji": "🍢",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 18,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "gluten",
+   "soja"
+  ]
+ },
+ "saucisse-vegetale": {
+  "emoji": "🌭",
+  "aisle": "cremerie",
+  "pricePerKgOrL": 14,
+  "pack": {
+   "qty": 200,
+   "unit": "g",
+   "label": "barquette"
+  },
+  "pantry": false,
+  "allergens": [
+   "soja",
+   "gluten"
+  ]
+ },
+ "pates-sans-gluten": {
+  "emoji": "🍝",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 4,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false
+ },
+ "farine-sans-gluten": {
+  "emoji": "🌾",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 4.5,
+  "pack": {
+   "qty": 500,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false
+ },
+ "chapelure-sans-gluten": {
+  "emoji": "🍞",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 8,
+  "pack": {
+   "qty": 250,
+   "unit": "g",
+   "label": "paquet"
+  },
+  "pantry": false
+ },
+ "pain-sans-gluten": {
+  "emoji": "🍞",
+  "aisle": "boulangerie",
+  "pricePerUnit": 0.35,
+  "unitWeight": 30,
+  "pack": {
+   "qty": 10,
+   "unit": "u",
+   "label": "paquet (tranches)"
+  },
+  "pantry": false
+ },
+ "bouillon-legumes": {
+  "emoji": "🍲",
+  "aisle": "epicerie",
+  "pricePerUnit": 0.18,
+  "unitWeight": 10,
+  "pack": {
+   "qty": 8,
+   "unit": "u",
+   "label": "boîte de cubes"
+  },
+  "pantry": true,
+  "allergens": [
+   "celeri"
+  ]
+ },
+ "jus-raisin": {
+  "emoji": "🧃",
+  "aisle": "boissons",
+  "pricePerKgOrL": 2.8,
+  "pack": {
+   "qty": 1000,
+   "unit": "ml",
+   "label": "bouteille"
+  },
+  "pantry": false
+ },
+ "boisson-riz": {
+  "emoji": "🥛",
+  "aisle": "boissons",
+  "pricePerKgOrL": 1.8,
+  "pack": {
+   "qty": 1000,
+   "unit": "ml",
+   "label": "brique"
+  },
+  "pantry": false
+ },
+ "compote-pommes": {
+  "emoji": "🍏",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 3,
+  "pack": {
+   "qty": 400,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": false
+ },
+ "levure-nutritionnelle": {
+  "emoji": "🟡",
+  "aisle": "epicerie",
+  "pricePerKgOrL": 30,
+  "pack": {
+   "qty": 125,
+   "unit": "g",
+   "label": "pot"
+  },
+  "pantry": true
  }
 }

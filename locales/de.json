@@ -1548,6 +1548,7 @@
       "sans-lactose": "Laktosefrei",
       "sans-porc": "Schweinefrei",
       "halal-possible": "Halal möglich",
+      "casher-possible": "Koscher möglich",
       "sans-fruits-a-coque": "Ohne Nüsse",
       "sans-cuisson": "Ohne Kochen",
       "four": "Im Ofen",
@@ -1767,6 +1768,12 @@
       "mesRepas": "Meine Mahlzeiten"
     },
     "recipe": {
+      "version": {
+        "label": "Version des Rezepts",
+        "classique": "Klassisch",
+        "halal": "Halal",
+        "casher": "Koscher"
+      },
       "stepsOffline": "Die Schritte dieses Rezepts sind noch nicht auf Ihrem Telefon. Bitte verbinden Sie sich mit dem Internet und versuchen Sie es erneut.",
       "minutes": "{{n}} Min.",
       "difficulty": {
@@ -8026,7 +8033,35 @@
         "title": "Ersetzen: {{name}}",
         "text": "Gängige Alternativen, Menge für dieses Rezept neu berechnet.",
         "ratio": "{{pct}} % der Menge",
-        "reset": "Zurück zu: {{name}}"
+        "reset": "Zurück zu: {{name}}",
+        "group": "Ersetzen durch",
+        "vegetal": "Pflanzlich",
+        "sansAlcool": "Alkoholfrei",
+        "moinsCher": "Günstiger",
+        "plusLeger": "Leichter"
+      },
+      "qualites": {
+        "title": "Qualität wählen",
+        "a11y": "Qualität wählen: {{name}}",
+        "aide": "Tippen Sie auf dieses Symbol, um eine Qualität oder eine Alternative zu wählen.",
+        "bio": "Bio",
+        "local": "Regional und saisonal",
+        "plein-air": "Freiland",
+        "label-rouge": "Label Rouge",
+        "aop": "g. U.",
+        "igp": "g. g. A.",
+        "peche-durable": "Nachhaltiger Fang",
+        "equitable": "Fairer Handel",
+        "halal": "Halal",
+        "casher": "Koscher",
+        "complet": "Vollkorn",
+        "vierge-extra": "Nativ extra",
+        "non-traite": "Unbehandelt",
+        "sans-nitrite": "Ohne Nitritzusatz",
+        "allege": "Fettreduziert",
+        "sans-sel": "Ohne Salzzusatz",
+        "sans-sucres": "Ohne Zuckerzusatz",
+        "surgele": "Tiefgekühlt"
       },
       "carnets": {
         "button": "Sammlungen",

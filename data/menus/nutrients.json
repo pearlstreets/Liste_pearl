@@ -4,7 +4,7 @@
  "_script": "scripts/menus-gen/ciqual.js, correspondance scripts/menus-gen/sources/ciqual-correspondance.json",
  "_unite": "pour 100 g (ou 100 ml) de produit tel que vendu, cru en général ; null = non renseigné",
  "_champs": ["kj","kcal","lipides","satures","glucides","sucres","fibres","proteines","sel","ciqual"],
- "_poidsPiece": {"caille":180,"langouste":500,"boudin-blanc":125,"croissant":60,"kaki":170,"ail":4,"grenade":300,"ananas":900,"artichaut":120,"avocat":200,"baguette":250,"bouillon":10,"burrata":125,"chantilly":250,"citronnelle":20,"citron":100,"citron-vert":60,"concombre":300,"dorade":120,"fruit-passion":35,"gelatine":2,"glacons":20,"gousse-vanille":2,"salade":250,"magret-canard":350,"mangue":250,"melon":600,"oeuf":60,"pain-campagne":40,"pain-mie":25,"pain-burger":60,"pamplemousse":250,"pate-pizza":260,"pate-brisee":230,"pate-feuilletee":230,"pate-sablee":230,"peche":150,"piment-frais":8,"tortilla":60,"yaourt-grec":150,"yaourt":125,"nori":3,"pain-seigle":40,"tortilla-mais":30,"epi-mais":100,"chouchou":300,"huitre":10,"papaye-verte":700,"feuilles-wonton":8,"laurier":0.2,"pain-pita":60,"feuille-brick":10,"galette-riz":10,"pain-hot-dog":50,"biscotte":10,"bagel":90,"pain-azyme":30,"escargots":8,"homard":500,"andouillette":150,"mere-kombucha":200,"fleur-sureau":10,"boyau-porc":15,"boyau-mouton":10},
+ "_poidsPiece": {"caille":180,"langouste":500,"boudin-blanc":125,"croissant":60,"kaki":170,"ail":4,"grenade":300,"ananas":900,"artichaut":120,"avocat":200,"baguette":250,"bouillon":10,"burrata":125,"chantilly":250,"citronnelle":20,"citron":100,"citron-vert":60,"concombre":300,"dorade":120,"fruit-passion":35,"gelatine":2,"glacons":20,"gousse-vanille":2,"salade":250,"magret-canard":350,"mangue":250,"melon":600,"oeuf":60,"pain-campagne":40,"pain-mie":25,"pain-burger":60,"pamplemousse":250,"pate-pizza":260,"pate-brisee":230,"pate-feuilletee":230,"pate-sablee":230,"peche":150,"piment-frais":8,"tortilla":60,"yaourt-grec":150,"yaourt":125,"nori":3,"pain-seigle":40,"tortilla-mais":30,"epi-mais":100,"chouchou":300,"huitre":10,"papaye-verte":700,"feuilles-wonton":8,"laurier":0.2,"pain-pita":60,"feuille-brick":10,"galette-riz":10,"pain-hot-dog":50,"biscotte":10,"bagel":90,"pain-azyme":30,"escargots":8,"homard":500,"andouillette":150,"mere-kombucha":200,"fleur-sureau":10,"boyau-porc":15,"boyau-mouton":10,"yaourt-soja":125,"pain-sans-gluten":30,"bouillon-legumes":10},
  "valeurs": {
   "oignon": [159,37.8,0.62,0.2,6.39,0.2,2.6,1.19,0.1,20239],
   "ail": [470,111,null,null,18.6,1.2,5.8,5.31,0.02,11000],
@@ -618,6 +618,25 @@
   "dinde-fumee": [481,115,3,1,1.5,1,0,20.5,2.1,"estimation"],
   "saucisse-volaille": [879,210,15,4.5,2,1,0,16.5,1.9,"estimation"],
   "os-moelle": [460,110,11.5,5,0,0,0,1,0.1,"estimation"],
-  "tomme-fraiche": [1339,320,26,17,1,0.5,0,21,0.3,"estimation"]
+  "tomme-fraiche": [1339,320,26,17,1,0.5,0,21,0.3,"estimation"],
+  "creme-soja": [720,172,17,2.2,2,1,0.5,2.8,0.1,"estimation"],
+  "creme-avoine": [632,151,13,1.5,7,3.5,0.8,1,0.1,"estimation"],
+  "margarine-vegetale": [2268,542,60,18,0.3,0.1,0,0.1,0.6,"estimation"],
+  "lait-sans-lactose": [192,46,1.5,1,4.8,4.8,0,3.3,0.1,"estimation"],
+  "creme-sans-lactose": [1218,291,30,20,3,3,0,2.3,0.1,"estimation"],
+  "fromage-vegetal": [1184,283,22,20,21,0.2,0,0.3,1.9,"estimation"],
+  "yaourt-soja": [218,52,2.3,0.4,3,2.4,1,3.9,0.1,"estimation"],
+  "proteines-soja-texturees": [1402,335,3,0.5,19,12,16,50,0.05,"estimation"],
+  "seitan": [586,140,2,0.3,6,0.5,1,24,1,"estimation"],
+  "saucisse-vegetale": [925,221,13,1.5,7,2,4,17,1.6,"estimation"],
+  "pates-sans-gluten": [1477,353,1.5,0.4,77,0.5,2,7,0.02,"estimation"],
+  "farine-sans-gluten": [1456,348,1,0.3,80,0.5,2.5,3.5,0.02,"estimation"],
+  "chapelure-sans-gluten": [1519,363,2,0.3,79,2,2.5,6,1,"estimation"],
+  "pain-sans-gluten": [1054,252,6,0.7,43,3,6,3.5,1.1,"estimation"],
+  "bouillon-legumes": [933,223,15,8,15,5,2,6,50,"estimation"],
+  "jus-raisin": [285,68,0.1,0,16,16,0.2,0.3,0.01,"estimation"],
+  "boisson-riz": [226,54,1,0.1,11,6,0.1,0.2,0.1,"estimation"],
+  "compote-pommes": [222,53,0.2,0,12,11.5,1.5,0.2,0.01,"estimation"],
+  "levure-nutritionnelle": [1443,345,5,1,16,1,22,48,0.1,"estimation"]
  }
 }

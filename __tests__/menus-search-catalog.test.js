@@ -20,6 +20,7 @@ import {
 import { loadTitleBlock } from '../lib/menus/packs';
 import { getCore, rowFromId } from '../lib/menus/catalog';
 import { norm, createRng } from '../lib/menus/util';
+import { uneParPlat } from '../lib/menus/variantes';
 
 const fixture = () => ({
   meta: require('../data/menus/gen-fixture/meta.js'),
@@ -370,7 +371,9 @@ describe('pagination, fusion et ordre', () => {
     const cat = getCatalog();
     const complet = searchCatalog({ catalog: cat, lang: 'fr', query: '' });
     expect(complet.total).toBe(complet.refs.length);
-    expect(complet.total).toBe(cat.size);
+    // versions halal et casher des grands classiques : une seule carte par plat
+    const cachees = getRecipes().length - uneParPlat(getRecipes(), []).length;
+    expect(complet.total).toBe(cat.size - cachees);
     const vus = new Set();
     const concat = [];
     for (let off = 0; off < complet.total; off += 30) {
@@ -400,7 +403,7 @@ describe('pagination, fusion et ordre', () => {
   test("sans requete : recettes ecrites a la main d'abord, puis les cases ; melange stable par graine", () => {
     utiliser(reel());
     const cat = getCatalog();
-    const n = cat.legacyCount;
+    const n = uneParPlat(getRecipes(), []).length;
     const a = searchCatalog({ catalog: cat, lang: 'fr', query: '' });
     expect(Array.from(a.refs.slice(0, n)).every((v) => v < 0)).toBe(true);
     expect(Array.from(a.refs.slice(n)).every((v) => v >= 0)).toBe(true);

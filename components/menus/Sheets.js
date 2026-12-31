@@ -26,7 +26,7 @@ import {
 } from '../../lib/menus';
 import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON } from '../ui/marche';
-import { PrimaryButton, GhostButton, Empty, Stepper } from './ui';
+import { Chip, PrimaryButton, GhostButton, Empty, Stepper } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
 import { membersAt, portionTarget, recipePortionScale } from '../../lib/menus/needs';
 import { BudgetCard } from './ProfileForms';
@@ -401,29 +401,68 @@ export const PlanPickSheet = memo(function PlanPickSheet({ recipe, onClose, onDo
   );
 });
 
+// Étiquettes d'un remplaçant (etiquettesRemplacant) : les régimes gardent leur libellé habituel
+const LIBELLE_SUB = {
+  vegetal: 'recettesPlus.sub.vegetal',
+  'sans-alcool': 'recettesPlus.sub.sansAlcool',
+  'moins-cher': 'recettesPlus.sub.moinsCher',
+  'plus-leger': 'recettesPlus.sub.plusLeger',
+};
+
 /**
- * Remplacer un ingrédient de la fiche recette : équivalences courantes (lib/menus/substitutions.js), quantité
- * recalculée. `options` : [{ par, ratio }] ; `current` : remplaçant choisi (ou null).
+ * Choisir un ingrédient de la fiche recette, en deux groupes : sa qualité (lib/menus/qualites.js, une au plus ; la
+ * retoucher la retire) et ses équivalences courantes (lib/menus/substitutions.js), quantité recalculée.
+ * `options` : [{ par, qte, etiquettes }] ; `current` : remplaçant choisi (ou null) ; `qualites` : ids proposés pour
+ * l'ingrédient affiché, `qualite` : celui choisi (ou null).
  */
 export const SubstituteSheet = memo(function SubstituteSheet({
   ingKey,
   options,
   current,
+  qualites = [],
+  qualite = null,
+  onQualite,
   onPick,
   onReset,
   onClose,
 }) {
   const t = useT();
-  const { texts } = useMenus();
+  const { texts, ingredients } = useMenus();
   return (
     <Sheet onClose={onClose} label={t('common.close')}>
-      <TexteEquilibre style={s.title}>
-        {t('recettesPlus.sub.title', { name: texts.ingredientName(ingKey) })}
-      </TexteEquilibre>
-      <TexteEquilibre style={s.sub}>{t('recettesPlus.sub.text')}</TexteEquilibre>
-      <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
+      <TexteEquilibre style={s.title}>{texts.ingredientName(current || ingKey)}</TexteEquilibre>
+      <ScrollView style={{ maxHeight: 420 }} showsVerticalScrollIndicator={false}>
+        {qualites.length ? (
+          <View>
+            <Text style={s.subGroupe} accessibilityRole="header">
+              {t('recettesPlus.qualites.title')}
+            </Text>
+            <View style={s.subPuces}>
+              {qualites.map((q) => (
+                <Chip
+                  key={q}
+                  label={t(`recettesPlus.qualites.${q}`)}
+                  on={qualite === q}
+                  onPress={() => onQualite(qualite === q ? null : q)}
+                />
+              ))}
+            </View>
+          </View>
+        ) : null}
+        {options.length ? (
+          <View>
+            <Text style={s.subGroupe} accessibilityRole="header">
+              {t('recettesPlus.sub.group')}
+            </Text>
+            <Text style={s.ideaMeta}>{t('recettesPlus.sub.text')}</Text>
+          </View>
+        ) : null}
         {options.map((o) => {
           const on = current === o.par;
+          const fiche = ingredients ? ingredients[o.par] : null;
+          const meta = [o.qte, ...(o.etiquettes || []).map((x) => t(LIBELLE_SUB[x] || `tags.${x}`))]
+            .filter(Boolean)
+            .join(' · ');
           return (
             <TouchableOpacity
               key={o.par}
@@ -433,14 +472,17 @@ export const SubstituteSheet = memo(function SubstituteSheet({
               accessibilityRole="radio"
               accessibilityState={{ selected: on }}
             >
-              <IngredientThumb ingKey={o.par} size={40} />
-              <View style={{ flex: 1, marginLeft: 12 }}>
+              <View style={s.subImage}>
+                <Text style={{ fontSize: 22 }}>{(fiche && fiche.emoji) || ''}</Text>
+                <IngredientThumb ingKey={o.par} size={40} style={s.subPhoto} />
+              </View>
+              <View style={{ flex: 1, marginHorizontal: 12 }}>
                 <Text style={s.ideaTitle} numberOfLines={2}>
                   {texts.ingredientName(o.par)}
                 </Text>
-                {o.ratio !== 1 ? (
-                  <Text style={s.ideaMeta}>
-                    {t('recettesPlus.sub.ratio', { pct: Math.round(o.ratio * 100) })}
+                {meta ? (
+                  <Text style={s.ideaMeta} numberOfLines={2}>
+                    {meta}
                   </Text>
                 ) : null}
               </View>
@@ -461,7 +503,7 @@ export const SubstituteSheet = memo(function SubstituteSheet({
             onPress={onReset}
           />
         ) : null}
-        <GhostButton label={t('common.cancel')} onPress={onClose} />
+        <GhostButton label={t('common.close')} onPress={onClose} />
       </View>
     </Sheet>
   );
@@ -694,6 +736,7 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
     favorites,
     cooked,
   } = m;
+  const diets = profile && profile.diets;
   const [ideas, setIdeas] = useState([]);
   // Filtres en ronds (Rapide, Équilibré, Facile) sur toutes les listes, et « Voir plus » pour les idées.
   const [filtres, setFiltres] = useState(FILTRES_VIDES);
@@ -750,6 +793,7 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
     const opts = {
       query: dq,
       filters: {},
+      diets,
       titleOf: (r) => texts.recipeTitle(r.id),
       ingredientNameOf: (k) => texts.ingredientName(k),
     };
@@ -772,7 +816,7 @@ export const SwapSheet = memo(function SwapSheet({ mealKey, onClose, onSwapped }
       }
     }
     return out.filter((r) => r && !exclus.has(r.id)).slice(0, SWAP_RECHERCHE);
-  }, [dq, texts, useCat, recipeById, tl, recipes, exclus]);
+  }, [dq, texts, useCat, recipeById, tl, recipes, exclus, diets]);
   const sections = useMemo(() => {
     const dejaIdees = new Set(ideas.slice(0, nIdees).map((r) => r.id));
     const l = listesRemplacement({
@@ -1253,6 +1297,10 @@ const s = creerStyles(() => ({
   ecoResume: { fontWeight: '700', color: T.brandDark, marginTop: 12 },
   idea: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   ideaTitle: { fontSize: 16, fontWeight: '600', color: T.ink },
+  subGroupe: { fontSize: 15, fontWeight: '700', color: T.ink, marginTop: 16 },
+  subPuces: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
+  subImage: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  subPhoto: { position: 'absolute', top: 0, left: 0 },
   action: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8 },
   actionSep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: T.border },
   actionTxt: { fontSize: 16, fontWeight: '600', color: T.ink },

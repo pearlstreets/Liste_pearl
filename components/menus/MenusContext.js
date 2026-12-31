@@ -110,6 +110,7 @@ import { lireStock, cleanDetailStock } from '../../lib/menus/goutsModele';
 import { lirePeremptions, definirPeremption } from './gouts/stockage';
 import { indexAvecSubstitutions, planASubstitutions, recetteAvecSubstitutions } from '../../lib/menus/coursesFoyer';
 import { choisirSubstitution } from '../../lib/menus/substitutions';
+import { choisirQualite } from '../../lib/menus/qualites';
 import { choisirFaitMaison } from '../../lib/menus/faitMaison';
 import { ajusterRecettes } from '../../lib/menus/accueil';
 import { isPantryKey } from '../../lib/menus/shopping';
@@ -131,6 +132,8 @@ import {
   saveCoursesCochees,
   setFridgeDetail as storeFridgeDetail,
   loadSubstitutions,
+  loadQualites,
+  updateQualites as storeUpdateQualites,
   updateSubstitutions as storeUpdateSubstitutions,
   loadFaitMaison,
   updateFaitMaison as storeUpdateFaitMaison,
@@ -253,6 +256,7 @@ export function MenusProvider({ children }) {
   const [fridgeWeek, setFridgeWeek] = useState(null);
   // Ingrédients remplacés par recette (« Remplacer » de la fiche) : appliqués aux courses de la semaine.
   const [substitutions, setSubstitutions] = useState({});
+  const [qualites, setQualites] = useState({});
   // Recettes telles que le foyer les cuisine : le menu automatique, les échanges et les idées choisissent d'après elles.
   const indexCuisine = useMemo(
     () => indexAvecSubstitutions(recipeIndex, substitutions),
@@ -325,7 +329,7 @@ export function MenusProvider({ children }) {
     // goûts relus aussi (compte changé, retour d'arrière-plan) : jamais bloquant
     chargerGouts({ force: true }).catch(() => null);
     try {
-      const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs, ca, fd, su, fm, fw, cc] = await Promise.all([
+      const [pr, pl, hi, fa, no, co, fr, me, my, rm, ba, fs, ca, fd, su, qu, fm, fw, cc] = await Promise.all([
         // Fiche « Moi » : sexe et âge encore vides préremplis depuis le compte.
         lireMoiDuCompte().then((compte) => loadProfile({ compte })),
         loadPlan(),
@@ -343,6 +347,7 @@ export function MenusProvider({ children }) {
         loadCarnets().catch(() => null),
         loadFridgeDetails().catch(() => null),
         loadSubstitutions().catch(() => null),
+        loadQualites().catch(() => null),
         loadFaitMaison().catch(() => null),
         loadFridgeWeek().catch(() => null),
         loadCoursesCochees().catch(() => null),
@@ -381,6 +386,7 @@ export function MenusProvider({ children }) {
       if (fd) setFridgeDetailsState(fd);
       setFridgeWeek(fw || null);
       if (su && typeof su === 'object') setSubstitutions(su);
+      if (qu && typeof qu === 'object') setQualites(qu);
       if (fm && typeof fm === 'object') setFaitMaison(fm);
       // « Vous avez déjà ? » : autre semaine que celle en mémoire (ou première lecture), ses réponses gardées
       // ou rien. Même semaine : l'écran fait foi (une réponse en cours d'écriture n'est pas défaite).
@@ -1583,6 +1589,7 @@ export function MenusProvider({ children }) {
     setFridgeDetailsState({});
     setFridgeWeek(null);
     setSubstitutions({});
+    setQualites({});
     setFaitMaison({});
     oublierGouts();
     setMyRecipes([]);
@@ -1841,6 +1848,18 @@ export function MenusProvider({ children }) {
       const r = await storeUpdateSubstitutions((cur) => choisirSubstitution(cur, recipeId, de, par));
       const v = r && r.ok && r.value ? r.value : await loadSubstitutions();
       if (mounted.current && v && typeof v === 'object') setSubstitutions(v);
+      return v;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  /** Choisit (ou retire, `qualite` = null) la qualité d'un ingrédient d'une recette : enregistrée, puis relue. */
+  const updateQualite = useCallback(async (recipeId, key, qualite) => {
+    try {
+      const r = await storeUpdateQualites((cur) => choisirQualite(cur, recipeId, key, qualite));
+      const v = r && r.ok && r.value ? r.value : await loadQualites();
+      if (mounted.current && v && typeof v === 'object') setQualites(v);
       return v;
     } catch {
       return null;
@@ -2242,6 +2261,8 @@ export function MenusProvider({ children }) {
       raisonsDe,
       substitutions,
       updateSubstitution,
+      qualites,
+      updateQualite,
       faitMaison,
       updateFaitMaison,
       chezVous,
@@ -2345,6 +2366,8 @@ export function MenusProvider({ children }) {
       raisonsDe,
       substitutions,
       updateSubstitution,
+      qualites,
+      updateQualite,
       faitMaison,
       updateFaitMaison,
       chezVous,

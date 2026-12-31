@@ -19,6 +19,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '../ui/IoniconsSens';
 import { scaleIngredients, normalizeLang } from '../../lib/menus';
 import { appliquerSubstitutions } from '../../lib/menus/substitutions';
+import { nomAvecQualite, qualiteDe } from '../../lib/menus/qualites';
 import { TAILLES, RAYON } from './theme';
 import { MARCHE } from '../ui/marche';
 import { useMenus } from './MenusContext';
@@ -109,7 +110,7 @@ export default function CookMode({ id, persons, onClose, guided, pasAPas, mealKe
 function StepCook({ id, persons, onClose, guided, mealKey }) {
   const t = useT();
   const bas = useBas();
-  const { recipeById, texts, ingredients, lang, markCooked, plan: planSemaine, substitutions } = useMenus();
+  const { recipeById, texts, ingredients, lang, markCooked, plan: planSemaine, substitutions, qualites } = useMenus();
   const noterMange = useCuisineFinie(id, mealKey);
   const { cle, groupe, cleLibres } = clesCuisson(!!guided, id);
   const recipe = recipeById.get(id);
@@ -377,13 +378,17 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
     (l) => {
       const u = labels[l.displayUnit] !== undefined ? labels[l.displayUnit] : l.displayUnit;
       const pl = l.plural ? t(`recipe.plural.${l.key}`, { defaultValue: '' }) : '';
-      const nom = pl && !pl.includes('recipe.plural.') ? pl : texts.ingredientName(l.key);
+      const nom = nomAvecQualite(
+        pl && !pl.includes('recipe.plural.') ? pl : texts.ingredientName(l.key),
+        qualiteDe(qualites, id, l.key),
+        t
+      );
       const qte = lierQuantite(
         l.toTaste ? t('recipe.toTaste') : l.amount ? (u ? `${l.amount} ${u}` : String(l.amount)) : ''
       );
       return { key: l.key, nom, qte };
     },
-    [labels, t, texts]
+    [labels, t, texts, qualites, id]
   );
   const toutes = useMemo(() => lines.map(ligneVue), [lines, ligneVue]);
   // ingrédients cités par chaque étape (plan du mode optimisé, sur le texte français quand il existe)

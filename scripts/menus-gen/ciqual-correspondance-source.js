@@ -851,6 +851,26 @@ const MESTIM = {
   'saucisse-volaille': E(210, 15, 4.5, 2, 1, 0, 16.5, 1.9),
   'os-moelle': E(110, 11.5, 5, 0, 0, 0, 1, 0.1),
   'tomme-fraiche': E(320, 26, 17, 1, 0.5, 0, 21, 0.3),
+  // 31/12/2026, remplaçants (« Remplacer ») : végétal, sans gluten, sans lactose, sans alcool
+  'creme-soja': E(172, 17, 2.2, 2, 1, 0.5, 2.8, 0.1),
+  'creme-avoine': E(151, 13, 1.5, 7, 3.5, 0.8, 1, 0.1),
+  'margarine-vegetale': E(542, 60, 18, 0.3, 0.1, 0, 0.1, 0.6),
+  'lait-sans-lactose': E(46, 1.5, 1, 4.8, 4.8, 0, 3.3, 0.1),
+  'creme-sans-lactose': E(291, 30, 20, 3, 3, 0, 2.3, 0.1),
+  'fromage-vegetal': E(283, 22, 20, 21, 0.2, 0, 0.3, 1.9),
+  'yaourt-soja': E(52, 2.3, 0.4, 3, 2.4, 1, 3.9, 0.1),
+  'proteines-soja-texturees': E(335, 3, 0.5, 19, 12, 16, 50, 0.05),
+  seitan: E(140, 2, 0.3, 6, 0.5, 1, 24, 1),
+  'saucisse-vegetale': E(221, 13, 1.5, 7, 2, 4, 17, 1.6),
+  'pates-sans-gluten': E(353, 1.5, 0.4, 77, 0.5, 2, 7, 0.02),
+  'farine-sans-gluten': E(348, 1, 0.3, 80, 0.5, 2.5, 3.5, 0.02),
+  'chapelure-sans-gluten': E(363, 2, 0.3, 79, 2, 2.5, 6, 1),
+  'pain-sans-gluten': E(252, 6, 0.7, 43, 3, 6, 3.5, 1.1),
+  'bouillon-legumes': E(223, 15, 8, 15, 5, 2, 6, 50),
+  'jus-raisin': E(68, 0.1, 0, 16, 16, 0.2, 0.3, 0.01),
+  'boisson-riz': E(54, 1, 0.1, 11, 6, 0.1, 0.2, 0.1),
+  'compote-pommes': E(53, 0.2, 0, 12, 11.5, 1.5, 0.2, 0.01),
+  'levure-nutritionnelle': E(345, 5, 1, 16, 1, 22, 48, 0.1),
 };
 const fs = require('fs');
 const path = require('path');

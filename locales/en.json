@@ -1548,6 +1548,7 @@
       "sans-lactose": "Lactose-free",
       "sans-porc": "Pork-free",
       "halal-possible": "Halal possible",
+      "casher-possible": "Kosher possible",
       "sans-fruits-a-coque": "Nut-free",
       "sans-cuisson": "No-cook",
       "four": "Oven",
@@ -1767,6 +1768,12 @@
       "mesRepas": "My meals"
     },
     "recipe": {
+      "version": {
+        "label": "Recipe version",
+        "classique": "Classic",
+        "halal": "Halal",
+        "casher": "Kosher"
+      },
       "stepsOffline": "The steps of this recipe are not on your phone yet. Please connect to the internet, then try again.",
       "minutes": "{{n}} min",
       "difficulty": {
@@ -8026,7 +8033,35 @@
         "title": "Replace: {{name}}",
         "text": "Common swaps, quantity recalculated for this recipe.",
         "ratio": "{{pct}}% of the quantity",
-        "reset": "Back to: {{name}}"
+        "reset": "Back to: {{name}}",
+        "group": "Replace with",
+        "vegetal": "Plant-based",
+        "sansAlcool": "Alcohol-free",
+        "moinsCher": "Cheaper",
+        "plusLeger": "Lighter"
+      },
+      "qualites": {
+        "title": "Choose a quality",
+        "a11y": "Choose a quality: {{name}}",
+        "aide": "Tap this badge to choose a quality or an alternative.",
+        "bio": "Organic",
+        "local": "Local and in season",
+        "plein-air": "Free-range",
+        "label-rouge": "Label Rouge",
+        "aop": "PDO",
+        "igp": "PGI",
+        "peche-durable": "Sustainably caught",
+        "equitable": "Fair trade",
+        "halal": "Halal",
+        "casher": "Kosher",
+        "complet": "Wholegrain",
+        "vierge-extra": "Extra virgin",
+        "non-traite": "Unwaxed",
+        "sans-nitrite": "No added nitrite",
+        "allege": "Reduced fat",
+        "sans-sel": "No added salt",
+        "sans-sucres": "No added sugar",
+        "surgele": "Frozen"
       },
       "carnets": {
         "button": "Collections",

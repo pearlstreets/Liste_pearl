@@ -39,7 +39,7 @@ import useNotePrivee from './gouts/useNotePrivee';
 import { dureesEtapes, resumePortion } from './gouts/logique';
 import { T, SERIF, TAILLES } from './theme';
 import { MARCHE, RAYON, TYPO } from '../ui/marche';
-import { PrimaryButton, Stepper, Field, Empty, RoundIcon } from './ui';
+import { Chip, PrimaryButton, Stepper, Field, Empty, RoundIcon } from './ui';
 import RecipeVisual, { IngredientThumb } from './RecipeVisual';
 import {
   AddedSheet,
@@ -57,7 +57,10 @@ import {
   substitutsDe,
   cleanSubstitutions,
   choisirSubstitution,
+  substituerLigne,
+  etiquettesRemplacant,
 } from '../../lib/menus/substitutions';
+import { nomAvecQualite, qualiteDe, qualitesDe } from '../../lib/menus/qualites';
 import { loadSubstitutions, updateSubstitutions } from '../../lib/menus/storage';
 import { recettesMaisonDe, recetteChoisie } from '../../lib/menus/faitMaison';
 import { useMenus, conflictList } from './MenusContext';
@@ -73,7 +76,9 @@ import { isolerPrix } from './MealCard';
 import { usePearlShops } from './usePearl';
 import { requestOpenShop } from '../../lib/openShop';
 import { ficheInfos } from '../../lib/menus/ficheInfos';
-import { etiquettesRompues } from '../../lib/menus/pool';
+import { etiquettesCuisinees, etiquettesRompues, prepareElig, remplacantsAcceptes } from '../../lib/menus/pool';
+import { CASHER, estCasher } from '../../lib/menus/casher';
+import { versionPour, versionsDe } from '../../lib/menus/variantes';
 import { recipeLink, withLink } from '../../lib/menus/partage';
 import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_LISTE } from '../../app/onglets';
 import { acheterIngredients, messageAchat } from '../../lib/menus/acheterIngredients';
@@ -240,8 +245,31 @@ function NutritionTable({ n, t, lang }) {
   );
 }
 
-export default function RecipeScreen({
+// Grand classique en plusieurs versions : celle du régime choisi s'ouvre d'abord, le sélecteur en change sur place.
+// Repas de la semaine : la recette prévue s'ouvre telle quelle (ses courses sont faites pour elle) ; une autre version
+// se lit hors de ce repas.
+export default function RecipeScreen(props) {
+  const { recipeById, profile } = useMenus();
+  const existe = (x) => !!recipeById.get(x);
+  const [id, setId] = useState(() =>
+    props.mealKey ? props.id : versionPour(props.id, profile && profile.diets, existe)
+  );
+  return (
+    <FicheRecette
+      key={id}
+      {...props}
+      id={id}
+      mealKey={id === props.id ? props.mealKey : undefined}
+      versions={versionsDe(id, existe)}
+      onVersion={setId}
+    />
+  );
+}
+
+function FicheRecette({
   id,
+  versions,
+  onVersion,
   mealKey,
   onClose,
   onCook,
@@ -412,6 +440,19 @@ export default function RecipeScreen({
     () => appliquerSubstitutions(lines, subs, { lang: normalizeLang(lang) }),
     [lines, subs, lang]
   );
+  // Équivalents de chaque ingrédient d'origine que le profil accepte, et celui déjà choisi.
+  const profilActuel = m.profile;
+  const equivalents = useMemo(() => {
+    const e = prepareElig(profilActuel);
+    return new Map(
+      shownLines.map((l) => {
+        const de = l.remplace || l.key;
+        const toutes = substitutsDe(de, ingredients);
+        const ok = remplacantsAcceptes(toutes, { de, lignes: shownLines, ingredients, profile: e });
+        return [de, toutes.filter((o) => ok.includes(o) || o.par === l.key)];
+      })
+    );
+  }, [shownLines, ingredients, profilActuel]);
   // Rappel au-dessus des étapes : leur texte cite encore l'ingrédient d'origine.
   const rappelSubs = useMemo(
     () =>
@@ -657,6 +698,18 @@ export default function RecipeScreen({
     return pl && !pl.includes('recipe.plural.') ? pl : name;
   };
 
+  const nomComplet = (l) => nomAvecQualite(nameOf(l), qualiteDe(m.qualites, id, l.key), t);
+
+  // Feuille « Remplacer » : quantité recalculée et étiquettes de chaque équivalent.
+  const optionsSub = (de) => {
+    const ligne = lines.find((l) => l.key === de);
+    return (equivalents.get(de) || []).map((o) => ({
+      ...o,
+      qte: ligne ? qtyText(substituerLigne(ligne, o.par, { lang: normalizeLang(lang) })) : '',
+      etiquettes: etiquettesRemplacant(de, o.par, ingredients),
+    }));
+  };
+
   const askDelete = () =>
     Alert.alert(t('myRecipes.deleteTitle'), t('myRecipes.deleteText'), [
       { text: t('common.cancel'), style: 'cancel' },
@@ -681,7 +734,7 @@ export default function RecipeScreen({
         .filter((l) => !l.optional)
         .map((l) => {
           const q = qtyText(l);
-          return `- ${nameOf(l)}${q ? ` : ${q}` : ''}`;
+          return `- ${nomComplet(l)}${q ? ` : ${q}` : ''}`;
         }),
       '',
       t('recipe.steps') + ' :',
@@ -723,9 +776,15 @@ export default function RecipeScreen({
   const shownTags = (recipe.tags || [])
     .filter((t) => !rompues.includes(t))
     .filter((x) => !['hiver', 'printemps', 'ete', 'automne'].includes(x))
+    .concat(estCasher(recetteCuisinee, etiquettesCuisinees(recetteCuisinee, ingredients)) ? [CASHER] : [])
     .slice(0, 6);
 
   // Repas de la semaine qui sert cette recette : « Retirer du menu » le rend libre, comme la corbeille de Ma semaine.
+  // pastille ⇄ : un équivalent à choisir, ou une qualité (bio, AOP...)
+  const optionsPour = (l) => equivalents.get(l.remplace || l.key) || [];
+  const aChoisir = (l) =>
+    optionsPour(l).length > 0 || qualitesDe(l.key).length > 0;
+
   const weekMeal = mine ? null : weekMealOf(plan, id, mealKey);
   const removeFromMenu = () => {
     if (weekMeal) m.setFree(weekMeal.key, true);
@@ -894,6 +953,19 @@ export default function RecipeScreen({
               .join(' · ')}
           </Text>
           <TexteEquilibre style={s.title}>{texts.recipeTitle(id)}</TexteEquilibre>
+          {versions.length ? (
+            <View style={s.versions} accessibilityLabel={t('recipe.version.label')}>
+              {versions.map((x) => (
+                <Chip
+                  key={x.version}
+                  small
+                  label={t(`recipe.version.${x.version}`)}
+                  on={x.id === id}
+                  onPress={() => onVersion(x.id)}
+                />
+              ))}
+            </View>
+          ) : null}
           <View style={s.noteRang}>
             <NoteEnTete avis={avis} lang={normalizeLang(lang)} />
             <TouchableOpacity
@@ -1069,13 +1141,13 @@ export default function RecipeScreen({
               </Text>
             </TouchableOpacity>
           ) : null}
-          {!mine && shownLines.some((l) => substitutsDe(l.remplace || l.key, ingredients).length > 0) ? (
+          {!mine && shownLines.some(aChoisir) ? (
             <View style={s.subAide}>
               <View style={s.subAideIcone}>
                 <Ionicons name="swap-horizontal" size={12} color={T.ink} />
               </View>
               <Text style={s.subAideTxt} numberOfLines={2}>
-                {t('fix4menus.remplacerAide', 'Ingrédient remplaçable : touchez cette pastille pour choisir un équivalent.')}
+                {t('recettesPlus.qualites.aide')}
               </Text>
             </View>
           ) : null}
@@ -1094,7 +1166,9 @@ export default function RecipeScreen({
               const on = !!have[l.key];
               const ing = ingredients ? ingredients[l.key] : null;
               const orig = l.remplace || l.key;
-              const peutRemplacer = mine ? false : substitutsDe(orig, ingredients).length > 0;
+              const peutRemplacer = !mine && aChoisir(l);
+              const qualite = mine ? null : qualiteDe(m.qualites, id, l.key);
+              const choisi = l.remplace || qualite;
               const chezVous = chezVousDe(l.key);
               const peutFaire = maisonDe(l.key).length > 0;
               const fait = peutFaire ? faitDe(l.key) : null;
@@ -1110,7 +1184,7 @@ export default function RecipeScreen({
                     style={{ alignItems: 'center', alignSelf: 'stretch' }}
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: on }}
-                    accessibilityLabel={`${nameOf(l)} ${qtyText(l)}${
+                    accessibilityLabel={`${nomComplet(l)} ${qtyText(l)}${
                       chezVous ? `, ${t('gouts.chezVous.marque', 'déjà chez vous')}` : ''
                     }${fait ? `, ${t('faitMaison.fait')}` : ''}`}
                   >
@@ -1136,9 +1210,9 @@ export default function RecipeScreen({
                         s.bubbleName,
                         on && { opacity: 0.45, textDecorationLine: 'line-through' },
                       ]}
-                      numberOfLines={2}
+                      numberOfLines={qualite ? 3 : 2}
                     >
-                      {nameOf(l)}
+                      {nomComplet(l)}
                       {l.optional ? ` (${t('recipe.optional')})` : ''}
                     </Text>
                   </TouchableOpacity>
@@ -1147,17 +1221,18 @@ export default function RecipeScreen({
                     // (pleine une fois remplacé), les cellules gardent toutes la même hauteur
                     <TouchableOpacity
                       onPress={() => setSubFor(orig)}
-                      style={[s.subBadge, l.remplace && s.subBadgeOn]}
+                      style={[s.subBadge, choisi && s.subBadgeOn]}
                       hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                       accessibilityRole="button"
-                      accessibilityLabel={`${t('recettesPlus.sub.a11y', {
-                        name: texts.ingredientName(orig),
-                      })}${l.remplace ? `, ${t('recettesPlus.sub.replaced')}` : ''}`}
+                      accessibilityLabel={`${t(
+                        optionsPour(l).length ? 'recettesPlus.sub.a11y' : 'recettesPlus.qualites.a11y',
+                        { name: texts.ingredientName(orig) }
+                      )}${l.remplace ? `, ${t('recettesPlus.sub.replaced')}` : ''}`}
                     >
                       <Ionicons
                         name="swap-horizontal"
                         size={14}
-                        color={l.remplace ? MARCHE.surAccent : T.ink}
+                        color={choisi ? MARCHE.surAccent : T.ink}
                       />
                     </TouchableOpacity>
                   ) : null}
@@ -1461,7 +1536,10 @@ export default function RecipeScreen({
       {subFor ? (
         <SubstituteSheet
           ingKey={subFor}
-          options={substitutsDe(subFor, ingredients)}
+          options={optionsSub(subFor)}
+          qualites={qualitesDe(subs[subFor] || subFor)}
+          qualite={qualiteDe(m.qualites, id, subs[subFor] || subFor)}
+          onQualite={(q) => m.updateQualite(id, subs[subFor] || subFor, q)}
           current={subs[subFor] || null}
           onPick={(par) => choisirSub(subFor, par)}
           onReset={() => choisirSub(subFor, null)}
@@ -1803,6 +1881,7 @@ const s = creerStyles(() => ({
   },
   photoBadgeSombre: { backgroundColor: '#14211A' },
   photoBadgeTxt: { fontSize: 12, fontWeight: '700', color: '#14160A' },
+  versions: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 },
   noteRang: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', marginTop: 2 },
   partager: { flexDirection: 'row', alignItems: 'center', marginTop: 8, marginLeft: 12 },
   partagerTxt: { fontSize: 13, fontWeight: '600', color: T.ink, marginLeft: 4, textDecorationLine: 'underline' },
