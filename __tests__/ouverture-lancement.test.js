@@ -197,6 +197,14 @@ describe('plugin iPhone', () => {
     expect(ajouterLancement(src)).toBe(src);
     expect(() => ajouterLancement('class Autre {}')).toThrow('withUIScene');
   });
+  test('animations réduites : le « p » se trace aussi en natif, jamais déjà posé', () => {
+    const swift = lire('plugins/lancement/LancementAnime.swift');
+    const reglages = swift.match(/isReduceMotionEnabled/g);
+    expect(reglages).toHaveLength(2); // sans saut ni zoom, mais jamais sans tracé
+    const trace = swift.indexOf('lancer(encrage, sur: ligne');
+    expect(trace).toBeGreaterThan(-1);
+    expect(swift.indexOf('if calme { return }')).toBeGreaterThan(trace);
+  });
   test('placé avant withUIScene, images présentes', () => {
     expect(app.plugins).toContain('./plugins/withLancementAnime');
     expect(app.plugins.indexOf('./plugins/withLancementAnime')).toBeLessThan(app.plugins.indexOf('./plugins/withUIScene'));
