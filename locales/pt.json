@@ -1932,12 +1932,15 @@
         "waterAlert": "A água está a ferver!",
         "ovenAlert": "O forno está quente!",
         "cookAlert": "Cozedura terminada!",
+        "restAlert": "Repouso terminado!",
         "waterIn": "A água ferve dentro de",
         "ovenIn": "Forno quente dentro de",
         "cookIn": "A cozedura termina dentro de",
+        "restIn": "O repouso termina em",
         "waitWater": "Quando a água ferver",
         "waitOven": "Quando o forno estiver quente",
         "waitCook": "Quando a cozedura terminar",
+        "waitRest": "Quando o repouso terminar",
         "boilWater": "Pôr água com sal a aquecer",
         "preheat": "Pré-aquecer o forno",
         "preheatTemp": "Pré-aquecer o forno a {{temp}} °C",
@@ -2029,14 +2032,35 @@
         "cocher": "Feito"
       },
       "geste": {
+        "laver": "Lave",
+        "eplucher": "Descasque",
         "couper": "Corte",
+        "melanger": "Misture",
+        "battre": "Bata",
+        "mixer": "Triture",
         "ajouter": "Junte",
+        "assaisonner": "Tempere",
+        "prechauffer": "Pré-aqueça o forno",
+        "bouillir": "Leve a ferver",
         "cuire": "Cozinhe",
         "four": "No forno",
+        "retourner": "Vire",
+        "egoutter": "Escorra",
+        "etaler": "Estenda",
         "repos": "Deixe repousar",
         "servir": "Sirva",
         "autre": "A fazer"
-      }
+      },
+      "repere": {
+        "doux": "Lume brando",
+        "moyen": "Lume médio",
+        "vif": "Lume forte",
+        "eau": "{{qte}} de água",
+        "couvert": "Tapado",
+        "frais": "No frigorífico",
+        "secondes": "{{n}} s"
+      },
+      "consigne": "Ver as instruções"
     },
     "shop": {
       "title": "As minhas compras",

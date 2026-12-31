@@ -1931,12 +1931,15 @@
         "waterAlert": "Das Wasser kocht!",
         "ovenAlert": "Der Ofen ist heiß!",
         "cookAlert": "Garzeit beendet!",
+        "restAlert": "Ruhezeit beendet!",
         "waterIn": "Wasser kocht in",
         "ovenIn": "Ofen heiß in",
         "cookIn": "Garzeit endet in",
+        "restIn": "Ruhezeit endet in",
         "waitWater": "Wenn das Wasser kocht",
         "waitOven": "Wenn der Ofen heiß ist",
         "waitCook": "Wenn die Garzeit beendet ist",
+        "waitRest": "Wenn die Ruhezeit vorbei ist",
         "boilWater": "Gesalzenes Wasser aufsetzen",
         "preheat": "Den Ofen vorheizen",
         "preheatTemp": "Den Ofen auf {{temp}} °C vorheizen",
@@ -2028,14 +2031,35 @@
         "cocher": "Erledigt"
       },
       "geste": {
+        "laver": "Waschen Sie",
+        "eplucher": "Schälen Sie",
         "couper": "Schneiden Sie",
+        "melanger": "Mischen Sie",
+        "battre": "Schlagen Sie auf",
+        "mixer": "Pürieren Sie",
         "ajouter": "Geben Sie dazu",
+        "assaisonner": "Würzen Sie",
+        "prechauffer": "Heizen Sie den Ofen vor",
+        "bouillir": "Bringen Sie zum Kochen",
         "cuire": "Garen Sie",
         "four": "Im Ofen",
+        "retourner": "Wenden Sie",
+        "egoutter": "Gießen Sie ab",
+        "etaler": "Verteilen Sie",
         "repos": "Ruhen lassen",
         "servir": "Servieren Sie",
         "autre": "Zu tun"
-      }
+      },
+      "repere": {
+        "doux": "Schwache Hitze",
+        "moyen": "Mittlere Hitze",
+        "vif": "Starke Hitze",
+        "eau": "{{qte}} Wasser",
+        "couvert": "Zugedeckt",
+        "frais": "Im Kühlschrank",
+        "secondes": "{{n}} Sek."
+      },
+      "consigne": "Anleitung ansehen"
     },
     "shop": {
       "title": "Mein Einkauf",

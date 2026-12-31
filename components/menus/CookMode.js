@@ -47,6 +47,8 @@ import { plusUneMinute, clesCuisson, CUISSON_LOT } from '../../lib/menus/minuteu
 import useCuisineFinie from './useCuisineFinie';
 import { repasCuisineFinie } from '../../lib/menus/menusElan';
 import { dateDe } from '../../lib/menus/suivi';
+import { minuteDe } from '../../lib/menus/planActions';
+import { lignesAvecParts } from '../../lib/menus/quantites';
 import {
   lignesDeCles,
   remplacementsParEtape,
@@ -63,12 +65,13 @@ import {
   Pilule,
   Feuille,
   Bandeau,
+  RappelRemplacement,
   toucher,
   useBas,
   C,
 } from './cuisine/ui';
-import Maintenant from './cuisine/Maintenant';
-import { coupesDesEtapes, clesDeLEtape } from './cuisine/LignesAliments';
+import Maintenant, { partActions } from './cuisine/Maintenant';
+import { actionsDesEtapes, clesDeLAction } from './cuisine/LignesAliments';
 import Prep from './cuisine/Prep';
 import Fin from './cuisine/Fin';
 
@@ -119,6 +122,8 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
   const stepsSt = useRecipeSteps(!seq && recipe ? id : null, texts);
   const steps = useMemo(() => (seq ? seq.map((x) => x.text) : stepsSt.steps), [seq, stepsSt.steps]);
   const [idx, setIdx] = useState(() => (guided ? Number(guided.startIdx) || 0 : 0));
+  // action en cours de l'étape (Infinity : la dernière) ; l'étape seule est gardée pour la reprise
+  const [rang, setRang] = useState(0);
   // minuteurs : { [étape]: { total, left, endAt } } ; endAt = fin prévue quand il tourne
   const [timers, setTimers] = useState({});
   const [now, setNow] = useState(Date.now());
@@ -133,7 +138,7 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
   const [sansAlarme, setSansAlarme] = useState(false);
   // écran : préparation (ingrédients à sortir), étapes, fin (photo, partage). La cuisine en lot va droit aux étapes.
   const [phase, setPhase] = useState(guided ? 'pas' : 'prep');
-  const [feuille, setFeuille] = useState(null); // 'ing' | 'etapes' | 'quitter' | null
+  const [feuille, setFeuille] = useState(null); // 'consigne' | 'ing' | 'etapes' | 'quitter' | null
   const [libres, setLibres] = useState([]); // minuteurs libres : rangés dans la feuille des étapes
   const sig = useMemo(() => lotSig(steps), [steps]);
 
@@ -175,8 +180,9 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
   const glisse = useRef(new Animated.Value(0)).current;
   const sens = useRef(1);
   const aller = useCallback(
-    (to) => {
+    (to, action = 0) => {
       sens.current = to >= idx ? 1 : -1;
+      setRang(action);
       if (to !== idx) toucher('page');
       // passage à l'étape suivante : swoosh discret (rien en revenant en arrière)
       if (to > idx) jouerSon('swoosh');
@@ -191,7 +197,7 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
       duration: 220,
       useNativeDriver: Platform.OS !== 'web',
     }).start();
-  }, [idx, glisse]);
+  }, [idx, rang, glisse]);
 
   // reprise des minuteurs après fermeture de l'écran ou de l'application
   useEffect(() => {
@@ -237,7 +243,7 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
         id: `etape-${k}`,
         inSec: (v.endAt - Date.now()) / 1000,
         title: t('cook.timerDone'),
-        body: steps[Number(k)] || '',
+        body: steps[Math.floor(Number(k))] || '',
       });
     }
     scheduleCookAlarms(list, t('cook.k.channel'), groupe);
@@ -286,21 +292,38 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
     });
   }, [now, running, timers]);
 
-  const timerOf = useCallback(
+  // actions de chaque étape, lues sur le texte français
+  const actions = useMemo(
+    () => (seq ? [] : actionsDesEtapes(recipe, steps, lang, persons)),
+    [seq, recipe, steps, lang, persons]
+  );
+  // durée d'un minuteur : celle de l'étape, ou celle d'une de ses actions (clé : étape + rang de l'action / 10)
+  const secondesDe = useCallback(
     (i) => {
-      const secs = seq
+      const e = Math.floor(i);
+      if (i !== e) {
+        const a = (actions[e] || [])[Math.round((i - e) * 10) - 1];
+        return minuteDe(a) * 60;
+      }
+      return seq
         ? seq[i] && Number(seq[i].timerSec)
         : recipe &&
-          Number(
-            (recipe.stepTimers && recipe.stepTimers[String(i)]) ||
-              (recipe.stepDurations && recipe.stepDurations[String(i)])
-          );
+            Number(
+              (recipe.stepTimers && recipe.stepTimers[String(i)]) ||
+                (recipe.stepDurations && recipe.stepDurations[String(i)])
+            );
+    },
+    [seq, recipe, actions]
+  );
+  const timerOf = useCallback(
+    (i) => {
+      const secs = secondesDe(i);
       if (!secs || !(secs > 0)) return null;
       const cur = timers[i] || { total: secs, left: secs, endAt: null };
       const left = cur.endAt ? Math.max(0, Math.ceil((cur.endAt - now) / 1000)) : cur.left;
       return { ...cur, total: secs, left };
     },
-    [seq, recipe, timers, now]
+    [secondesDe, timers, now]
   );
 
   const startPause = (i) => {
@@ -312,7 +335,10 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
     if (cur.endAt) jouerSon('pause');
     else
       sonLancement(
-        ambianceDe({ kind: recipe && recipe.stepKinds && recipe.stepKinds[String(i)] }, steps[i])
+        ambianceDe(
+          { kind: recipe && recipe.stepKinds && recipe.stepKinds[String(Math.floor(i))] },
+          steps[Math.floor(i)]
+        )
       );
     setNow(Date.now());
     if (!cur.endAt && !asked.current) {
@@ -403,11 +429,6 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
     () => (seq ? {} : clesDesEtapes(recipe, steps, lang)),
     [seq, recipe, steps, lang]
   );
-  // gestes et coupes de chaque étape, lus sur le texte français
-  const coupes = useMemo(
-    () => (seq ? [] : coupesDesEtapes(recipe, steps, lang)),
-    [seq, recipe, steps, lang]
-  );
   // ingrédient remplacé : rappelé sous l'étape qui cite encore l'ancien (cuisine en lot : préparé par BatchScreen)
   const rappels = useMemo(() => {
     if (seq) return seq.map((x) => x.rappel || '');
@@ -481,10 +502,29 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
 
   const cur = Math.min(idx, steps.length - 1);
   const last = cur === steps.length - 1;
-  const tm = timerOf(cur);
+  // une action à la fois ; sans texte français utilisable, l'étape entière en est une seule
+  const lesActions = actions[cur] && actions[cur].length ? actions[cur] : [null];
+  const nActions = lesActions.length;
+  const iAction = Math.min(rang, nActions - 1);
+  const action = lesActions[iAction];
+  const derniereAction = iAction === nActions - 1;
+  // plusieurs durées dans l'étape : un minuteur par action, celui de l'étape reste à l'action de même durée
+  const duree = secondesDe(cur);
+  const minuteesDe = (e) =>
+    (actions[e] || []).map((a, i) => ({ i, sec: minuteDe(a) * 60 })).filter((a) => a.sec > 0);
+  // celle qui porte le minuteur de l'étape ; aucune si sa durée est le total de plusieurs cuissons
+  const porteuse = (e) => {
+    const l = minuteesDe(e);
+    return l.find((a) => a.sec === secondesDe(e)) || (l.length === 1 ? l[0] : undefined);
+  };
+  const minutees = minuteesDe(cur);
+  const siens = porteuse(cur);
+  const ici = minutees.filter((a) => a.i <= iAction).pop() || minutees[0];
+  const cleTm = duree > 0 && ici && ici !== siens ? cur + (ici.i + 1) / 10 : cur;
+  const tm = timerOf(cleTm);
   const others = Object.keys(timers)
     .map((k) => Number(k))
-    .filter((k) => k !== cur && timers[k].endAt);
+    .filter((k) => k !== cleTm && timers[k].endAt);
 
   const finish = async () => {
     if (enFin.current) return;
@@ -508,14 +548,28 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
       onClose();
     }
   };
+  const allerAction = (a) => {
+    sens.current = a > iAction ? 1 : -1;
+    toucher('page');
+    if (a > iAction) jouerSon('swoosh');
+    setRang(a);
+  };
   const next = () => {
+    if (!derniereAction) {
+      allerAction(iAction + 1);
+      return;
+    }
     if (guided) guided.onAdvance(cur);
     setRepris(null);
     aller(cur + 1);
   };
   const prev = () => {
+    if (iAction > 0) {
+      allerAction(iAction - 1);
+      return;
+    }
     setRepris(null);
-    aller(cur - 1);
+    aller(cur - 1, Infinity);
   };
   // dernière étape : une recette passe par l'écran de fin (photo, partage) ; la cuisine en lot se termine
   const terminer = () => {
@@ -525,7 +579,12 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
       setPhase('fin');
     }
   };
-  gestes.current = { suivant: next, precedent: prev, peutSuivant: !last, peutPrecedent: cur > 0 };
+  gestes.current = {
+    suivant: next,
+    precedent: prev,
+    peutSuivant: !last || !derniereAction,
+    peutPrecedent: cur > 0 || iAction > 0,
+  };
   // Fermer en pleine recette : confirmation (rien n'est perdu, les minuteurs continuent)
   const demanderQuitter = () => {
     if (phase === 'pas' && (cur > 0 || Object.keys(timers).length)) setFeuille('quitter');
@@ -581,11 +640,20 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
       </PleinEcran>
     );
 
-  const lignesEtape = lignesDeCles(clesDeLEtape(coupes[cur], clesEtapes[cur]), lines).map(ligneVue);
+  const lignesEtape = lignesDeCles(clesDeLAction(action, clesEtapes[cur], nActions === 1), lines);
+  // seulement ce qui sert à cette étape : 2 cuillères d'huile sur 5
+  const lignesAction = (
+    action
+      ? lignesAvecParts(lignesEtape, action.parts, { lang: normalizeLang(lang), ingredients })
+      : lignesEtape
+  ).map(ligneVue);
   const texte = lierUnites(isolerUnitesLatines(steps[cur], lang));
   const fini = !!tm && tm.left === 0 && !tm.endAt;
-  // segment en cours : il suit le minuteur de l'étape, un début de remplissage sinon
-  const partCours = tm ? Math.max(0.2, 1 - tm.left / tm.total) : 0.2;
+  // minuteur : dès l'action qui dit la durée ; aucune ne la dit : à la dernière ; partout une fois lancé
+  const minuteurVu =
+    !!tm && (!!tm.endAt || tm.left < tm.total || (ici ? iAction >= ici.i : derniereAction));
+  // segment en cours : il suit le minuteur et les actions de l'étape, un début de remplissage sinon
+  const partCours = Math.max(partActions(iAction, nActions), tm ? 1 - tm.left / tm.total : 0);
   const sensEntree = sens.current * (I18nManager.isRTL ? -1 : 1);
 
   return (
@@ -618,8 +686,13 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
               <View key={k} style={s.runGroupe}>
                 <Pilule
                   icone="timer-outline"
-                  label={`${t('cook.stepShort', { n: k + 1 })} · ${fmt(timerOf(k).left)}`}
-                  onPress={() => aller(k)}
+                  label={`${t('cook.stepShort', { n: Math.floor(k) + 1 })} · ${fmt(timerOf(k).left)}`}
+                  onPress={() =>
+                    aller(
+                      Math.floor(k),
+                      k % 1 ? Math.round((k % 1) * 10) - 1 : (porteuse(k)?.i ?? Infinity)
+                    )
+                  }
                 />
                 <Pilule
                   label={t('recettesPlus.timer.plusOne')}
@@ -671,18 +744,19 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
           >
             <View style={s.carte}>
               <Maintenant
-                key={cur}
-                etiquette={seq && titre ? titre : t('cook.b.maintenant', 'Maintenant')}
+                key={`${cur}-${iAction}`}
+                etiquette={seq && titre ? titre : null}
                 texte={texte}
                 lang={lang}
                 voix={voix}
-                lignes={lignesEtape}
-                coupe={coupes[cur] || null}
-                rappel={rappels[cur]}
+                lignes={lignesAction}
+                action={action}
+                onConsigne={() => setFeuille('consigne')}
+                rappel={iAction === 0 ? rappels[cur] : ''}
                 onPlus={seq ? undefined : () => setFeuille('ing')}
                 a11yPlus={t('recipe.ingredients')}
                 minuteur={
-                  tm
+                  minuteurVu
                     ? {
                         temps: fmt(tm.left),
                         valeur: 1 - tm.left / tm.total,
@@ -702,20 +776,20 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
                                     ? t('cook.resume')
                                     : t('cook.start')
                               }
-                              onPress={() => startPause(cur)}
+                              onPress={() => startPause(cleTm)}
                             />
                             {tm.endAt || tm.left < tm.total ? (
                               <Pilule
                                 label={t('recettesPlus.timer.plusOne')}
                                 a11y={t('recettesPlus.timer.plusOneA11y')}
-                                onPress={() => plusOne(cur)}
+                                onPress={() => plusOne(cleTm)}
                               />
                             ) : null}
                             {tm.left < tm.total ? (
                               <Pilule
                                 icone="refresh"
                                 a11y={t('cook.reset')}
-                                onPress={() => reset(cur)}
+                                onPress={() => reset(cleTm)}
                               />
                             ) : null}
                           </>
@@ -734,11 +808,11 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
             contour
             icone="chevron-back"
             a11y={t('cook.prev')}
-            disabled={cur === 0}
+            disabled={cur === 0 && iAction === 0}
             onPress={prev}
             style={{ marginEnd: 10, minHeight: 60, minWidth: 60, borderRadius: 30 }}
           />
-          {last ? (
+          {last && derniereAction ? (
             <Bouton
               grand
               style={{ flex: 1, minHeight: 60 }}
@@ -756,6 +830,19 @@ function StepCook({ id, persons, onClose, guided, mealKey }) {
             />
           )}
         </View>
+
+        <Feuille
+          visible={feuille === 'consigne'}
+          onFermer={() => setFeuille(null)}
+          titre={titre}
+          labelFermer={t('common.close')}
+        >
+          <Text style={s.consigne}>{texte}</Text>
+          <RappelRemplacement
+            texte={rappels[cur]}
+            style={{ marginTop: 12, justifyContent: 'flex-start' }}
+          />
+        </Feuille>
 
         <Feuille
           visible={feuille === 'ing'}
@@ -864,6 +951,7 @@ const s = creerStyles(() => ({
     paddingHorizontal: TAILLES.marge,
     backgroundColor: MARCHE.bg,
   },
+  consigne: { fontSize: 19, lineHeight: 28, color: C.texte, textAlign: 'left', marginBottom: 8 },
   feuilleSous: { fontSize: 14, color: C.second, marginBottom: 8, textAlign: 'left' },
   ingRang: { flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingVertical: 4 },
   ingTxt: { flex: 1, fontSize: 16, color: C.texte, textAlign: 'left' },

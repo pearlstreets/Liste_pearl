@@ -1931,12 +1931,15 @@
         "waterAlert": "お湯が沸きました！",
         "ovenAlert": "オーブンが温まりました！",
         "cookAlert": "加熱が終わりました！",
+        "restAlert": "寝かせ時間が終わりました",
         "waterIn": "お湯が沸くまで",
         "ovenIn": "予熱完了まで",
         "cookIn": "加熱終了まで",
+        "restIn": "寝かせ終わりまで",
         "waitWater": "お湯が沸いたら",
         "waitOven": "オーブンが温まったら",
         "waitCook": "加熱が終わったら",
+        "waitRest": "寝かせ終わったら",
         "boilWater": "塩を入れたお湯を沸かす",
         "preheat": "オーブンを予熱する",
         "preheatTemp": "オーブンを{{temp}} °Cに予熱する",
@@ -2028,14 +2031,35 @@
         "cocher": "完了"
       },
       "geste": {
+        "laver": "洗う",
+        "eplucher": "皮をむく",
         "couper": "切る",
+        "melanger": "混ぜる",
+        "battre": "しっかり混ぜる",
+        "mixer": "ミキサーにかける",
         "ajouter": "加える",
+        "assaisonner": "味をつける",
+        "prechauffer": "オーブンを予熱する",
+        "bouillir": "沸騰させる",
         "cuire": "加熱する",
         "four": "オーブンで焼く",
+        "retourner": "裏返す",
+        "egoutter": "水気を切る",
+        "etaler": "広げる",
         "repos": "休ませる",
         "servir": "盛り付ける",
         "autre": "やること"
-      }
+      },
+      "repere": {
+        "doux": "弱火",
+        "moyen": "中火",
+        "vif": "強火",
+        "eau": "水 {{qte}}",
+        "couvert": "ふたをする",
+        "frais": "冷蔵庫で",
+        "secondes": "{{n}}秒"
+      },
+      "consigne": "手順を見る"
     },
     "shop": {
       "title": "買い物リスト",

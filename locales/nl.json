@@ -1931,12 +1931,15 @@
         "waterAlert": "Het water kookt!",
         "ovenAlert": "De oven is heet!",
         "cookAlert": "Koken klaar!",
+        "restAlert": "Rusttijd voorbij!",
         "waterIn": "Water kookt over",
         "ovenIn": "Oven heet over",
         "cookIn": "Koken klaar over",
+        "restIn": "Rusttijd voorbij over",
         "waitWater": "Als het water kookt",
         "waitOven": "Als de oven heet is",
         "waitCook": "Als het koken klaar is",
+        "waitRest": "Als de rusttijd voorbij is",
         "boilWater": "Gezouten water opzetten",
         "preheat": "De oven voorverwarmen",
         "preheatTemp": "De oven voorverwarmen op {{temp}} °C",
@@ -2028,14 +2031,35 @@
         "cocher": "Klaar"
       },
       "geste": {
+        "laver": "Was",
+        "eplucher": "Schil",
         "couper": "Snijd",
+        "melanger": "Meng",
+        "battre": "Klop",
+        "mixer": "Pureer",
         "ajouter": "Voeg toe",
+        "assaisonner": "Breng op smaak",
+        "prechauffer": "Verwarm de oven voor",
+        "bouillir": "Breng aan de kook",
         "cuire": "Laat garen",
         "four": "In de oven",
+        "retourner": "Draai om",
+        "egoutter": "Giet af",
+        "etaler": "Spreid uit",
         "repos": "Laat rusten",
         "servir": "Serveer",
         "autre": "Te doen"
-      }
+      },
+      "repere": {
+        "doux": "Laag vuur",
+        "moyen": "Middelhoog vuur",
+        "vif": "Hoog vuur",
+        "eau": "{{qte}} water",
+        "couvert": "Met deksel",
+        "frais": "In de koelkast",
+        "secondes": "{{n}} sec"
+      },
+      "consigne": "Instructies bekijken"
     },
     "shop": {
       "title": "Mijn boodschappen",

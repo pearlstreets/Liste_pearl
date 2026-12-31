@@ -1931,12 +1931,15 @@
         "waterAlert": "Vattnet kokar!",
         "ovenAlert": "Ugnen är varm!",
         "cookAlert": "Tillagningen är klar!",
+        "restAlert": "Vilotiden är slut!",
         "waterIn": "Vattnet kokar om",
         "ovenIn": "Ugnen är varm om",
         "cookIn": "Tillagningen klar om",
+        "restIn": "Vilotiden är slut om",
         "waitWater": "När vattnet kokar",
         "waitOven": "När ugnen är varm",
         "waitCook": "När tillagningen är klar",
+        "waitRest": "När vilotiden är slut",
         "boilWater": "Sätt på saltat vatten",
         "preheat": "Sätt på ugnen",
         "preheatTemp": "Sätt ugnen på {{temp}} °C",
@@ -2028,14 +2031,35 @@
         "cocher": "Klart"
       },
       "geste": {
+        "laver": "Skölj",
+        "eplucher": "Skala",
         "couper": "Skär",
+        "melanger": "Blanda",
+        "battre": "Vispa",
+        "mixer": "Mixa",
         "ajouter": "Tillsätt",
+        "assaisonner": "Krydda",
+        "prechauffer": "Värm ugnen",
+        "bouillir": "Koka upp",
         "cuire": "Tillaga",
         "four": "I ugnen",
+        "retourner": "Vänd",
+        "egoutter": "Låt rinna av",
+        "etaler": "Bred ut",
         "repos": "Låt vila",
         "servir": "Servera",
         "autre": "Att göra"
-      }
+      },
+      "repere": {
+        "doux": "Låg värme",
+        "moyen": "Medelvärme",
+        "vif": "Hög värme",
+        "eau": "{{qte}} vatten",
+        "couvert": "Under lock",
+        "frais": "I kylskåpet",
+        "secondes": "{{n}} s"
+      },
+      "consigne": "Visa instruktionen"
     },
     "shop": {
       "title": "Mina inköp",
