@@ -481,11 +481,12 @@ describe('goûts et frigo : la semaine les suit', () => {
     let sans = 0;
     let avec = 0;
     const uses = (r) => !!r && (r.ingredients || []).some((i) => i && i.key === 'courgette');
-    for (const seed of [1, 2, 3]) {
+    const SEMAINES = [1, 2, 3, 4, 5, 6, 7, 8];
+    for (const seed of SEMAINES) {
       sans += count(plan({ adults: 2 }, seed), uses);
       avec += count(plan({ adults: 2, fridge: ['courgette', 42, null] }, seed), uses);
     }
-    expect(avec).toBeLessThan(21); // aimé ne veut pas dire à chaque repas
+    expect(avec).toBeLessThan(7 * SEMAINES.length); // aimé ne veut pas dire à chaque repas
     expect(avec).toBeGreaterThan(sans);
   });
 });
