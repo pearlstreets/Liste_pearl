@@ -18,16 +18,21 @@ import { creerStyles } from '../../ui/apparence';
 import { Squelette, BlocSquelette } from '../../ui/Squelette';
 import { BlackButton, MAX_FONT, Sheet } from './kit';
 import { apiGet } from '../../../services/api';
-import { proximite, urlCoach, villeDe } from '../../../lib/menus/coachs';
+import { urlCoach, villeDe } from '../../../lib/menus/coachs';
 import {
-  GENRES_LISTE,
   cheminLieux,
   kmLisible,
+  lireLieux,
+  perlesAutour,
   urlItineraire,
   zoneCarte,
 } from '../../../lib/menus/salles';
 
-/** Position du téléphone, autorisation demandée ici (on vient de toucher « près de moi »), sinon null. */
+const DELAI = 10000; // sans position au bout de 10 s (en intérieur) : la ville du profil
+const auPlusTard = (p, ms) =>
+  Promise.race([p, new Promise((ok) => setTimeout(() => ok(null), ms))]);
+
+/** Position et ville du téléphone, autorisation demandée ici (on vient de toucher « près de moi »), sinon null. */
 export async function lirePosition() {
   try {
     const L = require('expo-location');
@@ -36,11 +41,25 @@ export async function lirePosition() {
       perm = await L.requestForegroundPermissionsAsync();
     if (!perm || !perm.granted) return null;
     let pos = await L.getLastKnownPositionAsync({ maxAge: 10 * 60 * 1000 }).catch(() => null);
-    if (!pos) pos = await L.getCurrentPositionAsync({ accuracy: L.Accuracy.Balanced });
+    if (!pos)
+      pos = await auPlusTard(
+        L.getCurrentPositionAsync({ accuracy: L.Accuracy.Balanced }).catch(() => null),
+        DELAI
+      );
     const c = pos && pos.coords;
-    return c && Number.isFinite(c.latitude) && Number.isFinite(c.longitude)
-      ? { lat: c.latitude, lng: c.longitude }
-      : null;
+    if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return null;
+    // La ville où l'on est, pas celle du profil : elle choisit les boutiques Pearl Streets montrées.
+    const adresses = await auPlusTard(
+      Promise.resolve(L.reverseGeocodeAsync(c)).catch(() => null),
+      3000
+    );
+    const ici = (adresses && adresses[0]) || {};
+    return {
+      lat: c.latitude,
+      lng: c.longitude,
+      city: ici.city || '',
+      postalCode: ici.postalCode || '',
+    };
   } catch {
     return null;
   }
@@ -53,7 +72,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   const { height } = useWindowDimensions();
   const [etat, setEtat] = useState('charge'); // charge, ok, position, panne
   const [rep, setRep] = useState(null); // { ville, centre, lieux }
-  const [gps, setGps] = useState(false);
+  const [ici, setIci] = useState(null); // position du téléphone utilisée, sinon null
   const [vue, setVue] = useState('liste');
   const [choisi, setChoisi] = useState(null);
   const [saisie, setSaisie] = useState('');
@@ -68,14 +87,14 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
       try {
         const r = await apiGet(cheminLieux(genre, ou));
         if (!vivant.current) return;
-        const d = r && r.data;
-        if (!d || !Array.isArray(d.lieux)) throw new Error('lieux');
+        const { etat: suite, rep: d } = lireLieux(r);
+        if (!d) return setEtat(suite);
         setRep(d);
-        setGps(!!ou.gps);
+        setIci(ou.lat ? ou : null);
         setChoisi(null);
         setEtat('ok');
-      } catch (e) {
-        if (vivant.current) setEtat(e && e.status === 400 ? 'position' : 'panne');
+      } catch {
+        if (vivant.current) setEtat('panne');
       }
     },
     [genre]
@@ -85,7 +104,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
     vivant.current = true;
     lirePosition().then((p) => {
       if (!vivant.current) return;
-      if (p) chercher({ ...p, gps: true });
+      if (p) chercher(p);
       else if (villeProfil) chercher({ ville: villeProfil });
       else setEtat('position');
     });
@@ -95,12 +114,12 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
     // Une seule recherche à l'ouverture.
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const perles = useMemo(() => {
-    const ici = { ...lieu, city: (rep && rep.ville) || (lieu && lieu.city) || '' };
-    return (boutiques || [])
-      .filter((b) => b.genres.some((g) => GENRES_LISTE[genre].includes(g)))
-      .filter((b) => proximite(b.address, ici) > 0);
-  }, [boutiques, genre, lieu, rep]);
+  const ville = (rep && rep.ville) || (ici && ici.city) || '';
+  const perles = useMemo(
+    () =>
+      perlesAutour(boutiques, genre, { city: ville, postalCode: (ici && ici.postalCode) || '' }),
+    [boutiques, genre, ici, ville]
+  );
 
   const lieux = (rep && rep.lieux) || [];
   const zone = useMemo(() => (rep ? zoneCarte(rep.centre, rep.lieux) : null), [rep]);
@@ -140,6 +159,25 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
     </TouchableOpacity>
   );
 
+  // Lieu touché : sous la carte, toujours visible même sur un petit téléphone.
+  const fiche =
+    etat === 'ok' && vue === 'carte' && choisi ? (
+      <View style={s.fiche}>
+        <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
+          {choisi.nom}
+        </Text>
+        <Text style={s.meta} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
+          {[km(choisi), choisi.adresse].filter(Boolean).join(' · ')}
+        </Text>
+        <BlackButton
+          label={t('express.route')}
+          icon="navigate-outline"
+          onPress={() => itineraire(choisi)}
+          style={s.itineraire}
+        />
+      </View>
+    ) : null;
+
   return (
     <Sheet
       visible
@@ -148,6 +186,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
       title={t(`muscu.salles_plan_${genre}`)}
       cle={vue}
       defilement={{ scrollEnabled: vue === 'liste' }}
+      footer={fiche}
     >
       {etat === 'charge' ? (
         <Squelette>
@@ -191,9 +230,9 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
 
       {etat === 'ok' ? (
         <>
-          {rep.ville ? (
+          {ville ? (
             <Text style={[s.meta, s.autour]} maxFontSizeMultiplier={MAX_FONT}>
-              {t('muscu.salles_autour', { ville: rep.ville })}
+              {t('muscu.salles_autour', { ville })}
             </Text>
           ) : null}
           {lieux.length ? (
@@ -224,7 +263,12 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
 
           {vue === 'carte' && lieux.length ? (
             <View>
-              <View style={[s.carte, { height: Math.max(220, Math.round(height * 0.46)) }]}>
+              <View
+                style={[
+                  s.carte,
+                  { height: Math.max(220, Math.round(height * (choisi ? 0.4 : 0.52))) },
+                ]}
+              >
                 {Cartes ? (
                   <Cartes.default
                     style={s.plein}
@@ -239,7 +283,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
                           }
                         : zone
                     }
-                    showsUserLocation={gps}
+                    showsUserLocation={!!ici}
                     pitchEnabled={false}
                     rotateEnabled={false}
                   >
@@ -254,22 +298,6 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
                   </Cartes.default>
                 ) : null}
               </View>
-              {choisi ? (
-                <View style={s.fiche}>
-                  <Text style={s.nom} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
-                    {choisi.nom}
-                  </Text>
-                  <Text style={s.meta} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT}>
-                    {[km(choisi), choisi.adresse].filter(Boolean).join(' · ')}
-                  </Text>
-                  <BlackButton
-                    label={t('express.route')}
-                    icon="navigate-outline"
-                    onPress={() => itineraire(choisi)}
-                    style={s.itineraire}
-                  />
-                </View>
-              ) : null}
             </View>
           ) : (
             <View>
