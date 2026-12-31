@@ -78,6 +78,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   const [rep, setRep] = useState(null); // { ville, centre, lieux }
   const [ici, setIci] = useState(null); // position du téléphone utilisée, sinon null
   const [vue, setVue] = useState('liste');
+  const [ailleurs, setAilleurs] = useState(false); // ville tapée : plus « près de moi »
   const [choisi, setChoisi] = useState(null);
   const [saisie, setSaisie] = useState('');
   const dernier = useRef(null);
@@ -110,6 +111,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
     const n = ++tour.current;
     dernier.current = null;
     setSaisie('');
+    setAilleurs(false);
     setEtat('charge');
     lirePosition().then((p) => {
       if (!vivant.current || n !== tour.current) return;
@@ -144,6 +146,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   const valider = () => {
     if (!saisie.trim()) return;
     Keyboard.dismiss();
+    setAilleurs(true);
     chercher({ ville: saisie.trim() });
   };
 
@@ -202,7 +205,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
       visible
       full
       onClose={onClose}
-      title={t(`muscu.salles_plan_${genre}`)}
+      title={t(ailleurs ? 'muscu.salles_titre' : `muscu.salles_plan_${genre}`)}
       cle={vue}
       defilement={{ scrollEnabled: vue === 'liste' }}
       footer={fiche}
@@ -300,7 +303,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
               <View
                 style={[
                   s.carte,
-                  { height: Math.max(220, Math.round(height * (choisi ? 0.4 : 0.52))) },
+                  { height: Math.max(180, Math.round(height * (choisi ? 0.3 : 0.45))) },
                 ]}
               >
                 {Cartes ? (
@@ -333,6 +336,9 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
                     ))}
                   </Cartes.default>
                 ) : null}
+                <Text style={s.sourceCarte} pointerEvents="none" allowFontScaling={false}>
+                  {t('muscu.salles_source')}
+                </Text>
               </View>
             </View>
           ) : (
@@ -381,7 +387,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
               ) : null}
             </View>
           )}
-          {lieux.length ? (
+          {vue === 'liste' && lieux.length ? (
             <Text style={s.source} maxFontSizeMultiplier={MAX_FONT}>
               {t('muscu.salles_source')}
             </Text>
@@ -471,5 +477,17 @@ const s = creerStyles(() => ({
   plein: { flex: 1 },
   fiche: { paddingTop: ESPACE.m },
   itineraire: { marginTop: ESPACE.m },
+  sourceCarte: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    fontSize: 10,
+    color: MARCHE.ink,
+    backgroundColor: MARCHE.card,
+    borderTopLeftRadius: 6,
+    overflow: 'hidden',
+  },
   source: { fontSize: 11, lineHeight: 16, color: MARCHE.muted, marginTop: ESPACE.m },
 }));
