@@ -1,7 +1,7 @@
 
-// Lancement : fond vert, et le « p » de Pearl List se dessine dès la première image, pendant que l'app se charge
+// Lancement : fond vert, la perle part du bas et trace le « p » de Pearl List dès que l'app est à l'écran, pendant que l'app se charge
 // dessous (animation confiée au système : le chargement ne la saccade pas). L'app apparaît dès que le dessin est fini
-// (1,3 s) et son premier écran prêt. Toucher l'écran passe l'ouverture. Animations réduites sur le téléphone : le « p »
+// (1,7 s) et son premier écran prêt. Toucher l'écran passe l'ouverture. Animations réduites sur le téléphone : le « p »
 // se trace aussi, sans zoom ni saut des aliments. Ajouté par plugins/withLancementAnime.js.
 final class LancementAnime: UIViewController {
   private static var actuel: UIWindow?
@@ -11,7 +11,9 @@ final class LancementAnime: UIViewController {
   private let vert = UIColor(red: 0, green: 166 / 255, blue: 134 / 255, alpha: 1)
 
   // Déroulé (s).
-  private let avance = 0.06 // la première image montre déjà le début du trait
+  // Perle immobile en bas, rien de tracé : le système fond son image de lancement dans l'app pendant ce temps, et
+  // cachait le départ de la perle.
+  private let attente = 0.35
   private let trace = 0.65
   private let bond = 0.16
   private let fin = 0.95
@@ -58,7 +60,7 @@ final class LancementAnime: UIViewController {
     view.addSubview(logo)
     NotificationCenter.default.addObserver(
       self, selector: #selector(premierEcran), name: Notification.Name("RCTContentDidAppearNotification"), object: nil)
-    DispatchQueue.main.asyncAfter(deadline: .now() + fin - avance + tenue) { [weak self] in
+    DispatchQueue.main.asyncAfter(deadline: .now() + attente + fin + tenue) { [weak self] in
       self?.dessinFini = true
       self?.partirSiPret()
     }
@@ -84,7 +86,7 @@ final class LancementAnime: UIViewController {
     let pied = 488 * k
     let bout = 81 * k
     let centre = CGPoint(x: 29 * k, y: -120 * k)
-    let debut = CACurrentMediaTime() - avance
+    let debut = CACurrentMediaTime() + attente
 
     let cadre = CALayer()
     cadre.position = centre

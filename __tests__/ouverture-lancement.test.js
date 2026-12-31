@@ -205,6 +205,12 @@ describe('plugin iPhone', () => {
     expect(trace).toBeGreaterThan(-1);
     expect(swift.indexOf('if calme { return }')).toBeGreaterThan(trace);
   });
+  test("la perle part du bas une fois l'image de lancement effacée", () => {
+    const swift = lire('plugins/lancement/LancementAnime.swift');
+    expect(Number(swift.match(/let attente = ([\d.]+)/)[1])).toBeGreaterThanOrEqual(0.3);
+    expect(swift).toContain('CACurrentMediaTime() + attente');
+    expect(swift).toContain('.now() + attente + fin + tenue');
+  });
   test('placé avant withUIScene, images présentes', () => {
     expect(app.plugins).toContain('./plugins/withLancementAnime');
     expect(app.plugins.indexOf('./plugins/withLancementAnime')).toBeLessThan(app.plugins.indexOf('./plugins/withUIScene'));
