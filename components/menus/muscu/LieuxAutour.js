@@ -149,8 +149,7 @@ function LieuxAutour({ t, genre, boutiques, lieu, onClose }) {
   const ou = ici && adresse; // seulement pour la position du téléphone, jamais pour une ville tapée
   const ville = (rep && rep.ville) || (ou && ou.city) || '';
   const perles = useMemo(
-    () =>
-      perlesAutour(boutiques, genre, { city: ville, postalCode: (ou && ou.postalCode) || '' }),
+    () => perlesAutour(boutiques, genre, { city: ville, postalCode: (ou && ou.postalCode) || '' }),
     [boutiques, genre, ou, ville]
   );
 
