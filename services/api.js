@@ -106,7 +106,21 @@ async function demanderPaire(refresh) {
   return { paire: { access, refresh: data.refresh || data.refresh_token || refresh } };
 }
 
+// Mot de passe en cours de changement : le serveur refuse déjà l'ancien jeton
+// alors que la paire neuve n'est pas encore enregistrée. Un refus reçu dans cet
+// intervalle ne ferme rien ; un vrai refus reviendra au prochain appel.
+let fermetureSuspendue = 0;
+export async function sansFermerLaSession(action) {
+  fermetureSuspendue += 1;
+  try {
+    return await action();
+  } finally {
+    fermetureSuspendue -= 1;
+  }
+}
+
 async function fermerSession() {
+  if (fermetureSuspendue > 0) return;
   // Lancés ensemble : une connexion faite juste après n'est pas effacée.
   await Promise.all([clearTokens(), removeSecureItem('KEY_AUTH')].map((p) => p.catch(() => {})));
   annoncerSessionExpiree();

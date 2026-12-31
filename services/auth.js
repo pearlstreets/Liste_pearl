@@ -7,6 +7,7 @@ import {
   clearTokens,
   getTokens,
   apiGet,
+  sansFermerLaSession,
 } from './api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -492,15 +493,17 @@ export async function resetPassword(email, otp, newPassword) {
 // les jetons antérieurs et renvoie une nouvelle paire, à enregistrer pour
 // rester connecté.
 export async function updatePassword(oldPassword, newPassword) {
-  const data = await apiPut('/users/update-password/', {
-    old_password: oldPassword,
-    new_password: newPassword,
-    confirm_password: newPassword,
+  return sansFermerLaSession(async () => {
+    const data = await apiPut('/users/update-password/', {
+      old_password: oldPassword,
+      new_password: newPassword,
+      confirm_password: newPassword,
+    });
+    if (data && data.status && data.access_token) {
+      await saveTokens(data.access_token, data.refresh_token);
+    }
+    return data;
   });
-  if (data && data.status && data.access_token) {
-    await saveTokens(data.access_token, data.refresh_token);
-  }
-  return data;
 }
 
 // Verify OTP
