@@ -6,7 +6,7 @@ import CookMode from '../components/menus/CookMode';
 import { tailleBouton } from '../components/menus/cuisine/ui';
 import { longueurVue } from '../lib/menus/phrases';
 import { scheduleCookAlarms } from '../services/cookAlerts';
-import { phrasesDe } from '../components/menus/cuisine/LignesAliments';
+import { debutDe, phrasesDe } from '../components/menus/cuisine/LignesAliments';
 import { actionsDeRecette } from '../lib/menus/actions';
 import { getIngredients, getRecipes, getTexts } from '../lib/menus/recipes';
 
@@ -353,7 +353,7 @@ describe('mode optimisé', () => {
     mockFr = [];
     await cuisine();
     await presser('COMMENCER');
-    expect(vu()).toContain('Couper la carotte en dés, puis la mélanger avec le sel');
+    expect(vu()).toContain('Couper la carotte en dés…');
     expect(vu()).not.toContain('Laisser reposer 10');
     expect(bouton('Voir la consigne')).toBeDefined();
     expect(bouton('Lancer')).toBeDefined();
@@ -412,7 +412,7 @@ describe('recettes réelles, avec leurs vraies actions', () => {
       (x) => x && texte.includes(net(x).replace(/ \(.*/, ''))
     );
   const titreDe = (a, etape) =>
-    net(a.geste === 'autre' ? phrases(etape)[a.phrase] : FR.cook.geste[a.geste]);
+    net(a.geste === 'autre' ? debutDe(phrases(etape)[a.phrase], 'fr') : FR.cook.geste[a.geste]);
   const IDS = [
     'gyros-pita-tzatziki',
     'poule-au-pot-halal',

@@ -303,6 +303,8 @@ describe('titre court d’une phrase longue', () => {
     expect(
       d('Remplir la volaille avec la farce sans trop tasser, puis recoudre et ficeler les cuisses')
     ).toBe('Remplir la volaille avec la farce…');
+    const halal = 'Choisir volaille, foies, jambon de dinde et cube de bouillon certifiés halal';
+    expect(d(halal)).toBe(halal);
     expect(d('Poser la pâte dans le moule')).toBe('Poser la pâte dans le moule');
     const lieu = 'Dans un grand saladier, mélanger l’huile, le paprika et les herbes fraîches';
     expect(d(lieu)).toBe(lieu);

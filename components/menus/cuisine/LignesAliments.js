@@ -123,6 +123,7 @@ const SUITE_PHRASE = /\s*(?:,(?!\d)|[;:(])|\s+(?:puis|en (?=\S+ant )|jusqu['’]
 /** « Remplir la volaille avec la farce sans trop tasser, puis… » -> « Remplir la volaille avec la farce… » ; la suite est dans la consigne. */
 export function debutDe(phrase, lang) {
   if (lang !== 'fr' || phrase.length <= TITRE_LONG) return phrase;
+  if (/halal|casher|certifi|allerg|sans gluten/i.test(phrase)) return phrase; // à lire en entier
   // seulement si la phrase s'ouvre sur son verbe : « Dans un bol, … » coupé ne dirait plus rien
   if (!/^(?:(?:Bien|Laisser|Faire) )?\S+(?:er|ir|re)\s/.test(phrase)) return phrase;
   const i = phrase.search(SUITE_PHRASE);
