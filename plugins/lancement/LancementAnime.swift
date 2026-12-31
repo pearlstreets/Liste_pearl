@@ -1,7 +1,8 @@
 
-// Lancement : fond vert, et le « p » de Pearl List se dessine dès la première image, pendant que l'app se charge
+// Lancement : fond vert, la perle part du bas et trace le « p » de Pearl List dès que l'app est à l'écran, pendant que l'app se charge
 // dessous (animation confiée au système : le chargement ne la saccade pas). L'app apparaît dès que le dessin est fini
-// (1,3 s) et son premier écran prêt. Toucher l'écran passe l'ouverture. Ajouté par plugins/withLancementAnime.js.
+// (1,7 s) et son premier écran prêt. Toucher l'écran passe l'ouverture. Animations réduites sur le téléphone : le « p »
+// se trace aussi, sans zoom ni saut des aliments. Ajouté par plugins/withLancementAnime.js.
 final class LancementAnime: UIViewController {
   private static var actuel: UIWindow?
 
@@ -10,7 +11,9 @@ final class LancementAnime: UIViewController {
   private let vert = UIColor(red: 0, green: 166 / 255, blue: 134 / 255, alpha: 1)
 
   // Déroulé (s).
-  private let avance = 0.06 // la première image montre déjà le début du trait
+  // Perle immobile en bas, rien de tracé : le système fond son image de lancement dans l'app pendant ce temps, et
+  // cachait le départ de la perle.
+  private let attente = 0.35
   private let trace = 0.65
   private let bond = 0.16
   private let fin = 0.95
@@ -57,8 +60,7 @@ final class LancementAnime: UIViewController {
     view.addSubview(logo)
     NotificationCenter.default.addObserver(
       self, selector: #selector(premierEcran), name: Notification.Name("RCTContentDidAppearNotification"), object: nil)
-    let reduites = UIAccessibility.isReduceMotionEnabled
-    DispatchQueue.main.asyncAfter(deadline: .now() + (reduites ? 0 : fin - avance + tenue)) { [weak self] in
+    DispatchQueue.main.asyncAfter(deadline: .now() + attente + fin + tenue) { [weak self] in
       self?.dessinFini = true
       self?.partirSiPret()
     }
@@ -71,11 +73,11 @@ final class LancementAnime: UIViewController {
     logo.center = CGPoint(x: view.bounds.midX, y: view.bounds.midY)
     guard !dessine, !view.bounds.isEmpty else { return }
     dessine = true
-    dessiner(anime: !UIAccessibility.isReduceMotionEnabled)
+    dessiner(calme: UIAccessibility.isReduceMotionEnabled)
   }
 
   // Logo : carré de 1024, centre de l'anneau en (541, 392), rayon 283, trait 138.
-  private func dessiner(anime: Bool) {
+  private func dessiner(calme: Bool) {
     let taille = view.bounds.size
     let k = min(taille.width, taille.height, 520) / 1024
     let rayon = 283 * k
@@ -84,7 +86,7 @@ final class LancementAnime: UIViewController {
     let pied = 488 * k
     let bout = 81 * k
     let centre = CGPoint(x: 29 * k, y: -120 * k)
-    let debut = CACurrentMediaTime() - avance
+    let debut = CACurrentMediaTime() + attente
 
     let cadre = CALayer()
     cadre.position = centre
@@ -101,9 +103,9 @@ final class LancementAnime: UIViewController {
       calque.position = CGPoint(x: x * libre, y: y * rayon)
       calque.transform = CATransform3DMakeRotation(-8 * .pi / 180, 0, 0, 1)
       cadre.addSublayer(calque)
-      guard anime else { continue }
       let t = debut + instant
-      ajouter(calque, "opacity", [0, 1], [0, 1], 0.06, t)
+      ajouter(calque, "opacity", [0, 1], [0, 1], calme ? 0.25 : 0.06, t)
+      if calme { continue }
       ajouter(calque, "transform.scale", [0.2, 1.2, 1], [0, 0.58, 1], 0.26, t)
       ajouter(calque, "transform.rotation.z", [-50 * CGFloat.pi / 180, -8 * CGFloat.pi / 180], [0, 1], 0.26, t)
       let y0 = calque.position.y
@@ -143,7 +145,6 @@ final class LancementAnime: UIViewController {
     perle.cornerRadius = d / 2
     perle.backgroundColor = vert.cgColor
     cadre.addSublayer(perle)
-    guard anime else { return }
 
     let allure = CAMediaTimingFunction(controlPoints: 0.35, 0.35, 0.55, 1)
     let encrage = CABasicAnimation(keyPath: "strokeEnd")
@@ -172,6 +173,7 @@ final class LancementAnime: UIViewController {
       0, ici(0.05), ici(p), ici(p + bond / 2), ici(p + bond), ici(p + bond + 0.06), ici(p + bond + 0.13), 1,
     ]
     lancer(rebond, sur: perle, duree: total, a: debut, allure: CAMediaTimingFunction(name: .linear))
+    if calme { return }
     // Dessin fini : la perle respire jusqu'à l'arrivée de l'app.
     let souffle = CABasicAnimation(keyPath: "transform.scale")
     souffle.fromValue = 1
