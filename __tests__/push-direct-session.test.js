@@ -61,6 +61,7 @@ describe('en-tête X-Platform: liste', () => {
   });
 
   test('refreshTokens', async () => {
+    await api.saveTokens(jwt(-10), 'R1');
     global.fetch.mockResolvedValueOnce(jsonRes(200, { access: jwt(3600), refresh: 'R2' }));
     await api.refreshTokens('R1');
     expect(global.fetch.mock.calls[0][0]).toBe('https://api.test/api/v1/token/refresh/');

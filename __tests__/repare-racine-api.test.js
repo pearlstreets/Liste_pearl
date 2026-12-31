@@ -1,4 +1,4 @@
-// services/api.js : 401 sans jeton de rafraîchissement => session expirée annoncée ; lectures
+// services/api.js : 401 sans jeton de rafraîchissement => session gardée ; lectures
 // (GET) retentées une fois après une pause, écritures jamais renvoyées ; erreur réseau typée.
 
 const mockSecure = new Map();
@@ -31,14 +31,14 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-test('401 avec un jeton et sans refresh : session purgée et SESSION_EXPIREE annoncée', async () => {
+test('401 avec un jeton et sans refresh : une route quelconque ne ferme jamais la session', async () => {
   mockSecure.set('MARKETPLACE_TOKENS', JSON.stringify({ access: 'x.y.z' }));
   mockSecure.set('KEY_AUTH', '{}');
   global.fetch.mockResolvedValue(reponse(401, { detail: 'non' }));
   await api.apiGet('/profil/');
-  expect(mockEmit).toHaveBeenCalledWith('SESSION_EXPIREE');
-  expect(mockSecure.has('MARKETPLACE_TOKENS')).toBe(false);
-  expect(mockSecure.has('KEY_AUTH')).toBe(false);
+  expect(mockEmit).not.toHaveBeenCalled();
+  expect(mockSecure.has('MARKETPLACE_TOKENS')).toBe(true);
+  expect(mockSecure.has('KEY_AUTH')).toBe(true);
 });
 
 test('401 sans aucun jeton (invité) : rien annoncé', async () => {

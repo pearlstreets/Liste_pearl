@@ -29,21 +29,31 @@ function annoncerSessionExpiree() {
   } catch {}
 }
 
+// Avance à chaque connexion ou effacement : un rafraîchissement commencé avant n'écrit plus rien.
+let epoque = 0;
+
 export async function saveTokens(access, refresh) {
+  epoque += 1;
   sessionExpireeEmise = false;
   await setSecureItem(TOKEN_KEY, JSON.stringify({ access, refresh, savedAt: Date.now() }));
 }
 
+// Lève si le stockage est momentanément illisible (ce n'est pas « déconnecté »).
+async function lireJetons() {
+  const raw = await getSecureItem(TOKEN_KEY);
+  return raw ? JSON.parse(raw) : null;
+}
+
 export async function getTokens() {
   try {
-    const raw = await getSecureItem(TOKEN_KEY);
-    return raw ? JSON.parse(raw) : null;
+    return await lireJetons();
   } catch {
     return null;
   }
 }
 
 export async function clearTokens() {
+  epoque += 1;
   await removeSecureItem(TOKEN_KEY);
 }
 
@@ -62,44 +72,85 @@ const REFRESH_PATH = '/token/refresh/';
 // attendent la même promesse.
 let refreshInFlight = null;
 
+// Compte porté par un jeton, null si illisible.
+function compteDuJeton(token) {
+  try {
+    const b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const id = JSON.parse(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4))).user_id;
+    return id === undefined || id === null ? null : String(id);
+  } catch {
+    return null;
+  }
+}
+
+function memeCompte(a, b) {
+  const x = compteDuJeton(a);
+  const y = compteDuJeton(b);
+  return x === null || y === null || x === y;
+}
+
+// Présente un jeton au serveur. -> { paire } | { refuse: true } | {} (panne : la session est gardée).
+// Seul un 401 avec le corps JSON de l'API veut dire « session fermée » : ni 400, 403, 429, 5xx, ni page HTML.
+async function demanderPaire(refresh) {
+  const res = await fetchWithTimeout(`${BASE_URL}${REFRESH_PATH}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...APP_HEADERS },
+    body: JSON.stringify({ refresh }),
+  });
+  const data = await res.json();
+  if (!data || typeof data !== 'object') return {};
+  if (!res.ok) return { refuse: res.status === 401 && !!(data.detail || data.code || data.message) };
+  // Lire les deux formes (`access` sur /token/refresh/, `access_token` ailleurs).
+  const access = data.access || data.access_token;
+  if (!access) return {};
+  return { paire: { access, refresh: data.refresh || data.refresh_token || refresh } };
+}
+
+async function fermerSession() {
+  // Lancés ensemble : une connexion faite juste après n'est pas effacée.
+  await Promise.all([clearTokens(), removeSecureItem('KEY_AUTH')].map((p) => p.catch(() => {})));
+  annoncerSessionExpiree();
+}
+
 export function refreshTokens(staleRefresh) {
   if (!staleRefresh) return Promise.resolve(null);
   if (refreshInFlight) return refreshInFlight;
   refreshInFlight = (async () => {
     try {
+      const current = await lireJetons();
+      // Déconnecté, ou autre compte connecté entre-temps : rien à rafraîchir.
+      if (!current?.refresh || !memeCompte(current.refresh, staleRefresh)) return null;
       // Déjà tourné par un autre appel entre-temps : on reprend la paire neuve.
-      const current = await getTokens();
-      if (current?.refresh && current.refresh !== staleRefresh && current.access && !isTokenExpired(current.access)) {
+      if (current.refresh !== staleRefresh && current.access && !isTokenExpired(current.access)) {
         return current;
       }
-      const res = await fetchWithTimeout(`${BASE_URL}${REFRESH_PATH}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...APP_HEADERS },
-        body: JSON.stringify({ refresh: staleRefresh }),
-      });
-      if (!res.ok) {
-        // Refus du serveur (jeton de rafraîchissement expiré ou en liste
-        // noire) : la session est morte, on la purge, sauf si un autre appel a
-        // fait tourner la paire entre-temps. Une panne réseau (exception plus
-        // bas) garde la session.
-        if (res.status === 401 || res.status === 403) {
-          const now = await getTokens();
-          if (!now?.refresh || now.refresh === staleRefresh) {
-            await clearTokens();
-            await removeSecureItem('KEY_AUTH');
-            annoncerSessionExpiree();
+      let presente = current.refresh;
+      for (let essai = 0; essai < 2; essai++) {
+        const { paire, refuse } = await demanderPaire(presente);
+        if (!paire && !refuse) return null;
+        const avant = epoque;
+        const now = await lireJetons();
+        // Déconnexion ou connexion pendant l'échange : ni écriture ni fermeture.
+        if (epoque !== avant || !now?.refresh || !memeCompte(now.refresh, presente)) return null;
+        if (now.refresh === presente) {
+          if (refuse) {
+            await fermerSession();
+            return null;
           }
+          await setSecureItem(
+            TOKEN_KEY,
+            JSON.stringify({ ...paire, savedAt: Date.now() }),
+            { garderAncienne: true }
+          );
+          return paire;
         }
-        return null;
+        // Une paire plus récente est enregistrée : jamais écrasée ; après un refus, essayée une fois.
+        if (paire) return now;
+        presente = now.refresh;
       }
-      const data = await res.json();
-      // Lire les deux formes (`access` sur /token/refresh/, `access_token` ailleurs).
-      const newAccess = data.access || data.access_token;
-      if (!newAccess) return null;
-      const newRefresh = data.refresh || data.refresh_token || staleRefresh;
-      await saveTokens(newAccess, newRefresh);
-      return { access: newAccess, refresh: newRefresh };
+      return null;
     } catch {
+      // Panne réseau, réponse illisible ou stockage illisible : la session est gardée.
       return null;
     } finally {
       refreshInFlight = null;
@@ -126,9 +177,12 @@ async function apiFetch(endpoint, { multipart, timeoutMs, ...options } = {}) {
 
   // Auto-refresh if token expired
   let refreshed = null;
+  let sessionFermee = false;
   if (tokens?.access && isTokenExpired(tokens.access) && tokens?.refresh) {
     refreshed = await refreshTokens(tokens.refresh);
-    if (refreshed?.access) headers['Authorization'] = `Bearer ${refreshed.access}`;
+    // Rafraîchissement en panne : l'ancien jeton part quand même, jamais une requête d'invité.
+    if (!refreshed) sessionFermee = !(await getTokens())?.refresh;
+    if (!sessionFermee) headers['Authorization'] = `Bearer ${refreshed?.access || tokens.access}`;
   } else if (tokens?.access) {
     headers['Authorization'] = `Bearer ${tokens.access}`;
   }
@@ -140,20 +194,11 @@ async function apiFetch(endpoint, { multipart, timeoutMs, ...options } = {}) {
 
   // If 401, try refresh once more
   const refreshToUse = refreshed?.refresh || tokens?.refresh;
-  if (res.status === 401 && refreshToUse) {
+  if (res.status === 401 && refreshToUse && !sessionFermee) {
     const again = await refreshTokens(refreshToUse);
     if (again?.access) {
       headers['Authorization'] = `Bearer ${again.access}`;
       res = await envoyer(url, { ...options, headers }, delai, lecture);
-    }
-  } else if (res.status === 401 && headers['Authorization'] && !refreshToUse) {
-    // Jeton refusé et aucun jeton de rafraîchissement (ancien stockage, données abîmées) : même
-    // parcours que le refus du rafraîchissement, session purgée et reconnexion proposée.
-    const now = await getTokens();
-    if (!now?.refresh) {
-      await clearTokens();
-      await removeSecureItem('KEY_AUTH');
-      annoncerSessionExpiree();
     }
   }
 
