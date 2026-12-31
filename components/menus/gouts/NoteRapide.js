@@ -9,18 +9,13 @@ import { MARCHE, RAYON, TYPO } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import useT from '../useT';
 
-// Mode cuisine : fond sombre dans les deux modes (mêmes teintes que KitchenMode).
-const SOMBRE_TXT = '#F5F6F0';
-const SOMBRE_SECOND = '#A9AEA4';
-const SOMBRE_CONTOUR = '#42464C';
-
 const CHOIX = [
   { note: 'aime', emoji: '👍', cle: 'gouts.note.aime', repli: 'Oui' },
   { note: 'bof', emoji: '😐', cle: 'gouts.note.bof', repli: 'Bof' },
   { note: 'pasAime', emoji: '👎', cle: 'gouts.note.pasAime', repli: 'Non' },
 ];
 
-function NoteRapide({ note, personnes, onNote, onFermer, sombre, enAvant, style }) {
+function NoteRapide({ note, personnes, onNote, onFermer, enAvant, style }) {
   const t = useT();
   const [pourQui, setPourQui] = useState(false);
   const [personne, setPersonne] = useState(null);
@@ -37,12 +32,10 @@ function NoteRapide({ note, personnes, onNote, onFermer, sombre, enAvant, style 
     },
     [onNote, personne]
   );
-  const txt = sombre ? { color: SOMBRE_TXT } : null;
-  const second = sombre ? { color: SOMBRE_SECOND } : null;
   return (
-    <View style={[s.boite, enAvant && !sombre && s.enAvant, sombre && s.boiteSombre, style]}>
+    <View style={[s.boite, enAvant && s.enAvant, style]}>
       <View style={s.tete}>
-        <Text style={[s.titre, txt]} numberOfLines={1}>
+        <Text style={s.titre} numberOfLines={1}>
           {merci ? t('gouts.note.merci', 'Merci, c’est noté') : t('gouts.note.question', 'Vous avez aimé ?')}
         </Text>
         {onFermer ? (
@@ -53,7 +46,7 @@ function NoteRapide({ note, personnes, onNote, onFermer, sombre, enAvant, style 
             accessibilityLabel={t('common.close')}
             style={s.fermer}
           >
-            <Ionicons name="close" size={18} color={sombre ? SOMBRE_SECOND : T.muted} />
+            <Ionicons name="close" size={18} color={T.muted} />
           </TouchableOpacity>
         ) : null}
       </View>
@@ -65,14 +58,14 @@ function NoteRapide({ note, personnes, onNote, onFermer, sombre, enAvant, style 
               key={c.note}
               activeOpacity={0.8}
               onPress={() => choisir(c.note)}
-              style={[s.choix, sombre && s.choixSombre, on && s.choixOn]}
+              style={[s.choix, on && s.choixOn]}
               accessibilityRole="radio"
               accessibilityState={{ selected: on }}
               accessibilityLabel={t(c.cle, c.repli)}
             >
               <Text style={s.emoji}>{c.emoji}</Text>
               <Text
-                style={[s.choixTxt, txt, on && { color: MARCHE.surAccent }]}
+                style={[s.choixTxt, on && { color: MARCHE.surAccent }]}
                 numberOfLines={1}
                 adjustsFontSizeToFit
                 minimumFontScale={0.8}
@@ -92,7 +85,7 @@ function NoteRapide({ note, personnes, onNote, onFermer, sombre, enAvant, style 
             accessibilityState={{ expanded: pourQui }}
             hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
           >
-            <Text style={[s.lienTxt, second]} numberOfLines={1}>
+            <Text style={s.lienTxt} numberOfLines={1}>
               {personne
                 ? t('gouts.note.pour', {
                     nom: (membres.find((p) => p.id === personne) || {}).name || '',
@@ -103,7 +96,7 @@ function NoteRapide({ note, personnes, onNote, onFermer, sombre, enAvant, style 
             <Ionicons
               name={pourQui ? 'chevron-up' : 'chevron-down'}
               size={14}
-              color={sombre ? SOMBRE_SECOND : T.muted}
+              color={T.muted}
             />
           </TouchableOpacity>
           {pourQui ? (
@@ -117,11 +110,11 @@ function NoteRapide({ note, personnes, onNote, onFermer, sombre, enAvant, style 
                       setPersonne(p.id);
                       setMerci(false);
                     }}
-                    style={[s.puce, sombre && s.choixSombre, on && s.choixOn]}
+                    style={[s.puce, on && s.choixOn]}
                     accessibilityRole="radio"
                     accessibilityState={{ selected: on }}
                   >
-                    <Text style={[s.puceTxt, txt, on && { color: MARCHE.surAccent }]} numberOfLines={1}>
+                    <Text style={[s.puceTxt, on && { color: MARCHE.surAccent }]} numberOfLines={1}>
                       {(p.name || '').trim() || t('nutri.person', { n: membres.indexOf(p) + 1 })}
                     </Text>
                   </TouchableOpacity>
@@ -148,7 +141,6 @@ const s = creerStyles(() => ({
     marginTop: 16,
   },
   enAvant: { borderColor: MARCHE.reussiContour, backgroundColor: MARCHE.reussiFond },
-  boiteSombre: { backgroundColor: 'transparent', borderColor: SOMBRE_CONTOUR },
   tete: { flexDirection: 'row', alignItems: 'center', minHeight: 24 },
   titre: { flex: 1, ...TYPO.corpsGras, color: T.ink },
   fermer: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
@@ -166,7 +158,6 @@ const s = creerStyles(() => ({
     marginHorizontal: 4,
     paddingHorizontal: 6,
   },
-  choixSombre: { backgroundColor: 'transparent', borderColor: SOMBRE_CONTOUR },
   choixOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
   emoji: { fontSize: 18, marginRight: 6 },
   choixTxt: { ...TYPO.boutonPetit, color: T.ink, flexShrink: 1 },

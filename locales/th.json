@@ -2010,6 +2010,31 @@
         "enCours": "กำลังทำ",
         "enTout": "รวมทั้งหมด",
         "niveau": "ระดับ"
+      },
+      "coupe": {
+        "rondelles": "หั่นแว่น",
+        "demi-rondelles": "หั่นครึ่งวงกลม",
+        "des": "หั่นเต๋า",
+        "lamelles": "หั่นบาง",
+        "batonnets": "หั่นแท่ง",
+        "quartiers": "หั่นเสี้ยว",
+        "morceaux": "หั่นเป็นชิ้น",
+        "tranches": "หั่นเป็นแผ่น",
+        "fleurettes": "แบ่งเป็นช่อเล็ก",
+        "hache": "สับ",
+        "rape": "ขูด",
+        "ecrase": "บุบ",
+        "moitie": "ผ่าครึ่ง",
+        "cocher": "เสร็จแล้ว"
+      },
+      "geste": {
+        "couper": "หั่น",
+        "ajouter": "ใส่",
+        "cuire": "ปรุง",
+        "four": "เข้าเตาอบ",
+        "repos": "พักไว้",
+        "servir": "เสิร์ฟ",
+        "autre": "ต้องทำ"
       }
     },
     "shop": {

@@ -2010,6 +2010,31 @@
         "enCours": "Pågår",
         "enTout": "totalt",
         "niveau": "nivå"
+      },
+      "coupe": {
+        "rondelles": "I skivor",
+        "demi-rondelles": "I halva skivor",
+        "des": "I tärningar",
+        "lamelles": "I tunna skivor",
+        "batonnets": "I stavar",
+        "quartiers": "I klyftor",
+        "morceaux": "I bitar",
+        "tranches": "I skivor",
+        "fleurettes": "I buketter",
+        "hache": "Hackad",
+        "rape": "Riven",
+        "ecrase": "Krossad",
+        "moitie": "Halverad",
+        "cocher": "Klart"
+      },
+      "geste": {
+        "couper": "Skär",
+        "ajouter": "Tillsätt",
+        "cuire": "Tillaga",
+        "four": "I ugnen",
+        "repos": "Låt vila",
+        "servir": "Servera",
+        "autre": "Att göra"
       }
     },
     "shop": {

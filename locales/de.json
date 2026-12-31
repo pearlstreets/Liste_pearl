@@ -2010,6 +2010,31 @@
         "enCours": "Läuft",
         "enTout": "Insgesamt",
         "niveau": "Niveau"
+      },
+      "coupe": {
+        "rondelles": "In Scheiben",
+        "demi-rondelles": "In Halbringen",
+        "des": "In Würfeln",
+        "lamelles": "In feinen Scheiben",
+        "batonnets": "In Stiften",
+        "quartiers": "In Spalten",
+        "morceaux": "In Stücken",
+        "tranches": "In Scheiben",
+        "fleurettes": "In Röschen",
+        "hache": "Gehackt",
+        "rape": "Gerieben",
+        "ecrase": "Zerdrückt",
+        "moitie": "Halbiert",
+        "cocher": "Erledigt"
+      },
+      "geste": {
+        "couper": "Schneiden Sie",
+        "ajouter": "Geben Sie dazu",
+        "cuire": "Garen Sie",
+        "four": "Im Ofen",
+        "repos": "Ruhen lassen",
+        "servir": "Servieren Sie",
+        "autre": "Zu tun"
       }
     },
     "shop": {

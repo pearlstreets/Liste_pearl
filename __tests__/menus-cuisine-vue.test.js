@@ -89,8 +89,11 @@ describe('cuisineVue : calculs purs', () => {
 });
 
 describe('écran de cuisine : sources', () => {
-  const cook = lire('components/menus/CookMode.js');
-  const kitchen = lire('components/menus/KitchenMode.js');
+  const cook =
+    lire('components/menus/CookMode.js') + lire('components/menus/cuisine/Maintenant.js');
+  // la voix est dans la grande carte, commune aux deux modes
+  const carte = lire('components/menus/cuisine/Maintenant.js');
+  const kitchen = lire('components/menus/KitchenMode.js') + carte;
   const ui = lire('components/menus/cuisine/ui.js');
 
   test('plein écran (sans barre d’onglets), retour Android géré', () => {

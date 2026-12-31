@@ -1,14 +1,12 @@
-// Bouton « Lire à voix haute » du mode cuisine (fond sombre fixe, comme tout le mode cuisine).
+// Bouton « Lire à voix haute » du mode cuisine (couleurs du thème). compact : l'icône seule, 44 pt.
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { TouchableOpacity, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '../ui/IoniconsSens';
 import { MARCHE, TAILLES, RAYON, TYPO } from '../ui/marche';
+import { creerStyles } from '../ui/apparence';
 
-const CREME = '#F5F6F0';
-const CONTOUR = '#42464C';
-
-export default function BoutonLectureVoix({ voix, style }) {
+export default function BoutonLectureVoix({ voix, style, compact }) {
   const { t } = useTranslation();
   if (!voix || !voix.dispo) return null;
   const label = voix.actif ? t('natif.voixArreter') : t('natif.voixLire');
@@ -16,7 +14,7 @@ export default function BoutonLectureVoix({ voix, style }) {
     <TouchableOpacity
       onPress={voix.basculer}
       activeOpacity={0.85}
-      style={[st.btn, voix.actif && st.btnOn, style]}
+      style={[st.btn, compact && st.rond, voix.actif && st.btnOn, style]}
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ selected: !!voix.actif }}
@@ -24,16 +22,18 @@ export default function BoutonLectureVoix({ voix, style }) {
       <Ionicons
         name={voix.actif ? 'stop-circle-outline' : 'volume-high-outline'}
         size={18}
-        color={voix.actif ? MARCHE.surAccent : CREME}
+        color={voix.actif ? MARCHE.surAccent : MARCHE.ink}
       />
-      <Text style={[st.txt, voix.actif && { color: MARCHE.surAccent }]} numberOfLines={1}>
-        {label}
-      </Text>
+      {compact ? null : (
+        <Text style={[st.txt, voix.actif && { color: MARCHE.surAccent }]} numberOfLines={1}>
+          {label}
+        </Text>
+      )}
     </TouchableOpacity>
   );
 }
 
-const st = StyleSheet.create({
+const st = creerStyles(() => ({
   btn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -42,9 +42,16 @@ const st = StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: RAYON.bouton,
     borderWidth: 1,
-    borderColor: CONTOUR,
-    backgroundColor: 'transparent',
+    borderColor: MARCHE.borderInput,
+    backgroundColor: MARCHE.card,
+  },
+  rond: {
+    width: TAILLES.icone,
+    height: TAILLES.icone,
+    borderRadius: TAILLES.icone / 2,
+    paddingHorizontal: 0,
+    justifyContent: 'center',
   },
   btnOn: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
-  txt: { ...TYPO.boutonPetit, color: CREME, marginLeft: 8 },
-});
+  txt: { ...TYPO.boutonPetit, color: MARCHE.ink, marginStart: 8 },
+}));

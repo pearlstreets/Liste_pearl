@@ -2010,6 +2010,31 @@
         "enCours": "進行中",
         "enTout": "合計",
         "niveau": "難易度"
+      },
+      "coupe": {
+        "rondelles": "輪切り",
+        "demi-rondelles": "半月切り",
+        "des": "角切り",
+        "lamelles": "薄切り",
+        "batonnets": "細切り",
+        "quartiers": "くし形切り",
+        "morceaux": "ぶつ切り",
+        "tranches": "スライス",
+        "fleurettes": "小房に分ける",
+        "hache": "みじん切り",
+        "rape": "すりおろし",
+        "ecrase": "つぶす",
+        "moitie": "半分に切る",
+        "cocher": "完了"
+      },
+      "geste": {
+        "couper": "切る",
+        "ajouter": "加える",
+        "cuire": "加熱する",
+        "four": "オーブンで焼く",
+        "repos": "休ませる",
+        "servir": "盛り付ける",
+        "autre": "やること"
       }
     },
     "shop": {

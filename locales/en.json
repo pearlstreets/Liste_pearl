@@ -2010,6 +2010,31 @@
         "enCours": "In progress",
         "enTout": "total",
         "niveau": "level"
+      },
+      "coupe": {
+        "rondelles": "Sliced into rounds",
+        "demi-rondelles": "Half-moons",
+        "des": "Diced",
+        "lamelles": "Thinly sliced",
+        "batonnets": "Cut into sticks",
+        "quartiers": "Cut into wedges",
+        "morceaux": "Cut into chunks",
+        "tranches": "Sliced",
+        "fleurettes": "Cut into florets",
+        "hache": "Chopped",
+        "rape": "Grated",
+        "ecrase": "Crushed",
+        "moitie": "Halved",
+        "cocher": "Done"
+      },
+      "geste": {
+        "couper": "Cut",
+        "ajouter": "Add",
+        "cuire": "Cook",
+        "four": "In the oven",
+        "repos": "Let it rest",
+        "servir": "Serve",
+        "autre": "To do"
       }
     },
     "shop": {
