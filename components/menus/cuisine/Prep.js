@@ -50,7 +50,9 @@ export default function Prep({
     if (p.cle === 'four')
       return p.temp ? t('cook.v2.prep.ovenTemp', { temp: p.temp }) : t('cook.v2.prep.oven');
     if (p.cle === 'repos')
-      return p.min ? phraseDuree(t, 'cook.v2.prep.restMin', 'duree.reposPrep', { min: p.min }) : t('cook.v2.prep.rest');
+      return p.min
+        ? phraseDuree(t, 'cook.v2.prep.restMin', 'duree.reposPrep', { min: p.min })
+        : t('cook.v2.prep.rest');
     if (p.cle === 'feu') return t('cook.v2.prep.stove');
     return t('cook.v2.prep.timers');
   };

@@ -1,5 +1,5 @@
 // La grande carte « Maintenant » du mode cuisine : le geste en très grand (« Coupez ») et la consigne entière
-// dessous, ou la première phrase en grand si le geste n'est pas sûr ; une ligne par aliment, minuteur. Elle prend toute la place restante et se réduit d'elle-même pour tenir
+// dessous, ou la première phrase en grand si le geste n'est pas sûr ; une carte par aliment, minuteur. Elle prend toute la place restante et se réduit d'elle-même pour tenir
 // sans défiler ; en dernier recours (texte très long, police agrandie), la carte seule défile.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -25,13 +25,8 @@ const natif = Platform.OS !== 'web';
 
 // Crans de réduction : le titre part d'un cran selon sa longueur, puis tout descend tant que ça déborde.
 const TITRES = [35, 31, 27, 24, 21, 19];
-// hauteur des images d'une ligne ; sous 48, les aliments passent sur deux colonnes
-const IMAGES = [68, 58, 50, 48, 44, 38];
-const IMAGES_SERREES = [46, 46, 44, 40, 38, 36];
 const TEMPS = [56, 50, 44, 40, 38, 34];
-const CRAN_MAX = IMAGES.length - 1;
-// au-delà, une ligne par aliment ne tient jamais : deux colonnes d'emblée
-const LIGNES_SEULES = 6;
+const CRAN_MAX = TITRES.length - 1;
 
 /** Cran de départ du titre selon sa longueur (en lettres latines) et la largeur de l'écran. */
 const cranTitre = (longueur, largeur) => {
@@ -121,7 +116,6 @@ export default function Maintenant({
     toucher('coche');
     setFaits((f) => ({ ...f, [cle]: !f[cle] }));
   };
-  const nb = lignes ? lignes.length : 0;
   const [cran, setCran] = useState(0);
   const [vue, setVue] = useState(0);
   // hauteur naturelle du haut (au cran mesuré) et du minuteur, posé en bas : leur somme, pas la vue étirée
@@ -154,13 +148,6 @@ export default function Maintenant({
   );
   const taille = TITRES[iTitre];
   const petit = cran >= 2;
-  const aide = petit
-    ? ''
-    : geste === 'couper'
-      ? t('cook.coupe.aide')
-      : geste === 'ajouter' && nb > 1
-        ? t('cook.coupe.ordre')
-        : '';
   const boutonVoix = <BoutonLectureVoix voix={voix} compact />;
   return (
     <ScrollView
@@ -204,12 +191,11 @@ export default function Maintenant({
           texte={rappel}
           style={{ marginTop: petit ? 8 : 12, justifyContent: 'flex-start' }}
         />
-        {aide ? <Text style={s.aideLignes}>{aide}</Text> : null}
         <LignesAliments
           lignes={lignes}
           coupes={coupe ? coupe.lignes : null}
           geste={geste}
-          max={(nb > LIGNES_SEULES ? IMAGES_SERREES : IMAGES)[cran]}
+          cran={cran}
           faits={faits}
           onCocher={cocher}
           style={{ marginTop: petit ? 8 : 10 }}
@@ -271,7 +257,6 @@ const s = creerStyles(() => ({
   },
   titreGeste: { flexShrink: 1, marginTop: 0 },
   consigne: { fontSize: 17, lineHeight: 23, fontWeight: '600', marginTop: 4 },
-  aideLignes: { fontSize: 14, lineHeight: 19, color: C.second, textAlign: 'left', marginTop: 8 },
   suite: { fontSize: 18, lineHeight: 25, color: C.texte, textAlign: 'left', marginTop: 10 },
   suitePetit: { fontSize: 16, lineHeight: 22, marginTop: 6 },
   info: { fontSize: 15, lineHeight: 21, color: C.second, textAlign: 'left', marginTop: 14 },

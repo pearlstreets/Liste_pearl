@@ -1,28 +1,38 @@
-// Aliments de l'étape en cours, une ligne chacun : à couper (photo, flèche, dessin de la coupe, pastille à
-// cocher) ou à ajouter (numéro d'ordre, dessin s'il est déjà coupé, sinon sa photo). Sans coupe connue
-// (recette sans texte français), de simples lignes photo, quantité et nom.
-import React from 'react';
+// Aliments de l'étape en cours, une grande carte chacun : nom, coupe et quantité à gauche, photo bord à bord à
+// droite (l'aliment déjà coupé dès que sa photo est en ligne, sinon entier). À couper : on touche la carte une
+// fois fait. À ajouter : numéro d'ordre. Beaucoup d'aliments : les cartes passent sur deux colonnes.
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../../ui/IoniconsSens';
 import { MARCHE } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import useT from '../useT';
-import { IngredientThumb } from '../RecipeVisual';
+import ImageCache from '../../ui/ImageCache';
 import { isolerUnitesLatines } from '../../../lib/texteBidi';
 import { lierQuantite, lierUnites } from '../../../lib/menus/espacesInsecables';
-import { remoteIngredientSource } from '../../../lib/menus/photoManifest';
+import { remoteCoupeSource, remoteIngredientSource } from '../../../lib/menus/photoManifest';
 import { useManifestVersion } from '../../../services/photoManifest';
 import { getTexts } from '../../../lib/menus/recipes';
 import { isMondeId } from '../../../lib/menus/catalog';
 import { coupesDeRecette } from '../../../lib/menus/coupes';
 import { cesure } from '../../../lib/menus/cesure';
-import DessinCoupe, { LARGEUR_COUPE, HAUTEUR_COUPE } from './DessinCoupe';
 import { C } from './ui';
 
 /** Au-delà, « + N » ouvre la feuille des ingrédients. */
 export const LIGNES_MAX = 12;
-/** Hauteur d'image sous laquelle on passe sur deux colonnes (dès 3 aliments). */
-const DEUX_COLONNES = 48;
+/** Dès ce nombre d'aliments, deux colonnes. */
+const DEUX_COLONNES = 7;
+// Hauteur d'une carte à chaque cran de réduction de l'écran, selon le nombre d'aliments
+const HAUTEURS = [126, 112, 100, 88, 78, 68];
+const HAUTEURS_SERREES = [94, 88, 82, 76, 72, 70]; // 5 ou 6 aliments
+const HAUTEURS_DEUX = [104, 94, 84, 76, 68, 62];
+
+/** Disposition pour n aliments : { deux, hauteur }. */
+export function disposition(n, cran = 0) {
+  const deux = n >= DEUX_COLONNES;
+  const h = deux ? HAUTEURS_DEUX : n > 4 ? HAUTEURS_SERREES : HAUTEURS;
+  return { deux, hauteur: h[Math.max(0, Math.min(h.length - 1, cran))] };
+}
 
 // Premiers verbes admis pour que le geste résume l'étape : « Battre les œufs, puis verser » n'est pas « Ajoutez ».
 const DEBUTS = {
@@ -112,32 +122,12 @@ export function gesteSur(coupe) {
   return g;
 }
 
-// « 3 Carottes » -> « 3 carottes », en français seulement (l'allemand, « Greek yogurt » gardent leur majuscule)
-const apresQuantite = (nom, lang) =>
-  lang === 'fr' && /^\p{Lu}\p{Ll}/u.test(nom) ? nom[0].toLocaleLowerCase('fr') + nom.slice(1) : nom;
-
-// h aspiré : « de haricots », mais « d'huile »
-const SANS_ELISION = /^(haricot|harissa|houmous|hareng|halloumi|homard|haddock|hoisin|hach)/;
-const deNom = (nom) => {
-  const s = nom
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-  return /^[aeiouhœæ]/.test(s) && !SANS_ELISION.test(s) ? `d'${nom}` : `de ${nom}`;
-};
-
-/**
- * Quantité et nom lus d'un trait. Français : « 3 carottes », « 300 g de riz », « 2 gousses d'ail » (le nom
- * « Ail (gousses) » porte lui-même son unité) ; ailleurs, l'un après l'autre.
- */
-export function quantiteEtNom(qte, nom, lang) {
+/** Nom et quantité séparés ; « Ail (gousses) », 2 -> Ail, 2 gousses (français, le nom y porte son unité). */
+export function nomEtQuantite(qte, nom, lang) {
   const m = lang === 'fr' && /^(.+?) \((gousse|feuille|cube)s?\)$/.exec(nom);
-  if (!qte) return m ? m[1] : nom;
-  const n = apresQuantite(nom, lang);
-  if (lang !== 'fr') return `${qte} ${n}`;
-  if (/\p{L}/u.test(qte)) return `${qte} ${deNom(m ? apresQuantite(m[1], lang) : n)}`;
-  if (!m) return `${qte} ${n}`;
-  return `${qte} ${m[2]}${/^(0|1|½|¼|¾)(\D|$)/.test(qte) ? '' : 's'} ${deNom(apresQuantite(m[1], lang))}`;
+  if (!m) return { nom, qte: qte || '' };
+  if (!qte || /\p{L}/u.test(qte)) return { nom: m[1], qte: qte || '' };
+  return { nom: m[1], qte: `${qte} ${m[2]}${/^(0|1|½|¼|¾)(\D|$)/.test(qte) ? '' : 's'}` };
 }
 
 // La taille vient du texte français : « 2 à 3 cm », « 0,5 cm » s'écrivent « 2-3 cm », « 0.5 cm » ailleurs
@@ -153,49 +143,49 @@ export function tailleVue(taille, lang) {
   return lierUnites(isolerUnitesLatines(s, lang));
 }
 
-function Photo({ cle, cote }) {
-  const rayon = Math.round(cote * 0.26);
-  if (remoteIngredientSource(cle))
-    return (
-      <IngredientThumb ingKey={cle} size={cote} style={{ borderRadius: rayon, flexShrink: 0 }} />
-    );
-  return (
-    <View style={[st.vide, { width: cote, height: cote, borderRadius: rayon }]}>
-      <Ionicons name="nutrition-outline" size={Math.round(cote * 0.4)} color={C.vert} />
-    </View>
+/** Photo bord à bord : l'aliment coupé s'il est en ligne, sinon entier et rapproché. */
+function Photo({ cle, forme, style, children }) {
+  const mv = useManifestVersion(); // photo en ligne arrivée : la case se remplit
+  const sources = useMemo(
+    () => [forme && remoteCoupeSource(cle, forme), remoteIngredientSource(cle)].filter(Boolean),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [cle, forme, mv]
   );
-}
-
-/** Dessin de la coupe ramené à la hauteur demandée (sa case fait 78 x 68). */
-function Coupe({ ligne, cle, cote }) {
-  const k = cote / HAUTEUR_COUPE;
+  const [rate, setRate] = useState(0);
+  useEffect(() => setRate(0), [sources]);
+  const source = sources[rate];
+  const entier = !(forme && remoteCoupeSource(cle, forme)) || rate > 0;
   return (
-    <View style={[st.coupe, { width: Math.round(LARGEUR_COUPE * k), height: cote }]}>
-      <View style={{ flexShrink: 0, transform: [{ scale: k }] }}>
-        <DessinCoupe forme={ligne.forme} cle={cle} taille={ligne.taille} />
-      </View>
-    </View>
-  );
-}
-
-function Coche({ fait, petit }) {
-  return (
-    <View style={[st.coche, petit && st.cochePetite, fait && st.cocheFaite]}>
-      {fait ? <Ionicons name="checkmark" size={petit ? 15 : 19} color={MARCHE.surAccent} /> : null}
+    <View
+      style={[st.photo, style]}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
+      {source ? (
+        <ImageCache
+          source={source}
+          onError={() => setRate((n) => n + 1)}
+          resizeMode="cover"
+          style={[st.image, entier && st.rapproche]}
+        />
+      ) : (
+        <Ionicons name="nutrition-outline" size={28} color={C.vert} />
+      )}
+      {children}
     </View>
   );
 }
 
 /**
  * lignes : [{ key, nom, qte, origine?, gout? }] (origine : clé d'avant un remplacement, celle que portent les
- * coupes) ; coupes : lignes de coupesDeRecette pour l'étape ; geste : celui de l'étape ; max : hauteur des
- * images (68 au plus) ; faits : { [clé]: true }.
+ * coupes) ; coupes : lignes de coupesDeRecette pour l'étape ; geste : celui de l'étape ; cran : réduction de
+ * l'écran (0 : en grand) ; faits : { [clé]: true }.
  */
 export default function LignesAliments({
   lignes,
   coupes,
   geste,
-  max = HAUTEUR_COUPE,
+  cran = 0,
   faits,
   onCocher,
   onPlus,
@@ -204,110 +194,92 @@ export default function LignesAliments({
   style,
 }) {
   const t = useT();
-  useManifestVersion(); // photo en ligne arrivée : la case se remplit
   if (!lignes || !lignes.length) return null;
   const parCle = new Map((coupes || []).map((c) => [c.key, c]));
   // sans feuille des ingrédients à ouvrir, tout reste affiché
   const vues = onPlus ? lignes.slice(0, LIGNES_MAX) : lignes;
   const plus = lignes.length - vues.length;
-  const deux = max < DEUX_COLONNES && vues.length > 2;
-  const cote = deux ? max : Math.min(HAUTEUR_COUPE, Math.max(DEUX_COLONNES, max));
-  const petit = cote < 60;
-  const serre = !deux && cote <= DEUX_COLONNES; // dernier cran avant les deux colonnes
+  const { deux, hauteur } = disposition(vues.length, cran);
+  const petit = deux || hauteur < 84;
   const ajout = geste === 'ajouter';
-  // photos et dessins sur la même largeur : les noms restent alignés
-  const large = vues.some((l) => (parCle.get(l.origine || l.key) || {}).forme)
-    ? Math.round((LARGEUR_COUPE * cote) / HAUTEUR_COUPE)
-    : cote;
   const numeros = ajout && vues.length > 1;
   return (
     <View style={style}>
-      <View style={deux && st.colonnes}>
+      <View style={[st.cartes, deux && st.colonnes]}>
         {vues.map((l, i) => {
           const cle = l.origine || l.key;
           const c = parCle.get(cle) || {};
           const forme = c.forme ? t(`cook.coupe.${c.forme}`) : '';
           const taille = forme ? tailleVue(c.taille, lang) : '';
-          // coupe demandée ici : photo entière, flèche, dessin ; sur deux colonnes, le dessin seul
           const aCouper = !!c.nouvelle && !!forme && !ajout;
           const cochable = !!onCocher && (aCouper || geste === 'couper');
           const fait = !!(faits && faits[cle]);
-          const qte = l.qte && c.premiere !== false ? lierQuantite(l.qte) : '';
-          const nom = l.gout ? l.nom : quantiteEtNom(qte, l.nom, lang);
-          const details = petit ? [[forme, taille].filter(Boolean).join(' · ')] : [forme, taille];
-          if (qte && l.gout) details.push(qte);
-          const marque = numeros ? (
-            <View style={[st.numero, deux && st.surImage, deux && st.numeroPetit]}>
-              <Text style={[st.numeroTxt, deux && { fontSize: 12 }]} maxFontSizeMultiplier={1.2}>
-                {i + 1}
-              </Text>
-            </View>
-          ) : null;
+          const vu = nomEtQuantite(l.qte && c.premiere !== false ? l.qte : '', l.nom, lang);
+          const qte = vu.qte ? lierQuantite(vu.qte) : '';
+          const coupe = [forme, taille].filter(Boolean).join(' · ');
           const contenu = (
             <>
-              {deux ? null : marque}
-              <View style={[st.images, !(aCouper && !deux) && { width: large }]}>
-                {(aCouper && !deux) || !forme ? <Photo cle={l.key} cote={cote} /> : null}
-                {aCouper && !deux ? (
-                  <Ionicons
-                    name="arrow-forward"
-                    size={18}
-                    color={C.second}
-                    style={{ marginHorizontal: petit ? 6 : 9 }}
-                  />
+              <View style={[st.textes, petit && st.textesPetit, deux && st.textesDeux]}>
+                <Text
+                  style={[st.nom, petit && st.nomPetit, deux && st.nomDeux]}
+                  numberOfLines={2}
+                  maxFontSizeMultiplier={1.3}
+                >
+                  {cesure(vu.nom)}
+                </Text>
+                {coupe ? (
+                  <Text
+                    style={[st.coupe, petit && st.coupePetite, deux && st.coupeDeux]}
+                    numberOfLines={deux ? 1 : 2}
+                    maxFontSizeMultiplier={1.3}
+                  >
+                    {coupe}
+                  </Text>
                 ) : null}
-                {forme ? <Coupe ligne={c} cle={l.key} cote={cote} /> : null}
-                {deux ? marque : null}
-                {deux && cochable ? (
-                  <View style={st.surImage}>
-                    <Coche fait={fait} petit />
+                {qte ? (
+                  <Text
+                    style={[st.qte, petit && st.qtePetite, deux && st.coupeDeux]}
+                    numberOfLines={1}
+                    maxFontSizeMultiplier={1.3}
+                  >
+                    {qte}
+                  </Text>
+                ) : null}
+              </View>
+              <Photo cle={l.key} forme={c.forme} style={{ width: deux ? '40%' : '46%' }}>
+                {numeros ? (
+                  <View style={[st.numero, petit && st.numeroPetit]}>
+                    <Text style={st.numeroTxt} maxFontSizeMultiplier={1.2}>
+                      {i + 1}
+                    </Text>
                   </View>
                 ) : null}
-              </View>
-              <View style={[st.textes, deux && { marginStart: 10 }]}>
-                <Text
-                  style={[st.nom, petit && st.nomPetit, serre && st.nomSerre, deux && st.nomDeux]}
-                >
-                  {cesure(nom)}
-                </Text>
-                {details.filter(Boolean).map((d, j) => (
-                  <Text
-                    key={j}
-                    style={[
-                      st.detail,
-                      petit && st.detailPetit,
-                      serre && st.detailDeux,
-                      deux && st.detailDeux,
-                      j === 0 && forme && aCouper && st.forme,
-                    ]}
-                  >
-                    {d}
-                  </Text>
-                ))}
-              </View>
-              {cochable && !deux ? <Coche fait={fait} /> : null}
+              </Photo>
+              {fait ? (
+                <View style={st.voile} pointerEvents="none">
+                  <View style={[st.coche, petit && st.cochePetite]}>
+                    <Ionicons name="checkmark" size={petit ? 17 : 21} color={MARCHE.surAccent} />
+                  </View>
+                </View>
+              ) : null}
             </>
           );
-          const styleRang = [
-            deux ? st.rangDeux : st.rang,
-            !deux && { paddingVertical: serre ? 4 : petit ? 5 : 8 },
-            !deux && i > 0 && st.filet,
-          ];
+          const styleCarte = [st.carte, deux && st.carteDeux, { minHeight: hauteur }];
           if (!cochable)
             return (
-              <View key={`${cle}-${i}`} style={styleRang}>
+              <View key={`${cle}-${i}`} style={styleCarte}>
                 {contenu}
               </View>
             );
           return (
             <TouchableOpacity
               key={`${cle}-${i}`}
-              style={styleRang}
+              style={styleCarte}
               activeOpacity={0.7}
               onPress={() => onCocher(cle)}
               accessibilityRole="checkbox"
               accessibilityState={{ checked: fait }}
-              accessibilityLabel={[nom, ...details].filter(Boolean).join(', ')}
+              accessibilityLabel={[vu.nom, coupe, qte].filter(Boolean).join(', ')}
               accessibilityHint={t('cook.coupe.cocher')}
             >
               {contenu}
@@ -330,60 +302,78 @@ export default function LignesAliments({
 }
 
 const st = creerStyles(() => ({
-  rang: { flexDirection: 'row', alignItems: 'center' },
-  filet: { borderTopWidth: 1, borderTopColor: C.filet },
-  colonnes: {
+  cartes: { rowGap: 10 },
+  colonnes: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 8 },
+  carte: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    rowGap: 8,
-    paddingTop: 6, // pastilles posées sur le coin des images
-  },
-  rangDeux: { width: '48.5%', minHeight: 44, flexDirection: 'row', alignItems: 'center' },
-  images: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  vide: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
-    backgroundColor: C.carte,
+    borderRadius: 24,
     borderWidth: 1,
     borderColor: C.filet,
+    backgroundColor: C.carte,
+    overflow: 'hidden',
   },
-  coupe: { alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  textes: { flex: 1, minWidth: 0, marginStart: 12 },
-  nom: { fontSize: 17, lineHeight: 21, fontWeight: '700', color: C.texte, textAlign: 'left' },
-  nomPetit: { fontSize: 16, lineHeight: 20 },
-  nomSerre: { fontSize: 15, lineHeight: 18 },
-  nomDeux: { fontSize: 14.5, lineHeight: 18 },
-  detail: { fontSize: 14, lineHeight: 18, fontWeight: '600', color: C.second, textAlign: 'left' },
-  detailPetit: { fontSize: 13.5, lineHeight: 17 },
-  detailDeux: { fontSize: 13, lineHeight: 16 },
-  forme: { color: C.vert },
-  numero: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    marginEnd: 12,
+  carteDeux: { width: '48.8%', borderRadius: 18 },
+  textes: { flex: 1, minWidth: 0, justifyContent: 'center', paddingStart: 18, paddingEnd: 8 },
+  textesPetit: { paddingStart: 16 },
+  textesDeux: { paddingStart: 11, paddingEnd: 5, paddingVertical: 5 },
+  nom: {
+    fontSize: 21,
+    lineHeight: 25,
+    fontWeight: '800',
+    letterSpacing: -0.3,
+    color: C.texte,
+    textAlign: 'left',
+  },
+  nomPetit: { fontSize: 18, lineHeight: 21 },
+  nomDeux: { fontSize: 14.5, lineHeight: 17, letterSpacing: 0 },
+  coupe: { fontSize: 17, lineHeight: 21, color: C.texte, textAlign: 'left', marginTop: 2 },
+  coupePetite: { fontSize: 15, lineHeight: 18, marginTop: 0 },
+  coupeDeux: { fontSize: 12.5, lineHeight: 15, marginTop: 1 },
+  qte: {
+    fontSize: 16,
+    lineHeight: 20,
+    fontWeight: '600',
+    color: C.second,
+    textAlign: 'left',
+    marginTop: 6,
+  },
+  qtePetite: { fontSize: 14, lineHeight: 17, marginTop: 1 },
+  photo: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  image: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
+  rapproche: { transform: [{ scale: 1.25 }] },
+  voile: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    paddingEnd: 14,
+    backgroundColor: C.voileCarte,
+  },
+  coche: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: MARCHE.accent,
   },
-  numeroTxt: { fontSize: 14, fontWeight: '800', color: MARCHE.surAccent },
-  numeroPetit: { width: 21, height: 21, borderRadius: 10.5 },
-  surImage: { position: 'absolute', top: -7, start: -7, marginEnd: 0, zIndex: 1 },
-  coche: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    marginStart: 8,
+  cochePetite: { width: 28, height: 28, borderRadius: 14 },
+  numero: {
+    position: 'absolute',
+    top: 8,
+    end: 8,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: C.contour,
-    backgroundColor: C.carte,
+    backgroundColor: MARCHE.accent,
   },
-  cochePetite: { width: 24, height: 24, borderRadius: 12, marginStart: 0 },
-  cocheFaite: { backgroundColor: MARCHE.accent, borderColor: MARCHE.accent },
+  numeroPetit: { top: 5, end: 5, width: 22, height: 22, borderRadius: 11 },
+  numeroTxt: { fontSize: 13, fontWeight: '800', color: MARCHE.surAccent },
   plus: { minHeight: 44, minWidth: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   plusTxt: { fontSize: 16, fontWeight: '700', color: C.vert, textAlign: 'left' },
 }));

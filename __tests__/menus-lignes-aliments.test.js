@@ -9,7 +9,8 @@ import LignesAliments, {
   coupesDesEtapes,
   gesteSur,
   lignesAMontrer,
-  quantiteEtNom,
+  nomEtQuantite,
+  disposition,
   tailleVue,
   LIGNES_MAX,
 } from '../components/menus/cuisine/LignesAliments';
@@ -59,14 +60,9 @@ jest.mock('../components/menus/BoutonLectureVoix', () => ({
   __esModule: true,
   default: () => 'VOIX',
 }));
-jest.mock('../components/menus/RecipeVisual', () => ({
-  IngredientThumb: (p) => require('react').createElement('img', { alt: `photo-${p.ingKey}` }),
-}));
-jest.mock('../components/menus/cuisine/DessinCoupe', () => ({
+jest.mock('../components/ui/ImageCache', () => ({
   __esModule: true,
-  LARGEUR_COUPE: 78,
-  HAUTEUR_COUPE: 68,
-  default: (p) => require('react').createElement('img', { alt: `${p.forme}-${p.cle}` }),
+  default: (p) => require('react').createElement('img', { alt: p.source.uri }),
 }));
 jest.mock('../components/menus/cuisine/ui', () => ({
   C: {},
@@ -75,7 +71,10 @@ jest.mock('../components/menus/cuisine/ui', () => ({
   toucher: () => {},
 }));
 jest.mock('../services/photoManifest', () => ({ useManifestVersion: () => 0 }));
-jest.mock('../lib/menus/photoManifest', () => ({ remoteIngredientSource: () => ({ uri: 'x' }) }));
+jest.mock('../lib/menus/photoManifest', () => ({
+  remoteIngredientSource: (k) => (k === 'inconnu' ? null : { uri: `photo-${k}` }),
+  remoteCoupeSource: (k, f) => (k === 'carotte' ? { uri: `${f}-${k}` } : null),
+}));
 
 const rendu = (p) => renderToStaticMarkup(<LignesAliments onCocher={() => {}} {...p} />);
 const images = (html) => [...html.matchAll(/alt="([^"]+)"/g)].map((m) => m[1]);
@@ -93,22 +92,28 @@ const coupee = (key, o) => ({
 });
 
 describe('étape de coupe', () => {
-  test('photo, flèche, dessin, quantité, forme, taille et pastille', () => {
+  test('photo de l’aliment coupé, nom, quantité, forme et taille', () => {
     const h = rendu({
       lignes: [carotte],
       coupes: [coupee('carotte')],
       geste: 'couper',
       lang: 'fr',
     });
-    expect(images(h)).toEqual(['photo-carotte', 'rondelles-carotte']);
-    expect(h).toContain('arrow-forward');
-    expect(h).toContain('3 carottes');
-    expect(h).toContain('En rondelles');
-    expect(h).toMatch(/1\s?cm/);
+    expect(images(h)).toEqual(['rondelles-carotte']);
+    expect(h).toContain('>Carottes<');
+    expect(h).toContain('<span>3</span>');
+    expect(h).toMatch(/En rondelles · 1\s?cm/);
     expect(h).toContain('data-ok="false"');
   });
 
-  test('pastille cochée ; aliment non coupé : photo seule, cochable aussi', () => {
+  test('photo coupée pas encore en ligne : l’aliment entier ; aucune photo : une icône', () => {
+    const lignes = [navet, { key: 'inconnu', nom: 'Panais', qte: '1' }];
+    const h = rendu({ lignes, coupes: lignes.map((l) => coupee(l.key)), geste: 'couper' });
+    expect(images(h)).toEqual(['photo-navet']);
+    expect(h).toContain('nutrition-outline');
+  });
+
+  test('carte touchée : cochée ; aliment sans coupe connue, cochable aussi', () => {
     const h = rendu({
       lignes: [carotte, navet],
       coupes: [coupee('carotte')],
@@ -117,29 +122,24 @@ describe('étape de coupe', () => {
     });
     expect(cases(h)).toBe(2);
     expect(h).toContain('data-ok="true"');
-    expect(images(h)).toEqual(['photo-carotte', 'rondelles-carotte', 'photo-navet']);
+    expect(h.match(/data-i="checkmark"/g)).toHaveLength(1);
   });
 
-  test('deux colonnes : le dessin seul, toujours cochable', () => {
-    const lignes = [carotte, navet, { key: 'oignon', nom: 'Oignon', qte: '1' }];
-    const h = rendu({ lignes, coupes: lignes.map((l) => coupee(l.key)), geste: 'couper', max: 44 });
-    expect(images(h)).toEqual(['rondelles-carotte', 'rondelles-navet', 'rondelles-oignon']);
-    expect(cases(h)).toBe(3);
-  });
-
-  test('ingrédient remplacé : retrouvé par sa clé d’origine, dessiné à ses couleurs', () => {
-    const h = rendu({
-      lignes: [{ ...navet, origine: 'carotte' }],
-      coupes: [coupee('carotte')],
-      geste: 'couper',
-    });
-    expect(images(h)).toEqual(['photo-navet', 'rondelles-navet']);
+  test('plus d’aliments : cartes moins hautes, puis deux colonnes ; jamais plus hautes au cran suivant', () => {
+    expect(disposition(4)).toEqual({ deux: false, hauteur: 126 });
+    expect(disposition(6).deux).toBe(false);
+    expect(disposition(6).hauteur).toBeLessThan(126);
+    expect(disposition(7).deux).toBe(true);
+    for (const n of [1, 5, 9])
+      for (let c = 0; c < 5; c++)
+        expect(disposition(n, c + 1).hauteur).toBeLessThan(disposition(n, c).hauteur);
+    expect(disposition(4, 99).hauteur).toBe(68);
   });
 });
 
 describe('étape d’ajout et lignes simples', () => {
   const dejaCoupe = coupee('carotte', { nouvelle: false, premiere: false });
-  test('numéros dès 2 aliments, dessin si déjà coupé, quantité à la première apparition seulement', () => {
+  test('numéros dès 2 aliments, photo coupée si déjà coupé, quantité à la première apparition seulement', () => {
     const h = rendu({
       lignes: [carotte, navet],
       coupes: [
@@ -153,7 +153,7 @@ describe('étape d’ajout et lignes simples', () => {
     expect(h).toContain('<span>1</span>');
     expect(h).toContain('<span>2</span>');
     expect(h).toContain('>Carottes<');
-    expect(h).toContain('2 navets');
+    expect(h).toContain('>Navets</span><span>2</span>');
     expect(cases(h)).toBe(0);
   });
 
@@ -166,7 +166,7 @@ describe('étape d’ajout et lignes simples', () => {
   test('sans coupe connue : photo, quantité, nom, rien à cocher', () => {
     const h = rendu({ lignes: [carotte], coupes: null, geste: null, lang: 'de' });
     expect(images(h)).toEqual(['photo-carotte']);
-    expect(h).toContain('3 Carottes');
+    expect(h).toContain('>Carottes</span><span>3</span>');
     expect(cases(h)).toBe(0);
   });
 
@@ -211,22 +211,14 @@ describe('aliments déjà dans le plat', () => {
   });
 });
 
-describe('quantité et nom', () => {
-  test('français : liaison après une unité, nom qui porte son unité', () => {
-    expect(quantiteEtNom('300 g', 'Riz', 'fr')).toBe('300 g de riz');
-    expect(quantiteEtNom('4 c. à soupe', "Huile d'olive", 'fr')).toBe(
-      "4 c. à soupe d'huile d'olive"
-    );
-    expect(quantiteEtNom('250 g', 'Haricots verts', 'fr')).toBe('250 g de haricots verts');
-    expect(quantiteEtNom('200 g', 'Épinards', 'fr')).toBe("200 g d'épinards");
-    expect(quantiteEtNom('2', 'Ail (gousses)', 'fr')).toBe("2 gousses d'ail");
-    expect(quantiteEtNom('1', 'Laurier (feuille)', 'fr')).toBe('1 feuille de laurier');
-    expect(quantiteEtNom('', 'Ail (gousses)', 'fr')).toBe('Ail');
-    expect(quantiteEtNom('20 g', 'Ail (gousses)', 'fr')).toBe("20 g d'ail");
-    expect(quantiteEtNom('3', 'Carottes', 'fr')).toBe('3 carottes');
-    expect(quantiteEtNom('', 'Riz', 'fr')).toBe('Riz');
-    expect(quantiteEtNom('300 g', 'Reis', 'de')).toBe('300 g Reis');
-  });
+test('nom et quantité séparés : l’unité portée par le nom passe à la quantité', () => {
+  const lu = (...a) => Object.values(nomEtQuantite(...a));
+  expect(lu('300 g', 'Riz', 'fr')).toEqual(['Riz', '300 g']);
+  expect(lu('2', 'Ail (gousses)', 'fr')).toEqual(['Ail', '2 gousses']);
+  expect(lu('1', 'Laurier (feuille)', 'fr')).toEqual(['Laurier', '1 feuille']);
+  expect(lu('20 g', 'Ail (gousses)', 'fr')).toEqual(['Ail', '20 g']);
+  expect(lu('', 'Ail (gousses)', 'fr')).toEqual(['Ail', '']);
+  expect(lu('3', 'Karotten', 'de')).toEqual(['Karotten', '3']);
 });
 
 describe('geste en titre', () => {
@@ -257,7 +249,6 @@ describe('geste en titre', () => {
     const h = etape(texte, { geste: 'couper', lignes: [coupee('carotte')] }, [carotte]);
     expect(h).toContain('<h1>Coupez</h1>');
     expect(h).toContain(texte);
-    expect(h).toContain('Touchez chaque aliment une fois prêt.');
     expect(h).toContain('VOIX');
   });
 
@@ -299,7 +290,7 @@ describe('recettes réelles', () => {
   });
 });
 
-test('flèche retournée en arabe, mosaïque retirée, coupes branchées dans les deux modes', () => {
+test('flèche retournée en arabe, coupes branchées dans les deux modes', () => {
   const lire = (f) => fs.readFileSync(path.join(__dirname, '../components/menus', f), 'utf8');
   expect(lire('cuisine/LignesAliments.js')).toContain("from '../../ui/IoniconsSens'");
   expect(lire('cuisine/Maintenant.js')).not.toContain('GrandesVignettes');

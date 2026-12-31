@@ -52,6 +52,10 @@ export const C = {
   get carte() {
     return MARCHE.card;
   },
+  /** Voile d'une carte cochée. */
+  get voileCarte() {
+    return selonMode('rgba(255,255,255,0.72)', 'rgba(0,0,0,0.6)');
+  },
   /** Fond doux de la carte « Maintenant » et de la ligne en cours. */
   get doux() {
     return MARCHE.terraSoft;

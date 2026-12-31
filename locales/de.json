@@ -2019,15 +2019,13 @@
         "batonnets": "In Stiften",
         "quartiers": "In Spalten",
         "morceaux": "In Stücken",
-        "tranches": "In dicken Scheiben",
+        "tranches": "In Scheiben",
         "fleurettes": "In Röschen",
         "hache": "Gehackt",
         "rape": "Gerieben",
         "ecrase": "Zerdrückt",
         "moitie": "Halbiert",
-        "cocher": "Erledigt",
-        "aide": "Tippen Sie auf jede Zutat, sobald sie fertig ist.",
-        "ordre": "In dieser Reihenfolge."
+        "cocher": "Erledigt"
       },
       "geste": {
         "couper": "Schneiden Sie",

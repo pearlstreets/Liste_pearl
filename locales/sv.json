@@ -2019,15 +2019,13 @@
         "batonnets": "I stavar",
         "quartiers": "I klyftor",
         "morceaux": "I bitar",
-        "tranches": "I tjocka skivor",
+        "tranches": "I skivor",
         "fleurettes": "I buketter",
         "hache": "Hackad",
         "rape": "Riven",
         "ecrase": "Krossad",
         "moitie": "Halverad",
-        "cocher": "Klart",
-        "aide": "Tryck på varje ingrediens när den är klar.",
-        "ordre": "I den här ordningen."
+        "cocher": "Klart"
       },
       "geste": {
         "couper": "Skär",
