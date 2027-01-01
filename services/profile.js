@@ -1,4 +1,4 @@
-import { apiGet, apiPost, apiPut, apiUpload } from './api';
+import { apiGet, apiPost, apiPut, apiUpload, getTokens } from './api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getSecureItem, setSecureItem } from './secureStorage';
 
@@ -7,7 +7,9 @@ const KEY_PROFILE = 'KEY_PROFILE';
 // Get user profile from backend
 export async function getProfile() {
   try {
-    const data = await apiGet('/users/get-users-profile/');
+    // Visiteur sans compte : rien à demander au serveur, seulement la copie du téléphone.
+    const invite = typeof getTokens === 'function' && !(await getTokens())?.access;
+    const data = invite ? null : await apiGet('/users/get-users-profile/');
     if (data && (data.id || data.user)) {
       const user = data.user || data;
       const profile = {

@@ -1,4 +1,4 @@
-import { apiGet, apiPost, apiPut, apiDelete } from './api';
+import { apiGet, apiPost, apiPut, apiDelete, getTokens } from './api';
 
 // Multi-address management — shares the Marketplace backend /users/addresses/
 // endpoints, so saved addresses stay in sync with the website and the user app.
@@ -12,6 +12,8 @@ function unwrapList(res) {
 }
 
 export async function fetchAddresses() {
+  // Visiteur sans compte : le serveur refuserait, inutile de demander.
+  if (typeof getTokens === 'function' && !(await getTokens())?.access) return [];
   const res = await apiGet('/users/addresses/');
   return unwrapList(res);
 }

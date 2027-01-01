@@ -45,6 +45,7 @@ function SaisieNom({ t, titre, valeurInitiale, onChange, valeur, onValider, onAn
         ref={inputRef}
         defaultValue={valeurInitiale}
         onChangeText={onChange}
+        maxLength={100}
         placeholder={t('listScreen.newListPrompt', 'Nom de la liste')}
         placeholderTextColor={THEME.faint}
         returnKeyType="done"
