@@ -132,6 +132,10 @@ function Contenu({ navigation, route }) {
               key={`${top.id}|${top.mealKey || ''}`}
               id={top.id}
               mealKey={top.mealKey}
+              version={top.version}
+              onVersionChoisie={(version) =>
+                setStack((p) => [...p.slice(0, -1), { ...p[p.length - 1], version }])
+              }
               onClose={pop}
               onCook={openCook}
               onEdit={openEdit}

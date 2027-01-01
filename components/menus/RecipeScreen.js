@@ -380,8 +380,14 @@ export default function RecipeScreen(props) {
   const { recipeById, profile } = useMenus();
   const existe = (x) => !!recipeById.get(x);
   const [id, setId] = useState(() =>
-    props.mealKey ? props.id : versionPour(props.id, profile && profile.diets, existe)
+    props.version ||
+    (props.mealKey ? props.id : versionPour(props.id, profile && profile.diets, existe))
   );
+  // Version choisie notée par l'écran parent : elle revient après le mode cuisine, qui remplace la fiche.
+  const choisir = (v) => {
+    setId(v);
+    if (props.onVersionChoisie) props.onVersionChoisie(v);
+  };
   return (
     <FicheRecette
       key={id}
@@ -389,7 +395,7 @@ export default function RecipeScreen(props) {
       id={id}
       mealKey={id === props.id ? props.mealKey : undefined}
       versions={versionsDe(id, existe)}
-      onVersion={setId}
+      onVersion={choisir}
     />
   );
 }

@@ -73,6 +73,7 @@ export default function FeuilleEdition({ t, item, focusQuantite, editText, setEd
           editable={!ecoute}
           placeholder={ecoute ? t('natif.dicteeEcoute') : undefined}
           onChangeText={setEditText}
+          maxLength={200}
           style={[lstyles.modalInput, { backgroundColor: THEME.card }, dicteePossible && { paddingEnd: 48 }]}
           autoCorrect={true}
           spellCheck={true}

@@ -1,4 +1,4 @@
-import { apiGet, apiPost, apiJsonWithStatus } from './api';
+import { apiGet, apiPost, apiJsonWithStatus, getTokens } from './api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const KEY_ORDER_HISTORY = 'KEY_ORDER_HISTORY';
@@ -54,10 +54,16 @@ export function statutsDepuisCommandes(list) {
   return map;
 }
 
+// Visiteur sans compte : le serveur refuserait la lecture, inutile de la demander.
+async function sansCompte() {
+  return typeof getTokens === 'function' && !(await getTokens())?.access;
+}
+
 // Commandes du compte, lues une fois : { commandes, statuts }, ou null si le
 // serveur ne répond pas (le repli local reste en place).
 export async function getMarketplaceOrdersCompte() {
   try {
+    if (await sansCompte()) return null;
     const commandes = listeCommandesServeur(await apiGet('/users/orders-new/'));
     return { commandes, statuts: statutsDepuisCommandes(commandes) };
   } catch (_e) {
@@ -98,6 +104,7 @@ export async function getOrder(orderId) {
 // produits) : sert aux produits habituels de l'écran Rayons. null si indispo.
 export async function getMarketplaceOrdersBrut() {
   try {
+    if (await sansCompte()) return null;
     return await apiGet('/users/orders-new/');
   } catch (_e) {
     return null;
