@@ -99,7 +99,7 @@ describe('lien reçu', () => {
     expect(lireLien(`pearl-list:///semaine/${CODE}/`)).toEqual(dest);
   });
   test('code mal formé ou autre lien de l’app : ignoré ici', () => {
-    for (const u of ['pearl-list://semaine/abc', 'pearl-list://semaine/a b c d', 'pearl-list://semaine/', 'pearl-list://recette/g-1'])
+    for (const u of ['pearl-list://semaine/abc', 'pearl-list://semaine/a b c d', 'pearl-list://semaine/', 'pearl-list://commande/12'])
       expect(lireLien(u)).toBeNull();
     expect(analyserLien(`pearl-list://semaine/${CODE}`)).toBeNull();
   });
@@ -134,9 +134,9 @@ describe('lireSemaineRecue', () => {
 });
 
 describe('écrans', () => {
-  test('le lien ouvre la semaine reçue, l’invitation garde la semaine familiale', () => {
+  test('le lien ouvre la semaine reçue, l’invitation ne passe pas par Menus', () => {
     const src = lire('components/menus/MenusScreen.js');
-    expect(src).toMatch(/d\.type === 'semaine'\) \{\s*setStack\(\[\{ type: 'receivedWeek', code: d\.id \}\]\);\s*\} else \{\s*setStack\(\[\{ type: 'sharedWeek' \}\]\)/);
+    expect(src).toMatch(/d\.type === 'semaine'\) \{\s*setStack\(\[\{ type: 'receivedWeek', code: d\.id \}\]\);\s*\}\s*\};\s*ouvrir\(\);\s*return onLienOuvert/);
   });
   test('la réception n’écrit rien elle-même et ne montre ni date ni prénom', () => {
     const src = lire('components/menus/SemaineRecueScreen.js');

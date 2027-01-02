@@ -165,6 +165,17 @@ export function oublierListeConfiee() {
   _listeConfiee = null;
 }
 
+/** Liste qu'on vient de rejoindre par un lien d'invitation : Ma Liste, puis la liste de cette personne. */
+export function ouvrirListeDe(owner) {
+  try {
+    if (owner != null && owner !== '') _listeConfiee = { owner: String(owner), at: Date.now() };
+    if (_navRef && typeof _navRef.isReady === 'function' && _navRef.isReady()) _navRef.navigate(ONGLET_PARTAGE);
+    emettre(EVENEMENT_LISTE_CONFIEE);
+  } catch {
+    /* la liste reste dans Ma Liste */
+  }
+}
+
 /** Navigation de l'app (app/Racine.js), pour ouvrir le Panier ou Ma Liste. */
 export function brancherNavigation(navRef) {
   _navRef = navRef || null;

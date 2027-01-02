@@ -20,7 +20,10 @@ import { DELAI_FERMETURE } from '../lib/useFenetreLibre';
 // liste a gauche, page ouverte a droite (voir le fichier).
 import Modal, { DeuxEcrans, AuMilieu } from '../components/DeuxEcrans';
 import { Linking, Alert, InteractionManager } from "react-native";
-import { recevoirUrl, lienEnAttente } from "../lib/liensUniversels";
+import { lireLien, recevoirUrl, lienEnAttente } from "../lib/liensUniversels";
+import { garderInvitation } from "../lib/invitationEnAttente";
+import { noterPartage } from "../services/partageApp";
+import PorteInvitation from "../components/invitation/PorteInvitation";
 import { noterLancement } from "../services/avisStore";
 import { analyserPartage, poserPartage, partageEnAttente, estUrlPartageEntrant, lienPourNavigation } from "../lib/partageEntrant";
 import { utiliserPartageEntrant } from "../lib/natif/partageEntrant";
@@ -104,8 +107,9 @@ const ouvrirMuscuDepuisRepos = () => {
 // Lien pearl-list://partage (notification touchée dans l'app Pearl Streets) :
 // Ma Liste puis « Demandes de partage », au lancement comme app déjà ouverte.
 const estLienPartage = (url) => typeof url === 'string' && !estUrlPartageEntrant(url) && /^pearl-list:\/\/+partage/i.test(url);
-// Liens universels https://pearlstreets.com/list/... (recette, semaine, invitation) : l'onglet Menus s'ouvre
-// et prend la destination (lib/liensUniversels.js), au lancement comme app déjà ouverte.
+// Liens universels https://pearlstreets.com/list/... et pearl-list:// d'une recette ou d'une semaine : l'onglet
+// Menus s'ouvre et prend la destination (lib/liensUniversels.js), au lancement comme app déjà ouverte. Une
+// invitation s'ouvre par-dessus tout onglet (components/invitation/PorteInvitation.js), Menus configurés ou non.
 const ouvrirMenusDepuisLien = () => {
   if (navRef.isReady() && lienEnAttente()) navRef.navigate('menus');
 };
@@ -117,7 +121,13 @@ const ouvrirMenusDepuisLien = () => {
 const aiguillerUrlEntrante = (u, auLancement) => {
   if (estUrlPartageEntrant(u)) return;
   if (estLienPartage(u)) { ouvrirDemandesPartage(); return; }
-  if (recevoirUrl(u)) { ouvrirMenusDepuisLien(); return; }
+  const partageRecu = lireLien(u);
+  if (partageRecu) {
+    noterPartage(`lien_${partageRecu.type}_ouvert`);
+    if (partageRecu.type === 'invitation') garderInvitation(partageRecu.id, { auLancement }).catch(() => {});
+    else if (recevoirUrl(u)) ouvrirMenusDepuisLien();
+    return;
+  }
   if (auLancement) ouvrirLien(analyserLien(u));
 };
 // Lien d'ouverture de l'app : lu une seule fois ici (pas par la navigation, qui est
@@ -188,7 +198,8 @@ const prechargerOnglets = (invite) => {
 const LIENS = {
   prefixes: [SCHEMA],
   // URL du partage entrant (pearl-list://dataUrl=...) : RecepteurPartage seul s'en occupe.
-  filter: lienPourNavigation,
+  // Recette, semaine et invitation partagées : aiguillerUrlEntrante plus haut, une seule fois.
+  filter: (url) => lienPourNavigation(url) && !lireLien(url),
   getInitialURL: () => null,
   subscribe: (ecouter) => {
     const sub = Linking.addEventListener('url', (e) => ecouter(e && e.url));
@@ -295,6 +306,9 @@ export default function App() {
   const [authVisible, setAuthVisible] = React.useState(false);
   const [authSignup, setAuthSignup] = React.useState(false);
   const authRetour = React.useRef(null);
+  // Invitation reçue par un lien : null = pas encore lue, puis vrai dès qu'une est montrée pendant ce lancement.
+  const [invitationVue, setInvitationVue] = React.useState(null);
+  const surInvitation = React.useCallback((vue) => setInvitationVue((v) => v === true || vue), []);
   // Changement de mode instantané : nouveau numéro de thème = arbre redessiné
   // avec les couleurs à jour, au même onglet (aucun rechargement de l'app).
   const [numeroTheme, setNumeroTheme] = React.useState(versionTheme);
@@ -597,10 +611,11 @@ export default function App() {
       </Modal>
       {/* Sans compte, au premier lancement : « Continuer avec Pearl Streets » (components/auth/PopupPearlStreets.js). */}
       <PopupPearlStreets
-        actif={isAuth === false && !authVisible && !authPrevue}
+        actif={isAuth === false && !authVisible && !authPrevue && invitationVue === false}
         onEmail={() => ouvrirAuth(false, true)}
       />
       </DeuxEcrans>
+      <PorteInvitation isAuth={isAuth} occupe={authVisible || authPrevue} onConnexion={() => ouvrirAuth(false, true)} onEtat={surInvitation} />
       {/* Hors connexion : bandeau discret en haut, sous la barre d'état (lib/natif/reseau.js). */}
       <BandeauHorsConnexion />
     </CurrencyContext.Provider>

@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, Linking, useWindowDimensions, Alert, Share } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator, Linking, useWindowDimensions, Alert } from "react-native";
 import ImageCache from "../../components/ui/ImageCache";
 import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
@@ -8,6 +8,8 @@ import { Ionicons } from "../../components/ui/IoniconsSens";
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { DemandesPartageContenu } from "./DemandesPartage";
 import { TeteFeuille, useFocusDiffere } from "./FeuilleListes";
+import InviterParLien from "./InviterParLien";
+import { partager } from "../../services/partageApp";
 
 function Avatar({ uri, style, taille = 16 }) {
   return uri
@@ -110,7 +112,7 @@ function LigneAcces({ t, g, enAttente, onProfil, onRetirer }) {
 
 // Envoi de la liste en texte (WhatsApp, SMS, e-mail…) par la feuille de partage du téléphone, sans compte.
 function EnvoiMessage({ t, texte }) {
-  const envoyer = () => { Promise.resolve().then(() => Share.share({ message: texte })).catch(() => {}); };
+  const envoyer = () => { partager({ message: texte }, 'partage_liste'); };
   return (
     <View style={{ marginBottom: 24 }}>
       <Text style={[lstyles.sectionTitre, { marginTop: 0 }]}>{t('listScreen.sendListTitle')}</Text>
@@ -183,7 +185,7 @@ function PartageListeNommee({ t, partageListe }) {
 // `partageable` : Inviter et Ont accès sont montrés.
 // `mode` : 'partage' | 'profilInvite'.
 export default function FeuillePartage({ t, mode, texteEnvoi, onFermer, onRetour, partageable, partageListe, listesPartagees = [], repasPartages, isLoggedIn, partage,
-  profilPartage, granted, onRetirer, ouvrirProfilPartage, onConnexion, focusInvite,
+  profilPartage, granted, onRetirer, ouvrirProfilPartage, onConnexion, onConnexionLien, focusInvite,
   shareInputRef, shareInputKey, shareInput, onShareInputChange, submitShareRequest, shareSuggestions, pickShareUser, shareBusy }) {
   const { height } = useWindowDimensions();
   useFocusDiffere(shareInputRef, mode === 'partage' && !!focusInvite && partageable);
@@ -201,6 +203,7 @@ export default function FeuillePartage({ t, mode, texteEnvoi, onFermer, onRetour
         {partageable && (
           <>
             <Text style={[lstyles.sectionTitre, { marginTop: 0 }]}>{partageListe ? t('listScreen.grantedAdd', 'Ajouter une personne') : t('listScreen.shareTitle', 'Partager ma liste')}</Text>
+            <InviterParLien t={t} isLoggedIn={isLoggedIn} onConnexion={onConnexionLien || onConnexion} />
             <TexteEquilibre style={{ color:THEME.faint, marginBottom:12 }}>{t('listScreen.shareHint', 'Email ou pseudo de la personne. Elle recevra une demande à accepter.')}</TexteEquilibre>
             <CeQuElleVerra t={t} listes={listesPartagees} repas={repasPartages} />
             {!isLoggedIn && (

@@ -5,6 +5,7 @@ jest.mock('../components/commun/theme', () => ({ THEME: {} }));
 jest.mock('../components/commun/lstyles', () => ({ lstyles: {} }));
 jest.mock('../components/ui/IoniconsSens', () => ({ Ionicons: 'Ionicons' }));
 jest.mock('../components/ui/TexteEquilibre', () => 'TexteEquilibre');
+jest.mock('../screens/list/InviterParLien', () => 'InviterParLien');
 jest.mock('../screens/list/DemandesPartage', () => ({ DemandesPartageContenu: 'D' }));
 jest.mock('../screens/list/FeuilleListes', () => ({ TeteFeuille: 'T', useFocusDiffere: () => {} }));
 

@@ -289,7 +289,7 @@ function Inner({ navigation, route }) {
   }, [ready, onboarded, recipeById, navigation, ici, saisieOuverte]);
 
   // Lien universel (https://pearlstreets.com/list/...) : la recette s'ouvre ; une semaine reçue s'ouvre en
-  // lecture ; une invitation ouvre la semaine partagée en famille.
+  // lecture. Une invitation ne passe pas par ici (components/invitation/PorteInvitation.js).
   useEffect(() => {
     if (!ready || !onboarded || saisieOuverte) return undefined;
     const ouvrir = () => {
@@ -300,8 +300,6 @@ function Inner({ navigation, route }) {
         setStack(recipeById.has(d.id) ? [{ type: 'recipe', id: d.id }] : []);
       } else if (d.type === 'semaine') {
         setStack([{ type: 'receivedWeek', code: d.id }]);
-      } else {
-        setStack([{ type: 'sharedWeek' }]);
       }
     };
     ouvrir();
