@@ -26,6 +26,8 @@
     "findExactProducts": "Encontrar produtos exatos",
     "editItem": "Editar item",
     "unit": "Unidade",
+    "precision": "Detalhe",
+    "precisionExemple": "Ex.: meio-gordo, bem maduros",
     "unitPiece": "un.",
     "cancel": "Cancelar",
     "save": "Salvar",

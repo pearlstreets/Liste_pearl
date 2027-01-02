@@ -51,6 +51,10 @@ describe('liste envoyée par message', () => {
       `Courses\n\n• 1 kg Tomates\n• 6 Œufs\n• Pain\n\nPearl List : ${LIEN_PEARL_LIST}`
     );
   });
+  test('précision entre parenthèses après le nom, rien quand elle est vide', () => {
+    const items = [{ id: 1, name: 'Lait', qty: 2, precision: ' demi-écrémé ' }, { id: 2, name: 'Pain', precision: '' }];
+    expect(texteListe(items, { lien: '' })).toBe('• 2 Lait (demi-écrémé)\n• Pain');
+  });
   test('rien à acheter : pas de message', () => {
     expect(texteListe([{ id: 1, name: 'Lait', crossed: true }])).toBe('');
     expect(texteListe(undefined)).toBe('');

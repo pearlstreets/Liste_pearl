@@ -26,6 +26,8 @@
     "findExactProducts": "ค้นหาสินค้าที่ตรงกันแน่นอน",
     "editItem": "แก้ไขรายการ",
     "unit": "หน่วย",
+    "precision": "รายละเอียด",
+    "precisionExemple": "เช่น ไขมันต่ำ สุกกำลังดี",
     "unitPiece": "ชิ้น",
     "cancel": "ยกเลิก",
     "save": "บันทึก",

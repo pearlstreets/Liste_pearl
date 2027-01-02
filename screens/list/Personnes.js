@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Pressable, ScrollView, useWindowDimensions } from 'react-native';
+import { View, Text, TextInput, Pressable, ScrollView, useWindowDimensions } from 'react-native';
 import ImageCache from '../../components/ui/ImageCache';
 import { TYPO } from '../../components/ui/marche';
 import { THEME } from '../../components/commun/theme';
@@ -8,6 +8,7 @@ import { creerStyles } from '../../components/ui/apparence';
 import { Ionicons } from '../../components/ui/IoniconsSens';
 import { TeteFeuille } from './FeuilleListes';
 import { nomPersonne } from './logiqueListe';
+import { MAX_PRECISION } from '../../lib/fusionListe';
 
 const initiale = (m) => (Array.from(nomPersonne(m).trim())[0] || '?').toUpperCase();
 
@@ -54,16 +55,48 @@ export function ChoixPersonne({ t, personnes, moi, choisie, onChoisir }) {
   );
 }
 
-// Feuille « Qui s'en occupe ? » d'un article d'une liste reçue.
-export function FeuilleConfier({ t, nom, personnes, moi, choisie, onChoisir, onFermer }) {
+// Champ facultatif « Précision ». La saisie reste dans `precisionRef` : rien n'est redessiné à chaque frappe.
+export function ChampPrecision({ t, precisionRef, onValider }) {
+  return (
+    <>
+      <Text style={[lstyles.sectionTitre, { marginTop: 16 }]}>{t('listScreen.precision')}</Text>
+      <TextInput
+        defaultValue={precisionRef.current}
+        onChangeText={(v) => { precisionRef.current = v; }}
+        placeholder={t('listScreen.precisionExemple')}
+        placeholderTextColor={THEME.faint}
+        accessibilityLabel={t('listScreen.precision')}
+        maxLength={MAX_PRECISION}
+        style={[lstyles.modalInput, { backgroundColor: THEME.card, marginTop: 4 }]}
+        autoCapitalize="none"
+        textContentType="none"
+        returnKeyType="done"
+        onSubmitEditing={onValider}
+      />
+    </>
+  );
+}
+
+// Feuille « Qui s'en occupe ? » d'un article d'une liste reçue. `precisionRef` (serveur qui connaît la
+// précision) : « Modifier l'article », avec le champ et Enregistrer ; les personnes s'il y en a.
+export function FeuilleConfier({ t, nom, personnes, moi, choisie, onChoisir, onFermer, precisionRef, onEnregistrer }) {
   const { height } = useWindowDimensions();
   return (
     <View style={[lstyles.modalBox, { flexShrink: 1 }]}>
-      <TeteFeuille t={t} titre={t('listeDirect.qui')} onFermer={onFermer} />
+      <TeteFeuille t={t} titre={t(precisionRef ? 'listScreen.editItem' : 'listeDirect.qui')} onFermer={onFermer} />
       <Text style={styles.article} numberOfLines={2}>{nom}</Text>
-      <ScrollView style={{ flexGrow: 0, flexShrink: 1, maxHeight: height * 0.6 }} showsVerticalScrollIndicator={false}>
-        <ChoixPersonne t={t} personnes={personnes} moi={moi} choisie={choisie} onChoisir={onChoisir} />
+      <ScrollView style={{ flexGrow: 0, flexShrink: 1, maxHeight: height * 0.6 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        {precisionRef ? <ChampPrecision t={t} precisionRef={precisionRef} onValider={onEnregistrer} /> : null}
+        {precisionRef && personnes.length > 0 ? <Text style={[lstyles.sectionTitre, { marginTop: 16 }]}>{t('listeDirect.qui')}</Text> : null}
+        {personnes.length > 0 ? <ChoixPersonne t={t} personnes={personnes} moi={moi} choisie={choisie} onChoisir={onChoisir} /> : null}
       </ScrollView>
+      {precisionRef ? (
+        <View style={lstyles.modalRow}>
+          <Pressable onPress={onEnregistrer} style={[lstyles.modalSave, { marginLeft: 0 }]} accessibilityRole="button">
+            <Text style={lstyles.modalSaveTxt} numberOfLines={1}>{t('listScreen.save')}</Text>
+          </Pressable>
+        </View>
+      ) : null}
     </View>
   );
 }

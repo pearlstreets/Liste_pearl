@@ -45,8 +45,9 @@ export const revokeShare = (identifier) =>
 export const getSharedWithMe = () => apiGet('/users/list-share/shared-with-me/');
 
 // Modifier la liste partagée par `ownerId` (can_edit). ops (50 au plus) :
-// { op:'add', item:{ name, qty, unit } } | { op:'toggle', name, crossed } | { op:'remove', name }
-// | { op:'qty', name, qty } | { op:'assign', name, to: id|null } (seulement si la liste porte `members`) ; articles identifiés par leur nom normalisé.
+// { op:'add', item:{ name, qty, unit, precision? } } | { op:'toggle', name, crossed } | { op:'remove', name }
+// | { op:'qty', name, qty } | { op:'assign', name, to: id|null } (seulement si la liste porte `members`)
+// | { op:'precision', name, precision: texte ou '', unit? } (seulement si la liste porte `precisions: true`) ; articles identifiés par leur nom normalisé.
 // -> { ok, status, data } (data : { status, data:{ items, version } } ; 403 : plus de partage).
 export const editSharedList = (ownerId, ops) =>
   apiJsonWithStatus('POST', '/users/list-share/edit/', { owner_id: ownerId, ops });

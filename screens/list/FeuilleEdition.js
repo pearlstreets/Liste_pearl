@@ -9,7 +9,7 @@ import { lstyles } from "../../components/commun/lstyles";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { useFocusDiffere } from "./FeuilleListes";
-import { ChoixPersonne } from "./Personnes";
+import { ChoixPersonne, ChampPrecision } from "./Personnes";
 import { demarrerDictee, arreterDictee, annulerDictee } from "../../lib/natif/dictee";
 
 const UNITES = ['u','g','kg','mL','cL','L','mg'];
@@ -17,12 +17,13 @@ const UNITES = ['u','g','kg','mL','cL','L','mg'];
 // « Modifier l'article » : nom (enregistré par Enregistrer), quantité −/+ et
 // unité (appliquées tout de suite ; Annuler les remet comme à l'ouverture),
 // « Supprimer cet article ». Ouverte depuis la quantité : pas de clavier.
+// Précision facultative sous le nom (`precisionRef`, enregistrée par Enregistrer).
 // Micro dans le champ du nom (`dicteePossible`) : le texte dicté remplace le nom.
 // Peu de hauteur (clavier ouvert, petit écran) : le milieu (nom, quantité, unité) défile,
 // les boutons restent dans la carte, en bas, toujours visibles. Hauteur bornée aussi
 // explicitement (fenêtre moins zones sûres et marges du Modal de ListScreen), sans compter
 // sur le seul rétrécissement des parents.
-export default function FeuilleEdition({ t, item, focusQuantite, editText, setEditText, editInputRef, closeEdit, saveEdit, deleteEditedItem, onMinus, onPlus, setQty, setUnit, dicteePossible = false, langue, personnes, moi, onConfier }) {
+export default function FeuilleEdition({ t, item, focusQuantite, editText, setEditText, editInputRef, closeEdit, saveEdit, deleteEditedItem, precisionRef, onMinus, onPlus, setQty, setUnit, dicteePossible = false, langue, personnes, moi, onConfier }) {
   useFocusDiffere(editInputRef, !focusQuantite);
   // Dictée du nom : texte entendu (null = pas d'écoute). `cle` remonte le champ
   // (non contrôlé) pour qu'il affiche le nom dicté.
@@ -94,6 +95,7 @@ export default function FeuilleEdition({ t, item, focusQuantite, editText, setEd
           </Pressable>
         )}
         </View>
+        <ChampPrecision t={t} precisionRef={precisionRef} onValider={saveEdit} />
         <Text style={[lstyles.sectionTitre, { marginTop: 16 }]}>{t('listScreen.unit')}</Text>
         <View style={[lstyles.unitGrid, { marginTop: 4 }]}>
           {UNITES.map((u) => {

@@ -26,6 +26,8 @@
     "findExactProducts": "البحث عن المنتجات الدقيقة",
     "editItem": "تعديل العنصر",
     "unit": "الوحدة",
+    "precision": "تفاصيل",
+    "precisionExemple": "مثال: قليل الدسم، ناضجة جيدًا",
     "unitPiece": "قطعة",
     "cancel": "إلغاء",
     "save": "حفظ",

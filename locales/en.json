@@ -26,6 +26,8 @@
     "findExactProducts": "Find exact products",
     "editItem": "Edit item",
     "unit": "Unit",
+    "precision": "Details",
+    "precisionExemple": "E.g. semi-skimmed, very ripe",
     "unitPiece": "pc",
     "cancel": "Cancel",
     "save": "Save",

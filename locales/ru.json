@@ -26,6 +26,8 @@
     "findExactProducts": "Найти точные товары",
     "editItem": "Редактировать товар",
     "unit": "Единица",
+    "precision": "Уточнение",
+    "precisionExemple": "Например: 2,5 %, спелые",
     "unitPiece": "шт.",
     "cancel": "Отмена",
     "save": "Сохранить",

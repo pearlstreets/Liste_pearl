@@ -27,7 +27,7 @@ import { openCamera } from "../../utils/openCamera";
 import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
-import { fusionnerArticles, fusionnerSynchro, memeContenuListe, majusculeInitiale } from "../../lib/fusionListe";
+import { fusionnerArticles, fusionnerSynchro, memeContenuListe, majusculeInitiale, precisionPropre } from "../../lib/fusionListe";
 import { reconcilierListes, restaurerListe } from "../../lib/listesCompte";
 import { onMenusRemoteChange } from "../../services/menusRemoteRegistre";
 import { flushMenusSync } from "../../services/menusSync";
@@ -91,6 +91,7 @@ import {
   creerRayonSecours, RAYON_ESSENTIELS, indexArticle, renommerArticle, achetesVisibles, texteListe,
   cleAjout, lotAjouts, listesRecues, origineListeRecue, articlesAComparer,
   opsAjout, reappliquerFile,
+  preciser, partagePrecisable, opsArticleRecu,
 } from "./logiqueListe";
 import { noterArticleListe } from '../../services/ecransUsage';
 
@@ -192,6 +193,8 @@ export default function ListScreen() {
   const [editText, setEditText] = useState("");
   // Quantité et unité à l'ouverture : « Annuler » les remet (elles changent en direct).
   const editOrigRef = React.useRef(null);
+  // Précision en cours de saisie (feuille d'un article, ma liste ou liste reçue) : écrite par Enregistrer.
+  const editPrecisionRef = React.useRef('');
 
   // Scan : lecture de la photo en cours, puis articles trouvés (null = feuille fermée).
   const [scanBusy, setScanBusy] = useState(false);
@@ -1344,7 +1347,7 @@ export default function ListScreen() {
       restaurer: () => {
         if (String(viewingShareIdRef.current) !== shareId) return;
         envoyerOpsPartage([
-          { op: 'add', item: { name: item.name, qty: Number(item.qty) || 1, unit: item.unit || 'u' } },
+          { op: 'add', item: { name: item.name, qty: Number(item.qty) || 1, unit: item.unit || 'u', ...(item.precision && partagePrecisable(liste) ? { precision: precisionPropre(item.precision) } : {}) } },
           ...(item.crossed ? [{ op: 'toggle', name: item.name, crossed: true }] : []),
           ...(item.assigne != null && liste.members ? [{ op: 'assign', name: item.name, unit: item.unit || 'u', to: item.assigne }] : []),
         ], liste);
@@ -1361,13 +1364,14 @@ export default function ListScreen() {
   const personneDe = (item) => (item.assigne == null ? undefined : personnes.find(m => m.id === item.assigne));
   const libelleConfie = (m) => (m ? (m.id === moi ? t('listeDirect.confieAMoi') : t('listeDirect.confieA', { nom: nomPersonne(m) })) : undefined);
   const confierArticle = (id, qui) => setItems(prev => prev.map(it => (it && it.id === id && (it.assigne ?? null) !== qui ? confier(it, qui) : it)));
-  // Liste reçue : l'appui sur le nom d'un article ouvre « Qui s'en occupe ? ».
+  // Liste reçue : l'appui sur le nom d'un article ouvre « Qui s'en occupe ? », avec la précision si le serveur la connaît.
+  const precisable = partageEditable && partagePrecisable(activeShared);
   const [aConfier, setAConfier] = useState(null);
-  const ouvrirConfier = React.useCallback((it) => { if (it) { setAConfier(it); setFeuilleActive('confier'); } }, []);
+  const ouvrirConfier = React.useCallback((it) => { if (it) { editPrecisionRef.current = precisionPropre(it.precision); setAConfier(it); setFeuilleActive('confier'); } }, []);
   // Liste retirée ou quittée pendant le choix : feuille fermée.
   useEffect(() => {
-    if (feuilleActive === 'confier' && (!partageEditable || personnes.length === 0)) setFeuilleActive(null);
-  }, [feuilleActive, partageEditable, personnes]);
+    if (feuilleActive === 'confier' && (!partageEditable || (personnes.length === 0 && !precisable))) setFeuilleActive(null);
+  }, [feuilleActive, partageEditable, personnes, precisable]);
 
   // Les articles barrés descendent TOUJOURS en bas de liste, sans perdre leur
   // ordre relatif (tri stable) ni celui des articles restants. L'ordre manuel
@@ -1598,7 +1602,8 @@ export default function ListScreen() {
   const openEdit = React.useCallback((it, focusQte) => {
     if (!it) return;
     editTouchesRef.current = new Set();
-    editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit, assigne: it.assigne ?? null };
+    editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit, assigne: it.assigne ?? null, precision: precisionPropre(it.precision) };
+    editPrecisionRef.current = precisionPropre(it.precision);
     setEditId(it.id); setEditText(nomAffiche(it, langueListe)); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
   }, [langueListe]);
   const closeEdit = () => { setFeuilleActive(null); setEditText(""); };
@@ -1614,6 +1619,10 @@ export default function ListScreen() {
     closeEdit();
   };
   const saveEdit = () => {
+    // Précision changée dans la feuille seulement : celle écrite entre-temps par une autre personne est gardée.
+    const precision = precisionPropre(editPrecisionRef.current);
+    if (editOrigRef.current && precision !== editOrigRef.current.precision)
+      setItems(prev => prev.map(it => (it && it.id === editId ? preciser(it, precision) : it)));
     if (!editText.trim()) { closeEdit(); return; }
     // Nom laissé tel qu'affiché : le nom enregistré (peut-être dans une autre langue) est gardé.
     const inchange = editItem && editText.trim() === nomAffiche(editItem, langueListe);
@@ -1896,7 +1905,7 @@ export default function ListScreen() {
       return (
         <LigneGlissable barre={!!item.crossed} onCocher={() => basculerPartage(item)} onSupprimer={() => supprimerPartage(item)} {...libellesGlisser}>
           <LigneArticle item={item} confie={confie} libelleConfie={libelleConfie(confie)}
-            onOpenEdit={personnes.length > 0 ? ouvrirConfier : undefined} libelleNom={t('listeDirect.qui')} readOnly={false} modeSelection={false} selectionne={false}
+            onOpenEdit={personnes.length > 0 || precisable ? ouvrirConfier : undefined} libelleNom={precisable ? undefined : t('listeDirect.qui')} readOnly={false} modeSelection={false} selectionne={false}
             t={t} langue={langueListe} tMenus={tMenus} optsPaquet={optsPaquet}
             onToggleCrossed={(id, it) => { vibrerCoche(!!it.crossed, basculerPartage(it)); }} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
         </LigneGlissable>
@@ -2088,7 +2097,7 @@ export default function ListScreen() {
     if (f === 'edition') {
       return (
         <FeuilleEdition t={t} item={editItem} focusQuantite={editFocusQte} editText={editText} setEditText={setEditText} editInputRef={editInputRef}
-          closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
+          closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem} precisionRef={editPrecisionRef}
           onMinus={noterTouche('qty', onMinus, it => (it.qty || 1) > 1)} onPlus={noterTouche('qty', onPlus, () => true)} setQty={noterTouche('qty', setQty, (it, id, q) => q !== (it.qty || 1))} setUnit={noterTouche('unit', setUnit, (it, id, u) => u !== (it.unit || 'u'))}
           dicteePossible={dicteePossible} langue={langueListe} personnes={personnes} moi={moi} onConfier={noterTouche('assigne', confierArticle, (it, id, qui) => qui !== (it.assigne ?? null))} />
       );
@@ -2096,13 +2105,16 @@ export default function ListScreen() {
     if (f === 'confier' && aConfier) {
       const actuel = sourceItems.find(it => it && aConfier.id != null && it.id === aConfier.id)
         || sourceItems.find(it => it && nomNormalise(it.name) === nomNormalise(aConfier.name)) || aConfier;
+      // Précision comparée à celle d'ouverture : celle écrite entre-temps par une autre personne est gardée.
+      const enregistrer = (qui) => {
+        const change = precisionPropre(editPrecisionRef.current) !== precisionPropre(aConfier.precision);
+        envoyerOpsPartage(opsArticleRecu(actuel, activeShared, { precision: change ? editPrecisionRef.current : undefined, qui }));
+        fermerFeuille();
+      };
       return (
         <FeuilleConfier t={t} nom={nomAffiche(aConfier, langueListe)} personnes={personnes} moi={moi} choisie={actuel.assigne ?? null}
           onFermer={fermerFeuille}
-          onChoisir={(qui) => {
-            if ((actuel.assigne ?? null) !== qui) envoyerOpsPartage([{ op: 'assign', name: actuel.name, unit: actuel.unit || 'u', to: qui }]);
-            fermerFeuille();
-          }} />
+          precisionRef={precisable ? editPrecisionRef : undefined} onEnregistrer={() => enregistrer()} onChoisir={enregistrer} />
       );
     }
     if (f === 'choixScan') {

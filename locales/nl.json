@@ -26,6 +26,8 @@
     "findExactProducts": "Exacte producten zoeken",
     "editItem": "Item bewerken",
     "unit": "Eenheid",
+    "precision": "Details",
+    "precisionExemple": "Bijv. halfvol, goed rijp",
     "unitPiece": "st.",
     "cancel": "Annuleren",
     "save": "Opslaan",

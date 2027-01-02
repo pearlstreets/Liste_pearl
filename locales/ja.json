@@ -26,6 +26,8 @@
     "findExactProducts": "正確な商品を検索",
     "editItem": "アイテムを編集",
     "unit": "単位",
+    "precision": "メモ",
+    "precisionExemple": "例：低脂肪、よく熟したもの",
     "unitPiece": "個",
     "cancel": "キャンセル",
     "save": "保存",

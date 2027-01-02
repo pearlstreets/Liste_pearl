@@ -26,6 +26,8 @@
     "findExactProducts": "Trouver les produits exacts",
     "editItem": "Modifier l'article",
     "unit": "Unité",
+    "precision": "Précision",
+    "precisionExemple": "Ex. demi-écrémé, bien mûres",
     "unitPiece": "u",
     "cancel": "Annuler",
     "save": "Enregistrer",

@@ -26,6 +26,8 @@
     "findExactProducts": "Hitta exakta produkter",
     "editItem": "Redigera vara",
     "unit": "Enhet",
+    "precision": "Detaljer",
+    "precisionExemple": "T.ex. laktosfri, riktigt mogna",
     "unitPiece": "st",
     "cancel": "Avbryt",
     "save": "Spara",

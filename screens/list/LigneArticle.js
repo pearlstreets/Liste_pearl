@@ -7,6 +7,7 @@ import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { Ionicons } from "../../components/ui/IoniconsSens";
 import { creerStyles } from "../../components/ui/apparence";
+import { precisionPropre } from "../../lib/fusionListe";
 import { libelleQuantite, quantiteVisible, auMinimum } from "./logiqueListe";
 import { PastillePersonne } from "./Personnes";
 import { usePop, useMouvementReduit, DUREES, SORTIE } from "../../components/ui/anim";
@@ -38,6 +39,10 @@ function LigneArticle({ item, confie, libelleConfie, libelleNom, drag, readOnly,
   // Nom dans la langue de l'app (essentiels, ingrédients de Menus) ; le nom enregistré ne change pas.
   const nomLangue = nomAffiche(item, langue);
   const paquet = listItemPack(nomLangue === item.name ? item : { ...item, name: nomLangue, menusPackFor: item.menusPackFor === item.name ? nomLangue : null }, tMenus, optsPaquet);
+  // Détail du paquet et précision (« demi-écrémé ») : une seule ligne sous le nom.
+  const precision = precisionPropre(item.precision);
+  const detail = [paquet.detail, precision].filter(Boolean).join(' · ');
+  const nomLu = precision ? `${paquet.name}, ${precision}` : paquet.name;
   const qteVisible = quantiteVisible(item);
   const qteTexte = libelleQuantite(item);
   const choix = modeSelection && !isCrossed;
@@ -72,7 +77,7 @@ function LigneArticle({ item, confie, libelleConfie, libelleNom, drag, readOnly,
         {qteVisible ? <Text style={[styles.qteDevant, isCrossed && styles.qteDevantBarre]}>{qteVisible}{' '}</Text> : null}
         {paquet.name}
       </Text>
-      {paquet.detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{paquet.detail}</Text> : null}
+      {detail ? <Text numberOfLines={1} style={lstyles.itemPack}>{detail}</Text> : null}
     </Animated.View>
   );
 
@@ -94,7 +99,7 @@ function LigneArticle({ item, confie, libelleConfie, libelleNom, drag, readOnly,
         onLongPress={drag}
         delayLongPress={220}
         style={({ pressed }) => [lstyles.card, selectionne && lstyles.cardChoisie, pressed && { opacity: 0.9 }]}
-        accessibilityRole="checkbox" accessibilityState={{ checked: !!selectionne }} accessibilityLabel={paquet.name}
+        accessibilityRole="checkbox" accessibilityState={{ checked: !!selectionne }} accessibilityLabel={nomLu}
       >
         <Ionicons name={selectionne ? 'checkbox' : 'square-outline'} size={26} color={selectionne ? THEME.ink : THEME.faint} />
         <View style={{ flex: 1, marginLeft: 12 }}>{nom}</View>
@@ -102,7 +107,7 @@ function LigneArticle({ item, confie, libelleConfie, libelleNom, drag, readOnly,
     );
   }
 
-  const lu = `${paquet.name}, ${qteTexte}${confie && libelleConfie ? `, ${libelleConfie}` : ''}`;
+  const lu = `${nomLu}, ${qteTexte}${confie && libelleConfie ? `, ${libelleConfie}` : ''}`;
   const minimum = auMinimum(item);
   const pas = (onQte && !isCrossed) ? (
     <View style={styles.pas}>

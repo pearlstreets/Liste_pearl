@@ -26,6 +26,8 @@
     "findExactProducts": "Encontrar productos exactos",
     "editItem": "Editar artículo",
     "unit": "Unidad",
+    "precision": "Detalle",
+    "precisionExemple": "Ej.: semidesnatada, bien maduros",
     "unitPiece": "ud.",
     "cancel": "Cancelar",
     "save": "Guardar",

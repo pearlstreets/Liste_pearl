@@ -26,6 +26,8 @@
     "findExactProducts": "Trovare i prodotti esatti",
     "editItem": "Modificare l'articolo",
     "unit": "Unità",
+    "precision": "Dettagli",
+    "precisionExemple": "Es. parzialmente scremato, ben maturi",
     "unitPiece": "pz",
     "cancel": "Annullare",
     "save": "Salvare",

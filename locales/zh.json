@@ -26,6 +26,8 @@
     "findExactProducts": "查找确切产品",
     "editItem": "编辑项目",
     "unit": "单位",
+    "precision": "备注",
+    "precisionExemple": "例如：低脂、熟透的",
     "unitPiece": "个",
     "cancel": "取消",
     "save": "保存",
