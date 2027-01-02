@@ -1,18 +1,50 @@
-// Mémoire de l'appareil pour le rappel proposé en fin de séance ou de cuisine (une seule fois en tout).
+// Mémoire de l'appareil pour les rappels proposés (règles : lib/menus/rappelPropose.js).
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getMenuReminderPermission } from './menuReminders';
-import { rappelProposable } from '../lib/menus/rappelPropose';
-import { seanceReminderInfo } from '../lib/menus/reminders';
+import { notifierMenusRemoteChange } from './menusRemoteRegistre';
+import { estPremierRappel, rappelProposable, tropTot } from '../lib/menus/rappelPropose';
+import { cleanReminders, seanceReminderInfo } from '../lib/menus/reminders';
 // Chargé à la demande : le stockage des menus est lourd.
 const stockageMenus = () => require('../lib/menus/storage');
 
+// Séance ou cuisine déjà proposée (une seule fois pour les deux).
 export const CLE_RAPPEL_PROPOSE = 'rappel_propose_vu';
-let vuIci = false; // même si l'écriture échoue : jamais deux fois pendant ce lancement
+// { vus: { semaine, courses : date }, dernier : date de la dernière proposition, tous types confondus }.
+export const CLE_PROPOSITIONS = 'rappel_propositions';
+// Même valeur que CLE_AVIS de services/avisStore.js : { lancements }, compté à chaque démarrage de l'app.
+const CLE_LANCEMENTS = 'MENUS_AVIS_STORE';
 
-/** Proposer le rappel (type 'seance' ou 'repas') ? Ne demande rien au téléphone, ne lève jamais. */
-export async function rappelAProposer(type) {
+// Même si l'écriture échoue : jamais deux fois pendant ce lancement.
+const vusIci = new Set();
+let dernierIci = NaN;
+
+const objet = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+async function lireObjet(cle) {
+  const brut = await AsyncStorage.getItem(cle); // panne de lecture : remonte, rien n'est proposé
   try {
-    if (vuIci || (await AsyncStorage.getItem(CLE_RAPPEL_PROPOSE))) return false;
+    return objet(JSON.parse(brut || '{}'));
+  } catch {
+    return {};
+  }
+}
+const groupe = (type) => (estPremierRappel(type) ? 'premier' : type);
+
+/** Proposer ce rappel ('seance', 'repas', 'semaine', 'courses') ? Ne demande rien au téléphone, ne lève jamais. */
+export async function rappelAProposer(type, now = Date.now()) {
+  try {
+    if (vusIci.has(groupe(type)) || tropTot(dernierIci, now)) return false;
+    const [ancien, etat, lance] = await Promise.all([
+      AsyncStorage.getItem(CLE_RAPPEL_PROPOSE),
+      lireObjet(CLE_PROPOSITIONS),
+      lireObjet(CLE_LANCEMENTS),
+    ]);
+    if (estPremierRappel(type) ? ancien : objet(etat.vus)[type]) return false;
+    if (!(lance.lancements >= 2) || tropTot(etat.dernier, now)) return false;
+    // Proposition d'une version plus ancienne, sans date : elle compte comme récente, une semaine d'attente.
+    if (ancien && etat.dernier === undefined) {
+      await AsyncStorage.setItem(CLE_PROPOSITIONS, JSON.stringify({ ...etat, dernier: now }));
+      return false;
+    }
     const [reminders, permission, fiche] = await Promise.all([
       stockageMenus().loadReminders(),
       getMenuReminderPermission(),
@@ -20,7 +52,7 @@ export async function rappelAProposer(type) {
     ]);
     return rappelProposable({
       type,
-      vu: vuIci,
+      vu: vusIci.has(groupe(type)) || tropTot(dernierIci, now),
       reminders,
       permission,
       joursSeance: !!seanceReminderInfo(fiche),
@@ -30,8 +62,26 @@ export async function rappelAProposer(type) {
   }
 }
 
-/** Carte affichée : plus jamais proposée sur cet appareil, quelle que soit la réponse. */
-export function noterRappelPropose() {
-  vuIci = true;
-  return AsyncStorage.setItem(CLE_RAPPEL_PROPOSE, '1').catch(() => {});
+/** Carte affichée : plus jamais proposée sur cet appareil, quelle que soit la réponse. Ne lève jamais. */
+export async function noterRappelPropose(type = 'repas', now = Date.now()) {
+  vusIci.add(groupe(type));
+  dernierIci = now;
+  if (estPremierRappel(type)) await AsyncStorage.setItem(CLE_RAPPEL_PROPOSE, '1').catch(() => {});
+  try {
+    const etat = await lireObjet(CLE_PROPOSITIONS);
+    const vus = estPremierRappel(type) ? objet(etat.vus) : { ...objet(etat.vus), [type]: now };
+    await AsyncStorage.setItem(CLE_PROPOSITIONS, JSON.stringify({ vus, dernier: now }));
+  } catch {
+    /* stockage en panne : la mémoire de ce lancement suffit */
+  }
+}
+
+/** « Oui » hors des Menus (Ma Liste) : réglage écrit, puis relu par les Menus s'ils sont déjà ouverts. */
+export async function activerRappel(cle, patch) {
+  const cur = cleanReminders(await stockageMenus().loadReminders());
+  const ecrit = cleanReminders(
+    await stockageMenus().saveReminders({ ...cur, [cle]: { ...cur[cle], ...patch } })
+  );
+  if (patch.on === true && !ecrit[cle].on) throw new Error('rappel non enregistré');
+  notifierMenusRemoteChange({ keys: ['reminders'], filled: [] });
 }
