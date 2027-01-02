@@ -154,7 +154,8 @@
     "shareNamedStop": "Niet meer delen",
     "shareNamedBtn": "Delen",
     "shareNamedFailed": "Het delen is niet gewijzigd. Probeer het zo opnieuw.",
-    "prevenirQuestion": "Wilt u weten wanneer een gedeelde lijst verandert?"
+    "prevenirQuestion": "Wilt u weten wanneer een gedeelde lijst verandert?",
+    "achatPearlCoche": "Afgevinkt na uw aankoop op Pearl Streets: {{noms}}"
   },
   "productsScreen": {
     "clickAndCollect": "Klik en Afhaal",

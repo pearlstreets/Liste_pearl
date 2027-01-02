@@ -154,7 +154,8 @@
     "shareNamedStop": "หยุดแชร์",
     "shareNamedBtn": "แชร์",
     "shareNamedFailed": "ยังไม่ได้เปลี่ยนการแชร์ กรุณาลองใหม่อีกครั้งในอีกสักครู่",
-    "prevenirQuestion": "ต้องการทราบเมื่อรายการที่แชร์มีการเปลี่ยนแปลงหรือไม่"
+    "prevenirQuestion": "ต้องการทราบเมื่อรายการที่แชร์มีการเปลี่ยนแปลงหรือไม่",
+    "achatPearlCoche": "ทำเครื่องหมายแล้วหลังการซื้อของคุณบน Pearl Streets: {{noms}}"
   },
   "productsScreen": {
     "clickAndCollect": "คลิกและรับสินค้า",

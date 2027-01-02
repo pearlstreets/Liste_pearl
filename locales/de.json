@@ -154,7 +154,8 @@
     "shareNamedStop": "Nicht mehr teilen",
     "shareNamedBtn": "Teilen",
     "shareNamedFailed": "Die Freigabe wurde nicht geändert. Bitte versuchen Sie es gleich noch einmal.",
-    "prevenirQuestion": "Möchten Sie benachrichtigt werden, wenn sich eine geteilte Liste ändert?"
+    "prevenirQuestion": "Möchten Sie benachrichtigt werden, wenn sich eine geteilte Liste ändert?",
+    "achatPearlCoche": "Nach Ihrem Einkauf bei Pearl Streets abgehakt: {{noms}}"
   },
   "productsScreen": {
     "clickAndCollect": "Abholen",

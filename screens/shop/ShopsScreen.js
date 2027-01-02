@@ -265,7 +265,7 @@ const ShopsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre = f
           const set = new Set(cur);
           if (set.has(name)) set.delete(name); else set.add(name);
           return [...set];
-        });
+        }, { id: shop.id, name });
         setFavShops(out);
       } catch (e) {}
     });

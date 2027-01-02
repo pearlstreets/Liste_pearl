@@ -93,7 +93,7 @@ const REFRESH_PATH = '/token/refresh/';
 let refreshInFlight = null;
 
 // Compte porté par un jeton, null si illisible.
-function compteDuJeton(token) {
+export function compteDuJeton(token) {
   try {
     const b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
     const id = JSON.parse(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4))).user_id;

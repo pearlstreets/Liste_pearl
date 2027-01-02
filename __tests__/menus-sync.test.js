@@ -23,6 +23,8 @@ jest.mock('../services/secureStorage', () => ({
   removeSecureItems: jest.fn(async () => {}),
   SECURE_KEYS: [],
 }));
+// Favoris communs avec Pearl Streets : échangés après les menus, comptés à part (favoris-communs.test.js).
+jest.mock('../services/favorisCommuns', () => ({ demanderFavorisCommuns: jest.fn(), oublierFavorisCommuns: jest.fn() }));
 jest.mock('../services/api', () => ({
   getTokens: jest.fn(async () => (mockAuth ? { access: 'a', refresh: 'r' } : null)),
   apiJsonWithStatus: jest.fn(async (method, _path, body) => {

@@ -106,7 +106,7 @@ export function useFavorisProduits(actif = true) {
   const noms = React.useMemo(() => new Set(favoris.map((f) => f && f.name)), [favoris]);
   const basculer = React.useCallback(async (p) => {
     try {
-      setFavoris(await modifierFavoris(KEY_FAV_PRODUCTS, (l) => basculerFavori(l, p)));
+      setFavoris(await modifierFavoris(KEY_FAV_PRODUCTS, (l) => basculerFavori(l, p), p));
     } catch (_) {}
   }, []);
   return { favoris, estFavori: (p) => !!p && noms.has(p.name), basculer };

@@ -156,7 +156,8 @@
     "shareNamedStop": "Закрыть доступ",
     "shareNamedBtn": "Поделиться",
     "shareNamedFailed": "Доступ не изменён. Повторите попытку чуть позже.",
-    "prevenirQuestion": "Хотите узнавать, когда общий список меняется?"
+    "prevenirQuestion": "Хотите узнавать, когда общий список меняется?",
+    "achatPearlCoche": "Отмечено после вашей покупки в Pearl Streets: {{noms}}"
   },
   "productsScreen": {
     "clickAndCollect": "Заказать и забрать",

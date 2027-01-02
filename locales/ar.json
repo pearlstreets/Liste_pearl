@@ -160,7 +160,8 @@
     "shareNamedStop": "إيقاف المشاركة",
     "shareNamedBtn": "مشاركة",
     "shareNamedFailed": "لم تتغيّر المشاركة. يُرجى المحاولة مجددًا بعد لحظات.",
-    "prevenirQuestion": "هل تودون معرفة متى تتغير قائمة مشتركة؟"
+    "prevenirQuestion": "هل تودون معرفة متى تتغير قائمة مشتركة؟",
+    "achatPearlCoche": "تم التحديد بعد شرائكم من Pearl Streets: {{noms}}"
   },
   "productsScreen": {
     "clickAndCollect": "اطلبوا واستلموا",

@@ -10,6 +10,7 @@ import { MARCHE, RAYON, TAILLES, TYPO } from "../../components/ui/marche";
 import { THEME } from "../../components/commun/theme";
 import { KEY_FAV_SHOPS, KEY_FAV_PRODUCTS } from "../../lib/constants";
 import { modifierFavoris, onFavorisChange } from "../../lib/favorisCompte";
+import { demanderFavorisCommuns } from "../../services/favorisCommuns";
 import { creerStyles } from '../../components/ui/apparence';
 import { useProduitsBoutiques } from './rayons/useRayons';
 import { lignesFavorisProduits, retirerFavoriProduit, lignesFavorisBoutiques } from './favorisProduits';
@@ -121,6 +122,7 @@ const FavoritesScreen = ({ onClose, onVoirBoutiques, onOuvrirBoutique, onParcour
       .catch(() => { if (vivant) { setFavShops([]); setFavProduits([]); } });
     relire();
     const off = onFavorisChange(relire); // changés par le compte
+    demanderFavorisCommuns(); // ceux de Pearl Streets, sans attendre
     return () => { vivant = false; off(); };
   }, []);
 
