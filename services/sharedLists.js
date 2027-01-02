@@ -42,6 +42,10 @@ export const respondRequest = (requestId, action) =>
 export const revokeShare = (identifier) =>
   apiPost('/users/list-share/revoke/', { identifier });
 
+// Quitter la liste reçue de `ownerId` (ses listes nommées partent avec). -> { ok, status, data } ; 404 : serveur plus ancien.
+export const quitterListe = (ownerId) =>
+  apiJsonWithStatus('POST', '/users/list-share/leave/', { owner_id: ownerId });
+
 // Les listes que d'autres m'autorisent à consulter. Serveur récent : chaque liste porte
 // version et can_edit (true si le partage est accepté) ; sans can_edit, lecture seule.
 export const getSharedWithMe = () => apiGet('/users/list-share/shared-with-me/');

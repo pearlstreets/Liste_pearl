@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TextInput, TouchableOpacity, ScrollView } from "react-native";
+import { Alert, View, Text, TextInput, TouchableOpacity, ScrollView } from "react-native";
 import { DEFAULT_LIST_ID } from "../../lib/constants";
 import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
@@ -64,9 +64,17 @@ function SaisieNom({ t, titre, valeurInitiale, onChange, valeur, onValider, onAn
   );
 }
 
+// Quitter une liste reçue : confirmé avant.
+export function confirmerQuitter(t, liste, onQuitter) {
+  Alert.alert(t('listScreen.quitterListe'), t('listScreen.quitterListeMsg', { name: liste.owner?.name || '-' }), [
+    { text: t('listScreen.cancel'), style: 'cancel' },
+    { text: t('listScreen.quitter'), style: 'destructive', onPress: () => onQuitter(liste) },
+  ]);
+}
+
 // Mes listes (choisir, créer, renommer, supprimer) et listes partagées avec moi.
 // `mode` : 'listes' | 'creerListe' | 'renommerListe'.
-export default function FeuilleListes({ t, mode, onFermer, myLists, readOnly, activeListId, switchOwnList, renameList, deleteList, createList, sharedLists, viewingShareId, onVoirPartagee,
+export default function FeuilleListes({ t, mode, onFermer, myLists, readOnly, activeListId, switchOwnList, renameList, deleteList, createList, sharedLists, viewingShareId, onVoirPartagee, onQuitter,
   createInputRef, setNewListName, newListName, confirmCreateList,
   renameInputRef, renameName, setRenameName, confirmRenameList }) {
   if (mode === 'creerListe') {
@@ -119,14 +127,22 @@ export default function FeuilleListes({ t, mode, onFermer, myLists, readOnly, ac
             <Text style={lstyles.sectionTitre}>{t('listScreen.sharedWithMe', 'Partagées avec moi')}</Text>
             {/* Listes nommées d'une personne : en retrait sous son nom. */}
             {sharedLists.map((l) => (
-              <TouchableOpacity key={String(l.share_id)} onPress={() => onVoirPartagee(l.share_id)} activeOpacity={0.8}
+              <View key={String(l.share_id)} style={[lstyles.ligneListe, l.nommee && { marginStart: 32 }]}>
+              <TouchableOpacity onPress={() => onVoirPartagee(l.share_id)} activeOpacity={0.8}
                 accessibilityRole="button" accessibilityState={{ selected: String(viewingShareId) === String(l.share_id) }}
                 accessibilityLabel={l.nommee ? `${l.nom || '-'}, ${l.owner?.name || ''}` : (l.owner?.name || '-')}
-                style={[lstyles.ligneBtn, { flex: 0, borderBottomWidth:1, borderBottomColor:THEME.border }, l.nommee && { marginStart: 32 }]}>
+                style={lstyles.ligneBtn}>
                 <Ionicons name={l.nommee ? 'list' : 'people-outline'} size={20} color={THEME.brandDark} />
                 <Text style={lstyles.ligneTxt} numberOfLines={1}>{(l.nommee ? l.nom : l.owner?.name) || '-'}</Text>
                 {String(viewingShareId) === String(l.share_id) && <Ionicons name="checkmark" size={18} color={THEME.terra} />}
               </TouchableOpacity>
+              {!l.nommee && l.owner?.id != null && (
+                <TouchableOpacity onPress={() => confirmerQuitter(t, l, onQuitter)} activeOpacity={0.7} style={lstyles.ligneIcone}
+                  accessibilityRole="button" accessibilityLabel={`${t('listScreen.quitterListe')}, ${l.owner.name || '-'}`}>
+                  <Ionicons name="exit-outline" size={18} color={THEME.muted} />
+                </TouchableOpacity>
+              )}
+              </View>
             ))}
           </>
         )}

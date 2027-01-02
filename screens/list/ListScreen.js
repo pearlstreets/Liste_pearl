@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, searchUsers, getGrantedShares, getPublicProfile, editSharedList, partagerListeNommee } from "../../services/sharedLists";
+import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, searchUsers, getGrantedShares, getPublicProfile, editSharedList, partagerListeNommee, quitterListe } from "../../services/sharedLists";
 import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, AppState, InteractionManager } from 'react-native';
@@ -1688,6 +1688,24 @@ export default function ListScreen() {
   const switchOwnListRef = React.useRef(switchOwnList);
   switchOwnListRef.current = switchOwnList;
 
+  // Liste reçue quittée (confirmé dans la feuille) : retirée ici seulement quand le serveur l'a fait.
+  const quitterRecue = async (l) => {
+    const shareId = String(l.share_id);
+    let r = null;
+    try { r = await quitterListe(l.owner.id); } catch {}
+    if (!r || !r.ok || (r.data && r.data.status === false)) {
+      Alert.alert(t('listScreen.shareFailedTitle'), t('listScreen.shareActionFailed'));
+      return;
+    }
+    numeroOpsRef.current += 1; // une lecture partie avant ne la fait pas revenir
+    const sans = (lists) => lists.filter(x => String(x.share_id) !== shareId);
+    garderRecues(sans(recuesRef.current || []));
+    const vue = viewingShareIdRef.current;
+    // Ouverte (elle ou une de ses listes nommées) : retour à « Ma liste ».
+    if (vue != null && (String(vue) === shareId || String(vue).startsWith(`${shareId}:`))) switchOwnListRef.current(DEFAULT_LIST_ID);
+    setSharedLists(sans);
+  };
+
   // Création via modale custom (cross-platform iOS + Android — Alert.prompt est iOS-only).
   const createList = () => {
     setNewListName('');
@@ -2085,7 +2103,7 @@ export default function ListScreen() {
       return (
         <FeuilleListes t={t} mode={f} onFermer={fermerFeuille} myLists={myLists} readOnly={readOnly} activeListId={activeListId}
           switchOwnList={switchOwnList} renameList={renameList} deleteList={deleteList} createList={createList} sharedLists={toutesRecues}
-          viewingShareId={viewingShareId} onVoirPartagee={(id) => { setViewingShareId(id); fermerFeuille(); }}
+          viewingShareId={viewingShareId} onVoirPartagee={(id) => { setViewingShareId(id); fermerFeuille(); }} onQuitter={quitterRecue}
           createInputRef={createInputRef} setNewListName={setNewListName} newListName={newListName} confirmCreateList={confirmCreateList}
           renameInputRef={renameInputRef} renameName={renameName} setRenameName={setRenameName} confirmRenameList={confirmRenameList} />
       );
