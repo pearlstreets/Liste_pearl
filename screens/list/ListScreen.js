@@ -61,7 +61,9 @@ import { Celebration, useMouvementReduit } from '../../components/ui/anim';
 import Toast from '../../components/ui/Toast';
 import LigneAjoutee from './LigneAjoutee';
 import CarteCoursesFinies from './CarteCoursesFinies';
+import PresenceCourses from './PresenceCourses';
 import { activerRappel } from '../../services/rappelPropose';
+import { MA_LISTE } from '../../services/presenceCourses';
 import { loadPlan, loadFamilyShare } from '../../lib/menus/storage';
 import { lireSuivi, dateDe } from '../../lib/menus/suivi';
 import { repasDuSoirAVenir } from '../../lib/menus/menusElan';
@@ -1967,7 +1969,13 @@ export default function ListScreen() {
     ? t('listScreen.synchro_' + etatSynchro, { envoi: 'Synchronisation…', ok: 'Enregistrée sur votre compte', erreur: 'Hors ligne, gardée sur l\'appareil' }[etatSynchro])
     : null;
 
+  // Courses annoncées aux autres : « Ma liste » si quelqu'un y a accès, ou la liste reçue d'une personne.
+  const listePresence = !isLoggedIn || modeSelection ? null
+    : readOnly ? (!activeShared.nommee && activeShared.owner?.id != null ? activeShared.owner.id : null)
+      : activeListId === DEFAULT_LIST_ID && (granted.accepted.length > 0 || membres.length > 1) ? MA_LISTE : null;
+
   const Header = (
+    <>
     <EnteteListe t={t} readOnly={readOnly}
       nomListe={readOnly ? (activeShared.nom || activeShared.owner?.name || t('tabs.myList')) : activeListName}
       nbArticles={sourceItems.filter(Boolean).length} nbAchetes={nbAchetes} etatSynchro={etatSynchroTexte} nbAcces={granted.accepted.length}
@@ -1984,6 +1992,8 @@ export default function ListScreen() {
       libelleAjouterNom={(nom) => t('listeAvancee.ajouterNom', { nom })}
       modeSelection={modeSelection} toutCoche={toutCoche} nbCoches={nbCoches}
       onToutSelectionner={toggleSelectAll} onSupprimerSelection={supprimerSelection} onFinSelection={finSelection} />
+    {listePresence !== null ? <PresenceCourses key={String(listePresence)} t={t} liste={listePresence} /> : null}
+    </>
   );
 
   // Liste nommée ouverte : partagée ou non (null = pas encore lu).

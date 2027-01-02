@@ -243,6 +243,7 @@ const USER_KEYS_TO_REMOVE = [
   'KEY_ACCOUNTS', // ancien registre local de comptes (mots de passe en clair)
   'SG_LISTS',
   'SG_ACTIVE_LIST',
+  'LISTE_PRESENCE', // départ en courses annoncé (CLE_PRESENCE de presenceCourses)
   'PEARL_DRIVER_MODE',
   'PEARL_DRIVER_EARNINGS',
   'PEARL_DRIVER_COUNTRY',
