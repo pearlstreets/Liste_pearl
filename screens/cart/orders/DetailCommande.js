@@ -66,7 +66,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
         <SafeAreaView style={profStyles.modalScreen} edges={[]}>
           <ZoneFermer glisser={haut.glisser} label={t('common.close')} style={haut.zoneStyle} />
           <View style={[profStyles.modalHeader, { paddingTop: haut.paddingTopEntete }]}>
-            <TouchableOpacity onPress={() => setDetailOrder(null)} style={profStyles.modalBack}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.back', 'Retour')} onPress={() => setDetailOrder(null)} style={profStyles.modalBack}>
               <Ionicons name="arrow-back" size={20} color={THEME.ink} />
             </TouchableOpacity>
             <Text style={profStyles.modalTitle}>
@@ -185,7 +185,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                       </Text>
                       <View style={{ flexDirection: 'row', gap: 8 }}>
                         {[1, 2, 3, 4, 5].map(v => (
-                          <TouchableOpacity key={v} activeOpacity={0.8} disabled={rated > 0} onPress={() => submitRating(detailOrder.id, v)}>
+                          <TouchableOpacity accessibilityRole="button" accessibilityLabel={`${v} / 5`} hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }} key={v} activeOpacity={0.8} disabled={rated > 0} onPress={() => submitRating(detailOrder.id, v)}>
                             <Ionicons name={v <= rated ? 'star' : 'star-outline'} size={28} color={v <= rated ? '#F5A623' : MARCHE.caseVide} />
                           </TouchableOpacity>
                         ))}
@@ -420,7 +420,7 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                 }} style={profStyles.selectAllPill}>
                   <Text style={profStyles.selectAllTxt}>{reorderItems.every(it => it.selected) ? t('listScreen.deselectAll') : t('listScreen.selectAll')}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={() => setReorderVisible(false)} style={profStyles.closeBtn}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={() => setReorderVisible(false)} style={profStyles.closeBtn}>
                   <Ionicons name="close" size={18} color={THEME.muted} />
                 </TouchableOpacity>
               </View>
