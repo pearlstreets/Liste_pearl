@@ -1,6 +1,6 @@
 // Feuille « Qui souhaitez-vous suivre ? » : une personne adulte du foyer (son prénom est demandé s'il manque),
 // ou une nouvelle personne créée avec son prénom. Le prénom est obligatoire pour suivre une personne.
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import {
   Animated,
   Modal,
@@ -10,7 +10,6 @@ import {
   TouchableOpacity,
   ScrollView,
   KeyboardAvoidingView,
-  Keyboard,
   Platform,
   StyleSheet,
 } from 'react-native';
@@ -29,6 +28,7 @@ import { creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../../ui/GlisserPourFermer';
 import useKeyboardLift from '../useKeyboardLift';
+import { useClavierOuvert, VueClavier } from '../../../utils/suivreClavier';
 
 export default function AjoutPersonne({ p, onClose }) {
   const t = useT();
@@ -38,20 +38,7 @@ export default function AjoutPersonne({ p, onClose }) {
   const racine = useRef(null);
   const leveeClavier = useKeyboardLift(racine, Platform.OS === 'android');
   // Clavier ouvert : il couvre déjà la barre du bas, la feuille ne garde que sa marge intérieure.
-  const [clavierOuvert, setClavierOuvert] = useState(false);
-  useEffect(() => {
-    const ios = Platform.OS === 'ios';
-    const ouvre = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', () =>
-      setClavierOuvert(true)
-    );
-    const ferme = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () =>
-      setClavierOuvert(false)
-    );
-    return () => {
-      ouvre.remove();
-      ferme.remove();
-    };
-  }, []);
+  const clavierOuvert = useClavierOuvert();
   // 'liste' : choix de la personne ; 'prenom' : saisie du prénom (membre sans prénom ou nouvelle personne).
   const [etape, setEtape] = useState('liste');
   const [cible, setCible] = useState(null); // membre sans prénom, ou null pour une nouvelle personne
@@ -164,7 +151,6 @@ export default function AjoutPersonne({ p, onClose }) {
           <Animated.View
             style={[
               s.feuille,
-              { paddingBottom: clavierOuvert ? 20 : Math.max(insets.bottom, 12) + 20 },
               glisser.style,
             ]}
           >
@@ -251,6 +237,7 @@ export default function AjoutPersonne({ p, onClose }) {
                 style={{ marginTop: 12 }}
               />
             ) : null}
+            <VueClavier propriete="height" valeur={clavierOuvert ? 20 : Math.max(insets.bottom, 12) + 20} />
           </Animated.View>
         </KeyboardAvoidingView>
       </View>

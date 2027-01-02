@@ -15,6 +15,7 @@ const vibrerCoche = (dejaBarre, son) => {
 import { View, Text, TouchableOpacity, Keyboard, Pressable, Alert, ActivityIndicator, Platform, KeyboardAvoidingView, StyleSheet, Animated } from "react-native";
 import { useGlisserPourFermer, ZoneFermer } from "../../components/ui/GlisserPourFermer";
 import Modal from '../../components/DeuxEcrans';
+import { useClavierOuvert, VueClavier } from "../../utils/suivreClavier";
 import { useFenetreLibre } from '../../lib/useFenetreLibre';
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import ReorderableList from "react-native-reorderable-list";
@@ -178,13 +179,7 @@ export default function ListScreen() {
   const listeRef = React.useRef(null);
   const aMontrerRef = React.useRef(null);
   // Clavier ouvert : le bouton flottant « Comparer ma liste » est masqué pendant la saisie.
-  const [clavierOuvert, setClavierOuvert] = useState(false);
-  useEffect(() => {
-    const ios = Platform.OS === 'ios';
-    const montre = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', () => setClavierOuvert(true));
-    const cache = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () => setClavierOuvert(false));
-    return () => { montre.remove(); cache.remove(); };
-  }, []);
+  const clavierOuvert = useClavierOuvert();
 
   const [editId, setEditId] = useState(null);
   const [editFocusQte, setEditFocusQte] = useState(false);
@@ -1948,6 +1943,7 @@ export default function ListScreen() {
   // Hauteur du bouton du bas (bottomWrap : 12 × 2 + bouton)
   // et du message « Annuler » : la dernière ligne n'est jamais cachée dessous.
   // Clavier ouvert (saisie d'un article) : le bouton flottant est masqué, il cacherait les lignes.
+  const barreBas = itemsToSend.length > 0;
   const barreBasVisible = itemsToSend.length > 0 && !clavierOuvert;
   const hauteurBarreBas = barreBasVisible ? 24 + TAILLES.bouton + 6 + (prixAffiche ? 26 : 0) : 0;
   const hauteurToast = annulation ? TAILLES.boutonPetit + 8 + 12 : 0;
@@ -2154,8 +2150,10 @@ export default function ListScreen() {
       <Toast visible={bandeauFini} message={t('listScreen.listeTerminee', 'Liste terminée, bien joué !')} />
 
       {/* Bouton du bas permanent : cochés s'il y en a, sinon tous les non barrés. */}
-      {barreBasVisible && (
-      <View style={lstyles.bottomWrap}>
+      {barreBas && (
+      <VueClavier propriete="opacity" valeur={barreBasVisible ? 1 : 0} style={lstyles.bottomWrap}
+        pointerEvents={barreBasVisible ? 'auto' : 'none'} accessibilityElementsHidden={!barreBasVisible}
+        importantForAccessibility={barreBasVisible ? 'auto' : 'no-hide-descendants'}>
         <TouchableOpacity activeOpacity={0.9} style={[lstyles.cta, rayonStyles.ctaGros]}
         accessibilityRole="button" accessibilityLabel={`${modeSelection ? t('listScreen.comparerSelection', 'Comparer la sélection') : t('listScreen.findExactProducts')} (${itemsToSend.length})`} accessibilityState={{ busy: comparaisonEnCours }} onPress={comparerListe}>
           {comparaisonEnCours ? <ActivityIndicator size="small" color={MARCHE.surAccent} /> : <Ionicons name="bag-check-outline" size={20} color={MARCHE.surAccent} />}
@@ -2167,11 +2165,11 @@ export default function ListScreen() {
             {t('listeAvancee.prixEstime', { prix: fmtPrice(prixAffiche.total) })}
           </Text>
         )}
-      </View>
+      </VueClavier>
       )}
 
       {annulation && (
-        <View style={[lstyles.toastAnnuler, { bottom: barreBasVisible ? hauteurBarreBas + 8 : 12 }]}
+        <VueClavier propriete="bottom" valeur={barreBasVisible ? hauteurBarreBas + 8 : 12} style={lstyles.toastAnnuler}
           accessibilityLiveRegion="polite">
           <Text style={lstyles.toastAnnulerTxt} numberOfLines={1}>
             {annulation.message || t('listScreen.supprimes', { count: annulation.retires.length, defaultValue_one: '{{count}} article supprimé', defaultValue_other: '{{count}} articles supprimés' })}
@@ -2179,7 +2177,7 @@ export default function ListScreen() {
           <TouchableOpacity onPress={annulerSuppression} activeOpacity={0.7} style={lstyles.toastAnnulerBtn} accessibilityRole="button">
             <Text style={lstyles.toastAnnulerBtnTxt} numberOfLines={1}>{t('listScreen.cancel')}</Text>
           </TouchableOpacity>
-        </View>
+        </VueClavier>
       )}
 
       {scanCodePossible && (scanCodeOuvert || scanDejaOuvert) && (

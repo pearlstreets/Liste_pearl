@@ -38,6 +38,7 @@ import { loadMenusSyncStatus } from '../../services/menusSync';
 import useT from './useT';
 import { FiltresRonds, FILTRES_VIDES, passeFiltres } from './RondMode';
 import useKeyboardLift from './useKeyboardLift';
+import { VueClavier } from '../../utils/suivreClavier';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { useGlisserPourFermer, ZoneFermer } from '../ui/GlisserPourFermer';
@@ -54,19 +55,16 @@ export function Sheet({ onClose, children, label, entete }) {
   // Toucher le haut de la feuille ou la glisser vers le bas la ferme (même geste partout).
   const glisser = useGlisserPourFermer(onClose);
   return (
-    <View
-      ref={box}
-      style={[s.overlay, lift > 0 && { paddingBottom: lift, paddingTop: 48 }]}
-      pointerEvents="box-none"
-    >
+    <VueClavier ref={box} propriete="paddingBottom" valeur={lift} style={s.overlay} pointerEvents="box-none">
       <Pressable style={s.backdrop} onPress={onClose} accessibilityLabel={label} />
+      <VueClavier propriete="height" valeur={lift > 0 ? 48 : 0} pointerEvents="none" />
       <Animated.View style={[s.sheet, glisser.style]}>
         <ZoneFermer glisser={glisser} label={label} poigneeStyle={s.grab} style={s.zoneFermer} />
         {/* `entete` : glisser le titre vers le bas ferme aussi la feuille (un toucher ne fait rien). */}
         {entete ? <View {...glisser.handlersGlisse}>{entete}</View> : null}
         {children}
       </Animated.View>
-    </View>
+    </VueClavier>
   );
 }
 
