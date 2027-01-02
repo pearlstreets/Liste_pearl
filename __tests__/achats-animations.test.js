@@ -19,7 +19,8 @@ test('pourboire et note : bandeau dans la fenêtre du détail, échecs en alerte
   // Détail fermé avant la réponse : la réussite reste dite, en alerte.
   expect(bloc.match(/'\), orderId\);/g)).toHaveLength(2);
   expect(src).toContain('if (detailIdRef.current !== orderId) { Alert.alert(texte); return; }');
-  expect(bloc.match(/tipFailed/g)).toHaveLength(2);
+  expect(bloc.match(/tipFailed/g)).toHaveLength(1);
+  expect(bloc.match(/pourboireIncertain/g)).toHaveLength(1);
   expect(bloc.match(/rating\.failed/g)).toHaveLength(2);
   const detail = lire('screens/cart/orders/DetailCommande.js');
   const fenetre = detail.slice(detail.indexOf('visible={!!detailOrder}'), detail.indexOf('</Modal>'));

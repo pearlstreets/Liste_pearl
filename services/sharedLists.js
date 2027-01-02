@@ -13,6 +13,8 @@ export const syncMyList = (items, title = '', baseVersion) =>
     title,
     // Cette app connaît `assigne` (article confié) : le serveur prend sa valeur telle quelle.
     gere_assigne: true,
+    // De même pour `precision` : absente, elle a été retirée ici.
+    gere_precision: true,
     ...(typeof baseVersion === 'number' && Number.isFinite(baseVersion) ? { base_version: baseVersion } : {}),
   });
 
@@ -40,13 +42,18 @@ export const respondRequest = (requestId, action) =>
 export const revokeShare = (identifier) =>
   apiPost('/users/list-share/revoke/', { identifier });
 
+// Quitter la liste reçue de `ownerId` (ses listes nommées partent avec). -> { ok, status, data } ; 404 : serveur plus ancien.
+export const quitterListe = (ownerId) =>
+  apiJsonWithStatus('POST', '/users/list-share/leave/', { owner_id: ownerId });
+
 // Les listes que d'autres m'autorisent à consulter. Serveur récent : chaque liste porte
 // version et can_edit (true si le partage est accepté) ; sans can_edit, lecture seule.
 export const getSharedWithMe = () => apiGet('/users/list-share/shared-with-me/');
 
 // Modifier la liste partagée par `ownerId` (can_edit). ops (50 au plus) :
-// { op:'add', item:{ name, qty, unit } } | { op:'toggle', name, crossed } | { op:'remove', name }
-// | { op:'qty', name, qty } | { op:'assign', name, to: id|null } (seulement si la liste porte `members`) ; articles identifiés par leur nom normalisé.
+// { op:'add', item:{ name, qty, unit, precision? } } | { op:'toggle', name, crossed } | { op:'remove', name }
+// | { op:'qty', name, qty } | { op:'assign', name, to: id|null } (seulement si la liste porte `members`)
+// | { op:'precision', name, precision: texte ou '', unit? } (seulement si la liste porte `precisions: true`) ; articles identifiés par leur nom normalisé.
 // -> { ok, status, data } (data : { status, data:{ items, version } } ; 403 : plus de partage).
 export const editSharedList = (ownerId, ops) =>
   apiJsonWithStatus('POST', '/users/list-share/edit/', { owner_id: ownerId, ops });

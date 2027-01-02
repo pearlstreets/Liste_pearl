@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, searchUsers, getGrantedShares, getPublicProfile, editSharedList, partagerListeNommee } from "../../services/sharedLists";
+import { getSharedWithMe, syncMyList, getMyList, sendShareRequest, revokeShare, searchUsers, getGrantedShares, getPublicProfile, editSharedList, partagerListeNommee, quitterListe } from "../../services/sharedLists";
 import { getTokens } from "../../services/api";
 import { useTranslation } from 'react-i18next';
 import { DeviceEventEmitter, AppState, InteractionManager } from 'react-native';
@@ -22,12 +22,12 @@ import ReorderableList from "react-native-reorderable-list";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { loadListItems, loadSyncBase, saveSyncBase, creerPersistanceDifferee, persistActiveItems, loadHistorique, saveHistorique } from "../../lib/listStore";
+import { loadListItems, loadSyncBase, saveSyncBase, fusionnerMaListeHorsEcran, creerPersistanceDifferee, persistActiveItems, loadHistorique, saveHistorique } from "../../lib/listStore";
 import { openCamera } from "../../utils/openCamera";
 import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
 import { parseMulti } from "../../lib/parseMulti";
-import { fusionnerArticles, fusionnerSynchro, memeContenuListe, majusculeInitiale } from "../../lib/fusionListe";
+import { fusionnerArticles, fusionnerSynchro, memeContenuListe, majusculeInitiale, precisionPropre } from "../../lib/fusionListe";
 import { reconcilierListes, restaurerListe } from "../../lib/listesCompte";
 import { onMenusRemoteChange } from "../../services/menusRemoteRegistre";
 import { flushMenusSync } from "../../services/menusSync";
@@ -37,7 +37,7 @@ import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { DragWrap } from "../../components/commun/DragWrap";
 import { KEY_ITEMS, KEY_LISTS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED } from "../../lib/constants";
-import { EVENEMENT_PARTAGE, EVENEMENT_LISTE_CONFIEE, prendrePartageAOuvrir, listeConfieeAOuvrir, oublierListeConfiee } from "../../services/pushToucher";
+import { EVENEMENT_PARTAGE, EVENEMENT_LISTE_CONFIEE, prendrePartageAOuvrir, listeConfieeAOuvrir, listeNommeeAOuvrir, oublierListeConfiee } from "../../services/pushToucher";
 import { useDemandesPartage } from "./DemandesPartage";
 import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER } from '../../app/onglets';
 import SqueletteListe from "../../components/ui/squelettes/SqueletteListe";
@@ -91,6 +91,7 @@ import {
   creerRayonSecours, RAYON_ESSENTIELS, indexArticle, renommerArticle, achetesVisibles, texteListe,
   cleAjout, lotAjouts, listesRecues, origineListeRecue, articlesAComparer,
   opsAjout, reappliquerFile,
+  preciser, partagePrecisable, opsArticleRecu,
 } from "./logiqueListe";
 import { noterArticleListe } from '../../services/ecransUsage';
 
@@ -192,6 +193,8 @@ export default function ListScreen() {
   const [editText, setEditText] = useState("");
   // Quantité et unité à l'ouverture : « Annuler » les remet (elles changent en direct).
   const editOrigRef = React.useRef(null);
+  // Précision en cours de saisie (feuille d'un article, ma liste ou liste reçue) : écrite par Enregistrer.
+  const editPrecisionRef = React.useRef('');
 
   // Scan : lecture de la photo en cours, puis articles trouvés (null = feuille fermée).
   const [scanBusy, setScanBusy] = useState(false);
@@ -489,8 +492,11 @@ export default function ListScreen() {
       switchOwnListRef.current(DEFAULT_LIST_ID);
       return;
     }
-    const l = (recuesRef.current || []).find(x => x && x.owner && String(x.owner.id) === owner);
-    if (!l) return;
+    const recue = (recuesRef.current || []).find(x => x && x.owner && String(x.owner.id) === owner);
+    if (!recue) return;
+    // Article ajouté dans une liste nommée : celle-là s'ouvre, sinon la « Ma liste » de la personne.
+    const nommee = listeNommeeAOuvrir();
+    const l = (nommee && listesRecues([recue]).find(x => x.share_id === `${recue.share_id}:${nommee}`)) || recue;
     oublierListeConfiee();
     // Feuille d'un article de la liste quittée : fermée, elle agirait sur la mauvaise liste.
     if (String(viewingShareIdRef.current) !== String(l.share_id) && ['edition', 'confier'].includes(feuilleActiveRef.current)) fermerFeuille();
@@ -501,10 +507,14 @@ export default function ListScreen() {
     const sub = DeviceEventEmitter.addListener(EVENEMENT_LISTE_CONFIEE, () => {
       ouvrirListeConfiee();
       // Liste rejointe à l'instant, pas encore connue ici : relue tout de suite.
-      if (listeConfieeAOuvrir() != null) rafraichirPartages();
+      if (listeConfieeAOuvrir() != null) {
+        rafraichirPartages();
+        // Première personne qui accepte : je ne sais pas encore que cette liste est la mienne.
+        if (monId == null) getMyList().then(noterMembres).catch(() => {});
+      }
     });
     return () => sub.remove();
-  }, [ouvrirListeConfiee, rafraichirPartages]);
+  }, [ouvrirListeConfiee, rafraichirPartages, monId, noterMembres]);
 
   // Fenêtre « Partage de listes » refermée : une liste acceptée apparaît tout de suite.
   const demandesOuvertes = partage.shareRequestsVisible;
@@ -626,7 +636,17 @@ export default function ListScreen() {
         if (!env || env.status === false) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; }
         noterMaVersion(env);
       }
+      // Autre liste ouverte pendant l'envoi : le résultat va dans la copie de « Ma liste », AVANT la
+      // base (sinon la synchro suivante supprimerait du serveur les ajouts d'un proche).
+      const ecrireHorsEcran = async () => {
+        if (persistanceRef.current.enAttente() === DEFAULT_LIST_ID) await persistanceRef.current.vider();
+        return fusionnerMaListeHorsEcran(instantane, fusion);
+      };
+      const horsEcran = activeListIdRef.current !== DEFAULT_LIST_ID;
+      if (horsEcran && !(await ecrireHorsEcran())) return;
       await saveSyncBase(fusion, base);
+      // Liste changée pendant l'écriture de la base.
+      if (!horsEcran && activeListIdRef.current !== DEFAULT_LIST_ID) await ecrireHorsEcran();
       setEtatSynchro('ok');
       effacerSynchroEnAttente();
       appliquerFusion(instantane, fusion);
@@ -1340,7 +1360,7 @@ export default function ListScreen() {
       restaurer: () => {
         if (String(viewingShareIdRef.current) !== shareId) return;
         envoyerOpsPartage([
-          { op: 'add', item: { name: item.name, qty: Number(item.qty) || 1, unit: item.unit || 'u' } },
+          { op: 'add', item: { name: item.name, qty: Number(item.qty) || 1, unit: item.unit || 'u', ...(item.precision && partagePrecisable(liste) ? { precision: precisionPropre(item.precision) } : {}) } },
           ...(item.crossed ? [{ op: 'toggle', name: item.name, crossed: true }] : []),
           ...(item.assigne != null && liste.members ? [{ op: 'assign', name: item.name, unit: item.unit || 'u', to: item.assigne }] : []),
         ], liste);
@@ -1357,13 +1377,14 @@ export default function ListScreen() {
   const personneDe = (item) => (item.assigne == null ? undefined : personnes.find(m => m.id === item.assigne));
   const libelleConfie = (m) => (m ? (m.id === moi ? t('listeDirect.confieAMoi') : t('listeDirect.confieA', { nom: nomPersonne(m) })) : undefined);
   const confierArticle = (id, qui) => setItems(prev => prev.map(it => (it && it.id === id && (it.assigne ?? null) !== qui ? confier(it, qui) : it)));
-  // Liste reçue : l'appui sur le nom d'un article ouvre « Qui s'en occupe ? ».
+  // Liste reçue : l'appui sur le nom d'un article ouvre « Qui s'en occupe ? », avec la précision si le serveur la connaît.
+  const precisable = partageEditable && partagePrecisable(activeShared);
   const [aConfier, setAConfier] = useState(null);
-  const ouvrirConfier = React.useCallback((it) => { if (it) { setAConfier(it); setFeuilleActive('confier'); } }, []);
+  const ouvrirConfier = React.useCallback((it) => { if (it) { editPrecisionRef.current = precisionPropre(it.precision); setAConfier(it); setFeuilleActive('confier'); } }, []);
   // Liste retirée ou quittée pendant le choix : feuille fermée.
   useEffect(() => {
-    if (feuilleActive === 'confier' && (!partageEditable || personnes.length === 0)) setFeuilleActive(null);
-  }, [feuilleActive, partageEditable, personnes]);
+    if (feuilleActive === 'confier' && (!partageEditable || (personnes.length === 0 && !precisable))) setFeuilleActive(null);
+  }, [feuilleActive, partageEditable, personnes, precisable]);
 
   // Les articles barrés descendent TOUJOURS en bas de liste, sans perdre leur
   // ordre relatif (tri stable) ni celui des articles restants. L'ordre manuel
@@ -1594,7 +1615,8 @@ export default function ListScreen() {
   const openEdit = React.useCallback((it, focusQte) => {
     if (!it) return;
     editTouchesRef.current = new Set();
-    editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit, assigne: it.assigne ?? null };
+    editOrigRef.current = { id: it.id, qty: it.qty, unit: it.unit, assigne: it.assigne ?? null, precision: precisionPropre(it.precision) };
+    editPrecisionRef.current = precisionPropre(it.precision);
     setEditId(it.id); setEditText(nomAffiche(it, langueListe)); setEditFocusQte(!!focusQte); setFeuilleActive('edition');
   }, [langueListe]);
   const closeEdit = () => { setFeuilleActive(null); setEditText(""); };
@@ -1610,6 +1632,10 @@ export default function ListScreen() {
     closeEdit();
   };
   const saveEdit = () => {
+    // Précision changée dans la feuille seulement : celle écrite entre-temps par une autre personne est gardée.
+    const precision = precisionPropre(editPrecisionRef.current);
+    if (editOrigRef.current && precision !== editOrigRef.current.precision)
+      setItems(prev => prev.map(it => (it && it.id === editId ? preciser(it, precision) : it)));
     if (!editText.trim()) { closeEdit(); return; }
     // Nom laissé tel qu'affiché : le nom enregistré (peut-être dans une autre langue) est gardé.
     const inchange = editItem && editText.trim() === nomAffiche(editItem, langueListe);
@@ -1664,6 +1690,24 @@ export default function ListScreen() {
 
   const switchOwnListRef = React.useRef(switchOwnList);
   switchOwnListRef.current = switchOwnList;
+
+  // Liste reçue quittée (confirmé dans la feuille) : retirée ici seulement quand le serveur l'a fait.
+  const quitterRecue = async (l) => {
+    const shareId = String(l.share_id);
+    let r = null;
+    try { r = await quitterListe(l.owner.id); } catch {}
+    if (!r || !r.ok || (r.data && r.data.status === false)) {
+      Alert.alert(t('listScreen.shareFailedTitle'), t('listScreen.shareActionFailed'));
+      return;
+    }
+    numeroOpsRef.current += 1; // une lecture partie avant ne la fait pas revenir
+    const sans = (lists) => lists.filter(x => String(x.share_id) !== shareId);
+    garderRecues(sans(recuesRef.current || []));
+    const vue = viewingShareIdRef.current;
+    // Ouverte (elle ou une de ses listes nommées) : retour à « Ma liste ».
+    if (vue != null && (String(vue) === shareId || String(vue).startsWith(`${shareId}:`))) switchOwnListRef.current(DEFAULT_LIST_ID);
+    setSharedLists(sans);
+  };
 
   // Création via modale custom (cross-platform iOS + Android — Alert.prompt est iOS-only).
   const createList = () => {
@@ -1892,7 +1936,7 @@ export default function ListScreen() {
       return (
         <LigneGlissable barre={!!item.crossed} onCocher={() => basculerPartage(item)} onSupprimer={() => supprimerPartage(item)} {...libellesGlisser}>
           <LigneArticle item={item} confie={confie} libelleConfie={libelleConfie(confie)}
-            onOpenEdit={personnes.length > 0 ? ouvrirConfier : undefined} libelleNom={t('listeDirect.qui')} readOnly={false} modeSelection={false} selectionne={false}
+            onOpenEdit={personnes.length > 0 || precisable ? ouvrirConfier : undefined} libelleNom={precisable ? undefined : t('listeDirect.qui')} readOnly={false} modeSelection={false} selectionne={false}
             t={t} langue={langueListe} tMenus={tMenus} optsPaquet={optsPaquet}
             onToggleCrossed={(id, it) => { vibrerCoche(!!it.crossed, basculerPartage(it)); }} onQte={(it, sens) => changerQtePartage(it, quantiteApres(it, sens))} />
         </LigneGlissable>
@@ -2062,7 +2106,7 @@ export default function ListScreen() {
       return (
         <FeuilleListes t={t} mode={f} onFermer={fermerFeuille} myLists={myLists} readOnly={readOnly} activeListId={activeListId}
           switchOwnList={switchOwnList} renameList={renameList} deleteList={deleteList} createList={createList} sharedLists={toutesRecues}
-          viewingShareId={viewingShareId} onVoirPartagee={(id) => { setViewingShareId(id); fermerFeuille(); }}
+          viewingShareId={viewingShareId} onVoirPartagee={(id) => { setViewingShareId(id); fermerFeuille(); }} onQuitter={quitterRecue}
           createInputRef={createInputRef} setNewListName={setNewListName} newListName={newListName} confirmCreateList={confirmCreateList}
           renameInputRef={renameInputRef} renameName={renameName} setRenameName={setRenameName} confirmRenameList={confirmRenameList} />
       );
@@ -2084,7 +2128,7 @@ export default function ListScreen() {
     if (f === 'edition') {
       return (
         <FeuilleEdition t={t} item={editItem} focusQuantite={editFocusQte} editText={editText} setEditText={setEditText} editInputRef={editInputRef}
-          closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem}
+          closeEdit={annulerEdit} saveEdit={saveEdit} deleteEditedItem={deleteEditedItem} precisionRef={editPrecisionRef}
           onMinus={noterTouche('qty', onMinus, it => (it.qty || 1) > 1)} onPlus={noterTouche('qty', onPlus, () => true)} setQty={noterTouche('qty', setQty, (it, id, q) => q !== (it.qty || 1))} setUnit={noterTouche('unit', setUnit, (it, id, u) => u !== (it.unit || 'u'))}
           dicteePossible={dicteePossible} langue={langueListe} personnes={personnes} moi={moi} onConfier={noterTouche('assigne', confierArticle, (it, id, qui) => qui !== (it.assigne ?? null))} />
       );
@@ -2092,13 +2136,16 @@ export default function ListScreen() {
     if (f === 'confier' && aConfier) {
       const actuel = sourceItems.find(it => it && aConfier.id != null && it.id === aConfier.id)
         || sourceItems.find(it => it && nomNormalise(it.name) === nomNormalise(aConfier.name)) || aConfier;
+      // Précision comparée à celle d'ouverture : celle écrite entre-temps par une autre personne est gardée.
+      const enregistrer = (qui) => {
+        const change = precisionPropre(editPrecisionRef.current) !== precisionPropre(aConfier.precision);
+        envoyerOpsPartage(opsArticleRecu(actuel, activeShared, { precision: change ? editPrecisionRef.current : undefined, qui }));
+        fermerFeuille();
+      };
       return (
         <FeuilleConfier t={t} nom={nomAffiche(aConfier, langueListe)} personnes={personnes} moi={moi} choisie={actuel.assigne ?? null}
           onFermer={fermerFeuille}
-          onChoisir={(qui) => {
-            if ((actuel.assigne ?? null) !== qui) envoyerOpsPartage([{ op: 'assign', name: actuel.name, unit: actuel.unit || 'u', to: qui }]);
-            fermerFeuille();
-          }} />
+          precisionRef={precisable ? editPrecisionRef : undefined} onEnregistrer={() => enregistrer()} onChoisir={enregistrer} />
       );
     }
     if (f === 'choixScan') {

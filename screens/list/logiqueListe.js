@@ -4,7 +4,7 @@
 // Aucune dépendance React : testées dans __tests__/liste-avancee.test.js et list-logique.test.js.
 import { normaliserTexte, grouperParRayon } from '../../lib/rayons';
 import { matchProduct } from '../../lib/matchProduct';
-import { fusionnerSynchro, majusculeInitiale, nomComparable } from '../../lib/fusionListe';
+import { fusionnerSynchro, majusculeInitiale, nomComparable, precisionPropre, avecPrecisionDe } from '../../lib/fusionListe';
 import { champsCorrespondance, nomAffiche } from '../../lib/nomArticle';
 import { idListeRecue } from '../../lib/provenanceAchat';
 import { LIEN_PEARL_LIST } from '../../lib/menus/partage';
@@ -336,11 +336,11 @@ export function fusionConflit(local, serveur, avant) {
     if (!s || pris.has(k)) return l;
     pris.add(k);
     if (quandBarre(s) > quandBarre(l)) {
-      const r = { ...l, crossed: !!s.crossed, crossedAt: s.crossedAt };
+      const r = { ...avecPrecisionDe(l, s), crossed: !!s.crossed, crossedAt: s.crossedAt };
       if (r.crossed) r.selected = false;
       return r;
     }
-    return l;
+    return avecPrecisionDe(l, s);
   });
   const dansLocal = new Set(L.map((l) => nomNormalise(l.name)));
   S.forEach((s) => {
@@ -377,6 +377,26 @@ export const MAX_OPS = 50;
 export function confier(item, qui) {
   const { assigne: _avant, ...reste } = item;
   return qui == null ? reste : { ...reste, assigne: qui };
+}
+
+/** L'article avec cette précision (« demi-écrémé »), ou sans (texte vide). Le nom n'est jamais touché. */
+export function preciser(item, texte) {
+  const { precision: _avant, ...reste } = item;
+  const precision = precisionPropre(texte);
+  return precision ? { ...reste, precision } : reste;
+}
+
+/** Précision d'une liste reçue : seulement si le serveur la connaît (`precisions`), sinon il refuserait tout l'envoi. */
+export const partagePrecisable = (l) => partageModifiable(l) && l.precisions === true;
+
+/** Opérations de la feuille d'un article d'une liste reçue : seulement ce qui a changé. */
+export function opsArticleRecu(item, liste, { precision, qui }) {
+  const cible = { name: item.name, unit: item.unit || 'u' };
+  const ops = [];
+  if (precision !== undefined && partagePrecisable(liste) && precisionPropre(precision) !== precisionPropre(item.precision))
+    ops.push({ op: 'precision', ...cible, precision: precisionPropre(precision) });
+  if (qui !== undefined && (item.assigne ?? null) !== qui) ops.push({ op: 'assign', ...cible, to: qui });
+  return ops;
 }
 
 /** Personnes à qui un article peut être confié ; vide si le serveur ne le permet pas ou s'il n'y a que moi. */
@@ -442,19 +462,19 @@ export function appliquerOps(items, ops, maintenant = Date.now()) {
       if (trouver(o.item.name) >= 0)
         out = out.map((it) => {
           if (nomNormalise(it.name) !== nom) return it;
-          const maj = { ...it, qty, unit, crossed: false };
+          const maj = { ...(o.item.precision ? preciser(it, o.item.precision) : it), qty, unit, crossed: false };
           // Acheté puis remis : nouvel achat, plus confié à la personne de la fois d'avant.
           return it.crossed ? confier({ ...maj, selected: true, crossedAt: maintenant }, null) : maj;
         });
       else
-        out.push({
+        out.push(preciser({
           id: 'p_' + maintenant.toString(36) + Math.random().toString(36).slice(2, 6),
           name: String(o.item.name).trim(),
           qty,
           unit,
           crossed: false,
           selected: true,
-        });
+        }, o.item.precision));
     } else if (o.op === 'toggle') {
       const i = trouver(o.name);
       if (i >= 0)
@@ -470,12 +490,12 @@ export function appliquerOps(items, ops, maintenant = Date.now()) {
     } else if (o.op === 'qty') {
       const i = trouver(o.name);
       if (i >= 0) out[i] = { ...out[i], qty: Math.max(1, Number(o.qty) || 1) };
-    } else if (o.op === 'assign') {
-      // Même nom dans deux unités : `unit` les départage ; sans elle, confiés ensemble, comme le serveur.
+    } else if (o.op === 'assign' || o.op === 'precision') {
+      // Même nom dans deux unités : `unit` les départage ; sans elle, changés ensemble, comme le serveur.
       const nom = nomNormalise(o.name);
       const memes = out.filter((it) => nomNormalise(it.name) === nom);
       const vises = o.unit != null && memes.length > 1 ? memes.filter((it) => (it.unit || 'u') === (o.unit || 'u')) : memes;
-      out = out.map((it) => (vises.includes(it) ? confier(it, o.to) : it));
+      out = out.map((it) => (!vises.includes(it) ? it : o.op === 'assign' ? confier(it, o.to) : preciser(it, o.precision)));
     }
   }
   return out;
@@ -654,7 +674,8 @@ export { LIEN_PEARL_LIST };
 export function texteListe(items, { titre = '', lien = LIEN_PEARL_LIST, langue } = {}) {
   const lignes = (Array.isArray(items) ? items : [])
     .filter((it) => estArticle(it) && !it.crossed && String(it.name || '').trim())
-    .map((it) => ['•', quantiteVisible(it), nomAffiche(it, langue).trim()].filter(Boolean).join(' '));
+    .map((it) => ['•', quantiteVisible(it), nomAffiche(it, langue).trim(), precisionPropre(it.precision) && `(${precisionPropre(it.precision)})`]
+      .filter(Boolean).join(' '));
   if (!lignes.length) return '';
   return [String(titre || '').trim(), lignes.join('\n'), lien ? `Pearl List : ${lien}` : '']
     .filter(Boolean)
@@ -714,7 +735,7 @@ export function indexArticle(donnees, nom) {
 /**
  * Renomme l'article `id` comme la saisie rapide : majuscule initiale, et si un AUTRE article
  * porte déjà ce nom (même unité, même état barré), les deux sont fusionnés en une ligne
- * (quantités additionnées, l'article renommé garde sa place). Nom vide : liste inchangée.
+ * (quantités additionnées, l'article renommé garde sa place et sa précision, sinon prend celle de l'autre). Nom vide : liste inchangée.
  * -> nouvelle liste
  */
 export function renommerArticle(items, id, nom) {
@@ -731,7 +752,7 @@ export function renommerArticle(items, id, nom) {
   if (j < 0) return liste.map((it, k) => (k === i ? renomme : it));
   const qte = (Number(renomme.qty) || 1) + (Number(liste[j].qty) || 1);
   return liste
-    .map((it, k) => (k === i ? { ...renomme, qty: qte } : it))
+    .map((it, k) => (k === i ? { ...avecPrecisionDe(renomme, liste[j]), qty: qte } : it))
     .filter((_, k) => k !== j);
 }
 

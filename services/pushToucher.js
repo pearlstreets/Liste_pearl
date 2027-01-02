@@ -31,6 +31,8 @@ const TYPES_LISTE = [
   'list_courses_fini',
   'list_courses_ajout',
   'list_invite_joined',
+  'list_item_added',
+  'list_share_accepted',
 ];
 const ROUTE_PARTAGE = 'partage';
 const KEY_ORDER_HISTORY = 'KEY_ORDER_HISTORY';
@@ -53,7 +55,7 @@ let _connecte = false;
 let _destination = null; // { route, client_order_id, external_order_id, at }
 let _commandeAOuvrir = null; // { route, client_order_id, external_order_id }
 let _partageAOuvrir = false;
-let _listeConfiee = null; // { owner, at }
+let _listeConfiee = null; // { owner, liste, at }
 let _recetteAOuvrir = null;
 const _vus = new Set();
 const _arrets = [];
@@ -148,7 +150,7 @@ export async function traiterReponse(reponse) {
       ? data.owner_id || data.list_owner_id
       : data.type === 'list_item_assigned' && data.list_owner_id;
     if (proprietaire) {
-      _listeConfiee = { owner: String(proprietaire), at: Date.now() };
+      _listeConfiee = { owner: String(proprietaire), liste: String(data.list_id || ''), at: Date.now() };
       const e = emetteur();
       if (e) e.emit(EVENEMENT_LISTE_CONFIEE);
     }
@@ -176,6 +178,10 @@ export async function traiterReponse(reponse) {
 export function listeConfieeAOuvrir() {
   if (_listeConfiee && Date.now() - _listeConfiee.at > DUREE_DESTINATION) _listeConfiee = null;
   return _listeConfiee ? _listeConfiee.owner : null;
+}
+/** Liste nommée visée dans les listes de cette personne (data.list_id), '' pour sa « Ma liste ». */
+export function listeNommeeAOuvrir() {
+  return (listeConfieeAOuvrir() != null && _listeConfiee.liste) || '';
 }
 export function oublierListeConfiee() {
   _listeConfiee = null;

@@ -238,6 +238,13 @@ describe('article confié dans une liste reçue', () => {
     expect(toucher.listeConfieeAOuvrir()).toBeNull();
   });
 
+  test('liste nommée visée gardée avec son propriétaire, vide sans list_id', async () => {
+    await toucher.traiterReponse(confie({ type: 'list_item_added', list_id: 'bbq' }));
+    expect([toucher.listeConfieeAOuvrir(), toucher.listeNommeeAOuvrir()]).toEqual(['42', 'bbq']);
+    toucher.oublierListeConfiee();
+    expect(toucher.listeNommeeAOuvrir()).toBe('');
+  });
+
   test('sans propriétaire ou autre notification : rien à ouvrir', async () => {
     await toucher.traiterReponse(confie({ list_owner_id: undefined }));
     expect(toucher.listeConfieeAOuvrir()).toBeNull();
@@ -431,7 +438,7 @@ describe('courses d’une liste partagée, invitation acceptée', () => {
 });
 
 describe('types réellement envoyés par le serveur (list_owner_id)', () => {
-  for (const type of ['list_courses_depart', 'list_courses_fini', 'list_courses_ajout', 'list_invite_joined']) {
+  for (const type of ['list_courses_depart', 'list_courses_fini', 'list_courses_ajout', 'list_invite_joined', 'list_item_added', 'list_share_accepted']) {
     test(`${type} : la liste de cette personne`, async () => {
       const data = { app: 'liste', screen: 'liste', type, list_owner_id: '34' };
       await toucher.traiterReponse(reponse({ identifier: `r-${type}`, content: { data } }));

@@ -7,7 +7,8 @@ import { getMarketplaceOrdersCompte, driveArrive, getDetailCommandeServeur, annu
 import { compteConnecte } from "../../../lib/panierServeur";
 import { fusionnerHistorique } from "../../../lib/historiqueServeur";
 import { lireDriveCommande, idInterneCommande, driveDetailCommande } from "../../../lib/drive";
-import { cancelDelivery, getDeliveryStatus, addDeliveryTip, reportDeliveryProblem, rateDelivery, DELIVERY_STATUS, getDeliveryStatusInfo } from "../../../services/delivery";
+import { cancelDelivery, getDeliveryStatus, reportDeliveryProblem, rateDelivery, DELIVERY_STATUS, getDeliveryStatusInfo } from "../../../services/delivery";
+import { envoyerPourboire, pourboireEnvoye } from "./pourboire";
 import { Alert, Platform, AppState, DeviceEventEmitter } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { livraisonsASuivre, retraitsASuivre } from "../parcours/logique";
@@ -277,40 +278,51 @@ export function useCommandes(t) {
     minuteurMerci.current = setTimeout(() => setMerci((m) => (m ? { ...m, visible: false } : m)), 1800);
   }, []);
   React.useEffect(() => () => { if (minuteurMerci.current) clearTimeout(minuteurMerci.current); setMerci(null); }, [detailId]);
-  // Clé d'idempotence par intention (commande + montant) : créée au premier
-  // appui et réutilisée tant que le résultat n'est pas connu (délai, réseau
-  // coupé), donc un nouvel appui ne peut pas débiter deux fois. Oubliée
-  // seulement après une réponse claire du serveur (succès ou refus).
-  const clesPourboire = React.useRef({});
+  // Pourboires passés (orderId -> total) : les boutons disparaissent, même si la relecture du statut rate
+  // ou après un redémarrage hors connexion.
+  const [pourboiresEnvoyes, setPourboiresEnvoyes] = React.useState({});
+  const noterPourboire = React.useCallback((orderId, total) => setPourboiresEnvoyes((p) => ({ ...p, [orderId]: total })), []);
+  React.useEffect(() => {
+    if (detailId == null) return undefined;
+    let vivant = true;
+    pourboireEnvoye(detailId).then((total) => { if (vivant && total > 0) noterPourboire(detailId, total); });
+    return () => { vivant = false; };
+  }, [detailId, noterPourboire]);
   const submitPostTip = React.useCallback(async (orderId, amount) => {
     setTipLoading(true);
-    const intention = `${orderId}-${amount}`;
-    if (!clesPourboire.current[intention]) clesPourboire.current[intention] = `tip-${intention}-${Date.now()}`;
-    const idemKey = clesPourboire.current[intention];
     try {
-      const res = await addDeliveryTip(orderId, amount, idemKey);
-      delete clesPourboire.current[intention];
-      if (res && res.status === 'success') {
-        const s = await getDeliveryStatus(orderId);
-        if (s && s.status) setDeliveryStatuses(avecStatut(orderId, s));
+      const r = await envoyerPourboire(orderId, amount);
+      if (r.etat === 'envoye') {
+        noterPourboire(orderId, r.total);
         remercier(t('commande.pourboireEnvoye', 'Pourboire envoyé'), orderId);
-      } else {
-        Alert.alert(t('cart.tip', 'Pourboire'), (res && res.message) || t('cart.tipFailed', 'Échec du pourboire.'));
+        // Reçu à jour : une relecture ratée n'annule pas le pourboire.
+        const s = await getDeliveryStatus(orderId).catch(() => null);
+        if (s && s.status) setDeliveryStatuses(avecStatut(orderId, s));
+      } else if (r.etat === 'inconnu') {
+        // Issue inconnue : seul le même montant est proposé, avec la même clé.
+        let lng = null;
+        try { lng = require('../../../i18n').default.language; } catch (_) {}
+        Alert.alert(
+          t('cart.tip', 'Pourboire'),
+          t('commande.pourboireIncertain', { montant: formatEuros(r.montant, lng) }),
+          [
+            { text: t('common.cancel', 'Annuler'), style: 'cancel' },
+            { text: t('common.reessayer', 'Réessayer'), onPress: () => submitPostTip(orderId, r.montant) },
+          ],
+        );
+      } else if (r.etat === 'refuse') {
+        Alert.alert(t('cart.tip', 'Pourboire'), t('cart.tipFailed', 'Échec du pourboire.'));
       }
-    } catch (e) {
-      // Refus clair (4xx) : rien n'a été débité, la clé est oubliée. Délai,
-      // réseau ou erreur serveur (5xx) : issue inconnue, la clé est gardée.
-      if (e && e.status >= 400 && e.status < 500) delete clesPourboire.current[intention];
-      Alert.alert(t('cart.tip', 'Pourboire'), t('cart.tipFailed', 'Échec du pourboire.'));
     } finally { setTipLoading(false); }
-  }, [t, remercier]);
+  }, [t, remercier, noterPourboire]);
 
   // Notation du livreur (post-livraison) + signalement de problème (type Uber Eats).
   const submitRating = React.useCallback(async (orderId, stars) => {
     try {
       const res = await rateDelivery(orderId, stars);
       if (res && (res.status === 'success' || res.status === true)) {
-        const s = await getDeliveryStatus(orderId);
+        // Note enregistrée : une relecture ratée n'est pas un échec.
+        const s = await getDeliveryStatus(orderId).catch(() => null);
         if (s && s.status) setDeliveryStatuses(avecStatut(orderId, s));
         remercier(t('commande.noteEnregistree', 'Merci, votre note est enregistrée'), orderId);
       } else {
@@ -552,6 +564,10 @@ export function useCommandes(t) {
       return getDeliveryStatusInfo(order.deliveryStatus, t);
     }
 
+    // Commande connue du serveur mais statut pas encore lu (hors connexion, ouverture à froid) : payée, rien de
+    // plus. Jamais « Prête » ni « Retirée » d'après l'heure.
+    if (mids.length > 0) return { step: 0, label: t('orderStatus.confirmed'), color: C_OK(), icon: 'checkmark-circle' };
+
     // Simulated status based on time elapsed (collect mode or no delivery tracking)
     const elapsed = Date.now() - (order.id || Date.parse(order.date) || 0);
     const minutes = elapsed / 60000;
@@ -562,5 +578,5 @@ export function useCommandes(t) {
     if (minutes < 45) return { step: 3, label: isCollect ? t('orderStatus.waitingPickup') : t('orderStatus.almostThere'), color: C_PROCHE(), icon: isCollect ? 'walk' : 'location' };
     return { step: 4, label: isCollect ? t('orderStatus.collected') : t('orderStatus.delivered'), color: C_OK(), icon: 'checkmark-done' };
   };
-  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, commandesChargees, lectureEchouee, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, merci, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, arrivee, signalerArrivee };
+  return { orders, setOrders, allOrdersVisible, setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, marketplaceStatuses, setMarketplaceStatuses, loadOrders, commandesChargees, lectureEchouee, deliveryStatuses, setDeliveryStatuses, tipLoading, setTipLoading, merci, pourboiresEnvoyes, submitPostTip, submitRating, submitReport, annulation, setAnnulation, majCommandeLocale, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, arrivee, signalerArrivee };
 }
