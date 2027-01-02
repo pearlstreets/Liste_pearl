@@ -9642,6 +9642,7 @@
     "panierAJourTexte": "Prüfen Sie Ihre Artikel und die Summe und bestätigen Sie dann.",
     "enregistree": "Bestellung gespeichert",
     "pourboireEnvoye": "Trinkgeld gesendet",
+    "pourboireIncertain": "Wir wissen noch nicht, ob Ihr Trinkgeld von {{montant}} angekommen ist. Versuchen Sie es erneut: Es wird nicht doppelt abgebucht.",
     "noteEnregistree": "Danke, Ihre Bewertung ist gespeichert",
     "prevenirQuestion": "Möchten Sie erfahren, wann Ihre Bestellung bereit ist?",
     "mePrevenir": "Benachrichtigen",

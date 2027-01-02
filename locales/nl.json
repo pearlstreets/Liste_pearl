@@ -9642,6 +9642,7 @@
     "panierAJourTexte": "Controleer uw artikelen en het totaal en bevestig daarna.",
     "enregistree": "Bestelling opgeslagen",
     "pourboireEnvoye": "Fooi verzonden",
+    "pourboireIncertain": "We weten nog niet of je fooi van {{montant}} is gelukt. Probeer het opnieuw: er wordt niet twee keer afgeschreven.",
     "noteEnregistree": "Bedankt, uw beoordeling is opgeslagen",
     "prevenirQuestion": "Wilt u weten wanneer uw bestelling klaar is?",
     "mePrevenir": "Houd mij op de hoogte",
