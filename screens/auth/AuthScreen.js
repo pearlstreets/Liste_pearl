@@ -199,7 +199,8 @@ export default function AuthScreen({ onLogin, onClose, retourRef }) {
 
   const connexionSocialeFinie = async (r) => {
     if (r.nouveau) { noterEtape('inscription_commencee'); noterEtape('inscription_finie'); }
-    try { await AsyncStorage.setItem(KEY_RESTER_CONNECTE, resterConnecte ? 'true' : 'false'); } catch (_) {}
+    // Case absente avec ces boutons : un ancien « non » ne doit pas fermer cette nouvelle session.
+    try { await AsyncStorage.setItem(KEY_RESTER_CONNECTE, 'true'); } catch (_) {}
     onLogin();
   };
 
@@ -251,6 +252,8 @@ export default function AuthScreen({ onLogin, onClose, retourRef }) {
       if (fini) return;
       fini = true;
       noterEtape('inscription_finie');
+      // Case absente à l'inscription : un ancien « non » ne doit pas fermer cette nouvelle session.
+      try { await AsyncStorage.setItem(KEY_RESTER_CONNECTE, 'true'); } catch (_) {}
       setLoading(false); setError(''); onLogin();
     };
     let apiPromise;
