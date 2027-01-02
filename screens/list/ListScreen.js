@@ -37,7 +37,7 @@ import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { DragWrap } from "../../components/commun/DragWrap";
 import { KEY_ITEMS, KEY_LISTS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED } from "../../lib/constants";
-import { EVENEMENT_PARTAGE, EVENEMENT_LISTE_CONFIEE, prendrePartageAOuvrir, listeConfieeAOuvrir, oublierListeConfiee } from "../../services/pushToucher";
+import { EVENEMENT_PARTAGE, EVENEMENT_LISTE_CONFIEE, prendrePartageAOuvrir, listeConfieeAOuvrir, listeNommeeAOuvrir, oublierListeConfiee } from "../../services/pushToucher";
 import { useDemandesPartage } from "./DemandesPartage";
 import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER } from '../../app/onglets';
 import SqueletteListe from "../../components/ui/squelettes/SqueletteListe";
@@ -492,8 +492,11 @@ export default function ListScreen() {
       switchOwnListRef.current(DEFAULT_LIST_ID);
       return;
     }
-    const l = (recuesRef.current || []).find(x => x && x.owner && String(x.owner.id) === owner);
-    if (!l) return;
+    const recue = (recuesRef.current || []).find(x => x && x.owner && String(x.owner.id) === owner);
+    if (!recue) return;
+    // Article ajouté dans une liste nommée : celle-là s'ouvre, sinon la « Ma liste » de la personne.
+    const nommee = listeNommeeAOuvrir();
+    const l = (nommee && listesRecues([recue]).find(x => x.share_id === `${recue.share_id}:${nommee}`)) || recue;
     oublierListeConfiee();
     // Feuille d'un article de la liste quittée : fermée, elle agirait sur la mauvaise liste.
     if (String(viewingShareIdRef.current) !== String(l.share_id) && ['edition', 'confier'].includes(feuilleActiveRef.current)) fermerFeuille();

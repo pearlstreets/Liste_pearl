@@ -4,6 +4,7 @@
 // serveur et Stripe ne débitent donc pas deux fois.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { addDeliveryTip } from '../../../services/delivery';
+import { lireConnexion } from '../../../lib/natif/reseau';
 
 // { [orderId]: { montant, cle, envoye?, total? } }. Gardé à la déconnexion : effacer une tentative en suspens
 // permettrait un second débit au retour du compte.
@@ -66,6 +67,8 @@ export async function envoyerPourboire(orderId, amount) {
       // Autre montant alors que le premier est en suspens : ce serait un second débit.
       if (reprise && entree.montant !== amount) return { etat: 'inconnu', montant: entree.montant };
       if (!reprise) {
+        // Hors connexion : rien ne part, le choix du montant reste libre.
+        if (!(await lireConnexion())) return { etat: 'refuse' };
         entree = { montant: amount, cle: `tip-${orderId}-${amount}-${Date.now()}` };
         await noter(orderId, entree);
       }

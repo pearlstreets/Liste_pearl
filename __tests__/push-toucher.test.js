@@ -238,6 +238,13 @@ describe('article confié dans une liste reçue', () => {
     expect(toucher.listeConfieeAOuvrir()).toBeNull();
   });
 
+  test('liste nommée visée gardée avec son propriétaire, vide sans list_id', async () => {
+    await toucher.traiterReponse(confie({ type: 'list_item_added', list_id: 'bbq' }));
+    expect([toucher.listeConfieeAOuvrir(), toucher.listeNommeeAOuvrir()]).toEqual(['42', 'bbq']);
+    toucher.oublierListeConfiee();
+    expect(toucher.listeNommeeAOuvrir()).toBe('');
+  });
+
   test('sans propriétaire ou autre notification : rien à ouvrir', async () => {
     await toucher.traiterReponse(confie({ list_owner_id: undefined }));
     expect(toucher.listeConfieeAOuvrir()).toBeNull();

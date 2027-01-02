@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert } from 'react-native';
 import { addDeliveryTip, getDeliveryStatus, rateDelivery } from '../services/delivery';
 import { envoyerPourboire, pourboireEnvoye, KEY_POURBOIRES } from '../screens/cart/orders/pourboire';
+import { lireConnexion } from '../lib/natif/reseau';
 import { useCommandes } from '../screens/cart/orders/useCommandes';
 
 // React réduit à un seul composant : états gardés d'un rendu à l'autre, aucun effet joué.
@@ -40,6 +41,7 @@ jest.mock('../services/delivery', () => ({
   addDeliveryTip: jest.fn(), getDeliveryStatus: jest.fn(), rateDelivery: jest.fn(),
   DELIVERY_STATUS: {}, getDeliveryStatusInfo: (s) => ({ step: 9, label: s }),
 }));
+jest.mock('../lib/natif/reseau', () => ({ lireConnexion: jest.fn(async () => true) }));
 jest.mock('../services/orders', () => ({}));
 jest.mock('../lib/panierServeur', () => ({}));
 jest.mock('../lib/historiqueServeur', () => ({}));
@@ -114,6 +116,14 @@ describe('pourboire', () => {
     expect((await envoyerPourboire(7, 3)).etat).toBe('refuse');
     expect(await envoyerPourboire(7, 5)).toEqual({ etat: 'envoye', total: 5 });
     expect(cles()[1]).not.toBe(cles()[0]);
+  });
+
+  test('hors connexion : rien ne part, un autre montant reste possible au retour du réseau', async () => {
+    lireConnexion.mockResolvedValueOnce(false);
+    expect((await envoyerPourboire(7, 3)).etat).toBe('refuse');
+    expect(addDeliveryTip).not.toHaveBeenCalled();
+    addDeliveryTip.mockResolvedValueOnce(succesServeur(5));
+    expect(await envoyerPourboire(7, 5)).toEqual({ etat: 'envoye', total: 5 });
   });
 
   test('double appui : un seul appel ; tentative impossible à écrire : rien ne part', async () => {
