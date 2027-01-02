@@ -13,6 +13,8 @@ export const syncMyList = (items, title = '', baseVersion) =>
     title,
     // Cette app connaît `assigne` (article confié) : le serveur prend sa valeur telle quelle.
     gere_assigne: true,
+    // De même pour `precision` : absente, elle a été retirée ici.
+    gere_precision: true,
     ...(typeof baseVersion === 'number' && Number.isFinite(baseVersion) ? { base_version: baseVersion } : {}),
   });
 

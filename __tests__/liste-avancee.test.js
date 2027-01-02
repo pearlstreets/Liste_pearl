@@ -279,12 +279,14 @@ describe('services/sharedLists', () => {
       title: '',
       base_version: 42,
       gere_assigne: true,
+      gere_precision: true,
     });
     await syncMyList([], '');
     expect(apiPost).toHaveBeenLastCalledWith('/users/my-list/', {
       items: [],
       title: '',
       gere_assigne: true,
+      gere_precision: true,
     });
   });
   test('editSharedList : POST /users/list-share/edit/ avec owner_id et ops', async () => {
