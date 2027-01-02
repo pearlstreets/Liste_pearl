@@ -215,7 +215,8 @@
   },
   "camera": {
     "permissionDenied": "Permission denied",
-    "enableCameraSettings": "Enable camera in Settings."
+    "enableCameraSettings": "Enable camera in Settings.",
+    "openError": "The camera could not be opened. Choose a photo from your gallery."
   },
   "placeholder": {
     "screenToImplement": "Screen to be implemented."
@@ -481,6 +482,8 @@
     "apparenceSombre": "Dark",
     "mealSportSettings": "Meal and workout settings",
     "mealSportSettingsHint": "Household, meals, diets, reminders and training",
+    "confidentialite": "Privacy and my data",
+    "confidentialiteAide": "Usage statistics and export of your data",
     "groupeCompte": "My account",
     "groupeListes": "My lists",
     "pearlOneMembre": "Member",
@@ -604,12 +607,12 @@
     "addressLine": "Street and number",
     "backToStep1": "Back to previous step",
     "addressAutoPlaceholder": "Start typing your address…",
-    "errorPasswordRule": "At least 8 characters, with a lowercase letter, an uppercase letter, a number and a special character (@$!%*?&).",
+    "errorPasswordRule": "At least 8 characters, with a lowercase letter, an uppercase letter, a number and a special character.",
     "errorConfirmRequired": "Please confirm your password",
     "errorEmailTaken": "This email address is already in use.",
     "errorUsernameMin": "Username must be at least 4 characters long",
     "errorUsernameTaken": "This username is already taken.",
-    "passwordRuleHint": "At least 8 characters, with a lowercase letter, an uppercase letter, a number and a special character (@$!%*?&).",
+    "passwordRuleHint": "At least 8 characters, with a lowercase letter, an uppercase letter, a number and a special character.",
     "chooseYourLanguage": "Choose your language",
     "forgotTitle": "Forgot password",
     "forgotEmailHint": "Enter the email address of your account. We will send you a verification code.",

@@ -215,7 +215,8 @@
   },
   "camera": {
     "permissionDenied": "Berechtigung verweigert",
-    "enableCameraSettings": "Aktivieren Sie die Kamera in den Einstellungen."
+    "enableCameraSettings": "Aktivieren Sie die Kamera in den Einstellungen.",
+    "openError": "Die Kamera konnte nicht geöffnet werden. Wählen Sie ein Foto aus der Galerie."
   },
   "placeholder": {
     "screenToImplement": "Bildschirm zur Implementierung."
@@ -481,6 +482,8 @@
     "apparenceSombre": "Dunkel",
     "mealSportSettings": "Einstellungen für Mahlzeiten und Sport",
     "mealSportSettingsHint": "Haushalt, Mahlzeiten, Ernährungsweisen, Erinnerungen und Training",
+    "confidentialite": "Datenschutz und meine Daten",
+    "confidentialiteAide": "Nutzungsmessung und Export Ihrer Daten",
     "groupeCompte": "Mein Konto",
     "groupeListes": "Meine Listen",
     "pearlOneMembre": "Mitglied",
@@ -604,12 +607,12 @@
     "docUploaded": "Dokument hinzugefügt",
     "docTapUpload": "Zum Hinzufügen tippen",
     "addressAutoPlaceholder": "Beginnen Sie, Ihre Adresse einzugeben…",
-    "errorPasswordRule": "Mindestens 8 Zeichen, mit einem Kleinbuchstaben, einem Großbuchstaben, einer Ziffer und einem Sonderzeichen (@$!%*?&).",
+    "errorPasswordRule": "Mindestens 8 Zeichen, mit einem Kleinbuchstaben, einem Großbuchstaben, einer Ziffer und einem Sonderzeichen.",
     "errorConfirmRequired": "Bitte bestätigen Sie Ihr Passwort",
     "errorEmailTaken": "Diese E-Mail-Adresse wird bereits verwendet.",
     "errorUsernameMin": "Der Benutzername muss mindestens 4 Zeichen lang sein",
     "errorUsernameTaken": "Dieser Benutzername ist bereits vergeben.",
-    "passwordRuleHint": "Mindestens 8 Zeichen, mit einem Kleinbuchstaben, einem Großbuchstaben, einer Ziffer und einem Sonderzeichen (@$!%*?&).",
+    "passwordRuleHint": "Mindestens 8 Zeichen, mit einem Kleinbuchstaben, einem Großbuchstaben, einer Ziffer und einem Sonderzeichen.",
     "chooseYourLanguage": "Wählen Sie Ihre Sprache",
     "forgotTitle": "Passwort vergessen",
     "forgotEmailHint": "Geben Sie die E-Mail-Adresse Ihres Kontos ein. Wir senden Ihnen einen Bestätigungscode.",

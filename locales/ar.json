@@ -221,7 +221,8 @@
   },
   "camera": {
     "permissionDenied": "تم رفض الإذن",
-    "enableCameraSettings": "تفعيل الكاميرا في الإعدادات."
+    "enableCameraSettings": "تفعيل الكاميرا في الإعدادات.",
+    "openError": "تعذر فتح الكاميرا. اختر صورة من المعرض."
   },
   "placeholder": {
     "screenToImplement": "الشاشة قيد التطبيق."
@@ -491,6 +492,8 @@
     "apparenceSombre": "داكن",
     "mealSportSettings": "إعدادات الوجبات والرياضة",
     "mealSportSettingsHint": "الأسرة والوجبات والأنظمة الغذائية والتذكيرات والتدريب",
+    "confidentialite": "الخصوصية وبياناتي",
+    "confidentialiteAide": "قياس الاستخدام وتصدير بياناتك",
     "groupeCompte": "حسابي",
     "groupeListes": "قوائمي",
     "pearlOneMembre": "عضو",
@@ -614,12 +617,12 @@
     "docUploaded": "تمت إضافة المستند",
     "docTapUpload": "اضغطوا للإضافة",
     "addressAutoPlaceholder": "ابدؤوا بكتابة عنوانكم…",
-    "errorPasswordRule": "8 أحرف على الأقل، تتضمن حرفًا صغيرًا وحرفًا كبيرًا ورقمًا ورمزًا خاصًا (@$!%*?&).",
+    "errorPasswordRule": "8 أحرف على الأقل، تتضمن حرفًا صغيرًا وحرفًا كبيرًا ورقمًا ورمزًا خاصًا.",
     "errorConfirmRequired": "يرجى تأكيد كلمة المرور",
     "errorEmailTaken": "عنوان البريد الإلكتروني هذا مستخدم بالفعل.",
     "errorUsernameMin": "يجب أن يتكون اسم المستخدم من 4 أحرف على الأقل",
     "errorUsernameTaken": "اسم المستخدم هذا محجوز بالفعل.",
-    "passwordRuleHint": "8 أحرف على الأقل، تتضمن حرفًا صغيرًا وحرفًا كبيرًا ورقمًا ورمزًا خاصًا (@$!%*?&).",
+    "passwordRuleHint": "8 أحرف على الأقل، تتضمن حرفًا صغيرًا وحرفًا كبيرًا ورقمًا ورمزًا خاصًا.",
     "chooseYourLanguage": "اختاروا لغتكم",
     "forgotTitle": "نسيت كلمة المرور",
     "forgotEmailHint": "أدخلوا عنوان البريد الإلكتروني لحسابكم. سنرسل إليكم رمز تحقق.",
