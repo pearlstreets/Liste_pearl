@@ -431,7 +431,7 @@ describe('courses d’une liste partagée, invitation acceptée', () => {
 });
 
 describe('types réellement envoyés par le serveur (list_owner_id)', () => {
-  for (const type of ['list_courses_depart', 'list_courses_fini', 'list_courses_ajout', 'list_invite_joined']) {
+  for (const type of ['list_courses_depart', 'list_courses_fini', 'list_courses_ajout', 'list_invite_joined', 'list_item_added', 'list_share_accepted']) {
     test(`${type} : la liste de cette personne`, async () => {
       const data = { app: 'liste', screen: 'liste', type, list_owner_id: '34' };
       await toucher.traiterReponse(reponse({ identifier: `r-${type}`, content: { data } }));

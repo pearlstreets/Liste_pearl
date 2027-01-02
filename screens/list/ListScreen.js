@@ -501,10 +501,14 @@ export default function ListScreen() {
     const sub = DeviceEventEmitter.addListener(EVENEMENT_LISTE_CONFIEE, () => {
       ouvrirListeConfiee();
       // Liste rejointe à l'instant, pas encore connue ici : relue tout de suite.
-      if (listeConfieeAOuvrir() != null) rafraichirPartages();
+      if (listeConfieeAOuvrir() != null) {
+        rafraichirPartages();
+        // Première personne qui accepte : je ne sais pas encore que cette liste est la mienne.
+        if (monId == null) getMyList().then(noterMembres).catch(() => {});
+      }
     });
     return () => sub.remove();
-  }, [ouvrirListeConfiee, rafraichirPartages]);
+  }, [ouvrirListeConfiee, rafraichirPartages, monId, noterMembres]);
 
   // Fenêtre « Partage de listes » refermée : une liste acceptée apparaît tout de suite.
   const demandesOuvertes = partage.shareRequestsVisible;

@@ -31,6 +31,8 @@ const TYPES_LISTE = [
   'list_courses_fini',
   'list_courses_ajout',
   'list_invite_joined',
+  'list_item_added',
+  'list_share_accepted',
 ];
 const ROUTE_PARTAGE = 'partage';
 const KEY_ORDER_HISTORY = 'KEY_ORDER_HISTORY';
