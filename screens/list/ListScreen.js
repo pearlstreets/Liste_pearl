@@ -22,7 +22,7 @@ import ReorderableList from "react-native-reorderable-list";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation, useFocusEffect, useRoute } from "@react-navigation/native";
 import { Ionicons } from "../../components/ui/IoniconsSens";
-import { loadListItems, loadSyncBase, saveSyncBase, creerPersistanceDifferee, persistActiveItems, loadHistorique, saveHistorique } from "../../lib/listStore";
+import { loadListItems, loadSyncBase, saveSyncBase, fusionnerMaListeHorsEcran, creerPersistanceDifferee, persistActiveItems, loadHistorique, saveHistorique } from "../../lib/listStore";
 import { openCamera } from "../../utils/openCamera";
 import { MARCHE, TAILLES, RAYON, TYPO } from "../../components/ui/marche";
 import { articlesEssentiels } from "../../lib/menus/acheterIngredients";
@@ -633,7 +633,17 @@ export default function ListScreen() {
         if (!env || env.status === false) { setEtatSynchro('erreur'); noterSynchroEnAttente(); return; }
         noterMaVersion(env);
       }
+      // Autre liste ouverte pendant l'envoi : le résultat va dans la copie de « Ma liste », AVANT la
+      // base (sinon la synchro suivante supprimerait du serveur les ajouts d'un proche).
+      const ecrireHorsEcran = async () => {
+        if (persistanceRef.current.enAttente() === DEFAULT_LIST_ID) await persistanceRef.current.vider();
+        return fusionnerMaListeHorsEcran(instantane, fusion);
+      };
+      const horsEcran = activeListIdRef.current !== DEFAULT_LIST_ID;
+      if (horsEcran && !(await ecrireHorsEcran())) return;
       await saveSyncBase(fusion, base);
+      // Liste changée pendant l'écriture de la base.
+      if (!horsEcran && activeListIdRef.current !== DEFAULT_LIST_ID) await ecrireHorsEcran();
       setEtatSynchro('ok');
       effacerSynchroEnAttente();
       appliquerFusion(instantane, fusion);
