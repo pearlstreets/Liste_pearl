@@ -24,7 +24,7 @@ let lecture = null;
 function usePlan() {
   const { useMenus } = require('../MenusContext');
   const m = useMenus();
-  return m && m.plan ? m.plan : null;
+  return { plan: m && m.plan ? m.plan : null, profile: m ? m.profile : null };
 }
 
 function useSuiviPartage() {
@@ -39,7 +39,7 @@ function useSuiviPartage() {
   return v;
 }
 
-function CaseMangeVisible({ date, meal, recipe, title, side }) {
+function CaseMangeVisible({ date, meal, recipe, title, side, profile }) {
   const t = useT();
   const suivi = useSuiviPartage();
   const on = !!suivi && repasMange(suivi, date, `menu:${meal.key}`, recipe.id);
@@ -58,7 +58,7 @@ function CaseMangeVisible({ date, meal, recipe, title, side }) {
             require('../../../lib/natif/sons').jouerSon('repas_mange');
           } catch {}
         }
-        basculerRepasPlan(date, meal, recipe, title, side);
+        basculerRepasPlan(date, meal, recipe, title, side, null, profile);
       }}
       style={[s.case, on && s.caseOn]}
       accessibilityRole="checkbox"
@@ -79,12 +79,14 @@ function CaseMangeVisible({ date, meal, recipe, title, side }) {
 }
 
 function CaseMange({ meal, recipe, title, side }) {
-  const plan = usePlan();
+  const { plan, profile } = usePlan();
   // Repas du plan de la semaine seulement (pas une proposition du menu express ni une autre semaine).
   const duPlan = !!meal && !!plan && Array.isArray(plan.meals) && plan.meals.includes(meal);
   const date = duPlan ? dateDuRepas(plan.weekStart, meal.day) : null;
   if (!date || !recipe || meal.free || date > dateDe()) return null;
-  return <CaseMangeVisible date={date} meal={meal} recipe={recipe} title={title} side={side} />;
+  return (
+    <CaseMangeVisible date={date} meal={meal} recipe={recipe} title={title} side={side} profile={profile} />
+  );
 }
 
 export default memo(CaseMange);

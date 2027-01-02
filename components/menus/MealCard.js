@@ -17,6 +17,7 @@ import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { BoutonRessort } from '../ui/anim';
 import { dureeTexte } from '../../lib/menus/duree';
+import { apportsRepas } from '../../lib/menus/suivi';
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -97,6 +98,7 @@ function MealCard({
   nearby,
   onOpenShop,
   people,
+  profile,
   side,
   sideTitle,
   sideBad,
@@ -172,8 +174,8 @@ function MealCard({
   }
 
   const left = !!meal.leftoverOf;
-  // Accompagnement choisi : compté dans les calories affichées.
-  const kcalShown = (Number(recipe.kcal) || 0) + (side ? Number(side.kcal) || 0 : 0);
+  // Accompagnement compris, à la portion de la personne principale : la même valeur que « Mangé ».
+  const kcalShown = Math.round(apportsRepas(meal, recipe, side, { profile }).kcal);
   const nPeople = people > 0 ? people : Math.max(1, Math.round(Number(meal.persons) || 1));
   const badges =
     left || meal.batchOf || meal.locked || (meal.cookPersons > meal.persons + 0.01 && !meal.free) ? (

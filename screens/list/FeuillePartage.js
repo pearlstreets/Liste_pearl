@@ -9,6 +9,7 @@ import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { DemandesPartageContenu } from "./DemandesPartage";
 import { TeteFeuille, useFocusDiffere } from "./FeuilleListes";
 import InviterParLien from "./InviterParLien";
+import CartePrevenirListe from "./CartePrevenirListe";
 import { partager } from "../../services/partageApp";
 
 function Avatar({ uri, style, taille = 16 }) {
@@ -183,11 +184,12 @@ function PartageListeNommee({ t, partageListe }) {
 // Utilisateurs bloqués. Une invitation donne accès à « Ma liste » et aux listes nommées partagées. Sur une
 // liste nommée (`partageListe`), la partager d'abord ; Inviter et Ont accès viennent ensuite.
 // `partageable` : Inviter et Ont accès sont montrés.
-// `mode` : 'partage' | 'profilInvite'.
+// `mode` : 'partage' | 'profilInvite'. `demandesEnvoyees` : demandes de partage envoyées depuis l'ouverture de l'écran.
 export default function FeuillePartage({ t, mode, texteEnvoi, onFermer, onRetour, partageable, partageListe, listesPartagees = [], repasPartages, isLoggedIn, partage,
   profilPartage, granted, onRetirer, ouvrirProfilPartage, onConnexion, onConnexionLien, focusInvite,
-  shareInputRef, shareInputKey, shareInput, onShareInputChange, submitShareRequest, shareSuggestions, pickShareUser, shareBusy }) {
+  shareInputRef, shareInputKey, shareInput, onShareInputChange, submitShareRequest, shareSuggestions, pickShareUser, shareBusy, demandesEnvoyees = 0 }) {
   const { height } = useWindowDimensions();
+  const [liensEnvoyes, setLiensEnvoyes] = React.useState(0);
   useFocusDiffere(shareInputRef, mode === 'partage' && !!focusInvite && partageable);
   if (mode === 'profilInvite') {
     return <ProfilInvite t={t} profilPartage={profilPartage} onRetour={onRetour} onFermer={onFermer} />;
@@ -203,7 +205,8 @@ export default function FeuillePartage({ t, mode, texteEnvoi, onFermer, onRetour
         {partageable && (
           <>
             <Text style={[lstyles.sectionTitre, { marginTop: 0 }]}>{partageListe ? t('listScreen.grantedAdd', 'Ajouter une personne') : t('listScreen.shareTitle', 'Partager ma liste')}</Text>
-            <InviterParLien t={t} isLoggedIn={isLoggedIn} onConnexion={onConnexionLien || onConnexion} />
+            <InviterParLien t={t} isLoggedIn={isLoggedIn} onConnexion={onConnexionLien || onConnexion} onInvite={() => setLiensEnvoyes((n) => n + 1)} />
+            <CartePrevenirListe t={t} moment={liensEnvoyes} style={{ marginTop: 0, marginHorizontal: 0, marginBottom: 20 }} />
             <TexteEquilibre style={{ color:THEME.faint, marginBottom:12 }}>{t('listScreen.shareHint', 'Email ou pseudo de la personne. Elle recevra une demande à accepter.')}</TexteEquilibre>
             <CeQuElleVerra t={t} listes={listesPartagees} repas={repasPartages} />
             {!isLoggedIn && (
@@ -249,6 +252,7 @@ export default function FeuillePartage({ t, mode, texteEnvoi, onFermer, onRetour
               <Ionicons name="paper-plane-outline" size={18} color={MARCHE.surAccent} />
               <Text style={lstyles.ctaTxt} numberOfLines={1}>{t('listScreen.sendRequest', 'Envoyer la demande')}</Text>
             </TouchableOpacity>
+            <CartePrevenirListe t={t} moment={demandesEnvoyees} style={{ marginHorizontal: 0 }} />
 
             <Text style={[lstyles.sectionTitre, { marginTop: 24 }]}>{t('listScreen.grantedTitle', 'Qui a accès à ma liste')}</Text>
             {accepted.length === 0 && pending.length === 0 && (

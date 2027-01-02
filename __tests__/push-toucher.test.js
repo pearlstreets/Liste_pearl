@@ -447,3 +447,43 @@ describe('types réellement envoyés par le serveur (list_owner_id)', () => {
     });
   }
 });
+
+describe('réponse de l assistance', () => {
+  const aide = (extra = {}) => ({ type: 'assistance', ticket_id: 'TCKT-9', notification_id: '900', ...extra });
+  const evenements = () => mockRN.DeviceEventEmitter.emit.mock.calls.filter((c) => c[0] === toucher.EVENEMENT_ASSISTANCE);
+
+  test('ouvre le Profil et garde le ticket, une seule fois', async () => {
+    await mockReponse(reponse({ content: { data: aide() } }));
+    expect(navRef.navigate.mock.calls).toEqual([['profile']]);
+    expect(evenements()).toHaveLength(1);
+    expect(toucher.prendreTicketAOuvrir()).toEqual({ id: 'TCKT-9' });
+    expect(toucher.prendreTicketAOuvrir()).toBeNull();
+  });
+  test('avec app liste et un lien : le chat quand même, pas le lien', async () => {
+    await mockReponse(reponse({ content: { data: aide({ app: 'liste', route: 'assistance', url: 'pearl-list://liste' }) } }));
+    expect(navRef.navigate.mock.calls).toEqual([['profile']]);
+  });
+  test('app fermée : ouvert quand la navigation et la session sont prêtes', async () => {
+    navPret = false;
+    toucher.definirConnexion(false);
+    await mockReponse(reponse({ content: { data: aide() } }));
+    navPret = true;
+    toucher.consommerDestination();
+    expect(navRef.navigate).not.toHaveBeenCalled();
+    toucher.definirConnexion(true);
+    toucher.consommerDestination();
+    expect(toucher.prendreTicketAOuvrir()).toEqual({ id: 'TCKT-9' });
+  });
+  test('déconnexion : ticket oublié', async () => {
+    await mockReponse(reponse({ content: { data: aide() } }));
+    toucher.oublierDestination();
+    expect(toucher.prendreTicketAOuvrir()).toBeNull();
+  });
+});
+
+test('liste rejointe par un lien : signalée une seule fois à Ma Liste', () => {
+  expect(toucher.prendrePartageAccepte()).toBe(false);
+  toucher.ouvrirListeDe(5);
+  expect(toucher.prendrePartageAccepte()).toBe(true);
+  expect(toucher.prendrePartageAccepte()).toBe(false);
+});

@@ -12,6 +12,7 @@ import useProposal from '../useProposal';
 import { LIEN_PEARL_LIST, progressShareText } from '../../../lib/menus/partage';
 import AjoutRepas from './AjoutRepas';
 import RepasPhoto from '../photo/RepasPhoto';
+import { useMuscu } from '../muscu/MuscuContext';
 import { useDroitsPearlOne } from '../../../services/pearlOne';
 import { mealSide } from '../../../lib/menus/sides';
 import { CarteRebond, CocheCascade, RebondVerres } from './AnimationsSuivi';
@@ -34,6 +35,7 @@ import {
   retirerRepas,
   basculerRepas,
   repasDuPlan,
+  apportsRepas,
   repasMange,
   texteKcalSansObjectif,
   lirePoidsSaisi,
@@ -100,6 +102,9 @@ export function SuiviDuJour({
     return () => onFenetre(false);
   }, [saisieOuverte, onFenetre]);
   const menus = m || {};
+  // Personne affichée par Muscu (null = principale) : ses kcal, comme dans Ma semaine.
+  const muscu = useMuscu();
+  const pour = { profile: menus.profile, personneId: (muscu && muscu.personneId) || null };
   const lang = menus.lang;
   // Jour choisi aux flèches ‹ › ; null = le jour donné par le parent (pilule de la semaine). Toute pilule
   // touchée, même celle déjà choisie, reprend la main.
@@ -212,7 +217,7 @@ export function SuiviDuJour({
       leger();
       jouerSon('repas_mange');
     }
-    ecrire((x) => basculerRepas(x, jourVu, repasDuPlan(meal, r, titre, accompagnement(meal))));
+    ecrire((x) => basculerRepas(x, jourVu, repasDuPlan(meal, r, titre, accompagnement(meal), pour)));
   };
   const libres = jour.repas.filter((r) => r.source === 'libre');
   const hier = useMemo(() => libresDeLaVeille(suiviSur, jourVu), [suiviSur, jourVu]);
@@ -505,7 +510,9 @@ export function SuiviDuJour({
             {prevus.map((meal) => {
               const on = repasMange(suiviSur, jourVu, `menu:${meal.key}`, meal.recipeId);
               const r = recetteDe(meal.recipeId);
-              const side = accompagnement(meal);
+              // Déjà coché : les kcal enregistrées ce jour-là.
+              const note = on ? jour.repas.find((x) => x.id === `menu:${meal.key}`) : null;
+              const kcal = note ? note.kcal : apportsRepas(meal, r, accompagnement(meal), pour).kcal;
               return (
                 <View key={meal.key} style={s.repas}>
                   <Coche on={on} onPress={() => basculer(meal)} label={t('suivi.mange')} />
@@ -521,7 +528,7 @@ export function SuiviDuJour({
                   </TouchableOpacity>
                   <Text style={s.repasKcal} numberOfLines={1}>
                     {t('suivi.kcalN', {
-                      n: Math.round((Number(r && r.kcal) || 0) + (Number(side && side.kcal) || 0)),
+                      n: Math.round(kcal),
                     })}
                   </Text>
                 </View>
@@ -569,7 +576,8 @@ export function SuiviDuJour({
                           meal,
                           recetteDe(meal.recipeId),
                           menus.texts ? menus.texts.recipeTitle(meal.recipeId) : '',
-                          accompagnement(meal)
+                          accompagnement(meal),
+                          pour
                         )
                       )
                     )

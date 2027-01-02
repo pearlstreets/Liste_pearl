@@ -24,6 +24,13 @@ export async function oublierTicket() {
   } catch (_) {}
 }
 
+// Ticket d'une réponse de l'assistance touchée, dont le salon vient de s'ouvrir : il devient celui de l'appareil.
+export async function garderTicket(id) {
+  try {
+    await AsyncStorage.setItem(CLE_TICKET, String(id));
+  } catch (_) {}
+}
+
 // Ouvre un ticket avec la première question du client. Rend son ticket_id.
 export async function ouvrirTicket(sujet, description) {
   const res = await apiPost('/users/support-tickets/create/', {

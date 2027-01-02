@@ -57,14 +57,16 @@ function Meal({ meal, onAddWeek }) {
 
   const addShop = useCallback(async () => {
     const n = meal.persons || persons(meal.day, meal.slot);
-    const r = await sendRecipeToList(known.id, n);
+    const r = await sendRecipeToList(known.id, n, undefined, { sansFrigo: true });
     const st = r && r.status;
     setNote(
       st === 'ok'
         ? t('added.ok', { count: r.count })
         : st === 'already'
           ? t('added.already')
-          : t('added.err.error')
+          : st === 'chezVous'
+            ? t('shop.noneTitle')
+            : t('added.err.error')
     );
   }, [known, meal, persons, sendRecipeToList, t]);
 

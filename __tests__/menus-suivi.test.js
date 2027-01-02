@@ -445,3 +445,43 @@ describe('relecture', () => {
     );
   });
 });
+
+describe('kcal d’un repas du plan pour la personne suivie, comme Ma semaine', () => {
+  const { dayTotals } = require('../lib/menus/sides');
+  const profile = {
+    members: [
+      { id: 'a', name: 'A', sex: 'm', age: 30, heightCm: 185, weightKg: 90 },
+      { id: 'b', name: 'B', sex: 'f', age: 35, heightCm: 160, weightKg: 52 },
+    ],
+  };
+  const recette = { id: 'r', kcal: 400, protein: 20, servings: 2, ingredients: [] };
+  const cote = { id: 'c', kcal: 90, protein: 3, servings: 2, ingredients: [] };
+  const meal = { key: '2-soir', day: 2, slot: 'soir', recipeId: 'r', persons: 2, sideId: 'c' };
+  const jour = dayTotals({ meals: [meal] }, [recette, cote], profile)[2];
+  const ligne = (id) => jour.members.find((x) => x.id === id);
+
+  test('principale et autre personne : mêmes kcal et protéines que dayTotals', () => {
+    expect(jour.members).toHaveLength(2);
+    expect(ligne('a').kcal).not.toBe(ligne('b').kcal);
+    const moi = S.repasDuPlan(meal, recette, 'R', cote, { profile });
+    expect(moi.kcal).toBe(ligne('a').kcal);
+    expect(Math.round(moi.prot)).toBe(ligne('a').protein);
+    expect(S.repasDuPlan(meal, recette, 'R', cote, { profile, personneId: 'b' }).kcal).toBe(ligne('b').kcal);
+  });
+  test('sans personne renseignée : valeurs de la recette, inchangées', () => {
+    const brut = S.repasDuPlan(meal, recette, 'R', cote);
+    expect(brut.kcal).toBe(490);
+    expect(S.repasDuPlan(meal, recette, 'R', cote, { profile: {} })).toEqual(brut);
+    expect(S.repasDuPlan(meal, recette, 'R', cote, { profile: null })).toEqual(brut);
+  });
+  test('repas enregistré avant : gardé tel quel, décoché par le même appui', async () => {
+    const d = '2026-12-23';
+    await S.basculerRepasPlan(d, meal, recette, 'R', cote);
+    const s = await S.marquerRepasPlan(d, meal, recette, 'R', cote, null, profile);
+    expect(s.jours[d].repas.map((x) => x.kcal)).toEqual([490]);
+    await S.basculerRepasPlan(d, meal, recette, 'R', cote, null, profile);
+    expect(S.repasMange(S.suiviEnMemoire(), d, 'menu:2-soir', 'r')).toBe(false);
+    const apres = await S.basculerRepasPlan(d, meal, recette, 'R', cote, null, profile);
+    expect(apres.jours[d].repas[0].kcal).toBe(ligne('a').kcal);
+  });
+});

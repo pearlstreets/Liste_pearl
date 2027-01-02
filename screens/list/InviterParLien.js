@@ -1,5 +1,6 @@
 // « Inviter par un lien » : crée le lien de « Ma liste » et ouvre la feuille de partage du téléphone. Une fois créé,
 // le lien peut être désactivé ici. Sans compte : connexion, puis la feuille de partage revient (ListScreen).
+// `onInvite` : le lien vient d'être partagé.
 import React from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { MARCHE, TYPO } from '../../components/ui/marche';
@@ -18,7 +19,7 @@ const MESSAGE = {
   desactive: 'invitationLien.desactive',
 };
 
-export default function InviterParLien({ t, isLoggedIn, onConnexion }) {
+export default function InviterParLien({ t, isLoggedIn, onConnexion, onInvite }) {
   const [occupe, setOccupe] = React.useState(''); // 'creer' | 'desactiver'
   const [actif, setActif] = React.useState(false);
   const [retour, setRetour] = React.useState(''); // clé de MESSAGE
@@ -52,7 +53,8 @@ export default function InviterParLien({ t, isLoggedIn, onConnexion }) {
       return;
     }
     setActif(true);
-    partager({ message: withLink(t('invitationLien.message'), r.url) });
+    const envoye = await partager({ message: withLink(t('invitationLien.message'), r.url) });
+    if (envoye && vivant.current && onInvite) onInvite();
   };
 
   const desactiver = async () => {

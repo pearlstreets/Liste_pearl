@@ -201,3 +201,44 @@ test('nouvelle semaine app ouverte : les réponses « déjà chez vous » de l�
   root.unmount();
   jest.useRealTimers();
 });
+
+test('« Cette semaine » au frigo : ni la semaine d’un proche ni le lot ne le rachètent ; la fiche recette garde son choix', async () => {
+  mockStore.clear();
+  const root = await monter();
+  await jusqua(() => ctx.ready && ctx.recipes);
+  const deux = [];
+  for (const x of ctx.recipes.values()) {
+    if ((ctx.recipeLinesFor(x.id, 2) || []).length > 2) deux.push(x);
+    if (deux.length === 2) break;
+  }
+  const [r] = deux;
+  const cles = ctx.recipeLinesFor(r.id, 2).map((l) => l.key);
+  const enListe = () =>
+    JSON.parse(mockStore.get('SG_ITEMS__default') || '[]').map((x) => x.menusKey);
+
+  await ctx.setFridge([cles[0]]);
+  await jusqua(() => ctx.chezVous.includes(cles[0]));
+  expect((await ctx.sendRecipeToList(r.id, 2, undefined, { sansFrigo: true })).status).toBe('ok');
+  expect(enListe()).not.toContain(cles[0]);
+  expect(enListe()).toContain(cles[1]);
+  // Autres appelants : leur propre choix, sans filtre.
+  expect((await ctx.sendRecipeToList(r.id, 2, [cles[0]])).status).toBe('ok');
+  expect(enListe()).toContain(cles[0]);
+
+  mockStore.delete('SG_ITEMS__default');
+  mockStore.delete('SG_ITEMS');
+  await ctx.startBatch(deux.map((x) => ({ recipeId: x.id, persons: 2, mealKeys: [] })));
+  expect((await ctx.sendBatchToList()).status).toBe('ok');
+  expect(enListe()).not.toContain(cles[0]);
+  expect(enListe()).toContain(cles[1]);
+
+  // Tout est au frigo : rien n'est ajouté, et c'est dit.
+  const toutes = [...new Set(deux.flatMap((x) => ctx.recipeLinesFor(x.id, 2).map((l) => l.key)))];
+  await ctx.setFridge(toutes);
+  await jusqua(() => toutes.every((k) => ctx.chezVous.includes(k)));
+  const avant = mockStore.get('SG_ITEMS__default');
+  expect(await ctx.sendRecipeToList(r.id, 2, undefined, { sansFrigo: true })).toEqual({ status: 'chezVous', count: 0 });
+  expect((await ctx.sendBatchToList()).status).toBe('chezVous');
+  expect(mockStore.get('SG_ITEMS__default')).toBe(avant);
+  root.unmount();
+}, 20000);

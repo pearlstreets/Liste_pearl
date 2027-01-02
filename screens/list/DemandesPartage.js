@@ -17,6 +17,7 @@ const profStylesChargees = () => {
 import { useTranslation } from 'react-i18next';
 import { messageServeur } from '../../lib/messageServeur';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
+import CartePrevenirListe from './CartePrevenirListe';
 
 // Partage de listes : demandes reçues + utilisateurs bloqués
 // `chargerAuMontage: false` : l'écran appelant recharge déjà (focus, chargement global).
@@ -36,17 +37,19 @@ export function useDemandesPartage(t, { chargerAuMontage = true } = {}) {
   }, []);
   React.useEffect(() => { if (chargerAuMontage) loadShareData(); }, [loadShareData, chargerAuMontage]);
   // Exécute une action de partage avec retour d'erreur (les appels API ne throwent
-  // pas sur non-2xx : on vérifie res.status et on prévient l'utilisateur si échec).
+  // pas sur non-2xx : on vérifie res.status et on prévient l'utilisateur si échec). Rend true si faite.
   const runShareAction = async (fn) => {
+    let fait = false;
     try {
       const res = await fn();
       if (res && res.status === false) {
         Alert.alert(t('listScreen.shareFailedTitle', 'Échec'), messageServeur(res.message, i18n.language, t, t('listScreen.shareActionFailed', "L'action n'a pas pu être effectuée.")));
-      }
+      } else fait = !!res;
     } catch {
       Alert.alert(t('listScreen.shareFailedTitle', 'Échec'), t('auth.errorNetwork', 'Connexion au serveur impossible.'));
     }
     loadShareData();
+    return fait;
   };
   return { shareRequests, setShareRequests, blockedUsers, setBlockedUsers, shareRequestsVisible, setShareRequestsVisible, loadShareData, runShareAction };
 }
@@ -57,6 +60,10 @@ export function useDemandesPartage(t, { chargerAuMontage = true } = {}) {
 export function DemandesPartageContenu({ t, partage, styleTitre }) {
   const { shareRequests, blockedUsers, runShareAction } = partage;
   const titre = styleTitre || profStylesChargees().sectionTitle;
+  const [acceptes, setAcceptes] = React.useState(0);
+  const accepter = async (r) => {
+    if (await runShareAction(() => respondRequest(r.request_id, 'accept'))) setAcceptes((n) => n + 1);
+  };
   // Bloquer est rare et lourd : une confirmation évite un blocage par erreur.
   const confirmerBlocage = (r) => {
     if (!r.from?.id) return;
@@ -73,7 +80,7 @@ export function DemandesPartageContenu({ t, partage, styleTitre }) {
         <View key={String(r.request_id)} style={{ flexDirection:'row', alignItems:'center', paddingVertical:12, borderBottomWidth:1, borderBottomColor:THEME.border }}>
           <Ionicons name="person-circle-outline" size={34} color={THEME.brandDark} style={{ flexShrink:0 }} />
           <Text style={{ flex:1, marginHorizontal:12, fontWeight:'700', color:THEME.ink }} numberOfLines={1}>{r.from?.name || '-'}</Text>
-          <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'accept'))} style={{ borderWidth: 1, borderColor: THEME.borderInput, backgroundColor:THEME.card, borderRadius:RAYON.bouton, paddingHorizontal:16, height:TAILLES.boutonPetit, alignItems:'center', justifyContent:'center', marginRight:8 }}>
+          <TouchableOpacity onPress={() => accepter(r)} style={{ borderWidth: 1, borderColor: THEME.borderInput, backgroundColor:THEME.card, borderRadius:RAYON.bouton, paddingHorizontal:16, height:TAILLES.boutonPetit, alignItems:'center', justifyContent:'center', marginRight:8 }}>
             <Text style={{ color:THEME.ink, ...TYPO.boutonPetit }} numberOfLines={1}>{t('profile.accept', 'Accepter')}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => runShareAction(() => respondRequest(r.request_id, 'reject'))} hitSlop={{top:6,bottom:6,left:6,right:6}} style={{ padding:6, marginRight:12 }}
@@ -86,6 +93,7 @@ export function DemandesPartageContenu({ t, partage, styleTitre }) {
           </TouchableOpacity>
         </View>
       ))}
+      <CartePrevenirListe t={t} moment={acceptes} style={{ marginHorizontal: 0 }} />
       <Text style={[titre, { marginTop:24 }]}>{t('profile.blockedUsers', 'Utilisateurs bloqués')}</Text>
       {blockedUsers.length === 0 && <TexteEquilibre style={{ color:THEME.faint }}>{t('profile.noBlocked', 'Aucun utilisateur bloqué.')}</TexteEquilibre>}
       {blockedUsers.map((u) => (

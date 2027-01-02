@@ -970,6 +970,8 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
     if (selectedItems.length === 0) return null;
     const mode = course ? 'delivery' : orderMode;
     const deliveryFee = course ? course.frais : mode === 'delivery' ? (fraisLivraison || 0) : 0;
+    // Pourboire débité avec la course : celui de la commande en attente (app tuée après le paiement), sinon celui de l'écran.
+    const tip = mode !== 'delivery' ? 0 : Number(opts.pourboire != null ? opts.pourboire : course ? course.tip : deliveryTip) || 0;
     const selectedDay = deliveryDays[selectedDateIndex];
     const deliveryDateLabel = selectedDay ? ((selectedDay.dayName || selectedDay.label) + ' ' + selectedDay.sub) : '';
     const orderId = opts.orderId || Date.now();
@@ -1014,9 +1016,10 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
       id: orderId,
       date: new Date().toISOString(),
       items: commandes.map(sansProvenance),
-      total: Math.max(0, subtotal - remiseLivraison) + deliveryFee,
+      total: Math.max(0, subtotal - remiseLivraison) + deliveryFee + tip,
       subtotal,
       deliveryFee,
+      ...(tip > 0 ? { tip } : {}),
       shops,
       mode,
       slot: (course ? course.creneau : selectedSlot) || '',
@@ -1031,7 +1034,8 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
       ...(driveActif && !course ? { drive: { ...nettoyerDrive(vehicule), arrive_le: null } } : {}),
     };
     try {
-      await modifierHistorique((history) => [order, ...history]);
+      // Course déjà relue au serveur entre-temps (app tuée après le paiement) : une seule commande.
+      await modifierHistorique((history) => [order, ...history.filter((o) => !(o && o.depuisServeur && String(o.id) === String(orderId)))]);
     } catch (e) {}
     // Retirer du panier UNIQUEMENT les articles commandés (garder le reste) ;
     // un article épuisé, retiré de la commande, reste dans la liste, décoché.
@@ -1051,10 +1055,10 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
     // Payée seulement : les articles achetés sont cochés dans la liste d'où ils viennent.
     if (opts.paid === true) cocherAchats(commandes);
     setDeliveryTip(0);
-    setPlacedOrder({ items: commandes, total: Math.max(0, subtotal - remiseLivraison) + deliveryFee, mode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
+    setPlacedOrder({ items: commandes, total: order.total, mode, orderNo: '#' + String(orderId).slice(-4), notices: lignesStock(lignes), paid: opts.paid === true, commande: order });
     loadOrders();
     return order;
-  }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t, fraisLivraison, driveActif, vehicule, coupon, remiseCoupon, modifierPanier, loadCart]);
+  }, [cartItems, selectedCart, orderMode, selectedSlot, selectedDateIndex, deliveryDays, deliveryAddress, selectedAddress, selectedAddressId, buildDeliveryOrderArgs, signalerRefusDeStock, lignesStock, loadOrders, t, fraisLivraison, deliveryTip, driveActif, vehicule, coupon, remiseCoupon, modifierPanier, loadCart]);
 
   // ===== Option A — paiement carte réel (le PRO reçoit la commande payée) =====
   const [cardModalVisible, setCardModalVisible] = React.useState(false);
@@ -1513,7 +1517,7 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
       const course = p.course && (p.reduite || p.sig !== signaturePanier(affiches, modeSignature)) ? p.course : null;
       if (lignesServeur.length) { try { await retirerPayees((base) => base, lignesServeur, did, { secours: cartItemsRef.current }); } catch (_) {} }
       majEnAttente(null);
-      const ok = await placeOrder([], { orderId: did, ecarts: ecartsCourse, paid: true, dejaRetirees: lignesServeur.length > 0, course });
+      const ok = await placeOrder([], { orderId: did, ecarts: ecartsCourse, paid: true, dejaRetirees: lignesServeur.length > 0, course, pourboire: p.course ? p.course.tip : null });
       if (ok) { setConfirmVisible(false); setOrderVisible(true); }
       placingRef.current = false; setPlacing(false);
       return;
@@ -2181,7 +2185,7 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
                           sig: signaturePanier(sel, modeSignature), reception,
                           // De quoi inscrire cette course si le panier change avant la fin du paiement.
                           course: {
-                            articles: sel, frais: fraisLivraison || 0, creneau: selectedSlot || '',
+                            articles: sel, frais: fraisLivraison || 0, tip: deliveryTip || 0, creneau: selectedSlot || '',
                             remise: coupon && selCommandee.some((it) => String(it.companyId) === String(coupon.companyId)) ? remiseCoupon : 0,
                             remiseDe: coupon ? coupon.companyId : null,
                             jour: deliveryDays[selectedDateIndex] ? ((deliveryDays[selectedDateIndex].dayName || deliveryDays[selectedDateIndex].label) + ' ' + deliveryDays[selectedDateIndex].sub) : '',

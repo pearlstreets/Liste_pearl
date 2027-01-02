@@ -26,6 +26,7 @@ import { creerAchetesEffaces } from '../screens/list/achetesEffaces';
 import { depuisAujourdhui } from '../lib/menus/weeks';
 import { marquerNonCuisines, reporterMarqueursPlan } from '../lib/menus/reprise';
 import { SYNC_KEYS, mergeFirstLogin } from '../lib/menus/sync';
+import { loadEnvois, updateEnvois } from '../lib/menus/storage';
 
 const catalogue = Array.isArray(donnees.ingredients || donnees)
   ? donnees.ingredients || donnees
@@ -76,7 +77,7 @@ const courses = (plan, depuis = 0) =>
   buildShoppingList({ plan, recipes: RECETTES, ingredients: INGS, profile: {}, depuis });
 const besoins =
   (plan, depuis = 0) =>
-  (garder) =>
+  (garder, facteurs) =>
     envois.besoinsDuPlan({
       plan,
       recipes: RECETTES,
@@ -84,6 +85,7 @@ const besoins =
       profile: {},
       depuis,
       garder,
+      facteurs,
     });
 const enAttente = (plan, depuis = 0, lignes = courses(plan, depuis).lines) =>
   pont.pendingLines(L, lignes, nom, W, besoins(plan, depuis));
@@ -709,6 +711,111 @@ describe('« Vider les achetés » puis « Annuler »', () => {
     effaces.effacer(L, []);
     await tour();
     expect(await enAttente(plan)).toEqual([]);
+  });
+});
+
+describe('moins de convives après l’envoi', () => {
+  const AVANT = planDe(repas(1, 'A', { persons: 4 }), repas(3, 'B'));
+  const APRES = planDe(repas(1, 'A'), repas(3, 'B'));
+  const cle = `${L}@${W}`;
+  const qtes = () => Object.fromEntries(liste().filter((x) => x.menusKey).map((x) => [x.menusKey, x.qty]));
+
+  test('la part devenue inutile part, une seule fois ; la hausse suivante ajoute la différence', async () => {
+    await envoyer(AVANT);
+    expect(qtes()).toEqual({ poisson: 4, oignon: 3, pates: 1 });
+    expect((await retirer(APRES)).n).toBe(2);
+    expect(qtes()).toEqual({ poisson: 2, oignon: 2, pates: 1 });
+    expect((await retirer(APRES)).n).toBe(0);
+    expect(await enAttente(APRES)).toEqual([]);
+    expect(compte(await enAttente(AVANT))).toEqual({ poisson: 2, oignon: 1 });
+    await envoyer(AVANT);
+    expect(qtes()).toEqual({ poisson: 4, oignon: 3, pates: 1 });
+    await retirer(APRES);
+    expect(qtes()).toEqual({ poisson: 2, oignon: 2, pates: 1 });
+  });
+  test('article coché, renommé ou quantité de la personne : jamais touchés', async () => {
+    await envoyer(AVANT);
+    ecrire(
+      liste().map((x) =>
+        x.menusKey === 'poisson'
+          ? { ...x, crossed: true }
+          : x.menusKey === 'oignon'
+            ? { ...x, name: 'Oignons rouges' }
+            : x
+      )
+    );
+    await retirer(APRES);
+    expect(qtes()).toEqual({ poisson: 4, oignon: 3, pates: 1 });
+  });
+  test('article acheté, décoché plus tard : la baisse ne le reprend pas', async () => {
+    await envoyer(AVANT);
+    const cocher = (oui) => ecrire(liste().map((x) => (x.menusKey === 'poisson' ? { ...x, crossed: oui } : x)));
+    cocher(true);
+    await retirer(APRES);
+    cocher(false);
+    expect((await retirer(APRES)).n).toBe(0);
+    expect(qtes().poisson).toBe(4);
+  });
+  test('portions passées d’un repas à l’autre : notées là où elles vont', async () => {
+    await envoyer(planDe(repas(1, 'A', { persons: 4 }), repas(4, 'A', { persons: 4 })));
+    await retirer(planDe(repas(1, 'A', { persons: 6 }), repas(4, 'A', { persons: 1 })));
+    expect(qtes().poisson).toBe(7);
+    expect(Object.values((await loadEnvois())[cle].plats.l).map((x) => x[2])).toEqual([6, 1]);
+  });
+  test('quantité ajoutée à la main gardée', async () => {
+    await envoyer(AVANT);
+    ecrire(liste().map((x) => (x.menusKey === 'poisson' ? { ...x, qty: 7 } : x)));
+    await retirer(APRES);
+    expect(article('poisson').qty).toBe(5);
+  });
+  test('registre d’avant, sans portions : rien ne part', async () => {
+    await envoyer(AVANT);
+    await updateEnvois((all) => {
+      for (const l of Object.values(all[cle].plats.l)) l.length = 2;
+      return all;
+    });
+    expect(Object.values((await loadEnvois())[cle].plats.l)).toEqual([['A', ''], ['B', '']]);
+    expect((await retirer(APRES)).n).toBe(0);
+    expect((await retirer(APRES)).n).toBe(0);
+    expect(qtes()).toEqual({ poisson: 4, oignon: 3, pates: 1 });
+  });
+  test('recette illisible : rien ne part', async () => {
+    await envoyer(AVANT);
+    const b = (g, f) => ({ ...besoins(APRES)(g, f), complet: false });
+    expect((await pont.retirerInutiles(W, b)).n).toBe(0);
+    expect(qtes().poisson).toBe(4);
+  });
+  test('repas passé : gardé aux portions achetées', async () => {
+    await envoyer(AVANT);
+    expect((await retirer(APRES, 2)).n).toBe(0);
+    expect(qtes()).toEqual({ poisson: 4, oignon: 3, pates: 1 });
+  });
+  test('repas préparé en lot : gardé aux portions achetées', async () => {
+    await envoyer(AVANT);
+    const lot = planDe(repas(1, 'A', { batchOf: 'batch-1' }), repas(3, 'B'));
+    expect((await retirer(lot)).n).toBe(0);
+    expect(qtes().poisson).toBe(4);
+  });
+  test('plat déplacé de jour, mêmes convives : rien ne part', async () => {
+    await envoyer(AVANT);
+    expect((await retirer(planDe(repas(4, 'A', { persons: 4 }), repas(3, 'B')))).n).toBe(0);
+    expect(qtes().poisson).toBe(4);
+  });
+  test('restes : moins de portions à cuisiner, la différence part', async () => {
+    await envoyer(planDe(repas(1, 'A', { cookPersons: 6 })));
+    expect(qtes()).toEqual({ poisson: 6, oignon: 3 });
+    await retirer(planDe(repas(1, 'A', { cookPersons: 4 })));
+    expect(qtes()).toEqual({ poisson: 4, oignon: 2 });
+  });
+  test('fusion : portions effacées par une version d’avant reprises de l’autre appareil, dans les deux sens', async () => {
+    await envoyer(AVANT);
+    const a = { [cle]: (await loadEnvois())[cle] };
+    const b = JSON.parse(JSON.stringify(a));
+    for (const k of Object.keys(b[cle].plats.l)) b[cle].plats.l[k].length = 2;
+    const ab = envois.unirEnvois(a, b);
+    expect(ab).toEqual(envois.unirEnvois(b, a));
+    expect(ab[cle].plats).toEqual(a[cle].plats);
+    expect(Object.values(ab[cle].plats.l).map((x) => x[2])).toEqual([4, 2]);
   });
 });
 

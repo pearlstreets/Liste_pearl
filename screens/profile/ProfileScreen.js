@@ -26,6 +26,7 @@ import LegalLinks from "./LegalLinks";
 import RowReglage from "./RowReglage";
 import Modal from "../../components/DeuxEcrans";
 import ChatAide from "../cart/parcours/ChatAide";
+import { EVENEMENT_ASSISTANCE, prendreTicketAOuvrir } from "../../services/pushToucher";
 import { useDemandesPartage } from "../list/DemandesPartage";
 import BoutonPearlStreets from "../../components/auth/BoutonPearlStreets";
 import { connexionPearlStreetsDisponible } from "../../services/connexionPearlStreets";
@@ -273,6 +274,20 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
     return () => sub.remove();
   }, [loadAddresses, ouvrirFeuille]);
 
+  // --- Réponse de l'assistance touchée (notification) : le chat d'aide sur ce ticket ---
+  const [ticketAide, setTicketAide] = React.useState(null);
+  const voirTicketAide = React.useCallback(() => {
+    const ticket = isAuth ? prendreTicketAOuvrir() : null;
+    if (!ticket) return;
+    setTicketAide(ticket);
+    ouvrirFeuille('aide');
+  }, [isAuth, ouvrirFeuille]);
+  useFocusEffect(voirTicketAide);
+  React.useEffect(() => {
+    const sub = DeviceEventEmitter.addListener(EVENEMENT_ASSISTANCE, voirTicketAide);
+    return () => sub.remove();
+  }, [voirTicketAide]);
+
   const ouvrirAdresses = React.useCallback(() => {
     setAdressesDirect(false);
     setVueAdresses('liste');
@@ -311,7 +326,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const ouvrirLangue = React.useCallback(() => ouvrirFeuille('langue'), [ouvrirFeuille]);
   const ouvrirDevise = React.useCallback(() => ouvrirFeuille('devise'), [ouvrirFeuille]);
   const ouvrirApparence = React.useCallback(() => ouvrirFeuille('apparence'), [ouvrirFeuille]);
-  const ouvrirAide = React.useCallback(() => ouvrirFeuille('aide'), [ouvrirFeuille]);
+  const ouvrirAide = React.useCallback(() => { setTicketAide(null); ouvrirFeuille('aide'); }, [ouvrirFeuille]);
   const ouvrirConfidentialite = React.useCallback(() => ouvrirFeuille('confidentialite'), [ouvrirFeuille]);
   const ouvrirLivreur = React.useCallback(() => ouvrirFeuille('livreur'), [ouvrirFeuille]);
   // Mon profil sport : résumé de la fiche commune (relu à l'affichage du Profil et après l'enregistrement).
@@ -709,7 +724,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
       ) : null}
       {feuille === 'aide' ? (
         <Modal figer visible animationType="slide" onRequestClose={fermerFeuille} onDismiss={passerALaSuivante}>
-          <ChatAide onFermer={fermerFeuille} t={t} sujet={t('profile.aideSujet', "Pearl List : demande d'aide")} />
+          <ChatAide onFermer={fermerFeuille} t={t} ticket={ticketAide} sujet={t('profile.aideSujet', "Pearl List : demande d'aide")} />
         </Modal>
       ) : null}
       <ModaleConfidentialite visible={feuille === 'confidentialite'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />

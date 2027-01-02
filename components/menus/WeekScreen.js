@@ -1282,6 +1282,7 @@ function EcranSemaine({
         ingredients={ingredients}
         priceText={t('week.perPerson', { price: formatEur(price || 0, lang) })}
         people={personnesAuRepas(m.profile, meal)}
+        profile={m.profile}
         onGuests={() => setGuestsKey(meal.key)}
         onMore={() => setMealMenuKey(meal.key)}
         guestsText={guestsText(m.profile, meal, t)}
