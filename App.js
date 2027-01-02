@@ -38,6 +38,7 @@ let Racine = null;
 // Ceux-ci ont un effet à leur chargement (réglage lu, écouteur posé, langue initialisée) que le
 // démarrage attendait : ils sont chargés ici, juste avant la racine, comme avant.
 const modulesAEffetDeChargement = () => {
+  require("./utils/evitementClavier");
   require("./i18n");
   require("./lib/natif/sons");
   require("./lib/natif/haptique");

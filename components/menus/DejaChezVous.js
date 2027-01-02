@@ -15,7 +15,7 @@ import { Sheet } from './Sheets';
 import { IngredientThumb } from './RecipeVisual';
 import { useMenus } from './MenusContext';
 import useT from './useT';
-import useClavierOuvert from './useClavierOuvert';
+import { Repli, useClavierOuvert } from '../../utils/suivreClavier';
 import { norm } from '../../lib/menus/util';
 import { lineTexts } from '../../lib/menus/lineText';
 import {
@@ -357,14 +357,14 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
       <View style={s.corps}>
         {vue === 'choisir' ? (
           <>
-            {clavier ? null : (
+            <Repli replie={clavier}>
               <TexteEquilibre style={s.sous}>
                 {t(
                   'chezVous.sous',
                   'Les plats qui les utilisent passent en premier, et ils ne sont pas ajoutés à vos courses.'
                 )}
               </TexteEquilibre>
-            )}
+            </Repli>
             <View style={s.modeLigne}>
               <Text style={s.modeTxt} numberOfLines={1}>
                 {t('nReglages.frigo.ajouterEn', 'Ajouter pour')}
@@ -496,7 +496,8 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
         ) : null}
       </View>
       {/* frigo et placards vides : rien pour recomposer, seul « Terminé » reste */}
-      {clavier ? null : change && onRecompose && nTous > 0 && !onVoirRecettes ? (
+      <Repli replie={clavier}>
+      {change && onRecompose && nTous > 0 && !onVoirRecettes ? (
         // Terminé et Recomposer côte à côte : la feuille garde sa hauteur, les puces gardent leur place
         <View style={[s.boutonsLigne, { marginTop: 12 }]}>
           <PrimaryButton
@@ -550,6 +551,7 @@ export const DejaChezVousFeuille = memo(function DejaChezVousFeuille({
           ) : null}
         </View>
       )}
+      </Repli>
     </Sheet>
   );
 });
