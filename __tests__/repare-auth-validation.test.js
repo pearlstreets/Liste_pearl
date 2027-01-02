@@ -1,9 +1,9 @@
-import { PASSWORD_RE, cleMessageServeur } from '../screens/auth/validation';
+import { PASSWORD_INSCRIPTION_RE, cleMessageServeur } from '../screens/auth/validation';
 
 describe('validation inscription (repare-auth)', () => {
-  test('règle mot de passe inchangée (parité serveur)', () => {
-    expect(PASSWORD_RE.test('Abcdef1!')).toBe(true);
-    expect(PASSWORD_RE.test('Abcdef1#')).toBe(false);
+  test('mot de passe : tout caractère spécial accepté, comme le serveur', () => {
+    ['Abcdef1!', 'Abcdef1#', 'Bonjour-2027!', 'Abcdef_1', 'Abcdef.1', 'Abc def1'].forEach((m) => expect(PASSWORD_INSCRIPTION_RE.test(m)).toBe(true));
+    ['Abcdefg1', 'abcdef1#', 'Ab1#'].forEach((m) => expect(PASSWORD_INSCRIPTION_RE.test(m)).toBe(false));
   });
 
   test('cleMessageServeur : messages connus traduits, inconnus -> null', () => {

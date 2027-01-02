@@ -4,8 +4,9 @@ import { Ionicons } from "../../components/ui/IoniconsSens";
 import { THEME } from "../../components/commun/theme";
 import { forgotPassword } from "../../services/auth";
 import { apiPost } from "../../services/api";
-import { EMAIL_RE, PASSWORD_RE } from "./validation";
+import { EMAIL_RE, PASSWORD_INSCRIPTION_RE } from "./validation";
 import { MARCHE } from '../../components/ui/marche';
+import { annoncer } from "../../utils/annoncer";
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 
 // Mot de passe oublié, en trois temps comme sur le site et AppUser :
@@ -28,7 +29,9 @@ export default function MotDePasseOublie({ styles, t, emailInitial = '', etape, 
   const [mdp, setMdp] = React.useState('');
   const [mdp2, setMdp2] = React.useState('');
   const [voirMdp, setVoirMdp] = React.useState(false);
-  const [erreur, setErreur] = React.useState('');
+  const [erreur, setErreurBrut] = React.useState('');
+  // Chaque refus est aussi dit par le lecteur d'écran, même s'il se répète.
+  const setErreur = (texte) => { setErreurBrut(texte); annoncer(texte); };
   const [info, setInfo] = React.useState('');
   const [chargement, setChargement] = React.useState(false);
   const enCours = React.useRef(false);
@@ -92,7 +95,7 @@ export default function MotDePasseOublie({ styles, t, emailInitial = '', etape, 
 
   const enregistrer = () => {
     setErreur(''); setInfo('');
-    if (!PASSWORD_RE.test((mdp || '').trim())) { setErreur(t('auth.errorPasswordRule', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).')); return; }
+    if (!PASSWORD_INSCRIPTION_RE.test((mdp || '').trim())) { setErreur(t('auth.errorPasswordRule', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial.')); return; }
     if (!mdp2) { setErreur(t('auth.errorConfirmRequired', 'Confirmez votre mot de passe')); return; }
     if (mdp !== mdp2) { setErreur(t('auth.errorPwdMismatch', 'Les mots de passe ne correspondent pas')); return; }
     lancer(async () => {
@@ -168,7 +171,7 @@ export default function MotDePasseOublie({ styles, t, emailInitial = '', etape, 
             </View>
           </View>
           <TexteEquilibre numberOfLines={2} style={{ fontSize: 12, color: THEME.faint, marginTop: -4, marginBottom: 12, lineHeight: 17 }}>
-            {t('auth.passwordRuleHint', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).')}
+            {t('auth.passwordRuleHint', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial.')}
           </TexteEquilibre>
           {bouton(t('auth.forgotSavePwd', 'Enregistrer le mot de passe'), enregistrer)}
         </>

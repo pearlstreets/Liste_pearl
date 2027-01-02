@@ -8,7 +8,7 @@ import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import TexteEquilibre from '../../../components/ui/TexteEquilibre';
-import { PASSWORD_RE } from '../../auth/validation';
+import { PASSWORD_INSCRIPTION_RE } from '../../auth/validation';
 import { profStyles } from '../profStyles';
 
 export default function SecuriteCompte() {
@@ -37,7 +37,7 @@ export default function SecuriteCompte() {
     setPwdError(''); setPwdSuccess('');
     if (!oldPassword.trim() || !newPassword.trim() || !confirmPassword.trim()) { setPwdError(t('profile.pwdErrorEmpty')); return; }
     if (newPassword !== confirmPassword) { setPwdError(t('profile.pwdErrorMismatch')); return; }
-    if (!PASSWORD_RE.test(newPassword.trim())) { setPwdError(t('auth.errorPasswordRule')); return; }
+    if (!PASSWORD_INSCRIPTION_RE.test(newPassword.trim())) { setPwdError(t('auth.errorPasswordRule')); return; }
     setEnvoi(true);
     try {
       const apiResult = await apiUpdatePassword(oldPassword, newPassword);

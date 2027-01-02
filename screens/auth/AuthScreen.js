@@ -17,6 +17,7 @@ import { BoutonRessort } from "../../components/ui/anim";
 import { creerStyles } from '../../components/ui/apparence';
 import TexteEquilibre from '../../components/ui/TexteEquilibre';
 import { useGlisserPourFermer } from '../../components/ui/GlisserPourFermer';
+import { annoncer } from '../../utils/annoncer';
 import { noterEtape, useEcran } from '../../services/ecransUsage';
 
 const authStyles = creerStyles(() => ({
@@ -105,7 +106,9 @@ export default function AuthScreen({ onLogin, onClose, retourRef }) {
   useEcran(vue === 'inscription' ? 'inscription' : 'connexion');
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
-  const [error, setError] = React.useState('');
+  const [error, setErrorBrut] = React.useState('');
+  // Chaque refus est aussi dit par le lecteur d'écran, même s'il se répète.
+  const setError = (texte) => { setErrorBrut(texte); annoncer(texte); };
   // Mot de passe oublié : 0 = fermé, 1 e-mail, 2 code, 3 nouveau mot de passe.
   const [oubli, setOubli] = React.useState(0);
   const [succes, setSucces] = React.useState('');
@@ -124,14 +127,16 @@ export default function AuthScreen({ onLogin, onClose, retourRef }) {
   // Erreurs PAR CHAMP, affichées sous le champ concerné (comme l'inscription
   // AppUser) plutôt qu'en un seul bandeau en haut, loin du champ fautif.
   const [fieldErr, setFieldErr] = React.useState({});
+  const montrerErreursChamps = (fe) => { setFieldErr(fe); annoncer(Object.values(fe).filter(Boolean).join(' ')); };
   const clearFE = (k) => setFieldErr((p) => (p[k] ? { ...p, [k]: '' } : p));
   const [loading, setLoading] = React.useState(false);
   // Google et Apple : présents seulement dans les versions de l'app qui les embarquent.
   const [sociaux] = React.useState(sociauxDisponibles);
-  // Case non cochée : rien ne s'ouvre, la phrase tremble.
+  // Case non cochée : rien ne s'ouvre, la phrase tremble et le lecteur d'écran dit quoi faire.
   const secousse = React.useRef(new Animated.Value(0)).current;
   const accordDonne = () => {
     if (cguAcceptees) return true;
+    annoncer(t('auth.cguErreur'));
     secousse.setValue(0);
     Animated.sequence([8, -8, 6, -6, 3, 0].map((toValue) => Animated.timing(secousse, { toValue, duration: 60, useNativeDriver: true }))).start();
     return false;
@@ -209,8 +214,8 @@ export default function AuthScreen({ onLogin, onClose, retourRef }) {
     if (loading) return;
     setError(''); setSucces(''); setFieldErr({});
     const saisie = (email || '').trim();
-    if (!saisie) { setFieldErr({ email: t('auth.errorNoEmail', 'Veuillez saisir votre email') }); return; }
-    if (saisie.includes('@') && !EMAIL_RE.test(saisie)) { setFieldErr({ email: t('auth.errorInvalidEmail', 'Adresse e-mail invalide') }); return; }
+    if (!saisie) { montrerErreursChamps({ email: t('auth.errorNoEmail', 'Veuillez saisir votre email') }); return; }
+    if (saisie.includes('@') && !EMAIL_RE.test(saisie)) { montrerErreursChamps({ email: t('auth.errorInvalidEmail', 'Adresse e-mail invalide') }); return; }
     let r = { etat: 'inconnu', methode: '' };
     if (saisie.includes('@')) {
       setLoading(true);
@@ -219,7 +224,7 @@ export default function AuthScreen({ onLogin, onClose, retourRef }) {
     }
     compteConnu.current = r.etat === 'compte';
     // Adresse d'un compte pro : le serveur refuse l'inscription client.
-    if (r.etat === 'pris') { setFieldErr({ email: t('auth.errorEmailTaken', 'Cette adresse e-mail est déjà utilisée.') }); return; }
+    if (r.etat === 'pris') { montrerErreursChamps({ email: t('auth.errorEmailTaken', 'Cette adresse e-mail est déjà utilisée.') }); return; }
     if (r.etat === 'libre') { ouvrirInscription(); return; }
     if (r.methode) setSucces(t('auth.compteSocial', { methode: r.methode === 'apple' ? 'Apple' : 'Google', defaultValue: 'Ce compte a été créé avec {{methode}}. Pour vous connecter ici, choisissez un mot de passe avec « Mot de passe oublié ? ».' }));
     setPassword(''); setVue('mdp');
@@ -229,10 +234,10 @@ export default function AuthScreen({ onLogin, onClose, retourRef }) {
     if (loading) return;
     setError('');
     const fe = {};
-    if (!PASSWORD_INSCRIPTION_RE.test(password)) fe.password = t('auth.errorPasswordRule', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).');
+    if (!PASSWORD_INSCRIPTION_RE.test(password)) fe.password = t('auth.errorPasswordRule', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial.');
     if (!confirmPwd) fe.confirmPwd = t('auth.errorConfirmRequired', 'Confirmez votre mot de passe');
     else if (password !== confirmPwd) fe.confirmPwd = t('auth.errorPwdMismatch', 'Les mots de passe ne correspondent pas');
-    setFieldErr(fe);
+    montrerErreursChamps(fe);
     if (Object.keys(fe).length) return;
 
     setLoading(true);
@@ -453,7 +458,7 @@ export default function AuthScreen({ onLogin, onClose, retourRef }) {
             </View>
             {fieldErr.password ? <TexteEquilibre numberOfLines={3} style={authStyles.champErreur}>{fieldErr.password}</TexteEquilibre> : (
               <TexteEquilibre numberOfLines={3} style={authStyles.regleMdp}>
-                {t('auth.passwordRuleHint', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).')}
+                {t('auth.passwordRuleHint', '8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial.')}
               </TexteEquilibre>
             )}
             <View style={[authStyles.champ, fieldErr.confirmPwd && authStyles.fieldInvalid]}>
