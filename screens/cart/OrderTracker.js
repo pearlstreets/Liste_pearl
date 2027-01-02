@@ -127,7 +127,7 @@ const OrderTracker = ({ visible, onClose, onCancel, items, total, mode, orderNo,
         <View style={[cartStyles.trackerHeader, { paddingTop: haut.paddingTopEntete }]}>
           <View style={cartStyles.trackerHeaderRow}>
             <TexteEquilibre style={cartStyles.trackerTitle}>{t('cart.orderTracking')}</TexteEquilibre>
-            <TouchableOpacity onPress={onCancel || onClose} activeOpacity={0.8} style={cartStyles.closeBtn}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={onCancel || onClose} activeOpacity={0.8} style={cartStyles.closeBtn}>
               <Ionicons name="close" size={20} color={THEME.muted} />
             </TouchableOpacity>
           </View>

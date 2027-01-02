@@ -19,6 +19,7 @@ import {
   pucesHabituels,
   ajouterAHistorique,
   rangerParRayon,
+  rayonsAAcheter,
   estimerPrixListe,
   fusionConflit,
   lireVersion,
@@ -148,6 +149,19 @@ describe('rangement par rayon', () => {
     expect(g.map((x) => x.cle)).toEqual(['cremerie', 'fruits', '_']);
     expect(g[2]).toEqual({ cle: '_', nom: '', items: [items[1]] });
     expect(g[0].nom).toBe('Crèmerie');
+  });
+  test('cocher un article ne change pas l ordre des rayons', () => {
+    const items = [
+      { id: 'a', name: 'lait' },
+      { id: 'b', name: 'pommes' },
+      { id: 'c', name: 'lait demi-écrémé' },
+    ];
+    const cles = (l) => rayonsAAcheter(l, produits).map((x) => [x.cle, x.items.map((i) => i.id)]);
+    expect(cles(items)).toEqual([['cremerie', ['a', 'c']], ['fruits', ['b']]]);
+    const un = items.map((i) => (i.id === 'a' ? { ...i, crossed: true } : i));
+    expect(cles(un)).toEqual([['cremerie', ['c']], ['fruits', ['b']]]);
+    const deux = un.map((i) => (i.id === 'c' ? { ...i, crossed: true } : i));
+    expect(cles(deux)).toEqual([['fruits', ['b']]]);
   });
   test('sans catalogue : un seul groupe sans rayon ; cache réutilisé', () => {
     const cache = new Map();

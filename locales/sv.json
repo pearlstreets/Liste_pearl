@@ -215,7 +215,8 @@
   },
   "camera": {
     "permissionDenied": "Behörighet nekad",
-    "enableCameraSettings": "Aktivera kamera i Inställningar."
+    "enableCameraSettings": "Aktivera kamera i Inställningar.",
+    "openError": "Kameran kunde inte öppnas. Välj ett foto från galleriet."
   },
   "placeholder": {
     "screenToImplement": "Skärm att implementera."
@@ -481,6 +482,8 @@
     "apparenceSombre": "Mörkt",
     "mealSportSettings": "Inställningar för måltider och träning",
     "mealSportSettingsHint": "Hushåll, måltider, kostval, påminnelser och träning",
+    "confidentialite": "Integritet och mina data",
+    "confidentialiteAide": "Användningsmätning och export av dina data",
     "groupeCompte": "Mitt konto",
     "groupeListes": "Mina listor",
     "pearlOneMembre": "Medlem",
@@ -604,12 +607,12 @@
     "docUploaded": "Dokument tillagt",
     "docTapUpload": "Tryck för att lägga till",
     "addressAutoPlaceholder": "Börja skriva din adress…",
-    "errorPasswordRule": "Minst 8 tecken, med en gemen, en versal, en siffra och ett specialtecken (@$!%*?&).",
+    "errorPasswordRule": "Minst 8 tecken, med en gemen, en versal, en siffra och ett specialtecken.",
     "errorConfirmRequired": "Bekräfta ditt lösenord",
     "errorEmailTaken": "Den här e-postadressen används redan.",
     "errorUsernameMin": "Användarnamnet måste innehålla minst 4 tecken",
     "errorUsernameTaken": "Det här användarnamnet är redan upptaget.",
-    "passwordRuleHint": "Minst 8 tecken, med en gemen, en versal, en siffra och ett specialtecken (@$!%*?&).",
+    "passwordRuleHint": "Minst 8 tecken, med en gemen, en versal, en siffra och ett specialtecken.",
     "chooseYourLanguage": "Välj ditt språk",
     "forgotTitle": "Glömt lösenord",
     "forgotEmailHint": "Ange e-postadressen till ditt konto. Vi skickar en verifieringskod till dig.",

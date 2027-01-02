@@ -215,7 +215,8 @@
   },
   "camera": {
     "permissionDenied": "Permission refusée",
-    "enableCameraSettings": "Activez la caméra dans Paramètres."
+    "enableCameraSettings": "Activez la caméra dans Paramètres.",
+    "openError": "Impossible d'ouvrir l'appareil photo. Choisissez une photo de la galerie."
   },
   "placeholder": {
     "screenToImplement": "Écran à implémenter."
@@ -481,6 +482,8 @@
     "apparenceSombre": "Sombre",
     "mealSportSettings": "Réglages des repas et du sport",
     "mealSportSettingsHint": "Foyer, repas, régimes, rappels et entraînement",
+    "confidentialite": "Confidentialité et mes données",
+    "confidentialiteAide": "Mesure d'usage et export de vos données",
     "groupeCompte": "Mon compte",
     "groupeListes": "Mes listes",
     "pearlOneMembre": "Membre",
@@ -604,12 +607,12 @@
     "addressLine": "Numéro et rue",
     "backToStep1": "Retour à l'étape précédente",
     "addressAutoPlaceholder": "Commencez à taper votre adresse…",
-    "errorPasswordRule": "8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).",
+    "errorPasswordRule": "8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial.",
     "errorConfirmRequired": "Confirmez votre mot de passe",
     "errorEmailTaken": "Cette adresse e-mail est déjà utilisée.",
     "errorUsernameMin": "Le pseudo doit contenir au moins 4 caractères",
     "errorUsernameTaken": "Ce pseudo est déjà pris.",
-    "passwordRuleHint": "8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial (@$!%*?&).",
+    "passwordRuleHint": "8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un caractère spécial.",
     "chooseYourLanguage": "Choisissez votre langue",
     "forgotTitle": "Mot de passe oublié",
     "forgotEmailHint": "Saisissez l'adresse e-mail de votre compte. Nous vous enverrons un code de vérification.",

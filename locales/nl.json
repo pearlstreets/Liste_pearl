@@ -215,7 +215,8 @@
   },
   "camera": {
     "permissionDenied": "Toestemming geweigerd",
-    "enableCameraSettings": "Schakel camera in onder Instellingen."
+    "enableCameraSettings": "Schakel camera in onder Instellingen.",
+    "openError": "De camera kon niet worden geopend. Kies een foto uit de galerij."
   },
   "placeholder": {
     "screenToImplement": "Scherm te implementeren."
@@ -481,6 +482,8 @@
     "apparenceSombre": "Donker",
     "mealSportSettings": "Instellingen voor maaltijden en sport",
     "mealSportSettingsHint": "Huishouden, maaltijden, diëten, herinneringen en training",
+    "confidentialite": "Privacy en mijn gegevens",
+    "confidentialiteAide": "Gebruiksmeting en export van uw gegevens",
     "groupeCompte": "Mijn account",
     "groupeListes": "Mijn lijsten",
     "pearlOneMembre": "Lid",
@@ -604,12 +607,12 @@
     "docUploaded": "Document toegevoegd",
     "docTapUpload": "Tik om toe te voegen",
     "addressAutoPlaceholder": "Begin met het typen van uw adres…",
-    "errorPasswordRule": "Minimaal 8 tekens, met een kleine letter, een hoofdletter, een cijfer en een speciaal teken (@$!%*?&).",
+    "errorPasswordRule": "Minimaal 8 tekens, met een kleine letter, een hoofdletter, een cijfer en een speciaal teken.",
     "errorConfirmRequired": "Bevestig uw wachtwoord",
     "errorEmailTaken": "Dit e-mailadres is al in gebruik.",
     "errorUsernameMin": "De gebruikersnaam moet minstens 4 tekens bevatten",
     "errorUsernameTaken": "Deze gebruikersnaam is al in gebruik.",
-    "passwordRuleHint": "Minimaal 8 tekens, met een kleine letter, een hoofdletter, een cijfer en een speciaal teken (@$!%*?&).",
+    "passwordRuleHint": "Minimaal 8 tekens, met een kleine letter, een hoofdletter, een cijfer en een speciaal teken.",
     "chooseYourLanguage": "Kies uw taal",
     "forgotTitle": "Wachtwoord vergeten",
     "forgotEmailHint": "Voer het e-mailadres van uw account in. Wij sturen u een verificatiecode.",

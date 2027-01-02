@@ -62,3 +62,11 @@ test('appareil vide : export vide, jamais d erreur', async () => {
   const r = await donneesExportables();
   expect(r.data).toEqual({});
 });
+
+test('« Ma liste » fait partie de l export', async () => {
+  mockStore.set('SG_ACTIVE_LIST', 'fete');
+  mockStore.set('SG_ITEMS__default', JSON.stringify([{ id: '1', name: 'Lait' }]));
+  expect((await donneesExportables()).data).toEqual({ maListe: [{ id: '1', name: 'Lait' }] });
+  mockStore.set('SG_ITEMS__default', '{illisible');
+  expect((await donneesExportables()).data).toEqual({});
+});

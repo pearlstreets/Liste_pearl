@@ -16,10 +16,12 @@ import TexteEquilibre from '../ui/TexteEquilibre';
 import { SYNC_KEYS } from '../../lib/menus/sync';
 import { MENUS_KEY, suiviPourCompte } from '../../lib/menus/storage';
 import { personnesPourCompte } from '../../lib/menus/personnes';
+import { DEFAULT_LIST_ID, KEY_ACTIVE_LIST, loadListItems } from '../../lib/listStore';
 
 /**
  * Portabilité (RGPD art. 20) : les données sauvegardées sur le compte (clés SYNC_KEYS), lues sur
- * l'appareil, sans les photos (fichiers du téléphone). Une clé illisible est sautée. Ne lève jamais.
+ * l'appareil, et les articles de « Ma liste », sans les photos (fichiers du téléphone). Une clé illisible
+ * est sautée. Ne lève jamais.
  */
 export async function donneesExportables(now = new Date()) {
   const donnees = {};
@@ -39,6 +41,12 @@ export async function donneesExportables(now = new Date()) {
     } catch {
       // clé illisible : sautée
     }
+  }
+  try {
+    const r = await loadListItems(DEFAULT_LIST_ID, await AsyncStorage.getItem(KEY_ACTIVE_LIST));
+    if (r.ok && r.items.length > 0) donnees.maListe = r.items;
+  } catch {
+    // liste illisible : sautée
   }
   return { app: 'Pearl List', format: 1, exportedAt: now.toISOString(), data: donnees };
 }

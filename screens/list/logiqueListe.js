@@ -229,6 +229,16 @@ export function rangerParRayon(items, produits, cache, secours) {
   return [...groupes.filter((g) => g.cle !== '_'), ...autres];
 }
 
+/**
+ * Articles encore à acheter, par rayon. L'ordre des rayons est calculé avec les articles cochés : il ne
+ * bouge pas pendant les courses. Un rayon tout coché n'est pas rendu.
+ */
+export function rayonsAAcheter(items, produits, cache, secours) {
+  return rangerParRayon(items, produits, cache, secours)
+    .map((g) => ({ ...g, items: g.items.filter((it) => !it.crossed) }))
+    .filter((g) => g.items.length > 0);
+}
+
 // ── Prix estimé ─────────────────────────────────────────────────────────────
 
 // Quantité comptée au prix d'un produit : le nombre de pièces, sinon un produit.

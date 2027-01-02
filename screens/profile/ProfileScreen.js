@@ -40,6 +40,7 @@ import ModaleDevise from "./modales/ModaleDevise";
 import ModaleProfilSport from './modales/ModaleProfilSport';
 import { lireProfilSport } from './profilSport';
 import ModaleReglagesRepas from "./modales/ModaleReglagesRepas";
+import ModaleConfidentialite from "./modales/ModaleConfidentialite";
 import ModaleApparence, { LIBELLE_APPARENCE, ICONE_APPARENCE } from "./modales/ModaleApparence";
 import ModaleLivreur from "./modales/ModaleLivreur";
 import CarteErreur from "./modales/CarteErreur";
@@ -311,6 +312,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
   const ouvrirDevise = React.useCallback(() => ouvrirFeuille('devise'), [ouvrirFeuille]);
   const ouvrirApparence = React.useCallback(() => ouvrirFeuille('apparence'), [ouvrirFeuille]);
   const ouvrirAide = React.useCallback(() => ouvrirFeuille('aide'), [ouvrirFeuille]);
+  const ouvrirConfidentialite = React.useCallback(() => ouvrirFeuille('confidentialite'), [ouvrirFeuille]);
   const ouvrirLivreur = React.useCallback(() => ouvrirFeuille('livreur'), [ouvrirFeuille]);
   // Mon profil sport : résumé de la fiche commune (relu à l'affichage du Profil et après l'enregistrement).
   const [sport, setSport] = React.useState(null);
@@ -672,9 +674,10 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
           </View>
         </View>
 
-        {/* Plus : l'aide (avec ou sans compte), Devenir livreur (compte connecté) puis les pages légales */}
+        {/* Plus : l'aide et la confidentialité (avec ou sans compte), Devenir livreur (compte connecté) puis les pages légales */}
         <LegalLinks titre={t('profile.groupePlus', 'Plus')} avant={<>
           <RowReglage icone="help-buoy-outline" libelle={t('commande.besoinAide', "Besoin d'aide ?")} valeur={isAuth ? t('commande.besoinAideChat', 'Notre assistant et notre équipe vous répondent dans le chat.') : t('commande.besoinAideTexte', 'Notre équipe vous répond par e-mail.')} valeurEquilibree onPress={ouvrirAide} separateur />
+          <RowReglage icone="lock-closed-outline" libelle={t('profile.confidentialite')} valeur={t('profile.confidentialiteAide')} valeurEquilibree onPress={ouvrirConfidentialite} separateur />
           {isAuth ? (
             <RowReglage icone="bicycle" libelle={t('profile.becomeDriver', 'Devenir livreur')} valeur={t('profile.driverSubtitle', 'Livrez et gagnez un complément de revenu')} valeurEquilibree onPress={ouvrirLivreur} separateur />
           ) : null}
@@ -709,6 +712,7 @@ export default function FakeProfileScreen({ onLogout, isAuth }) {
           <ChatAide onFermer={fermerFeuille} t={t} sujet={t('profile.aideSujet', "Pearl List : demande d'aide")} />
         </Modal>
       ) : null}
+      <ModaleConfidentialite visible={feuille === 'confidentialite'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />
       <ModaleLivreur visible={feuille === 'livreur'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />
       <ModaleEditionProfil visible={feuille === 'edition'} profile={profile} onClose={fermerFeuille} onDismiss={passerALaSuivante} onEnregistrer={enregistrerProfil} />
       <ModaleLangue visible={feuille === 'langue'} onClose={fermerFeuille} onDismiss={passerALaSuivante} />

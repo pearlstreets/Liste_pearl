@@ -215,7 +215,8 @@
   },
   "camera": {
     "permissionDenied": "权限被拒绝",
-    "enableCameraSettings": "在设置中启用摄像头。"
+    "enableCameraSettings": "在设置中启用摄像头。",
+    "openError": "无法打开相机，请从相册中选择一张照片。"
   },
   "placeholder": {
     "screenToImplement": "屏幕待实现。"
@@ -481,6 +482,8 @@
     "apparenceSombre": "深色",
     "mealSportSettings": "餐食与运动设置",
     "mealSportSettingsHint": "家庭、餐食、饮食限制、提醒和训练",
+    "confidentialite": "隐私与我的数据",
+    "confidentialiteAide": "使用统计与数据导出",
     "groupeCompte": "我的账户",
     "groupeListes": "我的清单",
     "pearlOneMembre": "会员",
@@ -604,12 +607,12 @@
     "docUploaded": "文件已添加",
     "docTapUpload": "点按添加",
     "addressAutoPlaceholder": "开始输入您的地址…",
-    "errorPasswordRule": "至少 8 个字符，包含小写字母、大写字母、数字和特殊字符（@$!%*?&）。",
+    "errorPasswordRule": "至少 8 个字符，包含小写字母、大写字母、数字和特殊字符。",
     "errorConfirmRequired": "请确认您的密码",
     "errorEmailTaken": "该邮箱地址已被使用。",
     "errorUsernameMin": "用户名至少需要 4 个字符",
     "errorUsernameTaken": "该用户名已被占用。",
-    "passwordRuleHint": "至少 8 个字符，包含小写字母、大写字母、数字和特殊字符（@$!%*?&）。",
+    "passwordRuleHint": "至少 8 个字符，包含小写字母、大写字母、数字和特殊字符。",
     "chooseYourLanguage": "选择您的语言",
     "forgotTitle": "忘记密码",
     "forgotEmailHint": "请输入您账户的电子邮箱地址。我们将向您发送验证码。",

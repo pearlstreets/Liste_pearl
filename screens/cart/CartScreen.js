@@ -2257,7 +2257,9 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
         contentContainerStyle={{ paddingTop: 4, paddingBottom: unCoche ? hauteurBas + 32 : unArticleCochable ? 128 : 32 }}
         ListFooterComponent={piedListe}
         renderItem={({ item: group }) => {
-          const allSelected = group.items.every(it => selectedCart[it._originalIndex]);
+          // État lu par le lecteur d'écran : sur les seuls articles cochables, comme toggleShopSelection.
+          const cochables = group.items.filter(it => !blocage(it, orderMode));
+          const toutCoche = cochables.length > 0 && cochables.every(it => selectedCart[it._originalIndex]);
           const someSelected = group.items.some(it => selectedCart[it._originalIndex]);
           // En-tête : ce qui est coché dans cette boutique (tout, si rien n'est coché).
           const comptes = someSelected ? group.items.filter(it => selectedCart[it._originalIndex]) : group.items;
@@ -2265,8 +2267,9 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
           <View style={cartStyles.card}>
             {/* Shop header - shown once */}
             <TouchableOpacity activeOpacity={0.7} onPress={() => toggleShopSelection(group)}
+              accessibilityRole="checkbox" accessibilityState={{ checked: toutCoche ? true : someSelected ? 'mixed' : false, disabled: cochables.length === 0 }}
               style={cartStyles.shopHead}>
-              <TouchableOpacity onPress={() => toggleShopSelection(group)} activeOpacity={0.7} hitSlop={{top:8,bottom:8,left:8,right:8}}>
+              <TouchableOpacity accessible={false} onPress={() => toggleShopSelection(group)} activeOpacity={0.7} hitSlop={{top:8,bottom:8,left:8,right:8}}>
                 <View style={[cartStyles.check, someSelected && cartStyles.checkOn, group.items.every(it => blocage(it, orderMode)) && ps.caseInactive]}>
                   {someSelected ? <Ionicons name="checkmark-sharp" size={17} color={MARCHE.blanc} /> : null}
                 </View>
@@ -2661,7 +2664,7 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
                     <Ionicons name="storefront" size={18} color={THEME.brand} />
                     <Text style={[cartStyles.sheetTitle, { fontSize: 18, marginLeft: 8 }]} numberOfLines={1}>{addProductShop}</Text>
                   </View>
-                  <TouchableOpacity onPress={() => setAddProductShop(null)} activeOpacity={0.8} style={cartStyles.closeBtn}>
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={() => setAddProductShop(null)} activeOpacity={0.8} style={cartStyles.closeBtn}>
                     <Ionicons name="close" size={20} color={THEME.muted} />
                   </TouchableOpacity>
                 </View>
@@ -2847,7 +2850,7 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
               <View style={{ flex: 1 }}>
                 <Text style={[cartStyles.sheetTitle, { fontSize: 18 }]}>{t('cart.deliveryAddress')}</Text>
               </View>
-              <TouchableOpacity onPress={() => setAddrFormVisible(false)} activeOpacity={0.8} style={cartStyles.closeBtn}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={() => setAddrFormVisible(false)} activeOpacity={0.8} style={cartStyles.closeBtn}>
                 <Ionicons name="close" size={20} color={THEME.muted} />
               </TouchableOpacity>
             </View>
@@ -2913,7 +2916,7 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
                 <Text style={[cartStyles.sheetTitle, { fontSize: 18 }]}>{t('cart.deliveryAddress')}</Text>
                 <TexteEquilibre style={cartStyles.subtitle}>{t('profile.addrSelect', 'Select delivery address')}</TexteEquilibre>
               </View>
-              <TouchableOpacity onPress={() => setAddressPickerVisible(false)} activeOpacity={0.8} style={cartStyles.closeBtn}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.close', 'Fermer')} onPress={() => setAddressPickerVisible(false)} activeOpacity={0.8} style={cartStyles.closeBtn}>
                 <Ionicons name="close" size={20} color={THEME.muted} />
               </TouchableOpacity>
             </View>

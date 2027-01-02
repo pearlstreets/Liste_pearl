@@ -215,7 +215,8 @@
   },
   "camera": {
     "permissionDenied": "権限が拒否されました",
-    "enableCameraSettings": "設定でカメラを有効にしてください。"
+    "enableCameraSettings": "設定でカメラを有効にしてください。",
+    "openError": "カメラを開けませんでした。ギャラリーから写真を選んでください。"
   },
   "placeholder": {
     "screenToImplement": "実装予定の画面。"
@@ -481,6 +482,8 @@
     "apparenceSombre": "ダーク",
     "mealSportSettings": "食事とスポーツの設定",
     "mealSportSettingsHint": "世帯、食事、食事制限、リマインダー、トレーニング",
+    "confidentialite": "プライバシーとマイデータ",
+    "confidentialiteAide": "利用状況の計測とデータのエクスポート",
     "groupeCompte": "マイアカウント",
     "groupeListes": "マイリスト",
     "pearlOneMembre": "メンバー",
@@ -604,12 +607,12 @@
     "docUploaded": "書類を追加しました",
     "docTapUpload": "タップして追加",
     "addressAutoPlaceholder": "住所を入力してください…",
-    "errorPasswordRule": "8文字以上で、小文字、大文字、数字、特殊文字（@$!%*?&）をそれぞれ含めてください。",
+    "errorPasswordRule": "8文字以上で、小文字、大文字、数字、特殊文字をそれぞれ含めてください。",
     "errorConfirmRequired": "パスワードを確認してください",
     "errorEmailTaken": "このメールアドレスはすでに使用されています。",
     "errorUsernameMin": "ユーザー名は4文字以上で入力してください",
     "errorUsernameTaken": "このユーザー名はすでに使用されています。",
-    "passwordRuleHint": "8文字以上で、小文字、大文字、数字、特殊文字（@$!%*?&）をそれぞれ含めてください。",
+    "passwordRuleHint": "8文字以上で、小文字、大文字、数字、特殊文字をそれぞれ含めてください。",
     "chooseYourLanguage": "言語を選択してください",
     "forgotTitle": "パスワードをお忘れの方",
     "forgotEmailHint": "アカウントのメールアドレスを入力してください。確認コードをお送りします。",

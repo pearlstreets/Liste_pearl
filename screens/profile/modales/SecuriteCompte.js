@@ -8,7 +8,8 @@ import { Ionicons } from '../../../components/ui/IoniconsSens';
 import { MARCHE } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import TexteEquilibre from '../../../components/ui/TexteEquilibre';
-import { PASSWORD_RE } from '../../auth/validation';
+import { PASSWORD_INSCRIPTION_RE } from '../../auth/validation';
+import { annoncer } from '../../../utils/annoncer';
 import { profStyles } from '../profStyles';
 
 export default function SecuriteCompte() {
@@ -32,18 +33,20 @@ export default function SecuriteCompte() {
     setOldPassword(''); setNewPassword(''); setConfirmPassword('');
   };
 
+  const refuser = (texte) => { setPwdError(texte); annoncer(texte); };
+
   const valider = async () => {
     if (envoi) return;
     setPwdError(''); setPwdSuccess('');
-    if (!oldPassword.trim() || !newPassword.trim() || !confirmPassword.trim()) { setPwdError(t('profile.pwdErrorEmpty')); return; }
-    if (newPassword !== confirmPassword) { setPwdError(t('profile.pwdErrorMismatch')); return; }
-    if (!PASSWORD_RE.test(newPassword.trim())) { setPwdError(t('auth.errorPasswordRule')); return; }
+    if (!oldPassword.trim() || !newPassword.trim() || !confirmPassword.trim()) { refuser(t('profile.pwdErrorEmpty')); return; }
+    if (newPassword !== confirmPassword) { refuser(t('profile.pwdErrorMismatch')); return; }
+    if (!PASSWORD_INSCRIPTION_RE.test(newPassword.trim())) { refuser(t('auth.errorPasswordRule')); return; }
     setEnvoi(true);
     try {
       const apiResult = await apiUpdatePassword(oldPassword, newPassword);
       if (!vivant.current) return;
       if (apiResult && apiResult.status) {
-        setPwdSuccess(t('profile.pwdSuccess'));
+        setPwdSuccess(t('profile.pwdSuccess')); annoncer(t('profile.pwdSuccess'));
         setOldPassword(''); setNewPassword(''); setConfirmPassword('');
         if (minuteur.current) clearTimeout(minuteur.current);
         minuteur.current = setTimeout(() => {
@@ -53,9 +56,9 @@ export default function SecuriteCompte() {
         return;
       }
       const oldWrong = !!(apiResult && apiResult.errors && apiResult.errors.old_password);
-      setPwdError(oldWrong ? t('profile.pwdErrorOld') : t('profile.pwdErrorGeneral'));
+      refuser(oldWrong ? t('profile.pwdErrorOld') : t('profile.pwdErrorGeneral'));
     } catch (e) {
-      if (vivant.current) setPwdError(t('profile.pwdErrorGeneral'));
+      if (vivant.current) refuser(t('profile.pwdErrorGeneral'));
     } finally {
       if (vivant.current) setEnvoi(false);
     }

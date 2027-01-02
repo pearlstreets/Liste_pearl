@@ -11,10 +11,12 @@ import { personnesPourCompte } from '../lib/menus/personnes';
 import { reconcilierFavoris, viderFavoris } from '../lib/favorisCompte';
 import {
   applySyncEntries,
-  clearAllMenus,
+  archiverMenus,
+  basculerMenus,
   confirmSyncSent,
   readSyncSnapshot,
   readSyncState,
+  rendreMenus,
   setMenusSyncListener,
 } from '../lib/menus/storage';
 
@@ -173,9 +175,19 @@ async function cycle(sess, owner) {
   const alive = () => sess === session;
   const debut = await readSyncState();
   if (debut.owner && debut.owner !== owner) {
-    // Données d'un autre compte encore sur l'appareil : jamais lues, jamais envoyées.
-    await viderFavoris(clearAllMenus);
-    notifyMerge(SYNC_KEYS, []);
+    // Données d'un autre compte encore sur l'appareil : jamais lues, jamais envoyées. Mises de côté pour son
+    // retour ; si la copie échoue, rien n'est effacé ni échangé, nouvel essai au prochain passage.
+    if (!(await archiverMenus(debut.owner)) || !alive()) return;
+    let suite = { ok: false, rendues: [] };
+    await viderFavoris(async () => {
+      suite = await basculerMenus(debut.owner, owner);
+    });
+    notifyMerge(SYNC_KEYS, suite.rendues);
+    if (!suite.ok) return;
+  } else if (!debut.owner) {
+    const { ok, rendues } = await rendreMenus(owner);
+    if (rendues.length) notifyMerge(SYNC_KEYS, rendues);
+    if (!ok) return;
   }
   // Favoris de l'appareil pas encore dans la sauvegarde (première fois après la mise à jour).
   await reconcilierFavoris();
@@ -189,7 +201,10 @@ async function cycle(sess, owner) {
   for (let essai = 1; essai <= MAX_PUT_ATTEMPTS; essai++) {
     const snap = await readSyncSnapshot();
     if (!alive()) return;
-    const { data, toApply, toPush } = snap.state.owner
+    // Rattaché au changement de compte mais jamais échangé avec lui : c'est encore sa première fusion.
+    const rattache =
+      snap.state.owner && (snap.state.lastSyncAt || Object.keys(snap.state.base).length);
+    const { data, toApply, toPush } = rattache
       ? mergeSync(snap.entries, remote.data, snap.state)
       : mergeFirstLogin(snap.entries, remote.data);
     const applied = await applySyncEntries({

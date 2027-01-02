@@ -1,10 +1,8 @@
-// Règles de validation d'inscription — STRICTEMENT identiques à l'inscription
-// marketplace (AppUser SignupOne/SignupTwo). Toute divergence ferait accepter
-// ici un compte que le backend ou l'app mobile refuserait.
+// Règles de validation des comptes marketplace. Le serveur demande 8 caractères et
+// refuse les mots de passe courants ou trop proches du compte, sans limiter les symboles.
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
-export const PASSWORD_RE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-// À la création du compte, tout caractère spécial est accepté (même règle que la
-// fenêtre « Se connecter » de l'app client).
+// Une seule règle partout (inscription, mot de passe oublié, changement) : tout caractère
+// spécial est accepté, comme dans la fenêtre « Se connecter » de l'app client.
 export const PASSWORD_INSCRIPTION_RE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/;
 
 // Messages serveur connus (backend en anglais) -> clé i18n. Tout message

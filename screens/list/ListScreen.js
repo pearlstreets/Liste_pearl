@@ -82,7 +82,7 @@ import { noterAchetes } from '../../lib/menus/listBridge';
 import { creerAchetesEffaces, sansAchetes } from './achetesEffaces';
 import {
   articlesSelectionnes, articlesAEnvoyer, basculerDansSelection, retirerArticles, restaurerArticles, quantiteApres,
-  nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rangerParRayon,
+  nomNormalise, decouperSaisie, suggestionsSaisie, pucesHabituels, ajouterAHistorique, rayonsAAcheter,
   estimerPrixListe, fusionConflit, lireVersion, estConflitVersion, appliquerOps, annulerEdition, confier, personnesListe, nomPersonne, partageModifiable, MAX_OPS,
   creerRayonSecours, RAYON_ESSENTIELS, indexArticle, renommerArticle, achetesVisibles, texteListe,
   cleAjout, lotAjouts, listesRecues, origineListeRecue, articlesAComparer,
@@ -433,7 +433,8 @@ export default function ListScreen() {
       if (tic % pas !== 0) return;
       // Modification gardée après une erreur passagère du serveur (réseau resté actif) : renvoyée ici.
       if (opsEnAttenteRef.current) rejouerEnvoisRef.current(false);
-      rafraichirPartages();
+      // Aucune liste reçue : relues une fois sur quatre (60 s).
+      if (recuesRef.current?.length !== 0 || tic % 4 === 0) rafraichirPartages();
       // « Ma liste » du serveur pas encore lue (reprise refusée) : la reprise est retentée.
       if (serveurLuRef.current) synchroRef.current();
       else if (hydrated.current) reprendreMaListe();
@@ -1472,7 +1473,7 @@ export default function ListScreen() {
     if (!parRayon) return activeItems;
     const c = cacheRayonRef.current;
     if (c.produits !== produits || c.secours !== rayonSecours) cacheRayonRef.current = { produits, secours: rayonSecours, cache: new Map() };
-    const groupes = rangerParRayon(activeItems, produits, cacheRayonRef.current.cache, rayonSecours);
+    const groupes = rayonsAAcheter(sourceItems, produits, cacheRayonRef.current.cache, rayonSecours);
     // Un seul groupe sans rayon reconnu (catalogue absent) : pas d'en-tête.
     if (groupes.length === 1 && groupes[0].cle === '_') return activeItems;
     const out = [];
@@ -1481,7 +1482,7 @@ export default function ListScreen() {
       g.items.forEach(it => out.push(it));
     });
     return out;
-  }, [parRayon, activeItems, produits, rayonSecours]);
+  }, [parRayon, activeItems, sourceItems, produits, rayonSecours]);
 
   // Après un ajout : l'article est centré à l'écran (jamais sous le bouton du bas ni le clavier),
   // une fois le clavier refermé. Liste partagée modifiable : il arrive au retour du serveur.
