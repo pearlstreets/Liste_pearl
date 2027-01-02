@@ -154,7 +154,8 @@
     "shareNamedStop": "停止分享",
     "shareNamedBtn": "分享",
     "shareNamedFailed": "分享设置未更改，请稍后重试。",
-    "prevenirQuestion": "想知道共享清单何时有变化吗？"
+    "prevenirQuestion": "想知道共享清单何时有变化吗？",
+    "achatPearlCoche": "您在 Pearl Streets 购买后已勾选：{{noms}}"
   },
   "productsScreen": {
     "clickAndCollect": "点击并收取",

@@ -343,6 +343,7 @@ describe('fusion avec une liste existante', () => {
       unit: 'u',
       crossed: false, // ré-ajouté depuis Menus : de nouveau à acheter, pris en compte dans Produits
       selected: true,
+      crossedAt: expect.any(Number), // une commande d'avant ne le recoche pas
       menusKey: 'riz',
     });
     expect(r.items.find((i) => i.id === 'b').qty).toBe(1); // autre unité : intact

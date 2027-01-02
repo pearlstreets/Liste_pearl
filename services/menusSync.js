@@ -9,6 +9,7 @@ import { onMenusRemoteChange, notifierMenusRemoteChange, viderMenusRemoteChange 
 import { SYNC_KEYS, lireEtatServeur, mergeSync, mergeFirstLogin } from '../lib/menus/sync';
 import { personnesPourCompte } from '../lib/menus/personnes';
 import { reconcilierFavoris, viderFavoris } from '../lib/favorisCompte';
+import { demanderFavorisCommuns, oublierFavorisCommuns } from './favorisCommuns';
 import {
   applySyncEntries,
   archiverMenus,
@@ -274,6 +275,8 @@ async function passage() {
   } catch {
     // Hors ligne ou serveur indisponible : reprise au prochain passage, sans message.
   }
+  // Après les menus : les favoris reçus des autres téléphones sont alors connus. Jamais attendu.
+  if (sess === session) demanderFavorisCommuns();
 }
 
 /** Lance un passage tout de suite (ou un de plus après celui en cours). Ne lève jamais. */
@@ -354,6 +357,7 @@ export async function flushMenusSync(timeoutMs = FLUSH_TIMEOUT_MS) {
 /** Déconnexion : abandonne tout échange en cours, il ne doit plus rien écrire sur l'appareil. */
 export function resetMenusSyncSession() {
   session++;
+  oublierFavorisCommuns();
   again = false;
   againNow = false;
   if (timer) {

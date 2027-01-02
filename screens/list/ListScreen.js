@@ -64,6 +64,7 @@ import LigneAjoutee from './LigneAjoutee';
 import CarteCoursesFinies from './CarteCoursesFinies';
 import PresenceCourses from './PresenceCourses';
 import CartePrevenirListe from './CartePrevenirListe';
+import CarteAchatsPearl from './CarteAchatsPearl';
 import { activerRappel } from '../../services/rappelPropose';
 import { MA_LISTE } from '../../services/presenceCourses';
 import useSerie from './useSerie';
@@ -965,6 +966,8 @@ export default function ListScreen() {
     });
     return () => { sub.remove(); persistanceRef.current.vider(); };
   }, []);
+
+  const viderSaisie = React.useCallback(() => persistanceRef.current.vider(), []);
 
   // Reload items when returning to this tab (e.g. after adding to cart crosses them off)
   useFocusEffect(React.useCallback(() => {
@@ -2082,6 +2085,7 @@ export default function ListScreen() {
       onToutSelectionner={toggleSelectAll} onSupprimerSelection={supprimerSelection} onFinSelection={finSelection} />
     {listePresence !== null ? <PresenceCourses key={String(listePresence)} t={t} liste={listePresence} /> : null}
     <CartePrevenirListe t={t} moment={partagesAcceptes} actif={ecranVisible && isLoggedIn} />
+    <CarteAchatsPearl t={t} langue={langueListe} actif={ecranVisible && isLoggedIn && !readOnly} vider={viderSaisie} />
     </>
   );
 

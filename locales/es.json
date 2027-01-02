@@ -154,7 +154,8 @@
     "shareNamedStop": "Dejar de compartir",
     "shareNamedBtn": "Compartir",
     "shareNamedFailed": "No se ha cambiado el uso compartido. Inténtelo de nuevo en un momento.",
-    "prevenirQuestion": "¿Desea recibir un aviso cuando cambie una lista compartida?"
+    "prevenirQuestion": "¿Desea recibir un aviso cuando cambie una lista compartida?",
+    "achatPearlCoche": "Marcado tras su compra en Pearl Streets: {{noms}}"
   },
   "productsScreen": {
     "clickAndCollect": "Compra y Recoge",

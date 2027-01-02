@@ -154,7 +154,8 @@
     "shareNamedStop": "Sluta dela",
     "shareNamedBtn": "Dela",
     "shareNamedFailed": "Delningen ändrades inte. Försök igen om en stund.",
-    "prevenirQuestion": "Vill ni veta när en delad lista ändras?"
+    "prevenirQuestion": "Vill ni veta när en delad lista ändras?",
+    "achatPearlCoche": "Avbockat efter ert köp på Pearl Streets: {{noms}}"
   },
   "productsScreen": {
     "clickAndCollect": "Klicka & Hämta",

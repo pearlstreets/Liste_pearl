@@ -242,7 +242,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         return l.some(p => p.name === product.name)
           ? l.filter(p => p.name !== product.name)
           : [...l, { name: product.name, detail: product.detail || '', price: product.price || 0, unitPrice: product.unitPrice || '' }];
-      });
+      }, { id: product.productId, name: product.name });
       setFavProductNames(new Set(arr.map(p => p.name)));
     } catch (_) {}
   };
@@ -275,7 +275,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
         if(set.has(name)) { set.delete(name); }
         else { set.add(name); }
         return [...set];
-      });
+      }, { id: shopObj?.id, name });
       setFavShops(out);
     }catch(e){}
   };
@@ -1305,7 +1305,7 @@ const ProductsScreen = ({ integre = false, actif = true, favTick = 0, sansTitre 
                 image={item?.cover}
                 nbProduits={(item?.products || item?.__renderItems || []).length}
                 favori={isShopFav(item?.name)}
-                onFavori={() => toggleShopFav({ name: item?.name })}
+                onFavori={() => toggleShopFav({ id: item?.shopId, name: item?.name })}
                 gauche={<Square value={coche} onPress={() => basculerBoutique(k)} />}
                 infos={inf}
                 montrerMinimum={mode === 'delivery'}

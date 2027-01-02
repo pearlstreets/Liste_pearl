@@ -154,7 +154,8 @@
     "shareNamedStop": "Stop sharing",
     "shareNamedBtn": "Share",
     "shareNamedFailed": "Sharing was not changed. Please try again in a moment.",
-    "prevenirQuestion": "Would you like to know when a shared list changes?"
+    "prevenirQuestion": "Would you like to know when a shared list changes?",
+    "achatPearlCoche": "Checked off after your Pearl Streets purchase: {{noms}}"
   },
   "productsScreen": {
     "clickAndCollect": "Click & Collect",

@@ -154,7 +154,8 @@
     "shareNamedStop": "共有をやめる",
     "shareNamedBtn": "共有する",
     "shareNamedFailed": "共有の設定を変更できませんでした。しばらくしてからもう一度お試しください。",
-    "prevenirQuestion": "共有リストが変更されたらお知らせしますか？"
+    "prevenirQuestion": "共有リストが変更されたらお知らせしますか？",
+    "achatPearlCoche": "Pearl Streets でのご購入によりチェックしました: {{noms}}"
   },
   "productsScreen": {
     "clickAndCollect": "クリック&コレクト",
