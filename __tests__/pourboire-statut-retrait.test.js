@@ -48,7 +48,7 @@ jest.mock('../components/ui/marche', () => ({ MARCHE: {} }));
 jest.mock('../components/ui/apparence', () => ({ selonMode: (c) => c }));
 
 const t = (cle) => cle;
-const rendre = () => { mockR.i = 0; return useCommandes(t); };
+const Rendre = () => { mockR.i = 0; return useCommandes(t); };
 const erreur = (status, body = null) => Object.assign(new Error('x'), { status, body });
 const succesServeur = (tip) => ({ status: 'success', data: { tip_amount: tip } });
 const cles = () => addDeliveryTip.mock.calls.map((a) => a[2]);
@@ -63,14 +63,14 @@ describe('pourboire', () => {
   test('débit réussi, relecture ratée : remercié, plus aucun débit possible, même après un redémarrage', async () => {
     addDeliveryTip.mockResolvedValue(succesServeur(3));
     getDeliveryStatus.mockRejectedValue(new Error('réseau'));
-    await rendre().submitPostTip(7, 3);
-    const h = rendre();
+    await Rendre().submitPostTip(7, 3);
+    const h = Rendre();
     expect(h.pourboiresEnvoyes[7]).toBe(3);
     expect(h.tipLoading).toBe(false);
     expect(Alert.alert.mock.calls).toEqual([['commande.pourboireEnvoye']]);
     await h.submitPostTip(7, 3);
     mockR.cases = [];
-    await rendre().submitPostTip(7, 5);
+    await Rendre().submitPostTip(7, 5);
     expect(addDeliveryTip).toHaveBeenCalledTimes(1);
     expect(await pourboireEnvoye(7)).toBe(3);
   });
@@ -80,7 +80,7 @@ describe('pourboire', () => {
     'issue inconnue (%s) : même clé au nouvel essai, même après un redémarrage', async (_n, e) => {
       addDeliveryTip.mockRejectedValueOnce(e).mockResolvedValueOnce(succesServeur(3));
       getDeliveryStatus.mockResolvedValue(null);
-      await rendre().submitPostTip(7, 3);
+      await Rendre().submitPostTip(7, 3);
       const [, message, boutons] = Alert.alert.mock.calls[0];
       expect(message).toBe('commande.pourboireIncertain');
       mockR.cases = [];
@@ -133,17 +133,17 @@ describe('pourboire', () => {
   test('note enregistrée, relecture ratée : remerciée, pas d’échec annoncé', async () => {
     rateDelivery.mockResolvedValue({ status: 'success' });
     getDeliveryStatus.mockRejectedValue(new Error('réseau'));
-    await rendre().submitRating(7, 5);
+    await Rendre().submitRating(7, 5);
     expect(Alert.alert.mock.calls).toEqual([['commande.noteEnregistree']]);
   });
 });
 
 test('retrait payé, statut du serveur pas lu : « Confirmée », jamais « Prête » ni « Retirée »', () => {
-  const h = rendre();
+  const h = Rendre();
   for (const minutes of [1, 10, 20, 40, 60, 900]) {
     const id = Date.now() - minutes * 60000;
     expect(h.getOrderStatus({ id, mode: 'collect', marketplaceOrderIds: [12] })).toMatchObject({ step: 0, label: 'orderStatus.confirmed' });
   }
   h.setMarketplaceStatuses({ 12: { status: 'completed' } });
-  expect(rendre().getOrderStatus({ id: 1, mode: 'collect', marketplaceOrderIds: [12] }).step).toBe(5);
+  expect(Rendre().getOrderStatus({ id: 1, mode: 'collect', marketplaceOrderIds: [12] }).step).toBe(5);
 });
