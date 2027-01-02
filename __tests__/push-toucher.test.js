@@ -407,3 +407,36 @@ describe('article confié dans une liste reçue', () => {
     expect(toucher.listeConfieeAOuvrir()).toBeNull();
   });
 });
+
+describe('courses d’une liste partagée, invitation acceptée', () => {
+  for (const type of ['list_presence', 'list_invite_joined']) {
+    test(`${type} : Ma Liste, sur la liste de owner_id`, async () => {
+      const data = { app: 'liste', type, owner_id: 12 };
+      await toucher.traiterReponse(reponse({ identifier: `p-${type}`, content: { data } }));
+      expect(navRef.navigate).toHaveBeenCalledWith('myList');
+      expect(navRef.navigate).not.toHaveBeenCalledWith('cart');
+      expect(toucher.listeConfieeAOuvrir()).toBe('12');
+    });
+    test(`${type} sans owner_id : Ma Liste seule`, async () => {
+      await toucher.traiterReponse(reponse({ identifier: `s-${type}`, content: { data: { app: 'liste', type } } }));
+      expect(navRef.navigate).toHaveBeenCalledWith('myList');
+      expect(toucher.listeConfieeAOuvrir()).toBeNull();
+    });
+  }
+  test('notification locale de retour (liste) : Ma Liste', async () => {
+    const data = { app: 'liste', url: 'pearl-list://liste' };
+    await toucher.traiterReponse(reponse({ identifier: 'menus-rappel-retour-7', content: { data } }));
+    expect(navRef.navigate).toHaveBeenCalledWith('myList');
+  });
+});
+
+describe('types réellement envoyés par le serveur (list_owner_id)', () => {
+  for (const type of ['list_courses_depart', 'list_courses_fini', 'list_courses_ajout', 'list_invite_joined']) {
+    test(`${type} : la liste de cette personne`, async () => {
+      const data = { app: 'liste', screen: 'liste', type, list_owner_id: '34' };
+      await toucher.traiterReponse(reponse({ identifier: `r-${type}`, content: { data } }));
+      expect(navRef.navigate).toHaveBeenCalledWith('myList');
+      expect(toucher.listeConfieeAOuvrir()).toBe('34');
+    });
+  }
+});

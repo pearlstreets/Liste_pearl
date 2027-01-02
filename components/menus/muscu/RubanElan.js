@@ -231,7 +231,7 @@ export default memo(function RubanElan({
           ) : null}
         </TouchableOpacity>
         {avecPartage ? (
-          <ShareLink label={partageLabel} message={partageMessage} style={s.partage} />
+          <ShareLink label={partageLabel} message={partageMessage} etape="partage_bilan" style={s.partage} />
         ) : null}
       </Card>
     </Animated.View>

@@ -10,7 +10,6 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
-  Share,
   useWindowDimensions,
   DeviceEventEmitter,
   Alert,
@@ -81,7 +80,8 @@ import { ficheInfos } from '../../lib/menus/ficheInfos';
 import { etiquettesCuisinees, etiquettesRompues, prepareElig, remplacantsAcceptes } from '../../lib/menus/pool';
 import { CASHER, estCasher } from '../../lib/menus/casher';
 import { versionPour, versionsDe } from '../../lib/menus/variantes';
-import { recipeLink, withLink } from '../../lib/menus/partage';
+import { lienRecette, withLink } from '../../lib/menus/partage';
+import { partager } from '../../services/partageApp';
 import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER, SOURCE_LISTE } from '../../app/onglets';
 import { acheterIngredients, messageAchat } from '../../lib/menus/acheterIngredients';
 import {
@@ -94,6 +94,7 @@ import {
 import useAvisRecette from './avis/useAvisRecette';
 import { NoteEnTete, AvisSection } from './avis/AvisSection';
 import { AvisSheet } from './avis/AvisSheet';
+import AvisActions from './avis/AvisActions';
 import { creerStyles } from '../ui/apparence';
 import TexteEquilibre from '../ui/TexteEquilibre';
 import { FaireOuAcheter, AcheterToutFaitSheet } from './FaireOuAcheter';
@@ -912,12 +913,7 @@ function FicheRecette({
       '',
       t('share.signature'),
     ].join('\n');
-    // Lien /list/recette/<id> à rétablir quand la page web existera (recipeLink dans lib/menus/partage.js).
-    const lien = '';
-    const message = withLink(text, lien);
-    try {
-      await Share.share({ message, title: texts.recipeTitle(id) });
-    } catch {}
+    await partager({ message: withLink(text, lienRecette(recipe, id)), title: texts.recipeTitle(id) }, 'partage_recette');
   }, [recipe, texts, id, heads, shownLines, steps, rappelSubs, t]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!recipe) {
@@ -1820,6 +1816,7 @@ function FicheRecette({
         />
       ) : null}
       <AvisSheet avis={avis} />
+      <AvisActions avis={avis} />
     </View>
   );
 }

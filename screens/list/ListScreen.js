@@ -62,6 +62,10 @@ import { Celebration, useMouvementReduit } from '../../components/ui/anim';
 import Toast from '../../components/ui/Toast';
 import LigneAjoutee from './LigneAjoutee';
 import CarteCoursesFinies from './CarteCoursesFinies';
+import PresenceCourses from './PresenceCourses';
+import { activerRappel } from '../../services/rappelPropose';
+import { MA_LISTE } from '../../services/presenceCourses';
+import useSerie from './useSerie';
 import { loadPlan, loadFamilyShare } from '../../lib/menus/storage';
 import { lireSuivi, dateDe } from '../../lib/menus/suivi';
 import { repasDuSoirAVenir } from '../../lib/menus/menusElan';
@@ -146,6 +150,8 @@ export default function ListScreen() {
   const derniereFeuilleRef = React.useRef(null);
   if (feuilleActive) derniereFeuilleRef.current = feuilleActive;
   const fermerFeuille = React.useCallback(() => setFeuilleActive(null), []);
+  // Série de jours et bilan de la semaine : articles cochés notés ici, résumé lu après le premier affichage.
+  const { serie, noter: noterSerie, recommencer: recommencerSerie } = useSerie();
   // Action lancée une fois la fenêtre refermée (caméra, connexion, focus) :
   // sur iOS à onDismiss, ailleurs dès la fermeture.
   const apresFermetureRef = React.useRef(null);
@@ -261,6 +267,23 @@ export default function ListScreen() {
   // remplacée dans la même fenêtre (plus de fermeture puis délai).
   const ouvrirPartageRef = React.useRef(ouvrirPartage);
   ouvrirPartageRef.current = ouvrirPartage;
+  // « Inviter par un lien » sans compte : la feuille de partage revient après la connexion.
+  const repriseInvitationRef = React.useRef(0);
+  const connexionPourInviter = () => {
+    repriseInvitationRef.current = Date.now();
+    fermerPuis(() => DeviceEventEmitter.emit('OPEN_AUTH'));
+  };
+  useEffect(() => {
+    let minuteur = null;
+    const sub = DeviceEventEmitter.addListener('AUTH_OK', () => {
+      const demande = repriseInvitationRef.current;
+      repriseInvitationRef.current = 0;
+      if (!demande || Date.now() - demande > 15 * 60 * 1000) return;
+      // iOS : après la fermeture de la fenêtre de connexion.
+      minuteur = setTimeout(() => ouvrirPartageRef.current(false), 600);
+    });
+    return () => { sub.remove(); if (minuteur) clearTimeout(minuteur); };
+  }, []);
   const ouvrirPartageDepuisPush = React.useCallback(() => {
     if (!prendrePartageAOuvrir()) return;
     ouvrirPartageRef.current(false);
@@ -475,9 +498,13 @@ export default function ListScreen() {
   }, [monId]);
   useEffect(() => { if (ecranVisible) ouvrirListeConfiee(); }, [ecranVisible, sharedLists, ouvrirListeConfiee]);
   useEffect(() => {
-    const sub = DeviceEventEmitter.addListener(EVENEMENT_LISTE_CONFIEE, ouvrirListeConfiee);
+    const sub = DeviceEventEmitter.addListener(EVENEMENT_LISTE_CONFIEE, () => {
+      ouvrirListeConfiee();
+      // Liste rejointe à l'instant, pas encore connue ici : relue tout de suite.
+      if (listeConfieeAOuvrir() != null) rafraichirPartages();
+    });
     return () => sub.remove();
-  }, [ouvrirListeConfiee]);
+  }, [ouvrirListeConfiee, rafraichirPartages]);
 
   // Fenêtre « Partage de listes » refermée : une liste acceptée apparaît tout de suite.
   const demandesOuvertes = partage.shareRequestsVisible;
@@ -788,6 +815,7 @@ export default function ListScreen() {
   // l'appareil, on vide aussi celles affichées en mémoire.
   useEffect(() => {
     const sub = DeviceEventEmitter.addListener('USER_DATA_CLEARED', () => {
+      recommencerSerie();
       serveurLuRef.current = false;
       persistanceRef.current.annuler();
       setHistorique([]);
@@ -811,6 +839,7 @@ export default function ListScreen() {
   useEffect(() => {
     let minuteur = null;
     const sub = DeviceEventEmitter.addListener(EVENEMENT_CHANGEMENT_COMPTE, async () => {
+      recommencerSerie();
       serveurLuRef.current = false;
       hydrated.current = false;
       persistanceRef.current.annuler();
@@ -1130,10 +1159,12 @@ export default function ListScreen() {
   // chargement, à la synchro ni en annulant une suppression).
   const dernierGesteRef = React.useRef(0);
   const noterCoche = React.useCallback((estCible) => {
+    const cible = (sourceRef.current || []).filter(Boolean).find(estCible);
+    if (cible) noterSerie([cible.crossed ? { n: -1, quand: cible.crossedAt } : { n: 1 }]);
     const son = jouerCoche(sourceRef.current, estCible);
     dernierGesteRef.current = son === 'liste_terminee' ? Date.now() : 0;
     return son;
-  }, []);
+  }, [noterSerie]);
   const toggleCrossed  = React.useCallback(id => { setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), ...(it.crossed ? { selected: true } : {}) } : it)); }, []);
   // Bouton de coche d'une ligne : vibration (natif 1.0.18) puis bascule.
   const cocherLigne = React.useCallback((id, it) => { vibrerCoche(!!(it && it.crossed), noterCoche((x) => x.id === id)); toggleCrossed(id); }, [toggleCrossed, noterCoche]);
@@ -1151,12 +1182,16 @@ export default function ListScreen() {
     });
     setItems(prev => prev.map(it => it ? ({ ...it, crossed: v, crossedAt: it.crossed === v ? it.crossedAt : quand, ...(v ? {} : { selected: true }) }) : it));
     if (avant.size === 0) return;
+    // Série : tout cocher compte aujourd'hui ; tout décocher retire chaque article de son jour. « Annuler » fait l'inverse.
+    const coches = v ? [{ n: avant.size, quand }] : [...avant.values()].map((a) => ({ n: -1, quand: a.crossedAt }));
+    noterSerie(coches);
     const listId = activeListIdRef.current;
     setAnnulation({
       message: t(v ? 'listScreen.toutCocheFait' : 'listScreen.toutDecocheFait', { count: avant.size }),
       n: Date.now(),
       restaurer: () => {
         if (listId !== activeListIdRef.current || viewingShareIdRef.current != null) return;
+        noterSerie(coches.map((c) => ({ ...c, n: -c.n })));
         setItems(prev => prev.map(it => (it && it.id != null && avant.has(it.id) ? { ...it, ...avant.get(it.id) } : it)));
       },
     });
@@ -1384,6 +1419,16 @@ export default function ListScreen() {
       .catch(() => {});
     return () => { vivant = false; };
   }, [carteFinie, readOnly]);
+  // Courses terminées (bandeau parti) : rappel du jour des courses proposé une fois. Carte chargée à ce moment-là.
+  const [rappelCourses, setRappelCourses] = useState(false);
+  useEffect(() => {
+    if (!carteFinie || readOnly) { setRappelCourses(false); return undefined; }
+    if (bandeauFini) return undefined;
+    // Court délai : le bandeau s'affiche juste après le dernier article coché.
+    const tm = setTimeout(() => setRappelCourses(true), 600);
+    return () => clearTimeout(tm);
+  }, [carteFinie, bandeauFini, readOnly]);
+  const CarteProposition = rappelCourses ? require('../../components/menus/CarteProposition').default : null;
   const viderAchetes = () => supprimerAvecAnnulation(it => !!(it && it.crossed));
 
   // --- Suggestions : habituels (commandes et favoris), historique des listes, catalogue ---
@@ -1953,13 +1998,20 @@ export default function ListScreen() {
     ? t('listScreen.synchro_' + etatSynchro, { envoi: 'Synchronisation…', ok: 'Enregistrée sur votre compte', erreur: 'Hors ligne, gardée sur l\'appareil' }[etatSynchro])
     : null;
 
+  // Courses annoncées aux autres : « Ma liste » si quelqu'un y a accès, ou la liste reçue d'une personne.
+  const listePresence = !isLoggedIn || modeSelection ? null
+    : readOnly ? (!activeShared.nommee && activeShared.owner?.id != null ? activeShared.owner.id : null)
+      : activeListId === DEFAULT_LIST_ID && (granted.accepted.length > 0 || membres.length > 1) ? MA_LISTE : null;
+
   const Header = (
+    <>
     <EnteteListe t={t} readOnly={readOnly}
       nomListe={readOnly ? (activeShared.nom || activeShared.owner?.name || t('tabs.myList')) : activeListName}
       nbArticles={sourceItems.filter(Boolean).length} nbAchetes={nbAchetes} etatSynchro={etatSynchroTexte} nbAcces={granted.accepted.length}
       nbDemandes={isLoggedIn ? shareRequests.length : 0}
       onOuvrirListes={() => setFeuilleActive('listes')} onScanner={ouvrirScan} scanBusy={scanBusy}
       onPartage={(activeListId === DEFAULT_LIST_ID || isLoggedIn || activeItems.length > 0) ? () => ouvrirPartage(activeListId === DEFAULT_LIST_ID && isLoggedIn && shareRequests.length === 0) : null}
+      serie={serie ? serie.serie : 0} onSerie={() => setFeuilleActive('serie')}
       onMenu={() => setFeuilleActive('menu')} onAjouter={addFromInput} inputRef={enteteInputRef}
       onRechercher={() => { Keyboard.dismiss(); setRechercheOuverte(true); }}
       dicteePossible={dicteePossible} langue={langueListe} onDicteeFinie={surDicteeFinie}
@@ -1970,6 +2022,8 @@ export default function ListScreen() {
       libelleAjouterNom={(nom) => t('listeAvancee.ajouterNom', { nom })}
       modeSelection={modeSelection} toutCoche={toutCoche} nbCoches={nbCoches}
       onToutSelectionner={toggleSelectAll} onSupprimerSelection={supprimerSelection} onFinSelection={finSelection} />
+    {listePresence !== null ? <PresenceCourses key={String(listePresence)} t={t} liste={listePresence} /> : null}
+    </>
   );
 
   // Liste nommée ouverte : partagée ou non (null = pas encore lu).
@@ -1999,6 +2053,11 @@ export default function ListScreen() {
           parRayon={parRayon} onParRayon={(v) => { choisirParRayon(v); fermerFeuille(); }} />
       );
     }
+    if (f === 'serie') {
+      // Chargée à la première ouverture.
+      const FeuilleSerie = require('./FeuilleSerie').default;
+      return <FeuilleSerie t={t} langue={langueListe} resume={serie} onFermer={fermerFeuille} />;
+    }
     if (f === 'listes' || f === 'creerListe' || f === 'renommerListe') {
       return (
         <FeuilleListes t={t} mode={f} onFermer={fermerFeuille} myLists={myLists} readOnly={readOnly} activeListId={activeListId}
@@ -2017,7 +2076,7 @@ export default function ListScreen() {
           listesPartagees={myLists.filter((l) => l.id !== DEFAULT_LIST_ID && (listesPartagees || []).includes(String(l.id)))} repasPartages={repasPartages}
           isLoggedIn={isLoggedIn} partage={partage}
           profilPartage={profilPartage} granted={granted} onRetirer={retirerAcces} ouvrirProfilPartage={ouvrirProfilPartage}
-          onConnexion={() => fermerPuis(() => DeviceEventEmitter.emit('OPEN_AUTH'))} focusInvite={focusInvite}
+          onConnexion={() => fermerPuis(() => DeviceEventEmitter.emit('OPEN_AUTH'))} onConnexionLien={connexionPourInviter} focusInvite={focusInvite}
           shareInputRef={shareInputRef} shareInputKey={shareInputKey} shareInput={shareInput} onShareInputChange={onShareInputChange}
           submitShareRequest={submitShareRequest} shareSuggestions={shareSuggestions} pickShareUser={pickShareUser} shareBusy={shareBusy} />
       );
@@ -2116,6 +2175,11 @@ export default function ListScreen() {
               {carteFinie ? (
                 <CarteCoursesFinies t={t} nb={nbAchetes} onVider={readOnly ? null : viderAchetes}
                   onCeSoir={ceSoir ? () => allerA(navigation, 'menus', { segment: 'week', n: Date.now() }) : null} />
+              ) : null}
+              {CarteProposition ? (
+                <View style={{ marginHorizontal: TAILLES.marge }}>
+                  <CarteProposition type="courses" actif updateReminders={activerRappel} />
+                </View>
               ) : null}
               <TouchableOpacity onPress={() => setHideCrossed(v => !v)} activeOpacity={0.7} style={lstyles.sectionAchetes}
                 accessibilityRole="button" accessibilityState={{ expanded: !hideCrossed }}

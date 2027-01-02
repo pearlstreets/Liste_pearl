@@ -48,6 +48,7 @@ export default memo(function CarteExerciceFini({ nom, detail, t }) {
       <ShareLink
         label={t('muscu.sx.partager')}
         message={messageExerciceFini(t, nom, detail)}
+        etape="partage_sport"
         style={s.partager}
       />
     </Card>

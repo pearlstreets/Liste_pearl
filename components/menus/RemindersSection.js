@@ -7,6 +7,7 @@ import { Chip, GhostButton, SectionTitle, Stepper } from './ui';
 import { useMenus } from './MenusContext';
 import useT from './useT';
 import { anyReminderOn, seanceReminderInfo } from '../../lib/menus/reminders';
+import { retourActif } from '../../lib/menus/retourPause';
 import { loadMuscu } from '../../lib/menus/storage';
 import {
   getMenuReminderPermission,
@@ -193,6 +194,12 @@ export default function RemindersSection() {
       {reminders.pesee.on ? (
         <Heure reglage={reminders.pesee} onChange={(p) => updateReminders('pesee', p)} />
       ) : null}
+      <Ligne
+        label={t('rappelsRetour.reglage')}
+        hint={t('rappelsRetour.reglageAide')}
+        on={retourActif(reminders)}
+        onChange={(v) => basculer('retour', v)}
+      />
     </>
   );
 }

@@ -12,7 +12,7 @@ import { GhostButton, Field } from '../ui';
 import ShareLink from '../ShareLink';
 import useProposal from '../useProposal';
 import { mondayISO } from '../../../lib/menus/weeks';
-import { progressShareText } from '../../../lib/menus/partage';
+import { LIEN_PEARL_LIST, progressShareText } from '../../../lib/menus/partage';
 import { useMuscu } from './MuscuContext';
 import { parseNum } from './ProfileForm';
 import {
@@ -79,8 +79,10 @@ function SemaineTenue({ stats }) {
       label={t('viral.weekHeldShare')}
       message={progressShareText({
         message: t('viral.weekHeldMsg', { count: stats.thisWeek }),
+        link: LIEN_PEARL_LIST,
         signature: t('share.signature'),
       })}
+      etape="partage_sport"
       style={{ marginTop: 12 }}
     />
   );

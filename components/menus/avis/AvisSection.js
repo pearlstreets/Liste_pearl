@@ -35,7 +35,7 @@ export const NoteEnTete = memo(function NoteEnTete({ avis, lang }) {
   );
 });
 
-const AvisLigne = memo(function AvisLigne({ a, lang, onUtile }) {
+const AvisLigne = memo(function AvisLigne({ a, lang, onUtile, onMenu }) {
   const t = useT();
   const date = dateAvis(a.date, lang);
   return (
@@ -51,6 +51,17 @@ const AvisLigne = memo(function AvisLigne({ a, lang, onUtile }) {
           {date ? <Text style={s.date}>{date}</Text> : null}
         </View>
         <Etoiles moyenne={a.note} taille={13} />
+        {a.estLeMien ? null : (
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={() => onMenu(a)}
+            style={s.menu}
+            accessibilityRole="button"
+            accessibilityLabel={t('avis.signalerOptions')}
+          >
+            <Ionicons name="ellipsis-horizontal" size={18} color={T.muted} />
+          </TouchableOpacity>
+        )}
       </View>
       {a.texte ? <Text style={s.texte}>{a.texte}</Text> : null}
       {a.estLeMien ? null : (
@@ -135,7 +146,7 @@ export const AvisSection = memo(function AvisSection({ avis, lang }) {
       </View>
       {bouton}
       {r.avis.map((a) => (
-        <AvisLigne key={a.id} a={a} lang={lang} onUtile={avis.utile} />
+        <AvisLigne key={a.id} a={a} lang={lang} onUtile={avis.utile} onMenu={avis.ouvrirMenu} />
       ))}
       {r.pageSuivante ? (
         <TouchableOpacity
@@ -206,6 +217,14 @@ const s = creerStyles(() => ({
   barreNombre: { minWidth: 22, fontSize: 12, color: T.muted, textAlign: 'right' },
   avis: { paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: T.border },
   avisHaut: { flexDirection: 'row', alignItems: 'center' },
+  menu: {
+    width: 44,
+    height: 44,
+    marginVertical: -8,
+    marginRight: -12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   initiale: {
     width: 28,
     height: 28,

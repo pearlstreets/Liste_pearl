@@ -1,17 +1,15 @@
 // Petit lien de partage discret : icône et mot, ouvre la feuille de partage du système.
+// etape : mesure anonyme notée quand le partage a eu lieu (services/partageApp.js).
 // couleur : à donner quand le lien est posé sur un fond plein (vert fluo), sinon il s'y confond en sombre.
 import React, { memo, useCallback } from 'react';
-import { Text, TouchableOpacity, Share } from 'react-native';
+import { Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '../ui/IoniconsSens';
 import { T, TYPO } from './theme';
 import { creerStyles } from '../ui/apparence';
+import { partager } from '../../services/partageApp';
 
-export default memo(function ShareLink({ label, message, style, couleur }) {
-  const go = useCallback(async () => {
-    try {
-      await Share.share({ message });
-    } catch {}
-  }, [message]);
+export default memo(function ShareLink({ label, message, style, couleur, etape }) {
+  const go = useCallback(() => partager({ message }, etape), [message, etape]);
   return (
     <TouchableOpacity
       onPress={go}

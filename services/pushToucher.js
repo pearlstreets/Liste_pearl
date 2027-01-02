@@ -21,8 +21,17 @@ export const EVENEMENT_OUVRIR = 'PUSH_OUVRIR_COMMANDE';
 // Demande de partage de liste (push ou lien pearl-list://partage) : Ma Liste puis
 // la fenêtre « Demandes de partage ».
 export const EVENEMENT_PARTAGE = 'PUSH_OUVRIR_PARTAGE';
-// Article confié dans une liste reçue (data.list_owner_id) : Ma Liste ouvre la liste de cette personne.
+// Liste d'une personne à ouvrir dans Ma Liste (article confié, courses en cours) : id de son propriétaire.
 export const EVENEMENT_LISTE_CONFIEE = 'PUSH_OUVRIR_LISTE_CONFIEE';
+// Courses d'une liste partagée, invitation acceptée : la liste concernée (data.owner_id), sinon Ma Liste.
+// Types envoyés par le serveur (UserApp/liste_presence.py et liste_invitation_views.py), id dans list_owner_id.
+const TYPES_LISTE = [
+  'list_presence',
+  'list_courses_depart',
+  'list_courses_fini',
+  'list_courses_ajout',
+  'list_invite_joined',
+];
 const ROUTE_PARTAGE = 'partage';
 const KEY_ORDER_HISTORY = 'KEY_ORDER_HISTORY';
 // Onglets ouverts : commandes dans le Panier, demandes de partage dans Ma Liste.
@@ -134,15 +143,22 @@ export async function traiterReponse(reponse) {
     } catch {
       /* sans gravité */
     }
-    if (data.type === 'list_item_assigned' && data.list_owner_id) {
-      _listeConfiee = { owner: String(data.list_owner_id), at: Date.now() };
+    const versListe = TYPES_LISTE.includes(data.type);
+    const proprietaire = versListe
+      ? data.owner_id || data.list_owner_id
+      : data.type === 'list_item_assigned' && data.list_owner_id;
+    if (proprietaire) {
+      _listeConfiee = { owner: String(proprietaire), at: Date.now() };
       const e = emetteur();
       if (e) e.emit(EVENEMENT_LISTE_CONFIEE);
     }
     const route = data.type === 'list_share_request' ? ROUTE_PARTAGE : String(data.route || '');
     // Commande et partage gardent leur chemin ; sinon data.url / data.screen ouvrent la bonne page.
-    const lien =
-      route === ROUTE_PARTAGE || ROUTES.includes(route) ? null : analyserDonneesPush(data);
+    const lien = versListe
+      ? { type: 'liste' }
+      : route === ROUTE_PARTAGE || ROUTES.includes(route)
+        ? null
+        : analyserDonneesPush(data);
     _destination = {
       route: lien ? ROUTE_LIEN : route,
       lien,
@@ -163,6 +179,17 @@ export function listeConfieeAOuvrir() {
 }
 export function oublierListeConfiee() {
   _listeConfiee = null;
+}
+
+/** Liste qu'on vient de rejoindre par un lien d'invitation : Ma Liste, puis la liste de cette personne. */
+export function ouvrirListeDe(owner) {
+  try {
+    if (owner != null && owner !== '') _listeConfiee = { owner: String(owner), at: Date.now() };
+    if (_navRef && typeof _navRef.isReady === 'function' && _navRef.isReady()) _navRef.navigate(ONGLET_PARTAGE);
+    emettre(EVENEMENT_LISTE_CONFIEE);
+  } catch {
+    /* la liste reste dans Ma Liste */
+  }
 }
 
 /** Navigation de l'app (app/Racine.js), pour ouvrir le Panier ou Ma Liste. */

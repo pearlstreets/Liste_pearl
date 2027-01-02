@@ -63,7 +63,7 @@ import { resumeAccueil, objectifAFeter, musclesSeance } from '../../../lib/menus
 import { SOMBRE, creerStyles } from '../../ui/apparence';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import ShareLink from '../ShareLink';
-import { progressShareText } from '../../../lib/menus/partage';
+import { LIEN_PEARL_LIST, progressShareText } from '../../../lib/menus/partage';
 import { leger } from '../../../lib/natif/haptique';
 import { serieEnDanger, totalSeries } from '../../../lib/menus/muscuSerie';
 import CarteEau from './CarteEau';
@@ -937,6 +937,7 @@ export default function WeekPanel({
     resume && resume.semaines >= 1
       ? progressShareText({
           message: t('muscu.serie_partage_msg', { count: resume.semaines }),
+          link: LIEN_PEARL_LIST,
           signature: t('share.signature'),
         })
       : null;
@@ -1007,6 +1008,7 @@ export default function WeekPanel({
             <ShareLink
               label={t('muscu.serie_partager')}
               message={messagePartage}
+              etape="partage_sport"
               style={s.hPartage}
               couleur={MARCHE.surAccent}
             />

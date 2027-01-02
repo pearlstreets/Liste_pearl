@@ -188,7 +188,7 @@ export default memo(function CarteSemaine({
           </TouchableOpacity>
         ) : null}
         {avecPartage ? (
-          <ShareLink label={partageLabel} message={partageMessage} style={s.partage} />
+          <ShareLink label={partageLabel} message={partageMessage} etape="partage_sport" style={s.partage} />
         ) : null}
       </Card>
     </Animated.View>
