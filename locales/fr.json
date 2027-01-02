@@ -9991,5 +9991,43 @@
     "moi": "Moi",
     "confieA": "Confié à {{nom}}",
     "confieAMoi": "Confié à moi"
+  },
+  "serieJours": {
+    "titre": "{{count}} jours d'affilée",
+    "titre_one": "{{count}} jour d'affilée",
+    "titre_many": "{{count}} jours d'affilée",
+    "titre_other": "{{count}} jours d'affilée",
+    "septJours": "Vos 7 derniers jours",
+    "courses": "Courses",
+    "cuisine": "Cuisine",
+    "sport": "Sport",
+    "aide": "Un jour compte dès que vous cochez un article, cuisinez un repas ou terminez une séance. Un jour de repos par semaine ne casse pas la série."
+  },
+  "bilanSemaine": {
+    "titre": "Ma semaine en bref",
+    "passee": "La semaine dernière",
+    "enCours": "Cette semaine, jusqu'à aujourd'hui",
+    "courses": "{{count}} articles cochés",
+    "courses_one": "{{count}} article coché",
+    "courses_many": "{{count}} articles cochés",
+    "courses_other": "{{count}} articles cochés",
+    "cuisine": "{{count}} repas cuisinés",
+    "cuisine_one": "{{count}} repas cuisiné",
+    "cuisine_many": "{{count}} repas cuisinés",
+    "cuisine_other": "{{count}} repas cuisinés",
+    "sport": "{{count}} séances de sport",
+    "sport_one": "{{count}} séance de sport",
+    "sport_many": "{{count}} séances de sport",
+    "sport_other": "{{count}} séances de sport",
+    "partager": "Partager",
+    "partage": "Ma semaine avec Pearl List :",
+    "partagePassee": "Ma semaine dernière avec Pearl List :"
+  },
+  "premierChoix": {
+    "titre": "Que voulez-vous faire ?",
+    "courses": "Faire mes courses",
+    "repas": "Préparer mes repas",
+    "sport": "Faire du sport",
+    "passer": "Passer"
   }
 }

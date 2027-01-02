@@ -9997,5 +9997,43 @@
     "moi": "Yo",
     "confieA": "Asignado a {{nom}}",
     "confieAMoi": "Asignado a mí"
+  },
+  "serieJours": {
+    "titre": "{{count}} días seguidos",
+    "titre_one": "{{count}} día seguido",
+    "titre_many": "{{count}} días seguidos",
+    "titre_other": "{{count}} días seguidos",
+    "septJours": "Sus últimos 7 días",
+    "courses": "Compra",
+    "cuisine": "Cocina",
+    "sport": "Deporte",
+    "aide": "Un día cuenta en cuanto marca un artículo, cocina una comida o termina una sesión. Un día de descanso por semana no rompe la racha."
+  },
+  "bilanSemaine": {
+    "titre": "Mi semana en resumen",
+    "passee": "La semana pasada",
+    "enCours": "Esta semana, hasta hoy",
+    "courses": "{{count}} artículos marcados",
+    "courses_one": "{{count}} artículo marcado",
+    "courses_many": "{{count}} artículos marcados",
+    "courses_other": "{{count}} artículos marcados",
+    "cuisine": "{{count}} comidas cocinadas",
+    "cuisine_one": "{{count}} comida cocinada",
+    "cuisine_many": "{{count}} comidas cocinadas",
+    "cuisine_other": "{{count}} comidas cocinadas",
+    "sport": "{{count}} sesiones de deporte",
+    "sport_one": "{{count}} sesión de deporte",
+    "sport_many": "{{count}} sesiones de deporte",
+    "sport_other": "{{count}} sesiones de deporte",
+    "partager": "Compartir",
+    "partage": "Mi semana con Pearl List:",
+    "partagePassee": "Mi semana pasada con Pearl List:"
+  },
+  "premierChoix": {
+    "titre": "¿Qué quiere hacer?",
+    "courses": "Hacer la compra",
+    "repas": "Preparar mis comidas",
+    "sport": "Hacer deporte",
+    "passer": "Omitir"
   }
 }

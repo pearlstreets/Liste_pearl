@@ -42,6 +42,8 @@ import { SOMBRE, abonnerTheme, versionTheme } from "../components/ui/apparence";
 import { CurrencyContext } from "../components/commun/devise";
 import { KEY_AUTH } from "../lib/constants";
 import FirstLaunchLanguage from "../screens/auth/FirstLaunchLanguage";
+import PremierChoix from "../screens/auth/PremierChoix";
+import { premierChoixAMontrer } from "../lib/premierChoix";
 import { purgerSessionSiNonConservee, lireSessionDemarrage } from "../screens/auth/session";
 import MainNavigator, { prechaufferOnglets } from "./MainNavigator";
 import FiletErreur, { installerJournalErreurs } from "../components/ui/FiletErreur";
@@ -291,6 +293,7 @@ export default function App() {
   const { i18n: i18nApp } = useTranslation();
   const [isAuth, setIsAuth] = React.useState(null); // null = loading, true/false
   const [needLangChoice, setNeedLangChoice] = React.useState(null); // null = loading, true = 1er lancement
+  const [premierChoix, setPremierChoix] = React.useState(null); // null = loading, true = « Que voulez-vous faire ? »
   const [proBlocked, setProBlocked] = React.useState(false);
   const [authVisible, setAuthVisible] = React.useState(false);
   const [authSignup, setAuthSignup] = React.useState(false);
@@ -511,6 +514,7 @@ export default function App() {
       setNeedLangChoice((avant) => (avant === null ? false : avant));
     }, DEMARRAGE_MAX_MS);
     const delaiSession = setTimeout(() => {
+      setPremierChoix((avant) => (avant === null ? false : avant));
       setIsAuth((avant) => (avant === null ? false : avant));
     }, DEMARRAGE_SESSION_MAX_MS);
     (async () => {
@@ -525,7 +529,9 @@ export default function App() {
       const purgeAnciensComptes = (async () => { try { await purgeLegacyLocalAccounts(); } catch (e) {} })();
       const lectureLangue = AsyncStorage.getItem('APP_LANGUAGE').then((v) => ({ ok: true, v }), () => ({ ok: false, v: null }));
       const lectureDevise = AsyncStorage.getItem('APP_CURRENCY').catch(() => null);
-      const [{ raw, illisible }, langue, savedCurLu] = await Promise.all([lectureSession, lectureLangue, lectureDevise, purgeAnciensComptes]);
+      const lectureChoix = lectureLangue.then((l) => premierChoixAMontrer(l.ok && !l.v));
+      const [{ raw, illisible }, langue, savedCurLu, choix] = await Promise.all([lectureSession, lectureLangue, lectureDevise, lectureChoix, purgeAnciensComptes]);
+      setPremierChoix((avant) => (avant === null ? choix : avant));
       // 1er lancement = aucune langue enregistrée → on présentera le choix de langue.
       // Lecture impossible : langue de l'appareil, sans écran de choix.
       const besoinLangue = langue.ok ? !langue.v : false;
@@ -568,6 +574,15 @@ export default function App() {
 
   if (needLangChoice) {
     return <MargesCotes><AuMilieu><StatusBar style={SOMBRE ? "light" : "dark"} /><FirstLaunchLanguage onDone={() => setNeedLangChoice(false)} /></AuMilieu></MargesCotes>;
+  }
+
+  // Une seule fois par appareil (lib/premierChoix.js) ; l'onglet choisi s'ouvre dès que la navigation est prête.
+  if (premierChoix) {
+    return (
+      <MargesCotes><AuMilieu><StatusBar style={SOMBRE ? "light" : "dark"} /><RecepteurPartage />
+        <PremierChoix connecte={isAuth === true} onFini={(onglet) => { if (onglet) ongletApresRechargement = Promise.resolve(onglet); setPremierChoix(false); }} />
+      </AuMilieu></MargesCotes>
+    );
   }
 
   return (

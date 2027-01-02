@@ -9991,5 +9991,43 @@
     "moi": "Ich",
     "confieA": "Zugeteilt an {{nom}}",
     "confieAMoi": "Mir zugeteilt"
+  },
+  "serieJours": {
+    "titre": "{{count}} Tage in Folge",
+    "titre_one": "{{count}} Tag in Folge",
+    "titre_many": "{{count}} Tage in Folge",
+    "titre_other": "{{count}} Tage in Folge",
+    "septJours": "Ihre letzten 7 Tage",
+    "courses": "Einkauf",
+    "cuisine": "Kochen",
+    "sport": "Sport",
+    "aide": "Ein Tag zählt, sobald Sie einen Artikel abhaken, eine Mahlzeit kochen oder ein Training beenden. Ein Ruhetag pro Woche unterbricht die Serie nicht."
+  },
+  "bilanSemaine": {
+    "titre": "Meine Woche in Kürze",
+    "passee": "Letzte Woche",
+    "enCours": "Diese Woche, bis heute",
+    "courses": "{{count}} Artikel abgehakt",
+    "courses_one": "{{count}} Artikel abgehakt",
+    "courses_many": "{{count}} Artikel abgehakt",
+    "courses_other": "{{count}} Artikel abgehakt",
+    "cuisine": "{{count}} Mahlzeiten gekocht",
+    "cuisine_one": "{{count}} Mahlzeit gekocht",
+    "cuisine_many": "{{count}} Mahlzeiten gekocht",
+    "cuisine_other": "{{count}} Mahlzeiten gekocht",
+    "sport": "{{count}} Trainings",
+    "sport_one": "{{count}} Training",
+    "sport_many": "{{count}} Trainings",
+    "sport_other": "{{count}} Trainings",
+    "partager": "Teilen",
+    "partage": "Meine Woche mit Pearl List:",
+    "partagePassee": "Meine letzte Woche mit Pearl List:"
+  },
+  "premierChoix": {
+    "titre": "Was möchten Sie tun?",
+    "courses": "Einkaufen",
+    "repas": "Mahlzeiten vorbereiten",
+    "sport": "Sport treiben",
+    "passer": "Überspringen"
   }
 }
