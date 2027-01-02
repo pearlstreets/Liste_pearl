@@ -8477,7 +8477,21 @@
       "etoiles": "{{count}} sterren",
       "etoiles_one": "{{count}} ster",
       "etoiles_other": "{{count}} sterren",
-      "etoiles_many": "{{count}} sterren"
+      "etoiles_many": "{{count}} sterren",
+      "signalerOptions": "Opties voor deze beoordeling",
+      "signaler": "Deze beoordeling melden",
+      "signalerMotif": "Waarom meldt u deze beoordeling?",
+      "signalerSpam": "Reclame of spam",
+      "signalerInjurieux": "Beledigende taal",
+      "signalerHorsSujet": "Niet relevant",
+      "signalerAutre": "Andere reden",
+      "signalerMerci": "Bedankt. De beoordeling is gemeld en u ziet haar niet meer.",
+      "signalerErreur": "Verzenden mislukt. De beoordeling staat er nog, probeer het opnieuw.",
+      "bloquer": "Deze persoon blokkeren",
+      "bloquerTitre": "Deze persoon blokkeren?",
+      "bloquerTexte": "U ziet geen enkele beoordeling van deze persoon meer.",
+      "bloquerConfirmer": "Blokkeren",
+      "bloquerFait": "Deze persoon is geblokkeerd. U ziet de beoordelingen niet meer."
     },
     "suivi": {
       "aujourdhui": "Vandaag",
@@ -9991,5 +10005,24 @@
     "moi": "Ik",
     "confieA": "Toegewezen aan {{nom}}",
     "confieAMoi": "Aan mij toegewezen"
+  },
+  "invitationLien": {
+    "inviter": "Uitnodigen met een link",
+    "aide": "Wie deze link opent, kan deelnemen aan uw lijst. Stuur hem alleen naar mensen die u vertrouwt.",
+    "message": "Doe mee met mijn boodschappenlijst op Pearl List.",
+    "desactiver": "Link uitschakelen",
+    "desactive": "De link is uitgeschakeld. Wie al deelneemt aan uw lijst, houdt toegang.",
+    "erreur": "Er is iets misgegaan. Probeer het opnieuw.",
+    "compteClient": "Lijsten delen gaat met een klantaccount van Pearl Streets.",
+    "titre": "{{nom}} nodigt u uit voor een lijst",
+    "titreSansNom": "U bent uitgenodigd voor een lijst",
+    "explication": "U ziet de boodschappenlijst van deze persoon in Mijn lijst.",
+    "explicationCompte": "Log in of maak een account aan om deel te nemen. De uitnodiging blijft op u wachten.",
+    "rejoindre": "Deelnemen",
+    "titreFin": "Uitnodiging",
+    "expire": "Deze uitnodigingslink is verlopen of uitgeschakeld. Vraag om een nieuwe link.",
+    "own": "Dit is uw eigen link. Stuur hem naar de persoon die u wilt uitnodigen.",
+    "blocked": "U kunt niet deelnemen aan deze lijst.",
+    "full": "Deze lijst heeft het maximale aantal personen bereikt."
   }
 }

@@ -8479,7 +8479,21 @@
       "etoiles": "{{count}} estrelas",
       "etoiles_one": "{{count}} estrela",
       "etoiles_many": "{{count}} estrelas",
-      "etoiles_other": "{{count}} estrelas"
+      "etoiles_other": "{{count}} estrelas",
+      "signalerOptions": "Opções desta avaliação",
+      "signaler": "Denunciar esta avaliação",
+      "signalerMotif": "Por que denuncia esta avaliação?",
+      "signalerSpam": "Publicidade ou spam",
+      "signalerInjurieux": "Linguagem ofensiva",
+      "signalerHorsSujet": "Fora do assunto",
+      "signalerAutre": "Outro motivo",
+      "signalerMerci": "Obrigado. A avaliação foi denunciada e não a verá mais.",
+      "signalerErreur": "O envio falhou. A avaliação continua visível, tente novamente.",
+      "bloquer": "Bloquear esta pessoa",
+      "bloquerTitre": "Bloquear esta pessoa?",
+      "bloquerTexte": "Não verá mais nenhuma das suas avaliações.",
+      "bloquerConfirmer": "Bloquear",
+      "bloquerFait": "Esta pessoa está bloqueada. Não verá mais as suas avaliações."
     },
     "suivi": {
       "aujourdhui": "Hoje",
@@ -9997,5 +10011,24 @@
     "moi": "Eu",
     "confieA": "Atribuído a {{nom}}",
     "confieAMoi": "Atribuído a mim"
+  },
+  "invitationLien": {
+    "inviter": "Convidar com um link",
+    "aide": "Quem abrir este link pode entrar na sua lista. Envie-o apenas a pessoas de confiança.",
+    "message": "Entre na minha lista de compras no Pearl List.",
+    "desactiver": "Desativar o link",
+    "desactive": "O link está desativado. Quem já entrou na sua lista mantém o acesso.",
+    "erreur": "Ocorreu um erro. Tente novamente.",
+    "compteClient": "As listas são partilhadas com uma conta de cliente Pearl Streets.",
+    "titre": "{{nom}} convida para a sua lista",
+    "titreSansNom": "Recebeu um convite para entrar numa lista",
+    "explication": "Verá a lista de compras desta pessoa em Minha lista.",
+    "explicationCompte": "Inicie sessão ou crie uma conta para entrar nesta lista. O convite ficará à sua espera.",
+    "rejoindre": "Entrar na lista",
+    "titreFin": "Convite",
+    "expire": "Este link de convite expirou ou foi desativado. Peça um novo link.",
+    "own": "Este link é seu. Envie-o à pessoa que quer convidar.",
+    "blocked": "Não pode entrar nesta lista.",
+    "full": "Esta lista atingiu o número máximo de pessoas."
   }
 }

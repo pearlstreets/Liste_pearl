@@ -8477,7 +8477,21 @@
       "etoiles": "{{count}} 星",
       "etoiles_other": "{{count}} 星",
       "etoiles_one": "{{count}} 星",
-      "etoiles_many": "{{count}} 星"
+      "etoiles_many": "{{count}} 星",
+      "signalerOptions": "此评价的选项",
+      "signaler": "举报此评价",
+      "signalerMotif": "您为什么举报此评价？",
+      "signalerSpam": "广告或垃圾信息",
+      "signalerInjurieux": "辱骂内容",
+      "signalerHorsSujet": "与主题无关",
+      "signalerAutre": "其他原因",
+      "signalerMerci": "谢谢。此评价已举报，您将不再看到它。",
+      "signalerErreur": "发送失败。该评价仍会显示，请重试。",
+      "bloquer": "屏蔽此人",
+      "bloquerTitre": "要屏蔽此人吗？",
+      "bloquerTexte": "您将不再看到此人的任何评价。",
+      "bloquerConfirmer": "屏蔽",
+      "bloquerFait": "已屏蔽此人。您将不再看到其评价。"
     },
     "suivi": {
       "aujourdhui": "今天",
@@ -9991,5 +10005,24 @@
     "moi": "我",
     "confieA": "已交给{{nom}}",
     "confieAMoi": "已交给我"
+  },
+  "invitationLien": {
+    "inviter": "通过链接邀请",
+    "aide": "打开此链接的人可以加入您的清单。请只发送给您信任的人。",
+    "message": "欢迎在 Pearl List 加入我的购物清单。",
+    "desactiver": "停用链接",
+    "desactive": "链接已停用。已加入您清单的人仍可访问。",
+    "erreur": "出现错误，请重试。",
+    "compteClient": "共享清单需要 Pearl Streets 客户账户。",
+    "titre": "{{nom}} 邀请您加入清单",
+    "titreSansNom": "您受邀加入一份清单",
+    "explication": "您将在“我的清单”中看到此人的购物清单。",
+    "explicationCompte": "请登录或创建账户以加入此清单。邀请会为您保留。",
+    "rejoindre": "加入",
+    "titreFin": "邀请",
+    "expire": "此邀请链接已过期或已停用。请索取新链接。",
+    "own": "这是您自己的链接。请发送给您想邀请的人。",
+    "blocked": "您无法加入此清单。",
+    "full": "此清单的人数已达上限。"
   }
 }

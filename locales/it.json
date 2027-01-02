@@ -8479,7 +8479,21 @@
       "etoiles": "{{count}} stelle",
       "etoiles_one": "{{count}} stella",
       "etoiles_many": "{{count}} stelle",
-      "etoiles_other": "{{count}} stelle"
+      "etoiles_other": "{{count}} stelle",
+      "signalerOptions": "Opzioni di questa recensione",
+      "signaler": "Segnala questa recensione",
+      "signalerMotif": "Perché segnala questa recensione?",
+      "signalerSpam": "Pubblicità o spam",
+      "signalerInjurieux": "Linguaggio offensivo",
+      "signalerHorsSujet": "Fuori tema",
+      "signalerAutre": "Altro motivo",
+      "signalerMerci": "Grazie. La recensione è stata segnalata e non la vedrà più.",
+      "signalerErreur": "Invio non riuscito. La recensione è ancora visibile, riprovi.",
+      "bloquer": "Blocca questa persona",
+      "bloquerTitre": "Bloccare questa persona?",
+      "bloquerTexte": "Non vedrà più nessuna delle sue recensioni.",
+      "bloquerConfirmer": "Blocca",
+      "bloquerFait": "Questa persona è bloccata. Non vedrà più le sue recensioni."
     },
     "suivi": {
       "aujourdhui": "Oggi",
@@ -9997,5 +10011,24 @@
     "moi": "Io",
     "confieA": "Affidato a {{nom}}",
     "confieAMoi": "Affidato a me"
+  },
+  "invitationLien": {
+    "inviter": "Invita con un link",
+    "aide": "Chi apre questo link può unirsi alla sua lista. Lo invii solo a persone fidate.",
+    "message": "Si unisca alla mia lista della spesa su Pearl List.",
+    "desactiver": "Disattiva il link",
+    "desactive": "Il link è disattivato. Chi si è già unito alla sua lista mantiene l'accesso.",
+    "erreur": "Si è verificato un errore. Riprovi.",
+    "compteClient": "Le liste si condividono con un account cliente Pearl Streets.",
+    "titre": "{{nom}} la invita alla sua lista",
+    "titreSansNom": "Ha ricevuto un invito a unirsi a una lista",
+    "explication": "Vedrà la lista della spesa di questa persona in La mia lista.",
+    "explicationCompte": "Acceda o crei un account per unirsi a questa lista. L'invito la aspetterà.",
+    "rejoindre": "Unisciti",
+    "titreFin": "Invito",
+    "expire": "Questo link di invito è scaduto o è stato disattivato. Ne chieda uno nuovo.",
+    "own": "Questo link è il suo. Lo invii alla persona che desidera invitare.",
+    "blocked": "Non può unirsi a questa lista.",
+    "full": "Questa lista ha raggiunto il numero massimo di persone."
   }
 }

@@ -8477,7 +8477,21 @@
       "etoiles": "星{{count}}つ",
       "etoiles_other": "星{{count}}つ",
       "etoiles_one": "星{{count}}つ",
-      "etoiles_many": "星{{count}}つ"
+      "etoiles_many": "星{{count}}つ",
+      "signalerOptions": "このレビューのオプション",
+      "signaler": "このレビューを報告",
+      "signalerMotif": "このレビューを報告する理由は何ですか？",
+      "signalerSpam": "広告またはスパム",
+      "signalerInjurieux": "侮辱的な表現",
+      "signalerHorsSujet": "無関係な内容",
+      "signalerAutre": "その他の理由",
+      "signalerMerci": "ありがとうございます。レビューを報告しました。今後は表示されません。",
+      "signalerErreur": "送信できませんでした。レビューは表示されたままです。もう一度お試しください。",
+      "bloquer": "この人をブロック",
+      "bloquerTitre": "この人をブロックしますか？",
+      "bloquerTexte": "この人のレビューはすべて表示されなくなります。",
+      "bloquerConfirmer": "ブロック",
+      "bloquerFait": "この人をブロックしました。レビューは表示されなくなります。"
     },
     "suivi": {
       "aujourdhui": "今日",
@@ -9991,5 +10005,24 @@
     "moi": "自分",
     "confieA": "担当：{{nom}}",
     "confieAMoi": "担当：自分"
+  },
+  "invitationLien": {
+    "inviter": "リンクで招待",
+    "aide": "このリンクを開いた人はあなたのリストに参加できます。信頼できる人にだけ送ってください。",
+    "message": "Pearl Listで私の買い物リストに参加してください。",
+    "desactiver": "リンクを無効にする",
+    "desactive": "リンクを無効にしました。すでに参加している人は引き続きリストを見られます。",
+    "erreur": "エラーが発生しました。もう一度お試しください。",
+    "compteClient": "リストの共有にはPearl Streetsのお客様アカウントが必要です。",
+    "titre": "{{nom}}さんからリストへの招待",
+    "titreSansNom": "リストに招待されています",
+    "explication": "この人の買い物リストがマイリストに表示されます。",
+    "explicationCompte": "このリストに参加するには、ログインするかアカウントを作成してください。招待は保存されます。",
+    "rejoindre": "参加する",
+    "titreFin": "招待",
+    "expire": "この招待リンクは期限切れか、無効になっています。新しいリンクを依頼してください。",
+    "own": "これはあなた自身のリンクです。招待したい人に送ってください。",
+    "blocked": "このリストには参加できません。",
+    "full": "このリストは参加人数の上限に達しています。"
   }
 }
