@@ -19,7 +19,7 @@ import { formatEur } from '../../../lib/menus/pricing';
 import useMouvementReduit from '../muscu/useMouvementReduit';
 import { MAX_FONT, ProgressSegments, useRangeeSens } from '../muscu/kit';
 import useKeyboardLift from '../useKeyboardLift';
-import useClavierOuvert from '../useClavierOuvert';
+import { useClavierOuvert } from '../../../utils/suivreClavier';
 import useT from '../useT';
 import { useMenus } from '../MenusContext';
 import { PrimaryButton } from '../ui';

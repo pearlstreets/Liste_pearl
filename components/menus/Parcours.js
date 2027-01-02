@@ -19,7 +19,7 @@ import { normalizeProfile } from '../../lib/menus/profile';
 import { repasAChanger, clesModifiees, planAnnule } from '../../lib/menus/reglagesEffet';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import PreferencesIngredients, { exclusDuProfil } from './gouts/PreferencesIngredients';
-import useClavierOuvert from './useClavierOuvert';
+import { Repli, useClavierOuvert, VueClavier } from '../../utils/suivreClavier';
 
 // Repli quand le thème est simulé (tests) : les styles se créent au chargement du module.
 const TAILLES = TAILLES_THEME || {};
@@ -128,7 +128,7 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
       } catch {
         /* mesure impossible : la feuille reste où elle est */
       }
-    }, 300);
+    }, 400);
   }, []);
   const vivant = useRef(true);
   useEffect(
@@ -418,10 +418,11 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
             </>
           ) : null}
           {/* clavier ouvert : marge de fin pour que le champ remonte en haut, suggestions entières dessous */}
-          <View style={{ height: clavier ? 360 : 8 }} />
+          <VueClavier propriete="height" valeur={clavier ? 360 : 8} />
           </View>
         </ScrollView>
-        <View style={[{ marginTop: 10 }, clavier && s.cache]}>
+        <Repli replie={clavier}>
+        <View style={{ marginTop: 10 }}>
           {effetTxt ? (
             <View style={s.effet} accessibilityLiveRegion="polite">
               <Ionicons
@@ -457,6 +458,7 @@ export const SettingsSheet = memo(function SettingsSheet({ kind, onClose, onRege
             />
           ) : null}
         </View>
+        </Repli>
       </Sheet>
       {bandeau}
     </>
@@ -503,7 +505,6 @@ export const ComposingScreen = memo(function ComposingScreen({ profile }) {
 });
 
 const s = creerStyles(() => ({
-  cache: { display: 'none' },
   deplier: {
     flexDirection: 'row',
     alignItems: 'center',
