@@ -30,6 +30,13 @@ test('premier lancement : montré, puis encore après le rechargement (arabe), p
   expect(await premierChoixAMontrer(false)).toBe(false);
   expect(await premierChoixAMontrer(true)).toBe(false);
 });
+test('tout premier démarrage : le compteur de lancements déjà écrit ne cache pas l\'écran', async () => {
+  mockStore.MENUS_AVIS_STORE = '{"lancements":1}';
+  expect(await premierChoixAMontrer(true)).toBe(true);
+  mockStore.APP_LANGUAGE = 'ar';
+  mockStore.MENUS_AVIS_STORE = '{"lancements":2}';
+  expect(await premierChoixAMontrer(false)).toBe(true);
+});
 test('mise à jour de l\'app : jamais montré', async () => {
   expect(await premierChoixAMontrer(false)).toBe(false);
   expect(mockStore[CLE_PREMIER_CHOIX]).toBeUndefined();
