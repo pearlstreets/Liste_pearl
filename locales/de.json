@@ -8480,7 +8480,21 @@
       "etoiles": "{{count}} Sterne",
       "etoiles_one": "{{count}} Stern",
       "etoiles_other": "{{count}} Sterne",
-      "etoiles_many": "{{count}} Sterne"
+      "etoiles_many": "{{count}} Sterne",
+      "signalerOptions": "Optionen für diese Bewertung",
+      "signaler": "Bewertung melden",
+      "signalerMotif": "Warum melden Sie diese Bewertung?",
+      "signalerSpam": "Werbung oder Spam",
+      "signalerInjurieux": "Beleidigende Sprache",
+      "signalerHorsSujet": "Nicht zum Thema",
+      "signalerAutre": "Anderer Grund",
+      "signalerMerci": "Danke. Die Bewertung wurde gemeldet und wird Ihnen nicht mehr angezeigt.",
+      "signalerErreur": "Senden fehlgeschlagen. Die Bewertung wird weiter angezeigt, bitte versuchen Sie es erneut.",
+      "bloquer": "Diese Person blockieren",
+      "bloquerTitre": "Diese Person blockieren?",
+      "bloquerTexte": "Sie sehen keine ihrer Bewertungen mehr.",
+      "bloquerConfirmer": "Blockieren",
+      "bloquerFait": "Diese Person ist blockiert. Sie sehen ihre Bewertungen nicht mehr."
     },
     "suivi": {
       "aujourdhui": "Heute",
@@ -9994,5 +10008,24 @@
     "moi": "Ich",
     "confieA": "Zugeteilt an {{nom}}",
     "confieAMoi": "Mir zugeteilt"
+  },
+  "invitationLien": {
+    "inviter": "Per Link einladen",
+    "aide": "Wer diesen Link öffnet, kann Ihrer Liste beitreten. Senden Sie ihn nur an vertraute Personen.",
+    "message": "Treten Sie meiner Einkaufsliste auf Pearl List bei.",
+    "desactiver": "Link deaktivieren",
+    "desactive": "Der Link ist deaktiviert. Wer Ihrer Liste bereits beigetreten ist, behält den Zugriff.",
+    "erreur": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+    "compteClient": "Listen werden mit einem Pearl Streets Kundenkonto geteilt.",
+    "titre": "{{nom}} lädt Sie zur eigenen Liste ein",
+    "titreSansNom": "Sie sind eingeladen, einer Liste beizutreten",
+    "explication": "Sie sehen die Einkaufsliste dieser Person unter Meine Liste.",
+    "explicationCompte": "Melden Sie sich an oder erstellen Sie ein Konto, um beizutreten. Die Einladung wartet auf Sie.",
+    "rejoindre": "Beitreten",
+    "titreFin": "Einladung",
+    "expire": "Dieser Einladungslink ist abgelaufen oder wurde deaktiviert. Bitten Sie um einen neuen Link.",
+    "own": "Das ist Ihr eigener Link. Senden Sie ihn an die Person, die Sie einladen möchten.",
+    "blocked": "Sie können dieser Liste nicht beitreten.",
+    "full": "Diese Liste hat die maximale Personenzahl erreicht."
   }
 }

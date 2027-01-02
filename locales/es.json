@@ -8482,7 +8482,21 @@
       "etoiles": "{{count}} estrellas",
       "etoiles_one": "{{count}} estrella",
       "etoiles_many": "{{count}} estrellas",
-      "etoiles_other": "{{count}} estrellas"
+      "etoiles_other": "{{count}} estrellas",
+      "signalerOptions": "Opciones de esta opinión",
+      "signaler": "Denunciar esta opinión",
+      "signalerMotif": "¿Por qué denuncia esta opinión?",
+      "signalerSpam": "Publicidad o spam",
+      "signalerInjurieux": "Lenguaje ofensivo",
+      "signalerHorsSujet": "Fuera de tema",
+      "signalerAutre": "Otro motivo",
+      "signalerMerci": "Gracias. Hemos recibido su denuncia y ya no verá esta opinión.",
+      "signalerErreur": "No se pudo enviar. La opinión sigue visible, inténtelo de nuevo.",
+      "bloquer": "Bloquear a esta persona",
+      "bloquerTitre": "¿Bloquear a esta persona?",
+      "bloquerTexte": "Ya no verá ninguna de sus opiniones.",
+      "bloquerConfirmer": "Bloquear",
+      "bloquerFait": "Esta persona está bloqueada. Ya no verá sus opiniones."
     },
     "suivi": {
       "aujourdhui": "Hoy",
@@ -10000,5 +10014,24 @@
     "moi": "Yo",
     "confieA": "Asignado a {{nom}}",
     "confieAMoi": "Asignado a mí"
+  },
+  "invitationLien": {
+    "inviter": "Invitar con un enlace",
+    "aide": "Quien abra este enlace puede unirse a su lista. Envíelo solo a personas de confianza.",
+    "message": "Únase a mi lista de la compra en Pearl List.",
+    "desactiver": "Desactivar el enlace",
+    "desactive": "El enlace está desactivado. Las personas que ya se unieron a su lista conservan el acceso.",
+    "erreur": "Se ha producido un error. Inténtelo de nuevo.",
+    "compteClient": "Las listas se comparten con una cuenta de cliente de Pearl Streets.",
+    "titre": "{{nom}} le invita a su lista",
+    "titreSansNom": "Tiene una invitación para unirse a una lista",
+    "explication": "Verá la lista de la compra de esta persona en Mi lista.",
+    "explicationCompte": "Inicie sesión o cree una cuenta para unirse a esta lista. La invitación le esperará.",
+    "rejoindre": "Unirse",
+    "titreFin": "Invitación",
+    "expire": "Este enlace de invitación ha caducado o se ha desactivado. Pida uno nuevo.",
+    "own": "Este enlace es suyo. Envíelo a la persona que quiera invitar.",
+    "blocked": "No puede unirse a esta lista.",
+    "full": "Esta lista ha alcanzado el número máximo de personas."
   }
 }

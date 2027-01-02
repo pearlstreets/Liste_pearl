@@ -22,7 +22,7 @@ import { leger } from '../../../lib/natif/haptique';
 import { jouerSon } from '../../../lib/natif/sons';
 import { PALIERS } from '../../../lib/menus/muscuSerie';
 import { etatsMedailles } from '../../../lib/menus/muscuMedailles';
-import { progressShareText } from '../../../lib/menus/partage';
+import { LIEN_PEARL_LIST, progressShareText } from '../../../lib/menus/partage';
 import { finVisite, initierFetes, prendreMedailles } from '../../../services/muscuFetes';
 import { seanceEstAffichee } from '../../../lib/menus/muscuResume';
 import ShareLink from '../ShareLink';
@@ -286,8 +286,10 @@ function FenetreMedaille({ paliers, onClose }) {
             label={t('muscu.serie_partager')}
             message={progressShareText({
               message: t('muscu.serie_partage_msg', { count: plusHaut }),
+              link: LIEN_PEARL_LIST,
               signature: t('share.signature'),
             })}
+            etape="partage_sport"
             style={s.fetePartage}
           />
           <Celebration

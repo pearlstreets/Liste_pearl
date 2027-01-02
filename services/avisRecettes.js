@@ -1,11 +1,23 @@
 // Notes et avis des recettes Pearl List (serveur Pearl Streets).
 // Lecture sans compte ; écriture avec le compte client. Cache court en mémoire.
 import { apiJsonWithStatus, getTokens } from './api';
-import { NOTES_IDS_MAX, notesPropres, recetteNotable, resumePropre } from '../lib/menus/avis';
+import {
+  NOTES_IDS_MAX,
+  SIGNALES_MAX,
+  notesPropres,
+  recetteNotable,
+  resumePropre,
+  sansAvis,
+  signalesPropres,
+} from '../lib/menus/avis';
 
 const BASE = '/users/list-menus';
 const CACHE_MS = 60 * 1000;
 const TIMEOUT_MS = 8000;
+
+// Avis signalés par ce compte : plus montrés sur cet appareil (effacés à la déconnexion, services/auth.js).
+export const CLE_SIGNALES = 'AVIS_SIGNALES';
+const stockage = () => require('@react-native-async-storage/async-storage').default;
 
 const cacheAvis = new Map(); // recipeId -> { t, resume } (première page)
 const cacheNotes = new Map(); // recipeId -> { t, note | null }
@@ -38,6 +50,14 @@ export function oublierAvis(recipeId) {
   cacheNotes.delete(recipeId);
 }
 
+async function lireSignales() {
+  try {
+    return signalesPropres(await stockage().getItem(CLE_SIGNALES));
+  } catch {
+    return [];
+  }
+}
+
 /** Résumé et avis d'une recette (page 1 en cache). Lève une erreur si le serveur ne répond pas. */
 export async function lireAvis(recipeId, { page = 1, force = false } = {}) {
   if (!recetteNotable(recipeId)) return null;
@@ -47,16 +67,18 @@ export async function lireAvis(recipeId, { page = 1, force = false } = {}) {
   const res = await apiJsonWithStatus('GET', urlAvis(recipeId) + q, undefined, {
     timeoutMs: TIMEOUT_MS,
   });
-  const resume = res.ok ? resumePropre(res.data) : null;
-  if (!resume) throw erreur(res);
+  const lu = res.ok ? resumePropre(res.data) : null;
+  if (!lu) throw erreur(res);
+  const resume = { ...lu, avis: sansAvis(lu.avis, await lireSignales()) };
   if (page === 1) cacheAvis.set(recipeId, { t: Date.now(), resume });
   return resume;
 }
 
 async function ecrire(method, recipeId, body) {
   const res = await apiJsonWithStatus(method, urlAvis(recipeId), body, { timeoutMs: TIMEOUT_MS });
-  const resume = res.ok ? resumePropre(res.data) : null;
-  if (!resume) throw erreur(res);
+  const lu = res.ok ? resumePropre(res.data) : null;
+  if (!lu) throw erreur(res);
+  const resume = { ...lu, avis: sansAvis(lu.avis, await lireSignales()) };
   oublierAvis(recipeId);
   cacheAvis.set(recipeId, { t: Date.now(), resume });
   return resume;
@@ -77,6 +99,26 @@ export async function basculerUtile(recipeId, avisId) {
   if (!res.ok || !res.data || typeof res.data.je_trouve_utile !== 'boolean') throw erreur(res);
   cacheAvis.delete(recipeId);
   return { jeTrouveUtile: res.data.je_trouve_utile, utile: Number(res.data.utile_count) || 0 };
+}
+
+/** Signale un avis (motif de MOTIFS_SIGNALEMENT) ; il n'est plus montré ici. Lève une erreur si l'envoi échoue. */
+export async function signalerAvis(recipeId, avisId, motif) {
+  const res = await apiJsonWithStatus('POST', `${BASE}/avis/${avisId}/signaler/`, { motif }, { timeoutMs: TIMEOUT_MS });
+  if (!res.ok) throw erreur(res);
+  cacheAvis.delete(recipeId);
+  try {
+    const ids = (await lireSignales()).filter((x) => x !== avisId);
+    await stockage().setItem(CLE_SIGNALES, JSON.stringify([...ids, avisId].slice(-SIGNALES_MAX)));
+  } catch {
+    /* masqué jusqu'à la prochaine ouverture de la fiche */
+  }
+}
+
+/** Bloque l'auteur d'un avis : le serveur ne rend plus aucun de ses avis. Lève une erreur si l'envoi échoue. */
+export async function bloquerAuteur(avisId) {
+  const res = await apiJsonWithStatus('POST', `${BASE}/avis/${avisId}/bloquer/`, {}, { timeoutMs: TIMEOUT_MS });
+  if (!res.ok) throw erreur(res);
+  cacheAvis.clear();
 }
 
 /**

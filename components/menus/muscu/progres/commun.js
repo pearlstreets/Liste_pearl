@@ -1,10 +1,12 @@
 // Éléments partagés du volet Progrès : couleurs d'état (zones de volume, récupération), titre de section,
 // « il y a … » et partage de texte (feuille de partage du téléphone, rien n'est envoyé tout seul).
 import React from 'react';
-import { Text, Share } from 'react-native';
+import { Text } from 'react-native';
 import { A } from '../kit';
 import { ETATS, ESPACE } from '../../../ui/marche';
 import { creerStyles } from '../../../ui/apparence';
+import { avecLienApp } from '../../../../lib/menus/partage';
+import { partager } from '../../../../services/partageApp';
 
 /** Orange lisible en clair comme en sombre (barres et zones « à surveiller »). */
 const AMBRE = '#E8A21A';
@@ -37,15 +39,10 @@ export function ilYa(t, ms, now = Date.now()) {
   return t('muscu.pg_ilyaJ', { count: j, defaultValue: 'il y a {{count}} jours' });
 }
 
-/** Ouvre la feuille de partage avec un texte. Rend true si partagé, false si annulé ou impossible. */
+/** Ouvre la feuille de partage avec un texte (et le lien de l'app). Rend true si partagé, false si annulé ou impossible. */
 export async function partagerTexte(message, title) {
   if (!message) return false;
-  try {
-    const r = await Share.share({ message, title });
-    return !!r && r.action !== Share.dismissedAction;
-  } catch {
-    return false;
-  }
+  return partager({ message: avecLienApp(message), title }, 'partage_sport');
 }
 
 const s = creerStyles(() => ({

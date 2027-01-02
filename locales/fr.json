@@ -8480,7 +8480,21 @@
       "etoiles": "{{count}} étoiles",
       "etoiles_one": "{{count}} étoile",
       "etoiles_many": "{{count}} étoiles",
-      "etoiles_other": "{{count}} étoiles"
+      "etoiles_other": "{{count}} étoiles",
+      "signalerOptions": "Options de cet avis",
+      "signaler": "Signaler cet avis",
+      "signalerMotif": "Pourquoi signalez-vous cet avis ?",
+      "signalerSpam": "Publicité ou spam",
+      "signalerInjurieux": "Propos injurieux",
+      "signalerHorsSujet": "Hors sujet",
+      "signalerAutre": "Autre raison",
+      "signalerMerci": "Merci. Cet avis est signalé, vous ne le verrez plus.",
+      "signalerErreur": "L'envoi a échoué. L'avis est toujours affiché, veuillez réessayer.",
+      "bloquer": "Bloquer cette personne",
+      "bloquerTitre": "Bloquer cette personne ?",
+      "bloquerTexte": "Vous ne verrez plus aucun de ses avis.",
+      "bloquerConfirmer": "Bloquer",
+      "bloquerFait": "Cette personne est bloquée. Vous ne verrez plus ses avis."
     },
     "suivi": {
       "aujourdhui": "Aujourd'hui",
@@ -9994,5 +10008,24 @@
     "moi": "Moi",
     "confieA": "Confié à {{nom}}",
     "confieAMoi": "Confié à moi"
+  },
+  "invitationLien": {
+    "inviter": "Inviter par un lien",
+    "aide": "La personne qui ouvre ce lien peut rejoindre votre liste. Ne l'envoyez qu'à des proches.",
+    "message": "Rejoignez ma liste de courses sur Pearl List.",
+    "desactiver": "Désactiver le lien",
+    "desactive": "Le lien est désactivé. Les personnes qui ont déjà rejoint votre liste gardent leur accès.",
+    "erreur": "Une erreur est survenue. Veuillez réessayer.",
+    "compteClient": "Le partage de listes se fait avec un compte client Pearl Streets.",
+    "titre": "{{nom}} vous invite à sa liste",
+    "titreSansNom": "Vous êtes invité à rejoindre une liste",
+    "explication": "Vous verrez la liste de courses de cette personne dans Ma Liste.",
+    "explicationCompte": "Connectez-vous ou créez un compte pour rejoindre cette liste. L'invitation vous attendra.",
+    "rejoindre": "Rejoindre",
+    "titreFin": "Invitation",
+    "expire": "Ce lien d'invitation a expiré ou a été désactivé. Demandez un nouveau lien.",
+    "own": "Ce lien est le vôtre. Envoyez-le à la personne que vous voulez inviter.",
+    "blocked": "Vous ne pouvez pas rejoindre cette liste.",
+    "full": "Cette liste a atteint son nombre maximal de personnes."
   }
 }

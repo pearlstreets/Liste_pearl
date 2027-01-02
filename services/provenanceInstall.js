@@ -48,6 +48,22 @@ const nettoyer = (brut) => {
   }
 };
 
+// Lien partagé depuis l'app (page web, puis Google Play) : l'invitation reçue est gardée sur l'appareil, jamais
+// envoyée au serveur, et l'installation est comptée. Appelé une seule fois, avec la provenance d'installation.
+const suivrePartage = (brut, net) => {
+  try {
+    const invitation = /(?:^|[?&])invitation=([A-Za-z0-9_-]{4,64})(?:&|$)/.exec(String(brut || ''));
+    if (invitation) {
+      require('../lib/invitationEnAttente')
+        .garderInvitation(invitation[1], { siAucune: true })
+        .catch(() => {});
+    }
+    if (/(?:^|&)utm_source=partage(?:&|$)/.test(net)) {
+      require('./partageApp').noterPartage('installation_partage');
+    }
+  } catch (_e) {}
+};
+
 const stockage = () => {
   try {
     return require('@react-native-async-storage/async-storage').default || null;
@@ -96,6 +112,7 @@ const charger = async () => {
       await stockage()?.setItem(CLE, 'utm_source=aucune');
       provenance = 'utm_source=aucune';
     }
+    suivrePartage(brut, net);
   } catch (_e) {}
 };
 

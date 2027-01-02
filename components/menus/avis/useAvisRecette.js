@@ -4,12 +4,21 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DeviceEventEmitter } from 'react-native';
 import {
   basculerUtile,
+  bloquerAuteur,
   envoyerAvis,
   estConnecte,
   lireAvis,
+  signalerAvis,
   supprimerAvis,
 } from '../../../services/avisRecettes';
-import { appliquerUtile, fusionnerPages, recetteNotable } from '../../../lib/menus/avis';
+import {
+  appliquerUtile,
+  fusionnerPages,
+  recetteNotable,
+  remettreAvis,
+  sansAvis,
+} from '../../../lib/menus/avis';
+import { noterPartage } from '../../../services/partageApp';
 
 const demanderConnexion = () => {
   try {
@@ -22,6 +31,7 @@ export default function useAvisRecette(recipeId) {
   const [resume, setResume] = useState(null);
   const [plusEnCours, setPlusEnCours] = useState(false);
   const [feuille, setFeuille] = useState(false);
+  const [menu, setMenu] = useState(null); // « … » d'un avis : { avis, motifs }
   const vivant = useRef(true);
   const idCourant = useRef(recipeId);
   idCourant.current = recipeId;
@@ -43,6 +53,7 @@ export default function useAvisRecette(recipeId) {
   useEffect(() => {
     vivant.current = true;
     setResume(null);
+    setMenu(null);
     charger(false);
     return () => {
       vivant.current = false;
@@ -129,6 +140,54 @@ export default function useAvisRecette(recipeId) {
     [recipeId]
   );
 
+  const ouvrirMenu = useCallback(async (a) => {
+    if (!(await estConnecte())) demanderConnexion();
+    else if (vivant.current) setMenu({ avis: a, motifs: false });
+  }, []);
+  const choisirMotif = useCallback((a) => setMenu({ avis: a, motifs: true }), []);
+  const fermerMenu = useCallback(() => setMenu(null), []);
+
+  // L'avis disparaît tout de suite ; envoi échoué : il revient à sa place. Rend '' ou le code d'erreur.
+  const retirerPuis = useCallback(
+    async (a, envoyer) => {
+      const rang = resume ? resume.avis.findIndex((x) => x.id === a.id) : 0;
+      const ici = () => vivant.current && idCourant.current === recipeId;
+      setResume((x) => (x ? { ...x, avis: sansAvis(x.avis, [a.id]) } : x));
+      try {
+        await envoyer();
+        return '';
+      } catch (e) {
+        if (ici()) setResume((x) => (x ? { ...x, avis: remettreAvis(x.avis, a, rang) } : x));
+        if (e.code === 'auth') demanderConnexion();
+        return e.code || 'network';
+      }
+    },
+    [recipeId, resume]
+  );
+
+  const signaler = useCallback(
+    async (a, motif) => {
+      const code = await retirerPuis(a, () => signalerAvis(recipeId, a.id, motif));
+      if (!code) noterPartage('avis_signale');
+      return code;
+    },
+    [recipeId, retirerPuis]
+  );
+
+  const bloquer = useCallback(
+    async (a) => {
+      const code = await retirerPuis(a, () => bloquerAuteur(a.id));
+      if (!code) {
+        // Avis relus sans cette personne ; hors ligne, la liste affichée reste.
+        lireAvis(recipeId, { force: true })
+          .then((r) => vivant.current && idCourant.current === recipeId && setResume(r))
+          .catch(() => {});
+      }
+      return code;
+    },
+    [recipeId, retirerPuis]
+  );
+
   return {
     pret: actif && !!resume,
     resume,
@@ -140,6 +199,12 @@ export default function useAvisRecette(recipeId) {
     publier,
     retirer,
     utile,
+    menu,
+    ouvrirMenu,
+    choisirMotif,
+    fermerMenu,
+    signaler,
+    bloquer,
     recharger: () => charger(true),
   };
 }

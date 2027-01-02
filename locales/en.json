@@ -8480,7 +8480,21 @@
       "etoiles": "{{count}} stars",
       "etoiles_one": "{{count}} star",
       "etoiles_other": "{{count}} stars",
-      "etoiles_many": "{{count}} stars"
+      "etoiles_many": "{{count}} stars",
+      "signalerOptions": "Options for this review",
+      "signaler": "Report this review",
+      "signalerMotif": "Why are you reporting this review?",
+      "signalerSpam": "Advertising or spam",
+      "signalerInjurieux": "Abusive language",
+      "signalerHorsSujet": "Off topic",
+      "signalerAutre": "Other reason",
+      "signalerMerci": "Thank you. This review has been reported and you will no longer see it.",
+      "signalerErreur": "Sending failed. The review is still shown, please try again.",
+      "bloquer": "Block this person",
+      "bloquerTitre": "Block this person?",
+      "bloquerTexte": "You will no longer see any of their reviews.",
+      "bloquerConfirmer": "Block",
+      "bloquerFait": "This person is blocked. You will no longer see their reviews."
     },
     "suivi": {
       "aujourdhui": "Today",
@@ -9994,5 +10008,24 @@
     "moi": "Me",
     "confieA": "Assigned to {{nom}}",
     "confieAMoi": "Assigned to me"
+  },
+  "invitationLien": {
+    "inviter": "Invite with a link",
+    "aide": "Anyone who opens this link can join your list. Only send it to people you trust.",
+    "message": "Join my shopping list on Pearl List.",
+    "desactiver": "Deactivate the link",
+    "desactive": "The link is deactivated. People who already joined your list keep their access.",
+    "erreur": "Something went wrong. Please try again.",
+    "compteClient": "List sharing requires a Pearl Streets customer account.",
+    "titre": "{{nom}} invites you to their list",
+    "titreSansNom": "You are invited to join a list",
+    "explication": "You will see this person's shopping list in My List.",
+    "explicationCompte": "Log in or create an account to join this list. Your invitation will be waiting.",
+    "rejoindre": "Join",
+    "titreFin": "Invitation",
+    "expire": "This invitation link has expired or been deactivated. Ask for a new one.",
+    "own": "This link is your own. Send it to the person you want to invite.",
+    "blocked": "You cannot join this list.",
+    "full": "This list has reached its maximum number of people."
   }
 }

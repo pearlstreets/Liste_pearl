@@ -8480,7 +8480,21 @@
       "etoiles": "{{count}} stjärnor",
       "etoiles_one": "{{count}} stjärna",
       "etoiles_other": "{{count}} stjärnor",
-      "etoiles_many": "{{count}} stjärnor"
+      "etoiles_many": "{{count}} stjärnor",
+      "signalerOptions": "Alternativ för omdömet",
+      "signaler": "Anmäl omdömet",
+      "signalerMotif": "Varför anmäler du omdömet?",
+      "signalerSpam": "Reklam eller skräppost",
+      "signalerInjurieux": "Kränkande språk",
+      "signalerHorsSujet": "Hör inte till ämnet",
+      "signalerAutre": "Annan orsak",
+      "signalerMerci": "Tack. Omdömet är anmält och visas inte längre för dig.",
+      "signalerErreur": "Det gick inte att skicka. Omdömet visas fortfarande, försök igen.",
+      "bloquer": "Blockera personen",
+      "bloquerTitre": "Blockera personen?",
+      "bloquerTexte": "Du ser inte längre några av personens omdömen.",
+      "bloquerConfirmer": "Blockera",
+      "bloquerFait": "Personen är blockerad. Du ser inte längre personens omdömen."
     },
     "suivi": {
       "aujourdhui": "Idag",
@@ -9994,5 +10008,24 @@
     "moi": "Jag",
     "confieA": "Tilldelad {{nom}}",
     "confieAMoi": "Tilldelad mig"
+  },
+  "invitationLien": {
+    "inviter": "Bjud in med en länk",
+    "aide": "Den som öppnar länken kan gå med i din lista. Skicka den bara till personer du litar på.",
+    "message": "Gå med i min inköpslista på Pearl List.",
+    "desactiver": "Inaktivera länken",
+    "desactive": "Länken är inaktiverad. De som redan har gått med i din lista behåller sin åtkomst.",
+    "erreur": "Något gick fel. Försök igen.",
+    "compteClient": "Listor delas med ett kundkonto hos Pearl Streets.",
+    "titre": "{{nom}} bjuder in dig till sin lista",
+    "titreSansNom": "Du är inbjuden till en lista",
+    "explication": "Du ser personens inköpslista under Min lista.",
+    "explicationCompte": "Logga in eller skapa ett konto för att gå med i listan. Inbjudan väntar på dig.",
+    "rejoindre": "Gå med",
+    "titreFin": "Inbjudan",
+    "expire": "Inbjudningslänken har gått ut eller inaktiverats. Be om en ny länk.",
+    "own": "Det här är din egen länk. Skicka den till den du vill bjuda in.",
+    "blocked": "Du kan inte gå med i den här listan.",
+    "full": "Listan har nått högsta antalet personer."
   }
 }

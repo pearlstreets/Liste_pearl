@@ -261,6 +261,23 @@ export default function ListScreen() {
   // remplacée dans la même fenêtre (plus de fermeture puis délai).
   const ouvrirPartageRef = React.useRef(ouvrirPartage);
   ouvrirPartageRef.current = ouvrirPartage;
+  // « Inviter par un lien » sans compte : la feuille de partage revient après la connexion.
+  const repriseInvitationRef = React.useRef(0);
+  const connexionPourInviter = () => {
+    repriseInvitationRef.current = Date.now();
+    fermerPuis(() => DeviceEventEmitter.emit('OPEN_AUTH'));
+  };
+  useEffect(() => {
+    let minuteur = null;
+    const sub = DeviceEventEmitter.addListener('AUTH_OK', () => {
+      const demande = repriseInvitationRef.current;
+      repriseInvitationRef.current = 0;
+      if (!demande || Date.now() - demande > 15 * 60 * 1000) return;
+      // iOS : après la fermeture de la fenêtre de connexion.
+      minuteur = setTimeout(() => ouvrirPartageRef.current(false), 600);
+    });
+    return () => { sub.remove(); if (minuteur) clearTimeout(minuteur); };
+  }, []);
   const ouvrirPartageDepuisPush = React.useCallback(() => {
     if (!prendrePartageAOuvrir()) return;
     ouvrirPartageRef.current(false);
@@ -475,9 +492,13 @@ export default function ListScreen() {
   }, [monId]);
   useEffect(() => { if (ecranVisible) ouvrirListeConfiee(); }, [ecranVisible, sharedLists, ouvrirListeConfiee]);
   useEffect(() => {
-    const sub = DeviceEventEmitter.addListener(EVENEMENT_LISTE_CONFIEE, ouvrirListeConfiee);
+    const sub = DeviceEventEmitter.addListener(EVENEMENT_LISTE_CONFIEE, () => {
+      ouvrirListeConfiee();
+      // Liste rejointe à l'instant, pas encore connue ici : relue tout de suite.
+      if (listeConfieeAOuvrir() != null) rafraichirPartages();
+    });
     return () => sub.remove();
-  }, [ouvrirListeConfiee]);
+  }, [ouvrirListeConfiee, rafraichirPartages]);
 
   // Fenêtre « Partage de listes » refermée : une liste acceptée apparaît tout de suite.
   const demandesOuvertes = partage.shareRequestsVisible;
@@ -2017,7 +2038,7 @@ export default function ListScreen() {
           listesPartagees={myLists.filter((l) => l.id !== DEFAULT_LIST_ID && (listesPartagees || []).includes(String(l.id)))} repasPartages={repasPartages}
           isLoggedIn={isLoggedIn} partage={partage}
           profilPartage={profilPartage} granted={granted} onRetirer={retirerAcces} ouvrirProfilPartage={ouvrirProfilPartage}
-          onConnexion={() => fermerPuis(() => DeviceEventEmitter.emit('OPEN_AUTH'))} focusInvite={focusInvite}
+          onConnexion={() => fermerPuis(() => DeviceEventEmitter.emit('OPEN_AUTH'))} onConnexionLien={connexionPourInviter} focusInvite={focusInvite}
           shareInputRef={shareInputRef} shareInputKey={shareInputKey} shareInput={shareInput} onShareInputChange={onShareInputChange}
           submitShareRequest={submitShareRequest} shareSuggestions={shareSuggestions} pickShareUser={pickShareUser} shareBusy={shareBusy} />
       );

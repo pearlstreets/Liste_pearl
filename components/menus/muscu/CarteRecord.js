@@ -2,13 +2,14 @@
 // l'ancien record, image de l'exercice, trois chiffres de la séance. « Partager » ouvre la feuille du système. Posée
 // par-dessus la séance, qui attend derrière tant qu'elle est ouverte.
 import React from 'react';
-import { Platform, Share, Text, View, useWindowDimensions } from 'react-native';
+import { Platform, Text, View, useWindowDimensions } from 'react-native';
 import { A, BlackButton, IconBtn, MARCHE } from './kit';
 import { ESPACE, TAILLES } from '../../ui/marche';
 import { creerStyles } from '../../ui/apparence';
 import { ImageGeste } from './AnimLoop';
 import { STORE } from './SoundPills';
 import { progressShareText } from '../../../lib/menus/partage';
+import { partager as ouvrirPartage } from '../../../services/partageApp';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 
 /** Chiffre géant et phrase d'un record { kg, reps, sec, avant } (avant : ancien meilleur, 0 si inconnu). */
@@ -23,13 +24,13 @@ export default function CarteRecord({ t, fmt, nom, record, anim, bout, large, ch
   const { gros, sous } = texteRecord(t, fmt, record);
   const petit = useWindowDimensions().height < 700;
   const partager = () => {
-    Share.share({
+    ouvrirPartage({
       message: progressShareText({
         message: `${t('muscu.seance_new_record')} · ${nom}, ${gros} ${sous}`,
         link: STORE[Platform.OS] || STORE.ios,
         signature: t('share.signature'),
       }),
-    }).catch(() => {});
+    }, 'partage_sport');
   };
   return (
     <View style={[s.ecran, { paddingTop: insets.top + 8, paddingBottom: Math.max(16, insets.bottom + 8) }]} accessibilityViewIsModal>

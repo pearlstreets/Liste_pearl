@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import useT from '../useT';
 import ShareLink from '../ShareLink';
 import useProposal from '../useProposal';
-import { progressShareText } from '../../../lib/menus/partage';
+import { LIEN_PEARL_LIST, progressShareText } from '../../../lib/menus/partage';
 import AjoutRepas from './AjoutRepas';
 import RepasPhoto from '../photo/RepasPhoto';
 import { useDroitsPearlOne } from '../../../services/pearlOne';
@@ -669,8 +669,10 @@ export function SuiviDuJour({
                 label={t('viral.goalShare')}
                 message={progressShareText({
                   message: t('viral.goalMsg'),
+                  link: LIEN_PEARL_LIST,
                   signature: t('share.signature'),
                 })}
+                etape="partage_suivi"
                 style={{ marginTop: 12 }}
               />
             ) : null}

@@ -251,6 +251,8 @@ const USER_KEYS_TO_REMOVE = [
   'menus.cuisineLotMinuteursLibres', // minuteurs libres de la cuisine en lot (CookMode)
   'PEARL_LIST_RECHERCHES_RECENTES', // recherches récentes (CLE_RECENTS de lib/rechercheGlobale)
   'menus_elan_economies', // cumul des économies, médaille des 100 € (CLE_ECONOMIES de useElanMenus)
+  'INVITATION_LIEN_CREE', // lien d'invitation de ce compte (CLE_LIEN_CREE de services/invitationListe)
+  'AVIS_SIGNALES', // avis signalés par ce compte (CLE_SIGNALES de services/avisRecettes)
   'MENUS_PHOTO_IA_ACCORD', // accord personnel d'envoi des photos à l'analyse (CLE_ACCORD_PHOTO_IA de photoIA)
 ];
 // Remises à vide (et non supprimées) : les écrans relisent ces clés au focus.
