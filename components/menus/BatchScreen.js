@@ -291,6 +291,7 @@ function Session({ onClose, onOpenRecipe }) {
     setAdding(false);
     if (r.status === 'ok') setShopMsg(t('batch.added', { count: r.count }));
     else if (r.status === 'already') setShopMsg(t('batch.already'));
+    else if (r.status === 'chezVous') setShopMsg(t('shop.noneTitle'));
     else setShopMsg(t('batch.addFailed'));
   };
   const discard = () =>

@@ -27,6 +27,9 @@ import Toast from "../../../components/ui/Toast";
 import { demanderAvisApresMoment, signalerPaiement } from "../../../services/avisStore";
 import { allerA } from "../../../app/onglets";
 import { noterEtape } from '../../../services/ecransUsage';
+import EncartIndisponible from './EncartIndisponible';
+import EncartReprogrammation from './EncartReprogrammation';
+import CodeRetrait from './CodeRetrait';
 
 // Détail d'une commande (carte live, livreur, code, pourboire, note, signalement,
 // annulation) et fenêtre « Recommander », au même niveau.
@@ -82,6 +85,9 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
           </View>
           {detailOrder && (
             <ScrollView style={{flex:1}} contentContainerStyle={{ paddingHorizontal:20, paddingTop:12, paddingBottom:20 }} showsVerticalScrollIndicator={false}>
+              {/* Réponse attendue du client : article indisponible, livraison à reprogrammer. */}
+              <EncartIndisponible key={`i${detailOrder.id}`} order={detailOrder} statuts={marketplaceStatuses} t={t} apresAction={commandes.loadOrders} />
+              <EncartReprogrammation key={`r${detailOrder.id}`} order={detailOrder} statuts={marketplaceStatuses} t={t} apresAction={commandes.loadOrders} />
               {/* Infos commande */}
               <View style={[profStyles.modalCard, { marginBottom: 12 }]}>
                 <View style={profStyles.detailInfoRow}>
@@ -237,11 +243,15 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                     </View>
                   );
                 })()}
+                {/* Code de retrait : demandé par la boutique à la remise */}
+                <CodeRetrait key={`c${detailOrder.id}`} order={detailOrder} statuts={marketplaceStatuses} t={t} />
                 {/* Coûts */}
                 <View style={profStyles.costBlock}>
+                  {/* Livraison venue du serveur sans ses frais : le total seul, jamais « Gratuit ». */}
+                  {detailOrder.mode === 'delivery' && detailOrder.depuisServeur && detailOrder.deliveryFee == null ? null : (<>
                   <View style={profStyles.costRow}>
                     <Text style={profStyles.costLabel}>{t('profile.subtotal')}</Text>
-                    <Text style={profStyles.costValue}>{fmtPrice(detailOrder.subtotal != null ? detailOrder.subtotal : (detailOrder.total||0) - (detailOrder.deliveryFee||0))}</Text>
+                    <Text style={profStyles.costValue}>{fmtPrice(detailOrder.subtotal != null ? detailOrder.subtotal : Math.max(0, (detailOrder.total||0) - (detailOrder.deliveryFee||0) - (detailOrder.tip||0)))}</Text>
                   </View>
                   <View style={profStyles.costRow}>
                     <Text style={profStyles.costLabel}>{detailOrder.mode === 'delivery' ? t('profile.deliveryFee') : t('profile.collectFee')}</Text>
@@ -249,6 +259,13 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                       {(detailOrder.deliveryFee||0) === 0 ? t('cart.free') : fmtPrice(detailOrder.deliveryFee||0)}
                     </Text>
                   </View>
+                  </>)}
+                  {detailOrder.tip > 0 ? (
+                    <View style={profStyles.costRow}>
+                      <Text style={profStyles.costLabel}>{t('cart.tip', 'Pourboire livreur')}</Text>
+                      <Text style={profStyles.costValue}>{fmtPrice(detailOrder.tip)}</Text>
+                    </View>
+                  ) : null}
                   <View style={profStyles.grandRow}>
                     <Text style={profStyles.grandLabel}>{t('cart.total')}</Text>
                     <Text style={profStyles.grandValue}>{fmtPrice(detailOrder.total||0)}</Text>

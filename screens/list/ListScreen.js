@@ -37,7 +37,7 @@ import { THEME } from "../../components/commun/theme";
 import { lstyles } from "../../components/commun/lstyles";
 import { DragWrap } from "../../components/commun/DragWrap";
 import { KEY_ITEMS, KEY_LISTS, KEY_ACTIVE_LIST, DEFAULT_LIST_ID, listItemsKey, KEY_SELECTED } from "../../lib/constants";
-import { EVENEMENT_PARTAGE, EVENEMENT_LISTE_CONFIEE, prendrePartageAOuvrir, listeConfieeAOuvrir, listeNommeeAOuvrir, oublierListeConfiee } from "../../services/pushToucher";
+import { EVENEMENT_PARTAGE, EVENEMENT_LISTE_CONFIEE, prendrePartageAOuvrir, listeConfieeAOuvrir, listeNommeeAOuvrir, oublierListeConfiee, prendrePartageAccepte } from "../../services/pushToucher";
 import { useDemandesPartage } from "./DemandesPartage";
 import { allerA, ROUTE_ACHETER, SEGMENT_COMPARER } from '../../app/onglets';
 import SqueletteListe from "../../components/ui/squelettes/SqueletteListe";
@@ -63,6 +63,7 @@ import Toast from '../../components/ui/Toast';
 import LigneAjoutee from './LigneAjoutee';
 import CarteCoursesFinies from './CarteCoursesFinies';
 import PresenceCourses from './PresenceCourses';
+import CartePrevenirListe from './CartePrevenirListe';
 import { activerRappel } from '../../services/rappelPropose';
 import { MA_LISTE } from '../../services/presenceCourses';
 import useSerie from './useSerie';
@@ -515,6 +516,16 @@ export default function ListScreen() {
     });
     return () => sub.remove();
   }, [ouvrirListeConfiee, rafraichirPartages, monId, noterMembres]);
+
+  // Liste rejointe par un lien d'invitation : « Me prévenir » est proposé ici, une fois la fenêtre d'invitation partie.
+  const [partagesAcceptes, setPartagesAcceptes] = useState(0);
+  useEffect(() => {
+    if (!ecranVisible || !isLoggedIn) return undefined;
+    const voir = () => { if (prendrePartageAccepte()) setPartagesAcceptes((n) => n + 1); };
+    voir();
+    const sub = DeviceEventEmitter.addListener(EVENEMENT_LISTE_CONFIEE, voir);
+    return () => sub.remove();
+  }, [ecranVisible, isLoggedIn]);
 
   // Fenêtre « Partage de listes » refermée : une liste acceptée apparaît tout de suite.
   const demandesOuvertes = partage.shareRequestsVisible;
@@ -1889,6 +1900,8 @@ export default function ListScreen() {
     setPartageListeOccupe(false);
   };
 
+  // Demandes de partage envoyées : la feuille propose « Me prévenir » après la première.
+  const [demandesEnvoyees, setDemandesEnvoyees] = useState(0);
   // Envoi d'une demande de partage — réutilisé par le bouton ET la touche Entrée du clavier.
   const submitShareRequest = async () => {
     const id = (shareInput || '').trim();
@@ -1901,6 +1914,7 @@ export default function ListScreen() {
         // La feuille reste ouverte : la personne invitée apparaît « En attente ».
         setShareInput(''); setShareInputKey((k) => k + 1); setShareSuggestions([]);
         rechargerAcces();
+        setDemandesEnvoyees((n) => n + 1);
       }
       Alert.alert(
         ok ? t('listScreen.shareSentTitle', 'Demande envoyée') : t('listScreen.shareFailedTitle', 'Échec'),
@@ -2067,6 +2081,7 @@ export default function ListScreen() {
       modeSelection={modeSelection} toutCoche={toutCoche} nbCoches={nbCoches}
       onToutSelectionner={toggleSelectAll} onSupprimerSelection={supprimerSelection} onFinSelection={finSelection} />
     {listePresence !== null ? <PresenceCourses key={String(listePresence)} t={t} liste={listePresence} /> : null}
+    <CartePrevenirListe t={t} moment={partagesAcceptes} actif={ecranVisible && isLoggedIn} />
     </>
   );
 
@@ -2122,7 +2137,7 @@ export default function ListScreen() {
           profilPartage={profilPartage} granted={granted} onRetirer={retirerAcces} ouvrirProfilPartage={ouvrirProfilPartage}
           onConnexion={() => fermerPuis(() => DeviceEventEmitter.emit('OPEN_AUTH'))} onConnexionLien={connexionPourInviter} focusInvite={focusInvite}
           shareInputRef={shareInputRef} shareInputKey={shareInputKey} shareInput={shareInput} onShareInputChange={onShareInputChange}
-          submitShareRequest={submitShareRequest} shareSuggestions={shareSuggestions} pickShareUser={pickShareUser} shareBusy={shareBusy} />
+          submitShareRequest={submitShareRequest} shareSuggestions={shareSuggestions} pickShareUser={pickShareUser} shareBusy={shareBusy} demandesEnvoyees={demandesEnvoyees} />
       );
     }
     if (f === 'edition') {

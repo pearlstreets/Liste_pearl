@@ -96,11 +96,16 @@ export async function requestMenuReminderPermission() {
   const nat = native();
   if (!nat) return PERMISSION_ABSENTE;
   try {
-    return lirePermission(
-      await nat.requestPermissionsAsync({
-        ios: { allowAlert: true, allowBadge: false, allowSound: true },
-      })
-    );
+    const reponse = await nat.requestPermissionsAsync({
+      ios: { allowAlert: true, allowBadge: false, allowSound: true },
+    });
+    // « Me prévenir » ne repose pas la question déjà posée ici.
+    try {
+      await AsyncStorage.setItem(require('./pushDirect').CLE_PERMISSION_DEMANDEE, '1');
+    } catch {
+      /* sans gravité */
+    }
+    return lirePermission(reponse);
   } catch {
     return PERMISSION_ABSENTE;
   }

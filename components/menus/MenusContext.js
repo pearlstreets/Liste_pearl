@@ -105,7 +105,7 @@ import { setMealGuests as planSetGuests, carryGuests, slotIdeas } from '../../li
 import { expressProfile, dropDraftMeal, draftMeals } from '../../lib/menus/express';
 import { echangerRepas } from '../../lib/menus/ceSoir';
 import { arr } from '../../lib/menus/util';
-import { prefererFrigo, clesChezVous, datesAOublier, frigoAReconfirmer } from '../../lib/menus/dejaChezVous';
+import { prefererFrigo, clesChezVous, datesAOublier, frigoAReconfirmer, testeurFrigo } from '../../lib/menus/dejaChezVous';
 import { lireStock, cleanDetailStock } from '../../lib/menus/goutsModele';
 import { lirePeremptions, definirPeremption } from './gouts/stockage';
 import { indexAvecSubstitutions, planASubstitutions, recetteAvecSubstitutions } from '../../lib/menus/coursesFoyer';
@@ -1806,7 +1806,7 @@ export function MenusProvider({ children }) {
 
   // Quantités que le menu demande (lib/menus/envois.js) : comparées à ce qui est déjà parti.
   const besoinsCourses = useCallback(
-    (garder) => {
+    (garder, facteurs) => {
       const p = planRef.current;
       return besoinsDuPlan({
         plan: p,
@@ -1819,6 +1819,7 @@ export function MenusProvider({ children }) {
         faitMaison,
         depuis: p && p.weekStart ? depuisAujourdhui(p.weekStart) : 0,
         garder,
+        facteurs,
       });
     },
     [recipeIndex, ingredients, substitutions, faitMaison]
@@ -1908,7 +1909,8 @@ export function MenusProvider({ children }) {
     [shopping, removedSet]
   );
 
-  // Plat remplacé ou retiré après l'envoi : ses ingrédients venus des menus quittent la liste. Fait une fois
+  // Plat remplacé, retiré ou prévu pour moins de portions après l'envoi : ses ingrédients venus des menus quittent
+  // la liste. Fait une fois
   // passé le délai d'« Annuler » de Ma semaine (8 s), ou juste avant un nouvel envoi.
   const [retraitCourses, setRetraitCourses] = useState(null);
   const retirerDeLaListe = useCallback(async () => {
@@ -1934,7 +1936,7 @@ export function MenusProvider({ children }) {
     if (!dataReady || !plan) return undefined;
     const id = setTimeout(() => retirerDeLaListe().catch(() => {}), 9000);
     return () => clearTimeout(id);
-  }, [plan, dataReady, retirerDeLaListe, retours]);
+  }, [plan, profile, dataReady, retirerDeLaListe, retours]);
 
   /** Suivi du panier pour « Commander » (acheterIngredients) : ce qui est déjà acheté ou au panier n'est pas repris. */
   const suiviCourses = useCallback(
@@ -2034,12 +2036,24 @@ export function MenusProvider({ children }) {
     [lignesPrevues, texts, besoinsCourses]
   );
 
-  /** Ajoute UNE recette, aux portions choisies, à la liste active (fusion sans doublon). `keys` : seulement ces produits. */
+  // Lignes sans ce qui est déjà chez vous, comme l'écran Courses.
+  const sansChezVous = useCallback(
+    (lines) => {
+      const frigo = testeurFrigo(chezVous, (k) => texts.ingredientName(k));
+      return lines.filter((l) => !frigo.has(l.key));
+    },
+    [chezVous, texts]
+  );
+
+  /**
+   * Ajoute UNE recette, aux portions choisies, à la liste active (fusion sans doublon). `keys` : seulement ces produits.
+   * `sansFrigo` : ce qui est déjà chez vous n'est pas ajouté (statut 'chezVous' si rien ne manque).
+   */
   const sendRecipeToList = useCallback(
-    async (recipeId, persons, keys) => {
+    async (recipeId, persons, keys, { sansFrigo = false } = {}) => {
       try {
         const recipe = recipeById.get(recipeId);
-        const { lines, fingerprint } = recipeListLines({
+        const { lines: toutes, fingerprint } = recipeListLines({
           recipe,
           persons,
           recipes: indexAvecSubstitutions(recipeIndex, substitutions),
@@ -2048,7 +2062,11 @@ export function MenusProvider({ children }) {
           keys,
           faitMaison,
         });
-        if (lines.length === 0) return { status: 'empty', count: 0 };
+        // Que des produits « Toujours » du foyer : déjà chez vous aussi.
+        if (toutes.length === 0)
+          return { status: sansFrigo && arr(recipe && recipe.ingredients).length ? 'chezVous' : 'empty', count: 0 };
+        const lines = sansFrigo ? sansChezVous(toutes) : toutes;
+        if (lines.length === 0) return { status: 'chezVous', count: 0 };
         const r = await envoyerRecette((await readMyLists()).activeId, lines, {
           nameOf: (l) => texts.ingredientName(l.key),
           matchOf: (l) => ingredientQueries(l.key, getTexts('fr').ingredientName(l.key)),
@@ -2067,7 +2085,7 @@ export function MenusProvider({ children }) {
         return { status: 'error', count: 0 };
       }
     },
-    [recipeById, recipeIndex, substitutions, ingredients, texts, faitMaison, besoinsCourses, lignesPrevues]
+    [recipeById, recipeIndex, substitutions, ingredients, texts, faitMaison, besoinsCourses, lignesPrevues, sansChezVous]
   );
 
   const writeBatch = useCallback(async (next) => {
@@ -2122,14 +2140,21 @@ export function MenusProvider({ children }) {
     try {
       const cur = batchRef.current;
       if (!cur) return { status: 'empty', count: 0 };
-      const all = sessionLines({
+      const toutes = sessionLines({
         session: cur,
         recipes: indexAvecSubstitutions(recipeIndex, substitutions),
         ingredients,
         profile: profileRef.current,
         faitMaison,
       });
-      if (all.length === 0) return { status: 'empty', count: 0 };
+      if (toutes.length === 0 && !cur.items.some((x) => recipeById.get(x.recipeId)))
+        return { status: 'empty', count: 0 };
+      // Ce qui est déjà chez vous n'est pas racheté.
+      const all = sansChezVous(toutes);
+      if (all.length === 0) {
+        await setBatchPrepared(true);
+        return { status: 'chezVous', count: 0 };
+      }
       const id = (await readMyLists()).activeId;
       const nameOf = (l) => texts.ingredientName(l.key);
       const matchOf = (l) => ingredientQueries(l.key, getTexts('fr').ingredientName(l.key));
@@ -2160,7 +2185,8 @@ export function MenusProvider({ children }) {
       const r = await addToList(id, lines, {
         nameOf,
         matchOf,
-        fingerprint: `batch:${cur.id}:${linesFingerprint(all)}`,
+        // Session entière : un frigo modifié entre deux appuis ne fait pas tout racheter.
+        fingerprint: `batch:${cur.id}:${linesFingerprint(toutes)}`,
       });
       if (r.status === 'ok') {
         try {
@@ -2173,7 +2199,7 @@ export function MenusProvider({ children }) {
     } catch {
       return { status: 'error', count: 0 };
     }
-  }, [recipeIndex, substitutions, ingredients, texts, setBatchPrepared, faitMaison]);
+  }, [recipeById, recipeIndex, substitutions, ingredients, texts, setBatchPrepared, faitMaison, sansChezVous]);
 
   const costOf = useCallback(
     (recipe, persons) => {

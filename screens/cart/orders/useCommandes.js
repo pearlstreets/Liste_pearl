@@ -14,6 +14,7 @@ import { useIsFocused } from "@react-navigation/native";
 import { livraisonsASuivre, retraitsASuivre } from "../parcours/logique";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { KEY_ORDER_HISTORY } from "../../../lib/constants";
+import { EVENEMENT_CHANGEMENT_COMPTE, KEY_BASCULE, KEY_PROPRIETAIRE } from "../../../lib/changementCompte";
 import { MARCHE } from '../../../components/ui/marche';
 import { selonMode } from '../../../components/ui/apparence';
 
@@ -28,7 +29,7 @@ const C_PROCHE = () => selonMode('#6D28D9', '#A78BFA');
 // en file d'attente (une seule à la fois, comme lib/menus/listBridge.js),
 // au plus MAX_HISTORIQUE entrées. `modifier(hist)` reçoit une copie de la
 // liste et rend la nouvelle liste, ou null pour ne rien écrire. Un
-// historique illisible n'est jamais écrasé.
+// historique illisible n'est jamais écrasé. `permis` (facultatif) : relu juste avant d'écrire, faux = rien.
 export const MAX_HISTORIQUE = 200;
 
 // Contenu identique (comparaison structurelle) : évite un setState et un rendu
@@ -41,7 +42,7 @@ function memeContenu(a, b) {
 // le statut reçu est identique (statut, ETA, livreur, position…).
 const avecStatut = (id, status) => (prev) => (memeContenu(prev[id], status) ? prev : { ...prev, [id]: status });
 let fileHistorique = Promise.resolve();
-export function modifierHistorique(modifier) {
+export function modifierHistorique(modifier, permis = null) {
   const tache = async () => {
     let hist = [];
     try {
@@ -52,6 +53,7 @@ export function modifierHistorique(modifier) {
     } catch (_) {
       return null;
     }
+    if (permis && !(await permis())) return null;
     const suite = modifier(hist.slice());
     if (!Array.isArray(suite)) return null;
     const borne = suite.slice(0, MAX_HISTORIQUE);
@@ -110,7 +112,8 @@ export function useCommandes(t) {
   const [lectureEchouee, setLectureEchouee] = React.useState(false);
   // Avance à chaque déconnexion : une lecture lancée avant ne réécrit plus rien.
   const generation = React.useRef(0);
-  const loadOrders = React.useCallback(async () => {
+  // `options.localSeul` : l'appareil seulement (les jetons du nouveau compte ne sont pas encore enregistrés).
+  const loadOrders = React.useCallback(async (options) => {
     const g = generation.current;
     try {
       const raw = await AsyncStorage.getItem(KEY_ORDER_HISTORY);
@@ -122,11 +125,13 @@ export function useCommandes(t) {
         if (liste.length > 0) setCommandesChargees(true);
       }
     } catch(e) {}
+    if (options && options.localSeul === true) return;
     // Relit les commandes du compte sur le serveur : leur VRAI statut
     // (remboursé/annulé/prête/terminée) remplace le statut simulé, et celles
     // qui manquent à cet appareil rejoignent l'historique (compte utilisé sur
     // un autre téléphone). Silencieux si KO : l'historique local reste.
     try {
+      const proprietaire = await AsyncStorage.getItem(KEY_PROPRIETAIRE);
       const srv = await getMarketplaceOrdersCompte();
       if (g !== generation.current) return;
       setLectureEchouee(!srv && !!(await compteConnecte()));
@@ -137,15 +142,17 @@ export function useCommandes(t) {
           if (g !== generation.current) return null;
           const r = fusionnerHistorique(hist, srv.commandes, MAX_HISTORIQUE);
           return r.change ? r.liste : null;
-        });
+        // Autre compte connecté pendant la lecture : ses commandes ne reçoivent jamais celles du précédent.
+        }, async () => !(await AsyncStorage.getItem(KEY_BASCULE)) && (await AsyncStorage.getItem(KEY_PROPRIETAIRE)) === proprietaire);
         if (Array.isArray(fusion) && g === generation.current) setOrders(fusion);
       }
     } catch(e) {}
     setCommandesChargees(true);
   }, []);
-  // Déconnexion, compte supprimé : plus rien de l'ancien compte en mémoire.
+  // Déconnexion, compte supprimé, autre compte connecté : plus rien de l'ancien compte en mémoire.
   React.useEffect(() => {
-    const sub = DeviceEventEmitter && DeviceEventEmitter.addListener('USER_DATA_CLEARED', () => {
+    if (!DeviceEventEmitter) return undefined;
+    const vider = () => {
       generation.current += 1;
       setOrders([]);
       setMarketplaceStatuses({});
@@ -160,9 +167,15 @@ export function useCommandes(t) {
       setReorderItems([]);
       setMerci(null);
       setLectureEchouee(false);
-    });
-    return () => { if (sub) sub.remove(); };
-  }, []);
+    };
+    const subs = [
+      DeviceEventEmitter.addListener('USER_DATA_CLEARED', vider),
+      // Historique de ce compte déjà rendu à l'appareil (lib/changementCompte.js) ; le serveur est relu à la
+      // connexion, une fois ses jetons enregistrés.
+      DeviceEventEmitter.addListener(EVENEMENT_CHANGEMENT_COMPTE, () => { vider(); loadOrders({ localSeul: true }); }),
+    ];
+    return () => subs.forEach((s) => { if (s) s.remove(); });
+  }, [loadOrders]);
 
   // Track delivery status from API for delivery orders
   const [deliveryStatuses, setDeliveryStatuses] = React.useState({});
@@ -533,6 +546,21 @@ export function useCommandes(t) {
         const st = (i) => String(i.status || '').toLowerCase();
         const has = (pred) => infos.some(pred);
         const isCollect = order.mode === 'collect';
+        // Livraison suivie : les étapes sont celles du livreur. La commande du serveur ne prime que
+        // remboursée ou annulée, et en entier seulement si toutes ses boutiques le sont.
+        if (order.mode === 'delivery' && order.deliveryStatus) {
+          const rembourse = (i) => i.is_refunded || st(i) === 'refunded';
+          const annule = (i) => st(i) === 'cancelled' || st(i) === 'canceled';
+          const toutes = infos.length === mids.length && infos.every(i => rembourse(i) || annule(i));
+          if (toutes && has(rembourse))
+            return { step: -1, label: t('orderStatus.refunded', 'Remboursée'), color: MARCHE.muted, icon: 'arrow-undo-circle' };
+          if (toutes)
+            return { step: -1, label: t('orderStatus.cancelled'), color: C_ERREUR(), icon: 'close-circle' };
+          if (has(i => rembourse(i) || i.is_partially_refunded || st(i) === 'partially_refunded' || st(i) === 'partial_refunded'))
+            return { step: -1, label: t('orderStatus.partiallyRefunded', 'Partiellement remboursée'), color: C_ALERTE(), icon: 'arrow-undo' };
+          const suivi = deliveryStatuses[order.id];
+          return getDeliveryStatusInfo((suivi && suivi.status) || order.deliveryStatus, t);
+        }
         if (has(i => i.is_refunded || st(i) === 'refunded'))
           return { step: -1, label: t('orderStatus.refunded', 'Remboursée'), color: MARCHE.muted, icon: 'arrow-undo-circle' };
         if (has(i => i.is_partially_refunded || st(i) === 'partially_refunded' || st(i) === 'partial_refunded'))

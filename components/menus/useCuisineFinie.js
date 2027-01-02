@@ -16,7 +16,8 @@ export default function useCuisineFinie(id, mealKey) {
       const recipe = r && m.recipeById ? m.recipeById.get(id) : null;
       if (!recipe) return;
       const titre = m.texts && m.texts.recipeTitle ? m.texts.recipeTitle(id) : '';
-      await marquerRepasPlan(r.date, r.meal, recipe, titre, mealSide(r.meal, m.recipeById));
+      const side = mealSide(r.meal, m.recipeById);
+      await marquerRepasPlan(r.date, r.meal, recipe, titre, side, null, m.profile);
       await memoriserCapRepas(await lireSuivi());
     } catch {
       // le suivi n'empêche jamais la fermeture du mode cuisine

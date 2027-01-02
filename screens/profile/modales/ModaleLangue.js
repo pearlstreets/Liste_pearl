@@ -11,6 +11,7 @@ import { TAILLES } from '../../../components/ui/marche';
 import { THEME } from '../../../components/commun/theme';
 import SelecteurLangue, { TitreLangue, estLangueCourante } from '../../../components/commun/SelecteurLangue';
 import { definirOngletApresRechargement } from '../../../i18n';
+import { envoyerLangueCompte, renvoyerLangueCompte } from '../../../services/langueCompte';
 import { profStyles } from '../profStyles';
 import EnTeteModale from './EnTeteModale';
 import { useGlisserPourFermer } from '../../../components/ui/GlisserPourFermer';
@@ -22,6 +23,9 @@ export default function ModaleLangue({ visible, onClose, onDismiss }) {
   const { t, i18n } = useTranslation();
   const [enAttente, setEnAttente] = React.useState(null);
   const courante = (i18n && i18n.language) || 'fr';
+
+  // Choix pas encore reçu par le compte (app rechargée pendant l'envoi, hors connexion) : renvoyé sans rien montrer.
+  React.useEffect(() => { renvoyerLangueCompte(); }, []);
 
   const fermer = React.useCallback(() => { setEnAttente(null); onClose(); }, [onClose]);
   const estChoisie = React.useCallback(
@@ -39,6 +43,8 @@ export default function ModaleLangue({ visible, onClose, onDismiss }) {
   const confirmer = async () => {
     const lang = enAttente || courante;
     try {
+      // Connecté : la langue du compte suit, sans attendre la réponse.
+      envoyerLangueCompte(lang);
       definirOngletApresRechargement('profile');
       i18n.changeLanguage(lang);
       await AsyncStorage.setItem('APP_LANGUAGE', lang);

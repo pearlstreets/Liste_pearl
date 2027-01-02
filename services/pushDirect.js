@@ -135,6 +135,29 @@ export async function proposerPermission(cle) {
   }
 }
 
+// Carte des listes partagées (screens/list/CartePrevenirListe.js) : rangée avec les commandes, montrée une fois par téléphone.
+const PROPOSITION_LISTE = 'liste';
+let _listeEnCours = false;
+
+/**
+ * « Me prévenir » peut-il être proposé après une invitation envoyée ou un partage
+ * accepté ? Mêmes conditions et même mémoire que pour une commande, mais une seule
+ * fois : carte ignorée, jamais remontrée pour les listes. Ne lève jamais.
+ */
+export async function proposerPermissionListe() {
+  if (_listeEnCours) return false;
+  _listeEnCours = true;
+  try {
+    const vues = JSON.parse((await AsyncStorage.getItem(CLE_PROPOSITIONS)) || '[]');
+    if (vues.includes(PROPOSITION_LISTE)) return false;
+    return await proposerPermission(PROPOSITION_LISTE);
+  } catch {
+    return false;
+  } finally {
+    _listeEnCours = false;
+  }
+}
+
 /**
  * Demande l'autorisation une seule fois (toucher de « Me prévenir »), avec
  * exactement les options iOS des rappels. Refusée : jamais redemandée ici

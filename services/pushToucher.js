@@ -35,10 +35,14 @@ const TYPES_LISTE = [
   'list_share_accepted',
 ];
 const ROUTE_PARTAGE = 'partage';
+// Réponse de l'assistance (data.type 'assistance', data.ticket_id) : Profil, puis le chat d'aide sur ce ticket.
+export const EVENEMENT_ASSISTANCE = 'PUSH_OUVRIR_ASSISTANCE';
+const TYPE_ASSISTANCE = 'assistance';
 const KEY_ORDER_HISTORY = 'KEY_ORDER_HISTORY';
 // Onglets ouverts : commandes dans le Panier, demandes de partage dans Ma Liste.
 const ONGLET_COMMANDES = 'cart';
 const ONGLET_PARTAGE = 'myList';
+const ONGLET_ASSISTANCE = 'profile';
 const ROUTES = ['commande', 'suivi', 'plainte'];
 // Lien profond (pearl-list://recette/<id>, data.url ou data.screen d'une push) : screens/accueil/liens.js.
 const ROUTE_LIEN = 'lien';
@@ -55,6 +59,8 @@ let _connecte = false;
 let _destination = null; // { route, client_order_id, external_order_id, at }
 let _commandeAOuvrir = null; // { route, client_order_id, external_order_id }
 let _partageAOuvrir = false;
+let _partageAccepte = false;
+let _ticketAOuvrir = null; // { id }
 let _listeConfiee = null; // { owner, liste, at }
 let _recetteAOuvrir = null;
 const _vus = new Set();
@@ -98,7 +104,7 @@ export function donneesPushListe(requete) {
       trigger && trigger.remoteMessage && trigger.remoteMessage.data,
     ];
     const data = sources.find(
-      (d) => nonVide(d) && (d.app === 'liste' || d.type === 'list_share_request')
+      (d) => nonVide(d) && (d.app === 'liste' || d.type === 'list_share_request' || d.type === TYPE_ASSISTANCE)
     );
     if (!data || data.source === 'menus' || data.cuisine === true) return null;
     return data;
@@ -154,11 +160,16 @@ export async function traiterReponse(reponse) {
       const e = emetteur();
       if (e) e.emit(EVENEMENT_LISTE_CONFIEE);
     }
-    const route = data.type === 'list_share_request' ? ROUTE_PARTAGE : String(data.route || '');
+    const assistance = data.type === TYPE_ASSISTANCE;
+    const route = assistance
+      ? TYPE_ASSISTANCE
+      : data.type === 'list_share_request'
+        ? ROUTE_PARTAGE
+        : String(data.route || '');
     // Commande et partage gardent leur chemin ; sinon data.url / data.screen ouvrent la bonne page.
     const lien = versListe
       ? { type: 'liste' }
-      : route === ROUTE_PARTAGE || ROUTES.includes(route)
+      : assistance || route === ROUTE_PARTAGE || ROUTES.includes(route)
         ? null
         : analyserDonneesPush(data);
     _destination = {
@@ -166,6 +177,7 @@ export async function traiterReponse(reponse) {
       lien,
       client_order_id: String(data.client_order_id || ''),
       external_order_id: String(data.external_order_id || ''),
+      ...(assistance ? { ticket: String(data.ticket_id || '') } : {}),
       at: Date.now(),
     };
     consommerDestination();
@@ -191,6 +203,7 @@ export function oublierListeConfiee() {
 export function ouvrirListeDe(owner) {
   try {
     if (owner != null && owner !== '') _listeConfiee = { owner: String(owner), at: Date.now() };
+    _partageAccepte = true;
     if (_navRef && typeof _navRef.isReady === 'function' && _navRef.isReady()) _navRef.navigate(ONGLET_PARTAGE);
     emettre(EVENEMENT_LISTE_CONFIEE);
   } catch {
@@ -242,6 +255,13 @@ export function consommerDestination() {
       _navRef.navigate(ONGLET_PARTAGE);
       const ep = emetteur();
       if (ep) ep.emit(EVENEMENT_PARTAGE);
+      return;
+    }
+    if (d.route === TYPE_ASSISTANCE) {
+      _commandeAOuvrir = null;
+      _ticketAOuvrir = { id: d.ticket };
+      _navRef.navigate(ONGLET_ASSISTANCE);
+      emettre(EVENEMENT_ASSISTANCE);
       return;
     }
     // Route inconnue : l'onglet Panier seul.
@@ -383,6 +403,20 @@ export function prendrePartageAOuvrir() {
   return v;
 }
 
+/** Vrai une seule fois après une liste rejointe par un lien d'invitation (Ma Liste). */
+export function prendrePartageAccepte() {
+  const v = _partageAccepte;
+  _partageAccepte = false;
+  return v;
+}
+
+/** Ticket de la réponse de l'assistance touchée, { id } ('' : le ticket en cours), et l'oublie (Profil). */
+export function prendreTicketAOuvrir() {
+  const v = _ticketAOuvrir;
+  _ticketAOuvrir = null;
+  return v;
+}
+
 /** Rend la commande à ouvrir et l'oublie (Panier, au focus ou sur l'évènement). */
 export function prendreCommandeAOuvrir() {
   const c = _commandeAOuvrir;
@@ -395,6 +429,8 @@ export function oublierDestination() {
   _destination = null;
   _commandeAOuvrir = null;
   _partageAOuvrir = false;
+  _partageAccepte = false;
+  _ticketAOuvrir = null;
   _listeConfiee = null;
   _recetteAOuvrir = null;
 }
@@ -479,6 +515,8 @@ export function _resetPushToucherForTests() {
   _destination = null;
   _commandeAOuvrir = null;
   _partageAOuvrir = false;
+  _partageAccepte = false;
+  _ticketAOuvrir = null;
   _listeConfiee = null;
   _recetteAOuvrir = null;
   _vus.clear();

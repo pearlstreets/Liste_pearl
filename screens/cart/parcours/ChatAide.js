@@ -16,6 +16,7 @@ import {
   Linking,
   StyleSheet,
   Animated,
+  AppState,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ZoneFermer } from '../../../components/ui/GlisserPourFermer';
@@ -27,6 +28,7 @@ import { SUPPORT_EMAIL } from '../../../services/config';
 import {
   ticketEnCours,
   oublierTicket,
+  garderTicket,
   ouvrirTicket,
   jetonAcces,
   ouvrirSalon,
@@ -36,9 +38,13 @@ import { creerStyles } from '../../../components/ui/apparence';
 import TexteEquilibre from '../../../components/ui/TexteEquilibre';
 
 const ATTENTE_MAX_MS = 90 * 1000;
+// Le serveur ne notifie pas une réponse lue ici : présence redite avant ses 45 s de validité.
+const PRESENCE_MS = 20 * 1000;
 
 // sujet : celui du ticket ouvert par la première question (par défaut, une question sur la commande).
-export default function ChatAide({ onFermer, t, sujet }) {
+// ticket : { id } d'une réponse de l'assistance touchée (nouvel objet à chaque toucher) ; refusé par le serveur
+// (autre compte, ticket fermé) : le ticket de l'appareil, sinon une nouvelle question.
+export default function ChatAide({ onFermer, t, sujet, ticket }) {
   const insets = useSafeAreaInsets();
   // Poignée en haut : la toucher ou glisser la page vers le bas ferme le chat (comme la croix).
   const haut = usePoigneePage(onFermer, 8, true);
@@ -54,7 +60,16 @@ export default function ChatAide({ onFermer, t, sujet }) {
   const listeRef = React.useRef(null);
   const vivantRef = React.useRef(true);
 
+  const direPresence = (ici) => {
+    const ws = wsRef.current;
+    if (!ws || ws.readyState !== 1) return;
+    try {
+      ws.send(JSON.stringify({ type: 'presence', state: ici ? 'here' : 'away' }));
+    } catch (_) {}
+  };
+
   const fermerSalon = () => {
+    direPresence(false);
     const ws = wsRef.current;
     wsRef.current = null;
     if (ws) {
@@ -68,13 +83,15 @@ export default function ChatAide({ onFermer, t, sujet }) {
     }
   };
 
-  const connecter = React.useCallback((ticketId) => {
+  // recu : ticketId vient d'une notification, pas de l'appareil.
+  const connecter = React.useCallback((ticketId, recu) => {
     fermerSalon();
     let ouvert = false;
     const ws = ouvrirSalon(ticketId, jetonRef.current);
     wsRef.current = ws;
     ws.onopen = () => {
       ouvert = true;
+      if (recu) garderTicket(ticketId);
       const file = fileRef.current;
       fileRef.current = [];
       file.forEach((f) => {
@@ -84,6 +101,7 @@ export default function ChatAide({ onFermer, t, sujet }) {
           fileRef.current.push(f);
         }
       });
+      if (AppState.currentState !== 'background') direPresence(true);
     };
     ws.onmessage = (e) => {
       if (!vivantRef.current) return;
@@ -100,7 +118,14 @@ export default function ChatAide({ onFermer, t, sujet }) {
       wsRef.current = null;
       // Salon refusé avant ouverture (ticket fermé ou inconnu) : la prochaine
       // question ouvrira un nouveau ticket.
-      if (!ouvert) {
+      if (!ouvert && recu) {
+        ticketRef.current = null;
+        ticketEnCours().then((id) => {
+          if (!id || id === ticketId || !vivantRef.current || wsRef.current || ticketRef.current) return;
+          ticketRef.current = id;
+          connecter(id, true);
+        });
+      } else if (!ouvert) {
         ticketRef.current = null;
         oublierTicket();
       }
@@ -111,27 +136,45 @@ export default function ChatAide({ onFermer, t, sujet }) {
 
   React.useEffect(() => {
     vivantRef.current = true;
+    let actif = true;
     (async () => {
       const jeton = await jetonAcces().catch(() => null);
-      if (!vivantRef.current) return;
+      if (!actif) return;
       if (!jeton) {
         setStatut('nonConnecte');
         return;
       }
       jetonRef.current = jeton;
-      const id = await ticketEnCours();
-      if (!vivantRef.current) return;
+      const garde = await ticketEnCours();
+      if (!actif) return;
+      const id = (ticket && ticket.id) || garde;
       if (id) {
+        // Chat déjà ouvert sur un autre ticket : ses messages ne se mêlent pas à ceux-ci.
+        if (ticketRef.current && ticketRef.current !== id) setMessages([]);
         ticketRef.current = id;
-        connecter(id);
+        connecter(id, id !== garde);
       }
       setStatut('pret');
     })();
     return () => {
+      actif = false;
       vivantRef.current = false;
       fermerSalon();
     };
-  }, [connecter]);
+  }, [connecter, ticket]);
+
+  React.useEffect(() => {
+    const minuteur = setInterval(() => {
+      if (AppState.currentState !== 'background') direPresence(true);
+    }, PRESENCE_MS);
+    const sub = AppState.addEventListener('change', (etat) => {
+      if (etat !== 'inactive') direPresence(etat === 'active');
+    });
+    return () => {
+      clearInterval(minuteur);
+      if (sub && sub.remove) sub.remove();
+    };
+  }, []);
 
   React.useEffect(() => {
     if (!attenteReponse) return undefined;

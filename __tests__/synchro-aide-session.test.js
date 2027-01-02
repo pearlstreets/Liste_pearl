@@ -142,21 +142,81 @@ describe('sujet du ticket ouvert par le chat', () => {
   });
 });
 
-describe('ligne d aide du Profil', () => {
-  const ouvrirProfil = () =>
-    charger('screens/profile/ProfileScreen.js', {
+describe('ticket d une notification de l assistance', () => {
+  const ouvrir = async (garde, ticket) => {
+    const salons = [];
+    const appels = { oublierTicket: jest.fn(async () => {}), garderTicket: jest.fn(async () => {}), ouvrirTicket: jest.fn(async () => 'TCKT-NEUF') };
+    const ChatAide = charger('screens/cart/parcours/ChatAide.js', {
+      vrais: ['../../../lib/chatAide'],
       poses: {
-        'react-i18next': { useTranslation: () => ({ t, i18n: { language: 'fr' } }) },
-        '../../components/commun/devise': { useCurrency: () => ({ currency: null }) },
-        '../../components/ui/apparence': { PREFERENCE_APPARENCE: 'clair' },
-        '../../components/commun/SelecteurLangue': { nomLangue: () => '', drapeauLangue: () => '' },
-        '../list/DemandesPartage': { useDemandesPartage: () => ({ shareRequests: [], loadShareData: async () => {} }) },
-        '../cart/parcours/ChatAide': { default: 'ChatAide' },
-        './RowReglage': { default: 'RowReglage' },
-        './modales/ModaleApparence': { default: 'ModaleApparence', LIBELLE_APPARENCE: {}, ICONE_APPARENCE: {} },
-        './modales/adresseLogique': { adresseParDefaut: () => null, adresseInscription: () => '' },
+        '../../../services/supportChat': {
+          jetonAcces: async () => 'jeton',
+          ticketEnCours: async () => garde,
+          ouvrirSalon: (id) => { const ws = { id, close() {}, send: jest.fn(), readyState: 0 }; salons.push(ws); return ws; },
+          ...appels,
+        },
+        '../orders/PoigneePage': { usePoigneePage: () => ({ glisser: {} }) },
+        'react-native-safe-area-context': { useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) },
       },
     });
+    const p = { onFermer: () => {}, t, ticket };
+    rendre(ChatAide, p);
+    await calme();
+    return { salons, ...appels, ChatAide, p };
+  };
+  test('salon de ce ticket, gardé une fois ouvert', async () => {
+    const r = await ouvrir('TCKT-A', { id: 'TCKT-B' });
+    expect(r.salons.map((s) => s.id)).toEqual(['TCKT-B']);
+    expect(r.garderTicket).not.toHaveBeenCalled();
+    r.salons[0].onopen();
+    expect(r.garderTicket).toHaveBeenCalledWith('TCKT-B');
+  });
+  test('ticket refusé : celui de l appareil rouvre, jamais oublié', async () => {
+    const r = await ouvrir('TCKT-A', { id: 'TCKT-B' });
+    r.salons[0].onclose();
+    await calme();
+    expect(r.salons.map((s) => s.id)).toEqual(['TCKT-B', 'TCKT-A']);
+    expect(r.oublierTicket).not.toHaveBeenCalled();
+    expect(r.garderTicket).not.toHaveBeenCalled();
+  });
+  test('ticket refusé sans autre ticket : une question peut être posée', async () => {
+    const r = await ouvrir(null, { id: 'TCKT-B' });
+    r.salons[0].onclose();
+    await calme();
+    elements(rendre(r.ChatAide, r.p)).find((e) => e.type === 'TextInput').props.onChangeText('Bonjour');
+    await elements(rendre(r.ChatAide, r.p)).find((e) => e.props.accessibilityLabel === 'commande.chatEnvoyer').props.onPress();
+    expect(r.ouvrirTicket).toHaveBeenCalledTimes(1);
+  });
+  test('nouveau toucher, chat déjà ouvert : le salon est rouvert', async () => {
+    const r = await ouvrir('TCKT-B', { id: 'TCKT-B' });
+    rendre(r.ChatAide, { ...r.p, ticket: { id: 'TCKT-B' } });
+    await calme();
+    expect(r.salons).toHaveLength(2);
+  });
+  test('sans notification : le ticket de l appareil, oublié si refusé', async () => {
+    const r = await ouvrir('TCKT-A', null);
+    r.salons[0].onclose();
+    expect(r.oublierTicket).toHaveBeenCalledTimes(1);
+  });
+});
+
+const ouvrirProfil = () =>
+  charger('screens/profile/ProfileScreen.js', {
+    poses: {
+      'react-i18next': { useTranslation: () => ({ t, i18n: { language: 'fr' } }) },
+      '../../components/commun/devise': { useCurrency: () => ({ currency: null }) },
+      '../../components/ui/apparence': { PREFERENCE_APPARENCE: 'clair' },
+      '../../components/commun/SelecteurLangue': { nomLangue: () => '', drapeauLangue: () => '' },
+      '../list/DemandesPartage': { useDemandesPartage: () => ({ shareRequests: [], loadShareData: async () => {} }) },
+      '../cart/parcours/ChatAide': { default: 'ChatAide' },
+      '../../services/pushToucher': { EVENEMENT_ASSISTANCE: 'PUSH_OUVRIR_ASSISTANCE', prendreTicketAOuvrir: jest.fn(() => ({ id: 'TCKT-9' })) },
+      './RowReglage': { default: 'RowReglage' },
+      './modales/ModaleApparence': { default: 'ModaleApparence', LIBELLE_APPARENCE: {}, ICONE_APPARENCE: {} },
+      './modales/adresseLogique': { adresseParDefaut: () => null, adresseInscription: () => '' },
+    },
+  });
+
+describe('ligne d aide du Profil', () => {
   const ligneAide = (arbre) =>
     elements(arbre).find((e) => e.type === 'RowReglage' && e.props.libelle === 'commande.besoinAide');
 
@@ -170,6 +230,54 @@ describe('ligne d aide du Profil', () => {
     const chat = elements(rendre(Profil, { isAuth: true })).find((e) => e.type === 'ChatAide');
     expect(chat.props.sujet).toBe('profile.aideSujet');
   });
+});
+
+describe('réponse de l assistance touchée, Profil', () => {
+  const touche = () => {
+    const Profil = ouvrirProfil();
+    const toucher = require('../services/pushToucher');
+    return { Profil, toucher };
+  };
+  const chatAffiche = (Profil, isAuth) => elements(rendre(Profil, { isAuth })).find((e) => e.type === 'ChatAide');
+
+  test('le chat d aide s ouvre sur ce ticket', () => {
+    const { Profil } = touche();
+    rendre(Profil, { isAuth: true });
+    [...mockEcouteurs.get('PUSH_OUVRIR_ASSISTANCE')].forEach((f) => f());
+    expect(chatAffiche(Profil, true).props.ticket).toEqual({ id: 'TCKT-9' });
+  });
+  test('sans compte : rien', () => {
+    const { Profil, toucher } = touche();
+    rendre(Profil, { isAuth: false });
+    [...mockEcouteurs.get('PUSH_OUVRIR_ASSISTANCE')].forEach((f) => f());
+    expect(chatAffiche(Profil, false)).toBeUndefined();
+    expect(toucher.prendreTicketAOuvrir).not.toHaveBeenCalled();
+  });
+});
+
+test('carte « Me prévenir » des listes : rien avant un partage, le téléphone ne demande qu au toucher', async () => {
+  const push = {
+    proposerPermissionListe: jest.fn(async () => true),
+    demanderPermission: jest.fn(async () => true),
+    enregistrerAppareil: jest.fn(async () => {}),
+  };
+  const Carte = charger('screens/list/CartePrevenirListe.js', { poses: { '../../services/pushDirect': push } });
+  jest.doMock('../components/ui/anim', () => avec({ useMouvementReduit: () => false }));
+  jest.doMock('../screens/cart/cartStyles', () => ({ cartStyles: {} }));
+  expect(rendre(Carte, { t, moment: 0 })).toBeNull();
+  await calme();
+  expect(push.proposerPermissionListe).not.toHaveBeenCalled();
+  rendre(Carte, { t, moment: 1 });
+  await calme();
+  const carte = rendre(Carte, { t, moment: 1 });
+  expect(push.demanderPermission).not.toHaveBeenCalled();
+  mockMoteur.i = 10; // états de la carte affichée, à part de ceux de son parent
+  const vue = carte.type(carte.props);
+  elements(vue).find((e) => e.type === 'TouchableOpacity').props.onPress();
+  await calme();
+  expect(push.demanderPermission).toHaveBeenCalledTimes(1);
+  expect(push.enregistrerAppareil).toHaveBeenCalledTimes(1);
+  expect(rendre(Carte, { t, moment: 1 })).toBeNull();
 });
 
 test('session expirée : les droits Pearl One du compte sont oubliés', async () => {

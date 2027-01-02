@@ -120,7 +120,8 @@ describe('donnees-3 et liaisons-4 : déconnexion et suppression du compte', () =
 describe('commandes après déconnexion et jours de livraison', () => {
   test('useCommandes vide tout et ignore une lecture lancée avant', () => {
     const src = lire('screens/cart/orders/useCommandes.js');
-    expect(src).toMatch(/addListener\('USER_DATA_CLEARED'[\s\S]{0,120}generation\.current \+= 1;\s*setOrders\(\[\]\)/);
+    expect(src).toMatch(/const vider = \(\) => \{\s*generation\.current \+= 1;\s*setOrders\(\[\]\)/);
+    expect(src).toMatch(/addListener\('USER_DATA_CLEARED', vider\)/);
     expect(src).toMatch(/if \(g !== generation\.current\) return;/);
   });
 
