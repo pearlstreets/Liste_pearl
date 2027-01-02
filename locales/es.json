@@ -9653,6 +9653,7 @@
     "panierAJourTexte": "Revise sus artículos y el total, y confirme.",
     "enregistree": "Pedido registrado",
     "pourboireEnvoye": "Propina enviada",
+    "pourboireIncertain": "Aún no sabemos si tu propina de {{montant}} se ha enviado. Vuelve a intentarlo: no se te cobrará dos veces.",
     "noteEnregistree": "Gracias, su valoración se ha guardado",
     "prevenirQuestion": "¿Desea saber cuándo está listo su pedido?",
     "mePrevenir": "Avisarme",

@@ -9647,6 +9647,7 @@
     "panierAJourTexte": "商品と合計をご確認のうえ、確定してください。",
     "enregistree": "注文を登録しました",
     "pourboireEnvoye": "チップを送りました",
+    "pourboireIncertain": "{{montant}} のチップが送信されたかどうか、まだ確認できていません。もう一度お試しください。二重に請求されることはありません。",
     "noteEnregistree": "ありがとうございます。評価を保存しました",
     "prevenirQuestion": "ご注文の準備ができたらお知らせしますか？",
     "mePrevenir": "知らせてほしい",

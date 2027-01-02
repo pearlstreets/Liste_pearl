@@ -91,6 +91,7 @@ import InstructionsLivraison from "./parcours/InstructionsLivraison";
 import CarteRetrait from "./parcours/CarteRetrait";
 import { LigneInfo, CodePromo, DetailFrais, CaseCGV, BesoinAide, BoutonBasFixe, VendeursRetractation } from "./parcours/Recapitulatif";
 import { formatEuros, prixConvertis } from "../../lib/rates";
+import { EVENEMENT_CHANGEMENT_COMPTE } from "../../lib/changementCompte";
 import { ps } from "./parcours/styles";
 import ListeMagique from "./parcours/ListeMagique";
 import TexteEquilibre from "../../components/ui/TexteEquilibre";
@@ -1180,6 +1181,17 @@ const CartScreen = ({ isAuth, integre = false, actif = true, pied = null, defile
         .catch(() => {});
     });
     return () => sub.remove();
+  }, []);
+  // Déconnexion ou autre compte : plaque, véhicule et place du drive du compte précédent oubliés (l'onglet reste
+  // monté ; la clé de l'appareil est effacée par lib/changementCompte).
+  React.useEffect(() => {
+    const subs = ['USER_DATA_CLEARED', EVENEMENT_CHANGEMENT_COMPTE].map((ev) => DeviceEventEmitter.addListener(ev, () => {
+      receptionMemoRef.current = null;
+      setReceptionMemo(null);
+      setVehicule({ plaque: '', vehicule: '', place: '' });
+      setDriveOn(false);
+    }));
+    return () => subs.forEach((s) => s.remove());
   }, []);
   // Commandes en attente encore valables pour le panier affiché (sinon null :
   // le contenu a changé). Vérifié au tap, jamais pendant un rechargement.

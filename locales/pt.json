@@ -9653,6 +9653,7 @@
     "panierAJourTexte": "Verifique os seus artigos e o total e depois confirme.",
     "enregistree": "Pedido registado",
     "pourboireEnvoye": "Gorjeta enviada",
+    "pourboireIncertain": "Ainda não sabemos se a sua gorjeta de {{montant}} foi enviada. Tente novamente: não será cobrado duas vezes.",
     "noteEnregistree": "Obrigado, a sua avaliação foi guardada",
     "prevenirQuestion": "Deseja saber quando o seu pedido está pronto?",
     "mePrevenir": "Avisar-me",

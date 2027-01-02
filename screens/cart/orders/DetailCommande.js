@@ -36,7 +36,7 @@ const numeroAppel = (n) => String(n || '').replace(/[^\d+]/g, '');
 const ZONE_FERMER = { marginTop: -8, marginBottom: -8 };
 
 export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecommande }) {
-  const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, merci, submitPostTip, submitRating, submitReport, annulation, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
+  const { setAllOrdersVisible, detailOrder, setDetailOrder, reorderVisible, setReorderVisible, reorderItems, setReorderItems, deliveryStatuses, tipLoading, merci, pourboiresEnvoyes, submitPostTip, submitRating, submitReport, annulation, annulerCommande, retraitAnnulable, annulerRetrait, messagesAnnulation, getOrderStatus, marketplaceStatuses, arrivee, signalerArrivee } = commandes;
   const [optionsEnLecture, setOptionsEnLecture] = React.useState(false);
   // Commande livrée ouverte : avis sur le store proposé après un court instant, au plus une fois tous les
   // 120 jours (services/avisStore.js), jamais pendant le paiement d'un pourboire ni après un merci.
@@ -148,8 +148,10 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                   const st = deliveryStatuses[detailOrder.id]?.status || detailOrder.deliveryStatus;
                   const delivered = st === 'delivered' || st === DELIVERY_STATUS.DELIVERED;
                   if (detailOrder.mode !== 'delivery' || !delivered) return null;
-                  const tipped = Number(deliveryStatuses[detailOrder.id]?.tip_amount
-                    || deliveryStatuses[detailOrder.id]?.data?.tip_amount || 0);
+                  // Pourboire passé : plus de boutons, et son montant même si le statut n'est pas encore relu.
+                  const envoye = Number(pourboiresEnvoyes?.[detailOrder.id] || 0);
+                  const tipped = Math.max(envoye, Number(deliveryStatuses[detailOrder.id]?.tip_amount
+                    || deliveryStatuses[detailOrder.id]?.data?.tip_amount || 0));
                   return (
                     <View style={{ marginTop: 12, backgroundColor: THEME.card, borderRadius: 10, borderWidth: 1, borderColor: THEME.border, padding: 16 }}>
                       <TexteEquilibre style={{ fontWeight: '700', fontSize: 15, color: THEME.ink, marginBottom: 8 }}>
@@ -157,16 +159,18 @@ export function DetailCommande({ commandes, t, fmtPrice, navigation, apresRecomm
                           ? t('cart.tipThanks', 'Merci pour votre pourboire !') + ' · ' + fmtPrice(tipped)
                           : t('cart.tipDriver', 'Remercier votre livreur')}
                       </TexteEquilibre>
-                      <View style={{ flexDirection: 'row', gap: 8 }}>
-                        {[1, 2, 3, 5].map(v => (
-                          <TouchableOpacity key={v} activeOpacity={0.85} disabled={tipLoading}
-                            onPress={() => submitPostTip(detailOrder.id, v)}
-                            style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: RAYON.bouton,
-                              borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, opacity: tipLoading ? 0.5 : 1 }}>
-                            <Text style={{ ...TYPO.boutonPetit, color: THEME.ink }} numberOfLines={1}>{fmtPrice(v)}</Text>
-                          </TouchableOpacity>
-                        ))}
-                      </View>
+                      {envoye > 0 ? null : (
+                        <View style={{ flexDirection: 'row', gap: 8 }}>
+                          {[1, 2, 3, 5].map(v => (
+                            <TouchableOpacity key={v} activeOpacity={0.85} disabled={tipLoading}
+                              onPress={() => submitPostTip(detailOrder.id, v)}
+                              style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: TAILLES.boutonPetit, borderRadius: RAYON.bouton,
+                                borderWidth: 1, borderColor: THEME.borderInput, backgroundColor: THEME.card, opacity: tipLoading ? 0.5 : 1 }}>
+                              <Text style={{ ...TYPO.boutonPetit, color: THEME.ink }} numberOfLines={1}>{fmtPrice(v)}</Text>
+                            </TouchableOpacity>
+                          ))}
+                        </View>
+                      )}
                     </View>
                   );
                 })()}

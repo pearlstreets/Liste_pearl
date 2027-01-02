@@ -9647,6 +9647,7 @@
     "panierAJourTexte": "请核对商品和总价，然后确认。",
     "enregistree": "订单已登记",
     "pourboireEnvoye": "小费已送出",
+    "pourboireIncertain": "我们尚不确定您 {{montant}} 的小费是否已支付成功。请重试，不会重复扣款。",
     "noteEnregistree": "谢谢，您的评分已保存",
     "prevenirQuestion": "想知道您的订单何时准备好吗？",
     "mePrevenir": "通知我",

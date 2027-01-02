@@ -9653,6 +9653,7 @@
     "panierAJourTexte": "Controlli gli articoli e il totale, poi confermi.",
     "enregistree": "Ordine registrato",
     "pourboireEnvoye": "Mancia inviata",
+    "pourboireIncertain": "Non sappiamo ancora se la tua mancia di {{montant}} è andata a buon fine. Riprova: non ti verrà addebitata due volte.",
     "noteEnregistree": "Grazie, la Sua valutazione è salvata",
     "prevenirQuestion": "Vuole sapere quando il Suo ordine è pronto?",
     "mePrevenir": "Avvisami",

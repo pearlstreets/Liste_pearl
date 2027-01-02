@@ -9647,6 +9647,7 @@
     "panierAJourTexte": "Vérifiez vos articles et le total, puis validez.",
     "enregistree": "Commande enregistrée",
     "pourboireEnvoye": "Pourboire envoyé",
+    "pourboireIncertain": "Nous ne savons pas encore si votre pourboire de {{montant}} est passé. Réessayez : vous ne serez pas débité deux fois.",
     "noteEnregistree": "Merci, votre note est enregistrée",
     "prevenirQuestion": "Voulez-vous savoir quand votre commande est prête ?",
     "mePrevenir": "Me prévenir",

@@ -9647,6 +9647,7 @@
     "panierAJourTexte": "Check your items and the total, then confirm.",
     "enregistree": "Order saved",
     "pourboireEnvoye": "Tip sent",
+    "pourboireIncertain": "We don't know yet whether your {{montant}} tip went through. Try again: you won't be charged twice.",
     "noteEnregistree": "Thank you, your rating has been saved",
     "prevenirQuestion": "Would you like to know when your order is ready?",
     "mePrevenir": "Notify me",

@@ -9647,6 +9647,7 @@
     "panierAJourTexte": "Kontrollera era varor och summan och bekräfta sedan.",
     "enregistree": "Beställningen är sparad",
     "pourboireEnvoye": "Dricksen är skickad",
+    "pourboireIncertain": "Vi vet inte ännu om din dricks på {{montant}} gick igenom. Försök igen: du debiteras inte två gånger.",
     "noteEnregistree": "Tack, ert betyg är sparat",
     "prevenirQuestion": "Vill ni veta när er beställning är klar?",
     "mePrevenir": "Meddela mig",
