@@ -62,6 +62,9 @@ import { Celebration, useMouvementReduit } from '../../components/ui/anim';
 import Toast from '../../components/ui/Toast';
 import LigneAjoutee from './LigneAjoutee';
 import CarteCoursesFinies from './CarteCoursesFinies';
+import PresenceCourses from './PresenceCourses';
+import { activerRappel } from '../../services/rappelPropose';
+import { MA_LISTE } from '../../services/presenceCourses';
 import { loadPlan, loadFamilyShare } from '../../lib/menus/storage';
 import { lireSuivi, dateDe } from '../../lib/menus/suivi';
 import { repasDuSoirAVenir } from '../../lib/menus/menusElan';
@@ -1405,6 +1408,16 @@ export default function ListScreen() {
       .catch(() => {});
     return () => { vivant = false; };
   }, [carteFinie, readOnly]);
+  // Courses terminées (bandeau parti) : rappel du jour des courses proposé une fois. Carte chargée à ce moment-là.
+  const [rappelCourses, setRappelCourses] = useState(false);
+  useEffect(() => {
+    if (!carteFinie || readOnly) { setRappelCourses(false); return undefined; }
+    if (bandeauFini) return undefined;
+    // Court délai : le bandeau s'affiche juste après le dernier article coché.
+    const tm = setTimeout(() => setRappelCourses(true), 600);
+    return () => clearTimeout(tm);
+  }, [carteFinie, bandeauFini, readOnly]);
+  const CarteProposition = rappelCourses ? require('../../components/menus/CarteProposition').default : null;
   const viderAchetes = () => supprimerAvecAnnulation(it => !!(it && it.crossed));
 
   // --- Suggestions : habituels (commandes et favoris), historique des listes, catalogue ---
@@ -1974,7 +1987,13 @@ export default function ListScreen() {
     ? t('listScreen.synchro_' + etatSynchro, { envoi: 'Synchronisation…', ok: 'Enregistrée sur votre compte', erreur: 'Hors ligne, gardée sur l\'appareil' }[etatSynchro])
     : null;
 
+  // Courses annoncées aux autres : « Ma liste » si quelqu'un y a accès, ou la liste reçue d'une personne.
+  const listePresence = !isLoggedIn || modeSelection ? null
+    : readOnly ? (!activeShared.nommee && activeShared.owner?.id != null ? activeShared.owner.id : null)
+      : activeListId === DEFAULT_LIST_ID && (granted.accepted.length > 0 || membres.length > 1) ? MA_LISTE : null;
+
   const Header = (
+    <>
     <EnteteListe t={t} readOnly={readOnly}
       nomListe={readOnly ? (activeShared.nom || activeShared.owner?.name || t('tabs.myList')) : activeListName}
       nbArticles={sourceItems.filter(Boolean).length} nbAchetes={nbAchetes} etatSynchro={etatSynchroTexte} nbAcces={granted.accepted.length}
@@ -1991,6 +2010,8 @@ export default function ListScreen() {
       libelleAjouterNom={(nom) => t('listeAvancee.ajouterNom', { nom })}
       modeSelection={modeSelection} toutCoche={toutCoche} nbCoches={nbCoches}
       onToutSelectionner={toggleSelectAll} onSupprimerSelection={supprimerSelection} onFinSelection={finSelection} />
+    {listePresence !== null ? <PresenceCourses key={String(listePresence)} t={t} liste={listePresence} /> : null}
+    </>
   );
 
   // Liste nommée ouverte : partagée ou non (null = pas encore lu).
@@ -2137,6 +2158,11 @@ export default function ListScreen() {
               {carteFinie ? (
                 <CarteCoursesFinies t={t} nb={nbAchetes} onVider={readOnly ? null : viderAchetes}
                   onCeSoir={ceSoir ? () => allerA(navigation, 'menus', { segment: 'week', n: Date.now() }) : null} />
+              ) : null}
+              {CarteProposition ? (
+                <View style={{ marginHorizontal: TAILLES.marge }}>
+                  <CarteProposition type="courses" actif updateReminders={activerRappel} />
+                </View>
               ) : null}
               <TouchableOpacity onPress={() => setHideCrossed(v => !v)} activeOpacity={0.7} style={lstyles.sectionAchetes}
                 accessibilityRole="button" accessibilityState={{ expanded: !hideCrossed }}

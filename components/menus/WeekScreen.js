@@ -44,6 +44,7 @@ import { repasDesCreneaux, rangeesRepas, repasTousFaits, repasManques } from '..
 import { useRangeeSens } from './muscu/kit';
 import useElanMenus from './semaine/useElanMenus';
 import CarteReprise from './CarteReprise';
+import CarteRappel from './CarteRappel';
 import {
   SwapSheet,
   AddedSheet,
@@ -1562,6 +1563,11 @@ function EcranSemaine({
             <BandeSemaine items={chiffres} />
           </View>
         </Entree>
+        {/* Semaine composée : rappel « Composer ma semaine » proposé une fois, jamais pendant une autre action. */}
+        <CarteRappel
+          type="semaine"
+          actif={hasMeals && !busy && !flux && !carteReprise && focused !== false && !recouvert}
+        />
 
         {/* MES REPAS : réglages, nombre de recettes, alertes, jours et cartes repas (tout ce qu'il y avait). */}
         <View

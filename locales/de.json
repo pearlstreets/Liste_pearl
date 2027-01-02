@@ -10027,5 +10027,26 @@
     "own": "Das ist Ihr eigener Link. Senden Sie ihn an die Person, die Sie einladen möchten.",
     "blocked": "Sie können dieser Liste nicht beitreten.",
     "full": "Diese Liste hat die maximale Personenzahl erreicht."
+  },
+  "foyerCourses": {
+    "partir": "Ich gehe jetzt einkaufen",
+    "finir": "Ich bin fertig mit dem Einkauf",
+    "prevenus": "Die anderen sind informiert",
+    "note": "Notiert",
+    "horsLigne": "Offline: Die anderen wurden nicht informiert. Versuchen Sie es mit Netzverbindung erneut.",
+    "erreur": "Senden derzeit nicht möglich. Versuchen Sie es gleich noch einmal."
+  },
+  "rappelsRetour": {
+    "semaineTitre": "Eine Erinnerung für Ihre Wochenplanung?",
+    "coursesTitre": "Eine Erinnerung am Einkaufstag?",
+    "hebdoAide": "Einmal pro Woche, Tag und Uhrzeit in den Einstellungen änderbar",
+    "reglage": "Nach einer Pause an die App erinnern",
+    "reglageAide": "Höchstens zwei Mitteilungen, nach 7 und dann 21 Tagen ohne Öffnen",
+    "listeTitre": "Steht ein Einkauf an?",
+    "listeTexte": "Ihre Liste ist noch da, bereit für Ihren nächsten Einkauf.",
+    "menusTitre": "Was gibt es diese Woche zu essen?",
+    "menusTexte": "Ihre Menüs sind noch da. Planen Sie Ihre Woche, wann immer Sie möchten.",
+    "sportTitre": "Lust auf Bewegung?",
+    "sportTexte": "Ihr Programm wartet in Sport auf Sie, in Ihrem Tempo."
   }
 }

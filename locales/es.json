@@ -10033,5 +10033,26 @@
     "own": "Este enlace es suyo. Envíelo a la persona que quiera invitar.",
     "blocked": "No puede unirse a esta lista.",
     "full": "Esta lista ha alcanzado el número máximo de personas."
+  },
+  "foyerCourses": {
+    "partir": "Salgo a hacer la compra",
+    "finir": "He terminado la compra",
+    "prevenus": "Los demás están avisados",
+    "note": "Anotado",
+    "horsLigne": "Sin conexión: no se ha avisado a los demás. Inténtelo de nuevo cuando tenga red.",
+    "erreur": "No se puede enviar por ahora. Inténtelo de nuevo en un momento."
+  },
+  "rappelsRetour": {
+    "semaineTitre": "¿Un recordatorio para componer su semana?",
+    "coursesTitre": "¿Un recordatorio el día de la compra?",
+    "hebdoAide": "Una vez por semana, día y hora modificables en Ajustes",
+    "reglage": "Recordarme la aplicación tras una pausa",
+    "reglageAide": "Dos notificaciones como máximo, tras 7 y 21 días sin abrirla",
+    "listeTitre": "¿Alguna compra pendiente?",
+    "listeTexte": "Su lista sigue aquí, lista para su próxima compra.",
+    "menusTitre": "¿Qué comer esta semana?",
+    "menusTexte": "Encuentre sus menús y componga su semana cuando lo desee.",
+    "sportTitre": "¿Le apetece moverse?",
+    "sportTexte": "Su programa le espera en Deporte, a su ritmo."
   }
 }

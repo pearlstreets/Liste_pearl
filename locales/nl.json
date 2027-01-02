@@ -10027,5 +10027,26 @@
     "own": "Dit is uw eigen link. Stuur hem naar de persoon die u wilt uitnodigen.",
     "blocked": "U kunt niet deelnemen aan deze lijst.",
     "full": "Deze lijst heeft het maximale aantal personen bereikt."
+  },
+  "foyerCourses": {
+    "partir": "Ik ga boodschappen doen",
+    "finir": "Ik ben klaar met de boodschappen",
+    "prevenus": "De anderen zijn op de hoogte",
+    "note": "Genoteerd",
+    "horsLigne": "Offline: de anderen zijn niet op de hoogte gebracht. Probeer het opnieuw met verbinding.",
+    "erreur": "Verzenden lukt nu niet. Probeer het zo opnieuw."
+  },
+  "rappelsRetour": {
+    "semaineTitre": "Een herinnering om uw week samen te stellen?",
+    "coursesTitre": "Een herinnering op de boodschappendag?",
+    "hebdoAide": "Eén keer per week, dag en tijd aan te passen bij Instellingen",
+    "reglage": "Mij na een pauze aan de app herinneren",
+    "reglageAide": "Hooguit twee meldingen, na 7 en daarna 21 dagen zonder openen",
+    "listeTitre": "Boodschappen op komst?",
+    "listeTexte": "Uw lijst staat er nog, klaar voor uw volgende boodschappen.",
+    "menusTitre": "Wat eet u deze week?",
+    "menusTexte": "Bekijk uw menu's en stel uw week samen wanneer het u uitkomt.",
+    "sportTitre": "Zin om te bewegen?",
+    "sportTexte": "Uw programma wacht op u in Sport, in uw eigen tempo."
   }
 }
