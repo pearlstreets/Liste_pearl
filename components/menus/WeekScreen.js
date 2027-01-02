@@ -8,7 +8,6 @@ import {
   InteractionManager,
   useWindowDimensions,
   Alert,
-  Share,
   Linking,
   BackHandler,
 } from 'react-native';
@@ -69,7 +68,8 @@ import { allerA, ROUTE_ACHETER, ROUTE_MUSCU, SEGMENT_COMPARER, SOURCE_MENUS } fr
 import { acheterIngredients, choisirPourAchat, messageAchat } from '../../lib/menus/acheterIngredients';
 import ToastAnnuler from './courses/ToastAnnuler';
 import { SettingsBar, SettingsSheet, ComposingScreen } from './Parcours';
-import { weekShareText, weekLink } from '../../lib/menus/partage';
+import { weekShareText, weekLink, progressShareText, LIEN_PEARL_LIST } from '../../lib/menus/partage';
+import { partager } from '../../services/partageApp';
 import { creerLienSemaine } from '../../services/partageSemaine';
 import { priceLevel, mainIngredientKeys } from '../../lib/menus/parcours';
 import { ETATS, MARCHE, RAYON, TYPO } from '../ui/marche';
@@ -1119,7 +1119,7 @@ function EcranSemaine({
   };
 
   // Partage de la semaine : les jours et leurs plats, puis le lien si le serveur a donné un code
-  // (sans compte, hors ligne ou en cas de refus : le texte seul). Un second appui pendant l'attente est ignoré.
+  // (sans compte, hors ligne ou en cas de refus : la page de l'app). Un second appui pendant l'attente est ignoré.
   const shareWeek = async () => {
     if (partageEnCours.current) return;
     partageEnCours.current = true;
@@ -1145,10 +1145,10 @@ function EcranSemaine({
         title: t('viral.weekTitle'),
         range: weekLabel(plan.weekStart, lang, t),
         days: days.map((x) => ({ label: dayLabel(x.day), dishes: dishes(x) })),
-        link: weekLink(await creerLienSemaine(plan.meals, m.recipeById)),
+        link: weekLink(await creerLienSemaine(plan.meals, m.recipeById)) || LIEN_PEARL_LIST,
         signature: t('share.signature'),
       });
-      await Share.share({ message, title: t('viral.weekTitle') });
+      await partager({ message, title: t('viral.weekTitle') }, 'partage_semaine');
     } catch {
       Alert.alert(t('added.err.error'));
     } finally {
@@ -1424,7 +1424,11 @@ function EcranSemaine({
       }}
       partageVisible={elan.faits > 0 || elan.semaines > 0}
       partageLabel={t('accueilSemaine.partager')}
-      partageMessage={`${partageElan}\n${t('share.signature')}`}
+      partageMessage={progressShareText({
+        message: partageElan,
+        link: LIEN_PEARL_LIST,
+        signature: t('share.signature'),
+      })}
     />
   );
 

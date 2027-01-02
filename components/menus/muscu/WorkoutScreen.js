@@ -31,7 +31,7 @@ import ShareLink from '../ShareLink';
 import useProposal from '../useProposal';
 import { leger, succes } from '../../../lib/natif/haptique';
 import { jouerSon, dureeSon } from '../../../lib/natif/sons';
-import { progressShareText } from '../../../lib/menus/partage';
+import { LIEN_PEARL_LIST, progressShareText } from '../../../lib/menus/partage';
 import {
   A,
   TYPE,
@@ -473,8 +473,10 @@ function Summary({ result, onClose, insets }) {
                 exercise: exName(best.exId),
                 set: setLine(t, fmt, best, exerciseById(best.exId)),
               }),
+              link: LIEN_PEARL_LIST,
               signature: t('share.signature'),
             })}
+            etape="partage_sport"
             style={{ marginTop: ESPACE.m }}
           />
         ) : null}

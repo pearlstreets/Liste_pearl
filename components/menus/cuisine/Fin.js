@@ -9,7 +9,6 @@ import {
   TouchableOpacity,
   Animated,
   Image,
-  Share,
   Platform,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -22,7 +21,8 @@ import RecipeVisual from '../RecipeVisual';
 import CarteRappel from '../CarteRappel';
 import TexteEquilibre from '../../ui/TexteEquilibre';
 import { lireSuivi, dateDe } from '../../../lib/menus/suivi';
-import { recipeLink, progressShareText } from '../../../lib/menus/partage';
+import { lienRecette, progressShareText } from '../../../lib/menus/partage';
+import { partager } from '../../../services/partageApp';
 import { elanFin } from '../../../lib/menus/cuisineVue';
 import {
   capRepasAFeter,
@@ -236,19 +236,16 @@ export default function Fin({
   }, []);
 
   const onPartager = useCallback(async () => {
-    const lien = recipe && !recipe.custom ? recipeLink(recipeId) : '';
     const message = progressShareText({
       message:
         elan && elan.n > 1
           ? t('cook.v2.end.shareMsgN', { recipe: titre, count: elan.n })
           : t('cook.v2.end.shareMsg', { recipe: titre }),
-      link: lien,
+      link: lienRecette(recipe, recipeId),
       signature: t('share.signature'),
     });
-    try {
-      // iOS : la photo du plat part avec le texte ; Android ne partage que le texte (pas de module de partage de fichier)
-      await Share.share(photo && Platform.OS === 'ios' ? { message, url: photo } : { message });
-    } catch {}
+    // iOS : la photo du plat part avec le texte ; Android ne partage que le texte (pas de module de partage de fichier)
+    await partager(photo && Platform.OS === 'ios' ? { message, url: photo } : { message }, 'partage_recette');
   }, [recipe, recipeId, elan, t, titre, photo]);
 
   const terminer = async () => {

@@ -7,6 +7,7 @@ import { matchProduct } from '../../lib/matchProduct';
 import { fusionnerSynchro, majusculeInitiale, nomComparable } from '../../lib/fusionListe';
 import { champsCorrespondance, nomAffiche } from '../../lib/nomArticle';
 import { idListeRecue } from '../../lib/provenanceAchat';
+import { LIEN_PEARL_LIST } from '../../lib/menus/partage';
 
 const estArticle = (it) => !!it && typeof it === 'object' && !Array.isArray(it);
 
@@ -636,8 +637,8 @@ export function quantiteVisible(item) {
   return qte > 1 ? String(qte) : '';
 }
 
-// Page de Pearl List sur le site (liens App Store et Google Play).
-export const LIEN_PEARL_LIST = 'https://pearlstreets.com/liste';
+// Page de Pearl List sur le site (liens App Store et Google Play) : une seule constante, lib/menus/partage.js.
+export { LIEN_PEARL_LIST };
 
 /** Liste à envoyer par message : titre, un article à acheter par ligne (dans `langue`), puis le lien. '' si rien à acheter. */
 export function texteListe(items, { titre = '', lien = LIEN_PEARL_LIST, langue } = {}) {
