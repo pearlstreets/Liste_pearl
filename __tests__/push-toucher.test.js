@@ -429,3 +429,14 @@ describe('courses d’une liste partagée, invitation acceptée', () => {
     expect(navRef.navigate).toHaveBeenCalledWith('myList');
   });
 });
+
+describe('types réellement envoyés par le serveur (list_owner_id)', () => {
+  for (const type of ['list_courses_depart', 'list_courses_fini', 'list_courses_ajout', 'list_invite_joined']) {
+    test(`${type} : la liste de cette personne`, async () => {
+      const data = { app: 'liste', screen: 'liste', type, list_owner_id: '34' };
+      await toucher.traiterReponse(reponse({ identifier: `r-${type}`, content: { data } }));
+      expect(navRef.navigate).toHaveBeenCalledWith('myList');
+      expect(toucher.listeConfieeAOuvrir()).toBe('34');
+    });
+  }
+});

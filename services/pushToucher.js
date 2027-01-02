@@ -24,7 +24,14 @@ export const EVENEMENT_PARTAGE = 'PUSH_OUVRIR_PARTAGE';
 // Liste d'une personne à ouvrir dans Ma Liste (article confié, courses en cours) : id de son propriétaire.
 export const EVENEMENT_LISTE_CONFIEE = 'PUSH_OUVRIR_LISTE_CONFIEE';
 // Courses d'une liste partagée, invitation acceptée : la liste concernée (data.owner_id), sinon Ma Liste.
-const TYPES_LISTE = ['list_presence', 'list_invite_joined'];
+// Types envoyés par le serveur (UserApp/liste_presence.py et liste_invitation_views.py), id dans list_owner_id.
+const TYPES_LISTE = [
+  'list_presence',
+  'list_courses_depart',
+  'list_courses_fini',
+  'list_courses_ajout',
+  'list_invite_joined',
+];
 const ROUTE_PARTAGE = 'partage';
 const KEY_ORDER_HISTORY = 'KEY_ORDER_HISTORY';
 // Onglets ouverts : commandes dans le Panier, demandes de partage dans Ma Liste.
