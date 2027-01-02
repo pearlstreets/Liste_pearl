@@ -49,6 +49,8 @@ import {
   PREFIXE_ARCHIVE_MENUS,
   clearAllMenus,
   loadFavorites,
+  loadMuscuProgram,
+  saveMuscuProgram,
   loadNotes,
   readSyncState,
   setNote,
@@ -166,6 +168,17 @@ describe('changement de compte sans déconnexion', () => {
     await passer(2);
     expect(await loadNotes()).toEqual({ r1: 'note de b' });
     expect(await loadFavorites()).toEqual([]);
+  });
+  test('compte arrivé hors connexion : son programme de sport reste à la première fusion', async () => {
+    const jour = (name) => ({ days: [{ id: 'j1', name }] });
+    mockServeur.comptes[2] = { version: 1, data: { muscuProgram: { u: 5, v: jour('du compte') } } };
+    await preparerA();
+    await passer(2);
+    await saveMuscuProgram(jour('hors connexion'));
+    mockServeur.horsLigne = false;
+    await requestMenusSync();
+    expect((await loadMuscuProgram()).days[0].name).toBe('du compte');
+    expect(mockServeur.comptes[2].data.muscuProgram.v.days[0].name).toBe('du compte');
   });
   test('copie impossible : rien d effacé, rien d envoyé, repris au passage suivant', async () => {
     await preparerA();

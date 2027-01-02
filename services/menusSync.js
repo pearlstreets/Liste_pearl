@@ -201,7 +201,10 @@ async function cycle(sess, owner) {
   for (let essai = 1; essai <= MAX_PUT_ATTEMPTS; essai++) {
     const snap = await readSyncSnapshot();
     if (!alive()) return;
-    const { data, toApply, toPush } = snap.state.owner
+    // Rattaché au changement de compte mais jamais échangé avec lui : c'est encore sa première fusion.
+    const rattache =
+      snap.state.owner && (snap.state.lastSyncAt || Object.keys(snap.state.base).length);
+    const { data, toApply, toPush } = rattache
       ? mergeSync(snap.entries, remote.data, snap.state)
       : mergeFirstLogin(snap.entries, remote.data);
     const applied = await applySyncEntries({
