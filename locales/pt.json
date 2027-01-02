@@ -9997,5 +9997,26 @@
     "moi": "Eu",
     "confieA": "Atribuído a {{nom}}",
     "confieAMoi": "Atribuído a mim"
+  },
+  "foyerCourses": {
+    "partir": "Vou fazer as compras",
+    "finir": "Terminei as compras",
+    "prevenus": "Os outros foram avisados",
+    "note": "Anotado",
+    "horsLigne": "Sem ligação: os outros não foram avisados. Tente novamente quando tiver rede.",
+    "erreur": "Não é possível enviar de momento. Tente novamente daqui a pouco."
+  },
+  "rappelsRetour": {
+    "semaineTitre": "Um lembrete para compor a sua semana?",
+    "coursesTitre": "Um lembrete no dia das compras?",
+    "hebdoAide": "Uma vez por semana, dia e hora alteráveis nas Definições",
+    "reglage": "Lembrar-me da aplicação após uma pausa",
+    "reglageAide": "Duas notificações no máximo, após 7 e depois 21 dias sem a abrir",
+    "listeTitre": "Compras a planear?",
+    "listeTexte": "A sua lista continua aqui, pronta para as próximas compras.",
+    "menusTitre": "O que comer esta semana?",
+    "menusTexte": "Encontre os seus menus e componha a sua semana quando desejar.",
+    "sportTitre": "Vontade de se mexer?",
+    "sportTexte": "O seu programa espera por si em Desporto, ao seu ritmo."
   }
 }

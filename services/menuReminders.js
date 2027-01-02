@@ -21,6 +21,9 @@ import {
   reminderTarget,
   REMINDER_ID_PREFIX,
 } from '../lib/menus/reminders';
+import { notificationsRetour, retourActif } from '../lib/menus/retourPause';
+import { muscuComplete } from '../lib/menus/muscu';
+import { KEY_ITEMS } from '../lib/constants';
 import { onMenusRemoteChange } from './menusRemoteRegistre';
 
 export const REMINDER_CHANNEL_ID = 'menus-rappels';
@@ -122,6 +125,23 @@ const traduire = (cle, opts) => {
   }
 };
 
+const traduireRetour = (cle) => {
+  try {
+    return i18nRef ? i18nRef.t(`rappelsRetour.${cle}`) : '';
+  } catch {
+    return '';
+  }
+};
+
+async function listeUtilisee() {
+  try {
+    const v = JSON.parse((await AsyncStorage.getItem(KEY_ITEMS)) || '[]');
+    return Array.isArray(v) && v.some((x) => x && x.name);
+  } catch {
+    return false;
+  }
+}
+
 async function creerCanal(nat) {
   if (Platform.OS !== 'android' || typeof nat.setNotificationChannelAsync !== 'function') return;
   try {
@@ -166,7 +186,7 @@ async function calendrierVoulu(permission, place) {
   ]);
   const recipeById = getRecipeIndex({ extra: myRecipes });
   const lang = normalizeLang(i18nRef && i18nRef.language);
-  return buildReminderSchedule({
+  const calendrier = buildReminderSchedule({
     reminders,
     plan,
     recipeById,
@@ -179,6 +199,21 @@ async function calendrierVoulu(permission, place) {
     suivi,
     place,
   });
+  if (!retourActif(reminders)) return calendrier;
+  // Retour après une pause : textes selon ce qui sert vraiment, dates refaites à chaque ouverture.
+  // Les rappels choisis passent d'abord si la place manque.
+  const nbRepas = plan && Array.isArray(plan.meals) ? plan.meals.filter((x) => x && x.recipeId).length : 0;
+  const retours = notificationsRetour({
+    reminders,
+    usage: {
+      liste: await listeUtilisee(),
+      menus: nbRepas > 0,
+      sport: (Array.isArray(log) && log.length > 0) || (!!muscu && muscuComplete(muscu)),
+    },
+    calendrier,
+    t: traduireRetour,
+  });
+  return [...calendrier, ...retours.slice(0, Math.max(0, place - calendrier.length))];
 }
 
 function versExpo(nat, trigger) {

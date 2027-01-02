@@ -9991,5 +9991,26 @@
     "moi": "Moi",
     "confieA": "Confié à {{nom}}",
     "confieAMoi": "Confié à moi"
+  },
+  "foyerCourses": {
+    "partir": "Je pars faire les courses",
+    "finir": "J'ai fini les courses",
+    "prevenus": "Les autres sont prévenus",
+    "note": "C'est noté",
+    "horsLigne": "Hors connexion : les autres n'ont pas été prévenus. Réessayez avec du réseau.",
+    "erreur": "Envoi impossible pour le moment. Réessayez dans un instant."
+  },
+  "rappelsRetour": {
+    "semaineTitre": "Un rappel pour composer votre semaine ?",
+    "coursesTitre": "Un rappel le jour des courses ?",
+    "hebdoAide": "Une fois par semaine, jour et heure modifiables dans les Réglages",
+    "reglage": "Me rappeler l'application après une pause",
+    "reglageAide": "Deux notifications au plus, après 7 puis 21 jours sans l'ouvrir",
+    "listeTitre": "Des courses à prévoir ?",
+    "listeTexte": "Votre liste est toujours là, prête pour vos prochaines courses.",
+    "menusTitre": "Que manger cette semaine ?",
+    "menusTexte": "Retrouvez vos menus et composez votre semaine quand vous le souhaitez.",
+    "sportTitre": "Envie de bouger ?",
+    "sportTexte": "Votre programme vous attend dans Sport, à votre rythme."
   }
 }

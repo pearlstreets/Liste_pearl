@@ -102,6 +102,7 @@ describe('réglages', () => {
       seance: { on: false, avance: 60 },
       pesee: { on: false, hour: 7, minute: 30, weekday: null },
       manquee: { on: false, hour: 8, minute: 0 },
+      retour: { on: null },
     });
   });
 
@@ -295,7 +296,9 @@ describe('programmation', () => {
     await service.startMenuReminders(null, i18n);
     await service.refreshMenuReminders();
     await service.refreshMenuReminders();
-    expect([...mockCal.keys()]).toHaveLength(3);
+    // Trois rappels choisis, plus les deux de retour après une pause (retour-pause.test.js).
+    expect([...mockCal.keys()].filter((id) => !id.includes('-retour-'))).toHaveLength(3);
+    expect(mockCal.size).toBe(5);
     const n = mockCal.get(REMINDER_PLAN_ID);
     expect(n.trigger).toMatchObject({ type: 'weekly', channelId: 'menus-rappels' });
     expect(mockNotif.setNotificationChannelAsync).toHaveBeenCalled();
@@ -326,10 +329,11 @@ describe('programmation', () => {
       await storage.saveReminders({ prep: { on: true } });
       await service.startMenuReminders(null, i18n);
       expect(mockCal.size).toBe(0);
+      const choisis = () => [...mockCal.keys()].filter((id) => !id.includes('-retour-'));
       await storage.savePlan(planFutur());
       await jest.advanceTimersByTimeAsync(service.REFRESH_DELAY_MS + 10);
       await service.refreshMenuReminders();
-      expect(mockCal.size).toBe(1);
+      expect(choisis()).toHaveLength(1);
     } finally {
       jest.useRealTimers();
     }

@@ -9997,5 +9997,26 @@
     "moi": "Io",
     "confieA": "Affidato a {{nom}}",
     "confieAMoi": "Affidato a me"
+  },
+  "foyerCourses": {
+    "partir": "Vado a fare la spesa",
+    "finir": "Ho finito la spesa",
+    "prevenus": "Gli altri sono stati avvisati",
+    "note": "Annotato",
+    "horsLigne": "Senza connessione: gli altri non sono stati avvisati. Riprovi quando ha rete.",
+    "erreur": "Invio impossibile al momento. Riprovi tra poco."
+  },
+  "rappelsRetour": {
+    "semaineTitre": "Un promemoria per comporre la Sua settimana?",
+    "coursesTitre": "Un promemoria il giorno della spesa?",
+    "hebdoAide": "Una volta a settimana, giorno e ora modificabili nelle Impostazioni",
+    "reglage": "Ricordarmi l'app dopo una pausa",
+    "reglageAide": "Al massimo due notifiche, dopo 7 e poi 21 giorni senza aprirla",
+    "listeTitre": "Spesa in vista?",
+    "listeTexte": "La Sua lista è ancora qui, pronta per la prossima spesa.",
+    "menusTitre": "Cosa mangiare questa settimana?",
+    "menusTexte": "Ritrovi i Suoi menù e componga la settimana quando preferisce.",
+    "sportTitre": "Voglia di muoversi?",
+    "sportTexte": "Il Suo programma La aspetta in Sport, al Suo ritmo."
   }
 }

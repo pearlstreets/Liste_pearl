@@ -9991,5 +9991,26 @@
     "moi": "我",
     "confieA": "已交给{{nom}}",
     "confieAMoi": "已交给我"
+  },
+  "foyerCourses": {
+    "partir": "我去购物了",
+    "finir": "我已购物完毕",
+    "prevenus": "已通知其他人",
+    "note": "已记录",
+    "horsLigne": "当前离线，未能通知其他人。请在联网后重试。",
+    "erreur": "暂时无法发送，请稍后重试。"
+  },
+  "rappelsRetour": {
+    "semaineTitre": "需要提醒您安排一周菜单吗？",
+    "coursesTitre": "需要在购物日提醒您吗？",
+    "hebdoAide": "每周一次，可在设置中更改日期和时间",
+    "reglage": "停用一段时间后提醒我",
+    "reglageAide": "最多两条通知，分别在 7 天和 21 天未打开后发送",
+    "listeTitre": "准备去购物吗？",
+    "listeTexte": "您的清单还在这里，随时可用于下次购物。",
+    "menusTitre": "这周吃什么？",
+    "menusTexte": "查看您的菜单，在方便的时候安排一周餐点。",
+    "sportTitre": "想活动一下吗？",
+    "sportTexte": "您的训练计划在运动中等着您，按自己的节奏来。"
   }
 }

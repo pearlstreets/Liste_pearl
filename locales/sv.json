@@ -9991,5 +9991,26 @@
     "moi": "Jag",
     "confieA": "Tilldelad {{nom}}",
     "confieAMoi": "Tilldelad mig"
+  },
+  "foyerCourses": {
+    "partir": "Jag går och handlar",
+    "finir": "Jag har handlat klart",
+    "prevenus": "De andra har meddelats",
+    "note": "Noterat",
+    "horsLigne": "Ingen anslutning: de andra har inte meddelats. Försök igen när du har nät.",
+    "erreur": "Det går inte att skicka just nu. Försök igen om en stund."
+  },
+  "rappelsRetour": {
+    "semaineTitre": "En påminnelse om att planera veckan?",
+    "coursesTitre": "En påminnelse på handlingsdagen?",
+    "hebdoAide": "En gång i veckan, dag och tid kan ändras i Inställningar",
+    "reglage": "Påminn mig om appen efter ett uppehåll",
+    "reglageAide": "Högst två aviseringar, efter 7 och sedan 21 dagar utan att öppna den",
+    "listeTitre": "Dags att handla snart?",
+    "listeTexte": "Din lista finns kvar, redo för nästa inköp.",
+    "menusTitre": "Vad blir det för mat i veckan?",
+    "menusTexte": "Hitta dina menyer och planera veckan när det passar dig.",
+    "sportTitre": "Lust att röra på dig?",
+    "sportTexte": "Ditt program väntar i Sport, i din egen takt."
   }
 }

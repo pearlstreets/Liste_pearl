@@ -9991,5 +9991,26 @@
     "moi": "Me",
     "confieA": "Assigned to {{nom}}",
     "confieAMoi": "Assigned to me"
+  },
+  "foyerCourses": {
+    "partir": "I'm off to the shops",
+    "finir": "I've finished shopping",
+    "prevenus": "The others have been notified",
+    "note": "Noted",
+    "horsLigne": "You're offline: the others have not been notified. Try again when you have a connection.",
+    "erreur": "Unable to send right now. Please try again in a moment."
+  },
+  "rappelsRetour": {
+    "semaineTitre": "A reminder to plan your week?",
+    "coursesTitre": "A reminder on shopping day?",
+    "hebdoAide": "Once a week, day and time can be changed in Settings",
+    "reglage": "Remind me about the app after a break",
+    "reglageAide": "Two notifications at most, after 7 then 21 days without opening it",
+    "listeTitre": "Any shopping coming up?",
+    "listeTexte": "Your list is still here, ready for your next shop.",
+    "menusTitre": "What's for dinner this week?",
+    "menusTexte": "Find your menus and plan your week whenever you like.",
+    "sportTitre": "Feel like moving?",
+    "sportTexte": "Your program is waiting for you in Sports, at your own pace."
   }
 }
