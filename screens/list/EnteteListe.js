@@ -32,6 +32,7 @@ export default function EnteteListe({
   modeSelection, toutCoche, nbCoches, onToutSelectionner, onSupprimerSelection, onFinSelection,
   peutAjouter = !readOnly, libellePartage, suggestionsPour, onChoisirPuce, titreHabituels, libelleAjouterNom,
   dicteePossible = false, langue, onDicteeFinie, onScanCode, onRechercher,
+  serie = 0, onSerie,
 }) {
   const [text, setText] = useState("");
   // Dictée : texte entendu (null = pas d'écoute en cours).
@@ -140,7 +141,8 @@ export default function EnteteListe({
         </View>
 
         <View style={heros.ligneBas}>
-          <Pressable onPress={onOuvrirListes} style={lstyles.selecteur} accessibilityRole="button"
+          <View style={lstyles.selecteur}>
+          <Pressable onPress={onOuvrirListes} accessibilityRole="button"
             accessibilityLabel={`${t('listScreen.chooseList', 'Choisir une liste')}, ${nomListe}`}>
             <View style={lstyles.selecteurLigne}>
               <Text style={heros.nom} numberOfLines={1}>{nomListe}</Text>
@@ -151,7 +153,9 @@ export default function EnteteListe({
                 {t('listScreen.avancementCoches', { n: cochesAvancement, total: totalAvancement, defaultValue: '{{n}} sur {{total}} cochés' })}
               </Text>
             ) : null}
-            <View style={lstyles.etatLigne}>
+          </Pressable>
+          <View style={lstyles.etatLigne}>
+            <Pressable onPress={onOuvrirListes} accessible={false} style={{ flexDirection: 'row', alignItems: 'center', flexShrink: 1 }}>
               <Text style={heros.etat} numberOfLines={1}>{morceaux.join(' · ')}</Text>
               {!readOnly && nbAcces > 0 ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 8, flexShrink: 0 }}
@@ -160,8 +164,17 @@ export default function EnteteListe({
                   <Text style={[heros.etat, { marginLeft: 4, fontVariant: ['tabular-nums'] }]}>{nbAcces}</Text>
                 </View>
               ) : null}
-            </View>
-          </Pressable>
+            </Pressable>
+            {/* Série de jours (lib/serieJours.js) : seulement à partir de 2 jours, jamais de zéro. */}
+            {!readOnly && onSerie && serie >= 2 ? (
+              <TouchableOpacity onPress={onSerie} activeOpacity={0.7} style={heros.serie} hitSlop={{ top: 14, bottom: 14, left: 8, right: 14 }}
+                accessibilityRole="button" accessibilityLabel={t('serieJours.titre', { count: serie })}>
+                <Ionicons name="flame" size={16} color={MARCHE.accent} />
+                <Text style={heros.serieTxt}>{serie}</Text>
+              </TouchableOpacity>
+            ) : null}
+          </View>
+          </View>
           {totalAvancement > 0 ? (
             <View style={{ flexShrink: 0 }} accessible
               accessibilityLabel={t('listScreen.avancementCoches', { n: cochesAvancement, total: totalAvancement, defaultValue: '{{n}} sur {{total}} cochés' })}>
@@ -260,6 +273,8 @@ const heros = creerStyles(() => ({
   nom: { fontSize: 26, fontWeight: '800', color: '#FFFFFF', letterSpacing: -0.5, lineHeight: 32, flexShrink: 1 },
   avancement: { marginTop: 2, fontSize: 14, fontWeight: '600', color: '#FFFFFF', fontVariant: ['tabular-nums'] },
   etat: { ...TYPO.detail, color: 'rgba(255,255,255,0.7)', flexShrink: 1 },
+  serie: { flexDirection: 'row', alignItems: 'center', marginStart: 10, flexShrink: 0 },
+  serieTxt: { ...TYPO.detail, fontWeight: '800', color: MARCHE.accent, marginStart: 3, fontVariant: ['tabular-nums'] },
   anneau: { width: CENTRE_ANNEAU, height: CENTRE_ANNEAU, minWidth: CENTRE_ANNEAU, borderRadius: CENTRE_ANNEAU / 2, flexShrink: 0, backgroundColor: '#4E535A', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   anneauTxt: { color: MARCHE.accent, fontSize: 16, fontWeight: '800', fontVariant: ['tabular-nums'] },
 }));

@@ -10048,5 +10048,43 @@
     "menusTexte": "Find your menus and plan your week whenever you like.",
     "sportTitre": "Feel like moving?",
     "sportTexte": "Your program is waiting for you in Sports, at your own pace."
+  },
+  "serieJours": {
+    "titre": "{{count}} days in a row",
+    "titre_one": "{{count}} day in a row",
+    "titre_many": "{{count}} days in a row",
+    "titre_other": "{{count}} days in a row",
+    "septJours": "Your last 7 days",
+    "courses": "Shopping",
+    "cuisine": "Cooking",
+    "sport": "Sport",
+    "aide": "A day counts as soon as you tick an item, cook a meal or finish a workout. One rest day a week does not break the streak."
+  },
+  "bilanSemaine": {
+    "titre": "My week in short",
+    "passee": "Last week",
+    "enCours": "This week, up to today",
+    "courses": "{{count}} items ticked",
+    "courses_one": "{{count}} item ticked",
+    "courses_many": "{{count}} items ticked",
+    "courses_other": "{{count}} items ticked",
+    "cuisine": "{{count}} meals cooked",
+    "cuisine_one": "{{count}} meal cooked",
+    "cuisine_many": "{{count}} meals cooked",
+    "cuisine_other": "{{count}} meals cooked",
+    "sport": "{{count}} workouts",
+    "sport_one": "{{count}} workout",
+    "sport_many": "{{count}} workouts",
+    "sport_other": "{{count}} workouts",
+    "partager": "Share",
+    "partage": "My week with Pearl List:",
+    "partagePassee": "My last week with Pearl List:"
+  },
+  "premierChoix": {
+    "titre": "What would you like to do?",
+    "courses": "Do my shopping",
+    "repas": "Plan my meals",
+    "sport": "Work out",
+    "passer": "Skip"
   }
 }

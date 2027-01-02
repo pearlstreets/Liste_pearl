@@ -10048,5 +10048,43 @@
     "menusTexte": "Bekijk uw menu's en stel uw week samen wanneer het u uitkomt.",
     "sportTitre": "Zin om te bewegen?",
     "sportTexte": "Uw programma wacht op u in Sport, in uw eigen tempo."
+  },
+  "serieJours": {
+    "titre": "{{count}} dagen op rij",
+    "titre_one": "{{count}} dag op rij",
+    "titre_many": "{{count}} dagen op rij",
+    "titre_other": "{{count}} dagen op rij",
+    "septJours": "Uw laatste 7 dagen",
+    "courses": "Boodschappen",
+    "cuisine": "Koken",
+    "sport": "Sport",
+    "aide": "Een dag telt zodra u een artikel afvinkt, een maaltijd kookt of een training afrondt. Eén rustdag per week onderbreekt de reeks niet."
+  },
+  "bilanSemaine": {
+    "titre": "Mijn week in het kort",
+    "passee": "Vorige week",
+    "enCours": "Deze week, tot vandaag",
+    "courses": "{{count}} artikelen afgevinkt",
+    "courses_one": "{{count}} artikel afgevinkt",
+    "courses_many": "{{count}} artikelen afgevinkt",
+    "courses_other": "{{count}} artikelen afgevinkt",
+    "cuisine": "{{count}} maaltijden gekookt",
+    "cuisine_one": "{{count}} maaltijd gekookt",
+    "cuisine_many": "{{count}} maaltijden gekookt",
+    "cuisine_other": "{{count}} maaltijden gekookt",
+    "sport": "{{count}} trainingen",
+    "sport_one": "{{count}} training",
+    "sport_many": "{{count}} trainingen",
+    "sport_other": "{{count}} trainingen",
+    "partager": "Delen",
+    "partage": "Mijn week met Pearl List:",
+    "partagePassee": "Mijn vorige week met Pearl List:"
+  },
+  "premierChoix": {
+    "titre": "Wat wilt u doen?",
+    "courses": "Boodschappen doen",
+    "repas": "Mijn maaltijden voorbereiden",
+    "sport": "Sporten",
+    "passer": "Overslaan"
   }
 }

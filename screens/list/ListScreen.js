@@ -65,6 +65,7 @@ import CarteCoursesFinies from './CarteCoursesFinies';
 import PresenceCourses from './PresenceCourses';
 import { activerRappel } from '../../services/rappelPropose';
 import { MA_LISTE } from '../../services/presenceCourses';
+import useSerie from './useSerie';
 import { loadPlan, loadFamilyShare } from '../../lib/menus/storage';
 import { lireSuivi, dateDe } from '../../lib/menus/suivi';
 import { repasDuSoirAVenir } from '../../lib/menus/menusElan';
@@ -149,6 +150,8 @@ export default function ListScreen() {
   const derniereFeuilleRef = React.useRef(null);
   if (feuilleActive) derniereFeuilleRef.current = feuilleActive;
   const fermerFeuille = React.useCallback(() => setFeuilleActive(null), []);
+  // Série de jours et bilan de la semaine : articles cochés notés ici, résumé lu après le premier affichage.
+  const { serie, noter: noterSerie, recommencer: recommencerSerie } = useSerie();
   // Action lancée une fois la fenêtre refermée (caméra, connexion, focus) :
   // sur iOS à onDismiss, ailleurs dès la fermeture.
   const apresFermetureRef = React.useRef(null);
@@ -812,6 +815,7 @@ export default function ListScreen() {
   // l'appareil, on vide aussi celles affichées en mémoire.
   useEffect(() => {
     const sub = DeviceEventEmitter.addListener('USER_DATA_CLEARED', () => {
+      recommencerSerie();
       serveurLuRef.current = false;
       persistanceRef.current.annuler();
       setHistorique([]);
@@ -835,6 +839,7 @@ export default function ListScreen() {
   useEffect(() => {
     let minuteur = null;
     const sub = DeviceEventEmitter.addListener(EVENEMENT_CHANGEMENT_COMPTE, async () => {
+      recommencerSerie();
       serveurLuRef.current = false;
       hydrated.current = false;
       persistanceRef.current.annuler();
@@ -1154,10 +1159,12 @@ export default function ListScreen() {
   // chargement, à la synchro ni en annulant une suppression).
   const dernierGesteRef = React.useRef(0);
   const noterCoche = React.useCallback((estCible) => {
+    const cible = (sourceRef.current || []).filter(Boolean).find(estCible);
+    if (cible) noterSerie([cible.crossed ? { n: -1, quand: cible.crossedAt } : { n: 1 }]);
     const son = jouerCoche(sourceRef.current, estCible);
     dernierGesteRef.current = son === 'liste_terminee' ? Date.now() : 0;
     return son;
-  }, []);
+  }, [noterSerie]);
   const toggleCrossed  = React.useCallback(id => { setItems(prev => prev.map(it => it && it.id === id ? { ...it, crossed: !it.crossed, crossedAt: Date.now(), ...(it.crossed ? { selected: true } : {}) } : it)); }, []);
   // Bouton de coche d'une ligne : vibration (natif 1.0.18) puis bascule.
   const cocherLigne = React.useCallback((id, it) => { vibrerCoche(!!(it && it.crossed), noterCoche((x) => x.id === id)); toggleCrossed(id); }, [toggleCrossed, noterCoche]);
@@ -1175,12 +1182,16 @@ export default function ListScreen() {
     });
     setItems(prev => prev.map(it => it ? ({ ...it, crossed: v, crossedAt: it.crossed === v ? it.crossedAt : quand, ...(v ? {} : { selected: true }) }) : it));
     if (avant.size === 0) return;
+    // Série : tout cocher compte aujourd'hui ; tout décocher retire chaque article de son jour. « Annuler » fait l'inverse.
+    const coches = v ? [{ n: avant.size, quand }] : [...avant.values()].map((a) => ({ n: -1, quand: a.crossedAt }));
+    noterSerie(coches);
     const listId = activeListIdRef.current;
     setAnnulation({
       message: t(v ? 'listScreen.toutCocheFait' : 'listScreen.toutDecocheFait', { count: avant.size }),
       n: Date.now(),
       restaurer: () => {
         if (listId !== activeListIdRef.current || viewingShareIdRef.current != null) return;
+        noterSerie(coches.map((c) => ({ ...c, n: -c.n })));
         setItems(prev => prev.map(it => (it && it.id != null && avant.has(it.id) ? { ...it, ...avant.get(it.id) } : it)));
       },
     });
@@ -2000,6 +2011,7 @@ export default function ListScreen() {
       nbDemandes={isLoggedIn ? shareRequests.length : 0}
       onOuvrirListes={() => setFeuilleActive('listes')} onScanner={ouvrirScan} scanBusy={scanBusy}
       onPartage={(activeListId === DEFAULT_LIST_ID || isLoggedIn || activeItems.length > 0) ? () => ouvrirPartage(activeListId === DEFAULT_LIST_ID && isLoggedIn && shareRequests.length === 0) : null}
+      serie={serie ? serie.serie : 0} onSerie={() => setFeuilleActive('serie')}
       onMenu={() => setFeuilleActive('menu')} onAjouter={addFromInput} inputRef={enteteInputRef}
       onRechercher={() => { Keyboard.dismiss(); setRechercheOuverte(true); }}
       dicteePossible={dicteePossible} langue={langueListe} onDicteeFinie={surDicteeFinie}
@@ -2040,6 +2052,11 @@ export default function ListScreen() {
           onEssentiels={() => { ajouterEssentiels(); fermerFeuille(); }}
           parRayon={parRayon} onParRayon={(v) => { choisirParRayon(v); fermerFeuille(); }} />
       );
+    }
+    if (f === 'serie') {
+      // Chargée à la première ouverture.
+      const FeuilleSerie = require('./FeuilleSerie').default;
+      return <FeuilleSerie t={t} langue={langueListe} resume={serie} onFermer={fermerFeuille} />;
     }
     if (f === 'listes' || f === 'creerListe' || f === 'renommerListe') {
       return (

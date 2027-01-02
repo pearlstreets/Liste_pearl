@@ -10054,5 +10054,43 @@
     "menusTexte": "Ritrovi i Suoi menù e componga la settimana quando preferisce.",
     "sportTitre": "Voglia di muoversi?",
     "sportTexte": "Il Suo programma La aspetta in Sport, al Suo ritmo."
+  },
+  "serieJours": {
+    "titre": "{{count}} giorni di fila",
+    "titre_one": "{{count}} giorno di fila",
+    "titre_many": "{{count}} giorni di fila",
+    "titre_other": "{{count}} giorni di fila",
+    "septJours": "I suoi ultimi 7 giorni",
+    "courses": "Spesa",
+    "cuisine": "Cucina",
+    "sport": "Sport",
+    "aide": "Un giorno conta appena spunta un articolo, cucina un pasto o termina un allenamento. Un giorno di riposo a settimana non interrompe la serie."
+  },
+  "bilanSemaine": {
+    "titre": "La mia settimana in breve",
+    "passee": "La settimana scorsa",
+    "enCours": "Questa settimana, fino a oggi",
+    "courses": "{{count}} articoli spuntati",
+    "courses_one": "{{count}} articolo spuntato",
+    "courses_many": "{{count}} articoli spuntati",
+    "courses_other": "{{count}} articoli spuntati",
+    "cuisine": "{{count}} pasti cucinati",
+    "cuisine_one": "{{count}} pasto cucinato",
+    "cuisine_many": "{{count}} pasti cucinati",
+    "cuisine_other": "{{count}} pasti cucinati",
+    "sport": "{{count}} allenamenti",
+    "sport_one": "{{count}} allenamento",
+    "sport_many": "{{count}} allenamenti",
+    "sport_other": "{{count}} allenamenti",
+    "partager": "Condividi",
+    "partage": "La mia settimana con Pearl List:",
+    "partagePassee": "La mia settimana scorsa con Pearl List:"
+  },
+  "premierChoix": {
+    "titre": "Che cosa vuole fare?",
+    "courses": "Fare la spesa",
+    "repas": "Preparare i miei pasti",
+    "sport": "Fare sport",
+    "passer": "Salta"
   }
 }

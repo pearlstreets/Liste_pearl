@@ -10048,5 +10048,43 @@
     "menusTexte": "查看您的菜单，在方便的时候安排一周餐点。",
     "sportTitre": "想活动一下吗？",
     "sportTexte": "您的训练计划在运动中等着您，按自己的节奏来。"
+  },
+  "serieJours": {
+    "titre": "连续 {{count}} 天",
+    "titre_one": "连续 {{count}} 天",
+    "titre_many": "连续 {{count}} 天",
+    "titre_other": "连续 {{count}} 天",
+    "septJours": "您最近的 7 天",
+    "courses": "购物",
+    "cuisine": "烹饪",
+    "sport": "运动",
+    "aide": "只要您勾选一件商品、做一顿饭或完成一次训练，当天就会计入。每周休息一天不会中断连续天数。"
+  },
+  "bilanSemaine": {
+    "titre": "我的一周简报",
+    "passee": "上周",
+    "enCours": "本周截至今天",
+    "courses": "已勾选 {{count}} 件商品",
+    "courses_one": "已勾选 {{count}} 件商品",
+    "courses_many": "已勾选 {{count}} 件商品",
+    "courses_other": "已勾选 {{count}} 件商品",
+    "cuisine": "做了 {{count}} 顿饭",
+    "cuisine_one": "做了 {{count}} 顿饭",
+    "cuisine_many": "做了 {{count}} 顿饭",
+    "cuisine_other": "做了 {{count}} 顿饭",
+    "sport": "{{count}} 次训练",
+    "sport_one": "{{count}} 次训练",
+    "sport_many": "{{count}} 次训练",
+    "sport_other": "{{count}} 次训练",
+    "partager": "分享",
+    "partage": "我使用 Pearl List 的一周：",
+    "partagePassee": "我上周使用 Pearl List 的情况："
+  },
+  "premierChoix": {
+    "titre": "您想做什么？",
+    "courses": "购物",
+    "repas": "准备我的餐食",
+    "sport": "运动",
+    "passer": "跳过"
   }
 }

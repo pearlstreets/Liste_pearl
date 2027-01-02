@@ -10048,5 +10048,43 @@
     "menusTexte": "献立を確認して、ご都合のよいときに1週間分をご用意ください。",
     "sportTitre": "体を動かしませんか？",
     "sportTexte": "スポーツでプログラムが待っています。ご自分のペースでどうぞ。"
+  },
+  "serieJours": {
+    "titre": "{{count}}日連続",
+    "titre_one": "{{count}}日連続",
+    "titre_many": "{{count}}日連続",
+    "titre_other": "{{count}}日連続",
+    "septJours": "直近7日間",
+    "courses": "買い物",
+    "cuisine": "料理",
+    "sport": "スポーツ",
+    "aide": "商品をチェックする、食事を作る、トレーニングを終えると、その日がカウントされます。週に1日休んでも連続記録は途切れません。"
+  },
+  "bilanSemaine": {
+    "titre": "今週のまとめ",
+    "passee": "先週",
+    "enCours": "今週（今日まで）",
+    "courses": "チェックした商品 {{count}}点",
+    "courses_one": "チェックした商品 {{count}}点",
+    "courses_many": "チェックした商品 {{count}}点",
+    "courses_other": "チェックした商品 {{count}}点",
+    "cuisine": "作った食事 {{count}}食",
+    "cuisine_one": "作った食事 {{count}}食",
+    "cuisine_many": "作った食事 {{count}}食",
+    "cuisine_other": "作った食事 {{count}}食",
+    "sport": "トレーニング {{count}}回",
+    "sport_one": "トレーニング {{count}}回",
+    "sport_many": "トレーニング {{count}}回",
+    "sport_other": "トレーニング {{count}}回",
+    "partager": "共有",
+    "partage": "Pearl Listで過ごした今週：",
+    "partagePassee": "Pearl Listで過ごした先週："
+  },
+  "premierChoix": {
+    "titre": "何をしますか？",
+    "courses": "買い物をする",
+    "repas": "食事を準備する",
+    "sport": "スポーツをする",
+    "passer": "スキップ"
   }
 }
